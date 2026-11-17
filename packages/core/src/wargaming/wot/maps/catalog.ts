@@ -36,8 +36,11 @@ const REDIS_TTL_SECONDS = 24 * 60 * 60;
 // `undefined` on anything that shipped with this one. Bumped too when name
 // resolution changes, since the names are resolved before the array is
 // serialized and a stale payload would keep serving the previous spelling (and
-// therefore the previous slugs) for a day.
-const SHAPE_VERSION = 4;
+// therefore the previous slugs) for a day. Which is exactly what 5 is for: the
+// Chinese realm's arenas are now named from the English branch, and the
+// payloads written before that carry the client's own Chinese names, whose
+// slug is the raw arena id (`01_karelia` rather than `karelia`).
+const SHAPE_VERSION = 5;
 const redisKey = (region: Region) => `mapcatalog:v${SHAPE_VERSION}:${region}`;
 const cache = new Map<Region, { value: MapCatalog; expiresAt: number }>();
 // One build per region at a time, like the Clan Wars pool next door. The memo

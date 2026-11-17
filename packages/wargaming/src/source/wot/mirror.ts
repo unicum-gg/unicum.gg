@@ -15,6 +15,8 @@ export enum WotSrcBranch {
   NA = "NA",
   ASIA = "ASIA",
   CT = "CT",
+  CN = "CN",
+  RU = "RU",
 }
 
 /**
@@ -79,6 +81,17 @@ export const BRANCH_BY_REGION: Record<Region, WotSrcBranch> = {
   [Region.EU]: WotSrcBranch.EU,
   [Region.NA]: WotSrcBranch.NA,
   [Region.ASIA]: WotSrcBranch.ASIA,
+  // The CN branch exists and tracks the Chinese client closely (2.4.1.5484
+  // against EU's 2.4.1.5485 when this was written), but it is mapped here for
+  // completeness rather than need: the two clients declare the SAME vehicles,
+  // checked nation by nation (china 91/91, ussr 230/230, japan 58/58, germany
+  // 238/238, no difference either way). The 26 vehicles the CN API returns and
+  // the EU one does not are missing from WG's EU ENCYCLOPEDIA, not from the
+  // client, so our catalogue already holds their definitions, specs and models.
+  [Region.CN]: WotSrcBranch.CN,
+  // Lesta's client is its own build of the same game, and the mirror tracks it
+  // on a branch of its own (next to `PT_RU`, its public test).
+  [Region.RU]: WotSrcBranch.RU,
 };
 
 /**
@@ -101,12 +114,37 @@ export const branchFor = (region: Region, override?: WotSrcBranch) =>
  * strings from a live English branch instead keeps the site in one language,
  * whichever branch the characteristics came from.
  *
- * The test branch is still consulted for keys the live one does not have, which
- * is exactly the vocabulary a test build introduces (see `loadPo`). So a new
- * vehicle's name survives, in Russian, rather than disappearing.
+ * The same holds, and far more visibly, for the Chinese branch, whose client
+ * ships in one language: it names Tiger II `"虎王"` (664 of its 1,270 vehicles
+ * come back non-ASCII against EU's 60) and its arenas carry no English name at
+ * all, so all 62 map slugs fell back to a raw arena id (`60_asia_miao` instead
+ * of `pearl-river`). A slug keeps only `a-z0-9`, so a Chinese name slugifies to
+ * the empty string and the index falls back to the id rather than to anything
+ * readable, which is why this shows up as an id and not as a transliteration.
+ * That matters beyond looks, because the catalogue's names are what the SLUG is
+ * derived from, and a URL must not differ between realms for the same vehicle
+ * or the same map. What the reader actually SEES is resolved per language
+ * through `game/maps` and the vocabulary catalogues, so nothing is lost by
+ * keying on English here.
+ *
+ * The branch itself is still consulted for keys the English one does not have,
+ * which is exactly the vocabulary a test build or a regional client
+ * introduces (see `loadPo`). So a vehicle only that client ships survives,
+ * under its own name, rather than disappearing.
+ *
+ * It is an explicit list rather than "every branch but EU", which was tried
+ * and is wrong: the RU branch answers with raw client tags (`PzVIB_Tiger_II`)
+ * when its strings are sourced from EU, and with proper English names when
+ * read on its own, so whatever its `.po` layout is, it is not EU's. Adding a
+ * branch here means having checked what it actually returns.
  */
+const LOCALIZED_BRANCHES: readonly WotSrcBranch[] = [
+  WotSrcBranch.CT,
+  WotSrcBranch.CN,
+];
+
 export const localizationBranchFor = (branch: WotSrcBranch): WotSrcBranch =>
-  branch === WotSrcBranch.CT ? WotSrcBranch.EU : branch;
+  LOCALIZED_BRANCHES.includes(branch) ? WotSrcBranch.EU : branch;
 
 // The five playable vehicle classes, keyed by their raw WoT client tag. The tag
 // is what appears in a vehicle's tag list, so the enum values are load-bearing,
