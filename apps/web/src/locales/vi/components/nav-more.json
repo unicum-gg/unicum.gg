@@ -13,6 +13,10 @@
       "label": "Bot Discord",
       "description": "Thống kê người chơi, Clan và xe tăng dưới dạng lệnh slash"
     },
+    "mod": {
+      "label": "Mod",
+      "description": "Chỉ số đánh giá và ngôn ngữ ngay trong World of Tanks"
+    },
     "mcp": {
       "label": "Máy chủ MCP",
       "description": "Kết nối Claude, ChatGPT hoặc bất kỳ máy khách MCP nào"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Thuật ngữ",
       "description": "Mọi thuật ngữ World of Tanks được giải thích"
-    },
-    "support": {
-      "label": "Hỗ trợ chúng tôi",
-      "description": "Giữ cho {name} miễn phí, mở và không có quảng cáo"
     }
   }
 }

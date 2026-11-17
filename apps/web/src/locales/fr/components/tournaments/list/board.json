@@ -1,6 +1,11 @@
 {
   "date": "Date",
   "featured-tournament": "Tournoi à la une",
+  "filter": {
+    "open": "Ouvert & en direct",
+    "completed": "Accomplie",
+    "all": "Tous"
+  },
   "format": "Format",
   "mode": "Mode",
   "no-tournament-matches-the-current": "Aucun tournoi ne correspond aux filtres actuels.",
@@ -9,6 +14,6 @@
   "region-tournaments": "Tournois de la région {region} ({count})",
   "status": "Statut",
   "teams": "Équipes",
-  "tier": "Niveau",
+  "tier": "Rang",
   "tournament": "Tournoi"
 }

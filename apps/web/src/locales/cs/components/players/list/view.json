@@ -8,10 +8,20 @@
     "language": "Hráči z regionu {region}, jejichž sada jazyků odhadnutá z historie členství v klanech obsahuje položku s označením {language}, seřazení podle metriky {metric} (minimálně 10 000 bitev).",
     "strict": "Hráči z regionu {region}, jejichž sada jazyků odhadnutá z historie členství v klanech obsahuje pouze položku s označením {language}, seřazení podle metriky {metric} (minimálně 10 000 bitev)."
   },
+  "intro-period": {
+    "all": "Žebříček pro region {region}, hodnocený podle {metric} za bitvy odehrané na úrovni {tier} a vyšší. {period}, minimum {battles} bitev.",
+    "language": "Hráči z regionu {region}, jejichž odvozená sada jazyků z historie klanu zahrnuje {language}, hodnocení podle {metric} za bitvy odehrané na úrovni {tier} a vyšší. {period}, minimum {battles} bitev.",
+    "strict": "Hráči z regionu {region}, jejichž jazyk odvozený z historie klanu je výhradně {language}, hodnocení podle {metric} za bitvy odehrané na úrovni {tier} a vyšší. {period}, minimum {battles} bitev."
+  },
+  "intro-period-account": {
+    "all": "Žebříček regionu {region}, hodnocený podle {metric} mezi hráči s {battles} bitvami na úrovni {tier} a vyšší. {period}.",
+    "language": "Hráči regionu {region}, jejichž odvozená sada jazyků historie klanu obsahuje {language}, hodnocení podle {metric} mezi těmi s {battles} bitvami na úrovni {tier} a vyšší. {period}.",
+    "strict": "Hráči regionu {region}, jejichž odvozený jazyk historie klanu je výhradně {language}, hodnocení podle {metric} mezi těmi s {battles} bitvami na úrovni {tier} a vyšší. {period}."
+  },
   "board": {
-    "all": "Nejlepší hráči podle metriky {metric}, celkem {count}",
-    "language": "Nejlepší hráči podle metriky {metric}, jazyk: {language}, celkem {count}",
-    "strict": "Nejlepší hráči podle metriky {metric}, výhradní jazyk: {language}, celkem {count}"
+    "all": "Top {count} hráčů podle {metric}",
+    "language": "Top {count} hráčů ({language}) podle {metric}",
+    "strict": "Top {count} hráčů (pouze {language}) podle {metric}"
   },
   "modes": {
     "overall": "Celkově"
@@ -22,8 +32,11 @@
   "strict-toggle": "Přísný",
   "any-toggle": "Jakýkoli",
   "all-languages": "Všechny jazyky",
-  "battles": "Bitev",
+  "battles": "Bitvy",
   "wn7": "WN7",
   "wn8": "WN8",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR",
+  "tier-floor": "Úroveň {tier}+"
 }

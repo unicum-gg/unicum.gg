@@ -22,6 +22,8 @@ import { switched } from "./switches";
  * revisiting.
  */
 export const linkFacing = () => (switched("links") === "flip" ? 1 : -1);
+/** How much of a link's own thickness its plate has to be to be believed. */
+const SEAT_SHARE = 0.2;
 /**
  * The path a belt follows: the client's own polygon, joined end to end.
  *
@@ -67,13 +69,28 @@ export function pathOf(points: number[][]) {
  * run, skywards on the top one. So the link's own up axis faces out of the
  * loop, and the belt turns over correctly at each end.
  *
- * A link is laid on the **chord** to the next one, not on the tangent under its
- * own centre. A link is a rigid bar between two pins, and pins sit a straight
+ * A link is laid on the **chord its own ends span**, not on the tangent under
+ * its centre. A link is a rigid bar between two pins, and pins sit a straight
  * line apart, so a chord is what it actually spans. Sitting it on the tangent
  * instead lifts both its ends off the curve, by 25 mm on a wheel as small as an
  * idler, and every joint round that wheel opens a gap you can see through. On
  * the chord the ends land back on the curve and consecutive links overlap by a
  * few millimetres, which is what a real track does at the pin.
+ *
+ * **And never further than the link is long.** The chord used to run to the
+ * next link whatever the link measured, which is the same thing only while the
+ * two agree. They usually do, or near enough: 740 of the 990 link models are
+ * longer than the step that lays them, which is the overlap at the pin, and
+ * there the chord still stops at the step, because that is where the next pin
+ * is. **213 are shorter**, and those were laid on a chord they do not span and
+ * carried to the middle of it, which is deeper into every turn than their own
+ * ends could ever reach. The BT-5's plate is 285 mm on a 507 mm step, so each
+ * one sat 84 mm inside a wheel of 408: both idlers came out through the belt
+ * and the band read as a polygon thrown round them. Every Christie suspension
+ * is in that group, which is what makes it a family rather than one vehicle.
+ * Stopping the chord at the plate puts the BT-5 back to 11 mm, the sagitta a
+ * rigid plate of that length genuinely has on a wheel that small, and leaves
+ * the other 740 exactly where they were.
  */
 export function layTrack(
   geometry: THREE.BufferGeometry,
@@ -82,60 +99,139 @@ export function layTrack(
   linkLength: number,
   start = 0,
   links?: number,
+  standoff?: number,
 ) {
   let { curve, total } = pathOf(points);
   // A chassis that counts its own links is the better authority than any
   // division: laying exactly that many leaves no part link at the join.
-  const count = links ?? Math.max(1, Math.round(total / linkLength));
+  const counted = links ?? null;
+  const fits = () => Math.max(1, Math.round(total / linkLength));
+  let count = counted ?? fits();
   const mesh = new THREE.InstancedMesh(geometry, material, count);
+  // What the link itself measures, and where its middle sits. Measured about
+  // that middle rather than about the origin, so a link modelled off centre
+  // does not slide half its asymmetry along the belt.
+  geometry.computeBoundingBox();
+  const box = geometry.boundingBox;
+  const span = box ? box.max.z - box.min.z : linkLength;
+  const middle = box ? (box.max.z + box.min.z) / 2 : 0;
   const basis = new THREE.Matrix4();
   const at = new THREE.Vector3();
   const along = new THREE.Vector3();
+  const behind = new THREE.Vector3();
   const ahead = new THREE.Vector3();
   const outward = new THREE.Vector3();
   const side = new THREE.Vector3();
   // Read here rather than at import: the module must not touch the window to
   // be loaded, and one belt's links all face the same way anyway.
   const facing = linkFacing();
+  // **A link is modelled from the tip of its centre guide, not from the face
+  // that seats on a wheel.** The band is where the belt touches the wheels, so
+  // dropping a link onto it by its origin pushes the whole belt out by the
+  // guide's height all the way round: the shoes sink into the ground along the
+  // bottom run and rise through the fender along the top one, 86 mm on the
+  // median vehicle and 192 at the worst. Nothing in the mesh says which of its
+  // faces is the seat, so the mirror reads it off the chassis's own ribbon and
+  // publishes how far the belt's outer face stands outside the band. Laid to
+  // that, both runs land on the shape the game draws itself: measured on the
+  // Crusher, the top run goes from 59 mm over the ribbon to 0 along its whole
+  // length.
+  //
+  // **Refused when it is too thin to be this plate**, which is the one way it
+  // can be read wrong. The mirror measures it as the gap between the band's
+  // bottom run and the ribbon under it, so a vehicle whose wheels declare a
+  // wrap bigger than the circle the belt really seats on reads as a plate of
+  // no thickness: the T-54 reads zero, and laid to it the whole link would go
+  // inside its own band and its road wheels would come out through the track.
+  // A plate under a fifth of the link it belongs to is the band being wrong
+  // rather than the plate being thin, and 54 of the catalogue's 971 belts are
+  // in that state. They keep their origin on the band, which is where they
+  // have always been laid, as does a belt the mirror said nothing about.
+  const outer = facing < 0 ? (box?.max.y ?? 0) : (box?.min.y ?? 0);
+  const thickness = box ? box.max.y - box.min.y : 0;
+  const seated =
+    standoff !== undefined && thickness > 0 && standoff >= thickness * SEAT_SHARE;
+  const lift = seated ? -facing * standoff! - outer : 0;
+  /** Back onto the loop, since a link's ends read past either end of it. */
+  const loop = (u: number) => ((u % 1) + 1) % 1;
   // Sliding every link by the same distance is how the game runs a track: the
   // belt moves, the path does not.
   const place = (offset: number) => {
+    // Read here rather than above, since a reshaped path is a new length and
+    // the links spread over it: the count is what the chassis said it has.
+    const reach = Math.min(span, total / count) / 2;
+    const tail = middle - reach;
+    const nose = middle + reach;
     for (let i = 0; i < count; i++) {
       // A tank rolling forward drives its belt backwards along the top run,
       // which is the direction the loop is wound in, so the offset subtracts.
-      const t = (((i / count + start / total - offset / total) % 1) + 1) % 1;
-      const next = (t + 1 / count) % 1;
-      curve.getPointAt(t, at);
-      curve.getPointAt(next, ahead);
-      along.subVectors(ahead, at).normalize();
-      at.lerp(ahead, 0.5);
+      const t = i / count + start / total - offset / total;
+      curve.getPointAt(loop(t + tail / total), behind);
+      curve.getPointAt(loop(t + nose / total), ahead);
+      along.subVectors(ahead, behind).normalize();
+      at.lerpVectors(behind, ahead, 0.5).addScaledVector(along, -middle);
       // Which way is out of the loop. The link is modelled with its centre
       // guide on one side and its shoe on the other, so this is what decides
       // whether the guide rides between the road wheels or sticks out into the
       // air. The client ships no reference for it: its own ribbon is flat.
       outward.set(0, along.z * facing, -along.y * facing).normalize();
+      at.addScaledVector(outward, lift);
       side.crossVectors(outward, along);
       basis.makeBasis(side, outward, along).setPosition(at);
       mesh.setMatrixAt(i, basis);
     }
     mesh.instanceMatrix.needsUpdate = true;
   };
+  /**
+   * Take the belt to a new link count, growing the instance buffer for it.
+   *
+   * Lowering is free, since `count` only says how many of the allocated
+   * matrices are drawn. Growing past what was allocated needs a new buffer,
+   * which is why this is not simply an assignment, and it is affordable
+   * because a belt is only ever resized when the band it runs on is rebuilt.
+   */
+  const resize = (next: number) => {
+    if (next > mesh.instanceMatrix.count) {
+      mesh.instanceMatrix = new THREE.InstancedBufferAttribute(
+        new Float32Array(next * 16),
+        16,
+      );
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    }
+    count = next;
+    mesh.count = next;
+  };
   place(0);
   /**
-   * Run the same links round a different path.
+   * Run the links round a different path.
    *
-   * The belt keeps its link count, because that is what the chassis says it
-   * has: a suspension that compresses does not add links, it takes up the
-   * slack, so the same number spread over a slightly different band is exactly
-   * what happens. The instance count never changes, so nothing is rebuilt.
+   * **A chassis that counts its links keeps that count**, because that is what
+   * it says the belt has: a suspension that compresses does not add links, it
+   * takes up the slack, so the same number spread over a slightly different
+   * band is exactly what happens.
+   *
+   * **A chassis that declares a pitch divides again**, because the pitch is
+   * what it declared and the count was only ever that division. The band is
+   * built from the wheels and the division was done on the client's own path,
+   * and those are not the same length: the median vehicle is within a tenth of
+   * a percent, but 63 of 2014 belts are more than 5% apart and the Crusher's
+   * band is 17.72 m against a 22.09 m path. Keeping the count there crams 110
+   * plates of 282 mm into a band that holds 88, so they overlap by 43% instead
+   * of 29 and the belt reads as a thick chunky rope standing off the hull.
+   * The other way round, a band that comes out longer than the path (the Char
+   * Murat's is twice it) would leave the links strung out with daylight
+   * between them.
    */
   const reshape = (next: number[][], offset: number) => {
     ({ curve, total } = pathOf(next));
+    if (counted === null) resize(fits());
     place(offset);
   };
   return {
     mesh,
-    count,
+    get count() {
+      return count;
+    },
     place,
     reshape,
     get total() {

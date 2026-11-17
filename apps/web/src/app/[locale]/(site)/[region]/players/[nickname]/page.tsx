@@ -1,4 +1,5 @@
 import { numberFormat } from "@/lib/format";
+import { playerModeName } from "@/components/game-name";
 import type { Metadata } from "next";
 import type { TranslateFunction } from "@onruntime/translations";
 import { localizePath } from "@/lib/translations";
@@ -7,20 +8,31 @@ import {
   DEFAULT_PLAYER_VIEW,
   PlayerMode,
   PlayerSection,
+  isArchivedPlayerMode,
   type PlayerView,
   playerViewHref,
 } from "@/components/players/detail/tabs";
 import { PlayerProfile } from "@/components/players/detail/view";
+import { archivedModeRecord } from "@/components/players/detail/overview/mode-tank-view";
 import { AccountLockedView } from "@/components/players/detail/account-locked";
 import type { PlayerTournamentRecord } from "@/components/players/detail/tournaments/row";
 import type { PlayerOnslaughtData } from "@/components/players/detail/onslaught";
+import type { PlayerManeuversData } from "@/components/players/detail/maneuvers";
+import type { PlayerBattlesPayload } from "@/components/players/detail/overview/battles";
+import type { PlayerBattleEncounters } from "@unicum.gg/core/battles/met";
+import type { PlayerModeEconomy } from "@unicum.gg/shared";
 import { JsonLd } from "@/components/json-ld";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
+import PAGINATION from "@/constants/pagination";
 import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { breadcrumbSchema, personSchema } from "@/lib/schema-org";
 import { styles } from "@/lib/styles";
+import {
+  PlayerTankLoadoutEmpty,
+  PlayerTankLoadoutPanel,
+} from "@/components/players/detail/tanks/loadout-panel";
 import { unicum } from "@/services/sdk";
 import { UnicumError } from "@unicum.gg/sdk";
 import {
@@ -29,9 +41,13 @@ import {
   type PlayerDetailData,
   type PlayerSession,
   type PlayerTankRecord,
-  type PlayerTankRow,
+  DEFAULT_TANK_BATTLE_MODE,
+  type PlayerTanksPayload,
+  type StoredPlayerLoadout,
 } from "@unicum.gg/shared";
 import { type Region, isRegion } from "@unicum.gg/wargaming";
+import { withDictionaries } from "@/components/dictionaries";
+import { isStillLoading, throwStillLoading } from "@/lib/still-loading";
 
 const PCT_FORMAT = {
   minimumFractionDigits: 1,
@@ -54,9 +70,36 @@ async function loadDetail(
 ): Promise<PlayerDetailData | LockedAccount | null> {
   try {
     const detail = await unicum.region(region).players(nickname).detail();
-    return detail as unknown as PlayerDetailData;
+    // A nickname that collides with a sibling route under
+    // `/api/{region}/players/` resolves to THAT endpoint rather than to this
+    // account, and those answer 200 with a payload of their own shape, so
+    // neither status guard below ever fires. `/eu/players/top` therefore
+    // rendered on a leaderboard payload until something read `player.nickname`
+    // off `undefined`, and the page answered 500 where it owed a 404 (measured
+    // 2026-10-24 on `top`, `compare`, `search`, `distribution` and
+    // `activity`). Judged on the shape rather than against a list of reserved
+    // names, so a sibling added later is covered without touching this file,
+    // and a 404 is the honest answer either way: an account really called
+    // `top` is unreachable at this address whatever we do here.
+    const shaped = detail as unknown as PlayerDetailData;
+    if (typeof shaped?.player?.accountId !== "number") return null;
+    return shaped;
   } catch (error) {
-    if (error instanceof UnicumError && error.status === 404) return null;
+    // 400 as well as 404. A colliding sibling that needs query params of its
+    // own answers 400 rather than 200, so the shape guard above never runs and
+    // the status is the only signal left: `/api/{region}/players/compare` says
+    // `missing_names`, and `/eu/players/compare` 500ed on it (measured
+    // 2026-10-24, after the shape guard had already fixed the seven siblings
+    // that answer 200). Deliberately NOT every 4xx: this handler's own 403 is
+    // the locked account below, and its 502/503 are transient, so widening the
+    // rule would CACHE a 404 over a cold start or an upstream blip for the
+    // page's whole 24h window.
+    if (
+      error instanceof UnicumError &&
+      (error.status === 404 || error.status === 400)
+    ) {
+      return null;
+    }
     // The endpoint answers 403 "account_locked" when WG resolves the nickname
     // but has locked the account (its data is gone from the API).
     if (error instanceof UnicumError && error.status === 403) {
@@ -65,6 +108,11 @@ async function loadDetail(
         return { locked: true, nickname: body.nickname ?? nickname };
       }
     }
+    // Not a failure: the endpoint is assembling this entity and asked us to
+    // come back (see `lib/still-loading`). Marked rather than rendered, since
+    // this page is `force-static` and a placeholder would be the ISR entry
+    // everyone reads for the rest of the window.
+    if (isStillLoading(error)) throwStillLoading(error);
     throw error;
   }
 }
@@ -115,11 +163,13 @@ function viewCopy(
         ? "achievements"
         : view.section === PlayerSection.Tournaments
           ? "tournaments"
-          : view.section === PlayerSection.Value
-            ? "value"
-            : view.mode !== PlayerMode.Overall
-              ? "mode"
-              : "overview";
+          : view.section === PlayerSection.Battles
+            ? "battles"
+            : view.section === PlayerSection.Value
+              ? "value"
+              : view.mode !== PlayerMode.Overall
+                ? "mode"
+                : "overview";
   return {
     title: t(`${block}.title`, values),
     description: t(`${block}.description`, values),
@@ -181,7 +231,24 @@ export async function playerMetadata(
   // every link on this page (the tab nav, the clan, the Twitch profile) also
   // sits on the profile itself, which is indexed and followed, so no link is
   // stranded by not being crawled from this one.
-  const noIndex = view.section === PlayerSection.Achievements;
+  //
+  // The Battles tab likewise when it holds none: most accounts have never had
+  // a battle shared, and their tab is an offer to install the mod, the same
+  // across two million profiles.
+  //
+  // The Maneuvers tab likewise when the event never ranked them: most accounts
+  // play no Stronghold event, and their tab is the same empty line across two
+  // million profiles. Same call the page makes, so it is deduped in the render.
+  const noIndex =
+    view.section === PlayerSection.Achievements ||
+    (view.section === PlayerSection.Battles && !detail.battleCount) ||
+    (view.mode === PlayerMode.Maneuvers &&
+      !(await unicum
+        .region(region)
+        .players(decoded)
+        .maneuvers()
+        .then((r) => r.current != null || r.editions.length > 0)
+        .catch(() => false)));
 
   const { current } = detail;
   const copy = viewCopy(
@@ -193,7 +260,7 @@ export async function playerMetadata(
     numberFormat(locale, INT_FORMAT).format(current.wtr ?? current.globalRating),
     numberFormat(locale, INT_FORMAT).format(detail.achievementCount),
     t,
-    tGame(`player-modes.${view.mode}`),
+    playerModeName(view.mode, tGame),
   );
   return constructMetadata({
     locale,
@@ -214,7 +281,7 @@ export async function generateMetadata({
   return playerMetadata(region, nickname, DEFAULT_PLAYER_VIEW, locale);
 }
 
-export default async function PlayerPage({
+async function PlayerPage({
   params,
 }: {
   params: Promise<{ locale: string; region: string; nickname: string }>;
@@ -274,6 +341,56 @@ async function PlayerProfileServer({
   tankSlug?: string;
 }) {
   const { section, mode } = view;
+  // The battles shared through the mod, under the two views that draw them:
+  // the overview's last ten, and the Battles tab's first page at the size it
+  // opens on. Started before the detail rather than after it: the two are
+  // independent, so the render waits for the slower of them instead of their
+  // sum. Without it the panel only existed after hydration plus its own round
+  // trip, and popped in half a second late. Caught like the tournaments below,
+  // for the same reason (this endpoint resolves the nickname against our own
+  // table); a failure leaves the panel to fetch on its own.
+  const battlesQuery =
+    section === PlayerSection.Overview && mode === PlayerMode.Overall
+      ? { language: locale }
+      : section === PlayerSection.Battles
+        ? {
+            language: locale,
+            limit: PAGINATION.SIZE.FEED,
+            // With the filters' choices, so they render with the list
+            // rather than arriving after it and pushing it down.
+            facets: "true" as const,
+          }
+        : null;
+  const battlesPromise: Promise<PlayerBattlesPayload | null> = battlesQuery
+    ? unicum
+        .region(region)
+        .players(decoded)
+        .battles(battlesQuery)
+        .then((r) => r as unknown as PlayerBattlesPayload)
+        .catch(() => null)
+    : Promise.resolve(null);
+  // Who the player meets in those battles, drawn under the Battles tab's list.
+  // Started alongside it for the same reason: fetched after hydration, the two
+  // panels popped in late under a list that was already there.
+  const encountersPromise: Promise<PlayerBattleEncounters | null> =
+    section === PlayerSection.Battles
+      ? unicum
+          .region(region)
+          .players(decoded)
+          .battlesPlayers()
+          .then((r) => r as unknown as PlayerBattleEncounters)
+          .catch(() => null)
+      : Promise.resolve(null);
+  // What each mode paid the player, the panel between those two. Same reason.
+  const economyPromise: Promise<PlayerModeEconomy | null> =
+    section === PlayerSection.Battles
+      ? unicum
+          .region(region)
+          .players(decoded)
+          .battlesEconomy()
+          .then((r) => r as unknown as PlayerModeEconomy)
+          .catch(() => null)
+      : Promise.resolve(null);
   const detail = await loadDetail(region, decoded);
   if (detail && "locked" in detail) {
     return <AccountLockedView
@@ -283,6 +400,21 @@ async function PlayerProfileServer({
       />;
   }
   if (!detail) notFound();
+
+  // A mode nobody can play any more only has a page where the account has a
+  // record in it. The nav already hides the tab, but the SEGMENT resolves for
+  // anyone, and this route is `force-static` with a 24h revalidate, a canonical
+  // and 36 hreflang alternates: ungated, that is five indexable pages per
+  // player across millions of profiles whose whole body is "no data yet", each
+  // one holding a slot in the ISR cache this project has already filled once.
+  // `loadMapTab` turns a tab its map has nothing for into a redirect for the
+  // same reason; here the profile itself is the honest destination.
+  if (
+    isArchivedPlayerMode(view.mode) &&
+    archivedModeRecord(detail, view.mode) === null
+  ) {
+    redirect(localizePath(ROUTES.PLAYER(region, detail.player.nickname), locale));
+  }
 
   // Send the visitor to the nickname this account actually goes by. Two cases
   // land here: a different casing (the lookup is case-insensitive, so
@@ -307,10 +439,15 @@ async function PlayerProfileServer({
   // demand. Server-render it only for a `?section=tanks` deep-link (SEO /
   // crawlers); with the static section default it is normally null, so the
   // client loads it lazily when the section is first opened.
-  const initialTanks: PlayerTankRow[] | null =
+  const initialTanks: PlayerTanksPayload | null =
     section === PlayerSection.Tanks
-      ? ((await unicum.region(region).players(decoded).tanks())
-          .tanks as unknown as PlayerTankRow[])
+      ? ((await unicum
+          .region(region)
+          .players(decoded)
+          // The mode the tab opens on, so the server renders the table the
+          // client is about to want rather than one it would immediately
+          // refetch. There is no overall view; see `DEFAULT_TANK_BATTLE_MODE`.
+          .tanks(DEFAULT_TANK_BATTLE_MODE)) as unknown as PlayerTanksPayload)
       : null;
   // Same treatment for the medal cabinet: server-rendered when the visitor
   // landed straight on `/achievements`, so a crawler (and the first paint) get
@@ -365,6 +502,16 @@ async function PlayerProfileServer({
           .then((r) => r as unknown as PlayerOnslaughtData)
           .catch(() => null)
       : null;
+  // Same again for the Maneuvers record, and caught for the same reason.
+  const initialManeuvers: PlayerManeuversData | null =
+    mode === PlayerMode.Maneuvers
+      ? await unicum
+          .region(region)
+          .players(decoded)
+          .maneuvers()
+          .then((r) => r as unknown as PlayerManeuversData)
+          .catch(() => null)
+      : null;
   const initialSessions: PlayerSession[] | null =
     section === PlayerSection.Sessions
       ? ((
@@ -385,6 +532,41 @@ async function PlayerProfileServer({
           throw err;
         })
     : null;
+  // How this player set the open vehicle up, drawn under its record. Its own
+  // endpoint rather than a field of the record above, because it comes from a
+  // different source entirely: Wargaming publishes none of this, so what is
+  // here was sent by that player's own client running the unicum.gg mod. Most
+  // players have no loadout and never will, which is why a failure is caught
+  // and answered with nothing rather than taken to mean the page is broken.
+  //
+  // The panel is built HERE, on the server, and handed down through the client
+  // tree as a node: it names equipment and crew perks out of `game/equipment`
+  // and `game/crew-perks`, the two catalogues that are stripped before the
+  // dictionaries cross the wire (`SERVER_ONLY_NAMESPACES`).
+  const loadout: StoredPlayerLoadout | null = tankSlug
+    ? await unicum
+        .region(region)
+        .players(decoded)
+        .tankLoadout(tankSlug)
+        .then((r) => (r.loadout as unknown as StoredPlayerLoadout) ?? null)
+        .catch(() => null)
+    : null;
+
+  // The panel names everything on the server (the catalogues that do it never
+  // cross the wire) and hands finished text to the client boxes that draw it.
+  // With no setup to show, the section still renders and says where the filled
+  // version comes from, rather than vanishing and leaving the vehicle looking
+  // like it carries nothing.
+  const loadoutPanel = !tankSlug ? null : loadout ? (
+    <PlayerTankLoadoutPanel loadout={loadout} region={region} locale={locale} />
+  ) : (
+    <PlayerTankLoadoutEmpty locale={locale} />
+  );
+
+  const initialBattles = await battlesPromise;
+  const initialEncounters = await encountersPromise;
+  const initialEconomy = await economyPromise;
+
   const { current, clanHistory } = detail;
   const displayName = detail.player.nickname;
 
@@ -426,10 +608,15 @@ async function PlayerProfileServer({
         initialData={detail}
         initialTanks={initialTanks}
         tankDetail={tankDetail}
+        tankLoadout={loadoutPanel}
         initialSessions={initialSessions}
         initialAchievements={initialAchievements}
         initialTournaments={initialTournaments}
         initialOnslaught={initialOnslaught}
+        initialManeuvers={initialManeuvers}
+        initialBattles={initialBattles}
+        initialEncounters={initialEncounters}
+        initialEconomy={initialEconomy}
       />
       {/* Fills the leftover height on short tabs (e.g. Value) so the side
           borders run down to the footer instead of stopping at the last panel,
@@ -439,3 +626,8 @@ async function PlayerProfileServer({
     </div>
   );
 }
+
+export default withDictionaries(
+  "[locale]/(site)/[region]/players/[nickname]",
+  PlayerPage,
+);

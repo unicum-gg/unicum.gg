@@ -1,9 +1,5 @@
 {
-  "rows-per-page": "Số hàng mỗi trang",
-  "free-xp-from": "XP miễn phí từ",
+  "free-xp-from": "Kinh nghiệm Tự do từ",
   "xp-1-gold": "XP = 1 vàng",
-  "previous-page": "Trang trước",
-  "page": "Trang {current} / {totalPages}",
-  "next-page": "Trang tiếp theo",
-  "all": "Tất cả"
+  "free-xp-at": "tại"
 }

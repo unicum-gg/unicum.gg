@@ -1,0 +1,31 @@
+{
+  "title": "Belöningar i spel",
+  "vehicle": "Fordon",
+  "places-to-go": "{places} placeringar kvar",
+  "bonds": "{bonds} obligationer",
+  "bonds-multiplied": "{bonds} obligationer × {multiplier} klanmultiplikator = {total} obligationer",
+  "no-bonds": "Obligationer: nej",
+  "next-tier": "{bonds} obligationer, {places} placeringar upp",
+  "badge": "{badge}-märke",
+  "members-badge": "{badge}-märke för dess medlemmar",
+  "members-medal": "{medal}-medalj för dess medlemmar",
+  "legend": "Legend för {maneuvers}",
+  "hero": "Hjälte för {maneuvers}",
+  "legend-battles": "om minst {share} av deras strider i evenemanget spelades för denna klan",
+  "players-short": "De främsta {share} av spelarna ligger på plats {last} eller bättre, nu på plats {place}",
+  "clans-short": "De främsta {share} av klanerna ligger på plats {last} eller bättre, nu på plats {place}",
+  "clan-short": "En klan bland de främsta {share}: plats {last} eller bättre, klanen ligger på plats {place}",
+  "no-clan": "Behöver en klan bland de främsta {share}",
+  "legend-members": "för medlemmar bland de bästa {share} spelarna",
+  "clan-battles": "om de spelade {count} strider för denna klan sedan de gick med i den",
+  "gold": "Guld till klanens skattkammare",
+  "multiplier": "×{multiplier} på obligationerna för dess medlemmar",
+  "medals": {
+    "winner": "Vinnare i {maneuvers}",
+    "top-2": "Topp 2 i {maneuvers}",
+    "top-3": "Topp 3 i {maneuvers}",
+    "top-10": "Topp 10 i {maneuvers}",
+    "top-100": "Topp 100 i {maneuvers}"
+  },
+  "footnote": "Enligt evenemangets regler, på topplistan som den ser ut. Varje märke och medalj kräver också strider som spelats för klanen, vilket spelet inte publicerar, så detta är placeringar hellre än belöningar."
+}

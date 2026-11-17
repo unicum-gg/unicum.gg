@@ -59,7 +59,14 @@ export async function openStage(
     code: string;
     skin?: string | null;
     fitted?: Mounted;
-    liked: { centred: boolean };
+    liked: { centred: boolean; view: View };
+    /**
+     * The build of the mirror to read, and where this vehicle sits in it.
+     *
+     * Absent on every surface that does not render it server-side, which then
+     * resolves the mirror for itself as before.
+     */
+    pinned?: { root: string; path: string; worn: string | null } | null;
     opening: {
       view?: string;
       hullDown?: boolean;
@@ -72,6 +79,12 @@ export async function openStage(
     applyStance: () => void;
     takeAim: (bearing: number, pitch: number) => void;
     onAbsent?: () => void;
+    /**
+     * The style asked for was not in the mirror and the plain vehicle was
+     * raised instead. A link outlives the style it was made with, so the page
+     * takes it off rather than going on saying the reader is wearing one.
+     */
+    onUndressed?: () => void;
     column?: RefObject<HTMLElement | null>;
   },
   /**
@@ -90,11 +103,24 @@ export async function openStage(
     import("@/services/tank-viewer"),
   ]);
   handles.setShown(false);
-  // The address and the index together: the address is pinned to the commit
-  // the index was read at, so a patch landing mid-session cannot pair one
-  // vehicle's manifest with another build's meshes.
-  const { root, vehicles, worn } = await mirror();
-  const at = vehicles[from.code];
+  // **The build the page named, where it named one.** The address is pinned to
+  // a commit, so the commit is part of every path under it: a page that preloads
+  // one build while this resolves another names the same files at two addresses
+  // and the vehicle comes down twice, which is what it did. The page decides,
+  // and what it decided is what its own preloads point at.
+  //
+  // Resolved here only where nothing was handed over, which is every surface
+  // that is not the tank page: the comparison, and anything else that mounts a
+  // viewer of its own.
+  // **Ignored when the viewer is reading a tree on disk.** A developer can point
+  // it at a freshly generated catalogue, and what the page pinned is the
+  // published mirror: honoured here, the one page the local tree exists for
+  // would be the one page that quietly ignores it. The markup emits no preloads
+  // in that case either, so the two still name the same place.
+  const pinned = process.env.NEXT_PUBLIC_MODELS_ROOT ? null : (from.pinned ?? null);
+  const fromIndex = pinned ? null : await mirror();
+  const root = pinned ? pinned.root : fromIndex!.root;
+  const at = pinned ? pinned.path : fromIndex!.vehicles[from.code];
   if (!live()) return;
   // **Read after the first await, not before it.** Moving between vehicles
   // is a router transition: the new page is rendered while the old one is
@@ -148,7 +174,8 @@ export async function openStage(
   // A style the reader picked still wins, which costs nothing: the vehicles
   // that are issued wearing one are exactly the vehicles no wardrobe is offered
   // on, so the two can never both be set.
-  const dressed = from.skin ?? worn[from.code] ?? null;
+  const dressed =
+    from.skin ?? (pinned ? pinned.worn : fromIndex?.worn[from.code]) ?? null;
 
   const made = await buildStage({
     surface,
@@ -160,6 +187,7 @@ export async function openStage(
     root,
     fitted: from.fitted,
     skin: dressed,
+    undressed: from.onUndressed,
     live,
     nudge: handles.nudge,
   });
@@ -277,6 +305,7 @@ export async function openStage(
       turret,
       gun,
       pivot,
+      vehicle,
       wake,
       awake,
     },
@@ -309,8 +338,15 @@ export async function openStage(
     // shown so it arrives where they left the last one rather than sliding
     // into place a moment after it appears.
     if (from.liked.centred) handles.recentre.current?.(true);
-    const asked = offered.find((one) => one === from.opening.view);
-    if (asked) handles.show.current?.(asked);
+    // **The link outranks the habit.** A reader who reads armour gets the
+    // armour on the next vehicle too, which is what the stored view is for,
+    // but a link naming a view was written by somebody showing this tank in
+    // that one and must not be answered with the reader's own setting.
+    // Either way only where this vehicle can draw it: most offer Visual
+    // alone, and Visual is what the scene already came up on.
+    const wanted = from.opening.view ?? from.liked.view;
+    const asked = offered.find((one) => one === wanted);
+    if (asked && asked !== View.Visual) handles.show.current?.(asked);
     if (from.opening.hullDown) handles.ridge.current?.(true);
     if (from.opening.aim) from.takeAim(from.opening.aim.bearing, from.opening.aim.pitch);
   }
@@ -349,6 +385,12 @@ export async function openStage(
   wake(2000);
   draw();
   handles.setShown(true);
+  // **Now, and not a moment earlier.** The nation's detail atlas is the single
+  // largest file a tank page fetches and it is a close-up layer that contributes
+  // nothing at this framing, so it is asked for once there is a vehicle to look
+  // at rather than while the reader is waiting for one. Unawaited on purpose:
+  // the picture is finished without it.
+  built.upgradeDetail();
   // **And the camera stays exactly where it was.** Standing where the last
   // vehicle was seen from is what makes the two floors land on each other
   // while the tanks cross; sending it on to this vehicle's own framing

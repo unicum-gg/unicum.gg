@@ -14,8 +14,9 @@
     "note-share": "{aces} od {garage} vozila nose značku As tenkist ({percent}% garaže)."
   },
   "reach": {
-    "heading": "Igranje iznad topa",
-    "description": "Vozila čija kombinirana šteta već doseže oznaku koju ne nose. Značka prikazuje tu kombiniranu štetu, obojenu prema oznaci koju doseže."
+    "heading": "Iznad ljestvice, bez oznake",
+    "description": "Vozila čija kombinirana šteta već doseže oznaku koju ne nose. Značka prikazuje tu kombiniranu štetu, obojenu prema oznaci koju doseže.",
+    "all-vehicles": "Usporedi svako vozilo s pragovima njegovih oznaka"
   },
   "none": "Nema"
 }

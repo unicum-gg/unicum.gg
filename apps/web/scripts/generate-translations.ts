@@ -16,7 +16,26 @@ import {
   writeFileSync,
 } from "node:fs";
 import { createHash } from "node:crypto";
-import { shouts, typographic } from "./translation-rules";
+import {
+  carriesWord,
+  catalogueFilledPlaceholders,
+  duplicatedGameName,
+  echoedFill,
+  cataloguedCopy,
+  cataloguedNames,
+  GAME_OWNED_PATH,
+  type GameOwnedKeys,
+  gameNames,
+  isGameNamespace,
+  matchedEdges,
+  missingGameName,
+  shouts,
+  isIdentifier,
+  typographic,
+  type GameName,
+} from "./translation-rules";
+import { glossaryTerms } from "./glossary-terms";
+import { interpolations, type Fill } from "./interpolations";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { config } from "dotenv-flow";
@@ -216,21 +235,30 @@ function merge(
   source: Json,
   target: Json,
   translated: Record<string, string>,
+  namespace: string,
   prefix = "",
 ): Json {
+  // The game's own catalogues are copied as they come, and one of them really
+  // does end in a space, so only our own prose is held to the source's edges.
+  const edges = (value: string, source: string): string =>
+    isGameNamespace(namespace) ? value : matchedEdges(value, source);
+
   const out: Json = {};
   for (const [key, child] of Object.entries(source)) {
     const path = prefix ? `${prefix}.${key}` : key;
     if (typeof child === "string") {
       const existing = target[key];
-      if (path in translated) out[key] = typographic(translated[path]);
-      else if (typeof existing === "string") out[key] = typographic(existing);
+      if (path in translated)
+        out[key] = edges(typographic(translated[path]), child);
+      else if (typeof existing === "string")
+        out[key] = edges(typographic(existing), child);
     } else {
       const existing = target[key];
       out[key] = merge(
         child,
         typeof existing === "object" && existing ? existing : {},
         translated,
+        namespace,
         path,
       );
     }
@@ -255,36 +283,20 @@ let askedTerms: Set<string> | undefined;
 /**
  * What an ambiguous term names HERE.
  *
- * The sheet asks about bare words, and a bare word carries no sense: "Tier"
- * came back as the French "Rang", which is a rank or a league, where World of
- * Tanks says "Niveau" for a vehicle's place in the tech tree. German and Polish
- * happened to answer correctly ("Stufe", "Poziom"), which is exactly why this
- * has to be stated rather than left to luck. Every language decides again with
- * the sense in hand.
- */
-/**
- * Terms the client's own match gets wrong, so the model decides them instead.
+ * The sheet asks about bare words, and a bare word carries no sense, so every
+ * language decides with the sense in hand.
  *
- * `game-terms.json` pairs a client string with its translation BY KEY, which is
- * right almost everywhere and silently wrong when two different screens share
- * an English word. "Tier" is the case that showed: some client key reading
- * "Tier" in English is "Rang" in French, which is the Ranked Battles word, and
- * it won over everything because the official sheet is applied before the model
- * is asked. Wargaming's own French prose says "niveau" twelve times and "rang"
- * never, so the client match is naming a different thing.
- *
- * Listed by TERM rather than by language: every language re-decides, and the
- * ones the client got right (German "Stufe", Polish "poziom") answer the same
- * way from the meaning alone.
+ * "Tier" is the one that went wrong twice, in opposite directions. It was first
+ * excluded from the client match and steered to "niveau" in French, on the
+ * reading that the client's "Rang" was the Ranked Battles word. It is not: the
+ * French client writes "Rang X" on the vehicle, "Tous les rangs" on the tech
+ * tree filter and "Rang du véhicule" on the card, the glossary says "Rang", and
+ * players say "rang". Steering the model away from it is what left the site
+ * reading "Niveau" in one column and "Rang VI" in the next.
  */
-const CLIENT_MISMATCH = new Set(["Tier"]);
-
 const TERM_MEANINGS: [string, string][] = [
-  // Measured against Wargaming's own prose rather than assumed: their French
-  // descriptions say "niveau" twelve times and "rang" never, Spanish "nivel"
-  // ten times against one "rango". The word for a LEVEL, not for a rank.
-  ["Tier", "a vehicle's level in the tech tree, written I to X. The word your language uses for a LEVEL or a step, which is what World of Tanks itself writes: 'niveau' in French, 'Stufe' in German, 'nivel' in Spanish, 'poziom' in Polish. Never the word for a rank, a grade, a league or a division"],
-  ["Rank", "a position in a leaderboard, the ordinal a row sits at. It must NOT be the same word you chose for Tier: they are different things and the interface shows them side by side"],
+  ["Tier", "a vehicle's level in the tech tree, written I to X. The word World of Tanks itself writes on the vehicle, even where that word can also mean a rank: 'rang' in French, 'Stufe' in German, 'nivel' in Spanish, 'poziom' in Polish. Never a league or a division"],
+  ["Rank", "a position in a leaderboard, the ordinal a row sits at. It must NOT be the same word you chose for Tier: they are different things and the interface shows them side by side."],
   ["Marks", "the Marks of Excellence painted on a gun barrel, not scores or grades"],
   ["Crew", "the tankers inside a vehicle, not a team of players"],
   ["Class", "the vehicle's kind: light, medium, heavy, tank destroyer, artillery"],
@@ -292,6 +304,11 @@ const TERM_MEANINGS: [string, string][] = [
   ["Coverage", "how much of the playerbase this site has data for, not map control"],
   ["Spotting", "seeing an enemy so allies can fire on it, the view-range mechanic"],
   ["Match", "how closely two vehicles resemble each other, a percentage. Not a battle"],
+  // Decided as a bare word, "Game mod" came back as "game mode" in all 35
+  // languages ("mode de jeu", "Spielmodus", "Игровой режим"), which names
+  // Random Battles or Onslaught: the nav then sent readers to the mod under the
+  // name of something else entirely.
+  ["Game mod", "a modification the player installs into the World of Tanks game client, an add-on file of the kind published on wgmods.net. NOT a game mode such as Random Battles or Onslaught, and NOT a moderator. Most languages keep the loanword: 'mod' in French, 'Mod' in German, 'мод' in Russian"],
 ];
 
 function instructionsFor(namespace: string, locale: Locale): string {
@@ -323,12 +340,14 @@ Rules:
 - An ICU argument, "{count, plural, one {# item} other {# items}}" or "{gender, select, m {...} other {...}}", is structure rather than words: keep the argument name, the keyword and the # exactly, and translate ONLY the text inside each branch.
 - Give a plural argument the branches YOUR language needs, which may be more or fewer than English has. English and French need one and other, Polish and Russian need one, few and many, Arabic needs zero, one, two, few, many and other, Japanese and Chinese need only other. Always write an other branch. Getting this wrong is not a style problem: two branches in Polish prints the five-and-above form on every count from two upwards.
 - A {placeholder} stands for a name that will be dropped in. Build the sentence your language would build around it, including any preposition or article it needs: "Top {mode} players" is "Meilleurs joueurs de {mode}" in French, never "Meilleurs {mode} joueurs".
+- The word a {placeholder} holds is dropped in before a reader sees the sentence, so never write that word out as well: "Every {badge} and how to earn it" is "Tous les {badge} et comment les obtenir" in French, never "Tous les badges {badge} et comment les obtenir", which prints the word twice. This applies to a preposition in a hole as much as to a noun.
 - A heading that begins with a {placeholder} in English begins with a real word in most languages, because the name moves. Capitalise whatever ends up first: "{name} directive" is "Directive {name}" in French, never "directive {name}".
 - When a {placeholder} holds a PROPER NOUN (a vehicle, a player, a clan, a map), write a real sentence around it rather than an apposition: "Tech tree branch of the {tank}" is "Branche technologique du {tank}" in French, not "Branche technologique : {tank}".
 - Never leave a bare definite article immediately before that placeholder. "le {tank}" reads as "le IS-7" for one vehicle and wants "l'IS-7" for another, and you cannot know which: the article is the one word that would have to change with the name. Use a preposition that contracts ("du {tank}", "dell'{tank}" becomes "del {tank}"), or word the sentence so nothing stands directly in front of the name.
 - That sentence must read the same for EVERY name the placeholder can hold, because it is written once and reused for all of them. You do not know how any given name is pronounced, so nothing in it may depend on that: pick the one form that always works and keep it. French always writes "du {tank}", never "de l'{tank}", because the article agrees with the implied noun (the vehicle) rather than with the name. A language whose ending would have to change with the name puts that ending on a word of its own instead, the way Turkish attaches its suffix to "tank" and Finnish declines "panssarivaunu", so the name itself is never inflected.
 - English marks possession with 's. Almost no other language does. "{nickname}'s sessions" is "Sessions de {nickname}" in French and "Sitzungen von {nickname}" in German: rebuild it the way your language would, and never leave the apostrophe-s on the placeholder.
 - Leave product vocabulary in English: Wargaming, World of Tanks, WN7, WN8, WNX, Discord, GitHub, MCP, API, unicum.gg, and the names of tanks and maps.
+- World of Tanks names its own modes, boards and awards in every language it is published in, and a player reads those names on their own screen. Where one is listed at the end of this request, that name is not a suggestion: use it, inflected as your sentence needs, and never a synonym of your own however natural it sounds. A page that calls one thing two things is the one mistake only a player of this language will notice.
 - Capitalise the way YOUR language capitalises a heading, not the way English does. Most languages capitalise only the first word and proper nouns, so "Tech Tree Branch" is "Branche technologique" in French and "Ramo dell\u2019albero tecnologico" in Italian, never "Branche Technologique". German is the exception and capitalises every noun. English title case is English, and copying it is the most common way a translated interface reads as translated.
 - Write the apostrophe as \u2019, the typographic apostrophe, never as the ASCII quote. It elides in French ("l\u2019IS-7"), contracts in English ("doesn\u2019t") and takes a suffix in Turkish ("3 \u20ac\u2019dan"): one character for all of them, and left to chance the tree carries both spellings in the same sentence.
 - Never answer in ALL CAPS when the English is not. A heading is styled by the interface, not by the string: "Grand Final" is "Grande finale", never "GRANDE FINALE". If your language shouts it in the game, it is the game shouting, not the sentence.
@@ -336,6 +355,7 @@ Rules:
 - "Top" before a plural is a ranking, not a position: "Top players" is "Meilleurs joueurs" in French and never "Haut joueurs". The same holds for "Best" and "Leading".
 - After "become", "be" or "sign up as", a role noun takes no article in most languages even though English gives it one: "Become a supporter" is "Devenez soutien" in French and "Werden Sie Unterstützer" in German, not "Devenez un soutien".
 - No em-dashes and no semicolons.
+- "Mod" here always means a modification a player installs into the World of Tanks game client, the kind published on wgmods.net: the site publishes one. It is never a game mode, which is the English word "mode" and names Random Battles or Onslaught. Keep the two apart: "mod" is "mod" in French, "Mod" in German, "мод" in Russian, "mod" in Polish, "模组" in Chinese, while "mode" stays whatever your language calls a mode. The whole page about the mod once came back calling it a game mode in a dozen languages.
 - Translate the meaning, not the words: these are buttons, headings and one-line descriptions a player reads in a hurry.`;
   }
 
@@ -441,6 +461,204 @@ function officialSheet(locale: Locale): Record<string, string> {
 }
 
 /**
+ * What the game calls its own modes, boards and awards, per language.
+ *
+ * The third authority, beside the client's catalogues above and the model's own
+ * sheet below, and the only one covering the words a player reads most. The
+ * client's gettext files name "Onslaught" and "Skirmish" but never "Stronghold",
+ * "Clan Wars" or "Common Test" on their own, so those three fell through to the
+ * model, which answered a different word in every file it met them in.
+ *
+ * `game/vocabulary` is where the site already writes them down, and it is the
+ * one `game/` namespace a person corrects by hand, so it outranks a guess and
+ * is quoted at every prompt that touches a string naming one.
+ */
+const gameNameSheets = new Map<Locale, GameName[]>();
+
+/** One locale's `game/vocabulary`, read once. The English side is a run
+ * constant and was being parsed twice per locale before this. */
+const vocabularies = new Map<string, Record<string, unknown>>();
+
+function vocabularyFor(locale: Locale): Record<string, unknown> {
+  const held = vocabularies.get(locale);
+  if (held) return held;
+  const read = (readJson(join(localesRoot, locale, "game", "vocabulary.json")) ??
+    {}) as Record<string, unknown>;
+  vocabularies.set(locale, read);
+  return read;
+}
+
+function gameNamesFor(locale: Locale): GameName[] {
+  const held = gameNameSheets.get(locale);
+  if (held) return held;
+  const names = gameNames(vocabularyFor(DEFAULT_LOCALE), vocabularyFor(locale));
+  gameNameSheets.set(locale, names);
+  return names;
+}
+
+const cataloguedSheets = new Map<Locale, Map<string, string>>();
+
+/**
+ * The catalogue a locale answers a bare name with, read once per locale.
+ *
+ * Separate from `gameNamesFor` because the two want opposite things from the
+ * same file: that one holds a sentence to a name it contains and has nothing to
+ * check when the locale keeps the English word, this one copies the catalogue's
+ * answer and "the same as English" is one of its answers.
+ */
+function cataloguedNamesFor(locale: Locale): Map<string, string> {
+  const held = cataloguedSheets.get(locale);
+  if (held) return held;
+  const names = cataloguedNames(
+    vocabularyFor(DEFAULT_LOCALE),
+    vocabularyFor(locale),
+  );
+  cataloguedSheets.set(locale, names);
+  return names;
+}
+
+/**
+ * The game's own word for a prose key that is nothing but one of its names, or
+ * nothing when the key is not one.
+ *
+ * `game/` and the term request are exempt for the same reason they are exempt
+ * from the two rules below: those values ARE the catalogue this reads.
+ */
+function cataloguedCopyIn(
+  source: string,
+  namespace: string,
+  locale: Locale,
+): string | undefined {
+  if (isGameNamespace(namespace) || namespace === "terms") return undefined;
+  return cataloguedCopy(source, cataloguedNamesFor(locale));
+}
+
+/**
+ * The game's own name a string names and its translation does not carry, for
+ * the prose namespaces only.
+ *
+ * `game/` is exempt for the reason the namespace exists: those values ARE the
+ * catalogue this reads, so holding one to itself is circular. `isGameNamespace`
+ * rather than a `startsWith` here, because by the time a batch reaches
+ * `translate` its namespace is the KIND ("game"), not the path, and the first
+ * spelling of this guard was true for neither.
+ *
+ * The term request is exempt too: it decides the sheet a prompt quotes, and
+ * every one of these names is already in it.
+ */
+function missingGameNameIn(
+  source: string,
+  current: string,
+  namespace: string,
+  locale: Locale,
+): GameName | undefined {
+  if (isGameNamespace(namespace) || namespace === "terms") return undefined;
+  return missingGameName(source, current, gameNamesFor(locale));
+}
+
+/**
+ * The other half: a name written out beside the placeholder that supplies it.
+ *
+ * Two failures of one rule, and each is the other's cost. A heading composed
+ * from the catalogue can no longer say the wrong word, and can now say the
+ * right one twice.
+ */
+function duplicatedGameNameIn(
+  source: string,
+  current: string,
+  namespace: string,
+  locale: Locale,
+): GameName | undefined {
+  if (isGameNamespace(namespace) || namespace === "terms") return undefined;
+  return duplicatedGameName(source, current, gameNamesFor(locale), filledHoles());
+}
+
+/**
+ * A sentence a component builds out of two keys, and what fills its holes.
+ *
+ * Read off the call sites rather than listed, so a heading split in two
+ * tomorrow is covered without anyone remembering to say so.
+ */
+let assembled: Map<string, Fill[]> | undefined;
+
+function assembledSentences(): Map<string, Fill[]> {
+  if (assembled) return assembled;
+  assembled = new Map();
+  for (const { template, fills } of interpolations(join(webRoot, "src"))) {
+    const key = `${template.ns}:${template.key}`;
+    assembled.set(key, [...(assembled.get(key) ?? []), ...fills]);
+  }
+  return assembled;
+}
+
+const localeStrings = new Map<string, Record<string, string>>();
+
+/** One namespace in one language, flattened, read once. */
+function stringsOf(locale: Locale, namespace: string): Record<string, string> {
+  const cacheKey = `${locale}/${namespace}`;
+  let held = localeStrings.get(cacheKey);
+  if (!held) {
+    const json = readJson(join(localesRoot, locale, `${namespace}.json`));
+    held = json ? flatten(json) : {};
+    localeStrings.set(cacheKey, held);
+  }
+  return held;
+}
+
+/**
+ * A translation that writes out the word its own placeholder already supplies.
+ *
+ * The same failure as `duplicatedGameNameIn` one level out: that one is a hole
+ * filled from the catalogue, this one a hole filled from another key, and a
+ * model reading only the sentence has no way of knowing either is coming. It
+ * answered "Tous les badges {badge} et comment les obtenir" for "Every {badge}
+ * and how to earn it", and left the preposition of "Top {tank} players {by}
+ * {metric}" in the template in five languages.
+ *
+ * Judged against what the OTHER key currently says in this language, which is
+ * what the reader will see beside it. Only `isStale` can ask: by the time a
+ * batch reaches `translate` its namespace is the KIND rather than the path, so
+ * the pair cannot be looked up there. A string that fails is therefore asked
+ * about again rather than refused on the spot, and one that passes is left
+ * alone, so a hand correction settles it for good.
+ */
+function echoedFillIn(
+  namespace: string,
+  key: string,
+  current: string,
+  locale: Locale,
+): { hole: string; word: string } | undefined {
+  const fills = assembledSentences().get(`${namespace}:${key}`);
+  if (!fills) return undefined;
+  return echoedFill(
+    current,
+    fills.flatMap((fill) => {
+      const word = stringsOf(locale, fill.ns)[fill.key];
+      return word === undefined ? [] : [{ hole: fill.hole, word }];
+    }),
+  );
+}
+
+/** Which placeholders the components fill from the catalogue, read once. */
+let filled: Set<string> | undefined;
+
+function filledHoles(): Set<string> {
+  if (filled) return filled;
+  const root = join(webRoot, "src");
+  const walk = function* (dir: string): Generator<string> {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name !== "locales" && entry.name !== "generated")
+          yield* walk(full);
+      } else if (/\.tsx?$/.test(entry.name)) yield readFileSync(full, "utf-8");
+    }
+  };
+  filled = catalogueFilledPlaceholders(walk(root));
+  return filled;
+}
+
+/**
  * A heading or a column label, as opposed to prose.
  *
  * The distinction exists to widen the term rules exactly where it is safe.
@@ -456,33 +674,6 @@ function officialSheet(locale: Locale): Record<string, string> {
  * own and its braces must not count against the length.
  */
 const LABEL_MAX_WORDS = 5;
-
-/**
- * Whether a translation carries the decided word, allowing for inflection.
- *
- * Full containment is wrong the moment a language declines: the client's
- * Italian noun is "Potenziamento" and a heading needs "Potenziamenti", the
- * Ukrainian "Модернізація" becomes "Модернізації" in the genitive, and neither
- * contains the sheet's own form. Compared on a stem rather than on the whole
- * word, a sheet entry that never matches its own correct inflection would flag
- * the key as undecided on every run and retranslate it forever.
- *
- * The stem is three quarters of the word, floored at four characters, so it
- * still separates the decided term from a different one: "Melhoramentos" and
- * "Melhorias" part company at the fifth letter.
- */
-function carriesDecided(current: string, decided: string): boolean {
-  const text = current.toLowerCase();
-  if (text.includes(decided.toLowerCase())) return true;
-  const words = decided
-    .toLowerCase()
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word.length >= 4);
-  if (words.length === 0) return false;
-  return words.every((word) =>
-    text.includes(word.slice(0, Math.max(4, Math.ceil(word.length * 0.75)))),
-  );
-}
 
 /** Whether `term` appears in `text` as whole words. Both already lowercased. */
 function wordIn(text: string, term: string): boolean {
@@ -696,6 +887,24 @@ function readHashes(): Record<string, string> {
 
 /** Read once: every job compares against the same snapshot. */
 const hashes = readHashes();
+
+/**
+ * The entries of the mixed namespaces the game client wrote, by locale and
+ * namespace, as `generate-game-locales` last recorded them. Absent on a
+ * checkout whose mirror has never been read, which leaves every entry the
+ * model's, as before.
+ */
+const clientOwned = (() => {
+  const all: GameOwnedKeys = existsSync(GAME_OWNED_PATH)
+    ? JSON.parse(readFileSync(GAME_OWNED_PATH, "utf-8"))
+    : {};
+  const sets = new Map<string, Set<string>>();
+  for (const [locale, namespaces] of Object.entries(all))
+    for (const [namespace, keys] of Object.entries(namespaces))
+      sets.set(`${locale}:${namespace}`, new Set(keys));
+  return (locale: Locale, namespace: string, key: string): boolean =>
+    sets.get(`${locale}:${namespace}`)?.has(key) ?? false;
+})();
 const seeding = Object.keys(hashes).length === 0;
 
 const hashOf = (value: string): string =>
@@ -734,8 +943,26 @@ function isStale(
   // languages no client ships. See `GAME_CLIENT_NAMESPACES` for what a stale check
   // did to these files the one time the English side moved.
   if (isGameClientNamespace(namespace)) return false;
+  // The same rule for the client's half of a mixed namespace. The term sheet
+  // and the game-name checks below would otherwise judge the client's own
+  // label against the model's wording and rewrite it, and the next install of
+  // `generate-game-locales` would put it back: the two took turns on every row
+  // the client names, on every run.
+  if (clientOwned(locale, namespace, key)) return false;
   // An identifier that came back changed has to be written again, as itself.
   if (isIdentifier(source) && current !== source) return true;
+  // The same rule for a key filled from `game/vocabulary` rather than from
+  // English, and it is the only way a corrected catalogue ever reaches one.
+  //
+  // Everything else here keys on the ENGLISH hash, which does not move when the
+  // catalogue is corrected: Czech called the marks "Záplata" (a patch) and Thai
+  // and Tagalog kept the mastery classes in English, all three fixed by hand in
+  // `game/vocabulary`. Without this, a prose key already holding the old word
+  // would keep it forever, since `plan` would never put it back in `missing`
+  // and the locale suite would report it on every run with nothing able to
+  // repair it.
+  const catalogued = cataloguedCopyIn(source, namespace, locale);
+  if (catalogued !== undefined && current !== catalogued) return true;
   // Both directions. A LOST placeholder renders a sentence with a hole in it,
   // and an INVENTED one renders a brace at a reader: Belarusian came back with
   // "{сервер}" for a sentence that had no placeholder at all, and Japanese added
@@ -752,19 +979,35 @@ function isStale(
   const decided = termSheetFor(locale)[source];
   if (decided !== undefined && current !== decided) return true;
   if (carriesUndecidedTerm(source, current, namespace, locale)) return true;
+  // A translation that says something the game does not. The rule above catches
+  // a word left in English, which is a model that gave up; this one catches a
+  // word translated into a synonym, which is a model that tried and had no way
+  // of knowing. Both leave a page saying two things for one mode.
+  if (missingGameNameIn(source, current, namespace, locale)) return true;
+  if (duplicatedGameNameIn(source, current, namespace, locale)) return true;
+  if (echoedFillIn(namespace, key, current, locale)) return true;
   if (seeding) return false;
   const recorded = hashes[`${namespace}:${key}`];
   return recorded !== undefined && recorded !== hashOf(source);
 }
 
 /**
- * Names the site does not translate in any language, and must not be read as a
- * term left in English.
+ * Names that must not be read as a term left in English, because they CONTAIN
+ * one.
  *
  * "World of Tanks" contains "Tanks", which the sheet decides as "Chars", so
  * without this every page title in every language reads as an unapplied term
  * and is rewritten forever (2,774 keys on the first measurement, against 298
  * real ones). A product name is not a word.
+ *
+ * This masks a name out of the TERM comparisons only, and says nothing about
+ * whether it is translated: "Marks of Excellence" is here because it contains
+ * "Marks", and Wargaming's own client renders it "Marques d’excellence",
+ * "Erfolgsmarkierungen" and "Отметки доблести". What decides that is
+ * `game/vocabulary`, through `missingGameNameIn`, which reads the source as
+ * written rather than through `comparable`. The earlier wording here claimed
+ * the site translates none of these in any language, which was never true of
+ * that one.
  */
 const PROTECTED_NAMES = [
   "World of Tanks",
@@ -787,23 +1030,6 @@ const comparable = (value: string): string =>
     (text, name) => text.split(name).join("@"),
     value.replace(/\{[^}]*\}/g, "@"),
   );
-
-/**
- * A value that is an identifier rather than a word: `WN8`, `WR`, `HRB`, `MoE`.
- *
- * These are the names of metrics and they are the same in every language, the
- * way `WN8` is. A model asked to translate one obliges: French came back with
- * `VH` for `HR`, Greek with `ΠΕ`, Russian with `Успех`, and a column header
- * became a word nobody can look up. Thirty-two of them across the tree.
- *
- * Recognised by shape rather than by a list, so a metric we add is covered the
- * day it appears: short, no spaces, and at least two capitals, which is what
- * separates `HRb` from `Tier` and from any real word.
- */
-function isIdentifier(value: string): boolean {
-  if (value.length > 5 || /\s/.test(value)) return false;
-  return [...value].filter((c) => c >= "A" && c <= "Z").length >= 2;
-}
 
 /**
  * A translation that still says the English word for something the site has
@@ -848,7 +1074,7 @@ function carriesUndecidedTerm(
     if (
       word.test(cleanSource) &&
       word.test(cleanCurrent) &&
-      !carriesDecided(cleanCurrent, decided)
+      !carriesWord(cleanCurrent, decided)
     ) {
       return true;
     }
@@ -918,6 +1144,36 @@ function termBlock(locale: Locale, entries: Record<string, string>): string {
     .slice(0, TERM_BLOCK_MAX);
   return `\n\nThese words are already decided for this language. Use them exactly, including inside a longer sentence:\n${quoted
     .map(([term, translation]) => `- ${term} = ${translation}`)
+    .join("\n")}`;
+}
+
+/**
+ * What the game itself calls the things this batch names, quoted last.
+ *
+ * A block of its own rather than more lines in the one above, and that is the
+ * point rather than tidiness. `termBlock` is capped at eighty and ranked by how
+ * often a batch contains the word, over a sheet mined from the corpus that
+ * holds single letters ("s" matched twenty-three strings of the batch this was
+ * measured on, "d" fourteen), so the handful of names that actually have one
+ * right answer compete for room with noise and can lose. These are at most a
+ * couple of dozen, only the ones the batch names, and they are the words a
+ * reader would catch us getting wrong, so they are never dropped.
+ *
+ * `game/` is exempt, like everywhere else: those values ARE this catalogue.
+ */
+function gameNameBlock(
+  locale: Locale,
+  namespace: string,
+  entries: Record<string, string>,
+): string {
+  if (isGameNamespace(namespace) || namespace === "terms") return "";
+  const values = Object.values(entries);
+  const quoted = gameNamesFor(locale).filter(({ pattern }) =>
+    values.some((value) => pattern.test(value.replace(/\{[^{}]*\}/g, " "))),
+  );
+  if (quoted.length === 0) return "";
+  return `\n\nWorld of Tanks has its own name for these in ${LOCALE_LABEL[locale]}, and a player reads it in their own game. Use it, never a synonym:\n${quoted
+    .map(({ english, own }) => `- ${english} = ${own}`)
     .join("\n")}`;
 }
 
@@ -1013,7 +1269,7 @@ async function ask(
 
 ${instructionsFor(namespace, locale)}${extra}
 
-${JSON.stringify(Object.entries(entries).map(([key, value]) => ({ key, value })))}${termBlock(locale, entries)}`,
+${JSON.stringify(Object.entries(entries).map(([key, value]) => ({ key, value })))}${termBlock(locale, entries)}${gameNameBlock(locale, namespace, entries)}`,
     });
 
   try {
@@ -1191,6 +1447,8 @@ async function translate(
     const value = answer[key];
     if (source === undefined || value === undefined) return false;
     if (shouts(value, source)) return false;
+    if (missingGameNameIn(source, value, namespace, locale)) return false;
+    if (duplicatedGameNameIn(source, value, namespace, locale)) return false;
     const want = [...markers(source)].sort().join(",");
     return want === [...markers(value)].sort().join(",");
   };
@@ -1240,11 +1498,60 @@ async function translate(
     const caseRule = shouted
       ? " At least one of your previous answers was written in ALL CAPITALS where the English is not. Capitalisation is the interface's job: write the words in your language's normal sentence case."
       : "";
+    // The word is quoted back rather than described. A model told only that its
+    // answer was wrong reaches for a second synonym, and the game has exactly
+    // one name for each of these: naming it is the whole correction.
+    const wanted = new Map<string, string>();
+    for (const key of broken) {
+      const value = answer[key];
+      if (value === undefined) continue;
+      const name = missingGameNameIn(entries[key] ?? "", value, namespace, locale);
+      if (name) wanted.set(name.english, name.own);
+    }
+    const doubled = new Map<string, string>();
+    for (const key of broken) {
+      const value = answer[key];
+      if (value === undefined) continue;
+      const name = duplicatedGameNameIn(entries[key] ?? "", value, namespace, locale);
+      if (name) doubled.set(`{${name.token}}`, name.own);
+    }
+    const doubleRule =
+      doubled.size === 0
+        ? ""
+        : ` A placeholder already holds the name it is called after, and is filled in before a reader sees the string, so writing that name beside it prints it twice. ${[...doubled]
+            .map(([hole, own]) => `${hole} is already "${own}"`)
+            .join(", ")}: build the sentence around the placeholder and do not write the name again.`;
+    const nameRule =
+      wanted.size === 0
+        ? ""
+        : ` These strings name something World of Tanks has its own word for in ${LOCALE_LABEL[locale]}, and your previous answer used a different one. Use exactly ${[...wanted]
+            .map(([english, own]) => `"${own}" for "${english}"`)
+            .join(", ")}, inflected as the sentence needs, and never a synonym of your own.`;
+    // Told the wrong thing, a model fixes the wrong thing. This preamble used
+    // to go out unconditionally, so a string refused purely for the word it
+    // chose was told its placeholders had been lost, and the rule that followed
+    // said in so many words to "translate every word, including the ones that
+    // name a thing" -- which is exactly what it had done and exactly what was
+    // being refused. Measured on the first run to enforce the names: 93 keys
+    // came back with the same synonym after all three attempts, French
+    // answering "Boosts de forteresse" for "Stronghold boosts" every time,
+    // beside a table its own catalogue heads "Bastion". So the request now
+    // describes the failures that actually happened, and carries the
+    // placeholder rules only when a placeholder is one of them.
+    const lost = broken.some(
+      (key) =>
+        answer[key] === undefined ||
+        [...markers(entries[key] ?? "")].sort().join(",") !==
+          [...markers(answer[key])].sort().join(","),
+    );
+    const opening = lost
+      ? `The previous answer left these out, or changed a placeholder or a tag in them. Answer with EVERY key below, one translation each.${rule}`
+      : "Answer with EVERY key below, one translation each. Your previous answers were otherwise correct: keep their wording except for what is named here.";
     const retry = await ask(
       retryEntries,
       locale,
       namespace,
-      `\n\nThe previous answer left these out, or changed a placeholder or a tag in them. Answer with EVERY key below, one translation each.${rule}${caseRule}`,
+      `\n\n${opening}${caseRule}${nameRule}${doubleRule}`,
       model,
     );
     for (const key of broken) {
@@ -1252,6 +1559,8 @@ async function translate(
       if (value === undefined) continue;
       const source = entries[key] ?? "";
       if (shouts(value, source)) continue;
+      if (missingGameNameIn(source, value, namespace, locale)) continue;
+      if (duplicatedGameNameIn(source, value, namespace, locale)) continue;
       const want = [...markers(source)].sort().join(",");
       if ([...markers(value)].sort().join(",") === want) answer[key] = value;
     }
@@ -1266,16 +1575,47 @@ async function translate(
   // been answered and refused.
   for (const key of outstanding()) {
     const value = answer[key];
+    const source = entries[key] ?? "";
+    const missing =
+      value === undefined
+        ? undefined
+        : missingGameNameIn(source, value, namespace, locale);
+    const repeated =
+      value === undefined
+        ? undefined
+        : duplicatedGameNameIn(source, value, namespace, locale);
+    // A name the model would not use is the one failure here that is KEPT. The
+    // others leave a string a reader cannot use, so English is an improvement
+    // on them; this one leaves a perfectly good sentence that reached for a
+    // synonym, and dropping it would answer a wrong word with no word at all.
+    //
+    // The cost is named rather than hidden: this is the only rule in `isStale`
+    // whose failure is not self-clearing, so a key the model will not write
+    // correctly is asked about again on every run. Nothing bounds that
+    // structurally, which is why the retry quotes the word instead of
+    // describing the mistake, and why the line below says "questioned" rather
+    // than "dropped": a run that ends with any of these has found a string a
+    // person has to settle, in the tree or in the catalogue.
+    const kept =
+      value !== undefined &&
+      (missing !== undefined || repeated !== undefined) &&
+      !shouts(value, source) &&
+      [...markers(source)].sort().join(",") ===
+        [...markers(value)].sort().join(",");
     const reason =
       value === undefined
         ? "never answered"
-        : shouts(value, entries[key] ?? "")
+        : shouts(value, source)
           ? "answered in capitals"
-          : "lost a placeholder or a tag";
+          : missing
+            ? `kept: says ${JSON.stringify(value)} rather than the game's own ${JSON.stringify(missing.own)} for ${JSON.stringify(missing.english)}`
+            : repeated
+              ? `kept: writes ${JSON.stringify(repeated.own)} beside the placeholder that already holds it`
+              : "lost a placeholder or a tag";
     console.warn(
-      `[translate] ${locale}/${namespace}: dropped ${key} (${reason})${value === undefined ? "" : ` -> ${JSON.stringify(value)}`}`,
+      `[translate] ${locale}/${namespace}: ${kept ? "questioned" : "dropped"} ${key} (${reason})${value === undefined || kept ? "" : ` -> ${JSON.stringify(value)}`}`,
     );
-    delete answer[key];
+    if (!kept) delete answer[key];
   }
   return answer;
 }
@@ -1364,11 +1704,23 @@ function plan(job: Job, hashes: Record<string, string>, seeding: boolean) {
   );
   // An identifier is copied, never asked about: it is the same string in every
   // language, so sending it to a model can only make it worse.
-  const identifiers = Object.fromEntries(
-    Object.entries(missing).filter(([, value]) => isIdentifier(value)),
+  //
+  // A string that is nothing but one of the game's own names is copied too, from
+  // `game/vocabulary` rather than from English. Same reasoning one step on:
+  // there is exactly one right answer, Wargaming has already given it in every
+  // language it ships the game in, and a bare "3 marks" sent to a model under a
+  // prose prompt comes back as "3 points". `cataloguedCopy` has the measurement.
+  const copied = Object.fromEntries(
+    Object.entries(missing).flatMap(([key, value]) => {
+      if (isIdentifier(value)) return [[key, value] as const];
+      const own = cataloguedCopyIn(value, job.namespace, job.locale);
+      return own === undefined ? [] : [[key, own] as const];
+    }),
   );
-  const words = Object.entries(missing).filter(([, value]) => !isIdentifier(value));
-  return { source, target, missing, identifiers, words };
+  const words = Object.entries(missing).filter(
+    ([key]) => !Object.hasOwn(copied, key),
+  );
+  return { source, target, missing, identifiers: copied, words };
 }
 
 /** Cut a locale's outstanding strings into requests. */
@@ -1578,8 +1930,7 @@ async function main(): Promise<void> {
       // exact match can see.
       const inLabels = termsInLabels(namespaces, official);
       for (const term of [...terms, ...clientOnly, ...inLabels]) {
-        if (official[term] && !CLIENT_MISMATCH.has(term))
-          known[term] = official[term];
+        if (official[term]) known[term] = official[term];
       }
       const missing = Object.fromEntries(
         terms.filter((term) => !known[term]).map((term) => [term, term]),
@@ -1604,7 +1955,23 @@ async function main(): Promise<void> {
         }
       }
       sheets[locale] = known;
-      termSheets.set(locale, known);
+      // The game's own names are applied to the sheet a prompt quotes and NOT
+      // to the file, which is the record of what a MODEL decided. Last, so they
+      // win: `game/vocabulary` is what the page renders beside the string being
+      // translated, and a prompt quoting a different word than the table header
+      // two rows up is how the tree ended up saying "Bastion" and "forteresse"
+      // on one screen. Written through, they would also outlive their own
+      // catalogue, since `known` is seeded from the previous file and nothing
+      // there is ever removed. The glossary's titles sit between the two, for
+      // the same reason and with the same exemption from the file: see
+      // `glossary-terms.ts` for why they outrank the model and the client.
+      termSheets.set(locale, {
+        ...known,
+        ...Object.fromEntries(glossaryTerms(locale)),
+        ...Object.fromEntries(
+          gameNamesFor(locale).map(({ english, own }) => [english, own]),
+        ),
+      });
       return true;
     });
     await pool(sheetJobs, (job) => job());
@@ -1663,7 +2030,11 @@ async function main(): Promise<void> {
       const namespace = rest.join("/");
       const targetPath = join(localesRoot, locale, `${namespace}.json`);
       const next =
-        JSON.stringify(merge(entry.source, entry.target, entry.translated), null, 2) +
+        JSON.stringify(
+          merge(entry.source, entry.target, entry.translated, namespace),
+          null,
+          2,
+        ) +
         "\n";
       if (existsSync(targetPath) && readFileSync(targetPath, "utf-8") === next) continue;
       mkdirSync(dirname(targetPath), { recursive: true });
@@ -1698,8 +2069,9 @@ async function main(): Promise<void> {
     return true;
   });
 
-  // The identifiers and the namespaces no request touched: those are copied
-  // rather than asked about, so nothing above ever reaches them.
+  // The identifiers, the names copied out of `game/vocabulary`, and the
+  // namespaces no request touched: all three are copied rather than asked
+  // about, so nothing above ever reaches them.
   written += flush([...held.keys()].filter((id) => !touched.has(id)));
 
   // Stamp what English says NOW, so the next run can see an edit. Written from

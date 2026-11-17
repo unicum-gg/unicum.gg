@@ -2,7 +2,7 @@
   "stat": "Stat",
   "rows": {
     "battles": "Taisteluita",
-    "tier": "Taso",
+    "tier": "Keskimääräinen taso",
     "wins": "Voitot",
     "losses": "Häviöt",
     "draws": "Tasapelit",
@@ -20,7 +20,7 @@
     "experience": "Kokemusta",
     "hit-rate": "Osumistodennäköisyys",
     "personal-rating": "Henkilökohtainen luokitus",
-    "wtr": "World of Tanks -arvosana",
+    "wtr": "World of Tanks -luokitus",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

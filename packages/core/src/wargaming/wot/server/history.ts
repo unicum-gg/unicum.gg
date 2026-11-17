@@ -1,6 +1,20 @@
 import { sql } from "drizzle-orm";
-import { RegionCapability, type RegionPopulationSeries, regionsWith, SERVER_STATS_RANGE_SPAN, type ServerClusterStat, type ServerComparison, serverOnlineByRegion, type ServerPopulationPoint, type ServerRecord, type ServerRhythmCell, type ServerStats, ServerStatsRange } from "@unicum.gg/shared";
-import { type Region } from "@unicum.gg/wargaming";
+import {
+  RegionCapability,
+  type RegionPopulationSeries,
+  regionsWith,
+  SERVER_SAMPLE_MAX_AGE_MINUTES,
+  SERVER_STATS_RANGE_SPAN,
+  type ServerClusterStat,
+  type ServerComparison,
+  serverOnlineByRegion,
+  type ServerPopulationPoint,
+  type ServerRecord,
+  type ServerRhythmCell,
+  type ServerStats,
+  ServerStatsRange,
+} from "@unicum.gg/shared";
+import { type Region, type ServedRegion } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 
 /**
@@ -32,11 +46,16 @@ const RHYTHM_DAYS = 28;
  *
  * Six missed ticks. Without a bound, `max(sampled_at)` answers whatever the
  * last row is, so a region whose sampling stopped weeks ago (the worker down,
- * or Wargaming's endpoint 504ing, which is a documented state for Asia) would
- * publish a three-week-old figure as its live count, under a pulsing dot,
- * beside cluster peaks and averages that ARE windowed and so read zero.
+ * or Wargaming's endpoint 504ing, which it has done on all three regions since
+ * 2026-10-08) would publish a three-week-old figure as its live count, under a
+ * pulsing dot, beside cluster peaks and averages that ARE windowed and so read
+ * zero.
+ *
+ * Shared with the front rather than kept here, because the page says why the
+ * figures are gone the moment this read stops publishing them, and two copies
+ * of the threshold would drift into a page that blanks out silently.
  */
-const LATEST_MAX_AGE_MINUTES = 30;
+const LATEST_MAX_AGE_MINUTES = SERVER_SAMPLE_MAX_AGE_MINUTES;
 
 type PeakRow = {
   peak: number | null;
@@ -184,6 +203,27 @@ async function readRhythm(region: Region): Promise<ServerRhythmCell[]> {
   }));
 }
 
+/**
+ * The newest sample on record, with no window on it at all.
+ *
+ * Its own read rather than a column of `readLatest`, which is deliberately
+ * bounded and answers nothing once the recording stops: this is the one figure
+ * that has to survive that bound, since it is what says how long it has been
+ * stopped. Cheap whatever the state of the table, which holds one row per
+ * cluster per five minutes and is tens of thousands of rows, not millions.
+ *
+ * Exported for the watchdog, so what alerts and what the page prints are the
+ * same read rather than two queries that agree until one of them is edited.
+ */
+export async function readLastSampleAt(region: Region): Promise<Date | null> {
+  const t = serverOnlineByRegion[region];
+  const rows = await db.execute<{ until_epoch: number | null }>(
+    sql`SELECT extract(epoch FROM max(sampled_at))::double precision AS until_epoch
+        FROM ${t}`,
+  );
+  return toDate(rows[0]?.until_epoch);
+}
+
 /** Each cluster's population at the last instant recorded, provided that
  * instant is recent enough to still describe now. A cluster missing from it is
  * missing from the result: Wargaming stops listing a
@@ -206,7 +246,9 @@ async function readLatest(region: Region): Promise<Map<string, number>> {
 async function readClusterTotals(
   region: Region,
   range: ServerStatsRange,
-): Promise<Map<string, { peak: number; peakAt: Date | null; average: number }>> {
+): Promise<
+  Map<string, { peak: number; peakAt: Date | null; average: number }>
+> {
   const t = serverOnlineByRegion[region];
   const { days } = SERVER_STATS_RANGE_SPAN[range];
   const rows = await db.execute<{
@@ -285,10 +327,10 @@ function buildPoints(
  * aggregates do.
  */
 export async function loadServerStats(
-  region: Region,
+  region: ServedRegion,
   range: ServerStatsRange,
 ): Promise<ServerStats> {
-  const [seriesRows, totals, allTime, rhythm, latest, clusterTotals] =
+  const [seriesRows, totals, allTime, rhythm, latest, clusterTotals, until] =
     await Promise.all([
       readSeries(region, range),
       readRangeTotals(region, range),
@@ -296,6 +338,7 @@ export async function loadServerStats(
       readRhythm(region),
       readLatest(region),
       readClusterTotals(region, range),
+      readLastSampleAt(region),
     ]);
 
   // Busiest first, and a cluster absent from the latest sample is ordered by
@@ -335,6 +378,7 @@ export async function loadServerStats(
     allTimePeak: allTime.peak,
     rhythm,
     since: allTime.since,
+    until,
   };
 }
 
@@ -343,10 +387,11 @@ async function loadRegionSeries(
   region: Region,
   range: ServerStatsRange,
 ): Promise<RegionPopulationSeries> {
-  const [seriesRows, totals, latest] = await Promise.all([
+  const [seriesRows, totals, latest, until] = await Promise.all([
     readSeries(region, range),
     readRangeTotals(region, range),
     readLatest(region),
+    readLastSampleAt(region),
   ]);
   const servers = [...new Set(seriesRows.map((r) => r.server))];
   return {
@@ -359,6 +404,7 @@ async function loadRegionSeries(
       at,
       total,
     })),
+    until,
   };
 }
 
@@ -374,7 +420,9 @@ export async function loadServerComparison(
   range: ServerStatsRange,
 ): Promise<ServerComparison> {
   const regions = await Promise.all(
-    regionsWith(RegionCapability.Servers).map((region) => loadRegionSeries(region, range)),
+    regionsWith(RegionCapability.Servers).map((region) =>
+      loadRegionSeries(region, range),
+    ),
   );
   return { range, regions };
 }

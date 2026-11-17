@@ -2,18 +2,14 @@
 term: Stählerner Jäger
 aliases:
   - Battle Royale
-  - Battle-Royale-Modus
   - SH
-  - SJ
 related:
-  - hr
+  - rampage
   - random-battles
-links:
-  - target: steel-hunter
 ---
 
-Ein Battle-Royale-Modus, der mit speziellen aufrüstbaren Fahrzeugen auf einer schrumpfenden Karte ausgetragen wird und in dem die Platzierung ebenso wichtig ist wie der Schaden.
+Ein Battle-Royale-Modus mit speziellen, aufrüstbaren Fahrzeugen auf einer schrumpfenden Karte, in dem die Platzierung ebenso wichtig ist wie der verursachte Schaden.
 
-In Stählerner Jäger treten Spieler allein oder in kleinen Teams auf einer großen Karte mit einer schwachen Ausführung eines Spezialfahrzeugs an. Beute verbessert es während des Gefechts, ein herannahender Sturm verkleinert den spielbaren Bereich und der letzte Überlebende gewinnt.
+Stählerner Jäger setzt Spieler allein oder in Zweierzügen auf einer großen Karte mit einer schwachen Version eines von acht speziell für den Modus vorgesehenen Fahrzeugen aus, je eines pro Nation. Beute und verursachter Schaden werten es während des Gefechts von Stufe I auf Stufe VII auf, Gefahrenzonen verkleinern den spielbaren Bereich, und der letzte Überlebende gewinnt.
 
-Keine der üblichen Statistiken wird übernommen. Die Fahrzeuge gibt es nur in diesem Modus, der Schaden verteilt sich über ein langes Gefecht und das Überleben bis zum letzten Kreis ist mehr wert als jeder einzelne Kampf, weshalb der Modus nach einer eigenen Skala bewertet wird.
+**Dafür gibt es keine Statistiken, weder hier noch sonst irgendwo.** Wargaming veröffentlicht in keiner seiner öffentlichen Schnittstellen einen Datenblock für Stählerner Jäger. Der Modus fehlt in den Statistiken pro Konto, und seine acht Fahrzeuge weisen in jeder von der API bereitgestellten Aufschlüsselung nach Fahrzeug und Modus null Gefechte auf, weshalb dieser Eintrag Zahlen zu den Regeln des Modus, aber keine zu seinen Spielern enthält. Aus dem Nichts lässt sich keine Rangliste erstellen, und die Rangliste, die diese Website bis Oktober 2026 unter diesem Namen veröffentlichte, wertete in Wirklichkeit den Datensatz eines anderen Modus aus. Siehe Verwüstung.

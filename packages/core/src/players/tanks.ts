@@ -29,6 +29,7 @@ function tankSnapshotFromStats(playerId: number, t: TankStats): NewTankSnapshot 
     xp: a.xp,
     markOfMastery: t.mark_of_mastery,
     marksOnGun: t.marks_on_gun ?? null,
+    markPercent: t.mark_percent ?? null,
     survivedBattles: a.survived_battles ?? null,
     hits: a.hits ?? null,
     shots: a.shots ?? null,
@@ -41,6 +42,7 @@ function tankSnapshotFromStats(playerId: number, t: TankStats): NewTankSnapshot 
         : null,
     damageReceived: a.damage_received ?? null,
     capturePoints: a.capture_points ?? null,
+    draws: a.draws ?? null,
     stunNumber: a.stun_number ?? null,
     stunAssistedDamage: a.stun_assisted_damage ?? null,
     // A ratio, not a counter: stored as WG reports it (see the schema).
@@ -79,6 +81,10 @@ export async function bulkInsertTankSnapshots(
           // COALESCE so a marks-less insert never wipes a previously-stored
           // value (unlike the columns above, which are always in the API row).
           marksOnGun: sql`COALESCE(EXCLUDED.marks_on_gun, ${table.marksOnGun})`,
+          // Same reasoning, and it matters more here: the percent arrives only
+          // from a client running the mod, so most refreshes have nothing to
+          // say about it and must leave what is there alone.
+          markPercent: sql`COALESCE(EXCLUDED.mark_percent, ${table.markPercent})`,
           survivedBattles: sql`EXCLUDED.survived_battles`,
           hits: sql`EXCLUDED.hits`,
           shots: sql`EXCLUDED.shots`,
@@ -86,6 +92,9 @@ export async function bulkInsertTankSnapshots(
           damageBlocked: sql`EXCLUDED.damage_blocked`,
           damageReceived: sql`EXCLUDED.damage_received`,
           capturePoints: sql`EXCLUDED.capture_points`,
+          // COALESCE because the snapshot pipeline's batched fetch is not the
+          // only writer: a row must never lose a value it already holds.
+          draws: sql`COALESCE(EXCLUDED.draws, ${table.draws})`,
           stunNumber: sql`EXCLUDED.stun_number`,
           stunAssistedDamage: sql`EXCLUDED.stun_assisted_damage`,
           tankingFactor: sql`EXCLUDED.tanking_factor`,
@@ -152,6 +161,7 @@ export async function getLatestTankSnapshotsByAccounts(
       xp: row.xp == null ? null : Number(row.xp),
       markOfMastery: row.mark_of_mastery == null ? null : Number(row.mark_of_mastery),
       marksOnGun: null,
+      markPercent: null,
       survivedBattles: null,
       hits: null,
       shots: null,
@@ -164,6 +174,7 @@ export async function getLatestTankSnapshotsByAccounts(
       tankingFactor: null,
       maxXp: null,
       maxFrags: null,
+      draws: null,
     });
     out.set(accountId, arr);
   }
@@ -235,6 +246,7 @@ export async function getTankSnapshotsByAccountsBefore(
       xp: row.xp == null ? null : Number(row.xp),
       markOfMastery: row.mark_of_mastery == null ? null : Number(row.mark_of_mastery),
       marksOnGun: null,
+      markPercent: null,
       survivedBattles: null,
       hits: null,
       shots: null,
@@ -247,6 +259,7 @@ export async function getTankSnapshotsByAccountsBefore(
       tankingFactor: null,
       maxXp: null,
       maxFrags: null,
+      draws: null,
     });
     out.set(accountId, arr);
   }
@@ -260,6 +273,7 @@ export function tankSnapshotsToTankStats(
     tank_id: s.tankId,
     mark_of_mastery: s.markOfMastery,
     marks_on_gun: s.marksOnGun,
+    mark_percent: s.markPercent,
     all: {
       battles: s.battles,
       wins: s.wins,
@@ -270,38 +284,14 @@ export function tankSnapshotsToTankStats(
       radio_assisted_damage: s.radioAssistedDamage,
       track_assisted_damage: s.trackAssistedDamage,
       xp: Number.isFinite(s.xp) ? (s.xp as number) : 0,
+      // The counters later migrations added, carried only where the row holds
+      // them: absent is what `TankStats` says for "not known", and the period
+      // columns refuse to sum a counter some vehicle cannot answer.
+      ...(s.survivedBattles != null && { survived_battles: s.survivedBattles }),
+      ...(s.hits != null && { hits: s.hits }),
+      ...(s.shots != null && { shots: s.shots }),
+      ...(s.capturePoints != null && { capture_points: s.capturePoints }),
+      ...(s.draws != null && { draws: s.draws }),
     },
   }));
-}
-
-export function diffTanks(
-  current: TankStats[],
-  past: TankSnapshotMap,
-): TankStats[] {
-  const out: TankStats[] = [];
-  for (const t of current) {
-    const p = past.get(t.tank_id);
-    if (!p) continue;
-    const battlesDiff = t.all.battles - p.battles;
-    if (battlesDiff <= 0) continue;
-    out.push({
-      tank_id: t.tank_id,
-      mark_of_mastery: t.mark_of_mastery,
-      all: {
-        battles: battlesDiff,
-        wins: t.all.wins - p.wins,
-        damage_dealt: t.all.damage_dealt - p.damageDealt,
-        spotted: t.all.spotted - p.spotted,
-        frags: t.all.frags - p.frags,
-        dropped_capture_points:
-          t.all.dropped_capture_points - p.droppedCapturePoints,
-        radio_assisted_damage:
-          t.all.radio_assisted_damage - p.radioAssistedDamage,
-        track_assisted_damage:
-          t.all.track_assisted_damage - p.trackAssistedDamage,
-        xp: t.all.xp - (p.xp ?? 0),
-      },
-    });
-  }
-  return out;
 }

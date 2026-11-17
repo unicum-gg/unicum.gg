@@ -3,6 +3,7 @@
 import { statLabel } from "@/components/stat-label";
 
 import { useTranslation } from "@/hooks/use-translation";
+import { useStatLabels } from "@/hooks/use-stat-labels";
 import { useSearchParams } from "next/navigation";
 import { usePathname } from "@/hooks/use-pathname";
 import { useRouter } from "@/hooks/use-router";
@@ -16,7 +17,7 @@ import {
 import { ShareButton } from "@/components/share-button";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
-import { cn } from "@/lib/utils";
+import { TabBar, TabKind, tabItemClass } from "@/components/ui/tab-bar";
 import { type VehicleMeta, type WN8Expected, type WNXExpected } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { BucketTab } from "./bucket-tab";
@@ -64,7 +65,7 @@ export function ClanCompareView({
   wn8Fallback: Map<string, WN8Expected>;
   maxClans: number;
 }) {
-  const { t: tStats } = useTranslation("components/stat-labels");
+  const { t: tStats } = useStatLabels();
   const { t } = useTranslation("components/clans/compare/view");
   const router = useRouter();
   const pathname = usePathname();
@@ -111,9 +112,12 @@ export function ClanCompareView({
               region,
               slots.map((s) => s.requested),
             )}`}
-            shareText={`${slots
-              .map((s) => `[${s.clan?.tag ?? s.requested}]`)
-              .join(" vs ")} compared on ${APP.NAME}`}
+            shareText={t("share-text", {
+              names: slots
+                .map((s) => `[${s.clan?.tag ?? s.requested}]`)
+                .join(" vs "),
+              app: APP.NAME,
+            })}
             ogImage={`${APP.URL}/api/og/${region}/clans/compare?tags=${slots
               .map((s) => encodeURIComponent(s.requested))
               .join(",")}`}
@@ -134,23 +138,18 @@ export function ClanCompareView({
 
       <Panel>
         <PanelHeader className="px-0! py-0!">
-          <nav className="flex items-center overflow-x-auto text-sm">
+          <TabBar>
             {TABS.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={cn(
-                  "cursor-pointer border-r border-fd-border px-4 py-3 font-medium whitespace-nowrap transition-colors",
-                  tab === t.id
-                    ? "bg-fd-secondary/40 text-fd-foreground"
-                    : "text-fd-muted-foreground hover:bg-fd-secondary/20 hover:text-fd-foreground",
-                )}
+                className={tabItemClass(tab === t.id, TabKind.Button)}
               >
                 {statLabel(t.label, tStats)}
               </button>
             ))}
-          </nav>
+          </TabBar>
         </PanelHeader>
         <PanelContent className="p-0">
           {tab === CompareTab.Overall && (

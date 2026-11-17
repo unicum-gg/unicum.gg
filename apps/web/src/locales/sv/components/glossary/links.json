@@ -7,12 +7,12 @@
   "mastery-thresholds-by-tank": "Gränsvärden för Förtjänsttecken per Tank",
   "buffs-and-nerfs-by-update": "Buffar och nerfar per Uppdatera",
   "every-map": "Varje karta",
-  "stronghold-ladder": "Fästningens stege",
+  "stronghold-ladder": "Befästningsstege",
   "advances-ranking": "Offensivernas ranking",
   "onslaught-ladder": "Pansarstormens stege",
-  "steel-hunter-leaderboard": "Topplista för Pansarjakt",
   "tracking-coverage": "Spårningstäckning",
   "api-reference": "API-referens",
   "this-tank": "Denna tank",
-  "this-map": "Denna karta"
+  "this-map": "Denna karta",
+  "rampage-leaderboard": "Topplista för Härjning"
 }

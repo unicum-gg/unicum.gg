@@ -2,9 +2,9 @@
   "stat": "İstatistik",
   "rows": {
     "battles": "Savaşlar",
-    "tier": "Seviye",
+    "tier": "Ortalama seviye",
     "wins": "Galibiyetler",
-    "losses": "Kaybetmeler",
+    "losses": "Yenilgiler",
     "draws": "Beraberlikler",
     "survived": "Sağ kalınan savaşlar",
     "destroyed": "İmha edilen tanklar",
@@ -20,7 +20,7 @@
     "experience": "Deneyim",
     "hit-rate": "Vuruş oranı",
     "personal-rating": "Kişisel Reyting",
-    "wtr": "World of Tanks Puanı",
+    "wtr": "World of Tanks Reytingi",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

@@ -4,7 +4,7 @@
     "hide": "ซ่อนแชต",
     "show-streamers": "แสดงสตรีมเมอร์"
   },
-  "heading": "สถิติผู้เล่น แคลน และรถถัง World of Tanks ของ {name}",
+  "heading": "สถิติผู้เล่น แคลน และรถถังใน World of Tanks บน {name}",
   "hide": "ซ่อนสตรีมเมอร์",
   "player": "ผู้เล่น",
   "stream-language": "ภาษาสตรีม · {name}",
@@ -14,6 +14,7 @@
     "exit": "ออกจากโหมดโรงภาพยนตร์"
   },
   "title": "ผู้เล่นอันดับต้น ๆ ที่กำลังสตรีม ·",
+  "title-short": "สด ·",
   "viewer-count": "ผู้ชม {count} คน",
   "viewers": "ผู้ชม",
   "watch": "ดู {nickname} บน Twitch"

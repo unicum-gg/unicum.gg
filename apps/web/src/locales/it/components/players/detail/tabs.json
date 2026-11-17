@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Panoramica",
     "tanks": "Carri",
+    "battles": "Battaglie",
     "sessions": "Sessioni",
     "achievements": "Traguardi",
     "tournaments": "Tornei",
     "value": "Valore"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Lista nascosta"
 }

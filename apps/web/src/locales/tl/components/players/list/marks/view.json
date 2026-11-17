@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Pinakamaraming <accent>{marks}</accent>",
+    "language": "Pinakamaraming <accent>{marks}</accent> sa mga manlalarong {language}"
+  },
+  "intro": {
+    "all": "Mga manlalaro sa {region} na may pinakamaraming baril na may {marks}, ayon sa tier, na may pinakamababang {battles}.",
+    "language": "Mga manlalaro sa {region} na ang nahinuhang set ng wika sa kasaysayan ng clan ay kinabibilangan ng {language}, at may pinakamaraming baril na may {marks}.",
+    "strict": "Mga manlalaro sa {region} na ang nahinuhang wika sa kasaysayan ng clan ay eksklusibong {language}, at may pinakamaraming baril na may {marks}."
+  },
+  "board": {
+    "all": "Nangungunang {count} manlalaro ayon sa {marks}",
+    "language": "Nangungunang {count} manlalaro ({language}) ayon sa {marks}",
+    "strict": "Nangungunang {count} manlalaro (puro {language}) ayon sa {marks}"
+  },
+  "coverage": {
+    "title": "Ano ang saklaw ng talahanayan ng ranggo na ito",
+    "body": "Ang {marksName} ay wala sa pampublikong API ng Wargaming, kaya binabasa namin ang mga ito mula sa portal ng laro, paisang account. Niraranggo ng talahanayan ng ranggo na ito ang {measured} mga account na ang garahe ay binasa namin, mula sa {tracked} mga account na nakalampas sa minimum na bilang ng labanan. Ang manlalarong walang sinuman ang naghanap ay hindi kasama rito, sa halip na nasa pinakahuli ng talahanayan ng ranggo.",
+    "freshness": "Ang pinakabagong obserbasyon na batayan ng mga bilang na ito ay mula sa {newest}, at ang pinakaluma ay mula sa {oldest}.",
+    "profile": "Ang mga manlalarong ipinakita sa bawat ranggo ay muling binabasa sa loob ng isang oras matapos silang maglaro, kaya sinusundan ng tuktok ng talahanayan ng ranggo ang laro. Sa bandang ibaba, binabasa ang isang garahe kapag may nagbubukas ng profile na iyon, at iyon din ang naglalagay ng bagong manlalaro sa talahanayan ng ranggo. I-hover ang isang bilang para makita kung kailan ito binasa."
+  }
+}

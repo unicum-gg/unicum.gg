@@ -12,6 +12,10 @@ import { PlayerMode, PlayerSection } from "@/components/players/detail/tabs";
 import { PlayerTabsView } from "@/components/players/detail/tabs-view";
 import type { PlayerTournamentRecord } from "@/components/players/detail/tournaments/row";
 import type { PlayerOnslaughtData } from "@/components/players/detail/onslaught";
+import type { PlayerManeuversData } from "@/components/players/detail/maneuvers";
+import type { PlayerBattlesPayload } from "@/components/players/detail/overview/battles";
+import type { PlayerBattleEncounters } from "@unicum.gg/core/battles/met";
+import type { PlayerModeEconomy } from "@unicum.gg/shared";
 import { useCookie } from "@/hooks/use-cookie";
 import STORAGE from "@/constants/storage";
 import { unicum } from "@/services/sdk";
@@ -23,7 +27,7 @@ import {
   type PlayerDetailData,
   type PlayerSession,
   type PlayerTankRecord,
-  type PlayerTankRow,
+  type PlayerTanksPayload,
   inferPlayerLanguages,
 } from "@unicum.gg/shared";
 import type { LiveUpdate } from "@unicum.gg/sdk";
@@ -45,10 +49,15 @@ export function PlayerProfile({
   initialData,
   initialTanks,
   tankDetail,
+  tankLoadout,
   initialSessions,
   initialAchievements,
   initialTournaments,
   initialOnslaught,
+  initialManeuvers,
+  initialBattles,
+  initialEncounters,
+  initialEconomy,
 }: {
   region: Region;
   nickname: string;
@@ -61,9 +70,14 @@ export function PlayerProfile({
   initialData: PlayerDetailData;
   // Present only when Tanks is the section the server rendered (so its rows are
   // in the initial HTML); null otherwise, so the tabs view fetches on demand.
-  initialTanks: PlayerTankRow[] | null;
+  initialTanks: PlayerTanksPayload | null;
   /** The vehicle record the URL names, rendered beside the tank table. */
   tankDetail: PlayerTankRecord | null;
+  /** The loadout panel for the open vehicle, rendered on the SERVER and
+   * passed down: it names equipment and crew perks out of catalogues that
+   * never cross the wire (`SERVER_ONLY_NAMESPACES`), so it cannot be built
+   * inside this client tree. Null when we hold no loadout for the pair. */
+  tankLoadout?: React.ReactNode;
   /** Daily sessions, present only when Sessions is the section the server
    * rendered; null otherwise, so the tab fetches on demand. */
   initialSessions: PlayerSession[] | null;
@@ -74,6 +88,14 @@ export function PlayerProfile({
   initialTournaments: PlayerTournamentRecord | null;
   /** Onslaught record, server-rendered on a direct `/onslaught` landing. */
   initialOnslaught: PlayerOnslaughtData | null;
+  /** Maneuvers record, server-rendered on a direct `/maneuvers` landing. */
+  initialManeuvers: PlayerManeuversData | null;
+  /** Battles shared through the mod, server-rendered under Overview. */
+  initialBattles: PlayerBattlesPayload | null;
+  /** Who the player meets in those battles, server-rendered on the Battles tab. */
+  initialEncounters: PlayerBattleEncounters | null;
+  /** What each mode paid the player, server-rendered on the Battles tab. */
+  initialEconomy: PlayerModeEconomy | null;
 }) {
   // The active metric is client state (the cookie), not a server prop: the page
   // is statically cached and metric-agnostic (the payload carries all three
@@ -190,10 +212,16 @@ export function PlayerProfile({
         detail={detail}
         initialTanks={initialTanks}
         tankDetail={tankDetail}
+        tankLoadout={tankLoadout}
         initialSessions={initialSessions}
         initialAchievements={initialAchievements}
         initialTournaments={initialTournaments}
         initialOnslaught={initialOnslaught}
+        initialManeuvers={initialManeuvers}
+        initialBattles={initialBattles}
+        initialEncounters={initialEncounters}
+        isOwnProfile={isOwnProfile}
+        initialEconomy={initialEconomy}
       />
     </>
   );

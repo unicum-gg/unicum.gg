@@ -1,9 +1,9 @@
 {
-  "roster-of": "{roster} sudėtis",
+  "roster-of": "Žaidėjai iš {roster}",
   "date": "Data",
   "tournament": "Turnyras",
   "mode": "Režimas",
-  "tier": "lygis",
+  "tier": "Lygis",
   "format": "Formatas",
   "team": "Komanda",
   "result": "Rezultatas",

@@ -8,10 +8,20 @@
     "language": "Hráči z regiónu {region}, ktorých jazykový profil odvodený z histórie klanov zahŕňa jazyk {language}, zoradení podľa hodnotenia {metric} (minimálne 10 000 bitiek).",
     "strict": "Hráči z regiónu {region}, ktorých jazykový profil odvodený z histórie klanov obsahuje výhradne jazyk {language}, zoradení podľa hodnotenia {metric} (minimálne 10 000 bitiek)."
   },
+  "intro-period": {
+    "all": "Rebríček pre región {region}, hodnotený podľa {metric} za odigrané bitky na úrovni {tier} a vyššej. {period}, minimum {battles} bitiek.",
+    "language": "Hráči z regiónu {region}, ktorých množina odvodených jazykov z histórie klanu zahŕňa {language}, hodnotení podľa {metric} za odigrané bitky na úrovni {tier} a vyššej. {period}, minimum {battles} bitiek.",
+    "strict": "Hráči z regiónu {region}, ktorých odvodený jazyk histórie klanu je výhradne {language}, hodnotení podľa {metric} za odigrané bitky na úrovni {tier} a vyššej. {period}, minimum {battles} bitiek."
+  },
+  "intro-period-account": {
+    "all": "Rebríček regióna {region}, uvrštený podľa {metric} med hráčmi s {battles} bitkami na úrovni {tier} a vyššej. {period}.",
+    "language": "Hráči regióna {region}, ktorých odvodená jazyková množina histórie klanu zahŕňa {language}, uvrštení podľa {metric} med tými s {battles} bitkami na úrovni {tier} a vyššej. {period}.",
+    "strict": "Hráči regióna {region}, ktorých odvodený jazyk histórie klanu je výhradne {language}, uvrštení podľa {metric} med tými s {battles} bitkami na úrovni {tier} a vyššej. {period}."
+  },
   "board": {
-    "all": "Najlepších {count} hráčov podľa hodnotenia {metric}",
-    "language": "Najlepších {count} hráčov s jazykovým profilom zahŕňajúcim jazyk {language} podľa hodnotenia {metric}",
-    "strict": "Najlepších {count} hráčov s jazykovým profilom obsahujúcim výhradne jazyk {language} podľa hodnotenia {metric}"
+    "all": "Top {count} hráčov podľa {metric}",
+    "language": "Top {count} hráčov ({language}) podľa {metric}",
+    "strict": "Top {count} hráčov (iba {language}) podľa {metric}"
   },
   "modes": {
     "overall": "Celkovo"
@@ -25,5 +35,8 @@
   "battles": "Bitky",
   "wn7": "WN7",
   "wn8": "WN8",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR",
+  "tier-floor": "Stopnja {tier}+"
 }

@@ -2,10 +2,10 @@
   "stat": "Stat",
   "rows": {
     "battles": "Mga labanan",
-    "tier": "Antas",
+    "tier": "Kadalasang baitang",
     "wins": "Panalo",
     "losses": "Pagkatalo",
-    "draws": "Buhos",
+    "draws": "Tabla",
     "survived": "Mga labanan na nalampasan",
     "destroyed": "Nawasak na mga tangke",
     "destruction-ratio": "Dami ng pagkawasak",
@@ -20,7 +20,7 @@
     "experience": "Karanasan",
     "hit-rate": "Tamang pagsalakay",
     "personal-rating": "Personal na Ranggo",
-    "wtr": "World of Tanks Rating",
+    "wtr": "Rating ng World of Tanks",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

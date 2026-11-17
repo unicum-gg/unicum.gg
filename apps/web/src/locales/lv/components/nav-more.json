@@ -13,6 +13,10 @@
       "label": "Discord bots",
       "description": "Spēlētāju, klanu un tanku statistika kā slīpsvītras komandas"
     },
+    "mod": {
+      "label": "Mods",
+      "description": "Vērtējumi un valodas tieši World of Tanks"
+    },
     "mcp": {
       "label": "MCP servers",
       "description": "Savienot Claude, ChatGPT vai jebkuru MCP klientu"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Vārdu krājums",
       "description": "Katrs World of Tanks termins ar skaidrojumu"
-    },
-    "support": {
-      "label": "Atbalstiet mūs",
-      "description": "Palīdzi uzturēt {name} bezmaksas, atvērtu un bez reklāmām"
     }
   }
 }

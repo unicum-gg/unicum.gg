@@ -13,6 +13,10 @@
       "label": "Bot do Discord",
       "description": "Estatísticas de jogadores, clãs e tanques através de comandos de barra"
     },
+    "mod": {
+      "label": "Mod",
+      "description": "Classificações e idiomas diretamente no World of Tanks"
+    },
     "mcp": {
       "label": "Servidor MCP",
       "description": "Ligue o Claude, o ChatGPT ou qualquer cliente MCP"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Glossário",
       "description": "Todos os termos de World of Tanks, explicados"
-    },
-    "support": {
-      "label": "Apoie-nos",
-      "description": "Ajude a manter {name} grátis, com código aberto e sem publicidade"
     }
   }
 }

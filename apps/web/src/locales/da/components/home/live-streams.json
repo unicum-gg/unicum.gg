@@ -4,7 +4,7 @@
     "hide": "Skjul chat",
     "show-streamers": "Vis streamere"
   },
-  "heading": "{name}: World of Tanks-statistik for spillere, klaner og kampvogne",
+  "heading": "Statistik for World of Tanks-spillere, klaner og kampvogne på {name}",
   "hide": "Skjul streamere",
   "player": "Spiller",
   "stream-language": "Stream-sprog · {name}",
@@ -14,6 +14,7 @@
     "exit": "Afslut teatertilstand"
   },
   "title": "Bedste spillere, der streamer nu ·",
+  "title-short": "Live ·",
   "viewer-count": "{count} seere",
   "viewers": "Seere",
   "watch": "Se {nickname} på Twitch"

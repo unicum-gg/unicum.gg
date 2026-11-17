@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Cele mai multe <accent>{marks}</accent>",
+    "language": "Cele mai multe <accent>{marks}</accent> printre jucătorii de limbă {language}"
+  },
+  "intro": {
+    "all": "Jucătorii din {region} cu cele mai multe tunuri cu {marks}, împărțiți pe niveluri, minim {battles} bătălii.",
+    "language": "Jucătorii din {region} al căror set de limbi dedus din istoricul clanului include {language}, cu cele mai multe tunuri cu {marks}.",
+    "strict": "Jucătorii din {region} al căror istoric al clanului dedus este exclusiv în {language}, cu cele mai multe tunuri cu {marks}."
+  },
+  "board": {
+    "all": "Top {count} jucători după {marks}",
+    "language": "Top {count} jucători ({language}) după {marks}",
+    "strict": "Top {count} jucători (doar {language}) după {marks}"
+  },
+  "coverage": {
+    "title": "Ce acoperă acest clasament",
+    "body": "{marksName} nu sunt disponibile în API-ul public al Wargaming, așa că le citim din portalul jocului, câte un cont pe rând. Acest clasament ordonează cele {measured} conturi al căror garaj a fost citit, dintre cele {tracked} care îndeplinesc pragul de bătălii. Un jucător pe care nimeni nu l-a căutat lipsește din clasament, nu se află pe ultimul loc.",
+    "freshness": "Cea mai recentă observație care stă la baza acestor numărări datează din {newest}, iar cea mai veche din {oldest}.",
+    "profile": "Jucătorii afișați în fiecare clasament sunt citiți din nou în decurs de o oră după ce joacă, astfel încât partea de sus a clasamentului urmărește jocul. Mai jos, un garaj este citit când cineva deschide profilul respectiv, iar acest lucru adaugă și un jucător nou în clasament. Treceți cursorul peste un număr pentru a vedea când a fost citit."
+  }
+}

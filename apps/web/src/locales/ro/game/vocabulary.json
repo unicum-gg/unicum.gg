@@ -1,7 +1,7 @@
 {
   "battle-types": {
     "random": "Standard",
-    "battle_royale": "Vânător de oţel",
+    "battle_royale": "Vânătorul de oţel",
     "frontline": "Front",
     "onslaught": "Violență",
     "onslaught_night": "{onslaught} Noapte",
@@ -13,6 +13,18 @@
     "story_mode": "Mod poveste",
     "training": "Pregătire"
   },
+  "vehicle-modes": {
+    "travel": "Deplasare",
+    "siege": "Asediu",
+    "rapid": "Rapid",
+    "single": "singură",
+    "salvo": "Salvă",
+    "standard": "Standard",
+    "calibrated": "Calibrat",
+    "full": "Complet",
+    "single-charge": "Încărcare unică",
+    "turbine": "Turbină"
+  },
   "player-modes": {
     "overall": "Bătălii aleatorii",
     "skirmish": "Raid",
@@ -22,11 +34,21 @@
     "cw-x": "Războaie între clanuri X",
     "cw-viii": "Războaie între clanuri VIII",
     "cw-vi": "Războaie între clanuri VI",
-    "steel-hunter": "Vânătorul de oţel",
-    "onslaught": "Violență"
+    "onslaught": "Violență",
+    "rampage": "Exterminare",
+    "clan": "Lupte de clan",
+    "company": "Companie de tancuri",
+    "team": "Lupte pe echipe",
+    "permanent-teams": "Echipe permanente",
+    "historical": "Lupte istorice"
+  },
+  "tank-modes": {
+    "globalmap": "Harta globală",
+    "ranked_10x10": "Lupte de clasament 10x10"
   },
   "stronghold-tiers": {
     "advances": "Ofensive",
+    "t11": "Raid T11",
     "t10": "Escarmușă T10",
     "t8": "Escarmușă T8",
     "t6": "Escarmușă T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Ofensive",
+    "t11": "Raid XI",
     "t10": "Escarmușă X",
     "t8": "Escarmușă VIII",
     "t6": "Escarmușă VI"
@@ -108,9 +131,14 @@
     "complete": "Finalizată"
   },
   "onslaught-tiers": {
-    "legend": "Legendă",
+    "iron": "Fier",
+    "bronze": "Bronz",
+    "silver": "Argint",
+    "gold": "Aur",
     "champion": "Campion",
-    "crest": "{mode} {tier}"
+    "legend": "Legendă",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Greu",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Rating World of Tanks",
     "common-test": "Test Comun",
     "tournaments": "Turneele"
+  },
+  "resources": {
+    "free-experience": "Experiență liberă",
+    "combat-experience": "Experienţă de luptă"
   },
   "marks": {
     "1": "1 Mark",

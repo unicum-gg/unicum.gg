@@ -13,6 +13,18 @@
     "story_mode": "Story Mode",
     "training": "Training"
   },
+  "vehicle-modes": {
+    "travel": "Travel",
+    "siege": "Siege",
+    "rapid": "Rapid",
+    "single": "Single",
+    "salvo": "Salvo",
+    "standard": "Standard",
+    "calibrated": "Calibrated",
+    "full": "Full",
+    "single-charge": "Single-Charge",
+    "turbine": "Turbine"
+  },
   "player-modes": {
     "overall": "Random Battles",
     "skirmish": "Skirmish",
@@ -22,11 +34,21 @@
     "cw-x": "Clan Wars X",
     "cw-viii": "Clan Wars VIII",
     "cw-vi": "Clan Wars VI",
-    "steel-hunter": "Steel Hunter",
-    "onslaught": "Onslaught"
+    "onslaught": "Onslaught",
+    "rampage": "Rampage",
+    "clan": "Clan Battles",
+    "company": "Tank Company",
+    "team": "Team Battles",
+    "permanent-teams": "Permanent Teams",
+    "historical": "Historical Battles"
+  },
+  "tank-modes": {
+    "globalmap": "Global Map",
+    "ranked_10x10": "Ranked Battles 10x10"
   },
   "stronghold-tiers": {
     "advances": "Advances",
+    "t11": "Skirmish T11",
     "t10": "Skirmish T10",
     "t8": "Skirmish T8",
     "t6": "Skirmish T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Advances",
+    "t11": "Skirmish XI",
     "t10": "Skirmish X",
     "t8": "Skirmish VIII",
     "t6": "Skirmish VI"
@@ -108,9 +131,14 @@
     "complete": "Completed"
   },
   "onslaught-tiers": {
-    "legend": "Legend",
+    "iron": "Iron",
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
     "champion": "Champion",
-    "crest": "{mode} {tier}"
+    "legend": "Legend",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Heavy",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks Rating",
     "common-test": "Common Test",
     "tournaments": "Tournaments"
+  },
+  "resources": {
+    "free-experience": "Free Experience",
+    "combat-experience": "Combat Experience"
   },
   "marks": {
     "1": "1 Mark",

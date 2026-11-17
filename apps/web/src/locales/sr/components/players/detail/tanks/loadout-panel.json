@@ -1,0 +1,14 @@
+{
+  "title": "Postavka",
+  "equipment": "Oprema",
+  "directives": "Direktive",
+  "consumables": "Potrošna roba",
+  "ammo": "Municija",
+  "crew": "Veštine posade",
+  "seat-empty": "Нема члана посаде на овом месту",
+  "field-mods": "Terenske modifikacije",
+  "slot-empty": "Prazno",
+  "second-setup": "Ovaj играч čuva drugu postavku na ovom возило.",
+  "empty-blurb": "Wargaming ne objavljuje konfiguracije. Uz mod {name}, прикажи конфигурације својих возила овде.",
+  "empty-cta": "Преузми мод"
+}

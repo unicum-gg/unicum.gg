@@ -1,7 +1,7 @@
 {
   "title": "Reitingo skalė",
   "description": "Spalvų ribos, visoje svetainėje naudojamos pergalės koeficientui ir naršymo juostoje pasirinktam reitingo rodikliui.",
-  "tier": "lygis",
+  "tier": "Lygis",
   "tiers": {
     "top": "Geriausi",
     "excellent": "Puikus",
@@ -17,5 +17,7 @@
   "wr": "WR",
   "wn7": "WN7",
   "wn8": "WN8",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR"
 }

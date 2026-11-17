@@ -11,7 +11,10 @@
 // the reader that walks the English one keeps throwing on a directory that is
 // not a category.
 //
-//   pnpm --filter @unicum.gg/web glossary:translate [locale] [--limit N]
+//   pnpm --filter @unicum.gg/web glossary:translate [locale] [--limit N] [--budget-tokens N]
+//
+// `.github/workflows/translations.yml` runs it on every push to main touching
+// an English entry, beside the interface translator, and commits the result.
 //
 // Like the JSON translator it only writes what is missing or stale, and it
 // keeps its own hash of the English it last read, so an edited entry
@@ -42,15 +45,45 @@ import {
   type Locale,
 } from "../src/lib/translations";
 import { GAME_CLIENT_LANGUAGE } from "../src/lib/game-vocabulary";
+import { cataloguedNames } from "./translation-rules";
+import { KNOWN_CATALOGUE_ERRORS } from "./glossary-terms";
 
-const SOURCE_DIR = join(webRoot, "content", "glossary");
+// The English tree, which is a SIBLING of the translations rather than their
+// parent: `content/glossary/en/<category>/<slug>.md`. Pointed at
+// `content/glossary` instead, `readSource` walks the locale directories as
+// though they were categories, finds no `.md` directly inside any of them, and
+// reports zero entries, which prints as "0 to write" and exits 0. So the script
+// read as up to date on every run since the feature shipped, while five entries
+// added or reworded after it stayed English-only in all thirty-five languages.
+const SOURCE_DIR = join(webRoot, "content", "glossary", DEFAULT_LOCALE);
 const OUT_DIR = join(webRoot, "content", "glossary");
 const HASHES_PATH = join(OUT_DIR, "source-hashes.json");
 
-const MODEL = process.env.TRANSLATE_MODEL ?? "gpt-4o-mini";
+// The interface translator's prose model on the interface translator's
+// endpoint, so the workflow that runs both needs one key and one bill. An entry
+// is prose from top to bottom, which is what `TRANSLATE_PROSE_MODEL` names.
+const MODEL =
+  process.env.TRANSLATE_PROSE_MODEL ?? process.env.TRANSLATE_MODEL ?? "gpt-5.6-luna";
 const openai = createOpenAI({
-  apiKey: process.env.OPENAI_API_KEY_TRANSLATIONS ?? process.env.OPENAI_API_KEY,
+  apiKey:
+    process.env.TRANSLATE_API_KEY ??
+    process.env.OPENAI_API_KEY_TRANSLATIONS ??
+    process.env.OPENAI_API_KEY,
+  baseURL: process.env.TRANSLATE_BASE_URL,
 });
+/**
+ * How long one entry may take before it is treated as dead, and how many times
+ * it is asked again.
+ *
+ * The marketplace endpoint hangs rather than rate-limits (see the interface
+ * translator's `REQUEST_TIMEOUT_MS`): a socket that is open and silent never
+ * errors, so without a deadline one hung entry holds its slot until the job's
+ * own timeout. Longer than the interface's deadline because an entry is a page
+ * of prose, in scripts that cost several tokens a character. A hung request is
+ * never billed, so the attempts cost wall-clock only.
+ */
+const REQUEST_TIMEOUT_MS = 180 * 1000;
+const REQUEST_ATTEMPTS = 10;
 // Lower than the JSON translator's: an entry is a page of prose rather than a
 // dozen labels, so each request is far longer and the burst is what a rate
 // limit notices.
@@ -90,6 +123,29 @@ const hashOf = (value: string) =>
 
 type Entry = { category: string; slug: string; source: string };
 
+/**
+ * What the game calls its own modes and ratings in one language, from
+ * `game/vocabulary`, which is what the interface renders beside the tooltip.
+ *
+ * The glossary was translated with nothing to hold it to, so its titles
+ * disagreed with the page around them: French titled Onslaught "Assaut" under
+ * a board headed "Offensive", German Stronghold "Bollwerk" beside a table
+ * headed "Festung". The interface now takes its terms from the glossary, which
+ * makes a title that contradicts the game a contradiction on every page.
+ */
+const vocabularies = new Map<string, Map<string, string>>();
+function gameNamesIn(locale: Locale): Map<string, string> {
+  const held = vocabularies.get(locale);
+  if (held) return held;
+  const read = (l: string) =>
+    JSON.parse(
+      readFileSync(join(webRoot, "src", "locales", l, "game", "vocabulary.json"), "utf8"),
+    ) as Record<string, unknown>;
+  const names = cataloguedNames(read(DEFAULT_LOCALE), read(locale));
+  vocabularies.set(locale, names);
+  return names;
+}
+
 /** Every English entry, in a stable order. */
 function readSource(): Entry[] {
   const out: Entry[] = [];
@@ -103,6 +159,15 @@ function readSource(): Entry[] {
         source: readFileSync(join(dir, file), "utf8"),
       });
     }
+  }
+  // An empty source tree is never a real answer, and it is the one failure this
+  // script cannot report by doing nothing: no entries means no jobs, which
+  // prints "0 to write" and exits 0, the same two lines a tree that really is up
+  // to date prints. Read as success for as long as the source path was wrong.
+  if (out.length === 0) {
+    throw new Error(
+      `no glossary entries under ${SOURCE_DIR}: expected ${DEFAULT_LOCALE}/<category>/<slug>.md`,
+    );
   }
   return out;
 }
@@ -129,6 +194,13 @@ async function translate(
   const { data, content } = frontmatter(entry.source);
   const source = data as { term?: string; aliases?: string[] };
   const published = GAME_CLIENT_LANGUAGE[locale] !== undefined;
+  const names = gameNamesIn(locale);
+  const named = [...names].filter(
+    ([english, own]) =>
+      own !== english &&
+      entry.source.includes(english) &&
+      !KNOWN_CATALOGUE_ERRORS.has(`${locale}:${english}`),
+  );
   const prompt = `Translate a World of Tanks glossary entry from English into ${LOCALE_LABEL[locale]} (${locale}).
 
 Rules:
@@ -142,18 +214,26 @@ Rules:
         : `World of Tanks is NOT published in ${LOCALE_LABEL[locale]}, so there is no official wording to match. Write what a player of that language would naturally say, and keep the English for anything that is a proper name.`
     }
 - \`aliases\` are the other words a reader might search for. Keep an English acronym or spelling that players of that language actually type (WN8, HE, "armor"), and add the natural words of that language beside them. Drop an alias that has no equivalent rather than inventing one.
-- No em-dashes and no semicolons.
+- No em-dashes and no semicolons.${
+    named.length
+      ? `\n- These are the game's own names in ${LOCALE_LABEL[locale]}, already used by the page around this entry. Use them exactly wherever the entry names one, declined as the grammar needs:\n${named.map(([english, own]) => `  - ${english}: ${own}`).join("\n")}`
+      : ""
+  }
 
 term: ${JSON.stringify(source.term ?? entry.slug)}
 aliases: ${JSON.stringify(source.aliases ?? [])}
 
 ${content.trim()}`;
-  const first = await generateText({
-    model: openai(MODEL),
-    output: Output.object({ schema: OUTPUT }),
-    prompt,
-  });
+  const first = await ask(prompt);
   const { output } = first;
+  // A title that IS one of the game's names is the catalogue's, not the
+  // model's: there is one right answer and it is written down.
+  const ownTitle =
+    source.term && !KNOWN_CATALOGUE_ERRORS.has(`${locale}:${source.term}`)
+      ? names.get(source.term)
+      : undefined;
+  const settle = (out: typeof output) =>
+    ownTitle ? { ...out, term: ownTitle.replace(/\u2019/g, "'") } : out;
   usage.calls++;
   usage.input += first.usage?.inputTokens ?? 0;
   usage.output += first.usage?.outputTokens ?? 0;
@@ -170,16 +250,48 @@ ${content.trim()}`;
       (p, i) => p.length > 40 && !p.startsWith("\`\`\`") && to[i] === p,
     );
   };
-  if (!echoed(output.body)) return output;
-  const retry = await generateText({
-    model: openai(MODEL),
-    output: Output.object({ schema: OUTPUT }),
-    prompt: `${prompt}\n\nOne or more paragraphs came back in English. Translate all of them.`,
-  });
+  if (!echoed(output.body)) return settle(output);
+  const retry = await ask(
+    `${prompt}\n\nOne or more paragraphs came back in English. Translate all of them.`,
+  );
   usage.calls++;
   usage.input += retry.usage?.inputTokens ?? 0;
   usage.output += retry.usage?.outputTokens ?? 0;
-  return retry.output;
+  return settle(retry.output);
+}
+
+/**
+ * One request, retried when it answered nothing at all.
+ *
+ * An abort is not an API error, so the SDK's own `maxRetries` rethrows it: the
+ * deadline only turns a hung request into a failure, and this loop turns that
+ * failure back into an answer. Each attempt gets a signal of its own, since a
+ * fired one stays fired. `.chat()` because an OpenAI-compatible endpoint is
+ * stateless and refuses the Responses API's `store: true`.
+ */
+async function ask(prompt: string) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await generateText({
+        model: openai.chat(MODEL),
+        output: Output.object({ schema: OUTPUT }),
+        prompt,
+        maxRetries: 6,
+        abortSignal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        // Explicit, since an answer cut off by a provider default is not an
+        // error anyone sees until the JSON fails to parse.
+        maxOutputTokens: 16000,
+      });
+    } catch (error) {
+      const timedOut =
+        error instanceof Error &&
+        (error.name === "TimeoutError" || error.name === "AbortError");
+      if (!timedOut || attempt >= REQUEST_ATTEMPTS) throw error;
+      console.warn(
+        `[glossary-translate] no answer in ${REQUEST_TIMEOUT_MS / 1000}s, attempt ${attempt + 1}/${REQUEST_ATTEMPTS}`,
+      );
+    }
+  }
 }
 
 /**
@@ -284,6 +396,9 @@ async function pool<T>(items: T[], worker: (item: T) => Promise<boolean>) {
 
 async function main(): Promise<void> {
   const entries = readSource();
+  // Every language a translation is owed, which is not the same as the ones
+  // this run writes: the staleness record is shared by all of them.
+  const everyLocale = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
   const targets = (picked.length
     ? LOCALES.filter((l) => picked.includes(l))
     : LOCALES
@@ -300,13 +415,23 @@ async function main(): Promise<void> {
     /* first run */
   }
 
+  // Which entries the English has moved under since they were last written.
+  // Kept, because it is what decides whether a locale already holding a file
+  // holds the RIGHT one, and the stamping below needs that after the run.
+  const staleEntries = new Set<string>();
+  for (const entry of entries) {
+    const id = `${entry.category}/${entry.slug}`;
+    if (hashes[id] !== undefined && hashes[id] !== hashOf(entry.source)) {
+      staleEntries.add(id);
+    }
+  }
+
   const jobs: { entry: Entry; locale: Locale }[] = [];
   for (const locale of targets) {
     for (const entry of entries) {
       const out = join(OUT_DIR, locale, entry.category, `${entry.slug}.md`);
       const id = `${entry.category}/${entry.slug}`;
-      const stale = hashes[id] !== undefined && hashes[id] !== hashOf(entry.source);
-      if (existsSync(out) && !stale) continue;
+      if (existsSync(out) && !staleEntries.has(id)) continue;
       jobs.push({ entry, locale });
     }
   }
@@ -316,20 +441,43 @@ async function main(): Promise<void> {
   );
   if (scoped.length === 0) return;
 
+  const wrote = new Set<string>();
   const { written, failed } = await pool(scoped, async ({ entry, locale }) => {
     const translated = await translate(entry, locale);
     const out = join(OUT_DIR, locale, entry.category, `${entry.slug}.md`);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, render(entry, translated));
+    wrote.add(`${locale}:${entry.category}/${entry.slug}`);
     console.log(`[glossary-translate] ${locale}/${entry.category}/${entry.slug}`);
     return true;
   });
 
-  // Stamped from the source, so an entry nothing needed this run is recorded
-  // too and a later edit to it is still caught.
+  // Stamped per entry, and only once EVERY locale holds the translation this
+  // English produced.
+  //
+  // The record is one hash per entry covering all 35 locales, so it is the only
+  // thing that can ever say "re-translate this". Stamping it unconditionally
+  // settled an entry the run never reached, and every way of not reaching one is
+  // ordinary: the budget ceiling, a `--limit`, a failed call, or naming a single
+  // locale on the command line. The stale files stayed stale on disk and were
+  // recorded as current, so nothing asked for them again. A MISSING file is safe
+  // either way, since its absence is a job on its own, which is what the comment
+  // this replaces was reasoning about; a stale one is found by nothing but this
+  // hash. Judged against every locale rather than the run's own targets, or
+  // translating one language would settle the other thirty-four.
   const next: Record<string, string> = {};
   for (const entry of entries) {
-    next[`${entry.category}/${entry.slug}`] = hashOf(entry.source);
+    const id = `${entry.category}/${entry.slug}`;
+    const settled = everyLocale.every(
+      (locale) =>
+        wrote.has(`${locale}:${id}`) ||
+        (!staleEntries.has(id) &&
+          existsSync(join(OUT_DIR, locale, entry.category, `${entry.slug}.md`))),
+    );
+    // An entry left unsettled keeps the hash it had, so it is still reported
+    // stale next run. Absent stays absent, which is what seeds a new entry.
+    if (settled) next[id] = hashOf(entry.source);
+    else if (hashes[id] !== undefined) next[id] = hashes[id];
   }
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(HASHES_PATH, `${JSON.stringify(next, null, 2)}\n`);

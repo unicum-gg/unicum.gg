@@ -6,10 +6,22 @@ import {
   submitTankRating,
   SubmitRatingOutcome,
 } from "@unicum.gg/core/tanks/ratings";
-import { MAX_REVIEW_LENGTH, MIN_REVIEW_LENGTH, RegionCapability, ReviewOutcome, TankRatingAxis, regionsWith } from "@unicum.gg/shared";
+import {
+  MAX_REVIEW_LENGTH,
+  MIN_REVIEW_LENGTH,
+  RegionCapability,
+  regionsWith,
+  ReviewOutcome,
+  TankRatingAxis,
+} from "@unicum.gg/shared";
 import { isRegion } from "@unicum.gg/wargaming";
+import { getDiscordUserId } from "@unicum.gg/core/discord/supporter-role";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { wgIdentityFromEmail } from "@/lib/wg-session";
+import {
+  createRateLimiter,
+  RATE_LIMIT_WINDOW_MS,
+} from "@/services/rate-limit";
 import ROUTES from "@/constants/routes";
 import { TankRateBody, TankRateResponse } from "./schema.api";
 
@@ -24,27 +36,11 @@ export const dynamic = "force-dynamic";
  * text produces an unbounded stream of moderation cards and one tidy row. The
  * limit is per user rather than per IP, since the endpoint already requires a
  * signed-in Wargaming account and that is the thing being rate limited.
- *
- * Best-effort and per-instance, like the feedback endpoint's: enough to stop a
- * script, not a distributed-systems guarantee.
  */
-const RATE_LIMIT = 10;
-const RATE_WINDOW_MS = 60_000;
-const hits = new Map<string, number[]>();
-
-function rateLimited(userId: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(userId) ?? []).filter(
-    (t) => now - t < RATE_WINDOW_MS,
-  );
-  if (recent.length >= RATE_LIMIT) {
-    hits.set(userId, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(userId, recent);
-  return false;
-}
+const limiter = createRateLimiter({
+  limit: 10,
+  windowMs: RATE_LIMIT_WINDOW_MS,
+});
 
 /**
  * Rate a tank
@@ -70,7 +66,7 @@ export async function POST(
     return Response.json({ error: "unauthenticated" }, { status: 401 });
   }
 
-  if (rateLimited(session.user.id)) {
+  if (limiter.limited(session.user.id)) {
     return Response.json({ error: "rate_limited" }, { status: 429 });
   }
 
@@ -113,6 +109,10 @@ export async function POST(
     // difference is the whole contract of an edit: collapsing them here would
     // let a caller sending only new stars destroy a published review.
     review: body.review,
+    // Same three-state contract as the text above, for the same reason: absent
+    // leaves the choice alone, so a caller sending only new stars cannot put a
+    // name back on a review that was published without one.
+    anonymous: body.anonymous,
   });
 
   switch (result.outcome) {
@@ -127,7 +127,14 @@ export async function POST(
       }
       return jsonResponse(
         TankRateResponse,
-        { ok: true, review: result.review ?? ReviewOutcome.None },
+        {
+          ok: true,
+          review: result.review ?? ReviewOutcome.None,
+          // One indexed read on a path that has just written a row. The real
+          // state, always: `review` above says whether a verdict is coming,
+          // and the form reads both.
+          discordLinked: !!(await getDiscordUserId(session.user.id)),
+        },
         { headers: { "cache-control": "no-store" } },
       );
     case SubmitRatingOutcome.ReviewLength:

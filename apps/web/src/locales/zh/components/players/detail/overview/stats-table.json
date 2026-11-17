@@ -2,7 +2,7 @@
   "stat": "统计",
   "rows": {
     "battles": "战斗场次",
-    "tier": "等级",
+    "tier": "平均等级",
     "wins": "胜利",
     "losses": "失败",
     "draws": "平局",
@@ -20,7 +20,7 @@
     "experience": "经验",
     "hit-rate": "命中率",
     "personal-rating": "个人评级",
-    "wtr": "World of Tanks 等级",
+    "wtr": "《坦克世界》评级",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

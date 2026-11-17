@@ -3,16 +3,16 @@
   "clan-leaderboard": "Klan tabela",
   "every-tank": "Svaki tenajk",
   "tank-economics": "Ekonomija tenajka",
-  "marks-of-excellence-by-tank": "Ознаке изврсности по тенку",
+  "marks-of-excellence-by-tank": "Ocene Izvrsnosti po tenku",
   "mastery-thresholds-by-tank": "Прагови мајсторства по тенку",
   "buffs-and-nerfs-by-update": "Побољшања и ослабљивања по ажурирању",
   "every-map": "Svaka mapa",
-  "stronghold-ladder": "Teren tabela",
+  "stronghold-ladder": "Lestvica Утврђења",
   "advances-ranking": "Rangiranje napada",
   "onslaught-ladder": "Juriš tabela",
-  "steel-hunter-leaderboard": "rang-lista Čeličnog lovca",
   "tracking-coverage": "Pokriće praćenja",
   "api-reference": "API referenca",
   "this-tank": "Ovaj tenajk",
-  "this-map": "Ova mapa"
+  "this-map": "Ova mapa",
+  "rampage-leaderboard": "Rang-lista režima Boj do poslednjeg"
 }

@@ -13,6 +13,18 @@
     "story_mode": "Történet mód",
     "training": "Képzés"
   },
+  "vehicle-modes": {
+    "travel": "Utazás",
+    "siege": "Ostrom",
+    "rapid": "Gyors",
+    "single": "Egyszeri",
+    "salvo": "Sortűz",
+    "standard": "Standard",
+    "calibrated": "Kalibrált",
+    "full": "Teljes",
+    "single-charge": "Egyszeri töltés",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Véletlenszerű Csata",
     "skirmish": "Csatározás",
@@ -22,11 +34,21 @@
     "cw-x": "Klánháborúk X",
     "cw-viii": "Klánháborúk VIII",
     "cw-vi": "Klánháborúk VI",
-    "steel-hunter": "Acélvadász",
-    "onslaught": "Roham"
+    "onslaught": "Roham",
+    "rampage": "Dühöngés",
+    "clan": "Kláncsaták",
+    "company": "Tank század",
+    "team": "Csapatos Csaták",
+    "permanent-teams": "Állandó csapatok",
+    "historical": "Történelmi csaták"
+  },
+  "tank-modes": {
+    "globalmap": "Világtérkép",
+    "ranked_10x10": "Rangsorolt csaták 10x10"
   },
   "stronghold-tiers": {
     "advances": "Előrenyomulások",
+    "t11": "Csatározás T11",
     "t10": "Csatározás T10",
     "t8": "Csatározás T8",
     "t6": "Csatározás T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Előrenyomulások",
+    "t11": "Csatározás XI",
     "t10": "Csatározás X",
     "t8": "Csatározás VIII",
     "t6": "Csatározás VI"
@@ -108,9 +131,14 @@
     "complete": "Teljesítve"
   },
   "onslaught-tiers": {
-    "legend": "Legenda",
+    "iron": "Vas",
+    "bronze": "Bronz",
+    "silver": "Ezüst",
+    "gold": "Arany",
     "champion": "Bajnok",
-    "crest": "{mode} {tier}"
+    "legend": "Legenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank}. {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Nehéz",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks-értékelés",
     "common-test": "Közönséges Teszt",
     "tournaments": "Tornák"
+  },
+  "resources": {
+    "free-experience": "Szabad tapasztalat",
+    "combat-experience": "Harci tapasztalat"
   },
   "marks": {
     "1": "1 Mark",

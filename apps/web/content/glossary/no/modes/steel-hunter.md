@@ -4,14 +4,12 @@ aliases:
   - battle royale
   - SH
 related:
-  - hr
+  - rampage
   - random-battles
-links:
-  - target: steel-hunter
 ---
 
-En battle royale-modus som spilles i spesielle oppgraderbare kjøretøy på et minkende kart, der plassering betyr like mye som skade.
+En battle royale-modus som utkjempes i spesielle kjøretøy som kan oppgraderes, på et kart som krymper, der plassering teller like mye som skade.
 
-Steel Hunter sender spillere solo eller i små team inn på et stort kart med en svak versjon av et spesialkjøretøy. Loot oppgraderer det midt i kampen, en lukkende storm minsker det spillbare området, og den siste overlevende vinner.
+Steel Hunter slipper spillere inn alene eller i lag på to spillere på et stort kart med en svak versjon av ett av åtte egne kjøretøy, ett per nasjon. Bytte og skade oppgraderer det fra rang I til rang VII i løpet av kampen, faresoner krymper det spillbare området, og den siste overlevende vinner.
 
-Ingen av de vanlige statistikkene overføres. Kjøretøyene eksisterer kun i denne modus, skade spres over et langt spill, og å overleve til den siste sirkelen er mer verdt enn enhver enkeltkamp, noe som er grunnen til at det vurderes på sin egen skala.
+**Det finnes ingen statistikk for modusen, verken her eller noe annet sted.** Wargaming publiserer ingen Steel Hunter-blokk i noen av sine offentlige grensesnitt: Modusen finnes ikke i statistikken per konto, og de åtte kjøretøyene har null kamper i hver modusoversikt per kjøretøy som API-et leverer, og derfor har denne oppføringen tall for modusens regler, men ingen for spillerne. En rangering kan ikke bygges av ingenting, og den som dette nettstedet publiserte under dette navnet frem til oktober 2026, leste i stedet dataene til en helt annen modus. Se Ødeleggelse.

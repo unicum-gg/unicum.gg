@@ -13,7 +13,7 @@
   "only-an-officer-of-this": "Seul un officier de ce clan peut effectuer cette configuration.",
   "schedule-preview": "Aperçu du calendrier",
   "set-your-hours-and-reserves": "Définissez vos horaires et vos réserves une seule fois. Les bonus s’activent ensuite automatiquement à l’heure prévue, même lorsque personne n’est là pour appuyer sur le bouton.",
-  "stronghold-boosts": "Boosts de forteresse",
+  "stronghold-boosts": "Bonus de {stronghold}",
   "times-are-in-your-timezone": "Les heures sont indiquées en {tz}, votre fuseau horaire.",
   "to": "À"
 }

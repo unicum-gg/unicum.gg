@@ -6,14 +6,19 @@ import {
   BattleType,
   ClanBoard,
   DEFAULT_RATING_METRIC,
+  DEFAULT_TIER_FLOOR,
   MapCamouflage,
   MapGameMode,
+  MapRatingAxis,
   PaintLock,
   RatingBlock,
   RatingConsensus,
   RatingMetric,
   ReviewOutcome,
+  ActivityWindow,
+  DEFAULT_ACTIVITY_WINDOW,
   ServerStatsRange,
+  BattleResultFilter,
   SessionGranularity,
   SpawnDirection,
   TankClient,
@@ -83,11 +88,119 @@ export const playerLiveParams = z.object({
   nickname: z.string().meta({ description: "Player nickname." }),
 });
 
+/** The language a battle's loadouts are named in. */
+export const battleDetailQuery = z.object({
+  language: answerLanguageField.optional(),
+});
+
+/** One battle, by the game's own id. */
+export const battleParams = z.object({
+  region: regionPath,
+  id: z.string().meta({
+    description:
+      "The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.",
+  }),
+});
+
+/** Which page of a player's battles to return, how long a page is, and the
+ * language it names equipment in. */
+export const playerBattlesQuery = z.object({
+  language: answerLanguageField.optional(),
+  page: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .optional()
+    .meta({
+      description:
+        "Which page of `limit` battles, newest first, counted from one. The first by default; `total` in the answer says how many there are.",
+    }),
+  mode: z.coerce
+    .number()
+    .int()
+    .optional()
+    .meta({
+      description:
+        "Only battles of this mode, by the game's own `bonusType` (1 is random battles). `facets.modes` lists the ones this account has.",
+    }),
+  tank: z.coerce
+    .number()
+    .int()
+    .optional()
+    .meta({
+      description:
+        "Only battles this account fought in this vehicle, by its tank id. `facets.tanks` lists the ones it has.",
+    }),
+  map: z
+    .string()
+    .optional()
+    .meta({
+      description:
+        "Only battles on this arena, by the game's own map id (`05_prohorovka`). `facets.maps` lists the ones it has.",
+    }),
+  result: z
+    .enum(BattleResultFilter)
+    .optional()
+    .meta({
+      description: "Only battles this account won, lost or drew.",
+      "x-enum-source": "BATTLE_RESULT_FILTER",
+    } as EnumMeta),
+  facets: z
+    .enum(["true", "false"])
+    .optional()
+    .meta({
+      description:
+        "`true` to also answer `facets`: every mode, vehicle, map and result this account's battles have, counted over all of them regardless of the filters above. Left out by default, since only a page that draws filters needs it.",
+    }),
+  // `.optional()`, never `.default()`: see `QUERY_PARAM_DEFAULTS` below.
+  limit: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(100)
+    .optional()
+    .meta({ description: "Battles per page, newest first. Ten by default, a hundred at most." }),
+});
+
+/** The battles list's own filters, narrowing which battles the players met are
+ * counted over. */
+export const playerBattleEncountersQuery = z.object({
+  mode: z.coerce
+    .number()
+    .int()
+    .optional()
+    .meta({
+      description:
+        "Only count battles of this mode, by the game's own `bonusType` (1 is random battles).",
+    }),
+  tank: z.coerce
+    .number()
+    .int()
+    .optional()
+    .meta({
+      description: "Only count battles this account fought in this vehicle, by its tank id.",
+    }),
+  map: z
+    .string()
+    .optional()
+    .meta({
+      description: "Only count battles on this arena, by the game's own map id (`05_prohorovka`).",
+    }),
+  result: z
+    .enum(BattleResultFilter)
+    .optional()
+    .meta({
+      description: "Only count battles this account won, lost or drew.",
+      "x-enum-source": "BATTLE_RESULT_FILTER",
+    } as EnumMeta),
+});
+
 /** How a player's sessions are bucketed. */
 export const playerSessionsQuery = z.object({
+  // `.optional()`, never `.default()`: see `QUERY_PARAM_DEFAULTS` below.
   granularity: z
     .enum(SessionGranularity)
-    .default(SessionGranularity.Daily)
+    .optional()
     .meta({
       description: "Bucket size for the sessions.",
       "x-enum-source": "SESSION_GRANULARITY",
@@ -100,8 +213,26 @@ export const playerSessionsQuery = z.object({
  * doc's defaults and examples are keyed by parameter name across the whole API,
  * so two endpoints sharing a name would have to share its default too.
  */
+/** Which window `/{region}/players/activity` measures over. Named `window`
+ * rather than `period` or `range`, both of which this API already owns with
+ * different value sets (the leaderboards' `period` carries an `overall` that is
+ * a career rather than a span, and `range` is how far back a series reads, which
+ * here is a separate axis from how far back "active" looks). */
+export const playerActivityQuery = z.object({
+  // `.optional()`, never `.default()`: see `QUERY_PARAM_DEFAULTS` below.
+  window: z
+    .enum(ActivityWindow)
+    .optional()
+    .meta({
+      description: "How far back an account counts as active.",
+      "x-enum-source": "ACTIVITY_WINDOW",
+    } as EnumMeta),
+});
+
 export const serverStatsQuery = z.object({
-  range: z.enum(ServerStatsRange).default(ServerStatsRange.Day).meta({
+  // `.optional()`, never `.default()`: see `QUERY_PARAM_DEFAULTS` below for why
+  // the default lives there instead.
+  range: z.enum(ServerStatsRange).optional().meta({
     description: "How far back the population series reads.",
     "x-enum-source": "SERVER_STATS_RANGE",
   } as EnumMeta),
@@ -231,6 +362,11 @@ export const voterBracketField = z.enum(VoterBracket).meta({
 export const tankRatingAxisField = z.enum(TankRatingAxis).meta({
   description: "An axis a vehicle is rated on.",
   "x-enum-source": "TANK_RATING_AXIS",
+} as EnumMeta);
+
+export const mapRatingAxisField = z.enum(MapRatingAxis).meta({
+  description: "An axis a map is rated on.",
+  "x-enum-source": "MAP_RATING_AXIS",
 } as EnumMeta);
 
 export const tankReviewStatusField = z.enum(TankReviewStatus).meta({
@@ -408,7 +544,8 @@ export const compareTagsQuery = z.object({
 
 export const compareSlugsQuery = z.object({
   slugs: z.array(z.string()).meta({
-    description: "Vehicle slugs to compare (2 to 4).",
+    description:
+      "Columns to compare (2 to 4). A slug on its own, or suffixed with the game client to read it on (`is-7@ct`) or with its position among the columns showing that same vehicle (`is-7~2`, one tank under two setups).",
   }),
 });
 
@@ -427,7 +564,8 @@ export const clanPeriodField = z.enum(TopClansPeriod).meta({
 } as EnumMeta);
 
 export const metricField = z.enum(RatingMetric).meta({
-  description: "Rating metric the leaderboard is ranked by.",
+  description:
+    "Rating metric the leaderboard is ranked by. `pr` (Personal Rating) and `wtr` (World of Tanks Rating) are Wargaming's account figures and exist on lifetime boards only: a recent period or a per-vehicle board asked for either answers with its `wnx` ranking.",
   "x-enum-source": "METRIC",
 } as EnumMeta);
 
@@ -466,6 +604,12 @@ const langField = z.string().meta({
     "Two-letter language code. When set, the leaderboard is filtered to players/clans whose clan declares this language (period is ignored: language boards are lifetime WNX).",
 });
 
+/** The player board's own wording: it filters by language over every window. */
+const playerLangField = z.string().meta({
+  description:
+    "Two-letter language code. When set, the leaderboard is filtered to players whose clan history infers this language, over the requested period like the unfiltered board.",
+});
+
 /**
  * The name the filter used to have, still accepted and marked for removal.
  *
@@ -486,14 +630,35 @@ const strictField = z.enum(["true", "false"]).meta({
 });
 const withLanguagesField = z.enum(["true", "false"]).meta({
   description:
-    "Return the lifetime by-language board (each row carries its inferred languages) without filtering to one language.",
+    "Return the lifetime by-language board (each row carries its inferred languages) without filtering to one language. The recent periods always carry them.",
+});
+
+/**
+ * The lowest tier whose battles a recent board counts (`TierFloor`).
+ *
+ * Literal strings rather than the enum: `TierFloor` is numeric, a query string
+ * is not, and the generator cannot read an imported list anyway. The handlers
+ * read it through `parseTierFloor`, which falls back to the default rather than
+ * rejecting, so a value added to the enum before this list only goes
+ * undocumented.
+ */
+const minTierField = z.enum(["6", "8", "10"]).meta({
+  description:
+    "Recent periods only: count only the battles fought at this tier or above (10 includes XI), so a low-tier farm cannot carry the board. Ignored on the lifetime board.",
+});
+
+/** Which board's pool the language counts are taken over. */
+export const playerLanguagesQuery = z.object({
+  period: periodField.optional(),
+  min_tier: minTierField.optional(),
 });
 
 export const playersTopQuery = z.object({
   period: periodField.optional(),
+  min_tier: minTierField.optional(),
   limit: limitField(PLAYERS_TOP_MAX_LIMIT).optional(),
   metric: metricField.optional(),
-  lang: langField.optional(),
+  lang: playerLangField.optional(),
   language: deprecatedLangField.optional(),
   strict: strictField.optional(),
   languages: withLanguagesField.optional(),
@@ -509,15 +674,34 @@ export const clansTopQuery = z.object({
   languages: withLanguagesField.optional(),
 });
 
-// The Steel Hunter board is a single lifetime ranking, sortable by column.
-// Inline literals: locked to `SteelHunterSort` in
-// `@unicum.gg/shared/constants/steel-hunter`.
-export const steelHunterQuery = z.object({
+// The Rampage board is a single lifetime ranking, sortable by column. Inline
+// literals: locked to `RampageSort` in `@unicum.gg/shared/constants/rampage`.
+export const rampageQuery = z.object({
   limit: limitField(PLAYERS_TOP_MAX_LIMIT).optional(),
   sort: z
-    .enum(["hr", "hrb", "battles", "winrate", "survival", "damage"])
+    .enum(["mr", "battles", "winrate", "survival", "damage"])
     .optional()
-    .meta({ description: "Ranking column (default hr)." }),
+    .meta({ description: "Ranking column (default mr)." }),
+});
+
+/**
+ * The Marks of Excellence board: one lifetime ranking, sortable by column, with
+ * the leaderboards' own language filter.
+ *
+ * `sort` is an open string rather than an enum, for the reason the glossary's
+ * `language` is: the set is not ours to publish. It is `total` plus one value
+ * per tier the game has, and a closed list here would be a copy of the tier
+ * list that goes stale silently. No `period` either: a mark is an achievement a
+ * player keeps, so there is no week or month of it to rank.
+ */
+export const playerMarksQuery = z.object({
+  limit: limitField(PLAYERS_TOP_MAX_LIMIT).optional(),
+  sort: z.string().optional().meta({
+    description:
+      "Ranking column: `total` for three-mark guns across every tier, or `tier-<n>` for one tier (`tier-10`). Default `total`, which is also what an unrecognised value falls back to. Not an enum: which tiers the game has is Wargaming's to decide, and the response's `tiers` names the ones this region has a ranking for.",
+  }),
+  lang: langField.optional(),
+  strict: strictField.optional(),
 });
 
 // The Onslaught board is the game's own full ranked standings (every player down
@@ -546,11 +730,21 @@ export const onslaughtHistoryQuery = z.object({
 // next-openapi-gen doesn't serialize `.default()` on enum params, so the doc
 // defaults are applied when serving the spec (see `api/openapi.json/route.ts`),
 // keyed by query-param name. Sourced from the app constants so they can't drift.
+//
+// Which is why a param with a default is written `.optional()` and never
+// `.default()`. The generator reads these objects off the AST and treats a field
+// that is not optional as REQUIRED, so `.default()` buys nothing (it is dropped)
+// and costs the one thing that matters: the doc then tells every caller they
+// must send a parameter the handler already falls back on, and the SDK generates
+// a mandatory argument for it. Both halves are silent, since the endpoint keeps
+// answering fine for anyone who ignores the doc.
 export const QUERY_PARAM_DEFAULTS: Record<string, string> = {
   period: TopPlayersPeriod.Overall,
   metric: DEFAULT_RATING_METRIC,
+  min_tier: String(DEFAULT_TIER_FLOOR),
   granularity: SessionGranularity.Daily,
   range: ServerStatsRange.Day,
+  window: DEFAULT_ACTIVITY_WINDOW,
   client: TankClient.Live,
   limit: String(TOURNAMENTS_PAGE_SIZE),
   offset: "0",
@@ -578,6 +772,11 @@ export const playerSummary = z
     nickname: z.string(),
     // Lifetime win rate (0..1). Present on the top-players leaderboard rows.
     winrate: z.number().nullable().optional(),
+    // The ranked metric over the last 30 days, beside the lifetime value, on
+    // the lifetime leaderboard rows. Null when the player has not played inside
+    // the window.
+    wnx_30d: z.number().nullable().optional(),
+    battles_30d: z.number().nullable().optional(),
     // Public badges (present on leaderboard/list rows): the owner connected this
     // account on the site, is an active non-anonymous supporter, and/or has a
     // linked Twitch channel.
@@ -640,6 +839,49 @@ export const clanSummary = z
     description: "Clan row (additional fields may be present).",
   });
 
+
+/**
+ * One bar of a five-star community histogram.
+ *
+ * Shared by every community rating endpoint, which is why the prose names no
+ * subject: the shape and the meaning are identical whether the five stars were
+ * given to a vehicle or to a map. The share travels with the count so the bar
+ * needs no division at render, and so a client cannot draw a different
+ * distribution from the same numbers.
+ */
+export const starBar = z
+  .object({
+    stars: z.number().int().meta({ description: "1 to 5." }),
+    votes: z.number().int(),
+    share: z
+      .number()
+      .meta({ description: "Share of this subject's votes, 0 to 1." }),
+  })
+  .meta({
+    id: "StarBar",
+    description: "One bar of a five-star histogram.",
+  });
+
+/**
+ * What one server thinks of a rated subject, on its own.
+ *
+ * Shared for the same reason as the bar above, and the headline average is
+ * global for the same reason in both features: a tank and an arena are the same
+ * everywhere, so splitting the votes three ways would leave three averages
+ * nobody should trust. The split is still worth showing, because the servers
+ * play different metas.
+ */
+export const regionVerdict = z
+  .object({
+    region: regionPath,
+    votes: z.number().int(),
+    overall: z.number().nullable(),
+    fun: z.number().nullable(),
+  })
+  .meta({
+    id: "RegionVerdict",
+    description: "One server's own verdict on a rated subject.",
+  });
 
 /**
  * The language Wargaming's own words are answered in.

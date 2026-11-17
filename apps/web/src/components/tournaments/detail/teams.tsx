@@ -33,11 +33,11 @@ import { TournamentTeamStatus, type Region } from "@unicum.gg/wargaming";
 import type { TournamentPrizeTier, TournamentTeam } from "./record";
 import { placeSpans, type PlaceSpan } from "./placements";
 import { prizeBands, rewardFor, rewardLine } from "./rewards";
+import { useTournamentMetric } from "@/hooks/use-tournament-metric";
 import {
   ratingColor,
   ratingOf,
   recentRatingOf,
-  useRatingMetric,
 } from "./team-rating";
 import {
   nextSort,
@@ -128,7 +128,7 @@ export function TournamentTeams({
 }) {
   const { num } = useFormat();
   const { t } = useTranslation("components/tournaments/detail/teams");
-  const metric = useRatingMetric();
+  const metric = useTournamentMetric();
   const [sort, setSort] = useState<TeamSortState>(null);
 
   // Resolved once over the WHOLE field, not the filtered page: which place a
@@ -198,7 +198,7 @@ export function TournamentTeams({
   );
   // `syncUrl` off: the pager's own page param is not what this table shares, and
   // the sort/filter params above already carry the view.
-  const { paged, pager } = usePagination(ordered, 25, false);
+  const { paged, pager } = usePagination(ordered, 25);
 
   // Adopt a `?sort=` deep link once on mount. Client-only, since the page is
   // static and `window.location` is not readable while rendering it.

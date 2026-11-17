@@ -3,12 +3,15 @@ import type { BetterAuthPlugin } from "better-auth";
 import { createAuthEndpoint } from "better-auth/api";
 import { setSessionCookie } from "better-auth/cookies";
 import { handleOAuthUserInfo } from "better-auth/oauth2";
+import { syncPlayerGarage } from "@unicum.gg/core/players/garage";
 import { isRegion } from "@unicum.gg/wargaming";
 import { wg } from "@unicum.gg/core/wargaming/client";
+import { resolveVerifiedNickname } from "@unicum.gg/core/auth/wargaming-nickname";
 import {
   AUTH_REGION_COOKIE,
   AUTH_REGION_COOKIE_MAX_AGE,
   env,
+  safePath,
 } from "@unicum.gg/shared";
 
 const PROVIDER_ID = "wargaming";
@@ -31,19 +34,6 @@ function synthEmail(region: string, accountId: string): string {
 
 function appUrl(path: string): string {
   return path.startsWith("http") ? path : `${env.NEXT_PUBLIC_APP_URL}${path}`;
-}
-
-// Only accept a same-origin relative path as the post-login destination, so a
-// crafted `callbackURL` can never turn sign-in into an open redirect. Reject
-// `//host` and `/\host` (browsers treat the backslash form as protocol-relative)
-// and any backslash anywhere.
-function safePath(raw: string | undefined): string {
-  return raw &&
-    raw.startsWith("/") &&
-    !raw.startsWith("//") &&
-    !raw.includes("\\")
-    ? raw
-    : "/";
 }
 
 /**
@@ -111,13 +101,17 @@ export function wargaming(): BetterAuthPlugin {
         "/callback/wargaming/:nonce",
         {
           method: "GET",
-          // `account_id`/`expires_at` are also appended by WG but are NOT read
-          // from here — they are unsigned and forgeable, so identity is taken
-          // from the verified token below, never from the incoming URL.
+          // `account_id`, `nickname` and `expires_at` are also appended by WG
+          // but are deliberately NOT declared here: they are unsigned and
+          // therefore the caller's to choose, so both halves of the identity
+          // are taken from the verified token below rather than from the URL
+          // it arrived on. The nickname matters as much as the id: it is the
+          // display name the community tank ratings, the supporter wall and
+          // the video submissions print, so reading it here let anyone holding
+          // a token of their own sign up under someone else's name.
           query: z.object({
             status: z.string().optional(),
             access_token: z.string().optional(),
-            nickname: z.string().optional(),
           }),
         },
         async (ctx) => {
@@ -153,7 +147,7 @@ export function wargaming(): BetterAuthPlugin {
           if (!nonce || ctx.params.nonce !== nonce) {
             throw ctx.redirect(appUrl("/?auth=error"));
           }
-          const { status, access_token, nickname } = ctx.query;
+          const { status, access_token } = ctx.query;
           if (!isRegion(region) || status !== "ok" || !access_token) {
             throw ctx.redirect(appUrl("/?auth=error"));
           }
@@ -177,13 +171,25 @@ export function wargaming(): BetterAuthPlugin {
           if (!verified) throw ctx.redirect(appUrl("/?auth=error"));
           const accountId = String(verified.account_id);
           const uid = `${region}-${accountId}`;
+          // The display name, from the account id WG just confirmed the token
+          // is bound to. Null when neither WG nor our own table could name it,
+          // and the URL's own `nickname` is never the fallback for that.
+          const name = await resolveVerifiedNickname(region, verified.account_id);
           const result = await handleOAuthUserInfo(ctx, {
             userInfo: {
               id: uid,
               email: synthEmail(region, accountId),
-              name: nickname ?? `Player ${accountId}`,
+              name: name ?? `Player ${accountId}`,
               emailVerified: true,
             },
+            // Better Auth writes `name` only at signup unless told otherwise,
+            // so without this a player who renames in the game keeps the name
+            // they signed up under for good, which the top bar then links to:
+            // a nickname they no longer hold, and one a stranger may since
+            // have reclaimed. Gated on a resolved name so a WG blip refreshes
+            // nothing rather than overwriting a good stored name with the
+            // `Player <id>` placeholder below.
+            overrideUserInfo: name !== null,
             account: {
               providerId: PROVIDER_ID,
               accountId: uid,
@@ -196,6 +202,19 @@ export function wargaming(): BetterAuthPlugin {
             throw ctx.redirect(appUrl("/?auth=error"));
           }
           await setSessionCookie(ctx, result.data);
+          // Read the garage with the token WG just confirmed, which is the one
+          // moment we are certain to hold a live one. Deliberately not awaited:
+          // this is a per-vehicle WG call whose retry budget runs to minutes,
+          // and the player is sitting on a redirect. A failure costs nothing
+          // (the profile keeps saying the garage is unverified) and the nightly
+          // pass picks the account up anyway.
+          void syncPlayerGarage({
+            region,
+            accountId: verified.account_id,
+            accessToken: verified.access_token,
+          }).catch((err) => {
+            console.error("[auth.wargaming] garage sync failed:", err);
+          });
           // Remember the region for the next login, now that WG has actually
           // authenticated it. Writing it when the player clicked a region in
           // the picker would record an attempt instead: someone who picks the

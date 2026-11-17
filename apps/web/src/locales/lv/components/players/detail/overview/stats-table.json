@@ -2,7 +2,7 @@
   "stat": "Statistika",
   "rows": {
     "battles": "Kaujas",
-    "tier": "Līmenis",
+    "tier": "Vid. līmenis",
     "wins": "Uzvaras",
     "losses": "Zaudējumi",
     "draws": "Neizšķirti",
@@ -20,7 +20,7 @@
     "experience": "Pieredze",
     "hit-rate": "Padevība",
     "personal-rating": "Personīgais reitings",
-    "wtr": "World of Tanks vērtējums",
+    "wtr": "World of Tanks reitings",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

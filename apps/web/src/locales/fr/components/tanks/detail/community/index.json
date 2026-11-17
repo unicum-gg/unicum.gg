@@ -1,15 +1,15 @@
 {
   "axis-by-axis": "Axe par axe",
   "by-server": "Par serveur",
-  "community-verdict": "Verdict de la communauté",
+  "community-verdict": "Avis de la communauté",
   "every-server-one-average": "Tous les serveurs, une seule moyenne",
   "n-shown": ", {count} affichés",
   "opinion": "{count, plural, one {# avis} other {# avis}}",
   "opinion-next-to-win-rate": "Avis par rapport au taux de victoires, au rang {tier}",
-  "rate-the": "Notez ce char : {tankName}",
+  "rate-the": "Que pensez-vous du {tankName} ?",
   "reputation-against-results": "Réputation face aux résultats",
   "same-tank-different-metas": "Un même char, des métas différentes",
   "the-same-tank-by-how": "Le même char, selon les performances du votant",
-  "what-players-wrote": "Ce que les joueurs ont écrit",
+  "what-players-wrote": "Ce qu’ont écrit les joueurs",
   "who-is-saying-it": "Qui le dit"
 }

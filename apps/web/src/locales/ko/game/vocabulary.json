@@ -13,6 +13,18 @@
     "story_mode": "스토리 모드",
     "training": "훈련"
   },
+  "vehicle-modes": {
+    "travel": "이동",
+    "siege": "공성",
+    "rapid": "신속",
+    "single": "단일",
+    "salvo": "일제 사격",
+    "standard": "기준",
+    "calibrated": "보정됨",
+    "full": "전체",
+    "single-charge": "단일 충전",
+    "turbine": "터빈"
+  },
   "player-modes": {
     "overall": "무작위 전투",
     "skirmish": "쟁탈전",
@@ -22,11 +34,21 @@
     "cw-x": "클랜전 X",
     "cw-viii": "클랜전 VIII",
     "cw-vi": "클랜전 VI",
-    "steel-hunter": "배틀 로얄",
-    "onslaught": "격전"
+    "onslaught": "격전",
+    "rampage": "무한 결사전",
+    "clan": "클랜 전투",
+    "company": "전차 중대",
+    "team": "팀 전투",
+    "permanent-teams": "상설 팀",
+    "historical": "역사 전투"
+  },
+  "tank-modes": {
+    "globalmap": "세계 지도",
+    "ranked_10x10": "순위 전투 10x10"
   },
   "stronghold-tiers": {
     "advances": "원정",
+    "t11": "쟁탈전 T11",
     "t10": "쟁탈전 T10",
     "t8": "쟁탈전 T8",
     "t6": "쟁탈전 T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "원정",
+    "t11": "쟁탈전 XI",
     "t10": "쟁탈전 X",
     "t8": "쟁탈전 VIII",
     "t6": "쟁탈전 VI"
@@ -108,9 +131,14 @@
     "complete": "완료"
   },
   "onslaught-tiers": {
-    "legend": "레전드",
+    "iron": "아이언",
+    "bronze": "브론즈",
+    "silver": "실버",
+    "gold": "골드",
     "champion": "챔피언",
-    "crest": "{mode} {tier}"
+    "legend": "레전드",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "중전차",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "월드 오브 탱크 레이팅",
     "common-test": "공통 테스트",
     "tournaments": "토너먼트"
+  },
+  "resources": {
+    "free-experience": "자유 경험치",
+    "combat-experience": "일반 경험치"
   },
   "marks": {
     "1": "1 마크",

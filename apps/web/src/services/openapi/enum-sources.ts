@@ -8,6 +8,10 @@
 // takes the deep-path exception.)
 import { RatingMetric } from "@unicum.gg/shared/constants/rating";
 import { RatingColor } from "@unicum.gg/shared/wot/ratings";
+import {
+  RatingScale,
+  RatingScaleUnit,
+} from "@unicum.gg/shared/wot/rating-scales";
 import { GlossaryCategory } from "@unicum.gg/shared/glossary/category";
 import { GlossaryLinkTarget } from "@unicum.gg/shared/glossary/links";
 import { MapGameMode } from "@unicum.gg/shared/wot/maps/game-modes";
@@ -15,16 +19,30 @@ import { MapCamouflage } from "@unicum.gg/shared/wot/maps/camouflage";
 import { BattleType } from "@unicum.gg/shared/wot/maps/battle-types";
 import { ClanBoard } from "@unicum.gg/shared/clans/badges";
 import {
+  ManeuversBoardKind,
+  ManeuversOrder,
+  ManeuversSort,
+} from "@unicum.gg/shared/wot/maneuvers-query";
+import {
   StrongholdPeriod,
   StrongholdSort,
   StrongholdTier,
 } from "@unicum.gg/shared/constants/stronghold";
 import { MarkWindow } from "@unicum.gg/shared/players/mark-progress";
 import { SessionGranularity } from "@unicum.gg/shared/players/sessions";
+import { BattleResultFilter } from "@unicum.gg/shared/players/battle-filters";
+import { ActivityWindow } from "@unicum.gg/shared/wot/player-activity";
 import { ServerStatsRange } from "@unicum.gg/shared/wot/server-stats";
 import { SpawnDirection } from "@unicum.gg/shared/wot/tanks/videos";
 import { TankClient } from "@unicum.gg/shared/wot/tanks/common-test";
 import { PaintLock } from "@unicum.gg/shared/wot/paint-lock";
+import {
+  LoadoutItemKind,
+  LoadoutMode,
+} from "@unicum.gg/shared/wot/loadout-stats";
+import { MapFinishReason } from "@unicum.gg/shared/wot/maps/statistics";
+import { TankBattleMode } from "@unicum.gg/shared/wot/tank-modes";
+import { LanguageSource } from "@unicum.gg/shared/wot/language-flags";
 import { TankAxis } from "@unicum.gg/shared/wot/tank-spec-fields";
 import {
   BattleFormat,
@@ -37,6 +55,7 @@ import {
   TankReviewStatus,
   VoterBracket,
 } from "@unicum.gg/shared/db/schema/tank-ratings";
+import { MapRatingAxis } from "@unicum.gg/shared/db/schema/map-ratings";
 import {
   RatingBlock,
   RatingConsensus,
@@ -78,6 +97,8 @@ export const OPENAPI_ENUM_SOURCES = {
   REGION: [...REGIONS],
   METRIC: Object.values(RatingMetric),
   RATING_COLOR: Object.values(RatingColor),
+  RATING_SCALE: Object.values(RatingScale),
+  RATING_SCALE_UNIT: Object.values(RatingScaleUnit),
   PLAYER_PERIOD: Object.values(TopPlayersPeriod),
   CLAN_PERIOD: Object.values(TopClansPeriod),
   MAP_MODE: Object.values(MapGameMode),
@@ -93,16 +114,24 @@ export const OPENAPI_ENUM_SOURCES = {
   SPAWN_DIRECTION: Object.values(SpawnDirection),
   TANK_CLIENT: Object.values(TankClient),
   PAINT_LOCK: Object.values(PaintLock),
+  LOADOUT_ITEM_KIND: Object.values(LoadoutItemKind),
+  LOADOUT_MODE: Object.values(LoadoutMode),
+  MAP_FINISH_REASON: Object.values(MapFinishReason),
+  LANGUAGE_SOURCE: Object.values(LanguageSource),
   TANK_AXIS: Object.values(TankAxis),
+  TANK_BATTLE_MODE: Object.values(TankBattleMode),
   VOTER_BRACKET: Object.values(VoterBracket),
   TANK_RATING_AXIS: Object.values(TankRatingAxis),
+  MAP_RATING_AXIS: Object.values(MapRatingAxis),
   TANK_REVIEW_STATUS: Object.values(TankReviewStatus),
   RATING_CONSENSUS: Object.values(RatingConsensus),
   RATING_BLOCK: Object.values(RatingBlock),
   REVIEW_OUTCOME: Object.values(ReviewOutcome),
   SESSION_GRANULARITY: Object.values(SessionGranularity),
+  BATTLE_RESULT_FILTER: Object.values(BattleResultFilter),
   MARK_WINDOW: Object.values(MarkWindow),
   SERVER_STATS_RANGE: Object.values(ServerStatsRange),
+  ACTIVITY_WINDOW: Object.values(ActivityWindow),
   VEHICLE_TYPE: Object.values(VehicleType),
   FEEDBACK_TOPIC: Object.values(FeedbackTopic),
   FEEDBACK_SENTIMENT: Object.values(FeedbackSentiment),
@@ -112,6 +141,9 @@ export const OPENAPI_ENUM_SOURCES = {
   TOURNAMENT_GAME_MODE: Object.values(TournamentGameMode),
   TOURNAMENT_BRACKET_TYPE: Object.values(BracketType),
   TOURNAMENT_TEAM_STATUS: Object.values(TournamentTeamStatus),
+  MANEUVERS_BOARD: Object.values(ManeuversBoardKind),
+  MANEUVERS_SORT: Object.values(ManeuversSort),
+  MANEUVERS_ORDER: Object.values(ManeuversOrder),
 } satisfies Record<string, readonly string[]>;
 
 /** Marker value a schema's `x-enum-source` may name. A typo is a compile error

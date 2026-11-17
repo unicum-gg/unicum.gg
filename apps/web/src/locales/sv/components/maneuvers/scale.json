@@ -1,0 +1,11 @@
+{
+  "description": {
+    "players": "Kolumnen med Ärepoäng är färgad efter hur högt en plats ligger bland alla rankade spelare, på samma percentiler som webbplatsens övriga betygsskalor. Platserna nedan följer topplistan när den fylls.",
+    "clans": "Kolumnen med Ärepoäng är färgad efter hur högt en plats ligger bland alla rankade klaner, på samma percentiler som webbplatsens övriga betygsskalor. Platserna nedan följer topplistan när den fylls."
+  },
+  "share": "Ställning",
+  "places": "Placeringar",
+  "top": "Bästa {share}",
+  "rest": "Resten",
+  "range": "{from} till {to}"
+}

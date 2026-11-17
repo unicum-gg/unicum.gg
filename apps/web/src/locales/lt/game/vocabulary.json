@@ -13,6 +13,18 @@
     "story_mode": "Istorijos režimas",
     "training": "Treniruotės"
   },
+  "vehicle-modes": {
+    "travel": "Važiavimas",
+    "siege": "Apgultis",
+    "rapid": "Spartusis",
+    "single": "Vienas",
+    "salvo": "Salvė",
+    "standard": "Standartinis",
+    "calibrated": "Kalibruotas",
+    "full": "Pilnas",
+    "single-charge": "Vieno įkrovimo",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Atsitiktinės kovos",
     "skirmish": "Išpuolis",
@@ -22,11 +34,21 @@
     "cw-x": "Klanų karai X",
     "cw-viii": "Klanų karai VIII",
     "cw-vi": "Klanų karai VI",
-    "steel-hunter": "Plieninis medžiotojas",
-    "onslaught": "Prasiveržimas"
+    "onslaught": "Prasiveržimas",
+    "rampage": "Siautėjimas",
+    "clan": "Klanų mūšiai",
+    "company": "Tankų kuopa",
+    "team": "Komandiniai mūšiai",
+    "permanent-teams": "Nuolatinės komandos",
+    "historical": "Istoriniai mūšiai"
+  },
+  "tank-modes": {
+    "globalmap": "Globalus žemėlapis",
+    "ranked_10x10": "Reitinguojami mūšiai 10x10"
   },
   "stronghold-tiers": {
     "advances": "Puolimai",
+    "t11": "Išpuolis T11",
     "t10": "Susirėmimas T10",
     "t8": "Susirėmimas T8",
     "t6": "Susirėmimas T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Puolimai",
+    "t11": "Susirėmimas XI",
     "t10": "Susirėmimas X",
     "t8": "Susirėmimas VIII",
     "t6": "Susirėmimas VI"
@@ -108,9 +131,14 @@
     "complete": "Įvykdyta"
   },
   "onslaught-tiers": {
-    "legend": "Legenda",
+    "iron": "Geležis",
+    "bronze": "Bronza",
+    "silver": "Sidabras",
+    "gold": "Auksas",
     "champion": "Čempionas",
-    "crest": "{mode} {tier}"
+    "legend": "Legenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Sunkusis",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks reitingas",
     "common-test": "Bendras testas",
     "tournaments": "Turnyrai"
+  },
+  "resources": {
+    "free-experience": "Laisvoji patirtis",
+    "combat-experience": "Kovinė patirtis"
   },
   "marks": {
     "1": "1 Markas",

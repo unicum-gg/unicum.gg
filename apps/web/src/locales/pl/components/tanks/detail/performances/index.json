@@ -1,7 +1,7 @@
 {
   "assists": "Asysty",
   "avg-battles": "Średnia liczba bitw",
-  "avg-damage": "Średnie obrażenia",
+  "avg-damage": "Średnie uszkodzenia",
   "best-players-on-ranked-by": "Najlepsi gracze czołgu {shortName} w regionie {region}, sklasyfikowani według oceny gry jednym czołgiem (min. 100 bitew tym czołgiem).",
   "blocked": "Blokowane",
   "by": "według",
@@ -13,7 +13,7 @@
   "exp-spots-wn8": "Oczek. wykrycia (WN8)",
   "exp-spots-wnx": "Oczek. wykrycia (WNX)",
   "exp-win-rate-wn8": "Oczek. współczynnik zwycięstw (WN8)",
-  "expected-values": "Wartości oczekiwane: {name}",
+  "expected-values": "Wartości oczekiwane dla czołgu {tank}",
   "hit": "Celność %",
   "how-the-average-performs": "Jakie wyniki osiąga przeciętny monitorowany gracz z regionu {region}, grając czołgiem {tank} ({players} graczy",
   "kdr": "KDR",
@@ -21,11 +21,11 @@
   "pen": "Przenikliwość %",
   "player-wr": "WR gracza",
   "reference-targets-for-an-average": "Wartości odniesienia dla przeciętnej bitwy tym czołgiem. Przekrocz je, a twoje WN8 / WNX wzrosną powyżej 50%.",
-  "server-average": "Serwer {name}: średnia",
+  "server-average": "Średnia osiągów czołgu {tank}",
   "spots": "Spoty",
   "survival": "Przeżycie",
   "tank-id-expected-values-are": "Czołg, ID: {tankId}. Wartości oczekiwane pochodzą ze społecznościowych zbiorów danych WN8 / WNX i są automatycznie odświeżane.",
-  "top-tank-players-by": "Najlepsi gracze czołgu {tank} według {by}: {metric}",
-  "win-rate": "Wskaźnik zwycięstw",
+  "top-tank-players-by": "Najlepsi gracze czołgu {tank} {by} {metric}",
+  "win-rate": "Współczynnik zwycięstw",
   "with-battles": ", {battles} bitew, min. 100 na gracza"
 }

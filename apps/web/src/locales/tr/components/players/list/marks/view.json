@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "En çok <accent>{marks}</accent>",
+    "language": "{language} oyuncular arasında en çok <accent>{marks}</accent>"
+  },
+  "intro": {
+    "all": "{region} oyuncular arasında, {marks} olan en fazla topa sahip olanlar, seviyeye göre ayrılmıştır (minimum {battles} savaş).",
+    "language": "Çıkarılan klan geçmişi dil kümesinde {language} bulunan ve {marks} olan en fazla topa sahip {region} oyuncular.",
+    "strict": "Çıkarılan klan geçmişi dili yalnızca {language} olan ve {marks} olan en fazla topa sahip {region} oyuncular."
+  },
+  "board": {
+    "all": "{marks} sayısına göre en iyi {count} oyuncu",
+    "language": "{marks} sayısına göre en iyi {count} oyuncu ({language})",
+    "strict": "{marks} sayısına göre en iyi {count} oyuncu (yalnızca {language})"
+  },
+  "coverage": {
+    "title": "Bu tablonun kapsadığı şeyler",
+    "body": "{marksName}, Wargaming’in herkese açık API’sinde yer almadığından, bunları oyun portalından her seferinde bir hesap olmak üzere okuyoruz. Bu tablo, savaş tabanını geçen {tracked} hesap arasından garajını okuduğumuz {measured} hesabı sıralar. Hiç kimsenin aramadığı bir oyuncu tabloda son sırada değil, tabloda yer almaz.",
+    "freshness": "Bu sayıların arkasındaki en yeni gözlem {newest}, en eski gözlem ise {oldest} tarihli.",
+    "profile": "Her sıralamadaki gösterilen oyuncular, oynadıktan sonraki bir saat içinde yeniden okunur, böylece tablonun üst kısmı oyunu takip eder. Daha alt sıralarda bir garaj, biri o profili açtığında okunur. Yeni bir oyuncuyu bu tabloya ekleyen de budur. Bir sayının üzerine gelerek ne zaman okunduğunu görebilirsiniz."
+  }
+}

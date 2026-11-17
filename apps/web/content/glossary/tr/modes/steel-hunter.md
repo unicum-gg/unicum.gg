@@ -1,17 +1,15 @@
 ---
-term: Steel Hunter
+term: Çelik Avcısı
 aliases:
   - battle royale
   - SH
 related:
-  - hr
+  - rampage
   - random-battles
-links:
-  - target: steel-hunter
 ---
 
-Battle royale modu, daralan bir haritada özel olarak geliştirilebilen araçlarla yapılan bir savaştır; burada sıralama, hasar kadar önemlidir.
+Hasar kadar maç sıralamasının da önemli olduğu, küçülen bir haritada özel ve geliştirilebilir araçlarla savaşılan bir battle royale modudur.
 
-Steel Hunter, oyuncuları tek başına veya küçük takımlar halinde, zayıf bir versiyona sahip özel bir araç ile büyük bir haritaya atar. Eşya toplamak, savaş sırasında aracı geliştirir, kapanan bir fırtına oynanabilir alanı daraltır ve son sağ kalan oyuncu kazanır.
+Çelik Avcısı, oyuncuları tek başlarına veya iki oyunculu Takımlar hâlinde, sekiz özel aracın zayıf bir sürümüyle geniş bir haritaya bırakır ve her ülkenin bir aracı vardır. Ganimet ve hasar, aracı savaş sırasında I. seviyeden VII. seviyeye yükseltir, tehlikeli bölgeler oynanabilir alanı daraltır ve hayatta kalan son oyuncu kazanır.
 
-Alışılmış istatistiklerin hiçbiri aktarılmaz. Araçlar sadece bu modda mevcuttur, hasar uzun bir oyuna yayıldığı için hayatta kalmak, son çembere ulaşmak için yapılan tek bir dövüşten daha değerlidir; bu nedenle kendi ölçeğinde değerlendirilir.
+**Burada veya başka herhangi bir yerde bu moda ait istatistik yoktur.** Wargaming, herkese açık arayüzlerinin hiçbirinde Çelik Avcısı için bir veri bloğu yayımlamaz: mod, hesap başına istatistiklerde yer almaz ve sekiz aracının da API tarafından sunulan araç başına mod dökümlerinin tamamında savaş sayısı sıfırdır. Bu nedenle bu maddede modun kurallarına ilişkin sayılar bulunurken oyuncularına ilişkin hiçbir sayı yoktur. Hiçbir veriden sıralama oluşturulamaz ve bu sitenin Ekim 2026'ya kadar bu ad altında yayımladığı sıralama, aslında tamamen farklı bir modun kayıtlarını okuyordu. Bkz. Hücum.

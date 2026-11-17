@@ -1,0 +1,21 @@
+{
+  "title-live": "Dosadašnji tijek utrke",
+  "title-ended": "Kako je utrka prošla",
+  "cutoff": {
+    "players": "Prag za zaradu vozila",
+    "clans": "Prag za zaradu zlata"
+  },
+  "ranked": {
+    "players": "Rangirani igrači",
+    "clans": "Rangirani klanovi"
+  },
+  "fame-points": "Bodovi slave",
+  "no-curve": "Krivulja počinje nakon što je ljestvica zabilježena dvaput.",
+  "last-evening": "+{points} tijekom posljednje večeri",
+  "projected": {
+    "players": "Predviđeni prag na kraju",
+    "clans": "Predviđeni prag zlata na kraju"
+  },
+  "projected-range": "Vjerojatno između {low} i {high}",
+  "projected-pending": "Predviđeno nakon praćenja {count} večeri"
+}

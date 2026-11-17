@@ -8,33 +8,54 @@
     "servers": "Servers"
   },
   "links": {
-    "top-players": {
-      "label": "Najbolji igrači",
-      "description": "Ранг-листа играча за све време"
+    "advances": {
+      "description": "Ранг-листа 15 на 15 нивоа X"
+    },
+    "all-maps": {
+      "label": "Sve mape",
+      "description": "Свака мапа у игри"
+    },
+    "all-tournaments": {
+      "label": "Turniri",
+      "description": "Сваки турнир, отворен и завршен"
+    },
+    "battle-type": {
+      "description": "{type} mape"
+    },
+    "map-changes": {
+      "label": "Промене",
+      "description": "Прераде мапа по ажурирању"
+    },
+    "map-community": {
+      "label": "Оцене заједнице",
+      "description": "Оценили igrači poslato тамо"
+    },
+    "players-marks": {
+      "description": "Ко има највише topova са три ознаке"
+    },
+    "players-maneuvers": {
+      "description": "Пласман Poena slave у догађају Утврђење"
+    },
+    "clans-maneuvers": {
+      "description": "Пласман кланова у догађају Утврђење"
     },
     "players-onslaught": {
       "description": "Ранг-листа рангираног Juriš-а"
     },
-    "players-steel-hunter": {
-      "description": "Ранг-листа battle royale режима"
-    },
-    "top-clans": {
-      "label": "Najbolji klanovi",
-      "description": "Ранг-листа кланова за све време"
+    "servers-population": {
+      "label": "Populacija servera",
+      "description": "Играчи на мрежи, сада и кроз време"
     },
     "stronghold": {
       "description": "Ladder za čarke"
     },
-    "advances": {
-      "description": "Ранг-листа 15 на 15 нивоа X"
+    "tank-changes": {
+      "label": "Промене",
+      "description": "Побољшања и слабљења по ажурирању"
     },
-    "tank-performances": {
-      "label": "Performanse",
-      "description": "Проценат победа и штета по тенку"
-    },
-    "tank-specs": {
-      "label": "Specifikacije",
-      "description": "Статистика за сваки тенк"
+    "tank-community": {
+      "label": "Ocene zajednice",
+      "description": "Оцењено од играча који их поседују"
     },
     "tank-economics": {
       "label": "Ekonomija",
@@ -46,36 +67,28 @@
     "tank-mom": {
       "description": "Прагови значке мајсторства"
     },
-    "tank-changes": {
-      "label": "Промене",
-      "description": "Побољшања и слабљења по ажурирању"
+    "tank-performances": {
+      "label": "Performanse",
+      "description": "Проценат победа и штета по тенку"
     },
-    "tank-community": {
-      "label": "Ocene zajednice",
-      "description": "Оцењено од играча који их поседују"
+    "tank-specs": {
+      "label": "Specifikacije",
+      "description": "Статистика за сваки тенк"
     },
     "tank-videos": {
       "label": "Videi",
       "description": "Снимци партија из заједнице"
     },
-    "all-tournaments": {
-      "label": "Turniri",
-      "description": "Сваки турнир, отворен и завршен"
+    "top-clans": {
+      "label": "Najbolji klanovi",
+      "description": "Ранг-листа кланова за све време"
     },
-    "all-maps": {
-      "label": "Sve mape",
-      "description": "Свака мапа у игри"
+    "top-players": {
+      "label": "Najbolji igrači",
+      "description": "Ранг-листа играча за све време"
     },
-    "map-changes": {
-      "label": "Промене",
-      "description": "Прераде мапа по ажурирању"
-    },
-    "battle-type": {
-      "description": "{type} mape"
-    },
-    "servers-population": {
-      "label": "Populacija servera",
-      "description": "Играчи на мрежи, сада и кроз време"
+    "players-rampage": {
+      "description": "Ko ima najviši rang u režimu Boj do poslednjeg."
     }
   }
 }

@@ -1,13 +1,20 @@
 import { Interpolate } from "@/components/interpolate";
 import { getTranslation } from "@/lib/translations.server";
 import {
+  DEFAULT_ACTIVITY_WINDOW,
+  type ModeEconomy,
+  type PlayerActivity,
   type PlayerDistribution,
   type ServerComparison,
   type ServerStats,
   ServerStatsRange,
   type TierWinrate,
 } from "@unicum.gg/shared";
-import { REGION_EMOJI, REGION_LABEL, type Region } from "@unicum.gg/wargaming";
+import {
+  REGION_EMOJI,
+  REGION_LABEL,
+  type ServedRegion,
+} from "@unicum.gg/wargaming";
 import {
   Panel,
   PanelContent,
@@ -16,11 +23,13 @@ import {
   PanelTitle,
 } from "@/components/panel";
 import { buildSafe, unicum } from "@/services/sdk";
+import { ActivityPanel } from "./activity-panel";
 import { BattleShares } from "./battle-shares";
 import { ServersDashboard } from "./dashboard";
 import { DistributionPanel } from "./distribution-panel";
 import { formatMoment } from "./format";
 import { ServersLiveHeader } from "./live-header";
+import { ModeEconomyPanel } from "./mode-economy";
 import { TierWinratePanel } from "./tier-winrate";
 
 /**
@@ -38,7 +47,7 @@ const DEFAULT_RANGE = ServerStatsRange.Day;
 /** What a build with no database (or a failed endpoint) prerenders: an empty
  * shell that heals on its first revalidation, like every other `buildSafe`
  * fallback on the site. */
-function emptyStats(region: Region): ServerStats {
+function emptyStats(region: ServedRegion): ServerStats {
   return {
     region,
     range: DEFAULT_RANGE,
@@ -52,37 +61,61 @@ function emptyStats(region: Region): ServerStats {
     allTimePeak: null,
     rhythm: [],
     since: null,
+    until: null,
   };
 }
 
-export async function ServersView({ region, locale }: { region: Region; locale: string }) {
+export async function ServersView({
+  region,
+  locale,
+}: {
+  region: ServedRegion;
+  locale: string;
+}) {
   const { t } = await getTranslation("components/servers/index", locale);
-  const [stats, comparison, distribution, tierWinrate] = await Promise.all([
-    buildSafe(
-      () => unicum.region(region).server.stats(DEFAULT_RANGE),
-      emptyStats(region) as Parameters<typeof buildSafe>[1],
-    ) as Promise<ServerStats>,
-    buildSafe(() => unicum.servers.compare(DEFAULT_RANGE), {
-      range: DEFAULT_RANGE,
-      regions: [],
-    }) as Promise<ServerComparison>,
-    // The endpoint answers 404 until the hourly cron has run for this region,
-    // which is a state the page can render rather than an error it should fail
-    // on, so the whole call degrades to null. A blip degrades the same way: the
-    // rest of the page is about live population and does not depend on this.
-    unicum
-      .region(region)
-      .players.distribution()
-      .then((d) => d as unknown as PlayerDistribution)
-      .catch(() => null),
-    // Same deal: 404 until the nightly pass has rebuilt the grid for this
-    // region, which is a state the page renders by leaving the panel out.
-    unicum
-      .region(region)
-      .players.winrateByTier()
-      .then((g) => g as unknown as TierWinrate)
-      .catch(() => null),
-  ]);
+  const [stats, comparison, distribution, tierWinrate, activity, modeEconomy] =
+    await Promise.all([
+      buildSafe(
+        () => unicum.region(region).server.stats(DEFAULT_RANGE),
+        emptyStats(region),
+      ) as Promise<ServerStats>,
+      buildSafe(() => unicum.servers.compare(DEFAULT_RANGE), {
+        range: DEFAULT_RANGE,
+        regions: [],
+      }) as Promise<ServerComparison>,
+      // The endpoint answers 404 until the hourly cron has run for this region,
+      // which is a state the page can render rather than an error it should fail
+      // on, so the whole call degrades to null. A blip degrades the same way: the
+      // rest of the page is about live population and does not depend on this.
+      unicum
+        .region(region)
+        .players.distribution()
+        .then((d) => d as unknown as PlayerDistribution)
+        .catch(() => null),
+      // Same deal: 404 until the nightly pass has rebuilt the grid for this
+      // region, which is a state the page renders by leaving the panel out.
+      unicum
+        .region(region)
+        .players.winrateByTier()
+        .then((g) => g as unknown as TierWinrate)
+        .catch(() => null),
+      // Same deal again: 404 until the hourly cron has recorded this region, and
+      // the series itself is empty for its first day, which the panel states
+      // rather than hides.
+      unicum
+        .region(region)
+        .players.activity(DEFAULT_ACTIVITY_WINDOW)
+        .then((a) => a as unknown as PlayerActivity)
+        .catch(() => null),
+      // Same deal once more: 404 until the hourly pass has aggregated this
+      // region's recorded battles, and a region with too few of them has no
+      // row worth reading, which leaves the panel out too.
+      unicum
+        .region(region)
+        .modesEconomy()
+        .then((e) => e as unknown as ModeEconomy)
+        .catch(() => null),
+    ]);
 
   const label = REGION_LABEL[region];
 
@@ -106,13 +139,15 @@ export async function ServersView({ region, locale }: { region: Region; locale: 
             />
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-fd-muted-foreground">
-            {t("how-many-players-are-on", { label })}</p>
+            {t("how-many-players-are-on", { label })}
+          </p>
           <div className="mt-8">
             <ServersLiveHeader
               region={region}
               fallbackTotal={stats.current}
               fallbackClusters={stats.clusters}
               rhythm={stats.rhythm}
+              until={stats.until}
             />
           </div>
         </PanelContent>
@@ -137,17 +172,36 @@ export async function ServersView({ region, locale }: { region: Region; locale: 
 
           <Panel>
             <PanelHeader>
-              <PanelTitle>{t("where-battles-are-fought", { label })}</PanelTitle>
+              <PanelTitle>
+                {t("where-battles-are-fought", { label })}
+              </PanelTitle>
             </PanelHeader>
             {/* Like the distribution panel: the sections carry their own
                 padding so their dividing rules reach the panel's borders. */}
             <PanelContent className="p-0">
-              <BattleShares locale={locale}
+              <BattleShares
+                locale={locale}
                 byTier={distribution.byTier}
                 byType={distribution.byType}
               />
             </PanelContent>
           </Panel>
+        </>
+      ) : null}
+
+      {activity ? (
+        <>
+          <PanelSeparator />
+
+          <ActivityPanel activity={activity} region={region} />
+        </>
+      ) : null}
+
+      {modeEconomy && modeEconomy.rows.length > 0 ? (
+        <>
+          <PanelSeparator />
+
+          <ModeEconomyPanel economy={modeEconomy} region={region} />
         </>
       ) : null}
 
@@ -169,11 +223,12 @@ export async function ServersView({ region, locale }: { region: Region; locale: 
                 configuration. */}
             {t("we-record-it")}{" "}
             {stats.since
-              ? t("series-starts", { at: formatMoment(stats.since, "UTC", locale) })
+              ? t("series-starts", {
+                  at: formatMoment(stats.since, "UTC", locale),
+                })
               : t("recording-just-started")}
           </p>
-          <p className="mt-2">
-            {t("wargaming-names-a-region-s")}</p>
+          <p className="mt-2">{t("wargaming-names-a-region-s")}</p>
         </PanelContent>
       </Panel>
     </div>

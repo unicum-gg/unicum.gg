@@ -24,14 +24,29 @@ export function TopBar({ feedbackEnabled }: { feedbackEnabled: boolean }) {
   return (
     <div className="border-b border-fd-border bg-fd-background">
       <div className="mx-auto w-full max-w-7xl">
-        <div className="relative flex h-9 items-center justify-between gap-3 border-x border-fd-border px-4 text-xs">
-          <PlayersOnline />
-          <div className="flex items-center gap-3">
-            {/* /support is also linked from the footer and the nav "More" menu;
-                the persistent top-bar CTA doesn't need to prefetch it too. */}
+        <div className="relative flex h-9 items-center justify-between gap-2 border-x border-fd-border px-4 text-xs sm:gap-3">
+          {/* The slot stays even when the counter has nothing to show, so
+              `justify-between` still has a left edge to push the right-hand
+              group against. Without it, a Wargaming outage moves "Support
+              us" and the login widget across to the other side of the
+              strip, which reads as a different page rather than as a
+              missing number. */}
+          <div className="shrink-0">
+            <PlayersOnline />
+          </div>
+          {/* `min-w-0` so the signed-in nickname is what truncates when the
+              strip runs out of room, rather than the row overflowing the page
+              and taking the horizontal scrollbar with it. */}
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            {/* /support is also linked from the footer; the persistent
+                top-bar CTA doesn't need to prefetch it too. It is the only
+                place the navigation offers it, the "More" menu included.
+                Said here for years and never actually set, so the page was
+                still fetching the whole of /support on every view. */}
             <Link
               href={ROUTES.SUPPORT}
-              className="shrink-0 font-medium text-brand transition-opacity hover:opacity-80"
+              prefetch="intent"
+              className="shrink-0 font-medium text-brand-strong transition-opacity hover:opacity-80"
             >
               {t("support")}
             </Link>

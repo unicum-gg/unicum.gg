@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Преглед",
     "tanks": "Танкове",
+    "battles": "Битки",
     "sessions": "Сесии",
     "achievements": "Постижения",
     "tournaments": "Турнири",
     "value": "Стойност"
   },
   "section-count": "{section} ({count})",
-  "beta": "бета"
+  "beta": "бета",
+  "battles-private": "Скрит списък"
 }

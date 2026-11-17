@@ -13,6 +13,18 @@
     "story_mode": "Сюжетен режим",
     "training": "Обучение"
   },
+  "vehicle-modes": {
+    "travel": "Пътуване",
+    "siege": "Обсада",
+    "rapid": "Бърз",
+    "single": "единичен",
+    "salvo": "Залп",
+    "standard": "Стандарт",
+    "calibrated": "Калибриран",
+    "full": "Пълен",
+    "single-charge": "Единичен заряд",
+    "turbine": "Турбина"
+  },
   "player-modes": {
     "overall": "Случайни битки",
     "skirmish": "Схватка",
@@ -22,11 +34,21 @@
     "cw-x": "Кланови войни X",
     "cw-viii": "Кланови войни VIII",
     "cw-vi": "Кланови войни VI",
-    "steel-hunter": "Стоманен ловец",
-    "onslaught": "Атака"
+    "onslaught": "Атака",
+    "rampage": "Буйство",
+    "clan": "Кланови битки",
+    "company": "Танкова рота",
+    "team": "Отборни битки",
+    "permanent-teams": "Постоянни отбори",
+    "historical": "Исторически битки"
+  },
+  "tank-modes": {
+    "globalmap": "Глобална карта",
+    "ranked_10x10": "Битки за Класацията 10x10"
   },
   "stronghold-tiers": {
     "advances": "Настъпления",
+    "t11": "Схватка T11",
     "t10": "Схватка T10",
     "t8": "Схватка T8",
     "t6": "Схватка T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Настъпления",
+    "t11": "Схватка XI",
     "t10": "Схватка X",
     "t8": "Схватка VIII",
     "t6": "Схватка VI"
@@ -108,9 +131,14 @@
     "complete": "Изпълнено"
   },
   "onslaught-tiers": {
-    "legend": "Легенда",
+    "iron": "Желязо",
+    "bronze": "Бронз",
+    "silver": "Сребро",
+    "gold": "Злато",
     "champion": "Шампион",
-    "crest": "{mode} {tier}"
+    "legend": "Легенда",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Тежък",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Рейтинг на World of Tanks",
     "common-test": "Общ тест",
     "tournaments": "Турнири"
+  },
+  "resources": {
+    "free-experience": "Свободен опит",
+    "combat-experience": "Боен опит"
   },
   "marks": {
     "1": "1 Mark",

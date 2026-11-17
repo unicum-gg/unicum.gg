@@ -104,18 +104,33 @@ async function startCrons(): Promise<void> {
   );
   startStreamerReconcileCron();
 
+  const { startGarageSyncCron } = await import(
+    "@unicum.gg/core/players/garage-cron"
+  );
+  startGarageSyncCron();
+
+  const { startMarksRefreshCron } = await import(
+    "@unicum.gg/core/players/mark-refresh-cron"
+  );
+  startMarksRefreshCron();
+
   const { startChangelogCron } = await import("@unicum.gg/core/changelog/cron");
   startChangelogCron();
+
+  const { startModChangelogCron } = await import(
+    "@unicum.gg/core/changelog/mod/cron"
+  );
+  startModChangelogCron();
 
   const { startTankWarmCron } = await import(
     "@unicum.gg/core/wargaming/wot/tanks/warm-cron"
   );
   startTankWarmCron();
 
-  const { startTankRatingsCron } = await import(
-    "@unicum.gg/core/tanks/ratings-aggregate"
+  const { startCommunityRatingsCron } = await import(
+    "@unicum.gg/core/community/ratings-cron"
   );
-  startTankRatingsCron();
+  startCommunityRatingsCron();
 
   const { startCoverageTrendsCron } = await import(
     "@unicum.gg/core/coverage/trends-aggregate"
@@ -126,6 +141,11 @@ async function startCrons(): Promise<void> {
     "@unicum.gg/core/wargaming/wot/server/sample-cron"
   );
   startServerOnlineCron();
+
+  const { startServerOnlineWatchdogCron } = await import(
+    "@unicum.gg/core/wargaming/wot/server/watchdog"
+  );
+  startServerOnlineWatchdogCron();
 
   const { startPlayerDistributionCron } = await import(
     "@unicum.gg/core/players/distribution"
@@ -148,6 +168,11 @@ async function startCrons(): Promise<void> {
     "@unicum.gg/core/wargaming/wot/players/onslaught-watchdog"
   );
   startOnslaughtWatchdogCron();
+
+  const { startManeuversWatchdogCron } = await import(
+    "@unicum.gg/core/maneuvers/watchdog"
+  );
+  startManeuversWatchdogCron();
 }
 
 // WG egress rate meter. The proxy only sees opaque CONNECT tunnels, so the
@@ -165,6 +190,32 @@ async function startWgRateMeter(): Promise<void> {
       .map(([key, n]) => `${key}=${(n / 60).toFixed(1)}/s`);
     console.log(`[wg-rate] last 60s: ${parts.join(" ")}`);
   }, 60_000).unref();
+}
+
+/**
+ * The health endpoint rides the crons process, which is the singleton: binding a
+ * port from the pipeline would mean N processes fighting over it, and the crons
+ * are what an outside probe needs to know about anyway.
+ *
+ * Off by default outside production so `pnpm dev` does not claim a port a
+ * worktree's web server may want, and reachable by setting WORKER_HEALTH_PORT
+ * when a local run really has to be probed.
+ */
+function startHealth(role: WorkerRole): void {
+  const configured = process.env.WORKER_HEALTH_PORT;
+  if (!configured && process.env.NODE_ENV !== "production") {
+    console.log("[health] not production and no WORKER_HEALTH_PORT, skipping");
+    return;
+  }
+  const port = Number(configured || 3000);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    console.error(`[health] invalid WORKER_HEALTH_PORT "${configured}"`);
+    return;
+  }
+  void import("./health").then(({ startHealthServer }) => {
+    startHealthServer(port);
+    console.log(`[health] serving the ${role} role`);
+  });
 }
 
 async function main(): Promise<void> {
@@ -190,6 +241,7 @@ async function main(): Promise<void> {
 
   if (role !== WorkerRole.Pipeline) {
     await startCrons();
+    startHealth(role);
   }
 
   await startWgRateMeter();

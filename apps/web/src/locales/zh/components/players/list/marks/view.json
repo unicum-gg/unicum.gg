@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "最多 <accent>{marks}</accent>",
+    "language": "{language}语言玩家中最多 <accent>{marks}</accent>"
+  },
+  "intro": {
+    "all": "{region}地区拥有最多{marks}炮管的玩家，按等级细分（最低 {battles} 场战斗）。",
+    "language": "{region}地区推断的军团历史语言集合包含{language}的玩家中，拥有最多{marks}炮管的玩家。",
+    "strict": "{region}地区推断的军团历史语言仅为{language}的玩家中，拥有最多{marks}炮管的玩家。"
+  },
+  "board": {
+    "all": "按{marks}排名前{count}的玩家",
+    "language": "按{marks}排名前{count}的玩家（{language}）",
+    "strict": "按{marks}排名前{count}的玩家（仅{language}）"
+  },
+  "coverage": {
+    "title": "此榜单涵盖的内容",
+    "body": "{marksName} 不在默认的公开 API 中，因此我们会逐个账号从游戏门户阅读。此榜单会对我们已阅读车库的 {measured} 个账号进行排名，这些账号来自已达到战斗门槛的 {tracked} 个账号：无人搜索过的玩家不会出现在榜单中，而不是排名最后。",
+    "freshness": "这些数量所依据的最新观测来自 {newest}，最早的观测来自 {oldest}。",
+    "profile": "每个排名中显示的玩家在对战后一小时内会再次被阅读，因此榜单顶部会关注游戏动态。再往下，只有在有人打开该个人资料时才会阅读车库，这也是新玩家进入此榜单的方式。将鼠标悬停在数量上，可查看阅读时间。"
+  }
+}

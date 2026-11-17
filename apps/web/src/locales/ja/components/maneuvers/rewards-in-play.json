@@ -1,0 +1,31 @@
+{
+  "title": "獲得可能な報酬",
+  "vehicle": "車輌",
+  "places-to-go": "あと{places}位",
+  "bonds": "{bonds} ボンズ",
+  "bonds-multiplied": "{bonds} ボンズ × クラン倍率 {multiplier} = {total} ボンズ",
+  "no-bonds": "ボンズなし",
+  "next-tier": "{places}位上がると{bonds} ボンズ",
+  "badge": "{badge}バッジ",
+  "members-badge": "メンバー用の{badge}バッジ",
+  "members-medal": "メンバー用の{medal}メダル",
+  "legend": "{maneuvers} レジェンド",
+  "hero": "{maneuvers} ヒーロー",
+  "legend-battles": "イベントでの戦闘の少なくとも{share}がこのクランのためのものである場合",
+  "players-short": "プレイヤーの上位 {share} は、順位 {last} またはそれより良い順位で、現在は順位 {place} です",
+  "clans-short": "クランの上位 {share} は、順位 {last} またはそれより良い順位で、現在は順位 {place} です",
+  "clan-short": "クランは上位 {share} に入り、順位は {last} またはそれより良い順位で、現在の順位は {place} です",
+  "no-clan": "上位 {share} のクランが必要です",
+  "legend-members": "プレイヤーランキング上位 {share}のメンバー向け",
+  "clan-battles": "クランに参加してから、このクランのために{count}回の戦闘をプレイ済みである場合",
+  "gold": "クラン金庫用ゴールド",
+  "multiplier": "メンバーのボンズに×{multiplier}",
+  "medals": {
+    "winner": "{maneuvers} 勝者",
+    "top-2": "{maneuvers} 上位2位",
+    "top-3": "{maneuvers} 上位3位",
+    "top-10": "{maneuvers} 上位10位",
+    "top-100": "{maneuvers} 上位100位"
+  },
+  "footnote": "イベントの規則に基づく、現在のランキング上の順位です。すべてのバッジとメダルにはクランのためにプレイした戦闘も必要ですが、ゲームではその情報が公開されていないため、これは報酬ではなく順位を示しています。"
+}

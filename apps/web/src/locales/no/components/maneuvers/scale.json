@@ -1,0 +1,11 @@
+{
+  "description": {
+    "players": "Kolonnen for Berømmelsespoeng er farget etter hvor høyt en plass står blant alle rangerte spillere, med de samme prosentilene som nettstedets andre vurderingsskalaer. Plassene nedenfor følger tavlen etter hvert som den fylles.",
+    "clans": "Kolonnen for Berømmelsespoeng er farget etter hvor høyt en plass står blant alle rangerte klaner, med de samme prosentilene som nettstedets andre vurderingsskalaer. Plassene nedenfor følger tavlen etter hvert som den fylles."
+  },
+  "share": "Plassering",
+  "places": "Plasser",
+  "top": "Topp {share}",
+  "rest": "Resten",
+  "range": "{from} til {to}"
+}

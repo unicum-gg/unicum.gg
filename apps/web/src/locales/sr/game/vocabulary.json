@@ -13,6 +13,18 @@
     "story_mode": "Режим приче",
     "training": "Trening"
   },
+  "vehicle-modes": {
+    "travel": "Путовање",
+    "siege": "Опсада",
+    "rapid": "Брзи",
+    "single": "Један",
+    "salvo": "Салва",
+    "standard": "Standard",
+    "calibrated": "Калибрисано",
+    "full": "Pun",
+    "single-charge": "Једно пуњење",
+    "turbine": "Турбина"
+  },
   "player-modes": {
     "overall": "Nasumične bitke",
     "skirmish": "Čarke",
@@ -22,11 +34,21 @@
     "cw-x": "Ратови кланова X",
     "cw-viii": "Ратови кланова VIII",
     "cw-vi": "Ратови кланова VI",
-    "steel-hunter": "Čelični lovac",
-    "onslaught": "Juriš"
+    "onslaught": "Juriš",
+    "rampage": "Boj do poslednjeg",
+    "clan": "Klanovske borbe",
+    "company": "Tenajk četa",
+    "team": "Timske borbe",
+    "permanent-teams": "Stalni timovi",
+    "historical": "Istorijske bobre"
+  },
+  "tank-modes": {
+    "globalmap": "Globalna mapa",
+    "ranked_10x10": "Rangirane borbe 10x10"
   },
   "stronghold-tiers": {
     "advances": "Napadi",
+    "t11": "Čarke T11",
     "t10": "Окршај T10",
     "t8": "Окршај T8",
     "t6": "Окршај T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Napadi",
+    "t11": "Окршај XI",
     "t10": "Окршај X",
     "t8": "Окршај VIII",
     "t6": "Окршај VI"
@@ -87,10 +110,10 @@
     "draw": "Nerešeno"
   },
   "spawn-directions": {
-    "north": "Север",
-    "south": "Југ",
-    "east": "Исток",
-    "west": "Запад"
+    "north": "Sever",
+    "south": "Jug",
+    "east": "Istok",
+    "west": "Zapad"
   },
   "shells": {
     "ARMOR_PIERCING": "AP",
@@ -108,9 +131,14 @@
     "complete": "Završeno"
   },
   "onslaught-tiers": {
-    "legend": "Legenda",
+    "iron": "Gvožđe",
+    "bronze": "Bronza",
+    "silver": "Srebro",
+    "gold": "Zlato",
     "champion": "Шампион",
-    "crest": "{mode} {tier}"
+    "legend": "Legenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Тешки",
@@ -145,9 +173,13 @@
     "marks-of-excellence": "Ocene Izvrsnosti",
     "marks-of-mastery": "Marke majstorstva",
     "personal-rating": "Lični rejting",
-    "world-of-tanks-rating": "World of Tanks рејтинг",
+    "world-of-tanks-rating": "World of Tanks rejting",
     "common-test": "Zajednički test",
     "tournaments": "Turniri"
+  },
+  "resources": {
+    "free-experience": "Slobodno iskustvo",
+    "combat-experience": "Borbeno iskustvo"
   },
   "marks": {
     "1": "1 Mark",

@@ -13,6 +13,18 @@
     "story_mode": "Сюжетный режим",
     "training": "Обучение"
   },
+  "vehicle-modes": {
+    "travel": "Походный",
+    "siege": "Осадный",
+    "rapid": "Скорострельный",
+    "single": "Одиночный",
+    "salvo": "Залп",
+    "standard": "Стандарт",
+    "calibrated": "Калиброванный",
+    "full": "Полный",
+    "single-charge": "Одиночный заряд",
+    "turbine": "Турбинный"
+  },
   "player-modes": {
     "overall": "Случайные бои",
     "skirmish": "Вылазка",
@@ -22,11 +34,21 @@
     "cw-x": "Клановые войны X",
     "cw-viii": "Клановые войны VIII",
     "cw-vi": "Клановые войны VI",
-    "steel-hunter": "Стальной охотник",
-    "onslaught": "Натиск"
+    "onslaught": "Натиск",
+    "rampage": "Rampage",
+    "clan": "Бои кланов",
+    "company": "Танковая рота",
+    "team": "Командные бои",
+    "permanent-teams": "Постоянные команды",
+    "historical": "Исторические бои"
+  },
+  "tank-modes": {
+    "globalmap": "Глобальная карта",
+    "ranked_10x10": "Игра в Ладдере 10x10"
   },
   "stronghold-tiers": {
     "advances": "Наступления",
+    "t11": "Вылазка T11",
     "t10": "Вылазки T10",
     "t8": "Вылазки T8",
     "t6": "Вылазки T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Наступления",
+    "t11": "Вылазки XI",
     "t10": "Вылазки X",
     "t8": "Вылазки VIII",
     "t6": "Вылазки VI"
@@ -108,9 +131,14 @@
     "complete": "Выполнено"
   },
   "onslaught-tiers": {
-    "legend": "Легенда",
+    "iron": "Железо",
+    "bronze": "Бронза",
+    "silver": "Серебро",
+    "gold": "Золото",
     "champion": "Чемпион",
-    "crest": "{mode} {tier}"
+    "legend": "Легенда",
+    "crest": "{mode} {tier}",
+    "division": "{rank} место, {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Тяжёлый",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Рейтинг World of Tanks",
     "common-test": "Общий тест",
     "tournaments": "Турниры"
+  },
+  "resources": {
+    "free-experience": "Свободный опыт",
+    "combat-experience": "Боевой опыт"
   },
   "marks": {
     "1": "1 Знак",

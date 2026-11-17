@@ -8,33 +8,54 @@
     "servers": "Серверы"
   },
   "links": {
-    "top-players": {
-      "label": "Топ гульцы",
-      "description": "Табліца лідараў гульцоў за ўвесь час"
+    "advances": {
+      "description": "Рэйтынг баёў 15 на 15 для X узроўню"
+    },
+    "all-maps": {
+      "label": "Усе карты",
+      "description": "Кожная карта ў гульні"
+    },
+    "all-tournaments": {
+      "label": "Турніры",
+      "description": "Кожны адкрыты і завершаны турнір"
+    },
+    "battle-type": {
+      "description": "Карты {type}"
+    },
+    "map-changes": {
+      "label": "Змены",
+      "description": "Пераробкі карт па абнаўленнях"
+    },
+    "map-community": {
+      "label": "Рэйтынгі супольнасці",
+      "description": "Ацэнена гульцамі, адпраўленымі туды"
+    },
+    "players-marks": {
+      "description": "Хто валодае найбольшай колькасцю гармат з трыма знакамі"
+    },
+    "players-maneuvers": {
+      "description": "Рэйтынгі па ачках славы ў падзеі «Умацаваны раён»"
+    },
+    "clans-maneuvers": {
+      "description": "Рэйтынгі кланаў у падзеі «Умацаваны раён»"
     },
     "players-onslaught": {
       "description": "Рэйтынгавая табліца Наступу"
     },
-    "players-steel-hunter": {
-      "description": "Табліца лідараў каралеўскай бітвы"
-    },
-    "top-clans": {
-      "label": "Топ кланы",
-      "description": "Табліца лідараў кланаў за ўвесь час"
+    "servers-population": {
+      "label": "Насельніцтва сервера",
+      "description": "Гульцы анлайн цяпер і ў дынаміцы"
     },
     "stronghold": {
       "description": "Рэйтынг вылазак"
     },
-    "advances": {
-      "description": "Рэйтынг баёў 15 на 15 для X узроўню"
+    "tank-changes": {
+      "label": "Змены",
+      "description": "Узмацненні і паслабленні па абнаўленнях"
     },
-    "tank-performances": {
-      "label": "Эфектыўнасць",
-      "description": "Працэнт перамог і страты для кожнага танка"
-    },
-    "tank-specs": {
-      "label": "Спецыфікацыі",
-      "description": "Статыстыка для кожнага танка"
+    "tank-community": {
+      "label": "Рэйтынгі супольнасці",
+      "description": "Ацэнкі гульцоў, якія валодаюць гэтымі танкамі"
     },
     "tank-economics": {
       "label": "Экономіка",
@@ -46,36 +67,28 @@
     "tank-mom": {
       "description": "Парогі значкоў майстэрства"
     },
-    "tank-changes": {
-      "label": "Змены",
-      "description": "Узмацненні і паслабленні па абнаўленнях"
+    "tank-performances": {
+      "label": "Эфектыўнасць",
+      "description": "Працэнт перамог і страты для кожнага танка"
     },
-    "tank-community": {
-      "label": "Рэйтынгі супольнасці",
-      "description": "Ацэнкі гульцоў, якія валодаюць гэтымі танкамі"
+    "tank-specs": {
+      "label": "Спецыфікацыі",
+      "description": "Статыстыка для кожнага танка"
     },
     "tank-videos": {
       "label": "Відэа",
       "description": "Гульнявыя відэа ад супольнасці"
     },
-    "all-tournaments": {
-      "label": "Турніры",
-      "description": "Кожны адкрыты і завершаны турнір"
+    "top-clans": {
+      "label": "Топ кланы",
+      "description": "Табліца лідараў кланаў за ўвесь час"
     },
-    "all-maps": {
-      "label": "Усе карты",
-      "description": "Кожная карта ў гульні"
+    "top-players": {
+      "label": "Топ гульцы",
+      "description": "Табліца лідараў гульцоў за ўвесь час"
     },
-    "map-changes": {
-      "label": "Змены",
-      "description": "Пераробкі карт па абнаўленнях"
-    },
-    "battle-type": {
-      "description": "Карты {type}"
-    },
-    "servers-population": {
-      "label": "Насельніцтва сервера",
-      "description": "Гульцы анлайн цяпер і ў дынаміцы"
+    "players-rampage": {
+      "description": "Хто заняў найвышэйшае месца ў Rampage."
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Daugiausia <accent>{marks}</accent>",
+    "language": "Daugiausia <accent>{marks}</accent> tarp {language} žaidėjų"
+  },
+  "intro": {
+    "all": "{region} žaidėjai, turintys daugiausia pabūklų su {marks}, suskirstyti pagal lygį, mažiausiai {battles} mūšių.",
+    "language": "{region} žaidėjai, kurių numanomos klano istorijos kalbų rinkinyje yra {language}, turintys daugiausia pabūklų su {marks}.",
+    "strict": "{region} žaidėjai, kurių numanoma klano istorijos kalba yra tik {language}, turintys daugiausia pabūklų su {marks}."
+  },
+  "board": {
+    "all": "Top {count} žaidėjų pagal {marks}",
+    "language": "Top {count} žaidėjų ({language}) pagal {marks}",
+    "strict": "Top {count} žaidėjų (tik {language}) pagal {marks}"
+  },
+  "coverage": {
+    "title": "Ką apima ši lentelė",
+    "body": "{marksName} nėra Wargaming viešojoje API, todėl juos skaitome iš žaidimo portalo po vieną paskyrą. Šioje lentelėje rikiuojamos {measured} paskyros, kurių garažą perskaitėme, iš {tracked} paskyrų, atitinkančių mūšių ribą: žaidėjas, kurio niekas neieškojo, joje nerodomas, o ne užima paskutinę vietą.",
+    "freshness": "Naujausias šių skaičių stebėjimas yra iš {newest}, seniausias iš {oldest}.",
+    "profile": "Kiekviename reitinge rodomi žaidėjai perskaitomi iš naujo per valandą po to, kai jie žaidžia, todėl lentelės viršus seka žaidimą. Žemiau garažas perskaitomas, kai kas nors atidaro profilį, ir būtent taip naujas žaidėjas patenka į šią lentelę. Užveskite pelės žymeklį ant skaičiaus, kad pamatytumėte, kada jis buvo perskaitytas."
+  }
+}

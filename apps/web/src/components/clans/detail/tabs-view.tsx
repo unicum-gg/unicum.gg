@@ -4,7 +4,10 @@ import { useRouter } from "@/hooks/use-router";
 import { useEffect } from "react";
 import useSWR from "swr";
 import { ExpandableDescription } from "@/components/clans/detail/description";
-import { ClanModeNav, ClanSectionNav } from "@/components/clans/detail/tabs-nav";
+import {
+  ClanModeNav,
+  ClanSectionNav,
+} from "@/components/clans/detail/tabs-nav";
 import {
   ClanMode,
   ClanSection,
@@ -19,6 +22,10 @@ import { ClanVideosTab } from "@/components/clans/detail/videos";
 import type { TankVideoCardData } from "@/components/tanks/detail/videos/card";
 import { RandomBattlesTab } from "@/components/clans/detail/overview";
 import { StrongholdTab } from "@/components/clans/detail/overview/stronghold";
+import {
+  ClanManeuversTab,
+  type ClanManeuversData,
+} from "@/components/clans/detail/overview/maneuvers";
 import { ClanWarsTab } from "@/components/clans/detail/overview/clan-wars";
 import {
   Panel,
@@ -50,6 +57,10 @@ export type ClanTabsInitialData = {
 export type ClanTabsViewProps = {
   region: Region;
   tag: string;
+  /** The clan's URL segment, which is `TAG-<id>` for a clan that has ended.
+   * Fetching and cache keys use this; `tag` above is what the tabs DISPLAY, and
+   * the two differ on an archive. */
+  address: string;
   clanId: number;
   // Materialized distinct-vehicle count from the overview, so "Tanks (N)" shows
   // before the (heavy) vehicles aggregation loads. Null until first computed.
@@ -74,6 +85,9 @@ export type ClanTabsViewProps = {
   /** The tournaments read, when the server rendered this section. Null when it
    * rendered another one, which is when the browser fetches on demand. */
   initialTournaments: ClanTournamentRecord | null;
+  /** The Maneuvers record, when the server rendered that mode. Null on every
+   * other view, where the browser fetches it when the mode is opened. */
+  initialManeuvers: ClanManeuversData | null;
   initialVideos: TankVideoCardData[];
   // Bumped by the parent (ClanProfile) on each LiveSync tick; watched below to
   // refetch every section. The single LiveSync subscription lives in the parent
@@ -84,6 +98,7 @@ export type ClanTabsViewProps = {
 export function ClanTabsView({
   region,
   tag,
+  address,
   clanId,
   vehiclesCount,
   tournamentCount,
@@ -95,6 +110,7 @@ export function ClanTabsView({
   initialData,
   initialVehicles,
   initialTournaments,
+  initialManeuvers,
   initialVideos,
   liveVersion,
 }: ClanTabsViewProps) {
@@ -118,7 +134,7 @@ export function ClanTabsView({
   // which hits our own API and revives dates. SWR keys stay the endpoint URLs
   // (stable cache identities); the `as unknown as` casts restore the rich
   // domain types the tables expect (the API schemas are intentionally loose).
-  const clanApi = unicum.region(region).clans(tag);
+  const clanApi = unicum.region(region).clans(address);
 
   // Only the Tanks section needs an on-demand fetch. The key is the request's
   // own `.url()`, and only runs when Tanks is active (null key = no request).
@@ -126,9 +142,7 @@ export function ClanTabsView({
   const { data: vehicles } = useSWR(
     section === ClanSection.Tanks ? clanApi.vehicles().url() : null,
     () =>
-      clanApi
-        .vehicles()
-        .then((r) => r.vehicles as unknown as ClanVehicleRow[]),
+      clanApi.vehicles().then((r) => r.vehicles as unknown as ClanVehicleRow[]),
     {
       fallbackData: initialVehicles ?? undefined,
       // When the server already rendered Tanks (`initialVehicles` seeds the
@@ -151,9 +165,7 @@ export function ClanTabsView({
   const { data: clanTournaments } = useSWR(
     onTournaments ? clanApi.tournaments().url() : null,
     () =>
-      clanApi
-        .tournaments()
-        .then((r) => r as unknown as ClanTournamentRecord),
+      clanApi.tournaments().then((r) => r as unknown as ClanTournamentRecord),
     {
       fallbackData: initialTournaments ?? undefined,
       revalidateOnMount: !seededTournaments,
@@ -161,8 +173,9 @@ export function ClanTabsView({
   );
 
   const { data: videos } = useSWR(
-    `clan-videos:${region}:${tag}`,
-    () => clanApi.videos().then((r) => r.videos as unknown as TankVideoCardData[]),
+    `clan-videos:${region}:${address}`,
+    () =>
+      clanApi.videos().then((r) => r.videos as unknown as TankVideoCardData[]),
     { fallbackData: initialVideos },
   );
 
@@ -174,9 +187,7 @@ export function ClanTabsView({
   const { data: membersData, mutate: mutateMembers } = useSWR(
     clanApi.members().url(),
     () =>
-      clanApi
-        .members()
-        .then((r) => r.members as unknown as ClanMemberStats[]),
+      clanApi.members().then((r) => r.members as unknown as ClanMemberStats[]),
     { fallbackData: initialData.members, revalidateOnMount: false },
   );
   const { data: previousClansData, mutate: mutatePrevious } = useSWR(
@@ -190,9 +201,7 @@ export function ClanTabsView({
   const { data: eventsData, mutate: mutateActivity } = useSWR(
     clanApi.activity().url(),
     () =>
-      clanApi
-        .activity()
-        .then((r) => r.events as unknown as ClanRecentEvent[]),
+      clanApi.activity().then((r) => r.events as unknown as ClanRecentEvent[]),
     { fallbackData: initialData.events, revalidateOnMount: false },
   );
   const members = membersData ?? initialData.members;
@@ -212,6 +221,21 @@ export function ClanTabsView({
     clanApi.clanWars().url(),
     () => clanApi.clanWars().then((r) => r as unknown as ClanGlobalMapView),
     { fallbackData: clanWarsSeed, revalidateOnMount: false },
+  );
+  // Fetched when the mode is opened: most clans hold no place on the event's
+  // board, so the rest of the page never pays for it.
+  const { data: maneuvers } = useSWR(
+    mode === ClanMode.Maneuvers ? clanApi.maneuvers().url() : null,
+    () => clanApi.maneuvers().then((r) => r as unknown as ClanManeuversData),
+    {
+      fallbackData: initialManeuvers ?? undefined,
+      // Always: the clan page is held by ISR for half an hour, while the board
+      // moves every five minutes during an evening. The seed is in the HTML
+      // for a crawler, and the reader gets the current figures right after.
+      revalidateOnMount: true,
+      revalidateOnFocus: false,
+      shouldRetryOnError: false,
+    },
   );
   const stronghold = strongholdData ?? strongholdSeed;
   const clanWars = clanWarsData ?? clanWarsSeed;
@@ -282,7 +306,11 @@ export function ClanTabsView({
           <PanelSeparator />
           <Panel>
             <PanelHeader className="px-0! py-0!" screenLines={false}>
-              <ClanModeNav basePath={basePath} mode={mode} onSelect={selectMode} />
+              <ClanModeNav
+                basePath={basePath}
+                mode={mode}
+                onSelect={selectMode}
+              />
             </PanelHeader>
           </Panel>
         </>
@@ -317,6 +345,13 @@ export function ClanTabsView({
           tag={tag}
           color={color}
           stronghold={stronghold}
+        />
+      ) : mode === ClanMode.Maneuvers ? (
+        <ClanManeuversTab
+          region={region}
+          tag={tag}
+          color={color}
+          data={maneuvers ?? null}
         />
       ) : (
         <ClanWarsTab tag={tag} color={color} clanWars={clanWars} />

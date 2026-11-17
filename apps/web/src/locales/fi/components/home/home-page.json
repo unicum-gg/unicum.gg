@@ -21,7 +21,7 @@
     "title": "Mitä löydät täältä",
     "profiles": {
       "title": "Pelaajaprofiilit",
-      "description": "Yksityiskohtaiset tilastot kokonaisarvoilla ja 24 tunnin / 7 päivän / 30 päivän muutoksilla, WN7, WN8, WNX ja henkilökohtainen arvio."
+      "description": "Yksityiskohtaiset tilastot kokonaisuutena plus 24 h / 7 d / 30 d muutokset, WN7, WN8, WNX ja Henkilökohtainen luokitus."
     },
     "clans": {
       "title": "Klaanien sivut",
@@ -64,5 +64,6 @@
     }
   },
   "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA"
+  "eu-na-asia": "EU / NA / ASIA",
+  "featured-on": "Esittelyssä"
 }

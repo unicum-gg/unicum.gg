@@ -13,6 +13,18 @@
     "story_mode": "Historietilstand",
     "training": "Træning"
   },
+  "vehicle-modes": {
+    "travel": "Kørsel",
+    "siege": "Belejring",
+    "rapid": "Hurtig",
+    "single": "Enkelt",
+    "salvo": "Salve",
+    "standard": "Standard",
+    "calibrated": "Kalibreret",
+    "full": "Fuld",
+    "single-charge": "Enkeltladning",
+    "turbine": "Turbine"
+  },
   "player-modes": {
     "overall": "Tilfældige Kampe",
     "skirmish": "Træfning",
@@ -22,11 +34,21 @@
     "cw-x": "Klankrige X",
     "cw-viii": "Klankrige VIII",
     "cw-vi": "Klankrige VI",
-    "steel-hunter": "Ståljæger",
-    "onslaught": "Onslaught"
+    "onslaught": "Onslaught",
+    "rampage": "Raseri",
+    "clan": "Klankampe",
+    "company": "Tankkompagni",
+    "team": "Holdkampe",
+    "permanent-teams": "Permanente hold",
+    "historical": "Historiske kampe"
+  },
+  "tank-modes": {
+    "globalmap": "Globalt kort",
+    "ranked_10x10": "Rangerede kampe 10x10"
   },
   "stronghold-tiers": {
     "advances": "Fremrykninger",
+    "t11": "Træfning T11",
     "t10": "Træfning T10",
     "t8": "Træfning T8",
     "t6": "Træfning T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Fremrykninger",
+    "t11": "Træfning XI",
     "t10": "Træfning X",
     "t8": "Træfning VIII",
     "t6": "Træfning VI"
@@ -87,10 +110,10 @@
     "draw": "Uafgjort"
   },
   "spawn-directions": {
-    "north": "Nord",
-    "south": "Syd",
-    "east": "Øst",
-    "west": "Vest"
+    "north": "nord",
+    "south": "syd",
+    "east": "øst",
+    "west": "vest"
   },
   "shells": {
     "ARMOR_PIERCING": "AP",
@@ -108,9 +131,14 @@
     "complete": "Fuldført"
   },
   "onslaught-tiers": {
-    "legend": "Legende",
+    "iron": "Jern",
+    "bronze": "Bronze",
+    "silver": "Sølv",
+    "gold": "Guld",
     "champion": "Mester",
-    "crest": "{mode} {tier}"
+    "legend": "Legende",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Tung",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks-bedømmelse",
     "common-test": "Offentlig Test",
     "tournaments": "Turneringer"
+  },
+  "resources": {
+    "free-experience": "Fri xp",
+    "combat-experience": "Kamp xp"
   },
   "marks": {
     "1": "1 Mark",

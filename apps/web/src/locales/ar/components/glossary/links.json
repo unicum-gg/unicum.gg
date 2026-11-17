@@ -8,11 +8,11 @@
   "buffs-and-nerfs-by-update": "التعزيزات والإضعافات حسب التحديث",
   "every-map": "كل خريطة",
   "stronghold-ladder": "سلم المعقل",
-  "advances-ranking": "تصنيف العمليات المتقدمة",
+  "advances-ranking": "ترتيب تقدّمات",
   "onslaught-ladder": "سلم الهجوم",
-  "steel-hunter-leaderboard": "قائمة المتصدرين لصائد الفولاذ",
   "tracking-coverage": "تغطية تتبع",
   "api-reference": "مرجع API",
   "this-tank": "هذه الدبابة",
-  "this-map": "هذه الخريطة"
+  "this-map": "هذه الخريطة",
+  "rampage-leaderboard": "قائمة المتصدرين في Rampage"
 }

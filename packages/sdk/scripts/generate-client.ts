@@ -93,6 +93,16 @@ const RESOURCES: Resource[] = [
     root: "detail",
     namespaceRoot: NAMESPACE_LIST,
   },
+  {
+    // Keyed by the game's own `arenaUniqueID`, which is the only thing that
+    // addresses a battle: it has no name, no slug, and the same map is played
+    // thousands of times a day. A string rather than a number, because the id
+    // runs to 19 digits.
+    name: "battles",
+    key: "id",
+    client: "BattleClient",
+    root: "detail",
+  },
 ];
 
 /**
@@ -151,12 +161,16 @@ const GLOBALS: Global[] = [
   // the only shape a comparison can take.
   { name: "servers" },
   { name: "support" },
+  // The colour scales, region-less: a threshold is the same on every server.
+  { name: "ratings" },
   {
     name: "glossary",
     key: "slug",
     client: "GlossaryTermClient",
     root: "detail",
   },
+  // A Twitch channel, by login: `unicum.twitch("license__").badges()`.
+  { name: "twitch", key: "login", client: "TwitchChannelClient" },
 ];
 /** Region-scoped view prefixes (before `{region}`): `/og/{region}/…`. */
 const PREFIXES = ["og"] as const;

@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Visvairāk <accent>{marks}</accent>",
+    "language": "Visvairāk <accent>{marks}</accent> starp spēlētājiem, kuri runā {language}"
+  },
+  "intro": {
+    "all": "{region} spēlētāji ar visvairāk lielgabaliem ar {marks}, sadalīti pa līmeņiem, minimums {battles} kaujas.",
+    "language": "{region} spēlētāji, kuru secinātajā klana vēstures valodu kopā ietilpst {language}, ar visvairāk lielgabaliem ar {marks}.",
+    "strict": "{region} spēlētāji, kuru secinātā klana vēstures valoda ir tikai {language}, ar visvairāk lielgabaliem ar {marks}."
+  },
+  "board": {
+    "all": "Top {count} spēlētāji pēc {marks}",
+    "language": "Top {count} spēlētāji ({language}) pēc {marks}",
+    "strict": "Top {count} spēlētāji (tikai {language}) pēc {marks}"
+  },
+  "coverage": {
+    "title": "Ko šī tabula aptver",
+    "body": "{marksName} nav Wargaming publiskajā API, tāpēc tās lasām no spēles portāla pa vienam kontam. Šī tabula sarindo {measured} kontus, kuru angārus esam lasījuši, no {tracked} kontiem, kas pārsniedz kauju slieksni: spēlētājs, kuru neviens nav meklējis, tabulā trūkst, nevis viņš tajā ieņem pēdējo vietu.",
+    "freshness": "Jaunākais novērojums aiz šiem skaitiem ir no {newest}, vecākais no {oldest}.",
+    "profile": "Katrā reitingā parādītie spēlētāji tiek lasīti vēlreiz stundas laikā pēc spēlēšanas, tāpēc tabulas augšgals seko spēlei. Tālāk tabulā angārs tiek lasīts, kad kāds atver šo profilu, un tieši tas arī iekļauj jaunu spēlētāju šajā tabulā. Novietojiet kursoru virs skaita, lai redzētu, kad tas tika lasīts."
+  }
+}

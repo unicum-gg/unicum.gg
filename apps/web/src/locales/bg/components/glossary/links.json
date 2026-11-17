@@ -3,16 +3,16 @@
   "clan-leaderboard": "Класация на клановете",
   "every-tank": "Всеки танк",
   "tank-economics": "Икономика на танковете",
-  "marks-of-excellence-by-tank": "Знаци за майсторство по танк",
+  "marks-of-excellence-by-tank": "Знаци за отлични постижения за танкове",
   "mastery-thresholds-by-tank": "Прагове за майсторство по танк",
   "buffs-and-nerfs-by-update": "Подобрения и отслабвания по обновяване",
   "every-map": "Всяка карта",
-  "stronghold-ladder": "Стълба на крепостта",
+  "stronghold-ladder": "Класация на Укрепление",
   "advances-ranking": "Подредба на настъпленията",
   "onslaught-ladder": "Стълба на атаката",
-  "steel-hunter-leaderboard": "класация на Стоманен ловец",
   "tracking-coverage": "Покритие на проследяване",
   "api-reference": "API справочник",
   "this-tank": "Този танк",
-  "this-map": "Тази карта"
+  "this-map": "Тази карта",
+  "rampage-leaderboard": "Класация за Буйство"
 }

@@ -3,16 +3,32 @@ import {
   loadPlayerDetailLive,
 } from "@unicum.gg/core/players/detail";
 import {
+  ASSEMBLY_REFUSED,
+  assemblePlayerDetailOnce,
   getCachedPlayerDetailJson,
-  setCachedPlayerDetailJson,
+  waitForAssemblySlot,
 } from "@unicum.gg/core/players/detail-cache";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { measured } from "@/services/perf";
 import { traced, tracedSync } from "@unicum.gg/core/lib/perf-trace";
+import { withDeadline } from "@unicum.gg/core/lib/deadline";
 import { isRegion } from "@unicum.gg/wargaming";
 import { PlayerDetailResponse } from "./schema.api";
+import { STILL_LOADING_RETRY_SECONDS } from "@/lib/still-loading";
 
 const JSON_HEADERS = { "content-type": "application/json" } as const;
+
+// How long this handler will WAIT for a cold assembly. The work is not
+// cancelled: it keeps running and records what it fetched, so the retry this
+// answer invites lands on a warm cache.
+//
+// It exists because the wait is what costs us. On 2026-09-15 a single request
+// here ran 1373 seconds holding its payload, which exhausted a worker's V8 heap
+// and, worker by worker, took the whole cluster down. Cloudflare cuts the
+// connection at 100s regardless, so past that point we were spending memory on
+// an answer nobody could receive. 30s is well inside that and well past a
+// healthy cold fetch (~1s warm, seconds cold).
+const COLD_DEADLINE_MS = 30_000;
 
 /**
  * Player detail
@@ -46,9 +62,63 @@ export async function GET(
       // parsing with the shared `PlayerDetailResponse` schema (z.coerce.date).
       // Traced so the Server-Timing header separates the assembly (a cache miss)
       // from a bare cache hit.
-      const result = await traced("loadPlayerDetailLive", () =>
-        loadPlayerDetailLive(region, decoded),
+      //
+      // Shared per player: a retry joins the assembly already running instead
+      // of starting a second one, and that assembly publishes its payload to the
+      // cache when it lands rather than when a caller is still there to receive
+      // it. Both halves are what turned a slow page into an outage on
+      // 2026-10-27, see `assemblePlayerDetailOnce`.
+      const start = () =>
+        assemblePlayerDetailOnce(
+          region,
+          decoded,
+          () => loadPlayerDetailLive(region, decoded),
+          (r) =>
+            r.status === PlayerDetailLiveStatus.Found
+              ? tracedSync("serialize", () => JSON.stringify(r.detail))
+              : null,
+        );
+      let shared = start();
+      // Refused because this process is already assembling as many different
+      // players as it can finish quickly. A refusal costs the reader a 500, so
+      // wait briefly for a slot rather than losing a race nobody entered: first
+      // re-read the cache, since another process may have published this player
+      // while we were full, then hold for a slot. The wait holds a connection
+      // and never an assembly, which is why it is safe to let it queue.
+      if (shared === ASSEMBLY_REFUSED) {
+        const republished = await getCachedPlayerDetailJson(region, decoded);
+        if (republished) {
+          return new Response(republished, { headers: JSON_HEADERS });
+        }
+        if (await traced("await slot", () => waitForAssemblySlot())) {
+          shared = start();
+        }
+      }
+      if (shared === ASSEMBLY_REFUSED) {
+        return Response.json(
+          { error: "still_loading" },
+          {
+          status: 503,
+          headers: { "retry-after": String(STILL_LOADING_RETRY_SECONDS) },
+        },
+        );
+      }
+      const assembled = await traced("loadPlayerDetailLive", () =>
+        withDeadline(shared, COLD_DEADLINE_MS),
       );
+      // Not an error state: the assembly is still running and will store what it
+      // fetches. 503 + Retry-After says "ask again", where 504 would read as a
+      // dead upstream and 404 would be a lie that the client could cache.
+      if (assembled === null) {
+        return Response.json(
+          { error: "still_loading" },
+          {
+          status: 503,
+          headers: { "retry-after": String(STILL_LOADING_RETRY_SECONDS) },
+        },
+        );
+      }
+      const { result, json } = assembled;
       if (result.status === PlayerDetailLiveStatus.Unknown) {
         return Response.json({ error: "not_found" }, { status: 404 });
       }
@@ -62,14 +132,15 @@ export async function GET(
           { status: 403 },
         );
       }
-      // Response.json serializes identically; stringify once to both cache and
-      // return, keeping jsonResponse's dev-only schema-drift check on the miss.
-      const json = tracedSync("serialize", () => JSON.stringify(result.detail));
-      void setCachedPlayerDetailJson(region, decoded, json);
+      // The shared assembly already serialized this payload and cached it;
+      // the fallback only covers a serializer that declined, which Found never
+      // does. jsonResponse keeps its dev-only schema-drift check on the miss.
       if (process.env.NODE_ENV !== "production") {
         jsonResponse(PlayerDetailResponse, result.detail);
       }
-      return new Response(json, { headers: JSON_HEADERS });
+      return new Response(json ?? JSON.stringify(result.detail), {
+        headers: JSON_HEADERS,
+      });
     } catch (err) {
       console.error(`[api/${region}/players/${decoded}] failed:`, err);
       return Response.json({ error: "upstream_failure" }, { status: 502 });

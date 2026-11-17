@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "Videot",
+    "statistics": "Tilastot",
+    "community": "Yhteisö",
+    "history": "Muutokset"
+  },
+  "tab-count": "{tab} ({count})"
+}

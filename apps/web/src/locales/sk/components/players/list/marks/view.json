@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Najviac <accent>{marks}</accent>",
+    "language": "Najviac <accent>{marks}</accent> medzi hráčmi s jazykom {language}"
+  },
+  "intro": {
+    "all": "Hráči z regiónu {region} s najväčším počtom topov so {marks}, rozdelení podľa úrovne, minimum {battles} bitiek.",
+    "language": "Hráči z regiónu {region}, ktorých odvodená množina jazykov histórie klanu zahŕňa {language} a ktorí majú najviac topov so {marks}.",
+    "strict": "Hráči z regiónu {region}, ktorých odvodený jazyk histórie klanu je výhradne {language} a ktorí majú najviac topov so {marks}."
+  },
+  "board": {
+    "all": "Top {count} hráčov podľa {marks}",
+    "language": "Top {count} hráčov ({language}) podľa {marks}",
+    "strict": "Top {count} hráčov (iba {language}) podľa {marks}"
+  },
+  "coverage": {
+    "title": "Čo táto lestvica pokrýva",
+    "body": "{marksName} nie sú vo verejnom API Wargaming, preto ich čítame z portálu hry, po jednom účte. Táto lestvica zoraďuje {measured} účtov, ktorých garáž sme prečítali, z celkového počtu {tracked} účtov, ktoré prekračujú minimálny počet bitiek. Hráč, ktorého nikto nevyhľadal, v nej skôr chýba, než by bol na poslednom mieste.",
+    "freshness": "Najnovšie pozorovanie za týmito počtami pochádza z {newest}, najstaršie z {oldest}.",
+    "profile": "Hráči zobrazení v každej lestvici sa znova čítajú do hodiny po tom, čo hrajú, takže vrch lestvice sleduje hru. Nižšie na lestvici sa garáž číta, keď niekto otvorí daný profil, čím sa nový hráč zároveň dostane na túto lestvicu. Umiestnite kurzor nad počet a zobrazte, kedy bol údaj prečítaný."
+  }
+}

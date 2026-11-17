@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Көру",
     "tanks": "Танкылар",
+    "battles": "Соғыстар",
     "sessions": "сессиялар",
     "achievements": "жетістіктер",
     "tournaments": "Турнирлер",
     "value": "құн"
   },
   "section-count": "{section} ({count})",
-  "beta": "бета"
+  "beta": "бета",
+  "battles-private": "Жасырын тізім"
 }

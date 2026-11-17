@@ -1,0 +1,14 @@
+{
+  "title": "Loadout",
+  "equipment": "Equipment",
+  "directives": "Directives",
+  "consumables": "Consumables",
+  "ammo": "Ammunition",
+  "crew": "Crew skills",
+  "seat-empty": "No crew member in this seat",
+  "field-mods": "Field modifications",
+  "slot-empty": "Empty",
+  "second-setup": "This player keeps a second setup on this vehicle.",
+  "empty-blurb": "Wargaming publishes no loadouts. With the {name} mod, your own vehicles show theirs here.",
+  "empty-cta": "Get the mod"
+}

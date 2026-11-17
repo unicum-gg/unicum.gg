@@ -35,14 +35,14 @@
   "supporter": {
     "name": "Supporter"
   },
-  "supporter-note": "Et aktivt {link}, som holdes offentligt. Supportere, der vælger at være anonyme, bærer efter eget valg intet mærke.",
+  "supporter-note": "Et aktivt {link}, som holdes offentlig. Supportere, der vælger at forblive anonyme, bærer efter eget valg intet mærke, og en engangsdonation giver heller ikke noget mærke, mærket viser, at kontoen finansierer webstedet lige nu.",
   "the-marks-a-player-or": "De mærker, en spiller eller klan kan bære på {NAME}, hvad hvert af dem betyder, og præcis hvad der skal til for at få det.",
   "tournament-winner": {
     "name": "Turneringsvinder",
     "how": "Et hold, der er tilskrevet klanen, vandt en turnering. Wargaming registrerer hold og konti, aldrig klaner, så tilskrivningen findes ved at sammenligne hver holdopstilling med klanmedlemskabet på kampdagen."
   },
   "verified": {
-    "name": "Verificeret",
+    "name": "Bekræftet",
     "how": "Ejeren er logget ind med sit Wargaming.net-ID og har forbundet denne konto. Login er hele kravet, og det koster ikke noget."
   }
 }

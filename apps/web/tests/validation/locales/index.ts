@@ -5,10 +5,12 @@ import { boundaryTests } from "./boundary";
 import { articlesTests } from "./articles";
 import { copyTests } from "./copy";
 import { directiveTests } from "./directive";
+import { glossaryTests } from "./glossary";
 import { holesTests } from "./holes";
 import { completenessTests } from "./completeness";
 import { namingTests } from "./naming";
 import { qualityTests } from "./quality";
+import { scopeTests } from "./scopes";
 import { structureTests } from "./structure";
 import { usageTests } from "./usage";
 import { vocabularyTests } from "./vocabulary";
@@ -48,6 +50,20 @@ export function keysOf(value: Record<string, unknown>, prefix = ""): string[] {
   return out;
 }
 
+/** The string at a dotted key, or nothing where the key is absent or is a group.
+ * Beside `keysOf`, which is what produces the keys it reads. */
+export function valueAt(
+  source: Record<string, unknown>,
+  key: string,
+): string | undefined {
+  let current: unknown = source;
+  for (const segment of key.split(".")) {
+    if (current === null || typeof current !== "object") return undefined;
+    current = (current as Record<string, unknown>)[segment];
+  }
+  return typeof current === "string" ? current : undefined;
+}
+
 export function readLocale(locale: string, file: string) {
   return JSON.parse(
     fs.readFileSync(path.join(LOCALES_DIR, locale, file), "utf-8"),
@@ -60,10 +76,12 @@ export function localesTests() {
   namingTests();
   qualityTests();
   usageTests();
+  scopeTests();
   boundaryTests();
   copyTests();
   holesTests();
   directiveTests();
   articlesTests();
   vocabularyTests();
+  glossaryTests();
 }

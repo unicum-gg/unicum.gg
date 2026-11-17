@@ -7,12 +7,12 @@
   "mastery-thresholds-by-tank": "เกณฑ์ความเชี่ยวชาญตามรถถัง",
   "buffs-and-nerfs-by-update": "การเพิ่มและลดความสามารถตามอัปเดต",
   "every-map": "แผนที่ทุกแผนที่",
-  "stronghold-ladder": "อันดับที่มั่น",
+  "stronghold-ladder": "ตารางจัดอันดับฐานที่มั่น",
   "advances-ranking": "อันดับการรบรุกคืบ",
   "onslaught-ladder": "อันดับการบุกรุก",
-  "steel-hunter-leaderboard": "ตารางอันดับพรานเหล็ก",
   "tracking-coverage": "การติดตามการครอบคลุม",
   "api-reference": "เอกสาร API",
   "this-tank": "รถถังนี้",
-  "this-map": "แผนที่นี้"
+  "this-map": "แผนที่นี้",
+  "rampage-leaderboard": "ตารางอันดับการรบอาละวาด"
 }

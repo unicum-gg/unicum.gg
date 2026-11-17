@@ -63,16 +63,31 @@ export function navSections(
           description: t("links.top-players.description"),
         },
         {
-          id: "players-steel-hunter",
-          label: tGame("player-modes.steel-hunter"),
-          href: ROUTES.PLAYERS_STEEL_HUNTER(region),
-          description: t("links.players-steel-hunter.description"),
+          // Wargaming's own name for the mark level, like the mode names below
+          // it: a label that is nothing but a name is already written down per
+          // language, so it is looked up rather than written here.
+          id: "players-marks",
+          label: tGame("marks.3"),
+          href: ROUTES.PLAYERS_MARKS(region),
+          description: t("links.players-marks.description"),
         },
         {
           id: "players-onslaught",
           label: tGame("player-modes.onslaught"),
           href: ROUTES.PLAYERS_ONSLAUGHT(region),
           description: t("links.players-onslaught.description"),
+        },
+        {
+          id: "players-maneuvers",
+          label: tGame("battle-formats.maneuvers"),
+          href: ROUTES.PLAYERS_MANEUVERS(region),
+          description: t("links.players-maneuvers.description"),
+        },
+        {
+          id: "players-rampage",
+          label: tGame("player-modes.rampage"),
+          href: ROUTES.PLAYERS_RAMPAGE(region),
+          description: t("links.players-rampage.description"),
         },
       ],
     },
@@ -97,6 +112,12 @@ export function navSections(
           label: tGame("features.stronghold"),
           href: ROUTES.STRONGHOLD(region, StrongholdTier.T10),
           description: t("links.stronghold.description"),
+        },
+        {
+          id: "clans-maneuvers",
+          label: tGame("battle-formats.maneuvers"),
+          href: ROUTES.CLANS_MANEUVERS(region),
+          description: t("links.clans-maneuvers.description"),
         },
       ],
     },
@@ -198,6 +219,12 @@ export function navSections(
           label: t("links.map-changes.label"),
           href: ROUTES.MAPS_CHANGES(region),
           description: t("links.map-changes.description"),
+        },
+        {
+          id: "map-community",
+          label: t("links.map-community.label"),
+          href: ROUTES.MAPS_COMMUNITY(region),
+          description: t("links.map-community.description"),
         },
       ],
     },

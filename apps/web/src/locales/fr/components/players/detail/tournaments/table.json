@@ -1,9 +1,9 @@
 {
-  "roster-of": "Effectif : {roster}",
+  "roster-of": "Joueurs de l’effectif {roster}",
   "date": "Date",
   "tournament": "Tournoi",
   "mode": "Mode",
-  "tier": "Niveau",
+  "tier": "Rang",
   "format": "Format",
   "team": "Équipe",
   "result": "Résultat",

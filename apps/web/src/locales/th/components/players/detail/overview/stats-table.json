@@ -2,7 +2,7 @@
   "stat": "สถิติ",
   "rows": {
     "battles": "การรบ",
-    "tier": "ระดับ",
+    "tier": "เฉลี่ยระดับ",
     "wins": "การชนะ",
     "losses": "การแพ้",
     "draws": "เสมอ",
@@ -20,7 +20,7 @@
     "experience": "ประสบการณ์",
     "hit-rate": "อัตราการโจมตีถูกต้อง",
     "personal-rating": "ลำดับส่วนตัว",
-    "wtr": "คะแนนประเมิน World of Tanks",
+    "wtr": "การจัดอันดับ World of Tanks",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

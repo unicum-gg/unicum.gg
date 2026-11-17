@@ -7,12 +7,12 @@
   "mastery-thresholds-by-tank": "Soglie di maestria per veicolo",
   "buffs-and-nerfs-by-update": "Buff e nerf per aggiornamento",
   "every-map": "Ogni mappa",
-  "stronghold-ladder": "Scala della fortezza",
+  "stronghold-ladder": "Classifica della Roccaforte",
   "advances-ranking": "Classifica Offensive",
   "onslaught-ladder": "Scala Aggressione",
-  "steel-hunter-leaderboard": "classifica di Cacciatore d’acciaio",
   "tracking-coverage": "Copertura tracciamento",
   "api-reference": "Riferimento API",
   "this-tank": "Questo carro",
-  "this-map": "Questa mappa"
+  "this-map": "Questa mappa",
+  "rampage-leaderboard": "Classifica di Furia"
 }

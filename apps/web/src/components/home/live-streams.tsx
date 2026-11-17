@@ -14,15 +14,18 @@ import { useLocale } from "@onruntime/translations/react";
 import { languageDisplayName } from "@/lib/language-name";
 import Image from "next/image";
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { DEFAULT_RATING_METRIC, isRatingMetric, RATING_METRIC_LABEL, RatingMetric, type LiveStreamer } from "@unicum.gg/shared";
+import { RATING_METRIC_LABEL, type LiveStreamer, languageToCountryCode } from "@unicum.gg/shared";
 import { AddChannelCta } from "@/components/home/add-channel-cta";
-import { FeaturedPlayer } from "@/components/home/featured-player";
+import { StreamSurface } from "@/components/home/stream-surface";
 import { usePeriod } from "@/hooks/use-period";
 import { useTranslation } from "@/hooks/use-translation";
 import { PeriodSelect } from "@/components/home/period-select";
 import { GlossaryLabel } from "@/components/glossary/label";
 import { PlayerName } from "@/components/entity/player-name";
-import { METRIC_VALUE, StreamRow } from "@/components/home/stream-row";
+import {
+  StreamRow,
+  streamValue,
+} from "@/components/home/stream-row";
 import {
   Panel,
   PanelContent,
@@ -44,20 +47,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import APP from "@/constants/app";
-import STORAGE from "@/constants/storage";
-import { useCookie } from "@/hooks/use-cookie";
-import { languageToCountryCode } from "@/lib/language-flags";
+import { useRatingMetric } from "@/hooks/use-rating-metric";
 import { useLiveStreamers } from "@/hooks/use-live-streamers";
 import { ScrollRail } from "@/components/scroll-rail";
 import { cn } from "@/lib/utils";
 import { StreamChat } from "./stream-chat";
 import type { Region } from "@unicum.gg/wargaming";
+import { Hint } from "@/components/hint";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
-
-function thumb(url: string, w: number, h: number): string {
-  return url.replace("{width}", String(w)).replace("{height}", String(h));
-}
 
 export function LiveStreams({
   initial,
@@ -72,21 +70,20 @@ export function LiveStreams({
   // rail paints without a flash.
   const streamers = useLiveStreamers(initial);
 
-  const [storedMetric] = useCookie(
-    STORAGE.COOKIES.RATING,
-    DEFAULT_RATING_METRIC,
-  );
-  const metric: RatingMetric = isRatingMetric(storedMetric)
-    ? storedMetric
-    : DEFAULT_RATING_METRIC;
+  const { metric } = useRatingMetric();
+  const [period, setPeriod] = usePeriod();
+  // Over the 30 days a PR or WTR pick reads WNX, which the heading names.
   const metricLabel = RATING_METRIC_LABEL[metric];
 
-  const [period, setPeriod] = usePeriod();
-
-  const sorted = useMemo(() => {
-    const value = METRIC_VALUE[period][metric];
-    return [...streamers].sort((a, b) => (value(b) ?? -1) - (value(a) ?? -1));
-  }, [streamers, metric, period]);
+  const sorted = useMemo(
+    () =>
+      [...streamers].sort(
+        (a, b) =>
+          (streamValue(b, metric, period) ?? -1) -
+          (streamValue(a, metric, period) ?? -1),
+      ),
+    [streamers, metric, period],
+  );
 
   // The featured stream follows the top of the current sort (metric + period)
   // until the visitor explicitly picks one in the table; their pick then
@@ -170,24 +167,37 @@ export function LiveStreams({
     <>
       <h1 className="sr-only">{t("heading", { name: APP.NAME })}</h1>
       <Panel className="flex flex-col">
-        <PanelHeader className="flex items-center justify-between gap-3">
+        {/* Wrapping rather than squeezing: `justify-between` alone gave the
+            title whatever the buttons left it, which on a phone was 131px of
+            a 356px row and a heading four lines tall. */}
+        <PanelHeader className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <PanelTitle>
             <span className="mr-2 text-[#eb0400]">●</span>
-            {t("title")}{" "}
+            {/* One word on a phone. The row has 356px for a 20px heading, a
+                period pill whose longest translation is 196px of it, and two
+                buttons, so the full sentence cannot fit beside them in any
+                language: it wrapped to three lines, or to two once shortened
+                to "Streaming now". Both ship and CSS picks one. */}
+            <span className="hidden sm:inline">{t("title")}</span>
+            <span className="sm:hidden">{t("title-short")}</span>{" "}
             <PeriodSelect period={period} onChange={setPeriod} />
           </PanelTitle>
-          <div className="flex items-center gap-1.5">
+          {/* `ms-auto` for the languages where even this wraps: the buttons
+              then sit at the right of their own line rather than under the
+              title, which reads as a row rather than as an accident. */}
+          <div className="ms-auto flex items-center gap-1.5">
             <AddChannelCta />
             {onHide ? (
-              <button
-                type="button"
-                onClick={onHide}
-                aria-label={t("hide")}
-                title={t("hide")}
-                className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md p-1.5 text-fd-muted-foreground transition-colors hover:bg-fd-secondary hover:text-fd-foreground"
-              >
-                <XIcon className="size-4" />
-              </button>
+              <Hint content={t("hide")}>
+                <button
+                  type="button"
+                  onClick={onHide}
+                  aria-label={t("hide")}
+                  className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md p-1.5 text-fd-muted-foreground transition-colors hover:bg-fd-secondary hover:text-fd-foreground"
+                >
+                  <XIcon className="size-4" />
+                </button>
+              </Hint>
             ) : null}
           </div>
         </PanelHeader>
@@ -196,27 +206,20 @@ export function LiveStreams({
             {/* Featured player */}
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="relative aspect-video w-full bg-black">
-                {parent ? (
-                  <FeaturedPlayer channel={active.twitchLogin} parent={parent} />
-                ) : (
-                  <Image
-                    src={thumb(active.thumbnailUrl, 960, 540)}
-                    alt={active.title}
-                    fill
-                    priority
-                    unoptimized
-                    className="object-cover"
-                  />
-                )}
+                <StreamSurface
+                  channel={active.twitchLogin}
+                  parent={parent}
+                  thumbnailUrl={active.thumbnailUrl}
+                  title={active.title}
+                />
               </div>
               <div className="flex items-center gap-3 border-t border-fd-border p-4">
                 <div className="min-w-0 flex-1">
-                  <p
-                    className="truncate text-sm font-medium"
-                    title={active.title}
-                  >
-                    {active.title}
-                  </p>
+                  <Hint content={active.title}>
+                    <p className="truncate text-sm font-medium">
+                      {active.title}
+                    </p>
+                  </Hint>
                   <p className="mt-0.5 truncate text-sm text-fd-muted-foreground">
                     {/* No live pill and no streamer crest here: the card IS
                         the stream, so both would say what the reader is already

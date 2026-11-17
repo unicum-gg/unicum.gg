@@ -1,4 +1,21 @@
-import { RatingMetric, buildPlayerDerivedStats, type PeriodStats, type PlayerDerivedStats, buildLiftDrag, type LiftDrag, buildPlayerTankRows, type PlayerTankRow, type Player, type PlayerSnapshot, type PlayerClanHistoryFull, EMPTY_CLAN_HISTORY, type PlayerDetailData, type StrongholdModeData, lastBattleOrNull } from "@unicum.gg/shared";
+import {
+  RatingMetric,
+  buildPlayerDerivedStats,
+  type PeriodStats,
+  type PlayerDerivedStats,
+  buildLiftDrag,
+  buildPlayerTankRows,
+  type LiftDrag,
+  type Player,
+  type PlayerSnapshot,
+  type PlayerClanHistoryFull,
+  EMPTY_CLAN_HISTORY,
+  type PlayerDetailData,
+  type StrongholdModeData,
+  type PlayerStrongholdModes,
+  PlayerArchivedMode,
+  lastBattleOrNull,
+} from "@unicum.gg/shared";
 import {
   cwAbsoluteStatsFromSnapshot,
   cwChampionStatsFromSnapshot,
@@ -9,6 +26,7 @@ import {
   falloutStatsFromSnapshot,
   fortifiedStatsFromSnapshot,
   rankedStatsFromSnapshot,
+  applyGarageMarks,
   recordCurrentSnapshot,
   skirmishStatsFromSnapshot,
   statsFromSnapshot,
@@ -16,12 +34,13 @@ import {
   type StrongholdStats,
 } from "@unicum.gg/core/players";
 import { tracedSync } from "@unicum.gg/core/lib/perf-trace";
-import { getAccountSubscription, isActiveStatus } from "@unicum.gg/core/subscription";
-import { getAccountTwitchLogin, isAccountVerified } from "@unicum.gg/core/players/badges";
+import { isAccountPublicSupporter } from "@unicum.gg/core/subscription";
 import {
-  findAccountIdByFormerNickname,
-  getPlayerNameHistory,
-} from "@unicum.gg/core/players/name-history";
+  getAccountTwitchLogin,
+  isAccountVerified,
+} from "@unicum.gg/core/players/badges";
+import { getPlayerNameHistory } from "@unicum.gg/core/players/name-history";
+import { resolveAccountByNickname } from "@unicum.gg/core/players/resolve-account";
 import {
   type PlayerInitialData,
   loadPlayerInitialData,
@@ -30,13 +49,17 @@ import {
   getRatingHistory,
   type RatingHistoryPoint,
 } from "@unicum.gg/core/players/rating-history";
-import { diffTanks, tankSnapshotsToTankStats } from "@unicum.gg/core/players/tanks";
+import {
+  tankSnapshotsToTankStats,
+  type TankSnapshotMap,
+} from "@unicum.gg/core/players/tanks";
+import { tankPeriod } from "@unicum.gg/core/players/tank-periods";
 import {
   loadPlayerClanHistoryFromWG,
   storePlayerClanHistory,
+  withDisbandedFlags,
 } from "@unicum.gg/core/players/clan-history";
 import {
-  findPlayerByNickname,
   getAccountWTR,
   getPlayerInfo,
 } from "@unicum.gg/core/wargaming/wot/accounts";
@@ -44,15 +67,18 @@ import { getTanksStats } from "@unicum.gg/core/wargaming/wot/tanks";
 import type { Region } from "@unicum.gg/wargaming";
 import { countEarnedAchievements } from "@unicum.gg/core/players/achievements";
 import { countPlayerTournaments } from "@unicum.gg/core/tournaments/read";
+import { countPlayerBattles } from "@unicum.gg/core/battles/read";
+import { isBattlesHidden } from "@unicum.gg/core/battles/privacy";
 import { getVehicleEncyclopedia } from "@unicum.gg/core/wargaming/wot/tanks/encyclopedia";
 import { getAllTankSpecs } from "@unicum.gg/core/wargaming/wot/tanks/specs";
 import {
   getWN8ExpectedValues,
   getWNXExpectedValues,
 } from "@unicum.gg/core/wargaming/wot/wn-expected";
-import type { TankStats } from "@unicum.gg/core/wargaming/wot/tanks";
+import type { TankStats, TankStatsWithModes } from "@unicum.gg/core/wargaming/wot/tanks";
 import { computePlayerValuation, type TankEconomics } from "@unicum.gg/shared";
-import { buildPlayerMarkProgress } from "@unicum.gg/shared";
+import { loadPlayerGarage } from "@unicum.gg/core/players/garage";
+import { buildPlayerMarkProgress, withTankMarkReach } from "@unicum.gg/shared";
 import { getTankMoeByRegion } from "@unicum.gg/core/moe";
 
 // The client-safe shapes (`PlayerDetailData`, the stronghold-mode types) and
@@ -75,29 +101,38 @@ export async function buildPlayerDetail(args: {
   clanHistory: PlayerClanHistoryFull;
   initial: PlayerInitialData;
 }): Promise<PlayerDetailData> {
-  const { region, accountId, player, latest, tanks, clanHistory, initial } =
-    args;
+  const { region, accountId, player, latest, tanks, initial } = args;
 
   const [
+    // Whether each of those clans still exists is resolved here rather than
+    // taken from the stored history, which was written whenever this player was
+    // last refreshed and cannot know about a clan that ended since. In the
+    // parallel block because this is the busiest endpoint on the site and the
+    // lookup has nothing to wait for.
+    clanHistory,
     encyclopedia,
     wn8Expected,
     wnxExpected,
     ratingHistory,
     specs,
-    supporterSub,
+    isSupporter,
     nameHistory,
     isVerified,
     twitchLogin,
     achievementCount,
     tournamentCount,
+    battleCount,
     moeThresholds,
+    garage,
+    battlesHidden,
   ] = await Promise.all([
+    withDisbandedFlags(region, args.clanHistory),
     getVehicleEncyclopedia(region),
     getWN8ExpectedValues(),
     getWNXExpectedValues(),
     getRatingHistory(region, player.id),
     getAllTankSpecs(),
-    getAccountSubscription(region, accountId),
+    isAccountPublicSupporter(region, accountId),
     getPlayerNameHistory(region, accountId),
     isAccountVerified(region, accountId),
     getAccountTwitchLogin(region, accountId),
@@ -110,15 +145,24 @@ export async function buildPlayerDetail(args: {
     // on the roster's `account_id`, so it rides this batch like the medal count
     // above rather than making the tab's own read happen on every section.
     countPlayerTournaments(region, accountId),
+    // Battles shared through the mod, for the "Battles (N)" tab label. Same
+    // reasoning as the tournaments above: the GIN index on `player_ids`
+    // answers it in milliseconds, and the label belongs on every section.
+    countPlayerBattles(region, accountId),
     // The region's Marks of Excellence bars, for the profile's marks panel.
     // A cached catalogue read (see `@unicum.gg/core/moe`), so it rides here
     // without adding a scan per profile view.
     getTankMoeByRegion(region),
+    // The account's own garage, when its owner has signed in with Wargaming.net
+    // ID. A primary-key range read on a table holding a few hundred rows per
+    // verified account, so it rides this batch rather than costing the profile
+    // a round trip, and it answers null for everybody else.
+    loadPlayerGarage(region, accountId),
+    // The owner may keep their battle list to themselves, and then the count
+    // goes too: "Battles (312)" on a tab that refuses to list them would still
+    // say how much they play the modes they asked to keep quiet.
+    isBattlesHidden(`${region}-${accountId}`),
   ]);
-  // Public supporter badge: active, and not opted out via podium anonymity.
-  const isSupporter = supporterSub
-    ? isActiveStatus(supporterSub.status) && !supporterSub.anonymous
-    : false;
   // Lite economics map for the vehicle rows' account-value fields.
   const economics = new Map<number, TankEconomics>();
   for (const [tankId, s] of specs) {
@@ -130,55 +174,77 @@ export async function buildPlayerDetail(args: {
   }
 
   const current = statsFromSnapshot(latest);
-  // Account-stat diff for a period. An empty first fetch (battles === 0, the
-  // poisoned snapshot where WG's aggregate lagged) means the whole period is
-  // "everything since we started tracking" = the lifetime total, so return
-  // `current`. This keeps the rating-delta rows honest too: the poisoned
-  // baseline carried a non-zero wtr (e.g. 8313) even with battles 0, so a naive
-  // diff showed a partial change (wtr 10072 - 8313 = +1759) instead of the real
-  // +10072. Legit players have battles > 0 at first fetch, so this only fires on
-  // the artifact.
-  function periodDiff(baseline: PlayerSnapshot | null): typeof current | null {
+  // The account's own diff, kept for the two figures only the account carries
+  // (PR and WTR). An empty first fetch (battles === 0, the poisoned snapshot
+  // where WG's aggregate lagged) means the whole period is "everything since
+  // we started tracking", so its ratings are the lifetime ones: that baseline
+  // carried a non-zero wtr (e.g. 8313) even with battles 0, and a naive diff
+  // showed +1759 instead of the real +10072.
+  function accountDiff(baseline: PlayerSnapshot | null): typeof current | null {
     if (!baseline) return null;
     if (baseline.battles === 0) return current;
     return diffStats(current, statsFromSnapshot(baseline));
   }
-  const periods: PeriodStats = {
-    h24: periodDiff(initial.periodSnapshots.h24),
-    d7: periodDiff(initial.periodSnapshots.d7),
-    d30: periodDiff(initial.periodSnapshots.d30),
-  };
-  // Per-tank diff for a period. When the account baseline is an *empty* first
-  // fetch (battles === 0 — a poisoned snapshot where WG's `statistics.all`
-  // aggregate lagged the per-tank data at first sight), the account rows already
-  // read as the lifetime total (subtracting zero), but the per-tank baseline
-  // caught a battle or two, so a naive tank diff would drop them and make the
-  // derived stats (combined dmg, WN8, WNX) disagree with the account rows for the
-  // same column. Treat such a period as "= lifetime" for the tanks too (return
-  // the full `tanks`), keeping the column internally consistent. Legit players
-  // always have battles > 0 at first fetch, so this only fires on that artifact.
-  function periodTankDiff(
-    baseline: PlayerSnapshot | null,
-    baselineTanks: (typeof initial.periodTankSnapshots)["d30"],
-  ): typeof tanks | null {
-    if (!baseline) return null;
-    if (baseline.battles === 0) return tanks;
-    return baselineTanks.size > 0 ? diffTanks(tanks, baselineTanks) : null;
-  }
-  const periodTanks = {
-    h24: periodTankDiff(
-      initial.periodSnapshots.h24,
+  // Every other counter of a period column, and the per-vehicle breakdown its
+  // tier, damage and ratings are computed from, is one diff of the vehicles
+  // (see `tankPeriod`): Wargaming refreshes the account only at logout, so the
+  // vehicles are the side that is current during a session.
+  const windows = {
+    h24: tankPeriod(
+      tanks,
       initial.periodTankSnapshots.h24,
+      accountDiff(initial.periodSnapshots.h24),
     ),
-    d7: periodTankDiff(
-      initial.periodSnapshots.d7,
+    d7: tankPeriod(
+      tanks,
       initial.periodTankSnapshots.d7,
+      accountDiff(initial.periodSnapshots.d7),
     ),
-    d30: periodTankDiff(
-      initial.periodSnapshots.d30,
+    d30: tankPeriod(
+      tanks,
       initial.periodTankSnapshots.d30,
+      accountDiff(initial.periodSnapshots.d30),
     ),
   };
+  const periods: PeriodStats = {
+    h24: windows.h24?.stats ?? null,
+    d7: windows.d7?.stats ?? null,
+    d30: windows.d30?.stats ?? null,
+  };
+  const periodTanks = {
+    h24: windows.h24?.tanks ?? null,
+    d7: windows.d7?.tanks ?? null,
+    d30: windows.d30?.tanks ?? null,
+  };
+
+  /**
+   * The modes that ended, in the payload's shape.
+   *
+   * A finished record has a total and no periods, so `periods` is three nulls
+   * rather than three zeroes: nothing was measured over those windows, and the
+   * panel reads a null as "no reading" where it reads a zero as "no battles".
+   * Absent entirely where the account never played the mode.
+   */
+  function archivedModes(
+    stats: Map<PlayerArchivedMode, StrongholdStats>,
+  ): Pick<
+    PlayerStrongholdModes,
+    "clan" | "company" | "team" | "regularTeam" | "historical"
+  > {
+    const read = (m: PlayerArchivedMode): StrongholdModeData | null => {
+      const current = stats.get(m);
+      return current
+        ? { current, periods: { h24: null, d7: null, d30: null } }
+        : null;
+    };
+    return {
+      clan: read(PlayerArchivedMode.Clan),
+      company: read(PlayerArchivedMode.Company),
+      team: read(PlayerArchivedMode.TeamBattles),
+      regularTeam: read(PlayerArchivedMode.PermanentTeams),
+      historical: read(PlayerArchivedMode.Historical),
+    };
+  }
 
   function mode(
     fromSnap: (s: PlayerSnapshot) => StrongholdStats | null,
@@ -210,28 +276,32 @@ export async function buildPlayerDetail(args: {
       wnxExpected,
     ),
   );
+  // Where each vehicle's own combined damage sits against the region's mark
+  // bars, attached to the rows rather than computed twice: the panel's reach
+  // list and the Tanks tab's mark column are the same arithmetic asked of
+  // different subsets, and two of it is two answers waiting to disagree.
+  const recent = recentTankStats(tanks, initial.periodTankSnapshots.d30);
   const vehicles = tracedSync("tankRows", () =>
-    buildPlayerTankRows(
+    withTankMarkReach(
+      buildPlayerTankRows(
+        tanks,
+        encyclopedia,
+        wn8Expected,
+        wnxExpected,
+        economics,
+        garage?.tankIds ?? null,
+      ),
       tanks,
-      encyclopedia,
-      wn8Expected,
-      wnxExpected,
-      economics,
+      recent,
+      moeThresholds,
     ),
   );
 
   // Marks, mastery and the vehicles playing above their gun. Pure arithmetic
-  // over rows the payload already holds: `vehicles` carries the marks and
-  // badges, `periodTanks.d30` the recent form the reach estimate prefers over
-  // the lifetime average.
-  //
-  // Except when it is not recent at all: `periodTankDiff` hands back the whole
-  // `tanks` array when the 30-day baseline is the poisoned first snapshot, and
-  // the reach rows would then label a lifetime average as 30-day form. Identity
-  // is the check, since that is exactly how the fallback returns it.
-  const recentTanks = periodTanks.d30 === tanks ? null : periodTanks.d30;
+  // over rows the payload already holds: `vehicles` carries the marks, the
+  // badges and the mark reach attached above.
   const markProgress = tracedSync("markProgress", () =>
-    buildPlayerMarkProgress(vehicles, tanks, recentTanks, moeThresholds),
+    buildPlayerMarkProgress(vehicles),
   );
 
   return {
@@ -262,17 +332,31 @@ export async function buildPlayerDetail(args: {
     tankCount: vehicles.length,
     achievementCount,
     tournamentCount,
-    valuation: computePlayerValuation(
-      vehicles,
-      current.globalRating,
-      current.battles,
-      region,
-    ),
+    ...(battlesHidden ? { battlesHidden } : { battleCount }),
+    valuation: computePlayerValuation(vehicles, region, garage?.verifiedAt),
     markProgress,
     liftDrag: tracedSync("liftDrag", () => ({
-      wn7: buildLiftDrag(tanks, encyclopedia, wn8Expected, wnxExpected, RatingMetric.Wn7),
-      wn8: buildLiftDrag(tanks, encyclopedia, wn8Expected, wnxExpected, RatingMetric.Wn8),
-      wnx: buildLiftDrag(tanks, encyclopedia, wn8Expected, wnxExpected, RatingMetric.Wnx),
+      wn7: buildLiftDrag(
+        tanks,
+        encyclopedia,
+        wn8Expected,
+        wnxExpected,
+        RatingMetric.Wn7,
+      ),
+      wn8: buildLiftDrag(
+        tanks,
+        encyclopedia,
+        wn8Expected,
+        wnxExpected,
+        RatingMetric.Wn8,
+      ),
+      wnx: buildLiftDrag(
+        tanks,
+        encyclopedia,
+        wn8Expected,
+        wnxExpected,
+        RatingMetric.Wnx,
+      ),
     })),
     ratingHistory: ratingHistory.points,
     clanHistory,
@@ -285,6 +369,9 @@ export async function buildPlayerDetail(args: {
       cwAbsolute: mode(cwAbsoluteStatsFromSnapshot),
       cwChampion: mode(cwChampionStatsFromSnapshot),
       cwMiddle: mode(cwMiddleStatsFromSnapshot),
+      // Finished records, so a total and no periods. Null where the account
+      // never played the mode, which is what keeps its tab off the nav.
+      ...archivedModes(initial.archivedModes),
     },
   };
 }
@@ -301,56 +388,37 @@ export async function loadPlayerDetail(
 ): Promise<PlayerDetailData | null> {
   const initial = await loadPlayerInitialData(region, { nickname });
   if (!initial.player || !initial.latestSnapshot) return null;
+  // The fleet's marks over the snapshots', because a snapshot only carries
+  // what was true the last time that tank was played. See `applyGarageMarks`.
+  const detailTanks = tankSnapshotsToTankStats(initial.latestTankSnapshots);
+  await applyGarageMarks(region, initial.player.accountId, detailTanks);
   return buildPlayerDetail({
     region,
     accountId: initial.player.accountId,
     player: initial.player,
     latest: initial.latestSnapshot,
-    tanks: tankSnapshotsToTankStats(initial.latestTankSnapshots),
+    tanks: detailTanks,
     clanHistory: initial.clanHistory?.data ?? EMPTY_CLAN_HISTORY,
     initial,
   });
 }
 
 /**
- * Loader for the on-demand per-tank list endpoint (the heavy `vehicles` array
- * that used to ride along in the detail payload). Resolves the player from the
- * DB, loads the latest per-tank snapshots and builds the rows the exact same way
- * `buildPlayerDetail` does. DB-only (no live WG fetch): the detail endpoint
- * already resolves/records cold accounts, so by the time the Tanks section is
- * opened the player is tracked. Returns null when the player is unknown.
+ * The per-tank form of the last 30 days, or null when there is no such thing.
+ *
+ * What the mark estimate compares against: Wargaming scores a mark on a rolling
+ * window of recent battles, so a 30-day average is the closer analogue of it
+ * than a career one. The same diff as the profile's 30-day column, so the two
+ * cannot disagree, and null rather than the lifetime array when there is no
+ * baseline: labelling a career average as 30-day form is the one mistake here
+ * that cannot be seen in the output.
  */
-export async function loadPlayerTanks(
-  region: Region,
-  nickname: string,
-): Promise<PlayerTankRow[] | null> {
-  const initial = await loadPlayerInitialData(region, { nickname });
-  if (!initial.player) return null;
-
-  const tanks = tankSnapshotsToTankStats(initial.latestTankSnapshots);
-  const [encyclopedia, wn8Expected, wnxExpected, specs] = await Promise.all([
-    getVehicleEncyclopedia(region),
-    getWN8ExpectedValues(),
-    getWNXExpectedValues(),
-    getAllTankSpecs(),
-  ]);
-  const economics = new Map<number, TankEconomics>();
-  for (const [tankId, s] of specs) {
-    economics.set(tankId, {
-      buyGold: s.buyGold,
-      buyCredits: s.buyCredits,
-      researchXp: s.researchXp,
-    });
-  }
-  return buildPlayerTankRows(
-    tanks,
-    encyclopedia,
-    wn8Expected,
-    wnxExpected,
-    economics,
-  );
+export function recentTankStats(
+  tanks: TankStats[],
+  baselineTanks: TankSnapshotMap,
+): TankStats[] | null {
+  return tankPeriod(tanks, baselineTanks, null)?.tanks ?? null;
 }
-
 export enum PlayerDetailLiveStatus {
   /** Full detail payload available. */
   Found = "found",
@@ -376,60 +444,30 @@ export type PlayerDetailLiveResult =
  * the background and LiveSync refetches when it lands). On a cold DB, resolve the
  * account on WG, fetch live, and record a snapshot, which also starts tracking
  * the player. `Locked` when WG resolves the nickname but returns no account
- * data (an account locked by Wargaming), `Unknown` when WG doesn't know the
- * nickname either.
+ * data (an account locked by Wargaming), `Unknown` when nothing resolves the
+ * nickname at all.
+ *
+ * Which account a nickname names is `resolveAccountByNickname`'s answer, past
+ * names included. A cold assembly runs only for a name somebody carries TODAY:
+ * a past one is served from what we already hold, or not at all.
  */
 export async function loadPlayerDetailLive(
   region: Region,
   nickname: string,
 ): Promise<PlayerDetailLiveResult> {
-  let initial = await loadPlayerInitialData(region, { nickname });
-
-  // Resolve accountId for true first-ever visits.
-  let accountId = initial.player?.accountId ?? null;
-  let resolvedNickname = initial.player?.nickname ?? null;
-
-  if (accountId === null) {
-    const found = await findPlayerByNickname(region, nickname).catch(() => null);
-    if (found) {
-      accountId = found.account_id;
-      resolvedNickname = found.nickname;
-      initial = await loadPlayerInitialData(region, { accountId });
-    }
-  }
-
-  // Nobody carries this nickname today, so look for who used to: WG only knows
-  // current names, and a link to a since-renamed player would 404 here.
-  //
-  // Deliberately last. Asking WG first is what keeps a *reclaimed* nickname
-  // pointing at its new owner even when that player is not in our database yet
-  // — resolving the history before WG would have sent visitors to the previous
-  // owner instead. It costs no extra WG call, since an unresolved nickname
-  // already went through `account/list` above.
-  //
-  // The caller compares the returned `nickname` with the one it was given to
-  // decide whether to redirect.
-  if (accountId === null) {
-    const formerOwner = await findAccountIdByFormerNickname(
-      region,
-      nickname,
-    ).catch(() => null);
-    if (formerOwner === null) return { status: PlayerDetailLiveStatus.Unknown };
-    const byAccount = await loadPlayerInitialData(region, {
-      accountId: formerOwner,
-    });
-    if (!byAccount.player) return { status: PlayerDetailLiveStatus.Unknown };
-    initial = byAccount;
-    accountId = byAccount.player.accountId;
-    resolvedNickname = byAccount.player.nickname;
-  }
+  // Who this nickname belongs to, and what we already hold about them. The
+  // four sources and the order they are asked in live in `resolve-account`.
+  const resolved = await resolveAccountByNickname(region, nickname);
+  if (resolved === null) return { status: PlayerDetailLiveStatus.Unknown };
+  const { accountId, initial } = resolved;
+  const resolvedNickname = resolved.nickname;
 
   if (initial.player && initial.latestSnapshot) {
     // Cache hit. A stub clan history backfills in the background; LiveSync's
     // SSE triggers a refetch once it is stored.
     if (!initial.clanHistory) {
       void loadPlayerClanHistoryFromWG(region, accountId)
-        .then((history) => storePlayerClanHistory(region, accountId!, history))
+        .then((history) => storePlayerClanHistory(region, accountId, history))
         .catch((err) =>
           console.error("[bg] backfill clan history failed:", err),
         );
@@ -467,7 +505,7 @@ export async function loadPlayerDetailLive(
   const [fetchedTanks, fetchedWtr, fetchedClanHistory] = await Promise.all([
     getTanksStats(region, accountId).catch((err) => {
       console.warn("[player detail] getTanksStats failed:", err);
-      return [] as TankStats[];
+      return [] as TankStatsWithModes[];
     }),
     getAccountWTR(region, accountId).catch(() => null),
     loadPlayerClanHistoryFromWG(region, accountId).catch((err) => {

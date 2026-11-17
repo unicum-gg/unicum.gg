@@ -4,6 +4,7 @@
   "could-not-withdraw-that-try-again-in-a-momen": "Could not withdraw that. Try again in a moment.",
   "hide-the-detailed-axes": "Hide the detailed axes",
   "not-enough-battles": "You have not played this tank enough for a vote to count.",
+  "publish-without-my-name": "Publish without my name. Your battles, win rate and rating on this tank still show, which is what makes a review worth reading.",
   "published-once-read": "Published once a moderator has read it. Your stars count straight away.",
   "rate-it-in-detail": "Rate it in detail (optional)",
   "review": {
@@ -14,6 +15,7 @@
     "rejected": "Rating saved. Your earlier review was not published, so only your stars count.",
     "closed": "Rating saved. Written opinions are closed right now, so the text was not kept."
   },
+  "review-length": "Your review needs to be between {min} and {max} characters.",
   "save-failed": "Could not save that. Try again in a moment.",
   "say-why-optional": "Say why (optional)",
   "signed-with": "Signed with your {battles} battles in it",

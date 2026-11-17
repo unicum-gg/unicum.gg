@@ -1,0 +1,14 @@
+{
+  "heading": "Parhaat pelaajat pelimuodossa <accent>{mode}</accent>",
+  "intro": "{mode} on World of Tanksin tapahtumapelimuoto. Alueen {region} tulostaulukko on rankattu MR:n mukaan, vähintään 100 taistelua pelimuodossa {mode}.",
+  "archived": "{mode} ei kuulu nykyiseen kiertoon, joten tämä sijoitus ei muutu.",
+  "board": "{count} parasta pelimuodon {mode} pelaajaa",
+  "columns": {
+    "player": "Pelaaja",
+    "battles": "Taisteluita",
+    "survival": "Selviytyminen",
+    "survival-percent": "Selviytyminen %",
+    "damage": "Keskimääräinen vahinko"
+  },
+  "scale-description": "Pelimuodon {mode} tulostaulukon värirajat, kalibroitu vähintään 100 {mode}-taistelua pelanneiden pelaajien perusteella."
+}

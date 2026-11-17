@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Pregled",
     "tanks": "Tenki",
+    "battles": "Bitke",
     "sessions": "Sesije",
     "achievements": "Dostignuća",
     "tournaments": "Turniri",
     "value": "Vrijednost"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Skriveni popis"
 }

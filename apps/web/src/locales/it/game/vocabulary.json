@@ -1,7 +1,7 @@
 {
   "battle-types": {
     "random": "Casuale",
-    "battle_royale": "Cacciatore d'acciaio",
+    "battle_royale": "Cacciatore d’acciaio",
     "frontline": "Prima Linea",
     "onslaught": "Aggressione",
     "onslaught_night": "Notte di {onslaught}",
@@ -13,6 +13,18 @@
     "story_mode": "Modalità Storia",
     "training": "Addestramento"
   },
+  "vehicle-modes": {
+    "travel": "Viaggio",
+    "siege": "Assedio",
+    "rapid": "Rapido",
+    "single": "Singolo",
+    "salvo": "Salva",
+    "standard": "Standard",
+    "calibrated": "Calibrato",
+    "full": "Completo",
+    "single-charge": "Carica singola",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Battaglie casuali",
     "skirmish": "Schermaglia",
@@ -22,11 +34,21 @@
     "cw-x": "Clan Wars X",
     "cw-viii": "Clan Wars VIII",
     "cw-vi": "Clan Wars VI",
-    "steel-hunter": "Cacciatore d’acciaio",
-    "onslaught": "Aggressione"
+    "onslaught": "Aggressione",
+    "rampage": "Furia",
+    "clan": "Battaglie di Clan",
+    "company": "Compagnia di carri",
+    "team": "Battaglie di Squadra",
+    "permanent-teams": "Squadre permanenti",
+    "historical": "Battaglie Storiche"
+  },
+  "tank-modes": {
+    "globalmap": "Mappa Globale",
+    "ranked_10x10": "Battaglie qualificate 10x10"
   },
   "stronghold-tiers": {
     "advances": "Offensive",
+    "t11": "Schermaglia T11",
     "t10": "Schermaglia T10",
     "t8": "Schermaglia T8",
     "t6": "Schermaglia T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Offensive",
+    "t11": "Schermaglia XI",
     "t10": "Schermaglia X",
     "t8": "Schermaglia VIII",
     "t6": "Schermaglia VI"
@@ -108,9 +131,14 @@
     "complete": "Completata"
   },
   "onslaught-tiers": {
-    "legend": "Leggenda",
+    "iron": "Ferro",
+    "bronze": "Bronzo",
+    "silver": "Argento",
+    "gold": "Oro",
     "champion": "Campione",
-    "crest": "{mode} {tier}"
+    "legend": "Leggenda",
+    "crest": "{mode} {tier}",
+    "division": "Posizione: {rank}, divisione: {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Pesante",
@@ -142,12 +170,16 @@
   "features": {
     "stronghold": "Roccaforte",
     "skirmish": "Schermaglia",
-    "marks-of-excellence": "Marchi d'Eccellenza",
+    "marks-of-excellence": "Marchi d’Eccellenza",
     "marks-of-mastery": "Segni di Maestria",
     "personal-rating": "Punteggio Personale",
     "world-of-tanks-rating": "Valutazione di World of Tanks",
     "common-test": "Test comune",
     "tournaments": "Tornei"
+  },
+  "resources": {
+    "free-experience": "Esperienza tecnica",
+    "combat-experience": "Esperienza di battaglia"
   },
   "marks": {
     "1": "1 Mark",

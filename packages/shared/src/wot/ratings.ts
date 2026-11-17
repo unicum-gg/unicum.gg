@@ -41,96 +41,25 @@ export const RATING_COLOR_CLASS: Record<RatingColor, string> = {
   [RatingColor.Top]: "bg-[#5A3175]! text-white",
 };
 
-// Onslaught (Competitive 7) leaderboard tiers, using the game's own rank names.
-// The client's `leaderboard_page.py` tags each row `Legend` (rank/sixth) when its
-// position is within the elite cutoff, else `Champion` (rank/fifth): the top
-// `elitePosition` ranks are Legend, the rest of the ranked population (down to
-// `masterPosition`, as far as the public board reaches) are Champion. The
-// `elite`/`master` in the source thresholds are the rating milestones behind
-// those positions, not the displayed tier names. Position-based, so the tier
-// means the same across regions even though the raw rating scale differs wildly.
-export enum OnslaughtTier {
-  Legend = "legend",
-  Champion = "champion",
-}
-
-export const ONSLAUGHT_TIER_LABEL: Record<OnslaughtTier, string> = {
-  [OnslaughtTier.Legend]: "Legend",
-  [OnslaughtTier.Champion]: "Champion",
+/**
+ * The players' own nickname for each band, shown beside its name. Unicum,
+ * Super Unicum and Tomato are the community's words (Tomato from XVM painting
+ * low stats red), and the rest extend the vegetable patch Tomato started. Bot
+ * closes it because the black band is where accounts suspected of being run
+ * by one sit. Deliberately not in the locale tree: they are slang, and a
+ * translator would turn "Potato" into the word for the vegetable.
+ */
+export const RATING_COLOR_NICKNAME: Record<RatingColor, string> = {
+  [RatingColor.VeryBad]: "Bot",
+  [RatingColor.Bad]: "Tomato",
+  [RatingColor.BelowAvg]: "Carrot",
+  [RatingColor.Average]: "Potato",
+  [RatingColor.Good]: "Lime",
+  [RatingColor.VeryGood]: "Cucumber",
+  [RatingColor.Super]: "Blueberry",
+  [RatingColor.Excellent]: "Unicum",
+  [RatingColor.Top]: "Super Unicum",
 };
-
-export const ONSLAUGHT_TIER_COLOR: Record<OnslaughtTier, RatingColor> = {
-  [OnslaughtTier.Legend]: RatingColor.Top,
-  [OnslaughtTier.Champion]: RatingColor.Super,
-};
-
-export function onslaughtTier(
-  rank: number,
-  thresholds: {
-    elitePosition: number | null;
-    masterPosition: number | null;
-  },
-): OnslaughtTier | null {
-  const { elitePosition, masterPosition } = thresholds;
-  if (elitePosition != null && rank <= elitePosition)
-    return OnslaughtTier.Legend;
-  if (masterPosition != null && rank <= masterPosition)
-    return OnslaughtTier.Champion;
-  return null;
-}
-
-// The rank ladder's ordinal filename each tier's icon lives under in the client
-// GUI (Iron/Bronze/Silver/Gold/Champion/Legend = first..sixth); the leaderboard
-// only ever shows Champion (fifth) and Legend (sixth).
-const ONSLAUGHT_RANK_ORDINAL: Record<OnslaughtTier, string> = {
-  [OnslaughtTier.Legend]: "sixth",
-  [OnslaughtTier.Champion]: "fifth",
-};
-
-// The sizes (px) a SEASON's rank art is published at. The client also ships a
-// 22px set, but only for the season-less art at the tree's root, so listing it
-// here would type-check a URL that 404s on every themed crest.
-export const ONSLAUGHT_RANK_ICON_SIZES = [
-  40, 48, 64, 84, 110, 150, 200, 260, 320, 420, 600,
-] as const;
-
-// **The season's themed art is at `ranks/`, and `comp7/ranks/` is where it used
-// to be.** Reading the wrong one shows a crest rather than a broken image, which
-// is why the board wore the wrong beast for two years without anyone noticing:
-// the mode's whole GUI moved into `comp7.pkg`, whose res root mounts as `gui/`,
-// so the live crests are at `gui/maps/icons/ranks/...` and no package ships the
-// old path any more. What answers there is what the mirror was left holding when
-// the move happened, in September 2024, and since the mirror accumulates it will
-// answer for ever. Wargaming re-draws the animal every year (a manticore, then a
-// dragon, now a phoenix), so a stale crest looks exactly as deliberate as a live
-// one.
-const ONSLAUGHT_RANK_ICONS = "ranks";
-
-// The rankless badge, worn when we cannot name the season. It stays on the
-// abandoned tree deliberately: the current client ships its season-less art at
-// 22 and 48 px only, and this is the last place a neutral crest exists at the
-// sizes the site asks for. It is not a past season's, so it does not go stale
-// the way the themed ones did.
-const ONSLAUGHT_RANK_ICONS_PLAIN = "comp7/ranks";
-
-/** URL of a rank's icon from the wot.assets mirror. `seasonOrdinal` selects that
- * season's themed art (the plain default is used when it is null); `assetsRef`
- * pins the art to a mirror commit (a past season's art as it was while live),
- * defaulting to the live branch. `size` is one of `ONSLAUGHT_RANK_ICON_SIZES`. */
-export function onslaughtRankIcon(
-  tier: OnslaughtTier,
-  seasonOrdinal: string | null,
-  assetsRef: string | null,
-  size: (typeof ONSLAUGHT_RANK_ICON_SIZES)[number] = 84,
-): string {
-  const base = seasonOrdinal
-    ? `${ONSLAUGHT_RANK_ICONS}/${seasonOrdinal}`
-    : ONSLAUGHT_RANK_ICONS_PLAIN;
-  return iconUrl(
-    `${base}/${size}/${ONSLAUGHT_RANK_ORDINAL[tier]}.png`,
-    assetsRef ?? undefined,
-  );
-}
 
 export function winrateColor(wr: number): RatingColor {
   if (wr < 0.45) return RatingColor.VeryBad;
@@ -555,129 +484,6 @@ export function computeWNX(
   const acc = wnxAccZero();
   for (const t of tanks) wnxAccAdd(acc, t, expected);
   return wnxFinalize(acc);
-}
-
-// HR, the Steel Hunter (battle-royale) performance rating. It is built on just
-// two axes: the game's average XP per battle (the single effectiveness signal,
-// since the XP formula already integrates damage, frags, spotting, survival time
-// and placement) and the win rate (the outcome, i.e. how consistently you reach
-// the top), each normalised to the EU population median at >= HR_MIN_BATTLES SH
-// battles, equally weighted, times a volume-confidence discount so a tiny sample
-// cannot top the board. Using XP instead of separate damage/frags/survival axes
-// removes the double-counting those baked into the XP anyway. A median SH player
-// lands ~942 (= Average on `hrColor`), the same way WN8/WNX anchor average at
-// Average. Steel Hunter stats come from WG's (repurposed) `statistics.fallout`
-// block; see `falloutStatsFromSnapshot`.
-export type HRInputs = {
-  battles: number;
-  wins: number;
-  avgXp: number;
-};
-
-// Leaderboard gate: only rank players with at least this many SH battles. The
-// value is stored on the players row regardless; the top query applies the gate.
-export const HR_MIN_BATTLES = 100;
-
-const HR_SCALE = 1500;
-const HR_VOLUME_K = 100; // half volume-credit at 100 SH battles
-// Axis baselines = EU population medians at >= 100 SH battles. Exported because
-// the leaderboard computes HRB in SQL over the cached sh_* totals (see
-// `hrbSql`), so both sides read the same numbers rather than each keeping a
-// copy of the formula.
-export const HR_WR_BASE = 0.41;
-export const HR_XP_BASE = 1034;
-// Axis weights: effectiveness (XP) and outcome (win rate) count equally.
-export const HR_W_XP = 0.5;
-export const HR_W_WIN = 0.5;
-
-// The effectiveness score both Hunter ratings are built on: average XP and win
-// rate, each read against the population median and weighted equally. HR and
-// HRB differ only in what they then do with the battle count.
-function hunterScore(s: HRInputs): number {
-  const rXp = s.avgXp / HR_XP_BASE;
-  const rWin = s.wins / s.battles / HR_WR_BASE;
-  return HR_W_XP * rXp + HR_W_WIN * rWin;
-}
-
-/** Steel Hunter HR rating. Null when the player has no Steel Hunter battles. */
-export function computeHR(s: HRInputs): number | null {
-  const b = s.battles;
-  if (!b || b <= 0) return null;
-  const vol = b / (b + HR_VOLUME_K);
-  const hr = HR_SCALE * hunterScore(s) * vol;
-  return Number.isFinite(hr) ? Math.round(hr) : null;
-}
-
-// Thresholds calibrated on the EU HR value distribution at >= 100 SH battles
-// (n~3.3k; p50 ~942, p85 ~1301, p95 ~1503, p98 ~1620, p99 ~1721, max ~2096).
-// The XP-based scale is tighter than the old damage-based one, so buckets are set
-// by population percentile to match the community rarity of each tier: the top
-// (super unicum) is ~top 1%, Excellent ~1%, Super ~3%. Same 9 RatingColor
-// buckets as the other scales.
-export function hrColor(value: number): RatingColor {
-  if (value < 550) return RatingColor.VeryBad;
-  if (value < 680) return RatingColor.Bad;
-  if (value < 820) return RatingColor.BelowAvg;
-  if (value < 1070) return RatingColor.Average;
-  if (value < 1300) return RatingColor.Good;
-  if (value < 1500) return RatingColor.VeryGood;
-  if (value < 1620) return RatingColor.Super;
-  if (value < 1720) return RatingColor.Excellent;
-  return RatingColor.Top;
-}
-
-// HRB, the "battles-based" Hunter Rating. Same effectiveness score as HR (XP +
-// win rate), but battle volume REWARDS instead of discounting: winning is very
-// hard in battle royale, so winning AND playing a lot is the real feat. The
-// volume brake `battles/(battles+K)` is replaced by a growing `ln(1+battles/50)`
-// term, and the whole thing rescaled (×635) so the median lands ~943 like HR,
-// keeping the two columns comparable: HRB = 635 · (0.5·XP/1034 + 0.5·WR/0.41) ·
-// ln(1+battles/50). The leaderboard evaluates that same expression in SQL over
-// the cached sh_* totals (see `hrbSql`) rather than calling this, since it ranks
-// the whole population, so the two share the constants below.
-export const HRB_SCALE = 635;
-export const HRB_VOLUME_K = 50; // the volume term reaches 1 around 85 battles
-
-/** Steel Hunter HRB rating. Null when the player has no Steel Hunter battles. */
-export function computeHRB(s: HRInputs): number | null {
-  const b = s.battles;
-  if (!b || b <= 0) return null;
-  const vol = Math.log(1 + b / HRB_VOLUME_K);
-  const hrb = HRB_SCALE * hunterScore(s) * vol;
-  return Number.isFinite(hrb) ? Math.round(hrb) : null;
-}
-
-// Thresholds calibrated on the EU HRB distribution at >= 100 SH battles (n~3.3k;
-// p50 ~943, p85 ~1516, p95 ~1995, p99 ~2504, max ~3538) by population percentile,
-// matching each tier's community rarity (top ~1%). Wider than HR, hence its own
-// scale rather than reusing hrColor.
-export function hrbColor(value: number): RatingColor {
-  if (value < 520) return RatingColor.VeryBad;
-  if (value < 645) return RatingColor.Bad;
-  if (value < 795) return RatingColor.BelowAvg;
-  if (value < 1120) return RatingColor.Average;
-  if (value < 1520) return RatingColor.Good;
-  if (value < 2000) return RatingColor.VeryGood;
-  if (value < 2350) return RatingColor.Super;
-  if (value < 2500) return RatingColor.Excellent;
-  return RatingColor.Top;
-}
-
-// Steel Hunter win rate is a top-5 finish in battle royale, so its baseline
-// (HR_WR_BASE ≈ 0.41) sits well below a random-battle 50%. Anchoring the tiers
-// to that baseline (rather than reusing the random `winrateColor`) keeps the
-// median SH player at Average instead of painting the whole board "very bad".
-export function steelHunterWinrateColor(wr: number): RatingColor {
-  const b = HR_WR_BASE;
-  if (wr < b - 0.06) return RatingColor.VeryBad;
-  if (wr < b - 0.04) return RatingColor.Bad;
-  if (wr < b - 0.02) return RatingColor.BelowAvg;
-  if (wr < b + 0.02) return RatingColor.Average;
-  if (wr < b + 0.05) return RatingColor.Good;
-  if (wr < b + 0.08) return RatingColor.VeryGood;
-  if (wr < b + 0.12) return RatingColor.Super;
-  if (wr < b + 0.17) return RatingColor.Excellent;
-  return RatingColor.Top;
 }
 
 // Stronghold Rating (SR) and its battles-based sibling (SRB) each use ONE

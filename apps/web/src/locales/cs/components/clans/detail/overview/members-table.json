@@ -1,11 +1,13 @@
 {
   "player": "Hráč",
   "role": "Role",
-  "battles": "Bitev",
+  "battles": "Bitvy",
   "joined": "Připojeno",
   "period": "30 dní {metric}",
   "wn7": "WN7",
   "wn8": "WN8",
   "wr": "WR",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR"
 }

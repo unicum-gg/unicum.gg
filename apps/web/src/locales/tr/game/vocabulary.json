@@ -13,6 +13,18 @@
     "story_mode": "Hikâye Kipi",
     "training": "Eğitim"
   },
+  "vehicle-modes": {
+    "travel": "Seyahat",
+    "siege": "Kuşatma",
+    "rapid": "Hızlı",
+    "single": "Tek",
+    "salvo": "Salvo",
+    "standard": "Standart",
+    "calibrated": "Kalibre edilmiş",
+    "full": "Tam",
+    "single-charge": "Tek Şarjlı",
+    "turbine": "Türbin"
+  },
   "player-modes": {
     "overall": "Rastgele Savaşlar",
     "skirmish": "Çatışma",
@@ -22,11 +34,21 @@
     "cw-x": "Klan Savaşları X",
     "cw-viii": "Klan Savaşları VIII",
     "cw-vi": "Klan Savaşları VI",
-    "steel-hunter": "Çelik Avcısı",
-    "onslaught": "Hücum"
+    "onslaught": "Hücum",
+    "rampage": "Hücum",
+    "clan": "Klan Savaşları",
+    "company": "Tank Bölüğü",
+    "team": "Ekip Savaşları",
+    "permanent-teams": "Kalıcı Takımlar",
+    "historical": "Tarihsel Savaşlar"
+  },
+  "tank-modes": {
+    "globalmap": "Dünya Haritası",
+    "ranked_10x10": "Dereceli Savaşlar 10x10"
   },
   "stronghold-tiers": {
     "advances": "İlerlemeler",
+    "t11": "Çatışma T11",
     "t10": "Çatışma T10",
     "t8": "Çatışma T8",
     "t6": "Çatışma T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "İlerlemeler",
+    "t11": "Çatışma XI",
     "t10": "Çatışma X",
     "t8": "Çatışma VIII",
     "t6": "Çatışma VI"
@@ -108,9 +131,14 @@
     "complete": "Tamamlandı"
   },
   "onslaught-tiers": {
-    "legend": "Efsane",
+    "iron": "Demir",
+    "bronze": "Bronz",
+    "silver": "Gümüş",
+    "gold": "Altın",
     "champion": "Şampiyon",
-    "crest": "{mode} {tier}"
+    "legend": "Efsane",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Ağır",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks Reytingi",
     "common-test": "Ortak Test",
     "tournaments": "Turnuvalar"
+  },
+  "resources": {
+    "free-experience": "Serbest Deneyim",
+    "combat-experience": "Savaş Deneyimi"
   },
   "marks": {
     "1": "1 Mark",

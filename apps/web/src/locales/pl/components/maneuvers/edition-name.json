@@ -1,0 +1,8 @@
+{
+  "seasons": {
+    "spring": "Wiosna {year}",
+    "summer": "Lato {year}",
+    "autumn": "Jesień {year}"
+  },
+  "window": "{edition}: od {from} do {to}."
+}

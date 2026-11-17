@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "Videoer",
+    "statistics": "Statistikk",
+    "community": "Fellesskap",
+    "history": "Endringer"
+  },
+  "tab-count": "{tab} ({count})"
+}

@@ -13,6 +13,10 @@
       "label": "Discordボット",
       "description": "スラッシュコマンドでプレイヤー、クラン、戦車の戦績を確認"
     },
+    "mod": {
+      "label": "MOD",
+      "description": "World of Tanksでレーティングと言語を表示"
+    },
     "mcp": {
       "label": "MCPサーバー",
       "description": "Claude、ChatGPT、その他のMCPクライアントに接続"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "用語集",
       "description": "World of Tanksの用語をすべて解説"
-    },
-    "support": {
-      "label": "サポートしてください",
-      "description": "{name}を無料でオープンかつ広告なしに維持"
     }
   }
 }

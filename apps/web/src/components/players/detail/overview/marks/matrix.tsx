@@ -1,7 +1,6 @@
 "use client";
 
 import { useFormat } from "@/hooks/use-format";
-import { statLabel } from "@/components/stat-label";
 
 import Link from "@/components/link";
 import { useState } from "react";
@@ -24,6 +23,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { unicum } from "@/services/sdk";
+import {
+  MARK_TARGET_PARAM,
+  MarkTarget,
+} from "@/components/players/detail/tanks/mark-target";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -89,7 +92,6 @@ export function MarksMatrix<K extends string>({
   param: "moe" | "mom";
   levelOf: (tank: PlayerTankRow) => number | null;
 }) {
-  const { t: tStats } = useTranslation("components/stat-labels");
   const { t } = useTranslation("components/players/detail/overview/marks/matrix");
   // Armed by the first hover, never on mount: the panel is above the fold on
   // every profile and this list is a few hundred rows.
@@ -116,7 +118,7 @@ export function MarksMatrix<K extends string>({
             {columns.map((c) => (
               <TableHead key={c.key} className="text-right">
                 <span className="inline-flex items-center justify-end">
-                  {statLabel(c.label, tStats)}
+                  {c.label}
                 </span>
               </TableHead>
             ))}
@@ -150,7 +152,17 @@ export function MarksMatrix<K extends string>({
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Link
-                          href={`${tanksHref}?tier=${row.tier}&${param}=${c.value}`}
+                          // A mark cell also names the bar the table should
+                          // measure against, which is what turns the link into
+                          // "and here is which of them you could take further".
+                          // `Next` rather than this cell's own level plus one:
+                          // the column reads each gun, so it stays right when
+                          // the reader drops the mark filter it arrived with.
+                          href={`${tanksHref}?tier=${row.tier}&${param}=${c.value}${
+                            param === "moe"
+                              ? `&${MARK_TARGET_PARAM}=${MarkTarget.Next}`
+                              : ""
+                          }`}
                           className="block px-2 py-1.5 hover:bg-fd-secondary/40"
                         >
                           {count}

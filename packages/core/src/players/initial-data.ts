@@ -1,7 +1,21 @@
 import { sql } from "drizzle-orm";
 import { traced, tracedSync } from "@unicum.gg/core/lib/perf-trace";
 import { db } from "@unicum.gg/core/db";
-import { type Player, type PlayerSnapshot, type TankSnapshot, playerClanHistoryByRegion, playerSnapshotsByRegion, playersByRegion, tankSnapshotsByRegion, type PlayerClanHistoryFull } from "@unicum.gg/shared";
+import {
+  type Player,
+  type PlayerArchivedMode,
+  type PlayerArchivedModeRow,
+  type PlayerSnapshot,
+  type StrongholdStats,
+  type TankSnapshot,
+  playerArchivedModesByRegion,
+  playerClanHistoryByRegion,
+  playerSnapshotsByRegion,
+  playersByRegion,
+  tankSnapshotsByRegion,
+  type PlayerClanHistoryFull,
+} from "@unicum.gg/shared";
+import { archivedModeStats } from "@unicum.gg/core/players/archived-modes";
 import type { Region } from "@unicum.gg/wargaming";
 import {
   type SerializedClanHistory,
@@ -17,6 +31,7 @@ type RawPlayer = {
   last_battle_at: string | null;
   clan_id: number | null;
   first_seen_at: string;
+  first_snapshot_at: string | null;
   last_seen_at: string;
   due_at: string;
   wn7: number | null;
@@ -31,10 +46,15 @@ type RawPlayer = {
   wn7_7d: number | null;
   wn8_7d: number | null;
   wnx_7d: number | null;
+  pr?: number | null;
+  wtr?: number | null;
   battles: number | null;
   battles_30d: number | null;
   battles_24h: number | null;
   battles_7d: number | null;
+  wins_30d: number | null;
+  wins_24h: number | null;
+  wins_7d: number | null;
   winrate: number | null;
   hr: number | null;
   sh_battles: number | null;
@@ -183,6 +203,12 @@ type RawTankSnapshot = {
   xp: number | null;
   mark_of_mastery: number | null;
   marks_on_gun: number | null;
+  mark_percent: number | null;
+  survived_battles: number | null;
+  hits: number | null;
+  shots: number | null;
+  capture_points: number | null;
+  draws: number | null;
 };
 
 type RawClanHistory = {
@@ -195,6 +221,9 @@ export type PlayerInitialData = {
   latestSnapshot: PlayerSnapshot | null;
   latestTankSnapshots: TankSnapshot[];
   clanHistory: { fetchedAt: Date; data: PlayerClanHistoryFull } | null;
+  /** The modes nobody can play any more, keyed by mode. Empty for an account
+   * that played none of them, which is most. See `PlayerArchivedMode`. */
+  archivedModes: Map<PlayerArchivedMode, StrongholdStats>;
   periodSnapshots: {
     h24: PlayerSnapshot | null;
     d7: PlayerSnapshot | null;
@@ -207,6 +236,46 @@ export type PlayerInitialData = {
   };
 };
 
+
+/** `json_agg` gives the row with its column names, so the numbers arrive as
+ * JSON numbers or strings depending on the column type. Narrowed back here,
+ * beside the other `*FromRaw` readers. */
+type RawArchivedMode = {
+  player_id: number;
+  mode: string;
+  battles: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  survived_battles: number;
+  frags: number;
+  damage_dealt: number | string;
+  spotted: number;
+  capture_points: number;
+  dropped_capture_points: number;
+  battle_avg_xp: number;
+  updated_at: string;
+};
+
+function archivedModeFromRaw(r: RawArchivedMode): PlayerArchivedModeRow {
+  return {
+    playerId: Number(r.player_id),
+    mode: r.mode,
+    battles: Number(r.battles),
+    wins: Number(r.wins),
+    losses: Number(r.losses),
+    draws: Number(r.draws),
+    survivedBattles: Number(r.survived_battles),
+    frags: Number(r.frags),
+    damageDealt: Number(r.damage_dealt),
+    spotted: Number(r.spotted),
+    capturePoints: Number(r.capture_points),
+    droppedCapturePoints: Number(r.dropped_capture_points),
+    battleAvgXp: Number(r.battle_avg_xp),
+    updatedAt: new Date(r.updated_at),
+  };
+}
+
 function playerFromRaw(r: RawPlayer): Player {
   return {
     id: r.id,
@@ -216,6 +285,7 @@ function playerFromRaw(r: RawPlayer): Player {
     lastBattleAt: r.last_battle_at ? new Date(r.last_battle_at) : null,
     clanId: r.clan_id === null ? null : Number(r.clan_id),
     firstSeenAt: new Date(r.first_seen_at),
+    firstSnapshotAt: r.first_snapshot_at ? new Date(r.first_snapshot_at) : null,
     lastSeenAt: new Date(r.last_seen_at),
     dueAt: new Date(r.due_at),
     wn7: r.wn7,
@@ -230,10 +300,17 @@ function playerFromRaw(r: RawPlayer): Player {
     wn77d: r.wn7_7d,
     wn87d: r.wn8_7d,
     wnx7d: r.wnx_7d,
+    // Null on a row the migration added the columns to and nothing has written
+    // since (`?? null` rather than trusting the `SELECT *` to carry them).
+    pr: r.pr ?? null,
+    wtr: r.wtr ?? null,
     battles: r.battles,
     battles30d: r.battles_30d,
     battles24h: r.battles_24h,
     battles7d: r.battles_7d,
+    wins30d: r.wins_30d,
+    wins24h: r.wins_24h,
+    wins7d: r.wins_7d,
     winrate: r.winrate,
     hr: r.hr,
     shBattles: r.sh_battles,
@@ -375,6 +452,10 @@ function snapshotFromRaw(r: RawPlayerSnapshot): PlayerSnapshot {
   };
 }
 
+function nullableNumber(v: number | string | null): number | null {
+  return v == null ? null : Number(v);
+}
+
 function tankSnapshotFromRaw(r: RawTankSnapshot): TankSnapshot {
   return {
     playerId: Number(r.player_id),
@@ -391,14 +472,16 @@ function tankSnapshotFromRaw(r: RawTankSnapshot): TankSnapshot {
     xp: r.xp == null ? null : Number(r.xp),
     markOfMastery: r.mark_of_mastery == null ? null : Number(r.mark_of_mastery),
     marksOnGun: r.marks_on_gun == null ? null : Number(r.marks_on_gun),
-    // Unused by the player page's period rating diff.
-    survivedBattles: null,
-    hits: null,
-    shots: null,
+    markPercent: r.mark_percent == null ? null : Number(r.mark_percent),
+    survivedBattles: nullableNumber(r.survived_battles),
+    hits: nullableNumber(r.hits),
+    shots: nullableNumber(r.shots),
+    capturePoints: nullableNumber(r.capture_points),
+    draws: nullableNumber(r.draws),
+    // Unused by the player page.
     piercings: null,
     damageBlocked: null,
     damageReceived: null,
-    capturePoints: null,
     stunNumber: null,
     stunAssistedDamage: null,
     tankingFactor: null,
@@ -424,6 +507,7 @@ export async function loadPlayerInitialData(
   const playerSnapshots = playerSnapshotsByRegion[region];
   const tankSnapshots = tankSnapshotsByRegion[region];
   const playerClanHistory = playerClanHistoryByRegion[region];
+  const archivedModes = playerArchivedModesByRegion[region];
 
   const matchClause =
     "accountId" in lookup
@@ -462,31 +546,44 @@ export async function loadPlayerInitialData(
   // per tank, the latest row plus each period's baseline via row_number() ranks
   // instead of four separate DISTINCT ON scans of the same partition. Measured
   // ~42% faster than the four-scan form (one heap scan, not four). It is a clear
-  // win only because tank_scan projects the fourteen columns the page actually
+  // win only because tank_scan projects the twenty columns the page actually
   // reads: carrying `SELECT *` (~40 cols) through the four window sorts was a
   // net loss, as was stripping rank columns with `to_jsonb - key` per row.
   //
-  // Baseline rule (same as the player snaps above): rows older than `interval`
-  // rank first, newest of them winning; a player tracked for less than the window
-  // falls through to their oldest snapshot (`rn = 1` on the tie-broken ASC tail),
-  // never a blank column. rn_latest ranks by battles (monotonic per tank), so it
-  // is the current per-tank row.
+  // Baseline rule: per tank, the newest row older than `interval`, or, for a
+  // player tracked for less than that, the newest row of their first fetch
+  // (everything within a minute of their oldest tank row, since one fetch
+  // writes in chunks). Put as one predicate, `in_base`: a row is a baseline
+  // candidate when it is older than the later of the cutoff and the first
+  // fetch. A tank with no candidate has NO baseline, and that is a statement:
+  // it was first played after the baseline was taken, so `tankPeriod` counts
+  // all of its battles. The old rule fell through to each tank's own oldest
+  // row instead, which for a vehicle bought inside the window is the row
+  // recording its first battles, so those battles vanished from every period
+  // figure. rn_latest ranks by battles (monotonic per tank), so it is the
+  // current per-tank row.
+  const inBase = (interval: string) => sql`(
+      taken_at < NOW() - ${interval}::interval
+      OR taken_at <= first_at + interval '1 minute'
+    )`;
   const tankRank = (interval: string) => sql`
       row_number() OVER (
         PARTITION BY tank_id
-        ORDER BY
-          (taken_at < NOW() - ${interval}::interval) DESC,
-          CASE WHEN taken_at < NOW() - ${interval}::interval THEN taken_at END DESC,
-          taken_at ASC
+        ORDER BY ${inBase(interval)} DESC, taken_at DESC, battles DESC
       )`;
   // The exact columns tankSnapshotFromRaw consumes; keep in sync with it.
   const tankCols = sql`
       player_id, tank_id, taken_at, battles, wins, damage_dealt, spotted, frags,
       dropped_capture_points, radio_assisted_damage, track_assisted_damage, xp,
-      mark_of_mastery, marks_on_gun`;
-  const pickTanks = (rank: string) => sql`
+      mark_of_mastery, marks_on_gun, mark_percent, survived_battles, hits,
+      shots, capture_points, draws`;
+  const pickTanks = (rank: string, interval?: string) => sql`
       (SELECT json_agg(row_to_json(t))
-       FROM (SELECT ${tankCols} FROM tank_scan WHERE ${sql.raw(rank)} = 1) t)`;
+       FROM (
+         SELECT ${tankCols} FROM tank_scan
+         WHERE ${sql.raw(rank)} = 1
+         ${interval ? sql`AND ${inBase(interval)}` : sql``}
+       ) t)`;
 
   const rows = (await traced("db loadPlayerInitialData", () => db.execute(sql`
     WITH p AS (
@@ -501,14 +598,18 @@ export async function loadPlayerInitialData(
       ORDER BY taken_at DESC, id DESC
       LIMIT 1
     ),
+    tank_rows AS (
+      SELECT ${tankCols}, min(taken_at) OVER () AS first_at
+      FROM ${tankSnapshots}
+      WHERE player_id = (SELECT id FROM p)
+    ),
     tank_scan AS (
-      SELECT ${tankCols},
+      SELECT ${tankCols}, first_at,
         row_number() OVER (PARTITION BY tank_id ORDER BY taken_at DESC, battles DESC) AS rn_latest,
         ${tankRank("24 hours")} AS rn_24h,
         ${tankRank("7 days")} AS rn_7d,
         ${tankRank("30 days")} AS rn_30d
-      FROM ${tankSnapshots}
-      WHERE player_id = (SELECT id FROM p)
+      FROM tank_rows
     ),
     snap_24h AS (${playerPeriodCte("24 hours")}),
     snap_7d AS (${playerPeriodCte("7 days")}),
@@ -521,17 +622,24 @@ export async function loadPlayerInitialData(
        FROM ${playerClanHistory} ch
        WHERE ch.account_id = ${accountIdClause}
        LIMIT 1) AS clan_history,
+      -- The modes that ended. In this query rather than a read of its own:
+      -- the primary key takes it straight to at most five narrow rows, and
+      -- most accounts have none.
+      (SELECT COALESCE(json_agg(am.*), '[]'::json)
+       FROM ${archivedModes} am
+       WHERE am.player_id = (SELECT id FROM p)) AS archived_modes,
       (SELECT row_to_json(snap_24h.*) FROM snap_24h) AS snap_24h,
       (SELECT row_to_json(snap_7d.*) FROM snap_7d) AS snap_7d,
       (SELECT row_to_json(snap_30d.*) FROM snap_30d) AS snap_30d,
-      ${pickTanks("rn_24h")} AS tanks_24h,
-      ${pickTanks("rn_7d")} AS tanks_7d,
-      ${pickTanks("rn_30d")} AS tanks_30d
+      ${pickTanks("rn_24h", "24 hours")} AS tanks_24h,
+      ${pickTanks("rn_7d", "7 days")} AS tanks_7d,
+      ${pickTanks("rn_30d", "30 days")} AS tanks_30d
   `))) as unknown as Array<{
     player: RawPlayer | null;
     latest_snapshot: RawPlayerSnapshot | null;
     latest_tank_snapshots: RawTankSnapshot[] | null;
     clan_history: RawClanHistory | null;
+    archived_modes: RawArchivedMode[] | null;
     snap_24h: RawPlayerSnapshot | null;
     snap_7d: RawPlayerSnapshot | null;
     snap_30d: RawPlayerSnapshot | null;
@@ -552,6 +660,9 @@ export async function loadPlayerInitialData(
           data: deserializeClanHistory(row.clan_history.data as SerializedClanHistory),
         }
       : null,
+    archivedModes: archivedModeStats(
+      (row.archived_modes ?? []).map(archivedModeFromRaw),
+    ),
     periodSnapshots: {
       h24: row.snap_24h ? snapshotFromRaw(row.snap_24h) : null,
       d7: row.snap_7d ? snapshotFromRaw(row.snap_7d) : null,

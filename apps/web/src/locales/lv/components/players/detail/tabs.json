@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Pārskats",
     "tanks": "Tvertne",
+    "battles": "Kaujas",
     "sessions": "Sesijas",
     "achievements": "Sasniegumi",
     "tournaments": "Turnīri",
     "value": "Vērtība"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Slēpts saraksts"
 }

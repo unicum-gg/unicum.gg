@@ -1,0 +1,14 @@
+{
+  "heading": "Mga nangungunang manlalaro sa <accent>{mode}</accent>",
+  "intro": "Ang {mode} ay isang mode ng kaganapan sa World of Tanks. Talaan ng ranggo para sa {region}, ranked ayon sa MR, na nangangailangan ng hindi bababa sa 100 laban sa {mode}.",
+  "archived": "Wala ang {mode} sa kasalukuyang rotasyon, kaya hindi gumagalaw ang ranggong ito.",
+  "board": "Nangungunang {count} manlalaro sa {mode}",
+  "columns": {
+    "player": "Manlalaro",
+    "battles": "Mga labanan",
+    "survival": "Buhay",
+    "survival-percent": "Buhay %",
+    "damage": "Avg na pinsala"
+  },
+  "scale-description": "Mga threshold ng kulay para sa board ng {mode}, na naka-calibrate sa populasyon ng mga manlalarong may hindi bababa sa 100 laban sa {mode}."
+}

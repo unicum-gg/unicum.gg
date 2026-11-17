@@ -13,6 +13,18 @@
     "story_mode": "Berättelseläge",
     "training": "Träning"
   },
+  "vehicle-modes": {
+    "travel": "Färd",
+    "siege": "Belägring",
+    "rapid": "Snabb",
+    "single": "enskild",
+    "salvo": "Salva",
+    "standard": "Standard",
+    "calibrated": "Kalibrerad",
+    "full": "Full",
+    "single-charge": "Enskild laddning",
+    "turbine": "Turbin"
+  },
   "player-modes": {
     "overall": "Slumptävlingar",
     "skirmish": "Skärmytsling",
@@ -22,11 +34,21 @@
     "cw-x": "Klankrig X",
     "cw-viii": "Klankrig VIII",
     "cw-vi": "Klankrig VI",
-    "steel-hunter": "Pansarjakt",
-    "onslaught": "Pansarstorm"
+    "onslaught": "Pansarstorm",
+    "rampage": "Härjning",
+    "clan": "Klanstrider",
+    "company": "Tankkompani",
+    "team": "Lagstrider",
+    "permanent-teams": "Permanenta lag",
+    "historical": "Historiska strider"
+  },
+  "tank-modes": {
+    "globalmap": "Världskarta",
+    "ranked_10x10": "Rankade strider 10x10"
   },
   "stronghold-tiers": {
     "advances": "Offensiver",
+    "t11": "Skärmytsling T11",
     "t10": "Skärmytsling T10",
     "t8": "Skärmytsling T8",
     "t6": "Skärmytsling T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Offensiver",
+    "t11": "Skärmytsling XI",
     "t10": "Skärmytsling X",
     "t8": "Skärmytsling VIII",
     "t6": "Skärmytsling VI"
@@ -89,8 +112,8 @@
   "spawn-directions": {
     "north": "Norr",
     "south": "Söder",
-    "east": "Öster",
-    "west": "Väster"
+    "east": "Öst",
+    "west": "Väst"
   },
   "shells": {
     "ARMOR_PIERCING": "AP",
@@ -108,9 +131,14 @@
     "complete": "Slutfört"
   },
   "onslaught-tiers": {
-    "legend": "Legend",
+    "iron": "Järn",
+    "bronze": "Brons",
+    "silver": "Silver",
+    "gold": "Guld",
     "champion": "Mästare",
-    "crest": "{mode} {tier}"
+    "legend": "Legend",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Tung",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks-betyg",
     "common-test": "Vanlig Test",
     "tournaments": "Turneringar"
+  },
+  "resources": {
+    "free-experience": "Fri Erfarenhet",
+    "combat-experience": "Stridserfarenhet"
   },
   "marks": {
     "1": "1 Mark",

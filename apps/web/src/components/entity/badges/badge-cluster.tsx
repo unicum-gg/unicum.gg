@@ -1,5 +1,4 @@
 import { useTranslation } from "@/hooks/use-translation";
-import { statLabel } from "@/components/stat-label";
 import type { ReactNode } from "react";
 import Link from "@/components/link";
 import { Crest, type Tincture } from "@/components/entity/badges/crest";
@@ -92,7 +91,6 @@ export function OverflowCrest({
   hidden: ClusterBadge[];
   size: number;
 }) {
-  const { t: tStats } = useTranslation("components/stat-labels");
   const { t } = useTranslation("components/entity/badges/badge-cluster");
   return (
     <TooltipProvider>
@@ -120,7 +118,7 @@ export function OverflowCrest({
               const row = (
                 <>
                   <span className="inline-flex shrink-0">{b.crest}</span>
-                  <span>{statLabel(b.label, tStats)}</span>
+                  <span>{b.label}</span>
                 </>
               );
               return b.href ? (
@@ -129,6 +127,9 @@ export function OverflowCrest({
                   href={b.href}
                   onClick={(e) => e.stopPropagation()}
                   className="flex items-center gap-1.5 hover:underline"
+                  // Inside a popover the reader has already opened, so hover is
+                  // the natural moment. See `prefetch` in `@/components/link`.
+                  prefetch="intent"
                 >
                   {row}
                 </Link>

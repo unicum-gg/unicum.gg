@@ -11,6 +11,8 @@ const liveStreamer = z
     wn7: z.number().nullable(),
     wn8: z.number().nullable(),
     wnx: z.number().nullable(),
+    pr: z.number().nullable().optional(),
+    wtr: z.number().nullable().optional(),
     wn730d: z.number().nullable(),
     wn830d: z.number().nullable(),
     wnx30d: z.number().nullable(),
@@ -21,6 +23,18 @@ const liveStreamer = z
     startedAt: z.string().meta({ description: "Stream start, ISO 8601." }),
     language: z.string().meta({ description: "Stream language, ISO 639-1." }),
     thumbnailUrl: z.string(),
+    accounts: z
+      .array(
+        z.object({
+          region: z.enum(["eu", "na", "asia", "cn"]),
+          accountId: z.number(),
+        }),
+      )
+      .optional()
+      .meta({
+        description:
+          "Every WoT account linked to this channel. The fields above describe the one the card shows, which is the most active of them. Absent from a snapshot published before this field existed.",
+      }),
   })
   .meta({
     id: "LiveStreamer",
@@ -31,3 +45,8 @@ const liveStreamer = z
 export const LiveStreamersResponse = z.object({
   results: z.array(liveStreamer),
 });
+
+/** The response as the handler must build it: every `region` narrowed to the
+ * realms we serve, which is what makes the narrowing at the boundary explicit
+ * rather than a cast spelled out by hand. */
+export type LiveStreamersPayload = z.infer<typeof LiveStreamersResponse>;

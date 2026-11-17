@@ -78,12 +78,23 @@ export function materialShop(
   // definitions: the mesh, the layout and the UVs are one and the same.
   const choose = (entry: MirrorTexture) =>
     definition === "hd" && entry.hd ? entry.hd : entry.path;
-  function texture(entry: MirrorTexture): THREE.Texture;
+  /**
+   * How a texture is waited for, which is not the same as how it is loaded.
+   *
+   * `held` is the default and means the first frame waits for it: a vehicle
+   * shown without its albedo is a white tank, so that is worth waiting for.
+   * `loose` means the picture is honest without it and must not be held back
+   * for it, which is a judgement about the map rather than about its size.
+   */
+  type Wait = "held" | "loose";
+  function texture(entry: MirrorTexture, wait?: Wait): THREE.Texture;
   function texture(
     entry: MirrorTexture | undefined | null,
+    wait?: Wait,
   ): THREE.Texture | null;
   function texture(
     entry: MirrorTexture | undefined | null,
+    wait: Wait = "held",
   ): THREE.Texture | null {
     if (!entry) return null;
     const at = choose(entry);
@@ -96,8 +107,10 @@ export function materialShop(
       const waiting = new Promise<void>((done) => {
         arrived = done;
       });
-      arriving.add(waiting);
-      void waiting.then(() => arriving.delete(waiting));
+      if (wait === "held") {
+        arriving.add(waiting);
+        void waiting.then(() => arriving.delete(waiting));
+      }
       const map = textures.load(fresh(`${root}/${at}`), arrived, undefined, arrived);
       // The mirror stores UVs the way glTF reads them, top down.
       map.flipY = false;
@@ -224,16 +237,42 @@ export function materialShop(
       built.transparent = false;
     }
     materials[materials.length - 1].built = built;
-    // `?relief=grain` puts the invented one back, for comparing the two on the
-    // same vehicle at the same angle.
-    return compile(
-      withDetail(
-        built,
-        spec?.values ?? {},
-        switched("relief") === "grain" ? null : texture(maps.metallicDetailMap),
-      ),
-    );
+    /**
+     * **The vehicle is raised on the invented grain, never on the real one.**
+     *
+     * The nation's shared detail atlas is 6.05 MB of the 9.58 MB an IS-7 loads,
+     * by far the largest thing a tank page fetches, and what the shader takes
+     * from it is ONE CHANNEL (`detailMap.a`) of a noise tiled about eight times
+     * across a piece. Worse, `withDetail` measured what it is worth at the
+     * framing a reader actually gets: the hero stands a vehicle at 19.8 m and
+     * the layer reaches 7, so **at rest it contributes nothing at all**. It is
+     * a close-up layer, and only a reader who zooms in ever sees it.
+     *
+     * So the build takes `GRAIN`, the 256 pixel noise this file generates, which
+     * costs no network at all and is what stood here before the atlas was found.
+     * The real one is fetched afterwards by `upgradeDetail`, once the vehicle is
+     * standing, and swapped into the uniform. Nothing about the picture changes
+     * on the way in, because nothing about the picture depended on it yet.
+     */
+    const detailed = withDetail(built, spec?.values ?? {}, null);
+    // `?relief=grain` keeps the invented one for good, for comparing the two on
+    // the same vehicle at the same angle.
+    if (switched("relief") !== "grain" && detailed.userData.detail) {
+      detailing.push(detailed.userData.detail.map as { value: THREE.Texture });
+      // Every material of every vehicle names the same file, its nation's, so
+      // the first one to ask for it is as good as any.
+      detailEntry ??= maps.metallicDetailMap ?? null;
+    }
+    return compile(detailed);
   }
+
+  /**
+   * Every detail uniform waiting for the real atlas, so one fetch serves them
+   * all. A vehicle has dozens of materials and they share the one texture.
+   */
+  const detailing: { value: THREE.Texture }[] = [];
+  /** The atlas those uniforms are waiting for, taken from the first material. */
+  let detailEntry: MirrorTexture | null = null;
   return {
     texture,
     material,
@@ -241,6 +280,25 @@ export function materialShop(
     painted,
     surfaces,
     arriving,
+    /**
+     * Fetch the nation's detail atlas and put it where the grain is.
+     *
+     * Called once the vehicle is on screen, so its 6 MB never competes with the
+     * meshes and the albedo, which are what a reader is actually waiting for.
+     * Assigning the uniform's `value` is enough: the shader already samples it
+     * every frame and nothing is recompiled.
+     *
+     * Deliberately unawaited by the caller and silent on failure. A vehicle
+     * standing under the invented grain is the picture every reader gets for
+     * the first seconds anyway, so a detail map that never arrives is not a
+     * failure worth reporting.
+     */
+    upgradeDetail(): void {
+      if (!detailEntry || detailing.length === 0) return;
+      const map = texture(detailEntry, "loose");
+      if (!map) return;
+      for (const uniform of detailing) uniform.value = map;
+    },
     /**
      * Free every map and every material this cursor made.
      *

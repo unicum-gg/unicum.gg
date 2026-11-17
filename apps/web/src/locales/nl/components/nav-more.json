@@ -13,6 +13,10 @@
       "label": "Discord bot",
       "description": "Statistieken van spelers, clans en tanks als slashcommando’s"
     },
+    "mod": {
+      "label": "Mod",
+      "description": "Beoordelingen en talen rechts in World of Tanks"
+    },
     "mcp": {
       "label": "MCP server",
       "description": "Koppel Claude, ChatGPT of een andere MCP-client"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Glossarium",
       "description": "Elke World of Tanks-term uitgelegd"
-    },
-    "support": {
-      "label": "Steun ons",
-      "description": "Houd {name} gratis, open en reclamevrij"
     }
   }
 }

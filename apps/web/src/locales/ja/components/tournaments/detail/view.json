@@ -1,11 +1,12 @@
 {
   "closes": "{when} に閉じる",
   "map-pool": "マッププール",
-  "place": "順位",
+  "place": "場所",
   "prize": "賞",
   "prizes": "賞",
   "qualified": "通過（{count}）",
   "register": "登録",
   "tournaments": "トーナメント",
+  "updated": "更新日期 {when}",
   "winner": "{count, plural, other {勝者}}"
 }

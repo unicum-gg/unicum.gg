@@ -1,11 +1,12 @@
 {
   "closes": "Aizvērt {when}",
   "map-pool": "Kartes baseins",
-  "place": "Vieta",
+  "place": "vieta",
   "prize": "Balva",
   "prizes": "Balvas",
   "qualified": "Kvalificējušies ({count})",
   "register": "Reģistrēties",
   "tournaments": "Turnīri",
+  "updated": "Atjaunots {when}",
   "winner": "{count, plural, zero {Uzvarētāji} one {Uzvarētājs} other {Uzvarētāji}}"
 }

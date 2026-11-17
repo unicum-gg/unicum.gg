@@ -6,12 +6,24 @@
     "onslaught": "Nápor",
     "onslaught_night": "{onslaught} Noc",
     "grand_battle": "Velká bitva",
-    "clan_wars": "Klanoé války",
+    "clan_wars": "Klanové války",
     "waffentrager": "Waffenträger",
     "last_stand": "Poslední vzdor",
     "arcade": "Arkáda",
     "story_mode": "Příběhový režim",
     "training": "Výcvik"
+  },
+  "vehicle-modes": {
+    "travel": "Cestovní",
+    "siege": "Obléhací",
+    "rapid": "Rychlý",
+    "single": "jednotlivý",
+    "salvo": "Salva",
+    "standard": "Standardní",
+    "calibrated": "Kalibrovaný",
+    "full": "Celý",
+    "single-charge": "Jednotlivé nabití",
+    "turbine": "Turbína"
   },
   "player-modes": {
     "overall": "Náhodné bitvy",
@@ -22,11 +34,21 @@
     "cw-x": "Klanové války X",
     "cw-viii": "Klanové války VIII",
     "cw-vi": "Klanové války VI",
-    "steel-hunter": "Ocelový lovec",
-    "onslaught": "Nápor"
+    "onslaught": "Nápor",
+    "rampage": "Běsnění",
+    "clan": "Klanové bitvy",
+    "company": "Tanková rota",
+    "team": "Týmové bitvy",
+    "permanent-teams": "Stálé týmy",
+    "historical": "Historické bitvy"
+  },
+  "tank-modes": {
+    "globalmap": "Globální mapa",
+    "ranked_10x10": "Hodnocené bitvy 10x10"
   },
   "stronghold-tiers": {
     "advances": "Ofenzívy",
+    "t11": "Šarvátka T11",
     "t10": "Šarvátka T10",
     "t8": "Šarvátka T8",
     "t6": "Šarvátka T6"
@@ -41,11 +63,12 @@
     "sr": "SR",
     "srb": "SRB",
     "elo": "ELO",
-    "battles": "Bitev",
-    "winrate": "Míra výher"
+    "battles": "Bitvy",
+    "winrate": "Procento vítězství"
   },
   "clan-boards": {
     "advances": "Ofenzívy",
+    "t11": "Šarvátka XI",
     "t10": "Šarvátka X",
     "t8": "Šarvátka VIII",
     "t6": "Šarvátka VI"
@@ -74,7 +97,7 @@
   },
   "battle-formats": {
     "random": "Náhodná",
-    "clan_wars": "Klanoé války",
+    "clan_wars": "Klanové války",
     "advances": "Ofenzívy",
     "skirmish": "Šarvátka",
     "maneuvers": "Manévry",
@@ -108,9 +131,14 @@
     "complete": "Dokončena"
   },
   "onslaught-tiers": {
-    "legend": "Legenda",
+    "iron": "Železný",
+    "bronze": "Bronzový",
+    "silver": "Stříbrný",
+    "gold": "Zlaťáky",
     "champion": "Šampion",
-    "crest": "{mode} {tier}"
+    "legend": "Legenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Těžké",
@@ -120,7 +148,7 @@
     "SPG": "SPG"
   },
   "vehicle-roles": {
-    "assault": "Útočný",
+    "assault": "Útok",
     "break": "Průlomový",
     "support": "Podpůrný",
     "universal": "Všestranný",
@@ -137,7 +165,7 @@
     "random": "Náhodné bitvy",
     "stronghold": "Pevnost",
     "skirmish": "Šarvátka",
-    "clan-wars": "Klanoé války"
+    "clan-wars": "Klanové války"
   },
   "features": {
     "stronghold": "Pevnost",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Hodnocení World of Tanks",
     "common-test": "Společný test",
     "tournaments": "Turnaje"
+  },
+  "resources": {
+    "free-experience": "Volné zkušenosti",
+    "combat-experience": "Bojové zkušenosti"
   },
   "marks": {
     "1": "1 Záplata",

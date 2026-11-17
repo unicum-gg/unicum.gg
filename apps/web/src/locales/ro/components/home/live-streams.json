@@ -4,7 +4,7 @@
     "hide": "Ascunde chatul",
     "show-streamers": "Arată streamerii"
   },
-  "heading": "{name}: statistici pentru jucători, clanuri și tancuri din World of Tanks",
+  "heading": "Statistici pentru jucători, clanuri și tancuri din World of Tanks pe {name}",
   "hide": "Ascunde streamerii",
   "player": "Jucător",
   "stream-language": "Limbă transmisie · {name}",
@@ -14,6 +14,7 @@
     "exit": "Ieși din modul teatru"
   },
   "title": "Cei mai buni jucători transmit acum ·",
+  "title-short": "Live ·",
   "viewer-count": "{count} spectatori",
   "viewers": "Spectatori",
   "watch": "Urmărește-l pe {nickname} pe Twitch"

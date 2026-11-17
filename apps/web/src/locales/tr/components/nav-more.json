@@ -13,6 +13,10 @@
       "label": "Discord botu",
       "description": "Eğik çizgi komutlarıyla oyuncu, klan ve tank istatistikleri"
     },
+    "mod": {
+      "label": "Mod",
+      "description": "World of Tanks’te değerlendirmeler ve diller sağda"
+    },
     "mcp": {
       "label": "MCP sunucusu",
       "description": "Claude, ChatGPT veya herhangi bir MCP istemcisine bağlan"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Sözlük",
       "description": "Açıklanan tüm World of Tanks terimleri"
-    },
-    "support": {
-      "label": "Bizi destekle",
-      "description": "{name} hizmetini ücretsiz, açık ve reklamsız tut"
     }
   }
 }

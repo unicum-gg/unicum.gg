@@ -1,0 +1,17 @@
+{
+  "creator-kit": "Bộ công cụ nhà sáng tạo",
+  "your-visuals": "Hình ảnh <accent>{NAME}</accent> của bạn",
+  "sized-the-way-twitch-expects-them-ready-to-u": "Được điều chỉnh kích thước theo yêu cầu của Twitch, sẵn sàng sử dụng. Liên kết của bạn là {URL} và liên kết này dẫn đến trang riêng của bạn trên trang web.",
+  "title": "Bộ công cụ sáng tạo của {NAME}",
+  "description": "Hình ảnh unicum.gg dành cho {NAME}: lớp phủ luồng phát, bảng điều khiển có thể nhấp và màn hình offline, sẵn sàng sử dụng.",
+  "overlay": "Lớp phủ",
+  "overlay-hint": "Thêm vào OBS dưới dạng nguồn hình ảnh. Nền trong suốt. Góc trên bên phải không chồng lên webcam, bản đồ nhỏ và bảng sát thương.",
+  "overlay-compact": "Lớp phủ, phiên bản nhỏ gọn",
+  "overlay-compact-hint": "Phiên bản tương tự nhưng không có logo và hẹp hơn 36 px, trong trường hợp phiên bản đầu tiên chiếm quá nhiều chỗ.",
+  "panel": "Bảng điều khiển",
+  "panel-hint": "Sử dụng làm bảng điều khiển bên dưới luồng phát của bạn, trỏ đến liên kết của bạn. Đây là hình ảnh duy nhất mà bất kỳ ai cũng có thể thực sự nhấp vào.",
+  "offline": "Màn hình offline",
+  "offline-hint": "Được hiển thị trên kênh của bạn khi bạn không phát trực tuyến.",
+  "offline-qr": "Màn hình offline có mã QR",
+  "offline-qr-hint": "Phiên bản tương tự có thêm mã QR có thể quét. Chỉ sử dụng mã này trên màn hình này, vì trong luồng video, việc nén khiến mã QR không thể đọc được."
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Configurazione",
+  "equipment": "Equipaggiamento",
+  "directives": "Direttive",
+  "consumables": "Consumabili",
+  "ammo": "Munizioni",
+  "crew": "Abilità dell’equipaggio",
+  "seat-empty": "Nessun membro dell’equipaggio in questo posto",
+  "field-mods": "Modifiche da campo",
+  "slot-empty": "Vuoto",
+  "second-setup": "Questo giocatore mantiene una seconda configurazione su questo veicolo.",
+  "empty-blurb": "Wargaming non pubblica configurazioni. Con la mod {name}, i tuoi veicoli mostrano qui le proprie.",
+  "empty-cta": "Scarica la mod"
+}

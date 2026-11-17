@@ -13,6 +13,18 @@
     "story_mode": "Modo História",
     "training": "Treinando"
   },
+  "vehicle-modes": {
+    "travel": "Viagem",
+    "siege": "Cerco",
+    "rapid": "Rápido",
+    "single": "Único",
+    "salvo": "Salva",
+    "standard": "Padrão",
+    "calibrated": "Calibrado",
+    "full": "Completo",
+    "single-charge": "Carga única",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Batalhas aleatórias",
     "skirmish": "Escaramuça",
@@ -22,11 +34,21 @@
     "cw-x": "Guerras de Clãs X",
     "cw-viii": "Guerras de Clãs VIII",
     "cw-vi": "Guerras de Clãs VI",
-    "steel-hunter": "Caçador de Aço",
-    "onslaught": "Massacre"
+    "onslaught": "Massacre",
+    "rampage": "Fúria",
+    "clan": "Batalhas de Clã",
+    "company": "Companhia de Tanques",
+    "team": "Batalhas em Equipa",
+    "permanent-teams": "Equipas permanentes",
+    "historical": "Batalhas Históricas"
+  },
+  "tank-modes": {
+    "globalmap": "Mapa Global",
+    "ranked_10x10": "Batalhas Classificadas 10x10"
   },
   "stronghold-tiers": {
     "advances": "Avanços",
+    "t11": "Escaramuça T11",
     "t10": "Escaramuça T10",
     "t8": "Escaramuça T8",
     "t6": "Escaramuça T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Avanços",
+    "t11": "Escaramuça XI",
     "t10": "Escaramuça X",
     "t8": "Escaramuça VIII",
     "t6": "Escaramuça VI"
@@ -89,7 +112,7 @@
   "spawn-directions": {
     "north": "Norte",
     "south": "Sul",
-    "east": "Este",
+    "east": "Leste",
     "west": "Oeste"
   },
   "shells": {
@@ -108,9 +131,14 @@
     "complete": "Concluída"
   },
   "onslaught-tiers": {
-    "legend": "Lenda",
+    "iron": "Ferro",
+    "bronze": "Bronze",
+    "silver": "Prata",
+    "gold": "Ouro",
     "champion": "Campeão",
-    "crest": "{mode} {tier}"
+    "legend": "Lenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Pesado",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Classificação do World of Tanks",
     "common-test": "Teste Comum",
     "tournaments": "Torneios"
+  },
+  "resources": {
+    "free-experience": "Experiência Livre",
+    "combat-experience": "Experiência de Batalha"
   },
   "marks": {
     "1": "1 Marcação",

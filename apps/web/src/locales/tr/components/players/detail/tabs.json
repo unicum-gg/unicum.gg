@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Genel Bakış",
     "tanks": "Tanklar",
+    "battles": "Savaşlar",
     "sessions": "Oturumlar",
     "achievements": "Başarılar",
     "tournaments": "Turnuvalar",
     "value": "Değer"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Gizli liste"
 }

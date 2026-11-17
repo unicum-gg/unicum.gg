@@ -21,7 +21,7 @@
     "title": "Cosa troverai qui",
     "profiles": {
       "title": "Profili dei giocatori",
-      "description": "Statistiche dettagliate con dati complessivi + variazioni su 24 h / 7 giorni / 30 giorni, WN7, WN8, WNX e valutazione personale."
+      "description": "Statistiche dettagliate con variazioni complessive e a 24 h / 7 g / 30 g, WN7, WN8, WNX e Punteggio Personale."
     },
     "clans": {
       "title": "Pagine dei clan",
@@ -64,5 +64,6 @@
     }
   },
   "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA"
+  "eu-na-asia": "EU / NA / ASIA",
+  "featured-on": "In evidenza su"
 }

@@ -13,6 +13,18 @@
     "story_mode": "Tryb fabularny",
     "training": "Szkolenie"
   },
+  "vehicle-modes": {
+    "travel": "Podróżny",
+    "siege": "Oblężniczy",
+    "rapid": "Szybkostrzelny",
+    "single": "Pojedynczy",
+    "salvo": "Salwa",
+    "standard": "Standardowy",
+    "calibrated": "Skalibrowany",
+    "full": "Pełne",
+    "single-charge": "Pojedynczy ładunek",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Bitwy losowe",
     "skirmish": "Potyczka",
@@ -22,11 +34,21 @@
     "cw-x": "Wojny klanów X",
     "cw-viii": "Wojny klanów VIII",
     "cw-vi": "Wojny klanów VI",
-    "steel-hunter": "Stalowy łowca",
-    "onslaught": "Natarcie"
+    "onslaught": "Natarcie",
+    "rampage": "Rozwałka",
+    "clan": "Bitwy klanowe",
+    "company": "Kompania czołgów",
+    "team": "Bitwy drużynowe",
+    "permanent-teams": "Stałe drużyny",
+    "historical": "Bitwy historyczne"
+  },
+  "tank-modes": {
+    "globalmap": "Mapa globalna",
+    "ranked_10x10": "Bitwy rankingowe 10x10"
   },
   "stronghold-tiers": {
     "advances": "Natarcia",
+    "t11": "Potyczka T11",
     "t10": "Potyczki T10",
     "t8": "Potyczki T8",
     "t6": "Potyczki T6"
@@ -42,10 +64,11 @@
     "srb": "SRB",
     "elo": "ELO",
     "battles": "Bitwy",
-    "winrate": "Wskaźnik zwycięstw"
+    "winrate": "Współczynnik zwycięstw"
   },
   "clan-boards": {
     "advances": "Natarcia",
+    "t11": "Potyczki XI",
     "t10": "Potyczki X",
     "t8": "Potyczki VIII",
     "t6": "Potyczki VI"
@@ -62,13 +85,13 @@
     "desert": "Pustynny"
   },
   "map-poi": {
-    "1": "Kwatera artylerii",
+    "1": "Kwatera główna artylerii",
     "2": "Centrum łączności",
     "3": "Punkt obserwacyjny"
   },
   "tournament-modes": {
     "ctf": "Standardowy",
-    "domination": "Spotkaniowa",
+    "domination": "Bitwa spotkaniowa",
     "assault2": "Atak/Obrona",
     "comp7": "Natarcie"
   },
@@ -108,9 +131,14 @@
     "complete": "Ukończona"
   },
   "onslaught-tiers": {
-    "legend": "Legenda",
+    "iron": "Żelazo",
+    "bronze": "Brąz",
+    "silver": "Srebro",
+    "gold": "Złoto",
     "champion": "Mistrz",
-    "crest": "{mode} {tier}"
+    "legend": "Legenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank}, dywizja {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Ciężki",
@@ -120,7 +148,7 @@
     "SPG": "SPG"
   },
   "vehicle-roles": {
-    "assault": "Szturmowiec",
+    "assault": "Szturm",
     "break": "Przełamanie",
     "support": "Wsparcie",
     "universal": "Uniwersalny",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Ranking World of Tanks",
     "common-test": "Test ogólny",
     "tournaments": "Turnieje"
+  },
+  "resources": {
+    "free-experience": "Wolne doświadczenie",
+    "combat-experience": "Doświadczenie bojowe"
   },
   "marks": {
     "1": "1 Mark",

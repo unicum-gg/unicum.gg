@@ -4,7 +4,7 @@
     "hide": "Сховати чат",
     "show-streamers": "Показати стримерів"
   },
-  "heading": "{name}: статистика гравців, кланів і танків World of Tanks",
+  "heading": "Статистика гравця, клану та танка World of Tanks на {name}",
   "hide": "Сховати стримерів",
   "player": "Гравець",
   "stream-language": "Мова трансляції · {name}",
@@ -14,6 +14,7 @@
     "exit": "Вийти з театрального режиму"
   },
   "title": "Найкращі гравці транслюють зараз ·",
+  "title-short": "Живий ·",
   "viewer-count": "{count} глядачів",
   "viewers": "Глядачі",
   "watch": "Дивитися {nickname} на Twitch"

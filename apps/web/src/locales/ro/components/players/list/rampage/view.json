@@ -1,0 +1,14 @@
+{
+  "heading": "Cei mai buni jucători în <accent>{mode}</accent>",
+  "intro": "{mode} este un mod de eveniment din World of Tanks. Clasamentul din {region}, clasat după MR, cu un minim de 100 de bătălii în {mode}.",
+  "archived": "{mode} nu mai face parte din rotația curentă, așa că acest clasament nu este în mișcare.",
+  "board": "Cei mai buni {count} jucători de {mode}",
+  "columns": {
+    "player": "Jucător",
+    "battles": "Lupte",
+    "survival": "Supraviețuire",
+    "survival-percent": "Supraviețuire %",
+    "damage": "Daune medii"
+  },
+  "scale-description": "Pragurile de culoare pentru clasamentul {mode}, calibrate pe populația jucătorilor cu cel puțin 100 de bătălii {mode}."
+}

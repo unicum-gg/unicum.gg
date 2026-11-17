@@ -1,5 +1,6 @@
 import { numberFormat } from "@/lib/format";
 import { dateLocale } from "@/lib/date-locale";
+import { BoardUpdated } from "@/components/board-updated";
 import { Interpolate } from "@/components/interpolate";
 import { getTranslation } from "@/lib/translations.server";
 import { format } from "date-fns";
@@ -13,7 +14,7 @@ import {
 import { RelativeTime } from "@/components/relative-time";
 import APP from "@/constants/app";
 import { cn } from "@/lib/utils";
-import { unicum } from "@/services/sdk";
+import { buildSafe, unicum } from "@/services/sdk";
 import {
   formatCadence,
 } from "@unicum.gg/shared";
@@ -53,10 +54,36 @@ function formatBytes(bytes: number, locale: string): string {
   return `${numberFormat(locale, DEC_FORMAT).format(value)} ${units[unitIndex]}`;
 }
 
+/**
+ * What the coverage endpoint resolves to. Derived rather than imported: the SDK
+ * infers its response types from the served OpenAPI document and exports no
+ * name for this one, and the alias exists only so the fallback below can be
+ * `null` without widening what the component then reads.
+ */
+type CoverageStats = Awaited<ReturnType<ReturnType<typeof unicum.region>["coverage"]>>;
+
 export async function CoverageView({ region, locale }: { region: Region; locale: string }) {
   const { t: tLabel } = await getTranslation("components/labels", locale);
   const { t: tr } = await getTranslation("components/coverage/coverage-view", locale);
-  const stats = await unicum.region(region).coverage();
+  // Both calls go through `buildSafe` because this page is where a build used to
+  // die rather than degrade. On 2026-08-21 a single `ECONNRESET` on
+  // `SELECT COUNT(*) FROM "<region>_players"`, through the SSH tunnel the CI
+  // image build reaches Postgres with, ended the export: "Export encountered an
+  // error on /[region]/coverage/page: /na/coverage, exiting the build". Every
+  // other page logged `prerendering empty` and carried on, because every other
+  // page's SDK calls were already wrapped and these two were the last bare ones
+  // on a prerendered route. A reset is not a reason to ship no image at all.
+  //
+  // `stats` is what the page is ABOUT, so there is no honest empty value for it
+  // and the fallback is null: the route prerenders as a shell and heals on its
+  // first revalidation, an hour later. `sources` is one panel near the bottom,
+  // so it degrades to nothing on its own.
+  const stats = await buildSafe<CoverageStats | null>(
+    () => unicum.region(region).coverage(),
+    null,
+  );
+  const { sources } = await buildSafe(() => unicum.sources(), { sources: [] });
+  if (!stats) return null;
 
   // How many tracked players already have at least one snapshot, which is what
   // `firstSnapshotsDaily` accumulates to. The refresh-policy breakdown already
@@ -70,7 +97,7 @@ export async function CoverageView({ region, locale }: { region: Region; locale:
   return (
     <div className="mx-auto w-full max-w-7xl">
       <Panel>
-        <PanelContent className="px-4 py-12 text-center">
+        <PanelContent className="relative px-4 py-12 text-center">
           <div className="mb-2 text-sm uppercase tracking-wide text-fd-muted-foreground">
             {REGION_EMOJI[region]} {REGION_LABEL[region]}
           </div>
@@ -100,6 +127,13 @@ export async function CoverageView({ region, locale }: { region: Region; locale:
               {tr("code-on-github")}</a>
             .
           </p>
+          {/* Said rather than implied. Every count on this page comes from full
+              scans of the players and clans tables, which are run on a schedule
+              and read back from a materialized row, so the page is never live
+              and used to claim otherwise by saying nothing. Worn in the hero's
+              corner like every board's, which is also where a reader already
+              looks for it. */}
+          <BoardUpdated at={stats.computedAt} />
         </PanelContent>
       </Panel>
 
@@ -336,20 +370,17 @@ export async function CoverageView({ region, locale }: { region: Region; locale:
             value={formatYear(stats.funFacts.oldestPlayerSnapshotAt, locale)}
           />
           <StatCell
-            label={tr("biggest-tracked-clan")}
+            label={tr("mod-users")}
             value={
-              stats.funFacts.biggestClan ? (
-                <span>
-                  [{stats.funFacts.biggestClan.tag}] ·{" "}
-                  {tr("n-members", {
-                    count: numberFormat(locale, INT_FORMAT).format(
-                      stats.funFacts.biggestClan.membersCount,
-                    ),
-                  })}
-                </span>
-              ) : (
-                "n/a"
-              )
+              <span>
+                {numberFormat(locale, INT_FORMAT).format(stats.funFacts.modUsers ?? 0)}
+                {" · "}
+                {tr("n-battles", {
+                  count: numberFormat(locale, INT_FORMAT).format(
+                    stats.funFacts.modBattles ?? 0,
+                  ),
+                })}
+              </span>
             }
           />
           <StatCell
@@ -364,6 +395,46 @@ export async function CoverageView({ region, locale }: { region: Region; locale:
                 : numberFormat(locale, INT_FORMAT).format(stats.funFacts.discordServers)
             }
           />
+        </PanelContent>
+      </Panel>
+
+      <PanelSeparator />
+
+      <Panel>
+        <PanelHeader>
+          <PanelTitle>{tr("external-sources")}</PanelTitle>
+        </PanelHeader>
+        <PanelContent className="space-y-4 p-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {sources.map((source) => (
+              <StatCell
+                key={source.id}
+                /* The rating's own name, uppercased from its id rather than
+                   translated: WN8 and WNX are product names the site keeps in
+                   English everywhere, so a source added later needs no string. */
+                label={`${source.id.toUpperCase()} · ${source.origin}`}
+                value={
+                  source.fetchedAt ? (
+                    <span>
+                      <RelativeTime date={source.fetchedAt} />
+                      {source.tanks === null ? null : (
+                        <span className="ml-2 text-fd-muted-foreground">
+                          {tr("n-vehicles", {
+                            count: numberFormat(locale, INT_FORMAT).format(source.tanks),
+                          })}
+                        </span>
+                      )}
+                    </span>
+                  ) : (
+                    tr("never-read")
+                  )
+                }
+              />
+            ))}
+          </div>
+          <p className="text-sm text-fd-muted-foreground">
+            {tr("external-sources-note")}
+          </p>
         </PanelContent>
       </Panel>
     </div>

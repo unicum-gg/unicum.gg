@@ -13,6 +13,18 @@
     "story_mode": "Оқиға режимі",
     "training": "Жаттығу"
   },
+  "vehicle-modes": {
+    "travel": "Жүріс",
+    "siege": "Қоршау",
+    "rapid": "Жылдам",
+    "single": "бір",
+    "salvo": "Залп",
+    "standard": "Стандарт",
+    "calibrated": "Калибрленген",
+    "full": "Толық",
+    "single-charge": "Бір зарядты",
+    "turbine": "Турбиналық"
+  },
   "player-modes": {
     "overall": "кездейсоқ шайқастар",
     "skirmish": "Айқас",
@@ -22,11 +34,21 @@
     "cw-x": "Клан соғыстары X",
     "cw-viii": "Клан соғыстары VIII",
     "cw-vi": "Клан соғыстары VI",
-    "steel-hunter": "Сталеви аңшы",
-    "onslaught": "Шабуыл"
+    "onslaught": "Шабуыл",
+    "rampage": "Rampage",
+    "clan": "Клан шайқастары",
+    "company": "Танк ротасы",
+    "team": "Команда шайқастары",
+    "permanent-teams": "Тұрақты командалар",
+    "historical": "Тарихи соғыстар"
+  },
+  "tank-modes": {
+    "globalmap": "Жаһандық карта",
+    "ranked_10x10": "Рейтингтік шайқастар 10x10"
   },
   "stronghold-tiers": {
     "advances": "Шабуылдар",
+    "t11": "Айқас T11",
     "t10": "Айқас T10",
     "t8": "Айқас T8",
     "t6": "Айқас T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Шабуылдар",
+    "t11": "Айқас XI",
     "t10": "Айқас X",
     "t8": "Айқас VIII",
     "t6": "Айқас VI"
@@ -108,9 +131,14 @@
     "complete": "аяқталған"
   },
   "onslaught-tiers": {
-    "legend": "Аңыз",
+    "iron": "Темір",
+    "bronze": "Қола",
+    "silver": "Күміс",
+    "gold": "Алтын",
     "champion": "Чемпион",
-    "crest": "{mode} {tier}"
+    "legend": "Аңыз",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Ауыр",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks рейтингі",
     "common-test": "Жалпы Тест",
     "tournaments": "Турнирлер"
+  },
+  "resources": {
+    "free-experience": "Еркін тәжірибе",
+    "combat-experience": "Жауынгерлік тәжірибе"
   },
   "marks": {
     "1": "1 Mark",

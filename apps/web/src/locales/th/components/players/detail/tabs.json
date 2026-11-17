@@ -2,11 +2,13 @@
   "sections": {
     "overview": "ภาพรวม",
     "tanks": "รถถัง",
+    "battles": "การรบ",
     "sessions": "เซสชัน",
     "achievements": "ความสำเร็จ",
     "tournaments": "ทัวร์นาเมนต์",
     "value": "ค่า"
   },
   "section-count": "{section} ({count})",
-  "beta": "เบต้า"
+  "beta": "เบต้า",
+  "battles-private": "รายการที่ซ่อนอยู่"
 }

@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Översikt",
     "tanks": "Tanken",
+    "battles": "Strider",
     "sessions": "Sessioner",
     "achievements": "Prestationer",
     "tournaments": "Turneringar",
     "value": "Värde"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Dold lista"
 }

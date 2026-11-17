@@ -6,6 +6,7 @@ import { getTankMoeByRegion } from "@unicum.gg/core/moe";
 import { getResearchPath } from "@unicum.gg/core/wargaming/wot/tanks/research-path";
 import { getTankBasedOn } from "./based-on";
 import { getTankPaintLock } from "./paint-lock";
+import { getVehicleFirstPaint } from "./mirror";
 import { getTankModules } from "@unicum.gg/core/wargaming/wot/tanks/modules";
 import {
   getTankStats,
@@ -103,6 +104,7 @@ export async function assembleTankDetail(
     rating,
     basedOn,
     paintLock,
+    model,
   ] = await Promise.all([
     getTopPlayersByTankAllMetrics(region, tankId, TOP_LIMIT),
     getTankStats(region, tankId),
@@ -140,6 +142,10 @@ export async function assembleTankDetail(
     // rather than left to the viewer, which has only the geometry mirror to go
     // on and that mirror answers with a wardrobe either way.
     safe(() => getTankPaintLock(region, tankId, branch), null as PaintLock | null),
+    // Which build of the mirror the hero should read this vehicle at, so it
+    // uses the one this payload was resolved against instead of resolving its
+    // own and downloading everything a second time.
+    safe(() => getVehicleFirstPaint(meta.tag, branch), null),
   ]);
 
   // The crests, folded into the payload rather than attached per request: this
@@ -191,5 +197,6 @@ export async function assembleTankDetail(
     client: onTest ? TankClient.CommonTest : TankClient.Live,
     testVersion,
     rating,
+    model,
   };
 }

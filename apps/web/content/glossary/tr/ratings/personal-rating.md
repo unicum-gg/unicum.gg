@@ -1,5 +1,5 @@
 ---
-term: Kişisel Derece
+term: Kişisel Reyting
 aliases:
   - global rating
   - wg rating
@@ -13,6 +13,7 @@ anchors:
   labels:
     - Personal rating
     - Global rating
+    - PR
 ---
 
 Wargaming'in kendi derecelendirmesi, oyun istemcisinde ve portaldaki gösterim ile birlikte, oynanan savaş sayısı ve performansa göre artar.

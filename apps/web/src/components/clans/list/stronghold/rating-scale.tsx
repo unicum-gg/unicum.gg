@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { GlossaryLabel } from "@/components/glossary/label";
+import { RatingBandName } from "@/components/rating-band-name";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import {
@@ -78,11 +79,16 @@ export function StrongholdRatingScale() {
               <TableRow key={r.color}>
                 <TableCell
                   className={cn(
-                    "pl-4! font-semibold whitespace-nowrap",
+                    // Wraps on a phone, like the home page's own scale: held
+                    // on one line, the longest translation of a band name
+                    // widens the column past the table and gives the panel a
+                    // horizontal scroll over nothing. The figures beside it
+                    // still never break.
+                    "pl-4! font-semibold sm:whitespace-nowrap",
                     RATING_COLOR_CLASS[r.color],
                   )}
                 >
-                  {statLabel(TIER_LABEL[r.color], tLocal)}
+                  <RatingBandName color={r.color}>{statLabel(TIER_LABEL[r.color], tLocal)}</RatingBandName>
                 </TableCell>
                 <TableCell className="text-right tabular-nums text-muted-foreground whitespace-nowrap">
                   {WR_RANGE[r.color]}

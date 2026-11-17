@@ -13,6 +13,10 @@
       "label": "Discord bot",
       "description": "Žaidėjų, klanų ir tankų statistika kaip pasvirojo brūkšnio komandos"
     },
+    "mod": {
+      "label": "Modas",
+      "description": "Reitingai ir kalbos tiesiai World of Tanks"
+    },
     "mcp": {
       "label": "MCP serveris",
       "description": "Prisijunkite prie Claude, ChatGPT arba bet kurio MCP kliento"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Terminų žodynas",
       "description": "Kiekvienas World of Tanks terminas su paaiškinimu"
-    },
-    "support": {
-      "label": "Palaikykite mus",
-      "description": "Padėkite išlaikyti {name} nemokamą, atvirą ir be reklamų"
     }
   }
 }

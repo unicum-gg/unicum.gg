@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "Videá",
+    "statistics": "Štatistiky",
+    "community": "Skupnost",
+    "history": "Spremembe"
+  },
+  "tab-count": "{tab} ({count})"
+}

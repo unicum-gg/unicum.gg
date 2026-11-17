@@ -4,7 +4,7 @@
     "hide": "Csevegés elrejtése",
     "show-streamers": "Streamelők megjelenítése"
   },
-  "heading": "World of Tanks játékos-, klán- és tankstatisztikák: {name}",
+  "heading": "World of Tanks játékos-, klán- és tankstatisztikák itt: {name}",
   "hide": "Streamelők elrejtése",
   "player": "Játékos",
   "stream-language": "Közvetítés nyelve · {name}",
@@ -14,6 +14,7 @@
     "exit": "Kilépés a mozivászon módból"
   },
   "title": "Legjobb játékosok, akik most streamelnek ·",
+  "title-short": "Élő ·",
   "viewer-count": "{count} néző",
   "viewers": "Nézők",
   "watch": "{nickname} közvetítése · Nézd a Twitchen!"

@@ -8,10 +8,20 @@
     "language": "Giocatori della regione {region} il cui insieme di lingue, dedotto dalla cronologia dei clan, include {language}, classificati per {metric} (minimo 10.000 battaglie).",
     "strict": "Giocatori della regione {region} la cui unica lingua, dedotta dalla cronologia dei clan, è {language}, classificati per {metric} (minimo 10.000 battaglie)."
   },
+  "intro-period": {
+    "all": "Classifica della regione {region}, classificata per {metric} nelle battaglie combattute al livello {tier} o superiore. {period}, minimo {battles} battaglie.",
+    "language": "Giocatori della regione {region} il cui insieme di lingue dedotto dalla cronologia del clan include {language}, classificati per {metric} nelle battaglie combattute al livello {tier} o superiore. {period}, minimo {battles} battaglie.",
+    "strict": "Giocatori della regione {region} la cui lingua dedotta dalla cronologia del clan è esclusivamente {language}, classificati per {metric} nelle battaglie combattute al livello {tier} o superiore. {period}, minimo {battles} battaglie."
+  },
+  "intro-period-account": {
+    "all": "Classifica dei giocatori nella regione {region}, classificati in base a {metric} tra quelli con {battles} battaglie al livello {tier} e superiore. {period}.",
+    "language": "Giocatori nella regione {region} il cui insieme di lingue dedotto dalla cronologia del clan include {language}, classificati in base a {metric} tra quelli con {battles} battaglie al livello {tier} e superiore. {period}.",
+    "strict": "Giocatori nella regione {region} la cui lingua dedotta dalla cronologia del clan è esclusivamente {language}, classificati in base a {metric} tra quelli con {battles} battaglie al livello {tier} e superiore. {period}."
+  },
   "board": {
-    "all": "Migliori {count} giocatori in base a {metric}",
-    "language": "Migliori {count} giocatori che parlano {language} in base a {metric}",
-    "strict": "Migliori {count} giocatori che parlano esclusivamente {language} in base a {metric}"
+    "all": "Top {count} giocatori per {metric}",
+    "language": "Top {count} giocatori ({language}) per {metric}",
+    "strict": "Top {count} giocatori (solo {language}) per {metric}"
   },
   "modes": {
     "overall": "Globale"
@@ -25,5 +35,8 @@
   "battles": "Battaglie",
   "wn7": "WN7",
   "wn8": "WN8",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR",
+  "tier-floor": "Livello {tier}+"
 }

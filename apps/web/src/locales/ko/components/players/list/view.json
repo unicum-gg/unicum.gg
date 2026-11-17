@@ -8,10 +8,20 @@
     "language": "클랜 기록에서 추정한 언어 집합에 {language}이(가) 포함된 {region} 플레이어들입니다. {metric}으로 순위를 매겼으며 최소 전투 10,000회입니다.",
     "strict": "클랜 기록에서 추정한 언어가 {language} 하나뿐인 {region} 플레이어들입니다. {metric}으로 순위를 매겼으며 최소 전투 10,000회입니다."
   },
+  "intro-period": {
+    "all": "{region} 순위표, 단계 {tier} 이상에서의 전투 횟수를 기준으로 {metric}에 따라 랭크됨. {period}, 최소 {battles} 전투.",
+    "language": "클랜 기록에서 추정된 언어 집합에 {language}가 포함된 {region} 플레이어들, 단계 {tier} 이상에서의 전투 횟수를 기준으로 {metric}에 따라 랭크됨. {period}, 최소 {battles} 전투.",
+    "strict": "클랜 기록에서 추정된 언어가 {language} 전용인 {region} 플레이어들, 단계 {tier} 이상에서의 전투 횟수를 기준으로 {metric}에 따라 랭크됨. {period}, 최소 {battles} 전투."
+  },
+  "intro-period-account": {
+    "all": "{region} 순위표입니다. {tier}단계 이상에서 {battles} 전투를 치른 플레이어들 중 {metric} 기준으로 랭크됩니다. {period}.",
+    "language": "클랜 기록에서 추정된 언어 집합에 {language}가 포함된 {region} 플레이어들 중, {tier}단계 이상에서 {battles} 전투를 치른 플레이어를 {metric} 기준으로 랭크합니다. {period}.",
+    "strict": "클랜 기록에서 추정된 언어가 {language} 전용인 {region} 플레이어들 중, {tier}단계 이상에서 {battles} 전투를 치른 플레이어를 {metric} 기준으로 랭크합니다. {period}."
+  },
   "board": {
-    "all": "{metric} 기준 최고의 플레이어 {count}명",
-    "language": "{metric} 기준 최고의 {language} 플레이어 {count}명",
-    "strict": "{metric} 기준 엄선된 {language} 플레이어 {count}명"
+    "all": "{metric} 기준 상위 {count} 플레이어",
+    "language": "{metric} 기준 상위 {count} 플레이어 ({language})",
+    "strict": "{metric} 기준 상위 {count} 플레이어 ({language} 전용)"
   },
   "modes": {
     "overall": "전체"
@@ -25,5 +35,8 @@
   "battles": "전투",
   "wn7": "WN7",
   "wn8": "WN8",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR",
+  "tier-floor": "단계 {tier}+"
 }

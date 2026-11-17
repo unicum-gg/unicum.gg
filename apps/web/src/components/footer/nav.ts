@@ -60,17 +60,18 @@ export function footerColumns(
         clans.links[0], // Top clans
         { label: t("links.top-tanks"), href: ROUTES.TANKS(region) },
         ...clans.links.slice(1), // Stronghold, Advances
-        ...players.links.slice(1), // Onslaught, Steel Hunter
+        ...players.links.slice(1), // 3 Marks, Onslaught, Rampage
         ...singlePage, // Server population, Tournaments
       ],
     },
     { title: t("columns.tanks"), links: tanks.links },
     { title: t("columns.maps"), links: maps.links },
     {
-      // The three ways to read our data without opening the site.
+      // The ways to read our data without opening the site.
       title: t("columns.integrations"),
       links: [
         { label: t("links.bot"), href: ROUTES.BOT },
+        { label: t("links.mod"), href: ROUTES.MOD },
         { label: t("links.mcp"), href: ROUTES.MCP },
         { label: t("links.docs"), href: ROUTES.DOCS },
       ],

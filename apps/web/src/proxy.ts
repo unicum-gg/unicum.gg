@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
+import PAGINATION from "@/constants/pagination";
 import STORAGE from "@/constants/storage";
+import { parsePageNumber } from "@/lib/page-number";
 import { matchesAnyRoute } from "@/lib/route-match";
 import {
   DEFAULT_LOCALE,
@@ -8,6 +10,7 @@ import {
   splitLocale,
 } from "@/lib/translations";
 import {
+  PAGINATED_PAGES,
   REGIONAL_PAGES,
   REGIONLESS_HANDLERS,
   REGIONLESS_PAGES,
@@ -19,6 +22,9 @@ import { capabilityForPath, regionHas } from "@unicum.gg/shared";
 
 const PATHNAME_HEADER = "x-pathname";
 const LOCALE_HEADER = "x-locale";
+/** `/{region}/tanks/{id}` with digits for an id, optionally followed by a tab.
+ * The locale prefix is already off `rest` by the time this is tested. */
+const NUMERIC_TANK = /^\/(?:eu|na|asia)\/tanks\/\d+(?:\/[a-z-]+)?$/;
 
 /**
  * Whether `path` names a section of a region that does not serve it.
@@ -94,6 +100,51 @@ function sitemapRoute(pathname: string): string | null {
 }
 
 /**
+ * Where page N of a list is served from, or null when nothing serves one.
+ *
+ * A page of a table is `?page=N` to everyone outside: it is what Google
+ * documents, it is what a reader can paste, and it keeps a section at one path
+ * whatever page of it they are on. A statically rendered page cannot read a
+ * query param though (`force-static` hands back an empty one, deliberately), so
+ * the page would only appear after hydration, which is precisely what a crawler
+ * does not wait for. So the query form is resolved here onto a route that names
+ * the page as a segment, exactly as `sitemap-3.xml` is resolved onto
+ * `sitemap.xml/[id]`, and for the same reason: App Router can only name a
+ * dynamic value as a folder.
+ *
+ * The alternative was to let the section read `searchParams`, which turns the
+ * whole route dynamic for every reader, first page included. These are the most
+ * visited pages on the site and most of what reaches them is a crawler, so the
+ * cost of that would have been real and permanent, where this one is one
+ * cache entry per page anybody actually asks for.
+ */
+function paginatedRoute(rest: string, search: URLSearchParams): string | null {
+  const page = parsePageNumber(search.get(PAGINATION.PARAM));
+  if (page === null) return null;
+  const route = `${rest === "/" ? "" : rest}/${PAGINATION.SEGMENT}/${page}`;
+  return matchesAnyRoute(route, PAGINATED_PAGES) ? route : null;
+}
+
+/**
+ * A section's own address, given one of its `/page/<n>` routes.
+ *
+ * Those are internal: the reader's URL is the query form, and this is the half
+ * that keeps it that way. Without it the same page of the same list would be
+ * served at two addresses, which is the duplicate a canonical is supposed to be
+ * resolving rather than creating.
+ */
+function pageSegmentRedirect(
+  rest: string,
+): { pathname: string; page: number | null } | null {
+  if (!matchesAnyRoute(rest, PAGINATED_PAGES)) return null;
+  const segments = rest.split("/");
+  const page = parsePageNumber(segments.at(-1));
+  // Drop `/page/<n>`; a first page (or an unparseable one) goes to the bare
+  // section, since that is the address it already has.
+  return { pathname: `/${segments.slice(1, -2).join("/")}`, page };
+}
+
+/**
  * A redirect decided from who is asking, not from the URL.
  *
  * The region and the locale redirects both read a cookie, and the locale one
@@ -166,6 +217,26 @@ export function proxy(req: NextRequest) {
   if (prefixed && pathLocale === DEFAULT_LOCALE) {
     const url = req.nextUrl.clone();
     url.pathname = rest;
+    return NextResponse.redirect(url, 308);
+  }
+
+  // A page of a list has one public address, `?page=N`, so the route that serves
+  // it is sent back there and `?page=1` is sent to the bare section. Permanent,
+  // like the `/en/` redirect above and unlike the region one: this is a property
+  // of the URL rather than of who asked for it. Before everything below, so no
+  // other rule ever sees an address that is about to stop existing.
+  const fromSegment = pageSegmentRedirect(rest);
+  if (fromSegment) {
+    const url = req.nextUrl.clone();
+    url.pathname = fromSegment.pathname;
+    if (fromSegment.page === null) url.searchParams.delete(PAGINATION.PARAM);
+    else url.searchParams.set(PAGINATION.PARAM, String(fromSegment.page));
+    return NextResponse.redirect(url, 308);
+  }
+  const pageParam = req.nextUrl.searchParams.get(PAGINATION.PARAM);
+  if (pageParam !== null && parsePageNumber(pageParam) === null) {
+    const url = req.nextUrl.clone();
+    url.searchParams.delete(PAGINATION.PARAM);
     return NextResponse.redirect(url, 308);
   }
 
@@ -282,12 +353,57 @@ export function proxy(req: NextRequest) {
   // Markdown converter.
   requestHeaders.set(LOCALE_HEADER, locale);
 
+  // A tank addressed by its id goes to its readable slug, and the redirect is
+  // made by a route handler rather than by the page: the six tank tabs are
+  // `force-static`, and a static page is handed an empty `searchParams`, so the
+  // page could not carry the query string over. It matters because these URLs
+  // are what the World of Tanks mod links to, campaign tags and all, and a
+  // redirect that drops them files every visit it sends as direct traffic.
+  //
+  // Same move as `?page=N` and `sitemap-3.xml` above: the address a reader uses
+  // resolved onto the route that can actually serve it. The rewrite carries the
+  // query untouched, and the handler reads the original path off the header
+  // below rather than from parameters of its own, so nothing it needs can
+  // collide with something the caller sent.
+  // Every numeric URL, not only the ones carrying a query. This was scoped to
+  // a query at first, on the grounds that the page's own redirect was already
+  // right without one, and that leaving it in charge kept the 404 it draws for
+  // an id no vehicle answers to, which a route handler cannot render.
+  //
+  // It was not right. The page's redirect is made while rendering a page that
+  // is `force-static` with a half-hour `revalidate`, so whatever it answers is
+  // written into the ISR cache and served to everyone who asks next: one
+  // render that resolves nothing bakes a 404 in for thirty minutes, and the
+  // CDN then holds THAT for four hours (`max-age=14400`). The handler below is
+  // `force-dynamic` and resolves the id on every request, so it cannot be
+  // poisoned that way. Measured on the live site: every tank addressed by id
+  // answered 404 as `.md`, while the same address with any query at all, which
+  // is what came through here, answered 200 on thirty tries out of thirty.
+  //
+  // It is the `.md` twin that made this reachable, because the Markdown route
+  // re-fetches the page with the query it was asked at, so a bare `.md` fetches
+  // a bare page. Those are the links the World of Tanks mod hands to ChatGPT
+  // and Claude, and both were being handed a 404.
+  //
+  // The cost is the one named above and it is now paid everywhere rather than
+  // only on a URL with a query: an id no vehicle answers to gets a bare 404
+  // instead of the site's own page. That is the lesser half of the trade, and
+  // it was already the behaviour for every address carrying one.
+  if (NUMERIC_TANK.test(rest)) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/api/internal/tank-id";
+    return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+  }
+
   const url = req.nextUrl.clone();
   // Always prefixed, including in the default language. This is the internal
   // address of the route (`app/[locale]/...`), not the public one: the reader's
   // URL is untouched, which is exactly what serves English at `/tanks` while the
-  // page still lives under a locale segment.
-  url.pathname = rest === "/" ? `/${locale}` : `/${locale}${rest}`;
+  // page still lives under a locale segment. A `?page=` the section has a route
+  // for rides into that address as a segment, for the reason above.
+  const page = paginatedRoute(rest, req.nextUrl.searchParams);
+  const target = page ?? rest;
+  url.pathname = target === "/" ? `/${locale}` : `/${locale}${target}`;
   const response = NextResponse.rewrite(url, {
     request: { headers: requestHeaders },
   });
@@ -307,7 +423,14 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
-    // Match all paths except Next internals + static assets
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    // Match all paths except Next internals + static assets.
+    //
+    // `models` is in there because a developer reading the vehicle geometry off
+    // a local tree serves it out of `public/models`, and everything here is
+    // prefixed with a language: the viewer asked for `/models/vehicles.json`,
+    // was sent to `/fr/models/vehicles.json`, and got a 404. Nothing is served
+    // from there in production, where the geometry is read from the mirror's
+    // own CDN, so this costs the site nothing.
+    "/((?!_next/static|_next/image|models/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

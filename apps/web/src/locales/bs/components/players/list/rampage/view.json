@@ -1,0 +1,14 @@
+{
+  "heading": "Najbolji igrači u <accent>{mode}</accent>",
+  "intro": "Režim {mode} je režim događaja u igri World of Tanks. Ljestvica regije {region}, rangirana prema MR rejtingu (minimum 100 bitki u režimu {mode}).",
+  "archived": "Režim {mode} nije u trenutnoj rotaciji, pa na ovom rangiranju nema kretanja.",
+  "board": "Najboljih {count} igrača režima {mode}",
+  "columns": {
+    "player": "Igrač",
+    "battles": "Bitke",
+    "survival": "Opstanak",
+    "survival-percent": "Opstanak %",
+    "damage": "Prosječna šteta"
+  },
+  "scale-description": "Pragovi boja za ljestvicu režima {mode}, podešeni prema populaciji igrača s najmanje 100 bitaka u režimu {mode}."
+}

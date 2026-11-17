@@ -7,18 +7,22 @@ import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { isRegion, Region, REGION_LABEL } from "@unicum.gg/wargaming";
+import { withDictionaries } from "@/components/dictionaries";
 
 // ISR like the other map landings: prerendered, revalidated in the background.
 export const dynamic = "force-static";
 export const revalidate = 1800; // 30 min
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; region: string }>;
-}): Promise<Metadata> {
-  const { locale, region } = await params;
-  if (!isRegion(region)) return {};
+/**
+ * This section's own metadata, shared by three routes: the regional page, the
+ * EU shortcut at its region-less address, and the `/page/[n]` the proxy sends
+ * `?page=` to. The last one rewrites every address this declares, so a
+ * paginated page cannot drift from the section it is a page of.
+ */
+export async function mapChangesMetadata(
+  region: Region,
+  locale: string,
+): Promise<Metadata> {
   const label = REGION_LABEL[region];
   const { t } = await getTranslation("app/maps/changes/page", locale);
   return constructMetadata({
@@ -29,7 +33,17 @@ export async function generateMetadata({
   });
 }
 
-export default async function Page({
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; region: string }>;
+}): Promise<Metadata> {
+  const { locale, region } = await params;
+  if (!isRegion(region)) return {};
+  return mapChangesMetadata(region, locale);
+}
+
+async function Page({
   params,
 }: {
   params: Promise<{ locale: string; region: string }>;
@@ -37,5 +51,7 @@ export default async function Page({
   const { locale, region } = await params;
   if (!isRegion(region)) notFound();
   if (region === Region.EU) redirect(localizePath(ROUTES.MAPS_CHANGES(Region.EU), locale));
-  return <MapChangesView locale={locale} region={region} />;
+  return <MapChangesView locale={locale} region={region} page={1} />;
 }
+
+export default withDictionaries("[locale]/(site)/[region]/maps/changes", Page);

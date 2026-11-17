@@ -4,7 +4,7 @@
     "hide": "Sohbeti gizle",
     "show-streamers": "Yayıncıları göster"
   },
-  "heading": "{name}: World of Tanks oyuncu, klan ve tank istatistikleri",
+  "heading": "{name} üzerindeki World of Tanks oyuncu, klan ve tank istatistikleri",
   "hide": "Yayıncıları gizle",
   "player": "Oyuncu",
   "stream-language": "Yayın dili · {name}",
@@ -14,6 +14,7 @@
     "exit": "Tiyatro modundan çık"
   },
   "title": "Şu anda yayın yapan en iyi oyuncular ·",
+  "title-short": "Canlı ·",
   "viewer-count": "{count} izleyici",
   "viewers": "İzleyiciler",
   "watch": "{nickname} adlı oyuncuyu Twitch’te izle"

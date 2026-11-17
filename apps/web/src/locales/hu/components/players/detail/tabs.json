@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Áttekintés",
     "tanks": "Tankok",
+    "battles": "Csaták",
     "sessions": "Munkamenetek",
     "achievements": "Kitüntetések",
     "tournaments": "Tornák",
     "value": "Érték"
   },
   "section-count": "{section} ({count})",
-  "beta": "béta"
+  "beta": "béta",
+  "battles-private": "Rejtett lista"
 }

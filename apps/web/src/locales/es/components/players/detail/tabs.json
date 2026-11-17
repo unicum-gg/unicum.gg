@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Resumen",
     "tanks": "Tanques",
+    "battles": "Batallas",
     "sessions": "Sesiones",
     "achievements": "Logros",
     "tournaments": "Torneos",
     "value": "Valor"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Lista oculta"
 }

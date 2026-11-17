@@ -12,6 +12,7 @@ import {
 } from "@/components/tanks/free-xp-controls";
 import { useFreeXpSettings } from "@/hooks/use-free-xp";
 import { useTranslation } from "@/hooks/use-translation";
+import { useStatLabels } from "@/hooks/use-stat-labels";
 import {
   Tooltip,
   TooltipContent,
@@ -53,11 +54,11 @@ export function TankCost({
   region: Region;
   isReward: boolean;
 }) {
-  const { num } = useFormat();
-  const { t: tStats } = useTranslation("components/stat-labels");
+  const { num, locale } = useFormat();
+  const { t: tStats } = useStatLabels();
   const { t } = useTranslation("components/tanks/detail/cost");
   const { tier, setTier, rate, rateInput, setRate } = useFreeXpSettings();
-  const fmt = moneyFmt(region);
+  const fmt = moneyFmt(region, locale);
   const price = (gold: number) => goldToMoney(region, gold)?.amount ?? null;
   const money = (n: number | null) =>
     n != null && fmt ? `~${fmt.format(n)}` : "";

@@ -12,6 +12,7 @@ import {
   localizePath,
   type Locale,
 } from "@/lib/translations";
+import { styles } from "@/lib/styles";
 import {
   Select,
   SelectContent,
@@ -40,7 +41,11 @@ export function LocaleSelector() {
     const secure = window.location.protocol === "https:" ? ";Secure" : "";
     document.cookie = `${STORAGE.COOKIES.LOCALE}=${next};path=/;max-age=31536000;SameSite=Lax${secure}`;
     const search = typeof window !== "undefined" ? window.location.search : "";
-    router.push(`${localizePath(pathname, next)}${search}`);
+    // `scroll: false`: it is the same page in another language, so the reader
+    // stays where they were reading. The picker sits in the footer as well as
+    // the top bar, where the default jump to the top is the whole page moving
+    // away from under the click that asked for it.
+    router.push(`${localizePath(pathname, next)}${search}`, { scroll: false });
   }
 
   return (
@@ -54,7 +59,7 @@ export function LocaleSelector() {
       <SelectTrigger
         size="sm"
         aria-label={t("label")}
-        className="h-8 w-fit gap-1.5 rounded-full border-fd-border bg-fd-secondary/50 px-2.5 text-xs font-medium uppercase"
+        className={styles.navPill}
       >
         <SelectValue>{locale}</SelectValue>
       </SelectTrigger>

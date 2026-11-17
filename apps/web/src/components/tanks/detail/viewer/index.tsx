@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState, useMemo } from "react";
 
 import type { PaintLock } from "@unicum.gg/shared";
 
@@ -19,6 +19,7 @@ import {
   usePublishedHero,
 } from "@/components/tanks/detail/viewer/use-hero-link";
 import { useHeroDesk } from "@/components/tanks/detail/viewer/use-hero-desk";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { useHeroStage } from "@/components/tanks/detail/viewer/use-hero-stage";
 import { useHeroShot } from "@/components/tanks/detail/viewer/use-hero-shot";
 import type { Shot } from "@/services/tank-viewer/armour";
@@ -33,6 +34,9 @@ import type { Shot } from "@/services/tank-viewer/armour";
 
 export function TankViewer({
   code,
+  pinnedRoot,
+  pinnedPath,
+  pinnedWorn,
   shells,
   builds,
   mechanic,
@@ -42,6 +46,20 @@ export function TankViewer({
 }: {
   /** The code the game gives it, which is the folder's name, `R45_IS-7`. */
   code: string;
+  /**
+   * The build of the geometry mirror to read, as the page resolved it.
+   *
+   * **Taken in three fields rather than one object** because this drives the
+   * effect that builds the whole scene: an object rebuilt on every render would
+   * tear the vehicle down and raise it again each time anything else on the
+   * page moved.
+   *
+   * Absent wherever a viewer is mounted by something that did not resolve the
+   * mirror server-side, which then falls back to resolving it in the browser.
+   */
+  pinnedRoot?: string | null;
+  pinnedPath?: string | null;
+  pinnedWorn?: string | null;
   /**
    * The shells the live view can answer for, by the gun that loads them, the
    * standard one first within each.
@@ -148,15 +166,38 @@ export function TankViewer({
     // the cursor answers for the new one.
     fire.current?.(shell);
   }, [shell]);
-  const dressing = useHeroDress({ code, opening });
+  // **Memoised on its three fields, not rebuilt per render.** It feeds the
+  // effect that raises the whole vehicle and a callback the wardrobe holds, so
+  // a fresh object each render would tear the tank down and raise it again
+  // every time anything else on the page moved.
+  const pinned = useMemo(
+    () =>
+      pinnedRoot && pinnedPath
+        ? { root: pinnedRoot, path: pinnedPath, worn: pinnedWorn ?? null }
+        : null,
+    [pinnedRoot, pinnedPath, pinnedWorn],
+  );
+  const dressing = useHeroDress({ code, pinned, opening });
   /** The dial's own updater, filled by it and called once an ask is taken. */
   const aiming = useHeroAim({ deployed, mechanic, engage });
   const { aim, watch, takeAim, aimed } = aiming;
 
   const held = useRef<HTMLDivElement>(null);
-  const desk = useHeroDesk({ held, sharp: dressing.sharp });
+  // The hero stacks below `sm` rather than layering, which changes two things
+  // the picture owns: where the vehicle stands in the band, and whether the
+  // reader is offered a say in it.
+  const narrow = useMediaQuery("max-sm");
+  const desk = useHeroDesk({
+    held,
+    sharp: dressing.sharp,
+    showing: stage.showing,
+    narrow,
+  });
   const { liked, centred, presentation } = desk;
   usePublishedHero({ view, dressing, firing, hullDown, aimed });
+  /** Take the 3D style off, for the one case the reader did not ask for. */
+  const undress = dressing.cutInto;
+
   useEffect(() => {
     const surface = canvas.current;
     if (!surface) return;
@@ -185,6 +226,7 @@ export function TankViewer({
       },
       {
         code,
+        pinned,
         skin: dressing.skin,
         fitted,
         liked,
@@ -196,6 +238,10 @@ export function TankViewer({
           setAbsent(true);
           onAbsent?.();
         },
+        // The style the link asked for is not in the mirror. The tank was
+        // raised without it, so the wardrobe stops showing it as worn and the
+        // link this page publishes stops carrying it on to the next reader.
+        onUndressed: () => undress(null),
         column,
       },
       closing,
@@ -219,8 +265,10 @@ export function TankViewer({
     aiming.applyStance,
     dressing.handles,
     code,
+    pinned,
     column,
     dressing.skin,
+    undress,
     onAbsent,
     fitted,
     liked,
@@ -257,10 +305,19 @@ export function TankViewer({
         the picture already there, so it takes the hardness off the first frame
         without putting a wait back on the page.
       */}
+      {/*
+        **The picture stops above the controls on a phone.** They are a row of
+        chips over the plate on a desk, where the band is 600 tall and they
+        cover nothing; stacked into two rows at the foot of a 416px band they
+        sat across the hull. The canvas is what is shortened rather than the
+        controls being moved, because the camera reads its own box: the vehicle
+        is centred in the picture that is left, which is the whole of what the
+        reader sees of it.
+      */}
       <canvas
         ref={canvas}
         aria-hidden
-        className={`absolute inset-0 h-full w-full ${
+        className={`absolute inset-0 h-full w-full max-sm:h-[calc(100%-6rem)] ${
           stage.crossing ? "" : "transition-opacity duration-700"
         } ${shown ? "opacity-100" : "opacity-0"}`}
       />
@@ -272,7 +329,7 @@ export function TankViewer({
       <canvas
         ref={ghost}
         aria-hidden
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-0 max-sm:h-[calc(100%-6rem)]"
       />
       <VehicleWaiting show={!shown && !absent} />
       {shown ? (
@@ -302,7 +359,10 @@ export function TankViewer({
             that wants them asks for itself. Without this the dial is drawn,
             reads correctly, and cannot be pointed at. */}
           <div
-            className="pointer-events-auto absolute right-3 z-10"
+            // Not on a phone: the dial is a fixed 210px square, which is more
+            // than half the width of the screen and all of the studio's height,
+            // so it covers the vehicle it reads the gun of.
+            className="pointer-events-auto absolute right-3 z-10 max-sm:hidden"
             style={{
               // Filling the window or the screen leaves the cost behind on the
               // page, so there is nothing left to clear.
@@ -315,6 +375,7 @@ export function TankViewer({
               hullPitch={aiming.reach?.hullPitch}
               aimRef={aim}
               watchRef={watch}
+              pointing={aiming.pointing}
               onAim={takeAim}
             />
           </div>
@@ -324,6 +385,10 @@ export function TankViewer({
           <div className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] sm:max-w-[calc(100%-21rem)]">
             <ViewerControls
               centred={centred}
+              // Not offered on a phone: there the vehicle is centred because
+              // nothing stands beside it, so the control would only put it
+              // back in a corner of an empty band.
+              recentrable={!narrow}
               onRecentre={() => desk.recentring(!centred)}
               // Offered for anything that can be undone, which is not only the
               // camera: a reader who has done nothing but point the gun still
@@ -369,6 +434,7 @@ export function TankViewer({
               cutNames={dressing.cutNames}
               cut={dressing.skin}
               onCut={dressing.cutInto}
+              onCutHover={dressing.warmCut}
               paintLock={paintLock ?? null}
               wardrobe={dressing.wardrobe}
               worn={dressing.worn}
@@ -377,7 +443,7 @@ export function TankViewer({
               onSeason={dressing.setSeason}
               view={view}
               views={stage.views}
-              onView={stage.showing}
+              onView={desk.viewing}
             />
           </div>
         </div>

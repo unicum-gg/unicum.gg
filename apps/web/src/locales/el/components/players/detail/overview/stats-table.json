@@ -2,7 +2,7 @@
   "stat": "Στατιστικό",
   "rows": {
     "battles": "Μάχες",
-    "tier": "επίπεδο",
+    "tier": "Μέσο επίπεδο",
     "wins": "Νίκες",
     "losses": "Ήττες",
     "draws": "Ισοπαλίες",
@@ -20,7 +20,7 @@
     "experience": "Experience",
     "hit-rate": "Ποσοστό επιτυχίας",
     "personal-rating": "Προσωπική Βαθμολογία",
-    "wtr": "Βαθμολογία World of Tanks",
+    "wtr": "Αξιολόγηση World of Tanks",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

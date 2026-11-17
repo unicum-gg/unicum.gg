@@ -1,6 +1,11 @@
 import { dateFormat } from "@/lib/format";
+import PAGINATION from "@/constants/pagination";
+import ROUTES from "@/constants/routes";
+import { assertPageInRange } from "@/lib/pagination";
+import { PaginationRelLinks } from "@/components/pagination-rel-links";
+import { BoardUpdated } from "@/components/board-updated";
 import { OnslaughtBoardLive } from "@/components/players/list/onslaught/board-live";
-import { RelativeTime } from "@/components/relative-time";
+import { PlayerBoard } from "@/components/players/list/boards";
 import { PlayersModeTabs } from "@/components/players/list/mode-tabs";
 import { Panel, PanelContent, PanelSeparator } from "@/components/panel";
 import { buildSafe, unicum } from "@/services/sdk";
@@ -32,10 +37,17 @@ type OnslaughtHistory = Awaited<
 export async function OnslaughtView({
   region,
   locale,
+  page,
 }: {
   region: Region;
   /** The route's own segment, for the mode tabs below. */
   locale: string;
+  /**
+   * The page of the standings to render, from the `/page/[n]` route the proxy
+   * sends `?page=` to. Server-rendered rather than swapped in after hydration:
+   * a crawler reads the HTML and leaves.
+   */
+  page?: number;
 }) {
   // Both in one pass: the standings, and the curve of what a rank has cost while
   // the season ran.
@@ -52,12 +64,16 @@ export async function OnslaughtView({
       seasons: [],
       results: [],
       dropouts: [],
+      previous: null,
     }),
     buildSafe(
       () => unicum.region(region).players.onslaughtHistory(),
       null as OnslaughtHistory,
     ).catch(() => null as OnslaughtHistory),
   ]);
+
+  const pagedRows = initial.results.length;
+  assertPageInRange(page, pagedRows, PAGINATION.SIZE.LEADERBOARD);
 
   const [{ t }, { t: tGame }, { t: tSeasons }] = await Promise.all([
     getTranslation("components/players/list/onslaught/view", locale),
@@ -95,8 +111,17 @@ export async function OnslaughtView({
 
   return (
     <div className="mx-auto w-full max-w-7xl">
+      {/* Read by Bing rather than by Google, which dropped them in 2019: the
+          crawlable links in the pager are what carries the chain. */}
+      <PaginationRelLinks
+        path={ROUTES.PLAYERS_ONSLAUGHT(region)}
+        page={page}
+        total={pagedRows}
+        size={PAGINATION.SIZE.LEADERBOARD}
+        locale={locale}
+      />
       <Panel>
-        <PanelContent className="px-4 py-12 text-center">
+        <PanelContent className="relative px-4 py-12 text-center">
           <div className="mb-2 text-sm uppercase tracking-wide text-fd-muted-foreground">
             {REGION_EMOJI[region]} {REGION_LABEL[region]}
           </div>
@@ -114,37 +139,18 @@ export async function OnslaughtView({
           {seasonLine ? (
             <p className="mt-3 text-sm text-fd-muted-foreground">
               {seasonLine}
-              {/* When these standings were true, which is the source's own
-                  recomputation time rather than when we asked. A reader needs
-                  to know whether they are looking at the board as it stands or
-                  at something that stopped moving, and on a live season the
-                  answer changes what they do next. Absolute in the HTML and
-                  relative on screen, so an ISR page half an hour old still
-                  reads the right distance. */}
-              {updatedAt ? (
-                <>
-                  {" · "}
-                  <Interpolate
-                    template={t("season.updated", { when: "{when}" })}
-                    values={{
-                      when: (
-                        <RelativeTime
-                          date={updatedAt}
-                          title={updatedAt.toISOString()}
-                        />
-                      ),
-                    }}
-                  />
-                </>
-              ) : null}
             </p>
           ) : null}
+          {/* The source's own recomputation time rather than when we asked:
+              on a live season, whether the board is still moving changes
+              what a reader does next. */}
+          <BoardUpdated at={updatedAt} />
         </PanelContent>
       </Panel>
 
       <PanelSeparator />
 
-      <PlayersModeTabs region={region} active="onslaught" locale={locale} />
+      <PlayersModeTabs region={region} active={PlayerBoard.Onslaught} locale={locale} />
 
       <PanelSeparator />
 
@@ -152,6 +158,7 @@ export async function OnslaughtView({
         region={region}
         initial={initial}
         initialHistory={history}
+        page={page}
       />
     </div>
   );

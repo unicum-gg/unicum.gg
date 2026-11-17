@@ -2,9 +2,9 @@
   "stat": "إحصائية",
   "rows": {
     "battles": "معارك",
-    "tier": "المستوى",
+    "tier": "المتوسط للرتب",
     "wins": "الانتصارات",
-    "losses": "الخسائر",
+    "losses": "الهزائم",
     "draws": "تعادلات",
     "survived": "المعارك الناجية",
     "destroyed": "الدبابات المد destroyed",
@@ -20,7 +20,7 @@
     "experience": "الخبرة",
     "hit-rate": "معدل الإصابة",
     "personal-rating": "التصنيف الشخصي",
-    "wtr": "تقييم World of Tanks",
+    "wtr": "تصنيف World of Tanks",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

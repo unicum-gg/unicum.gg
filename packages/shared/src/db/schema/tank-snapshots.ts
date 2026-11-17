@@ -7,6 +7,7 @@ import {
   real,
   timestamp,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { Region } from "@unicum.gg/wargaming";
 import { type PlayersTable, playersByRegion } from "./players";
 
@@ -46,6 +47,19 @@ export function makeTankSnapshotsTable(
       // (`/wotup/profile/vehicles/list/`), not the public API, so it is only set
       // on refreshes that reach the portal; nullable + organically backfilled.
       marksOnGun: integer("marks_on_gun"),
+      /**
+       * Progress towards the next mark of excellence, 0 to 100, two decimals.
+       *
+       * Kept on the snapshot and not only on the current row, because the
+       * progress is a thing to watch MOVE: a column here turns the series of
+       * snapshots we already take into the history of a mark being earned,
+       * which is what somebody grinding one actually wants to see.
+       *
+       * Only ever known for an account running the mod. Neither Wargaming's
+       * public API nor the portal carries it; it lives in the client's own
+       * vehicle dossier. Null is "nobody has told us", which is most rows.
+       */
+      markPercent: real("mark_percent"),
       // Added later for the per-tank server-average table (KDR, Hit%, Pen%,
       // Blocked, Survival). Nullable + organically backfilled, same as xp above.
       // `damageBlocked` is a cumulative total: WG only exposes the per-battle
@@ -76,12 +90,42 @@ export function makeTankSnapshotsTable(
       // has no column here.
       maxXp: integer("max_xp"),
       maxFrags: integer("max_frags"),
+      // Draws, which the profile's 24h/7d/30d columns need now that they are
+      // diffed from the vehicles rather than from the account (Wargaming only
+      // refreshes the account record when the player logs out). Losses are
+      // battles minus wins minus draws, so they need no column. Null on every
+      // row written before migration 0142: a period whose baseline is such a
+      // row has no draws to report, rather than a zero.
+      draws: integer("draws"),
     },
     (t) => [
       index(`${region}_tank_snapshots_player_taken_idx`).on(
         t.playerId,
         t.takenAt,
       ),
+      // The access path for `carryForwardMarks`. Its column order IS the
+      // query's own, so `DISTINCT ON (tank_id)` walks the index and takes the
+      // first entry per tank with no sort, and `battles` is a key column rather
+      // than a payload because it breaks ties between rows sharing a `taken_at`.
+      //
+      // ON EU THIS INDEX DOES NOT EXIST, and putting it back needs a reason
+      // better than the one that built it. Migration 0147 carries the numbers:
+      // at 5,145 MB against a 2,816 MB `shared_buffers` it evicted the heap
+      // pages the other readers of this table need, and cost 33.0ms per
+      // insertion into this table: 24.7ms saved on the marks query against
+      // 45.9ms lost on the per-tank stats read, which runs 4.3x as often, and
+      // 11.8ms lost on the write, which never stops. The planner's choice never
+      // changed, so it was the buffer pool and not the plan.
+      //
+      // NA and Asia keep theirs provisionally, at 918 MB and 473 MB, and are
+      // not yet proven positive either.
+      //
+      // The deployed indexes also carry `INCLUDE ("marks_on_gun")`, which makes
+      // the scan read no heap at all and which drizzle-orm 0.45 cannot express,
+      // so the migrations are authoritative for this one and not this file.
+      index(`${region}_tank_snapshots_marks_idx`)
+        .on(t.playerId, t.tankId, t.takenAt.desc(), t.battles.desc())
+        .where(sql`${t.marksOnGun} IS NOT NULL`),
       // (player, tank, battles) IS the identity of a row: the same counter state
       // for the same tank is the same observation. A surrogate `serial` id used
       // to carry the primary key, but it bought nothing (nothing referenced it,

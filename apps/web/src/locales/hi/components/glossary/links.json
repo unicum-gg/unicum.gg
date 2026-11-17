@@ -3,16 +3,16 @@
   "clan-leaderboard": "क्लान लीडरबोर्ड",
   "every-tank": "हर टैंक",
   "tank-economics": "टैंक अर्थशास्त्र",
-  "marks-of-excellence-by-tank": "टैंक के अनुसार उत्कृष्टता के मार्क",
+  "marks-of-excellence-by-tank": "टैंक के अनुसार उच्चता के मार्क्स",
   "mastery-thresholds-by-tank": "टैंक के अनुसार महारत की सीमाएँ",
   "buffs-and-nerfs-by-update": "अपडेट के अनुसार बफ़ और नर्फ",
   "every-map": "हर मानचित्र",
-  "stronghold-ladder": "स्ट्रॉन्गहोल्ड सीढ़ी",
-  "advances-ranking": "एडवांसेस रैंकिंग",
+  "stronghold-ladder": "गढ़ लीडरबोर्ड",
+  "advances-ranking": "अग्रिम अभियान रैंकिंग",
   "onslaught-ladder": "ऑन्स्लॉट सीढ़ी",
-  "steel-hunter-leaderboard": "स्टील हंटर लीडरबोर्ड",
   "tracking-coverage": "ट्रैकिंग कवरेज",
   "api-reference": "API संदर्भ",
   "this-tank": "यह टैंक",
-  "this-map": "यह मानचित्र"
+  "this-map": "यह मानचित्र",
+  "rampage-leaderboard": "Rampage लीडरबोर्ड"
 }

@@ -1,17 +1,16 @@
 ---
-term: Steel Hunter
+term: Čelični lovac
 aliases:
   - battle royale
   - SH
+  - kraljevska bitka
 related:
-  - hr
+  - rampage
   - random-battles
-links:
-  - target: steel-hunter
 ---
 
-Način battle royale koji se vodi u posebnim nadogradivim vozilima na sužavajućoj karti, gdje je pozicija jednako važna kao i šteta.
+Način battle royale koji se igra posebnim vozilima koja se mogu nadograđivati na karti koja se smanjuje, a u kojem je plasman jednako važan kao i šteta.
 
-Steel Hunter spušta igrače solo ili u malim timovima na veliku kartu s oslabljenom verzijom posebnog vozila. Pljačka nadograđuje vozilo tijekom bitke, zatvarajuća oluja smanjuje igrivu površinu, a posljednji preživjeli pobjeđuje.
+Čelični lovac ubacuje igrače samostalno ili u vodovima od dva igrača na veliku kartu sa slabijom inačicom jednog od osam namjenskih vozila, po jednog za svaku naciju. Plijen i nanošenje štete nadograđuju vozilo od razine I do razine VII tijekom bitke, zone opasnosti smanjuju područje dostupno za igru, a posljednji preživjeli pobjeđuje.
 
-Nijedna od uobičajenih statistika se ne prenosi. Vozila postoje samo u ovom načinu, šteta se raspoređuje tijekom duge igre, a preživjeti do konačnog kruga vrijedi više od bilo koje pojedinačne borbe, zbog čega se ocjenjuje na vlastitoj ljestvici.
+**Za njega ne postoje nikakve statistike, ni ovdje ni igdje drugdje.** Wargaming ne objavljuje odjeljak za Čeličnog lovca ni u jednom svojem javnom sučelju. Način nije prisutan u statistikama pojedinačnih računa, a njegovih osam vozila bilježi nula bitaka u svakoj raščlambi po vozilu i načinu igre koju API pruža, zbog čega ova natuknica sadrži brojke o pravilima načina, ali nijednu o njegovim igračima. Rang-lista se ne može izraditi ni iz čega, a ona koju je ova stranica objavljivala pod tim nazivom do listopada 2026. zapravo je čitala zapis posve drugog načina igre. Pogledajte Divljanje.

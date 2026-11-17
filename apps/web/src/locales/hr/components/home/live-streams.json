@@ -4,7 +4,7 @@
     "hide": "Sakrij chat",
     "show-streamers": "Prikaži streamere"
   },
-  "heading": "{name}: statistika igrača, klana i tenkova u igri World of Tanks",
+  "heading": "Statistika igrača, klanova i tenkova igre World of Tanks na stranici {name}",
   "hide": "Sakrij streamere",
   "player": "Igrač",
   "stream-language": "Jezik emitiranja · {name}",
@@ -14,6 +14,7 @@
     "exit": "Izađi iz kazališnog načina"
   },
   "title": "Najbolji igrači koji trenutačno prenose ·",
+  "title-short": "Uživo ·",
   "viewer-count": "{count} gledatelja",
   "viewers": "Gledatelji",
   "watch": "Gledaj {nickname} na Twitchu"

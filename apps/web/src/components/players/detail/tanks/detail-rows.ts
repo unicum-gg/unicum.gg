@@ -1,13 +1,13 @@
 import { numberFormat } from "@/lib/format";
 import {
-  RATING_COLOR_HEX,
+  RATING_COLOR_CLASS,
   RatingColor,
   RatingMetric,
   winrateColor,
   wn7Color,
   wn8Color,
   wnxColor,
-  type PlayerTankDetail,
+  type TankRecordStats,
 } from "@unicum.gg/shared";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
@@ -24,10 +24,11 @@ const PCT_FORMAT = {
 export type DetailRow = {
   label: string;
   value: string;
-  /** Colour for the value, currently the rating tier of a WN row. */
+  /** Badge colour for the value, the rating tier of a WN or win rate row. */
   color?: string;
   /** Set on a rating line. All three are rendered and the site's
-   * `html[data-rating-metric]` rule hides the two the reader did not pick, so
+   * `html[data-rating-wn]` rule hides the two the reader did not pick (a
+   * vehicle has no PR or WTR, so those readers see WNX), so
    * one cached page serves every metric. */
   metric?: RatingMetric;
   /** A breakdown of the line above it, indented and dimmed like the tank
@@ -49,24 +50,20 @@ function row(
   return value === null ? [] : [{ label, value, sub, color, metric }];
 }
 
-/** A percentage in the colour of the tier it falls in. Same rule as a rating
- * line, and the same reason the darkest tier keeps the inherited colour. */
+/** A percentage on a badge in the colour of the tier it falls in, like a
+ * rating line. */
 function coloredPct(
   value: number | null,
   tier: (v: number) => RatingColor,
 ): string | undefined {
-  if (value === null) return undefined;
-  const color = tier(value);
-  return color === RatingColor.VeryBad ? undefined : RATING_COLOR_HEX[color];
+  return value === null ? undefined : RATING_COLOR_CLASS[tier(value)];
 }
 
 /**
- * A rating line: the number in the colour of the tier it falls in.
- *
- * The hex rather than `RATING_COLOR_CLASS`, which paints a background and is
- * built for table cells. On a plain line the colour belongs to the text, and
- * the darkest tier is `#000000`, invisible on a dark page, so it keeps the
- * inherited colour instead.
+ * A rating line: the number on a badge in the colour of the tier it falls in,
+ * the same pill the battle rows and the lift/drag panel draw. The darkest tier
+ * is a black badge with white text, so unlike a coloured text it stays
+ * readable on a dark page.
  */
 function ratingRow(
   metric: RatingMetric,
@@ -74,12 +71,11 @@ function ratingRow(
   tier: (v: number) => RatingColor, locale: string,
 ): DetailRow[] {
   if (value === null) return [];
-  const color = tier(value);
   return row(
     metric.toUpperCase(),
     numberFormat(locale, INT_FORMAT).format(value),
     false,
-    color === RatingColor.VeryBad ? undefined : RATING_COLOR_HEX[color],
+    RATING_COLOR_CLASS[tier(value)],
     metric,
   );
 }
@@ -95,7 +91,7 @@ const int = (v: number | null, locale: string) => (v === null ? null : numberFor
  * the game's own behaviour: every tank reports zero, and a column of zeroes on
  * a heavy says nothing about it.
  */
-export function generalRows(d: PlayerTankDetail, locale: string): DetailRow[] {
+export function generalRows(d: TankRecordStats, locale: string): DetailRow[] {
   return [
     ...row("Battles", int(d.battles, locale)),
     ...row("Victories", pct(d.winrate, locale), false, coloredPct(d.winrate, winrateColor)),
@@ -111,19 +107,22 @@ export function generalRows(d: PlayerTankDetail, locale: string): DetailRow[] {
 /**
  * The "Record Score" block: the best single battle on this vehicle.
  *
- * Two lines where the game shows three. Its maximum damage has no per-tank
- * source in Wargaming's API: the field exists only inside the battle-mode
- * blocks, and those answer 0 for every tank of every account tried.
+ * Three lines on a mode and two on the overall record, which is as far as
+ * Wargaming's API goes. Maximum damage exists only inside the battle-mode
+ * blocks, where it is real for every mode except Random, Clan, Tank Company and
+ * Global Map; nothing reports one for the vehicle as a whole, so the line is
+ * absent there rather than dashed.
  */
-export function recordRows(d: PlayerTankDetail, locale: string): DetailRow[] {
+export function recordRows(d: TankRecordStats, locale: string): DetailRow[] {
   return [
     ...row("Maximum experience", int(d.maxXp, locale)),
     ...row("Maximum destroyed", int(d.maxFrags, locale)),
+    ...row("Maximum damage", int(d.maxDamage, locale)),
   ];
 }
 
 /** The "Average Score per Battle" block, in the game's order. */
-export function averageRows(d: PlayerTankDetail, locale: string): DetailRow[] {
+export function averageRows(d: TankRecordStats, locale: string): DetailRow[] {
   return [
     // The rating first: it is the one line that answers "was this any good",
     // and the rest of the block is what it was computed from.

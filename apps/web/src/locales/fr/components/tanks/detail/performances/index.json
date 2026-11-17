@@ -1,7 +1,7 @@
 {
   "assists": "Assists",
   "avg-battles": "Batailles moyennes",
-  "avg-damage": "Dommage moyen",
+  "avg-damage": "Dégâts moyens",
   "best-players-on-ranked-by": "Meilleurs joueurs avec {shortName} sur {region}, classés selon leur évaluation sur ce seul char (min. 100 batailles avec ce char).",
   "blocked": "Bloqués",
   "by": "par",
@@ -13,7 +13,7 @@
   "exp-spots-wn8": "Détections attendues (WN8)",
   "exp-spots-wnx": "Détections attendues (WNX)",
   "exp-win-rate-wn8": "Taux de victoires attendu (WN8)",
-  "expected-values": "Valeurs attendues : {name}",
+  "expected-values": "Valeurs attendues du char {tank}",
   "hit": "Taux de touché %",
   "how-the-average-performs": "Performances moyennes des joueurs suivis sur {region} avec {tank} ({players} joueurs",
   "kdr": "KDR",
@@ -21,11 +21,11 @@
   "pen": "Taux de pénétration %",
   "player-wr": "WR du joueur",
   "reference-targets-for-an-average": "Objectifs de référence pour une partie moyenne avec ce char. Dépassez-les et vos scores WN8 / WNX dépasseront 50 %.",
-  "server-average": "Moyenne du serveur : {name}",
+  "server-average": "Performance moyenne du char {tank}",
   "spots": "Repérages",
   "survival": "Survie",
   "tank-id-expected-values-are": "Identifiant du char : {tankId}. Les valeurs attendues proviennent des jeux de données communautaires WN8 / WNX et sont actualisées automatiquement.",
   "top-tank-players-by": "Meilleurs joueurs de {tank} {by} {metric}",
-  "win-rate": "Taux de victoire",
+  "win-rate": "Taux de victoires",
   "with-battles": ", {battles} batailles, au moins 100 par joueur"
 }

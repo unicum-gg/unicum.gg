@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Обзор",
     "tanks": "Танки",
+    "battles": "Бои",
     "sessions": "Сессии",
     "achievements": "Достижения",
     "tournaments": "Турниры",
     "value": "Значение"
   },
   "section-count": "{section} ({count})",
-  "beta": "бета"
+  "beta": "бета",
+  "battles-private": "Скрытый список"
 }

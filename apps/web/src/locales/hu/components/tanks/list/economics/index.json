@@ -1,9 +1,5 @@
 {
-  "rows-per-page": "Sorok száma oldalanként",
-  "free-xp-from": "Ingyen XP innen",
+  "free-xp-from": "Szabad tapasztalat tól/től",
   "xp-1-gold": "XP = 1 arany",
-  "previous-page": "Előző oldal",
-  "page": "Oldal {current} / {totalPages}",
-  "next-page": "Következő oldal",
-  "all": "Mind"
+  "free-xp-at": "ennél"
 }

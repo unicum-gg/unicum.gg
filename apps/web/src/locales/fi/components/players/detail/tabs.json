@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Yhteenveto",
     "tanks": "Panssarivaunut",
+    "battles": "Taisteluita",
     "sessions": "Istunnot",
     "achievements": "Saavutukset",
     "tournaments": "Turnaukset",
     "value": "Arvo"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Piilotettu lista"
 }

@@ -1,0 +1,11 @@
+{
+  "description": {
+    "players": "Šlovės taškų stulpelis nuspalvintas pagal vietą tarp visų reitinguojamų žaidėjų, naudojant tuos pačius procentilius kaip ir kitose svetainės reitingo skalėse. Toliau pateiktos vietos seka lentelę jai pildantis.",
+    "clans": "Šlovės taškų stulpelis nuspalvintas pagal vietą tarp visų reitinguojamų klanų, naudojant tuos pačius procentilius kaip ir kitose svetainės reitingo skalėse. Toliau pateiktos vietos seka lentelę jai pildantis."
+  },
+  "share": "Pozicija",
+  "places": "Vietos",
+  "top": "Geriausi {share}",
+  "rest": "Likę",
+  "range": "Nuo {from} iki {to}"
+}

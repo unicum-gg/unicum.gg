@@ -13,6 +13,10 @@
       "label": "Discord боты",
       "description": "Ойыншы, клан және танк статистикасы slash командалары ретінде"
     },
+    "mod": {
+      "label": "Мод",
+      "description": "Рейтингтер мен тілдер World of Tanks ішінде"
+    },
     "mcp": {
       "label": "MCP сервері",
       "description": "Claude, ChatGPT немесе кез келген MCP клиентін қосу"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Глоссарий",
       "description": "Әрбір World of Tanks термині түсіндірілген"
-    },
-    "support": {
-      "label": "Бізді қолдаңыз",
-      "description": "{name} сайтын тегін, ашық және жарнамасыз ұстаңыз"
     }
   }
 }

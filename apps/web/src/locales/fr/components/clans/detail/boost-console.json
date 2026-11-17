@@ -7,7 +7,7 @@
   "online": "En ligne",
   "recent-activations": "activations récentes",
   "reserve": "Réserve",
-  "stronghold-boosts": "Boosts de forteresse",
+  "stronghold-boosts": "Bonus de {stronghold}",
   "when": "Quand",
   "workflow": "Workflow"
 }

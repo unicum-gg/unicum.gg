@@ -13,6 +13,18 @@
     "story_mode": "Сюжэтны рэжым",
     "training": "Трэніроўка"
   },
+  "vehicle-modes": {
+    "travel": "Падарожжа",
+    "siege": "Аблога",
+    "rapid": "Хуткі",
+    "single": "Адзінкавы",
+    "salvo": "Залп",
+    "standard": "Стандарт",
+    "calibrated": "Адкалібраваны",
+    "full": "Поўны",
+    "single-charge": "Адзінкавы зарад",
+    "turbine": "Турбіна"
+  },
   "player-modes": {
     "overall": "Слухмяшаныя баі",
     "skirmish": "Вылазка",
@@ -22,11 +34,21 @@
     "cw-x": "Кланавыя войны X",
     "cw-viii": "Кланавыя войны VIII",
     "cw-vi": "Кланавыя войны VI",
-    "steel-hunter": "Сталевы паляўнічы",
-    "onslaught": "Наступ"
+    "onslaught": "Наступ",
+    "rampage": "Rampage",
+    "clan": "Кланавыя баі",
+    "company": "Танкавая рота",
+    "team": "Камандныя баі",
+    "permanent-teams": "Пастаянныя каманды",
+    "historical": "Гістарычныя баі"
+  },
+  "tank-modes": {
+    "globalmap": "Глабальная карта",
+    "ranked_10x10": "Рангавыя баі 10x10"
   },
   "stronghold-tiers": {
     "advances": "Наступы",
+    "t11": "Вылазка T11",
     "t10": "Вылазка T10",
     "t8": "Вылазка T8",
     "t6": "Вылазка T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Наступы",
+    "t11": "Вылазка XI",
     "t10": "Вылазка X",
     "t8": "Вылазка VIII",
     "t6": "Вылазка VI"
@@ -108,9 +131,14 @@
     "complete": "Завершаны"
   },
   "onslaught-tiers": {
-    "legend": "Легенда",
+    "iron": "жалеза",
+    "bronze": "бронза",
+    "silver": "срэбра",
+    "gold": "Золата",
     "champion": "Чэмпіён",
-    "crest": "{mode} {tier}"
+    "legend": "Легенда",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Цяжкі",
@@ -136,18 +164,22 @@
   "clan-modes": {
     "random": "Слухмяшаныя баі",
     "stronghold": "Умацаваны раён",
-    "skirmish": "Сутычка",
+    "skirmish": "Вылазка",
     "clan-wars": "Кланавыя войны"
   },
   "features": {
     "stronghold": "Умацаваны раён",
-    "skirmish": "Сутычка",
+    "skirmish": "Вылазка",
     "marks-of-excellence": "Знакі выдатнасці",
     "marks-of-mastery": "Знакі майстэрства",
     "personal-rating": "Асабісты рэйтынг",
     "world-of-tanks-rating": "Рэйтынг World of Tanks",
     "common-test": "Агульны тест",
     "tournaments": "Турніры"
+  },
+  "resources": {
+    "free-experience": "Вольны вопыт",
+    "combat-experience": "Баявы вопыт"
   },
   "marks": {
     "1": "1 Марка",

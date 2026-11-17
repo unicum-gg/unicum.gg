@@ -1,0 +1,21 @@
+{
+  "title-live": "The race so far",
+  "title-ended": "How the race went",
+  "cutoff": {
+    "players": "Cutoff to earn the vehicle",
+    "clans": "Cutoff to earn gold"
+  },
+  "ranked": {
+    "players": "Ranked players",
+    "clans": "Ranked clans"
+  },
+  "fame-points": "Fame Points",
+  "no-curve": "The curve starts once the board has been recorded twice.",
+  "last-evening": "+{points} over the last evening",
+  "projected": {
+    "players": "Projected cutoff at the end",
+    "clans": "Projected gold cutoff at the end"
+  },
+  "projected-range": "Likely between {low} and {high}",
+  "projected-pending": "Projected once {count} evenings have been watched"
+}

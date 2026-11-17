@@ -13,6 +13,10 @@
       "label": "บอท Discord",
       "description": "สถิติผู้เล่น แคลน และรถถังในรูปแบบคำสั่ง slash"
     },
+    "mod": {
+      "label": "ม็อด",
+      "description": "การจัดอันดับและภาษาใน World of Tanks โดยตรง"
+    },
     "mcp": {
       "label": "MCP เซิร์ฟเวอร์",
       "description": "เชื่อมต่อ Claude, ChatGPT หรือไคลเอนต์ MCP ใด ๆ"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "พจนานุกรม",
       "description": "คำศัพท์ World of Tanks ทุกคำพร้อมคำอธิบาย"
-    },
-    "support": {
-      "label": "สนับสนุนเรา",
-      "description": "ช่วยให้ {name} ฟรี เปิด และไม่มีโฆษณา"
     }
   }
 }

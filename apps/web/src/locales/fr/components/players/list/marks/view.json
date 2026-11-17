@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Le plus de <accent>{marks}</accent>",
+    "language": "Le plus de <accent>{marks}</accent> parmi les joueurs de langue {language}"
+  },
+  "intro": {
+    "all": "Joueurs de {region} détenant le plus de canons avec {marks}, répartis par rang, avec un minimum de {battles} batailles.",
+    "language": "Joueurs de {region} dont l’ensemble des langues déduites de l’historique de clan comprend {language}, détenant le plus de canons avec {marks}.",
+    "strict": "Joueurs de {region} dont la langue déduite de l’historique de clan est exclusivement {language}, détenant le plus de canons avec {marks}."
+  },
+  "board": {
+    "all": "Top {count} des joueurs en {marks}",
+    "language": "Top {count} des joueurs ({language}) en {marks}",
+    "strict": "Top {count} des joueurs (exclusivement {language}) en {marks}"
+  },
+  "coverage": {
+    "title": "Ce que couvre ce classement",
+    "body": "{marksName} ne sont pas disponibles dans l’API publique de Wargaming, nous les lisons depuis le portail du jeu, un compte à la fois. Ce classement classe les {measured} comptes dont nous avons effectué la lecture du garage, parmi les {tracked} qui dépassent le seuil de batailles : un joueur que personne n’a recherché en est absent plutôt que d’y occuper la dernière place.",
+    "freshness": "L’observation la plus récente utilisée pour ces comptages date du {newest}, et la plus ancienne du {oldest}.",
+    "profile": "Les joueurs affichés dans chaque classement sont relus dans l’heure suivant leurs parties, afin que le haut du classement suive le jeu. Plus bas, la lecture d’un garage est effectuée quand quelqu’un ouvre ce profil, ce qui ajoute également un nouveau joueur à ce classement. Survolez un nombre pour voir quand sa lecture a été effectuée."
+  }
+}

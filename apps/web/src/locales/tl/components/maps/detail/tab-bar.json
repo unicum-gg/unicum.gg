@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "Mga video",
+    "statistics": "Estadistika",
+    "community": "Komunidad",
+    "history": "Mga pagbabago"
+  },
+  "tab-count": "{tab} ({count})"
+}

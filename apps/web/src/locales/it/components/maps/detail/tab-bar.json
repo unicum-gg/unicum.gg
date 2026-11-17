@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "Video",
+    "statistics": "Statistiche",
+    "community": "Comunità",
+    "history": "Modifiche"
+  },
+  "tab-count": "{tab} ({count})"
+}

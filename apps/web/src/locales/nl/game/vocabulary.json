@@ -13,6 +13,18 @@
     "story_mode": "Verhaalmodus",
     "training": "Training"
   },
+  "vehicle-modes": {
+    "travel": "Reizen",
+    "siege": "Belegering",
+    "rapid": "Snel",
+    "single": "enkel",
+    "salvo": "Salvo",
+    "standard": "Standaard",
+    "calibrated": "Gekalibreerd",
+    "full": "Volledig",
+    "single-charge": "Enkele lading",
+    "turbine": "Turbine"
+  },
   "player-modes": {
     "overall": "Willekeurige Gevechten",
     "skirmish": "Schermutseling",
@@ -22,11 +34,21 @@
     "cw-x": "Clan Wars X",
     "cw-viii": "Clan Wars VIII",
     "cw-vi": "Clan Wars VI",
-    "steel-hunter": "Staaljager",
-    "onslaught": "Bestorming"
+    "onslaught": "Bestorming",
+    "rampage": "Razernij",
+    "clan": "Clan gevechten",
+    "company": "Tankcompagnie",
+    "team": "Teamgevechten",
+    "permanent-teams": "Permanente teams",
+    "historical": "Historische gevechten"
+  },
+  "tank-modes": {
+    "globalmap": "Wereldkaart",
+    "ranked_10x10": "Klassementsgevechten 10x10"
   },
   "stronghold-tiers": {
     "advances": "Offensieven",
+    "t11": "Schermutseling T11",
     "t10": "Schermutseling T10",
     "t8": "Schermutseling T8",
     "t6": "Schermutseling T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Offensieven",
+    "t11": "Schermutseling XI",
     "t10": "Schermutseling X",
     "t8": "Schermutseling VIII",
     "t6": "Schermutseling VI"
@@ -108,9 +131,14 @@
     "complete": "Voltooid"
   },
   "onslaught-tiers": {
-    "legend": "Legende",
+    "iron": "IJzer",
+    "bronze": "Brons",
+    "silver": "Zilver",
+    "gold": "Goud",
     "champion": "Kampioen",
-    "crest": "{mode} {tier}"
+    "legend": "Legende",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Zwaar",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks-beoordeling",
     "common-test": "Algemene Test",
     "tournaments": "Toernooien"
+  },
+  "resources": {
+    "free-experience": "Vrije ervaring",
+    "combat-experience": "Gevechtservaring"
   },
   "marks": {
     "1": "1 Mark",

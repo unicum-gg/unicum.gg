@@ -1,10 +1,11 @@
+import ROUTES from "@/constants/routes";
 import { useLocale } from "@onruntime/translations/react";
 import { numberFormat } from "@/lib/format";
 import {
   VehicleRow,
   VehicleRowSkeleton,
 } from "@/components/tanks/vehicle-row";
-import { RatingMetric, type LiftDrag, type LiftDragRow, RATING_COLOR_CLASS, wn7Color, wn8Color, wnxColor } from "@unicum.gg/shared";
+import { RatingMetric, type LiftDrag, type LiftDragRow, ratingColorClass } from "@unicum.gg/shared";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
 import type { Region } from "@unicum.gg/wargaming";
@@ -14,12 +15,6 @@ const DEC_FORMAT = {
   maximumFractionDigits: 2,
 } as const;
 
-function ratingColorClass(metric: RatingMetric, value: number): string {
-  if (metric === RatingMetric.Wn7) return RATING_COLOR_CLASS[wn7Color(value)];
-  if (metric === RatingMetric.Wn8) return RATING_COLOR_CLASS[wn8Color(value)];
-  return RATING_COLOR_CLASS[wnxColor(value)];
-}
-
 // Rows arrive pre-computed from the server (see services/players/lift-drag);
 // this component only renders them.
 export function TanksLiftDrag(
@@ -27,6 +22,7 @@ export function TanksLiftDrag(
     | { loading: true; metricLabel: string }
     | {
         region: Region;
+        nickname: string;
         liftDrag: LiftDrag | null;
         metric: RatingMetric;
         metricLabel: string;
@@ -41,13 +37,14 @@ export function TanksLiftDrag(
     );
   }
 
-  const { region, liftDrag, metric, metricLabel } = props;
+  const { region, nickname, liftDrag, metric, metricLabel } = props;
   if (!liftDrag) return null;
 
   return (
     <div className="grid gap-px bg-fd-border md:grid-cols-2">
       <Column
         region={region}
+        nickname={nickname}
         rows={liftDrag.lift}
         kind="lift"
         metric={metric}
@@ -55,6 +52,7 @@ export function TanksLiftDrag(
       />
       <Column
         region={region}
+        nickname={nickname}
         rows={liftDrag.drag}
         kind="drag"
         metric={metric}
@@ -102,12 +100,14 @@ function ColumnSkeleton({
 
 function Column({
   region,
+  nickname,
   rows,
   kind,
   metric,
   metricLabel,
 }: {
   region: Region;
+  nickname: string;
   rows: LiftDragRow[];
   kind: "lift" | "drag";
   metric: RatingMetric;
@@ -141,7 +141,14 @@ function Column({
       ) : (
         <ul>
           {rows.map((row) => (
-            <Row key={row.tankId} region={region} row={row} metric={metric}  locale={locale} />
+            <Row
+              key={row.tankId}
+              region={region}
+              nickname={nickname}
+              row={row}
+              metric={metric}
+              locale={locale}
+            />
           ))}
         </ul>
       )}
@@ -151,11 +158,13 @@ function Column({
 
 function Row({
   region,
+  nickname,
   row,
   metric,
   locale,
 }: {
   region: Region;
+  nickname: string;
   row: LiftDragRow;
   metric: RatingMetric;
   locale: string;
@@ -177,11 +186,17 @@ function Row({
       tier={row.tier}
       isPremium={row.isPremium}
       name={row.name}
+      // The player's own record on the vehicle, not the catalogue page: this
+      // panel is about what the tank does to THIS account's rating, so the
+      // question a click answers is "how am I doing on it".
+      href={
+        row.slug ? ROUTES.PLAYER_TANK(region, nickname, row.slug) : undefined
+      }
       battles={row.battles}
       badge={
         <span
           className={cn(
-            "px-2 py-0.5 text-xs",
+            "rounded px-2 py-0.5 text-xs",
             ratingColorClass(metric, row.rating),
           )}
         >

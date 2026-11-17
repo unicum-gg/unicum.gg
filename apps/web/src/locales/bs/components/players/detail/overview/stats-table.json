@@ -2,9 +2,9 @@
   "stat": "Statistika",
   "rows": {
     "battles": "Bitke",
-    "tier": "Nivo",
+    "tier": "Prosječno nivo",
     "wins": "Pobjede",
-    "losses": "Gubici",
+    "losses": "Porazi",
     "draws": "Neriješeno",
     "survived": "Preživjele bitke",
     "destroyed": "Uništeni tenkovi",
@@ -20,7 +20,7 @@
     "experience": "Iskustvo",
     "hit-rate": "Postotak pogodaka",
     "personal-rating": "Lični rejting",
-    "wtr": "World of Tanks rejting",
+    "wtr": "World of Tanks Rejting",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

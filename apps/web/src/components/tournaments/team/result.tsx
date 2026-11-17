@@ -1,29 +1,30 @@
 "use client";
 
 import { useFormat } from "@/hooks/use-format";
+import { useOrdinal } from "@/hooks/use-ordinal";
 import { useTranslation } from "@/hooks/use-translation";
 import {
   isTournamentLive,
   isTournamentOpen,
   RATING_COLOR_CLASS,
   RATING_METRIC_LABEL,
-  ordinal,
   winrateColor,
 } from "@unicum.gg/shared";
-import { TournamentTeamStatus } from "@unicum.gg/wargaming";
 import { prizeForPlace } from "@/components/tournaments/detail/prize-tiers";
+import { useTournamentMetric } from "@/hooks/use-tournament-metric";
 import {
   ratingColor,
   ratingOf,
   recentRatingOf,
-  useRatingMetric,
+  type TeamRatingStandings,
 } from "@/components/tournaments/detail/team-rating";
 import type {
-  TournamentRecord,
   TournamentTeam,
+  TournamentTeamContext,
 } from "@/components/tournaments/detail/record";
 import type { TeamMatch } from "@/components/tournaments/detail/team-run";
 import { cn } from "@/lib/utils";
+import { Hint } from "@/components/hint";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
 const PCT_FORMAT = {
@@ -83,25 +84,24 @@ function MetricColumn({
   colorClass: string | null;
 }) {
   return (
-    // Sized to its label rather than fixed at the clan header's width: the rank
-    // rides in the label here, and a label that wraps to two lines pushes its
-    // colour block down out of line with the one beside it.
-    <div
-      className="flex flex-1 flex-col border-fd-border sm:min-w-32 sm:flex-none sm:shrink-0 sm:border-l"
-      title={title}
-    >
-      <div className="px-4 py-2 text-center text-xs whitespace-nowrap text-fd-muted-foreground">
-        {label}
+    <Hint content={title}>
+      {/* Sized to its label rather than fixed at the clan header's width: the
+          rank rides in the label here, and a label that wraps to two lines
+          pushes its colour block down out of line with the one beside it. */}
+      <div className="flex flex-1 flex-col border-fd-border sm:min-w-32 sm:flex-none sm:shrink-0 sm:border-l">
+        <div className="px-4 py-2 text-center text-xs whitespace-nowrap text-fd-muted-foreground">
+          {label}
+        </div>
+        <div
+          className={cn(
+            "flex flex-1 items-center justify-center border-t border-fd-border py-2 text-xl font-semibold tabular-nums",
+            colorClass,
+          )}
+        >
+          {value}
+        </div>
       </div>
-      <div
-        className={cn(
-          "flex flex-1 items-center justify-center border-t border-fd-border py-2 text-xl font-semibold tabular-nums",
-          colorClass,
-        )}
-      >
-        {value}
-      </div>
-    </div>
+    </Hint>
   );
 }
 
@@ -116,36 +116,26 @@ function MetricColumn({
 export function TeamMetrics({
   tournament,
   team,
+  standings,
 }: {
-  tournament: TournamentRecord;
+  tournament: TournamentTeamContext;
   team: TournamentTeam;
+  /** Where this roster ranks in the field, on each metric, computed on the
+   * server: the ranking needs every team's averages, which is a third of a
+   * tournament's payload and nothing this header renders. */
+  standings: TeamRatingStandings;
 }) {
   const { num } = useFormat();
   const { t } = useTranslation("components/tournaments/team/result");
-  const metric = useRatingMetric();
+  const ord = useOrdinal();
+  const metric = useTournamentMetric();
   const rating = ratingOf(team, metric);
   const recent = recentRatingOf(team, metric);
   // A reader on a tournament that has not settled is scouting; one on an
   // archived draw is reading history, and current form is not part of it.
   const scouting =
     isTournamentOpen(tournament.status) || isTournamentLive(tournament.status);
-  // The field is the teams that were actually entered in the bracket. A daily
-  // draws far more registrations than it confirms (a 29-team draw took 29 of
-  // 44), and a team that never made the minimum roster never played anyone, so
-  // ranking against it pads the denominator with teams that were not there. The
-  // fallback covers a tournament still forming, where nothing is confirmed yet.
-  const entered = tournament.teams.filter(
-    (t) => t.status === TournamentTeamStatus.Confirmed,
-  );
-  const field = entered.length > 0 ? entered : tournament.teams;
-  // Ranked against the teams we can rate, not the whole field: a team with no
-  // rated player is not "last", it is unmeasured, and counting it would move
-  // everyone else's rank.
-  const rated = field
-    .map((t) => ratingOf(t, metric))
-    .filter((v): v is number => v !== null);
-  const rank =
-    rating === null ? null : rated.filter((v) => v > rating).length + 1;
+  const { rank, rated } = standings[metric];
   const winrate = team.avgWinrate;
 
   if (rating === null && recent === null && winrate === null) return null;
@@ -159,7 +149,7 @@ export function TeamMetrics({
           on the night. */}
       {scouting && recent !== null && (
         <MetricColumn
-          label={`Avg ${RATING_METRIC_LABEL[metric]} · 30d`}
+          label={t("avg-metric-recent", { metric: RATING_METRIC_LABEL[metric] })}
           value={num(INT_FORMAT).format(recent)}
           title={t("average-over-recent", {
             rated: team.rated30dPlayers,
@@ -175,8 +165,12 @@ export function TeamMetrics({
           // nothing else fits in it.
           label={
             rank === null
-              ? `Avg ${RATING_METRIC_LABEL[metric]}`
-              : `Avg ${RATING_METRIC_LABEL[metric]} · ${ordinal(rank)} of ${rated.length}`
+              ? t("avg-metric", { metric: RATING_METRIC_LABEL[metric] })
+              : t("avg-metric-rank", {
+                  metric: RATING_METRIC_LABEL[metric],
+                  rank: ord(rank),
+                  size: rated,
+                })
           }
           value={num(INT_FORMAT).format(rating)}
           title={t("average-over-rated", {
@@ -213,12 +207,13 @@ export function TeamResult({
   /** How many teams the tournament placed, the floor for the field size. */
   placedTeams,
 }: {
-  tournament: TournamentRecord;
+  tournament: TournamentTeamContext;
   run: TeamMatch[];
   place: number | undefined;
   placedTeams: number;
 }) {
   const { t } = useTranslation("components/tournaments/team/result");
+  const ord = useOrdinal();
   // Wargaming's own count of the entered field, which is the denominator a
   // placing is read against. It can lag what we mirrored, so a tournament that
   // placed more teams than it says it confirmed reports the larger of the two
@@ -238,8 +233,8 @@ export function TeamResult({
       {place !== undefined && (
         <Cell
           label={t("finished")}
-          value={ordinal(place)}
-          note={fieldSize > 0 ? `of ${fieldSize} teams` : undefined}
+          value={ord(place)}
+          note={fieldSize > 0 ? t("of-teams", { size: fieldSize }) : undefined}
         />
       )}
       {/* A band's reward is the organiser's own sentence ("5600 gold (team
@@ -250,7 +245,7 @@ export function TeamResult({
         <Cell
           label={t("record")}
           value={`${wins}-${losses}`}
-          note={`${decided.length} ${decided.length === 1 ? "tie" : "ties"} played`}
+          note={t("ties-played", { count: decided.length })}
         />
       )}
     </div>

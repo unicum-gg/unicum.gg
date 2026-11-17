@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Apžvalga",
     "tanks": "Tankai",
+    "battles": "Mūšiai",
     "sessions": "Sesijos",
     "achievements": "Pasiekimai",
     "tournaments": "Turnyrai",
     "value": "Vertė"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Paslėptas sąrašas"
 }

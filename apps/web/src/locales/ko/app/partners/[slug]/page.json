@@ -1,0 +1,17 @@
+{
+  "creator-kit": "크리에이터 키트",
+  "your-visuals": "나만의 <accent>{NAME}</accent> 비주얼",
+  "sized-the-way-twitch-expects-them-ready-to-u": "Twitch가 기대하는 크기로 제작되어 바로 사용할 수 있습니다. 링크는 {URL}이며, 사이트의 본인 페이지로 연결됩니다.",
+  "title": "{NAME}용 크리에이터 키트",
+  "description": "{NAME}용 unicum.gg 시각 자료입니다. 스트림 오버레이, 클릭 가능한 패널, 오프라인 화면을 바로 사용할 수 있습니다.",
+  "overlay": "오버레이",
+  "overlay-hint": "OBS에서 이미지 출처로 추가하세요. 투명한 배경입니다. 오른쪽 위 모서리는 웹캠, 미니맵, 피해 패널을 가리지 않습니다.",
+  "overlay-compact": "오버레이, 축소 버전",
+  "overlay-compact-hint": "로고가 없고 36px 더 좁은 동일한 오버레이입니다. 첫 번째 오버레이가 공간을 너무 많이 차지한다면 사용하세요.",
+  "panel": "패널",
+  "panel-hint": "스트림 아래에 링크로 연결되는 패널로 사용하세요. 누구나 실제로 클릭할 수 있는 유일한 시각 자료입니다.",
+  "offline": "오프라인 화면",
+  "offline-hint": "스트리밍하지 않는 동안 채널에 표시됩니다.",
+  "offline-qr": "QR 코드가 있는 오프라인 화면",
+  "offline-qr-hint": "스캔할 수 있는 QR 코드가 있는 동일한 화면입니다. 이 화면에서만 사용하세요. 영상 스트림 안에서는 압축 때문에 QR 코드를 읽을 수 없습니다."
+}

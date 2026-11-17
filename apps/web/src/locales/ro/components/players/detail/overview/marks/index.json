@@ -14,8 +14,9 @@
     "note-share": "{aces} din {garage} vehicule au un Ace al tanchiștilor ({percent}% din garaj)."
   },
   "reach": {
-    "heading": "Joc peste nivelul tunului",
-    "description": "Vehicule ale căror daune combinate depășesc deja pragul unui semn pe care nu îl au. Insigna reprezintă acele daune combinate, colorate după semnul depășit."
+    "heading": "Deasupra barei, fără semn",
+    "description": "Vehicule ale căror daune combinate depășesc deja pragul unui semn pe care nu îl au. Insigna reprezintă acele daune combinate, colorate după semnul depășit.",
+    "all-vehicles": "Comparare a fiecărui vehicul cu pragurile sale pentru Semne de excelență"
   },
   "none": "Nimic"
 }

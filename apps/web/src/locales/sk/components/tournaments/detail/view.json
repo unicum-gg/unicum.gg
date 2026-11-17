@@ -1,11 +1,12 @@
 {
   "closes": "Zavrieť {when}",
   "map-pool": "Mapový balík",
-  "place": "Miesto",
+  "place": "Mesto",
   "prize": "Cena",
   "prizes": "Ceny",
   "qualified": "Kvalifikovaní ({count})",
   "register": "Registrovať",
   "tournaments": "Turnaje",
+  "updated": "Aktualizované {when}",
   "winner": "{count, plural, one {Víťaz} few {Víťazi} other {Víťazi}}"
 }

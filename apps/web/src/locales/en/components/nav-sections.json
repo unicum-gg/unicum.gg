@@ -8,33 +8,54 @@
     "servers": "Servers"
   },
   "links": {
-    "top-players": {
-      "label": "Top players",
-      "description": "All-time player leaderboard"
+    "advances": {
+      "description": "Tier X 15v15 ranking"
+    },
+    "all-maps": {
+      "label": "All maps",
+      "description": "Every map in the game"
+    },
+    "all-tournaments": {
+      "label": "Tournaments",
+      "description": "Every tournament, open and settled"
+    },
+    "battle-type": {
+      "description": "{type} maps"
+    },
+    "map-changes": {
+      "label": "Changes",
+      "description": "Map reworks by update"
+    },
+    "map-community": {
+      "label": "Community ratings",
+      "description": "Rated by the players sent there"
+    },
+    "players-marks": {
+      "description": "Who holds the most three-mark guns"
+    },
+    "players-maneuvers": {
+      "description": "Fame Points standings of the Stronghold event"
+    },
+    "clans-maneuvers": {
+      "description": "Clan standings of the Stronghold event"
     },
     "players-onslaught": {
       "description": "Ranked Onslaught ladder"
     },
-    "players-steel-hunter": {
-      "description": "Battle royale leaderboard"
-    },
-    "top-clans": {
-      "label": "Top clans",
-      "description": "All-time clan leaderboard"
+    "servers-population": {
+      "label": "Server population",
+      "description": "Players online, now and over time"
     },
     "stronghold": {
       "description": "Skirmishes ladder"
     },
-    "advances": {
-      "description": "Tier X 15v15 ranking"
+    "tank-changes": {
+      "label": "Changes",
+      "description": "Buffs and nerfs by update"
     },
-    "tank-performances": {
-      "label": "Performances",
-      "description": "Winrate and damage per tank"
-    },
-    "tank-specs": {
-      "label": "Specifications",
-      "description": "Stats for every tank"
+    "tank-community": {
+      "label": "Community ratings",
+      "description": "Rated by players who own them"
     },
     "tank-economics": {
       "label": "Economics",
@@ -46,36 +67,28 @@
     "tank-mom": {
       "description": "Mastery badge thresholds"
     },
-    "tank-changes": {
-      "label": "Changes",
-      "description": "Buffs and nerfs by update"
+    "tank-performances": {
+      "label": "Performances",
+      "description": "Winrate and damage per tank"
     },
-    "tank-community": {
-      "label": "Community ratings",
-      "description": "Rated by players who own them"
+    "tank-specs": {
+      "label": "Specifications",
+      "description": "Stats for every tank"
     },
     "tank-videos": {
       "label": "Videos",
       "description": "Community gameplay"
     },
-    "all-tournaments": {
-      "label": "Tournaments",
-      "description": "Every tournament, open and settled"
+    "top-clans": {
+      "label": "Top clans",
+      "description": "All-time clan leaderboard"
     },
-    "all-maps": {
-      "label": "All maps",
-      "description": "Every map in the game"
+    "top-players": {
+      "label": "Top players",
+      "description": "All-time player leaderboard"
     },
-    "map-changes": {
-      "label": "Changes",
-      "description": "Map reworks by update"
-    },
-    "battle-type": {
-      "description": "{type} maps"
-    },
-    "servers-population": {
-      "label": "Server population",
-      "description": "Players online, now and over time"
+    "players-rampage": {
+      "description": "Who ranked highest in Rampage."
     }
   }
 }

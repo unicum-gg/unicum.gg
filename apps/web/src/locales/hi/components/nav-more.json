@@ -13,6 +13,10 @@
       "label": "Discord बॉट",
       "description": "स्लैश कमांड के रूप में खिलाड़ी, क्लान और टैंक आँकड़े"
     },
+    "mod": {
+      "label": "मॉड",
+      "description": "World of Tanks में सीधे रेटिंग और भाषाएँ"
+    },
     "mcp": {
       "label": "MCP सर्वर",
       "description": "Claude, ChatGPT या किसी MCP क्लाइंट से कनेक्ट करें"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "ग्लॉसरी",
       "description": "हर World of Tanks शब्द की व्याख्या"
-    },
-    "support": {
-      "label": "हमें समर्थन करें",
-      "description": "{name} को निःशुल्क, खुले और विज्ञापन-मुक्त रखने में मदद करें"
     }
   }
 }

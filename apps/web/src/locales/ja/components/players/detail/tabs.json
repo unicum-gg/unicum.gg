@@ -2,11 +2,13 @@
   "sections": {
     "overview": "概要",
     "tanks": "戦車",
+    "battles": "戦闘数",
     "sessions": "セッション",
     "achievements": "実績パッチ",
     "tournaments": "トーナメント",
     "value": "値"
   },
   "section-count": "{section}（{count}）",
-  "beta": "β"
+  "beta": "β",
+  "battles-private": "非公開リスト"
 }

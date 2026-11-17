@@ -13,6 +13,18 @@
     "story_mode": "कहानी मोड",
     "training": "प्रशिक्षण"
   },
+  "vehicle-modes": {
+    "travel": "यात्रा",
+    "siege": "घेराबंदी",
+    "rapid": "तीव्र",
+    "single": "एकल",
+    "salvo": "सल्वो",
+    "standard": "मानक",
+    "calibrated": "कैलिब्रेटेड",
+    "full": "पूर्ण",
+    "single-charge": "एकल-चार्ज",
+    "turbine": "टर्बाइन"
+  },
   "player-modes": {
     "overall": "यादृच्छिक लड़ाई",
     "skirmish": "झड़प",
@@ -22,11 +34,21 @@
     "cw-x": "क्लैन युद्ध X",
     "cw-viii": "क्लैन युद्ध VIII",
     "cw-vi": "क्लैन युद्ध VI",
-    "steel-hunter": "स्टील हंटर",
-    "onslaught": "ऑन्स्लॉट"
+    "onslaught": "ऑन्स्लॉट",
+    "rampage": "Rampage",
+    "clan": "क्लान युद्ध",
+    "company": "टैंक कंपनी",
+    "team": "टीम युद्ध",
+    "permanent-teams": "स्थायी टीमें",
+    "historical": "ऐतिहासिक युद्ध"
+  },
+  "tank-modes": {
+    "globalmap": "ग्लोबल नक्शा",
+    "ranked_10x10": "रैंक वाली लड़ाइयाँ 10x10"
   },
   "stronghold-tiers": {
     "advances": "अग्रिम अभियान",
+    "t11": "झड़प T11",
     "t10": "झड़प T10",
     "t8": "झड़प T8",
     "t6": "झड़प T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "अग्रिम अभियान",
+    "t11": "झड़प XI",
     "t10": "झड़प X",
     "t8": "झड़प VIII",
     "t6": "झड़प VI"
@@ -108,9 +131,14 @@
     "complete": "पूर्ण"
   },
   "onslaught-tiers": {
-    "legend": "दिग्गज",
+    "iron": "आयरन",
+    "bronze": "ब्रॉन्ज",
+    "silver": "सिल्वर",
+    "gold": "गोल्ड",
     "champion": "चैंपियन",
-    "crest": "{mode} {tier}"
+    "legend": "दिग्गज",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "भारी",
@@ -136,18 +164,22 @@
   "clan-modes": {
     "random": "यादृच्छिक लड़ाई",
     "stronghold": "गढ़",
-    "skirmish": "मुठभेड़",
+    "skirmish": "झड़प",
     "clan-wars": "क्लान युद्ध"
   },
   "features": {
     "stronghold": "गढ़",
-    "skirmish": "मुठभेड़",
+    "skirmish": "झड़प",
     "marks-of-excellence": "उच्चता के मार्क्स",
     "marks-of-mastery": "कौशल के मार्क्स",
     "personal-rating": "व्यक्तिगत रेटिंग",
     "world-of-tanks-rating": "World of Tanks रेटिंग",
     "common-test": "सामान्य परीक्षण",
     "tournaments": "टूर्नामेंट्स"
+  },
+  "resources": {
+    "free-experience": "मुफ़्त अनुभव",
+    "combat-experience": "युद्ध अनुभव"
   },
   "marks": {
     "1": "1 मार्क",

@@ -29,6 +29,7 @@ import { SegmentedControl } from "@/components/segmented-control";
 import { useOnslaughtBoardControls } from "@/components/players/list/onslaught/use-board-controls";
 import { Chip, ChipRow } from "@/components/ui/chip";
 import { TablePager, usePagination } from "@/components/table-pager";
+import PAGINATION from "@/constants/pagination";
 import {
   type RangeColumn,
   useLeaderboardFilter,
@@ -49,8 +50,9 @@ import {
 import { cn } from "@/lib/utils";
 import {
   onslaughtRankIcon,
-  onslaughtTier,
-  OnslaughtTier,
+  onslaughtBoardRank,
+  OnslaughtRank,
+  type OnslaughtBoardRank,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { FilterSubject } from "@/components/filter-subject";
@@ -60,9 +62,8 @@ import { battleTypeName } from "@/components/game-name";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
 
-const INITIAL_PAGE_SIZE = 100;
 
-const TIERS = [OnslaughtTier.Legend, OnslaughtTier.Champion] as const;
+const TIERS = [OnslaughtRank.Legend, OnslaughtRank.Champion] as const;
 
 export type { OnslaughtRow };
 
@@ -76,6 +77,7 @@ export function OnslaughtBoard({
   assetsRef,
   seasons,
   currentSeasonId,
+  page,
 }: {
   region: Region;
   results: OnslaughtRow[];
@@ -86,6 +88,8 @@ export function OnslaughtBoard({
   assetsRef: string | null;
   seasons: OnslaughtSeasonRef[];
   currentSeasonId: string | null;
+  /** The page this render is of, from the route's own `/page/[n]` segment. */
+  page?: number;
 }) {
   const { num } = useFormat();
   const { t } = useTranslation("components/players/list/onslaught/view");
@@ -148,7 +152,7 @@ export function OnslaughtBoard({
     let rows = filtered;
     if (tierSel.size > 0)
       rows = rows.filter((r) => {
-        const t = onslaughtTier(r.rank, { elitePosition, masterPosition });
+        const t = onslaughtBoardRank(r.rank, { elitePosition, masterPosition });
         return t != null && tierSel.has(t);
       });
     if (hasRates && activitySel.size > 0)
@@ -165,16 +169,22 @@ export function OnslaughtBoard({
     masterPosition,
   ]);
 
-  const { paged, pager } = usePagination(processed, INITIAL_PAGE_SIZE);
+  const { paged, pager } = usePagination(processed, PAGINATION.SIZE.LEADERBOARD, {
+    initialPage: page,
+    // Links rather than buttons, since a route serves every page they name. A
+    // caller that hands no page has no `/page/[n]` of its own, and a link there
+    // would be a crawl onto the first page under a second address.
+    crawlable: page !== undefined,
+  });
 
   // How many ranked players fall in each rank, for the chip labels.
   const tierCounts = useMemo(() => {
-    const counts: Record<OnslaughtTier, number> = {
-      [OnslaughtTier.Legend]: 0,
-      [OnslaughtTier.Champion]: 0,
+    const counts: Record<OnslaughtBoardRank, number> = {
+      [OnslaughtRank.Legend]: 0,
+      [OnslaughtRank.Champion]: 0,
     };
     for (const r of results) {
-      const t = onslaughtTier(r.rank, { elitePosition, masterPosition });
+      const t = onslaughtBoardRank(r.rank, { elitePosition, masterPosition });
       if (t) counts[t] += 1;
     }
     return counts;
@@ -192,13 +202,12 @@ export function OnslaughtBoard({
   }, [results, hasRates, reference]);
 
   const rankChips = (
-    <ChipRow className="h-7">
+    <ChipRow>
       {TIERS.map((rank) => (
         <Chip
           key={rank}
           active={tierSel.has(rank)}
           onClick={() => toggleTier(rank)}
-          className="flex h-full items-center py-0"
         >
           <span className="inline-flex items-center gap-1.5">
             <Image
@@ -221,13 +230,12 @@ export function OnslaughtBoard({
   // Absent rather than inert on a season with no captures behind it, like the
   // Common Test chip on the tanks catalogue.
   const activityChips = hasRates ? (
-    <ChipRow className="h-7">
+    <ChipRow>
       {ACTIVITY_BUCKETS.map((bucket) => (
         <Chip
           key={bucket}
           active={activitySel.has(bucket)}
           onClick={() => toggleActivity(bucket)}
-          className="flex h-full items-center py-0"
         >
           <span className="inline-flex items-center gap-1.5">
             {tOwn(`activity.${bucket}`)}
@@ -379,7 +387,7 @@ export function OnslaughtBoard({
                       key={r.account_id}
                       region={region}
                       row={r}
-                      tier={onslaughtTier(r.rank, {
+                      tier={onslaughtBoardRank(r.rank, {
                         elitePosition,
                         masterPosition,
                       })}

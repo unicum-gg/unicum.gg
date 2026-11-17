@@ -2,9 +2,9 @@
   "stat": "Statisztika",
   "rows": {
     "battles": "Csaták",
-    "tier": "szint",
+    "tier": "Átlag szint",
     "wins": "Győzelmek",
-    "losses": "Veszteségek",
+    "losses": "Vereségek",
     "draws": "Döntetlenek",
     "survived": "Túlélt csaták",
     "destroyed": "Megsemmisített tankok",
@@ -20,7 +20,7 @@
     "experience": "Tapasztalat",
     "hit-rate": "Találati arány",
     "personal-rating": "Személyes értékelés",
-    "wtr": "World of Tanks értékelés",
+    "wtr": "World of Tanks-értékelés",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

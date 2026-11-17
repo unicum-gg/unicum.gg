@@ -13,6 +13,10 @@
       "label": "Discord bot",
       "description": "Štatistiky hráčov, klanov a tankov vo forme príkazov s lomkou"
     },
+    "mod": {
+      "label": "Mód",
+      "description": "Hodnotenia a jazyky priamo vo World of Tanks"
+    },
     "mcp": {
       "label": "MCP server",
       "description": "Pripojte Claude, ChatGPT alebo ľubovoľného klienta MCP"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Prehľad pojmov",
       "description": "Vysvetlenia všetkých pojmov z World of Tanks"
-    },
-    "support": {
-      "label": "Podporte nás",
-      "description": "Pomôžte, aby web {name} zostal bezplatný, otvorený a bez reklám"
     }
   }
 }

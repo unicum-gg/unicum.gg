@@ -22,6 +22,7 @@ import { VehicleTypeIcon } from "@/components/tanks/vehicle-type-icon";
 import { Stars, StarTone } from "@/components/tanks/detail/community/stars";
 import { SortDirection, SortHead, type SortState } from "../sorting";
 import { TablePager, usePagination } from "@/components/table-pager";
+import PAGINATION from "@/constants/pagination";
 import {
   Table,
   TableBody,
@@ -34,6 +35,8 @@ import ROUTES from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import type { CommunityBoardRow } from "./row";
 import { useTranslation } from "@/hooks/use-translation";
+import { useStatLabels } from "@/hooks/use-stat-labels";
+import { Hint } from "@/components/hint";
 
 const INT_FORMAT = {} as const;
 const DASH: ReactNode = <span className="text-fd-muted-foreground">—</span>;
@@ -149,12 +152,15 @@ function sortValue(
 export function CommunityTable({
   region,
   rows,
+  page,
 }: {
   region: Region;
   rows: CommunityBoardRow[];
+  /** The page this render is of, from the route's own `/page/[n]` segment. */
+  page?: number;
 }) {
   const { num } = useFormat();
-  const { t: tStats } = useTranslation("components/stat-labels");
+  const { t: tStats } = useStatLabels();
   const { t: tTable } = useTranslation("components/tanks/table");
   const { t: tTips } = useTranslation("components/tanks/list/community/table");
   const [sort, setSort] = useState<SortState>({
@@ -182,7 +188,14 @@ export function CommunityTable({
     });
   }, [rows, sort]);
 
-  const { paged, pager } = usePagination(sorted, 50);
+  const { paged, pager } = usePagination(sorted, PAGINATION.SIZE.CATALOGUE, {
+    initialPage: page,
+    // Links rather than buttons, since a route serves every page they name. A
+    // caller that hands no page has no `/page/[n]` of its own (the per-language
+    // landings share this board), and a link there would be a crawl onto the
+    // first page under a second address.
+    crawlable: page !== undefined,
+  });
 
   function toggleSort(key: string) {
     setSort((prev) =>
@@ -329,13 +342,12 @@ function Gap({ hype }: { hype: number | null }) {
   const verdict = ratingHype(hype);
   if (verdict == null || hype == null) return DASH;
   return (
-    <span
-      className={cn("font-medium", HYPE_CLASS[verdict])}
-      title={tLabel(`rating-hype.${verdict}`)}
-    >
-      {hype > 0 ? "+" : ""}
-      {(hype * 100).toFixed(0)}
-    </span>
+    <Hint content={tLabel(`rating-hype.${verdict}`)}>
+      <span className={cn("font-medium", HYPE_CLASS[verdict])}>
+        {hype > 0 ? "+" : ""}
+        {(hype * 100).toFixed(0)}
+      </span>
+    </Hint>
   );
 }
 

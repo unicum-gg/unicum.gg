@@ -4,7 +4,7 @@
     "hide": "Ẩn trò chuyện",
     "show-streamers": "Hiện người phát trực tiếp"
   },
-  "heading": "{name}: thống kê người chơi, Clan và xe tăng World of Tanks",
+  "heading": "Thống kê người chơi, Clan và xe tăng World of Tanks trên {name}",
   "hide": "Ẩn người phát trực tiếp",
   "player": "Người chơi",
   "stream-language": "Ngôn ngữ phát trực tiếp · {name}",
@@ -14,6 +14,7 @@
     "exit": "Thoát chế độ rạp hát"
   },
   "title": "Người chơi hàng đầu đang phát trực tiếp ·",
+  "title-short": "Trực tiếp ·",
   "viewer-count": "{count} người xem",
   "viewers": "Người xem",
   "watch": "Xem {nickname} trên Twitch"

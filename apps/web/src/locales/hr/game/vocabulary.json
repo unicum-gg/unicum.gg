@@ -13,6 +13,18 @@
     "story_mode": "Priča",
     "training": "Obuka"
   },
+  "vehicle-modes": {
+    "travel": "Putovanje",
+    "siege": "Opsada",
+    "rapid": "Brzo",
+    "single": "Pojedinačno",
+    "salvo": "Salva",
+    "standard": "Standard",
+    "calibrated": "Kalibrirano",
+    "full": "Potpuno",
+    "single-charge": "Jedno punjenje",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Slučajne Bitke",
     "skirmish": "Okršaji",
@@ -22,11 +34,21 @@
     "cw-x": "Klanski ratovi X",
     "cw-viii": "Klanski ratovi VIII",
     "cw-vi": "Klanski ratovi VI",
-    "steel-hunter": "Čelični lovac",
-    "onslaught": "Navala"
+    "onslaught": "Navala",
+    "rampage": "Divljanje",
+    "clan": "Klanovske bitke",
+    "company": "Tenka četa",
+    "team": "Timske bitke",
+    "permanent-teams": "Stalni timovi",
+    "historical": "Povijesne bitke"
+  },
+  "tank-modes": {
+    "globalmap": "Globalna mapa",
+    "ranked_10x10": "Rangirane bitke 10x10"
   },
   "stronghold-tiers": {
     "advances": "Napretci",
+    "t11": "Okršaji T11",
     "t10": "Okršaj T10",
     "t8": "Okršaj T8",
     "t6": "Okršaj T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Napretci",
+    "t11": "Okršaj XI",
     "t10": "Okršaj X",
     "t8": "Okršaj VIII",
     "t6": "Okršaj VI"
@@ -108,9 +131,14 @@
     "complete": "Izvršeno"
   },
   "onslaught-tiers": {
-    "legend": "Legenda",
+    "iron": "Željezo",
+    "bronze": "Bronca",
+    "silver": "Srebro",
+    "gold": "Zlato",
     "champion": "Prvak",
-    "crest": "{mode} {tier}"
+    "legend": "Legenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Teški",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks rejting",
     "common-test": "Zajedničko testiranje",
     "tournaments": "Turniri"
+  },
+  "resources": {
+    "free-experience": "Slobodno iskustvo",
+    "combat-experience": "Borbeno iskustvo"
   },
   "marks": {
     "1": "1 Mark",

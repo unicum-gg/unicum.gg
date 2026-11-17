@@ -13,6 +13,18 @@
     "story_mode": "Сюжетний режим",
     "training": "Навчання"
   },
+  "vehicle-modes": {
+    "travel": "Рух",
+    "siege": "Облоговий",
+    "rapid": "Швидкий",
+    "single": "Одиночний",
+    "salvo": "Залп",
+    "standard": "Стандартний",
+    "calibrated": "Калібрований",
+    "full": "Повний",
+    "single-charge": "Однозарядний",
+    "turbine": "Турбіна"
+  },
   "player-modes": {
     "overall": "Випадкові бої",
     "skirmish": "Вилазка",
@@ -22,11 +34,21 @@
     "cw-x": "Кланові війни X",
     "cw-viii": "Кланові війни VIII",
     "cw-vi": "Кланові війни VI",
-    "steel-hunter": "Сталевий мисливець",
-    "onslaught": "Натиск"
+    "onslaught": "Натиск",
+    "rampage": "Rampage",
+    "clan": "Кланові бої",
+    "company": "Танкова рота",
+    "team": "Командні бої",
+    "permanent-teams": "Постійні команди",
+    "historical": "Історичні бої"
+  },
+  "tank-modes": {
+    "globalmap": "Глобальна мапа",
+    "ranked_10x10": "Гра в Ладдері 10x10"
   },
   "stronghold-tiers": {
     "advances": "Наступи",
+    "t11": "Вилазка T11",
     "t10": "Вилазка T10",
     "t8": "Вилазка T8",
     "t6": "Вилазка T6"
@@ -42,10 +64,11 @@
     "srb": "SRB",
     "elo": "ELO",
     "battles": "Бої",
-    "winrate": "Процент виграшу"
+    "winrate": "Відсоток перемог"
   },
   "clan-boards": {
     "advances": "Наступи",
+    "t11": "Вилазка XI",
     "t10": "Вилазка X",
     "t8": "Вилазка VIII",
     "t6": "Вилазка VI"
@@ -63,7 +86,7 @@
   },
   "map-poi": {
     "1": "Артилерійський штаб",
-    "2": "Центр зв’язку",
+    "2": "Вузол зв’язку",
     "3": "Спостережний пункт"
   },
   "tournament-modes": {
@@ -108,9 +131,14 @@
     "complete": "Виконано"
   },
   "onslaught-tiers": {
-    "legend": "Легенда",
+    "iron": "Залізо",
+    "bronze": "Бронза",
+    "silver": "Срібло",
+    "gold": "Золото",
     "champion": "Чемпіон",
-    "crest": "{mode} {tier}"
+    "legend": "Легенда",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Важкий",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Рейтинг World of Tanks",
     "common-test": "Загальний тест",
     "tournaments": "Турніри"
+  },
+  "resources": {
+    "free-experience": "Вільний досвід",
+    "combat-experience": "Бойовий досвід"
   },
   "marks": {
     "1": "1 Мітка",

@@ -13,6 +13,18 @@
     "story_mode": "Λειτουργία Ιστορίας",
     "training": "Εκπαίδευση"
   },
+  "vehicle-modes": {
+    "travel": "Πορεία",
+    "siege": "Πολιορκία",
+    "rapid": "Ταχεία",
+    "single": "μεμονωμένο",
+    "salvo": "Ομοβροντία",
+    "standard": "Τυπικό",
+    "calibrated": "Βαθμονομημένο",
+    "full": "Πλήρης",
+    "single-charge": "Μονής φόρτισης",
+    "turbine": "Τουρμπίνα"
+  },
   "player-modes": {
     "overall": "Τυχαίες Μάχες",
     "skirmish": "Αψιμαχία",
@@ -22,11 +34,21 @@
     "cw-x": "Πόλεμοι Φυλών X",
     "cw-viii": "Πόλεμοι Φυλών VIII",
     "cw-vi": "Πόλεμοι Φυλών VI",
-    "steel-hunter": "Steel Hunter",
-    "onslaught": "Επέλαση"
+    "onslaught": "Επέλαση",
+    "rampage": "Εφόρμηση",
+    "clan": "Μάχες Clan",
+    "company": "Λόχος Τανκ",
+    "team": "Μάχες με Ομάδα",
+    "permanent-teams": "Μόνιμες Ομάδες",
+    "historical": "Ιστορικές Μάχες"
+  },
+  "tank-modes": {
+    "globalmap": "Παγκόσμιος Χάρτης",
+    "ranked_10x10": "Μάχες Κατάταξης 10x10"
   },
   "stronghold-tiers": {
     "advances": "Προωθήσεις",
+    "t11": "Αψιμαχία T11",
     "t10": "Αψιμαχία T10",
     "t8": "Αψιμαχία T8",
     "t6": "Αψιμαχία T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Προωθήσεις",
+    "t11": "Αψιμαχία XI",
     "t10": "Αψιμαχία X",
     "t8": "Αψιμαχία VIII",
     "t6": "Αψιμαχία VI"
@@ -108,9 +131,14 @@
     "complete": "Ολοκληρώθηκε"
   },
   "onslaught-tiers": {
-    "legend": "Θρύλος",
+    "iron": "Σιδερένιος",
+    "bronze": "Χάλκινος",
+    "silver": "Αργυρός",
+    "gold": "Χρυσός",
     "champion": "Πρωταθλητής",
-    "crest": "{mode} {tier}"
+    "legend": "Θρύλος",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Βαρύ",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Αξιολόγηση World of Tanks",
     "common-test": "Κοινό Τεστ",
     "tournaments": "Τουρνουά"
+  },
+  "resources": {
+    "free-experience": "Free Experience",
+    "combat-experience": "Combat Experience"
   },
   "marks": {
     "1": "1 Mark",

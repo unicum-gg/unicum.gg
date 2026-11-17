@@ -8,10 +8,20 @@
     "language": "Igrači iz regije {region} čiji skup jezika izveden iz povijesti klanova uključuje {language}, rangirani prema {metric}, uz minimum od 10.000 bitaka.",
     "strict": "Igrači iz regije {region} čiji je jezik izveden iz povijesti klanova isključivo {language}, rangirani prema {metric}, uz minimum od 10.000 bitaka."
   },
+  "intro-period": {
+    "all": "Ljestvica za regiju {region}, rangirano prema {metric} na temelju bitaka u kojima se borilo na razini {tier} i višoj. {period}, minimum {battles} bitaka.",
+    "language": "Igrači iz regije {region} za koje je na temelju povijesti klana zaključeno da njihov skup jezika uključuje {language}, rangirani prema {metric} na temelju bitaka u kojima se borilo na razini {tier} i višoj. {period}, minimum {battles} bitaka.",
+    "strict": "Igrači iz regije {region} čiji je jezik, zaključeno na temelju povijesti klana, isključivo {language}, rangirani prema {metric} na temelju bitaka u kojima se borilo na razini {tier} i višoj. {period}, minimum {battles} bitaka."
+  },
+  "intro-period-account": {
+    "all": "Ljestvica regije {region}, rangirana prema {metric} među igračima s {battles} bitaka na razini {tier} i višoj. {period}.",
+    "language": "Igrači regije {region} čiji zaključeni skup jezika iz povijesti klana uključuje {language}, rangirani prema {metric} među onima s {battles} bitaka na razini {tier} i višoj. {period}.",
+    "strict": "Igrači regije {region} čiji je zaključeni jezik iz povijesti klana isključivo {language}, rangirani prema {metric} među onima s {battles} bitaka na razini {tier} i višoj. {period}."
+  },
   "board": {
-    "all": "Najboljih {count} igrača prema {metric}",
-    "language": "Najboljih {count} igrača koji govore {language}, prema {metric}",
-    "strict": "Najboljih {count} igrača koji isključivo govore {language}, prema {metric}"
+    "all": "Top {count} igrača prema {metric}",
+    "language": "Top {count} igrača ({language}) prema {metric}",
+    "strict": "Top {count} igrača (samo {language}) prema {metric}"
   },
   "modes": {
     "overall": "Sveukupno"
@@ -25,5 +35,8 @@
   "battles": "Bitke",
   "wn7": "WN7",
   "wn8": "WN8",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR",
+  "tier-floor": "Razina {tier}+"
 }

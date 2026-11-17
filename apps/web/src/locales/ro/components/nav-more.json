@@ -13,6 +13,10 @@
       "label": "Discord bot",
       "description": "Statistici despre jucători, clanuri și tancuri sub formă de comenzi slash"
     },
+    "mod": {
+      "label": "Mod",
+      "description": "Ratinguri și limbi chiar în World of Tanks"
+    },
     "mcp": {
       "label": "Server MCP",
       "description": "Conectează Claude, ChatGPT sau orice client MCP"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Glossar",
       "description": "Fiecare termen din World of Tanks explicat"
-    },
-    "support": {
-      "label": "Susțineți-ne",
-      "description": "Menține {name} gratuit, deschis și fără reclame"
     }
   }
 }

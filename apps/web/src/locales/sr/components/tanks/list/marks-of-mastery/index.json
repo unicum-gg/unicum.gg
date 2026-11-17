@@ -1,25 +1,16 @@
 {
   "columns": {
     "class3": {
-      "label": "3. razred",
-      "tip": "3. Klasa: XP потребан за надмашити 50% igrači"
+      "tip": "3. razred: XP потребно za nadmašivanje 50% igrača"
     },
     "class2": {
-      "label": "2. razred",
-      "tip": "2. Klasa: XP потребан за надмашити 80% igrači"
+      "tip": "2. razred: XP потребно za nadmašivanje 80% igrača"
     },
     "class1": {
-      "label": "1. razred",
-      "tip": "1. Klasa: XP потребан за надмашити 95% igrači"
+      "tip": "1. razred: XP потребно za nadmašivanje 95% igrača"
     },
     "ace": {
-      "label": "As Tenkista",
       "tip": "As Tenkista: XP potreban za nadmašiti 99% igrača"
     }
-  },
-  "rows-per-page": "Redova po stranici",
-  "previous-page": "Prethodna stranica",
-  "page": "страница {current} / {totalPages}",
-  "next-page": "Sledeća stranica",
-  "all": "Sve"
+  }
 }

@@ -1,9 +1,5 @@
 {
-  "rows-per-page": "Рядків на сторінці",
-  "free-xp-from": "Безкоштовний XP із",
+  "free-xp-from": "Вільний досвід з",
   "xp-1-gold": "XP = 1 золото",
-  "previous-page": "Попередня сторінка",
-  "page": "Сторінка {current} / {totalPages}",
-  "next-page": "Наступна сторінка",
-  "all": "Всі"
+  "free-xp-at": "на"
 }

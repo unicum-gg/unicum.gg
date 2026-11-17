@@ -39,8 +39,8 @@ export function PlayerName({
   /** Wrap the name and tag in a link to the profile. Off for the player's own
    * header and for non-navigational rows. */
   link?: boolean;
-  /** Where the name points, when it is not the profile: the Steel Hunter board
-   * sends a row to that player's own Steel Hunter tab. The format stays the
+  /** Where the name points, when it is not the profile: the Rampage board
+   * sends a row to that player's own Rampage tab. The format stays the
    * same everywhere; only the destination varies. */
   href?: string;
   /** Anything that belongs after the crests, on the same line (the language
@@ -74,6 +74,13 @@ export function PlayerName({
         <Link
           href={href ?? ROUTES.PLAYER(region, player.nickname)}
           className={cn("min-w-0 truncate hover:underline", linkClassName)}
+          // **A leaderboard is a list of links, not a link.** These point at
+          // the heaviest pages on the site, and a board puts twenty-five of
+          // them on one screen, so prefetching on sight bought a megabyte of
+          // player pages for the one row a reader actually opens. On intent
+          // the prefetch still lands before the click completes. See
+          // `prefetch` in `@/components/link`.
+          prefetch="intent"
         >
           {body}
         </Link>

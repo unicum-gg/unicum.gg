@@ -1,0 +1,13 @@
+{
+  "heading": "Top clans in <accent>{maneuvers}</accent>",
+  "intro": "{maneuvers} is World of Tanks’ recurring Stronghold clan event. The {region} clan standings, ranked by Fame Points, straight from the game’s own board.",
+  "no-edition": "No edition has been recorded for this server yet.",
+  "not-recorded": "{edition} was not recorded on this server. The game keeps no standings once an edition ends, so an edition nobody captured while it ran cannot be shown.",
+  "not-started": "The board opens on {date}.",
+  "not-started-undated": "The board has not opened yet.",
+  "board": "{count} clans ranked",
+  "place": "#",
+  "clan": "Clan",
+  "fame-points": "Fame Points",
+  "no-match": "No clan on the board matches these filters."
+}

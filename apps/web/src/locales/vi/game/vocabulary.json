@@ -3,7 +3,7 @@
     "random": "Ngẫu nhiên",
     "battle_royale": "Săn Thiết giáp",
     "frontline": "Chiến tuyến",
-    "onslaught": "Cường kích",
+    "onslaught": "Cường kích",
     "onslaught_night": "{onslaught} Đêm",
     "grand_battle": "Đại Chiến",
     "clan_wars": "Clan Wars",
@@ -12,6 +12,18 @@
     "arcade": "Arcade",
     "story_mode": "Story Mode",
     "training": "Đào tạo"
+  },
+  "vehicle-modes": {
+    "travel": "Di chuyển",
+    "siege": "Công thành",
+    "rapid": "Nhanh",
+    "single": "đơn lẻ",
+    "salvo": "Loạt bắn",
+    "standard": "Tiêu chuẩn",
+    "calibrated": "Đã hiệu chỉnh",
+    "full": "Đầy đủ",
+    "single-charge": "Nạp một lần",
+    "turbine": "Tuabin"
   },
   "player-modes": {
     "overall": "Trận đấu ngẫu nhiên",
@@ -22,11 +34,21 @@
     "cw-x": "Clan Wars X",
     "cw-viii": "Clan Wars VIII",
     "cw-vi": "Clan Wars VI",
-    "steel-hunter": "Săn Thiết giáp",
-    "onslaught": "Cường kích"
+    "onslaught": "Cường kích",
+    "rampage": "Chiến đấu Tới cùng",
+    "clan": "Trận đấu Clan",
+    "company": "Đại đội xe tăng",
+    "team": "Đấu Đội",
+    "permanent-teams": "Đội cố định",
+    "historical": "Trận đánh Lịch sử"
+  },
+  "tank-modes": {
+    "globalmap": "Bản đồ Chiến sự",
+    "ranked_10x10": "Trận đấu Xếp hạng 10x10"
   },
   "stronghold-tiers": {
     "advances": "Tiến công",
+    "t11": "Tranh chấp T11",
     "t10": "Giao tranh T10",
     "t8": "Giao tranh T8",
     "t6": "Giao tranh T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Tiến công",
+    "t11": "Tranh chấp XI",
     "t10": "Giao tranh X",
     "t8": "Giao tranh VIII",
     "t6": "Giao tranh VI"
@@ -108,13 +131,18 @@
     "complete": "Đã hoàn tất"
   },
   "onslaught-tiers": {
-    "legend": "Legend",
+    "iron": "Iron",
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
     "champion": "Vô địch",
-    "crest": "{mode} {tier}"
+    "legend": "Legend",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Hạng nặng",
-    "mediumTank": "Medium",
+    "mediumTank": "\"Medium\"",
     "lightTank": "Nhẹ",
     "AT-SPG": "TD",
     "SPG": "SPG"
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Xếp hạng World of Tanks",
     "common-test": "Kiểm tra chung",
     "tournaments": "Tour đấu"
+  },
+  "resources": {
+    "free-experience": "Kinh nghiệm Tự do",
+    "combat-experience": "Kinh nghiệm Chiến đấu"
   },
   "marks": {
     "1": "1 Mark",

@@ -1,8 +1,16 @@
 "use client";
 
 import { useLocale } from "@onruntime/translations/react";
+import { ChartLine } from "lucide-react";
 import dynamic from "next/dynamic";
 import { MountOnVisible } from "@/components/mount-on-visible";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import {
   Panel,
   PanelContent,
@@ -13,6 +21,10 @@ import {
 import { PlayerClansHistory } from "@/components/players/detail/overview/clans-history";
 import { PlayerNameHistory } from "@/components/players/detail/overview/name-history";
 import { PlayerMarksPanels } from "@/components/players/detail/overview/marks";
+import {
+  PlayerBattlesPanel,
+  type PlayerBattlesPayload,
+} from "@/components/players/detail/overview/battles";
 import { PlayerStatsTable } from "@/components/players/detail/overview/stats-table";
 import { PlayerPercentile } from "@/components/players/detail/overview/percentile";
 import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-select";
@@ -29,8 +41,15 @@ import type {
   RatingHistoryPoint,
   Stats,
 } from "@unicum.gg/shared";
-// A value, not just a type: the percentile panel is keyed by the metric enum.
-import { RatingMetric } from "@unicum.gg/shared";
+// Values, not just types: the percentile panel is keyed by the metric enum.
+import {
+  RATING_METRIC_LABEL,
+  RatingMetric,
+  isWnRatingMetric,
+  wnRatingMetric,
+} from "@unicum.gg/shared";
+import { RatingFallbackNote } from "@/components/rating-fallback-note";
+import { RatingFallbackReason } from "@/components/rating-fallback-reason";
 import type { Region } from "@unicum.gg/wargaming";
 import { Interpolate } from "@/components/interpolate";
 import { useTranslation } from "@/hooks/use-translation";
@@ -72,6 +91,8 @@ export type OverallData = {
    * cell's tier and level already selected. */
   tanksHref: string;
   nowMs: number;
+  /** The battles list the server rendered, so the panel paints with the page. */
+  initialBattles: PlayerBattlesPayload | null;
 };
 
 /** The Overview section under the default Random Battles mode: lifetime stats,
@@ -93,11 +114,20 @@ export function OverallTab({
   markProgress,
   tanksHref,
   nowMs,
+  initialBattles,
 }: OverallData & { region: Region; nickname: string }) {
   const { locale } = useLocale();
   const { t } = useTranslation(
     "components/players/detail/overview/index",
   );
+  // A line needs two points. Below that the chart draws one lone dot over an
+  // empty grid, which reads as something broken rather than as an account the
+  // pipeline has only sampled once. Counted the way the tank panel counts it:
+  // a snapshot carrying no value for the current metric draws nothing, so what
+  // matters is the points that would actually be plotted.
+  const chartable = ratingData.filter(
+    (point) => (point.lifetime[metric] ?? null) !== null,
+  ).length;
 
   return (
     <>
@@ -129,13 +159,30 @@ export function OverallTab({
               current.battles > 0 ? current.wins / current.battles : null
             }
             ratings={{
-              [RatingMetric.Wn7]: derived.wn7,
-              [RatingMetric.Wn8]: derived.wn8,
-              [RatingMetric.Wnx]: derived.wnx,
+              [RatingMetric.Wn7]: derived.wn7.total,
+              [RatingMetric.Wn8]: derived.wn8.total,
+              [RatingMetric.Wnx]: derived.wnx.total,
+              [RatingMetric.Pr]: current.globalRating,
+              [RatingMetric.Wtr]: current.wtr,
             }}
           />
         </PanelContent>
       </Panel>
+
+      {/* Second on the page, straight after the career figures and above the
+          rating chart. It is the most recent and most specific thing we hold
+          about an account -- what they did in the last ten battles, against
+          what they have done in twenty thousand -- and it was the last thing
+          anyone would scroll to. It draws its own separator, and nothing at all
+          for an account nobody has shared a battle for, which is most of them.
+          A battle has no PR or WTR, so it reads the WN rating the reader would
+          fall back to (see `RatingMetric`). */}
+      <PlayerBattlesPanel
+        region={region}
+        nickname={nickname}
+        metric={wnRatingMetric(metric)}
+        initialBattles={initialBattles}
+      />
 
       <PanelSeparator />
 
@@ -149,10 +196,15 @@ export function OverallTab({
           </PanelTitle>
         </PanelHeader>
         <PanelContent className="p-0">
-          {ratingData.length > 0 ? (
+          {chartable >= 2 ? (
             <>
               <div className={`p-4 ${styles.mutedDescription}`}>
-                {t("progression-blurb", { metric: metricLabel })}
+                {t(
+                  isWnRatingMetric(metric)
+                    ? "progression-blurb"
+                    : "progression-blurb-account",
+                  { metric: metricLabel },
+                )}
               </div>
               <MountOnVisible
                 className="px-4 pb-4"
@@ -166,9 +218,22 @@ export function OverallTab({
               </MountOnVisible>
             </>
           ) : (
-            <div className={`p-4 ${styles.mutedDescription}`}>
-              {t("progression-empty")}
-            </div>
+            <Empty className="md:p-8">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <ChartLine />
+                </EmptyMedia>
+                <EmptyTitle>{t("progression-empty-title")}</EmptyTitle>
+                {/* Which of the two it is tells the reader where they stand:
+                    one snapshot is a curve that starts on the next refresh,
+                    none is an account we have not sampled at all. */}
+                <EmptyDescription>
+                  {chartable === 1
+                    ? t("progression-single")
+                    : t("progression-empty")}
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
           )}
         </PanelContent>
       </Panel>
@@ -180,11 +245,16 @@ export function OverallTab({
           <PanelTitle>{t("lift-drag-title", { nickname })}</PanelTitle>
         </PanelHeader>
         <PanelContent className="p-0">
+          <RatingFallbackNote
+            reason={RatingFallbackReason.Vehicle}
+            className="px-4 pt-3"
+          />
           <TanksLiftDrag
             region={region}
+            nickname={nickname}
             liftDrag={liftDrag}
-            metric={metric}
-            metricLabel={metricLabel}
+            metric={wnRatingMetric(metric)}
+            metricLabel={RATING_METRIC_LABEL[wnRatingMetric(metric)]}
           />
         </PanelContent>
       </Panel>

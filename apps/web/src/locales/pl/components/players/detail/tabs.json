@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Przegląd",
     "tanks": "Czołgi",
+    "battles": "Bitwy",
     "sessions": "Sesje",
     "achievements": "Osiągnięcia",
     "tournaments": "Turnieje",
     "value": "Wartość"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Ukryta lista"
 }

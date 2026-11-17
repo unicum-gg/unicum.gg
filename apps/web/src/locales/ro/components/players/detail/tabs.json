@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Prezentare generală",
     "tanks": "Tancuri",
+    "battles": "Lupte",
     "sessions": "Sesiuni",
     "achievements": "Realizări",
     "tournaments": "Turneele",
     "value": "Valoare"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Listă ascunsă"
 }

@@ -2,23 +2,20 @@ import { sql } from "drizzle-orm";
 import {
   type PlayerRatingsTable,
   clansByRegion,
-  playerClanHistoryByRegion,
   playerRatingsByRegion,
   playersByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { type Region } from "@unicum.gg/wargaming";
+import { languageInferenceCtes } from "./language-inference";
 
-// Candidate pool per metric, unioned across all three so a player who ranks in
+// Candidate pool per metric, unioned across all five so a player who ranks in
 // wn7 but not wnx is still present for the wn7 board. Mirrors CANDIDATE_OVERSHOOT
 // in the by-language service.
 const CANDIDATE_OVERSHOOT = 10000;
 // Minimum battles to enter the pool (matches MIN_BATTLES in the by-language
 // service). Below this WNX is statistical noise.
 const MIN_BATTLES = 10000;
-// A language survives inference if it scores at least half the player's leader
-// (matches KEEP_RATIO / `inferPlayerLanguages`).
-const KEEP_RATIO = 0.5;
 // Postgres caps a statement at 65535 bind params; ~9 cols/row stays well under.
 const INSERT_CHUNK = 2000;
 
@@ -30,6 +27,8 @@ type MaterializedRow = {
   wn7: number | null;
   wn8: number | null;
   wnx: number | null;
+  pr: number | null;
+  wtr: number | null;
   languages: string[] | null;
   clan_tag: string | null;
   clan_color: string | null;
@@ -49,14 +48,18 @@ type InsertValue = PlayerRatingsTable["$inferInsert"];
  */
 export async function recomputePlayerRatings(region: Region): Promise<number> {
   const players = playersByRegion[region];
-  const history = playerClanHistoryByRegion[region];
   const clans = clansByRegion[region];
   const table = playerRatingsByRegion[region];
 
+  // One top-N per metric rather than a single pass ranking all five with
+  // window functions, which reads the table once but sorts the 880k eligible EU
+  // rows five times and spills each sort to disk: measured 4.3s against 1.4s
+  // for three of these, each a heap top-N that never sorts more than it keeps.
   const candFor = (col: string) =>
     sql`(
       SELECT p.account_id, p.nickname, p.clan_id, p.battles, p.winrate,
-        p."wn7" AS wn7, p."wn8" AS wn8, p."wnx" AS wnx
+        p."wn7" AS wn7, p."wn8" AS wn8, p."wnx" AS wnx,
+        p."pr" AS pr, p."wtr" AS wtr
       FROM ${players} p
       WHERE p.${sql.raw(`"${col}"`)} IS NOT NULL
         AND p.battles >= ${MIN_BATTLES}
@@ -72,64 +75,22 @@ export async function recomputePlayerRatings(region: Region): Promise<number> {
     return tx.execute(sql`
       WITH cands AS (
         SELECT DISTINCT ON (account_id)
-          account_id, nickname, clan_id, battles, winrate, wn7, wn8, wnx
+          account_id, nickname, clan_id, battles, winrate, wn7, wn8, wnx, pr, wtr
         FROM (
           ${candFor("wnx")}
           UNION ALL
           ${candFor("wn8")}
           UNION ALL
           ${candFor("wn7")}
+          UNION ALL
+          ${candFor("pr")}
+          UNION ALL
+          ${candFor("wtr")}
         ) u
       ),
-      histories AS (
-        SELECT h.account_id, h.data
-        FROM ${history} h
-        WHERE h.account_id IN (SELECT account_id FROM cands)
-      ),
-      stints AS (
-        SELECT h.account_id,
-          h.data->'currentStint'->'clan'->'languages' AS langs,
-          EXTRACT(EPOCH FROM
-            NOW() - (h.data->'currentStint'->>'joinedAt')::timestamptz
-          ) AS duration_s
-        FROM histories h
-        WHERE h.data->'currentStint' IS NOT NULL
-        UNION ALL
-        SELECT h.account_id,
-          s->'clan'->'languages',
-          EXTRACT(EPOCH FROM
-            ((s->>'leftAt')::timestamptz - (s->>'joinedAt')::timestamptz)
-          )
-        FROM histories h, LATERAL jsonb_array_elements(h.data->'pastStints') s
-        WHERE s->>'leftAt' IS NOT NULL
-      ),
-      expanded AS (
-        SELECT account_id, lang,
-          duration_s / NULLIF(jsonb_array_length(langs), 0) AS share
-        FROM stints, LATERAL jsonb_array_elements_text(langs) lang
-        WHERE jsonb_array_length(langs) > 0 AND duration_s > 0
-      ),
-      scores AS (
-        SELECT account_id, lang, SUM(share) AS score
-        FROM expanded GROUP BY account_id, lang
-      ),
-      ranked AS (
-        SELECT account_id, lang, score,
-          MAX(score) OVER (PARTITION BY account_id) AS max_score
-        FROM scores
-      ),
-      survivors AS (
-        SELECT account_id, lang
-        FROM ranked
-        WHERE score >= max_score * ${KEEP_RATIO}
-      ),
-      langs AS (
-        SELECT account_id, array_agg(lang ORDER BY lang) AS languages
-        FROM survivors
-        GROUP BY account_id
-      )
+      ${languageInferenceCtes(region, sql`SELECT account_id FROM cands`)}
       SELECT c.account_id, c.nickname, c.battles, c.winrate, c.wn7, c.wn8, c.wnx,
-        l.languages,
+        c.pr, c.wtr, l.languages,
         cl.tag AS clan_tag, cl.color AS clan_color
       FROM cands c
       INNER JOIN langs l USING (account_id)
@@ -147,6 +108,8 @@ export async function recomputePlayerRatings(region: Region): Promise<number> {
       wn7: r.wn7,
       wn8: r.wn8,
       wnx: r.wnx,
+      pr: r.pr,
+      wtr: r.wtr,
       languages: r.languages ?? [],
       clanTag: r.clan_tag,
       clanColor: r.clan_color,

@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Највише <accent>{marks}</accent>",
+    "language": "Највише <accent>{marks}</accent> међу играчима на {language} језику"
+  },
+  "intro": {
+    "all": "Играчи из региона {region} са највише topova са {marks}, разврстани по нивоу, минимум {battles} битака.",
+    "language": "Играчи из региона {region} чији скуп изведених језика историје клана укључује {language}, са највише topova са {marks}.",
+    "strict": "Играчи из региона {region} чији је изведени језик историје клана strogo {language}, са највише topova са {marks}."
+  },
+  "board": {
+    "all": "Топ {count} играча: {marks}",
+    "language": "Топ {count} играча ({language}): {marks}",
+    "strict": "Топ {count} играча (само {language}): {marks}"
+  },
+  "coverage": {
+    "title": "Шта ова табела обухвата",
+    "body": "{marksName} nisu dostupne u API-ju koji je javno dostupan kompanije Wargaming, pa je njihovo stanje прочитано sa portala igre, jedan nalog po jedan. Ova табела rangira {measured} naloga čija je гаража прочитано, od ukupno {tracked} naloga koji prelaze prag bitke: играч koga нико nije pretraživao nedostaje na njoj, umesto da bude poslednji.",
+    "freshness": "Најновије посматрање иза ових бројеви је из {newest}, а најстарије из {oldest}.",
+    "profile": "Prikazano je koji igrači pripadaju svakom rangu, a njihovo stanje se ponovo pročita u roku od h nakon što kliknu na „играј“, pa vrh табеле prati игру. Niže na табели, гаража se прочитано kada neko отвори taj профил, čime se novi играч takođe pojavljuje na ovoj табели. Pređite kursorom preko броја da vidite kada je прочитано."
+  }
+}

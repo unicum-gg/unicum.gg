@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Επισκόπηση",
     "tanks": "Τανκς",
+    "battles": "Μάχες",
     "sessions": "Συνεδρίες",
     "achievements": "Επιτεύγματα",
     "tournaments": "Τουρνουά",
     "value": "Αξία"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Κρυφή λίστα"
 }

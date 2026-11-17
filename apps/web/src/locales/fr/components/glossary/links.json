@@ -7,12 +7,12 @@
   "mastery-thresholds-by-tank": "Seuils de maîtrise par char",
   "buffs-and-nerfs-by-update": "Améliorations et affaiblissements par mise à jour",
   "every-map": "Toutes les cartes",
-  "stronghold-ladder": "Échelle de Forteresse",
+  "stronghold-ladder": "Classement du Bastion",
   "advances-ranking": "Classement Incursions",
   "onslaught-ladder": "Échelle Offensive",
-  "steel-hunter-leaderboard": "Classement du Traqueur d’acier",
   "tracking-coverage": "Couverture de suivi",
   "api-reference": "Référence API",
   "this-tank": "Ce char",
-  "this-map": "Cette carte"
+  "this-map": "Cette carte",
+  "rampage-leaderboard": "Classement Ravages"
 }

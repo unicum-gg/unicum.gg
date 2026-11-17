@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Meeste <accent>{marks}</accent>",
+    "language": "Meeste <accent>{marks}</accent> onder spelers met {language} als taal"
+  },
+  "intro": {
+    "all": "Spelers uit {region} met de meeste kanonnen met {marks} in bezit, uitgesplitst per niveau, met minimum {battles} gevechten.",
+    "language": "Spelers uit {region} van wie de afgeleide clangeschiedenistaal {language} bevat en die de meeste kanonnen met {marks} in bezit hebben.",
+    "strict": "Spelers uit {region} wiens afgeleide clangeschiedenistaal uitsluitend {language} is en die de meeste kanonnen met {marks} in bezit hebben."
+  },
+  "board": {
+    "all": "Top {count} spelers op basis van {marks}",
+    "language": "Top {count} spelers ({language}) op basis van {marks}",
+    "strict": "Top {count} spelers (alleen {language}) op basis van {marks}"
+  },
+  "coverage": {
+    "title": "Wat dit klassement omvat",
+    "body": "{marksName} zijn niet beschikbaar in de openbare API van Wargaming, dus worden ze uit het spelportaal per account gelezen. Dit klassement rangschikt de {measured} accounts wiens garage we hebben gelezen, van de {tracked} accounts die de gevechtsdrempel halen: een speler die niemand heeft opgezocht, ontbreekt in het klassement en staat er dus niet onderaan.",
+    "freshness": "De nieuwste waarneming achter deze aantallen dateert van {newest}, de oudste van {oldest}.",
+    "profile": "De spelers die in elk klassement worden weergegeven, worden binnen een uur nadat ze spelen opnieuw gelezen, zodat de top van het klassement het spel volgt. Verder naar beneden wordt een garage gelezen wanneer iemand dat profiel opent. Daarmee komt ook een nieuwe speler op dit klassement. Houd de muis boven een aantal om te zien wanneer het is gelezen."
+  }
+}

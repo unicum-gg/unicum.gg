@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Prehľad",
     "tanks": "Tanky",
+    "battles": "Bitky",
     "sessions": "Relácie",
     "achievements": "Úspechy",
     "tournaments": "Turnaje",
     "value": "Hodnota"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Skrytý seznam"
 }

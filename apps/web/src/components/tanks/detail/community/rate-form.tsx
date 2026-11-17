@@ -17,6 +17,8 @@ import {
 import type { Region } from "@unicum.gg/wargaming";
 import { UnicumError } from "@unicum.gg/sdk";
 import { Button } from "@/components/ui/button";
+import { DiscordNudge, NudgeSubject } from "@/components/discord/nudge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { unicum } from "@/services/sdk";
 import { StarInput } from "./star-input";
@@ -82,7 +84,14 @@ export function RateForm({
     (existing?.axes.length ?? 0) > 0,
   );
   const [review, setReview] = useState(existing?.review ?? "");
+  // Their earlier choice, not a default: somebody who published anonymously
+  // once and comes back to fix a typo must not have their name put back on by
+  // a box that reset itself.
+  const [anonymous, setAnonymous] = useState(existing?.anonymous ?? false);
   const [saving, setSaving] = useState(false);
+  // Whether their Discord is linked, as the last save reported it. Null while
+  // there is no verdict pending, which is when there is nothing to offer.
+  const [nudge, setNudge] = useState<boolean | null>(null);
 
   // Measured on the normalised string, the same one the server will store and
   // then measure. Counting raw characters here let somebody write eighty-two
@@ -113,9 +122,19 @@ export function RateForm({
           // at is an instruction to withdraw the text. Absent would mean "leave
           // it alone", which is not what an emptied field says.
           review: reviewLength > 0 ? review : null,
+          anonymous,
         });
       toast.success(
         t(REVIEW_KEY[result.review as ReviewOutcome] ?? "review.none"),
+      );
+      // Only where a verdict is actually coming. A toast is gone in seconds, so
+      // the ask lives under the form instead, where it stays until they act on
+      // it or navigate away.
+      setNudge(
+        result.review === ReviewOutcome.Queued ||
+          result.review === ReviewOutcome.Pending
+          ? result.discordLinked
+          : null,
       );
       onSaved();
     } catch (err) {
@@ -129,7 +148,10 @@ export function RateForm({
           : status === 429
             ? t("too-many-edits")
             : status === 400
-              ? `Your review needs to be between ${MIN_REVIEW_LENGTH} and ${MAX_REVIEW_LENGTH} characters.`
+              ? t("review-length", {
+                  min: MIN_REVIEW_LENGTH,
+                  max: MAX_REVIEW_LENGTH,
+                })
               : t("save-failed"),
       );
     } finally {
@@ -235,6 +257,18 @@ export function RateForm({
               {reviewLength}/{MAX_REVIEW_LENGTH}
             </span>
           </p>
+          {/* Under the box rather than beside the button: it is a decision
+              about the text, and it only exists while there is text to
+              publish. The record is named out loud, because hiding a name is
+              worth little if the reader thinks it hid the rest. */}
+          <label className="flex cursor-pointer items-start gap-2 pt-0.5 text-xs text-fd-muted-foreground">
+            <Checkbox
+              checked={anonymous}
+              onCheckedChange={(v) => setAnonymous(v === true)}
+              disabled={saving}
+            />
+            {t("publish-without-my-name")}
+          </label>
           {existing?.reviewStatus === TankReviewStatus.Pending ? (
             <p className="text-xs text-amber-500">
               {t("your-review-is-waiting-on")}</p>
@@ -243,6 +277,9 @@ export function RateForm({
             <p className="text-xs text-fd-muted-foreground">
               {t("your-review-was-not-published")}</p>
           ) : null}
+          {nudge === null ? null : (
+            <DiscordNudge subject={NudgeSubject.Review} linked={nudge} />
+          )}
         </div>
       ) : null}
 

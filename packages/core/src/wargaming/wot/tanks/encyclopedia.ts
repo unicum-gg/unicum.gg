@@ -1,10 +1,16 @@
 import { sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { type NewVehicle, vehiclesByRegion, type VehicleMeta } from "@unicum.gg/shared";
+import {
+  type NewVehicle,
+  vehiclesByRegion,
+  type VehicleMeta,
+} from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
 import {
   catalogueNaming,
   fetchCommonTestVehicles,
+  eventNaming,
+  fetchEventVehicles,
   fetchVehicleCatalog,
 } from "@unicum.gg/core/wargaming/wot/tanks/wotsrc";
 
@@ -120,19 +126,32 @@ export async function getVehicleEncyclopedia(
  */
 export async function refreshVehicles(region: Region): Promise<number> {
   const table = vehiclesByRegion[region];
-  const [catalog, commonTest] = await Promise.all([
+  const [catalog, commonTest, events] = await Promise.all([
     fetchVehicleCatalog(region),
     fetchCommonTestVehicles(region),
+    fetchEventVehicles(region),
   ]);
+  const regular = [...catalog, ...commonTest.values()];
+  const known = new Set(regular.map((v) => v.tankId));
   // Test vehicles join the same catalogue rather than a table of their own:
   // everything downstream (slugs, detail, search) then works on them for free,
   // and the flag is what the few places that must exclude them read.
-  const rows: NewVehicle[] = [...catalog, ...commonTest.values()].map((v) => ({
+  //
+  // An event's vehicles join it so a battle fought in one can name it. Those it
+  // offers its players are in the catalogue, behind a filter of their own; its
+  // bots and bosses stay hidden.
+  const regularNames = new Set(regular.map((v) => catalogueNaming(v).shortName));
+  const rows: NewVehicle[] = [
+    ...regular.map((v) => ({ v, naming: catalogueNaming(v) })),
+    ...events
+      .filter((v) => !known.has(v.tankId))
+      .map((v) => ({ v, naming: eventNaming(v, regularNames) })),
+  ].map(({ v, naming }) => ({
     tankId: v.tankId,
     tier: v.tier,
     type: v.type,
     nation: v.nation,
-    ...catalogueNaming(v),
+    ...naming,
     tag: v.tag,
     isPremium: v.isPremium,
     isWheeled: v.isWheeled,

@@ -4,7 +4,7 @@
     "hide": "Схаваць чат",
     "show-streamers": "Паказаць стрымераў"
   },
-  "heading": "Статыстыка гульца, клана і танка ў World of Tanks: {name}",
+  "heading": "Статыстыка гульцоў, кланаў і танкаў World of Tanks на {name}",
   "hide": "Схаваць стрымераў",
   "player": "Игрок",
   "stream-language": "Мова стрыму · {name}",
@@ -14,6 +14,7 @@
     "exit": "Выйсці з рэжыму тэатра"
   },
   "title": "Лепшыя гульцы, якія цяпер вядуць стрым ·",
+  "title-short": "Жывы ·",
   "viewer-count": "{count} гледачоў",
   "viewers": "Гледачы",
   "watch": "Глядзець {nickname} на Twitch"

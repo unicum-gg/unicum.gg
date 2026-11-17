@@ -13,6 +13,18 @@
     "story_mode": "โหมดเนื้อเรื่อง",
     "training": "การฝึก"
   },
+  "vehicle-modes": {
+    "travel": "การเดินทาง",
+    "siege": "ปิดล้อม",
+    "rapid": "เร่งด่วน",
+    "single": "หนึ่งครั้ง",
+    "salvo": "ชุดยิง",
+    "standard": "มาตรฐาน",
+    "calibrated": "ปรับเทียบแล้ว",
+    "full": "เต็ม",
+    "single-charge": "ชาร์จหนึ่งครั้ง",
+    "turbine": "กังหัน"
+  },
   "player-modes": {
     "overall": "การต่อสู้แบบสุ่ม",
     "skirmish": "การปะทะ",
@@ -22,11 +34,21 @@
     "cw-x": "สงครามกองทัพ X",
     "cw-viii": "สงครามกองทัพ VIII",
     "cw-vi": "สงครามกองทัพ VI",
-    "steel-hunter": "พรานเหล็ก",
-    "onslaught": "การบุกรุก"
+    "onslaught": "การบุกรุก",
+    "rampage": "การรบอาละวาด",
+    "clan": "การรบของกองทัพ",
+    "company": "กองร้อยรถถัง",
+    "team": "การรบแบบเป็นทีม",
+    "permanent-teams": "ทีมถาวร",
+    "historical": "การรบตามประวัติศาสตร์"
+  },
+  "tank-modes": {
+    "globalmap": "แผนที่โลก",
+    "ranked_10x10": "การรบจัดอันดับ 10x10"
   },
   "stronghold-tiers": {
     "advances": "การรบรุกคืบ",
+    "t11": "การปะทะ T11",
     "t10": "การรบประจัญบาน T10",
     "t8": "การรบประจัญบาน T8",
     "t6": "การรบประจัญบาน T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "การรบรุกคืบ",
+    "t11": "การปะทะ XI",
     "t10": "การรบประจัญบาน X",
     "t8": "การรบประจัญบาน VIII",
     "t6": "การรบประจัญบาน VI"
@@ -87,10 +110,10 @@
     "draw": "เสมอ"
   },
   "spawn-directions": {
-    "north": "เหนือ",
-    "south": "ใต้",
-    "east": "ตะวันออก",
-    "west": "ตะวันตก"
+    "north": "ทิศเหนือ",
+    "south": "ทิศใต้",
+    "east": "ทิศตะวันออก",
+    "west": "ทิศตะวันตก"
   },
   "shells": {
     "ARMOR_PIERCING": "AP",
@@ -108,9 +131,14 @@
     "complete": "สำเร็จแล้ว"
   },
   "onslaught-tiers": {
-    "legend": "ตำนาน",
+    "iron": "เหล็ก",
+    "bronze": "ทองแดง",
+    "silver": "เงิน",
+    "gold": "ทอง",
     "champion": "แชมป์",
-    "crest": "{mode} {tier}"
+    "legend": "ตำนาน",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "รถถังหนัก",
@@ -128,9 +156,9 @@
     "wheeled": "ล้อยาง"
   },
   "mastery-badges": {
-    "class3": "3rd Class",
-    "class2": "2nd Class",
-    "class1": "1st Class",
+    "class3": "ชั้น 3",
+    "class2": "ชั้น 2",
+    "class1": "ชั้น 1",
     "ace": "Ace Tanker"
   },
   "clan-modes": {
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "การจัดอันดับ World of Tanks",
     "common-test": "การทดสอบทั่วไป",
     "tournaments": "ทัวร์นาเมนต์"
+  },
+  "resources": {
+    "free-experience": "ประสบการณ์อิสระ",
+    "combat-experience": "ประสบการณ์การรบ"
   },
   "marks": {
     "1": "1 Mark",

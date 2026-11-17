@@ -26,10 +26,11 @@ import { Group, Mark } from "@/components/tanks/detail/viewer/control-group";
 import { useTranslation } from "@/hooks/use-translation";
 import {
   engagedLabel,
-  engagedMeaning,
+  knownMechanic,
   travelLabel,
   ModeIcon,
 } from "@/components/tanks/detail/mode-marks";
+import { vehicleModeName } from "@/components/game-name";
 import {
   Presentation,
 } from "@/components/tanks/detail/viewer/presentation";
@@ -65,6 +66,7 @@ const CINEMATIC_ICON: Record<
  */
 export function CameraControls({
   centred,
+  recentrable,
   onRecentre,
   resettable,
   onReset,
@@ -83,6 +85,8 @@ export function CameraControls({
   onRolling,
 }: {
   centred: boolean;
+  /** Whether the framing is the reader's to choose here. */
+  recentrable: boolean;
   onRecentre: () => void;
   resettable: boolean;
   onReset: () => void;
@@ -109,6 +113,9 @@ export function CameraControls({
   onRolling: () => void;
 }) {
   const { t: tView } = useTranslation("components/tanks/detail/viewer");
+  // The game's own words for the two states, which are a catalogue of
+  // Wargaming's rather than prose of ours.
+  const { t: tGame } = useTranslation("game/vocabulary");
   const CinematicMark = CINEMATIC_ICON[cinematic];
   return (
     <Group>
@@ -118,18 +125,25 @@ export function CameraControls({
         to the middle of the band, where a hull can be read rather than looked
         at. It stays offered once centred, marked as the state it is in, so the
         pair never swaps meaning under the cursor.
+
+        Absent where the hero keeps nothing beside the vehicle (a phone, and
+        the two bigger sizes): it is centred there because there is no side to
+        stand clear of, and offering to move it off would be offering a corner
+        of an empty band.
       */}
-      <Mark
-        on={centred}
-        onClick={onRecentre}
-        says={tView(centred ? "centre.off" : "centre.on")}
-      >
-        {centred ? (
-          <AlignHorizontalDistributeStart className="size-4" aria-hidden />
-        ) : (
-          <AlignHorizontalDistributeCenter className="size-4" aria-hidden />
-        )}
-      </Mark>
+      {recentrable ? (
+        <Mark
+          on={centred}
+          onClick={onRecentre}
+          says={tView(centred ? "centre.off" : "centre.on")}
+        >
+          {centred ? (
+            <AlignHorizontalDistributeStart className="size-4" aria-hidden />
+          ) : (
+            <AlignHorizontalDistributeCenter className="size-4" aria-hidden />
+          )}
+        </Mark>
+      ) : null}
       {/*
         And undoing, which is the other thing entirely: back to the angle and
         the framing the page opened on. Offered only once there is something to
@@ -175,12 +189,22 @@ export function CameraControls({
         <Mark
           on={deployed}
           onClick={() => onDeploy(!deployed)}
-          says={deployed ? engagedLabel(mechanic) : travelLabel(mechanic)}
-          tooltip={
+          says={
             deployed
-              ? `${engagedLabel(mechanic)}: ${engagedMeaning(mechanic)}. Back to ${travelLabel(mechanic).toLowerCase()}`
-              : `${travelLabel(mechanic)}: the vehicle before the switch. Show it ${engagedMeaning(mechanic)}`
+              ? vehicleModeName(engagedLabel(mechanic), tGame)
+              : vehicleModeName(travelLabel(mechanic), tGame)
           }
+          tooltip={tView(
+            deployed ? "deploy-tooltips.engaged" : "deploy-tooltips.travel",
+            {
+              mode: vehicleModeName(
+                deployed ? engagedLabel(mechanic) : travelLabel(mechanic),
+                tGame,
+              ),
+              travel: vehicleModeName(travelLabel(mechanic), tGame),
+              meaning: tView(`deploy-meaning.${knownMechanic(mechanic)}`),
+            },
+          )}
         >
           <ModeIcon mechanic={mechanic} engaged={deployed} />
         </Mark>
@@ -199,8 +223,12 @@ export function CameraControls({
       {works ? (
         <Mark
           onClick={onWork}
-          says={`Work the ${engagedLabel(mechanic).toLowerCase()} mechanism`}
-          tooltip={`Run the gun through its ${engagedLabel(mechanic).toLowerCase()} cycle, as the game plays it on a shot`}
+          says={tView("mechanism.says", {
+            mode: vehicleModeName(engagedLabel(mechanic), tGame),
+          })}
+          tooltip={tView("mechanism.tooltip", {
+            mode: vehicleModeName(engagedLabel(mechanic), tGame),
+          })}
         >
           <Cog className="size-4" aria-hidden />
         </Mark>

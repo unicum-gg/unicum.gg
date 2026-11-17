@@ -13,6 +13,18 @@
     "story_mode": "ストーリーモード",
     "training": "訓練"
   },
+  "vehicle-modes": {
+    "travel": "移動",
+    "siege": "攻城",
+    "rapid": "高速",
+    "single": "1戦",
+    "salvo": "一斉射撃",
+    "standard": "標準",
+    "calibrated": "調整済み",
+    "full": "完全",
+    "single-charge": "1戦チャージ",
+    "turbine": "タービン"
+  },
   "player-modes": {
     "overall": "ランダムバトル",
     "skirmish": "前衛戦",
@@ -22,11 +34,21 @@
     "cw-x": "Clan Wars X",
     "cw-viii": "Clan Wars VIII",
     "cw-vi": "Clan Wars VI",
-    "steel-hunter": "STEEL HUNTER",
-    "onslaught": "オンスロート"
+    "onslaught": "オンスロート",
+    "rampage": "乱戦",
+    "clan": "クラン戦闘数",
+    "company": "戦車中隊",
+    "team": "チームバトル",
+    "permanent-teams": "常設チーム",
+    "historical": "ヒストリカルバトル"
+  },
+  "tank-modes": {
+    "globalmap": "グローバルマップ",
+    "ranked_10x10": "ランク戦 10x10"
   },
   "stronghold-tiers": {
     "advances": "進撃戦",
+    "t11": "前衛戦 T11",
     "t10": "前衛戦 T10",
     "t8": "前衛戦 T8",
     "t6": "前衛戦 T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "進撃戦",
+    "t11": "前衛戦 XI",
     "t10": "前衛戦 X",
     "t8": "前衛戦 VIII",
     "t6": "前衛戦 VI"
@@ -108,9 +131,14 @@
     "complete": "達成済み"
   },
   "onslaught-tiers": {
-    "legend": "レジェンド",
+    "iron": "アイアン",
+    "bronze": "ブロンズ",
+    "silver": "シルバー",
+    "gold": "ゴールド",
     "champion": "チャンプ",
-    "crest": "{mode} {tier}"
+    "legend": "レジェンド",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "重戦車",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks レーティング",
     "common-test": "共通テスト",
     "tournaments": "トーナメント"
+  },
+  "resources": {
+    "free-experience": "フリーEXP",
+    "combat-experience": "戦闘EXP"
   },
   "marks": {
     "1": "1マーク",

@@ -35,6 +35,21 @@ export function makePlayersTable(region: string) {
       lastSeenAt: timestamp("last_seen_at", { withTimezone: true })
         .notNull()
         .defaultNow(),
+      // When this player's FIRST snapshot was recorded, written once and never
+      // again (the write COALESCEs on itself). Distinct from `first_seen_at`,
+      // which is when the ROW appeared: discovery creates rows that then wait
+      // their turn, so the two differ by however long the queue was, and the
+      // /coverage chart this feeds is titled "first-ever snapshots per day".
+      //
+      // It exists to kill a full aggregate. The figure was derived on every
+      // read as `SELECT player_id, MIN(taken_at) FROM *_player_snapshots GROUP
+      // BY player_id`, which walks the whole table (17M rows / 11 GB on EU) to
+      // recompute history that cannot change. Worse than its own cost: the scan
+      // evicted the page cache every other query depends on, so an hourly tick
+      // took player pages from 0.2s to 24s for two minutes at a time (2026-09-15).
+      // Null for a player who has never been snapshotted, which is exactly the
+      // "awaiting first snapshot" population the coverage page counts.
+      firstSnapshotAt: timestamp("first_snapshot_at", { withTimezone: true }),
       // The wall-clock time this row next becomes due for a snapshot refresh:
       // `last_seen_at + cadence(last_battle_at)` at write time (see dueAtSql in
       // refresh-policy). A row is due when `due_at <= NOW()` — the sargable,
@@ -68,6 +83,12 @@ export function makePlayersTable(region: string) {
       wn77d: real("wn7_7d"),
       wn87d: real("wn8_7d"),
       wnx7d: real("wnx_7d"),
+      // Wargaming's own two account ratings, copied from the latest snapshot's
+      // `global_rating` (Personal Rating) and `wtr` by the same pass, for the
+      // same reason as the three above. Account figures only: neither has a
+      // value per vehicle or per window, so there are no `_30d` siblings.
+      pr: integer("pr"),
+      wtr: integer("wtr"),
       // Lifetime battle count, copied from the latest snapshot's `battles`
       // field at every snapshot-cron tick. Lets the Overall top-players
       // ranking apply the 20k-battle minimum without DISTINCT-ON-scanning
@@ -76,25 +97,44 @@ export function makePlayersTable(region: string) {
       battles30d: integer("battles_30d"),
       battles24h: integer("battles_24h"),
       battles7d: integer("battles_7d"),
+      // Wins over the same three windows, written by the same pass that counts
+      // the battles beside them. A window's win rate is `wins / battles` over
+      // ONE diff: recovering the wins separately means a second walk of the
+      // snapshots, at a later instant, over a window that has since slid, so
+      // the recent win rate would disagree with the recent rating printed next
+      // to it. `winrate` above is lifetime and stays a ratio; these are counts,
+      // like the battles, so a caller can re-sum them.
+      wins30d: integer("wins_30d"),
+      wins24h: integer("wins_24h"),
+      wins7d: integer("wins_7d"),
       // Lifetime account win rate (0-1), copied from the latest snapshot's
       // wins/battles at every snapshot-cron tick. Powers the "Player WR" column
       // of the per-tank server-average table (average driver account WR).
       winrate: real("winrate"),
-      // Steel Hunter (battle royale) leaderboard, kept in lockstep by the
-      // snapshot-cron from the latest `fallout_*` snapshot (WG's repurposed
-      // Steel Hunter block). `hr` is the computed rating (see computeHR);
-      // the raw totals ride along so the board renders winrate/survival/avg
-      // damage without a snapshots join, exactly like the wnx columns above let
-      // the main top-players board rank by a cached column. Only players with
-      // `sh_battles >= HR_MIN_BATTLES` are ranked (the query gates, the
-      // partial index below serves it).
+      // Rampage leaderboard, kept in lockstep by the snapshot-cron from the
+      // latest `fallout_*` snapshot. `hr` is the computed rating (see
+      // `computeMR`); the raw totals ride along so the board renders
+      // winrate/survival/avg damage without a snapshots join, exactly like the
+      // wnx columns above let the main top-players board rank by a cached
+      // column. Only players with `sh_battles >= MR_MIN_BATTLES` are ranked
+      // (the query gates, the partial index below serves it).
+      //
+      // **The `sh_` prefix and `hr` are misnomers kept on purpose.** They read
+      // "Steel Hunter" and "Hunter Rating", and the block behind them is the
+      // 2015 Rampage event (`statistics.fallout`), a different mode four years
+      // earlier: Wargaming publishes no Steel Hunter statistics at all, and its
+      // eight dedicated vehicles carry zero rows in every mode block we store.
+      // Correcting the names is three `ALTER TABLE`s and an index rename, which
+      // is cheap, but it breaks every running instance between the migration
+      // and the deploy, so it needs a deploy of its own rather than riding this
+      // one. See `RatedMode.Rampage`.
       hr: real("hr"),
       shBattles: integer("sh_battles"),
       shWins: integer("sh_wins"),
       shSurvived: integer("sh_survived"),
       shDamage: bigint("sh_damage", { mode: "number" }),
       shFrags: integer("sh_frags"),
-      // Average XP per Steel Hunter battle. The XP formula already integrates
+      // Average XP per Rampage battle. The XP formula already integrates
       // damage, frags, spotting and placement, so `hr` weighs it as the single
       // effectiveness axis alongside win rate (see computeHR).
       shAvgXp: real("sh_avg_xp"),
@@ -173,11 +213,11 @@ export function makePlayersTable(region: string) {
       // find the (usually small) due set, then the mode's ORDER BY sorts that
       // subset via the two indexes above.
       index(`${region}_players_due_at_idx`).on(sql`${t.dueAt} ASC`),
-      // Serves the Steel Hunter (HR) leaderboard:
+      // Serves the Rampage (MR) leaderboard:
       // `WHERE sh_battles >= 100 ORDER BY hr DESC LIMIT 100`. Partial (only
       // ranked SH players, a small fraction of the ~2M rows) + DESC so Postgres
       // walks it in board order instead of sorting the whole table. The 100
-      // matches HR_MIN_BATTLES.
+      // matches MR_MIN_BATTLES.
       index(`${region}_players_hr_idx`)
         .on(sql`${t.hr} DESC NULLS LAST`)
         .where(sql`${t.shBattles} >= 100`),

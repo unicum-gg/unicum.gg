@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Oversigt",
     "tanks": "Tanks",
+    "battles": "Kampe",
     "sessions": "Sessioner",
     "achievements": "Bedrifter",
     "tournaments": "Turneringer",
     "value": "Værdi"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Skjult liste"
 }

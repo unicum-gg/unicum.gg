@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale } from "@onruntime/translations/react";
-import { useTranslation } from "@/hooks/use-translation";
+import { useStatLabels } from "@/hooks/use-stat-labels";
 import { statLabel } from "@/components/stat-label";
 import type { ReactNode } from "react";
 import { RATING_COLOR_CLASS } from "@unicum.gg/shared";
@@ -28,7 +28,7 @@ export function TankComparePerformancesGrid({
   labelWidth?: string;
 }) {
   const { locale } = useLocale();
-  const { t: tStats } = useTranslation("components/stat-labels");
+  const { t: tStats } = useStatLabels();
   // The horizontal scroll is only offered where it is needed (narrow screens):
   // a scroll container becomes the sticky header's containing block, so from
   // `lg`, where the table fits, the page itself scrolls and the vehicles stay in
@@ -117,13 +117,16 @@ export function TankComparePerformancesGrid({
                               ? "font-normal text-fd-muted-foreground"
                               : // Without a rating scale of its own, the best
                                 // value of the row is marked the way the
-                                // characteristics are.
-                                isBest && "text-emerald-500",
+                                // characteristics are: weight, not colour.
+                                // Green is spoken for across this board, where
+                                // it means "better than the reference column".
+                                isBest && "font-semibold",
                         )}
                       >
                         {value == null ? "—" : row.format(value, locale)}
-                        {/* On a coloured cell the green would be invisible, so
-                            the winner keeps the dot the other comparisons use. */}
+                        {/* On a coloured cell the weight is hard to read against
+                            the band, so the winner keeps the dot the other
+                            comparisons use. */}
                         {color && isBest && (
                           <span
                             aria-hidden

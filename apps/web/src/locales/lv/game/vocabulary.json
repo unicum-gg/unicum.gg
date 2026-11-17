@@ -13,6 +13,18 @@
     "story_mode": "Stāsta režīms",
     "training": "Apmācība"
   },
+  "vehicle-modes": {
+    "travel": "Ceļošana",
+    "siege": "Aplenkums",
+    "rapid": "Ātrs",
+    "single": "atsevišķs",
+    "salvo": "Zalve",
+    "standard": "Standarts",
+    "calibrated": "Kalibrēts",
+    "full": "Pilns",
+    "single-charge": "atsevišķs lādiņš",
+    "turbine": "Turbīna"
+  },
   "player-modes": {
     "overall": "Nejaušas kaujas",
     "skirmish": "Sadursme",
@@ -22,11 +34,21 @@
     "cw-x": "Klanu kari X",
     "cw-viii": "Klanu kari VIII",
     "cw-vi": "Klanu kari VI",
-    "steel-hunter": "Tērauda Mednieks",
-    "onslaught": "Uzbrukums"
+    "onslaught": "Uzbrukums",
+    "rampage": "Plosīšanās",
+    "clan": "Klanu kaujas",
+    "company": "Tanku rota",
+    "team": "Komandu kaujas",
+    "permanent-teams": "Pastāvīgās komandas",
+    "historical": "Vēsturiskās kaujas"
+  },
+  "tank-modes": {
+    "globalmap": "Globālā karte",
+    "ranked_10x10": "Ranga kaujas 10x10"
   },
   "stronghold-tiers": {
     "advances": "Uzbrukumi",
+    "t11": "Sadursme T11",
     "t10": "Sadursme T10",
     "t8": "Sadursme T8",
     "t6": "Sadursme T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Uzbrukumi",
+    "t11": "Sadursme XI",
     "t10": "Sadursme X",
     "t8": "Sadursme VIII",
     "t6": "Sadursme VI"
@@ -108,9 +131,14 @@
     "complete": "Izpildīta"
   },
   "onslaught-tiers": {
-    "legend": "Leģenda",
+    "iron": "Dzelzs",
+    "bronze": "Bronza",
+    "silver": "Sudrabs",
+    "gold": "Zelts",
     "champion": "Čempions",
-    "crest": "{mode} {tier}"
+    "legend": "Leģenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Smagais",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks reitings",
     "common-test": "Kopējais tests",
     "tournaments": "Turnīri"
+  },
+  "resources": {
+    "free-experience": "Brīvā pieredze",
+    "combat-experience": "Kaujas pieredze"
   },
   "marks": {
     "1": "1 Marka",

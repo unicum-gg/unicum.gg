@@ -6,8 +6,10 @@ import {
   OnslaughtBoard,
   type OnslaughtRow,
 } from "@/components/players/list/onslaught/board";
+import { boardStandings } from "@/components/players/list/onslaught/row";
 import type { OnslaughtDropoutRow } from "@/components/players/list/onslaught/dropouts";
 import { OnslaughtRankScale } from "@/components/players/list/onslaught/rank-scale";
+import { OnslaughtRankPredictor } from "@/components/players/list/onslaught/predict";
 import { OnslaughtTierProfile } from "@/components/players/list/onslaught/tier-profile";
 import { OnslaughtSeasonRace } from "@/components/players/list/onslaught/season-race";
 import {
@@ -45,10 +47,13 @@ export function OnslaughtBoardLive({
   region,
   initial,
   initialHistory,
+  page,
 }: {
   region: Region;
   initial: OnslaughtData;
   initialHistory: HistoryData | null;
+  /** The page this render is of, from the route's own `/page/[n]` segment. */
+  page?: number;
 }) {
   const { t } = useTranslation("components/players/list/onslaught/view");
   const params = useSearchParams();
@@ -146,6 +151,7 @@ export function OnslaughtBoardLive({
         assetsRef={season?.assetsRef ?? null}
         seasons={data.seasons}
         currentSeasonId={season?.eventId ?? null}
+        page={page}
       />
 
       {/* Guarded like the curve below: the profile renders nothing when no row
@@ -168,12 +174,40 @@ export function OnslaughtBoardLive({
         </>
       ) : null}
 
-      {curve && curve.points.length > 0 ? (
+      {/* The personal half of the profile above, and the one a reader arrives
+          with. It needs the season's own curve to project the bar Legend is,
+          and it needs a season still running: a settled one has no rank left to
+          climb to, only the standing it ended on. */}
+      {!season?.ended && curve && curve.points.length > 1 && season?.endDate ? (
+        <>
+          <PanelSeparator />
+          <OnslaughtRankPredictor
+            results={data.results as OnslaughtRow[]}
+            curve={curve.points}
+            previous={data.previous}
+            seasonStart={season.startDate ?? null}
+            seasonEnd={season.endDate}
+            seasonOrdinal={season.seasonOrdinal ?? null}
+            assetsRef={season.assetsRef ?? null}
+          />
+        </>
+      ) : null}
+
+      {/* Gated on there being a board at all rather than on there being a
+          curve. What a rank cost is readable off the standings, so a season
+          that ended before we were capturing still has its thresholds to show,
+          and it used to show nothing at all. */}
+      {data.results.length > 0 ? (
         <>
           <PanelSeparator />
           <OnslaughtSeasonRace
-            points={curve.points}
+            points={curve?.points ?? []}
+            standings={boardStandings(
+              data.results as OnslaughtRow[],
+              season?.elitePosition ?? null,
+            )}
             ended={season?.ended ?? false}
+            previous={data.previous}
           />
         </>
       ) : null}

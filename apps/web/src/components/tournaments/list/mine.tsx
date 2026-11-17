@@ -6,7 +6,7 @@ import useSWR from "swr";
 import Link from "@/components/link";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/panel";
 import { PanelSeparator } from "@/components/panel";
-import { RankMedal } from "@/components/rank-medal";
+import { TournamentResult } from "@/components/tournaments/result";
 import { TournamentStatusBadge } from "@/components/tournaments/status-badge";
 import ROUTES from "@/constants/routes";
 import { useSession } from "@/lib/auth-client";
@@ -14,7 +14,6 @@ import { wgIdentityFromEmail } from "@/lib/wg-session";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { unicum } from "@/services/sdk";
-import { ordinal } from "@unicum.gg/shared";
 import type { PlayerTournamentRecord } from "@/components/players/detail/tournaments/row";
 
 /** Enough to recognise a record without turning the panel into the player's own
@@ -101,19 +100,12 @@ export function MyTournaments() {
                 >
                   {e.teamTitle}
                 </Link>
-                {e.bestPosition === null ? (
-                  <TournamentStatusBadge status={e.status} />
-                ) : (
-                  <span className="flex items-center gap-1 text-xs tabular-nums">
-                    {e.bestPosition <= 3 && (
-                      <RankMedal
-                        rank={e.bestPosition as 1 | 2 | 3}
-                        className="h-4"
-                      />
-                    )}
-                    {ordinal(e.bestPosition)}
-                  </span>
-                )}
+                <TournamentResult
+                  finalPlace={e.finalPlace}
+                  groupPlace={e.groupPlace}
+                  className="text-xs"
+                  fallback={<TournamentStatusBadge status={e.status} />}
+                />
               </span>
             </div>
           ))}

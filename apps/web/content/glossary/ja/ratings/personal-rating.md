@@ -1,5 +1,5 @@
 ---
-term: Personal Rating
+term: パーソナルレーティング
 aliases:
   - global rating
   - wg rating
@@ -13,6 +13,7 @@ anchors:
   labels:
     - Personal rating
     - Global rating
+    - PR
 ---
 
 Wargaming の独自のレーティングで、ゲームクライアントとポータルに表示され、プレイしたバトル数やパフォーマンスによって成長します。

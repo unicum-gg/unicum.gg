@@ -5,9 +5,11 @@ import { dateLocale } from "@/lib/date-locale";
 import type { NumberFormatter } from "@/lib/format";
 
 import { useFormat } from "@/hooks/use-format";
+import { Hint } from "@/components/hint";
 import { statLabel } from "@/components/stat-label";
 
 import { useTranslation } from "@/hooks/use-translation";
+import { useStatLabels } from "@/hooks/use-stat-labels";
 import { format } from "date-fns";
 import Image from "next/image";
 import { ClanTag } from "@/components/entity/clan-tag";
@@ -34,15 +36,18 @@ import { ClanRole } from "@unicum.gg/wargaming";
 import {
   type ClanMemberStats,
   type ClanRatings,
+  LanguageSource,
 } from "@unicum.gg/shared";
 import {
   RATING_COLOR_CLASS,
   type RatingColor,
+  prColor,
   rosterBoostRatio,
   winrateColor,
   wn7Color,
   wn8Color,
   wnxColor,
+  wtrColor,
 } from "@unicum.gg/shared";
 import { type Region } from "@unicum.gg/wargaming";
 
@@ -55,6 +60,8 @@ const PCT_FORMAT = {
 
 type MetricCell = {
   label: string;
+  /** The full name, when the column shows a shorter one. */
+  hint?: string;
   value: string;
   color: RatingColor | null;
 };
@@ -64,6 +71,9 @@ type MetricSet = {
   wn8: MetricCell;
   wnx: MetricCell;
 };
+
+/** The lifetime set adds Wargaming's two, which have no 30-day value. */
+type LifetimeMetricSet = MetricSet & { pr: MetricCell; wtr: MetricCell };
 
 function metricCell(
   num: NumberFormatter,
@@ -78,9 +88,12 @@ function metricCell(
   };
 }
 
-function computeMetrics(num: NumberFormatter, r: ClanRatings): {
+function computeMetrics(
+  num: NumberFormatter,
+  r: ClanRatings,
+): {
   recent: MetricSet;
-  lifetime: MetricSet;
+  lifetime: LifetimeMetricSet;
   avgWinrate: MetricCell;
 } {
   return {
@@ -93,10 +106,19 @@ function computeMetrics(num: NumberFormatter, r: ClanRatings): {
       wn7: metricCell(num, "Avg WN7", r.lifetime.wn7, wn7Color),
       wn8: metricCell(num, "Avg WN8", r.lifetime.wn8, wn8Color),
       wnx: metricCell(num, "Avg WNX", r.lifetime.wnx, wnxColor),
+      // `?? null`: a payload cached before the two were served lacks them.
+      pr: metricCell(num, "Avg PR", r.lifetime.pr ?? null, prColor),
+      wtr: metricCell(num, "Avg WTR", r.lifetime.wtr ?? null, wtrColor),
     },
     avgWinrate: {
-      label: "Avg winrate",
-      value: r.avgWinrate === null ? "—" : `${num(PCT_FORMAT).format(r.avgWinrate)}%`,
+      // The short form fits the column's width in every language, the long
+      // one is on hover.
+      label: "Avg WR",
+      hint: "Avg winrate",
+      value:
+        r.avgWinrate === null
+          ? "—"
+          : `${num(PCT_FORMAT).format(r.avgWinrate)}%`,
       color: r.avgWinrate === null ? null : winrateColor(r.avgWinrate / 100),
     },
   };
@@ -156,13 +178,29 @@ export function ClanHeader(
         )}
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex min-h-16 min-w-0 flex-1 items-center gap-3 px-4 py-2 sm:h-16 sm:flex-none sm:py-0">
-            <h1 className="min-w-0 font-heading font-bold tracking-tight">
+            <h1
+              className={cn(
+                "min-w-0 font-heading font-bold tracking-tight",
+                // Struck through for a clan that has ended, the way a name no
+                // longer in use is struck anywhere else. The page around it is
+                // drained of colour (see the clan page's wrapper), which says
+                // archive, and this says which name the archive is of: nobody
+                // plays under this tag any more, and WG has freed it for the
+                // next clan that wants it.
+                clan.isDisbanded && "text-muted-foreground",
+              )}
+            >
               <AutoFitText maxPx={36} minPx={18} allowWrap className="w-full">
+                {/* The strike goes on the tag itself rather than on the `h1`:
+                    `AutoFitText` measures its content inside an
+                    `overflow-hidden` block, which stops the heading's own
+                    decoration from being drawn across it. */}
                 <ClanTag
                   tag={clan.tag}
                   color={clan.color}
                   name={clan.name}
                   nameClassName="ml-2"
+                  className={cn(clan.isDisbanded && "line-through")}
                 />
               </AutoFitText>
             </h1>
@@ -195,6 +233,7 @@ export function ClanHeader(
                   color: clan.color,
                   membersCount: clan.membersCount,
                   emblem: clan.emblem,
+                  isDisbanded: clan.isDisbanded,
                 }}
               />
             </span>
@@ -218,12 +257,16 @@ export function ClanHeader(
         flagWrapperClassName="h-6 self-end"
       />
       <div className="flex border-t border-fd-border sm:contents sm:border-t-0">
-        <MetricColumn metric={metrics.recent.wn7} ratingCol="wn7" />
-        <MetricColumn metric={metrics.recent.wn8} ratingCol="wn8" />
-        <MetricColumn metric={metrics.recent.wnx} ratingCol="wnx" />
+        {/* The 30-day column is WN only and follows the reader's WN fallback:
+            a clan's PR or WTR has no 30-day value. */}
+        <MetricColumn metric={metrics.recent.wn7} wnCol="wn7" />
+        <MetricColumn metric={metrics.recent.wn8} wnCol="wn8" />
+        <MetricColumn metric={metrics.recent.wnx} wnCol="wnx" />
         <MetricColumn metric={metrics.lifetime.wn7} ratingCol="wn7" />
         <MetricColumn metric={metrics.lifetime.wn8} ratingCol="wn8" />
         <MetricColumn metric={metrics.lifetime.wnx} ratingCol="wnx" />
+        <MetricColumn metric={metrics.lifetime.pr} ratingCol="pr" />
+        <MetricColumn metric={metrics.lifetime.wtr} ratingCol="wtr" />
         <MetricColumn metric={metrics.avgWinrate} />
       </div>
     </header>
@@ -233,19 +276,26 @@ export function ClanHeader(
 function MetricColumn({
   metric,
   ratingCol,
+  wnCol,
 }: {
   metric: MetricCell;
   ratingCol?: string;
+  wnCol?: string;
 }) {
-  const { t: tStats } = useTranslation("components/stat-labels");
+  const { t: tStats } = useStatLabels();
   return (
     <div
       data-rating-col={ratingCol}
+      data-rating-wn-col={wnCol}
       className="flex flex-1 flex-col border-l border-fd-border max-sm:first:border-l-0 sm:w-32 sm:flex-none sm:shrink-0"
     >
-      <div className="px-4 py-2 text-center text-xs text-muted-foreground">
-        {statLabel(metric.label, tStats)}
-      </div>
+      {/* One line, like every table head on the site: a label too long for
+          the column is cut and named in full on hover rather than wrapping. */}
+      <Hint content={statLabel(metric.hint ?? metric.label, tStats)}>
+        <div className="truncate px-4 py-2 text-center text-xs text-muted-foreground">
+          {statLabel(metric.label, tStats)}
+        </div>
+      </Hint>
       <div
         className={cn(
           "flex flex-1 items-center justify-center border-t border-fd-border text-xl font-semibold tabular-nums",
@@ -289,12 +339,14 @@ function InfoRow({
         className="flex flex-col items-start gap-y-0.5 px-4 py-1 text-xs text-muted-foreground sm:flex-row sm:flex-nowrap sm:items-center sm:gap-x-2 sm:py-0 sm:whitespace-nowrap"
       >
         <span>
-          <span className="font-medium">{t("members")}</span> {clan.membersCount}
+          <span className="font-medium">{t("members")}</span>{" "}
+          {clan.membersCount}
         </span>
         <span className="hidden sm:inline">·</span>
         <span>
           <span className="font-medium">{t("created")}</span>{" "}
-          {format(clan.createdAt, DAY_FORMAT, { locale: dateLocale(locale) })} by{" "}
+          {format(clan.createdAt, DAY_FORMAT, { locale: dateLocale(locale) })}{" "}
+          by{" "}
           <PlayerName
             region={region}
             player={{ nickname: clan.creatorName }}
@@ -313,7 +365,16 @@ function InfoRow({
         {clan.isDisbanded && (
           <>
             <span className="hidden sm:inline">·</span>
-            <span className="font-medium text-destructive">{t("disbanded")}</span>
+            {/* Outlined rather than merely red. The page around it is drained of
+                colour (see the clan page's wrapper), so a marker that reads by
+                hue alone reads as nothing, and this is the one line that says
+                why everything else is grey. The border carries it instead.
+                Deliberately not `uppercase`: this string is translated into 36
+                languages and CSS capitalisation drops the accents in several of
+                them. */}
+            <span className="rounded border border-destructive/60 px-1.5 font-medium text-destructive">
+              {t("disbanded")}
+            </span>
           </>
         )}
         {clan.updatedAt && (
@@ -323,7 +384,9 @@ function InfoRow({
               <span className="font-medium">{t("updated")}</span>{" "}
               <RelativeTime
                 date={clan.updatedAt}
-                title={format(clan.updatedAt, "d MMM yyyy 'at' HH:mm:ss", { locale: dateLocale(locale) })}
+                title={format(clan.updatedAt, "d MMM yyyy 'at' HH:mm:ss", {
+                  locale: dateLocale(locale),
+                })}
               />
             </span>
           </>
@@ -335,7 +398,7 @@ function InfoRow({
           <LanguageFlags
             languages={clan.languages}
             size="l"
-            source="declared"
+            source={LanguageSource.Declared}
             region={region}
           />
         </div>
@@ -344,13 +407,24 @@ function InfoRow({
   );
 }
 
-/** The loading twin: real [tag] + the same emblem / meta / 7 metric columns as
+/** The loading twin: real [tag] + the same emblem / meta / metric columns as
  * placeholders. The size-24 emblem and the h1 row set the header height, so it
  * matches the loaded header. */
 function ClanHeaderSkeleton({ tag, color }: { tag: string; color: string }) {
-  // The seven metric columns, tagged for the rating-column toggle like the real
-  // ones (recent wn7/8/x, lifetime wn7/8/x, avg winrate).
-  const ratingCols = ["wn7", "wn8", "wnx", "wn7", "wn8", "wnx", undefined];
+  // The metric columns, tagged for the rating-column toggle like the real ones
+  // (recent wn7/8/x on the WN fallback, lifetime wn7/8/x/pr/wtr on the
+  // reader's pick, avg winrate untagged).
+  const ratingCols: { ratingCol?: string; wnCol?: string }[] = [
+    { wnCol: "wn7" },
+    { wnCol: "wn8" },
+    { wnCol: "wnx" },
+    { ratingCol: "wn7" },
+    { ratingCol: "wn8" },
+    { ratingCol: "wnx" },
+    { ratingCol: "pr" },
+    { ratingCol: "wtr" },
+    {},
+  ];
   const metaRow = (className: string) => (
     <div className={cn("border-t border-fd-border", className)}>
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 px-4 py-1 text-xs sm:py-0">
@@ -388,7 +462,8 @@ function ClanHeaderSkeleton({ tag, color }: { tag: string; color: string }) {
         {ratingCols.map((c, i) => (
           <div
             key={i}
-            data-rating-col={c}
+            data-rating-col={c.ratingCol}
+            data-rating-wn-col={c.wnCol}
             className="flex flex-1 flex-col border-l border-fd-border max-sm:first:border-l-0 sm:w-32 sm:flex-none sm:shrink-0"
           >
             <div className="flex justify-center px-4 py-2">

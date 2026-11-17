@@ -6,7 +6,7 @@ import { CrownSimpleIcon, StarIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "@/components/link";
 import { tierBand } from "@/components/tournaments/tier-label";
-import { RankMedal } from "@/components/rank-medal";
+import { TournamentResult } from "@/components/tournaments/result";
 import { TablePager, usePagination } from "@/components/table-pager";
 import {
   Table,
@@ -27,7 +27,6 @@ import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { TournamentStatusBadge } from "@/components/tournaments/status-badge";
 import {
-  ordinal,
   rosterLimits,
   teamFormat,
 } from "@unicum.gg/shared";
@@ -46,28 +45,6 @@ const DASH = "—";
 const HIDE = styles.hiddenColumn;
 
 const DATE_PATTERN = "d MMM yyyy" /* UTC */;
-
-/** The tier band as a player reads it: "X", or "VI-X" when the format spans. */
-/**
- * A placement, weighted by what it took. The top three carry the site's rank
- * medal, everything below reads as a plain ordinal.
- *
- * A null placement is not a last place: a double-elimination bracket records no
- * placement at all, and a team that never made it out of registration was never
- * placed either. Both read as a dash rather than as a result.
- */
-function Result({ position }: { position: number | null }) {
-  if (position === null) return <span className="text-fd-muted-foreground">{DASH}</span>;
-  if (position <= 3) {
-    return (
-      <span className="flex items-center justify-end gap-1.5">
-        <RankMedal rank={position as 1 | 2 | 3} className="h-4" />
-        <span className="tabular-nums">{ordinal(position)}</span>
-      </span>
-    );
-  }
-  return <span className="tabular-nums">{ordinal(position)}</span>;
-}
 
 /** The battle size, with the registrable roster behind it when a team may bring
  * a bench. */
@@ -107,7 +84,7 @@ export function PlayerTournamentsTable({
   const { t } = useTranslation("components/players/detail/tournaments/table");
   // `syncUrl` off: the profile can show a second pager (the tank list) and they
   // would clobber each other's shared `?page=` param.
-  const { paged, pager } = usePagination(entries, 25, false);
+  const { paged, pager } = usePagination(entries, 25);
 
   return (
     <TooltipProvider delayDuration={150}>
@@ -206,7 +183,10 @@ export function PlayerTournamentsTable({
                 </span>
               </TableCell>
               <TableCell className="text-end">
-                <Result position={e.bestPosition} />
+                <TournamentResult
+                  finalPlace={e.finalPlace}
+                  groupPlace={e.groupPlace}
+                />
               </TableCell>
             </TableRow>
           ))}

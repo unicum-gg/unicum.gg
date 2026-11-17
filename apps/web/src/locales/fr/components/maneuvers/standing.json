@@ -1,0 +1,38 @@
+{
+  "see-board": "Voir le classement de cette édition",
+  "of-ranked": {
+    "players": "sur {count} joueurs classés",
+    "clans": "sur {count} clans classés"
+  },
+  "gain": "+{points} en 24 h",
+  "climbed": "▲ {count} en 24 h",
+  "fell": "▼ {count} en 24 h",
+  "inside-points": {
+    "players": "Gagne le véhicule, avec {points} Points de renommée d’avance sur la ligne.",
+    "clans": "Gagne de l’or, avec {points} Points de renommée d’avance sur la ligne."
+  },
+  "inside-places": {
+    "players": "Gagne le véhicule, avec {places} places d’avance sur la ligne.",
+    "clans": "Gagne de l’or, avec {places} places d’avance sur la ligne."
+  },
+  "outside-points": {
+    "players": "Il manque {points} Points de renommée pour atteindre la ligne du véhicule.",
+    "clans": "Il manque {points} Points de renommée pour atteindre la ligne de l’or."
+  },
+  "outside-places": {
+    "players": "Il manque {places} places pour atteindre la ligne du véhicule.",
+    "clans": "Il manque {places} places pour atteindre la ligne de l’or."
+  },
+  "won": {
+    "players": "Véhicule gagné",
+    "clans": "Or gagné"
+  },
+  "projected-above": {
+    "players": "La ligne des véhicules devrait se terminer autour de {projected} Points de renommée, à {points} du total d’aujourd’hui.",
+    "clans": "La ligne de l’or devrait se terminer autour de {projected} Points de renommée, à {points} du total d’aujourd’hui."
+  },
+  "projected-short": {
+    "players": "La ligne des véhicules devrait se terminer autour de {projected} Points de renommée : {points} de plus à gagner d’ici là.",
+    "clans": "La ligne de l’or devrait se terminer autour de {projected} Points de renommée : {points} de plus à gagner d’ici là."
+  }
+}

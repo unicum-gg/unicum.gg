@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "@/hooks/use-pathname";
 import { regionFromPathname } from "@unicum.gg/wargaming";
 import {
+  BinocularsIcon,
   ChartLineUpIcon,
   ChatsCircleIcon,
   CoinsIcon,
@@ -36,8 +37,14 @@ import { useTranslation } from "@/hooks/use-translation";
  * than in `navSections` so that file stays a plain, footer-safe data module. */
 const LINK_ICON: Record<string, ReactNode> = {
   "top-players": <TrophyIcon />,
+  // The same glyph the vehicles' own Marks of Excellence page carries: one
+  // subject, one icon, whichever section a reader comes at it from.
+  "players-marks": <MedalIcon />,
   "players-onslaught": <SwordIcon />,
-  "players-steel-hunter": <CrosshairIcon />,
+  "players-rampage": <CrosshairIcon />,
+  // One glyph for the event on both boards, like the marks above.
+  "players-maneuvers": <BinocularsIcon />,
+  "clans-maneuvers": <BinocularsIcon />,
   "top-clans": <UsersThreeIcon />,
   stronghold: <ShieldIcon />,
   advances: <FlagBannerIcon />,
@@ -57,6 +64,7 @@ const LINK_ICON: Record<string, ReactNode> = {
   "maps-grand-battle": <LightningIcon />,
   "maps-clan-wars": <ShieldIcon />,
   "map-changes": <PencilRulerIcon />,
+  "map-community": <ChatsCircleIcon />,
   "all-tournaments": <RankingIcon />,
 };
 
@@ -83,6 +91,7 @@ export function NavSectionMenu({ section }: { section: NavSectionId }) {
 
   return (
     <NavMoreMenu
+      id={section}
       text={data.label}
       active={active}
       items={data.links.map((link) => ({

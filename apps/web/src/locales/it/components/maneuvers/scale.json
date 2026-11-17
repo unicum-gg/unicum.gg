@@ -1,0 +1,11 @@
+{
+  "description": {
+    "players": "La colonna dei Punti fama è colorata in base alla posizione occupata tra tutti i giocatori classificati, negli stessi percentili delle altre scale di valutazione del sito. I piazzamenti sottostanti seguono la classifica mentre si riempie.",
+    "clans": "La colonna dei Punti fama è colorata in base alla posizione occupata tra tutti i clan classificati, negli stessi percentili delle altre scale di valutazione del sito. I piazzamenti sottostanti seguono la classifica mentre si riempie."
+  },
+  "share": "Posizione",
+  "places": "Piazzamenti",
+  "top": "I migliori {share}",
+  "rest": "Il resto",
+  "range": "Da {from} a {to}"
+}

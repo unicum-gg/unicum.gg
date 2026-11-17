@@ -1,7 +1,5 @@
-import type { TranslateFunction } from "@onruntime/translations";
-import { battleTypeName } from "@/components/game-name";
-import { useTranslation } from "@/hooks/use-translation";
-import { useFormat } from "@/hooks/use-format";
+import { dateFormat } from "@/lib/format";
+import { getTranslation } from "@/lib/translations.server";
 import { Fragment } from "react";
 import { GlossaryLabel } from "@/components/glossary/label";
 import {
@@ -16,50 +14,18 @@ import {
   type FormattedMapChange,
 } from "@/components/maps/change-format";
 import {
-  hasVersionMinimap,
-  VersionMinimap,
-} from "@/components/maps/detail/history/version-map";
+  areaLabel,
+  areaRank,
+} from "@/components/maps/detail/history/areas";
+import { hasVersionMinimap } from "@/components/maps/detail/history/plan";
+import { VersionMinimap } from "@/components/maps/detail/history/version-map";
 import {
   MAP_HISTORY_TRACKING_START,
-  BATTLE_TYPE_LABEL,
-  BattleType,
   MAP_AREA_MAP,
-  MAP_AREA_ONSLAUGHT,
-  MAP_VARIANT_PREFIX,
   mapChangeArea,
   type MapChangeArea,
   type MapDetail,
 } from "@unicum.gg/shared";
-
-/** The map's own rows first, then its Onslaught area, then the variants, so a
- * version reads from the ground everyone plays outwards. */
-function areaRank(area: MapChangeArea): number {
-  if (area === MAP_AREA_MAP) return 0;
-  if (area === MAP_AREA_ONSLAUGHT) return 1;
-  return 2;
-}
-
-/** What to call an area above its rows. A variant area carries its battle type,
- * so it names itself.
- *
- * The name is the game's own, in the reader's language: `BATTLE_TYPE_LABEL` is
- * the English catalogue the key space is built from, and `game/vocabulary` is
- * what Wargaming calls it. A French player reads "Offensive", never "Onslaught".
- */
-function areaLabel(
-  area: MapChangeArea,
-  tGame: TranslateFunction,
-): string {
-  const battleType =
-    area === MAP_AREA_ONSLAUGHT
-      ? BattleType.Onslaught
-      : area.slice(MAP_VARIANT_PREFIX.length);
-  if (!(battleType in BATTLE_TYPE_LABEL)) return battleType;
-  const name = battleTypeName(battleType, tGame);
-  return name === `battle-types.${battleType}`
-    ? BATTLE_TYPE_LABEL[battleType as BattleType]
-    : name;
-}
 
 const DATE_PATTERN = "d MMM yyyy";
 
@@ -77,15 +43,22 @@ function MinimapColumn({
   detail,
   changes,
   area,
+  context,
 }: {
   detail: MapDetail;
   changes: FormattedMapChange[];
   area: MapChangeArea;
+  context?: string;
 }) {
   if (!hasVersionMinimap(detail, changes, area)) return null;
   return (
     <div className="border-t border-fd-border sm:border-t-0 sm:border-l">
-      <VersionMinimap detail={detail} changes={changes} area={area} />
+      <VersionMinimap
+        detail={detail}
+        changes={changes}
+        area={area}
+        context={context}
+      />
     </div>
   );
 }
@@ -101,14 +74,20 @@ function MinimapColumn({
  * map, and the Onslaught half is labelled, since it is the one a reader would
  * otherwise take for the map they know.
  */
-function VersionChanges({
+async function VersionChanges({
   detail,
   changes,
+  context,
+  locale,
 }: {
   detail: MapDetail;
   changes: FormattedMapChange[];
+  /** Which update (or test build) these rows are, for the enlarged minimap's
+   * heading: the dialog covers the panel that says so. */
+  context?: string;
+  locale: string;
 }) {
-  const { t: tGame } = useTranslation("game/vocabulary");
+  const { t: tGame } = await getTranslation("game/vocabulary", locale);
   // The areas a version actually touched, in the order the rows come in: the map
   // first (its own changes are keyed without a prefix), then its Onslaught area,
   // then one per variant. Derived rather than listed, so a new kind of variant
@@ -137,7 +116,12 @@ function VersionChanges({
                 <ChangeRow key={change.field} change={change} />
               ))}
             </ul>
-            <MinimapColumn detail={detail} changes={rows} area={area} />
+            <MinimapColumn
+              detail={detail}
+              changes={rows}
+              area={area}
+              context={context}
+            />
           </div>
         </div>
       ))}
@@ -178,7 +162,7 @@ function ChangeRow({ change }: { change: FormattedMapChange }) {
  * to the first update our mirror covers, so a map already in the game then is
  * only known to predate it.
  */
-export function MapChangesHistory({
+export async function MapChangesHistory({
   detail,
   versions,
   testVersion,
@@ -188,6 +172,7 @@ export function MapChangesHistory({
   removedVersion,
   removedAt,
   present,
+  locale,
 }: {
   detail: MapDetail;
   versions: MapHistoryVersion[];
@@ -201,11 +186,18 @@ export function MapChangesHistory({
   removedVersion: string | null;
   removedAt: string | Date | null;
   present: boolean;
+  locale: string;
 }) {
-  const { t } = useTranslation("components/maps/detail/history/index");
-  const { date } = useFormat();
-  const { t: tGame } = useTranslation("game/vocabulary");
-  const { t: tChange } = useTranslation("components/maps/change-format");
+  const { t } = await getTranslation(
+    "components/maps/detail/history/index",
+    locale,
+  );
+  const { t: tGame } = await getTranslation("game/vocabulary", locale);
+  const { t: tChange } = await getTranslation(
+    "components/maps/change-format",
+    locale,
+  );
+  const date = (pattern: string) => dateFormat(locale, pattern);
   const wording = { t: tChange, tGame };
   const sections = versions
     .map((version) => ({
@@ -249,7 +241,14 @@ export function MapChangesHistory({
             <p className="px-4 py-3 text-xs text-fd-muted-foreground">
               {t("not-released-wargaming-can-still")}</p>
             <div className="border-t border-fd-border">
-              <VersionChanges detail={detail} changes={pending} />
+              <VersionChanges
+                detail={detail}
+                changes={pending}
+                locale={locale}
+                context={[tGame("features.common-test"), testVersion]
+                  .filter((part) => part)
+                  .join(" ")}
+              />
             </div>
           </PanelContent>
         </Panel>
@@ -273,7 +272,12 @@ export function MapChangesHistory({
               </span>
             </PanelHeader>
             <PanelContent className="p-0">
-              <VersionChanges detail={detail} changes={changes} />
+              <VersionChanges
+                detail={detail}
+                changes={changes}
+                locale={locale}
+                context={t("update", { version: version.gameVersion })}
+              />
             </PanelContent>
           </Panel>
         </Fragment>
@@ -287,7 +291,12 @@ export function MapChangesHistory({
         <PanelContent className="p-0">
           <ul className="divide-y divide-fd-border">
             {addedVersion ? (
-              <LifecycleRow label={t("added")} version={addedVersion} at={addedAt} />
+              <LifecycleRow
+                label={t("added")}
+                version={addedVersion}
+                at={addedAt}
+                locale={locale}
+              />
             ) : (
               // Already in the client when tracking started: the real date is
               // unknown, so all we can say is that it came before.
@@ -296,6 +305,7 @@ export function MapChangesHistory({
                 version={MAP_HISTORY_TRACKING_START.version}
                 at={null}
                 before
+                locale={locale}
               />
             )}
             {!present && removedVersion ? (
@@ -303,6 +313,7 @@ export function MapChangesHistory({
                 label={t("removed")}
                 version={removedVersion}
                 at={removedAt}
+                locale={locale}
               />
             ) : null}
           </ul>
@@ -312,19 +323,24 @@ export function MapChangesHistory({
   );
 }
 
-function LifecycleRow({
+async function LifecycleRow({
   label,
   version,
   at,
   before = false,
+  locale,
 }: {
   label: string;
   version: string;
   at: string | Date | null;
   before?: boolean;
+  locale: string;
 }) {
-  const { t } = useTranslation("components/maps/detail/history/index");
-  const { date } = useFormat();
+  const { t } = await getTranslation(
+    "components/maps/detail/history/index",
+    locale,
+  );
+  const date = (pattern: string) => dateFormat(locale, pattern);
   return (
     <li className="flex items-center justify-between gap-4 px-4 py-2.5 text-sm">
       <span className="text-fd-muted-foreground">{label}</span>

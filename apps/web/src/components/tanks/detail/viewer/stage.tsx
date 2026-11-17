@@ -1,11 +1,28 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useRef, useState } from "react";
 
 import type { PaintLock } from "@unicum.gg/shared";
+import { useAfterLoad } from "@/hooks/use-after-load";
 import { HERO_COLUMN } from "@/components/tanks/detail/viewer/column";
-import { TankViewer } from "@/components/tanks/detail/viewer";
 import type { HeroShell } from "@/components/tanks/detail/viewer/shell-rules";
+
+/**
+ * The viewer, fetched beside the page rather than inside it.
+ *
+ * It carries three.js, its GLTF loader and the whole of `services/tank-viewer`:
+ * measured on the built app, 1052 KB of the tank page's JavaScript, a single
+ * 664 KB chunk among it. Bundled in, every reader parsed all of it before the
+ * page could respond to them. Split out, it is requested the moment this
+ * component mounts, so the vehicle still comes up on its own and the page is
+ * interactive while it does. There is nothing for the server to render either
+ * way: it is a canvas and a WebGL loop.
+ */
+const TankViewer = dynamic(
+  () => import("@/components/tanks/detail/viewer").then((m) => m.TankViewer),
+  { ssr: false },
+);
 
 /**
  * The render and the model, one giving way to the other.
@@ -17,6 +34,9 @@ import type { HeroShell } from "@/components/tanks/detail/viewer/shell-rules";
  */
 export function TankStage({
   code,
+  pinnedRoot,
+  pinnedPath,
+  pinnedWorn,
   shells,
   builds,
   mechanic,
@@ -25,6 +45,10 @@ export function TankStage({
   children,
 }: {
   code: string;
+  /** Passed straight through: which build of the mirror the page resolved. */
+  pinnedRoot?: string | null;
+  pinnedPath?: string | null;
+  pinnedWorn?: string | null;
   /** Passed straight through: the stage owns the swap, not the armour. */
   shells?: Record<string, HeroShell[]>;
   /**
@@ -61,6 +85,17 @@ export function TankStage({
    */
   const [absent, setAbsent] = useState(false);
   const missing = useCallback(() => setAbsent(true), []);
+  /**
+   * **A vehicle is 9.6 MB across thirty-five files and it was being fetched
+   * while the page was still painting.** Under a throttled phone that was not a
+   * slow page but an unresponsive one: Lighthouse reported the renderer as hung
+   * rather than slow on three of the five tank pages tried, which is a page
+   * Google cannot measure and may not finish rendering either.
+   *
+   * Nothing is gated behind a click. The vehicle still comes up on its own, it
+   * just stops racing the page it is standing on.
+   */
+  const afterLoad = useAfterLoad();
   // **Measured rather than calculated.** The viewer needs where the column
   // falls, and the honest way to know is to put one there and read it: a width
   // restated in pixels would be a second copy of a layout decision, and it would
@@ -96,15 +131,20 @@ export function TankStage({
       {/* The viewer positions itself: it has to be able to leave this band for
         the window or the screen, and a box put around it here could not follow
         it out. */}
-      <TankViewer
-        code={code}
-        shells={shells}
-        builds={builds}
-        mechanic={mechanic}
-        paintLock={paintLock}
-        onAbsent={missing}
-        column={column}
-      />
+      {afterLoad ? (
+        <TankViewer
+          code={code}
+          pinnedRoot={pinnedRoot}
+          pinnedPath={pinnedPath}
+          pinnedWorn={pinnedWorn}
+          shells={shells}
+          builds={builds}
+          mechanic={mechanic}
+          paintLock={paintLock}
+          onAbsent={missing}
+          column={column}
+        />
+      ) : null}
     </>
   );
 }

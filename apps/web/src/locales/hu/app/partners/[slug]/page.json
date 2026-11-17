@@ -1,0 +1,17 @@
+{
+  "creator-kit": "Tartalomkészítői csomag",
+  "your-visuals": "A te <accent>{NAME}</accent> vizuális elemeid",
+  "sized-the-way-twitch-expects-them-ready-to-u": "A Twitch által elvárt méretben, használatra készen. A hivatkozásod {URL}, és a webhelyen a saját oldaladra vezet.",
+  "title": "Tartalomkészítői csomag {NAME} számára",
+  "description": "Az unicum.gg vizuális elemei {NAME} számára: streamoverlay, kattintható panel és offline képernyő, használatra készen.",
+  "overlay": "Overlay",
+  "overlay-hint": "Az OBS-ben képként, forrásként add hozzá. Átlátszó háttérrel. A jobb felső sarok nem takarja ki a webkamerát, a minitérképet és a sebzéspanelt.",
+  "overlay-compact": "Overlay, kompakt verzió",
+  "overlay-compact-hint": "Ugyanez logó nélkül, 36 px-rel keskenyebben, ha az első túl sok helyet foglal.",
+  "panel": "Panel",
+  "panel-hint": "Használd a streamed alatt panelként, amely a hivatkozásodra mutat. Ez az egyetlen vizuális elem, amelyre bárki valójában kattinthat.",
+  "offline": "Offline képernyő",
+  "offline-hint": "A csatornádon jelenik meg, amikor nem streamelsz.",
+  "offline-qr": "Offline képernyő QR-kóddal",
+  "offline-qr-hint": "Ugyanez beolvasható QR-kóddal. Csak ezen a képernyőn használd: a videostreamen belül a tömörítés olvashatatlanná teszi a QR-kódot."
+}

@@ -13,6 +13,18 @@
     "story_mode": "Mode ng Kuwento",
     "training": "Pagsasanay"
   },
+  "vehicle-modes": {
+    "travel": "Paglalakbay",
+    "siege": "Pagkubkob",
+    "rapid": "Mabilis",
+    "single": "iisa",
+    "salvo": "Salbo",
+    "standard": "Pamantayan",
+    "calibrated": "Na-calibrate",
+    "full": "Buo",
+    "single-charge": "Isang-karga",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Randong Labanan",
     "skirmish": "Skirmish",
@@ -22,11 +34,21 @@
     "cw-x": "Clan Wars X",
     "cw-viii": "Clan Wars VIII",
     "cw-vi": "Clan Wars VI",
-    "steel-hunter": "Steel Hunter",
-    "onslaught": "Sugod"
+    "onslaught": "Sugod",
+    "rampage": "Rampage",
+    "clan": "Mga Labanan ng Klan",
+    "company": "Kompanya ng mga Tangke",
+    "team": "Mga Labanan ng Koponan",
+    "permanent-teams": "Mga Permanenteng Koponan",
+    "historical": "Mga Makasaysayang Labanan"
+  },
+  "tank-modes": {
+    "globalmap": "Pandaigdigang Mapa",
+    "ranked_10x10": "Mga Laban na may Ranggo 10x10"
   },
   "stronghold-tiers": {
     "advances": "Advances",
+    "t11": "Sagupaan T11",
     "t10": "Skirmish T10",
     "t8": "Skirmish T8",
     "t6": "Skirmish T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Advances",
+    "t11": "Sagupaan XI",
     "t10": "Skirmish X",
     "t8": "Skirmish VIII",
     "t6": "Skirmish VI"
@@ -108,9 +131,14 @@
     "complete": "Kumpleto"
   },
   "onslaught-tiers": {
-    "legend": "Alamat",
+    "iron": "Bakal",
+    "bronze": "Tanso",
+    "silver": "Pilak",
+    "gold": "Ginto",
     "champion": "Kampeon",
-    "crest": "{mode} {tier}"
+    "legend": "Alamat",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Mabigat",
@@ -123,14 +151,14 @@
     "assault": "Pangsugod",
     "break": "Panlusob",
     "support": "Suporta",
-    "universal": "Maraming Gamit",
+    "universal": "Maraming gamit",
     "sniper": "Sniper",
     "wheeled": "De-gulong"
   },
   "mastery-badges": {
-    "class3": "3rd Class",
-    "class2": "2nd Class",
-    "class1": "1st Class",
+    "class3": "3rd klase",
+    "class2": "2nd klase",
+    "class1": "1st klase",
     "ace": "Ace Tanker"
   },
   "clan-modes": {
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Rating ng World of Tanks",
     "common-test": "Karaniwang Pagsubok",
     "tournaments": "Mga torneo"
+  },
+  "resources": {
+    "free-experience": "Libreng Karanasan",
+    "combat-experience": "Karanasan sa Labanan"
   },
   "marks": {
     "1": "1 Mark",

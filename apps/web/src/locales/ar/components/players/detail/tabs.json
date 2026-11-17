@@ -2,11 +2,13 @@
   "sections": {
     "overview": "نظرة عامة",
     "tanks": "دبابات",
+    "battles": "معارك",
     "sessions": "الجلسات",
     "achievements": "الإنجازات",
     "tournaments": "بطولات",
     "value": "القيمة"
   },
   "section-count": "{section} ({count})",
-  "beta": "تجريبي"
+  "beta": "تجريبي",
+  "battles-private": "قائمة مخفية"
 }

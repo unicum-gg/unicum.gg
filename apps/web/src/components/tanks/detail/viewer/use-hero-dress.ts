@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { warmSkin } from "@/components/tanks/detail/viewer/warming";
 
 import { preferences } from "@/components/tanks/detail/viewer/preferences";
 import type { Definition } from "@/services/tank-viewer";
@@ -18,10 +19,13 @@ import type { MirrorStyle } from "@unicum.gg/wargaming";
 /** How a vehicle is dressed, and everything the picture is told about it. */
 export function useHeroDress({
   code,
+  pinned,
   opening,
 }: {
   /** The vehicle, so a livery chosen for one is not worn by the next. */
   code: string;
+  /** The build the page pinned, so a hover warms what the click will read. */
+  pinned?: { root: string; path: string } | null;
   opening: { marks?: number; cut?: string; season?: string };
 }) {
   /**
@@ -101,6 +105,18 @@ export function useHeroDress({
     },
     [code],
   );
+  /**
+   * Pull a 3D style into the browser cache before it is picked.
+   *
+   * Stamped with this vehicle like `cutInto` is, and for the same reason: the
+   * folder means nothing without the tank it hangs under.
+   */
+  const warmCut = useCallback(
+    (name: string) => {
+      void warmSkin(code, name, pinned);
+    },
+    [code, pinned],
+  );
   const wear = useCallback((style: MirrorStyle | null) => {
     setWorn(style);
     if (style) setCut(null);
@@ -150,6 +166,7 @@ export function useHeroDress({
     cutNames,
     setCutNames,
     cutInto,
+    warmCut,
     wardrobe,
     setWardrobe,
     worn,

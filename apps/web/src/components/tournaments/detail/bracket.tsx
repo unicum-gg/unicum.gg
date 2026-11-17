@@ -20,7 +20,6 @@ import Link from "@/components/link";
 import ROUTES from "@/constants/routes";
 import type { PoolMapRef } from "@/components/tournaments/detail/map-pool";
 import { BracketType, type Region } from "@unicum.gg/wargaming";
-import type { RatingMetric } from "@unicum.gg/shared";
 import type {
   TournamentGroup,
   TournamentMatch,
@@ -28,11 +27,12 @@ import type {
   TournamentTeam,
 } from "./record";
 import { ClanTag } from "@/components/entity/clan-tag";
+import { useTournamentMetric } from "@/hooks/use-tournament-metric";
 import {
   clansByTeam,
   ratingColor,
   ratingsByTeam,
-  useRatingMetric,
+  type TournamentMetric,
 } from "./team-rating";
 import {
   CARD_H,
@@ -97,12 +97,13 @@ function Side({
   /** The team's average rating, or null for an unfilled slot and for a roster
    * we hold no stats on. */
   rating: number | null;
-  metric: RatingMetric;
+  metric: TournamentMetric;
   score: number | null;
   won: boolean;
   decided: boolean;
 }) {
   const { num } = useFormat();
+  const { t } = useTranslation("components/tournaments/detail/bracket");
   const label = (
     <span
       className={cn(
@@ -114,7 +115,7 @@ function Side({
         decided && (won ? "font-semibold text-fd-foreground" : "text-fd-muted-foreground"),
       )}
     >
-      {name ?? "TBD"}
+      {name ?? t("tbd")}
       {/* Inside the truncating label, so a long name gives way to it rather
           than pushing it out of the card. */}
       {clan && (
@@ -237,7 +238,7 @@ function MatchCard({
   teamNames: Map<number, string>;
   teamRatings: Map<number, number>;
   teamClans: Map<number, { tag: string; color: string | null }>;
-  metric: RatingMetric;
+  metric: TournamentMetric;
   mapLinks: Map<string, PoolMapRef>;
 }) {
   const decided = match.winnerTeamId !== null;
@@ -310,7 +311,7 @@ function KnockoutBracket({
   teamNames: Map<number, string>;
   teamRatings: Map<number, number>;
   teamClans: Map<number, { tag: string; color: string | null }>;
-  metric: RatingMetric;
+  metric: TournamentMetric;
   mapLinks: Map<string, PoolMapRef>;
 }) {
   const { t: tLayout } = useTranslation("components/tournaments/detail/layout");
@@ -501,7 +502,7 @@ export function TournamentBracket({
   mapLinks: Map<string, PoolMapRef>;
 }) {
   const { t } = useTranslation("components/tournaments/detail/bracket");
-  const metric = useRatingMetric();
+  const metric = useTournamentMetric();
   const teamNames = useMemo(
     () => new Map(teams.map((team) => [team.id, team.title])),
     [teams],

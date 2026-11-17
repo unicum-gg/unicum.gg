@@ -1,7 +1,13 @@
 import { inArray } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { clansByRegion, streamers, type LiveStreamer } from "@unicum.gg/shared";
+import {
+  clansByRegion,
+  streamers,
+  type LiveStreamer,
+  type LiveStreamerAccount,
+} from "@unicum.gg/shared";
 import { getPlayersByAccounts } from "@unicum.gg/core/players";
+import { playedRecently } from "@unicum.gg/core/players/recent-rating";
 import type { PlayerClanInfo } from "@unicum.gg/core/wargaming/wot/clans/listings";
 import { isRegion, Region } from "@unicum.gg/wargaming";
 import { getWotStreamsByLogin } from "./index";
@@ -84,6 +90,16 @@ export async function getLiveStreamers(): Promise<LiveStreamer[]> {
   );
   if (liveRows.length === 0) return [];
 
+  // Every account behind each live channel, gathered BEFORE the collapse below
+  // and from `liveRows` rather than from the resolved set, so an account we
+  // track whose player row is still cold is badged on its own page too.
+  const accountsByLogin = new Map<string, LiveStreamerAccount[]>();
+  for (const r of liveRows) {
+    const list = accountsByLogin.get(r.twitchLogin) ?? [];
+    list.push({ region: r.region as Region, accountId: r.accountId });
+    accountsByLogin.set(r.twitchLogin, list);
+  }
+
   // Batch the player + clan lookups per region (both are keyed by region).
   const regions = [...new Set(liveRows.map((r) => r.region as Region))];
   const perRegion = new Map<
@@ -135,7 +151,7 @@ export async function getLiveStreamers(): Promise<LiveStreamer[]> {
   // 30-day battles, WNX as tiebreak) rather than duplicating the same stream.
   const bestByLogin = new Map<string, Resolved>();
   const activityOf = (r: Resolved): [number, number] => [
-    r.player.battles30d ?? -1,
+    playedRecently(r.player.lastBattleAt) ? (r.player.battles30d ?? -1) : -1,
     r.player.wnx ?? 0,
   ];
   for (const r of resolved) {
@@ -153,6 +169,7 @@ export async function getLiveStreamers(): Promise<LiveStreamer[]> {
 
   const out: LiveStreamer[] = [];
   for (const { row, region, player, stream, clan } of bestByLogin.values()) {
+    const recent = playedRecently(player.lastBattleAt);
     out.push({
       region,
       accountId: row.accountId,
@@ -162,9 +179,11 @@ export async function getLiveStreamers(): Promise<LiveStreamer[]> {
       wn7: player.wn7,
       wn8: player.wn8,
       wnx: player.wnx,
-      wn730d: player.wn730d,
-      wn830d: player.wn830d,
-      wnx30d: player.wnx30d,
+      pr: player.pr,
+      wtr: player.wtr,
+      wn730d: recent ? player.wn730d : null,
+      wn830d: recent ? player.wn830d : null,
+      wnx30d: recent ? player.wnx30d : null,
       twitchLogin: row.twitchLogin,
       twitchUserName: stream.userName,
       title: stream.title,
@@ -172,6 +191,9 @@ export async function getLiveStreamers(): Promise<LiveStreamer[]> {
       startedAt: stream.startedAt,
       language: stream.language,
       thumbnailUrl: stream.thumbnailUrl,
+      accounts: accountsByLogin.get(row.twitchLogin) ?? [
+        { region, accountId: row.accountId },
+      ],
     });
   }
 

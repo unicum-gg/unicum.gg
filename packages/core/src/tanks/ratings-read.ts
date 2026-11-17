@@ -17,7 +17,7 @@ import {
   type TankRatingSummary,
   type TankReview,
 } from "@unicum.gg/shared";
-import type { Region } from "@unicum.gg/wargaming";
+import type { Region, ServedRegion } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 
 /**
@@ -240,7 +240,10 @@ async function headlineFor(tankId: number): Promise<HeadlineRow> {
 }
 
 /** Pull one histogram out of the headline row. */
-function starCounts(row: HeadlineRow, prefix: "o" | "f"): Record<number, number> {
+function starCounts(
+  row: HeadlineRow,
+  prefix: "o" | "f",
+): Record<number, number> {
   const counts: Record<number, number> = {};
   for (let stars = MIN_STARS; stars <= MAX_STARS; stars++) {
     counts[stars] = Number(row[`${prefix}${stars}`] ?? 0);
@@ -318,9 +321,10 @@ async function regionsFor(tankId: number): Promise<RegionVerdict[]> {
 
   // The column is text, because a per-region table cannot be foreign-keyed to
   // an enum, but only the API ever writes it and it writes the session's own
-  // region. Narrowed rather than validated for that reason.
+  // region, which is always one we serve. Narrowed rather than validated for
+  // that reason.
   return rows.map((r) => ({
-    region: r.region as Region,
+    region: r.region as ServedRegion,
     votes: Number(r.votes),
     overall: nullableNumber(r.overall),
     fun: nullableNumber(r.fun),
@@ -340,6 +344,7 @@ export async function listTankReviews(tankId: number): Promise<TankReview[]> {
     .select({
       id: tankRatings.id,
       nickname: tankRatings.nickname,
+      anonymous: tankRatings.anonymous,
       region: tankRatings.region,
       overall: tankRatings.overall,
       fun: tankRatings.fun,
@@ -368,8 +373,12 @@ export async function listTankReviews(tankId: number): Promise<TankReview[]> {
       ? [
           {
             id: r.id,
-            nickname: r.nickname,
-            region: r.region as Region,
+            // Dropped here rather than hidden downstream: this is the only
+            // query that publishes a review, so a name left in the payload
+            // would be in the HTML, in the JSON the SDK hands out and in the
+            // structured data, whatever the card chose to draw.
+            nickname: r.anonymous ? null : r.nickname,
+            region: r.region as ServedRegion,
             overall: r.overall,
             fun: r.fun,
             battles: r.battles,

@@ -4,7 +4,8 @@ import { PlayerName } from "@/components/entity/player-name";
 import { identityFromRow } from "@/components/entity/player-identity";
 import { LanguageFlags } from "@/components/language-flags";
 import { RankMedal } from "@/components/rank-medal";
-import { RATING_METRIC_LABEL, RatingMetric, RATING_COLOR_CLASS, winrateColor, wn7Color, wn8Color, wnxColor } from "@unicum.gg/shared";
+import { RecentRatingCell, RecentRatingHead } from "@/components/players/list/recent-rating";
+import { RATING_METRIC_LABEL, RatingMetric, RATING_COLOR_CLASS, winrateColor, ratingColorClass, LanguageSource } from "@unicum.gg/shared";
 import {
   Table,
   TableBody,
@@ -25,18 +26,13 @@ const PCT_FORMAT = {
   maximumFractionDigits: 2,
 } as const;
 
-const COLOR_FOR_METRIC: Record<RatingMetric, (v: number) => string> = {
-  [RatingMetric.Wn7]: (v) => RATING_COLOR_CLASS[wn7Color(v)],
-  [RatingMetric.Wn8]: (v) => RATING_COLOR_CLASS[wn8Color(v)],
-  [RatingMetric.Wnx]: (v) => RATING_COLOR_CLASS[wnxColor(v)],
-};
-
 export function TopPlayersList({
   region,
   results,
   metric,
   rankOffset = 0,
   locale,
+  recent = false,
 }: {
   region: Region;
   results: TopPlayerByLanguageResult[];
@@ -45,6 +41,12 @@ export function TopPlayersList({
   // true leaderboard rank instead of restarting at 1.
   rankOffset?: number;
   locale: string;
+  /**
+   * Print the 30-day rating beside the lifetime one, as the clan members table
+   * does. Only on a lifetime board: over a recent window the ranked figure is
+   * already recent.
+   */
+  recent?: boolean;
 }) {
   const { t } = useTranslation("components/players/list/view");
   const { t: tOwn } = useTranslation("components/players/list/top-players-list");
@@ -54,7 +56,7 @@ export function TopPlayersList({
         {tOwn("no-players-match-this-filter")}</div>
     );
   }
-  const colorFor = COLOR_FOR_METRIC[metric];
+  const colorFor = (v: number) => ratingColorClass(metric, v);
   return (
     <Table
       className={cn(
@@ -76,11 +78,16 @@ export function TopPlayersList({
           <TableHead className="hidden w-24 text-right! tabular-nums sm:table-cell">
             <GlossaryLabel>{tOwn("wr")}</GlossaryLabel>
           </TableHead>
-          <TableHead className="w-24 text-right!">
+          {/* The 30-day column is hidden on a phone, so the rating is the
+              last cell there and takes the row's edge padding itself. */}
+          <TableHead className={cn("w-24 text-right!", recent && "max-sm:pr-4!")}>
             <GlossaryLabel label={RATING_METRIC_LABEL[metric]}>
               {RATING_METRIC_LABEL[metric]}
             </GlossaryLabel>
           </TableHead>
+          {recent && (
+            <RecentRatingHead metric={metric} className="hidden sm:table-cell" />
+          )}
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -106,7 +113,7 @@ export function TopPlayersList({
                       <span className="ml-auto hidden h-4 shrink-0 sm:inline-flex">
                         <LanguageFlags
                           languages={r.languages}
-                          source="inferred"
+                          source={LanguageSource.Inferred}
                           size="s"
                           region={region}
                           link={false}
@@ -130,11 +137,20 @@ export function TopPlayersList({
               <TableCell
                 className={cn(
                   "text-right font-semibold tabular-nums",
+                  recent && "max-sm:pr-4!",
                   colorFor(r.wnx),
                 )}
               >
                 {numberFormat(locale, INT_FORMAT).format(r.wnx)}
               </TableCell>
+              {recent && (
+                <RecentRatingCell
+                  metric={metric}
+                  value={r.wnx_30d}
+                  battles={r.battles_30d}
+                  className="hidden sm:table-cell"
+                />
+              )}
             </TableRow>
           );
         })}

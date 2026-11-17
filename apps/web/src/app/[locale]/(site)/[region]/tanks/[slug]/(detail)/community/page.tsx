@@ -12,6 +12,7 @@ import { TankDetailTab } from "@/components/tanks/detail/tabs";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
 import { tankReviewsSchema } from "@/lib/schema-org";
+import { withDictionaries } from "@/components/dictionaries";
 
 // The Community tab as its own route, so a render builds this tab alone instead
 // of all of them (see tabs.ts). Same ISR settings as the base page: the verdict
@@ -31,7 +32,7 @@ export async function generateMetadata({
   return tankMetadata(region, slug, TankDetailTab.Community, locale);
 }
 
-export default async function TankCommunityPage({
+async function TankCommunityPage({
   params,
 }: {
   params: Promise<{ locale: string; region: string; slug: string }>;
@@ -51,8 +52,14 @@ export default async function TankCommunityPage({
     tankName: detail.meta.name,
     tankUrl,
     reviews: summary.reviews.map((r) => ({
-      author: r.nickname,
-      authorUrl: `${APP.URL}${ROUTES.PLAYER(r.region, r.nickname)}`,
+      // Structured data may only state what the page shows, so an author who
+      // asked to be left off is left off here too. `author` is required on a
+      // Review and Google documents exactly this placeholder for one whose
+      // name is not published, and there is no profile to point at.
+      author: r.nickname ?? "Anonymous",
+      authorUrl: r.nickname
+        ? `${APP.URL}${ROUTES.PLAYER(r.region, r.nickname)}`
+        : null,
       rating: r.overall,
       body: r.body,
       datePublished: r.createdAt,
@@ -72,3 +79,8 @@ export default async function TankCommunityPage({
     </>
   );
 }
+
+export default withDictionaries(
+  "[locale]/(site)/[region]/tanks/[slug]/(detail)/community",
+  TankCommunityPage,
+);

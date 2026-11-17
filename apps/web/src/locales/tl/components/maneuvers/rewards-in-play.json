@@ -1,0 +1,31 @@
+{
+  "title": "Mga gantimpala sa laro",
+  "vehicle": "Tangke",
+  "places-to-go": "{places} na mga puwesto pa",
+  "bonds": "{bonds} Bonds",
+  "bonds-multiplied": "{bonds} Bonds × {multiplier} multiplier ng klano = {total} Bonds",
+  "no-bonds": "Walang Bonds",
+  "next-tier": "{bonds} Bonds, {places} na mga puwesto ang layo",
+  "badge": "Insignia na {badge}",
+  "members-badge": "Insignia na {badge} para sa mga miyembro nito",
+  "members-medal": "Medalyang {medal} para sa mga miyembro nito",
+  "legend": "Alamat ng {maneuvers}",
+  "hero": "Bayani ng {maneuvers}",
+  "legend-battles": "kung hindi bababa sa {share} ng kanilang mga laban sa kaganapan ay para sa klanong ito",
+  "players-short": "Ang nangungunang {share} ng mga manlalaro ay nasa lugar na {last} o mas mahusay, ngayon ay nasa {place}",
+  "clans-short": "Ang nangungunang {share} ng mga clan ay nasa lugar na {last} o mas mahusay, ngayon ay nasa {place}",
+  "clan-short": "Ang klano ay kabilang sa nangungunang {share}: nasa lugar na {last} o mas mahusay, ang klano ay nasa {place}",
+  "no-clan": "Kailangan ng klano sa nangungunang {share}",
+  "legend-members": "para sa mga miyembro sa nangungunang {share} ng mga manlalaro",
+  "clan-battles": "kung naglaro sila ng {count} mga laban para sa klanong ito mula nang sumali rito",
+  "gold": "Ginto para sa kaban ng klano",
+  "multiplier": "×{multiplier} sa Bonds ng mga miyembro nito",
+  "medals": {
+    "winner": "Nagwagi ng {maneuvers}",
+    "top-2": "Nangungunang 2 sa {maneuvers}",
+    "top-3": "Nangungunang 3 sa {maneuvers}",
+    "top-10": "Nangungunang 10 sa {maneuvers}",
+    "top-100": "Nangungunang 100 sa {maneuvers}"
+  },
+  "footnote": "Ayon sa mga regulasyon ng kaganapan, batay sa kasalukuyang talahanayan ng ranggo. Ang bawat insignia at medalya ay nangangailangan din ng mga laban na nilaro para sa klano, na hindi inilalathala ng laro, kaya mga lugar ang mga ito sa halip na mga gantimpala."
+}

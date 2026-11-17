@@ -1,17 +1,16 @@
 ---
-term: Steel Hunter
+term: Cacciatore d'acciaio
 aliases:
   - battle royale
+  - battaglia reale
   - SH
 related:
-  - hr
+  - rampage
   - random-battles
-links:
-  - target: steel-hunter
 ---
 
-Un modo battle royale combattuto con veicoli speciali aggiornabili su una mappa in riduzione, dove la posizione conta tanto quanto i danni.
+Una modalità battle royale combattuta con veicoli speciali potenziabili su una mappa che si restringe, dove il piazzamento conta quanto il danno.
 
-Steel Hunter fa cadere i giocatori da soli o in piccole squadre su una grande mappa con una versione debole di un veicolo speciale. Il bottino lo potenzia durante la battaglia, una tempesta in avvicinamento riduce l'area giocabile e l'ultimo sopravvissuto vince.
+Cacciatore d’acciaio schiera i giocatori da soli o in plotoni di due giocatori su una grande mappa, con una versione debole di uno degli otto veicoli dedicati, uno per nazione. Il bottino e i danni permettono di potenziarlo dal livello I al livello VII durante la battaglia, le zone di pericolo restringono l’area giocabile e l’ultimo sopravvissuto vince.
 
-Nessuna delle statistiche abituali si trasferisce. I veicoli esistono solo in questo modo, i danni sono distribuiti su una lunga partita e sopravvivere fino all'ultimo cerchio vale più di qualsiasi singolo combattimento, motivo per cui è valutato su una scala a sé.
+**Non esistono statistiche per questa modalità, né qui né altrove.** Wargaming non pubblica alcuna sezione dedicata a Cacciatore d’acciaio in nessuna delle sue interfacce pubbliche. La modalità non compare nelle statistiche dei singoli account e i suoi otto veicoli riportano zero battaglie in ogni ripartizione per modalità e per veicolo fornita dall’API. Per questo motivo, questa voce contiene numeri relativi alle regole della modalità ma nessuno relativo ai suoi giocatori. Non è possibile creare una classifica dal nulla e quella pubblicata da questo sito con questo nome fino a ottobre 2026 leggeva in realtà i dati di una modalità diversa. Vedi Furia.

@@ -1,6 +1,8 @@
 import { numberFormat } from "@/lib/format";
 import type { Metadata } from "next";
 import type { TranslateFunction } from "@onruntime/translations";
+import { cn } from "@/lib/utils";
+import { clanAddress } from "@unicum.gg/shared";
 import { localizePath } from "@/lib/translations";
 import { notFound, redirect } from "next/navigation";
 import { ClanProfile } from "@/components/clans/detail/view";
@@ -15,6 +17,7 @@ import type { ClanTabsInitialData } from "@/components/clans/detail/tabs-view";
 import { JsonLd } from "@/components/json-ld";
 import APP from "@/constants/app";
 import type { TankVideoCardData } from "@/components/tanks/detail/videos/card";
+import type { ClanManeuversData } from "@/components/clans/detail/overview/maneuvers";
 import type { ClanTournamentRecord } from "@/components/clans/detail/tournaments/row";
 import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
@@ -30,6 +33,8 @@ import type {
 import type { ClanFullInfo } from "@unicum.gg/core/wargaming/wot/clans/info";
 import type { ClanNameHistoryEntry } from "@unicum.gg/core/clans/name-history";
 import { isRegion, type Region } from "@unicum.gg/wargaming";
+import { withDictionaries } from "@/components/dictionaries";
+import { isStillLoading, throwStillLoading } from "@/lib/still-loading";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
 
@@ -50,10 +55,14 @@ async function loadOverview(region: Region, tag: string) {
       tournamentFeaturedWins,
       tournamentBestTitle,
       tournamentCount,
-    } = await unicum
-      .region(region)
-      .clans(tag)
-      .overview();
+    } = await unicum.region(region).clans(tag).overview();
+    // A tag colliding with a sibling route under `/api/{region}/clans/`
+    // (`top`, `compare`, `search`, `languages`) answers 200 with that
+    // endpoint's own payload, which carries no `clan`, so the render reached
+    // `clanAddress(undefined)` and 500ed where a 404 was owed. See the same
+    // guard on the player page for why this is checked on the shape rather
+    // than against a list of names.
+    if (!clan) return null;
     return {
       clan: clan as unknown as ClanFullInfo,
       ratings: ratings as unknown as ClanRatings,
@@ -66,7 +75,21 @@ async function loadOverview(region: Region, tag: string) {
       tournamentCount: tournamentCount ?? 0,
     };
   } catch (error) {
-    if (error instanceof UnicumError && error.status === 404) return null;
+    // 400 as well as 404, for the reason the player page documents: `compare`
+    // demands its own query params and answers 400 (`missing_tags`), so the
+    // shape guard above never runs. Narrow on purpose, since this handler's
+    // 503 is its cold-cache path.
+    if (
+      error instanceof UnicumError &&
+      (error.status === 404 || error.status === 400)
+    ) {
+      return null;
+    }
+    // Not a failure: the endpoint is assembling this entity and asked us to
+    // come back (see `lib/still-loading`). Marked rather than rendered, since
+    // this page is `force-static` and a placeholder would be the ISR entry
+    // everyone reads for the rest of the window.
+    if (isStillLoading(error)) throwStillLoading(error);
     throw error;
   }
 }
@@ -92,6 +115,7 @@ function viewCopy(
   regionLabel: string,
   members: string,
   t: TranslateFunction,
+  maneuvers: string,
 ): { title: string; description: string } {
   const key = view.mode === ClanMode.RandomBattles ? view.section : view.mode;
   const block =
@@ -99,12 +123,14 @@ function viewCopy(
       ? "stronghold"
       : key === ClanMode.ClanWars
         ? "clan-wars"
+        : key === ClanMode.Maneuvers
+          ? "maneuvers"
         : key === ClanSection.Tanks
           ? "tanks"
           : key === ClanSection.Manage
             ? "manage"
             : "overview";
-  const values = { name, tag, region: regionLabel, members };
+  const values = { name, tag, region: regionLabel, members, maneuvers };
   return {
     title: t(`${block}.title`, values),
     description: t(`${block}.description`, values),
@@ -123,12 +149,17 @@ export async function clanMetadata(
   // The Manage tab is a tool, not clan content: keep it out of the index.
   let noIndex = view.section === ClanSection.Manage;
 
-  const { t } = await getTranslation("app/clans/detail/page", locale);
+  const [{ t }, { t: tGame }] = await Promise.all([
+    getTranslation("app/clans/detail/page", locale),
+    getTranslation("game/vocabulary", locale),
+  ]);
+  // The event's own name, as the reader's client writes it.
+  const maneuvers = tGame("battle-formats.maneuvers");
   const overview = await loadOverview(region, decoded).catch(() => null);
   if (!overview) {
-    const copy = viewCopy(view, "", decoded, regionLabel, "", t);
+    const copy = viewCopy(view, "", decoded, regionLabel, "", t, maneuvers);
     return constructMetadata({
-    locale,
+      locale,
       title: copy.title.replace("[" + decoded + "]  ", "[" + decoded + "] "),
       description: t("missing.description", {
         tag: decoded,
@@ -143,6 +174,12 @@ export async function clanMetadata(
     });
   }
   const { clan } = overview;
+  // A disbanded clan keeps its page: every link already pointing at it still
+  // resolves, and the last roster it had is the part worth keeping. It is not
+  // offered to a search engine though, because it describes a clan that no
+  // longer exists, and WG frees its tag, so the same name may already belong to
+  // one that does.
+  if (clan.isDisbanded) noIndex = true;
   // The Videos tab is shown even empty (it invites the clan's first tactic),
   // but an empty one is thin content: keep it out of the index until it holds a
   // tactic. Same fetch the page makes, so it is deduped within this render.
@@ -154,19 +191,27 @@ export async function clanMetadata(
       .catch(() => ({ videos: [] as unknown[] }));
     noIndex = videos.length === 0;
   }
+  // The Maneuvers tab of a clan the event never ranked is one empty line, the
+  // same across every such clan: out of the index until it holds a standing.
+  if (view.mode === ClanMode.Maneuvers && !noIndex) {
+    noIndex = !(await unicum
+      .region(region)
+      .clans(clan.tag)
+      .maneuvers()
+      .then((r) => r.current != null || r.editions.length > 0)
+      .catch(() => false));
+  }
   const members = numberFormat(locale, INT_FORMAT).format(clan.membersCount);
-  const copy = viewCopy(
-    view,
-    clan.name, clan.tag, regionLabel, members,
-    t,
-  );
+  const copy = viewCopy(view, clan.name, clan.tag, regionLabel, members, t, maneuvers);
   return constructMetadata({
     locale,
     title: copy.title,
     description: copy.description,
-    ogImage: `/api/og/${region}/clans/${encodeURIComponent(clan.tag)}`,
+    ogImage: `/api/og/${region}/clans/${encodeURIComponent(clanAddress(clan))}`,
     // Static (ISR) page: canonical must be explicit (see the not-found branch).
-    canonical: clanViewHref(ROUTES.CLAN(region, clan.tag), view),
+    // The address rather than the tag, so an archive's canonical is the one URL
+    // that keeps meaning it after its tag has been taken by another clan.
+    canonical: clanViewHref(ROUTES.CLAN(region, clanAddress(clan)), view),
     noIndex,
   });
 }
@@ -180,7 +225,7 @@ export async function generateMetadata({
   return clanMetadata(region, tag, DEFAULT_CLAN_VIEW, locale);
 }
 
-export default async function ClanPage({
+async function ClanPage({
   params,
 }: {
   params: Promise<{ locale: string; region: string; tag: string }>;
@@ -196,10 +241,10 @@ export default async function ClanPage({
 }
 
 // Render the profile inline (blocking on the clan fetches) rather than
-  // streaming it behind a Suspense skeleton: force-static prerenders the whole
-  // page, so the real stats land in the cached HTML. That keeps the `.md` twin
-  // and non-JS crawlers complete (a Suspense boundary would leave only the
-  // skeleton in `#page-content`, with the stats streamed into a hidden node only
+// streaming it behind a Suspense skeleton: force-static prerenders the whole
+// page, so the real stats land in the cached HTML. That keeps the `.md` twin
+// and non-JS crawlers complete (a Suspense boundary would leave only the
+// skeleton in `#page-content`, with the stats streamed into a hidden node only
 // JS swaps in). `view` comes from the route segment, so only that view renders
 // and its metadata match what is on screen.
 export function renderClanPage(
@@ -238,16 +283,22 @@ async function ClanProfileServer({
   if (!overview) notFound();
   const { clan, ratings } = overview;
 
-  // Send the visitor to the tag this clan actually carries: a different casing
-  // (the lookup is case-insensitive) or a tag the clan has since dropped, which
-  // the repository resolves through the rename history instead of 404ing.
-  // Temporary, like the player one: a freed tag can be taken by another clan.
-  if (clan.tag !== decoded) {
+  // Send the visitor to the address this clan actually answers at: a different
+  // casing (the lookup is case-insensitive), a tag the clan has since dropped,
+  // which the repository resolves through the rename history instead of 404ing,
+  // or the bare tag of a clan that has ended, which belongs to whoever holds it
+  // today and so cannot be the archive's own address. Temporary, like the player
+  // one: a freed tag can be taken by another clan.
+  const address = clanAddress(clan);
+  if (address !== decoded) {
     redirect(
-      localizePath(clanViewHref(ROUTES.CLAN(region, clan.tag), view), locale),
+      localizePath(clanViewHref(ROUTES.CLAN(region, address), view), locale),
     );
   }
-  const clanApi = unicum.region(region).clans(clan.tag);
+  // Every sub-fetch goes through the ADDRESS, never the tag. For an archive
+  // whose tag has since been taken, the tag resolves to the clan playing under
+  // it now, so the page would draw this clan's header above that one's members.
+  const clanApi = unicum.region(region).clans(address);
 
   // The Overview modes (Random Battles, Stronghold, Clan Wars) are always
   // loaded so switching between them is an instant client toggle with no
@@ -264,6 +315,7 @@ async function ClanProfileServer({
     vehicles,
     tournaments,
     videos,
+    maneuvers,
   ] = await Promise.all([
     clanApi.members(),
     clanApi.previousClans(),
@@ -283,6 +335,12 @@ async function ClanProfileServer({
     // fetched by the browser so the tactics are in the HTML, which is what the
     // `.md` twin converts and what a crawler reads.
     clanApi.videos(),
+    // Like Tournaments: in the HTML when it is the mode being served, so a
+    // crawler reads the standings rather than a loading line. Caught, since a
+    // clan the event never ranked is an answer and must not take the page down.
+    mode === ClanMode.Maneuvers
+      ? clanApi.maneuvers().catch(() => null)
+      : Promise.resolve(null),
   ]);
 
   const initialData = {
@@ -299,18 +357,39 @@ async function ClanProfileServer({
   const initialTournaments = tournaments
     ? (tournaments as unknown as ClanTournamentRecord)
     : null;
+  const initialManeuvers = maneuvers
+    ? (maneuvers as unknown as ClanManeuversData)
+    : null;
 
-  const basePath = ROUTES.CLAN(region, clan.tag);
+  // The tabs, and everything else that builds a URL under this page, hang off
+  // the address: on an archive whose tag has been retaken, a basePath built from
+  // the tag would make every tab a link to the clan playing under it now.
+  const basePath = ROUTES.CLAN(region, clanAddress(clan));
 
   return (
-    <div className="mx-auto w-full max-w-7xl">
+    <div
+      className={cn(
+        "mx-auto w-full max-w-7xl",
+        // A disbanded clan's page is an archive, and the whole of it reads as
+        // one. Everything on it is still true, of the day the clan ended: the
+        // roster, the ratings, the colour bands that rank a member against the
+        // playerbase. Left in colour, all of that reads as a live comparison
+        // with players who are still playing, which it is not, and the one word
+        // saying so sits in a header a reader has usually scrolled past.
+        //
+        // `grayscale` rather than a dimmer opacity because the colour IS the
+        // claim here: our tables encode a rating as a hue, so draining the hue
+        // is what withdraws the claim while leaving every figure legible.
+        clan.isDisbanded && "grayscale",
+      )}
+    >
       <JsonLd
         data={clanSchema({
           tag: clan.tag,
           name: clan.name,
           region: region.toUpperCase(),
           membersCount: clan.membersCount,
-          url: `${APP.URL}${ROUTES.CLAN(region, clan.tag)}`,
+          url: `${APP.URL}${ROUTES.CLAN(region, clanAddress(clan))}`,
           description: `${clan.name} [${clan.tag}] World of Tanks clan on ${region.toUpperCase()}: ${clan.membersCount} members, WN8/WNX ratings, member rankings, recent join/leave activity.`,
           logo: clan.emblem,
         })}
@@ -321,13 +400,13 @@ async function ClanProfileServer({
           { name: "Clans", url: `${APP.URL}${ROUTES.CLANS(region)}` },
           {
             name: `[${clan.tag}] ${clan.name}`,
-            url: `${APP.URL}${ROUTES.CLAN(region, clan.tag)}`,
+            url: `${APP.URL}${ROUTES.CLAN(region, clanAddress(clan))}`,
           },
         ])}
       />
       <ClanProfile
         region={region}
-        tag={clan.tag}
+        address={address}
         color={clan.color}
         basePath={basePath}
         activeSection={section}
@@ -338,6 +417,7 @@ async function ClanProfileServer({
         initialData={initialData}
         initialVehicles={initialVehicles}
         initialTournaments={initialTournaments}
+        initialManeuvers={initialManeuvers}
         initialVehiclesCount={overview.vehiclesCount ?? null}
         initialVideos={initialVideos}
         initialBadges={overview.badges}
@@ -352,3 +432,8 @@ async function ClanProfileServer({
     </div>
   );
 }
+
+export default withDictionaries(
+  "[locale]/(site)/[region]/clans/[tag]",
+  ClanPage,
+);

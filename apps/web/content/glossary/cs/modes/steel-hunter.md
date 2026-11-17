@@ -5,14 +5,12 @@ aliases:
   - královská bitva
   - SH
 related:
-  - hr
+  - rampage
   - random-battles
-links:
-  - target: steel-hunter
 ---
 
-Režim battle royale hraný ve speciálních vylepšitelných vozidlech na zmenšující se mapě, kde na umístění záleží stejně jako na poškození.
+Režim battle royale hraný ve speciálních vylepšitelných vozidlech na zmenšující se mapě, kde na umístění záleží stejně jako na způsobeném poškození.
 
-Ocelový lovec vysazuje hráče jednotlivě nebo v malých týmech na velkou mapu s oslabenou verzí speciálního vozidla. Pomocí kořisti ho lze během bitvy vylepšovat, postupující bouře zmenšuje hratelnou oblast a poslední přeživší vítězí.
+V Ocelovém lovci jsou hráči vysazeni samostatně nebo ve dvoučlenných četách na velkou mapu se slabou verzí jednoho z osmi speciálních vozidel, jednoho za každý národ. Kořist a způsobené poškození vozidlo během bitvy vylepšují z úrovně I na úroveň VII, nebezpečné zóny zmenšují hratelnou oblast a poslední přeživší vítězí.
 
-Žádné z obvyklých statistik se nepřenášejí. Vozidla existují pouze v tomto režimu, poškození se rozkládá do průběhu dlouhé hry a přežití až do závěrečného kruhu má větší hodnotu než jakýkoli jednotlivý souboj, proto se tento režim hodnotí podle vlastní stupnice.
+**Neexistují pro něj žádné statistiky, zde ani kdekoli jinde.** Wargaming nezveřejňuje žádný blok Ocelového lovce v žádném ze svých veřejných rozhraní. Tento režim chybí ve statistikách jednotlivých účtů a všech jeho osm vozidel má ve všech přehledech režimů pro jednotlivá vozidla poskytovaných přes API nula bitev, proto tento záznam obsahuje čísla pro pravidla režimu, ale žádná pro jeho hráče. Z ničeho nelze sestavit žebříček a ten, který tento web pod tímto názvem zveřejňoval až do října 2026, ve skutečnosti načítal záznamy z úplně jiného režimu. Viz Běsnění.

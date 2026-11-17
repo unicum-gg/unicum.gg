@@ -1,6 +1,7 @@
 "use client";
 
 import { numberFormat } from "@/lib/format";
+import { languageToCountryCode } from "@unicum.gg/shared";
 
 import { useLocale } from "@onruntime/translations/react";
 import { languageDisplayName } from "@/lib/language-name";
@@ -14,7 +15,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import ROUTES from "@/constants/routes";
-import { languageToCountryCode } from "@/lib/language-flags";
 import type { Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
 
@@ -56,7 +56,7 @@ export function ClanLanguageSelect({
     <Select value={active ?? ALL} onValueChange={onChange}>
       <SelectTrigger
         size="sm"
-        className="h-8 w-48 bg-transparent text-xs dark:bg-transparent"
+        className="w-48 rounded-md bg-transparent py-0 text-xs data-[size=sm]:h-7 dark:bg-transparent"
       >
         <SelectValue />
       </SelectTrigger>
@@ -76,7 +76,7 @@ export function ClanLanguageSelect({
                     className="h-3 w-auto"
                   />
                 )}
-                <span>{languageDisplayName(lang.code, locale)}</span>
+                <span>{languageDisplayName(lang.code, locale, { standalone: true })}</span>
                 <span className="text-fd-muted-foreground/70 tabular-nums">
                   {numberFormat(locale).format(lang.clansCount)}
                 </span>

@@ -4,7 +4,7 @@
     "hide": "Paslēpt tērzēšanu",
     "show-streamers": "Rādīt straumētājus"
   },
-  "heading": "{name}: World of Tanks spēlētāju, klanu un tanku statistika",
+  "heading": "World of Tanks spēlētāju, klanu un tanku statistika vietnē {name}",
   "hide": "Paslēpt straumētājus",
   "player": "Spēlētājs",
   "stream-language": "Straumes valoda · {name}",
@@ -14,6 +14,7 @@
     "exit": "Iziet no teātra režīma"
   },
   "title": "Labākie spēlētāji, kas pašlaik straumē ·",
+  "title-short": "Tiešraidē ·",
   "viewer-count": "{count} skatītāji",
   "viewers": "Skatītāji",
   "watch": "Skatīties {nickname} Twitch platformā"

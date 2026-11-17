@@ -2,7 +2,7 @@
   "stat": "Statistik",
   "rows": {
     "battles": "Strider",
-    "tier": "Nivå",
+    "tier": "Avg nivå",
     "wins": "Vinster",
     "losses": "Förluster",
     "draws": "Oavgjorda",
@@ -20,7 +20,7 @@
     "experience": "Erfarenhet",
     "hit-rate": "Trefffrekvens",
     "personal-rating": "Spelarbetyg",
-    "wtr": "Rankning i World of Tanks",
+    "wtr": "World of Tanks-betyg",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

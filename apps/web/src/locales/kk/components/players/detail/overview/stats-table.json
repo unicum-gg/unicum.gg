@@ -2,9 +2,9 @@
   "stat": "Статистика",
   "rows": {
     "battles": "Соғыстар",
-    "tier": "Деңгей",
+    "tier": "Орташа деңгей",
     "wins": "Жеңістер",
-    "losses": "Жеңістер",
+    "losses": "Жеңілістер",
     "draws": "Тең ойындар",
     "survived": "Тірі қалған шайқастар",
     "destroyed": "Жойылған танктер",
@@ -20,7 +20,7 @@
     "experience": "Тәжірибе",
     "hit-rate": "Соғып алу пайызы",
     "personal-rating": "Жеке рейтинг",
-    "wtr": "World of Tanks Рейтинг",
+    "wtr": "World of Tanks рейтингі",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

@@ -13,6 +13,10 @@
       "label": "Discord bot",
       "description": "Statistikk for spiller, klan og stridsvogn som slash-kommandoer"
     },
+    "mod": {
+      "label": "Mod",
+      "description": "Vurderinger og språk direkte i World of Tanks"
+    },
     "mcp": {
       "label": "MCP-server",
       "description": "Koble til Claude, ChatGPT eller en MCP-klient"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Ordlista",
       "description": "Alle World of Tanks-begreper, forklart"
-    },
-    "support": {
-      "label": "Støtt oss",
-      "description": "Hold {name} gratis, åpen og reklamefri"
     }
   }
 }

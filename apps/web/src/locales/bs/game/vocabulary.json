@@ -13,6 +13,18 @@
     "story_mode": "Režim priče",
     "training": "Trening"
   },
+  "vehicle-modes": {
+    "travel": "Putovanje",
+    "siege": "Opsadni",
+    "rapid": "Brzi",
+    "single": "Pojedinačno",
+    "salvo": "Salva",
+    "standard": "Standard",
+    "calibrated": "Kalibrisano",
+    "full": "Potpuno",
+    "single-charge": "Pojedinačno punjenje",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Nasumične bitke",
     "skirmish": "Okršaj",
@@ -22,11 +34,21 @@
     "cw-x": "Klanovski ratovi X",
     "cw-viii": "Klanovski ratovi VIII",
     "cw-vi": "Klanovski ratovi VI",
-    "steel-hunter": "Čelik lovac",
-    "onslaught": "Ofenziva"
+    "onslaught": "Ofenziva",
+    "rampage": "Rampage",
+    "clan": "Bitke klana",
+    "company": "Kompanija tenkova",
+    "team": "Timske bitke",
+    "permanent-teams": "Trajni timovi",
+    "historical": "Historijske bitke"
+  },
+  "tank-modes": {
+    "globalmap": "Globalna mapa",
+    "ranked_10x10": "Rangirane bitke 10x10"
   },
   "stronghold-tiers": {
     "advances": "Napredovanja",
+    "t11": "Okršaj T11",
     "t10": "Okršaj T10",
     "t8": "Okršaj T8",
     "t6": "Okršaj T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Napredovanja",
+    "t11": "Okršaj XI",
     "t10": "Okršaj X",
     "t8": "Okršaj VIII",
     "t6": "Okršaj VI"
@@ -108,9 +131,14 @@
     "complete": "Završeno"
   },
   "onslaught-tiers": {
-    "legend": "Legenda",
+    "iron": "željezo",
+    "bronze": "bronza",
+    "silver": "srebro",
+    "gold": "Zlato",
     "champion": "Šampion",
-    "crest": "{mode} {tier}"
+    "legend": "Legenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Teški",
@@ -123,7 +151,7 @@
     "assault": "Jurišni",
     "break": "Probojni",
     "support": "Podrška",
-    "universal": "Svestrani",
+    "universal": "Svestran",
     "sniper": "Snajperski",
     "wheeled": "Točkaš"
   },
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks Rejting",
     "common-test": "Zajednički test",
     "tournaments": "Turniri"
+  },
+  "resources": {
+    "free-experience": "Slobodno iskustvo",
+    "combat-experience": "Borbeno iskustvo"
   },
   "marks": {
     "1": "1 Mark",

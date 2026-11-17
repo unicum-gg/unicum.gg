@@ -1,5 +1,7 @@
 {
-  "battles": "Bitev",
+  "alias": "(jako {nickname})",
+  "alias-with-clan": "(jako {nickname} {clan})",
+  "battles": "Bitvy",
   "player": "Hráč",
   "registered-as": "Registrováno jako {nickname}",
   "team-captain": "Kapitan týmu",

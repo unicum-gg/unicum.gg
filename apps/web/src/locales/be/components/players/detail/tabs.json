@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Агляд",
     "tanks": "Танкі",
+    "battles": "Бої",
     "sessions": "Сесіі",
     "achievements": "Дасягненьні",
     "tournaments": "Турніры",
     "value": "Значэнне"
   },
   "section-count": "{section} ({count})",
-  "beta": "бэта"
+  "beta": "бэта",
+  "battles-private": "Прыватны спіс"
 }

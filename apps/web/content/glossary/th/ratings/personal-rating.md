@@ -1,5 +1,5 @@
 ---
-term: Personal Rating
+term: ลำดับส่วนตัว
 aliases:
   - global rating
   - wg rating
@@ -13,6 +13,7 @@ anchors:
   labels:
     - Personal rating
     - Global rating
+    - PR
 ---
 
 คะแนนส่วนตัวที่ Wargaming สร้างขึ้น ถูกแสดงในเกมและบนพอร์ทัล ซึ่งจะเพิ่มขึ้นตามจำนวนการต่อสู้ที่เล่น รวมถึงการแสดงผลลัพธ์ของผู้เล่นเอง

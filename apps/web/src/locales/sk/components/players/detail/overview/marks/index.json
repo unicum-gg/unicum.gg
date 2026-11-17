@@ -10,12 +10,13 @@
   "mastery": {
     "title": "Značky majstrovstva",
     "description": "Vozidlá podľa najlepšieho získaného odznaku. Odznak vychádza z jednej bitky, nie z priemeru. Hra ho udeľuje podľa skúseností získaných v jednej bitke v porovnaní s výsledkami regiónu na danom vozidle.",
-    "note": "Počet vozidiel s odznakom Tankové eso: {aces} z {garage}.",
-    "note-share": "Počet vozidiel s odznakom Tankové eso: {aces} z {garage} ({percent} % garáže)."
+    "note": "{aces} z {garage} vozidiel má titul Jazdec elitných tankov.",
+    "note-share": "{aces} z {garage} vozidiel má titul Jazdec elitných tankov ({percent} % garáže)."
   },
   "reach": {
-    "heading": "Výkon nad úrovňou znaku na hlavni",
-    "description": "Vozidlá, ktorých kombinované poškodenie už prekračuje hranicu znaku, ktorý ešte nemajú. Odznak zobrazuje toto kombinované poškodenie a jeho farba zodpovedá prekonanému znaku."
+    "heading": "Nad vrstico, brez značke",
+    "description": "Vozidlá, ktorých kombinované poškodenie už prekračuje hranicu znaku, ktorý ešte nemajú. Odznak zobrazuje toto kombinované poškodenie a jeho farba zodpovedá prekonanému znaku.",
+    "all-vehicles": "Porovnať vsako vozilo s prahovými vrednostmi za značka"
   },
   "none": "Žiadny"
 }

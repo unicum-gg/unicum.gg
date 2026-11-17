@@ -4,6 +4,7 @@
   "could-not-withdraw-that-try-again-in-a-momen": "Không thể rút đánh giá đó. Hãy thử lại sau giây lát.",
   "hide-the-detailed-axes": "Ẩn các trục chi tiết",
   "not-enough-battles": "Bạn chưa chơi xe tăng này đủ nhiều để lượt bình chọn được tính.",
+  "publish-without-my-name": "Đăng mà không có tên của tôi. Các trận đấu, tỷ lệ thắng và chỉ số đánh giá của bạn trên xe tăng này vẫn hiển thị, đó là điều khiến một đánh giá đáng để đọc.",
   "published-once-read": "Sẽ được đăng sau khi người kiểm duyệt đọc. Số sao của bạn được tính ngay.",
   "rate-it-in-detail": "Đánh giá chi tiết (tùy chọn)",
   "review": {
@@ -14,8 +15,9 @@
     "rejected": "Đã lưu đánh giá. Đánh giá trước đó của bạn chưa được đăng, nên chỉ số sao được tính.",
     "closed": "Đã lưu đánh giá. Ý kiến bằng văn bản hiện đang đóng, nên phần văn bản không được giữ lại."
   },
+  "review-length": "Đánh giá của bạn cần có từ {min} đến {max} ký tự.",
   "save-failed": "Không thể lưu. Hãy thử lại sau giây lát.",
-  "say-why-optional": "Nêu lý do (tùy chọn)",
+  "say-why-optional": "Nêu lý do (không bắt buộc)",
   "signed-with": "Được ký với {battles} trận đấu của bạn",
   "submit-my-rating": "Gửi đánh giá của tôi",
   "too-many-edits": "Bạn đã chỉnh sửa quá nhiều cùng lúc. Hãy chờ một phút.",

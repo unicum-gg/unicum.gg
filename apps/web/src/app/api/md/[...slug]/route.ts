@@ -40,9 +40,19 @@ function countTokens(text: string): number | null {
 /**
  * Point an internal page link at its Markdown rendering so the document stays
  * navigable in Markdown. Leaves external links, protocol-relative URLs,
- * anchors, other schemes (`mailto:`, …) and paths that already carry a file
- * extension (`/sitemap.xml`, an existing `.md`) untouched. Query strings and
- * hashes are preserved.
+ * anchors and other schemes (`mailto:`, …) untouched. A path that already
+ * carries a file extension (`/sitemap.xml`, an existing `.md`) keeps its own
+ * address rather than gaining a second `.md`. Query strings and hashes are
+ * preserved.
+ *
+ * Every internal link comes out ABSOLUTE. This document is read away from the
+ * site that serves it: a model is handed the text and nothing says what host
+ * the paths in it hang off, so a reader that wants to follow one has to
+ * rebuild the address itself. Claude's will not open an address it worked out
+ * rather than read (its fetch tool takes only URLs present in the context),
+ * so `/llms.txt` at the foot of every page — a link WE put there — failed for
+ * it while the file answered 200 to everything else. Relative links cost a
+ * browser nothing and cost these readers the link.
  */
 function toMarkdownHref(href: string): string {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
@@ -53,9 +63,26 @@ function toMarkdownHref(href: string): string {
 
   const clean = pathPart.endsWith("/") ? pathPart.slice(0, -1) : pathPart;
   const lastSegment = clean.slice(clean.lastIndexOf("/") + 1);
-  if (lastSegment.includes(".")) return href;
+  if (lastSegment.includes(".")) return `${APP.URL}${href}`;
 
-  return `${markdownPath(pathPart)}${suffix}`;
+  return `${APP.URL}${markdownPath(pathPart)}${suffix}`;
+}
+
+/**
+ * An asset's address, made absolute for the reason the links above are: the
+ * document is read away from the host that serves it, so a path alone names
+ * nothing a reader can fetch.
+ *
+ * Unlike a link, an image is not pointed at a Markdown twin, having none, so
+ * this only adds the origin. `/_next/image?url=...` is left as the address it
+ * is: that is the optimizer the page itself points at, it answers any caller,
+ * and rewriting it to the source it wraps would publish an address the page
+ * does not use. Anything already absolute, protocol-relative or a `data:` URI
+ * is left alone.
+ */
+function toAbsoluteSrc(src: string): string {
+  if (!src.startsWith("/") || src.startsWith("//")) return src;
+  return `${APP.URL}${src}`;
 }
 
 /**
@@ -67,9 +94,9 @@ function indexesSection(): string {
   return [
     "## Indexes",
     "",
-    "- [llms.txt](/llms.txt): the API, the MCP server and the other machine-readable surfaces.",
-    "- [llms-full.txt](/llms-full.txt): the same, with every endpoint's parameters inline.",
-    "- [sitemap.md](/sitemap.md): every section of the site, down to the individual pages.",
+    `- [llms.txt](${APP.URL}/llms.txt): the API, the MCP server and the other machine-readable surfaces.`,
+    `- [llms-full.txt](${APP.URL}/llms-full.txt): the same, with every endpoint's parameters inline.`,
+    `- [sitemap.md](${APP.URL}/sitemap.md): every section of the site, down to the individual pages.`,
   ].join("\n");
 }
 
@@ -117,10 +144,19 @@ function navigationSection(document: ParsedNode): string {
 function markdownHeaders(
   markdown: string,
   canonicalPath: string | null,
+  asked: boolean,
 ): Record<string, string> {
   const headers: Record<string, string> = {
-    "Content-Type": "text/markdown; charset=utf-8",
+    // Markdown to a reader that asked for Markdown, plain text to one that
+    // only asked for the `.md` address. Both get the same bytes.
+    "Content-Type": asked
+      ? "text/markdown; charset=utf-8"
+      : "text/plain; charset=utf-8",
     "Cache-Control": "s-maxage=3600, stale-while-revalidate=86400",
+    // The type depends on what was asked for, and these are cached for an
+    // hour at the edge: without this a reader would be served the variant
+    // built for the other one.
+    Vary: "Accept",
     // Setting `Link` here replaces the one `next.config.ts` puts on every route,
     // so the discovery targets are appended rather than inherited (the config's
     // rule excludes these paths for that reason).
@@ -134,6 +170,60 @@ function markdownHeaders(
   const tokenCount = countTokens(markdown);
   if (tokenCount !== null) headers["x-markdown-tokens"] = String(tokenCount);
   return headers;
+}
+
+// A page can send the reader somewhere else before it answers: a tank asked
+// for by numeric id or in the wrong case goes to its canonical slug, a tab a
+// tank has nothing for falls back to the first one it has. Three redirects is
+// more than any of those chains.
+const MAX_HOPS = 3;
+
+/**
+ * The page behind a URL, following the redirects it answers with.
+ *
+ * `fetch` is asked NOT to follow them and they are followed here instead,
+ * because what a redirect leaves behind matters: the query string. A page
+ * redirects to a path alone (`/eu/tanks/is-7`), so a `?setup=...` or a `?tab=`
+ * asked for would be dropped by an automatic follow, and the Markdown would be
+ * of a different page than the one requested. It is carried over here.
+ *
+ * A relative `Location` is what the site's own redirects send, which is why
+ * each hop is resolved against the URL it came from.
+ */
+async function fetchFollowing(url: string, accept: string): Promise<Response> {
+  let at = url;
+  for (let hop = 0; hop <= MAX_HOPS; hop++) {
+    const response = await fetch(at, {
+      headers: { Accept: accept },
+      cache: "no-store",
+      redirect: "manual",
+    });
+    const location = response.headers.get("location");
+    if (!location || response.status < 300 || response.status >= 400) {
+      return response;
+    }
+    const next = new URL(location, at);
+    if (!next.search) next.search = new URL(at).search;
+    at = next.toString();
+  }
+  return new Response(null, { status: 508 });
+}
+
+/**
+ * Whether the reader asked for Markdown itself, rather than for the address.
+ *
+ * `Accept: text/markdown` is a reader saying it reads Markdown, so it is
+ * answered with `text/markdown`, which is what the convention asks of a page
+ * serving agents and what a conformance check looks for.
+ *
+ * The `.md` suffix says nothing of the sort: it is a path, and the reader
+ * behind it may have no idea what to do with that type. ChatGPT's does not --
+ * it refuses the response as non-renderable and reports a bare "failed to
+ * fetch" -- and it is one of the readers this mod's links are handed to. A
+ * path alone is therefore answered as plain text, which every reader takes.
+ */
+function wantsMarkdownType(request: Request): boolean {
+  return (request.headers.get("accept") || "").includes("text/markdown");
 }
 
 /**
@@ -165,10 +255,10 @@ export async function GET(
 
   let response: Response;
   try {
-    response = await fetch(`${origin}/${path}${sitemap ? ".xml" : ""}${search}`, {
-      headers: { Accept: sitemap ? "application/xml" : "text/html" },
-      cache: "no-store",
-    });
+    response = await fetchFollowing(
+      `${origin}/${path}${sitemap ? ".xml" : ""}${search}`,
+      sitemap ? "application/xml" : "text/html",
+    );
   } catch {
     return new Response("Upstream fetch failed", { status: 502 });
   }
@@ -185,7 +275,9 @@ export async function GET(
     );
     // No canonical: a sitemap's Markdown rendering duplicates an XML file, not
     // a page, and nothing else says what it says.
-    return new Response(markdown, { headers: markdownHeaders(markdown, null) });
+    return new Response(markdown, {
+      headers: markdownHeaders(markdown, null, wantsMarkdownType(request)),
+    });
   }
 
   const html = await response.text();
@@ -209,6 +301,13 @@ export async function GET(
     if (href) anchor.setAttribute("href", toMarkdownHref(href));
   }
 
+  // And the pictures with them, or a reader is handed a vehicle's render, its
+  // nation and its class as paths off a host the document never names.
+  for (const image of content.querySelectorAll("img[src]")) {
+    const src = image.getAttribute("src");
+    if (src) image.setAttribute("src", toAbsoluteSrc(src));
+  }
+
   const markdown = [
     turndown.turndown(content.innerHTML),
     navigationSection(document),
@@ -219,6 +318,6 @@ export async function GET(
   // The page this is a rendering of, without the query string, so it matches the
   // `canonical` its own metadata declares.
   return new Response(markdown, {
-    headers: markdownHeaders(markdown, `/${path}`),
+    headers: markdownHeaders(markdown, `/${path}`, wantsMarkdownType(request)),
   });
 }

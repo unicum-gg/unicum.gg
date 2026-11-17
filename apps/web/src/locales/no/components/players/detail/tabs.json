@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Oversikt",
     "tanks": "Kjøretøy",
+    "battles": "Kamper",
     "sessions": "Økter",
     "achievements": "Utmerkelser",
     "tournaments": "Turneringer",
     "value": "Verdi"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Skjult liste"
 }

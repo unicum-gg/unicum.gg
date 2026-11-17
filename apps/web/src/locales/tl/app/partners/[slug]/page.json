@@ -1,0 +1,17 @@
+{
+  "creator-kit": "Kit ng creator",
+  "your-visuals": "Mga visual mo para sa <accent>{NAME}</accent>",
+  "sized-the-way-twitch-expects-them-ready-to-u": "May sukat ayon sa inaasahan ng Twitch, handang gamitin. Ang link mo ay {URL}, at humahantong ito sa sarili mong pahina sa website.",
+  "title": "Kit ng creator ni {NAME}",
+  "description": "Mga visual ng unicum.gg para kay {NAME}: overlay para sa stream, panel na maaaring i-click, at offline screen, handang gamitin.",
+  "overlay": "Overlay",
+  "overlay-hint": "Idagdag ito sa OBS bilang pinagmumulang Image. Transparent ang background. Nagbibigay ng espasyo ang kanang sulok sa itaas para sa webcam, minimapa, at panel ng pinsala.",
+  "overlay-compact": "Overlay, compact na bersyon",
+  "overlay-compact-hint": "Pareho ito, pero walang logo at 36px na mas makitid, kung masyadong malaki ang unang bersyon.",
+  "panel": "Panel",
+  "panel-hint": "Gamitin ito bilang panel sa ilalim ng iyong stream, na nakaturo sa iyong link. Ito lamang ang visual na maaaring i-click talaga ng sinuman.",
+  "offline": "Offline screen",
+  "offline-hint": "Ipinapakita sa iyong channel habang hindi ka nag-i-stream.",
+  "offline-qr": "Offline screen na may QR code",
+  "offline-qr-hint": "Pareho ito, pero may QR code na maaaring i-scan. Gamitin lamang ito sa screen na ito, dahil sa loob ng video stream, nagiging hindi mababasa ang QR code dahil sa compression."
+}

@@ -1,10 +1,12 @@
-import { ratingMetricFromCookie } from "@unicum.gg/shared";
+import { parseTierFloor, ratingMetricFromCookie } from "@unicum.gg/shared";
 import { jsonResponse } from "@/services/openapi/json-response";
 import * as S from "@/services/openapi/schemas";
 import {
   getTopPlayersByMetric,
   TopPlayersPeriod,
 } from "@unicum.gg/core/wargaming/wot/players/top";
+import { isRecentPeriod } from "@unicum.gg/core/wargaming/wot/players/top/period-ratings";
+import { getPeriodBoard } from "@unicum.gg/core/wargaming/wot/players/top/period-board";
 import { getTopPlayersByLanguage } from "@/services/wargaming/wot/players/top/by-language";
 import { attachPlayerBadges } from "@/services/players/attach-badges";
 import { isRegion } from "@unicum.gg/wargaming";
@@ -58,10 +60,27 @@ async function GET__perf(
   const strict = url.searchParams.get("strict") === "true";
 
   try {
+    // A recent window reads its own materialized pool, which carries the
+    // inferred languages, so it filters by language exactly like the lifetime
+    // board does below, over every account the window ranks.
+    if (isRecentPeriod(period)) {
+      const { results, computedAt } = await getPeriodBoard(region, {
+        metric,
+        period,
+        minTier: parseTierFloor(url.searchParams.get("min_tier")),
+        language: lang,
+        strict,
+        limit,
+      });
+      return jsonResponse(TopPlayersResponse, {
+        results: await attachPlayerBadges(region, results),
+        computed_at: computedAt?.toISOString() ?? null,
+      });
+    }
     if (lang || withLanguages) {
-      // Language boards are lifetime WNX rankings scoped to clans declaring
-      // the language (`strict` = the clan declares only that one).
-      const results = await getTopPlayersByLanguage(
+      // The lifetime language board, scoped to clans declaring the language
+      // (`strict` = the clan declares only that one).
+      const { results, computedAt } = await getTopPlayersByLanguage(
         region,
         metric,
         lang,
@@ -70,7 +89,7 @@ async function GET__perf(
       );
       return jsonResponse(TopPlayersResponse, {
         results: await attachPlayerBadges(region, results),
-        computed_at: null,
+        computed_at: computedAt?.toISOString() ?? null,
       });
     }
     const { results, computedAt } = await getTopPlayersByMetric(

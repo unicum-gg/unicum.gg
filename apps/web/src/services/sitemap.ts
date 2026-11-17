@@ -14,14 +14,12 @@ import {
   clansByRegion,
   playersByRegion,
   tournamentsByRegion,
-} from "@unicum.gg/shared";
-import { listTanks } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
-import { REGIONS, Region } from "@unicum.gg/wargaming";
-import {
   capabilityForPath,
   RegionCapability,
   regionHas,
 } from "@unicum.gg/shared";
+import { listTanks } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
+import { REGIONS, Region } from "@unicum.gg/wargaming";
 
 /**
  * URLs per sitemap file.
@@ -94,22 +92,30 @@ export type RegionCounts = Record<
   { clans: number; players: number; tanks: number; tournaments: number }
 >;
 
+// A section the region does not serve counts zero rather than being queried:
+// its table may not even exist there, and a count of zero is also what makes
+// the index emit no stream for it, so the two follow from one check.
+const counted = (
+  region: Region,
+  capability: RegionCapability,
+  run: () => Promise<number>,
+) => (regionHas(region, capability) ? run() : Promise.resolve(0));
+
 export async function getSitemapCounts(): Promise<RegionCounts> {
   // Per-region counts so each region gets its own sitemap stream — Google can
   // crawl them in parallel and a small region (Asia) isn't blocked behind a
   // big one (EU).
-  // A section the region does not serve counts zero rather than being queried:
-  // its table may not even exist there, and a count of zero is also what makes
-  // the index emit no stream for it, so the two follow from one check.
-  const counted = (region: Region, capability: RegionCapability, run: () => Promise<number>) =>
-    regionHas(region, capability) ? run() : Promise.resolve(0);
   const counts = await Promise.all(
     REGIONS.map(async (region) => {
       const [clans, players, tanks, tournaments] = await Promise.all([
         counted(region, RegionCapability.Clans, () =>
           db
             .execute<{ count: string }>(
-              sql`SELECT COUNT(*)::text AS count FROM ${clansByRegion[region]}`,
+              // Live clans only, matching the stream's own filter: a disbanded
+              // clan keeps an archive page but it is deliberately not submitted
+              // for indexing, and the two halves have to agree or the index
+              // advertises sitemaps the paged route answers 404 for.
+              sql`SELECT COUNT(*)::text AS count FROM ${clansByRegion[region]} WHERE is_disbanded = false`,
             )
             .then((rows) => Number(rows[0]?.count ?? 0)),
         ),
@@ -121,16 +127,14 @@ export async function getSitemapCounts(): Promise<RegionCounts> {
             .then((rows) => Number(rows[0]?.count ?? 0)),
         ),
         // Tanks come from the bounded catalogue, not a DB table.
-        counted(region, RegionCapability.Encyclopedia, () =>
-          listTanks(region).then((t) => t.length),
-        ),
+        listTanks(region).then((t) => t.length),
         // Only the mirrored ones: a catalogue row whose bracket has not been
         // read yet renders an empty page, and the sitemap must not offer one.
         counted(region, RegionCapability.Tournaments, () =>
           db
             .execute<{ count: string }>(
               sql`SELECT COUNT(*)::text AS count FROM ${tournamentsByRegion[region]}
-                WHERE detail_synced_at IS NOT NULL`,
+                  WHERE detail_synced_at IS NOT NULL`,
             )
             .then((rows) => Number(rows[0]?.count ?? 0)),
         ),

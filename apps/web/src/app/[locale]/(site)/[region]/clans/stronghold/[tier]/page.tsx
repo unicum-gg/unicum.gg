@@ -5,7 +5,14 @@ import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { isRegion, REGION_LABEL } from "@unicum.gg/wargaming";
-import { RegionCapability, STRONGHOLD_MIN_BATTLES, StrongholdPeriod, StrongholdTier, regionsWith } from "@unicum.gg/shared";
+import {
+  RegionCapability,
+  regionsWith,
+  STRONGHOLD_MIN_BATTLES,
+  StrongholdPeriod,
+  StrongholdTier,
+} from "@unicum.gg/shared";
+import { withDictionaries } from "@/components/dictionaries";
 
 function parseTier(tier: string): StrongholdTier {
   return (Object.values(StrongholdTier) as string[]).includes(tier)
@@ -62,12 +69,17 @@ export async function generateMetadata({
   });
 }
 
-export default async function RegionStrongholdPage({
+async function RegionStrongholdPage({
   params,
 }: {
-  params: Promise<{ region: string; tier: string }>;
+  params: Promise<{ locale: string; region: string; tier: string }>;
 }) {
   const { region, tier } = await params;
   if (!isRegion(region)) notFound();
   return <StrongholdLeaderboardPage region={region} tierParam={tier} />;
 }
+
+export default withDictionaries(
+  "[locale]/(site)/[region]/clans/stronghold/[tier]",
+  RegionStrongholdPage,
+);

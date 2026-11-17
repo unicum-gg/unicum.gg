@@ -14,6 +14,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type {
   MirrorModel,
 } from "@unicum.gg/wargaming";
+import { piecesOf } from "@unicum.gg/wargaming";
 
 import { partOf } from "./decals";
 import { studio } from "./lighting";
@@ -23,6 +24,7 @@ import { runningGear } from "./running-gear";
 import { materialShop, type Brush } from "./materials";
 import { layBelts } from "./belts";
 import { mechanism, type Animated } from "./mechanism";
+import { mendPositions } from "./mending";
 
 /** The groups the pieces hang off, shared with whatever else draws this vehicle
  * so a turret keeps pointing where it was when the view changes. */
@@ -152,7 +154,7 @@ export async function loadVisual({
     { renderer, model, root, fresh, definition },
     brush,
   );
-  const { texture, material, materials, painted, surfaces, arriving } = shop;
+  const { texture, material, materials, painted, surfaces, arriving, upgradeDetail } = shop;
 
 
   // A vehicle ships several turrets and guns, one per module a player can
@@ -164,26 +166,19 @@ export async function loadVisual({
   // two meet here: choose the E 100's 15 cm gun and the viewer draws `Gun_06`.
   // Falls back to the first of each, which is the stock loadout and is what a
   // page with no choice made on it shows.
-  const names = Object.keys(model.pieces).sort();
-  const chosen = (slot: keyof Mounted) => {
-    const key = mounted?.[slot];
-    const piece = key ? model.modules?.[key] : undefined;
-    return piece && model.pieces[piece] ? piece : undefined;
-  };
-  const first = (prefix: string) => {
-    const slot =
-      prefix === "Gun" ? "gun" : prefix === "Turret" ? "turret" : prefix === "Chassis" ? "chassis" : null;
-    return (slot ? chosen(slot) : undefined) ?? names.find((n) => n.startsWith(prefix));
-  };
-  const pieces = [
-    first("Hull"),
-    first("Chassis"),
-    first("Turret"),
-    first("Gun"),
-  ].filter((n): n is string => n !== undefined);
+  // **The same rule the page preloads from**, rather than a second copy of it.
+  // The server names these files in the markup so they are on their way before
+  // this runs, and a selection that drifts by one piece is not an error anybody
+  // sees: the browser fetches what was asked for, this asks for something else,
+  // and the bytes are paid for twice.
+  const pieces = piecesOf(model, mounted);
+  const first = (prefix: string) => pieces.find((n) => n.startsWith(prefix));
 
   const parts: THREE.Object3D[] = [];
   let triangles = 0;
+  // Vertices the client shipped with no position, folded onto one that has
+  // one. Counted for the log rather than acted on: see `mendPositions`.
+  let mended = 0;
   const parentFor = (name: string) => {
     if (name.startsWith("Chassis") || name.startsWith("Wheel"))
       return mounts.scene;
@@ -224,6 +219,7 @@ export async function loadVisual({
     let index = 0;
     gltf.scene.traverse((o) => {
       if (!isMesh(o)) return;
+      mended += mendPositions(o.geometry);
       o.material = material(model.materials[order[index++] ?? -1]);
       o.castShadow = true;
       o.receiveShadow = true;
@@ -277,6 +273,12 @@ export async function loadVisual({
     triangles,
     links,
     pieces,
+    /**
+     * Vertices the client shipped with no position, folded onto one that has
+     * one. Zero on all but a handful of pieces, and worth reading when a
+     * vehicle looks wrong: see `mendPositions`.
+     */
+    mended,
 
     /**
      * The mechanism this vehicle works, for the handful that have one.
@@ -343,6 +345,15 @@ export async function loadVisual({
     kneel: gear.kneel,
     /** Run the gear as though the tank had travelled this far. */
     roll: gear.roll,
+    /**
+     * Fetch the nation's detail atlas, now that the vehicle is standing.
+     *
+     * The 6 MB it weighs is worth nothing at the framing the hero gives (see
+     * `withDetail`), so it is asked for after rather than during: the meshes and
+     * the albedo get the whole connection to themselves, and the grain the
+     * vehicle was raised on is replaced when it lands.
+     */
+    upgradeDetail,
     /** Whether the mirror has a high-definition set for this vehicle. */
     hasHd: model.materials.some((m) =>
       Object.values(m.textures ?? {}).some((t) => t.hd),

@@ -3,24 +3,23 @@
 import { useFormat } from "@/hooks/use-format";
 import { statLabel } from "@/components/stat-label";
 
-import {
-  CaretDownIcon,
-  CaretUpDownIcon,
-  CaretUpIcon,
-} from "@phosphor-icons/react";
 import Link from "@/components/link";
 import { useRouter } from "@/hooks/use-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toRoman } from "roman-numerals";
 import ROUTES from "@/constants/routes";
-import { DEFAULT_RATING_METRIC, isRatingMetric, RatingMetric, type PlayerTankRow } from "@unicum.gg/shared";
-import STORAGE from "@/constants/storage";
-import { useCookie } from "@/hooks/use-cookie";
+import {
+  DEFAULT_TANK_BATTLE_MODE,
+  isRatedTankMode,
+  type PlayerTankRow,
+  type TankBattleMode,
+} from "@unicum.gg/shared";
+import { withTankMode } from "@/hooks/use-tank-mode";
+import { useRatingMetric } from "@/hooks/use-rating-metric";
 import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
@@ -28,32 +27,40 @@ import { NationFlag } from "@/components/tanks/nation-flag";
 import {
   PLAYER_COLUMNS,
   PLAYER_COLUMN_BY_KEY,
+  PLAYER_RANGE_COLUMNS,
   PlayerColumnSelector,
-  ratingForMetric,
+  type PlayerSortCtx,
   COMPACT_COLUMN_KEYS,
+  RATING_COLUMN_KEY,
   usePlayerColumns,
 } from "@/components/players/detail/tanks/vehicle-columns";
+import {
+  MarkTargetSelect,
+  useMarkTarget,
+} from "@/components/players/detail/tanks/mark-target-select";
 import { TankIcon } from "@/components/tanks/tank-icon";
 import { TankopediaHeaderIcon } from "@/components/tanks/tankopedia-header-icon";
 import { VehicleTypeIcon } from "@/components/tanks/vehicle-type-icon";
 import { TablePager, usePagination } from "@/components/table-pager";
-import { metricLabel } from "@/components/tanks/perf-columns";
 import { TankFilterBar } from "@/components/tanks/tank-filter-bar";
-import { type RangeColumn, useTankFilters } from "@/hooks/use-tank-filters";
+import {
+  GarageState,
+  type RangeColumn,
+  useTankFilters,
+} from "@/hooks/use-tank-filters";
+import { GarageBadge } from "@/components/players/detail/tanks/garage-badge";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { GlossaryHeadTooltip } from "@/components/glossary/head-tooltip";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import type { Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
+import { useStatLabels } from "@/hooks/use-stat-labels";
 import { FilterSubject } from "@/components/filter-subject";
-
-enum SortDirection {
-  Asc = "asc",
-  Desc = "desc",
-}
-
-type SortState = { key: string; direction: SortDirection } | null;
+import {
+  SortDirection,
+  SortableHead,
+  type SortState,
+} from "@/components/tanks/sortable-head";
 
 const TYPE_ABBR: Record<string, string> = {
   heavyTank: "HT",
@@ -66,7 +73,7 @@ const TYPE_ABBR: Record<string, string> = {
 function sortValue(
   row: PlayerTankRow,
   key: string,
-  metric: RatingMetric,
+  ctx: PlayerSortCtx,
 ): number | string {
   switch (key) {
     case "nation":
@@ -78,7 +85,7 @@ function sortValue(
     case "name":
       return row.name.toLowerCase();
     default:
-      return PLAYER_COLUMN_BY_KEY[key]?.sortValue(row, metric) ?? -1;
+      return PLAYER_COLUMN_BY_KEY[key]?.sortValue(row, ctx) ?? -1;
   }
 }
 
@@ -86,86 +93,17 @@ function compareRows(
   a: PlayerTankRow,
   b: PlayerTankRow,
   state: SortState,
-  metric: RatingMetric,
+  ctx: PlayerSortCtx,
 ): number {
   // Default: most battles first.
   if (!state) return b.battles - a.battles;
   const mul = state.direction === SortDirection.Asc ? 1 : -1;
-  const av = sortValue(a, state.key, metric);
-  const bv = sortValue(b, state.key, metric);
+  const av = sortValue(a, state.key, ctx);
+  const bv = sortValue(b, state.key, ctx);
   if (typeof av === "string" && typeof bv === "string") {
     return mul * av.localeCompare(bv);
   }
   return mul * ((av as number) - (bv as number));
-}
-
-function SortableHead({
-  col,
-  state,
-  onToggle,
-  align = "start",
-  hideOnMobile,
-  headClassName,
-  tooltip,
-  children,
-}: {
-  col: string;
-  state: SortState;
-  onToggle: (key: string) => void;
-  align?: "start" | "center" | "end";
-  hideOnMobile?: boolean;
-  headClassName?: string;
-  tooltip?: string;
-  children: React.ReactNode;
-}) {
-  const active = state?.key === col;
-  const Icon = active
-    ? state.direction === SortDirection.Asc
-      ? CaretUpIcon
-      : CaretDownIcon
-    : CaretUpDownIcon;
-  const button = (
-    <button
-      type="button"
-      onClick={() => onToggle(col)}
-      className={cn(
-        "flex w-full cursor-pointer items-center gap-1.5 px-3 py-2 text-left font-medium select-none hover:text-foreground",
-        align === "center" && "justify-center",
-        align === "end" && "justify-end",
-        active ? "text-foreground" : "",
-      )}
-    >
-      {/* `data-head-label` is what the tooltip measures: it shows the full
-            heading only when the column really cut it. */}
-      <span data-head-label className="truncate">
-        {children}
-      </span>
-      <Icon
-        weight="bold"
-        className={cn("size-3.5 shrink-0", active ? "opacity-100" : "opacity-40")}
-      />
-    </button>
-  );
-  return (
-    <TableHead
-      className={cn(
-        "p-0",
-        hideOnMobile && styles.hiddenColumn,
-        headClassName,
-      )}
-    >
-      {/* The heading the reader sees when it is words, the tooltip when it is
-          an icon: the nation, class and tier columns show a glyph, and their
-          tip is the one place their name is written. */}
-      <GlossaryHeadTooltip
-        label={typeof children === "string" ? children : undefined}
-        fallbackLabel={tooltip}
-        tip={tooltip}
-      >
-        {button}
-      </GlossaryHeadTooltip>
-    </TableHead>
-  );
 }
 
 export function PlayerTanksTable({
@@ -173,6 +111,7 @@ export function PlayerTanksTable({
   nickname,
   vehicles,
   selectedSlug,
+  mode = DEFAULT_TANK_BATTLE_MODE,
 }: {
   region: Region;
   nickname: string;
@@ -180,9 +119,15 @@ export function PlayerTanksTable({
   /** The vehicle whose record is open beside the table, highlighted here so the
    * two halves agree on what is being read. */
   selectedSlug?: string | null;
+  /** The battle mode these rows describe. Three things read it: an empty list
+   * means something different under a mode (a player with 215 vehicles and no
+   * Skirmish among them has not "played no tanks yet"), the WN column comes off
+   * outside Random (`TANK_MODES_RATED`), and every row carries it onto the
+   * record it opens so the panel lands on the same mode. */
+  mode?: TankBattleMode;
 }) {
   const { num } = useFormat();
-  const { t: tStats } = useTranslation("components/stat-labels");
+  const { t: tStats } = useStatLabels();
   const { t } = useTranslation("components/players/detail/tanks/table");
   const { t: tTable } = useTranslation("components/tanks/table");
   // The columns are module constants, so the strings their cells render come
@@ -191,38 +136,62 @@ export function PlayerTanksTable({
     "components/players/detail/tanks/vehicle-columns",
   );
   const router = useRouter();
-  const [storedRating] = useCookie(
-    STORAGE.COOKIES.RATING,
-    DEFAULT_RATING_METRIC,
-  );
-  const metric: RatingMetric = isRatingMetric(storedRating)
-    ? storedRating
-    : DEFAULT_RATING_METRIC;
+  // Per vehicle, so WN only: a PR or WTR reader reads WNX (see
+  // `RatingMetric`).
+  const { wnMetric: metric } = useRatingMetric();
   const [sort, setSort] = useState<SortState>({
     key: "battles",
     direction: SortDirection.Desc,
   });
+  const { target: markTarget, pinned: markPinned } = useMarkTarget();
+  const sortCtx: PlayerSortCtx = useMemo(
+    () => ({ metric, markTarget }),
+    [metric, markTarget],
+  );
+  // A link that names a mark is asking "which of these could I take there", so
+  // the table opens on that answer rather than on the battle count. Once only,
+  // like the filters' own seed from the URL: re-applying it would undo the
+  // reader's next column click, and changing the target afterwards is a change
+  // of bar rather than a new question.
+  const seededSort = useRef(false);
+  useEffect(() => {
+    if (seededSort.current || !markPinned) return;
+    seededSort.current = true;
+    setSort({ key: "markReach", direction: SortDirection.Desc });
+  }, [markPinned]);
+  const rated = isRatedTankMode(mode);
+  const filteredByMode = mode !== DEFAULT_TANK_BATTLE_MODE;
+  // A reader who sorted by rating and then picked a mode would be left sorting
+  // on a column that is gone and holds nothing. The stored sort is untouched,
+  // so going back to Random restores it. Memoized because the fallback is a
+  // fresh object and the sort below lists it as a dependency: rebuilt every
+  // render, it would re-sort up to 655 rows on every keystroke in the filters.
+  const effectiveSort = useMemo(
+    () =>
+      !rated && sort?.key === RATING_COLUMN_KEY
+        ? { key: "battles", direction: SortDirection.Desc }
+        : sort,
+    [rated, sort],
+  );
   const [visibleKeys] = usePlayerColumns();
 
-  // Numeric columns the min/max range filter can target (the rating column
-  // follows the selected metric, like the table's own rating column).
+  // Numeric columns the min/max range filter can target, taken from the columns
+  // themselves so a new one arrives in the filter the day it is added rather
+  // than whenever somebody notices. Labels follow the same headings as the
+  // table, which is what makes the two name the same thing: both the rating and
+  // the mark column rename themselves after the reader's own choice.
   const rangeCols: RangeColumn<PlayerTankRow>[] = useMemo(
-    () => [
-      { key: "battles", label: "Battles", value: (r) => r.battles },
-      { key: "avgDamage", label: "Avg damage", value: (r) => r.avgDamage },
-      { key: "avgXp", label: "Avg XP", value: (r) => r.avgXp },
-      {
-        key: "winrate",
-        label: "WR %",
-        value: (r) => (r.winrate != null ? r.winrate * 100 : null),
-      },
-      {
-        key: "rating",
-        label: metricLabel(metric),
-        value: (r) => ratingForMetric(r, metric),
-      },
-    ],
-    [metric],
+    () =>
+      PLAYER_RANGE_COLUMNS
+        // Dropped outside Random: a min/max over a column of nulls filters
+        // everything out the moment anybody touches it.
+        .filter((c) => rated || c.key !== RATING_COLUMN_KEY)
+        .map((c) => ({
+          key: c.key,
+          label: c.header ? c.header(sortCtx) : c.label,
+          value: (r: PlayerTankRow) => c.rangeValue(r, sortCtx),
+        })),
+    [sortCtx, rated],
   );
 
   // The filter hook names these for what they hold, since the tank catalogue
@@ -230,13 +199,41 @@ export function PlayerTanksTable({
   // renamed on the row, so the rest of the table keeps reading `moe`/`mom`.
   const filterable = useMemo(
     () =>
-      vehicles.map((v) => ({ ...v, gunMarks: v.moe, masteryBadge: v.mom })),
+      vehicles.map((v) => ({
+        ...v,
+        gunMarks: v.moe,
+        masteryBadge: v.mom,
+        // Null on an unverified profile, where `owned` is null on every row and
+        // the site cannot tell a sold vehicle from a held one. The chip row and
+        // the badges hide themselves on that, rather than guessing.
+        garageState:
+          v.owned == null
+            ? null
+            : v.owned === false
+              ? GarageState.Sold
+              : v.battles === 0
+                ? GarageState.Unplayed
+                : GarageState.Held,
+      })),
+    [vehicles],
+  );
+  const hasMarkReach = useMemo(
+    () => vehicles.some((v) => v.markReach != null),
     [vehicles],
   );
   const { filtered, filters } = useTankFilters(filterable, rangeCols, "battles");
+  // Picking a mode outside Random takes the WN column away, and with it the
+  // range column a reader may have bounds set on. `resetRange` puts the
+  // selector and the bounds back on a column that still exists, so the filter
+  // cannot keep narrowing the list under a name that has gone.
+  const rangeColKey = filters.rangeCol;
+  const resetRange = filters.resetRange;
+  useEffect(() => {
+    if (!rated && rangeColKey === RATING_COLUMN_KEY) resetRange("battles");
+  }, [rated, rangeColKey, resetRange]);
   const sorted = useMemo(
-    () => [...filtered].sort((a, b) => compareRows(a, b, sort, metric)),
-    [filtered, sort, metric],
+    () => [...filtered].sort((a, b) => compareRows(a, b, effectiveSort, sortCtx)),
+    [filtered, effectiveSort, sortCtx],
   );
   const { paged, pager } = usePagination(sorted);
 
@@ -271,11 +268,18 @@ export function PlayerTanksTable({
     () =>
       PLAYER_COLUMNS.filter(
         (c) =>
-          visibleKeys.has(c.key) &&
+          // A reader who asked for a mark asked for the column that answers
+          // it, whether or not their stored columns hold it: the set is a
+          // cookie, so everybody who had ever touched it would otherwise
+          // follow a link from the marks panel to a table with no mark column.
+          (visibleKeys.has(c.key) || (markPinned && c.key === "markReach")) &&
+          (rated || c.key !== RATING_COLUMN_KEY) &&
           (!selectedSlug || COMPACT_COLUMN_KEYS.has(c.key)),
       ),
-    [visibleKeys, selectedSlug],
+    [visibleKeys, selectedSlug, markPinned, rated],
   );
+
+  const showsMarkColumn = visibleColumns.some((c) => c.key === "markReach");
 
   function toggleSort(key: string) {
     setSort((prev) => {
@@ -288,7 +292,9 @@ export function PlayerTanksTable({
 
   if (vehicles.length === 0) {
     return (
-      <p className="p-4 text-sm text-muted-foreground">{t("no-tanks-played-yet")}</p>
+      <p className="p-4 text-sm text-muted-foreground">
+        {t(filteredByMode ? "no-tanks-played-in-this-mode" : "no-tanks-played-yet")}
+      </p>
     );
   }
 
@@ -300,7 +306,20 @@ export function PlayerTanksTable({
           searchNoun={FilterSubject.Tanks}
           // Hidden while a record is open: the columns are imposed then, and a
           // picker that answers "7 of 7" over a four-column table is a lie.
-          extra={selectedSlug ? undefined : <PlayerColumnSelector />}
+          extra={
+            selectedSlug ? undefined : (
+              <>
+                {/* Only where it has something to act on. Two ways it can
+                    have nothing: a garage with no mark bars anywhere (every
+                    vehicle under tier 5, or a region whose bars failed to
+                    load), and a reader whose stored columns leave the mark
+                    column out, where the control would change a column that is
+                    not on the table. */}
+                {hasMarkReach && showsMarkColumn && <MarkTargetSelect />}
+                <PlayerColumnSelector rated={rated} />
+              </>
+            )
+          }
         />
       </div>
       <div className="border-t border-fd-border">
@@ -365,7 +384,7 @@ export function PlayerTanksTable({
                     hideOnMobile={c.hideOnMobile}
                     tooltip={statLabel(c.tip, tStats)}
                   >
-                    {statLabel(c.header ? c.header(metric) : c.label, tStats)}
+                    {statLabel(c.header ? c.header(sortCtx) : c.label, tStats)}
                   </SortableHead>
                 ))}
               </TableRow>
@@ -376,6 +395,26 @@ export function PlayerTanksTable({
                 const name = r.shortName || r.name || `#${r.tankId}`;
                 const isPremium = r.isPremium;
                 const selected = selectedSlug != null && r.slug === selectedSlug;
+                // A vehicle owned and never driven has no record to open: the
+                // record is built from a per-tank snapshot, and Wargaming
+                // publishes none for a tank that has never been in a battle, so
+                // that URL is a genuine 404 rather than a page we forgot to
+                // write. The row still has somewhere to go, and it is the
+                // vehicle's own page, which is the only one with anything to
+                // say about a tank you own and have not played.
+                const unplayed = r.garageState === GarageState.Unplayed;
+                const href = !r.slug
+                  ? null
+                  : unplayed
+                    ? ROUTES.TANK(region, r.slug)
+                    : // In the mode the row is being read in, so a record
+                      // opened from a Skirmish list opens on Skirmish. The
+                      // vehicle's own page above is not a per-mode view, so it
+                      // carries nothing.
+                      withTankMode(
+                        ROUTES.PLAYER_TANK(region, nickname, r.slug),
+                        mode,
+                      );
                 return (
                   <TableRow
                     key={r.tankId}
@@ -385,19 +424,17 @@ export function PlayerTanksTable({
                     // the same place, so the destination does not depend on
                     // where in the row the reader clicked.
                     onClick={() => {
-                      if (r.slug) {
-                        // `scroll: false`: the reader is picking a row half way
-                        // down 157 of them, and the record opens beside it.
-                        // Jumping to the top of the page would take both the
-                        // row and the record they just asked for off screen.
-                        router.push(
-                          ROUTES.PLAYER_TANK(region, nickname, r.slug),
-                          { scroll: false },
-                        );
-                      }
+                      if (!href) return;
+                      // `scroll: false` for the record, which opens beside the
+                      // row: the reader is picking a row half way down 157 of
+                      // them, and jumping to the top of the page would take
+                      // both the row and the record they just asked for off
+                      // screen. An unplayed row leaves this page entirely, so
+                      // it keeps the normal scroll-to-top.
+                      router.push(href, unplayed ? undefined : { scroll: false });
                     }}
                     className={cn(
-                      r.slug && "cursor-pointer",
+                      href && "cursor-pointer",
                       // A left edge rather than a row tint: the rating columns
                       // paint their own cells, so a background would show
                       // through on some columns and not others.
@@ -446,17 +483,15 @@ export function PlayerTanksTable({
                             className="h-3.5 w-auto shrink-0 object-contain"
                           />
                         ) : null}
-                        {r.slug ? (
+                        {href ? (
                           <Link
-                            // Same destination as the row around it. Sending
-                            // the name to the vehicle's own page instead made
-                            // one row answer two ways depending on where it
-                            // was clicked, which reads as a broken link rather
-                            // than a second destination. The vehicle's page
-                            // stays one click away, from the heading of the
-                            // record this opens.
-                            href={ROUTES.PLAYER_TANK(region, nickname, r.slug)}
-                            scroll={false}
+                            // Same destination as the row around it, whichever
+                            // of the two it is. Sending the name somewhere else
+                            // made one row answer two ways depending on where
+                            // it was clicked, which reads as a broken link
+                            // rather than as a second destination.
+                            href={href}
+                            scroll={unplayed ? undefined : false}
                             className="hover:underline"
                           >
                             {name}
@@ -464,10 +499,17 @@ export function PlayerTanksTable({
                         ) : (
                           <span>{name}</span>
                         )}
+                        <GarageBadge state={r.garageState} />
                       </span>
                     </TableCell>
                     {visibleColumns.map((c) => {
-                      const { node, className } = c.cell(r, { region, metric, num, t: tCols });
+                      const { node, className } = c.cell(r, {
+                        region,
+                        metric,
+                        markTarget,
+                        num,
+                        t: tCols,
+                      });
                       return (
                         <TableCell
                           key={c.key}

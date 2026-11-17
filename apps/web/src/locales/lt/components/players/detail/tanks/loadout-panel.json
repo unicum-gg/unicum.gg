@@ -1,0 +1,14 @@
+{
+  "title": "Komplektacija",
+  "equipment": "Įranga",
+  "directives": "Instrukcijos",
+  "consumables": "Ekipuotė",
+  "ammo": "Amunicija",
+  "crew": "Įgulos įgūdžiai",
+  "seat-empty": "Šioje vietoje nėra įgulos nario",
+  "field-mods": "Laurų modifikacijos",
+  "slot-empty": "Tuščia",
+  "second-setup": "Šis žaidėjas šiai transporto priemonei išsaugojo antrą komplektaciją.",
+  "empty-blurb": "Wargaming ne skelbia komplektacijų. Su {name} modifikacija jūsų transporto priemonės rodo savo komplektacijas čia.",
+  "empty-cta": "Gauti modą"
+}

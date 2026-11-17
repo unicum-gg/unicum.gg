@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Pregled",
     "tanks": "Tenkovi",
+    "battles": "Borbi",
     "sessions": "Seanse",
     "achievements": "Dostignuća",
     "tournaments": "Turniri",
     "value": "Vrednost"
   },
   "section-count": "{section} ({count})",
-  "beta": "бета"
+  "beta": "бета",
+  "battles-private": "Скривена lista"
 }

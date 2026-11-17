@@ -23,6 +23,13 @@ export type StrongholdModeData = {
 
 // One entry per non-random game mode shown on the player page, keyed by the
 // domain mode name (the WG snapshot column prefixes), not by UI tab id.
+//
+// The first eight are live modes read out of the snapshot series, so they carry
+// periods. The five after them are modes nobody can play any more, read from
+// `*_player_archived_modes`: their totals are finished, so their periods are
+// structurally empty rather than merely unknown, and a player who never played
+// one has no entry at all rather than an entry full of zeroes. That absence is
+// what lets the profile offer a tab only where there is something behind it.
 export type PlayerStrongholdModes = {
   skirmish: StrongholdModeData;
   fortified: StrongholdModeData;
@@ -32,6 +39,11 @@ export type PlayerStrongholdModes = {
   cwAbsolute: StrongholdModeData;
   cwChampion: StrongholdModeData;
   cwMiddle: StrongholdModeData;
+  clan: StrongholdModeData | null;
+  company: StrongholdModeData | null;
+  team: StrongholdModeData | null;
+  regularTeam: StrongholdModeData | null;
+  historical: StrongholdModeData | null;
 };
 
 // The player detail resource: everything the player page tabs render and the
@@ -108,8 +120,19 @@ export type PlayerDetailData = {
    * already inside the tab.
    */
   tournamentCount: number;
-  // Estimated account worth (market resale + store rebuild cost), computed from
-  // the garage. See `./valuation`.
+  /**
+   * Battles shared through the mod that this account fought, for the
+   * "Battles (N)" tab label. Optional because the payload is cached as JSON,
+   * and an entry written before this field existed is served without it.
+   */
+  battleCount?: number;
+  /**
+   * The owner keeps their battle list to themselves. `battleCount` is then
+   * absent, and the Battles tab answers its owner alone.
+   */
+  battlesHidden?: boolean;
+  // What the garage would cost to rebuild at the official store, computed from
+  // the vehicle rows. See `./valuation`.
   valuation: PlayerValuation;
   liftDrag: LiftDragByMetric;
   // Marks of Excellence and Marks of Mastery across the garage, plus the

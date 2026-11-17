@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Overzicht",
     "tanks": "Tanks",
+    "battles": "Gevechten",
     "sessions": "Sessies",
     "achievements": "Onderscheidingen",
     "tournaments": "Toernooien",
     "value": "Waarde"
   },
   "section-count": "{section} ({count})",
-  "beta": "bèta"
+  "beta": "bèta",
+  "battles-private": "Soldaat"
 }

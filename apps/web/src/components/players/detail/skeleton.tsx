@@ -1,5 +1,6 @@
 "use client";
 
+import { playerModeName } from "@/components/game-name";
 import {
   Panel,
   PanelContent,
@@ -11,8 +12,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { TableSkeleton } from "@/components/table-skeleton";
 import { PlayerHeader } from "@/components/players/detail/header";
 import { PlayerStatsTable } from "@/components/players/detail/overview/stats-table";
+import { PLAYER_MODE_RATING } from "@/components/players/detail/overview/mode-rating";
 import {
-  STEEL_HUNTER_ROWS,
+  modeRatingRows,
   StrongholdStatsTable,
 } from "@/components/players/detail/overview/stronghold-stats-table";
 import { TanksLiftDrag } from "@/components/players/detail/overview/tanks-lift-drag";
@@ -20,13 +22,13 @@ import { PlayerClansHistory } from "@/components/players/detail/overview/clans-h
 import { ValueTab } from "@/components/players/detail/value";
 import { TANKS_SKELETON_COLUMNS } from "@/components/players/detail/tanks/skeleton-columns";
 import {
-  PLAYER_MODES,
+  ALWAYS_SHOWN_PLAYER_MODES,
   PLAYER_SECTIONS,
   PlayerMode,
   PlayerSection,
 } from "@/components/players/detail/tabs";
 import { styles } from "@/lib/styles";
-import { cn } from "@/lib/utils";
+import { TabBar, TabKind, tabItemClass } from "@/components/ui/tab-bar";
 import { useTranslation } from "@/hooks/use-translation";
 
 // Mode → panel-title label, mirroring STRONGHOLD_MODES in tabs-view.
@@ -38,7 +40,7 @@ const STRONGHOLD_LABEL: Partial<Record<PlayerMode, string>> = {
   [PlayerMode.ClanWarsX]: "Clan Wars Tier X",
   [PlayerMode.ClanWarsVIII]: "Clan Wars Tier VIII",
   [PlayerMode.ClanWarsVI]: "Clan Wars Tier VI",
-  [PlayerMode.SteelHunter]: "Steel Hunter",
+  [PlayerMode.Rampage]: "Rampage",
 };
 
 /** One nav row as inert spans, matching PlayerSectionNav/PlayerModeNav so the
@@ -55,21 +57,16 @@ function StaticNav({
   label: (id: string) => string;
 }) {
   return (
-    <nav className="flex items-center overflow-x-auto text-sm">
+    <TabBar>
       {items.map((item) => (
         <span
           key={item.id}
-          className={cn(
-            "border-r border-fd-border px-4 py-3 font-medium whitespace-nowrap",
-            item.id === activeId
-              ? "bg-fd-secondary/40 text-fd-foreground"
-              : "text-fd-muted-foreground",
-          )}
+          className={tabItemClass(item.id === activeId, TabKind.Inert)}
         >
           {label(item.id)}
         </span>
       ))}
-    </nav>
+    </TabBar>
   );
 }
 
@@ -154,6 +151,7 @@ export function PlayerProfileSkeleton({
   // The mode row only shows under Overview, matching PlayerTabsView.
   const showModes = !onValue && !onTanks;
   const strongholdLabel = showModes ? STRONGHOLD_LABEL[mode] : undefined;
+  const ratedMode = PLAYER_MODE_RATING[mode];
 
   return (
     <>
@@ -180,9 +178,9 @@ export function PlayerProfileSkeleton({
           <Panel>
             <PanelHeader className="px-0! py-0!" screenLines={false}>
               <StaticNav
-              items={PLAYER_MODES}
+              items={ALWAYS_SHOWN_PLAYER_MODES}
               activeId={mode}
-              label={(id) => tGame(`player-modes.${id}`)}
+              label={(id) => playerModeName(id, tGame)}
             />
             </PanelHeader>
           </Panel>
@@ -214,8 +212,11 @@ export function PlayerProfileSkeleton({
             <PanelContent className="p-0">
               <StrongholdStatsTable
                 loading
+                // Same row count as the loaded table, or the skeleton is a
+                // different height than what replaces it. See
+                // `PLAYER_MODE_RATING`.
                 trailingRows={
-                  mode === PlayerMode.SteelHunter ? STEEL_HUNTER_ROWS : undefined
+                  ratedMode ? modeRatingRows(ratedMode) : undefined
                 }
               />
             </PanelContent>

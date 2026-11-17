@@ -17,7 +17,7 @@
   "n-badges": "{count} distintivos",
   "onslaught-champion": {
     "name": "Campeão de Massacre",
-    "how": "Alcançou a classificação de Campeão em Investida, o requisito mínimo para sequer aparecer em {standings}. Mantido posteriormente: se a pontuação voltar a cair abaixo do limite, perde-se a posição, mas não o facto de a ter alcançado."
+    "how": "Alcançou a posição de Campeão no Massacre, o que é necessário para aparecer em {standings}. Mantida posteriormente, uma classificação que volta a ficar abaixo do limite ocupa o lugar, não o facto de ter sido conquistada."
   },
   "onslaught-legend": {
     "name": "Lenda de Massacre",
@@ -35,7 +35,7 @@
   "supporter": {
     "name": "Apoiador"
   },
-  "supporter-note": "Subscrição ativa e pública: {link}. Os apoiantes que optem pelo anonimato não apresentam qualquer distintivo, por sua própria escolha.",
+  "supporter-note": "Um {link} ativo, mantido público. Apoiadores que escolhem permanecer anônimos não carregam nenhum distintivo, por escolha própria, e uma doação única também não concede nenhum: o distintivo diz que a conta está financiando o site agora.",
   "the-marks-a-player-or": "As marcas que um jogador ou um clã pode apresentar em {NAME}, o significado de cada uma e os requisitos exatos para as obter.",
   "tournament-winner": {
     "name": "Vencedor do torneio",

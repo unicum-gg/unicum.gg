@@ -1,9 +1,10 @@
 {
   "aria-rank": "Poradie {rank} v tabuľke {board}",
   "board": {
-    "advances": "Hodnotenje napredovanj v Trdnjavi",
-    "t10": "Hodnotenje spopadov stopnje X",
-    "t6": "Hodnotenje spopadov stopnje VI",
-    "t8": "Hodnotenje spopadov stopnje VIII"
+    "advances": "Hodnotenie postupov v Pevnosti",
+    "t11": "Hodnotenie šarvátky na Stopni XI",
+    "t10": "Hodnotenie šarvátok na úrovni X",
+    "t6": "Hodnotenie šarvátok na úrovni VI",
+    "t8": "Hodnotenie šarvátok na úrovni VIII"
   }
 }

@@ -14,8 +14,9 @@
     "note-share": "{aces} z {garage} pojazdów ma odznakę Ace Tanker ({percent}% pojazdów w garażu)."
   },
   "reach": {
-    "heading": "Gra powyżej poziomu odznak na lufie",
-    "description": "Pojazdy, których łączne uszkodzenia przekraczają już próg odznaki, której jeszcze nie mają. Znacznik pokazuje wartość tych łącznych uszkodzeń, a jego kolor odpowiada przekroczonemu progowi odznaki."
+    "heading": "Powyżej progu, bez odznaki",
+    "description": "Pojazdy, których łączne uszkodzenia przekraczają już próg odznaki, której jeszcze nie mają. Znacznik pokazuje wartość tych łącznych uszkodzeń, a jego kolor odpowiada przekroczonemu progowi odznaki.",
+    "all-vehicles": "Porównaj każdy pojazd z progami jego odznaki"
   },
   "none": "Brak"
 }

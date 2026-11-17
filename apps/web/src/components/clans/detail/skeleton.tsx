@@ -1,5 +1,6 @@
 "use client";
 
+import { clanModeName } from "@/components/game-name";
 import {
   Panel,
   PanelContent,
@@ -22,6 +23,7 @@ import {
   ClanMode,
   ClanSection,
 } from "@/components/clans/detail/tabs";
+import { TabBar, TabKind, tabItemClass } from "@/components/ui/tab-bar";
 import { cn } from "@/lib/utils";
 import type { Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
@@ -57,21 +59,16 @@ function StaticNav({
   label: (id: string) => string;
 }) {
   return (
-    <nav className="flex items-center overflow-x-auto text-sm">
+    <TabBar>
       {items.map((item) => (
         <span
           key={item.id}
-          className={cn(
-            "border-r border-fd-border px-4 py-3 font-medium whitespace-nowrap",
-            item.id === activeId
-              ? "bg-fd-secondary/40 text-fd-foreground"
-              : "text-fd-muted-foreground",
-          )}
+          className={tabItemClass(item.id === activeId, TabKind.Inert)}
         >
           {label(item.id)}
         </span>
       ))}
-    </nav>
+    </TabBar>
   );
 }
 
@@ -153,7 +150,7 @@ export function ClanProfileSkeleton({
               <StaticNav
               items={CLAN_MODES}
               activeId={mode}
-              label={(id) => tGame(`clan-modes.${id}`)}
+              label={(id) => clanModeName(id, tGame)}
             />
             </PanelHeader>
           </Panel>
@@ -185,6 +182,18 @@ export function ClanProfileSkeleton({
             <PanelContent className="p-0">
               <ClanStrongholdStatsTable loading />
             </PanelContent>
+          </Panel>
+        </>
+      ) : mode === ClanMode.Maneuvers ? (
+        <>
+          <PanelSeparator />
+          <Panel>
+            <PanelHeader>
+              <TaggedTitle tag={tag} color={color}>
+                {clanModeName(ClanMode.Maneuvers, tGame)}
+              </TaggedTitle>
+            </PanelHeader>
+            <PanelContent className="h-40" />
           </Panel>
         </>
       ) : mode === ClanMode.ClanWars ? (

@@ -56,6 +56,15 @@ const refreshPolicyBucket = z.object({
 export const CoverageResponse = z
   .object({
     region: z.enum(["eu", "na", "asia", "cn"]),
+    /** When these figures were measured. Every number below is of this instant
+     * rather than of the request: the figures come from full scans of the
+     * players and clans tables, which are run on a schedule and read from a
+     * materialized row. A caller that needs to say how current the answer is
+     * reads this rather than the time it asked. */
+    computedAt: z.date().meta({
+      description: "When these figures were measured.",
+      example: "2026-11-12T13:57:13.851Z",
+    }),
     players: z.number(),
     clans: z.number(),
     playerSnapshots: z.number(),
@@ -79,13 +88,13 @@ export const CoverageResponse = z
     refreshPolicy: z.array(refreshPolicyBucket),
     funFacts: z.object({
       oldestPlayerSnapshotAt: z.coerce.date().nullable(),
-      biggestClan: z
-        .object({
-          tag: z.string(),
-          name: z.string(),
-          membersCount: z.number(),
-        })
-        .nullable(),
+      modUsers: z.number().meta({
+        description:
+          "Accounts on this region that have run the unicum.gg mod: every account that sent a battle or a garage loadout.",
+      }),
+      modBattles: z.number().meta({
+        description: "Battles the mod has sent on this region.",
+      }),
       totalBattlesTracked: z.number(),
       discordServers: z.number().nullable().meta({
         description:

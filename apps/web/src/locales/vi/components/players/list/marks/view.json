@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Nhiều <accent>{marks}</accent> nhất",
+    "language": "Nhiều <accent>{marks}</accent> nhất trong số người chơi nói {language}"
+  },
+  "intro": {
+    "all": "Người chơi {region} sở hữu nhiều pháo đạt {marks} nhất, phân theo cấp, với tối thiểu {battles} trận đấu.",
+    "language": "Người chơi {region} có tập hợp ngôn ngữ lịch sử Clan được suy đoán bao gồm {language}, sở hữu nhiều pháo đạt {marks} nhất.",
+    "strict": "Người chơi {region} có ngôn ngữ lịch sử Clan được suy đoán chỉ là {language}, sở hữu nhiều pháo đạt {marks} nhất."
+  },
+  "board": {
+    "all": "Top {count} người chơi theo {marks}",
+    "language": "Top {count} người chơi ({language}) theo {marks}",
+    "strict": "Top {count} người chơi (chỉ {language}) theo {marks}"
+  },
+  "coverage": {
+    "title": "Bảng xếp hạng này bao quát những gì",
+    "body": "{marksName} không có trong API công khai của Wargaming, vì vậy chúng tôi đọc chúng từ cổng thông tin trò chơi, từng tài khoản một. Bảng xếp hạng này xếp hạng {measured} tài khoản mà chúng tôi đã đọc nhà chứa xe, trong số {tracked} tài khoản đạt ngưỡng trận đấu: người chơi mà không ai tìm kiếm sẽ không có trong bảng thay vì đứng cuối bảng.",
+    "freshness": "Lần quan sát mới nhất làm cơ sở cho số lượng này là từ {newest}, còn lần cũ nhất là từ {oldest}.",
+    "profile": "Người chơi hiển thị trong mỗi bảng xếp hạng được đọc lại trong vòng một giờ sau khi họ chơi, vì vậy phần đầu bảng theo dõi trò chơi. Ở phía dưới, nhà chứa xe được đọc khi ai đó mở hồ sơ, và đó cũng là điều đưa người chơi mới vào bảng xếp hạng này. Di chuột qua số lượng để xem thời điểm nó được đọc."
+  }
+}

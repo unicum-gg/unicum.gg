@@ -13,7 +13,7 @@
   "only-an-officer-of-this": "Solo un ufficiale di questo clan può configurarlo.",
   "schedule-preview": "Anteprima programma",
   "set-your-hours-and-reserves": "Imposta una sola volta gli orari e le riserve. I potenziamenti si attivano automaticamente all’ora stabilita, anche quando non c’è nessuno a premere il pulsante.",
-  "stronghold-boosts": "Bonus della Fortezza",
+  "stronghold-boosts": "Bonus di {stronghold}",
   "times-are-in-your-timezone": "Gli orari sono espressi nel tuo fuso orario, {tz}.",
   "to": "A"
 }

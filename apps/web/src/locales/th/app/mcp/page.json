@@ -18,6 +18,7 @@
   "generated-from-the-api": "สร้างจาก API",
   "get-connected": "เชื่อมต่อ",
   "hero": "สถิติ World of Tanks สำหรับ {assistant} ของคุณ",
+  "listed-on": "แสดงบน",
   "mcp-server": "MCP เซิร์ฟเวอร์",
   "mcpservers-entry": "การเข้าถึง mcpServers",
   "name": "ชื่อ",
@@ -37,5 +38,5 @@
   "tool": "เครื่องมือ",
   "tools": "เครื่องมือ",
   "tools-are-derived-from-the-public-openapi-sp": "เครื่องมือสร้างจากสเปก OpenAPI สาธารณะในเวลาบิลด์ เอนด์พอยต์ใหม่จะกลายเป็นเครื่องมือใหม่โดยอัตโนมัติ ไม่มีข้อมูลคลาดเคลื่อน",
-  "use-the-button-below-or-settings-connectors-": "ใช้ปุ่มด้านล่าง หรือไปที่ Settings, Connectors, Create"
+  "use-the-button-below-or-settings-connectors-": "ใช้ปุ่มด้านล่าง (หรือ การตั้งค่า, ตัวเชื่อมต่อ, สร้าง)"
 }

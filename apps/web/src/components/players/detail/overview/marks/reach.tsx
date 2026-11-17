@@ -8,6 +8,7 @@ import { VehicleRow } from "@/components/tanks/vehicle-row";
 import ROUTES from "@/constants/routes";
 import { MARK_CELL_CLASS } from "./colors";
 import { cn } from "@/lib/utils";
+import { Hint } from "@/components/hint";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
 
@@ -21,10 +22,12 @@ const INT_FORMAT = { maximumFractionDigits: 0 } as const;
  */
 export function MarksReach({
   region,
+  nickname,
   entries,
   locale,
 }: {
   region: Region;
+  nickname: string;
   entries: MarkReachEntry[];
   locale: string;
 }) {
@@ -51,24 +54,32 @@ export function MarksReach({
           tier={e.tier}
           isPremium={e.isPremium}
           name={e.name}
-          href={e.slug ? ROUTES.TANK(region, e.slug) : undefined}
+          // The player's own record on the vehicle rather than its catalogue
+          // page: this list is about what THIS account is doing on the gun, so
+          // a click goes to the numbers behind that claim.
+          href={
+            e.slug ? ROUTES.PLAYER_TANK(region, nickname, e.slug) : undefined
+          }
           battles={e.battles}
           battlesNote={
             e.window === MarkWindow.Recent ? ` ${t("recent-window")}` : undefined
           }
           badge={
-            <span
-              className={cn(
-                "px-2 py-0.5 text-xs",
-                MARK_CELL_CLASS[e.playingAt as 1 | 2 | 3],
-              )}
-              title={t("badge-title", {
+            <Hint
+              content={t("badge-title", {
                 combined: numberFormat(locale, INT_FORMAT).format(e.combined),
                 threshold: numberFormat(locale, INT_FORMAT).format(e.threshold),
               })}
             >
-              {numberFormat(locale, INT_FORMAT).format(e.combined)}
-            </span>
+              <span
+                className={cn(
+                  "rounded px-2 py-0.5 text-xs",
+                  MARK_CELL_CLASS[e.playingAt as 1 | 2 | 3],
+                )}
+              >
+                {numberFormat(locale, INT_FORMAT).format(e.combined)}
+              </span>
+            </Hint>
           }
           caption={
             <span className="flex items-center gap-1 text-xs font-medium text-fd-muted-foreground">

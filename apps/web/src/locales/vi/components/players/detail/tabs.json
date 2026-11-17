@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Tổng quan",
     "tanks": "Xe tăng",
+    "battles": "Số trận",
     "sessions": "Phiên chơi",
     "achievements": "Thành tích",
     "tournaments": "Tour đấu",
     "value": "Giá trị"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Danh sách bị ẩn"
 }

@@ -1,6 +1,6 @@
 import { numberFormat } from "@/lib/format";
 import { statLabel } from "@/components/stat-label";
-import { getTranslation } from "@/lib/translations.server";
+import { getStatLabels, getTranslation } from "@/lib/translations.server";
 import type { ReactNode } from "react";
 import type { MomValues } from "@unicum.gg/core/mom";
 import type { MomHistoryPoint } from "@unicum.gg/core/mom/poliroid";
@@ -8,7 +8,8 @@ import type { MoeValues } from "@unicum.gg/core/moe";
 import type { MoeHistoryPoint } from "@unicum.gg/core/moe/poliroid";
 import type { TankServerStats } from "@unicum.gg/core/wargaming/wot/players/top/by-tank";
 import { MOE_COLORS, MoEIcon } from "@/components/tanks/moe-icon";
-import { MOM_COLORS, MoMIcon } from "@/components/tanks/mom-icon";
+import { MoMIcon } from "@/components/tanks/mom-icon";
+import { MOM_COLORS } from "@/components/tanks/mom-colors";
 import { MarksHistoryChart } from "@/components/tanks/detail/marks/mastery/history-chart-lazy";
 import type { MarksSeries } from "@/components/tanks/detail/marks/mastery/history-chart";
 import {
@@ -161,7 +162,7 @@ export async function TankMarksMastery({
   tankName: string;
   locale: string;
 }) {
-  const { t: tStats } = await getTranslation("components/stat-labels", locale);
+  const { t: tStats } = await getStatLabels(locale);
   const { t } = await getTranslation("components/tanks/detail/marks/mastery/index", locale);
   if (!moe && !mom) return null;
   return (
@@ -176,7 +177,7 @@ export async function TankMarksMastery({
               <MarksHistoryChart
                 data={moeHistory}
                 series={MOE_SERIES}
-                ariaLabel={`${tankName} Marks of Excellence requirements over time`}
+                ariaLabel={t("moe-chart", { tank: tankName })}
               />
             ) : null
           }
@@ -213,7 +214,7 @@ export async function TankMarksMastery({
               <MarksHistoryChart
                 data={momHistory}
                 series={MOM_SERIES}
-                ariaLabel={`${tankName} Marks of Mastery thresholds over time`}
+                ariaLabel={t("mom-chart", { tank: tankName })}
               />
             ) : null
           }

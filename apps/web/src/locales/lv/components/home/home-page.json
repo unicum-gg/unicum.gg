@@ -21,7 +21,7 @@
     "title": "Ko jūs šeit atradīsiet",
     "profiles": {
       "title": "Spēlētāju profili",
-      "description": "Detalizēta statistika ar kopējiem un 24 h / 7 dienu / 30 dienu izmaiņu rādītājiem, WN7, WN8, WNX un personīgo reitingu."
+      "description": "Detalizēta statistika ar kopējo vērtību un izmaiņām 24h / 7d / 30d periodā, WN7, WN8, WNX un Personīgais reitings."
     },
     "clans": {
       "title": "Klanu lapas",
@@ -64,5 +64,6 @@
     }
   },
   "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ĀZIJA"
+  "eu-na-asia": "EU / NA / ĀZIJA",
+  "featured-on": "Ieteiktais vietnē"
 }

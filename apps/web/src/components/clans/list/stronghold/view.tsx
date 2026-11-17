@@ -1,6 +1,7 @@
 "use client";
 
 import { Interpolate } from "@/components/interpolate";
+import { BoardUpdated } from "@/components/board-updated";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
 import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
@@ -40,10 +41,13 @@ export function StrongholdLeaderboardView({
   region,
   tier,
   initialResults,
+  computedAt,
 }: {
   region: Region;
   tier: StrongholdTier;
   initialResults: StrongholdLeaderboardEntry[];
+  /** When the prerendered board was computed; every window shares the pass. */
+  computedAt: string | null;
 }) {
   const { t } = useTranslation("components/clans/list/stronghold/view");
   const { t: tGame } = useTranslation("game/vocabulary");
@@ -90,7 +94,9 @@ export function StrongholdLeaderboardView({
     () => [
       { key: "sr", label: tCol("sr"), value: (r) => r.sr },
       { key: "srb", label: tCol("srb"), value: (r) => r.srb },
-      { key: "elo", label: tCol("elo"), value: (r) => r.elo },
+      ...(TIER_SORT_OPTIONS[tier].includes(StrongholdSort.Elo)
+        ? [{ key: "elo", label: tCol("elo"), value: (r: RankedStrongholdEntry) => r.elo }]
+        : []),
       { key: "battles", label: tCol("battles"), value: (r) => r.battles },
       {
         key: "winrate",
@@ -99,7 +105,7 @@ export function StrongholdLeaderboardView({
       },
       { key: "members", label: tCol("members"), value: (r) => r.membersCount },
     ],
-    [tCol],
+    [tCol, tier],
   );
   // The board is a single table (unlike the three metric boards on /clans), so
   // the filter can own `?q=&rc=&min=&max=` without fighting a sibling over them.
@@ -126,7 +132,9 @@ export function StrongholdLeaderboardView({
     window.history.replaceState(
       null,
       "",
-      qs ? `${window.location.pathname}?${qs}` : window.location.pathname,
+      // The hash is kept, as the shared param store keeps it: it can be
+      // carrying something else entirely, such as `#settings/billing`.
+      `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`,
     );
   }
 
@@ -158,7 +166,7 @@ export function StrongholdLeaderboardView({
   return (
     <div className="mx-auto w-full max-w-7xl">
       <Panel>
-        <PanelContent className="px-4 py-12 text-center">
+        <PanelContent className="relative px-4 py-12 text-center">
           <p className="mb-2 text-sm text-muted-foreground">
             {REGION_EMOJI[region]} {REGION_LABEL[region]}
           </p>
@@ -193,6 +201,7 @@ export function StrongholdLeaderboardView({
               },
             )}
           </p>
+          <BoardUpdated at={computedAt} />
         </PanelContent>
       </Panel>
 

@@ -7,12 +7,12 @@
   "mastery-thresholds-by-tank": "Mestringsgrenser etter stridsvogn",
   "buffs-and-nerfs-by-update": "Forbedringer og svekkelser etter oppdatering",
   "every-map": "Hver kart",
-  "stronghold-ladder": "Hovedkvarter stige",
+  "stronghold-ladder": "Rangering for Festning",
   "advances-ranking": "Fremrykkinger rangering",
   "onslaught-ladder": "Onslaught stige",
-  "steel-hunter-leaderboard": "Steel Hunter-rangering",
   "tracking-coverage": "Sporingsdekning",
   "api-reference": "API referanse",
   "this-tank": "Denne kampvognen",
-  "this-map": "Dette kart"
+  "this-map": "Dette kart",
+  "rampage-leaderboard": "Rangering i Ødeleggelse"
 }

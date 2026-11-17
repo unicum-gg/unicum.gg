@@ -1,4 +1,4 @@
-import type { Region } from "@unicum.gg/wargaming";
+import type { Region, ServedRegion } from "@unicum.gg/wargaming";
 import { RatingColor } from "./ratings";
 import {
   DETAIL_AXES,
@@ -78,15 +78,17 @@ export function starRatingColor(value: number): RatingColor {
  * length bounds are measured on what a reader actually sees.
  */
 export function normalizeReview(raw: string): string {
-  return raw
-    // Control characters, which no keyboard produces on purpose.
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
-    // Any run of blank lines becomes one paragraph break, and other runs of
-    // whitespace become a single space.
-    .replace(/\r\n?/g, "\n")
-    .replace(/[ \t]+/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+  return (
+    raw
+      // Control characters, which no keyboard produces on purpose.
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+      // Any run of blank lines becomes one paragraph break, and other runs of
+      // whitespace become a single space.
+      .replace(/\r\n?/g, "\n")
+      .replace(/[ \t]+/g, " ")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+  );
 }
 
 /** Whether a number is a legal star value. Used at the API boundary, where the
@@ -186,14 +188,6 @@ export enum RatingBlock {
   TooFewBattles = "too_few_battles",
 }
 
-export const RATING_BLOCK_MESSAGE: Record<RatingBlock, string> = {
-  [RatingBlock.NoRecord]:
-    "We have not read your garage yet. We just asked Wargaming for it, so try again in a moment.",
-  [RatingBlock.NeverPlayed]: "You have not played this tank.",
-  [RatingBlock.TooFewBattles]:
-    "You have played it, but not enough of it yet.",
-};
-
 /** One bar of the five-star histogram. */
 export type StarDistribution = {
   /** 1 to 5. */
@@ -231,7 +225,9 @@ export type AxisVerdict = {
  * about how it is played rather than about how it is built.
  */
 export type RegionVerdict = {
-  region: Region;
+  /** A region we SERVE, not any member of `Region`: this rides a documented
+   * response, and a verdict only exists where the votes were cast. */
+  region: ServedRegion;
   votes: number;
   overall: number | null;
   fun: number | null;
@@ -241,8 +237,18 @@ export type RegionVerdict = {
  * alone: what makes it worth reading is that the person has the battles. */
 export type TankReview = {
   id: number;
-  nickname: string;
-  region: Region;
+  /**
+   * The author, or null when they asked for their name to be left off.
+   *
+   * Null rather than a sibling `anonymous` flag carrying the nickname beside
+   * it: every consumer of this type publishes what it is given, so a reader
+   * that forgot to check the flag would print the name. There is nothing to
+   * forget if the name is not there.
+   */
+  nickname: string | null;
+  /** A region we SERVE: a review is signed by the record of the account
+   * that cast it, on the realm it was cast from. */
+  region: ServedRegion;
   /** The author's own stars, so the text is read next to the verdict it
    * explains. */
   overall: number;

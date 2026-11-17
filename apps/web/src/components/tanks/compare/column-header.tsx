@@ -4,6 +4,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { useState } from "react";
 import Link from "@/components/link";
 import {
+  CopyIcon,
   CopySimpleIcon,
   PushPinIcon,
   SlidersHorizontalIcon,
@@ -39,10 +40,16 @@ import { VehicleModeToggle } from "@/components/tanks/detail/specifications/vehi
 import type { TankBuildData, TankBuild } from "@/hooks/use-tank-build";
 import { CommonTestBadge } from "@/components/entity/badges/common-test-badge";
 import { CLIENT_PARAM } from "@/components/tanks/detail/specifications/config-url";
-import { isTestColumn } from "@/components/tanks/compare/column-ref";
+import {
+  columnOccurrence,
+  isRepeatColumn,
+  isTestColumn,
+} from "@/components/tanks/compare/column-ref";
 import { TankClient } from "@unicum.gg/shared";
 import ROUTES from "@/constants/routes";
 import { cn } from "@/lib/utils";
+import { Hint } from "@/components/hint";
+import { SegmentedControl } from "@/components/segmented-control";
 
 /** The two configurations the game itself offers per column, and all a reader
  * needs before opening the full setup: what the vehicle ships with, and what it
@@ -56,30 +63,17 @@ function ModulePreset({ build }: { build: TankBuild }) {
   // stay, since it is the way back to either preset.
   if (!build.interactive || !build.hasModuleChoice) return null;
   return (
-    <div className="inline-flex overflow-hidden rounded-md border border-fd-border text-[0.6875rem]">
-      <button
-        type="button"
-        onClick={build.selectStockModules}
-        className={cn(
-          "cursor-pointer px-1.5 py-0.5 transition-colors",
-          build.isStockModules
-            ? "bg-fd-secondary text-fd-foreground"
-            : "text-fd-muted-foreground hover:bg-fd-secondary/50",
-        )}
-      >
-        {t("stock")}</button>
-      <button
-        type="button"
-        onClick={build.selectTopModules}
-        className={cn(
-          "cursor-pointer border-l border-fd-border px-1.5 py-0.5 transition-colors",
-          build.isTopModules
-            ? "bg-fd-secondary text-fd-foreground"
-            : "text-fd-muted-foreground hover:bg-fd-secondary/50",
-        )}
-      >
-        {t("top")}</button>
-    </div>
+    <SegmentedControl
+      compact
+      active={build.isStockModules ? "stock" : build.isTopModules ? "top" : ""}
+      onSelect={(next) =>
+        next === "stock" ? build.selectStockModules() : build.selectTopModules()
+      }
+      segments={[
+        { id: "stock", label: t("stock") },
+        { id: "top", label: t("top") },
+      ]}
+    />
   );
 }
 
@@ -101,6 +95,7 @@ export function TankCompareColumnHeader({
   pinned,
   onPin,
   onRemove,
+  onDuplicate,
   onApplyToAll,
 }: {
   region: Region;
@@ -115,6 +110,9 @@ export function TankCompareColumnHeader({
   onPin: () => void;
   /** Absent when the comparison is down to its last two vehicles. */
   onRemove?: () => void;
+  /** Put this vehicle in the comparison a second time, on this setup. Absent
+   * when the comparison is already full. */
+  onDuplicate?: () => void;
   /** Put this column's setup on every other column. */
   onApplyToAll?: (setupToken: string) => void;
 }) {
@@ -123,6 +121,7 @@ export function TankCompareColumnHeader({
   const [open, setOpen] = useState(false);
   const { meta } = vehicle;
   const onTest = isTestColumn(vehicle);
+  const repeat = isRepeatColumn(vehicle);
 
   return (
     <div
@@ -179,28 +178,43 @@ export function TankCompareColumnHeader({
       )}
       <div className="flex items-start justify-end gap-1">
         <div className="flex items-center gap-0.5">
-          <button
-            type="button"
-            onClick={onPin}
-            aria-label={
-              pinned
-                ? t("is-the-reference", { tank: meta.name })
-                : t("compare-against", { tank: meta.name })
-            }
-            title={
+          <Hint
+            content={
               pinned
                 ? t("reference-column")
                 : t("compare-the-others-against-this-one")
             }
-            className={cn(
-              "inline-flex size-5 cursor-pointer items-center justify-center rounded transition-colors",
-              pinned
-                ? "text-brand"
-                : "text-fd-muted-foreground/60 hover:bg-fd-border/50 hover:text-fd-foreground",
-            )}
           >
-            <PushPinIcon className="size-3.5" weight={pinned ? "fill" : "bold"} />
-          </button>
+            <button
+              type="button"
+              onClick={onPin}
+              aria-label={
+                pinned
+                  ? t("is-the-reference", { tank: meta.name })
+                  : t("compare-against", { tank: meta.name })
+              }
+              className={cn(
+                "inline-flex size-5 cursor-pointer items-center justify-center rounded transition-colors",
+                pinned
+                  ? "text-brand"
+                  : "text-fd-muted-foreground/60 hover:bg-fd-border/50 hover:text-fd-foreground",
+              )}
+            >
+              <PushPinIcon className="size-3.5" weight={pinned ? "fill" : "bold"} />
+            </button>
+          </Hint>
+          {onDuplicate && (
+            <Hint content={t("a-second-column-on-the-same")}>
+              <button
+                type="button"
+                onClick={onDuplicate}
+                aria-label={t("duplicate-tank", { tank: meta.name })}
+                className="inline-flex size-5 cursor-pointer items-center justify-center rounded text-fd-muted-foreground/60 transition-colors hover:bg-fd-border/50 hover:text-fd-foreground"
+              >
+                <CopyIcon className="size-3.5" weight="bold" />
+              </button>
+            </Hint>
+          )}
           {onRemove && (
             <button
               type="button"
@@ -232,6 +246,19 @@ export function TankCompareColumnHeader({
         {onTest && (
           <CommonTestBadge size={13} version={vehicle.testVersion ?? undefined} />
         )}
+        {/* And what tells them apart when the comparison holds one vehicle more
+            than once: same name, same client, and only the setup differs, so the
+            column has to carry its own number. */}
+        {repeat && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span className="inline-flex shrink-0 cursor-help items-center rounded-full border border-fd-border/70 bg-fd-background/40 px-1.5 text-[0.625rem] leading-[1.15rem] font-medium tabular-nums text-fd-muted-foreground">
+                {t("setup-n", { n: columnOccurrence(vehicle) })}
+              </span>
+            </TooltipTrigger>
+            <TooltipContent>{t("the-same-vehicle-under-a-setup")}</TooltipContent>
+          </Tooltip>
+        )}
         {/* The comparison's answer to "so which one is better", marked on the
             name the way the player and clan comparisons mark their best rating. */}
         {isBest && (
@@ -258,10 +285,14 @@ export function TankCompareColumnHeader({
           <TooltipTrigger asChild>
             <div className="flex w-fit cursor-help items-baseline gap-1.5">
               <span className="text-xs text-fd-muted-foreground">{t("overall")}</span>
+              {/* Weight rather than colour, like the table below: green there
+                  means "better than the reference column", and this score has
+                  no reference to be read against. The dot beside the name is
+                  what says this column comes out on top. */}
               <span
                 className={cn(
                   "text-sm font-semibold tabular-nums",
-                  isBest && "text-emerald-500",
+                  isBest && "font-bold",
                 )}
               >
                 {score}
@@ -283,22 +314,24 @@ export function TankCompareColumnHeader({
           onToggle={build.mode.toggle}
         />
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild>
-            <button
-              type="button"
-              aria-label={t("configure-tank", { tank: meta.name })}
-              title={t("ammunition-equipment-crew-and-progression")}
-              className={cn(
-                "inline-flex cursor-pointer items-center gap-1 rounded-md border px-1.5 py-0.5 text-[0.6875rem] transition-colors",
-                build.canResetAll
-                  ? "border-brand/40 bg-brand/10 text-brand"
-                  : "border-fd-border text-fd-muted-foreground hover:bg-fd-secondary/50 hover:text-fd-foreground",
-              )}
-            >
-              <SlidersHorizontalIcon className="size-3" weight="bold" />
-              {tCopy("setup")}</button>
-          </DialogTrigger>
-          <DialogContent className="max-h-[85vh] gap-0 overflow-y-auto p-0 sm:max-w-3xl">
+          <Hint content={t("ammunition-equipment-crew-and-progression")}>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                aria-label={t("configure-tank", { tank: meta.name })}
+                className={cn(
+                  "inline-flex cursor-pointer items-center gap-1 rounded-md border px-1.5 py-0.5 text-[0.6875rem] transition-colors",
+                  build.canResetAll
+                    ? "border-brand/40 bg-brand/10 text-brand"
+                    : "border-fd-border text-fd-muted-foreground hover:bg-fd-secondary/50 hover:text-fd-foreground",
+                )}
+              >
+                <SlidersHorizontalIcon className="size-3" weight="bold" />
+                {tCopy("setup")}
+              </button>
+            </DialogTrigger>
+          </Hint>
+          <DialogContent className="gap-0 p-0 sm:max-w-3xl">
             {/* `pr-12` keeps the header's actions clear of the dialog's own
                 close button, which floats at `top-3 right-3`. */}
             <DialogHeader className="flex-row flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-fd-border py-3 pr-12 pl-4">

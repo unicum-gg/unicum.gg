@@ -21,7 +21,7 @@
     "title": "Burada neler bulacaksınız",
     "profiles": {
       "title": "Oyuncu profilleri",
-      "description": "Genel ve 24 saatlik / 7 günlük / 30 günlük değişimlerle, WN7, WN8, WNX ve Kişisel Derecelendirme ile ayrıntılı istatistikler."
+      "description": "Genel artı 24 sa. / 7 gün / 30 gün değişimleri, WN7, WN8, WNX ve Kişisel Reyting ile ayrıntılı istatistikler."
     },
     "clans": {
       "title": "Klan sayfaları",
@@ -64,5 +64,6 @@
     }
   },
   "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASYA"
+  "eu-na-asia": "EU / NA / ASYA",
+  "featured-on": "Öne Çıkanlar"
 }

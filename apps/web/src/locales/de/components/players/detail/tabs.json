@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Übersicht",
     "tanks": "Panzer",
+    "battles": "Gefechte",
     "sessions": "Sitzungen",
     "achievements": "Erfolge",
     "tournaments": "Turniere",
     "value": "Wert"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Versteckte Liste"
 }

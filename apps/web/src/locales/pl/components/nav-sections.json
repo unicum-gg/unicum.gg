@@ -8,33 +8,54 @@
     "servers": "Serwery"
   },
   "links": {
-    "top-players": {
-      "label": "Najlepsi gracze",
-      "description": "Klasyfikacja graczy wszech czasów"
+    "advances": {
+      "description": "Klasyfikacja 15 na 15, Poziom X"
+    },
+    "all-maps": {
+      "label": "Wszystkie mapy",
+      "description": "Każda mapa w grze"
+    },
+    "all-tournaments": {
+      "label": "Turnieje",
+      "description": "Wszystkie turnieje, otwarte i rozstrzygnięte"
+    },
+    "battle-type": {
+      "description": "Mapy {type}"
+    },
+    "map-changes": {
+      "label": "Zmiany",
+      "description": "Odśwież: przeróbki map"
+    },
+    "map-community": {
+      "label": "Oceny społeczności",
+      "description": "Ocenione przez graczy, których tam wysłano"
+    },
+    "players-marks": {
+      "description": "Kto posiada najwięcej dział z trzema odznakami"
+    },
+    "players-maneuvers": {
+      "description": "Klasyfikacja Punktów sławy w wydarzeniu Twierdza"
+    },
+    "clans-maneuvers": {
+      "description": "Klasyfikacja klanów w wydarzeniu Twierdza"
     },
     "players-onslaught": {
       "description": "Drabinka rankingowa w trybie Natarcie"
     },
-    "players-steel-hunter": {
-      "description": "Klasyfikacja trybu battle royale"
-    },
-    "top-clans": {
-      "label": "Najlepsze klany",
-      "description": "Klasyfikacja klanów wszech czasów"
+    "servers-population": {
+      "label": "Ludność serwera",
+      "description": "Gracze online teraz i na przestrzeni czasu"
     },
     "stronghold": {
       "description": "Klasyfikacja potyczek"
     },
-    "advances": {
-      "description": "Klasyfikacja 15 na 15, Poziom X"
+    "tank-changes": {
+      "label": "Zmiany",
+      "description": "Odśwież: buffy i nerfy"
     },
-    "tank-performances": {
-      "label": "Wydajność",
-      "description": "Zadane uszkodzenia i procent zwycięstw dla każdego czołgu"
-    },
-    "tank-specs": {
-      "label": "Specyfikacje",
-      "description": "Statystyka każdego czołgu"
+    "tank-community": {
+      "label": "Oceny społeczności",
+      "description": "Oceny graczy, którzy je posiadają"
     },
     "tank-economics": {
       "label": "Ekonomia",
@@ -46,36 +67,28 @@
     "tank-mom": {
       "description": "Mistrzostwo: progi odznak"
     },
-    "tank-changes": {
-      "label": "Zmiany",
-      "description": "Odśwież: buffy i nerfy"
+    "tank-performances": {
+      "label": "Wydajność",
+      "description": "Zadane uszkodzenia i procent zwycięstw dla każdego czołgu"
     },
-    "tank-community": {
-      "label": "Oceny społeczności",
-      "description": "Oceny graczy, którzy je posiadają"
+    "tank-specs": {
+      "label": "Specyfikacje",
+      "description": "Statystyka każdego czołgu"
     },
     "tank-videos": {
       "label": "Filmy",
       "description": "Rozgrywki społeczności"
     },
-    "all-tournaments": {
-      "label": "Turnieje",
-      "description": "Wszystkie turnieje, otwarte i rozstrzygnięte"
+    "top-clans": {
+      "label": "Najlepsze klany",
+      "description": "Klasyfikacja klanów wszech czasów"
     },
-    "all-maps": {
-      "label": "Wszystkie mapy",
-      "description": "Każda mapa w grze"
+    "top-players": {
+      "label": "Najlepsi gracze",
+      "description": "Klasyfikacja graczy wszech czasów"
     },
-    "map-changes": {
-      "label": "Zmiany",
-      "description": "Odśwież: przeróbki map"
-    },
-    "battle-type": {
-      "description": "Mapy {type}"
-    },
-    "servers-population": {
-      "label": "Ludność serwera",
-      "description": "Gracze online teraz i na przestrzeni czasu"
+    "players-rampage": {
+      "description": "Kto zajął najwyższe miejsce w Rozwałce."
     }
   }
 }

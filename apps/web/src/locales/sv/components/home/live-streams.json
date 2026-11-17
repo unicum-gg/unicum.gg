@@ -4,7 +4,7 @@
     "hide": "Dölj chatt",
     "show-streamers": "Visa streamare"
   },
-  "heading": "World of Tanks-statistik för spelare, klaner och tankar: {name}",
+  "heading": "Statistik för spelare, klaner och vagnar i World of Tanks på {name}",
   "hide": "Dölj streamare",
   "player": "Spelare",
   "stream-language": "Streamspråk · {name}",
@@ -14,6 +14,7 @@
     "exit": "Lämna bioläge"
   },
   "title": "Topp spelare som streamar nu ·",
+  "title-short": "Live ·",
   "viewer-count": "{count} tittare",
   "viewers": "Tittare",
   "watch": "Titta på {nickname} på Twitch"

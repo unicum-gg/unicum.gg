@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "Videók",
+    "statistics": "Statisztika",
+    "community": "Közösség",
+    "history": "Változások"
+  },
+  "tab-count": "{tab} ({count})"
+}

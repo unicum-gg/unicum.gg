@@ -1,0 +1,17 @@
+{
+  "creator-kit": "Kit créateur",
+  "your-visuals": "Vos visuels <accent>{NAME}</accent>",
+  "sized-the-way-twitch-expects-them-ready-to-u": "Aux dimensions attendues par Twitch, prêts à l’emploi. Votre lien est {URL} et mène à votre propre page sur le site.",
+  "title": "Kit créateur de {NAME}",
+  "description": "Visuels unicum.gg pour {NAME} : superposition de stream, panneau cliquable et écran hors-ligne, prêts à l’emploi.",
+  "overlay": "Overlay",
+  "overlay-hint": "Ajoutez-le dans OBS comme source Image. Arrière-plan transparent. Le coin supérieur droit laisse libres la webcam, la minicarte et le panneau des dégâts.",
+  "overlay-compact": "Overlay, version compacte",
+  "overlay-compact-hint": "Le même sans le logo, 36 px plus étroit, si le premier prend trop de place.",
+  "panel": "Panneau",
+  "panel-hint": "Utilisez-le comme panneau sous votre stream, pointant vers votre lien. C’est le seul visuel sur lequel n’importe qui peut réellement cliquer.",
+  "offline": "Écran hors-ligne",
+  "offline-hint": "S’affiche sur votre chaîne lorsque vous ne diffusez pas.",
+  "offline-qr": "Écran hors-ligne avec un code QR",
+  "offline-qr-hint": "Le même avec un code QR scannable. Limitez-le à cet écran : dans la vidéo du stream, la compression rend un code QR illisible."
+}

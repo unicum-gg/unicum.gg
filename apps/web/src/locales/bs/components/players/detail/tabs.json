@@ -2,11 +2,13 @@
   "sections": {
     "overview": "Pregled",
     "tanks": "Oklopna vozila",
+    "battles": "Bitke",
     "sessions": "Sesije",
     "achievements": "Postignuća",
     "tournaments": "Turniri",
     "value": "Vrijednost"
   },
   "section-count": "{section} ({count})",
-  "beta": "beta"
+  "beta": "beta",
+  "battles-private": "Skrivena lista"
 }

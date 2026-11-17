@@ -14,8 +14,9 @@
     "note-share": "{aces} trong số {garage} xe tăng có huy hiệu Ace Tanker, chiếm {percent}% nhà chứa xe."
   },
   "reach": {
-    "heading": "Chơi vượt qua dấu trên nòng pháo",
-    "description": "Các xe tăng có tổng sát thương hiện đã vượt qua một dấu mà chúng chưa có. Huy hiệu chính là tổng sát thương đó, được tô màu theo dấu đã vượt qua."
+    "heading": "Trên thanh tiến trình, không có dấu",
+    "description": "Các xe tăng có tổng sát thương hiện đã vượt qua một dấu mà chúng chưa có. Huy hiệu chính là tổng sát thương đó, được tô màu theo dấu đã vượt qua.",
+    "all-vehicles": "So sánh mọi xe tăng với các ngưỡng dấu của mình"
   },
   "none": "Không có"
 }

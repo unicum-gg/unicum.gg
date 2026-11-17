@@ -1,9 +1,5 @@
 {
-  "rows-per-page": "الصفوف لكل صفحة",
-  "free-xp-from": "XP مجانية من",
+  "free-xp-from": "الخبرة الحرة من",
   "xp-1-gold": "XP = ذهب واحد",
-  "previous-page": "الصفحة السابقة",
-  "page": "صفحة {current} / {totalPages}",
-  "next-page": "الصفحة التالية",
-  "all": "الكل"
+  "free-xp-at": "عند"
 }

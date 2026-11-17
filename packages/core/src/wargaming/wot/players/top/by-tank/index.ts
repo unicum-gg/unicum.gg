@@ -1,5 +1,14 @@
 import { and, asc, eq } from "drizzle-orm";
-import { RATING_METRICS, RatingMetric, RegionCapability, regionHas, tankStatsByRegion, topPlayersByTankByRegion } from "@unicum.gg/shared";
+import {
+  isRatingMetric,
+  RatingMetric,
+  RegionCapability,
+  regionHas,
+  tankStatsByRegion,
+  topPlayersByTankByRegion,
+  WN_RATING_METRICS,
+  wnRatingMetric,
+} from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { type Region } from "@unicum.gg/wargaming";
 
@@ -33,10 +42,13 @@ export async function getTopPlayersByTank(
     return { results: [], computedAt: null };
   }
   const table = topPlayersByTankByRegion[region];
+  // A vehicle has no PR or WTR, so those two read the WNX board (see
+  // `RatingMetric`) rather than answering empty.
+  const stored = isRatingMetric(metric) ? wnRatingMetric(metric) : metric;
   const rows = await db
     .select()
     .from(table)
-    .where(and(eq(table.tankId, tankId), eq(table.metric, metric)))
+    .where(and(eq(table.tankId, tankId), eq(table.metric, stored)))
     .orderBy(asc(table.rank))
     .limit(limit);
   return {
@@ -84,7 +96,7 @@ export type TankServerStats = {
   mom_ace: number | null;
 };
 
-type TankStatsRow = typeof tankStatsByRegion[Region]["$inferSelect"];
+type TankStatsRow = (typeof tankStatsByRegion)[Region]["$inferSelect"];
 
 function toTankServerStats(row: TankStatsRow): TankServerStats {
   return {
@@ -134,26 +146,28 @@ export async function getTankStats(
 export async function getAllTankStats(
   region: Region,
 ): Promise<Map<number, TankServerStats>> {
-  // A region that does not serve players has no `<region>_tank_stats` table: the nightly
-  // walk that fills it never runs there. Empty rather than a query, since the
-  // relation itself is absent and every consumer already treats a missing row
-  // as "no data" (a dataset row's `stats` is nullable all the way to the UI).
+  // A region that does not serve players has no `<region>_tank_stats` table:
+  // the nightly walk that fills it never runs there. Empty rather than a
+  // query, since the relation itself is absent and every consumer already
+  // treats a missing row as "no data" (a dataset row's `stats` is nullable all
+  // the way to the UI).
   if (!regionHas(region, RegionCapability.Players)) return new Map();
   const table = tankStatsByRegion[region];
   const rows = await db.select().from(table);
   return new Map(rows.map((r) => [r.tankId, toTankServerStats(r)]));
 }
 
-/** All three metric leaderboards for one tank, for the tank page. */
+/** The three WN leaderboards for one tank, for the tank page. PR and WTR are
+ * account ratings and have none. */
 export async function getTopPlayersByTankAllMetrics(
   region: Region,
   tankId: number,
   limit: number,
 ): Promise<TopTankPlayersByMetric> {
   const perMetric = await Promise.all(
-    RATING_METRICS.map((m) => getTopPlayersByTank(region, tankId, m, limit)),
+    WN_RATING_METRICS.map((m) => getTopPlayersByTank(region, tankId, m, limit)),
   );
-  const byMetric = new Map(RATING_METRICS.map((m, i) => [m, perMetric[i]]));
+  const byMetric = new Map(WN_RATING_METRICS.map((m, i) => [m, perMetric[i]]));
   return {
     [RatingMetric.Wn7]: byMetric.get(RatingMetric.Wn7)?.results ?? [],
     [RatingMetric.Wn8]: byMetric.get(RatingMetric.Wn8)?.results ?? [],

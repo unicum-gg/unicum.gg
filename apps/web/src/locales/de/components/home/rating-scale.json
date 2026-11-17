@@ -13,9 +13,11 @@
     "bad": "Schlecht",
     "very-bad": "Sehr schlecht"
   },
-  "rating-colors": "Bewertungsfarben",
+  "rating-colors": "Wertungsfarben",
   "wr": "WR",
   "wn7": "WN7",
   "wn8": "WN8",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR"
 }

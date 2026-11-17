@@ -8,6 +8,8 @@
     "dev": "tsx watch --env-file-if-exists=../web/.env.local src/index.ts",
     "changelog": "NEXT_PUBLIC_APP_URL=https://unicum.gg tsx --env-file-if-exists=../web/.env.local src/scripts/changelog.ts",
     "changelog:dry": "pnpm changelog --dry",
+    "mod-changelog": "NEXT_PUBLIC_APP_URL=https://unicum.gg tsx --env-file-if-exists=../web/.env.local src/scripts/mod-changelog.ts",
+    "mod-changelog:dry": "pnpm mod-changelog --dry",
     "coverage-trends": "tsx --env-file-if-exists=../web/.env.local src/scripts/coverage-trends.ts",
     "reconcile-streamers": "tsx --env-file-if-exists=../web/.env.local src/scripts/reconcile-streamers.ts",
     "sample-servers": "tsx --env-file-if-exists=../web/.env.local src/scripts/sample-servers.ts",
@@ -16,12 +18,18 @@
     "refresh-vehicles": "tsx --env-file-if-exists=../web/.env.local src/scripts/refresh-vehicles.ts",
     "seed-tournaments": "tsx --env-file-if-exists=../web/.env.local src/scripts/seed-tournaments.ts",
     "enumerate-tournaments": "tsx --env-file-if-exists=../web/.env.local src/scripts/enumerate-tournaments.ts",
+    "backfill-account-ratings": "tsx --env-file-if-exists=../web/.env.local src/scripts/backfill-account-ratings.ts",
+    "backfill-player-marks": "tsx --env-file-if-exists=../web/.env.local src/scripts/backfill-player-marks.ts",
+    "backfill-tier-window-ratings": "tsx --env-file-if-exists=../web/.env.local src/scripts/backfill-tier-window-ratings.ts",
     "backfill-team-clans": "tsx --env-file-if-exists=../web/.env.local src/scripts/backfill-team-clans.ts",
     "backfill-tournament-wins": "tsx --env-file-if-exists=../web/.env.local src/scripts/backfill-tournament-wins.ts",
     "backfill-roster-names": "tsx --env-file-if-exists=../web/.env.local src/scripts/backfill-roster-names.ts",
+    "backfill-battle-squads": "tsx --env-file-if-exists=../web/.env.local src/scripts/backfill-battle-squads.ts",
+    "mark-disbanded-clans": "tsx --env-file-if-exists=../web/.env.local src/scripts/mark-disbanded-clans.ts",
     "start:single": "NODE_ENV=production tsx src/index.ts",
     "refresh-tank-specs": "tsx --env-file-if-exists=../web/.env.local src/scripts/refresh-tank-specs.ts",
-    "rebuild-onslaught-daily": "tsx --env-file-if-exists=../web/.env.local src/scripts/rebuild-onslaught-daily.ts"
+    "rebuild-onslaught-daily": "tsx --env-file-if-exists=../web/.env.local src/scripts/rebuild-onslaught-daily.ts",
+    "recompute-rampage-ratings": "tsx --env-file-if-exists=../web/.env.local src/scripts/recompute-rampage-ratings.ts"
   },
   "dependencies": {
     "@unicum.gg/core": "workspace:*",

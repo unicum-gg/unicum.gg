@@ -1,0 +1,21 @@
+{
+  "title-live": "De race tot nu toe",
+  "title-ended": "Verloop van de race",
+  "cutoff": {
+    "players": "Grens om het voertuig te verdienen",
+    "clans": "Grens om Goud te verdienen"
+  },
+  "ranked": {
+    "players": "Gerangschikte spelers",
+    "clans": "Gerangschikte clans"
+  },
+  "fame-points": "Roempunten",
+  "no-curve": "De curve begint zodra het klassement twee keer is geregistreerd.",
+  "last-evening": "+{points} in de afgelopen avond",
+  "projected": {
+    "players": "Verwachte grens aan het einde",
+    "clans": "Verwachte Goudgrens aan het einde"
+  },
+  "projected-range": "Waarschijnlijk tussen {low} en {high}",
+  "projected-pending": "Verwacht nadat {count} avonden zijn bekeken"
+}

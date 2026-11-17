@@ -4,7 +4,7 @@
     "hide": "Skrýt chat",
     "show-streamers": "Zobrazit streamery"
   },
-  "heading": "Statistiky hráčů, klanů a tanků ve World of Tanks: {name}",
+  "heading": "Statistiky hráčů, klanů a tanků ve World of Tanks na {name}",
   "hide": "Skrýt streamery",
   "player": "Hráč",
   "stream-language": "Jazyk streamu · {name}",
@@ -14,6 +14,7 @@
     "exit": "Opustit režim kina"
   },
   "title": "Nejlepší hráči, kteří právě streamují ·",
+  "title-short": "Živě ·",
   "viewer-count": "{count} diváků",
   "viewers": "Diváci",
   "watch": "Sledovat na Twitchi: {nickname}"

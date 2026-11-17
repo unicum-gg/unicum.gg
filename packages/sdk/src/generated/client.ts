@@ -55,6 +55,15 @@ class PlayerClient {
     );
   }
 
+  /** Player battles */
+  battles(query?: QueryOf<"/{region}/players/{nickname}/battles">) {
+    const path = { region: this.region as ServedRegion, nickname: this.nickname };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/players/{nickname}/battles", path, query),
+      () => this.api.GET("/{region}/players/{nickname}/battles", { params: { path, query } }),
+    );
+  }
+
   /** Player current clan */
   clan() {
     const path = { region: this.region as ServedRegion, nickname: this.nickname };
@@ -73,6 +82,15 @@ class PlayerClient {
     );
   }
 
+  /** Player Maneuvers record */
+  maneuvers() {
+    const path = { region: this.region as ServedRegion, nickname: this.nickname };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/players/{nickname}/maneuvers", path),
+      () => this.api.GET("/{region}/players/{nickname}/maneuvers", { params: { path } }),
+    );
+  }
+
   /** Player Onslaught record */
   onslaught() {
     const path = { region: this.region as ServedRegion, nickname: this.nickname };
@@ -83,7 +101,7 @@ class PlayerClient {
   }
 
   /** Player sessions */
-  sessions(granularity: NonNullable<QueryOf<"/{region}/players/{nickname}/sessions">>["granularity"]) {
+  sessions(granularity?: NonNullable<QueryOf<"/{region}/players/{nickname}/sessions">>["granularity"]) {
     const path = { region: this.region as ServedRegion, nickname: this.nickname };
     return handle(
       buildUrl(this.baseUrl, "/{region}/players/{nickname}/sessions", path, { granularity }),
@@ -92,11 +110,29 @@ class PlayerClient {
   }
 
   /** Player tanks */
-  tanks() {
+  tanks(mode?: NonNullable<QueryOf<"/{region}/players/{nickname}/tanks">>["mode"]) {
     const path = { region: this.region as ServedRegion, nickname: this.nickname };
     return handle(
-      buildUrl(this.baseUrl, "/{region}/players/{nickname}/tanks", path),
-      () => this.api.GET("/{region}/players/{nickname}/tanks", { params: { path } }),
+      buildUrl(this.baseUrl, "/{region}/players/{nickname}/tanks", path, { mode }),
+      () => this.api.GET("/{region}/players/{nickname}/tanks", { params: { path, query: { mode } } }),
+    );
+  }
+
+  /** Player profit by mode */
+  battlesEconomy() {
+    const path = { region: this.region as ServedRegion, nickname: this.nickname };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/players/{nickname}/battles/economy", path),
+      () => this.api.GET("/{region}/players/{nickname}/battles/economy", { params: { path } }),
+    );
+  }
+
+  /** Players met in battle */
+  battlesPlayers(query?: QueryOf<"/{region}/players/{nickname}/battles/players">) {
+    const path = { region: this.region as ServedRegion, nickname: this.nickname };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/players/{nickname}/battles/players", path, query),
+      () => this.api.GET("/{region}/players/{nickname}/battles/players", { params: { path, query } }),
     );
   }
 
@@ -106,6 +142,15 @@ class PlayerClient {
     return handle(
       buildUrl(this.baseUrl, "/{region}/players/{nickname}/tanks/{slug}", path, { language }),
       () => this.api.GET("/{region}/players/{nickname}/tanks/{slug}", { params: { path, query: { language } } }),
+    );
+  }
+
+  /** Player vehicle loadout */
+  tankLoadout(slug: string) {
+    const path = { region: this.region as ServedRegion, nickname: this.nickname, slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/players/{nickname}/tanks/{slug}/loadout", path),
+      () => this.api.GET("/{region}/players/{nickname}/tanks/{slug}/loadout", { params: { path } }),
     );
   }
 
@@ -166,6 +211,15 @@ class ClanClient {
     return handle(
       buildUrl(this.baseUrl, "/{region}/clans/{tag}/enqueue", path),
       () => this.api.POST("/{region}/clans/{tag}/enqueue", { params: { path } }),
+    );
+  }
+
+  /** Clan Maneuvers record */
+  maneuvers() {
+    const path = { region: this.region as ServedRegion, tag: this.tag };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/clans/{tag}/maneuvers", path),
+      () => this.api.GET("/{region}/clans/{tag}/maneuvers", { params: { path } }),
     );
   }
 
@@ -271,6 +325,15 @@ class TankClient {
     return handle(
       buildUrl(this.baseUrl, "/{region}/tanks/{slug}/history", path),
       () => this.api.GET("/{region}/tanks/{slug}/history", { params: { path } }),
+    );
+  }
+
+  /** Tank loadouts */
+  loadouts(query?: QueryOf<"/{region}/tanks/{slug}/loadouts">) {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/tanks/{slug}/loadouts", path, query),
+      () => this.api.GET("/{region}/tanks/{slug}/loadouts", { params: { path, query } }),
     );
   }
 
@@ -383,12 +446,66 @@ class MapClient {
     );
   }
 
+  /** Map positions */
+  positions() {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maps/{slug}/positions", path),
+      () => this.api.GET("/{region}/maps/{slug}/positions", { params: { path } }),
+    );
+  }
+
+  /** Rate a map */
+  rate(body: BodyOf<"/{region}/maps/{slug}/rate">) {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maps/{slug}/rate", path),
+      () => this.api.POST("/{region}/maps/{slug}/rate", { params: { path }, body }),
+    );
+  }
+
+  /** Map community rating */
+  ratings() {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maps/{slug}/ratings", path),
+      () => this.api.GET("/{region}/maps/{slug}/ratings", { params: { path } }),
+    );
+  }
+
+  /** Map statistics */
+  statistics(query?: QueryOf<"/{region}/maps/{slug}/statistics">) {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maps/{slug}/statistics", path, query),
+      () => this.api.GET("/{region}/maps/{slug}/statistics", { params: { path, query } }),
+    );
+  }
+
   /** Map videos */
   videos() {
     const path = { region: this.region as ServedRegion, slug: this.slug };
     return handle(
       buildUrl(this.baseUrl, "/{region}/maps/{slug}/videos", path),
       () => this.api.GET("/{region}/maps/{slug}/videos", { params: { path } }),
+    );
+  }
+
+  /** Withdraw my map rating */
+  rateWithdraw() {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maps/{slug}/rate/withdraw", path),
+      () => this.api.POST("/{region}/maps/{slug}/rate/withdraw", { params: { path } }),
+    );
+  }
+
+  /** My rating of this map */
+  ratingsMe() {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maps/{slug}/ratings/me", path),
+      () => this.api.GET("/{region}/maps/{slug}/ratings/me", { params: { path } }),
     );
   }
 }
@@ -421,6 +538,34 @@ class TournamentClient {
   }
 }
 
+/** A single battle: unicum.eu.battles("..."). */
+class BattleClient {
+  constructor(
+    private readonly api: ApiClient,
+    private readonly baseUrl: string,
+    private readonly region: Region,
+    private readonly id: string,
+  ) {}
+
+  /** Battle */
+  detail(language?: NonNullable<QueryOf<"/{region}/battles/{id}">>["language"]) {
+    const path = { region: this.region as ServedRegion, id: this.id };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/battles/{id}", path, { language }),
+      () => this.api.GET("/{region}/battles/{id}", { params: { path, query: { language } } }),
+    );
+  }
+
+  /** Battle replay */
+  replay() {
+    const path = { region: this.region as ServedRegion, id: this.id };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/battles/{id}/replay", path),
+      () => this.api.GET("/{region}/battles/{id}/replay", { params: { path } }),
+    );
+  }
+}
+
 /** A single glossary entry: unicum.glossary("..."). */
 class GlossaryTermClient {
   constructor(
@@ -439,19 +584,41 @@ class GlossaryTermClient {
   }
 }
 
+/** A single twitch entry: unicum.twitch("..."). */
+class TwitchChannelClient {
+  constructor(
+    private readonly api: ApiClient,
+    private readonly baseUrl: string,
+    private readonly login: string,
+  ) {}
+
+  /** Twitch chat badges */
+  badges() {
+    const path = { login: this.login };
+    return handle(
+      buildUrl(this.baseUrl, "/twitch/{login}/badges", path),
+      () => this.api.GET("/twitch/{login}/badges", { params: { path } }),
+    );
+  }
+}
+
 type PlayersNamespace = ((nickname: string) => PlayerClient) & {
+  /** Player activity by band */
+  activity(window?: NonNullable<QueryOf<"/{region}/players/activity">>["window"]): RequestHandle<Data<"/{region}/players/activity">>;
   /** Compare players */
   compare(names: NonNullable<QueryOf<"/{region}/players/compare">>["names"]): RequestHandle<Data<"/{region}/players/compare">>;
   /** Player distribution */
   distribution(): RequestHandle<Data<"/{region}/players/distribution">>;
   /** Player languages */
-  languages(): RequestHandle<Data<"/{region}/players/languages">>;
+  languages(query?: QueryOf<"/{region}/players/languages">): RequestHandle<Data<"/{region}/players/languages">>;
+  /** Marks of Excellence leaderboard */
+  marks(query?: QueryOf<"/{region}/players/marks">): RequestHandle<Data<"/{region}/players/marks">>;
   /** Onslaught leaderboard */
   onslaught(query?: QueryOf<"/{region}/players/onslaught">): RequestHandle<Data<"/{region}/players/onslaught">>;
+  /** Rampage leaderboard */
+  rampage(query?: QueryOf<"/{region}/players/rampage">): RequestHandle<Data<"/{region}/players/rampage">>;
   /** Search players */
   search(q: NonNullable<QueryOf<"/{region}/players/search">>["q"]): RequestHandle<Data<"/{region}/players/search">>;
-  /** Steel Hunter leaderboard */
-  steelHunter(query?: QueryOf<"/{region}/players/steel-hunter">): RequestHandle<Data<"/{region}/players/steel-hunter">>;
   /** Top players */
   top(query?: QueryOf<"/{region}/players/top">): RequestHandle<Data<"/{region}/players/top">>;
   /** Win rate by tier and rating band */
@@ -514,8 +681,12 @@ type MapsNamespace = ((slug: string) => MapClient) & {
   list(): RequestHandle<Data<"/{region}/maps">>;
   /** Map changes feed */
   changes(): RequestHandle<Data<"/{region}/maps/changes">>;
+  /** Map community ratings board */
+  ratings(): RequestHandle<Data<"/{region}/maps/ratings">>;
   /** Search maps */
   search(q: NonNullable<QueryOf<"/{region}/maps/search">>["q"]): RequestHandle<Data<"/{region}/maps/search">>;
+  /** My map ratings */
+  ratingsMine(): RequestHandle<Data<"/{region}/maps/ratings/mine">>;
   /** Streamed map search: NDJSON chunks (local DB first, then Wargaming). */
   searchStream(
     q: string,
@@ -528,9 +699,13 @@ type TournamentsNamespace = ((id: string) => TournamentClient) & {
   list(query?: QueryOf<"/{region}/tournaments">): RequestHandle<Data<"/{region}/tournaments">>;
 };
 
+type BattlesNamespace = ((id: string) => BattleClient) & {
+
+};
+
 type ServerNamespace = {
   /** Server population */
-  stats(range: NonNullable<QueryOf<"/{region}/server/stats">>["range"]): RequestHandle<Data<"/{region}/server/stats">>;
+  stats(range?: NonNullable<QueryOf<"/{region}/server/stats">>["range"]): RequestHandle<Data<"/{region}/server/stats">>;
   /** Live count of players online for this region (SSE). Browser-only. */
   online(
     onData: (payload: OnlinePayload) => void,
@@ -551,6 +726,14 @@ class RegionClient {
   get players(): PlayersNamespace {
     const ns = ((nickname: string) =>
       new PlayerClient(this.api, this.baseUrl, this.region, nickname)) as PlayersNamespace;
+    ns.activity = (window) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/activity", { region: this.region as ServedRegion }, { window }),
+        () =>
+          this.api.GET("/{region}/players/activity", {
+            params: { path: { region: this.region as ServedRegion }, query: { window } },
+          }),
+      );
     ns.compare = (names) =>
       handle(
         buildUrl(this.baseUrl, "/{region}/players/compare", { region: this.region as ServedRegion }, { names }),
@@ -567,12 +750,20 @@ class RegionClient {
             params: { path: { region: this.region as ServedRegion } },
           }),
       );
-    ns.languages = () =>
+    ns.languages = (query) =>
       handle(
-        buildUrl(this.baseUrl, "/{region}/players/languages", { region: this.region as ServedRegion }),
+        buildUrl(this.baseUrl, "/{region}/players/languages", { region: this.region as ServedRegion }, query),
         () =>
           this.api.GET("/{region}/players/languages", {
-            params: { path: { region: this.region as ServedRegion } },
+            params: { path: { region: this.region as ServedRegion }, query },
+          }),
+      );
+    ns.marks = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/marks", { region: this.region as ServedRegion }, query),
+        () =>
+          this.api.GET("/{region}/players/marks", {
+            params: { path: { region: this.region as ServedRegion }, query },
           }),
       );
     ns.onslaught = (query) =>
@@ -583,20 +774,20 @@ class RegionClient {
             params: { path: { region: this.region as ServedRegion }, query },
           }),
       );
+    ns.rampage = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/rampage", { region: this.region as ServedRegion }, query),
+        () =>
+          this.api.GET("/{region}/players/rampage", {
+            params: { path: { region: this.region as ServedRegion }, query },
+          }),
+      );
     ns.search = (q) =>
       handle(
         buildUrl(this.baseUrl, "/{region}/players/search", { region: this.region as ServedRegion }, { q }),
         () =>
           this.api.GET("/{region}/players/search", {
             params: { path: { region: this.region as ServedRegion }, query: { q } },
-          }),
-      );
-    ns.steelHunter = (query) =>
-      handle(
-        buildUrl(this.baseUrl, "/{region}/players/steel-hunter", { region: this.region as ServedRegion }, query),
-        () =>
-          this.api.GET("/{region}/players/steel-hunter", {
-            params: { path: { region: this.region as ServedRegion }, query },
           }),
       );
     ns.top = (query) =>
@@ -799,12 +990,28 @@ class RegionClient {
             params: { path: { region: this.region as ServedRegion } },
           }),
       );
+    ns.ratings = () =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/maps/ratings", { region: this.region as ServedRegion }),
+        () =>
+          this.api.GET("/{region}/maps/ratings", {
+            params: { path: { region: this.region as ServedRegion } },
+          }),
+      );
     ns.search = (q) =>
       handle(
         buildUrl(this.baseUrl, "/{region}/maps/search", { region: this.region as ServedRegion }, { q }),
         () =>
           this.api.GET("/{region}/maps/search", {
             params: { path: { region: this.region as ServedRegion }, query: { q } },
+          }),
+      );
+    ns.ratingsMine = () =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/maps/ratings/mine", { region: this.region as ServedRegion }),
+        () =>
+          this.api.GET("/{region}/maps/ratings/mine", {
+            params: { path: { region: this.region as ServedRegion } },
           }),
       );
     ns.searchStream = (q, options) =>
@@ -834,11 +1041,50 @@ class RegionClient {
     return ns;
   }
 
+  get battles(): BattlesNamespace {
+    const ns = ((id: string) =>
+      new BattleClient(this.api, this.baseUrl, this.region, id)) as BattlesNamespace;
+
+    return ns;
+  }
+
+  /** Maneuvers event boards */
+  maneuvers(query?: QueryOf<"/{region}/maneuvers">) {
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maneuvers", { region: this.region as ServedRegion }, query),
+      () => this.api.GET("/{region}/maneuvers", { params: { path: { region: this.region as ServedRegion }, query } }),
+    );
+  }
+
+  /** Maneuvers edition history */
+  maneuversHistory(edition?: NonNullable<QueryOf<"/{region}/maneuvers/history">>["edition"]) {
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maneuvers/history", { region: this.region as ServedRegion }, { edition }),
+      () => this.api.GET("/{region}/maneuvers/history", { params: { path: { region: this.region as ServedRegion }, query: { edition } } }),
+    );
+  }
+
+  /** Credits and experience by battle mode */
+  modesEconomy() {
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/modes/economy", { region: this.region as ServedRegion }),
+      () => this.api.GET("/{region}/modes/economy", { params: { path: { region: this.region as ServedRegion } } }),
+    );
+  }
+
   /** Coverage */
   coverage() {
     return handle(
       buildUrl(this.baseUrl, "/{region}/coverage", { region: this.region as ServedRegion }),
       () => this.api.GET("/{region}/coverage", { params: { path: { region: this.region as ServedRegion } } }),
+    );
+  }
+
+  /** Resolve a roster */
+  resolve(query?: QueryOf<"/{region}/resolve">) {
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/resolve", { region: this.region as ServedRegion }, query),
+      () => this.api.GET("/{region}/resolve", { params: { path: { region: this.region as ServedRegion }, query } }),
     );
   }
 
@@ -1058,14 +1304,19 @@ type StreamersNamespace = {
 
 type ServersNamespace = {
   /** Compare regions */
-  compare(range: NonNullable<QueryOf<"/servers/compare">>["range"]): RequestHandle<Data<"/servers/compare">>;
+  compare(range?: NonNullable<QueryOf<"/servers/compare">>["range"]): RequestHandle<Data<"/servers/compare">>;
 };
 
 type SupportNamespace = {
   /** Funding progress */
   funding(): RequestHandle<Data<"/support/funding">>;
-  /** Supporters podium */
+  /** Supporters board */
   podium(): RequestHandle<Data<"/support/podium">>;
+};
+
+type RatingsNamespace = {
+  /** Rating colour scales */
+  scales(): RequestHandle<Data<"/ratings/scales">>;
 };
 
 type GlossaryNamespace = ((slug: string) => GlossaryTermClient) & {
@@ -1075,6 +1326,10 @@ type GlossaryNamespace = ((slug: string) => GlossaryTermClient) & {
   anchors(language?: NonNullable<QueryOf<"/glossary/anchors">>["language"]): RequestHandle<Data<"/glossary/anchors">>;
   /** Search the glossary */
   search(query: QueryOf<"/glossary/search">): RequestHandle<Data<"/glossary/search">>;
+};
+
+type TwitchNamespace = ((login: string) => TwitchChannelClient) & {
+
 };
 
 /**
@@ -1149,6 +1404,14 @@ export class Unicum {
     );
   }
 
+  /** Data sources */
+  sources() {
+    return handle(
+      buildUrl(this.baseUrl, "/sources"),
+      () => this.api.GET("/sources", {}),
+    );
+  }
+
   /** OG image cards: unicum.og.eu.players("Animal").url() → /og/eu/players/Animal. */
   get og(): OgClient {
     return new OgClient(this.api, this.baseUrl);
@@ -1190,6 +1453,16 @@ export class Unicum {
     return ns;
   }
 
+  /** Global (not region-scoped) ratings. */
+  get ratings(): RatingsNamespace {
+    const ns = {} as RatingsNamespace;
+    ns.scales = () =>
+      handle(buildUrl(this.baseUrl, "/ratings/scales"), () =>
+        this.api.GET("/ratings/scales", {}),
+      );
+    return ns;
+  }
+
   /** Global (not region-scoped) glossary. */
   get glossary(): GlossaryNamespace {
     const ns = ((slug: string) =>
@@ -1206,6 +1479,14 @@ export class Unicum {
       handle(buildUrl(this.baseUrl, "/glossary/search", undefined, query), () =>
         this.api.GET("/glossary/search", { params: { query } }),
       );
+    return ns;
+  }
+
+  /** Global (not region-scoped) twitch. */
+  get twitch(): TwitchNamespace {
+    const ns = ((login: string) =>
+      new TwitchChannelClient(this.api, this.baseUrl, login)) as TwitchNamespace;
+
     return ns;
   }
 }

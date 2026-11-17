@@ -2,6 +2,7 @@
 
 import { useLocale } from "@onruntime/translations/react";
 import { useRouter } from "@/hooks/use-router";
+import { useAccount } from "@/hooks/use-account";
 import { useState } from "react";
 
 import useSWR from "swr";
@@ -11,6 +12,7 @@ import {
   PlayerSectionNav,
 } from "@/components/players/detail/tabs-nav";
 import {
+  ARCHIVED_PLAYER_MODES,
   PlayerMode,
   PlayerSection,
   playerModeHref,
@@ -20,29 +22,48 @@ import {
   OverallTab,
   type OverallData,
 } from "@/components/players/detail/overview";
+import type { PlayerBattlesPayload } from "@/components/players/detail/overview/battles";
+import type { PlayerBattleEncounters } from "@unicum.gg/core/battles/met";
+import type { PlayerModeEconomy } from "@unicum.gg/shared";
 import {
   StrongholdTab,
   type StrongholdData,
 } from "@/components/players/detail/overview/stronghold";
-import { STEEL_HUNTER_ROWS } from "@/components/players/detail/overview/stronghold-stats-table";
+import { modeRatingRows } from "@/components/players/detail/overview/stronghold-stats-table";
+import {
+  PLAYER_MODE_TANK_VIEW,
+  archivedModeRecord,
+} from "@/components/players/detail/overview/mode-tank-view";
+import { PLAYER_MODE_RATING } from "@/components/players/detail/overview/mode-rating";
 import { AchievementsTab } from "@/components/players/detail/achievements";
 import { SessionsTab } from "@/components/players/detail/sessions";
 import { TanksTab } from "@/components/players/detail/tanks";
+import { useTankMode } from "@/hooks/use-tank-mode";
 import {
   OnslaughtTab,
   type PlayerOnslaughtData,
 } from "@/components/players/detail/onslaught";
+import {
+  ManeuversTab,
+  type PlayerManeuversData,
+} from "@/components/players/detail/maneuvers";
 import { TournamentsTab } from "@/components/players/detail/tournaments";
+import { BattlesTab } from "@/components/players/detail/battles";
 import type { PlayerTournamentRecord } from "@/components/players/detail/tournaments/row";
 import { ValueTab } from "@/components/players/detail/value";
 import { unicum } from "@/services/sdk";
-import { SessionGranularity, steelHunterWinrateColor } from "@unicum.gg/shared";
+import {
+  DEFAULT_TANK_BATTLE_MODE,
+  SessionGranularity,
+  modeWinrateColor,
+  wnRatingMetric,
+} from "@unicum.gg/shared";
 import type {
   PlayerAchievements,
   PlayerDetailData,
   PlayerSession,
   PlayerTankRecord,
-  PlayerTankRow,
+  PlayerTanksPayload,
   RatingMetric,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
@@ -53,7 +74,7 @@ import type { Region } from "@unicum.gg/wargaming";
 // (`No {label} data yet`).
 type StrongholdModeId = Exclude<
   PlayerMode,
-  PlayerMode.Overall | PlayerMode.Onslaught
+  PlayerMode.Overall | PlayerMode.Onslaught | PlayerMode.Maneuvers
 >;
 const STRONGHOLD_MODES: {
   id: StrongholdModeId;
@@ -66,7 +87,15 @@ const STRONGHOLD_MODES: {
   { id: PlayerMode.ClanWarsX, label: "Clan Wars Tier X" },
   { id: PlayerMode.ClanWarsVIII, label: "Clan Wars Tier VIII" },
   { id: PlayerMode.ClanWarsVI, label: "Clan Wars Tier VI" },
-  { id: PlayerMode.SteelHunter, label: "Steel Hunter" },
+  { id: PlayerMode.Rampage, label: "Rampage" },
+  // The five that ended. Same panel, same table: what makes them different is
+  // that their record is finished, which shows as empty period columns rather
+  // than as a different component.
+  { id: PlayerMode.ClanBattles, label: "Clan Battles" },
+  { id: PlayerMode.TankCompany, label: "Tank Company" },
+  { id: PlayerMode.TeamBattles, label: "Team Battles" },
+  { id: PlayerMode.PermanentTeams, label: "Permanent Teams" },
+  { id: PlayerMode.Historical, label: "Historical Battles" },
 ];
 
 export type PlayerTabsViewProps = {
@@ -86,9 +115,14 @@ export type PlayerTabsViewProps = {
   // Present only when Tanks is the section the server rendered, so its content
   // is in the initial HTML (SEO for `?section=tanks`); null otherwise, so the
   // section fetches on demand when first opened.
-  initialTanks: PlayerTankRow[] | null;
+  initialTanks: PlayerTanksPayload | null;
   /** The vehicle record the URL names, server-rendered beside the table. */
   tankDetail: PlayerTankRecord | null;
+  /** The loadout panel for the open vehicle, rendered on the SERVER and
+   * passed down: it names equipment and crew perks out of catalogues that
+   * never cross the wire (`SERVER_ONLY_NAMESPACES`), so it cannot be built
+   * inside this client tree. Null when we hold no loadout for the pair. */
+  tankLoadout?: React.ReactNode;
   /** Daily sessions, server-rendered when the visitor landed on `/sessions`;
    * null otherwise, and null again as soon as another bucket size is picked. */
   initialSessions: PlayerSession[] | null;
@@ -101,6 +135,18 @@ export type PlayerTabsViewProps = {
   /** Onslaught record, server-rendered on a direct `/onslaught` landing; null
    * on every other view, where the client fetches it when the mode is opened. */
   initialOnslaught: PlayerOnslaughtData | null;
+  /** Maneuvers record, server-rendered on a direct `/maneuvers` landing; null
+   * on every other view, where the client fetches it when the mode is opened. */
+  initialManeuvers: PlayerManeuversData | null;
+  /** Battles shared through the mod, server-rendered under Overview (its last
+   * ten) and on the Battles tab (its first page). */
+  initialBattles: PlayerBattlesPayload | null;
+  /** Who the player meets in those battles, server-rendered on the Battles tab. */
+  initialEncounters: PlayerBattleEncounters | null;
+  /** The signed-in reader is this player. */
+  isOwnProfile: boolean;
+  /** What each mode paid the player, server-rendered on the Battles tab. */
+  initialEconomy: PlayerModeEconomy | null;
 };
 
 export function PlayerTabsView({
@@ -115,10 +161,16 @@ export function PlayerTabsView({
   detail,
   initialTanks,
   tankDetail,
+  tankLoadout,
   initialSessions,
   initialAchievements,
   initialTournaments,
   initialOnslaught,
+  initialManeuvers,
+  initialBattles,
+  initialEncounters,
+  isOwnProfile,
+  initialEconomy,
 }: PlayerTabsViewProps) {
   // Each reachable (section, mode) pair is a route of its own, so both come from
   // the server and change through a real navigation. That is what keeps the
@@ -130,21 +182,62 @@ export function PlayerTabsView({
   const router = useRouter();
   const { locale } = useLocale();
 
+  // The owner reads their own switch rather than the profile's flag. The
+  // profile is never revalidated on mount, so it is absent from the SWR cache
+  // the switch writes to, and the page around it can be a day old: on the
+  // flag alone the tab kept its old state after the switch moved, and again
+  // after a reload.
+  const { data: account } = useAccount(isOwnProfile);
+  const battlesHidden = account?.battlesHidden ?? detail.battlesHidden ?? false;
+
   // The per-tank list lives on its own endpoint and is fetched on demand
   // through the SDK. SWR keys on the URL and only runs when the Tanks section is
   // active (null key = no request); when the server already rendered Tanks
   // (`initialTanks` seeds the cache), skip the on-mount revalidation.
-  const tanksReq = () => unicum.region(region).players(nickname).tanks();
+  const [tankMode, setTankMode] = useTankMode();
+  // Value prices the garage, so it asks for the WHOLE one, which is what the
+  // endpoint answers with no mode: the valuation is about the vehicles OWNED,
+  // and a tank only ever taken into Clan Battles is owned like any other. That
+  // costs the two sections the one request they used to share, which is a
+  // second fetch only for a reader who opens both.
+  const tanksMode = section === PlayerSection.Value ? undefined : tankMode;
+  const tanksReq = () =>
+    unicum.region(region).players(nickname).tanks(tanksMode);
   const seededTanks = initialTanks != null;
-  const { data: tanks } = useSWR(
-    // Key off the request's own URL; null disables the fetch until Tanks is open.
-    section === PlayerSection.Tanks ? tanksReq().url() : null,
-    () => tanksReq().then((r) => r.tanks as unknown as PlayerTankRow[]),
+  const needsTanks =
+    section === PlayerSection.Tanks || section === PlayerSection.Value;
+  const { data: tanksData } = useSWR(
+    // Key off the request's own URL; null disables the fetch until it is needed.
+    // The URL carries the mode, so switching mode is a new key and a new fetch
+    // rather than a stale table under a new label.
+    needsTanks ? tanksReq().url() : null,
+    () => tanksReq().then((r) => r as unknown as PlayerTanksPayload),
     {
-      fallbackData: initialTanks ?? undefined,
-      revalidateOnMount: !seededTanks,
+      // The server renders the default mode, so it only seeds the default: a
+      // reader who arrives with `?mode=` already set gets a fetch rather than a
+      // brief flash of another mode's rows under this one's name.
+      fallbackData:
+        tanksMode === DEFAULT_TANK_BATTLE_MODE
+          ? (initialTanks ?? undefined)
+          : undefined,
+      revalidateOnMount: !seededTanks || tanksMode !== DEFAULT_TANK_BATTLE_MODE,
+      // The option list is a property of the garage, not of the chosen mode, so
+      // it must not blink away between two fetches.
+      keepPreviousData: true,
     },
   );
+  const tanks = tanksData?.tanks;
+  // `keepPreviousData` holds the previous mode's rows while the next ones load,
+  // which is what keeps the option list from blinking. The payload says which
+  // mode its rows describe, so anything that LABELS them reads that rather than
+  // the URL: otherwise the header counts the old mode's vehicles under the new
+  // mode's name, the WN column vanishes over rows that still carry ratings, and
+  // every row link stamps a mode its vehicle may have no record in.
+  const rowsMode = tanksData?.mode ?? DEFAULT_TANK_BATTLE_MODE;
+  const switchingMode = tanksMode !== undefined && rowsMode !== tanksMode;
+  // The modes the garage has anything in. Taken from whichever payload is in
+  // hand: every one of them carries the same list.
+  const tankModes = tanksData?.modes ?? initialTanks?.modes ?? [];
 
   // Same shape as the tank list: a 510-entry payload only this tab renders, so
   // it is never fetched until the tab is opened (null key = no request), and a
@@ -199,7 +292,23 @@ export function PlayerTabsView({
     },
   );
 
-  // Same on-demand shape as the two above, plus a bucket size the reader picks.
+  // Same on-demand shape for the Maneuvers record.
+  const maneuversReq = () =>
+    unicum.region(region).players(nickname).maneuvers();
+  const onManeuvers =
+    section === PlayerSection.Overview && mode === PlayerMode.Maneuvers;
+  const { data: maneuvers } = useSWR(
+    onManeuvers ? maneuversReq().url() : null,
+    () => maneuversReq().then((r) => r as unknown as PlayerManeuversData),
+    {
+      fallbackData: initialManeuvers ?? undefined,
+      revalidateOnMount: initialManeuvers == null,
+      revalidateOnFocus: false,
+      shouldRetryOnError: false,
+    },
+  );
+
+  // Same on-demand shape as those above, plus a bucket size the reader picks.
   // Only the default one is ever server-rendered, so switching to Weekly is a
   // fetch and switching back is a cache hit.
   const [granularity, setGranularity] = useState(SessionGranularity.Daily);
@@ -228,7 +337,8 @@ export function PlayerTabsView({
     current: detail.current,
     periods: detail.periods,
     derived: detail.derived,
-    liftDrag: detail.liftDrag[metric],
+    // Per vehicle, so WN only: a PR or WTR reader reads the WNX breakdown.
+    liftDrag: detail.liftDrag[wnRatingMetric(metric)],
     ratingData: detail.ratingHistory,
     metric,
     metricLabel,
@@ -238,6 +348,14 @@ export function PlayerTabsView({
     markProgress: detail.markProgress ?? null,
     tanksHref: playerSectionHref(basePath, PlayerSection.Tanks),
     nowMs,
+    initialBattles,
+  };
+  // An ended mode is null where the account never played it, and the panel
+  // renders its own "no data yet" for that. `EMPTY_MODE` keeps the record type
+  // total so a mode added later cannot be forgotten here.
+  const EMPTY_MODE: StrongholdData = {
+    current: null,
+    periods: { h24: null, d7: null, d30: null },
   };
   const strongholds: Record<StrongholdModeId, StrongholdData> = {
     [PlayerMode.Skirmish]: detail.strongholds.skirmish,
@@ -247,15 +365,38 @@ export function PlayerTabsView({
     [PlayerMode.ClanWarsX]: detail.strongholds.cwAbsolute,
     [PlayerMode.ClanWarsVIII]: detail.strongholds.cwChampion,
     [PlayerMode.ClanWarsVI]: detail.strongholds.cwMiddle,
-    [PlayerMode.SteelHunter]: detail.strongholds.fallout,
+    [PlayerMode.Rampage]: detail.strongholds.fallout,
+    [PlayerMode.ClanBattles]: detail.strongholds.clan ?? EMPTY_MODE,
+    [PlayerMode.TankCompany]: detail.strongholds.company ?? EMPTY_MODE,
+    [PlayerMode.TeamBattles]: detail.strongholds.team ?? EMPTY_MODE,
+    [PlayerMode.PermanentTeams]: detail.strongholds.regularTeam ?? EMPTY_MODE,
+    [PlayerMode.Historical]: detail.strongholds.historical ?? EMPTY_MODE,
   };
+  // Which ended modes this account actually has, so the nav offers only those.
+  // Through the same lookup the page uses to decide the route exists at all, or
+  // a tab could be offered for a URL that redirects away.
+  const playedArchived = new Set<PlayerMode>(
+    ARCHIVED_PLAYER_MODES.filter(
+      (m) => archivedModeRecord(detail, m) !== null,
+    ),
+  );
+  // Which mode's own population this tab's rating reads against, when it has
+  // one. Undefined drops the rating rows rather than dashing them, the same
+  // rule the garage table applies to the WN column outside Random Battles.
+  const ratedMode = PLAYER_MODE_RATING[mode];
   const onTanks = section === PlayerSection.Tanks;
   const onValue = section === PlayerSection.Value;
   const onAchievements = section === PlayerSection.Achievements;
   const onSessions = section === PlayerSection.Sessions;
   const onTournaments = section === PlayerSection.Tournaments;
+  const onBattles = section === PlayerSection.Battles;
   const showModes =
-    !onTanks && !onValue && !onAchievements && !onSessions && !onTournaments;
+    !onTanks &&
+    !onValue &&
+    !onAchievements &&
+    !onSessions &&
+    !onTournaments &&
+    !onBattles;
 
   return (
     <>
@@ -267,6 +408,9 @@ export function PlayerTabsView({
             tankCount={detail.tankCount}
             achievementCount={detail.achievementCount}
             tournamentCount={detail.tournamentCount}
+            // Absent from a profile cached before the field existed.
+            battleCount={battlesHidden ? 0 : (detail.battleCount ?? 0)}
+            battlesHidden={battlesHidden}
             onSelect={selectSection}
           />
         </PanelHeader>
@@ -282,6 +426,7 @@ export function PlayerTabsView({
               <PlayerModeNav
                 basePath={basePath}
                 mode={mode}
+                played={playedArchived}
                 onSelect={selectMode}
               />
             </PanelHeader>
@@ -289,7 +434,20 @@ export function PlayerTabsView({
         </>
       )}
 
-      {onTournaments ? (
+      {onBattles ? (
+        <BattlesTab
+          region={region}
+          nickname={nickname}
+          // A battle has no PR or WTR (see `RatingMetric`).
+          metric={wnRatingMetric(metric)}
+          battleCount={detail.battleCount ?? 0}
+          battlesHidden={battlesHidden}
+          isOwnProfile={isOwnProfile}
+          initialBattles={initialBattles}
+          initialEncounters={initialEncounters}
+          initialEconomy={initialEconomy}
+        />
+      ) : onTournaments ? (
         <TournamentsTab
           region={region}
           nickname={nickname}
@@ -316,17 +474,33 @@ export function PlayerTabsView({
           region={region}
           nickname={nickname}
           valuation={detail.valuation}
+          vehicles={tanks ?? []}
+          vehiclesLoading={!tanks}
         />
       ) : onTanks ? (
         <TanksTab
           region={region}
           nickname={nickname}
           vehicles={tanks ?? []}
-          loading={onTanks && !tanks}
+          loading={onTanks && (!tanks || switchingMode)}
           tankDetail={tankDetail}
+          tankLoadout={tankLoadout}
+          modes={tankModes}
+          // The select follows the reader's click immediately; the table reads
+          // the mode its rows are actually in.
+          mode={tankMode}
+          rowsMode={rowsMode}
+          onSelectMode={setTankMode}
         />
       ) : mode === PlayerMode.Overall ? (
         <OverallTab region={region} nickname={nickname} {...overall} />
+      ) : mode === PlayerMode.Maneuvers ? (
+        <ManeuversTab
+          region={region}
+          nickname={nickname}
+          data={maneuvers ?? null}
+          loading={!maneuvers}
+        />
       ) : mode === PlayerMode.Onslaught ? (
         <OnslaughtTab
           region={region}
@@ -339,12 +513,21 @@ export function PlayerTabsView({
           nickname={nickname}
           label={STRONGHOLD_MODES.find((s) => s.id === mode)?.label ?? ""}
           data={strongholds[mode]}
+          // MR on every mode that has anchors. The modes with no entry are
+          // each a reason rather than an omission; see `PLAYER_MODE_RATING`.
           trailingRows={
-            mode === PlayerMode.SteelHunter ? STEEL_HUNTER_ROWS : undefined
+            ratedMode ? modeRatingRows(ratedMode) : undefined
           }
+          // Against the mode's own median rather than 50%, or the whole Rampage
+          // board reads red for sitting where multi-team battles put it (42.2%)
+          // and Clan Wars VI reads green for the same reason in reverse (53.2%).
           winrateColorFn={
-            mode === PlayerMode.SteelHunter ? steelHunterWinrateColor : undefined
+            ratedMode ? (wr) => modeWinrateColor(ratedMode, wr) : undefined
           }
+          // Absent for the modes Wargaming reports no comparable per-vehicle
+          // block for, which is where the link would promise one.
+          tankView={PLAYER_MODE_TANK_VIEW[mode]}
+          tanksHref={overall.tanksHref}
         />
       )}
     </>

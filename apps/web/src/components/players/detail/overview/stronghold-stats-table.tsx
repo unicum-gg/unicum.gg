@@ -5,6 +5,7 @@ import type { NumberFormatter } from "@/lib/format";
 import { useFormat } from "@/hooks/use-format";
 import { statLabel } from "@/components/stat-label";
 import { useTranslation } from "@/hooks/use-translation";
+import { useStatLabels } from "@/hooks/use-stat-labels";
 import {
   Table,
   TableBody,
@@ -18,10 +19,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useStatsPeriod } from "@/hooks/use-period";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
-import { StrongholdPeriod, computeHR, computeHRB, hrbColor, hrColor, winrateColor, RATING_COLOR_CLASS, type HRInputs, type RatingColor, type StrongholdStats } from "@unicum.gg/shared";
+import { StrongholdPeriod, computeMR, mrColor, RatedMode, winrateColor, RATING_COLOR_CLASS, type MRInputs, type RatingColor, type StrongholdStats } from "@unicum.gg/shared";
 
 // The Wins row colors its win rate with the mode's own scale. Defaults to the
-// random-battle 50%-anchored one; Steel Hunter passes its lower-baseline scale
+// random-battle 50%-anchored one; a rated mode passes its own median-anchored scale
 // (top-5 placement, ~41% median) via the table's `winrateColorFn` prop.
 export type WinrateColorFn = (wr: number) => RatingColor;
 
@@ -55,14 +56,11 @@ export type RowDef = {
   render: (s: StrongholdStats, num: NumberFormatter) => Cell;
 };
 
-// Steel Hunter only: the two Hunter ratings, colored like the leaderboard's
-// columns. Appended as trailing rows for the fallout mode (see StrongholdTab),
-// so the other seven stronghold-style modes keep their shared row set
-// untouched. Both computes return null with no battles, which renders the
-// em-dash placeholder.
-function hunterRow(
+// A rating row, appended to a mode's shared row set (see StrongholdTab). The
+// compute returns null with no battles, which renders the em-dash placeholder.
+function ratingRow(
   label: string,
-  compute: (s: HRInputs) => number | null,
+  compute: (s: MRInputs) => number | null,
   color: (value: number) => RatingColor,
 ): RowDef {
   return {
@@ -80,13 +78,23 @@ function hunterRow(
   };
 }
 
-// HRB reads the same period columns as HR, and deliberately so: it rewards
-// volume where HR discounts it, so a 24h column with a handful of runs lands
-// far below the total. That contrast is the rating's point, not a glitch.
-export const STEEL_HUNTER_ROWS: RowDef[] = [
-  hunterRow("HR", computeHR, hrColor),
-  hunterRow("HRB", computeHRB, hrbColor),
-];
+/**
+ * The rating row for one mode: MR, on every mode that carries anchors.
+ *
+ * MR is the one thing these tabs never had. The WN ratings are built against
+ * expected damage measured in random battles, so none of them can read a
+ * Skirmish, and the columns came off rather than dashing; MR reads each mode
+ * against its own population instead, so 1000 is the median player in all of
+ * them. See `computeMR`.
+ *
+ * It reads the same period columns as the rest of the table, and on an ENDED
+ * mode every period is empty by construction: Rampage finished in May 2016, so
+ * its 24h, 7d and 30d cells are what a finished record looks like rather than a
+ * gap.
+ */
+export function modeRatingRows(mode: RatedMode): RowDef[] {
+  return [ratingRow("MR", (s) => computeMR(mode, s), mrColor)];
+}
 
 function buildRowDefs(wrColor: WinrateColorFn): RowDef[] {
   return [
@@ -249,11 +257,11 @@ export function StrongholdStatsTable(
 ) {
   const { num } = useFormat();
   const { t } = useTranslation("components/players/detail/overview/stronghold-stats-table");
-  const { t: tStats } = useTranslation("components/stat-labels");
+  const { t: tStats } = useStatLabels();
   const loading = "loading" in props;
-  // Mode-specific rows (e.g. the Steel Hunter HR) appended to the shared set,
+  // The mode-specific row (a mode's MR) appended to the shared set,
   // so the skeleton and the real table always render the same labels. The win
-  // rate scale is the mode's (Steel Hunter passes its own baseline).
+  // rate scale is the mode's own median rather than 50%.
   const rows = [
     ...buildRowDefs(props.winrateColorFn ?? winrateColor),
     ...(props.trailingRows ?? []),
@@ -307,7 +315,7 @@ export function StrongholdStatsTable(
           return (
             <TableRow key={row.label}>
               <TableCell className="py-1.5! font-medium">
-                <GlossaryLabel label={statLabel(row.label, tStats)}>
+                <GlossaryLabel label={row.label}>
                   {statLabel(row.label, tStats)}
                 </GlossaryLabel>
               </TableCell>

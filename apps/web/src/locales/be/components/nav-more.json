@@ -13,6 +13,10 @@
       "label": "Discord бот",
       "description": "Статыстыка гульцоў, кланаў і танкаў у выглядзе slash-каманд"
     },
+    "mod": {
+      "label": "Мод",
+      "description": "Рэйтынгі і мовы проста ў World of Tanks"
+    },
     "mcp": {
       "label": "MCP сервер",
       "description": "Падключэнне Claude, ChatGPT або любога MCP-кліента"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Глоссарый",
       "description": "Кожны тэрмін World of Tanks з тлумачэннем"
-    },
-    "support": {
-      "label": "Падтрымайце нас",
-      "description": "Падтрымайце {name}, каб ён заставаўся бясплатным, адкрытым і без рэкламы"
     }
   }
 }

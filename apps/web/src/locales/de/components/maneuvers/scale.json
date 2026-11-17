@@ -1,0 +1,11 @@
+{
+  "description": {
+    "players": "Die Spalte „Ruhmpunkte“ wird danach farbig dargestellt, wie hoch ein Platz unter allen gewerteten Spielern ist, und zwar anhand derselben Perzentile wie die anderen Wertungsskalen der Website. Die folgenden Plätze orientieren sich an der Rangliste, während sie sich füllt.",
+    "clans": "Die Spalte „Ruhmpunkte“ wird danach farbig dargestellt, wie hoch ein Platz unter allen gewerteten Clans ist, und zwar anhand derselben Perzentile wie die anderen Wertungsskalen der Website. Die folgenden Plätze orientieren sich an der Rangliste, während sie sich füllt."
+  },
+  "share": "Platzierung",
+  "places": "Plätze",
+  "top": "Beste {share}",
+  "rest": "Der Rest",
+  "range": "{from} bis {to}"
+}

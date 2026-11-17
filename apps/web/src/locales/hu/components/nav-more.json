@@ -13,6 +13,10 @@
       "label": "Discord bot",
       "description": "Játékos-, klán- és tankstatisztikák perjeles parancsokként"
     },
+    "mod": {
+      "label": "Mod",
+      "description": "Értékelések és nyelvek közvetlenül a World of Tanksben"
+    },
     "mcp": {
       "label": "MCP szerver",
       "description": "Kapcsold össze a Claude-ot, a ChatGPT-t vagy bármely MCP-klienst"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Szótár",
       "description": "Minden World of Tanks-kifejezés magyarázattal"
-    },
-    "support": {
-      "label": "Támogass minket",
-      "description": "Tartsd a {name} oldalt ingyenesen, nyitottan és reklámmentesen"
     }
   }
 }

@@ -66,7 +66,7 @@ export const REGIONS: ServedRegion[] = [
 /**
  * Narrows to a region we SERVE, which is what every caller actually wants: it
  * tests membership of `REGIONS`, so proving `Region` would be too weak a claim
- * (it would admit `Region.CN`, which this returns false for).
+ * (it would admit `Region.RU`, which this returns false for).
  */
 export function isRegion(value: string): value is ServedRegion {
   return (REGIONS as readonly string[]).includes(value);

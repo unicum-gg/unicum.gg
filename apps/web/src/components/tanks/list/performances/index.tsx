@@ -1,11 +1,9 @@
 "use client";
 
 import { useFormat } from "@/hooks/use-format";
-import {
-  CaretLeftIcon,
-  CaretRightIcon,
-} from "@phosphor-icons/react";
-import { SortDirection, type SortState, PAGE_SIZES, type PageSize, SortHead } from "../sorting";
+import { SortDirection, type SortState, SortHead } from "../sorting";
+import { TablePager, usePagination } from "@/components/table-pager";
+import PAGINATION from "@/constants/pagination";
 import { useMemo, useState } from "react";
 import { toRoman } from "roman-numerals";
 import { NationFlag } from "@/components/tanks/nation-flag";
@@ -21,13 +19,6 @@ import {
 } from "@/components/tanks/perf-columns";
 import type { TankListItem } from "@/components/tanks/list";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
   Table,
   TableBody,
   TableCell,
@@ -42,12 +33,11 @@ import {
   TankCompareHead,
 } from "@/components/tanks/list/compare-cell";
 import type { TankSelection } from "@/hooks/use-compare-selection";
-import STORAGE from "@/constants/storage";
-import { useCookie } from "@/hooks/use-cookie";
+import { useRatingMetric } from "@/hooks/use-rating-metric";
+import { RatingFallbackNote } from "@/components/rating-fallback-note";
+import { RatingFallbackReason } from "@/components/rating-fallback-reason";
 import { cn } from "@/lib/utils";
 import {
-  DEFAULT_RATING_METRIC,
-  isRatingMetric,
   RatingMetric,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
@@ -87,12 +77,10 @@ export function TanksTable({
 }) {
   const { num } = useFormat();
   const { t } = useTranslation("components/tanks/perf-columns");
-  const { t: tOwn } = useTranslation("components/tanks/list/performances/index");
   const { t: tTable } = useTranslation("components/tanks/table");
-  const [storedRating] = useCookie(STORAGE.COOKIES.RATING, DEFAULT_RATING_METRIC);
-  const metric: RatingMetric = isRatingMetric(storedRating)
-    ? storedRating
-    : DEFAULT_RATING_METRIC;
+  // Per vehicle, so WN only: a PR or WTR reader reads WNX (see
+  // `RatingMetric`).
+  const { wnMetric: metric } = useRatingMetric();
 
   const [selected] = usePerfColumns();
   const visible: PerfColumn[] = useMemo(
@@ -136,34 +124,18 @@ export function TanksTable({
     );
   }
 
-  const [pageSize, setPageSize] = useState<PageSize>(50);
-  const [page, setPage] = useState(1);
-  const [viewSig, setViewSig] = useState<{
-    rows: TankListItem[];
-    sort: SortState;
-    pageSize: PageSize;
-  }>({ rows, sort, pageSize });
-  if (
-    viewSig.rows !== rows ||
-    viewSig.sort !== sort ||
-    viewSig.pageSize !== pageSize
-  ) {
-    setViewSig({ rows, sort, pageSize });
-    setPage(1);
-  }
-
-  const total = sorted.length;
-  const size = pageSize === "all" ? Math.max(total, 1) : pageSize;
-  const totalPages = Math.max(1, Math.ceil(total / size));
-  const current = Math.min(page, totalPages);
-  const startIdx = (current - 1) * size;
-  const paged =
-    pageSize === "all" ? sorted : sorted.slice(startIdx, startIdx + size);
-  const firstShown = total === 0 ? 0 : startIdx + 1;
-  const lastShown = pageSize === "all" ? total : Math.min(startIdx + size, total);
+  // The site's own pager, like every other table: it owns the page and the
+  // row count, keeps them in `?page=`/`?ps=` and resets when the rows under
+  // the reader change. Five copies of this block were kept by hand here, down
+  // to a row count written in English in the markup.
+  const { paged, pager } = usePagination(sorted, PAGINATION.SIZE.CATALOGUE);
 
   return (
     <TooltipProvider delayDuration={150}>
+      <RatingFallbackNote
+        reason={RatingFallbackReason.Vehicle}
+        className="border-b border-fd-border px-4 py-2"
+      />
       <div className="overflow-x-auto">
         <Table className="my-0! [&_td]:py-1.5! [&_th]:whitespace-nowrap [&_tbody_td:first-child]:pl-4! [&_tbody_td:last-child]:pr-4! [&_thead_th:first-child>button]:pl-4! [&_thead_th:last-child>button]:pr-4!">
           <TableHeader>
@@ -241,54 +213,7 @@ export function TanksTable({
         </Table>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-fd-border px-4 py-3 text-xs text-fd-muted-foreground">
-        <div className="flex items-center gap-2">
-          <span>{tOwn("rows-per-page")}</span>
-          <Select
-            value={String(pageSize)}
-            onValueChange={(v) => setPageSize(v === "all" ? "all" : Number(v))}
-          >
-            <SelectTrigger className="h-7 w-18.5" size="sm">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PAGE_SIZES.map((n) => (
-                <SelectItem key={n} value={String(n)}>
-                  {n}
-                </SelectItem>
-              ))}
-              <SelectItem value="all">{tOwn("all")}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="tabular-nums">
-            {firstShown}–{lastShown} of {total}
-          </span>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setPage(current - 1)}
-              disabled={current <= 1}
-              aria-label={tOwn("previous-page")}
-              className="cursor-pointer rounded-md border border-fd-border p-1 transition-colors hover:bg-fd-secondary/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
-            >
-              <CaretLeftIcon weight="bold" className="size-3.5" />
-            </button>
-            <span className="min-w-16 text-center tabular-nums">
-              {tOwn("page", { current, totalPages })}</span>
-            <button
-              type="button"
-              onClick={() => setPage(current + 1)}
-              disabled={current >= totalPages}
-              aria-label={tOwn("next-page")}
-              className="cursor-pointer rounded-md border border-fd-border p-1 transition-colors hover:bg-fd-secondary/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
-            >
-              <CaretRightIcon weight="bold" className="size-3.5" />
-            </button>
-          </div>
-        </div>
-      </div>
+      <TablePager pager={pager} />
     </TooltipProvider>
   );
 }

@@ -6,12 +6,24 @@
     "onslaught": "天梯战",
     "onslaught_night": "{onslaught}之夜",
     "grand_battle": "战役模式",
-    "clan_wars": "clan 战争",
+    "clan_wars": "军团战",
     "waffentrager": "Waffenträger",
     "last_stand": "背水一战",
     "arcade": "街机模式",
     "story_mode": "剧情模式",
     "training": "训练中"
+  },
+  "vehicle-modes": {
+    "travel": "行进",
+    "siege": "攻城",
+    "rapid": "快速",
+    "single": "单场",
+    "salvo": "齐射",
+    "standard": "标准",
+    "calibrated": "已校准",
+    "full": "完整",
+    "single-charge": "单场装填",
+    "turbine": "涡轮"
   },
   "player-modes": {
     "overall": "随机战斗",
@@ -22,11 +34,21 @@
     "cw-x": "X级军团战",
     "cw-viii": "VIII级军团战",
     "cw-vi": "VI级军团战",
-    "steel-hunter": "钢铁猎手",
-    "onslaught": "天梯战"
+    "onslaught": "天梯战",
+    "rampage": "巅峰战",
+    "clan": "军团战斗",
+    "company": "坦克连",
+    "team": "战队",
+    "permanent-teams": "永久队伍",
+    "historical": "历史战"
+  },
+  "tank-modes": {
+    "globalmap": "领土战",
+    "ranked_10x10": "排位赛 10x10"
   },
   "stronghold-tiers": {
     "advances": "攻城战",
+    "t11": "冲突战 T11",
     "t10": "前哨战 T10",
     "t8": "前哨战 T8",
     "t6": "前哨战 T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "攻城战",
+    "t11": "冲突战 XI",
     "t10": "前哨战 X",
     "t8": "前哨战 VIII",
     "t6": "前哨战 VI"
@@ -74,7 +97,7 @@
   },
   "battle-formats": {
     "random": "随机",
-    "clan_wars": "clan 战争",
+    "clan_wars": "军团战",
     "advances": "攻城战",
     "skirmish": "冲突战",
     "maneuvers": "Maneuvers",
@@ -108,9 +131,14 @@
     "complete": "已完成"
   },
   "onslaught-tiers": {
-    "legend": "传说",
+    "iron": "黑铁",
+    "bronze": "青铜",
+    "silver": "白银",
+    "gold": "黄金",
     "champion": "冠军",
-    "crest": "{mode} {tier}"
+    "legend": "传说",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "重型坦克",
@@ -137,7 +165,7 @@
     "random": "随机战斗",
     "stronghold": "要塞",
     "skirmish": "冲突战",
-    "clan-wars": "clan 战争"
+    "clan-wars": "军团战"
   },
   "features": {
     "stronghold": "要塞",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "《坦克世界》评级",
     "common-test": "公共测试",
     "tournaments": "赛事"
+  },
+  "resources": {
+    "free-experience": "全局经验",
+    "combat-experience": "战斗经验"
   },
   "marks": {
     "1": "1星",

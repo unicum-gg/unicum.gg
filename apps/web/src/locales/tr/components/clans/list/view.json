@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "{metric} değerine göre en iyi {count} klan",
-    "language": "{metric} değerine göre en iyi {count} {language} klanı",
-    "strict": "{metric} değerine göre en iyi {count} yalnızca {language} klanı"
+    "language": "{metric} değerine göre en iyi {count} klan ({language})",
+    "strict": "{metric} değerine göre en iyi {count} klan (yalnızca {language})"
   },
   "members": "Üyeler",
   "strict-toggle": "Sıkı",
@@ -19,5 +19,7 @@
   "all-languages": "Tüm diller",
   "wn7": "WN7",
   "wn8": "WN8",
-  "wnx": "WNX"
+  "wnx": "WNX",
+  "pr": "PR",
+  "wtr": "WTR"
 }

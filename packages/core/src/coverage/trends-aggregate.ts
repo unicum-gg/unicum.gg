@@ -1,5 +1,11 @@
 import { sql } from "drizzle-orm";
-import { coverageTrendsByRegion, playerSnapshotsByRegion, RegionCapability, regionsWith } from "@unicum.gg/shared";
+import {
+  coverageTrendsByRegion,
+  playersByRegion,
+  playerSnapshotsByRegion,
+  RegionCapability,
+  regionsWith,
+} from "@unicum.gg/shared";
 import { type Region } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
@@ -45,7 +51,22 @@ import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 //
 // If this ever moves to a smaller machine, measure the tick before trusting
 // this line: the 503s above are what a too-fast cadence costs.
-const COVERAGE_TRENDS_SCHEDULE = "15 * * * *";
+//
+// Back to daily on 2026-09-15, because the paragraph above happened again and
+// the machine was never the variable. Measured live at 12:15 UTC: the tick held
+// two of these scans at 143s apiece, Postgres went to 73 active backends with
+// every one of them waiting on LWLock, and `db loadPlayerInitialData` inside a
+// player request measured **205 seconds**. The homepage, which touches no
+// snapshot table, still answered in 106ms while a player page took 24s — that
+// split is the signature of this cron, not of a slow site. Cancelling the two
+// scans took the player page back to 161ms within seconds.
+//
+// What actually changed is the table, not the host: these are full seq-scans,
+// so the tick's cost grows with every row ever written, and *_player_snapshots
+// is now 17M rows / 10 GB for EU alone. A cadence justified by "the hardware
+// now affords it" was therefore always going to expire on its own. Daily is
+// ample for a 30-day trend, and the read path never runs the scan.
+const COVERAGE_TRENDS_SCHEDULE = "15 4 * * *";
 
 // Must match the read path's `buildDaySeries` window in the coverage service:
 // the cron fetches this many days of raw buckets, the reader renders the same
@@ -71,6 +92,7 @@ export function recomputeCoverageTrends(region: Region): Promise<void> {
 
   const p = (async () => {
     const t = playerSnapshotsByRegion[region];
+    const players = playersByRegion[region];
     const target = coverageTrendsByRegion[region];
     const [last24h, dailyRows, firstsRows] = await Promise.all([
       db
@@ -85,15 +107,16 @@ export function recomputeCoverageTrends(region: Region): Promise<void> {
             GROUP BY day
             ORDER BY day`,
       ),
+      // Reads the stamp the snapshot write lays down (players.first_snapshot_at)
+      // instead of re-deriving it. The old form was a full aggregate of
+      // *_player_snapshots — `MIN(taken_at) GROUP BY player_id` over 17M rows —
+      // to recompute dates that can never change once written. It cost 143s and,
+      // far worse, evicted the page cache every other query lives on. Same
+      // series, a range scan of a narrow column.
       db.execute<{ day: string; count: string }>(
-        sql`WITH firsts AS (
-              SELECT player_id, MIN(taken_at) AS first_at
-              FROM ${t}
-              GROUP BY player_id
-            )
-            SELECT date_trunc('day', first_at)::text AS day, COUNT(*)::text AS count
-            FROM firsts
-            WHERE first_at > NOW() - (${DAYS_WINDOW} || ' days')::interval
+        sql`SELECT date_trunc('day', first_snapshot_at)::text AS day, COUNT(*)::text AS count
+            FROM ${players}
+            WHERE first_snapshot_at > NOW() - (${DAYS_WINDOW} || ' days')::interval
             GROUP BY day
             ORDER BY day`,
       ),
@@ -104,8 +127,14 @@ export function recomputeCoverageTrends(region: Region): Promise<void> {
       await tx.insert(target).values({
         id: 1,
         playerSnapshotsLast24h: last24h,
-        playerSnapshotsDaily: dailyRows.map((r) => ({ day: r.day, count: r.count })),
-        firstSnapshotsDaily: firstsRows.map((r) => ({ day: r.day, count: r.count })),
+        playerSnapshotsDaily: dailyRows.map((r) => ({
+          day: r.day,
+          count: r.count,
+        })),
+        firstSnapshotsDaily: firstsRows.map((r) => ({
+          day: r.day,
+          count: r.count,
+        })),
       });
     });
   })().finally(() => inFlight.delete(region));
@@ -166,7 +195,9 @@ export function startCoverageTrendsCron(): void {
       );
     })
   ) {
-    console.log(`[coverage-trends-cron] scheduled (${COVERAGE_TRENDS_SCHEDULE})`);
+    console.log(
+      `[coverage-trends-cron] scheduled (${COVERAGE_TRENDS_SCHEDULE})`,
+    );
     void runInitialIfEmpty();
   }
 }

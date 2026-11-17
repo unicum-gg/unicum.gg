@@ -1,5 +1,5 @@
 {
-  "channel": "Canal",
+  "channel": "Chaîne",
   "clan": "Clan",
   "class": "Classe",
   "combined": "Combiné",
@@ -12,5 +12,5 @@
   "spawn": "Apparition",
   "tank": "Char",
   "tank-clan": "Char / Clan",
-  "tier": "Niveau"
+  "tier": "Rang"
 }

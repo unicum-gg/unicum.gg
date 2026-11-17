@@ -13,6 +13,10 @@
       "label": "Discord-botti",
       "description": "Pelaaja-, klaani- ja panssarivaunutilastot slash-komentoina"
     },
+    "mod": {
+      "label": "Modi",
+      "description": "Arvosanat ja kielet suoraan World of Tanksissa"
+    },
     "mcp": {
       "label": "MCP-palvelin",
       "description": "Yhdistä Claude, ChatGPT tai mikä tahansa MCP-asiakas"
@@ -28,10 +32,6 @@
     "glossary": {
       "label": "Sanasto",
       "description": "Jokainen World of Tanks -termi selitettynä"
-    },
-    "support": {
-      "label": "Tukee meitä",
-      "description": "Pidä {name} ilmaisena, avoimena ja mainoksettomana"
     }
   }
 }

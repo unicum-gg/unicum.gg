@@ -1,7 +1,9 @@
 import { clanRoleName } from "@/components/game-name";
+import { LanguageSource } from "@unicum.gg/shared";
 import Image from "next/image";
 import Link from "@/components/link";
 import { ClanTag } from "@/components/entity/clan-tag";
+import { clanAddress } from "@unicum.gg/shared";
 import { buildPlayerBadges } from "@/components/entity/badges/player-badges";
 import { BadgeCluster } from "@/components/entity/badges/badge-cluster";
 import { CompareWithButton } from "@/components/players/detail/compare-with-button";
@@ -14,12 +16,15 @@ import ROUTES from "@/constants/routes";
 import { type Region } from "@unicum.gg/wargaming";
 import { LiveBadge } from "@/components/live-badge";
 import { PlayerActionsMenu } from "@/components/players/detail/actions-menu";
+import { PlayerSettingsButton } from "@/components/players/detail/settings-button";
 import { SupporterBadgeState } from "@/components/entity/badges/supporter-badge";
 import type { ClanStint } from "@unicum.gg/shared";
 import { Interpolate } from "@/components/interpolate";
-import { DateShape, useDateFormat } from "@/components/local-date";
+import { DateShape } from "@/lib/date-shapes";
+import { useDateFormat } from "@/components/local-date";
 import { useTranslation } from "@/hooks/use-translation";
-
+import { useStatLabels } from "@/hooks/use-stat-labels";
+import { Hint } from "@/components/hint";
 
 export function PlayerHeader(
   props:
@@ -48,7 +53,10 @@ export function PlayerHeader(
   const { t } = useTranslation("components/players/detail/header");
   const { t: tRoles } = useTranslation("game/clan-roles");
   const { t: tGame } = useTranslation("game/vocabulary");
-  const { t: tBadges } = useTranslation("components/entity/badges/player-badges");
+  const { t: tBadges } = useTranslation(
+    "components/entity/badges/player-badges",
+  );
+  const { t: tStats } = useStatLabels();
   const formatDate = useDateFormat();
   if ("loading" in props) {
     return <PlayerHeaderSkeleton nickname={props.nickname} />;
@@ -81,6 +89,7 @@ export function PlayerHeader(
   const badges = buildPlayerBadges({
     t: tBadges,
     tGame,
+    tStats,
     region,
     nickname,
     isVerified: verified,
@@ -113,6 +122,8 @@ export function PlayerHeader(
             />
           </h1>
           <CompareWithButton region={region} current={nickname} />
+          {/* Renders nothing on anybody else's profile. */}
+          <PlayerSettingsButton region={region} accountId={accountId} />
           <PlayerActionsMenu
             region={region}
             accountId={accountId}
@@ -129,19 +140,23 @@ export function PlayerHeader(
             containerClassName="flex-1"
             className="flex flex-col items-start gap-y-0.5 px-4 py-2 text-xs text-muted-foreground sm:flex-row sm:flex-nowrap sm:items-center sm:gap-x-2 sm:whitespace-nowrap"
           >
-            <span title={formatDate(createdAt, DateShape.Day)}>
-              {t("joined", {
-                date: formatDate(createdAt, DateShape.MonthShort),
-              })}
-            </span>
+            <Hint content={formatDate(createdAt, DateShape.Day)}>
+              <span>
+                {t("joined", {
+                  date: formatDate(createdAt, DateShape.MonthShort),
+                })}
+              </span>
+            </Hint>
             <span className="hidden sm:inline">·</span>
             {lastBattleAt ? (
-              <span title={formatDate(lastBattleAt, DateShape.DateTime)}>
-                <Interpolate
-                  template={t("last-battle")}
-                  values={{ when: <RelativeTime date={lastBattleAt} /> }}
-                />
-              </span>
+              <Hint content={formatDate(lastBattleAt, DateShape.DateTime)}>
+                <span>
+                  <Interpolate
+                    template={t("last-battle")}
+                    values={{ when: <RelativeTime date={lastBattleAt} /> }}
+                  />
+                </span>
+              </Hint>
             ) : (
               <span>{t("never-played")}</span>
             )}
@@ -171,7 +186,7 @@ export function PlayerHeader(
               <LanguageFlags
                 languages={inferredLanguages}
                 size="l"
-                source="inferred"
+                source={LanguageSource.Inferred}
                 region={region}
               />
             </div>
@@ -180,7 +195,11 @@ export function PlayerHeader(
       </div>
       {currentStint && (
         <Link
-          href={ROUTES.CLAN(region, currentStint.clan.tag)}
+          // By address, not by tag. WG can still report a player as a member of
+          // a clan that has ended, and its bare tag belongs to whoever holds
+          // that name today, so the most prominent clan link on the page would
+          // open a clan this player was never in.
+          href={ROUTES.CLAN(region, clanAddress(currentStint.clan))}
           className="flex items-stretch border-t border-fd-border text-sm hover:opacity-80 sm:border-l sm:border-t-0"
         >
           <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:flex-none sm:whitespace-nowrap sm:text-right">

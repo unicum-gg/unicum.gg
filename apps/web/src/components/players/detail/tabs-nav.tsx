@@ -1,15 +1,18 @@
 "use client";
 
+import { playerModeName } from "@/components/game-name";
 import { useLocale } from "@onruntime/translations/react";
+import { LockSimpleIcon } from "@phosphor-icons/react";
 import { numberFormat } from "@/lib/format";
 
 import Link from "@/components/link";
 import { usePathname } from "@/hooks/use-pathname";
 import type { MouseEvent } from "react";
-import { cn } from "@/lib/utils";
+import { TabBar, tabItemClass } from "@/components/ui/tab-bar";
 import {
   PLAYER_MODES,
   PLAYER_SECTIONS,
+  isArchivedPlayerMode,
   PlayerMode,
   PlayerSection,
   playerModeHref,
@@ -44,17 +47,17 @@ function NavAnchor({
   return (
     <Link
       href={href}
+      // A tab bar is a row of whole pages. Nothing in this tree draws a
+      // loading boundary, so each one Next prefetched on sight was the
+      // destination in full: measured on the tanks index, 1.8 MB of them.
+      // See `prefetch` in `@/components/link`.
+      prefetch="intent"
       onClick={(event) => {
         if (!isPlainClick(event)) return;
         event.preventDefault();
         onActivate();
       }}
-      className={cn(
-        "border-r border-fd-border px-4 py-3 font-medium whitespace-nowrap transition-colors",
-        active
-          ? "bg-fd-secondary/40 text-fd-foreground"
-          : "text-fd-muted-foreground hover:bg-fd-secondary/20 hover:text-fd-foreground",
-      )}
+      className={tabItemClass(active)}
     >
       {children}
     </Link>
@@ -70,6 +73,8 @@ export function PlayerSectionNav({
   tankCount,
   achievementCount,
   tournamentCount,
+  battleCount,
+  battlesHidden = false,
   onSelect,
 }: {
   basePath: string;
@@ -86,6 +91,12 @@ export function PlayerSectionNav({
   // has ever entered one, so a count there would be a column of zeroes across
   // the site saying nothing.
   tournamentCount: number;
+  // Battles shared through the mod, shown as "Battles (N)". Omitted at zero
+  // like the tournaments, and for the same reason: most accounts have none.
+  battleCount: number;
+  // The owner keeps the list to themselves: a lock where the count would be,
+  // so the tab does not read as the bare "Battles" of a player with none.
+  battlesHidden?: boolean;
   onSelect: (section: PlayerSection) => void;
 }) {
   const { locale } = useLocale();
@@ -99,12 +110,13 @@ export function PlayerSectionNav({
     ...(tournamentCount > 0
       ? { [PlayerSection.Tournaments]: tournamentCount }
       : {}),
+    ...(battleCount > 0 ? { [PlayerSection.Battles]: battleCount } : {}),
   };
   // Sections still being shaped. Same idea as `counts`: adding or removing a
   // beta flag is one entry, and deleting the entry is the whole rollout step.
   const beta = new Set<PlayerSection>([PlayerSection.Value]);
   return (
-    <nav className="flex items-center overflow-x-auto text-sm">
+    <TabBar>
       {PLAYER_SECTIONS.map((s) => (
         <NavAnchor
           key={s}
@@ -124,6 +136,13 @@ export function PlayerSectionNav({
                 count: numberFormat(locale).format(counts[s]!),
               })
             : t(`sections.${s}`)}
+          {s === PlayerSection.Battles && battlesHidden ? (
+            <LockSimpleIcon
+              weight="fill"
+              className="ml-1.5 inline size-3 align-[-1px] text-fd-muted-foreground"
+              aria-label={t("battles-private")}
+            />
+          ) : null}
           {beta.has(s) && (
             <span className="ml-1.5 rounded-sm bg-fd-secondary px-1 py-0.5 align-middle text-[10px] font-semibold tracking-wide text-fd-muted-foreground uppercase">
               {t("beta")}
@@ -131,35 +150,51 @@ export function PlayerSectionNav({
           )}
         </NavAnchor>
       ))}
-    </nav>
+    </TabBar>
   );
 }
 
 // Bottom row: the battle-mode sub-tabs, shown only while the Overview section
 // is active.
+//
+// The longest row on the site, and the reason `TabBar` matters here: ten modes
+// already overflowed a 1512px viewport by 68px in French, and the five ended
+// ones take it to fifteen for the accounts that played them. The rail shows an
+// arrow where a bare `overflow-x-auto` clipped the last tab mid-word with
+// nothing to say it was there.
 export function PlayerModeNav({
   basePath,
   mode,
+  played,
   onSelect,
 }: {
   basePath: string;
   mode: PlayerMode;
+  /** The finished modes this account has a record in. The others are never
+   * offered: nobody can add to them, so "no data yet, check back" would be a
+   * lie. The mode currently open is always kept, so a link to one stays
+   * readable. See `isArchivedPlayerMode`. */
+  played: ReadonlySet<PlayerMode>;
   onSelect: (mode: PlayerMode) => void;
 }) {
   const { t } = useTranslation("game/vocabulary");
+  const shown = PLAYER_MODES.filter(
+    (m) =>
+      !isArchivedPlayerMode(m.id) || played.has(m.id) || mode === m.id,
+  );
 
   return (
-    <nav className="flex items-center overflow-x-auto text-sm">
-      {PLAYER_MODES.map((m) => (
+    <TabBar>
+      {shown.map((m) => (
         <NavAnchor
           key={m.id}
           href={playerModeHref(basePath, m.id)}
           active={mode === m.id}
           onActivate={() => onSelect(m.id)}
         >
-          {t(`player-modes.${m.id}`)}
+          {playerModeName(m.id, t)}
         </NavAnchor>
       ))}
-    </nav>
+    </TabBar>
   );
 }

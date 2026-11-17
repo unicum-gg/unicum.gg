@@ -2,10 +2,14 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { and, eq } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { account as accountTable, env } from "@unicum.gg/shared";
+import {
+  account as accountTable,
+  env,
+  wgIdentityFromAccountKey,
+} from "@unicum.gg/shared";
 import { getTwitchUsersById, isTwitchEnabled } from "@unicum.gg/core/twitch";
 import { upsertStreamer } from "@unicum.gg/core/twitch/streamers";
-import { isRegion } from "@unicum.gg/wargaming";
+import { refreshTwitchToken } from "@unicum.gg/core/twitch/refresh";
 import { wargaming } from "./wargaming";
 
 /**
@@ -44,7 +48,8 @@ export const auth = betterAuth({
   },
   // Social providers are offered only for LINKING (a logged-in WG player
   // connecting an account), never as a primary login. Absent creds → omitted.
-  //  - twitch: connect a channel (live rail/badges).
+  //  - twitch: connect a channel (live rail/badges), and with `user:write:chat`
+  //    granted, let the game mod write to that channel's chat.
   //  - discord: the single canonical Discord identity link, used by the supporter
   //    role. `guilds.join` lets us add the user to our server before the bot grants
   //    the role; `identify` reads their id. Their token is stored (encrypted) so
@@ -55,6 +60,8 @@ export const auth = betterAuth({
           twitch: {
             clientId: env.TWITCH_CLIENT_ID as string,
             clientSecret: env.TWITCH_CLIENT_SECRET as string,
+            // Better Auth's built-in refresh cannot read Twitch's answer.
+            refreshAccessToken: refreshTwitchToken,
           },
         }
       : {}),
@@ -91,11 +98,9 @@ export const auth = betterAuth({
             )
             .limit(1);
           if (!wg) return;
-          const dash = wg.accountId.indexOf("-");
-          if (dash < 0) return;
-          const region = wg.accountId.slice(0, dash);
-          const accountId = Number(wg.accountId.slice(dash + 1));
-          if (!isRegion(region) || !Number.isFinite(accountId)) return;
+          const identity = wgIdentityFromAccountKey(wg.accountId);
+          if (!identity) return;
+          const { region, accountId } = identity;
           const [twitchUser] = await getTwitchUsersById([
             twitchAccount.accountId,
           ]);

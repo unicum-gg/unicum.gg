@@ -21,7 +21,7 @@
     "title": "Шта ћеш овде пронаћи",
     "profiles": {
       "title": "Profili igrača",
-      "description": "Детаљна статистика са укупним вредностима и променама за 24h / 7 дана / 30 дана, WN7, WN8, WNX и личним рејтингом."
+      "description": "Detaljna statistika sa ukupnim i promenama za 24 h, 7 d i 30 d, WN7, WN8, WNX i Ličnim rejtingom."
     },
     "clans": {
       "title": "Stranice klanova",
@@ -64,5 +64,6 @@
     }
   },
   "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA"
+  "eu-na-asia": "EU / NA / ASIA",
+  "featured-on": "Istaknuto na"
 }

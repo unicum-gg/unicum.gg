@@ -2,7 +2,7 @@
   "stat": "Thống kê",
   "rows": {
     "battles": "Số trận",
-    "tier": "Cấp",
+    "tier": "Trung bình cấp độ",
     "wins": "Chiến thắng",
     "losses": "Thua",
     "draws": "Trận hòa",
@@ -20,7 +20,7 @@
     "experience": "Kinh nghiệm",
     "hit-rate": "Tỉ lệ trúng đích",
     "personal-rating": "Chỉ số Cá nhân",
-    "wtr": "Chỉ số đánh giá World of Tanks",
+    "wtr": "Xếp hạng World of Tanks",
     "wn7": "WN7",
     "wn8": "WN8",
     "wnx": "WNX"

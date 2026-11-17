@@ -13,8 +13,20 @@
     "story_mode": "Storymodus",
     "training": "Ausbildung"
   },
+  "vehicle-modes": {
+    "travel": "Reise",
+    "siege": "Belagerung",
+    "rapid": "Schnell",
+    "single": "einzeln",
+    "salvo": "Salve",
+    "standard": "Standard",
+    "calibrated": "Kalibriert",
+    "full": "Vollständig",
+    "single-charge": "Einzelaufladung",
+    "turbine": "Turbine"
+  },
   "player-modes": {
-    "overall": "Zufällige Schlachten",
+    "overall": "Zufallsgefechte",
     "skirmish": "Scharmützel",
     "advances": "Vorstöße",
     "grand": "Großgefechte",
@@ -22,11 +34,21 @@
     "cw-x": "Clankriege X",
     "cw-viii": "Clankriege VIII",
     "cw-vi": "Clankriege VI",
-    "steel-hunter": "Stählerner Jäger",
-    "onslaught": "Ansturm"
+    "onslaught": "Ansturm",
+    "rampage": "Verwüstung",
+    "clan": "Clangefechte",
+    "company": "Panzerkompanie",
+    "team": "Teamgefechte",
+    "permanent-teams": "Feste Teams",
+    "historical": "Historische Gefechte"
+  },
+  "tank-modes": {
+    "globalmap": "Weltkarte",
+    "ranked_10x10": "Gewertete Gefechte 10x10"
   },
   "stronghold-tiers": {
     "advances": "Vorstöße",
+    "t11": "Scharmützel T11",
     "t10": "Scharmützel T10",
     "t8": "Scharmützel T8",
     "t6": "Scharmützel T6"
@@ -42,10 +64,11 @@
     "srb": "SRB",
     "elo": "ELO",
     "battles": "Gefechte",
-    "winrate": "Gewinnrate"
+    "winrate": "Siegquote"
   },
   "clan-boards": {
     "advances": "Vorstöße",
+    "t11": "Scharmützel XI",
     "t10": "Scharmützel X",
     "t8": "Scharmützel VIII",
     "t6": "Scharmützel VI"
@@ -62,8 +85,8 @@
     "desert": "Wüste"
   },
   "map-poi": {
-    "1": "Artillerie-Hauptquartier",
-    "2": "Kommunikationszentrum",
+    "1": "Artilleriehauptquartier",
+    "2": "Funkzentrale",
     "3": "Beobachtungsposten"
   },
   "tournament-modes": {
@@ -108,9 +131,14 @@
     "complete": "Abgeschlossen"
   },
   "onslaught-tiers": {
-    "legend": "Legende",
+    "iron": "Eisen",
+    "bronze": "Bronze",
+    "silver": "Silber",
+    "gold": "Gold",
     "champion": "Meister",
-    "crest": "{mode} {tier}"
+    "legend": "Legende",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Schwer",
@@ -120,7 +148,7 @@
     "SPG": "SPG"
   },
   "vehicle-roles": {
-    "assault": "Sturm",
+    "assault": "Angriff",
     "break": "Durchbruch",
     "support": "Unterstützung",
     "universal": "Mehrzweck",
@@ -134,7 +162,7 @@
     "ace": "Ace Tanker"
   },
   "clan-modes": {
-    "random": "Zufällige Schlachten",
+    "random": "Zufallsgefechte",
     "stronghold": "Festung",
     "skirmish": "Scharmützel",
     "clan-wars": "Clan Wars"
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "World of Tanks-Wertung",
     "common-test": "Gemeinsamer Test",
     "tournaments": "Turniere"
+  },
+  "resources": {
+    "free-experience": "Freie Erfahrung",
+    "combat-experience": "Gefechtserfahrung"
   },
   "marks": {
     "1": "1 Mark",

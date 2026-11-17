@@ -15,6 +15,9 @@ const ROUTES = {
   // - MCP server landing page
   MCP: "/mcp",
 
+  // - World of Tanks client mod landing page
+  MOD: "/mod",
+
   // - Auth: Wargaming.net ID sign-in. The region rides as a query param (WG
   //   rejects a query string on the callback path, not on this start URL).
   //   `callbackURL` is the same-origin path to land on once logged in (e.g.
@@ -55,14 +58,46 @@ const ROUTES = {
   // - Players
   PLAYERS: (region: Region) =>
     region === Region.EU ? "/players" : pathcat("/:region/players", { region }),
-  PLAYERS_STEEL_HUNTER: (region: Region) =>
+  PLAYERS_RAMPAGE: (region: Region) =>
     region === Region.EU
-      ? "/players/steel-hunter"
-      : pathcat("/:region/players/steel-hunter", { region }),
+      ? "/players/rampage"
+      : pathcat("/:region/players/rampage", { region }),
   PLAYERS_ONSLAUGHT: (region: Region) =>
     region === Region.EU
       ? "/players/onslaught"
       : pathcat("/:region/players/onslaught", { region }),
+  // Maneuvers, the recurring Stronghold clan event. Mirrors Onslaught: a player
+  // board filed under /players (reached from the player mode tabs) and a clan
+  // board under /clans, each wearing its own section's chrome rather than a
+  // page of its own. The two are one edition read from two angles, so each page
+  // links across to the other.
+  PLAYERS_MANEUVERS: (region: Region) =>
+    region === Region.EU
+      ? "/players/maneuvers"
+      : pathcat("/:region/players/maneuvers", { region }),
+  CLANS_MANEUVERS: (region: Region) =>
+    region === Region.EU
+      ? "/clans/maneuvers"
+      : pathcat("/:region/clans/maneuvers", { region }),
+  // The Marks of Excellence board: who holds the most three-mark guns. Its own
+  // section rather than a sort of the overall board, because it ranks a count
+  // of achievements rather than a career average and the two put entirely
+  // different people on top.
+  PLAYERS_MARKS: (region: Region) =>
+    region === Region.EU
+      ? "/players/marks"
+      : pathcat("/:region/players/marks", { region }),
+  PLAYERS_MARKS_BY_LANGUAGE: (
+    region: Region,
+    language: string,
+    strict: boolean = false,
+  ) => {
+    const base =
+      region === Region.EU
+        ? pathcat("/players/marks/lang/:language", { language })
+        : pathcat("/:region/players/marks/lang/:language", { region, language });
+    return strict ? `${base}/strict` : base;
+  },
   PLAYERS_BY_LANGUAGE: (
     region: Region,
     language: string,
@@ -76,18 +111,30 @@ const ROUTES = {
   },
   PLAYER: (region: Region, nickname: string) =>
     pathcat("/:region/players/:nickname", { region, nickname }),
-  // A player's Steel Hunter tab, so the SH leaderboard links straight to the
+  // A player's Rampage tab, so that leaderboard links straight to the
   // matching mode instead of the overview.
-  PLAYER_STEEL_HUNTER: (region: Region, nickname: string) =>
-    pathcat("/:region/players/:nickname/steel-hunter", { region, nickname }),
+  PLAYER_RAMPAGE: (region: Region, nickname: string) =>
+    pathcat("/:region/players/:nickname/rampage", { region, nickname }),
   // A player's Onslaught mode, so the Onslaught leaderboard links straight to
-  // the matching mode instead of the overview, like Steel Hunter above.
+  // the matching mode instead of the overview, like Rampage above.
   PLAYER_ONSLAUGHT: (region: Region, nickname: string) =>
     pathcat("/:region/players/:nickname/onslaught", { region, nickname }),
+  // A player's Maneuvers mode, which the Maneuvers board links to the same way.
+  PLAYER_MANEUVERS: (region: Region, nickname: string) =>
+    pathcat("/:region/players/:nickname/maneuvers", { region, nickname }),
+  // A player's account-value tab, which is where a sign-in started from this
+  // page has to land: the whole point of signing in there is to watch the
+  // figure change, so sending the reader back to the home page would hide the
+  // one thing they did it for.
+  PLAYER_VALUE: (region: Region, nickname: string) =>
+    pathcat("/:region/players/:nickname/value", { region, nickname }),
   // A player's Tournaments tab, where the winner's crest sends a reader: the
   // crest says they have won, this is the record of what.
   PLAYER_TOURNAMENTS: (region: Region, nickname: string) =>
     pathcat("/:region/players/:nickname/tournaments", { region, nickname }),
+  // A clan's Maneuvers tab, which the Maneuvers clan board links to.
+  CLAN_MANEUVERS: (region: Region, tag: string) =>
+    pathcat("/:region/clans/:tag/maneuvers", { region, tag }),
   // A clan's Tournaments tab, the target of its own winner's crest.
   CLAN_TOURNAMENTS: (region: Region, tag: string) =>
     pathcat("/:region/clans/:tag/tournaments", { region, tag }),
@@ -164,6 +211,13 @@ const ROUTES = {
     region === Region.EU
       ? "/maps/changes"
       : pathcat("/:region/maps/changes", { region }),
+  // The community board. Sits directly under /maps rather than under the
+  // /maps/all tab root, for the same reason the vehicle one does: it is not a
+  // view of the gallery, it is a page about what players say.
+  MAPS_COMMUNITY: (region: Region) =>
+    region === Region.EU
+      ? "/maps/community"
+      : pathcat("/:region/maps/community", { region }),
 
   // - Servers. The game's clusters and their population, which is a property of
   //   the region rather than of the game, so it is regional all the way down.
@@ -174,6 +228,10 @@ const ROUTES = {
   //   does, Servers included, so the section has a URL without a region in it.
   //   A tournament itself stays regional all the way down: it is run on one
   //   realm and its teams are that realm's accounts.
+  // - One battle, on the page it is shared by. Regional like a tournament: a
+  //   battle was fought on one realm and its id is that realm's.
+  BATTLE: (region: Region, id: string) =>
+    pathcat("/:region/battles/:id", { region, id }),
   TOURNAMENT: (region: Region, id: number | string) =>
     pathcat("/:region/tournaments/:id", { region, id: String(id) }),
   TOURNAMENTS: (region: Region) =>

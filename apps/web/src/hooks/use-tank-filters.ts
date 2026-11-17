@@ -10,6 +10,25 @@ import {
 } from "react";
 import { VEHICLE_ROLES, roleSuffix } from "@unicum.gg/shared";
 
+/**
+ * Where a vehicle stands in its owner's garage, which only a verified account
+ * can answer (see `*_player_garage`).
+ *
+ * A partition rather than two flags, because every row of a verified garage
+ * falls in exactly one of these and the chip row is a plain multi-select like
+ * the categories beside it. `Unplayed` is the vehicle nothing else on the site
+ * can see: it has no stats row anywhere, so it exists only because the garage
+ * reading reported it.
+ */
+export enum GarageState {
+  /** Still owned, and driven at least once. */
+  Held = "held",
+  /** Still owned, never taken into battle. */
+  Unplayed = "unplayed",
+  /** Driven, and no longer in the garage. */
+  Sold = "sold",
+}
+
 export type FilterableTank = {
   tier: number | null;
   nation: string | null;
@@ -21,6 +40,8 @@ export type FilterableTank = {
   isCommonTest?: boolean;
   /** How many characteristics the test build changes on this vehicle. */
   testChanges?: number;
+  /** Exists only inside an event mode. */
+  isEvent?: boolean;
   /** Marks of Excellence on the gun (0-3), and the Mark of Mastery badge
    * (0-4). Only a player's garage carries these, so like the Common Test fields
    * above they are optional and their controls hide themselves when nothing
@@ -28,6 +49,10 @@ export type FilterableTank = {
    * catalogue already uses for the region's thresholds. */
   gunMarks?: number | null;
   masteryBadge?: number | null;
+  /** Optional like the two above, and for the same reason: only a profile whose
+   * owner has signed in carries it, so its chip row hides itself everywhere
+   * else. Mapped by the caller from `owned` + `battles`. */
+  garageState?: GarageState | null;
   name: string;
   shortName: string | null;
 };
@@ -69,6 +94,11 @@ export type TankFilters<T> = {
   setTestOnly: (v: boolean) => void;
   /** Whether a test is running at all, so the control can hide itself. */
   hasTestChanges: boolean;
+  /** Show the event modes' vehicles INSTEAD of the regular ones. */
+  eventOnly: boolean;
+  setEventOnly: (v: boolean) => void;
+  /** Whether the list holds any, so the control can hide itself. */
+  hasEvents: boolean;
   /** Marks on the gun to keep, 0 meaning "no mark yet". Empty means no filter. */
   moeSel: Set<number>;
   toggleMoe: (v: number) => void;
@@ -78,6 +108,11 @@ export type TankFilters<T> = {
   /** Whether the list carries marks / badges at all, so the rows can hide. */
   hasMoe: boolean;
   hasMom: boolean;
+  /** Garage states to keep. Empty means no filter. */
+  garageSel: Set<string>;
+  toggleGarage: (v: string) => void;
+  /** Whether this garage has been verified at all, so the row can hide. */
+  hasGarage: boolean;
   rangeCol: string;
   setRangeCol: (k: string) => void;
   minVal: string;
@@ -136,16 +171,25 @@ export function useTankFilters<T extends FilterableTank>(
   // Kept out of `categorySel` on purpose: a test vehicle is still standard,
   // premium or reward, so this is a second axis rather than a fourth category.
   const [testOnly, setTestOnly] = useState(false);
+  // Off by default and exclusive: these vehicles sit outside the game's tiers
+  // and carry no statistics, so mixed in they would only pad every tier.
+  const [eventOnly, setEventOnly] = useState(false);
   const [moeSel, setMoeSel] = useState<Set<number>>(() => new Set());
   const [momSel, setMomSel] = useState<Set<number>>(() => new Set());
+  const [garageSel, setGarageSel] = useState<Set<string>>(() => new Set());
   // No test running (or nothing changed): the control has nothing to filter.
   const hasTestChanges = useMemo(
     () => items.some((t) => t.isCommonTest || (t.testChanges ?? 0) > 0),
     [items],
   );
+  const hasEvents = useMemo(() => items.some((t) => t.isEvent), [items]);
   const hasMoe = useMemo(() => items.some((t) => t.gunMarks != null), [items]);
   const hasMom = useMemo(
     () => items.some((t) => t.masteryBadge != null),
+    [items],
+  );
+  const hasGarage = useMemo(
+    () => items.some((t) => t.garageState != null),
     [items],
   );
 
@@ -173,10 +217,13 @@ export function useTankFilters<T extends FilterableTank>(
     const cat = parseSet(params.get("cat"));
     if (cat.size) setCategorySel(cat);
     if (params.get("test") === "1") setTestOnly(true);
+    if (params.get("event") === "1") setEventOnly(true);
     const moe = parseNumSet(params.get("moe"));
     if (moe.size) setMoeSel(moe);
     const mom = parseNumSet(params.get("mom"));
     if (mom.size) setMomSel(mom);
+    const garage = parseSet(params.get("garage"));
+    if (garage.size) setGarageSel(garage);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -203,8 +250,10 @@ export function useTankFilters<T extends FilterableTank>(
     // through `setStr`. Without it the Common Test chip was the one filter a
     // link could not carry.
     setOrDel("test", testOnly ? "1" : "");
+    setOrDel("event", eventOnly ? "1" : "");
     setOrDel("moe", setStr(moeSel));
     setOrDel("mom", setStr(momSel));
+    setOrDel("garage", setStr(garageSel));
     // The range column is only meaningful with a bound, so only persist the
     // trio together.
     const hasRange = minVal.trim() !== "" || maxVal.trim() !== "";
@@ -215,7 +264,9 @@ export function useTankFilters<T extends FilterableTank>(
     window.history.replaceState(
       null,
       "",
-      qs ? `${window.location.pathname}?${qs}` : window.location.pathname,
+      // The hash is kept, as the shared param store keeps it: it can be
+      // carrying something else entirely, such as `#settings/billing`.
+      `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`,
     );
   }, [
     query,
@@ -225,8 +276,10 @@ export function useTankFilters<T extends FilterableTank>(
     rolesSel,
     categorySel,
     testOnly,
+    eventOnly,
     moeSel,
     momSel,
+    garageSel,
     rangeCol,
     minVal,
     maxVal,
@@ -261,8 +314,14 @@ export function useTankFilters<T extends FilterableTank>(
     return VEHICLE_ROLES.filter((r) => present.has(r));
   }, [items]);
 
-  const activeRangeCol =
-    rangeColumns.find((c) => c.key === rangeCol) ?? rangeColumns[0];
+  // Undefined rather than the first column when the named one is gone. A tab
+  // (or a battle mode) can take a range column away while its bounds are still
+  // set, and falling back to `rangeColumns[0]` silently retargets them: a
+  // min of 2000 meant for a rating starts filtering on battles instead, under a
+  // selector still naming the column that left. No column means no range
+  // filter, which is what an absent column honestly implies. Callers that can
+  // see it coming also call `resetRange`, so the visible state follows.
+  const activeRangeCol = rangeColumns.find((c) => c.key === rangeCol);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -286,6 +345,7 @@ export function useTankFilters<T extends FilterableTank>(
       }
       // Either side of a Common Test: a vehicle it adds, or one it rebalances.
       if (testOnly && !t.isCommonTest && !(t.testChanges ?? 0)) return false;
+      if (!!t.isEvent !== (hasEvents && eventOnly)) return false;
       // Gated on the list actually carrying marks, so a `?moe=` left on the URL
       // (a shared link, a back-navigation from a profile) cannot empty the tank
       // catalogue through a chip row that is not on screen to clear it. A null
@@ -296,6 +356,12 @@ export function useTankFilters<T extends FilterableTank>(
       }
       if (hasMom && momSel.size > 0) {
         if (t.masteryBadge == null || !momSel.has(t.masteryBadge)) return false;
+      }
+      // Gated on the garage being verified, like the two above: a `?garage=`
+      // carried over from a profile that has one onto a profile that has not
+      // would otherwise empty the table through a chip row not on screen.
+      if (hasGarage && garageSel.size > 0) {
+        if (t.garageState == null || !garageSel.has(t.garageState)) return false;
       }
       if (
         activeRangeCol &&
@@ -333,10 +399,14 @@ export function useTankFilters<T extends FilterableTank>(
     rolesSel,
     categorySel,
     testOnly,
+    eventOnly,
+    hasEvents,
     moeSel,
     momSel,
+    garageSel,
     hasMoe,
     hasMom,
+    hasGarage,
   ]);
 
   return {
@@ -355,14 +425,20 @@ export function useTankFilters<T extends FilterableTank>(
       categorySel,
       toggleCategory: (c) => toggleSet(setCategorySel, c),
       testOnly,
+      eventOnly,
       setTestOnly,
       hasTestChanges,
+      setEventOnly,
+      hasEvents,
       moeSel,
       toggleMoe: (v) => toggleSet(setMoeSel, v),
       momSel,
       toggleMom: (v) => toggleSet(setMomSel, v),
       hasMoe,
       hasMom,
+      garageSel,
+      toggleGarage: (v) => toggleSet(setGarageSel, v),
+      hasGarage,
       rangeCol,
       setRangeCol,
       minVal,

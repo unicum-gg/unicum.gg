@@ -13,6 +13,18 @@
     "story_mode": "Modo historia",
     "training": "Entrenamiento"
   },
+  "vehicle-modes": {
+    "travel": "Viaje",
+    "siege": "Asedio",
+    "rapid": "Rápido",
+    "single": "individual",
+    "salvo": "Salva",
+    "standard": "Estándar",
+    "calibrated": "Calibrado",
+    "full": "Completo",
+    "single-charge": "Carga individual",
+    "turbine": "Turbina"
+  },
   "player-modes": {
     "overall": "Batallas Aleatorias",
     "skirmish": "Escaramuza",
@@ -22,11 +34,21 @@
     "cw-x": "Guerras de clanes X",
     "cw-viii": "Guerras de clanes VIII",
     "cw-vi": "Guerras de clanes VI",
-    "steel-hunter": "Cazador de acero",
-    "onslaught": "Asedio"
+    "onslaught": "Asedio",
+    "rampage": "Devastación",
+    "clan": "Batallas de clan",
+    "company": "Compañía de tanques",
+    "team": "Batallas en equipo",
+    "permanent-teams": "Equipos permanentes",
+    "historical": "Batallas históricas"
+  },
+  "tank-modes": {
+    "globalmap": "Mapa global",
+    "ranked_10x10": "Batallas de clasificación 10x10"
   },
   "stronghold-tiers": {
     "advances": "Avances",
+    "t11": "Escaramuza T11",
     "t10": "Escaramuza T10",
     "t8": "Escaramuza T8",
     "t6": "Escaramuza T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "Avances",
+    "t11": "Escaramuza XI",
     "t10": "Escaramuza X",
     "t8": "Escaramuza VIII",
     "t6": "Escaramuza VI"
@@ -108,9 +131,14 @@
     "complete": "Completada"
   },
   "onslaught-tiers": {
-    "legend": "Leyenda",
+    "iron": "Hierro",
+    "bronze": "Bronce",
+    "silver": "Plata",
+    "gold": "Oro",
     "champion": "Campeón",
-    "crest": "{mode} {tier}"
+    "legend": "Leyenda",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "Pesado",
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "Clasificación de World of Tanks",
     "common-test": "Prueba común",
     "tournaments": "Torneos"
+  },
+  "resources": {
+    "free-experience": "Experiencia libre",
+    "combat-experience": "Experiencia de combate"
   },
   "marks": {
     "1": "1 Marca",

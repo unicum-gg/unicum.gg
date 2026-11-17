@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "A legtöbb <accent>{marks}</accent>",
+    "language": "A legtöbb <accent>{marks}</accent> a {language} játékosok között"
+  },
+  "intro": {
+    "all": "{region} játékosok, akiknél a legtöbb, {marks} jelet elérő ágyú van, szintenként bontva, legalább {battles} csatával.",
+    "language": "{region} játékosok, akiknek a következtetett klántörténet-nyelvi készlete tartalmazza ezt: {language}, és akiknél a legtöbb, {marks} jelet elérő ágyú van.",
+    "strict": "{region} játékosok, akiknek a következtetett klántörténet-nyelve kizárólag {language}, és akiknél a legtöbb, {marks} jelet elérő ágyú van."
+  },
+  "board": {
+    "all": "Top {count} játékos {marks} alapján",
+    "language": "Top {count} játékos ({language}) {marks} alapján",
+    "strict": "Top {count} játékos (csak {language}) {marks} alapján"
+  },
+  "coverage": {
+    "title": "Mit tartalmaz ez a ranglista",
+    "body": "{marksName} nem részei a Wargaming nyilvános API-jának, ezért a játékportálról, fiókonként olvassuk le őket. Ez a ranglista a csataküszöböt elérő {tracked} fiók közül azt a {measured} fiókot rangsorolja, amelynek garázsából már olvasott adataink vannak: az a játékos, akire senki nem keresett rá, inkább hiányzik róla, mintsem utolsóként szerepeljen rajta.",
+    "freshness": "A darabszámok alapjául szolgáló legújabb megfigyelés dátuma {newest}, a legrégebbié pedig {oldest}.",
+    "profile": "Az egyes rangsorokban megjelenített játékosok garázsát a játék után egy órán belül újraolvassuk, így a ranglista eleje követi a játékot. A rangsorban lejjebb akkor olvassuk a garázst, amikor valaki megnyitja a profilt, és ez helyezi fel az új játékost is erre a ranglistára. Vidd az egeret egy darabszám fölé, hogy lásd, mikor lett olvasott."
+  }
+}

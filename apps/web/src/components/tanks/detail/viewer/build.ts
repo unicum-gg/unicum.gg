@@ -50,6 +50,7 @@ export async function buildStage({
   root,
   fitted,
   skin,
+  undressed,
   live,
   nudge,
 }: {
@@ -66,6 +67,11 @@ export async function buildStage({
   fitted?: Mounted;
   /** The 3D style being worn, by the folder the client publishes it under. */
   skin?: string | null;
+  /**
+   * Called when the style asked for was not in the mirror and the plain vehicle
+   * was raised instead, so the page can stop claiming the reader is wearing it.
+   */
+  undressed?: () => void;
   /** Whether the page still wants this build, which a navigation ends. */
   live: () => boolean;
   nudge: RefObject<((ms?: number) => void) | null>;
@@ -134,11 +140,42 @@ export async function buildStage({
   // bearing is a property of the gun. Choosing the E 100's 15 cm and
   // reading either off `Gun_04` puts the new barrel on the old mount and
   // gives it the stock gun's depression.
-  const named = Object.keys(collision?.parts ?? {}).sort();
+  // **The armour names the pieces, and it is the half a run can lose.**
+  // `parts` carries one mesh per piece and is by far the heaviest thing in
+  // this file, so a mirror run that dies part way through publishes the rest
+  // of the collision without it: 26 vehicles came out of the 2.4.1 extraction
+  // that way. Read from `parts` alone, the turret then has no name, the gun's
+  // mount is looked up under the empty string and comes back nothing, and the
+  // barrel is hung at the turret's own origin. On the BZ-75 that is 317 mm low
+  // and 1.31 m back, so the gun starts inside the hull and the muzzle comes
+  // out through the front plate; on the Crusher, 426 mm and 1.34 m.
+  //
+  // The mounts name the same pieces and are a few hundred bytes, so they
+  // survive what `parts` does not: `guns` is keyed by the turret carrying
+  // them and `pitch` by the gun itself. Read from those instead, a vehicle
+  // whose armour never arrived costs the armour tab and nothing else.
+  //
+  // **Only when there is no armour at all**, never merged into it. The two
+  // lists disagree on a complete vehicle more often than they look like they
+  // would: of 148 sampled, three name a gun or a turret in their mounts that
+  // their armour does not carry, and the Saladin names five. Merging would
+  // let one of those win on a vehicle that is perfectly fine today, which is
+  // a worse trade than the 26 this repairs.
+  const plated = Object.keys(collision?.parts ?? {});
+  const named = (
+    plated.length
+      ? plated
+      : [
+          ...new Set([
+            ...Object.keys(collision?.mounts?.guns ?? {}),
+            ...Object.keys(collision?.mounts?.pitch ?? {}),
+          ]),
+        ]
+  ).sort();
   const worn = (slot: "gun" | "turret" | "chassis") => {
     const key = fitted?.[slot];
     const piece = key ? collision?.modules?.[key] : undefined;
-    return piece && collision?.parts?.[piece] ? piece : undefined;
+    return piece && named.includes(piece) ? piece : undefined;
   };
   const first = (prefix: string) => {
     const slot =
@@ -150,8 +187,7 @@ export async function buildStage({
             ? "chassis"
             : null;
     return (
-      (slot ? worn(slot) : undefined) ??
-      named.find((n) => n.startsWith(prefix))
+      (slot ? worn(slot) : undefined) ?? named.find((n) => n.startsWith(prefix))
     );
   };
   const turretName = first("Turret") ?? "";
@@ -206,18 +242,22 @@ export async function buildStage({
   ring.rotation.x = ((collision?.mounts?.turretPitch ?? 0) * Math.PI) / 180;
   const turret = new THREE.Group();
   const gun = new THREE.Group();
-  gun.position.fromArray(
-    collision?.mounts?.guns?.[turretName] ?? [0, 0, 0],
-  );
+  gun.position.fromArray(collision?.mounts?.guns?.[turretName] ?? [0, 0, 0]);
   turret.add(gun);
   ring.add(turret);
   hull.add(ring);
   vehicle.add(pivot);
   scene.add(vehicle);
 
-  let built;
-  try {
-    built = await loadVisual({
+  /**
+   * Raise the vehicle from one folder of the mirror.
+   *
+   * Taken as a function because it is called twice: a 3D style is the same
+   * vehicle from another folder, and a folder that is not there is a thing that
+   * happens to a link long after it was shared.
+   */
+  const raise = (from: string) =>
+    loadVisual({
       renderer,
       scene,
       root,
@@ -238,17 +278,49 @@ export async function buildStage({
       // **A 3D style is the same vehicle from another folder.** It is a
       // complete set of pieces with textures of its own, published beside
       // the vehicle, so wearing one is a different path and nothing else.
-      vehicle: skin ? `${at}/${SKIN_FOLDER}/${skin}` : at,
+      vehicle: from,
       mounts: { scene: vehicle, hull, turret, gun },
       definition: "sd",
       mounted: fitted,
     });
+
+  let built;
+  const dressed = skin ? `${at}/${SKIN_FOLDER}/${skin}` : at;
+  try {
+    built = await raise(dressed);
   } catch {
-    // A build that failed: the caller shows what was underneath, which is
-    // already the right thing to be looking at. The context goes with it, as
-    // it does on every other way out of here.
-    renderer.dispose();
-    return null;
+    // **A style that is not there costs the style, never the tank.**
+    //
+    // A shared link carries the style it was made with, and a style outlives
+    // nothing: Wargaming retires one, a mirror rebuild has not reached that
+    // tier yet, a run is rolled back. The folder then 404s, the build throws,
+    // and what the reader gets is the flat catalogue picture, because from
+    // here a vehicle that cannot be raised and a style that cannot be found
+    // look the same. The build token already says this about a module it does
+    // not recognise, in as many words: a stale link draws the stock loadout.
+    // The wardrobe was the one place it was never said.
+    if (!skin) {
+      renderer.dispose();
+      return null;
+    }
+    // Everything the failed attempt put in the groups, since the second one
+    // fills the same ones and a half-built style would be drawn inside the tank.
+    for (const group of [vehicle, hull, turret, gun]) group.clear();
+    hull.add(ring);
+    turret.add(gun);
+    ring.add(turret);
+    pivot.add(hull);
+    vehicle.add(pivot);
+    try {
+      built = await raise(at);
+    } catch {
+      // A build that failed: the caller shows what was underneath, which is
+      // already the right thing to be looking at. The context goes with it, as
+      // it does on every other way out of here.
+      renderer.dispose();
+      return null;
+    }
+    undressed?.();
   }
   if (!live()) {
     renderer.dispose();

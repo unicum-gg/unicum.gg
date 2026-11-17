@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "Video’s",
+    "statistics": "Statistieken",
+    "community": "Community",
+    "history": "Wijzigingen"
+  },
+  "tab-count": "{tab} ({count})"
+}

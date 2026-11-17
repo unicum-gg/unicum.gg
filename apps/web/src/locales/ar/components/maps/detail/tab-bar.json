@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "مقاطع الفيديو",
+    "statistics": "الإحصائيات",
+    "community": "المجتمع",
+    "history": "التغييرات"
+  },
+  "tab-count": "{tab} ({count})"
+}

@@ -12,13 +12,15 @@ import { WebMcp } from "@/components/script/webmcp";
 import { Toaster } from "@/components/ui/sonner";
 import STORAGE from "@/constants/storage";
 import { organizationSchema, websiteSchema } from "@/lib/schema-org";
+import { localeDir, type Locale } from "@/lib/translations";
+import { getChromeDictionaries } from "@/lib/translations.server";
 import {
-  isClientNamespace,
-  localeDir,
-  type Locale,
-} from "@/lib/translations";
-import { getDictionaries } from "@/lib/translations.server";
-import { DEFAULT_RATING_METRIC } from "@unicum.gg/shared";
+  DEFAULT_RATING_METRIC,
+  RATING_METRICS,
+  WN_FALLBACK_METRIC,
+  WN_RATING_METRICS,
+  wnRatingMetric,
+} from "@unicum.gg/shared";
 import "@/app/globals.css";
 
 const figtree = Figtree({
@@ -33,7 +35,27 @@ const figtree = Figtree({
 // opt every page out of static generation), so the value is hydrated
 // from the cookie client-side. `RatingMetricRoot` keeps the attribute
 // in sync after cookie changes during the session.
-const INITIAL_METRIC_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)${STORAGE.COOKIES.RATING.replace(/\./g, "\\.")}=([^;]+)/);var v=m?decodeURIComponent(m[1]):${JSON.stringify(DEFAULT_RATING_METRIC)};if(v==='wn7'||v==='wn8'||v==='wnx'){document.documentElement.dataset.ratingMetric=v;}else{document.documentElement.dataset.ratingMetric=${JSON.stringify(DEFAULT_RATING_METRIC)};}}catch(e){document.documentElement.dataset.ratingMetric=${JSON.stringify(DEFAULT_RATING_METRIC)};}})();`;
+//
+// It also paints `html[data-rating-wn]`, the metric a per-vehicle or
+// per-window surface shows (`wnRatingMetric`): the reader's own when it is a
+// WN rating, WNX when they picked PR or WTR, which exist for neither. The two
+// lists are written out from the enum so a metric added there is accepted here
+// without anyone remembering this string.
+const INITIAL_METRIC_SCRIPT = `(function(){var d=document.documentElement.dataset,all=${JSON.stringify(RATING_METRICS)},wn=${JSON.stringify(WN_RATING_METRICS)},v=${JSON.stringify(DEFAULT_RATING_METRIC)};try{var m=document.cookie.match(/(?:^|;\\s*)${STORAGE.COOKIES.RATING.replace(/\./g, "\\.")}=([^;]+)/);if(m&&all.indexOf(decodeURIComponent(m[1]))>=0){v=decodeURIComponent(m[1]);}}catch(e){}d.ratingMetric=v;d.ratingWn=wn.indexOf(v)>=0?v:${JSON.stringify(WN_FALLBACK_METRIC)};})();`;
+
+// Ran before paint for the same reason as the one above, on the home page's
+// live-streamers rail. The rail is what the server renders, so a visitor who
+// had dismissed it used to watch it paint and then vanish once React hydrated
+// and read `HIDE_STREAMS` out of localStorage. Mirroring that key onto
+// `html[data-hide-streams]` here lets the CSS in `globals.css` make the choice
+// before the first frame, so the rail is never painted for them.
+//
+// The preference stays in localStorage rather than moving to a cookie the
+// server could read: the home page is `force-static`, and calling `cookies()`
+// in it would opt the most-visited page of the site out of static generation
+// to serve a handful of people. `LiveSection` keeps the attribute in sync for
+// the rest of the session, since this only runs once.
+const HIDE_STREAMS_SCRIPT = `(function(){try{if(localStorage.getItem(${JSON.stringify(STORAGE.LOCAL_STORAGE.HIDE_STREAMS)})==='1'){document.documentElement.dataset.hideStreams='1';}}catch(e){}})();`;
 
 // Ran before the app boots, which is the whole point of it being here.
 //
@@ -73,26 +95,25 @@ export async function Document({
   locale: Locale;
   children: ReactNode;
 }) {
-  // Everything the browser needs, and nothing it does not: the three heavy
-  // server-only namespaces stay behind (see `SERVER_ONLY_NAMESPACES`).
-  const all = await getDictionaries(locale);
-  const dictionaries = Object.fromEntries(
-    Object.entries(all).filter(([namespace]) => isClientNamespace(namespace)),
-  ) as typeof all;
+  // Only what every page shares. Each route layers its own strings over this
+  // through `Dictionaries` (see `getChromeDictionaries`).
+  const dictionaries = await getChromeDictionaries(locale);
 
   return (
     <html
       lang={locale}
       dir={localeDir(locale)}
       data-rating-metric={DEFAULT_RATING_METRIC}
+      data-rating-wn={wnRatingMetric(DEFAULT_RATING_METRIC)}
       className={`${figtree.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
       {/* eslint-disable-next-line @next/next/no-head-element -- the rule is
           about the Pages Router's `next/head`; an App Router root layout renders
-          `<head>` itself, and these two scripts have to run before paint. */}
+          `<head>` itself, and these scripts have to run before paint. */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: INITIAL_METRIC_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: HIDE_STREAMS_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{ __html: SILENCE_PLAYER_TEARDOWN_SCRIPT }}
         />

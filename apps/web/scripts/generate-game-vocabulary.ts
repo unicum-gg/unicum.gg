@@ -26,6 +26,10 @@ config({ path: webRoot });
 // env validation (the package declares `env.ts` as its one side effect), and a
 // build script that only wants fourteen words has no business demanding every
 // Wargaming application id be set.
+// The deep path rather than the barrel: the barrel reaches the client, whose
+// `env.ts` validates at import, and an import is evaluated before the
+// `config()` below has loaded the file that would satisfy it.
+import { MECHANIC_STATES } from "@unicum.gg/wargaming/source/wot/specs/mechanic";
 import { CLAN_BOARD_LABEL } from "@unicum.gg/shared/clans/badges";
 import { SHELL_LABEL } from "@unicum.gg/shared/wot/tank-spec-fields";
 import { ACTIVITY_BUCKET_LABEL } from "@unicum.gg/shared/players/refresh-policy";
@@ -36,8 +40,14 @@ import {
 import {
   TANK_RATING_AXIS_HINT,
   TANK_RATING_AXIS_LABEL,
+  TANK_RATING_AXIS_SHORT,
   VOTER_BRACKET_LABEL,
 } from "@unicum.gg/shared/db/schema/tank-ratings";
+import {
+  MAP_RATING_AXIS_HINT,
+  MAP_RATING_AXIS_LABEL,
+  MAP_RATING_AXIS_SHORT,
+} from "@unicum.gg/shared/db/schema/map-ratings";
 import { GLOSSARY_CATEGORY_LABEL } from "@unicum.gg/shared/glossary/category";
 import { TOURNAMENT_STATUS_LABEL } from "@unicum.gg/shared/wot/tournaments";
 import {
@@ -60,10 +70,12 @@ import {
   BattleType,
 } from "@unicum.gg/shared/wot/maps/battle-types";
 import { MAP_POI_LABEL } from "@unicum.gg/shared/wot/maps/points-of-interest";
-import { ONSLAUGHT_TIER_LABEL } from "@unicum.gg/shared/wot/ratings";
+import { ONSLAUGHT_RANK_LABEL } from "@unicum.gg/shared/wot/onslaught-ranks";
 import { SPAWN_DIRECTION_LABEL } from "@unicum.gg/shared/wot/tanks/videos";
 import { TOURNAMENT_GAME_MODE_LABEL } from "@unicum.gg/shared/wot/tournaments";
+import { TANK_MODE_VOCABULARY } from "@unicum.gg/shared/wot/tank-modes";
 import { PLAYER_MODE_LABEL } from "../src/components/players/detail/modes";
+import { vehicleModeKey } from "../src/lib/vehicle-mode-key";
 import { WARGAMING_LANGUAGE } from "../src/lib/game-vocabulary";
 import { DEFAULT_LOCALE, type Locale } from "../src/lib/translations";
 
@@ -145,6 +157,18 @@ function englishLabels(): Json {
     "rating-consensus": { ...RATING_CONSENSUS_LABEL },
     "rating-axes": { ...TANK_RATING_AXIS_LABEL },
     "rating-axis-hints": { ...TANK_RATING_AXIS_HINT },
+    // The same axes, short enough to sit around a radar. Their own keys rather
+    // than a client-side truncation of the full ones, and translated like the
+    // rest: they were read straight off the constant at the call site, which
+    // left the ring labelled in English in all thirty-six languages, invisible
+    // to the copy check because a constant is not a string in the markup.
+    "rating-axes-short": { ...TANK_RATING_AXIS_SHORT },
+    // The map axes are their own set rather than a subset of the vehicle ones:
+    // a map has no firepower, and asking about its armour would get five
+    // answers about whatever tank the voter last drove.
+    "map-rating-axes": { ...MAP_RATING_AXIS_LABEL },
+    "map-rating-axis-hints": { ...MAP_RATING_AXIS_HINT },
+    "map-rating-axes-short": { ...MAP_RATING_AXIS_SHORT },
     "voter-brackets": { ...VOTER_BRACKET_LABEL },
     "glossary-categories": { ...GLOSSARY_CATEGORY_LABEL },
   };
@@ -168,7 +192,29 @@ function englishVocabulary(): Json {
       ...BATTLE_TYPE_LABEL,
       [BattleType.OnslaughtNight]: "{onslaught} Night",
     },
-    "player-modes": { ...PLAYER_MODE_LABEL },
+    // Every distinct word the client uses for the two states of a vehicle that
+    // has a second one, taken from the strings it ships rather than named here.
+    // Deduped on the word, since three mechanics leave a state called Travel
+    // and two fire a Salvo, and one thing the game has one name for must not be
+    // asked for twice and come back as two.
+    "vehicle-modes": Object.fromEntries(
+      Object.values(MECHANIC_STATES)
+        .flatMap((states) => [states.travel, states.engaged])
+        .map((word) => [vehicleModeKey(word), word]),
+    ),
+    // Maneuvers is named under `battle-formats` already, which the profile tab
+    // reads through `playerModeName`: one name, one cell.
+    "player-modes": Object.fromEntries(
+      Object.entries(PLAYER_MODE_LABEL).filter(([mode]) => mode !== "maneuvers"),
+    ),
+    // The modes a VEHICLE's record is reported in, which is not the profile's
+    // list: Wargaming answers a different set per vehicle than per account (one
+    // Global Map block where the account splits into three Clan Wars tiers,
+    // plus four retired ladders the profile never showed). Taken from their own
+    // API reference's descriptions rather than invented. Only the names no
+    // other family already carried: a name rendered twice holds nothing to
+    // either rendering, so `tankModeName` reads the other four where they are.
+    "tank-modes": { ...TANK_MODE_VOCABULARY },
     "stronghold-tiers": { ...STRONGHOLD_TIER_LABEL },
     "stronghold-periods": { ...STRONGHOLD_PERIOD_LABEL },
     "stronghold-sorts": { ...STRONGHOLD_SORT_LABEL },
@@ -187,7 +233,13 @@ function englishVocabulary(): Json {
     // and the order between them is the language's: "Offensive Légende" reads
     // wrong in French where "Légende Offensive" does. So it is a template rather
     // than a concatenation, like `{onslaught} Night` above.
-    "onslaught-tiers": { ...ONSLAUGHT_TIER_LABEL, crest: "{mode} {tier}" },
+    "onslaught-tiers": {
+      ...ONSLAUGHT_RANK_LABEL,
+      crest: "{mode} {tier}",
+      // A rank and the division inside it, whose order is the language's to
+      // decide rather than a concatenation at the call site.
+      division: "{rank} {division}",
+    },
     "vehicle-classes-short": { ...VEHICLE_CLASS_LABEL },
     "vehicle-roles": { ...VEHICLE_ROLE_LABEL },
     // The short forms a table column can carry. Wargaming's own full names for
@@ -217,6 +269,20 @@ function englishVocabulary(): Json {
       "world-of-tanks-rating": "World of Tanks Rating",
       "common-test": "Common Test",
       tournaments: "Tournaments",
+    },
+    // What an account holds, named as the game names it. The client's own
+    // `research/labels/*`, which is the screen a player reads these on.
+    //
+    // Only the two that a model will not get right on its own. Left to itself
+    // it answers "free XP" word for word in every language ("XP gratuit",
+    // "Freie XP", "Darmowe XP"), beside a tech tree the same player's client
+    // heads "Expérience libre". The currencies are deliberately absent: credits,
+    // gold and bonds already come back as the game's own words, and "Gold
+    // instead of steel" is a sentence of ours about a medal rather than about
+    // the currency, which is exactly what a name family must not rewrite.
+    resources: {
+      "free-experience": "Free Experience",
+      "combat-experience": "Combat Experience",
     },
     // Wargaming's name for the gun marks, and for each count of them.
     marks: {

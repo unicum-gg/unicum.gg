@@ -37,10 +37,12 @@ import {
   availableTabs,
   loadSimilarTanks,
   loadTankDetail,
+  loadTankLoadouts,
   loadTankRatings,
   loadTankVideos,
   type TankDetail,
 } from "@/app/[locale]/(site)/[region]/tanks/[slug]/detail";
+import { withDictionaries } from "@/components/dictionaries";
 
 // ISR, not dynamic: the rendered page is cached, so a navigation serves
 // prerendered HTML instead of re-running the heavy tank-view render each time
@@ -110,7 +112,12 @@ export async function tankMetadata(
     // unrated, because that is where the rating form lives, but a page whose
     // only content is an empty form is not a page worth indexing.
     (tab === TankDetailTab.Community &&
-      (await loadTankRatings(region, detail.slug)).votes === 0);
+      (await loadTankRatings(region, detail.slug)).votes === 0) ||
+    // And the same again for Loadouts, which is likewise always offered so the
+    // mod that fills it can be explained on the vehicles that have nothing. A
+    // tab whose only content is that explanation is not a page worth indexing.
+    (tab === TankDetailTab.Loadouts &&
+      (await loadTankLoadouts(region, detail.slug, locale)).length === 0);
   return constructMetadata({
     locale,
     title,
@@ -169,7 +176,7 @@ export async function generateMetadata({
   return tankMetadata(region, slug, TankDetailTab.Specifications, locale);
 }
 
-export default async function TankPage({
+async function TankPage({
   params,
 }: {
   params: Promise<{ locale: string; region: string; slug: string }>;
@@ -272,3 +279,8 @@ export async function TankVideosJsonLd({
     </>
   );
 }
+
+export default withDictionaries(
+  "[locale]/(site)/[region]/tanks/[slug]/(detail)",
+  TankPage,
+);

@@ -1,0 +1,9 @@
+{
+  "tabs": {
+    "videos": "Video",
+    "statistics": "Thống kê",
+    "community": "Cộng đồng",
+    "history": "Thay đổi"
+  },
+  "tab-count": "{tab} ({count})"
+}

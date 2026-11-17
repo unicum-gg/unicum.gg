@@ -1,9 +1,9 @@
 {
-  "roster-of": "{roster} felállása",
+  "roster-of": "{roster} játékosai",
   "date": "Dátum",
   "tournament": "Torna",
   "mode": "Mód",
-  "tier": "szint",
+  "tier": "Szint",
   "format": "Formátum",
   "team": "Csapat",
   "result": "Eredmény",

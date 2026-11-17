@@ -1,6 +1,6 @@
-import { and, asc, between, desc, eq, inArray, isNotNull, lt, or, sql } from "drizzle-orm";
+import { and, between, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { type NewPlayerSnapshot, type Player, type PlayerSnapshot, playerSnapshotsByRegion, playersByRegion, tankSnapshotsByRegion, computeAvgTier, buildWN8Fallback, computeWN7, computeWN8, computeWNX, computeHR, type Stats, type StrongholdStats } from "@unicum.gg/shared";
+import { type NewPlayerSnapshot, type Player, type PlayerSnapshot, playerSnapshotsByRegion, playersByRegion, tankLoadoutsByRegion, tankSnapshotsByRegion, computeAvgTier, buildWN8Fallback, computeWN7, computeWN8, computeWNX, computeMR, RatedMode, type Stats, type StrongholdStats } from "@unicum.gg/shared";
 import { discoverClansBackground } from "@unicum.gg/core/discovery/clans";
 import { discoverFromClanHistoryBackground } from "@unicum.gg/core/discovery/player-history";
 import { playerChannel, publish } from "@unicum.gg/core/live/pubsub";
@@ -15,10 +15,18 @@ import {
   getWN8ExpectedValues,
   getWNXExpectedValues,
 } from "@unicum.gg/core/wargaming/wot/wn-expected";
-import type { TankStats } from "@unicum.gg/core/wargaming/wot/tanks";
+import type { TankStats, TankStatsWithModes } from "@unicum.gg/core/wargaming/wot/tanks";
+import { writePlayerMarkCounts } from "./mark-counts";
 import { fetchPlayerMarksOnGun } from "./marks";
-import { bulkInsertTankSnapshots, diffTanks } from "./tanks";
+import { bulkInsertTankSnapshots } from "./tanks";
+import { bulkUpsertTankModes } from "./tank-modes";
+import { upsertPlayerArchivedModes } from "./archived-modes";
 import { computeDueAt } from "./refresh-policy";
+import {
+  computeWindowRatings,
+  playerWindowColumns,
+  writeTierWindowRatings,
+} from "./window-ratings";
 
 const SNAPSHOT_THROTTLE_MS = 60 * 60 * 1000; // 1 hour
 
@@ -133,6 +141,11 @@ export function epicStatsFromSnapshot(s: PlayerSnapshot): StrongholdStats | null
   };
 }
 
+/**
+ * The 2015 Rampage event's record, which Wargaming carries as
+ * `statistics.fallout`. Named for the column prefix rather than the mode, like
+ * every sibling here. See `RatedMode.Rampage` for why this is not Steel Hunter.
+ */
 export function falloutStatsFromSnapshot(s: PlayerSnapshot): StrongholdStats | null {
   if (s.falloutBattles === null) return null;
   return {
@@ -406,7 +419,9 @@ export async function recordCurrentSnapshot(
   region: Region,
   info: PlayerInfo,
   wtr: number | null = null,
-  tanks: TankStats[] = [],
+  // The wide shape, because this is where the per-mode blocks are written from.
+  // Everything downstream of here that only reads `all` keeps the narrow one.
+  tanks: TankStatsWithModes[] = [],
   // Fetch fresh Marks of Excellence from the clan portal. The portal is capped
   // at ~1 RPS/region, so the bulk backfill passes `false` (it would otherwise
   // serialise snapshot writes to one player per second and wreck on-time
@@ -426,6 +441,8 @@ export async function recordCurrentSnapshot(
       lastBattleAt,
       clanId: info.clan_id,
       dueAt: computeDueAt(lastBattleAt),
+      pr: info.global_rating,
+      wtr,
     })
     .onConflictDoUpdate({
       target: players.accountId,
@@ -437,6 +454,13 @@ export async function recordCurrentSnapshot(
         lastSeenAt: new Date(),
         // Fresh last_battle_at ⇒ recompute the next-due time in lockstep.
         dueAt: computeDueAt(lastBattleAt),
+        // Wargaming's two account ratings, written here rather than with the
+        // WN ones in `updatePlayerRatings` because they need no tanks: every
+        // path that reads `account/info` lands here, including the ones that
+        // skip `tanks/stats`. A failed WTR call (null) keeps the last one read
+        // instead of blanking a rating that has not stopped existing.
+        pr: info.global_rating,
+        wtr: wtr ?? sql`${players.wtr}`,
       },
     })
     .returning();
@@ -464,8 +488,10 @@ export async function recordCurrentSnapshot(
   if (!stale) {
     if (tanks.length > 0) {
       await bulkInsertTankSnapshots(region, player.id, tanks);
+      await bulkUpsertTankModes(region, player.id, tanks);
       await updatePlayerRatings(region, player.id, info, tanks);
     }
+    await upsertPlayerArchivedModes(region, player.id, info);
     return { player, latest: await backfillWtr(region, latest, wtr) };
   }
 
@@ -580,16 +606,47 @@ export async function recordCurrentSnapshot(
           const m = marks.get(t.tank_id);
           if (m != null) t.marks_on_gun = m;
         }
+        // The portal answers with the player's whole garage and no battle floor
+        // on it, which is the only floor-free reading of their marks we ever
+        // get, so this is where the three-marks board's counts are written from
+        // (see `*_player_marks` for why the nightly snapshot walk cannot be the
+        // source). Failing open for the reason `mirrorTournament` writes its
+        // clan attribution outside its own transaction: the counts are derived
+        // convenience and must never roll back a snapshot that arrived intact.
+        try {
+          await writePlayerMarkCounts(
+            region,
+            info.account_id,
+            marks,
+            info.statistics.all.battles,
+          );
+        } catch (err) {
+          console.error(
+            `[players] ${region}/${info.account_id} mark counts failed:`,
+            err,
+          );
+        }
       }
     } else {
       // Bulk path: skip the 1 RPS portal call and carry the last known marks
       // forward so a new-battles snapshot doesn't reset the Marks column to
-      // null. Fresh marks land on the next on-demand (page-view) refresh.
+      // null. A later page-view refresh will usually NOT re-read them, since
+      // it finds these battles already recorded and takes the fast path; the
+      // board's accounts are re-read by `marks-refresh-cron` instead.
       await carryForwardMarks(region, player.id, tanks);
     }
+    // And the mod's own figures over either of those, on BOTH paths. The
+    // portal gives a count and gives it slowly, a page at a time and only when
+    // somebody visits; the garage sweep gives the whole fleet at once, with
+    // the percent the portal has never carried. Applied last so it wins.
+    await applyGarageMarks(region, info.account_id, tanks);
     await bulkInsertTankSnapshots(region, player.id, tanks);
+    await bulkUpsertTankModes(region, player.id, tanks);
     await updatePlayerRatings(region, player.id, info, tanks);
   }
+  // Off the same `account/info` this snapshot was built from, so it costs no
+  // call: the five blocks come back whether or not anything asked for them.
+  await upsertPlayerArchivedModes(region, player.id, info);
   publish(playerChannel(region, info.account_id), { kind: "snapshot" });
   // Fresh data just landed: drop the cached detail payload so the next request
   // rebuilds from it instead of serving the (now stale) cache until its TTL.
@@ -652,6 +709,57 @@ async function carryForwardMarks(
 }
 
 /**
+ * The marks the mod reported from the garage, which beat anything scraped.
+ *
+ * Two reasons it takes precedence rather than filling gaps. It is fresher: a
+ * garage sweep covers the fleet in one pass on the player's own client, while
+ * the portal is read one profile at a time against a cap near one request a
+ * second, so a scraped count can be weeks behind a gun that has since earned
+ * its third mark. And it is the only source for the PERCENT at all -- the
+ * portal has never carried it, and until now the site estimated it from average
+ * damage against the mark thresholds.
+ *
+ * Keyed on the account and not the player row: `tank_loadouts` is written by
+ * the upload, which knows the game account and nothing about our own ids.
+ *
+ * Silent when the account has never run the mod, which is almost every account:
+ * no rows, nothing applied, and the scraped counts stand as they did.
+ *
+ * **Applied on the way OUT as well as on the way in**, which is the whole point
+ * and was learned the hard way. A snapshot is written when a tank is PLAYED, so
+ * attaching the percent to one meant a tank parked since September kept the row
+ * it had in September and showed nothing. Measured on a real garage: 209 tanks
+ * with a percent, 88 of them visible. The percent is a state the garage reports
+ * today, not a measurement taken at the time of a battle, so the page reads it
+ * from the fleet and the snapshot column is left to carry the history.
+ */
+export async function applyGarageMarks(
+  region: Region,
+  accountId: number,
+  tanks: TankStats[],
+): Promise<void> {
+  const loadouts = tankLoadoutsByRegion[region];
+  const rows = await db
+    .select({
+      tankId: loadouts.tankId,
+      marks: loadouts.marks,
+      markPercent: loadouts.markPercent,
+    })
+    .from(loadouts)
+    .where(eq(loadouts.accountId, accountId));
+  if (rows.length === 0) return;
+  const byTank = new Map(rows.map((r) => [r.tankId, r]));
+  for (const tank of tanks) {
+    const found = byTank.get(tank.tank_id);
+    if (!found) continue;
+    // Each value on its own: a client old enough to send a loadout without
+    // marks must not blank a count the portal did manage to read.
+    if (found.marks != null) tank.marks_on_gun = found.marks;
+    if (found.markPercent != null) tank.mark_percent = found.markPercent;
+  }
+}
+
+/**
  * Refresh the cached wn7/wn8/wnx/wnx30d on the players row from the just
  * inserted tank snapshot set. Called inside `recordCurrentSnapshot` so every
  * fresh snapshot keeps the ratings in lockstep with the underlying data —
@@ -665,7 +773,6 @@ async function updatePlayerRatings(
   tanks: TankStats[],
 ): Promise<void> {
   const players = playersByRegion[region];
-  const tankSnapshots = tankSnapshotsByRegion[region];
   const [encyclopedia, wn8Expected, wnxExpected] = await Promise.all([
     getVehicleEncyclopedia(region),
     getWN8ExpectedValues(),
@@ -692,139 +799,39 @@ async function updatePlayerRatings(
   const wn8 = computeWN8(tanks, wn8Expected, encyclopedia, wn8Fallback);
   const wnx = computeWNX(tanks, wnxExpected);
 
-  // Steel Hunter (battle royale) leaderboard cache: the HR rating + the raw
-  // SH totals, from WG's `statistics.fallout` block (Steel Hunter reuses that
-  // slot). Kept on the row so the board ranks by a cached column; null when the
-  // account has no Steel Hunter battles.
+  // Rampage leaderboard cache: the MR rating + the raw totals, from WG's
+  // `statistics.fallout` block. Kept on the row so the board ranks by a cached
+  // column; null when the account has no Rampage battles.
+  //
+  // The `sh_*` column names and `hr` read Steel Hunter, which this block is
+  // not: it is the 2015 Rampage event, and Wargaming publishes no Steel Hunter
+  // statistics anywhere (its eight dedicated vehicles carry zero rows in every
+  // mode block we store). The names are physical columns on a two-million-row
+  // table in three regions, so correcting them needs a deploy of its own.
   const fa = info.statistics.fallout;
   const shBattles = fa?.battles ?? null;
   const shAvgXp = fa?.battle_avg_xp ?? null;
-  // Gate hr on a known avg XP too: HR is XP-driven, so without it the score
-  // would be understated. Keeping the two in lockstep also lets the leaderboard
-  // treat `hr NOT NULL` as "sh_avg_xp present" (HRB divides by it).
+  // Gate the rating on a known avg XP too: MR is XP-driven, so without it the
+  // score would be understated. Keeping the two in lockstep also lets the
+  // leaderboard treat `hr NOT NULL` as "sh_avg_xp present".
   const hr =
     shBattles && shBattles > 0 && shAvgXp != null
-      ? computeHR({ battles: shBattles, wins: fa?.wins ?? 0, avgXp: shAvgXp })
+      ? computeMR(RatedMode.Rampage, {
+          battles: shBattles,
+          wins: fa?.wins ?? 0,
+          avgXp: shAvgXp,
+        })
       : null;
 
-  // Recent-window ratings for each leaderboard period (24h / 7d / 30d). Per
-  // tank we take the newest snapshot older than the cutoff, or (for players
-  // tracked less than the window) the oldest snapshot other than the current
-  // one, so a short history still reflects the games played instead of coming
-  // back empty. Mirrors the player-page period baseline in initial-data.ts.
-  // Cheap per-player DISTINCT-ON queries run in parallel; keeping these cached
-  // columns in lockstep with every snapshot is what lets the top-players cron
-  // rank by a column (see wargaming/wot/players/top) instead of scanning the
-  // 300M-row tank_snapshots table every hour.
-  const periodRating = async (cutoffMs: number) => {
-    const cutoff = new Date(Date.now() - cutoffMs);
-    const cutoffTs = sql`${cutoff.toISOString()}::timestamptz`;
-    const rows = await db
-      .selectDistinctOn([tankSnapshots.tankId], {
-        tankId: tankSnapshots.tankId,
-        battles: tankSnapshots.battles,
-        wins: tankSnapshots.wins,
-        damageDealt: tankSnapshots.damageDealt,
-        spotted: tankSnapshots.spotted,
-        frags: tankSnapshots.frags,
-        droppedCapturePoints: tankSnapshots.droppedCapturePoints,
-        radioAssistedDamage: tankSnapshots.radioAssistedDamage,
-        trackAssistedDamage: tankSnapshots.trackAssistedDamage,
-        xp: tankSnapshots.xp,
-        markOfMastery: tankSnapshots.markOfMastery,
-        takenAt: tankSnapshots.takenAt,
-      })
-      .from(tankSnapshots)
-      .where(
-        and(
-          eq(tankSnapshots.playerId, playerId),
-          or(
-            lt(tankSnapshots.takenAt, cutoff),
-            sql`${tankSnapshots.takenAt} < (SELECT MAX(ts2.taken_at) FROM ${tankSnapshots} ts2 WHERE ts2.player_id = ${playerId} AND ts2.tank_id = ${tankSnapshots.tankId})`,
-          ),
-        ),
-      )
-      .orderBy(
-        tankSnapshots.tankId,
-        sql`(${tankSnapshots.takenAt} < ${cutoffTs}) DESC`,
-        sql`CASE WHEN ${tankSnapshots.takenAt} < ${cutoffTs} THEN ${tankSnapshots.takenAt} END DESC`,
-        asc(tankSnapshots.takenAt),
-        // Same-`taken_at` tie-break: battles is monotonic per tank (see
-        // carryForwardMarks).
-        desc(tankSnapshots.battles),
-      );
-    let pWn7: number | null = null;
-    let pWn8: number | null = null;
-    let pWnx: number | null = null;
-    let pBattles: number | null = null;
-    if (rows.length > 0) {
-      const baseline = new Map(
-        rows.map((r) => [
-          r.tankId,
-          {
-            id: 0,
-            playerId,
-            tankId: r.tankId,
-            takenAt: r.takenAt,
-            battles: r.battles,
-            wins: r.wins,
-            damageDealt: r.damageDealt,
-            spotted: r.spotted,
-            frags: r.frags,
-            droppedCapturePoints: r.droppedCapturePoints,
-            radioAssistedDamage: r.radioAssistedDamage,
-            trackAssistedDamage: r.trackAssistedDamage,
-            xp: r.xp,
-            markOfMastery: r.markOfMastery,
-            // Not needed for the rating diff.
-            marksOnGun: null,
-            survivedBattles: null,
-            hits: null,
-            shots: null,
-            piercings: null,
-            damageBlocked: null,
-            damageReceived: null,
-            capturePoints: null,
-            stunNumber: null,
-            stunAssistedDamage: null,
-            tankingFactor: null,
-            maxXp: null,
-            maxFrags: null,
-          },
-        ]),
-      );
-      const recent = diffTanks(tanks, baseline);
-      if (recent.length > 0) {
-        pWnx = computeWNX(recent, wnxExpected);
-        pWn8 = computeWN8(recent, wn8Expected, encyclopedia, wn8Fallback);
-        pBattles = recent.reduce((sum, t) => sum + t.all.battles, 0);
-        // WN7 needs aggregate stats and the average tier over the same window.
-        const agg = recent.reduce(
-          (acc, t) => {
-            acc.battles += t.all.battles;
-            acc.wins += t.all.wins;
-            acc.frags += t.all.frags;
-            acc.damageDealt += t.all.damage_dealt;
-            acc.spotted += t.all.spotted;
-            acc.droppedCapturePoints += t.all.dropped_capture_points;
-            return acc;
-          },
-          { battles: 0, wins: 0, frags: 0, damageDealt: 0, spotted: 0, droppedCapturePoints: 0 },
-        );
-        if (agg.battles > 0) {
-          pWn7 = computeWN7(agg, computeAvgTier(recent, encyclopedia));
-        }
-      }
-    }
-    return { wn7: pWn7, wn8: pWn8, wnx: pWnx, battles: pBattles };
-  };
-
-  const DAY_MS = 24 * 60 * 60 * 1000;
-  const [p24h, p7d, p30d] = await Promise.all([
-    periodRating(DAY_MS),
-    periodRating(7 * DAY_MS),
-    periodRating(30 * DAY_MS),
-  ]);
+  // Recent-window ratings for each leaderboard period (24h / 7d / 30d), over
+  // every battle (the columns below, read by the profile and the clan pages)
+  // and over each tier floor's share of them (the recent leaderboards).
+  const windows = await computeWindowRatings(region, playerId, tanks, {
+    encyclopedia,
+    wn8Expected,
+    wnxExpected,
+    wn8Fallback,
+  });
 
   await db
     .update(players)
@@ -832,18 +839,7 @@ async function updatePlayerRatings(
       wn7,
       wn8,
       wnx,
-      wn730d: p30d.wn7,
-      wn830d: p30d.wn8,
-      wnx30d: p30d.wnx,
-      battles30d: p30d.battles,
-      wn724h: p24h.wn7,
-      wn824h: p24h.wn8,
-      wnx24h: p24h.wnx,
-      battles24h: p24h.battles,
-      wn77d: p7d.wn7,
-      wn87d: p7d.wn8,
-      wnx7d: p7d.wnx,
-      battles7d: p7d.battles,
+      ...playerWindowColumns(windows),
       battles: overall.battles,
       winrate: overall.battles > 0 ? overall.wins / overall.battles : null,
       hr,
@@ -853,8 +849,15 @@ async function updatePlayerRatings(
       shDamage: fa?.damage_dealt ?? null,
       shFrags: fa?.frags ?? null,
       shAvgXp,
+      // Stamped on the first snapshot only: COALESCE keeps the original value
+      // for every later one, so this is immutable history rather than a
+      // last-write. NOW() rather than the snapshot's own taken_at because this
+      // update runs in the same breath as the insert, and the difference is
+      // milliseconds against a column read by the day.
+      firstSnapshotAt: sql`COALESCE(${players.firstSnapshotAt}, NOW())`,
     })
     .where(eq(players.id, playerId));
+  await writeTierWindowRatings(region, info.account_id, windows);
 }
 
 async function backfillWtr(

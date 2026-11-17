@@ -21,7 +21,7 @@
     "title": "Det finder du her",
     "profiles": {
       "title": "Spillerprofiler",
-      "description": "Detaljeret statistik med samlet udvikling samt udvikling over 24t / 7d / 30d, WN7, WN8, WNX og Personlig vurdering."
+      "description": "Detaljeret statistik med samlet plus ændringer på 24 t / 7 d / 30 d, WN7, WN8, WNX og Personlig rating."
     },
     "clans": {
       "title": "Klansider",
@@ -64,5 +64,6 @@
     }
   },
   "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA"
+  "eu-na-asia": "EU / NA / ASIA",
+  "featured-on": "Fremhævet på"
 }

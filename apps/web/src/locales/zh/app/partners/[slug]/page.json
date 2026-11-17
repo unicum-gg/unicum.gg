@@ -1,0 +1,17 @@
+{
+  "creator-kit": "创作者工具包",
+  "your-visuals": "你的<accent>{NAME}</accent>视觉效果",
+  "sized-the-way-twitch-expects-them-ready-to-u": "尺寸符合 Twitch 要求，可直接使用。您的链接是 {URL}，会跳转到网站上的专属页面。",
+  "title": "{NAME} 的创作者工具包",
+  "description": "unicum.gg 为 {NAME} 提供的视觉素材：直播叠加层、可点击面板和离线屏幕，可直接使用。",
+  "overlay": "叠加层",
+  "overlay-hint": "在 OBS 中将其添加为图像来源。透明背景。顶部右侧区域可避开摄像头、小地图和伤害面板。",
+  "overlay-compact": "叠加层，紧凑版本",
+  "overlay-compact-hint": "同款但不含徽标，宽度少 36px，适合第一款占用空间过多时使用。",
+  "panel": "面板",
+  "panel-hint": "将其作为直播下方的面板使用，指向您的链接。这是唯一任何人实际上可以点击的视觉素材。",
+  "offline": "离线屏幕",
+  "offline-hint": "你未进行直播时显示在你的频道中。",
+  "offline-qr": "带 QR 代码的离线屏幕",
+  "offline-qr-hint": "同款但带有可扫描的 QR 代码。只在此屏幕中使用，因为在视频流中，压缩会使 QR 代码无法阅读。"
+}

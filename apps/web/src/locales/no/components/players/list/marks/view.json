@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Flest <accent>{marks}</accent>",
+    "language": "Flest <accent>{marks}</accent> blant spillere på {language}"
+  },
+  "intro": {
+    "all": "{region}-spillere med flest kanoner med {marks}, fordelt etter nivå (minimum {battles} kamper).",
+    "language": "{region}-spillere hvis utledede klanhistorikkspråk inkluderer {language}, med flest kanoner med {marks}.",
+    "strict": "{region}-spillere hvis utledede klanhistorikkspråk utelukkende er {language}, med flest kanoner med {marks}."
+  },
+  "board": {
+    "all": "Topp {count} spillere etter {marks}",
+    "language": "Topp {count} spillere ({language}) etter {marks}",
+    "strict": "Topp {count} spillere (kun {language}) etter {marks}"
+  },
+  "coverage": {
+    "title": "Hva denne tavlen dekker",
+    "body": "{marksName} er ikke tilgjengelige i Wargamings offentlige API, så de blir lest fra spillportalen, én konto om gangen. Denne tavlen viser rangeringer for kontoene målt med {measured}, blant {tracked} kontoer som oppfyller kampgrensen: en spiller ingen har søkt etter, mangler på den, heller enn å ligge sist på den.",
+    "freshness": "Den nyeste observasjonen bak dette antallet er fra {newest}, og den eldste er fra {oldest}.",
+    "profile": "Spillerne som er vist i hver rangering, blir lest på nytt innen en time etter at de spiller, slik at toppen av tavlen følger spillet. Lenger nede blir en garasje lest når noen åpner den profilen, og det er også det som legger en ny spiller på denne tavlen. Hold markøren over et antall for å se når det ble lest."
+  }
+}

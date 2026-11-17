@@ -7,6 +7,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { format } from "date-fns";
 import Link from "@/components/link";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { useOrdinal } from "@/hooks/use-ordinal";
 import { Panel, PanelContent, PanelHeader, PanelSeparator, PanelTitle } from "@/components/panel";
 import { Fragment } from "react";
 import { tierLabel } from "@/components/tournaments/tier-label";
@@ -16,19 +17,18 @@ import { TournamentActionsMenu } from "@/components/tournaments/detail/actions-m
 import { ClanTag } from "@/components/entity/clan-tag";
 import { RankMedal } from "@/components/rank-medal";
 import { ScrollRail } from "@/components/scroll-rail";
+import { RelativeTime } from "@/components/relative-time";
+import { Interpolate } from "@/components/interpolate";
+import { DateShape } from "@/lib/date-shapes";
+import { useDateFormat } from "@/components/local-date";
 import { UNICUM_API_URL } from "@unicum.gg/sdk";
 import ROUTES from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import {
   isTournamentOpen,
-  ordinal,
   teamFormat,
 } from "@unicum.gg/shared";
 import { REGION_LABEL, type Region } from "@unicum.gg/wargaming";
-import {
-  finalPlacements,
-  placeSpans,
-} from "@/components/tournaments/detail/placements";
 import { roundLabel } from "@/components/tournaments/detail/layout";
 import {
   bestOfLabel,
@@ -36,10 +36,15 @@ import {
 } from "@/components/tournaments/detail/match-format";
 import { mapPoolIndex, type PoolMapRef } from "@/components/tournaments/detail/map-pool";
 import { MatchMinimap } from "@/components/tournaments/detail/match-minimap";
-import type { TournamentRecord, TournamentTeam } from "@/components/tournaments/detail/record";
-import { TeamSlot, teamRun, type TeamMatch } from "@/components/tournaments/detail/team-run";
+import type {
+  TournamentTeam,
+  TournamentTeamContext,
+} from "@/components/tournaments/detail/record";
+import type { TeamRatingStandings } from "@/components/tournaments/detail/team-rating";
+import { TeamSlot, type TeamMatch } from "@/components/tournaments/detail/team-run";
 import { TeamRosterTable, type RosterEntry } from "./roster-table";
 import { TeamMetrics, TeamResult } from "./result";
+import { Hint } from "@/components/hint";
 
 const DASH = "—";
 
@@ -61,19 +66,22 @@ function KickOff({ at }: { at: Date }) {
   const { t } = useTranslation("components/tournaments/team/view");
   const hydrated = useHydrated();
   return (
-    <time
-      dateTime={at.toISOString()}
-      className="text-xs text-fd-muted-foreground tabular-nums"
-      title={
+    <Hint
+      content={
         hydrated
           ? t("first-battle-at", { when: format(at, "EEEE d MMMM yyyy 'at' HH:mm", { locale: dateLocale(locale) }) })
           : t("when-the-first-battle-started")
       }
     >
-      {hydrated
-        ? format(at, "d MMM, HH:mm", { locale: dateLocale(locale) })
-        : date(UTC_PATTERN).format(at)}
-    </time>
+      <time
+        dateTime={at.toISOString()}
+        className="text-xs text-fd-muted-foreground tabular-nums"
+      >
+        {hydrated
+          ? format(at, "d MMM, HH:mm", { locale: dateLocale(locale) })
+          : date(UTC_PATTERN).format(at)}
+      </time>
+    </Hint>
   );
 }
 
@@ -238,31 +246,36 @@ export function TournamentTeamView({
   region,
   tournament,
   team,
+  run,
+  place,
+  placedTeams,
+  standings,
   roster,
 }: {
   region: Region;
-  tournament: TournamentRecord;
+  /** The tournament as this page shows it, which is deliberately not the whole
+   * record: see `TournamentTeamContext` for the two fields it leaves behind and
+   * what they weigh. */
+  tournament: TournamentTeamContext;
   team: TournamentTeam;
+  /** Every tie this team played, in order, read off the bracket on the server. */
+  run: TeamMatch[];
+  /** Where the tournament placed them, absent while it is undecided. */
+  place: number | undefined;
+  /** How many teams it placed, the floor for the field size. */
+  placedTeams: number;
+  /** The roster's rank in the field, on each metric. */
+  standings: TeamRatingStandings;
   /** The roster joined onto the accounts behind it. Null when the roster read
    * failed, in which case the page still renders the run. */
   roster: RosterEntry[] | null;
 }) {
   const { date } = useFormat();
+  const formatDate = useDateFormat();
   const { t: tGame } = useTranslation("game/vocabulary");
   const { t: tMaps } = useTranslation("game/maps");
   const { t } = useTranslation("components/tournaments/team/view");
-  const placements = new Map(
-    finalPlacements(tournament.stages).map((p) => [p.teamId, p.position]),
-  );
-  const placement = placements.get(team.id);
-  // A knockout stores a tie at its LOWEST place (both beaten semi-finalists are
-  // recorded as 4), and a ranking is written at its best: two teams tied for
-  // third are both 3rd.
-  const shown =
-    placement === undefined
-      ? undefined
-      : (placeSpans(placements).get(placement)?.from ?? placement);
-  const run = teamRun(tournament, team.id);
+  const ord = useOrdinal();
   // Built from the pool, where the arena ids behind the organiser's map names
   // were already resolved, so a minimap opens the same view the tournament's
   // own map grid does.
@@ -304,20 +317,20 @@ export function TournamentTeamView({
                   menu before. A team the tournament never placed keeps the
                   generic mark rather than an empty box. */}
               <div className="flex size-24 shrink-0 flex-col items-center justify-center gap-1 border-r border-fd-border p-3">
-                {shown === undefined ? (
+                {place === undefined ? (
                   <UsersThreeIcon className="size-8 text-fd-muted-foreground" />
                 ) : (
                   <>
-                    {shown <= 3 && (
-                      <RankMedal rank={shown as 1 | 2 | 3} className="h-7" />
+                    {place <= 3 && (
+                      <RankMedal rank={place as 1 | 2 | 3} className="h-7" />
                     )}
                     <span
                       className={cn(
                         "font-heading font-bold tabular-nums",
-                        shown <= 3 ? "text-sm" : "text-2xl",
+                        place <= 3 ? "text-sm" : "text-2xl",
                       )}
                     >
-                      {ordinal(shown)}
+                      {ord(place)}
                     </span>
                   </>
                 )}
@@ -422,7 +435,11 @@ export function TournamentTeamView({
             {/* Rightmost in the header row, where a clan page carries its own
                 averages: they describe the roster, not the draw, so they belong
                 to the identity rather than to the result under it. */}
-            <TeamMetrics tournament={tournament} team={team} />
+            <TeamMetrics
+              tournament={tournament}
+              team={team}
+              standings={standings}
+            />
             </div>
           </header>
           {/* Under the identity, what the run came to. It sits in the header
@@ -431,9 +448,42 @@ export function TournamentTeamView({
           <TeamResult
             tournament={tournament}
             run={run}
-            place={shown}
-            placedTeams={placements.size}
+            place={place}
+            placedTeams={placedTeams}
           />
+          {/* When our copy was read, which is the one fact on this page that is
+              about US rather than about the team: Wargaming publishes no such
+              date, and a reader watching their own run come in needs to know
+              whether they are looking at minutes or hours.
+
+              Its own line rather than the meta strip above, which is where the
+              tournament page carries it: this header gives the strip a third of
+              its width (the clan and the averages take the rest), so it is
+              already scrolled past its fourth item and anything appended lands
+              where nobody will look. The result row above it cannot host it
+              either, since that row renders nothing at all for a team that has
+              not played yet.
+
+              Not a flex row either: `Interpolate` splits the template into
+              siblings, and a flex parent drops the whitespace between them,
+              which is where the space in "Updated {when}" lives. It read
+              "Updatedil y a 3 minutes". */}
+          <div className="border-t border-fd-border px-4 py-1.5 text-right text-xs text-fd-muted-foreground">
+            <Interpolate
+              template={t("updated")}
+              values={{
+                when: (
+                  <RelativeTime
+                    date={tournament.mirroredAt}
+                    title={formatDate(
+                      tournament.mirroredAt,
+                      DateShape.DateTimeSeconds,
+                    )}
+                  />
+                ),
+              }}
+            />
+          </div>
         </PanelContent>
       </Panel>
 

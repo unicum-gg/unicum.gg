@@ -59,8 +59,25 @@ export const TANK_DETAIL_TTL_SECONDS = 26 * 60 * 60;
  *     reader would otherwise keep being served the English one, not a crash.
  * v20: why the game refuses to dress this vehicle, which the hero reads to stop
  *     offering a wardrobe on the hundred and eleven that cannot be painted.
+ * v21: the addresses the hero's first picture is made of, so the page can name
+ *     them in its markup instead of waiting for the viewer to work them out.
+ * v22: the build those addresses are pinned to, beside them, so the viewer can
+ *     read the same one. v21 shipped without it and was reverted, which is why
+ *     this is a new number rather than a correction of that one: entries from
+ *     it are still in Redis and carry only half the block.
+ * v23: the same block, given to one vehicle while the way it was emitted was
+ *     tried in the open. It failed, so v24 drops the file lists it carried and
+ *     keeps only the build: an address in the payload is acted on the moment
+ *     the payload arrives, and Next prefetches the payload of every link in
+ *     view, so naming files there pulled a neighbour's whole vehicle.
+ * v24: the build alone. Entries from v23 carry the lists and would be served
+ *     under their own key, which is why this is a new number rather than a
+ *     correction.
+ * v25: the lists again, for a third way of emitting them: an inline script,
+ *     which a prefetch fetches without running. A new number because v24
+ *     entries carry only the build.
  */
-const SHAPE_VERSION = 20;
+const SHAPE_VERSION = 25;
 
 // The client is part of the key, not a second cache: the same tank on the test
 // build is a different payload under the same slug, and the two must never

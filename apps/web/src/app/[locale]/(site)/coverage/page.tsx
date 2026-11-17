@@ -5,6 +5,7 @@ import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { Region, REGION_LABEL } from "@unicum.gg/wargaming";
+import { withDictionaries } from "@/components/dictionaries";
 
 export async function generateMetadata({
   params,
@@ -25,7 +26,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function Page({
+async function Page({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -36,11 +37,14 @@ export default async function Page({
 
 // ISR: prerendered and revalidated in the background, so the (expensive)
 // coverage computation never blocks a visitor. The SDK loopback handles the
-// build-time fetch, so a build no longer depends on a running API. The window
-// matches the coverage stats' own 60s cache (live-monitoring figures must stay
-// fresh) rather than relying on that cache to implicitly lower the segment.
+// build-time fetch, so a build no longer depends on a running API. The coverage
+// stats' own cache window matches this one, because an inner window shorter than
+// the segment's can never make the page fresher: it only re-runs the scans on
+// every background revalidation. See `services/coverage` for what that cost.
 export const dynamic = "force-static";
 // 1h, not 60s: the queries are ~24s full seq-scans of the 10M+ row snapshot
 // table, so a 60s window paid that scan every minute (and stormed the DB from a
 // cold cache). Coverage figures move daily; see the region page for the detail.
 export const revalidate = 3600;
+
+export default withDictionaries("[locale]/(site)/coverage", Page);

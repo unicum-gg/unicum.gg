@@ -13,6 +13,18 @@
     "story_mode": "طور القصة",
     "training": "تدريب"
   },
+  "vehicle-modes": {
+    "travel": "تنقّل",
+    "siege": "حصار",
+    "rapid": "سريع",
+    "single": "فردي",
+    "salvo": "وابل",
+    "standard": "قياسي",
+    "calibrated": "مُعاير",
+    "full": "كامل",
+    "single-charge": "شحنة فردية",
+    "turbine": "توربين"
+  },
   "player-modes": {
     "overall": "المعارك العشوائية",
     "skirmish": "مناوشة",
@@ -22,11 +34,21 @@
     "cw-x": "حروب العشائر X",
     "cw-viii": "حروب العشائر VIII",
     "cw-vi": "حروب العشائر VI",
-    "steel-hunter": "صياد الصلب",
-    "onslaught": "الهجوم"
+    "onslaught": "الهجوم",
+    "rampage": "Rampage",
+    "clan": "معارك العشائر",
+    "company": "سرية الدبابات",
+    "team": "معارك الفرق",
+    "permanent-teams": "الفرق الدائمة",
+    "historical": "المعارك التاريخية"
+  },
+  "tank-modes": {
+    "globalmap": "الخريطة العالمية",
+    "ranked_10x10": "المعارك المصنّفة 10×10"
   },
   "stronghold-tiers": {
     "advances": "تقدّمات",
+    "t11": "مناوشة T11",
     "t10": "مناوشة T10",
     "t8": "مناوشة T8",
     "t6": "مناوشة T6"
@@ -46,6 +68,7 @@
   },
   "clan-boards": {
     "advances": "تقدّمات",
+    "t11": "مناوشة XI",
     "t10": "مناوشة X",
     "t8": "مناوشة VIII",
     "t6": "مناوشة VI"
@@ -87,10 +110,10 @@
     "draw": "تعادل"
   },
   "spawn-directions": {
-    "north": "شمال",
-    "south": "جنوب",
-    "east": "شرق",
-    "west": "غرب"
+    "north": "الشمال",
+    "south": "الجنوب",
+    "east": "الشرق",
+    "west": "الغرب"
   },
   "shells": {
     "ARMOR_PIERCING": "AP",
@@ -108,9 +131,14 @@
     "complete": "مكتمل"
   },
   "onslaught-tiers": {
-    "legend": "أسطورة",
+    "iron": "حديد",
+    "bronze": "برونز",
+    "silver": "فضة",
+    "gold": "الذهب",
     "champion": "بطل",
-    "crest": "{mode} {tier}"
+    "legend": "أسطورة",
+    "crest": "{mode} {tier}",
+    "division": "{rank} {division}"
   },
   "vehicle-classes-short": {
     "heavyTank": "ثقيلة",
@@ -123,7 +151,7 @@
     "assault": "هجومية",
     "break": "اختراق",
     "support": "الدعم",
-    "universal": "متعددة المهام",
+    "universal": "متعدد الاستخدامات",
     "sniper": "قنّاصة",
     "wheeled": "بعجلات"
   },
@@ -148,6 +176,10 @@
     "world-of-tanks-rating": "تصنيف World of Tanks",
     "common-test": "اختبار مشترك",
     "tournaments": "بطولات"
+  },
+  "resources": {
+    "free-experience": "الخبرة الحرة",
+    "combat-experience": "الخبرة القتالية"
   },
   "marks": {
     "1": "علامة 1",

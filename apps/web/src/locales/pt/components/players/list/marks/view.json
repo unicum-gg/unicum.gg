@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Mais <accent>{marks}</accent>",
+    "language": "Mais <accent>{marks}</accent> entre jogadores de {language}"
+  },
+  "intro": {
+    "all": "Jogadores da {region} com mais canhões com {marks}, divididos por nível, com mínimo de {battles} batalhas.",
+    "language": "Jogadores da {region} cujo conjunto de idiomas inferidos do histórico do clã inclui {language}, com mais canhões com {marks}.",
+    "strict": "Jogadores da {region} cujo idioma inferido do histórico do clã é exclusivamente {language}, com mais canhões com {marks}."
+  },
+  "board": {
+    "all": "Top {count} jogadores por {marks}",
+    "language": "Top {count} jogadores ({language}) por {marks}",
+    "strict": "Top {count} jogadores (apenas {language}) por {marks}"
+  },
+  "coverage": {
+    "title": "O que esta classificação cobre",
+    "body": "{marksName} não estão na API pública da Wargaming, por isso lemo-las no portal do jogo, uma conta de cada vez. Esta classificação ordena as contas de {measured} cuja garagem lemos, entre {tracked} contas rastreadas que atingem o mínimo de batalhas: um jogador que ninguém pesquisou não aparece nela, em vez de ficar na última posição.",
+    "freshness": "A observação mais recente por trás destas contagens é de {newest}, e a mais antiga é de {oldest}.",
+    "profile": "Os jogadores exibidos em cada classificação são lidos novamente dentro de uma hora depois de jogar, por isso o topo da classificação segue o jogo. Mais abaixo, uma garagem é lida quando alguém abre esse perfil, o que também coloca um novo jogador nesta classificação. Passe o cursor sobre uma contagem para ver quando ela foi lida."
+  }
+}

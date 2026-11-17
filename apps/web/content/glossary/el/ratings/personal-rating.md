@@ -1,5 +1,5 @@
 ---
-term: Personal Rating
+term: Προσωπική Βαθμολογία
 aliases:
   - global rating
   - wg rating
@@ -13,6 +13,7 @@ anchors:
   labels:
     - Personal rating
     - Global rating
+    - PR
 ---
 
 Η βαθμολογία της Wargaming, που εμφανίζεται στον πελάτη του παιχνιδιού και στην πύλη, η οποία αυξάνεται με τον αριθμό των μαχών που έχουν παιχτεί καθώς και με την απόδοση.

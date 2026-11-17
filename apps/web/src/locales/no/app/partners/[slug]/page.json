@@ -1,0 +1,17 @@
+{
+  "creator-kit": "Skaperpakke",
+  "your-visuals": "Ditt visuelle uttrykk for <accent>{NAME}</accent>",
+  "sized-the-way-twitch-expects-them-ready-to-u": "Tilpasset størrelsen Twitch forventer, klart til bruk. Lenken din er {URL}, og den leder til din egen side på nettstedet.",
+  "title": "Skaperpakken til {NAME}",
+  "description": "unicum.gg-visuelt materiale for {NAME}: strømmingsoverlegg, klikkbart panel og frakopla skjerm, klart til bruk.",
+  "overlay": "Overlegg",
+  "overlay-hint": "Legg det til i OBS som en bildekilde. Gjennomsiktig bakgrunn. Øverst til høyre er det fri plass for webkameraet, minikartet og skadespanelet.",
+  "overlay-compact": "Overlegg, kompakt versjon",
+  "overlay-compact-hint": "Det samme uten logoen, 36 piksler smalere, hvis det første tar for mye plass.",
+  "panel": "Panel",
+  "panel-hint": "Bruk det som et panel under strømmingen din, med lenken din. Det er det eneste visuelle materialet alle faktisk kan klikke på.",
+  "offline": "Frakopla skjerm",
+  "offline-hint": "Vises på kanalen din mens du ikke strømmer.",
+  "offline-qr": "Frakopla skjerm med QR-kode",
+  "offline-qr-hint": "Det samme med en QR-kode som kan skannes. Begrens den til denne skjermen: Inne i videostrømmen gjør komprimering en QR-kode uleselig."
+}

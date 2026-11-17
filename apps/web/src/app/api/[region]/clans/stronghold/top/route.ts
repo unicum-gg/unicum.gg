@@ -18,7 +18,7 @@ const PERIODS = new Set<string>(Object.values(StrongholdPeriod));
 
 /**
  * Stronghold clan leaderboard
- * @description The region's best stronghold clans for one mode/tier (Advances, tier X/VIII/VI skirmishes), ranked by SR (skirmish rating), Elo, battles, or win rate, over the last 24 hours, 7 days, 30 days, or all-time. Top 100; cached ~10 min server-side.
+ * @description The region's best stronghold clans for one mode/tier (Advances, tier XI/X/VIII/VI skirmishes), ranked by SR (skirmish rating), Elo, battles, or win rate, over the last 24 hours, 7 days, 30 days, or all-time. Top 100; cached ~10 min server-side.
  * @pathParams regionParams
  * @queryParams strongholdTopQuery
  * @response StrongholdTopResponse
@@ -50,7 +50,7 @@ async function GET__perf(
     PERIODS.has(periodParam) ? periodParam : StrongholdPeriod.Overall
   ) as StrongholdPeriod;
 
-  const results = await getStrongholdLeaderboard(
+  const { results, computedAt } = await getStrongholdLeaderboard(
     region,
     tier,
     sort,
@@ -69,5 +69,6 @@ async function GET__perf(
       void clan_id;
       return rest;
     }),
+    computed_at: computedAt?.toISOString() ?? null,
   });
 }

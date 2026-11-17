@@ -1,17 +1,15 @@
 ---
-term: Steel Hunter
+term: Pansarjakt
 aliases:
   - battle royale
   - SH
 related:
-  - hr
+  - rampage
   - random-battles
-links:
-  - target: steel-hunter
 ---
 
-En battle royale-läge som utkämpas i speciella uppgraderingsbara fordon på en krympande karta, där placering är lika viktigt som skada.
+Ett battle royale-läge som utkämpas i särskilda uppgraderingsbara fordon på en krympande karta, där placeringen är lika viktig som skadan.
 
-Steel Hunter släpper spelare solo eller i små lag på en stor karta med en svag version av ett specialfordon. Loot uppgraderar det under striden, en stängande storm krymper det spelbara området, och den sista överlevande vinner.
+I Pansarjakt släpps spelare ned ensamma eller i plutoner med två spelare på en stor karta med en svag version av ett av åtta särskilda fordon, ett per nation. Bytesföremål och skada uppgraderar fordonet från rang I till rang VII under striden, farozoner krymper det spelbara området, och den sista överlevande vinner.
 
-Inga av de vanliga statistiken överförs. Fordonen finns endast i detta läge, skada sprids över ett långt spel, och att överleva till den sista cirkeln är värt mer än någon enskild strid, vilket är varför det bedöms på sin egen skala.
+**Det finns ingen statistik för läget, varken här eller någon annanstans.** Wargaming publicerar inget block för Pansarjakt i något av sina offentliga gränssnitt: läget saknas i statistiken per konto, och dess åtta fordon har noll strider i varje lägesuppdelning per fordon som API:t tillhandahåller, vilket är anledningen till att den här posten innehåller siffror för lägets regler men inga för dess spelare. En rankning kan inte byggas av ingenting, och den som den här webbplatsen publicerade under namnet fram till oktober 2026 läste i själva verket statistiken för ett annat läge. Se Härjning.

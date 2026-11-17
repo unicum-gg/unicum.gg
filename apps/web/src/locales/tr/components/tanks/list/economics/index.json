@@ -1,9 +1,5 @@
 {
-  "rows-per-page": "Sayfada satır",
-  "free-xp-from": "Ücretsiz XP başlangıcı",
+  "free-xp-from": "Serbest Deneyim, şuradan",
   "xp-1-gold": "XP = 1 altın",
-  "previous-page": "Önceki sayfa",
-  "page": "Sayfa {current} / {totalPages}",
-  "next-page": "Sonraki sayfa",
-  "all": "Tümü"
+  "free-xp-at": "şu tarihte"
 }

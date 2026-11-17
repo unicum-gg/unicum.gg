@@ -4,12 +4,14 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import Link from "@/components/link";
+import { CtaCard } from "@/components/cta-card";
 import {
   Card as HomeCard,
   CardDescription,
   CardTitle,
 } from "@/components/home/card";
 import { FeatureBlock } from "@/components/home/feature-block";
+import { FeaturedOn } from "@/components/home/featured-on";
 import {
   RatingScale,
   RatingScaleTitle,
@@ -29,8 +31,12 @@ import {
   PanelTitle,
 } from "@/components/panel";
 import APP from "@/constants/app";
-import { RATING_METRICS, RatingMetric, type LiveStreamer } from "@unicum.gg/shared";
-import { styles } from "@/lib/styles";
+import {
+  RATING_METRICS,
+  RatingMetric,
+  type LiveStreamer,
+} from "@unicum.gg/shared";
+import { rankedByKey } from "@/components/home/ranked-by";
 import { getTranslation } from "@/lib/translations.server";
 import type {
   TopClansPeriod,
@@ -45,11 +51,6 @@ import { type Region, REGIONS } from "@unicum.gg/wargaming";
 import { RegionCapability, regionHas } from "@unicum.gg/shared";
 
 const TOP_LIMIT = 9;
-const RATING_COL: Record<RatingMetric, "wn7" | "wn8" | "wnx"> = {
-  [RatingMetric.Wn7]: "wn7",
-  [RatingMetric.Wn8]: "wn8",
-  [RatingMetric.Wnx]: "wnx",
-};
 
 // The home consumes its own public API through the SDK: one `/top` call per
 // (region, metric, period), all precomputed leaderboards server-side, plus
@@ -63,20 +64,13 @@ async function playersTopByRegions(
       // A region that does not serve this section has no board to show. The
       // entry is kept so the record stays total for every consumer indexing it
       // by region, and the request is simply never made.
-      const { results, computed_at } = !regionHas(
-        region,
-        RegionCapability.Players,
-      )
+      const { results, computed_at } = !regionHas(region, RegionCapability.Players)
         ? { results: [], computed_at: null }
         : await buildSafe(
             () =>
               unicum
                 .region(region)
-                .players.top({
-                  metric: RATING_COL[metric],
-                  period,
-                  limit: TOP_LIMIT,
-                }),
+                .players.top({ metric, period, limit: TOP_LIMIT }),
             { results: [], computed_at: null },
           );
       return [
@@ -100,20 +94,13 @@ async function clansTopByRegions(
       // A region that does not serve this section has no board to show. The
       // entry is kept so the record stays total for every consumer indexing it
       // by region, and the request is simply never made.
-      const { results, computed_at } = !regionHas(
-        region,
-        RegionCapability.Clans,
-      )
+      const { results, computed_at } = !regionHas(region, RegionCapability.Clans)
         ? { results: [], computed_at: null }
         : await buildSafe(
             () =>
               unicum
                 .region(region)
-                .clans.top({
-                  metric: RATING_COL[metric],
-                  period,
-                  limit: TOP_LIMIT,
-                }),
+                .clans.top({ metric, period, limit: TOP_LIMIT }),
             { results: [], computed_at: null },
           );
       return [
@@ -153,6 +140,9 @@ export async function HomePage({
     topPlayersMonthByMetric,
     liveStreamers,
   ] = await Promise.all([
+    // Every board ranks every metric. PR and WTR have no value over a window
+    // (see `RatingMetric`), so a recent board ranks the accounts active inside
+    // it by their current figure, and says so.
     Promise.all(RATING_METRICS.map((m) => clansTopByRegions(m, "overall"))),
     Promise.all(RATING_METRICS.map((m) => clansTopByRegions(m, "30d"))),
     Promise.all(RATING_METRICS.map((m) => playersTopByRegions(m, "24h"))),
@@ -180,11 +170,11 @@ export async function HomePage({
           </PanelHeader>
           <PanelContent className="flex-1 p-0">
             {RATING_METRICS.map((m, i) => (
-              <div key={m} data-rating-col={RATING_COL[m]}>
+              <div key={m} data-rating-col={m}>
                 <TopPlayers
                   description={
                     <Interpolate
-                      template={tRanked("day")}
+                      template={tRanked(rankedByKey("day", m))}
                       values={{ metric: <RatingMetricInlineSelect /> }}
                     />
                   }
@@ -206,11 +196,11 @@ export async function HomePage({
           </PanelHeader>
           <PanelContent className="flex-1 p-0">
             {RATING_METRICS.map((m, i) => (
-              <div key={m} data-rating-col={RATING_COL[m]}>
+              <div key={m} data-rating-col={m}>
                 <TopPlayers
                   description={
                     <Interpolate
-                      template={tRanked("week")}
+                      template={tRanked(rankedByKey("week", m))}
                       values={{ metric: <RatingMetricInlineSelect /> }}
                     />
                   }
@@ -259,39 +249,29 @@ export async function HomePage({
         </PanelHeader>
 
         <PanelContent>
-          <div
-            className={`relative overflow-hidden rounded-lg ${styles.cardBorder} bg-linear-to-br from-fd-primary/5 via-fd-primary/10 to-fd-primary/5 p-8`}
+          <CtaCard
+            heading={t("community.heading")}
+            description={t("community.description")}
           >
-            <div className="absolute inset-0 bg-linear-to-br from-transparent via-fd-primary/5 to-transparent" />
-            <div className="relative space-y-4 text-center">
-              <h3 className="mb-2 text-xl font-semibold">
-                {t("community.heading")}
-              </h3>
-              <p className={`${styles.mutedText} mx-auto mb-6 max-w-md`}>
-                {t("community.description")}
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href={APP.EXTERNAL.DISCORD}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonVariants({ variant: "primary" })}
-                >
-                  <DiscordLogoIcon weight="fill" className="mr-2 size-4" />
-                  {t("community.discord")}
-                </Link>
-                <Link
-                  href={APP.EXTERNAL.GITHUB}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonVariants({ variant: "outline" })}
-                >
-                  <GithubLogoIcon weight="fill" className="mr-2 size-4" />
-                  {t("community.github")}
-                </Link>
-              </div>
-            </div>
-          </div>
+            <Link
+              href={APP.EXTERNAL.DISCORD}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: "primary" })}
+            >
+              <DiscordLogoIcon weight="fill" className="mr-2 size-4" />
+              {t("community.discord")}
+            </Link>
+            <Link
+              href={APP.EXTERNAL.GITHUB}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              <GithubLogoIcon weight="fill" className="mr-2 size-4" />
+              {t("community.github")}
+            </Link>
+          </CtaCard>
         </PanelContent>
       </Panel>
 
@@ -337,6 +317,10 @@ export async function HomePage({
           </div>
         </PanelContent>
       </Panel>
+
+      <PanelSeparator />
+
+      <FeaturedOn title={t("featured-on")} locale={locale} />
 
       <PanelSeparator />
 
@@ -393,3 +377,4 @@ export async function HomePage({
     </div>
   );
 }
+

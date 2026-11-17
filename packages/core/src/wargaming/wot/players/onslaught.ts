@@ -17,6 +17,10 @@ import {
   getOnslaughtRates,
   type OnslaughtDropout,
 } from "./onslaught-fold-read";
+import {
+  getPreviousOnslaughtSeason,
+  type OnslaughtPreviousSeason,
+} from "./onslaught-previous";
 import { resolveLiveSeason } from "./onslaught-season";
 
 // Season metadata for the Onslaught board: the window it covers plus the rank
@@ -80,12 +84,14 @@ export type OnslaughtRow = {
   // for the handful already ranked when the capture began (see
   // `getAccountsRankedAtFirstCapture`), whose first row is a state, not an entry.
   entryBattles?: number;
-  // The account's own rating, all three metrics, so the reader's chosen one is
+  // The account's own rating, every metric, so the reader's chosen one is
   // served rather than one being picked for them. Null for an account we do not
   // track yet, or that has none.
   wn7: number | null;
   wn8: number | null;
   wnx: number | null;
+  pr: number | null;
+  wtr: number | null;
 };
 
 // One entry of the season selector. The list mirrors the game's own history (the
@@ -182,6 +188,9 @@ export async function getOnslaughtLeaderboard(
    * prunes them from the standings, so they are recovered from the daily fold.
    * Empty for a season we hold no captures of. */
   dropouts: OnslaughtDropout[];
+  /** How the season before this one ended, or null when it is the first we
+   * hold. The only end state on the page: everything else is mid-flight. */
+  previous: OnslaughtPreviousSeason | null;
 }> {
   const ratings = onslaughtRatingsByRegion[region];
   const seasons = onslaughtSeasonsByRegion[region];
@@ -198,7 +207,7 @@ export async function getOnslaughtLeaderboard(
     .from(seasons)
     .orderBy(sql`${seasons.startDate} DESC NULLS LAST`);
   if (allSeasons.length === 0)
-    return { season: null, seasons: [], results: [], dropouts: [] };
+    return { season: null, seasons: [], results: [], dropouts: [], previous: null };
 
   const season =
     (eventId ? allSeasons.find((s) => s.eventId === eventId) : undefined) ??
@@ -218,12 +227,14 @@ export async function getOnslaughtLeaderboard(
       rating: ratings.rating,
       battles: ratings.battles,
       // The account's own rating, carried so the board can say what a Legend or
-      // a Champion typically is. All three metrics, like every other payload
-      // that shows one, since the choice is the reader's and is made in the
-      // navbar. A nested loop of a few hundred index lookups, ~33ms on EU.
+      // a Champion typically is. Every metric, like every other payload that
+      // shows one, since the choice is the reader's and is made in the navbar.
+      // A nested loop of a few hundred index lookups, ~33ms on EU.
       wn7: players.wn7,
       wn8: players.wn8,
       wnx: players.wnx,
+      pr: players.pr,
+      wtr: players.wtr,
     })
     .from(ratings)
     .leftJoin(players, eq(players.accountId, ratings.accountId))
@@ -245,13 +256,22 @@ export async function getOnslaughtLeaderboard(
   // inside them. Both come back empty for a season we hold no captures of, and
   // the columns then have nothing to show rather than showing a zero.
   const comp7 = wg.region(region).source.comp7;
-  const [taxonomy, archiveYears, rates, entryCohort, dropouts] =
+  const [taxonomy, archiveYears, rates, entryCohort, dropouts, previous] =
     await Promise.all([
       comp7.seasonTaxonomy().catch(() => null),
       comp7.archiveYears().catch(() => [] as string[]),
       getOnslaughtRates(region, season.eventId),
       getOnslaughtEntryCohort(region, season.eventId),
       getOnslaughtDropouts(region, season.eventId),
+      // How the season before this one ended, which is the only end state we
+      // hold and the only thing that can tell a reader whether a running figure
+      // is near its final value. Rides along here rather than being awaited
+      // after: it is one 19ms scan and would otherwise add its time to the two
+      // network round trips above instead of hiding inside them.
+      getPreviousOnslaughtSeason(region, {
+        startDate: season.startDate,
+        yearId: season.yearId,
+      }).catch(() => null),
     ]);
 
   // The live season, resolved from the client taxonomy against our own archive
@@ -346,6 +366,7 @@ export async function getOnslaughtLeaderboard(
 
   return {
     dropouts,
+    previous,
     season: {
       eventId: season.eventId,
       name: season.name,
@@ -396,6 +417,8 @@ export async function getOnslaughtLeaderboard(
         wn7: r.wn7,
         wn8: r.wn8,
         wnx: r.wnx,
+        pr: r.pr,
+        wtr: r.wtr,
       };
     }),
   };
@@ -543,7 +566,15 @@ export async function reconcileOnslaught(
     .map((r) => ({ accountId: Number(r.accountId), recorded: r.name }))
     .filter((c) => {
       const current = currentNames.get(c.accountId);
-      return current != null && current !== c.recorded;
+      // Trimmed and case-folded, like the dedupe two lines below and like the
+      // roster recovery in `tournaments/names.ts`: WG nicknames are unique
+      // case-insensitively, so "PlayerX" resolving as "playerx" is not a former
+      // name, and recording it hands the profile a rename nobody can see.
+      return (
+        current != null &&
+        c.recorded.trim() !== "" &&
+        current.trim().toLowerCase() !== c.recorded.trim().toLowerCase()
+      );
     });
   let formerNames = 0;
   if (candidates.length > 0) {

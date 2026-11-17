@@ -13,10 +13,12 @@ export { PlayerMode, PLAYER_MODE_LABEL };
 //   /eu/players/Animal/skirmish       Overview + Skirmish
 //   /eu/players/Animal/cw-x           Overview + Clan Wars X
 //   /eu/players/Animal/tanks          Tanks
+//   /eu/players/Animal/battles        Battles
 //   /eu/players/Animal/sessions       Sessions
 //   /eu/players/Animal/achievements   Achievements
-//   /eu/players/Animal/steel-hunter   Overview + Steel Hunter
+//   /eu/players/Animal/rampage        Overview + Rampage
 //   /eu/players/Animal/onslaught      Overview + Onslaught
+//   /eu/players/Animal/maneuvers      Overview + Maneuvers
 //   /eu/players/Animal/tournaments    Tournaments
 //   /eu/players/Animal/value          Value
 //
@@ -26,6 +28,7 @@ export { PlayerMode, PLAYER_MODE_LABEL };
 export enum PlayerSection {
   Overview = "overview",
   Tanks = "tanks",
+  Battles = "battles",
   Sessions = "sessions",
   Value = "value",
   Achievements = "achievements",
@@ -52,9 +55,38 @@ const MODE_SEGMENT: Record<PlayerMode, string | null> = {
   [PlayerMode.ClanWarsX]: "cw-x",
   [PlayerMode.ClanWarsVIII]: "cw-viii",
   [PlayerMode.ClanWarsVI]: "cw-vi",
-  [PlayerMode.SteelHunter]: "steel-hunter",
+  [PlayerMode.Rampage]: "rampage",
   [PlayerMode.Onslaught]: "onslaught",
+  [PlayerMode.Maneuvers]: "maneuvers",
+  [PlayerMode.ClanBattles]: "clan",
+  [PlayerMode.TankCompany]: "company",
+  [PlayerMode.TeamBattles]: "team",
+  [PlayerMode.PermanentTeams]: "permanent-teams",
+  [PlayerMode.Historical]: "historical",
 };
+
+/**
+ * The modes that are offered to everybody.
+ *
+ * The rest are finished: `account/info` still answers their totals, but nobody
+ * can add to them, so a tab saying "no data yet, check back" would be a lie. A
+ * player who played one gets its tab, everyone else never sees it. Same rule as
+ * the map page's History tab, and the same reason.
+ */
+export const ARCHIVED_PLAYER_MODES: PlayerMode[] = [
+  PlayerMode.ClanBattles,
+  PlayerMode.TankCompany,
+  PlayerMode.TeamBattles,
+  PlayerMode.PermanentTeams,
+  PlayerMode.Historical,
+];
+
+const ARCHIVED_MODES = new Set<PlayerMode>(ARCHIVED_PLAYER_MODES);
+
+/** Whether this mode is only shown to an account that has a record in it. */
+export function isArchivedPlayerMode(mode: PlayerMode): boolean {
+  return ARCHIVED_MODES.has(mode);
+}
 
 const MODE_VIEWS: PlayerView[] = (
   Object.keys(PLAYER_MODE_LABEL) as PlayerMode[]
@@ -72,6 +104,12 @@ export const PLAYER_VIEWS: PlayerView[] = [
     mode: PlayerMode.Overall,
     segment: "tanks",
     label: "Tanks",
+  },
+  {
+    section: PlayerSection.Battles,
+    mode: PlayerMode.Overall,
+    segment: "battles",
+    label: "Battles",
   },
   {
     section: PlayerSection.Sessions,
@@ -106,6 +144,7 @@ export const PLAYER_VIEWS: PlayerView[] = [
 export const PLAYER_SECTIONS: PlayerSection[] = [
   PlayerSection.Overview,
   PlayerSection.Tanks,
+  PlayerSection.Battles,
   PlayerSection.Sessions,
   PlayerSection.Achievements,
   PlayerSection.Tournaments,
@@ -117,6 +156,17 @@ export const PLAYER_MODES = MODE_VIEWS.map((v) => ({
   id: v.mode,
   label: v.label,
 }));
+
+/**
+ * The modes every account is offered, which is what a skeleton can know.
+ *
+ * Whether an ended mode appears depends on the payload, and a skeleton has
+ * none: painting all fifteen would flash five tabs that vanish on hydration,
+ * on the longest row on the site.
+ */
+export const ALWAYS_SHOWN_PLAYER_MODES = PLAYER_MODES.filter(
+  (m) => !isArchivedPlayerMode(m.id),
+);
 
 /** The view at the bare player path: Overview, Random Battles. */
 export const DEFAULT_PLAYER_VIEW: PlayerView = MODE_VIEWS[0];

@@ -4,7 +4,7 @@
     "hide": "إخفاء الدردشة",
     "show-streamers": "إظهار مقدمي البث"
   },
-  "heading": "{name}: إحصائيات لاعب وعشيرة ودبابة في World of Tanks",
+  "heading": "إحصاءات لاعبي World of Tanks والقبائل والدبابات على {name}",
   "hide": "إخفاء مقدمي البث",
   "player": "لاعب",
   "stream-language": "لغة البث · {name}",
@@ -14,6 +14,7 @@
     "exit": "الخروج من وضع المسرح"
   },
   "title": "أفضل اللاعبين الذين يبثون الآن ·",
+  "title-short": "مباشر ·",
   "viewer-count": "{count} مشاهدًا",
   "viewers": "المشاهدون",
   "watch": "مشاهدة {nickname} على Twitch"
