@@ -149,12 +149,52 @@ const egress: EgressConfig | undefined = Object.values(egressTargets).some((v) =
  * Navigate `wg.<region>.<surface>.<resource>.<method>(...)`, e.g.
  * `wg.eu.api.wot.accounts.info({ accountId })` or `wg.region(region).portal.clans.members({ clanId })`.
  */
+/**
+ * Our application id per realm, empty for a realm that has issued us none.
+ *
+ * China's is pending with the operator and Russia's with Lesta, and both are
+ * now SERVED regions, so "no key" stopped being theoretical the day they were
+ * switched on: it is a state the code has to carry rather than a case that
+ * cannot arise. What keeps it safe is `REGION_CAPABILITIES`, which gives those
+ * two the encyclopedia alone, and the encyclopedia is read from the game
+ * client rather than from this API.
+ */
+const APPLICATION_IDS: Record<Region, string> = {
+  [Region.EU]: env.WARGAMING_APPLICATION_ID_EU,
+  [Region.NA]: env.WARGAMING_APPLICATION_ID_NA,
+  [Region.ASIA]: env.WARGAMING_APPLICATION_ID_ASIA,
+  [Region.CN]: env.WARGAMING_APPLICATION_ID_CN ?? "",
+  [Region.RU]: "",
+};
+
+/**
+ * Whether we hold a documented-API key for `region`.
+ */
+export function hasApiKey(region: Region): boolean {
+  return APPLICATION_IDS[region].length > 0;
+}
+
+/**
+ * The region to ask the documented API for CATALOGUE data on behalf of
+ * `region`, which is `region` itself wherever we hold a key and EU otherwise.
+ *
+ * Only ever for data that is the same game's on every realm: a vehicle's
+ * modules, its research cost, its encyclopedia entry. Those are identical
+ * because the clients declare identical vehicles, checked nation by nation
+ * against the Chinese one (china 91/91, ussr 230/230, japan 58/58, germany
+ * 238/238), so asking EU for an IS-7's modules on behalf of CN returns the
+ * answer CN would have given.
+ *
+ * NEVER for a player, a clan, a rating or anything else a realm owns its own
+ * copy of: those are different data under the same shape, and the fallback
+ * would quietly serve one realm's people as another's.
+ */
+export function catalogueApiRegion(region: Region): Region {
+  return hasApiKey(region) ? region : Region.EU;
+}
+
 export const wg = new WargamingClient({
-  applicationId: {
-    [Region.EU]: env.WARGAMING_APPLICATION_ID_EU,
-    [Region.NA]: env.WARGAMING_APPLICATION_ID_NA,
-    [Region.ASIA]: env.WARGAMING_APPLICATION_ID_ASIA,
-  },
+  applicationId: APPLICATION_IDS,
   headers: botHeaders,
   trace: traced,
   cache,

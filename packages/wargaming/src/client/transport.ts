@@ -207,10 +207,10 @@ export class Transport {
   // single default lane with no dispatcher when egress is unset).
   readonly #lanes: Record<RateLimiterKind, Record<Region, Lane[]>>;
   readonly #cursors: Record<RateLimiterKind, Record<Region, number>> = {
-    [RateLimit.Wg]: { [Region.EU]: 0, [Region.NA]: 0, [Region.ASIA]: 0 },
-    [RateLimit.Portal]: { [Region.EU]: 0, [Region.NA]: 0, [Region.ASIA]: 0 },
-    [RateLimit.Stronghold]: { [Region.EU]: 0, [Region.NA]: 0, [Region.ASIA]: 0 },
-    [RateLimit.Tournaments]: { [Region.EU]: 0, [Region.NA]: 0, [Region.ASIA]: 0 },
+    [RateLimit.Wg]: { [Region.EU]: 0, [Region.NA]: 0, [Region.ASIA]: 0, [Region.CN]: 0, [Region.RU]: 0 },
+    [RateLimit.Portal]: { [Region.EU]: 0, [Region.NA]: 0, [Region.ASIA]: 0, [Region.CN]: 0, [Region.RU]: 0 },
+    [RateLimit.Stronghold]: { [Region.EU]: 0, [Region.NA]: 0, [Region.ASIA]: 0, [Region.CN]: 0, [Region.RU]: 0 },
+    [RateLimit.Tournaments]: { [Region.EU]: 0, [Region.NA]: 0, [Region.ASIA]: 0, [Region.CN]: 0, [Region.RU]: 0 },
   };
   readonly #cache?: CacheManager;
 

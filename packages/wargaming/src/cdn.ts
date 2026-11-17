@@ -3,10 +3,29 @@ import { Region } from "./region";
 
 // Per-region wgcdn portal hosts. EU and NA follow `<region>-wotp`; ASIA is
 // served from Singapore via `sg-wotp`. All three host the same assets.
+//
+// China is NOT on wgcdn: it serves the identical bundle from its own portal
+// domain, verified byte for byte (the mastery badge is 9979 B and the hangar
+// backdrop 176457 B on both `eu-wotp.wgcdn.co` and `wotgame.cn`, same paths).
+// `cn-wotp.wgcdn.co` must not be used despite resolving: wgcdn answers DNS for
+// any subdomain, and that one accepts no connection at all.
 const HOST: Record<Region, string> = {
   [Region.EU]: "eu-wotp.wgcdn.co",
   [Region.NA]: "na-wotp.wgcdn.co",
   [Region.ASIA]: "sg-wotp.wgcdn.co",
+  [Region.CN]: "wotgame.cn",
+  // Russia is NOT served by its own portal either, and unlike China that is not
+  // a free win: Lesta's portal really does serve its assets from `tanki.su`,
+  // but under a tree of its own (`/static/5.146.1_b77db1/common/img/...`), so
+  // every path this file builds 404s there, measured on 2026-11-08 for the
+  // mastery badges, the tankopedia icons and the hangar backdrop alike. There
+  // is no Lesta host carrying the `wotp_static`/`dcont` tree, and certificate
+  // transparency on `tanki.su` and `lesta.ru` turns up no asset host at all.
+  // The art is the same game's, so EU's CDN is where it is read from. Revisit
+  // if Lesta ever publishes an equivalent tree, or if these images turn out to
+  // be unreachable from Russia itself, which is not something we can measure
+  // from here.
+  [Region.RU]: "eu-wotp.wgcdn.co",
 };
 
 export function wgCdnHost(region: Region): string {

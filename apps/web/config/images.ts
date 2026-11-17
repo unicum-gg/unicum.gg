@@ -18,6 +18,11 @@ export const images: NextConfig["images"] = {
     { protocol: "https", hostname: "eu-wotp.wgcdn.co", pathname: "/**" },
     { protocol: "https", hostname: "na-wotp.wgcdn.co", pathname: "/**" },
     { protocol: "https", hostname: "sg-wotp.wgcdn.co", pathname: "/**" },
+    // China is not on wgcdn: the identical bundle is served from the portal's
+    // own domain, which is why this one is a bare host rather than a `*-wotp`.
+    // Russia is absent on purpose: Lesta publishes no equivalent tree, so RU
+    // reads EU's host above (see `cdn.ts`).
+    { protocol: "https", hostname: "wotgame.cn", pathname: "/**" },
     // Encyclopedia vehicle renders (the big tank image for the tank page hero).
     { protocol: "https", hostname: "api.worldoftanks.eu", pathname: "/static/**" },
     { protocol: "https", hostname: "api.worldoftanks.com", pathname: "/static/**" },
