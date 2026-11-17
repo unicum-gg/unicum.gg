@@ -1,14 +1,6 @@
 import { sql } from "drizzle-orm";
-import {
-  playersByRegion,
-  RATING_PRIOR_WEIGHT,
-  tankRatingAggregates,
-  tankRatings,
-  tankStatsByRegion,
-  vehiclesByRegion,
-  VoterBracket,
-} from "@unicum.gg/shared";
-import { Region, REGIONS } from "@unicum.gg/wargaming";
+import { tankRatingAggregates, tankRatings, tankStatsByRegion, playersByRegion, RATING_PRIOR_WEIGHT, RegionCapability, regionsWith, vehiclesByRegion, VoterBracket } from "@unicum.gg/shared";
+import { Region } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 
@@ -220,7 +212,7 @@ export async function refreshVoterBrackets(): Promise<void> {
   // One branch per region, because the players tables are physically separate
   // and a vote carries the region it was cast from. Built rather than written
   // out so adding a fourth server is a change to `REGIONS`, not to this query.
-  const branches = REGIONS.map(
+  const branches = regionsWith(RegionCapability.Players).map(
     (region) => sql`
       SELECT account_id, wn8, battles, ${region} AS region
       FROM ${playersByRegion[region]}

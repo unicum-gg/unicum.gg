@@ -1,13 +1,8 @@
 import { and, eq } from "drizzle-orm";
-import {
-  RATING_METRICS,
-  clanRatingsByRegion,
-  strongholdRatingsByRegion,
-  topClansByRegion,
-} from "@unicum.gg/shared";
+import { clanRatingsByRegion, topClansByRegion, RATING_METRICS, RegionCapability, regionsWith, strongholdRatingsByRegion } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { recomputeStrongholdRatings } from "@unicum.gg/core/clans/stronghold-leaderboard";
 import { computeTopClansAllMetrics, TopClansPeriod } from ".";
 import { recomputeClanRatings } from "./ratings";
@@ -32,7 +27,7 @@ export function startTopClansCron(): void {
 
 async function runInitialIfEmpty(): Promise<void> {
   try {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Clans)) {
       const table = topClansByRegion[region];
       const existing = await db.select({ rank: table.rank }).from(table).limit(1);
       if (existing.length === 0) {
@@ -82,7 +77,7 @@ async function runInitialIfEmpty(): Promise<void> {
 }
 
 async function refreshAllRegions(): Promise<void> {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Clans)) {
     try {
       await refreshRegion(region);
     } catch (err) {

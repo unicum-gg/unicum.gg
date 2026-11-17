@@ -1,24 +1,6 @@
 import { sql } from "drizzle-orm";
-import {
-  bucketEdges,
-  DISTRIBUTION_MIN_BATTLES,
-  type DistributionBucket,
-  type PlayerDistribution,
-  playerDistributionByRegion,
-  playersByRegion,
-  type TierShare,
-  tankStatsByRegion,
-  type TypeShare,
-  vehiclesByRegion,
-  RATING_DOMAIN,
-  RATING_RANGES,
-  type RatingDistributions,
-  RATING_METRICS,
-  RatingMetric,
-  WINRATE_DOMAIN,
-  WINRATE_RANGE,
-} from "@unicum.gg/shared";
-import { REGIONS, type Region, type VehicleType } from "@unicum.gg/wargaming";
+import { tankStatsByRegion, bucketEdges, DISTRIBUTION_MIN_BATTLES, type DistributionBucket, playerDistributionByRegion, playersByRegion, type PlayerDistribution, RATING_DOMAIN, RATING_METRICS, RATING_RANGES, type RatingDistributions, RatingMetric, RegionCapability, regionsWith, type TierShare, type TypeShare, vehiclesByRegion, WINRATE_DOMAIN, WINRATE_RANGE } from "@unicum.gg/shared";
+import { type Region, type VehicleType } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 
@@ -264,7 +246,7 @@ export async function loadPlayerDistribution(
  */
 export async function refreshPlayerDistributions(): Promise<number> {
   let ok = 0;
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     try {
       const start = Date.now();
       await recomputePlayerDistribution(region);
@@ -283,7 +265,7 @@ export async function refreshPlayerDistributions(): Promise<number> {
 // Only regions with no row yet.
 async function runInitialIfEmpty(): Promise<void> {
   try {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Players)) {
       const table = playerDistributionByRegion[region];
       const existing = await db.select({ id: table.id }).from(table).limit(1);
       if (existing.length > 0) continue;
@@ -304,7 +286,7 @@ export function startPlayerDistributionCron(): void {
     scheduleCron("player-distribution-cron", SCHEDULE, async () => {
       const n = await refreshPlayerDistributions();
       console.log(
-        `[player-distribution-cron] refreshed ${n}/${REGIONS.length} regions`,
+        `[player-distribution-cron] refreshed ${n}/${regionsWith(RegionCapability.Players).length} regions`,
       );
     })
   ) {

@@ -1,12 +1,8 @@
 import { and, eq } from "drizzle-orm";
-import {
-  RATING_METRICS,
-  playerRatingsByRegion,
-  topPlayersByRegion,
-} from "@unicum.gg/shared";
+import { playerRatingsByRegion, topPlayersByRegion, RATING_METRICS, RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { computeTopPlayersAllMetrics, TopPlayersPeriod } from ".";
 import { recomputePlayerRatings } from "./ratings";
 
@@ -32,7 +28,7 @@ export function startTopPlayersCron(): void {
 
 async function runInitialIfEmpty(): Promise<void> {
   try {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Players)) {
       const table = topPlayersByRegion[region];
       const existing = await db
         .select({ rank: table.rank })
@@ -67,7 +63,7 @@ async function runInitialIfEmpty(): Promise<void> {
 }
 
 async function refreshAll(): Promise<void> {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     await refreshRegion(region);
   }
 }

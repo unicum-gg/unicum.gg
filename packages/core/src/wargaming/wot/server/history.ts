@@ -1,17 +1,6 @@
 import { sql } from "drizzle-orm";
-import {
-  type RegionPopulationSeries,
-  SERVER_STATS_RANGE_SPAN,
-  type ServerClusterStat,
-  type ServerComparison,
-  type ServerPopulationPoint,
-  type ServerRecord,
-  type ServerRhythmCell,
-  type ServerStats,
-  ServerStatsRange,
-  serverOnlineByRegion,
-} from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { RegionCapability, type RegionPopulationSeries, regionsWith, SERVER_STATS_RANGE_SPAN, type ServerClusterStat, type ServerComparison, serverOnlineByRegion, type ServerPopulationPoint, type ServerRecord, type ServerRhythmCell, type ServerStats, ServerStatsRange } from "@unicum.gg/shared";
+import { type Region } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 
 /**
@@ -385,7 +374,7 @@ export async function loadServerComparison(
   range: ServerStatsRange,
 ): Promise<ServerComparison> {
   const regions = await Promise.all(
-    REGIONS.map((region) => loadRegionSeries(region, range)),
+    regionsWith(RegionCapability.Servers).map((region) => loadRegionSeries(region, range)),
   );
   return { range, regions };
 }

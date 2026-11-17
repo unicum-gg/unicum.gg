@@ -1,8 +1,8 @@
-import { REGIONS } from "@unicum.gg/wargaming";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { refreshOnslaughtCrests } from "./onslaught-crest";
 import { refreshOnslaughtDaily } from "./onslaught-daily";
 import { reconcileOnslaught } from "./onslaught";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 
 /**
  * Daily identity pass over the Onslaught standings.
@@ -30,7 +30,7 @@ const SCHEDULE = "50 5 * * *";
 
 /** Schedule the daily reconcile, per region so one slow region cannot stall the others. */
 export function startOnslaughtReconcileCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Onslaught)) {
     const name = `onslaught-reconcile-cron-${region}`;
     const armed = scheduleCron(name, SCHEDULE, async () => {
       const { resolved, formerNames } = await reconcileOnslaught(region);
@@ -71,7 +71,7 @@ const CREST_SCHEDULE = "2,17,32,47 * * * *";
  * displayed next to the crest that claims it.
  */
 export function startOnslaughtCrestCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Onslaught)) {
     const name = `onslaught-crest-cron-${region}`;
     const armed = scheduleCron(name, CREST_SCHEDULE, async () => {
       const crests = await refreshOnslaughtCrests(region);
@@ -106,7 +106,7 @@ const DAILY_SCHEDULE = "5,20,35,50 * * * *";
  * reads a few tens of thousands of rows instead of a few hundred thousand.
  */
 export function startOnslaughtDailyCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Onslaught)) {
     const name = `onslaught-daily-cron-${region}`;
     const armed = scheduleCron(name, DAILY_SCHEDULE, async () => {
       const result = await refreshOnslaughtDaily(region);

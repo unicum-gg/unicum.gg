@@ -1,8 +1,8 @@
 import { and, asc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import { tryAcquireLease } from "@unicum.gg/core/cron/lease";
 import { db } from "@unicum.gg/core/db";
-import { type Player, playersByRegion } from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { playersByRegion, type Player, RegionCapability, regionsWith } from "@unicum.gg/shared";
+import { type Region } from "@unicum.gg/wargaming";
 import { recordAchievements } from "@unicum.gg/core/players/achievements";
 import {
   getAccountsAchievementsBatch,
@@ -135,7 +135,7 @@ export function startSnapshotPipeline({
   // Throughput accounting, logged once a minute instead of per chunk (chunks now
   // complete several times a second across the pool).
   setInterval(() => {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Players)) {
       const s = stats[region];
       if (s && s.chunks > 0) {
         // avg per-chunk fetch vs write: the split that says fetch-bound (WG/rate
@@ -153,14 +153,14 @@ export function startSnapshotPipeline({
   // half keep active players fresh (most-recently-active first). Both run
   // concurrently so neither goal starves the other.
   const backlogWorkers = Math.floor(PIPELINE_CONCURRENCY / 2);
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     for (let i = 0; i < PIPELINE_CONCURRENCY; i++) {
       const mode = i < backlogWorkers ? ClaimMode.Backlog : ClaimMode.Active;
       void regionWorker(region, i, mode);
     }
   }
   console.log(
-    `[snapshot-pipeline] started: ${PIPELINE_CONCURRENCY} workers x ${REGIONS.length} regions (${backlogWorkers} backlog + ${PIPELINE_CONCURRENCY - backlogWorkers} active), ${FETCH_CHUNK}/chunk, ${leaseRequired ? "leader-gated" : "unleased (dedicated process)"}`,
+    `[snapshot-pipeline] started: ${PIPELINE_CONCURRENCY} workers x ${regionsWith(RegionCapability.Players).length} regions (${backlogWorkers} backlog + ${PIPELINE_CONCURRENCY - backlogWorkers} active), ${FETCH_CHUNK}/chunk, ${leaseRequired ? "leader-gated" : "unleased (dedicated process)"}`,
   );
 }
 
@@ -525,7 +525,7 @@ export async function refreshDuePlayersForRegion(
  */
 export async function refreshDuePlayers(): Promise<RefreshResult> {
   const results = await Promise.all(
-    REGIONS.map((region) => refreshDuePlayersForRegion(region)),
+    regionsWith(RegionCapability.Players).map((region) => refreshDuePlayersForRegion(region)),
   );
   return results.reduce(
     (acc, r) => ({

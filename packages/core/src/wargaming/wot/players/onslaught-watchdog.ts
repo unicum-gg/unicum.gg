@@ -1,13 +1,9 @@
 import { desc, eq, sql } from "drizzle-orm";
-import {
-  env,
-  onslaughtSeasonSnapshotsByRegion,
-  onslaughtSeasonsByRegion,
-} from "@unicum.gg/shared";
+import { env, onslaughtSeasonsByRegion, onslaughtSeasonSnapshotsByRegion, RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { postChannelMessage } from "@unicum.gg/core/discord";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 
 /**
  * Watches that the Onslaught capture is still capturing.
@@ -98,7 +94,7 @@ function minutes(ms: number): number {
  * outage.
  */
 export async function checkCaptureFreshness(): Promise<CaptureFreshness[]> {
-  const readings = await Promise.all(REGIONS.map(readCaptureFreshness));
+  const readings = await Promise.all(regionsWith(RegionCapability.Onslaught).map(readCaptureFreshness));
 
   for (const r of readings) {
     // A region with no season at all is not stalled, it is unseeded: the very

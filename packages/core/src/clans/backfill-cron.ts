@@ -1,8 +1,8 @@
 import { asc, count, eq, isNull, lt, or, sql } from "drizzle-orm";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
-import { clansByRegion } from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { clansByRegion, RegionCapability, regionsWith } from "@unicum.gg/shared";
+import { type Region } from "@unicum.gg/wargaming";
 import { recordClanGlobalMapSnapshot } from "./snapshots";
 import { refreshClansByIdsBatch } from "./repository";
 import { refreshClanEvents } from "./repository/events";
@@ -21,7 +21,7 @@ const REQUEST_DELAY_MS = 250;
  * draining at their own cadence.
  */
 export function startClanBackfillCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Clans)) {
     const name = `clan-backfill-cron-${region}`;
     if (
       scheduleCron(name, SCHEDULE, async () => {

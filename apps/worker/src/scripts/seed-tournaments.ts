@@ -12,9 +12,10 @@
 import type { Region } from "@unicum.gg/wargaming";
 import { numberArg, regionArgs } from "./args";
 import { seedRegion } from "@unicum.gg/core/tournaments/backfill";
+import { RegionCapability } from "@unicum.gg/shared";
 
 async function main(): Promise<void> {
-  const regions = regionArgs();
+  const regions = regionArgs(RegionCapability.Tournaments);
   const limit = numberArg("--limit");
   const start = Date.now();
   for (const region of regions) {

@@ -1,5 +1,5 @@
 import { and, asc, eq } from "drizzle-orm";
-import { RATING_METRICS, RatingMetric, tankStatsByRegion, topPlayersByTankByRegion } from "@unicum.gg/shared";
+import { RATING_METRICS, RatingMetric, RegionCapability, regionHas, tankStatsByRegion, topPlayersByTankByRegion } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { type Region } from "@unicum.gg/wargaming";
 
@@ -27,6 +27,11 @@ export async function getTopPlayersByTank(
   metric: string,
   limit: number,
 ): Promise<{ results: TopTankPlayer[]; computedAt: Date | null }> {
+  // No players served means no `<region>_top_players_by_tank`: the nightly
+  // walk that fills it never runs there, and the relation does not exist.
+  if (!regionHas(region, RegionCapability.Players)) {
+    return { results: [], computedAt: null };
+  }
   const table = topPlayersByTankByRegion[region];
   const rows = await db
     .select()
@@ -114,6 +119,7 @@ export async function getTankStats(
   region: Region,
   tankId: number,
 ): Promise<TankServerStats | null> {
+  if (!regionHas(region, RegionCapability.Players)) return null;
   const table = tankStatsByRegion[region];
   const [row] = await db
     .select()
@@ -128,6 +134,11 @@ export async function getTankStats(
 export async function getAllTankStats(
   region: Region,
 ): Promise<Map<number, TankServerStats>> {
+  // A region that does not serve players has no `<region>_tank_stats` table: the nightly
+  // walk that fills it never runs there. Empty rather than a query, since the
+  // relation itself is absent and every consumer already treats a missing row
+  // as "no data" (a dataset row's `stats` is nullable all the way to the UI).
+  if (!regionHas(region, RegionCapability.Players)) return new Map();
   const table = tankStatsByRegion[region];
   const rows = await db.select().from(table);
   return new Map(rows.map((r) => [r.tankId, toTankServerStats(r)]));

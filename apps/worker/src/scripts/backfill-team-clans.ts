@@ -7,9 +7,10 @@
 // re-run, since each tournament is stamped as it completes.
 import { numberArg, regionArgs } from "./args";
 import { backfillTeamClans } from "@unicum.gg/core/tournaments/clans";
+import { RegionCapability } from "@unicum.gg/shared";
 
 async function main(): Promise<void> {
-  const regions = regionArgs();
+  const regions = regionArgs(RegionCapability.Tournaments);
   const limit = numberArg("--limit");
   for (const region of regions) {
     const at = Date.now();

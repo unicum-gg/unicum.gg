@@ -1,8 +1,8 @@
 import { asc, desc } from "drizzle-orm";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
-import { clanRefreshQueueByRegion } from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { clanRefreshQueueByRegion, RegionCapability, regionsWith } from "@unicum.gg/shared";
+import { type Region } from "@unicum.gg/wargaming";
 import { recordClanGlobalMapSnapshot, recordClanSnapshot } from "./snapshots";
 import { dequeueClanRefresh } from "./refresh-queue";
 import {
@@ -29,7 +29,7 @@ const REQUEST_DELAY_MS = 250;
  * throttling on EU portal calls) can't starve the others.
  */
 export function startClanRefreshCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Clans)) {
     const name = `clan-refresh-cron-${region}`;
     if (
       scheduleCron(name, SCHEDULE, async () => {

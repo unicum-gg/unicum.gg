@@ -1,6 +1,6 @@
 import { db } from "@unicum.gg/core/db";
 import { createRegionCache } from "@unicum.gg/core/lib/region-cache";
-import { type TankMom, momByRegion } from "@unicum.gg/shared";
+import { RegionCapability, momByRegion, regionHas, type TankMom } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 
 // The XP thresholds for the four Mark of Mastery badges, keyed by tank id.
@@ -44,6 +44,11 @@ async function loadTankMom(region: Region): Promise<Map<number, MomValues>> {
 export function getTankMomByRegion(
   region: Region,
 ): Promise<Map<number, MomValues>> {
+  // A region that does not serve players has no `<region>_tank_mom` table: the nightly
+  // walk that fills it never runs there. Empty rather than a query, since the
+  // relation itself is absent and every consumer already treats a missing row
+  // as "no data" (a dataset row's `mastery` is nullable all the way to the UI).
+  if (!regionHas(region, RegionCapability.Players)) return Promise.resolve(new Map());
   return cache.get(region);
 }
 

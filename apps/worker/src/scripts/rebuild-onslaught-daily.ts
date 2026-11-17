@@ -14,6 +14,7 @@ import {
   rebuildOnslaughtDaily,
 } from "@unicum.gg/core/wargaming/wot/players/onslaught-daily";
 import { regionArgs } from "./args";
+import { RegionCapability } from "@unicum.gg/shared";
 
 function seasonArg(): string | undefined {
   const argv = process.argv.slice(2);
@@ -23,7 +24,7 @@ function seasonArg(): string | undefined {
 
 async function main() {
   const only = seasonArg();
-  for (const region of regionArgs()) {
+  for (const region of regionArgs(RegionCapability.Onslaught)) {
     for (const eventId of await listOnslaughtCapturedSeasons(region)) {
       if (only && eventId !== only) continue;
       const started = Date.now();

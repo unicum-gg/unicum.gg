@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { type NewTankMoe, moeByRegion } from "@unicum.gg/shared";
+import { moeByRegion, type NewTankMoe, RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { fetchMoeFromPoliroid } from "./poliroid";
 import { invalidateTankMoeCache } from "./index";
 
@@ -63,7 +63,7 @@ export function startMoeCron(): void {
 }
 
 async function refreshMoeAllRegions(): Promise<void> {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     try {
       const count = await refreshTankMoe(region);
       console.log(`[moe-cron] ${region} refreshed (${count} tanks)`);

@@ -1,5 +1,5 @@
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
-import { REGIONS } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { refreshVehicles } from "@unicum.gg/core/wargaming/wot/tanks/encyclopedia";
 import { refreshTankSpecs } from "@unicum.gg/core/wargaming/wot/tanks/specs";
 import { refreshMapHistory } from "@unicum.gg/core/wargaming/wot/maps/refresh";
@@ -48,7 +48,7 @@ export function startDiscoveryCron(): void {
 }
 
 async function runDiscoveryAllRegions(): Promise<void> {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     try {
       await discoverTopClanPlayers(region, TOP_N);
     } catch (err) {
@@ -58,7 +58,7 @@ async function runDiscoveryAllRegions(): Promise<void> {
 }
 
 async function refreshVehiclesCatalogue(): Promise<void> {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Encyclopedia)) {
     try {
       const count = await refreshVehicles(region);
       console.log(`[vehicles-cron] ${region} refreshed (${count} rows)`);

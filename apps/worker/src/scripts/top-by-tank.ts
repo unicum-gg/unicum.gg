@@ -16,11 +16,12 @@
 // 03:30 puts two of these cursors on the shared pool and leaves the tables it
 // rewrites to whichever finishes last.
 import { recomputeTopPlayersByTank } from "@unicum.gg/core/wargaming/wot/players/top/by-tank/cron";
-import { isRegion, REGIONS, type Region } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
+import { isRegion, type Region } from "@unicum.gg/wargaming";
 
 function targets(): Region[] {
   const arg = process.argv[2];
-  if (!arg) return [...REGIONS];
+  if (!arg) return [...regionsWith(RegionCapability.Players)];
   if (!isRegion(arg)) {
     console.error(`top-by-tank: unknown region "${arg}"`);
     process.exit(1);

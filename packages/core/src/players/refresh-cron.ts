@@ -1,11 +1,8 @@
 import { asc, desc, eq } from "drizzle-orm";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
-import {
-  playerRefreshQueueByRegion,
-  playersByRegion,
-} from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { playerRefreshQueueByRegion, playersByRegion, RegionCapability, regionsWith } from "@unicum.gg/shared";
+import { type Region } from "@unicum.gg/wargaming";
 import {
   getAccountWTR,
   getPlayerInfo,
@@ -34,7 +31,7 @@ const BATCH_SIZE_PER_REGION = 25;
  * skipping their own ticks ("previous still in flight").
  */
 export function startPlayerRefreshCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     const name = `player-cron-${region}`;
     if (
       scheduleCron(name, SCHEDULE, async () => {
