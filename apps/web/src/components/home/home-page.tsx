@@ -42,6 +42,7 @@ import type {
 } from "@unicum.gg/core/wargaming/wot/players/top";
 import { buildSafe, optional, unicum } from "@/services/sdk";
 import { type Region, REGIONS } from "@unicum.gg/wargaming";
+import { RegionCapability, regionHas } from "@unicum.gg/shared";
 
 const TOP_LIMIT = 9;
 const RATING_COL: Record<RatingMetric, "wn7" | "wn8" | "wnx"> = {
@@ -59,13 +60,25 @@ async function playersTopByRegions(
 ): Promise<Record<Region, TopPlayersSnapshot>> {
   const entries = await Promise.all(
     REGIONS.map(async (region) => {
-      const { results, computed_at } = await buildSafe(
-        () =>
-          unicum
-            .region(region)
-            .players.top({ metric: RATING_COL[metric], period, limit: TOP_LIMIT }),
-        { results: [], computed_at: null },
-      );
+      // A region that does not serve this section has no board to show. The
+      // entry is kept so the record stays total for every consumer indexing it
+      // by region, and the request is simply never made.
+      const { results, computed_at } = !regionHas(
+        region,
+        RegionCapability.Players,
+      )
+        ? { results: [], computed_at: null }
+        : await buildSafe(
+            () =>
+              unicum
+                .region(region)
+                .players.top({
+                  metric: RATING_COL[metric],
+                  period,
+                  limit: TOP_LIMIT,
+                }),
+            { results: [], computed_at: null },
+          );
       return [
         region,
         {
@@ -84,13 +97,25 @@ async function clansTopByRegions(
 ): Promise<Record<Region, TopClansSnapshot>> {
   const entries = await Promise.all(
     REGIONS.map(async (region) => {
-      const { results, computed_at } = await buildSafe(
-        () =>
-          unicum
-            .region(region)
-            .clans.top({ metric: RATING_COL[metric], period, limit: TOP_LIMIT }),
-        { results: [], computed_at: null },
-      );
+      // A region that does not serve this section has no board to show. The
+      // entry is kept so the record stays total for every consumer indexing it
+      // by region, and the request is simply never made.
+      const { results, computed_at } = !regionHas(
+        region,
+        RegionCapability.Clans,
+      )
+        ? { results: [], computed_at: null }
+        : await buildSafe(
+            () =>
+              unicum
+                .region(region)
+                .clans.top({
+                  metric: RATING_COL[metric],
+                  period,
+                  limit: TOP_LIMIT,
+                }),
+            { results: [], computed_at: null },
+          );
       return [
         region,
         {
@@ -368,4 +393,3 @@ export async function HomePage({
     </div>
   );
 }
-

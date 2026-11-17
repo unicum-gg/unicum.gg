@@ -8,8 +8,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { type Region, REGIONS } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 
 export enum SearchType {
   All = "all",
@@ -46,7 +47,7 @@ export function FilterBar({
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-fd-border px-3 py-2 text-xs">
       <div className="flex items-center gap-2">
         <span className="text-fd-muted-foreground">{tOwn("region")}</span>
-        {REGIONS.map((r) => (
+        {regionsWith(RegionCapability.Players).map((r) => (
           <button
             type="button"
             key={r}

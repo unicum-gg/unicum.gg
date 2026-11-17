@@ -14,10 +14,33 @@ import {
   ROOT_HANDLERS,
   UNLOCALIZED_PAGES,
 } from "@/proxy-routes.generated";
-import { isRegion, Region } from "@unicum.gg/wargaming";
+import { isRegion, Region, regionFromPathname } from "@unicum.gg/wargaming";
+import { capabilityForPath, regionHas } from "@unicum.gg/shared";
 
 const PATHNAME_HEADER = "x-pathname";
 const LOCALE_HEADER = "x-locale";
+
+/**
+ * Whether `path` names a section of a region that does not serve it.
+ *
+ * A region is not all-or-nothing any more: it declares what it serves, so
+ * `/cn/players/Straik` can be a URL that will never exist while `/cn/tanks`
+ * is a page. Answered here, at the one place every page URL and every
+ * `/api/<region>/...` URL already passes through, rather than in each of the
+ * eighty-five route handlers and thirty pages below, where one forgotten copy
+ * is a 500 against a table that was never migrated.
+ *
+ * `path` is the public path with any locale prefix already removed, and with
+ * the `/api` prefix still on it for an API call, which is why the region is
+ * taken from the first segment after it rather than from the first segment.
+ */
+function servesSection(path: string): boolean {
+  const scoped = path.startsWith("/api/") ? path.slice(4) : path;
+  const region = regionFromPathname(scoped);
+  if (!region) return true;
+  const capability = capabilityForPath(scoped.slice(region.length + 1) || "/");
+  return capability === null || regionHas(region, capability);
+}
 
 /**
  * Where a region-less URL stands, given the pages that actually exist. Both
@@ -121,6 +144,14 @@ export function proxy(req: NextRequest) {
     pathname.startsWith("/.well-known/") ||
     matchesAnyRoute(pathname, ROOT_HANDLERS)
   ) {
+    // An endpoint under a region that does not serve this section does not
+    // exist, so it answers like any unknown route rather than reaching a
+    // handler that would query a table this region has none of. Checked here
+    // rather than below, because the line above is where an API path leaves
+    // this function.
+    if (!servesSection(pathname)) {
+      return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+    }
     return NextResponse.next();
   }
 
@@ -199,6 +230,18 @@ export function proxy(req: NextRequest) {
 
   const stored = req.cookies.get(STORAGE.COOKIES.REGION)?.value;
   const region = stored && isRegion(stored) ? stored : Region.EU;
+
+  // Same for a page: rewrite onto a path that matches no route, so Next
+  // answers 404 and renders the site's own not-found rather than a shell whose
+  // every panel is empty.
+  if (!servesSection(rest)) {
+    const url = req.nextUrl.clone();
+    url.pathname = localizePath(
+      `${rest.replace(/\/$/, "")}/__unserved`,
+      locale,
+    );
+    return NextResponse.rewrite(url);
+  }
 
   const kind = regionlessKind(rest);
   // Send a region-less URL to its regional page when it has no page of its own

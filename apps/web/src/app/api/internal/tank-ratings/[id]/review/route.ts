@@ -1,11 +1,10 @@
 import { revalidatePath } from "next/cache";
-import { APP_IDENTITY, env } from "@unicum.gg/shared";
+import { APP_IDENTITY, RegionCapability, env, regionsWith } from "@unicum.gg/shared";
 import {
   ReviewDecision,
   reviewTankRating,
 } from "@unicum.gg/core/tanks/ratings-moderation";
 import { getTankSlug } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
-import { REGIONS } from "@unicum.gg/wargaming";
 import ROUTES from "@/constants/routes";
 
 export const dynamic = "force-dynamic";
@@ -60,9 +59,9 @@ export async function POST(
   // copies of the page carry the review and all three are dropped. Done on a
   // rejection too: the tab is cached and a review pulled down has to actually
   // disappear from it.
-  const slug = await getTankSlug(REGIONS[0], reviewed.tankId!).catch(() => null);
+  const slug = await getTankSlug(regionsWith(RegionCapability.Encyclopedia)[0], reviewed.tankId!).catch(() => null);
   if (slug) {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Encyclopedia)) {
       revalidatePath(`${ROUTES.TANK(region, slug)}/community`);
       revalidatePath(ROUTES.TANK(region, slug));
     }
@@ -73,7 +72,7 @@ export async function POST(
     nickname: reviewed.nickname,
     url:
       body.approved && slug
-        ? `${APP_IDENTITY.URL}${ROUTES.TANK(REGIONS[0], slug)}/community`
+        ? `${APP_IDENTITY.URL}${ROUTES.TANK(regionsWith(RegionCapability.Encyclopedia)[0], slug)}/community`
         : null,
   });
 }

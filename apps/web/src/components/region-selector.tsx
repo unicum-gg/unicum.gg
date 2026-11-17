@@ -23,7 +23,9 @@ import {
   REGION_LABEL,
   REGIONS,
   Region,
+  regionFromPathname,
 } from "@unicum.gg/wargaming";
+import { capabilityForPath, regionHas } from "@unicum.gg/shared";
 
 const COVERAGE_PATHS = new Set<string>(REGIONS.map((r) => ROUTES.COVERAGE(r)));
 // Any `/clans`, `/eu/clans/...`, `/na/clans/lang/pt`, etc. Clans, languages,
@@ -41,7 +43,9 @@ const PLAYERS_PATTERN = new RegExp(
 // Tanks are region-scoped in the URL but the catalogue is identical across
 // regions, so on a tank detail page we keep the same tank in the new region;
 // on the index we just swap to the new region's index.
-const TANKS_PATTERN = new RegExp(`^/(?:(?:${REGIONS.join("|")})/)?tanks(?:/|$)`);
+const TANKS_PATTERN = new RegExp(
+  `^/(?:(?:${REGIONS.join("|")})/)?tanks(?:/|$)`,
+);
 // Captures the slug and, when present, the tab segment (`/performances`,
 // `/marks`), so switching region keeps the tab the user is on.
 const TANK_SLUG_PATTERN = new RegExp(
@@ -73,6 +77,31 @@ const TOURNAMENTS_PATTERN = new RegExp(
 );
 
 function targetForRegion(
+  pathname: string,
+  search: string,
+  region: Region,
+): string {
+  const target = sectionTarget(pathname, search, region);
+  // Switching server keeps the reader in the section they were reading, which
+  // only works while every region serves every section. Landing on a section
+  // this one does not serve would be a 404 reached by using the selector, so
+  // the region's home page stands in: the switch still happens, and what is
+  // missing is visibly missing rather than broken.
+  const capability = capabilityForPath(withoutRegion(target.split("?")[0]));
+  if (capability !== null && !regionHas(region, capability)) {
+    return ROUTES.HOME(region);
+  }
+  return target;
+}
+
+/** A regional path with its leading `/<region>` removed, as a route pattern. */
+function withoutRegion(path: string): string {
+  const region = regionFromPathname(path);
+  if (!region) return path;
+  return path.slice(region.length + 1) || "/";
+}
+
+function sectionTarget(
   pathname: string,
   search: string,
   region: Region,

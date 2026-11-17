@@ -1,9 +1,9 @@
 import { revalidatePath } from "next/cache";
-import { APP_IDENTITY } from "@unicum.gg/shared";
+import { APP_IDENTITY, RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { getClanTagById } from "@unicum.gg/core/clans/repository";
 import { resolveBattleMap } from "@unicum.gg/core/wargaming/wot/maps";
 import { getTankSlug } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
-import { isRegion, REGIONS } from "@unicum.gg/wargaming";
+import { isRegion } from "@unicum.gg/wargaming";
 import ROUTES from "@/constants/routes";
 
 /**
@@ -39,7 +39,7 @@ export async function revalidateVideoPlacement(
 ): Promise<string | null> {
   const { tankSlug, mapSlug } = await resolvePlacement(placement);
 
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Encyclopedia)) {
     if (tankSlug) {
       revalidatePath(ROUTES.TANK(region, tankSlug));
       revalidatePath(`${ROUTES.TANK(region, tankSlug)}/videos`);
@@ -94,12 +94,12 @@ async function resolvePlacement(placement: VideoPlacement): Promise<{
   const [tankSlug, map] = await Promise.all([
     placement.tankId === null
       ? null
-      : getTankSlug(REGIONS[0], placement.tankId).catch(() => null),
+      : getTankSlug(regionsWith(RegionCapability.Encyclopedia)[0], placement.tankId).catch(() => null),
     // A tactic has no tank page to drop, which is the whole reason the map page
     // exists for it. Only the slug is read, so this asks for the battle's map
     // rather than the page's detail and stays off the Global Map pool.
     placement.arenaId
-      ? resolveBattleMap(REGIONS[0], placement.arenaId).catch(() => null)
+      ? resolveBattleMap(regionsWith(RegionCapability.Encyclopedia)[0], placement.arenaId).catch(() => null)
       : null,
   ]);
   return { tankSlug, mapSlug: map?.slug ?? null };
@@ -124,8 +124,8 @@ export async function videoPageUrl(
  * identical across regions. */
 function publicUrl(tankSlug: string | null, mapSlug: string | null): string | null {
   if (tankSlug) {
-    return `${APP_IDENTITY.URL}${ROUTES.TANK(REGIONS[0], tankSlug)}/videos`;
+    return `${APP_IDENTITY.URL}${ROUTES.TANK(regionsWith(RegionCapability.Encyclopedia)[0], tankSlug)}/videos`;
   }
-  if (mapSlug) return `${APP_IDENTITY.URL}${ROUTES.MAP(REGIONS[0], mapSlug)}`;
+  if (mapSlug) return `${APP_IDENTITY.URL}${ROUTES.MAP(regionsWith(RegionCapability.Encyclopedia)[0], mapSlug)}`;
   return null;
 }

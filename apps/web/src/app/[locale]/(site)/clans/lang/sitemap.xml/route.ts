@@ -3,7 +3,8 @@ import ROUTES from "@/constants/routes";
 import { getLanguageStats } from "@/services/clans/available-languages";
 import { buildSafe } from "@/services/sdk";
 import { createLocalizedSitemapEntry } from "@/services/sitemap";
-import { REGIONS } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
+import { type ServedRegion } from "@unicum.gg/wargaming";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;
@@ -25,12 +26,12 @@ export async function GET() {
   const perRegion = await buildSafe(
     () =>
       Promise.all(
-        REGIONS.map(async (region) => ({
+        regionsWith(RegionCapability.Clans).map(async (region) => ({
           region,
           languages: await getLanguageStats(region),
         })),
       ),
-    [] as { region: (typeof REGIONS)[number]; languages: { code: string }[] }[],
+    [] as { region: ServedRegion; languages: { code: string }[] }[],
   );
 
   const entries = perRegion.flatMap(({ region, languages }) =>

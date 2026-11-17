@@ -60,7 +60,7 @@ export async function ServersView({ region, locale }: { region: Region; locale: 
   const [stats, comparison, distribution, tierWinrate] = await Promise.all([
     buildSafe(
       () => unicum.region(region).server.stats(DEFAULT_RANGE),
-      emptyStats(region),
+      emptyStats(region) as Parameters<typeof buildSafe>[1],
     ) as Promise<ServerStats>,
     buildSafe(() => unicum.servers.compare(DEFAULT_RANGE), {
       range: DEFAULT_RANGE,
