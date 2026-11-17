@@ -66,4 +66,6 @@ export const tierWinrateByRegion: Record<Region, TierWinrateTable> = {
   [Region.EU]: makeTierWinrateTable(Region.EU),
   [Region.NA]: makeTierWinrateTable(Region.NA),
   [Region.ASIA]: makeTierWinrateTable(Region.ASIA),
+  [Region.CN]: makeTierWinrateTable(Region.CN),
+  [Region.RU]: makeTierWinrateTable(Region.RU),
 };

@@ -30,4 +30,6 @@ export const momByRegion: Record<Region, TankMomTable> = {
   [Region.EU]: makeTankMomTable(Region.EU),
   [Region.NA]: makeTankMomTable(Region.NA),
   [Region.ASIA]: makeTankMomTable(Region.ASIA),
+  [Region.CN]: makeTankMomTable(Region.CN),
+  [Region.RU]: makeTankMomTable(Region.RU),
 };

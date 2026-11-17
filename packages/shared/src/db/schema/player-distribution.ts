@@ -57,4 +57,6 @@ export const playerDistributionByRegion: Record<
   [Region.EU]: makePlayerDistributionTable(Region.EU),
   [Region.NA]: makePlayerDistributionTable(Region.NA),
   [Region.ASIA]: makePlayerDistributionTable(Region.ASIA),
+  [Region.CN]: makePlayerDistributionTable(Region.CN),
+  [Region.RU]: makePlayerDistributionTable(Region.RU),
 };

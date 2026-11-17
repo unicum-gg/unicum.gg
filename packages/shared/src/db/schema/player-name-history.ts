@@ -41,4 +41,6 @@ export const playerNameHistoryByRegion: Record<Region, PlayerNameHistoryTable> =
     [Region.EU]: makePlayerNameHistoryTable(Region.EU),
     [Region.NA]: makePlayerNameHistoryTable(Region.NA),
     [Region.ASIA]: makePlayerNameHistoryTable(Region.ASIA),
+    [Region.CN]: makePlayerNameHistoryTable(Region.CN),
+    [Region.RU]: makePlayerNameHistoryTable(Region.RU),
   };

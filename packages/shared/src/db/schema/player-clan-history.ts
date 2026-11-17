@@ -40,4 +40,6 @@ export const playerClanHistoryByRegion: Record<
   [Region.EU]: makePlayerClanHistoryTable(Region.EU),
   [Region.NA]: makePlayerClanHistoryTable(Region.NA),
   [Region.ASIA]: makePlayerClanHistoryTable(Region.ASIA),
+  [Region.CN]: makePlayerClanHistoryTable(Region.CN),
+  [Region.RU]: makePlayerClanHistoryTable(Region.RU),
 };

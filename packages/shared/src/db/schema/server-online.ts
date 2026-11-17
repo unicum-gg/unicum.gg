@@ -60,4 +60,6 @@ export const serverOnlineByRegion: Record<Region, ServerOnlineTable> = {
   [Region.EU]: makeServerOnlineTable(Region.EU),
   [Region.NA]: makeServerOnlineTable(Region.NA),
   [Region.ASIA]: makeServerOnlineTable(Region.ASIA),
+  [Region.CN]: makeServerOnlineTable(Region.CN),
+  [Region.RU]: makeServerOnlineTable(Region.RU),
 };

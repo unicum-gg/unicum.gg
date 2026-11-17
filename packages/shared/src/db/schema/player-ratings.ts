@@ -54,4 +54,6 @@ export const playerRatingsByRegion: Record<Region, PlayerRatingsTable> = {
   [Region.EU]: makePlayerRatingsTable(Region.EU),
   [Region.NA]: makePlayerRatingsTable(Region.NA),
   [Region.ASIA]: makePlayerRatingsTable(Region.ASIA),
+  [Region.CN]: makePlayerRatingsTable(Region.CN),
+  [Region.RU]: makePlayerRatingsTable(Region.RU),
 };

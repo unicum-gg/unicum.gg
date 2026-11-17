@@ -75,4 +75,12 @@ export const playerTankAchievementsByRegion: Record<
     Region.ASIA,
     playersByRegion[Region.ASIA],
   ),
+  [Region.CN]: makePlayerTankAchievementsTable(
+    Region.CN,
+    playersByRegion[Region.CN],
+  ),
+  [Region.RU]: makePlayerTankAchievementsTable(
+    Region.RU,
+    playersByRegion[Region.RU],
+  ),
 };

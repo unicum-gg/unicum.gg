@@ -104,4 +104,12 @@ export const tankSnapshotsByRegion: Record<Region, TankSnapshotsTable> = {
     Region.ASIA,
     playersByRegion[Region.ASIA],
   ),
+  [Region.CN]: makeTankSnapshotsTable(
+    Region.CN,
+    playersByRegion[Region.CN],
+  ),
+  [Region.RU]: makeTankSnapshotsTable(
+    Region.RU,
+    playersByRegion[Region.RU],
+  ),
 };

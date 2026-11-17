@@ -68,6 +68,8 @@ export const onslaughtRatingsByRegion: Record<Region, OnslaughtRatingsTable> = {
   [Region.EU]: makeOnslaughtRatingsTable(Region.EU),
   [Region.NA]: makeOnslaughtRatingsTable(Region.NA),
   [Region.ASIA]: makeOnslaughtRatingsTable(Region.ASIA),
+  [Region.CN]: makeOnslaughtRatingsTable(Region.CN),
+  [Region.RU]: makeOnslaughtRatingsTable(Region.RU),
 };
 
 // Per-region season metadata, one row per event. Written by the feeder from the
@@ -111,6 +113,8 @@ export const onslaughtSeasonsByRegion: Record<Region, OnslaughtSeasonsTable> = {
   [Region.EU]: makeOnslaughtSeasonsTable(Region.EU),
   [Region.NA]: makeOnslaughtSeasonsTable(Region.NA),
   [Region.ASIA]: makeOnslaughtSeasonsTable(Region.ASIA),
+  [Region.CN]: makeOnslaughtSeasonsTable(Region.CN),
+  [Region.RU]: makeOnslaughtSeasonsTable(Region.RU),
 };
 
 // A player's standing over time, one row per instant it moved. The table above
@@ -162,6 +166,8 @@ export const onslaughtRatingHistoryByRegion: Record<
   [Region.EU]: makeOnslaughtRatingHistoryTable(Region.EU),
   [Region.NA]: makeOnslaughtRatingHistoryTable(Region.NA),
   [Region.ASIA]: makeOnslaughtRatingHistoryTable(Region.ASIA),
+  [Region.CN]: makeOnslaughtRatingHistoryTable(Region.CN),
+  [Region.RU]: makeOnslaughtRatingHistoryTable(Region.RU),
 };
 
 // The board's own state at each pass: how many players hold a place, and what it
@@ -204,6 +210,8 @@ export const onslaughtSeasonSnapshotsByRegion: Record<
   [Region.EU]: makeOnslaughtSeasonSnapshotsTable(Region.EU),
   [Region.NA]: makeOnslaughtSeasonSnapshotsTable(Region.NA),
   [Region.ASIA]: makeOnslaughtSeasonSnapshotsTable(Region.ASIA),
+  [Region.CN]: makeOnslaughtSeasonSnapshotsTable(Region.CN),
+  [Region.RU]: makeOnslaughtSeasonSnapshotsTable(Region.RU),
 };
 
 // A ranked player's activity, one row per day they played, per season. The
@@ -279,4 +287,6 @@ export const onslaughtDailyByRegion: Record<Region, OnslaughtDailyTable> = {
   [Region.EU]: makeOnslaughtDailyTable(Region.EU),
   [Region.NA]: makeOnslaughtDailyTable(Region.NA),
   [Region.ASIA]: makeOnslaughtDailyTable(Region.ASIA),
+  [Region.CN]: makeOnslaughtDailyTable(Region.CN),
+  [Region.RU]: makeOnslaughtDailyTable(Region.RU),
 };

@@ -49,4 +49,6 @@ export const topPlayersByTankByRegion: Record<Region, TopPlayersByTankTable> = {
   [Region.EU]: makeTopPlayersByTankTable(Region.EU),
   [Region.NA]: makeTopPlayersByTankTable(Region.NA),
   [Region.ASIA]: makeTopPlayersByTankTable(Region.ASIA),
+  [Region.CN]: makeTopPlayersByTankTable(Region.CN),
+  [Region.RU]: makeTopPlayersByTankTable(Region.RU),
 };

@@ -38,4 +38,6 @@ export const clanNameHistoryByRegion: Record<Region, ClanNameHistoryTable> = {
   [Region.EU]: makeClanNameHistoryTable(Region.EU),
   [Region.NA]: makeClanNameHistoryTable(Region.NA),
   [Region.ASIA]: makeClanNameHistoryTable(Region.ASIA),
+  [Region.CN]: makeClanNameHistoryTable(Region.CN),
+  [Region.RU]: makeClanNameHistoryTable(Region.RU),
 };

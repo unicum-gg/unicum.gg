@@ -28,4 +28,6 @@ export const moeByRegion: Record<Region, TankMoeTable> = {
   [Region.EU]: makeTankMoeTable(Region.EU),
   [Region.NA]: makeTankMoeTable(Region.NA),
   [Region.ASIA]: makeTankMoeTable(Region.ASIA),
+  [Region.CN]: makeTankMoeTable(Region.CN),
+  [Region.RU]: makeTankMoeTable(Region.RU),
 };

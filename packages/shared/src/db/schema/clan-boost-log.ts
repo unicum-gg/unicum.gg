@@ -49,4 +49,6 @@ export const clanBoostLogByRegion: Record<Region, ClanBoostLogTable> = {
   [Region.EU]: makeClanBoostLogTable(Region.EU),
   [Region.NA]: makeClanBoostLogTable(Region.NA),
   [Region.ASIA]: makeClanBoostLogTable(Region.ASIA),
+  [Region.CN]: makeClanBoostLogTable(Region.CN),
+  [Region.RU]: makeClanBoostLogTable(Region.RU),
 };

@@ -106,4 +106,6 @@ export const clansByRegion: Record<Region, ClansTable> = {
   [Region.EU]: makeClansTable(Region.EU),
   [Region.NA]: makeClansTable(Region.NA),
   [Region.ASIA]: makeClansTable(Region.ASIA),
+  [Region.CN]: makeClansTable(Region.CN),
+  [Region.RU]: makeClansTable(Region.RU),
 };
