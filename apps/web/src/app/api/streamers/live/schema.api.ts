@@ -3,7 +3,7 @@ import { z } from "zod";
 
 const liveStreamer = z
   .object({
-    region: z.enum(["eu", "na", "asia"]),
+    region: z.enum(["eu", "na", "asia", "cn"]),
     accountId: z.number(),
     nickname: z.string(),
     clanTag: z.string().nullable(),

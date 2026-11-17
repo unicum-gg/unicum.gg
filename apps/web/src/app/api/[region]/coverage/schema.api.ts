@@ -55,7 +55,7 @@ const refreshPolicyBucket = z.object({
  * covers, refresh-policy health, 30-day trends and infrastructure facts. */
 export const CoverageResponse = z
   .object({
-    region: z.enum(["eu", "na", "asia"]),
+    region: z.enum(["eu", "na", "asia", "cn"]),
     players: z.number(),
     clans: z.number(),
     playerSnapshots: z.number(),

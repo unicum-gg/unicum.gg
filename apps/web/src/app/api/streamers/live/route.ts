@@ -1,3 +1,4 @@
+import type { ServedRegion } from "@unicum.gg/wargaming";
 import { getCachedLiveStreamers } from "@/services/twitch";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { LiveStreamersResponse } from "./schema.api";
@@ -15,5 +16,13 @@ export async function GET(...args: Parameters<typeof GET__perf>) {
 }
 async function GET__perf() {
   const results = await getCachedLiveStreamers();
-  return jsonResponse(LiveStreamersResponse, { results });
+  // The payload carries `Region`, the documented response only the regions we
+  // serve. Identical sets until China was declared, so this narrowing is what
+  // that declaration costs at the boundary, and it is safe for the same reason
+  // the realm is unreachable: nothing produces a `cn` row.
+  return jsonResponse(LiveStreamersResponse, {
+    results: results as (Omit<(typeof results)[number], "region"> & {
+      region: ServedRegion;
+    })[],
+  });
 }

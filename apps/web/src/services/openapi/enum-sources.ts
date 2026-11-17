@@ -46,7 +46,7 @@ import {
   FeedbackTopic,
 } from "@unicum.gg/shared/feedback/index";
 import { VehicleType } from "@unicum.gg/wargaming/api/wot/encyclopedia";
-import { Region } from "@unicum.gg/wargaming/region";
+import { REGIONS } from "@unicum.gg/wargaming/region";
 import {
   BracketType,
   TournamentGameMode,
@@ -70,7 +70,12 @@ import { TopClansPeriod } from "@unicum.gg/core/wargaming/wot/clans/top/period";
  * with no literal to keep in sync.
  */
 export const OPENAPI_ENUM_SOURCES = {
-  REGION: Object.values(Region),
+  // `REGIONS`, the regions we SERVE, not `Region`, every realm the SDK can
+  // address. The two stopped being the same when China and Russia were
+  // declared, and documenting a realm whose every endpoint answers 404 would
+  // hand each generated client a region it can call and never get an answer
+  // from. Matches `regionPath` in `schemas.ts`, which is derived the same way.
+  REGION: [...REGIONS],
   METRIC: Object.values(RatingMetric),
   RATING_COLOR: Object.values(RatingColor),
   PLAYER_PERIOD: Object.values(TopPlayersPeriod),

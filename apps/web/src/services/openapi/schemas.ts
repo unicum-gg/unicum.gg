@@ -25,6 +25,7 @@ import {
 import {
   BracketType,
   Region,
+  REGIONS,
   TournamentGameMode,
   TournamentStatus,
   TournamentTeamStatus,
@@ -61,10 +62,17 @@ export type EnumMeta = z.core.GlobalMeta & { "x-enum-source": EnumSourceKey };
  * documented default so the two cannot drift. */
 export const TOURNAMENTS_PAGE_SIZE = 50;
 
-export const regionPath = z.enum(Region).meta({
-  description: "Game server region.",
-  "x-enum-source": "REGION",
-} as EnumMeta);
+// Derived from REGIONS (the regions we SERVE) rather than from the `Region`
+// enum (the regions the SDK can address). The two stopped being the same when
+// China was declared: the enum knows `cn`, no route answers for it, and an API
+// that advertised a region it 404s on would be lying to every generated client.
+// A region joining REGIONS widens this on its own, with no edit here.
+export const regionPath = z
+  .enum(REGIONS as [Region, ...Region[]])
+  .meta({
+    description: "Game server region.",
+    "x-enum-source": "REGION",
+  } as EnumMeta);
 
 export const regionParams = z.object({ region: regionPath });
 
