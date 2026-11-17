@@ -1,7 +1,7 @@
 {
   "battle-types": {
     "random": "Standard",
-    "battle_royale": "Vânătorul de oţel",
+    "battle_royale": "Vânător de oţel",
     "frontline": "Front",
     "onslaught": "Violență",
     "onslaught_night": "{onslaught} Noapte",
@@ -51,9 +51,9 @@
     "t6": "Escarmușă VI"
   },
   "map-modes": {
-    "standard": "Standard",
+    "standard": "Luptă standard",
     "encounter": "Contact",
-    "assault": "Assalt",
+    "assault": "Asalt",
     "attack-defense": "Atac/Apărare"
   },
   "map-camouflage": {

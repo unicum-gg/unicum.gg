@@ -1,7 +1,7 @@
 {
   "battle-types": {
     "random": "Aléatoire",
-    "battle_royale": "Traqueur d’acier",
+    "battle_royale": "Traqueur d'acier",
     "frontline": "Ligne de front",
     "onslaught": "Offensive",
     "onslaught_night": "{onslaught} de nuit",
@@ -51,9 +51,9 @@
     "t6": "Escarmouche VI"
   },
   "map-modes": {
-    "standard": "Standard",
+    "standard": "Bataille standard",
     "encounter": "Bataille impromptue",
-    "assault": "Assaillant",
+    "assault": "Assaut",
     "attack-defense": "Attaque/Défense"
   },
   "map-camouflage": {
@@ -142,7 +142,7 @@
   "features": {
     "stronghold": "Bastion",
     "skirmish": "Escarmouche",
-    "marks-of-excellence": "Marques d’excellence",
+    "marks-of-excellence": "Marques d'excellence",
     "marks-of-mastery": "Marques de maîtrise",
     "personal-rating": "Cote personnelle",
     "world-of-tanks-rating": "Classement World of Tanks",
