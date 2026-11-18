@@ -22,6 +22,11 @@ import { capabilityForPath, regionHas } from "@unicum.gg/shared";
 
 const PATHNAME_HEADER = "x-pathname";
 const LOCALE_HEADER = "x-locale";
+/** The route that answers 404 for a section the region does not serve, at
+ * `app/[locale]/(site)/__unserved`. A static segment, because Next matches one
+ * before any dynamic sibling: that is what makes it beat `[region]`, and what
+ * a sentinel appended to the section's own URL could never do. */
+const UNSERVED_PATH = "/__unserved";
 /** `/{region}/tanks/{id}` with digits for an id, optionally followed by a tab.
  * The locale prefix is already off `rest` by the time this is tested. */
 const NUMERIC_TANK = /^\/(?:eu|na|asia)\/tanks\/\d+(?:\/[a-z-]+)?$/;
@@ -302,15 +307,24 @@ export function proxy(req: NextRequest) {
   const stored = req.cookies.get(STORAGE.COOKIES.REGION)?.value;
   const region = stored && isRegion(stored) ? stored : Region.EU;
 
-  // Same for a page: rewrite onto a path that matches no route, so Next
-  // answers 404 and renders the site's own not-found rather than a shell whose
-  // every panel is empty.
+  // Same for a page: rewrite onto the one route whose whole job is to call
+  // `notFound()`, so Next renders the site's own not-found rather than a shell
+  // whose every panel is empty.
+  //
+  // The sentinel was appended to the section's own URL first, on the idea that
+  // `/cn/players/__unserved` matches nothing. It matches `players/[nickname]`,
+  // so the reader got a player profile rendered for a player of that name,
+  // which queried `cn_players`, a table the realm does not have, and answered
+  // with the Wargaming error card. A dynamic segment accepts any string, so no
+  // path built out of one is ever a 404. English escaped it only because
+  // `localizePath` drops the prefix in the default language, which left `cn`
+  // to be read as the locale segment and matched nothing by accident.
   if (!servesSection(rest)) {
     const url = req.nextUrl.clone();
-    url.pathname = localizePath(
-      `${rest.replace(/\/$/, "")}/__unserved`,
-      locale,
-    );
+    // Always prefixed, like the page rewrite below, and for the same reason:
+    // this is the route's internal address under `app/[locale]`. Unprefixed,
+    // `/__unserved` would be read as the locale and answered by the home page.
+    url.pathname = `/${locale}${UNSERVED_PATH}`;
     return NextResponse.rewrite(url);
   }
 
