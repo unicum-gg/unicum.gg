@@ -12,7 +12,7 @@ import {
 import type { SearchPlayerResult } from "@/app/api/[region]/players/search/route";
 import type { TankSearchResult } from "@/app/api/[region]/tanks/search/route";
 import type { MapSearchResult } from "@/app/api/[region]/maps/search/route";
-import { SearchType } from "@/components/search/filter-bar";
+import { regionAnswers, SearchType } from "@/components/search/sources";
 import {
   type Outcome,
   type SearchSections,
@@ -28,7 +28,7 @@ import {
   type ClanSearchResult,
   type GlossarySummary,
 } from "@unicum.gg/shared";
-import type { Region } from "@unicum.gg/wargaming";
+import type { ServedRegion } from "@unicum.gg/wargaming";
 
 const DEBOUNCE_MS = 250;
 
@@ -69,7 +69,7 @@ export function useSearchResults({
   minQueryLength,
   onFirstResults,
 }: {
-  region: Region;
+  region: ServedRegion;
   searchType: SearchType;
   trimmedQuery: string;
   minQueryLength: number;
@@ -98,16 +98,18 @@ export function useSearchResults({
   }, [onFirstResults]);
   const onLocalChunk = useCallback(() => notifyFirstResults.current(), []);
 
-  const wantPlayers =
-    searchType === SearchType.All || searchType === SearchType.Players;
-  const wantClans =
-    searchType === SearchType.All || searchType === SearchType.Clans;
-  const wantTanks =
-    searchType === SearchType.All || searchType === SearchType.Tanks;
-  const wantMaps =
-    searchType === SearchType.All || searchType === SearchType.Maps;
-  const wantGlossary =
-    searchType === SearchType.All || searchType === SearchType.Glossary;
+  // Asked for, AND answerable here. A region serving the encyclopedia alone
+  // has no player and no clan to find, and its `/search/ndjson` answers 404,
+  // so firing those streams would spend a request per keystroke to fill a
+  // section the results area would then have to explain away.
+  const wanted = (type: SearchType) =>
+    (searchType === SearchType.All || searchType === type) &&
+    regionAnswers(region, type);
+  const wantPlayers = wanted(SearchType.Players);
+  const wantClans = wanted(SearchType.Clans);
+  const wantTanks = wanted(SearchType.Tanks);
+  const wantMaps = wanted(SearchType.Maps);
+  const wantGlossary = wanted(SearchType.Glossary);
 
   useEffect(() => {
     // A disabled section (`!wantX`) or a too-short query is hidden by

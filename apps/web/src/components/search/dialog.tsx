@@ -13,7 +13,8 @@ import {
 import { usePathname } from "@/hooks/use-pathname";
 import { useRouter } from "@/hooks/use-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FilterBar, SearchType } from "@/components/search/filter-bar";
+import { FilterBar } from "@/components/search/filter-bar";
+import { regionAnswers, SearchType } from "@/components/search/sources";
 import { ResultsArea } from "@/components/search/results-area";
 import {
   type ResultsStatus,
@@ -35,6 +36,7 @@ import {
   isRegion,
   Region,
   regionFromPathname,
+  type ServedRegion,
 } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
 
@@ -61,9 +63,9 @@ export default function SearchDialog(props: SharedProps) {
   // Source of truth = URL (e.g. /asia/...) over cookie. The user is
   // browsing that region right now; default the search to it.
   const urlRegion = regionFromPathname(pathname);
-  const defaultRegion: Region =
+  const defaultRegion: ServedRegion =
     urlRegion ?? (isRegion(storedRegion) ? storedRegion : Region.EU);
-  const [region, setRegionState] = useState<Region>(defaultRegion);
+  const [region, setRegionState] = useState<ServedRegion>(defaultRegion);
   // Sync region with URL changes without an effect (cheaper, plays nice
   // with React 19 purity rules). React re-renders before commit when
   // setState is called during render with a different value.
@@ -72,7 +74,7 @@ export default function SearchDialog(props: SharedProps) {
     setTrackedUrlRegion(urlRegion);
     if (urlRegion) setRegionState(urlRegion);
   }
-  const setRegion = (r: Region) => {
+  const setRegion = (r: ServedRegion) => {
     setRegionState(r);
     setStoredRegion(r);
     // Also navigate so the navbar selector and any region-aware UI stay
@@ -83,6 +85,13 @@ export default function SearchDialog(props: SharedProps) {
     }
   };
   const [searchType, setSearchType] = useState<SearchType>(SearchType.All);
+  // Switching to a region that does not serve the kind currently picked falls
+  // back to All, the one kind every region can answer. Left alone, the menu
+  // would sit on a value it no longer offers, which Radix renders as an empty
+  // trigger: the reader would read a blank filter and a blank result list and
+  // have no way to tell which of the two was the problem. Set during render
+  // rather than in an effect, like the region sync above.
+  if (!regionAnswers(region, searchType)) setSearchType(SearchType.All);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const {
