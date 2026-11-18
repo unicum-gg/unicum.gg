@@ -36,17 +36,30 @@ export enum Region {
  * its URLs resolve. WHAT it serves is `REGION_CAPABILITIES` in
  * `@unicum.gg/shared`, and CN and RU hold `Encyclopedia` alone, which needs no
  * key and no account because the catalogue is read from the game client
- * through the wot-src mirror. That split is what lets them be here at all: the
- * older rule, that a region joins this list last and only once it has a key
- * and all its tables, was the consequence of a region being one boolean.
+ * through the wot-src mirror. That split is what lets a realm be declared long
+ * before it is served: the older rule, that a region joins this list last and
+ * only once it has a key and all its tables, was the consequence of a region
+ * being one boolean.
  *
- * Russia is declared but deliberately absent from this list, on two measured
- * blockers. Its URL space is already taken: `ru` is one of the site's 36
- * interface languages, so `/ru/tanks` resolves as the RUSSIAN rendering of
- * `/tanks` long before anything reads it as a region, and the two cannot share
- * a first segment. And our wot-src mirror's RU branch yields no catalogue at
- * all: every nation fails with `<nation>_vehicles.po resolved empty`, so the
- * live branch returns 0 vehicles where EU and CN both return 1,270.
+ * **Neither CN nor RU is served today**, and the Chinese case is the one worth
+ * reading, because it was served for a day and taken back out on measurement.
+ * The encyclopedia alone is not a region: its catalogue is a strict SUBSET of
+ * the European one (1,254 vehicles against 1,264, ten event vehicles missing,
+ * and not one the other lacks), every `stats` on it is null for want of a
+ * player to aggregate, and the pages around it then offer a dozen sections
+ * that answer 404. A realm whose every figure is a dash is not a thinner
+ * version of a realm, it is a catalogue the reader already has at `/eu`.
+ * Serving it waits on what would make it differ: `application_id=demo` wired
+ * for CN, a pool of its own, a non-allowlisted egress, the `cn_*` tables, and
+ * a discovery seed.
+ *
+ * Russia is blocked on something narrower, and on two measured counts. Its URL
+ * space is already taken: `ru` is one of the site's 36 interface languages, so
+ * `/ru/tanks` resolves as the RUSSIAN rendering of `/tanks` long before
+ * anything reads it as a region, and the two cannot share a first segment. And
+ * our wot-src mirror's RU branch yields no catalogue at all: every nation
+ * fails with `<nation>_vehicles.po resolved empty`, so the live branch returns
+ * 0 vehicles where EU and CN both return 1,270.
  *
  * Adding a capability to one of them is still the LAST step for that section,
  * never the first: it needs whatever feeds it AND the per-region tables it
@@ -54,19 +67,14 @@ export enum Region {
  * never migrated. Keeping both lists explicit rather than deriving them from
  * the env is what stops a stray variable from switching that on.
  */
-export type ServedRegion = Region.EU | Region.NA | Region.ASIA | Region.CN;
+export type ServedRegion = Region.EU | Region.NA | Region.ASIA;
 
-export const REGIONS: ServedRegion[] = [
-  Region.EU,
-  Region.NA,
-  Region.ASIA,
-  Region.CN,
-];
+export const REGIONS: ServedRegion[] = [Region.EU, Region.NA, Region.ASIA];
 
 /**
  * Narrows to a region we SERVE, which is what every caller actually wants: it
  * tests membership of `REGIONS`, so proving `Region` would be too weak a claim
- * (it would admit `Region.RU`, which this returns false for).
+ * (it would admit `Region.CN` and `Region.RU`, which this returns false for).
  */
 export function isRegion(value: string): value is ServedRegion {
   return (REGIONS as readonly string[]).includes(value);

@@ -1287,9 +1287,6 @@ class OgClient {
   get asia(): OgRegionClient {
     return this.region(Region.ASIA);
   }
-  get cn(): OgRegionClient {
-    return this.region(Region.CN);
-  }
 }
 
 type StreamersNamespace = {
@@ -1374,10 +1371,6 @@ export class Unicum {
   /** The ASIA region. */
   get asia(): RegionClient {
     return this.region(Region.ASIA);
-  }
-  /** The CN region. */
-  get cn(): RegionClient {
-    return this.region(Region.CN);
   }
 
   /** Send feedback */

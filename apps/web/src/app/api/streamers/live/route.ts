@@ -16,9 +16,10 @@ export async function GET(...args: Parameters<typeof GET__perf>) {
 async function GET__perf() {
   const results = await getCachedLiveStreamers();
   // The payload carries `Region`, the documented response only the regions we
-  // serve. Identical sets until Russia was declared, so this narrowing is what
-  // that declaration costs at the boundary, and it is safe for the same reason
-  // the realm is unreachable: nothing produces a `ru` row.
+  // serve. Identical sets until China and Russia were declared, so this
+  // narrowing is what declaring a realm before serving it costs at the
+  // boundary, and it is safe for the same reason those realms are unreachable:
+  // nothing produces a `cn` or a `ru` row.
   return jsonResponse(LiveStreamersResponse, {
     results: results as LiveStreamersPayload["results"],
   });

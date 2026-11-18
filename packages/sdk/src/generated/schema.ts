@@ -3466,8 +3466,11 @@ export interface components {
         };
         /** @description Tracker coverage for one region: row counts, refresh-policy health, 30-day discovery/snapshot trends and infrastructure size/cost. */
         Coverage: {
-            /** @enum {string} */
-            region: "eu" | "na" | "asia" | "cn";
+            /**
+             * @description Game server region.
+             * @enum {string}
+             */
+            region: "eu" | "na" | "asia";
             /**
              * Format: date-time
              * @description When these figures were measured.
@@ -3536,8 +3539,11 @@ export interface components {
         };
         /** @description Tracker coverage for one region: row counts, refresh-policy health, 30-day discovery/snapshot trends and infrastructure size/cost. */
         CoverageResponse: {
-            /** @enum {string} */
-            region: "eu" | "na" | "asia" | "cn";
+            /**
+             * @description Game server region.
+             * @enum {string}
+             */
+            region: "eu" | "na" | "asia";
             /**
              * Format: date-time
              * @description When these figures were measured.
@@ -3948,8 +3954,11 @@ export interface components {
         };
         /** @description A tracked player currently live on Twitch, with ratings. */
         LiveStreamer: {
-            /** @enum {string} */
-            region: "eu" | "na" | "asia" | "cn";
+            /**
+             * @description Game server region.
+             * @enum {string}
+             */
+            region: "eu" | "na" | "asia";
             accountId: number;
             nickname: string;
             clanTag: string | null;
@@ -3973,8 +3982,11 @@ export interface components {
             thumbnailUrl: string;
             /** @description Every WoT account linked to this channel. The fields above describe the one the card shows, which is the most active of them. Absent from a snapshot published before this field existed. */
             accounts?: {
-                /** @enum {string} */
-                region: "eu" | "na" | "asia" | "cn";
+                /**
+                 * @description Game server region.
+                 * @enum {string}
+                 */
+                region: "eu" | "na" | "asia";
                 accountId: number;
             }[];
         };
@@ -4580,7 +4592,7 @@ export interface components {
         MapRatingMeResponse: {
             signedIn: boolean;
             /** @description The server the caller votes on, read from their own account rather than from the path. Null when signed out. */
-            votingRegion: ("eu" | "na" | "asia" | "cn") | null;
+            votingRegion: ("eu" | "na" | "asia") | null;
             eligible: boolean;
             /** @description Why the caller may not rate a map yet. Only `no_record` and `too_few_battles` are reachable here: `never_played` would need a per-arena record nobody publishes. */
             block: components["schemas"]["ratingBlockField"] | null;
@@ -4681,7 +4693,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             overall: number;
             fun: number;
             /** @description Lifetime battles on the author's account. */
@@ -5008,7 +5020,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /** @description How far back the battles are counted. */
             windowDays: number;
             /** @description One row per (mode, tier) holding enough records to read, highest tier first. Compare modes within a tier: a vehicle earns by its tier and the modes do not share one. */
@@ -5025,7 +5037,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /** @description How far back the battles are counted. */
             windowDays: number;
             /** @description One row per (mode, tier) holding enough records to read, highest tier first. Compare modes within a tier: a vehicle earns by its tier and the modes do not share one. */
@@ -5357,7 +5369,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /**
              * @description The window every count in the payload was measured over.
              * @enum {string}
@@ -5385,7 +5397,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /**
              * @description The window every count in the payload was measured over.
              * @enum {string}
@@ -5675,7 +5687,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /** @description Battles an account needs before it counts towards the histograms. */
             minBattles: number;
             /** @description Accounts that met the threshold. */
@@ -5703,7 +5715,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /** @description Battles an account needs before it counts towards the histograms. */
             minBattles: number;
             /** @description Accounts that met the threshold. */
@@ -6372,7 +6384,7 @@ export interface components {
             name: string;
             anonymous: boolean;
             /** @description Realm the supporter's account lives on, so their name can link to their profile. Null for an anonymous supporter, and for an account whose Wargaming link cannot be read: either way the name renders as plain text. */
-            region: ("eu" | "na" | "asia" | "cn") | null;
+            region: ("eu" | "na" | "asia") | null;
         };
         /** @description A clan that current members previously belonged to. */
         PreviousClan: {
@@ -6516,7 +6528,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             current: number | null;
             /** @description Highest total inside the range. */
             peak: {
@@ -6537,7 +6549,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             votes: number;
             overall: number | null;
             fun: number | null;
@@ -6737,7 +6749,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /**
              * @description The range this payload covers.
              * @enum {string}
@@ -6771,7 +6783,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /**
              * @description The range this payload covers.
              * @enum {string}
@@ -7576,7 +7588,7 @@ export interface components {
         TankRatingMeResponse: {
             signedIn: boolean;
             /** @description The server the caller votes on, read from their own account rather than from the path. Null when signed out. */
-            votingRegion: ("eu" | "na" | "asia" | "cn") | null;
+            votingRegion: ("eu" | "na" | "asia") | null;
             eligible: boolean;
             block: components["schemas"]["ratingBlockField"] | null;
             /** @description Battles on the tank an account needs before it may rate it. */
@@ -7657,7 +7669,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             overall: number;
             fun: number;
             /** @description The author's battles on this tank when they wrote it. */
@@ -7935,7 +7947,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /** @description Battles a player needs on a vehicle before it counts towards their tiers, so the grid describes the tiers as played by the people who play them. */
             minBattles: number;
             /** @description One grid per rating metric, so a reader's chosen metric is served rather than one being picked for them. */
@@ -7977,7 +7989,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             /** @description Battles a player needs on a vehicle before it counts towards their tiers, so the grid describes the tiers as played by the people who play them. */
             minBattles: number;
             /** @description One grid per rating metric, so a reader's chosen metric is served rather than one being picked for them. */
@@ -8408,7 +8420,7 @@ export interface components {
              * @description Game server region.
              * @enum {string}
              */
-            region: "eu" | "na" | "asia" | "cn";
+            region: "eu" | "na" | "asia";
             id: number;
             tag: string;
             name: string;
@@ -8533,7 +8545,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8562,7 +8574,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8597,7 +8609,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8623,7 +8635,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8646,7 +8658,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8672,7 +8684,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8702,7 +8714,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8730,7 +8742,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8756,7 +8768,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8784,7 +8796,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8807,7 +8819,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8833,7 +8845,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -8858,7 +8870,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.
                  * @example 123
@@ -8886,7 +8898,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.
                  * @example 123
@@ -8914,7 +8926,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -8944,7 +8956,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -8988,7 +9000,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9016,7 +9028,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9053,7 +9065,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9081,7 +9093,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9109,7 +9121,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9137,7 +9149,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9168,7 +9180,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9198,7 +9210,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9228,7 +9240,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9261,7 +9273,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9294,7 +9306,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9325,7 +9337,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -9349,7 +9361,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9378,7 +9390,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9408,7 +9420,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9441,7 +9453,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9467,7 +9479,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9490,7 +9502,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9537,7 +9549,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9563,7 +9575,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9586,7 +9598,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9614,7 +9626,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9642,7 +9654,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9670,7 +9682,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9698,7 +9710,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9726,7 +9738,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9754,7 +9766,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9782,7 +9794,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9810,7 +9822,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9838,7 +9850,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9868,7 +9880,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -9892,7 +9904,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9921,7 +9933,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9944,7 +9956,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9967,7 +9979,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -9990,7 +10002,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10016,7 +10028,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10039,7 +10051,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10065,7 +10077,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10088,7 +10100,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10120,7 +10132,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10143,7 +10155,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10166,7 +10178,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10193,7 +10205,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10216,7 +10228,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10239,7 +10251,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10262,7 +10274,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10285,7 +10297,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10316,7 +10328,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10344,7 +10356,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10376,7 +10388,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10404,7 +10416,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10436,7 +10448,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10464,7 +10476,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10492,7 +10504,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10523,7 +10535,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10551,7 +10563,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10579,7 +10591,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10607,7 +10619,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10635,7 +10647,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10663,7 +10675,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -10744,7 +10756,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10770,7 +10782,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10816,7 +10828,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10829,7 +10841,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10865,7 +10877,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -10897,7 +10909,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11090,7 +11102,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11146,7 +11158,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11169,7 +11181,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11192,7 +11204,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11215,7 +11227,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11238,7 +11250,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11268,7 +11280,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11364,7 +11376,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11390,7 +11402,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11416,7 +11428,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
             };
             cookie?: never;
         };
@@ -11439,7 +11451,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -11467,7 +11479,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11495,7 +11507,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11523,7 +11535,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11551,7 +11563,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11583,7 +11595,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11611,7 +11623,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11639,7 +11651,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11671,7 +11683,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11699,7 +11711,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11727,7 +11739,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -11755,7 +11767,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tournament id.
                  * @example 123
@@ -11783,7 +11795,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tournament id.
                  * @example 123
@@ -11844,7 +11856,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Clan tag.
                  * @example FAME
@@ -11872,7 +11884,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Map slug (e.g. prokhorovka).
                  * @example prokhorovka
@@ -11900,7 +11912,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Player nickname.
                  * @example Animal
@@ -11928,7 +11940,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tank slug (e.g. is-7).
                  * @example is-7
@@ -11956,7 +11968,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tournament id.
                  * @example 123
@@ -11984,7 +11996,7 @@ export interface operations {
             header?: never;
             path: {
                 /** @example eu */
-                region: "eu" | "na" | "asia" | "cn";
+                region: "eu" | "na" | "asia";
                 /**
                  * @description Tournament id.
                  * @example 123

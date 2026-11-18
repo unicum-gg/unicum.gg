@@ -1,9 +1,10 @@
 // Co-located response schema (`.api.ts` suffix is load-bearing for the generator).
 import { z } from "zod";
+import { regionPath } from "@/services/openapi/schemas";
 
 const liveStreamer = z
   .object({
-    region: z.enum(["eu", "na", "asia", "cn"]),
+    region: regionPath,
     accountId: z.number(),
     nickname: z.string(),
     clanTag: z.string().nullable(),
@@ -26,7 +27,7 @@ const liveStreamer = z
     accounts: z
       .array(
         z.object({
-          region: z.enum(["eu", "na", "asia", "cn"]),
+          region: regionPath,
           accountId: z.number(),
         }),
       )
