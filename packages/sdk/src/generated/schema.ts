@@ -2799,6 +2799,8 @@ export interface components {
                 nation: string;
                 tag: string;
                 slug: string | null;
+                /** @description Exists only inside an event mode, so no player has a published record on it. */
+                isEvent: boolean;
             } | null;
             /** @description Every tank this vehicle fought in, when it was more than one (Frontline respawns). `tank` is then only the first, and `own` and `rating` cover all of them. */
             lineup?: components["schemas"]["BattleLineupTank"][];
@@ -2980,6 +2982,8 @@ export interface components {
             tag: string;
             /** @description Our slug for the vehicle page, null when it has none. */
             slug: string | null;
+            /** @description Exists only inside an event mode, so no player has a published record on it. */
+            isEvent: boolean;
         };
         /** @description One vehicle's whole battle. */
         BattleVehicle: {
@@ -3970,7 +3974,7 @@ export interface components {
             /** @description Every WoT account linked to this channel. The fields above describe the one the card shows, which is the most active of them. Absent from a snapshot published before this field existed. */
             accounts?: {
                 /** @enum {string} */
-                region: "eu" | "na" | "asia";
+                region: "eu" | "na" | "asia" | "cn";
                 accountId: number;
             }[];
         };
@@ -5115,6 +5119,8 @@ export interface components {
             videos: components["schemas"]["videoBattleWithTank"][];
             ownedIds: number[];
         };
+        /** @description Rows to skip, for paging through a board. */
+        offsetField: number;
         /** @description A 1200×630 PNG stats card. */
         ogImageResponse: string;
         /** @description A player who lost their place on the board this season. */
@@ -7995,6 +8001,7 @@ export interface components {
         TopPlayersResponse: {
             results: components["schemas"]["PlayerSummary"][];
             computed_at: string | null;
+            total?: number;
         };
         topTankPlayer: {
             account_id: number;
@@ -8579,6 +8586,7 @@ export interface operations {
                 min_tier?: components["schemas"]["minTierField"];
                 /** @description Maximum number of rows to return. Out-of-range values are clamped. */
                 limit?: number;
+                offset?: components["schemas"]["offsetField"];
                 metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
                 lang?: components["schemas"]["playerLangField"];
                 /** @deprecated */
