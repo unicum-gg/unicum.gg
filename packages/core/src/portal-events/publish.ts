@@ -4,6 +4,7 @@ import { db } from "@unicum.gg/core/db";
 import { botFetch, discordBotEnabled } from "@unicum.gg/core/discord";
 import {
   describeAnnouncement,
+  editAnnouncement,
   postAnnouncement,
 } from "@unicum.gg/core/discord/announce";
 import {
@@ -81,25 +82,32 @@ export async function bannerImage(url: string | null): Promise<string | null> {
   }
 }
 
+type EventSync = {
+  eventId: string | null;
+  /** The existing event was rewritten: the entry changed since it was made. */
+  rewritten: boolean;
+};
+
 /** Create the entry's scheduled event, or rewrite it when the entry changed. */
 async function syncEvent(
   group: PortalEventGroup,
   now: Date,
   dry: boolean,
   log: string[],
-): Promise<string | null> {
+): Promise<EventSync> {
   const guild = env.DISCORD_GUILD_ID;
   const existing = group.rows.find(({ row }) => row.discordEventId)?.row.discordEventId ?? null;
-  if (!eventDue(group, now)) return existing;
+  const unchanged = { eventId: existing, rewritten: false };
+  if (!eventDue(group, now)) return unchanged;
   const hash = eventHash(group);
   const synced = group.rows.every(({ row }) => row.discordSyncedHash === hash);
-  if (existing && synced) return existing;
+  if (existing && synced) return unchanged;
 
   if (!existing) {
     const body = eventBody(group, now);
     if (dry) {
       log.push(`create event: ${body.name}\n  ${body.scheduled_start_time} → ${body.scheduled_end_time}\n  ${body.description.replaceAll("\n", "\n  ")}`);
-      return null;
+      return unchanged;
     }
     const created = await botFetch<{ id: string }>(`/guilds/${guild}/scheduled-events`, {
       method: "POST",
@@ -107,16 +115,16 @@ async function syncEvent(
     });
     if (!created?.id) {
       log.push(`event not created: ${body.name}`);
-      return null;
+      return unchanged;
     }
     await updateRows(group, { discordEventId: created.id, discordSyncedHash: hash });
     log.push(`created event ${created.id}: ${body.name}`);
-    return created.id;
+    return { eventId: created.id, rewritten: false };
   }
 
   if (dry) {
     log.push(`update event ${existing}: ${eventBody(group, now).name}`);
-    return existing;
+    return unchanged;
   }
   const current = await botFetch<{ status: number }>(
     `/guilds/${guild}/scheduled-events/${existing}`,
@@ -125,29 +133,47 @@ async function syncEvent(
     // Deleted by a moderator, or Discord did not answer. Recreating it would
     // undo a deliberate removal, so the entry is left as it is.
     log.push(`event ${existing} unreachable, left alone`);
-    return existing;
+    return unchanged;
   }
   const updated = await botFetch(`/guilds/${guild}/scheduled-events/${existing}`, {
     method: "PATCH",
     body: JSON.stringify(eventBody(group, now, { started: current.status === EVENT_ACTIVE })),
   });
-  if (updated) {
-    await updateRows(group, { discordSyncedHash: hash });
-    log.push(`updated event ${existing}`);
-  }
-  return existing;
+  if (!updated) return unchanged;
+  await updateRows(group, { discordSyncedHash: hash });
+  log.push(`updated event ${existing}`);
+  return { eventId: existing, rewritten: true };
 }
 
-/** Post the entry's card, once. */
+/**
+ * Post the entry's card, once, and rewrite it whenever the event was: a region
+ * read later than the others changes the regions the card names (Advent
+ * Calendar 2026 went out as NA alone at 14:12, while the EU capture was held
+ * by the portal's shield until 18:12).
+ */
 async function syncCard(
   group: PortalEventGroup,
-  eventId: string | null,
+  { eventId, rewritten }: EventSync,
   now: Date,
   dry: boolean,
   log: string[],
 ): Promise<void> {
   const channel = env.DISCORD_EVENTS_CHANNEL_ID;
   if (!channel) return;
+  const posted = group.rows.find(({ row }) => row.discordMessageId)?.row.discordMessageId;
+  if (posted) {
+    if (!rewritten || dry) return;
+    const card = eventAnnouncement(group, {
+      pingRoleId: env.DISCORD_EVENTS_ROLE_ID ?? null,
+      eventUrl: eventId ? eventUrl(eventId) : null,
+    });
+    if (await editAnnouncement(channel, posted, card)) {
+      // A region read after the card carries no message id of its own yet.
+      await updateRows(group, { discordMessageId: posted });
+      log.push(`edited card ${posted}: ${group.lead.title}`);
+    }
+    return;
+  }
   if (group.rows.some(({ row }) => row.discordMessageId !== null)) return;
   if (now.getTime() - group.lead.startAt.getTime() > CARD_MAX_LATE_MS) {
     if (!dry) await updateRows(group, { discordMessageId: NOT_ANNOUNCED });
@@ -182,8 +208,8 @@ export async function publishPortalEvents({
   const now = new Date();
   for (const group of await readOpenPortalEventGroups(now)) {
     try {
-      const eventId = await syncEvent(group, now, dry, log);
-      await syncCard(group, eventId, now, dry, log);
+      const event = await syncEvent(group, now, dry, log);
+      await syncCard(group, event, now, dry, log);
     } catch (err) {
       log.push(`failed: ${group.lead.title} (${String(err)})`);
     }

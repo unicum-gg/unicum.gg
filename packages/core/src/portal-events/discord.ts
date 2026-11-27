@@ -187,11 +187,13 @@ export function eventAnnouncement(
         },
         title: clamp(lead.title, 256),
         url: lead.link,
+        // The short form (`f`, no weekday): the long one wraps in a half-width
+        // field, leaving the hour alone on a line of its own.
         fields: point
-          ? [{ name: "When", value: `<t:${start}:F>\n<t:${start}:R>`, inline: true }]
+          ? [{ name: "When", value: `<t:${start}:f>\n<t:${start}:R>`, inline: true }]
           : [
-              { name: "Starts", value: `<t:${start}:F>\n<t:${start}:R>`, inline: true },
-              { name: "Ends", value: `<t:${end}:F>\n<t:${end}:R>`, inline: true },
+              { name: "Starts", value: `<t:${start}:f>\n<t:${start}:R>`, inline: true },
+              { name: "Ends", value: `<t:${end}:f>\n<t:${end}:R>`, inline: true },
             ],
         ...(lead.banner ? { image: { url: lead.banner } } : {}),
         footer: { text: "Source: official Wargaming calendar" },

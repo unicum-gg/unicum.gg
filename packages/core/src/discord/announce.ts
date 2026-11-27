@@ -133,6 +133,22 @@ function buttonRow(
   ];
 }
 
+/** The card's message body, shared by the post and the edit. */
+function cardBody(announcement: Announcement) {
+  const role = announcement.pingRoleId ?? null;
+  return {
+    content:
+      [role ? `<@&${role}>` : "", announcement.content ?? ""]
+        .filter(Boolean)
+        .join(" ") || undefined,
+    embeds: announcement.embeds,
+    components: buttonRow(announcement.buttons ?? []),
+    // Only the channel's own role may ping: an entry quoting `@here` from a
+    // release note must stay text.
+    allowed_mentions: { parse: [], roles: role ? [role] : [] },
+  };
+}
+
 /**
  * Post an announcement: the card, its publication to the servers following the
  * channel, and the thread.
@@ -147,23 +163,9 @@ export async function postAnnouncement(
   channelId: string,
   announcement: Announcement,
 ): Promise<string | null> {
-  const role = announcement.pingRoleId ?? null;
   const message = await botFetch<{ id: string }>(
     `/channels/${channelId}/messages`,
-    {
-      method: "POST",
-      body: JSON.stringify({
-        content:
-          [role ? `<@&${role}>` : "", announcement.content ?? ""]
-            .filter(Boolean)
-            .join(" ") || undefined,
-        embeds: announcement.embeds,
-        components: buttonRow(announcement.buttons ?? []),
-        // Only the channel's own role may ping: an entry quoting `@here` from a
-        // release note must stay text.
-        allowed_mentions: { parse: [], roles: role ? [role] : [] },
-      }),
-    },
+    { method: "POST", body: JSON.stringify(cardBody(announcement)) },
   );
   if (!message?.id) return null;
 
@@ -212,6 +214,24 @@ export async function postAnnouncement(
     }
   }
   return message.id;
+}
+
+/**
+ * Rewrite a posted card, for an announcement whose subject changed after it
+ * went out. An edit pings nobody, and Discord carries it to the servers
+ * following the channel. The thread is left as it is. False when Discord did
+ * not take it.
+ */
+export async function editAnnouncement(
+  channelId: string,
+  messageId: string,
+  announcement: Announcement,
+): Promise<boolean> {
+  const edited = await botFetch(`/channels/${channelId}/messages/${messageId}`, {
+    method: "PATCH",
+    body: JSON.stringify(cardBody(announcement)),
+  });
+  return edited !== null;
 }
 
 /**
