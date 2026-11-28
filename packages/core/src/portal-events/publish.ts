@@ -137,7 +137,13 @@ async function syncEvent(
   }
   const updated = await botFetch(`/guilds/${guild}/scheduled-events/${existing}`, {
     method: "PATCH",
-    body: JSON.stringify(eventBody(group, now, { started: current.status === EVENT_ACTIVE })),
+    body: JSON.stringify(
+      eventBody(group, now, {
+        started: current.status === EVENT_ACTIVE,
+        // An event made before its article answered has no cover yet.
+        image: await bannerImage(group.lead.banner),
+      }),
+    ),
   });
   if (!updated) return unchanged;
   await updateRows(group, { discordSyncedHash: hash });

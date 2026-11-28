@@ -124,19 +124,28 @@ function eventDescription(group: PortalEventGroup): string {
  */
 export function eventHash(group: PortalEventGroup): string {
   const { start, end } = eventWindow(group);
-  return createHash("sha1")
-    .update(
-      [
-        eventName(group),
-        start.toISOString(),
-        end.toISOString(),
-        group.lead.link,
-        group.regions.join(),
-        calendarPageUrl(group),
-      ].join("|"),
-    )
-    .digest("hex");
+  const parts = [
+    eventName(group),
+    start.toISOString(),
+    end.toISOString(),
+    group.lead.link,
+    group.regions.join(),
+    calendarPageUrl(group),
+  ];
+  // Only while the article is missing, so the entries already published keep
+  // their hash: the day it answers, the event is rewritten and its card edited
+  // to link it.
+  if (!articlePublished(group)) parts.push("article-missing");
+  return createHash("sha1").update(parts.join("|")).digest("hex");
 }
+
+/**
+ * Whether the entry's article answers. The banner is read from it, and stays
+ * null until it does: Wargaming puts an entry on the widget before its article
+ * is out of draft (the Festive Token Store's 404ed on all three portals on
+ * 2026-11-28, two days before it began), and a read that failed is tried again every hour.
+ */
+export const articlePublished = (group: PortalEventGroup) => group.lead.banner !== null;
 
 /**
  * The scheduled event's body. `image` is the banner as a data URI, sent on
@@ -177,6 +186,8 @@ export function eventAnnouncement(
   const start = stamp(lead.startAt);
   const end = stamp(lead.endAt);
   const point = lead.endAt.getTime() - lead.startAt.getTime() < POINT_ENTRY_MS;
+  // No link to an article still in draft: the card is edited once it answers.
+  const article = articlePublished(group) ? lead.link : null;
   return {
     pingRoleId,
     embeds: [
@@ -186,7 +197,7 @@ export function eventAnnouncement(
           name: `${emoji(lead.icon)} ${lead.category.toUpperCase()} · ${regionsLabel(group.regions)}`,
         },
         title: clamp(lead.title, 256),
-        url: lead.link,
+        ...(article ? { url: article } : {}),
         // The short form (`f`, no weekday): the long one wraps in a half-width
         // field, leaving the hour alone on a line of its own.
         fields: point
@@ -200,7 +211,7 @@ export function eventAnnouncement(
       },
     ],
     buttons: [
-      { label: "Read the news", url: lead.link },
+      ...(article ? [{ label: "Read the news", url: article }] : []),
       ...(eventUrl ? [{ label: "Event", url: eventUrl }] : []),
       { label: "Calendar", url: calendarPageUrl(group) },
     ],
