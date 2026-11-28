@@ -19,7 +19,7 @@ import {
   LATE_START_MS,
 } from "./discord";
 import { bannerImage, EVENT_ACTIVE } from "./publish";
-import { articleSlug } from "./article-slug";
+import { sameEntry } from "./article-slug";
 
 /**
  * The monthly articles' entries as Discord scheduled events, all-day.
@@ -67,7 +67,7 @@ async function readMonthlyGroups(now: Date): Promise<{ groups: MonthlyGroup[]; t
     const [rows, widgetRows] = await Promise.all([
       db.select().from(table).where(and(isNull(table.removedAt), gte(table.endDate, today))),
       db
-        .select({ link: widget.link, startAt: widget.startAt, endAt: widget.endAt })
+        .select({ link: widget.link, title: widget.title, start: widget.startAt, end: widget.endAt })
         .from(widget)
         .where(isNull(widget.supersededAt)),
     ]);
@@ -75,12 +75,8 @@ async function readMonthlyGroups(now: Date): Promise<{ groups: MonthlyGroup[]; t
       if (!PUBLISHED.has(calendarKind(row.icon))) continue;
       const start = utcDay(row.startDate);
       const end = new Date(utcDay(row.endDate).getTime() + DAY_MS);
-      const slug = articleSlug(row.link);
       // The widget publishes this one already, with its times.
-      if (
-        slug &&
-        widgetRows.some((w) => articleSlug(w.link) === slug && w.startAt < end && w.endAt > start)
-      ) {
+      if (widgetRows.some((w) => sameEntry(w, { link: row.link, title: row.title, start, end }))) {
         if (row.discordEventId) twins.push({ region, row });
         continue;
       }

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { APP_IDENTITY } from "@unicum.gg/shared";
+import { APP_IDENTITY, CalendarKind, calendarKind } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
 import type { Announcement } from "@unicum.gg/core/discord/announce";
 import { clamp } from "@unicum.gg/core/discord/announce";
@@ -71,9 +71,12 @@ export function eventWindow(group: PortalEventGroup): { start: Date; end: Date }
 /**
  * Whether the event should exist yet. Everything else is created the hour it is
  * read, which is the notice the community gets; a Battle Pass waits until a day
- * before its last week.
+ * before its last week, and a Special never has one: it is a sale or a partner
+ * offer (Black Friday, WoT Salute), which the card is enough for and the monthly
+ * articles' events leave out for the same reason.
  */
 export function eventDue(group: PortalEventGroup, now: Date): boolean {
+  if (calendarKind(group.lead.icon) === CalendarKind.Specials) return false;
   if (group.lead.icon !== LONG_ENTRY_ICON) return true;
   return eventWindow(group).start.getTime() - now.getTime() <= DAY_MS;
 }

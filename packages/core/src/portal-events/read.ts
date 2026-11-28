@@ -6,7 +6,7 @@ import {
 import type { Region } from "@unicum.gg/wargaming";
 import { asc, isNull, min } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { articleSlug } from "./article-slug";
+import { sameEntry } from "./article-slug";
 
 export enum PortalCalendarSource {
   /** The home page widget, dated to the minute. */
@@ -120,16 +120,11 @@ export async function readPortalCalendar(region: Region): Promise<PortalCalendar
   for (const row of distinctMonthly(monthlyRows)) {
     const start = utcDay(row.startDate);
     const end = new Date(utcDay(row.endDate).getTime() + DAY_MS);
-    const slug = articleSlug(row.link);
-    const twin = slug
-      ? entries.find(
-          (e) =>
-            e.source === PortalCalendarSource.Widget &&
-            articleSlug(e.link) === slug &&
-            e.start < end &&
-            e.end > start,
-        )
-      : undefined;
+    const twin = entries.find(
+      (e) =>
+        e.source === PortalCalendarSource.Widget &&
+        sameEntry(e, { link: row.link, title: row.title, start, end }),
+    );
     if (twin) {
       twin.descriptions = { ...row.descriptions, ...twin.descriptions };
       twin.banner ??= absoluteImage(row.image);

@@ -31,3 +31,25 @@ export function articleSlug(linkOrPath: string | null): string | null {
   if (!segments.includes("news") || !slug || slug.toLowerCase() === "placeholder") return null;
   return slug;
 }
+
+/** A title as compared across the two sources: case, punctuation and spacing
+ * are the editors' and differ between them. */
+const titleKey = (title: string) =>
+  title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+type Dated = { link: string | null; title: string; start: Date; end: Date };
+
+/**
+ * Whether a widget entry and a monthly entry are one entry: their dates overlap,
+ * and they point at the same article or carry the same title. The title is
+ * needed because the two do not always link the same article either: the
+ * Festive Token Store of 2026 was `festive-token-store-winter-2026` in the
+ * monthly article and `tankmas-festive-token-store-winter-2026` (a 404) in the
+ * widget, and went out on Discord twice.
+ */
+export function sameEntry(a: Dated, b: Dated): boolean {
+  if (!(a.start < b.end && a.end > b.start)) return false;
+  const slug = articleSlug(a.link);
+  if (slug && slug === articleSlug(b.link)) return true;
+  return titleKey(a.title) === titleKey(b.title);
+}
