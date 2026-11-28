@@ -19,7 +19,7 @@ import {
   LATE_START_MS,
 } from "./discord";
 import { bannerImage, EVENT_ACTIVE } from "./publish";
-import { sameEntry } from "./article-slug";
+import { sameEntry, titleKey } from "./article-slug";
 
 /**
  * The monthly articles' entries as Discord scheduled events, all-day.
@@ -47,19 +47,21 @@ const utcDay = (date: string) => new Date(`${date}T00:00:00Z`);
 type Twin = { region: Region; row: PortalMonthlyEventRow };
 
 type MonthlyGroup = {
-  /** Start, end and title: what makes two regions' rows one entry. */
   key: string;
   regions: Region[];
+  /** The latest article's row: the editors touched it last. */
   lead: PortalMonthlyEventRow;
   /** Every row of the entry, repeats in later months included. */
   rows: { region: Region; row: PortalMonthlyEventRow }[];
+  /** Each region's dates, from its latest article. */
+  spans: Map<Region, PortalMonthlyEventRow>;
 };
 
 /** The entries to publish: open, of a published kind, not already a widget
  * entry, one per entry across regions and months. */
 async function readMonthlyGroups(now: Date): Promise<{ groups: MonthlyGroup[]; twins: Twin[] }> {
   const today = now.toISOString().slice(0, 10);
-  const groups = new Map<string, MonthlyGroup>();
+  const candidates: { region: Region; row: PortalMonthlyEventRow }[] = [];
   const twins: Twin[] = [];
   for (const region of REGIONS) {
     const table = portalMonthlyEventsByRegion[region];
@@ -80,28 +82,55 @@ async function readMonthlyGroups(now: Date): Promise<{ groups: MonthlyGroup[]; t
         if (row.discordEventId) twins.push({ region, row });
         continue;
       }
-      const key = `${row.startDate}|${row.title}`;
-      const group = groups.get(key);
-      if (!group) {
-        groups.set(key, { key, regions: [region], lead: row, rows: [{ region, row }] });
-        continue;
-      }
-      if (!group.regions.includes(region)) group.regions.push(region);
-      group.rows.push({ region, row });
-      // The latest article's copy leads: the editors touched it last.
-      if (row.period > group.lead.period) group.lead = row;
+      candidates.push({ region, row });
     }
   }
-  return { groups: [...groups.values()], twins };
+  // One entry is one title over overlapping days, whatever day each region
+  // starts it on: the December 2026 articles started Winter Raid on the 10th
+  // on EU and the 11th on NA, and keyed on the start it went out twice. The
+  // dates are days, so the event spans both and its description says which is
+  // whose. The widget's entries stay apart, since they carry real times.
+  candidates.sort((a, b) => a.row.startDate.localeCompare(b.row.startDate));
+  const groups: (MonthlyGroup & { from: string; to: string })[] = [];
+  for (const { region, row } of candidates) {
+    const key = titleKey(row.title);
+    let group = groups.find(
+      (g) => g.key === key && row.startDate <= g.to && row.endDate >= g.from,
+    );
+    if (!group) {
+      group = { key, regions: [], lead: row, rows: [], spans: new Map(), from: row.startDate, to: row.endDate };
+      groups.push(group);
+    }
+    if (row.endDate > group.to) group.to = row.endDate;
+    if (!group.regions.includes(region)) group.regions.push(region);
+    group.rows.push({ region, row });
+    const span = group.spans.get(region);
+    if (!span || row.period > span.period) group.spans.set(region, row);
+    if (row.period > group.lead.period) group.lead = row;
+  }
+  for (const group of groups) {
+    group.regions.sort((a, b) => REGIONS.indexOf(a) - REGIONS.indexOf(b));
+  }
+  return { groups, twins };
 }
 
 const regionsLabel = (regions: Region[]) => regions.map((r) => r.toUpperCase()).join(" · ");
 
+/** First and last day across the regions, each read from its latest article. */
+function days(group: MonthlyGroup): { first: string; last: string } {
+  const spans = [...group.spans.values()];
+  return {
+    first: spans.reduce((a, b) => (b.startDate < a ? b.startDate : a), spans[0].startDate),
+    last: spans.reduce((a, b) => (b.endDate > a ? b.endDate : a), spans[0].endDate),
+  };
+}
+
 function window(group: MonthlyGroup, now: Date): { start: Date; end: Date } {
-  const start = utcDay(group.lead.startDate);
+  const { first, last } = days(group);
+  const start = utcDay(first);
   // The last day ends a minute before midnight UTC, so the event reads as the
   // whole day rather than spilling into the next.
-  const end = new Date(utcDay(group.lead.endDate).getTime() + DAY_MS - 60_000);
+  const end = new Date(utcDay(last).getTime() + DAY_MS - 60_000);
   const earliest = new Date(now.getTime() + LATE_START_MS);
   return { start: start < earliest ? earliest : start, end };
 }
@@ -115,8 +144,20 @@ function eventDescription(group: MonthlyGroup): string {
   const { lead } = group;
   const day = (date: string) =>
     utcDay(date).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short" });
-  const dates =
-    lead.startDate === lead.endDate ? day(lead.startDate) : `${day(lead.startDate)} to ${day(lead.endDate)}`;
+  const range = (first: string, last: string) =>
+    first === last ? day(first) : `${day(first)} to ${day(last)}`;
+  const spans = [...group.spans.entries()];
+  const same = spans.every(
+    ([, row]) => row.startDate === spans[0][1].startDate && row.endDate === spans[0][1].endDate,
+  );
+  const dates = same
+    ? range(spans[0][1].startDate, spans[0][1].endDate)
+    : group.regions
+        .map((region) => {
+          const row = group.spans.get(region)!;
+          return `${region.toUpperCase()}: ${range(row.startDate, row.endDate)}`;
+        })
+        .join(" · ");
   const text = lead.descriptions.en?.split("\n\n")[0] ?? "";
   const lines = [
     `${emoji(lead.icon)} ${lead.category} · ${regionsLabel(group.regions)}`,
@@ -132,7 +173,7 @@ function eventDescription(group: MonthlyGroup): string {
 function eventHash(group: MonthlyGroup, now: Date): string {
   const { end } = window(group, now);
   return createHash("sha1")
-    .update([eventName(group), group.lead.startDate, end.toISOString(), group.lead.link ?? "", group.regions.join()].join("|"))
+    .update([eventName(group), eventDescription(group), days(group).first, end.toISOString(), group.lead.link ?? "", group.regions.join()].join("|"))
     .digest("hex");
 }
 
@@ -201,8 +242,14 @@ export async function publishMonthlyEvents({ dry = false }: { dry?: boolean } = 
     }
     try {
       const existing = group.rows.find(({ row }) => row.discordEventId)?.row.discordEventId ?? null;
+      // Regions published apart before they were one entry: their other
+      // events are our own duplicates, not a moderator's deletion to respect.
+      const extras = [
+        ...new Set(group.rows.map(({ row }) => row.discordEventId).filter((id) => id && id !== existing)),
+      ] as string[];
       const hash = eventHash(group, now);
-      if (existing && group.rows.every(({ row }) => row.discordSyncedHash === hash)) continue;
+      if (existing && !extras.length && group.rows.every(({ row }) => row.discordSyncedHash === hash)) continue;
+      if (dry) for (const id of extras) log.push(`delete monthly event ${id}: merged into ${existing}`);
       const body = eventBody(group, now);
       if (dry) {
         log.push(
@@ -232,7 +279,13 @@ export async function publishMonthlyEvents({ dry = false }: { dry?: boolean } = 
         body: JSON.stringify(eventBody(group, now, { started: current.status === EVENT_ACTIVE })),
       });
       if (updated) {
-        await updateRows(group, { discordSyncedHash: hash });
+        // Only once the kept event is known to stand, so a merge never leaves
+        // the entry with none.
+        for (const id of extras) {
+          await botFetch(`/guilds/${guild}/scheduled-events/${id}`, { method: "DELETE" });
+          log.push(`deleted monthly event ${id}: merged into ${existing}`);
+        }
+        await updateRows(group, { discordEventId: existing, discordSyncedHash: hash });
         log.push(`updated monthly event ${existing}`);
       }
     } catch (err) {

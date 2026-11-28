@@ -34,7 +34,7 @@ export function articleSlug(linkOrPath: string | null): string | null {
 
 /** A title as compared across the two sources: case, punctuation and spacing
  * are the editors' and differ between them. */
-const titleKey = (title: string) =>
+export const titleKey = (title: string) =>
   title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 type Dated = { link: string | null; title: string; start: Date; end: Date };
