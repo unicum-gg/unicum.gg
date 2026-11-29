@@ -1,10 +1,9 @@
 import { dateFormat } from "@/lib/format";
 import { getTranslation } from "@/lib/translations.server";
 import { Fragment } from "react";
-import {
-  ChangesDiscordBanner,
-  ChangesFeed,
-} from "@/components/discord/changes-banner";
+import type { Region } from "@unicum.gg/wargaming";
+import { DiscordOffer } from "@/components/discord/offer";
+import { DiscordOfferKind } from "@/components/discord/offer-kind";
 import { MapOverlayPicture, type MapOverlayLayer } from "./overlay-picture";
 import { MinimapRedrawnRow } from "./redrawn-row";
 import { mapName } from "@/components/game-name";
@@ -257,9 +256,11 @@ export async function MapChangesHistory({
   removedAt,
   present,
   legacyMinimaps,
+  region,
   locale,
 }: {
   detail: MapDetail;
+  region: Region;
   versions: MapHistoryVersion[];
   /** The minimaps the archived full clients drew, oldest first. */
   legacyMinimaps?: { version: string; through: string; url: string }[];
@@ -411,7 +412,7 @@ export async function MapChangesHistory({
       />
       <PanelSeparator />
       <Panel>
-        <ChangesDiscordBanner feed={ChangesFeed.Maps} locale={locale} />
+        <DiscordOffer kind={DiscordOfferKind.MapChanges} name="" region={region} />
       </Panel>
     </>
   );

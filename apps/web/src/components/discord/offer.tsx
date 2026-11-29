@@ -12,6 +12,7 @@ import { useHydrated } from "@/hooks/use-hydrated";
 import { usePathname } from "@/hooks/use-pathname";
 import { useTranslation } from "@/hooks/use-translation";
 import { localizePath } from "@/lib/translations";
+import { Interpolate } from "@/components/interpolate";
 import { formatRelative, formatWhen } from "@/components/calendar/format";
 import { DiscordMessagePreview } from "./message-preview";
 import { DiscordOfferKind } from "./offer-kind";
@@ -65,6 +66,26 @@ const EVENT_COLOR: Record<string, string> = {
   yellow: "#f5b82e",
   red: "#ef4444",
 };
+
+/** The changes channels. Their names and the roles' are Discord's, not prose,
+ * so they are filled in rather than handed to the translator. */
+const CHANGES_FEED = {
+  [DiscordOfferKind.TankChanges]: {
+    channel: "#tank-changes",
+    role: "Tank changes",
+    href: APP.EXTERNAL.DISCORD_TANK_CHANGES,
+  },
+  [DiscordOfferKind.MapChanges]: {
+    channel: "#map-changes",
+    role: "Map changes",
+    href: APP.EXTERNAL.DISCORD_MAP_CHANGES,
+  },
+} as const;
+
+const isChangesKind = (
+  kind: DiscordOfferKind,
+): kind is DiscordOfferKind.TankChanges | DiscordOfferKind.MapChanges =>
+  kind === DiscordOfferKind.TankChanges || kind === DiscordOfferKind.MapChanges;
 
 const int = (n: number | null) =>
   n === null ? "-" : Math.round(n).toLocaleString("en-US");
@@ -128,12 +149,24 @@ export function DiscordOffer({
           image={event.banner}
         />
       ) : null
-    ) : kind === DiscordOfferKind.Tank ? (
+    ) : kind === DiscordOfferKind.MapChanges ? (
+      <DiscordMessagePreview
+        color="#0ea5e9"
+        title={t("preview.map-title")}
+        blockTitle="🗺️ Himmelsdorf"
+        block={[
+          { sign: "+", text: "Onslaught            mode added" },
+          { sign: " ", text: "Base · team 1        moved 40 m north" },
+          { sign: "-", text: "Play area            1000 → 900 m" },
+        ]}
+      />
+    ) : kind === DiscordOfferKind.Tank ||
+      kind === DiscordOfferKind.TankChanges ? (
       <DiscordMessagePreview
         color="#22c55e"
         title={t("preview.tank-title")}
         description={t("preview.tank-description")}
-        blockTitle={`🟡 ${name}`}
+        blockTitle={`🟡 ${kind === DiscordOfferKind.Tank ? name : "IS-7"}`}
         block={[
           { sign: "+", text: "Reload              10.2 → 9.8 s" },
           { sign: "+", text: "Aiming time          2.3 → 2.1 s" },
@@ -165,7 +198,7 @@ export function DiscordOffer({
             {preview}
           </div>
         ) : null}
-        {kind === DiscordOfferKind.Tank ? (
+        {kind === DiscordOfferKind.Tank || isChangesKind(kind) ? (
           <span className="bg-fd-background/90 text-fd-muted-foreground absolute top-4 right-4 rounded-md px-2 py-0.5 text-xs font-medium sm:right-8">
             {t("example")}
           </span>
@@ -175,7 +208,27 @@ export function DiscordOffer({
         <CtaCard
           className="bg-fd-background/90 backdrop-blur-sm"
           heading={t(`${kind}.heading`, { tank: name, name: tag })}
-          description={t(`${kind}.description`, { tank: name })}
+          description={
+            isChangesKind(kind) ? (
+              <Interpolate
+                template={t(`${kind}.description`)}
+                values={{
+                  channel: (
+                    <span className="font-medium text-fd-foreground">
+                      {CHANGES_FEED[kind].channel}
+                    </span>
+                  ),
+                  role: (
+                    <span className="font-medium text-fd-foreground">
+                      {CHANGES_FEED[kind].role}
+                    </span>
+                  ),
+                }}
+              />
+            ) : (
+              t(`${kind}.description`, { tank: name })
+            )
+          }
         >
           {kind === DiscordOfferKind.OwnProfile ? (
             // A plain anchor: the route hands off to Discord's OAuth, and
@@ -198,9 +251,19 @@ export function DiscordOffer({
               {t("join")}
             </a>
           )}
-          {/* The bot answers lookups; it has nothing to do with the calendar,
-              which reaches other servers by following the channel. */}
-          {kind === DiscordOfferKind.Events ? null : (
+          {/* The bot answers lookups; it has nothing to do with the calendar
+              or the changes feeds, which reach other servers by following the
+              channel, so that is their second ask. */}
+          {isChangesKind(kind) ? (
+            <a
+              href={CHANGES_FEED[kind].href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ color: "secondary" })}
+            >
+              {t("follow", { channel: CHANGES_FEED[kind].channel })}
+            </a>
+          ) : kind === DiscordOfferKind.Events ? null : (
             <Link href={ROUTES.BOT} className={buttonVariants({ color: "secondary" })}>
               {t("add-bot")}
             </Link>

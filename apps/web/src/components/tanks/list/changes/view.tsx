@@ -1,8 +1,6 @@
 import { Interpolate } from "@/components/interpolate";
-import {
-  ChangesDiscordBanner,
-  ChangesFeed,
-} from "@/components/discord/changes-banner";
+import { DiscordOffer } from "@/components/discord/offer";
+import { DiscordOfferKind } from "@/components/discord/offer-kind";
 import { getTranslation } from "@/lib/translations.server";
 import {
   TankChangesFeed,
@@ -76,7 +74,7 @@ export async function TankChangesView({
 
       <PanelSeparator />
       <Panel>
-        <ChangesDiscordBanner feed={ChangesFeed.Tanks} locale={locale} />
+        <DiscordOffer kind={DiscordOfferKind.TankChanges} name="" region={region} />
       </Panel>
       <PanelSeparator />
 

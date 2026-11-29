@@ -50,6 +50,7 @@ async function MapHistoryPage({
 
   return (
     <MapChangesHistory
+      region={region}
       detail={{
         ...detail,
         name: mapName(detail.arenaId, detail.name, tMaps),

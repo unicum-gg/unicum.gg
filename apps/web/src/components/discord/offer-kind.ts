@@ -8,4 +8,8 @@ export enum DiscordOfferKind {
   Player = "player",
   OwnProfile = "own-profile",
   Events = "events",
+  /** The tank changes feed: every buff and nerf, posted to #tank-changes. */
+  TankChanges = "tank-changes",
+  /** The map changes feed, and a map's own history: #map-changes. */
+  MapChanges = "map-changes",
 }
