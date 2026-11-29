@@ -61,16 +61,18 @@ async function GET__perf(
     ? (askedSort as BattleCatalogSort)
     : DEFAULT_BATTLE_CATALOG_SORT;
   const filter = battleFilterFrom(query);
-  // Read whenever they are shown or `latest` has to be resolved against them:
-  // one grouped count over the catalogue.
+  // The versions the filter bar lists, over the whole catalogue.
   const wantsFacets = query.get("facets") === "true";
-  const versions =
-    wantsFacets || query.get("version") === LATEST_BATTLE_VERSION
-      ? await catalogVersions(region)
-      : undefined;
-  if (query.get("version") === LATEST_BATTLE_VERSION && versions?.[0]) {
-    filter.version = versions[0].value;
-  }
+  const wantsLatest = query.get("version") === LATEST_BATTLE_VERSION;
+  // `latest` is the newest update holding battles THIS request can show, so
+  // the other filters scope it: resolved over the whole catalogue, a single
+  // training-room battle of a new update emptied the Random view until a
+  // random battle of that update arrived.
+  const [versions, latest] = await Promise.all([
+    wantsFacets ? catalogVersions(region) : Promise.resolve(undefined),
+    wantsLatest ? catalogVersions(region, filter) : Promise.resolve(undefined),
+  ]);
+  if (latest?.[0]) filter.version = latest[0].value;
 
   const [entries, total, facets] = await Promise.all([
     catalogBattles(region, filter, sort, limit, (page - 1) * limit),

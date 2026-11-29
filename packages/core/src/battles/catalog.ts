@@ -239,16 +239,24 @@ function newestFirst(a: string, b: string): number {
  * version" a reader asks for is the newest one replays exist for, so the day an
  * update lands the catalogue keeps showing the previous one until a battle of
  * the new one has been recorded, rather than an empty list.
+ *
+ * `filter` narrows the count to the battles a request is about (its version
+ * ignored), which is what resolving "latest" needs: newest across the whole
+ * catalogue, one training-room battle of a fresh update made the Random view
+ * open on that update and on nothing at all. Without it, the facet the filter
+ * bar lists.
  */
 export async function catalogVersions(
   region: Region,
+  filter: PlayerBattleFilter = {},
 ): Promise<BattleFacet<string>[]> {
   const table = battlesByRegion[region];
+  const scope: PlayerBattleFilter = { ...filter, version: undefined };
   const rows = (await db.execute(sql`
     SELECT ${battleUpdate(table)} AS version, count(*)::int AS count
     FROM ${recordings(region)}
-    WHERE ${battleWhere(region, {})}
-      AND EXISTS (SELECT 1 FROM ${eligibleLines(region, {})})
+    WHERE ${battleWhere(region, scope)}
+      AND EXISTS (SELECT 1 FROM ${eligibleLines(region, scope)})
     GROUP BY 1
   `)) as unknown as { version: string | null; count: number }[];
   return rows
