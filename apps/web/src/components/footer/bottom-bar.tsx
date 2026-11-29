@@ -12,8 +12,8 @@ import { openCookiePreferences } from "@/lib/cookie-preferences";
 import { styles } from "@/lib/styles";
 
 /**
- * The line under the columns: who owns the page on the left, what the reader can
- * change about it on the right.
+ * The whole footer now that the sidebar carries the site's links: who owns the
+ * page on the left, what the reader can change about it on the right.
  *
  * The three controls are the navbar's own components, not copies. A footer is
  * where a reader lands after a long table, and sending them back to the top to
@@ -25,7 +25,7 @@ export function FooterBottomBar() {
   const { t } = useTranslation("components/footer");
 
   return (
-    <div className="flex flex-col items-center justify-between gap-4 border-t border-fd-border px-4 py-4 text-sm sm:flex-row">
+    <div className="flex flex-col items-center justify-between gap-4 px-4 py-4 text-sm sm:flex-row">
       <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center sm:justify-start sm:text-left">
         <span className={styles.mutedText}>
           © {new Date().getFullYear()} {APP.NAME}
