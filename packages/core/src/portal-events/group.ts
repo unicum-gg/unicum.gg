@@ -20,6 +20,9 @@ export type PortalEventGroup = {
   /** The leading region's row, which the title, link and banner are read from. */
   lead: PortalEventRow;
   rows: { region: Region; row: PortalEventRow }[];
+  /** The article of the monthly entry that is this one, when it answers and
+   * the widget's does not yet (`attachMonthlyLinks`). */
+  monthlyLink?: string | null;
 };
 
 const groupKey = (row: PortalEventRow) =>

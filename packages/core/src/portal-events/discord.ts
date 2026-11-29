@@ -116,7 +116,8 @@ function eventDescription(group: PortalEventGroup): string {
   const lines = [`${emoji(lead.icon)} ${lead.category} · ${regionsLabel(group.regions)}`];
   lines.push(`${utc(lead.startAt)} to ${utc(lead.endAt)}`);
   // An article still in draft 404s: the event is rewritten once it answers.
-  if (articlePublished(group)) lines.push("", "Source: official Wargaming calendar", lead.link);
+  const article = articleLink(group);
+  if (article) lines.push("", "Source: official Wargaming calendar", article);
   lines.push("", `Every event, day by day: ${calendarPageUrl(group)}`);
   return clamp(lines.join("\n"), EVENT_LIMITS.description);
 }
@@ -139,9 +140,9 @@ export function eventHash(group: PortalEventGroup): string {
   // Only while the article is missing, so the entries already published keep
   // their hash: the day it answers, the event is rewritten and its card edited
   // to link it.
-  // "calendar" since the event stopped linking the draft too, so the events
-  // published before that are rewritten once.
-  if (!articlePublished(group)) parts.push("article-missing:calendar");
+  // The link it falls back on, so an article that answers on the monthly side
+  // first rewrites the event once.
+  if (!articlePublished(group)) parts.push(`article-missing:${group.monthlyLink ?? "calendar"}`);
   return createHash("sha1").update(parts.join("|")).digest("hex");
 }
 
@@ -152,6 +153,14 @@ export function eventHash(group: PortalEventGroup): string {
  * 2026-11-28, two days before it began), and a read that failed is tried again every hour.
  */
 export const articlePublished = (group: PortalEventGroup) => group.lead.banner !== null;
+
+/**
+ * The article to link: the widget's once it answers, until then the monthly
+ * entry's when that one does (the Festive Token Store of 2026 was a 404 under
+ * the widget's address and published under the monthly article's), else none.
+ */
+export const articleLink = (group: PortalEventGroup): string | null =>
+  articlePublished(group) ? group.lead.link : (group.monthlyLink ?? null);
 
 /**
  * The scheduled event's body. `image` is the banner as a data URI, sent on
@@ -172,7 +181,7 @@ export function eventBody(
     privacy_level: 2,
     entity_type: 3,
     entity_metadata: {
-      location: clamp(articlePublished(group) ? group.lead.link : calendarPageUrl(group), EVENT_LIMITS.location),
+      location: clamp(articleLink(group) ?? calendarPageUrl(group), EVENT_LIMITS.location),
     },
     ...(started ? {} : { scheduled_start_time: start.toISOString() }),
     scheduled_end_time: window.end.toISOString(),
@@ -195,7 +204,7 @@ export function eventAnnouncement(
   const end = stamp(lead.endAt);
   const point = lead.endAt.getTime() - lead.startAt.getTime() < POINT_ENTRY_MS;
   // No link to an article still in draft: the card is edited once it answers.
-  const article = articlePublished(group) ? lead.link : null;
+  const article = articleLink(group);
   return {
     pingRoleId,
     embeds: [

@@ -130,6 +130,8 @@ export async function readPortalCalendar(region: Region): Promise<PortalCalendar
     if (twin) {
       twin.descriptions = { ...row.descriptions, ...twin.descriptions };
       twin.banner ??= absoluteImage(row.image);
+      // The widget's article still a draft, the monthly one out: the latter.
+      if (!twin.link && row.articleAnswers) twin.link = row.link;
       continue;
     }
     entries.push({

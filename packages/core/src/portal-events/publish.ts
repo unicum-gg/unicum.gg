@@ -1,5 +1,6 @@
-import { env, portalEventsByRegion } from "@unicum.gg/shared";
-import { and, eq } from "drizzle-orm";
+import { env, portalEventsByRegion, portalMonthlyEventsByRegion } from "@unicum.gg/shared";
+import { REGIONS } from "@unicum.gg/wargaming";
+import { and, eq, gte, isNull } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { botFetch, discordBotEnabled } from "@unicum.gg/core/discord";
 import {
@@ -7,7 +8,9 @@ import {
   editAnnouncement,
   postAnnouncement,
 } from "@unicum.gg/core/discord/announce";
+import { sameEntry } from "./article-slug";
 import {
+  articlePublished,
   eventAnnouncement,
   eventBody,
   eventDue,
@@ -202,6 +205,43 @@ async function syncCard(
   }
 }
 
+const DAY_MS = 86_400_000;
+
+/**
+ * Give each entry whose article does not answer yet the monthly article's
+ * link, when the monthly calendar carries the same entry and its article does
+ * answer (`sameEntry`, as the calendar page pairs them).
+ */
+async function attachMonthlyLinks(groups: PortalEventGroup[], now: Date): Promise<void> {
+  const waiting = groups.filter((group) => !articlePublished(group));
+  if (!waiting.length) return;
+  const today = now.toISOString().slice(0, 10);
+  for (const region of REGIONS) {
+    const table = portalMonthlyEventsByRegion[region];
+    const monthly = await db
+      .select({ link: table.link, title: table.title, startDate: table.startDate, endDate: table.endDate })
+      .from(table)
+      .where(and(eq(table.articleAnswers, true), isNull(table.removedAt), gte(table.endDate, today)));
+    for (const group of waiting) {
+      if (group.monthlyLink) continue;
+      const row = group.rows.find((r) => r.region === region)?.row;
+      if (!row) continue;
+      const twin = monthly.find((m) =>
+        sameEntry(
+          { link: row.link, title: row.title, start: row.startAt, end: row.endAt },
+          {
+            link: m.link,
+            title: m.title,
+            start: new Date(`${m.startDate}T00:00:00Z`),
+            end: new Date(new Date(`${m.endDate}T00:00:00Z`).getTime() + DAY_MS),
+          },
+        ),
+      );
+      if (twin?.link) group.monthlyLink = twin.link;
+    }
+  }
+}
+
 /**
  * Publish every open calendar entry to the community server: a scheduled event
  * per entry, and a card in the events channel the first time it is seen.
@@ -212,7 +252,9 @@ export async function publishPortalEvents({
 }: { dry?: boolean } = {}): Promise<string[]> {
   const log: string[] = [];
   const now = new Date();
-  for (const group of await readOpenPortalEventGroups(now)) {
+  const groups = await readOpenPortalEventGroups(now);
+  await attachMonthlyLinks(groups, now);
+  for (const group of groups) {
     try {
       const event = await syncEvent(group, now, dry, log);
       await syncCard(group, event, now, dry, log);
