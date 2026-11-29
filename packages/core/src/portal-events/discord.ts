@@ -115,7 +115,8 @@ function eventDescription(group: PortalEventGroup): string {
   const { lead } = group;
   const lines = [`${emoji(lead.icon)} ${lead.category} · ${regionsLabel(group.regions)}`];
   lines.push(`${utc(lead.startAt)} to ${utc(lead.endAt)}`);
-  lines.push("", "Source: official Wargaming calendar", lead.link);
+  // An article still in draft 404s: the event is rewritten once it answers.
+  if (articlePublished(group)) lines.push("", "Source: official Wargaming calendar", lead.link);
   lines.push("", `Every event, day by day: ${calendarPageUrl(group)}`);
   return clamp(lines.join("\n"), EVENT_LIMITS.description);
 }
@@ -138,7 +139,9 @@ export function eventHash(group: PortalEventGroup): string {
   // Only while the article is missing, so the entries already published keep
   // their hash: the day it answers, the event is rewritten and its card edited
   // to link it.
-  if (!articlePublished(group)) parts.push("article-missing");
+  // "calendar" since the event stopped linking the draft too, so the events
+  // published before that are rewritten once.
+  if (!articlePublished(group)) parts.push("article-missing:calendar");
   return createHash("sha1").update(parts.join("|")).digest("hex");
 }
 
@@ -168,7 +171,9 @@ export function eventBody(
     description: eventDescription(group),
     privacy_level: 2,
     entity_type: 3,
-    entity_metadata: { location: clamp(group.lead.link, EVENT_LIMITS.location) },
+    entity_metadata: {
+      location: clamp(articlePublished(group) ? group.lead.link : calendarPageUrl(group), EVENT_LIMITS.location),
+    },
     ...(started ? {} : { scheduled_start_time: start.toISOString() }),
     scheduled_end_time: window.end.toISOString(),
     ...(image ? { image } : {}),
