@@ -125,7 +125,7 @@ export function TopClans({
                   {t("rank")}
                 </TableHead>
                 <TableHead>{t("clan")}</TableHead>
-                <TableHead className="w-24 pr-4 text-right!">
+                <TableHead className="w-28 truncate pr-4 text-right!">
                   {/* "Avg WN8" is WN8, averaged over the roster: a reader
                       hovering it wants the rating, not the arithmetic. */}
                   <GlossaryLabel label={metricLabel}>

@@ -2,16 +2,18 @@ import {
   DiscordLogoIcon,
   FilmSlateIcon,
   GithubLogoIcon,
+  GaugeIcon,
+  MapTrifoldIcon,
   PuzzlePieceIcon,
+  RankingIcon,
+  TrophyIcon,
+  UserIcon,
+  UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr";
+import type { ReactNode } from "react";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import Link from "@/components/link";
 import { CtaCard } from "@/components/cta-card";
-import {
-  Card as HomeCard,
-  CardDescription,
-  CardTitle,
-} from "@/components/home/card";
 import { FeatureBlock } from "@/components/home/feature-block";
 import { FeaturedOn } from "@/components/home/featured-on";
 import {
@@ -30,8 +32,6 @@ import {
   TankSpotlight,
   type SpotlightTankRow,
 } from "@/components/tanks/spotlight";
-import { Interpolate } from "@/components/interpolate";
-import { Kbd } from "@/components/ui/kbd";
 import {
   Panel,
   PanelContent,
@@ -143,6 +143,21 @@ async function clansTopByRegions(
   return Object.fromEntries(entries) as Record<Region, TopClansSnapshot>;
 }
 
+/**
+ * "What you'll find here": one cell per part of the site. The icons are the
+ * ones the sidebar gives the same sections.
+ */
+const FEATURES: { id: string; icon: ReactNode }[] = [
+  { id: "replays", icon: <FilmSlateIcon /> },
+  { id: "players", icon: <UserIcon /> },
+  { id: "clans", icon: <UsersThreeIcon /> },
+  { id: "tanks", icon: <GaugeIcon /> },
+  { id: "maps", icon: <MapTrifoldIcon /> },
+  { id: "leaderboards", icon: <TrophyIcon /> },
+  { id: "tournaments", icon: <RankingIcon /> },
+  { id: "tools", icon: <PuzzlePieceIcon /> },
+];
+
 export async function HomePage({
   regionOverride,
   locale,
@@ -158,6 +173,7 @@ export async function HomePage({
   // there (see `TopPlayers`).
   const metric = DEFAULT_RATING_METRIC;
   const spotlightRegion = regionOverride ?? Region.EU;
+  const linkRegion = regionOverride ?? REGIONS[0];
   const [
     topClansOverall,
     topClansMonth,
@@ -315,11 +331,12 @@ export async function HomePage({
           </PanelHeader>
           <PanelContent className="flex-1">
             <CtaCard
+              className="grid h-full content-center"
               heading={t("replays.heading")}
               description={t("replays.description")}
             >
               <Link
-                href={ROUTES.BATTLES(regionOverride ?? REGIONS[0])}
+                href={ROUTES.BATTLES(linkRegion)}
                 className={buttonVariants({ variant: "primary" })}
               >
                 <FilmSlateIcon weight="fill" className="mr-2 size-4" />
@@ -339,6 +356,7 @@ export async function HomePage({
           </PanelHeader>
           <PanelContent className="flex-1">
             <CtaCard
+              className="grid h-full content-center"
               heading={t("community.heading")}
               description={t("community.description")}
             >
@@ -372,98 +390,26 @@ export async function HomePage({
           <PanelTitle>{t("features.title")}</PanelTitle>
         </PanelHeader>
 
-        <PanelContent>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FeatureBlock
-              icon="📊"
-              title={t("features.profiles.title")}
-              description={t("features.profiles.description")}
-            />
-            <FeatureBlock
-              icon="🛡️"
-              title={t("features.clans.title")}
-              description={t("features.clans.description")}
-            />
-            <FeatureBlock
-              icon="📜"
-              title={t("features.history.title")}
-              description={t("features.history.description")}
-            />
-            <FeatureBlock
-              icon="⚡"
-              title={t("features.live.title")}
-              description={t("features.live.description")}
-            />
-            <FeatureBlock
-              icon="🏆"
-              title={t("features.leaderboards.title")}
-              description={t("features.leaderboards.description")}
-            />
-            <FeatureBlock
-              icon="🛠️"
-              title={t("features.open-source.title")}
-              description={t("features.open-source.description")}
-            />
+        {/* Cells ruled like the site's tables, on the panel's own ground. The
+            last column's and last row's rules sit a pixel past the clip. */}
+        <div className="overflow-hidden">
+          <div className="-mr-px -mb-px grid sm:grid-cols-2 xl:grid-cols-4">
+            {FEATURES.map(({ id, icon }) => (
+              <FeatureBlock
+                key={id}
+                icon={icon}
+                title={t(`features.${id}.title`)}
+                description={t(`features.${id}.description`)}
+              />
+            ))}
           </div>
-        </PanelContent>
+        </div>
       </Panel>
 
       <PanelSeparator />
 
       <FeaturedOn title={t("featured-on")} locale={locale} />
 
-      <PanelSeparator />
-
-      <Panel>
-        <PanelHeader>
-          <PanelTitle>{t("quick-start.title")}</PanelTitle>
-        </PanelHeader>
-
-        <PanelContent>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <HomeCard>
-              <CardTitle>{t("quick-start.search.title")}</CardTitle>
-              <CardDescription>
-                <Interpolate
-                  template={t("quick-start.search.description")}
-                  values={{
-                    shortcut: (
-                      <>
-                        <Kbd>⌘</Kbd> <Kbd>K</Kbd> / <Kbd>{t("ctrl")}</Kbd> <Kbd>K</Kbd>
-                      </>
-                    ),
-                  }}
-                />
-              </CardDescription>
-            </HomeCard>
-            <HomeCard>
-              <CardTitle>{t("quick-start.region.title")}</CardTitle>
-              <CardDescription>
-                <Interpolate
-                  template={t("quick-start.region.description")}
-                  values={{
-                    selector: (
-                      <span className="text-fd-foreground">{t("eu-na-asia")}</span>
-                    ),
-                  }}
-                />
-              </CardDescription>
-            </HomeCard>
-            <HomeCard>
-              <CardTitle>{t("quick-start.leaderboards.title")}</CardTitle>
-              <CardDescription>
-                {t("quick-start.leaderboards.description")}
-              </CardDescription>
-            </HomeCard>
-            <HomeCard>
-              <CardTitle>{t("quick-start.colors.title")}</CardTitle>
-              <CardDescription>
-                {t("quick-start.colors.description")}
-              </CardDescription>
-            </HomeCard>
-          </div>
-        </PanelContent>
-      </Panel>
     </div>
   );
 }
