@@ -2,11 +2,13 @@
 
 import {
   CaretDownIcon,
+  CaretUpDownIcon,
   GearSixIcon,
   HeartIcon,
   PlusIcon,
   ShieldIcon,
   SignOutIcon,
+  UserCircleIcon,
   UserIcon,
 } from "@phosphor-icons/react";
 import { useState } from "react";
@@ -30,8 +32,23 @@ import { useAccount } from "@/hooks/use-account";
 import { useRouter } from "@/hooks/use-router";
 import { useTranslation } from "@/hooks/use-translation";
 import { authClient, signOut } from "@/lib/auth-client";
+import { cn } from "@/lib/utils";
 import { wgIdentityFromEmail } from "@/lib/wg-session";
 import { type DeviceAccount, useDeviceAccounts } from "./use-device-accounts";
+
+/**
+ * Where the account control sits: the discreet link in the top strip, or the
+ * full-width row at the foot of the sidebar, which opens upwards.
+ */
+export enum AccountPlacement {
+  Strip = "strip",
+  Sidebar = "sidebar",
+}
+
+/** The sidebar row's box, shared with the logged-out and loading states so
+ * the row keeps its height whatever the session says. */
+export const SIDEBAR_ROW =
+  "flex h-14 w-full min-w-0 items-center gap-3 px-4 text-sm transition-colors hover:bg-fd-secondary/20";
 
 type ActiveSession = {
   session: { token: string };
@@ -55,10 +72,13 @@ type ActiveSession = {
 export function AccountMenu({
   active,
   refetchSession,
+  placement = AccountPlacement.Strip,
 }: {
   active: ActiveSession;
   refetchSession: () => Promise<unknown>;
+  placement?: AccountPlacement;
 }) {
+  const inSidebar = placement === AccountPlacement.Sidebar;
   const { t } = useTranslation("components/account/account-menu");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
@@ -96,7 +116,11 @@ export function AccountMenu({
   // Nickname and clan tag arrive together: the name alone first, with the tag
   // popping in beside it a moment later, read as the bar glitching.
   if (!accounts) {
-    return <span className="shrink-0 text-fd-muted-foreground">—</span>;
+    return inSidebar ? (
+      <div aria-hidden className={SIDEBAR_ROW} />
+    ) : (
+      <span className="shrink-0 text-fd-muted-foreground">—</span>
+    );
   }
 
   return (
@@ -105,24 +129,55 @@ export function AccountMenu({
         {/* The nickname is the one thing here with no bound: a player names
             themselves, and the strip is as narrow on a phone as on a desktop,
             so it truncates first rather than pushing the tag off the edge. */}
-        <DropdownMenuTrigger className="group flex min-w-0 cursor-pointer items-baseline gap-1 text-fd-foreground focus-visible:outline-none">
-          <span className="truncate font-medium tabular-nums">
-            {active.user.name}
-          </span>
-          {clan && (
-            <span className="shrink-0 tabular-nums">
-              <ClanTag tag={clan.tag} color={clan.color} />
+        {inSidebar ? (
+          <DropdownMenuTrigger
+            className={cn(
+              SIDEBAR_ROW,
+              "group cursor-pointer text-left focus-visible:outline-none aria-expanded:bg-fd-secondary/40",
+            )}
+          >
+            <UserCircleIcon
+              className="size-5 shrink-0 text-fd-muted-foreground"
+              aria-hidden
+            />
+            <AccountName nickname={active.user.name} clan={clan} />
+            {wg && (
+              <span className="ml-auto shrink-0 text-xs text-fd-muted-foreground">
+                {REGION_LABEL[wg.region]}
+              </span>
+            )}
+            <CaretUpDownIcon
+              className={cn(
+                "size-4 shrink-0 text-fd-muted-foreground transition-colors group-hover:text-fd-foreground",
+                !wg && "ml-auto",
+              )}
+              aria-hidden
+            />
+          </DropdownMenuTrigger>
+        ) : (
+          <DropdownMenuTrigger className="group flex min-w-0 cursor-pointer items-baseline gap-1 text-fd-foreground focus-visible:outline-none">
+            <span className="truncate font-medium tabular-nums">
+              {active.user.name}
             </span>
-          )}
-          <CaretDownIcon
-            className="size-3 shrink-0 self-center text-fd-muted-foreground transition-[color,rotate] group-hover:text-fd-foreground group-aria-expanded:rotate-180 group-aria-expanded:text-fd-foreground"
-            weight="bold"
-            aria-hidden
-          />
-        </DropdownMenuTrigger>
+            {clan && (
+              <span className="shrink-0 tabular-nums">
+                <ClanTag tag={clan.tag} color={clan.color} />
+              </span>
+            )}
+            <CaretDownIcon
+              className="size-3 shrink-0 self-center text-fd-muted-foreground transition-[color,rotate] group-hover:text-fd-foreground group-aria-expanded:rotate-180 group-aria-expanded:text-fd-foreground"
+              weight="bold"
+              aria-hidden
+            />
+          </DropdownMenuTrigger>
+        )}
         <DropdownMenuContent
-          align="end"
-          className="min-w-56 [&_[role=menuitem]]:cursor-pointer"
+          side={inSidebar ? "top" : undefined}
+          align={inSidebar ? "start" : "end"}
+          className={cn(
+            "min-w-56 [&_[role=menuitem]]:cursor-pointer",
+            inSidebar && "w-(--radix-dropdown-menu-trigger-width)",
+          )}
         >
           <AccountLabel
             nickname={active.user.name}
@@ -197,7 +252,9 @@ export function AccountMenu({
       <SettingsDialog
         open={settingsOpen}
         onOpenChange={setSettingsOpen}
-        claimHash
+        // The strip's menu is mounted at every width, so it alone answers a
+        // `#settings` address: two claimants would open two dialogs.
+        claimHash={!inSidebar}
       />
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         {addOpen && <LoginModal />}

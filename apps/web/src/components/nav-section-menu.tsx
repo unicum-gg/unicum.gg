@@ -3,28 +3,29 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "@/hooks/use-pathname";
+import { MarksOfExcellenceIcon } from "@/components/icons/marks-of-excellence";
+import { OnslaughtIcon } from "@/components/icons/onslaught";
+import { RampageIcon } from "@/components/icons/rampage";
+import { ManeuversIcon } from "@/components/icons/maneuvers";
+import { StrongholdIcon } from "@/components/icons/stronghold";
+import { ClanWarsIcon } from "@/components/icons/clan-wars";
+import { FrontlineIcon } from "@/components/icons/frontline";
+import { GrandBattleIcon } from "@/components/icons/grand-battle";
 import { regionFromPathname } from "@unicum.gg/wargaming";
 import {
-  BinocularsIcon,
   ChartLineUpIcon,
   ChatsCircleIcon,
   CoinsIcon,
-  CrosshairIcon,
   FilmSlateIcon,
-  FlagIcon,
   FlagBannerIcon,
   GaugeIcon,
-  LightningIcon,
   MapTrifoldIcon,
-  MedalIcon,
   MoonStarsIcon,
   PencilRulerIcon,
   RankingIcon,
   ScalesIcon,
-  ShieldIcon,
   ShuffleIcon,
   StarIcon,
-  SwordIcon,
   TrophyIcon,
   UsersThreeIcon,
   VideoCameraIcon,
@@ -35,36 +36,37 @@ import { useRegion } from "@/hooks/use-region";
 import { useTranslation } from "@/hooks/use-translation";
 
 /** An icon per sub-link, keyed by its stable `navSections` id. Kept here rather
- * than in `navSections` so that file stays a plain, footer-safe data module. */
-const LINK_ICON: Record<string, ReactNode> = {
+ * than in `navSections` so that file stays a plain, footer-safe data module.
+ * Exported for the sidebar, which draws the same links with the same icons. */
+export const NAV_LINK_ICON: Record<string, ReactNode> = {
   "top-players": <TrophyIcon />,
   battles: <FilmSlateIcon />,
   // The same glyph the vehicles' own Marks of Excellence page carries: one
   // subject, one icon, whichever section a reader comes at it from.
-  "players-marks": <MedalIcon />,
-  "players-onslaught": <SwordIcon />,
-  "players-rampage": <CrosshairIcon />,
+  "players-marks": <MarksOfExcellenceIcon />,
+  "players-onslaught": <OnslaughtIcon />,
+  "players-rampage": <RampageIcon />,
   // One glyph for the event on both boards, like the marks above.
-  "players-maneuvers": <BinocularsIcon />,
-  "clans-maneuvers": <BinocularsIcon />,
+  "players-maneuvers": <ManeuversIcon />,
+  "clans-maneuvers": <ManeuversIcon />,
   "top-clans": <UsersThreeIcon />,
-  stronghold: <ShieldIcon />,
+  stronghold: <StrongholdIcon />,
   advances: <FlagBannerIcon />,
   "tank-performances": <ChartLineUpIcon />,
   "tank-specs": <GaugeIcon />,
   "tank-economics": <CoinsIcon />,
-  "tank-moe": <MedalIcon />,
+  "tank-moe": <MarksOfExcellenceIcon />,
   "tank-mom": <StarIcon />,
   "tank-changes": <ScalesIcon />,
   "tank-community": <ChatsCircleIcon />,
   "tank-videos": <VideoCameraIcon />,
   "all-maps": <MapTrifoldIcon />,
   "maps-random": <ShuffleIcon />,
-  "maps-frontline": <FlagIcon />,
-  "maps-onslaught": <SwordIcon />,
+  "maps-frontline": <FrontlineIcon />,
+  "maps-onslaught": <OnslaughtIcon />,
   "maps-onslaught-night": <MoonStarsIcon />,
-  "maps-grand-battle": <LightningIcon />,
-  "maps-clan-wars": <ShieldIcon />,
+  "maps-grand-battle": <GrandBattleIcon />,
+  "maps-clan-wars": <ClanWarsIcon />,
   "map-changes": <PencilRulerIcon />,
   "map-community": <ChatsCircleIcon />,
   "all-tournaments": <RankingIcon />,
@@ -100,7 +102,7 @@ export function NavSectionMenu({ section }: { section: NavSectionId }) {
         text: link.label,
         description: link.description,
         url: link.href,
-        icon: LINK_ICON[link.id] ?? null,
+        icon: NAV_LINK_ICON[link.id] ?? null,
       }))}
     />
   );

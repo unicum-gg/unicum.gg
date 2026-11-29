@@ -84,8 +84,13 @@ export function navSections(
           description: t("links.players-onslaught.description"),
         },
         {
+          // The mode's name from the catalogue plus the board's subject: the
+          // clan board under Clans is the other half of the same event, and two
+          // entries both reading "Maneuvers" looked like one listed twice.
           id: "players-maneuvers",
-          label: tGame("battle-formats.maneuvers"),
+          label: t("links.players-maneuvers.label", {
+            maneuvers: tGame("battle-formats.maneuvers"),
+          }),
           href: ROUTES.PLAYERS_MANEUVERS(region),
           description: t("links.players-maneuvers.description"),
         },
@@ -121,7 +126,9 @@ export function navSections(
         },
         {
           id: "clans-maneuvers",
-          label: tGame("battle-formats.maneuvers"),
+          label: t("links.clans-maneuvers.label", {
+            maneuvers: tGame("battle-formats.maneuvers"),
+          }),
           href: ROUTES.CLANS_MANEUVERS(region),
           description: t("links.clans-maneuvers.description"),
         },

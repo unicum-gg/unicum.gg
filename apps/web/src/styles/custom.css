@@ -151,3 +151,25 @@
 .tank-video-player .plyr.plyr--video .plyr__control--overlaid {
   display: none;
 }
+
+/* The sidebar is sticky under the top strip, so a plain 100dvh ran its foot
+   (the account row) 37px below the window until the strip had scrolled away.
+   Its height follows that first 37px of scroll instead: the window minus the
+   strip at the top of the page, the whole window once the strip is gone.
+   Browsers without scroll-driven animations keep 100dvh. */
+@supports (animation-timeline: scroll()) {
+  [data-site-sidebar] {
+    animation: site-sidebar-fill linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 37px;
+  }
+}
+
+@keyframes site-sidebar-fill {
+  from {
+    height: calc(100dvh - 37px);
+  }
+  to {
+    height: 100dvh;
+  }
+}

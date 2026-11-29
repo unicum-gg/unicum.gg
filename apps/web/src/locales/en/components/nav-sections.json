@@ -34,9 +34,11 @@
       "description": "Who holds the most three-mark guns"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} players",
       "description": "Fame Points standings of the Stronghold event"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} clans",
       "description": "Clan standings of the Stronghold event"
     },
     "players-onslaught": {
