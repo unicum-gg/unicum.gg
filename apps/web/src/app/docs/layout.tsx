@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
+import {
+  SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
+} from "fumadocs-ui/layouts/docs/slots/sidebar";
+import { DOCS_SIDEBAR_GRID, DocsSidebar } from "@/components/docs-sidebar";
 import { Document } from "@/components/document";
 import { source } from "@/lib/docs-source";
 import { baseOptions } from "@/lib/layout.shared";
@@ -38,7 +44,28 @@ export default async function Layout({ children }: { children: ReactNode }) {
   const base = await baseOptions({ selectors: false, sections: false });
   return (
     <Document locale={DEFAULT_LOCALE}>
-      <DocsLayout {...base} tree={source.pageTree}>
+      {/* The sidebar is the site's own (`DocsSidebar`), in the column
+          fumadocs reserves for it, at the site's width. Fumadocs keeps its
+          provider and trigger, so its mobile header still opens the drawer.
+          The layout runs the window's full width, as the site does, so the
+          column sits flush left instead of being widened by a centred grid's
+          margin. */}
+      <DocsLayout
+        {...base}
+        tree={source.pageTree}
+        containerProps={{
+          className: DOCS_SIDEBAR_GRID,
+          style: { "--fd-layout-width": "100vw" } as CSSProperties,
+        }}
+        slots={{
+          sidebar: {
+            provider: SidebarProvider,
+            root: DocsSidebar,
+            trigger: SidebarTrigger,
+            useSidebar,
+          },
+        }}
+      >
       {/* `#page-content` is what the `.md` twin route extracts and converts (see
           `api/md/[...slug]`); `display:contents` keeps it transparent to
           fumadocs' own layout while still exposing the node for extraction. */}
