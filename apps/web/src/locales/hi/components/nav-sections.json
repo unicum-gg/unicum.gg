@@ -41,7 +41,12 @@
       "label": "{maneuvers} के क्लान",
       "description": "गढ़ इवेंट की क्लान रैंकिंग"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} क्लान्स",
+      "description": "रैंक्ड लीडरबोर्ड पर सबसे अधिक खिलाड़ियों वाले क्लान"
+    },
     "players-onslaught": {
+      "label": "{onslaught} खिलाड़ी",
       "description": "रैंक्ड ऑन्स्लॉट सीढ़ी"
     },
     "servers-population": {

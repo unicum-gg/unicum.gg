@@ -1,0 +1,17 @@
+{
+  "heading": "Top-Clans im <accent>{mode}</accent>",
+  "intro": "Wargaming wertet nur {mode}-Spieler. Diese Rangliste fasst die {region}-Rangliste nach Clan zusammen: Jeder Spieler wird dem Clan zugerechnet, den er auf der Rangliste der Saison vertreten hat.",
+  "board": "{count} Clans mit einem Ranglistenspieler",
+  "coverage": "{inClan} von {ranked} Ranglistenspielern haben die Saison in einem Clan gespielt.",
+  "empty": "Niemand auf der Rangliste dieser Saison hat in einem Clan gespielt.",
+  "no-season": "Für diesen Server wurde noch keine Saison aufgezeichnet.",
+  "place": "#",
+  "clan": "Clan",
+  "ranked": "Ranglistenspieler",
+  "ranked-hint": "Spieler des Clans auf der Rangliste der Saison, {legend} und {champion} zusammen. Die Rangliste ordnet Clans danach, wie viele Ranglistenspieler sie haben, und danach, wie viele davon {legend} sind.",
+  "avg-rating": "Durchschnittliche Wertungspunkte",
+  "avg-rating-hint": "Der Durchschnitt der Wertungspunkte der Ranglistenspieler des Clans.",
+  "battles": "Gefechte",
+  "best-player": "Bester Spieler",
+  "no-match": "Kein Clan auf der Rangliste entspricht diesen Filtern."
+}

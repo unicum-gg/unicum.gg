@@ -41,7 +41,12 @@
       "label": "Clanuri de {maneuvers}",
       "description": "Clasamente ale clanurilor în cadrul evenimentului Fortăreață"
     },
+    "clans-onslaught": {
+      "label": "Clanuri în {onslaught}",
+      "description": "Clanuri cu cei mai mulți jucători în clasamentul jucătorilor clasați"
+    },
     "players-onslaught": {
+      "label": "Jucători în {onslaught}",
       "description": "Clasamentul Violență"
     },
     "servers-population": {

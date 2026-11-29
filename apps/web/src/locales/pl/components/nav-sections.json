@@ -41,7 +41,12 @@
       "label": "Klany {maneuvers}",
       "description": "Klasyfikacja klanów w wydarzeniu Twierdza"
     },
+    "clans-onslaught": {
+      "label": "Klany w trybie {onslaught}",
+      "description": "Klany z największą liczbą graczy w rankingu"
+    },
     "players-onslaught": {
+      "label": "Gracze w trybie {onslaught}",
       "description": "Drabinka rankingowa w trybie Natarcie"
     },
     "servers-population": {

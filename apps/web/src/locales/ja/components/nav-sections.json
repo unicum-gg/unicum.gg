@@ -41,7 +41,12 @@
       "label": "{maneuvers}のクラン",
       "description": "拠点イベントのクラン順位"
     },
+    "clans-onslaught": {
+      "label": "{onslaught}クラン",
+      "description": "ランク戦ランキングに最も多くのプレイヤーがいるクラン"
+    },
     "players-onslaught": {
+      "label": "{onslaught}プレイヤー",
       "description": "ランク戦オンスロートのランキング"
     },
     "servers-population": {

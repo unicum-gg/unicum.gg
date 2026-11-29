@@ -1,0 +1,17 @@
+{
+  "heading": "Beste clans in <accent>{mode}</accent>",
+  "intro": "Wargaming rangschikt alleen spelers in {mode}. Dit klassement groepeert het klassement van {region} per clan: elke speler wordt geteld voor de clan die hij op het klassement van het seizoen vertegenwoordigde.",
+  "board": "{count} clans met een gerangschikte speler",
+  "coverage": "{inClan} van de {ranked} gerangschikte spelers speelden het seizoen in een clan.",
+  "empty": "Niemand op het klassement van dit seizoen speelde het in een clan.",
+  "no-season": "Er is nog geen seizoen voor deze server geregistreerd.",
+  "place": "#",
+  "clan": "Clan",
+  "ranked": "Gerangschikte spelers",
+  "ranked-hint": "Spelers van de clan op het klassement van het seizoen, {legend} en {champion} samen. Het klassement rangschikt clans hierop en daarna op het aantal spelers dat {legend} is.",
+  "avg-rating": "Gemiddelde beoordelingspunten",
+  "avg-rating-hint": "De gemiddelde beoordelingspunten van de gerangschikte spelers van de clan.",
+  "battles": "Gevechten",
+  "best-player": "Beste speler",
+  "no-match": "Geen clan op het klassement komt overeen met deze filters."
+}

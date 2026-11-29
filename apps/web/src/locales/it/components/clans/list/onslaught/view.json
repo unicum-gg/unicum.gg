@@ -1,0 +1,17 @@
+{
+  "heading": "Top clan in <accent>{mode}</accent>",
+  "intro": "Wargaming classifica solo i giocatori di {mode}. Questa classifica raggruppa le classifiche di {region} per clan: ogni giocatore è conteggiato per il clan a cui apparteneva nella classifica della stagione.",
+  "board": "{count} clan con un giocatore classificato",
+  "coverage": "{inClan} dei {ranked} giocatori classificati hanno giocato la stagione in un clan.",
+  "empty": "Nessun giocatore nella classifica di questa stagione ha giocato per un clan.",
+  "no-season": "Non è ancora stata registrata alcuna stagione per questo server.",
+  "place": "#",
+  "clan": "Clan",
+  "ranked": "Giocatori classificati",
+  "ranked-hint": "Giocatori classificati del clan nella classifica della stagione, {legend} e {champion} insieme. La classifica ordina i clan in base a questo valore, poi in base al numero di giocatori che sono {legend}.",
+  "avg-rating": "Media dei punti di valutazione",
+  "avg-rating-hint": "La media dei punti di valutazione dei giocatori classificati del clan.",
+  "battles": "Battaglie",
+  "best-player": "Miglior giocatore",
+  "no-match": "Nessun clan nella classifica corrisponde a questi filtri."
+}

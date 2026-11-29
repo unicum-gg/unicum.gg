@@ -41,7 +41,12 @@
       "label": "Clanes de {maneuvers}",
       "description": "Clasificación de clanes del evento de Fortaleza"
     },
+    "clans-onslaught": {
+      "label": "Clanes de {onslaught}",
+      "description": "Clanes con más jugadores en la clasificación de clasificados"
+    },
     "players-onslaught": {
+      "label": "Jugadores de {onslaught}",
       "description": "Clasificación de Asedio por Rango"
     },
     "servers-population": {

@@ -41,7 +41,12 @@
       "label": "Clãs de {maneuvers}",
       "description": "Classificação de clãs do evento Fortaleza"
     },
+    "clans-onslaught": {
+      "label": "Clãs de {onslaught}",
+      "description": "Clãs com mais jogadores na classificação"
+    },
     "players-onslaught": {
+      "label": "Jogadores de {onslaught}",
       "description": "classificação do Massacre classificatório"
     },
     "servers-population": {

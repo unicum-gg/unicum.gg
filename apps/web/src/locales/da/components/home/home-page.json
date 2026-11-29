@@ -11,7 +11,7 @@
     "title": "Bedømmelsesskala"
   },
   "replays": {
-    "title": "Kampafspilninger",
+    "title": "Genafspilninger",
     "heading": "Se dine kampe igen",
     "description": "Hver kamp, spillerne deler, kommer med sin fulde rapport, hvad hver kampvogn havde monteret, og en replay, du kan se i browseren. Installér vores mod for at dele din, når hver kamp slutter.",
     "browse": "Gennemse replays",
@@ -27,7 +27,7 @@
   "features": {
     "title": "Det finder du her",
     "replays": {
-      "title": "Kampafspilninger",
+      "title": "Genafspilninger",
       "description": "Alle kampe, som spillere deler, med den fulde rapport, opstillingen for hvert køretøj og en kampafspilning, du kan se i browseren."
     },
     "players": {
@@ -48,7 +48,7 @@
     },
     "leaderboards": {
       "title": "Toplister",
-      "description": "Over 24 timer, 7 dage, 30 dage eller en hel karriere, efter niveau, sprog og for 3 Marks, Onslaught, Maneuvers og Raseri."
+      "description": "Over 24 timer, 7 dage, 30 dage eller en hel karriere, efter niveau, efter sprog og for 3 Marks, Onslaught, Manøvrer og Raseri."
     },
     "tournaments": {
       "title": "Turneringer og servere",

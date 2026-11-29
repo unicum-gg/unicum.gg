@@ -2,13 +2,13 @@
   "nav": "Seitennavigation",
   "groups": {
     "game": "Spiel",
-    "tools": "Werkzeuge"
+    "tools": "Tools"
   },
   "hide": "Seitenleiste ausblenden",
   "show": "Seitenleiste anzeigen",
   "open": "Menü öffnen",
   "featured": {
-    "replays": "Wiederholungen"
+    "replays": "Replays"
   },
   "new": "Neu",
   "api-reference": "API-Referenz"

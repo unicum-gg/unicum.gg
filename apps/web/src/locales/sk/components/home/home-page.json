@@ -31,7 +31,7 @@
       "description": "Vsaka bitka, ki jo igralci delijo, z njenim popolnim poročilom, opremo vsakega vozila in ponovitvijo, ki si jo lahko ogledate v brskalniku."
     },
     "players": {
-      "title": "Igralci",
+      "title": "Hráči",
       "description": "Vsak način na svojem zavihku, 24 ur, 7 dni in 30 dni v primerjavi s kariero, Značkami excelence in mojstrstvom po stopnjah, WN7, WN8, WNX, PR in WTR."
     },
     "clans": {
@@ -43,12 +43,12 @@
       "description": "Popolne lastnosti, 3D-pancir, kaj igralci pravzaprav vgradijo, spremembe ob vsaki posodobitvi in mnenje skupnosti."
     },
     "maps": {
-      "title": "Zemljevidi",
+      "title": "Mapy",
       "description": "Vsak zemljevid, tudi umaknjeni, z izhodišči in bazami, kako se je spreminjal z vsako posodobitvijo od leta 2012 ter z videoposnetki taktik."
     },
     "leaderboards": {
       "title": "Rebríčky",
-      "description": "Za 24 ur, 7 dni, 30 dni ali celotno kariero, po stopnji, jeziku ter za 3 Marks, Ofenzivo, Manevre in Bes."
+      "description": "Za 24 ur, 7 dni, 30 dni alebo celú kariéru, podľa úrovne, jazyka a pre 3 Marks, Ofenzívu, Maneuvers a Rampage."
     },
     "tournaments": {
       "title": "Turnaji in strežniki",

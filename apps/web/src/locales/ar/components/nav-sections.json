@@ -41,7 +41,12 @@
       "label": "عشائر {maneuvers}",
       "description": "ترتيب العشائر في حدث المعقل"
     },
+    "clans-onslaught": {
+      "label": "عشائر {onslaught}",
+      "description": "العشائر التي لديها أكبر عدد من اللاعبين على سُلّم الترتيب"
+    },
     "players-onslaught": {
+      "label": "لاعبو {onslaught}",
       "description": "سلم الهجوم التصنيفي"
     },
     "servers-population": {

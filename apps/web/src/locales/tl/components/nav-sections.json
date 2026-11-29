@@ -41,7 +41,12 @@
       "label": "Mga klano ng {maneuvers}",
       "description": "Mga ranggo ng mga klano sa kaganapang Stronghold"
     },
+    "clans-onslaught": {
+      "label": "Mga clan ng {onslaught}",
+      "description": "Mga clan na may pinakamaraming manlalaro sa ranked leaderboard"
+    },
     "players-onslaught": {
+      "label": "Mga manlalaro ng {onslaught}",
       "description": "Talaan ng ranggo ng Sugod"
     },
     "servers-population": {

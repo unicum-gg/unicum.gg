@@ -41,7 +41,12 @@
       "label": "{maneuvers} klany",
       "description": "Pořadí klanů v události Pevnost"
     },
+    "clans-onslaught": {
+      "label": "Klany v režimu {onslaught}",
+      "description": "Klany s nejvíce hráči na hodnoceném žebříčku"
+    },
     "players-onslaught": {
+      "label": "Hráči v režimu {onslaught}",
       "description": "Žebříček hodnocených bitev v režimu Nápor"
     },
     "servers-population": {

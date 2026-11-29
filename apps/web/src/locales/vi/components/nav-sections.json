@@ -41,7 +41,12 @@
       "label": "Clan {maneuvers}",
       "description": "Bảng xếp hạng Clan của sự kiện Pháo đài"
     },
+    "clans-onslaught": {
+      "label": "Các Clan {onslaught}",
+      "description": "Các Clan có nhiều người chơi nhất trên bảng xếp hạng"
+    },
     "players-onslaught": {
+      "label": "Người chơi {onslaught}",
       "description": "Bảng xếp hạng Cường kích"
     },
     "servers-population": {

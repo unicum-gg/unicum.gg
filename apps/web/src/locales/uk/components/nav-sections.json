@@ -41,7 +41,12 @@
       "label": "Клани {maneuvers}",
       "description": "Рейтинг кланів у події «Укріпрайон»"
     },
+    "clans-onslaught": {
+      "label": "Клани режиму {onslaught}",
+      "description": "Клани з найбільшою кількістю гравців у таблиці лідерів"
+    },
     "players-onslaught": {
+      "label": "Гравці режиму {onslaught}",
       "description": "Рейтингова таблиця Натиску"
     },
     "servers-population": {

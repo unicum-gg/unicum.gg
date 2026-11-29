@@ -41,7 +41,12 @@
       "label": "Klaner i {maneuvers}",
       "description": "Klanrangering for Festning-hendelsen"
     },
+    "clans-onslaught": {
+      "label": "Klaner i {onslaught}",
+      "description": "Klaner med flest spillere på rangeringen over rangerte spillere"
+    },
     "players-onslaught": {
+      "label": "Spillere i {onslaught}",
       "description": "Rangert Onslaught-stige"
     },
     "servers-population": {

@@ -41,7 +41,12 @@
       "label": "Clans de {maneuvers}",
       "description": "Classement des clans de l’événement Bastion"
     },
+    "clans-onslaught": {
+      "label": "Clans en {onslaught}",
+      "description": "Clans comptant le plus de joueurs dans le classement"
+    },
     "players-onslaught": {
+      "label": "Joueurs en {onslaught}",
       "description": "Échelon classé de l’Offensive"
     },
     "servers-population": {

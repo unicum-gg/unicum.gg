@@ -1,0 +1,17 @@
+{
+  "heading": "Geriausi klanai režime <accent>{mode}</accent>",
+  "intro": "Wargaming nustato tik režimo {mode} žaidėjų rangus. Ši lentelė pateikia {region} įskaitą pagal klanus: kiekvienas žaidėjas įskaičiuotas į klaną, kuriam jis atstovavo sezono lentelėje.",
+  "board": "Klanų su reitinguojamu žaidėju skaičius: {count}",
+  "coverage": "Iš {ranked} reitinguojamų žaidėjų {inClan} žaidė sezoną klane.",
+  "empty": "Niekas iš šio sezono lentelės žaidėjų nežaidė klane.",
+  "no-season": "Šiame serveryje dar neužfiksuotas nė vienas sezonas.",
+  "place": "#",
+  "clan": "Klanas",
+  "ranked": "Reitinguojami žaidėjai",
+  "ranked-hint": "Klanui priklausantys sezono lentelės žaidėjai, {legend} ir {champion} kartu. Lentelėje klanai rikiuojami pagal šį skaičių, tada pagal tai, kiek iš jų yra {legend}.",
+  "avg-rating": "Vid. reitingo taškai",
+  "avg-rating-hint": "Klanui priklausančių reitinguojamų žaidėjų reitingo taškų vidurkis.",
+  "battles": "Mūšiai",
+  "best-player": "Geriausias žaidėjas",
+  "no-match": "Nė vienas lentelėje esantis klanas neatitinka šių filtrų."
+}

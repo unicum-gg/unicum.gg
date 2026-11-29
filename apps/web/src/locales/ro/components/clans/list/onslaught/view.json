@@ -1,0 +1,17 @@
+{
+  "heading": "Cele mai bune clanuri în <accent>{mode}</accent>",
+  "intro": "Wargaming stabilește poziția doar pentru jucătorii de {mode}. Acest clasament reunește clasamentele din {region} după clan: fiecare jucător este contabilizat pentru clanul în care a jucat în clasamentul sezonului.",
+  "board": "{count} clanuri cu un jucător clasat",
+  "coverage": "{inClan} dintre cei {ranked} jucători clasați au jucat sezonul într-un clan.",
+  "empty": "Nimeni de pe clasamentul acestui sezon nu a jucat în cadrul unui clan.",
+  "no-season": "Niciun sezon nu a fost înregistrat încă pentru acest server.",
+  "place": "#",
+  "clan": "Clan",
+  "ranked": "Jucători clasați",
+  "ranked-hint": "Jucătorii clanului din clasamentul sezonului, {legend} și {champion} împreună. Clasamentul ordonează clanurile după acest criteriu, apoi după numărul celor care sunt {legend}.",
+  "avg-rating": "Media punctelor de rating",
+  "avg-rating-hint": "Media punctelor de rating ale jucătorilor clasați ai clanului.",
+  "battles": "Bătălii",
+  "best-player": "Cel mai bun jucător",
+  "no-match": "Niciun clan din clasament nu corespunde acestor filtre."
+}

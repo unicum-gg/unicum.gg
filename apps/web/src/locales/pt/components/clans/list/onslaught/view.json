@@ -1,0 +1,17 @@
+{
+  "heading": "Top clãs em <accent>{mode}</accent>",
+  "intro": "A Wargaming classifica apenas jogadores de {mode}. Esta classificação agrupa a classificação de {region} por clã: cada jogador é contabilizado no clã pelo qual jogou na classificação da temporada.",
+  "board": "{count} clãs com um jogador classificado",
+  "coverage": "{inClan} dos {ranked} jogadores classificados jogaram a temporada em um clã.",
+  "empty": "Ninguém na classificação desta temporada jogou em um clã.",
+  "no-season": "Nenhuma temporada foi registrada para este servidor ainda.",
+  "place": "#",
+  "clan": "Clã",
+  "ranked": "Jogadores classificados",
+  "ranked-hint": "Jogadores do clã na classificação da temporada, {legend} e {champion} juntos. A classificação ordena os clãs por esse critério e, depois, por quantos deles são {legend}.",
+  "avg-rating": "Média de pontos de classificação",
+  "avg-rating-hint": "A média dos pontos de classificação dos jogadores classificados do clã.",
+  "battles": "Batalhas",
+  "best-player": "Melhor jogador",
+  "no-match": "Nenhum clã na classificação corresponde a estes filtros."
+}

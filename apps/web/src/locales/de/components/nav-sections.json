@@ -41,7 +41,12 @@
       "label": "{maneuvers}-Clans",
       "description": "Clanrangliste des Festungsereignisses"
     },
+    "clans-onslaught": {
+      "label": "{onslaught}-Clans",
+      "description": "Clans mit den meisten Spielern auf der Rangliste"
+    },
     "players-onslaught": {
+      "label": "{onslaught}-Spieler",
       "description": "Rangliste für Ansturm"
     },
     "servers-population": {

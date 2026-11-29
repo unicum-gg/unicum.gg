@@ -41,7 +41,12 @@
       "label": "{maneuvers}军团",
       "description": "要塞活动的军团排名"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} 军团",
+      "description": "在排位天梯上拥有最多玩家的军团"
+    },
     "players-onslaught": {
+      "label": "{onslaught} 玩家",
       "description": "天梯战排名阶梯"
     },
     "servers-population": {

@@ -41,7 +41,12 @@
       "label": "แคลนการซ้อมรบ {maneuvers}",
       "description": "อันดับแคลนของกิจกรรมฐานที่มั่น"
     },
+    "clans-onslaught": {
+      "label": "แคลน {onslaught}",
+      "description": "แคลนที่มีผู้เล่นมากที่สุดบนตารางจัดอันดับ"
+    },
     "players-onslaught": {
+      "label": "ผู้เล่น {onslaught}",
       "description": "ตารางอันดับการบุกรุกแบบจัดอันดับ"
     },
     "servers-population": {

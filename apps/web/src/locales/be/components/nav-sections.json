@@ -41,7 +41,12 @@
       "label": "Кланы рэжыму {maneuvers}",
       "description": "Рэйтынгі кланаў у падзеі «Умацаваны раён»"
     },
+    "clans-onslaught": {
+      "label": "Кланы рэжыму {onslaught}",
+      "description": "Кланы з найбольшай колькасцю гульцоў у рэйтынгавай табліцы"
+    },
     "players-onslaught": {
+      "label": "Гульцы рэжыму {onslaught}",
       "description": "Рэйтынгавая табліца Наступу"
     },
     "servers-population": {

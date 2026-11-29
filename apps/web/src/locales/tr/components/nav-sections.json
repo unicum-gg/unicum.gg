@@ -41,7 +41,12 @@
       "label": "{maneuvers} klanları",
       "description": "Tahkimat etkinliğinin klan sıralamaları"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} klanları",
+      "description": "Dereceli sıralamada en çok oyuncuya sahip klanlar"
+    },
     "players-onslaught": {
+      "label": "{onslaught} oyuncuları",
       "description": "Dereceli Hücum merdiveni"
     },
     "servers-population": {

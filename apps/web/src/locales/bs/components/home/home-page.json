@@ -11,7 +11,7 @@
     "title": "Skala ocjena"
   },
   "replays": {
-    "title": "Snimci bitaka",
+    "title": "Replayi",
     "heading": "Ponovo gledajte svoje bitke",
     "description": "Svaka bitka koju igrači podijele dolazi s punim izvještajem, podacima o tome šta je svaki tenk imao ugrađeno i snimkom koji možete gledati u pregledniku. Instalirajte naš mod da podijelite svoje snimke nakon završetka svake bitke.",
     "browse": "Pregledajte snimke",
@@ -27,7 +27,7 @@
   "features": {
     "title": "Šta ćeš ovdje pronaći",
     "replays": {
-      "title": "Snimci bitaka",
+      "title": "Replayi",
       "description": "Svaka bitka koju igrači podijele, s punim izvještajem, opremom svakog vozila i snimkom koji možete gledati u pregledniku."
     },
     "players": {

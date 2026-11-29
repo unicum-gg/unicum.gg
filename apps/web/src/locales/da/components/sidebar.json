@@ -8,8 +8,8 @@
   "show": "Vis sidepanelet",
   "open": "Åbn menuen",
   "featured": {
-    "replays": "Kampafspilninger"
+    "replays": "Genafspilninger"
   },
-  "new": "Ny",
+  "new": "Nyt",
   "api-reference": "API-reference"
 }

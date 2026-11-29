@@ -11,7 +11,7 @@
     "title": "Reitingo skalė"
   },
   "replays": {
-    "title": "Pakartojimai",
+    "title": "Mūšių įrašai",
     "heading": "Dar kartą žiūrėkite savo mūšius",
     "description": "Kiekvienas žaidėjų bendrinamas mūšis pateikiamas su visa ataskaita, informacija apie tai, kas buvo sumontuota kiekviename tanke, ir pakartojimu, kurį galite žiūrėti naršyklėje. Įdiekite mūsų modą, kad galėtumėte dalytis savais pakartojimais pasibaigus kiekvienam mūšiui.",
     "browse": "Naršyti pakartojimus",
@@ -27,7 +27,7 @@
   "features": {
     "title": "Ką čia rasite",
     "replays": {
-      "title": "Pakartojimai",
+      "title": "Mūšių įrašai",
       "description": "Kiekvienas žaidėjų bendrinamas mūšis su visa ataskaita, kiekvienos transporto priemonės komplektacija ir pakartojimu, kurį galite žiūrėti naršyklėje."
     },
     "players": {

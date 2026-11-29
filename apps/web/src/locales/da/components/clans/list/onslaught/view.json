@@ -1,0 +1,17 @@
+{
+  "heading": "Top klaner i <accent>{mode}</accent>",
+  "intro": "Wargaming rangerer kun spillere i {mode}. Denne rangliste samler placeringerne i {region} efter klan: hver spiller bliver talt med for den klan, spilleren var medlem af på sæsonens rangliste.",
+  "board": "{count} klaner med en rangeret spiller",
+  "coverage": "{inClan} af de {ranked} rangerede spillere spillede sæsonen i en klan.",
+  "empty": "Ingen på denne sæsons rangliste spillede i en klan.",
+  "no-season": "Ingen sæson er endnu registreret for denne server.",
+  "place": "#",
+  "clan": "Klan",
+  "ranked": "Rangerede spillere",
+  "ranked-hint": "Spillere fra klanen på sæsonens rangliste, {legend} og {champion} tilsammen. Ranglisten rangerer klaner efter dette og derefter efter, hvor mange af dem der er {legend}.",
+  "avg-rating": "Gennemsnitlige vurderingspoint",
+  "avg-rating-hint": "Gennemsnittet af klanens rangerede spilleres vurderingspoint.",
+  "battles": "Kampe",
+  "best-player": "Bedste spiller",
+  "no-match": "Ingen klan på ranglisten matcher disse filtre."
+}

@@ -1,6 +1,6 @@
 {
   "tier": "Nivå {tier}",
-  "read": "Fordon",
+  "read": "Vagnar",
   "empty": "Ingen spelare på denna topplista ännu.",
   "no-match": "Ingen spelare matchar det aktuella filtret.",
   "read-at": "Märken lästa {when}",

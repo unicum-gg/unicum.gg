@@ -41,7 +41,12 @@
       "label": "{maneuvers} кландар",
       "description": "Бекініс оқиғасындағы клан рейтингтері"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} кландар",
+      "description": "Рейтингтік көшбасшылар тақтасында ең көп ойыншысы бар кландар"
+    },
     "players-onslaught": {
+      "label": "{onslaught} ойыншылар",
       "description": "Рейтингтік Шабуыл сатысы"
     },
     "servers-population": {

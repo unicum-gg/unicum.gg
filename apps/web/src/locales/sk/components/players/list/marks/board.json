@@ -1,6 +1,6 @@
 {
   "tier": "Úroveň {tier}",
-  "read": "Vozila",
+  "read": "Vozidlá",
   "empty": "Na tejto lestvici zatiaľ nie je žiadny hráč.",
   "no-match": "Žiadny hráč nezodpovedá aktuálnemu filtru.",
   "read-at": "Znaki odličnosti prebrani {when}",

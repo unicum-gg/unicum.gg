@@ -1,0 +1,17 @@
+{
+  "heading": "<accent>{mode}</accent> legjobb klánjai",
+  "intro": "A Wargaming csak a {mode} játékosait rangsorolja. Ez a ranglista klánok szerint rendezi a {region} régió ranglistáját: minden játékos annál a klánnál számított, amelynek színeiben szerepelt a szezon ranglistáján.",
+  "board": "{count, plural, one {# klán rangsorolt játékossal} other {# klán rangsorolt játékossal}}",
+  "coverage": "{ranked} rangsorolt játékos közül {inClan} klánban játszott a szezonban.",
+  "empty": "Senki sem játszott klánban a szezon ranglistáján szereplők közül.",
+  "no-season": "Ezen a szerveren még nincs rögzített szezon.",
+  "place": "#",
+  "clan": "Klán",
+  "ranked": "Rangsorolt játékosok",
+  "ranked-hint": "A klán szezonranglistán szereplő játékosai, {legend} és {champion} együtt. A ranglista a klánokat ez alapján, majd a {legend} rangú játékosaik száma alapján rangsorolja.",
+  "avg-rating": "Átlagos értékelési pontok",
+  "avg-rating-hint": "A klán rangsorolt játékosainak értékelési pontjainak átlaga.",
+  "battles": "Csaták",
+  "best-player": "Legjobb játékos",
+  "no-match": "A ranglistán egyetlen klán sem felel meg ezeknek a szűrőknek."
+}

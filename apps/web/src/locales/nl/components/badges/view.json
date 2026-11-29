@@ -1,6 +1,6 @@
 {
   "board-leaderboard": "{board} klassement",
-  "carried-beside-a-clan-tag": "Wordt naast een clantag gedragen. Een rangbadge is een plaats in een competitie: het nummer erop is die plaats, de kleur zegt in welk klassement. Ratings leveren niets op, omdat hoog staan in WN8 niet iets is wat een clan wint.",
+  "carried-beside-a-clan-tag": "Wordt naast een clantag weergegeven. Een rangbadge is een plaats in een competitie: het nummer erop is die plaats en de kleur ervan geeft aan op welk klassement. Beoordelingen leveren geen badges op, omdat hoog staan op WN8 niet iets is wat een clan wint.",
   "clan-badges": "Clan badges",
   "clan-board": {
     "name": "Beste {rank} in {board}",

@@ -41,7 +41,12 @@
       "label": "Кланове на {maneuvers}",
       "description": "Класиране на клановете в събитието Укрепление"
     },
+    "clans-onslaught": {
+      "label": "Кланове в {onslaught}",
+      "description": "Кланове с най-много игачи в класацията"
+    },
     "players-onslaught": {
+      "label": "Играчи в {onslaught}",
       "description": "Стълбица на ранговата Атака"
     },
     "servers-population": {

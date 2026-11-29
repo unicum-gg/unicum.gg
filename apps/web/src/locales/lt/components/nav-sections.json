@@ -41,7 +41,12 @@
       "label": "{maneuvers} klanai",
       "description": "Tvirtovės įvykio klanų įskaita"
     },
+    "clans-onslaught": {
+      "label": "Režimo {onslaught} klanai",
+      "description": "Klanai, turintys daugiausia žaidėjų reitingų lentelėje"
+    },
     "players-onslaught": {
+      "label": "Režimo {onslaught} žaidėjai",
       "description": "Reitinginio Prasiveržimo lyderių lentelė"
     },
     "servers-population": {

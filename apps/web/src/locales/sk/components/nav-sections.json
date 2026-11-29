@@ -41,7 +41,12 @@
       "label": "Klani {maneuvers}",
       "description": "Klanové poradie v udalosti Pevnosť"
     },
+    "clans-onslaught": {
+      "label": "Klany režimu {onslaught}",
+      "description": "Klany s najväčším počtom hráčov na hodnotenom rebríčku"
+    },
     "players-onslaught": {
+      "label": "Hráči režimu {onslaught}",
       "description": "Hodnotené poradie režimu Ofenzíva"
     },
     "servers-population": {

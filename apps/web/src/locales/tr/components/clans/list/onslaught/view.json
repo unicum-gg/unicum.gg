@@ -1,0 +1,17 @@
+{
+  "heading": "<accent>{mode}</accent> içindeki En iyi klanlar",
+  "intro": "Wargaming yalnızca {mode} içindeki oyuncuları sıralar. Bu tablo, {region} sıralamalarını klana göre birleştirir: her oyuncu sezon tablosunda yer aldığı klan için sayılır.",
+  "board": "Dereceli oyuncusu olan {count} klan",
+  "coverage": "{ranked} dereceli oyuncu arasından {inClan} oyuncu sezonu bir klan içinde oynadı.",
+  "empty": "Bu sezon tablosunda kimse bir klan içinde oynamadı.",
+  "no-season": "Bu sunucu için henüz hiçbir sezon kaydedilmedi.",
+  "place": "#",
+  "clan": "Klan",
+  "ranked": "Sıralamadaki oyuncular",
+  "ranked-hint": "Sezon tablosunda klan için yer alan oyuncuların, {legend} ve {champion} birlikte toplamı. Tablo, klanları önce buna, ardından {legend} olan oyuncu sayılarına göre sıralar.",
+  "avg-rating": "Ort. puan",
+  "avg-rating-hint": "Klanın sıralamadaki oyuncularının ortalama puanı.",
+  "battles": "Savaşlar",
+  "best-player": "En iyi oyuncu",
+  "no-match": "Bu filtrelerle eşleşen hiçbir klan yok."
+}

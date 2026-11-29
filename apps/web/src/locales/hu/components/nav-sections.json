@@ -41,7 +41,12 @@
       "label": "{maneuvers} klán",
       "description": "Az Erődítmény eseményének klánranglistája"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} klánok",
+      "description": "A rangsorolt ranglistán legtöbb játékossal rendelkező klánok"
+    },
     "players-onslaught": {
+      "label": "{onslaught} játékosok",
       "description": "Roham ranglétra"
     },
     "servers-population": {

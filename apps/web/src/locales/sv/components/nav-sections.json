@@ -41,7 +41,12 @@
       "label": "{maneuvers}-klaner",
       "description": "Klanställningar för evenemanget Befästning"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} klaner",
+      "description": "Klaner med flest spelare på den rankade stegen"
+    },
     "players-onslaught": {
+      "label": "{onslaught} spelare",
       "description": "Rankningsstege för Pansarstorm"
     },
     "servers-population": {

@@ -41,7 +41,12 @@
       "label": "{maneuvers} klani",
       "description": "Klanu klasifikācija Stronghold notikumā"
     },
+    "clans-onslaught": {
+      "label": "Klani režīmā {onslaught}",
+      "description": "Klani ar visvairāk spēlētājiem ranžētajā reitingu tabulā"
+    },
     "players-onslaught": {
+      "label": "Spēlētāji režīmā {onslaught}",
       "description": "Ranga Uzbrukuma līderu saraksts"
     },
     "servers-population": {

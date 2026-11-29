@@ -1,0 +1,17 @@
+{
+  "heading": "Nejlepší klany v <accent>{mode}</accent>",
+  "intro": "Wargaming hodnotí pouze hráče v režimu {mode}. Tento žebříček shrnuje pořadí regionu {region} podle klanů: každý hráč je započítán klanu, za který hrál na žebříčku sezóny.",
+  "board": "{count} klanů s hráčem v žebříčku",
+  "coverage": "{inClan} z {ranked} hráčů v žebříčku odehrálo sezónu v klanu.",
+  "empty": "Nikdo na žebříčku této sezóny ji neodehrál v klanu.",
+  "no-season": "Na tomto serveru zatím nebyla zaznamenána žádná sezóna.",
+  "place": "#",
+  "clan": "Klan",
+  "ranked": "Hráči v žebříčku",
+  "ranked-hint": "Hráči klanu v žebříčku sezóny s hodnostmi {legend} a {champion} společně. Žebříček řadí klany podle tohoto počtu a poté podle počtu hráčů s hodností {legend}.",
+  "avg-rating": "Průměrné body hodnocení",
+  "avg-rating-hint": "Průměr bodů hodnocení hráčů klanu v žebříčku.",
+  "battles": "Bitvy",
+  "best-player": "Nejlepší hráč",
+  "no-match": "Žádný klan na žebříčku neodpovídá těmto filtrům."
+}

@@ -11,7 +11,7 @@
     "title": "Skala ocjenjivanja"
   },
   "replays": {
-    "title": "Snimke borbi",
+    "title": "Reprize",
     "heading": "Ponovno gledaj svoje bitke",
     "description": "Svaka bitka koju igrači podijele dolazi s potpunim izvješćem, podacima o tome što je svaki tenk imao ugrađeno i snimkom koju možete gledati u pregledniku. Instalirajte naš mod da biste podijelili svoju snimku nakon završetka svake bitke.",
     "browse": "Pregledaj snimke",
@@ -27,7 +27,7 @@
   "features": {
     "title": "Što ćete ovdje pronaći",
     "replays": {
-      "title": "Snimke borbi",
+      "title": "Reprize",
       "description": "Svaka bitka koju igrači podijele, s potpunim izvješćem, opremom svakog vozila i snimkom koju možete gledati u pregledniku."
     },
     "players": {
@@ -48,7 +48,7 @@
     },
     "leaderboards": {
       "title": "Ljestvice",
-      "description": "Tijekom 24 sata, 7 dana, 30 dana ili cijele karijere, po razini, jeziku te za 3 Marks, Navalu, Manevre i Divljanje."
+      "description": "Tijekom 24 sata, 7 dana, 30 dana ili cijele karijere, prema razini, jeziku te za 3 Marks, Navalu, Manevre i Divljanje."
     },
     "tournaments": {
       "title": "Turniri i poslužitelji",

@@ -1,0 +1,17 @@
+{
+  "heading": "Bang hội hàng đầu trong <accent>{mode}</accent>",
+  "intro": "Wargaming chỉ xếp hạng người chơi {mode}. Bảng xếp hạng này tổng hợp bảng xếp hạng {region} theo Clan: mỗi người chơi được tính cho Clan mà họ thuộc về trên bảng xếp hạng của mùa.",
+  "board": "{count} Clan có người chơi xếp hạng",
+  "coverage": "{inClan} trong số {ranked} người chơi xếp hạng đã chơi mùa trong một Clan.",
+  "empty": "Không ai trong bảng xếp hạng của mùa này đã chơi chế độ này trong một Clan.",
+  "no-season": "Chưa có mùa nào được ghi nhận cho máy chủ này.",
+  "place": "#",
+  "clan": "Clan",
+  "ranked": "Người chơi xếp hạng",
+  "ranked-hint": "Người chơi của Clan trên bảng xếp hạng của mùa, gồm {legend} và {champion} cùng nhau. Các Clan được xếp hạng theo tiêu chí này, sau đó theo số lượng người trong số họ là {legend}.",
+  "avg-rating": "Điểm chỉ số đánh giá trung bình",
+  "avg-rating-hint": "Điểm chỉ số đánh giá trung bình của người chơi xếp hạng thuộc Clan.",
+  "battles": "Số trận",
+  "best-player": "Người chơi tốt nhất",
+  "no-match": "Không có Clan nào trên bảng xếp hạng phù hợp với các bộ lọc này."
+}

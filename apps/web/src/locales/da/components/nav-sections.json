@@ -41,7 +41,12 @@
       "label": "{maneuvers}-klaner",
       "description": "Klanplaceringer for Højborg-begivenheden"
     },
+    "clans-onslaught": {
+      "label": "{onslaught}-klaner",
+      "description": "Klaner med flest spillere på den rangerede rangliste"
+    },
     "players-onslaught": {
+      "label": "{onslaught}-spillere",
       "description": "Rangeret Onslaught-rangliste"
     },
     "servers-population": {

@@ -41,7 +41,12 @@
       "label": "Klaanit tilassa {maneuvers}",
       "description": "Linnoitus-tapahtuman klaanien sijoitukset"
     },
+    "clans-onslaught": {
+      "label": "Pelimuodon {onslaught} klaanit",
+      "description": "Klaanit, joilla on eniten pelaajia rankatulla tulostaulukolla"
+    },
     "players-onslaught": {
+      "label": "Pelimuodon {onslaught} pelaajat",
       "description": "Rankatun Rynnistyksen sijoituslista"
     },
     "servers-population": {

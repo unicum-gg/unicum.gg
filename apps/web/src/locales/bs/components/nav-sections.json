@@ -41,7 +41,12 @@
       "label": "Klana za {maneuvers}",
       "description": "Poredak klanova u događaju Utvrda"
     },
+    "clans-onslaught": {
+      "label": "Klanovi režima {onslaught}",
+      "description": "Klanovi s najviše igrača na rangiranoj ljestvici"
+    },
     "players-onslaught": {
+      "label": "Igrači režima {onslaught}",
       "description": "Ljestvica rangirane Ofenzive"
     },
     "servers-population": {

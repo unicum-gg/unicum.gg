@@ -41,7 +41,12 @@
       "label": "{maneuvers} 클랜",
       "description": "요새 이벤트의 클랜 순위"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} 클랜",
+      "description": "랭크 순위표에 가장 많은 플레이어가 있는 클랜"
+    },
     "players-onslaught": {
+      "label": "{onslaught} 플레이어들",
       "description": "랭크 격전 순위"
     },
     "servers-population": {

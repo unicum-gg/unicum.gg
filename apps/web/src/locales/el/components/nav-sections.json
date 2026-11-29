@@ -41,7 +41,12 @@
       "label": "Κλαν της {maneuvers}",
       "description": "Κατάταξη κλαν στην εκδήλωση Οχυρώσεις"
     },
+    "clans-onslaught": {
+      "label": "Κλαν στη λειτουργία {onslaught}",
+      "description": "Κλαν με τους περισσότερους παίκτες στην κατάταξη"
+    },
     "players-onslaught": {
+      "label": "Παίκτες στη λειτουργία {onslaught}",
       "description": "Πίνακας κατάταξης Επέλασης"
     },
     "servers-population": {

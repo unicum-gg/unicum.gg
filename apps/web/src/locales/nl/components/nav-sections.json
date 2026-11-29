@@ -41,7 +41,12 @@
       "label": "Clans van {maneuvers}",
       "description": "Clanklassementen van het Bolwerk-evenement"
     },
+    "clans-onslaught": {
+      "label": "Clans in {onslaught}",
+      "description": "Clans met de meeste spelers op de gerangschikte ranglijst"
+    },
     "players-onslaught": {
+      "label": "Spelers in {onslaught}",
       "description": "Klassement voor gerangschikte Bestorming"
     },
     "servers-population": {

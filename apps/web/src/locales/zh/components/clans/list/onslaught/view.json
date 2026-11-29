@@ -1,0 +1,17 @@
+{
+  "heading": "<accent>{mode}</accent>中的顶级车队",
+  "intro": "Wargaming 仅对{mode}玩家进行排名。此榜单按军团整理{region}排名：每名玩家都计入其在赛季榜单中所属的军团。",
+  "board": "有排名玩家的军团数量：{count}",
+  "coverage": "{ranked}名排名玩家中，有{inClan}名在赛季期间加入了军团。",
+  "empty": "本赛季榜单上无人以军团成员身份进行过对战。",
+  "no-season": "此服务器尚未记录任何赛季。",
+  "place": "#",
+  "clan": "军团",
+  "ranked": "排名玩家",
+  "ranked-hint": "该军团登上赛季榜单的玩家，{legend}和{champion}一起计算。榜单首先按此项为军团排名，然后按其中达到{legend}的玩家数量排名。",
+  "avg-rating": "平均评分点数",
+  "avg-rating-hint": "该军团排名玩家的平均评分点数。",
+  "battles": "战斗场次",
+  "best-player": "最佳玩家",
+  "no-match": "榜单中没有军团符合这些筛选条件。"
+}
