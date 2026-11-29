@@ -13,5 +13,6 @@
   "rank": "Rank",
   "player": "Player",
   "tier": "Tier",
-  "rating": "Rating points"
+  "rating": "Rating points",
+  "no-match": "None of the clan’s players on the board match these filters."
 }

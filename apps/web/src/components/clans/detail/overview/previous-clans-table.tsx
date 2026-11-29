@@ -1,7 +1,17 @@
+"use client";
+
+import { useMemo } from "react";
 import { useLocale } from "@onruntime/translations/react";
 import { LanguageSource } from "@unicum.gg/shared";
 import { numberFormat } from "@/lib/format";
 import { ClanName } from "@/components/entity/clan-name";
+import { FilterSubject } from "@/components/filter-subject";
+import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
+import { TablePager, usePagination } from "@/components/table-pager";
+import {
+  type RangeColumn,
+  useLeaderboardFilter,
+} from "@/hooks/use-leaderboard-filter";
 import { LanguageFlags } from "@/components/language-flags";
 import { RankMedal } from "@/components/rank-medal";
 import {
@@ -19,6 +29,13 @@ import type { Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
+const PAGE_SIZE = 25;
+
+type RankedRow = PreviousClanRow & { rank: number };
+
+// Module scope, so the filter hook sees one reference for the page's life.
+const searchClan = (r: RankedRow) => [r.tag, r.name];
+const NO_ROWS: PreviousClanRow[] = [];
 
 export function PreviousClansTable(
   props: { loading: true } | { region: Region; rows: PreviousClanRow[] },
@@ -28,13 +45,47 @@ export function PreviousClansTable(
     "components/clans/detail/overview/previous-clans-table",
   );
   const loading = "loading" in props;
-  if (!loading && props.rows.length === 0) {
+  const rows = loading ? NO_ROWS : props.rows;
+  const region = loading ? null : props.region;
+  // The place is the clan's in the whole list, kept while a filter narrows it.
+  const ranked = useMemo(
+    () => rows.map((r, i): RankedRow => ({ ...r, rank: i + 1 })),
+    [rows],
+  );
+  const rangeCols = useMemo<RangeColumn<RankedRow>[]>(
+    () => [
+      { key: "total", label: t("total"), value: (r) => r.totalCount },
+      { key: "came-from", label: t("came-from"), value: (r) => r.cameFromCount },
+    ],
+    [t],
+  );
+  const { filtered, filters } = useLeaderboardFilter(ranked, {
+    searchFields: searchClan,
+    rangeCols,
+    initialRangeCol: "total",
+    syncUrl: true,
+    paramPrefix: "pc",
+  });
+  const { paged, pager } = usePagination(filtered, PAGE_SIZE, { param: "pc-page" });
+
+  if (!loading && rows.length === 0) {
     return (
       <div className="px-4 py-12 text-center text-sm text-muted-foreground">
         {t("no-previous-clan-history-recorded")}</div>
     );
   }
   return (
+    <>
+    {loading ? null : (
+      <div className="border-b border-fd-border px-4 py-2.5">
+        <LeaderboardFilterBar filters={filters} searchNoun={FilterSubject.Clans} />
+      </div>
+    )}
+    {!loading && filtered.length === 0 ? (
+      <div className="px-4 py-12 text-center text-sm text-muted-foreground">
+        {t("no-match")}
+      </div>
+    ) : (
     <Table
       className={cn(
         "my-0! table-fixed",
@@ -74,8 +125,8 @@ export function PreviousClansTable(
                 </TableCell>
               </TableRow>
             ))
-          : props.rows.map((r, i) => {
-          const rank = i + 1;
+          : region && paged.map((r) => {
+          const { rank } = r;
           return (
             <TableRow key={r.clanId}>
               <TableCell className="text-center text-muted-foreground tabular-nums">
@@ -87,7 +138,7 @@ export function PreviousClansTable(
               </TableCell>
               <TableCell>
                 <ClanName
-                  region={props.region}
+                  region={region}
                   clan={{ tag: r.tag, color: r.color, name: r.name, emblem: r.emblem }}
                   showEmblem
                   showName
@@ -99,7 +150,7 @@ export function PreviousClansTable(
                           languages={r.languages}
                           source={LanguageSource.Declared}
                           size="s"
-                          region={props.region}
+                          region={region}
                           link={false}
                         />
                       </span>
@@ -118,5 +169,8 @@ export function PreviousClansTable(
         })}
       </TableBody>
     </Table>
+    )}
+    {!loading && pager.total > PAGE_SIZE ? <TablePager pager={pager} /> : null}
+    </>
   );
 }
