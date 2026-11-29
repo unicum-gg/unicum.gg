@@ -23,6 +23,12 @@ export type Room = {
    * is still held above it, the two always come to exactly one grid.
    */
   fade(at: number): void;
+  /**
+   * Read the page's colours again, after the theme changed under the canvas.
+   * The grid is a colour of the palette, and a palette read once at build kept
+   * the old theme's grey on the new theme's floor until the next vehicle.
+   */
+  repaint(): void;
 };
 
 /** Build the hangar floor, in the colours the page is already using. */
@@ -31,9 +37,22 @@ export function hangar(
   scene: THREE.Object3D,
   surface: HTMLElement,
 ): Room {
-  const paint = readPalette({ rule: "--muted-foreground" }, surface) ?? {
-    rule: 0x818181,
+  const read = () =>
+    readPalette(
+      { rule: "--muted-foreground", ground: "--background" },
+      surface,
+    ) ?? { rule: 0x818181, ground: 0x161616 };
+  // **A third as loud on a light page.** The same grey at the same alpha is a
+  // faint scale on a dark floor and a sheet of graph paper on a light one,
+  // since the line sits much further from a near-white ground than from a
+  // near-black one: it out-drew the vehicle standing on it.
+  const strength = (ground: number) => {
+    const r = (ground >> 16) & 255;
+    const g = (ground >> 8) & 255;
+    const b = ground & 255;
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.5 ? 0.35 : 1;
   };
+  const paint = read();
   const floor = new THREE.Group();
   // **The grid is drawn, not strung.** A `GridHelper` is GL lines, and a GL
   // line is one pixel wide on every platform that matters: `linewidth` is in
@@ -66,12 +85,14 @@ export function hangar(
         },
         // How much of the floor is this one's to draw. See `Room.fade`.
         drawn: { value: 1 },
+        strength: { value: strength(paint.ground) },
       },
       vertexShader:
         "varying vec2 vXy; void main() { vXy = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader: `
         uniform vec3 rule;
         uniform float drawn;
+        uniform float strength;
         varying vec2 vXy;
 
         // How much of this pixel a line of \`weight\` metres covers, at
@@ -101,7 +122,7 @@ export function hangar(
           // mixing towards it from the page come out the same, and this way
           // there is no surface to keep in step with the page.
           float on = max(fine * 0.14, coarse * 0.3);
-          gl_FragColor = vec4(rule, lit * on * drawn);
+          gl_FragColor = vec4(rule, lit * on * drawn * strength);
         }
       `,
     }),
@@ -116,6 +137,14 @@ export function hangar(
   return {
     fade: (at) => {
       material.uniforms.drawn.value = Math.min(1, Math.max(0, at));
+    },
+    repaint: () => {
+      const now = read();
+      (material.uniforms.rule.value as THREE.Color).setHex(
+        now.rule,
+        THREE.SRGBColorSpace,
+      );
+      material.uniforms.strength.value = strength(now.ground);
     },
   };
 }

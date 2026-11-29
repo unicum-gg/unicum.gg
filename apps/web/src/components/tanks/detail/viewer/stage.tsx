@@ -1,11 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useContext, useRef, useState } from "react";
 
 import type { PaintLock } from "@unicum.gg/shared";
 import { useAfterLoad } from "@/hooks/use-after-load";
 import { HERO_COLUMN } from "@/components/tanks/detail/viewer/column";
+import { HeroPhotoContext } from "@/components/tanks/detail/viewer/hero-theme";
 import type { HeroShell } from "@/components/tanks/detail/viewer/shell-rules";
 
 /**
@@ -84,7 +85,11 @@ export function TankStage({
    * see.
    */
   const [absent, setAbsent] = useState(false);
-  const missing = useCallback(() => setAbsent(true), []);
+  const photoShown = useContext(HeroPhotoContext);
+  const missing = useCallback(() => {
+    setAbsent(true);
+    photoShown(true);
+  }, [photoShown]);
   /**
    * **A vehicle is 9.6 MB across thirty-five files and it was being fetched
    * while the page was still painting.** Under a throttled phone that was not a

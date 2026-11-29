@@ -6,6 +6,7 @@ import type { loadArmour } from "@/services/tank-viewer/armour";
 import type { loadVisual } from "@/services/tank-viewer";
 import type { Shot } from "@/services/tank-viewer/armour";
 import { aimAt, type Sweep } from "@/components/tanks/detail/viewer/aiming";
+import { TANK_HERO_ID } from "@/components/tanks/detail/viewer/column";
 import { anchorFrame } from "@/components/tanks/detail/viewer/framing";
 import { hold as holdRoom, holding } from "@/components/tanks/detail/viewer/handover";
 import type { Reading } from "@/components/tanks/detail/viewer/readout";
@@ -186,6 +187,22 @@ export function runStage(
   };
   surface.addEventListener("pointermove", moved);
   surface.addEventListener("pointerleave", left);
+  // **The theme can change under a standing vehicle**, from the page's switch
+  // or from the hero going dark when its photograph takes over. Both are a
+  // class on an element above the canvas, so the floor rereads its colour on
+  // either and draws once, since an idle loop would not draw it otherwise.
+  const themed = new MutationObserver(() => {
+    room.repaint();
+    frameOnce();
+  });
+  themed.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  const hero = surface.closest(`#${TANK_HERO_ID}`);
+  if (hero) {
+    themed.observe(hero, { attributes: true, attributeFilter: ["class"] });
+  }
 
   let frame = 0;
   let travelled = 0;
@@ -368,6 +385,7 @@ export function runStage(
     cancelAnimationFrame(frame);
     watching.disconnect();
     watchingScreen.disconnect();
+    themed.disconnect();
     surface.removeEventListener("pointermove", moved);
     surface.removeEventListener("pointerleave", left);
     armour?.dispose();

@@ -10,7 +10,11 @@ import {
   useState,
 } from "react";
 import { cn } from "@/lib/utils";
-import { HERO_COLUMN } from "@/components/tanks/detail/viewer/column";
+import {
+  HERO_COLUMN,
+  TANK_HERO_ID,
+} from "@/components/tanks/detail/viewer/column";
+import { HeroPhotoContext } from "@/components/tanks/detail/viewer/hero-theme";
 import type { RefObject } from "react";
 import type { MediaPlayerInstance } from "@vidstack/react";
 import { youtubeWatchUrl } from "@unicum.gg/shared";
@@ -33,9 +37,6 @@ import {
 
 export { ownVideosKey };
 
-/** The hero the player takes over, so a card can scroll it back into view when
- * the click happened further down the page. */
-const TANK_HERO_ID = "tank-hero";
 
 /** A button floated over the video, readable on any frame. */
 export const CHROME_BUTTON =
@@ -396,11 +397,16 @@ export function TankHero({
   children: React.ReactNode;
 }) {
   const player = useTankVideoPlayer();
+  // Dark only while the hangar photograph stands in for a missing model: the
+  // photograph is dark in both themes, the room the model stands in is not.
+  const [photo, setPhoto] = useState(false);
   return (
+    <HeroPhotoContext value={setPhoto}>
     <div
       id={TANK_HERO_ID}
       className={cn(
         className,
+        photo && "dark",
         // Repeated at both breakpoints on purpose: the base classes set the
         // aspect under `sm:`, and tailwind-merge only drops a class the
         // override actually matches.
@@ -409,6 +415,7 @@ export function TankHero({
     >
       {children}
     </div>
+    </HeroPhotoContext>
   );
 }
 

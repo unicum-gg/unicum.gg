@@ -29,5 +29,18 @@ export const HERO_COLUMN = "mx-auto w-full max-w-7xl";
  * ratio, so the band shrank back to 1280 and stopped bleeding at all. The
  * column's width is definite, so there the ratio can only set a height, and the
  * band takes that height from it as its own.
+ *
+ * **Capped at the height it had in a 1280 column.** The page now runs the
+ * whole width the sidebar leaves, so the column is no longer 1280 across and
+ * 32:15 of it stood the hero ~800px tall on a wide screen. The cap is safe
+ * here where it was not on the band: this element's width is set (`w-full`),
+ * so `max-height` only clips the height and never trades width for the ratio.
  */
-export const HERO_BAND = "sm:aspect-[32/15]";
+export const HERO_BAND = "sm:aspect-[32/15] sm:max-h-[37.5rem]";
+
+/**
+ * The hero's element: the player takes it over, so a card can scroll it back
+ * into view when the click happened further down the page, and the viewer
+ * watches its class, which is where its theme is set.
+ */
+export const TANK_HERO_ID = "tank-hero";
