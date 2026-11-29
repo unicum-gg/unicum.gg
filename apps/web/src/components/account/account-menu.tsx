@@ -50,6 +50,23 @@ export enum AccountPlacement {
 export const SIDEBAR_ROW =
   "flex h-14 w-full min-w-0 items-center gap-3 px-4 text-sm transition-colors hover:bg-fd-secondary/20";
 
+/**
+ * The menu as the sidebar opens it: the column itself unfolding upwards from
+ * the account row, rather than a rounded card floating over the links. Flush on
+ * the row, as wide as it, square, ruled on top like the row is, and its entries
+ * drawn as the sidebar's own link rows (height, inset, icon size, the muted ink
+ * that lights up under the pointer). Set on the content and reaching the
+ * entries through it, so the strip's menu, which is a card, keeps its look.
+ */
+const SIDEBAR_MENU = cn(
+  "w-(--radix-dropdown-menu-trigger-width) rounded-none border-t border-fd-border bg-fd-background p-0 py-1 shadow-none ring-0 data-open:zoom-in-100 data-closed:zoom-out-100",
+  "[&_[role=menuitem]]:h-9 [&_[role=menuitem]]:gap-3 [&_[role=menuitem]]:rounded-none [&_[role=menuitem]]:px-4 [&_[role=menuitem]]:font-medium [&_[role=menuitem]]:text-fd-muted-foreground",
+  "[&_[role=menuitem]:focus]:bg-fd-secondary/20! [&_[role=menuitem]:focus]:text-fd-foreground! [&_[role=menuitem]_svg]:size-[18px]!",
+  "[&_[role=menuitem][data-inset]]:pl-[46px]",
+  "[&_[data-slot=dropdown-menu-separator]]:mx-0 [&_[data-slot=dropdown-menu-separator]]:bg-fd-border",
+  "[&_[data-slot=dropdown-menu-label]]:px-4 [&_[data-slot=dropdown-menu-label]]:pt-2",
+);
+
 type ActiveSession = {
   session: { token: string };
   user: { id: string; email: string; name: string };
@@ -174,17 +191,25 @@ export function AccountMenu({
         <DropdownMenuContent
           side={inSidebar ? "top" : undefined}
           align={inSidebar ? "start" : "end"}
+          sideOffset={inSidebar ? 0 : undefined}
           className={cn(
             "min-w-56 [&_[role=menuitem]]:cursor-pointer",
-            inSidebar && "w-(--radix-dropdown-menu-trigger-width)",
+            inSidebar && SIDEBAR_MENU,
           )}
         >
-          <AccountLabel
-            nickname={active.user.name}
-            clan={clan}
-            region={wg?.region ?? null}
-          />
-          <DropdownMenuSeparator />
+          {/* The sidebar row right under the menu already names the account,
+              so only the strip's menu, opening away from its trigger, says it
+              again. */}
+          {!inSidebar && (
+            <>
+              <AccountLabel
+                nickname={active.user.name}
+                clan={clan}
+                region={wg?.region ?? null}
+              />
+              <DropdownMenuSeparator />
+            </>
+          )}
           {wg && (
             <DropdownMenuItem asChild>
               <Link href={ROUTES.PLAYER(wg.region, active.user.name)}>
