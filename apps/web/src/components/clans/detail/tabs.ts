@@ -8,6 +8,7 @@
 //   /eu/clans/FAME               Overview + Random Battles (the default)
 //   /eu/clans/FAME/stronghold    Overview + Stronghold
 //   /eu/clans/FAME/clan-wars     Overview + Clan Wars
+//   /eu/clans/FAME/onslaught     Overview + Onslaught
 //   /eu/clans/FAME/maneuvers     Overview + Maneuvers
 //   /eu/clans/FAME/tanks         Tanks
 //   /eu/clans/FAME/tournaments   Tournaments
@@ -32,6 +33,8 @@ export enum ClanMode {
   RandomBattles = "random",
   Stronghold = "stronghold",
   ClanWars = "clan-wars",
+  /** The ranked 7v7 mode, read off our fold of its player board by clan. */
+  Onslaught = "onslaught",
   /** The recurring Stronghold clan event, read off our capture of its boards. */
   Maneuvers = "maneuvers",
 }
@@ -63,6 +66,12 @@ export const CLAN_VIEWS: ClanView[] = [
     mode: ClanMode.ClanWars,
     segment: "clan-wars",
     label: "Clan Wars",
+  },
+  {
+    section: ClanSection.Overview,
+    mode: ClanMode.Onslaught,
+    segment: "onslaught",
+    label: "Onslaught",
   },
   {
     section: ClanSection.Overview,

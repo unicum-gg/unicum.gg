@@ -1,0 +1,17 @@
+{
+  "title": "{mode} standings",
+  "loading": "Loading the clan’s record…",
+  "no-season": "No season has been recorded on this server yet.",
+  "no-place": "None of the clan’s players held a place on the {season} board.",
+  "see-board": "See the clan board",
+  "of-clans": "of {count} clans with a ranked player",
+  "ranked": "Ranked players",
+  "avg-rating": "Avg. rating points",
+  "battles": "Battles",
+  "past": "#{place} of {clans} · {ranked} ranked · {legend}: {legends}",
+  "members": "{count} players on the board",
+  "rank": "Rank",
+  "player": "Player",
+  "tier": "Tier",
+  "rating": "Rating points"
+}

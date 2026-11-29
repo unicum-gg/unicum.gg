@@ -959,6 +959,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/clans/{tag}/onslaught": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clan Onslaught record
+         * @description This clan's record in Onslaught (Competitive 7): where it placed on each season's clan board (our own fold of the player board, by the clan each player wore on it), and which of its players held a place on the selected season, the newest unless `season` names another. 404 when the tag is unknown in this region.
+         */
+        get: operations["get-{region}-clans-{tag}-onslaught"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/clans/{tag}/period": {
         parameters: {
             query?: never;
@@ -3922,6 +3942,52 @@ export interface components {
         };
         ClanMembersResponse: {
             members: components["schemas"]["ClanMember"][];
+        };
+        /** @description One of the clan's players on the season's Onslaught board. */
+        ClanOnslaughtMember: {
+            /** @description Position on the season's player board. */
+            rank: number;
+            accountId: number;
+            /** @description Current nickname, falling back to the one the board recorded. */
+            nickname: string;
+            /** @description Rating points. */
+            rating: number;
+            battles: number;
+            isVerified: boolean;
+            isSupporter: boolean;
+            twitchLogin: string | null;
+            tournamentWins: number;
+            tournamentFeaturedWins: number;
+            tournamentBestTitle: string | null;
+            onslaughtBestTier: string | null;
+            onslaughtBestRank: number | null;
+            onslaughtSeasons: number;
+        };
+        ClanOnslaughtResponse: {
+            season: components["schemas"]["OnslaughtSeason"] | null;
+            seasons: components["schemas"]["OnslaughtSeasonRef"][];
+            /** @description Every season the clan placed in, newest first. The selected season is the entry whose eventId matches `season`; absent when none of its players ranked. */
+            history: components["schemas"]["ClanOnslaughtSeason"][];
+            /** @description The clan's players on the selected season's board, in rank order. */
+            members: components["schemas"]["ClanOnslaughtMember"][];
+        };
+        /** @description Where the clan placed on one season's Onslaught clan board. */
+        ClanOnslaughtSeason: {
+            eventId: string;
+            codename: string | null;
+            seasonOrdinal: string | null;
+            endDate: string | null;
+            /** @description Clans with a ranked player that season, the field the place is out of. */
+            clans: number;
+            place: number;
+            ranked: number;
+            legends: number;
+            champions: number;
+            avg_rating: number;
+            battles: number;
+            /** @description Board position of the clan's best placed player that season. */
+            best_rank: number;
+            best_nickname: string;
         };
         ClanOverviewResponse: {
             clan: components["schemas"]["ClanInfo"];
@@ -11253,6 +11319,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClanManeuversResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-{tag}-onslaught": {
+        parameters: {
+            query?: {
+                /** @description Season event id to load (default the current season). From the seasons list on the leaderboard. */
+                season?: string;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description Clan tag.
+                 * @example FAME
+                 */
+                tag: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanOnslaughtResponse"];
                 };
             };
         };

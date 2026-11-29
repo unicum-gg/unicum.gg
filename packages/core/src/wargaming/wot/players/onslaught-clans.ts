@@ -11,6 +11,7 @@ import {
   describeOnslaughtSeason,
   pickOnslaughtSeason,
   type OnslaughtSeason,
+  type OnslaughtSeasonRow,
   type OnslaughtSeasonRef,
 } from "./onslaught-seasons";
 
@@ -70,25 +71,45 @@ export async function getOnslaughtClanLeaderboard(
     return { season: null, seasons: [], clans: [], totals: { ranked: 0, inClan: 0 } };
   }
   const { all, season } = picked;
-  const ratings = onslaughtRatingsByRegion[region];
-
-  const [described, rows] = await Promise.all([
+  const [described, folded] = await Promise.all([
     describeOnslaughtSeason(region, all, season),
-    db
-      .select({
-        rank: ratings.rank,
-        accountId: ratings.accountId,
-        rating: ratings.rating,
-        battles: ratings.battles,
-        name: ratings.name,
-        currentName: ratings.currentName,
-        clanTag: ratings.clanTag,
-        clanColor: ratings.clanColor,
-      })
-      .from(ratings)
-      .where(eq(ratings.eventId, season.eventId))
-      .orderBy(asc(ratings.rank)),
+    foldOnslaughtClans(region, season),
   ]);
+  return {
+    season: described.season,
+    seasons: described.seasons,
+    clans: folded.clans,
+    totals: folded.totals,
+  };
+}
+
+/**
+ * One season's standings folded by clan, in the board's own order. The core
+ * of the clan board, and of a clan's own record, which reads it season by
+ * season to find where that clan placed.
+ */
+export async function foldOnslaughtClans(
+  region: Region,
+  season: OnslaughtSeasonRow,
+): Promise<{
+  clans: OnslaughtClanRow[];
+  totals: OnslaughtClanBoard["totals"];
+}> {
+  const ratings = onslaughtRatingsByRegion[region];
+  const rows = await db
+    .select({
+      rank: ratings.rank,
+      accountId: ratings.accountId,
+      rating: ratings.rating,
+      battles: ratings.battles,
+      name: ratings.name,
+      currentName: ratings.currentName,
+      clanTag: ratings.clanTag,
+      clanColor: ratings.clanColor,
+    })
+    .from(ratings)
+    .where(eq(ratings.eventId, season.eventId))
+    .orderBy(asc(ratings.rank));
 
   const thresholds = {
     elitePosition: season.elitePosition,
@@ -164,12 +185,7 @@ export async function getOnslaughtClanLeaderboard(
     )
     .map((c, i) => ({ place: i + 1, ...c }));
 
-  return {
-    season: described.season,
-    seasons: described.seasons,
-    clans,
-    totals: { ranked: rows.length, inClan },
-  };
+  return { clans, totals: { ranked: rows.length, inClan } };
 }
 
 type ClanIdentityRow = {

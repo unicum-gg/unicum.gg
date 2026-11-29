@@ -259,6 +259,15 @@ class ClanClient {
     );
   }
 
+  /** Clan Onslaught record */
+  onslaught(season?: NonNullable<QueryOf<"/{region}/clans/{tag}/onslaught">>["season"]) {
+    const path = { region: this.region, tag: this.tag };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/clans/{tag}/onslaught", path, { season }),
+      () => this.api.GET("/{region}/clans/{tag}/onslaught", { params: { path, query: { season } } }),
+    );
+  }
+
   /** Clan stats over a custom window */
   period(days: NonNullable<QueryOf<"/{region}/clans/{tag}/period">>["days"]) {
     const path = { region: this.region, tag: this.tag };

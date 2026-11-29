@@ -343,6 +343,8 @@ function ClanRowView({ region, row }: { region: Region; row: ClanRow }) {
           // A tag we cannot tie to a clan we track still renders, unlinked: a
           // link to it would land on whichever clan holds the tag today.
           link={row.clan_id != null}
+          // Straight to its Onslaught record, as the Maneuvers clan board does.
+          href={ROUTES.CLAN_ONSLAUGHT(region, row.tag)}
           clan={{
             tag: row.tag,
             name: row.name,

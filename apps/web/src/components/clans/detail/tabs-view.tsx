@@ -26,6 +26,10 @@ import {
   ClanManeuversTab,
   type ClanManeuversData,
 } from "@/components/clans/detail/overview/maneuvers";
+import {
+  ClanOnslaughtTab,
+  type ClanOnslaughtData,
+} from "@/components/clans/detail/overview/onslaught";
 import { ClanWarsTab } from "@/components/clans/detail/overview/clan-wars";
 import {
   Panel,
@@ -89,6 +93,8 @@ export type ClanTabsViewProps = {
   /** The Maneuvers record, when the server rendered that mode. Null on every
    * other view, where the browser fetches it when the mode is opened. */
   initialManeuvers: ClanManeuversData | null;
+  /** The Onslaught record, on the same terms. */
+  initialOnslaught: ClanOnslaughtData | null;
   initialVideos: TankVideoCardData[];
   // Bumped by the parent (ClanProfile) on each LiveSync tick; watched below to
   // refetch every section. The single LiveSync subscription lives in the parent
@@ -112,6 +118,7 @@ export function ClanTabsView({
   initialVehicles,
   initialTournaments,
   initialManeuvers,
+  initialOnslaught,
   initialVideos,
   liveVersion,
 }: ClanTabsViewProps) {
@@ -357,6 +364,15 @@ export function ClanTabsView({
           tag={tag}
           color={color}
           stronghold={stronghold}
+        />
+      ) : mode === ClanMode.Onslaught ? (
+        <ClanOnslaughtTab
+          region={region}
+          tag={tag}
+          address={address}
+          color={color}
+          basePath={basePath}
+          initial={initialOnslaught}
         />
       ) : mode === ClanMode.Maneuvers ? (
         <ClanManeuversTab

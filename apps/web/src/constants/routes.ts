@@ -153,6 +153,9 @@ const ROUTES = {
   // A clan's Maneuvers tab, which the Maneuvers clan board links to.
   CLAN_MANEUVERS: (region: Region, tag: string) =>
     pathcat("/:region/clans/:tag/maneuvers", { region, tag }),
+  // A clan's Onslaught tab, which the Onslaught clan board links to.
+  CLAN_ONSLAUGHT: (region: Region, tag: string) =>
+    pathcat("/:region/clans/:tag/onslaught", { region, tag }),
   // A clan's Tournaments tab, the target of its own winner's crest.
   CLAN_TOURNAMENTS: (region: Region, tag: string) =>
     pathcat("/:region/clans/:tag/tournaments", { region, tag }),
