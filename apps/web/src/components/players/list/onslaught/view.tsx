@@ -5,8 +5,6 @@ import { assertPageInRange } from "@/lib/pagination";
 import { PaginationRelLinks } from "@/components/pagination-rel-links";
 import { BoardUpdated } from "@/components/board-updated";
 import { OnslaughtBoardLive } from "@/components/players/list/onslaught/board-live";
-import { PlayerBoard } from "@/components/players/list/boards";
-import { PlayersModeTabs } from "@/components/players/list/mode-tabs";
 import { Panel, PanelContent, PanelSeparator } from "@/components/panel";
 import { buildSafe, unicum } from "@/services/sdk";
 import { Region, REGION_EMOJI, REGION_LABEL } from "@unicum.gg/wargaming";
@@ -177,9 +175,6 @@ export async function OnslaughtView({
 
       <PanelSeparator />
 
-      <PlayersModeTabs region={region} active={PlayerBoard.Onslaught} locale={locale} />
-
-      <PanelSeparator />
 
       <OnslaughtBoardLive
         region={region}

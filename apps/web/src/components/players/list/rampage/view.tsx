@@ -9,8 +9,6 @@ import { assertPageInRange } from "@/lib/pagination";
 import { PaginationRelLinks } from "@/components/pagination-rel-links";
 import { BoardUpdated } from "@/components/board-updated";
 import { RampageRatingScale } from "@/components/players/list/rampage/rating-scale";
-import { PlayerBoard } from "@/components/players/list/boards";
-import { PlayersModeTabs } from "@/components/players/list/mode-tabs";
 import {
   Panel,
   PanelContent,
@@ -112,9 +110,6 @@ export async function RampageView({
 
       <PanelSeparator />
 
-      <PlayersModeTabs region={region} active={PlayerBoard.Rampage} locale={locale} />
-
-      <PanelSeparator />
 
       <RampageBoard
         region={region}

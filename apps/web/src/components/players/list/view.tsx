@@ -11,8 +11,6 @@ import {
 import { LeaderboardTabs } from "@/components/leaderboard-tabs";
 import { Interpolate } from "@/components/interpolate";
 import { getTranslation } from "@/lib/translations.server";
-import { PlayerBoard } from "@/components/players/list/boards";
-import { PlayersModeTabs } from "@/components/players/list/mode-tabs";
 import { TopPlayersIntro } from "@/components/players/list/top-players-intro";
 import { TopPlayersPanel } from "@/components/players/list/top-players-panel";
 import {
@@ -184,12 +182,6 @@ export async function PlayersLandingView({
           <BoardUpdated at={top.computed_at} />
         </PanelContent>
       </Panel>
-
-      {/* Game-mode boards (Overall WNX vs Rampage MR), on every player
-          landing including the per-language pages, mirroring the clan landing's
-          stronghold tabs. */}
-      <PanelSeparator />
-      <PlayersModeTabs region={region} active={PlayerBoard.Overall} locale={locale} />
 
       <PanelSeparator />
 

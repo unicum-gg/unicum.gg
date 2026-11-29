@@ -7,9 +7,7 @@ import { ManeuversRewards } from "@/components/maneuvers/rewards";
 import { ManeuversScale } from "@/components/maneuvers/scale";
 import { ManeuversEditionHeader } from "@/components/maneuvers/edition-header";
 import { Panel, PanelContent, PanelSeparator } from "@/components/panel";
-import { PlayerBoard } from "@/components/players/list/boards";
 import { ManeuversPlayersBoard } from "@/components/players/list/maneuvers/board";
-import { PlayersModeTabs } from "@/components/players/list/mode-tabs";
 import { getTranslation } from "@/lib/translations.server";
 import { buildSafe, unicum } from "@/services/sdk";
 import { ManeuversBoardKind } from "@unicum.gg/shared";
@@ -87,9 +85,6 @@ export async function ManeuversPlayersView({
 
         <PanelSeparator />
 
-        <PlayersModeTabs region={region} active={PlayerBoard.Maneuvers} locale={locale} />
-
-        <PanelSeparator />
 
         <ManeuversPlayersBoard />
         {/* Each carries its own separator, so an edition with nothing to
