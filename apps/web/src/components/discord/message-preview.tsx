@@ -1,4 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
+import APP from "@/constants/app";
+import { useTranslation } from "@/hooks/use-translation";
 
 /**
  * A Discord message as the client draws it, dark theme, for the faded preview
@@ -34,6 +38,7 @@ export function DiscordMessagePreview({
   image?: string | null;
   footer?: ReactNode;
 }) {
+  const { t } = useTranslation("components/discord/message-preview");
   return (
     <div className="px-4 py-4 text-[15px] leading-snug text-fd-foreground sm:px-8">
       {invocation ? (
@@ -44,11 +49,11 @@ export function DiscordMessagePreview({
         <img src="/icon.svg" alt="" className="size-10 shrink-0 rounded-full bg-fd-muted p-1.5" />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
-            <span className="font-semibold">unicum.gg</span>
+            <span className="font-semibold">{APP.NAME}</span>
             <span className="rounded-[3px] bg-[#5865f2] px-1 text-[10px] font-bold leading-[15px] text-white">
               APP
             </span>
-            <span className="text-xs text-fd-muted-foreground">Today at 11:40</span>
+            <span className="text-xs text-fd-muted-foreground">{t("timestamp")}</span>
           </div>
           <div
             className="mt-1 max-w-xl rounded border border-l-4 border-fd-border bg-fd-muted/50 px-4 py-3"
