@@ -11,6 +11,10 @@
     "title": "[{tag}] {name} mga istatistika ng clan wars ({region})",
     "description": "Pagganap sa Digmaan ng Clans ng {name} [{tag}] sa {region}: mga rating, mga laban at rate ng panalo ng bawat miyembro sa lahat ng campaign sa global map."
   },
+  "onslaught": {
+    "title": "[{tag}] Ranggo ng {name} sa {onslaught} ({region})",
+    "description": "Para sa {name} [{tag}] sa {onslaught} sa {region}: lugar ng klano sa mga clan sa talahanayan ng ranggo ng bawat season, at mga manlalaro nito na umabot sa mga nangungunang ranggo."
+  },
   "maneuvers": {
     "title": "Ranggo ng {maneuvers} ng [{tag}] {name} ({region})",
     "description": "Ang [{tag}] {name} sa {maneuvers} sa {region}: ang lugar at Mga puntos ng katanyagan ng klano, ang pag-akyat nito sa edisyon, at mga miyembro nito sa talahanayan ng ranggo ng mga manlalaro."

@@ -11,6 +11,10 @@
     "title": "Clan [{tag}] {name}: clan wars stats ({region})",
     "description": "Clankriegsstatistiken des Clans {name} [{tag}] auf {region}: Wertungen, Gefechte und Siegrate jedes Mitglieds in allen Kampagnen auf der Weltkarte."
   },
+  "onslaught": {
+    "title": "[{tag}] {name}: Rangliste für {onslaught} ({region})",
+    "description": "{name} [{tag}] in {onslaught} auf {region}: der Platz des Clans unter den Clans jeder Saisonrangliste sowie seine Spieler, die die obersten Ränge erreicht haben."
+  },
   "maneuvers": {
     "title": "[{tag}] {name} {maneuvers}-Rangliste ({region})",
     "description": "{name} [{tag}] in {maneuvers} auf {region}: Platz und Ruhmpunkte des Clans, sein Aufstieg während der Ausgabe und seine Mitglieder in der Spielerrangliste."

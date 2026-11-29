@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Battaglie giocate in questa stagione",
     "battles-hint": "Ciò che la modalità ha conteggiato per te da quando è stata aperta.",
-    "points": "Punti Valutazione",
+    "points": "Punti di valutazione",
     "points-hint": "{champion} inizia da {entry}, che è anche il fondo di questa classifica.",
     "pace": "Battaglie al giorno da qui in avanti",
     "pace-hint": "Quanto intendi giocare finché la stagione non si stabilizza.",

@@ -1,0 +1,17 @@
+{
+  "title": "{mode}-pelimuodon sijoitukset",
+  "loading": "Ladataan klaanin ennätystä…",
+  "no-season": "Yhtään kautta ei ole vielä tallennettu tällä palvelimella.",
+  "no-place": "Yhdelläkään klaanin pelaajalla ei ollut sijoitusta kauden {season} tulostaulukossa.",
+  "see-board": "Katso klaanin tulostaulukko",
+  "of-clans": "{count} klaanista, joilla on rankattu pelaaja",
+  "ranked": "Sijoittuneet pelaajat",
+  "avg-rating": "Keskim. luokituspisteet",
+  "battles": "Taisteluita",
+  "past": "#{place} / {clans} · {ranked} rankattua · {legend}: {legends}",
+  "members": "{count} pelaajaa tulostaulukossa",
+  "rank": "Sijoitusluokka",
+  "player": "Pelaaja",
+  "tier": "Taso",
+  "rating": "Luokituspisteet"
+}

@@ -9,7 +9,7 @@
   "clan": "Klan",
   "ranked": "Hráči v žebříčku",
   "ranked-hint": "Hráči klanu v žebříčku sezóny s hodnostmi {legend} a {champion} společně. Žebříček řadí klany podle tohoto počtu a poté podle počtu hráčů s hodností {legend}.",
-  "avg-rating": "Průměrné body hodnocení",
+  "avg-rating": "Prům. hodnoticích bodů",
   "avg-rating-hint": "Průměr bodů hodnocení hráčů klanu v žebříčku.",
   "battles": "Bitvy",
   "best-player": "Nejlepší hráč",

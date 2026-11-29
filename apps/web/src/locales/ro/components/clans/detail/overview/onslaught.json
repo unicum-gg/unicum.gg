@@ -1,0 +1,17 @@
+{
+  "title": "Clasamente pentru {mode}",
+  "loading": "Se încarcă recordul clanului…",
+  "no-season": "Niciun sezon nu a fost încă înregistrat pe acest server.",
+  "no-place": "Niciunul dintre jucătorii clanului nu a ocupat vreun loc în clasamentul sezonului {season}.",
+  "see-board": "Vezi clasamentul clanului",
+  "of-clans": "din {count} de clanuri cu un jucător clasat",
+  "ranked": "Jucători clasați",
+  "avg-rating": "Puncte medii de rating",
+  "battles": "Lupte",
+  "past": "#{place} din {clans} · {ranked} clasați · {legend}: {legends}",
+  "members": "{count} jucători în clasament",
+  "rank": "Grad",
+  "player": "Jucător",
+  "tier": "nivel",
+  "rating": "Puncte de rating"
+}

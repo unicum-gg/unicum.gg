@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Kampe spillet i denne sæson",
     "battles-hint": "Det, spiltilstanden har talt med for dig, siden den åbnede.",
-    "points": "Rangeringspoint",
+    "points": "Ratingpoint",
     "points-hint": "{champion} starter ved {entry}, som også er bunden af denne rangliste.",
     "pace": "Kampe om dagen herfra",
     "pace-hint": "Hvor meget du har til hensigt at spille, indtil sæsonen har lagt sig.",

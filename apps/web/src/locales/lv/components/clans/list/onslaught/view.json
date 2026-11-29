@@ -9,7 +9,7 @@
   "clan": "Klans",
   "ranked": "Ranga spēlētāji",
   "ranked-hint": "Klana spēlētāji sezonas tabulā, {legend} un {champion} kopā. Tabula ierindo klanus pēc šī rādītāja, pēc tam pēc tā, cik no viņiem ir {legend}.",
-  "avg-rating": "Vidējie vērtējuma punkti",
+  "avg-rating": "Vid. reitinga punkti",
   "avg-rating-hint": "Klana ranžēto spēlētāju vidējie vērtējuma punkti.",
   "battles": "Kaujas",
   "best-player": "Labākais spēlētājs",

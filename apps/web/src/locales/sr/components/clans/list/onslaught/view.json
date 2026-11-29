@@ -9,7 +9,7 @@
   "clan": "Klan",
   "ranked": "Rangirani igrači",
   "ranked-hint": "Играчи клана на сезонској табли, {legend} и {champion} заједно. Табела рангира кланове према овом броју, а затим према броју играча који су {legend}.",
-  "avg-rating": "Prosek рејтинг бодова",
+  "avg-rating": "Prosečni poeni rejtinga",
   "avg-rating-hint": "Prosek бодова рејтинга рангираних играча клана.",
   "battles": "Borbi",
   "best-player": "Najbolji igrač",

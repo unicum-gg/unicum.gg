@@ -9,7 +9,7 @@
   "clan": "Clan",
   "ranked": "Ranglistenspieler",
   "ranked-hint": "Spieler des Clans auf der Rangliste der Saison, {legend} und {champion} zusammen. Die Rangliste ordnet Clans danach, wie viele Ranglistenspieler sie haben, und danach, wie viele davon {legend} sind.",
-  "avg-rating": "Durchschnittliche Wertungspunkte",
+  "avg-rating": "Durchschn. Wertungspunkte",
   "avg-rating-hint": "Der Durchschnitt der Wertungspunkte der Ranglistenspieler des Clans.",
   "battles": "Gefechte",
   "best-player": "Bester Spieler",

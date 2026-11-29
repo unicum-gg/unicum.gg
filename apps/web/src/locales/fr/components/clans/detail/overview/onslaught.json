@@ -1,0 +1,17 @@
+{
+  "title": "Classement {mode}",
+  "loading": "Chargement du record du clan…",
+  "no-season": "Aucune saison n’a encore été enregistrée sur ce serveur.",
+  "no-place": "Aucun joueur du clan n’a occupé de place dans le classement {season}.",
+  "see-board": "Voir le classement du clan",
+  "of-clans": "sur {count} clans comptant un joueur classé",
+  "ranked": "Joueurs classés",
+  "avg-rating": "Points de cote moyens",
+  "battles": "Batailles",
+  "past": "#{place} sur {clans} · {ranked} classés · {legend} : {legends}",
+  "members": "{count} joueurs dans le classement",
+  "rank": "Rang",
+  "player": "Joueur",
+  "tier": "Rang",
+  "rating": "Points de cote"
+}

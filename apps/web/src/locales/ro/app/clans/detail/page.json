@@ -11,6 +11,10 @@
     "title": "[{tag}] {name}, statistici Clan Wars ({region})",
     "description": "Performanța clanului {name} [{tag}] în Clan Wars în {region}: ratinguri, bătălii și rată de victorii pentru fiecare membru în campaniile de pe harta globală."
   },
+  "onslaught": {
+    "title": "[{tag}] Clasamente {onslaught} pentru {name} ({region})",
+    "description": "{name} [{tag}] în {onslaught}, în regiunea {region}: locul clanului printre clanurile din clasamentul fiecărui sezon și jucătorii săi care au atins cele mai înalte ranguri."
+  },
   "maneuvers": {
     "title": "Clasamentul {maneuvers} al [{tag}] {name} ({region})",
     "description": "{name} [{tag}] în {maneuvers} în regiunea {region}: locul clanului și Punctele de faimă, urcarea acestuia pe parcursul ediției și membrii săi în clasamentul jucătorilor."

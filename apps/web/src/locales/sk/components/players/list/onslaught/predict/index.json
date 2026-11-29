@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Bitky odohrané v tejto sezóne",
     "battles-hint": "Čo vám režim započítal od jeho otvorenia.",
-    "points": "Body",
+    "points": "Točke ocenjevanja",
     "points-hint": "{champion} začína na hodnote {entry}, ktorá je zároveň spodkom tohto rebríčka.",
     "pace": "Bitky za deň odteraz",
     "pace-hint": "Koľko plánujete hrať, kým sa sezóna ustáli.",

@@ -9,7 +9,7 @@
   "clan": "Klan",
   "ranked": "Sıralamadaki oyuncular",
   "ranked-hint": "Sezon tablosunda klan için yer alan oyuncuların, {legend} ve {champion} birlikte toplamı. Tablo, klanları önce buna, ardından {legend} olan oyuncu sayılarına göre sıralar.",
-  "avg-rating": "Ort. puan",
+  "avg-rating": "Ort. derecelendirme puanları",
   "avg-rating-hint": "Klanın sıralamadaki oyuncularının ortalama puanı.",
   "battles": "Savaşlar",
   "best-player": "En iyi oyuncu",

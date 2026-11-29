@@ -9,7 +9,7 @@
   "clan": "Klán",
   "ranked": "Rangsorolt játékosok",
   "ranked-hint": "A klán szezonranglistán szereplő játékosai, {legend} és {champion} együtt. A ranglista a klánokat ez alapján, majd a {legend} rangú játékosaik száma alapján rangsorolja.",
-  "avg-rating": "Átlagos értékelési pontok",
+  "avg-rating": "Átl. értékelési pontok",
   "avg-rating-hint": "A klán rangsorolt játékosainak értékelési pontjainak átlaga.",
   "battles": "Csaták",
   "best-player": "Legjobb játékos",

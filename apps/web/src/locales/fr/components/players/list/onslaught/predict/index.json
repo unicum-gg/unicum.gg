@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Batailles jouées cette saison",
     "battles-hint": "Ce que le mode a compté pour vous depuis son ouverture.",
-    "points": "Points de notation",
+    "points": "Points de cote",
     "points-hint": "Le rang {champion} commence à {entry}, qui est également le bas de ce classement.",
     "pace": "Batailles par jour à partir de maintenant",
     "pace-hint": "Le nombre de parties que vous comptez jouer jusqu’à la stabilisation de la saison.",

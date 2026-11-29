@@ -1,0 +1,17 @@
+{
+  "title": "Poredak u režimu {mode}",
+  "loading": "Učitavanje rekorda klana…",
+  "no-season": "Na ovom serveru još nije zabilježena nijedna sezona.",
+  "no-place": "Nijedan igrač klana nije imao mjesto na rang-listi za sezonu {season}.",
+  "see-board": "Pogledaj rang-listu klana",
+  "of-clans": "od {count} klanova s rangiranim igračem",
+  "ranked": "Rangirani igrači",
+  "avg-rating": "Prosj. bodova rejtinga",
+  "battles": "Bitke",
+  "past": "#{place} od {clans} · {ranked} rangirano · {legend}: {legends}",
+  "members": "{count} igrača na rang-listi",
+  "rank": "Rang",
+  "player": "Igrač",
+  "tier": "Nivo",
+  "rating": "Bodovi rejtinga"
+}

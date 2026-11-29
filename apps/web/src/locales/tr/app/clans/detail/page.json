@@ -11,6 +11,10 @@
     "title": "[{tag}] {name} Klan Savaşları istatistikleri ({region})",
     "description": "{name} [{tag}] klanının {region} bölgesindeki Klan Savaşları performansı: küresel harita kampanyalarındaki üye başına puanlar, savaşlar ve galibiyet oranı."
   },
+  "onslaught": {
+    "title": "[{tag}] {name} {onslaught} sıralamaları ({region})",
+    "description": "{name} [{tag}] {region} bölgesinde {onslaught}: her sezonun sıralama tablosundaki klanlar arasında klanın yeri ve en üst rütbelere ulaşan oyuncuları."
+  },
   "maneuvers": {
     "title": "[{tag}] {name} {maneuvers} sıralamaları ({region})",
     "description": "{region} bölgesindeki {maneuvers} kapsamında {name} [{tag}] klanının yeri ve Şöhret Puanları, sezondaki tırmanışı ve oyuncu tablosundaki üyeleri."

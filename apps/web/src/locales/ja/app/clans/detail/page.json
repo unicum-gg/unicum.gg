@@ -11,6 +11,10 @@
     "title": "[{tag}] {name}のクランウォーズ戦績（{region}地域）",
     "description": "{region}地域における{name} [{tag}]のクランウォーズ戦績。グローバルマップのキャンペーン全体について、メンバーごとのレーティング、戦闘数、勝率を表示します。"
   },
+  "onslaught": {
+    "title": "[{tag}] {name}、{region}の{onslaught}の順位",
+    "description": "{name} [{tag}]、{region}の{onslaught}：各シーズンのランキングにおけるクランの順位と、上位ランクに到達したプレイヤー。"
+  },
   "maneuvers": {
     "title": "[{tag}] {name} {maneuvers}の順位（{region}）",
     "description": "{name} [{tag}] の{region}における{maneuvers}：クランの順位と名声ポイント、開催回中の上昇、ランキング上のメンバー。"

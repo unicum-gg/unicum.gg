@@ -9,7 +9,7 @@
   "clan": "Clan",
   "ranked": "Joueurs classés",
   "ranked-hint": "Joueurs du clan figurant dans le classement de la saison, les {legend} et {champion} réunis. Le classement classe les clans selon ce nombre, puis selon le nombre d’entre eux qui sont {legend}.",
-  "avg-rating": "Moyenne des points de notation",
+  "avg-rating": "Points de cote moyens",
   "avg-rating-hint": "Moyenne des points de notation des joueurs classés du clan.",
   "battles": "Batailles",
   "best-player": "Meilleur joueur",

@@ -11,6 +11,10 @@
     "title": "Klanas [{tag}] {name}, Klano karų statistika ({region})",
     "description": "{name} [{tag}] Klano karų rezultatai regione {region}: kiekvieno nario reitingai, mūšiai ir pergalių procentas pasaulio žemėlapio kampanijose."
   },
+  "onslaught": {
+    "title": "[{tag}] {name} {onslaught} įskaita ({region})",
+    "description": "Klanas {name} [{tag}] {onslaught} įskaitoje regione {region}: jo vieta tarp kiekvieno sezono klanų reitingų lentelėje ir žaidėjai, pasiekę aukščiausius rangus."
+  },
   "maneuvers": {
     "title": "[{tag}] {name}: {maneuvers} įskaita ({region})",
     "description": "{name} [{tag}] dalyvauja {maneuvers} regione {region}: klano vieta ir Šlovės taškai, jo kopimas per etapą bei jo nariai žaidėjų lentelėje."

@@ -9,7 +9,7 @@
   "clan": "Klan",
   "ranked": "Gracze w rankingu",
   "ranked-hint": "Gracze klanu w tabeli sezonu, w rangach {legend} i {champion} razem. Tabela szereguje klany według tej liczby, a następnie według liczby graczy w randze {legend}.",
-  "avg-rating": "Średnia punktów oceny",
+  "avg-rating": "Śr. punktów ratingowych",
   "avg-rating-hint": "Średnia punktów oceny graczy klanu w rankingu.",
   "battles": "Bitwy",
   "best-player": "Najlepszy gracz",

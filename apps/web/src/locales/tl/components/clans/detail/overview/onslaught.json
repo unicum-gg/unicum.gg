@@ -1,0 +1,17 @@
+{
+  "title": "Ranggo ng {mode}",
+  "loading": "Naglo-load ng rekord ng klano…",
+  "no-season": "Wala pang season na naitala sa server na ito.",
+  "no-place": "Wala sa mga manlalaro ng klano ang may taglay na lugar sa talahanayan ng ranggo ng {season}.",
+  "see-board": "Tingnan ang talahanayan ng ranggo ng klano",
+  "of-clans": "sa {count} na mga clan na may ranked na manlalaro",
+  "ranked": "Mga manlalaro ayon sa ranggo",
+  "avg-rating": "Avg. puntos ng rating",
+  "battles": "Mga labanan",
+  "past": "Lugar #{place} sa {clans} · {ranked} ranked · {legend}: {legends}",
+  "members": "{count} na mga manlalaro sa talahanayan ng ranggo",
+  "rank": "Ranggo",
+  "player": "Manlalaro",
+  "tier": "Antas",
+  "rating": "Puntos ng rating"
+}

@@ -965,7 +965,10 @@
     "Replays": "الإعادات",
     "Tools": "الأدوات",
     "browser": "المتصفح",
-    "changed": "تم التغيير"
+    "changed": "تم التغيير",
+    "Avg. rating points": "متوسط نقاط التقييم",
+    "Rank": "الترتيب",
+    "Rating points": "نقاط التقييم"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -1934,7 +1937,10 @@
     "Replays": "Рэплэі",
     "Tools": "Інструменты",
     "browser": "браўзер",
-    "changed": "зменена"
+    "changed": "зменена",
+    "Avg. rating points": "Сяр. рэйтынгавыя ачкі",
+    "Rank": "Месца",
+    "Rating points": "Рэйтынгавыя ачкі"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3120,7 +3126,9 @@
     "Replays": "Реплеи",
     "Tools": "Инструменти",
     "browser": "браузър",
-    "changed": "променен"
+    "changed": "променен",
+    "Avg. rating points": "Средни рейтингови точки",
+    "Rating points": "Рейтингови точки"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4097,7 +4105,10 @@
     "Replays": "Replayi",
     "Tools": "Alati",
     "browser": "preglednik",
-    "changed": "promijenjeno"
+    "changed": "promijenjeno",
+    "Avg. rating points": "Prosj. bodova rejtinga",
+    "Rank": "Rang",
+    "Rating points": "Bodovi rejtinga"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5295,7 +5306,9 @@
     "Replays": "Záznamy",
     "Tools": "Nástroje",
     "browser": "prohlížeč",
-    "changed": "změněno"
+    "changed": "změněno",
+    "Avg. rating points": "Prům. hodnoticích bodů",
+    "Rating points": "Hodnoticí body"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6499,7 +6512,9 @@
     "Replays": "Genafspilninger",
     "Tools": "Værktøjer",
     "browser": "browser",
-    "changed": "ændret"
+    "changed": "ændret",
+    "Avg. rating points": "Gns. ratingpoint",
+    "Rating points": "Ratingpoint"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7696,7 +7711,9 @@
     "Replays": "Replays",
     "Tools": "Tools",
     "browser": "Browser",
-    "changed": "geändert"
+    "changed": "geändert",
+    "Avg. rating points": "Durchschn. Wertungspunkte",
+    "Rating points": "Wertungspunkte"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -8899,7 +8916,9 @@
     "Replays": "Επαναλήψεις",
     "Tools": "Εργαλεία",
     "browser": "πρόγραμμα περιήγησης",
-    "changed": "άλλαξε"
+    "changed": "άλλαξε",
+    "Avg. rating points": "Μέσος όρος βαθμών αξιολόγησης",
+    "Rating points": "Βαθμοί αξιολόγησης"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10083,7 +10102,9 @@
     "Replays": "Repeticiones",
     "Tools": "Herramientas",
     "browser": "navegador",
-    "changed": "cambiado"
+    "changed": "cambiado",
+    "Avg. rating points": "Prom. puntos de clasificación",
+    "Rating points": "Puntos de clasificación"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11291,7 +11312,9 @@
     "Replays": "Uusinnat",
     "Tools": "Työkalut",
     "browser": "selain",
-    "changed": "muutettu"
+    "changed": "muutettu",
+    "Avg. rating points": "Keskim. luokituspisteet",
+    "Rating points": "Luokituspisteet"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12477,7 +12500,9 @@
     "Replays": "Replays",
     "Tools": "Outils",
     "browser": "navigateur",
-    "changed": "modifié"
+    "changed": "modifié",
+    "Avg. rating points": "Points de cote moyens",
+    "Rating points": "Points de cote"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13447,7 +13472,10 @@
     "Replays": "रीप्ले",
     "Tools": "टूल्स",
     "browser": "ब्राउज़र",
-    "changed": "बदला हुआ"
+    "changed": "बदला हुआ",
+    "Avg. rating points": "औसत रेटिंग पॉइंट",
+    "Rank": "रैंक",
+    "Rating points": "रेटिंग पॉइंट"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -14648,7 +14676,9 @@
     "Replays": "Reprize",
     "Tools": "Alati",
     "browser": "preglednik",
-    "changed": "promijenjeno"
+    "changed": "promijenjeno",
+    "Avg. rating points": "Prosj. bodova rejtinga",
+    "Rating points": "Bodovi rejtinga"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -15851,7 +15881,9 @@
     "Replays": "Visszajátszások",
     "Tools": "Eszközök",
     "browser": "böngésző",
-    "changed": "módosítva"
+    "changed": "módosítva",
+    "Avg. rating points": "Átl. értékelési pontok",
+    "Rating points": "Értékelési pontok"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17050,7 +17082,9 @@
     "Replays": "Replay",
     "Tools": "Strumenti",
     "browser": "browser",
-    "changed": "modificato"
+    "changed": "modificato",
+    "Avg. rating points": "Punti di valutazione medi",
+    "Rating points": "Punti di valutazione"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18256,7 +18290,9 @@
     "Replays": "リプレイ",
     "Tools": "ツール",
     "browser": "ブラウザ",
-    "changed": "変更"
+    "changed": "変更",
+    "Avg. rating points": "平均レーティングポイント",
+    "Rating points": "レーティングポイント"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19226,7 +19262,10 @@
     "Replays": "Реплейлер",
     "Tools": "Құралдар",
     "browser": "браузер",
-    "changed": "өзгертілді"
+    "changed": "өзгертілді",
+    "Avg. rating points": "Орташа рейтинг ұпайы",
+    "Rank": "Орын",
+    "Rating points": "Рейтинг ұпайлары"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -20436,7 +20475,9 @@
     "Replays": "리플레이",
     "Tools": "도구",
     "browser": "브라우저",
-    "changed": "변경됨"
+    "changed": "변경됨",
+    "Avg. rating points": "평균 레이팅 포인트",
+    "Rating points": "레이팅 포인트"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -21642,7 +21683,9 @@
     "Replays": "Mūšių įrašai",
     "Tools": "Įrankiai",
     "browser": "naršyklė",
-    "changed": "pakeista"
+    "changed": "pakeista",
+    "Avg. rating points": "Vid. reitingo taškai",
+    "Rating points": "Reitingo taškai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -22835,7 +22878,9 @@
     "Replays": "Atkārtojumi",
     "Tools": "Rīki",
     "browser": "pārlūks",
-    "changed": "mainīts"
+    "changed": "mainīts",
+    "Avg. rating points": "Vid. reitinga punkti",
+    "Rating points": "Reitinga punkti"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24043,7 +24088,9 @@
     "Replays": "Herhalingen",
     "Tools": "Hulpmiddelen",
     "browser": "browser",
-    "changed": "gewijzigd"
+    "changed": "gewijzigd",
+    "Avg. rating points": "Gem. beoordelingspunten",
+    "Rating points": "Beoordelingspunten"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -25242,7 +25289,9 @@
     "Replays": "Repriser",
     "Tools": "Verktøy",
     "browser": "nettleser",
-    "changed": "endret"
+    "changed": "endret",
+    "Avg. rating points": "Gj.sn. vurderingspoeng",
+    "Rating points": "Vurderingspoeng"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -26438,7 +26487,9 @@
     "Replays": "Powtórki",
     "Tools": "Narzędzia",
     "browser": "przeglądarka",
-    "changed": "zmieniono"
+    "changed": "zmieniono",
+    "Avg. rating points": "Śr. punktów ratingowych",
+    "Rating points": "Punkty ratingowe"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -27627,7 +27678,9 @@
     "Replays": "Replays",
     "Tools": "Ferramentas",
     "browser": "navegador",
-    "changed": "alterado"
+    "changed": "alterado",
+    "Avg. rating points": "Média de pontos de classificação",
+    "Rating points": "Pontos de classificação"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -28817,7 +28870,9 @@
     "Replays": "Reluări",
     "Tools": "Instrumente",
     "browser": "browser",
-    "changed": "modificat"
+    "changed": "modificat",
+    "Avg. rating points": "Puncte medii de rating",
+    "Rating points": "Puncte de rating"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -29995,7 +30050,9 @@
     "Replays": "Реплеи",
     "Tools": "Инструменты",
     "browser": "браузер",
-    "changed": "изменено"
+    "changed": "изменено",
+    "Avg. rating points": "Среднее количество очков рейтинга",
+    "Rating points": "Очки рейтинга"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -30968,7 +31025,10 @@
     "Replays": "Ponovitve",
     "Tools": "Orodja",
     "browser": "brskalnik",
-    "changed": "spremenjeno"
+    "changed": "spremenjeno",
+    "Avg. rating points": "Povp. točke ocenjevanja",
+    "Rank": "Uvrstitev",
+    "Rating points": "Točke ocenjevanja"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -32171,7 +32231,9 @@
     "Replays": "Реплеји",
     "Tools": "Алати",
     "browser": "прегледач",
-    "changed": "промењено"
+    "changed": "промењено",
+    "Avg. rating points": "Prosečni poeni rejtinga",
+    "Rating points": "Poeni rejtinga"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -33380,7 +33442,9 @@
     "Replays": "Repriser",
     "Tools": "Verktyg",
     "browser": "webbläsare",
-    "changed": "ändrad"
+    "changed": "ändrad",
+    "Avg. rating points": "Genomsnittliga rankningspoäng",
+    "Rating points": "Rankningspoäng"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -34584,7 +34648,9 @@
     "Replays": "รีเพลย์",
     "Tools": "เครื่องมือ",
     "browser": "เบราว์เซอร์",
-    "changed": "เปลี่ยนแปลงแล้ว"
+    "changed": "เปลี่ยนแปลงแล้ว",
+    "Avg. rating points": "คะแนนเรตติ้งเฉลี่ย",
+    "Rating points": "คะแนนเรตติ้ง"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -35556,7 +35622,10 @@
     "Replays": "Mga replay",
     "Tools": "Mga tool",
     "browser": "browser",
-    "changed": "binago"
+    "changed": "binago",
+    "Avg. rating points": "Avg. puntos ng rating",
+    "Rank": "Ranggo",
+    "Rating points": "Puntos ng rating"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -36757,7 +36826,9 @@
     "Replays": "Tekrarlar",
     "Tools": "Araçlar",
     "browser": "tarayıcı",
-    "changed": "değiştirildi"
+    "changed": "değiştirildi",
+    "Avg. rating points": "Ort. derecelendirme puanları",
+    "Rating points": "Derecelendirme puanları"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -37950,7 +38021,9 @@
     "Replays": "Реплеї",
     "Tools": "Інструменти",
     "browser": "браузер",
-    "changed": "змінено"
+    "changed": "змінено",
+    "Avg. rating points": "Сер. очок рейтингу",
+    "Rating points": "Очки рейтингу"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -39132,7 +39205,9 @@
     "Replays": "Bản phát lại",
     "Tools": "Công cụ",
     "browser": "trình duyệt",
-    "changed": "đã thay đổi"
+    "changed": "đã thay đổi",
+    "Avg. rating points": "Điểm xếp hạng trung bình",
+    "Rating points": "Điểm xếp hạng"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -40336,6 +40411,8 @@
     "Replays": "回放",
     "Tools": "工具",
     "browser": "浏览器",
-    "changed": "已更改"
+    "changed": "已更改",
+    "Avg. rating points": "平均评级点数",
+    "Rating points": "评级点数"
   }
 }

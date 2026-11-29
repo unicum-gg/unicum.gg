@@ -11,6 +11,10 @@
     "title": "[{tag}] {name} Clan Wars-statistik ({region})",
     "description": "{name} [{tag}]: Clan Wars-resultater på {region} med vurderinger, kampe og sejrsrate pr. medlem på tværs af kampagnerne på det globale kort."
   },
+  "onslaught": {
+    "title": "[{tag}] {name} {onslaught}-placeringer ({region})",
+    "description": "{name} [{tag}] i {onslaught} på {region}: klanens placering blandt klanerne på hver sæsons rangliste, og dens spillere, der nåede de højeste rangeringer."
+  },
   "maneuvers": {
     "title": "[{tag}] {name}’s placeringer i {maneuvers} ({region})",
     "description": "{name} [{tag}] i {maneuvers} på {region}: klanens placering og Berømmelsespoint, dens stigning gennem udgaven og dens medlemmer på spillerranglisten."

@@ -1,0 +1,17 @@
+{
+  "title": "{mode}の順位",
+  "loading": "クランの記録を読み込み中…",
+  "no-season": "このサーバーではまだシーズンが記録されていません。",
+  "no-place": "クランのプレイヤーで、{season}のランキング上の順位を所持していた者はいません。",
+  "see-board": "クランランキングを見る",
+  "of-clans": "ランク戦プレイヤーが所属する{count}クラン中",
+  "ranked": "ランキングプレイヤー",
+  "avg-rating": "平均レーティングポイント",
+  "battles": "戦闘数",
+  "past": "{clans}クラン中{place}位 · ランク戦{ranked} · {legend}：{legends}",
+  "members": "ランキングに{count}人のプレイヤー",
+  "rank": "ランク",
+  "player": "プレイヤー",
+  "tier": "Tier",
+  "rating": "レーティングポイント"
+}

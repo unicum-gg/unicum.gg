@@ -1,0 +1,17 @@
+{
+  "title": "Pořadí v režimu {mode}",
+  "loading": "Načítání záznamu klanu…",
+  "no-season": "Na tomto serveru zatím nebyla zaznamenána žádná sezóna.",
+  "no-place": "Žádný z hráčů klanu neměl umístění v žebříčku {season}.",
+  "see-board": "Zobrazit žebříček klanu",
+  "of-clans": "z {count} klanů s hodnoceným hráčem",
+  "ranked": "Hráči v žebříčku",
+  "avg-rating": "Prům. hodnoticích bodů",
+  "battles": "Bitvy",
+  "past": "# {place} z {clans} · {ranked} hodnocených hráčů · {legend}: {legends}",
+  "members": "{count} hráčů v žebříčku",
+  "rank": "Hodnost",
+  "player": "Hráč",
+  "tier": "Úroveň",
+  "rating": "Hodnoticí body"
+}

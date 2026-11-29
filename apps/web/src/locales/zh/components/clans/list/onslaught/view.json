@@ -9,7 +9,7 @@
   "clan": "军团",
   "ranked": "排名玩家",
   "ranked-hint": "该军团登上赛季榜单的玩家，{legend}和{champion}一起计算。榜单首先按此项为军团排名，然后按其中达到{legend}的玩家数量排名。",
-  "avg-rating": "平均评分点数",
+  "avg-rating": "平均评级点数",
   "avg-rating-hint": "该军团排名玩家的平均评分点数。",
   "battles": "战斗场次",
   "best-player": "最佳玩家",

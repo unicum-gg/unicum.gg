@@ -9,7 +9,7 @@
   "clan": "Clan",
   "ranked": "Người chơi xếp hạng",
   "ranked-hint": "Người chơi của Clan trên bảng xếp hạng của mùa, gồm {legend} và {champion} cùng nhau. Các Clan được xếp hạng theo tiêu chí này, sau đó theo số lượng người trong số họ là {legend}.",
-  "avg-rating": "Điểm chỉ số đánh giá trung bình",
+  "avg-rating": "Điểm xếp hạng trung bình",
   "avg-rating-hint": "Điểm chỉ số đánh giá trung bình của người chơi xếp hạng thuộc Clan.",
   "battles": "Số trận",
   "best-player": "Người chơi tốt nhất",

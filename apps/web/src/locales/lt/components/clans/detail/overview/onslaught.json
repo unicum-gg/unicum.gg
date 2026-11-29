@@ -1,0 +1,17 @@
+{
+  "title": "{mode} įskaita",
+  "loading": "Kraunama klano rekordo informacija…",
+  "no-season": "Šiame serveryje dar neužfiksuotas nė vienas sezonas.",
+  "no-place": "Nė vienas klano žaidėjas neužėmė vietos {season} lentelėje.",
+  "see-board": "Peržiūrėti klano lentelę",
+  "of-clans": "iš {count} klanų, kuriuose yra reitinguojamas žaidėjas",
+  "ranked": "Reitinguojami žaidėjai",
+  "avg-rating": "Vid. reitingo taškai",
+  "battles": "Mūšiai",
+  "past": "#{place} vieta iš {clans} · {ranked} reitinguojami · {legend}: {legends}",
+  "members": "{count} žaidėjai lentelėje",
+  "rank": "Rangas",
+  "player": "Žaidėjas",
+  "tier": "Lygis",
+  "rating": "Reitingo taškai"
+}

@@ -11,6 +11,10 @@
     "title": "Estatísticas das guerras de clãs: [{tag}] {name} ({region})",
     "description": "Desempenho do clã {name} [{tag}] nas guerras de clãs da região {region}: classificações por membro, batalhas e taxa de vitórias nas campanhas do mapa global."
   },
+  "onslaught": {
+    "title": "[{tag}] Classificação de {onslaught} do clã {name} ({region})",
+    "description": "O clã {name} [{tag}] em {onslaught}, em {region}: o lugar do clã entre os clãs na classificação de cada temporada do modo classificatório e seus jogadores que alcançaram as patentes mais altas."
+  },
   "maneuvers": {
     "title": "Classificação de {maneuvers} de [{tag}] {name} ({region})",
     "description": "{name} [{tag}] em {maneuvers}, na região {region}: o lugar e os Pontos de fama do clã, sua subida ao longo da edição e seus membros na classificação de jogadores."

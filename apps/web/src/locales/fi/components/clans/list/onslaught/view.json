@@ -9,7 +9,7 @@
   "clan": "Klaani",
   "ranked": "Sijoittuneet pelaajat",
   "ranked-hint": "Klaanin pelaajat kauden tulostaulukossa, {legend} ja {champion} yhdessä. Tulostaulukko sijoittaa klaanit tämän perusteella ja sen jälkeen sen mukaan, kuinka moni niistä on {legend}.",
-  "avg-rating": "Arvosanapisteiden keskiarvo",
+  "avg-rating": "Keskim. luokituspisteet",
   "avg-rating-hint": "Klaanin sijoittuneiden pelaajien arvosanapisteiden keskiarvo.",
   "battles": "Taisteluita",
   "best-player": "Paras pelaaja",

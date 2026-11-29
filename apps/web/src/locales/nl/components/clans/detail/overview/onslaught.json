@@ -1,0 +1,17 @@
+{
+  "title": "{mode}-klassementen",
+  "loading": "Laden van het record van de clan…",
+  "no-season": "Er is nog geen seizoen geregistreerd op deze server.",
+  "no-place": "Geen van de spelers van de clan heeft een plaats behaald in het klassement van {season}.",
+  "see-board": "Bekijk het klassement van de clan",
+  "of-clans": "van {count} clans met een gerangschikte speler",
+  "ranked": "Gerangschikte spelers",
+  "avg-rating": "Gem. beoordelingspunten",
+  "battles": "Gevechten",
+  "past": "#{place} van {clans} · {ranked} gerangschikt · {legend}: {legends}",
+  "members": "{count} spelers in het klassement",
+  "rank": "Rang",
+  "player": "Speler",
+  "tier": "Niveau",
+  "rating": "Beoordelingspunten"
+}

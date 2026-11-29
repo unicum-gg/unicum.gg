@@ -11,6 +11,10 @@
     "title": "[{tag}] {name}, klaanisotien tilastot alueella {region}",
     "description": "{name} [{tag}] -klaanisotien suorituskyky alueella {region}: jäsenten arvosanat, taistelut ja voittoprosentti maailmanlaajuisen kartan kampanjoissa."
   },
+  "onslaught": {
+    "title": "[{tag}] {name} {onslaught}-pelimuodon sijoitukset ({region})",
+    "description": "{name} [{tag}] {onslaught}-pelimuodossa alueella {region}: klaanin sijoitus kunkin kauden rankatulla tulostaulukolla klaanien joukossa sekä pelaajat, jotka saavuttivat kärkisijoitukset."
+  },
   "maneuvers": {
     "title": "[{tag}] {name}, {maneuvers}-sijoitukset alueella {region}",
     "description": "{name} [{tag}] alueella {region}, {maneuvers}: klaanin sijoitus ja Mainepisteet, nousu kauden aikana sekä jäsenet pelaajien tulostaulukossa."

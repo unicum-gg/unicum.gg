@@ -1,0 +1,17 @@
+{
+  "title": "Bảng xếp hạng {mode}",
+  "loading": "Đang tải kỷ lục của Clan…",
+  "no-season": "Chưa có mùa nào được ghi nhận trên máy chủ này.",
+  "no-place": "Không người chơi nào của Clan có vị trí trên bảng xếp hạng mùa {season}.",
+  "see-board": "Xem bảng xếp hạng của Clan",
+  "of-clans": "trong số {count} Clan có người chơi xếp hạng",
+  "ranked": "Người chơi xếp hạng",
+  "avg-rating": "Điểm xếp hạng trung bình",
+  "battles": "Số trận",
+  "past": "Vị trí #{place} trong số {clans} · {ranked} người chơi xếp hạng · {legend}: {legends}",
+  "members": "{count} người chơi trên bảng xếp hạng",
+  "rank": "Bậc",
+  "player": "Người chơi",
+  "tier": "Cấp",
+  "rating": "Chỉ số"
+}

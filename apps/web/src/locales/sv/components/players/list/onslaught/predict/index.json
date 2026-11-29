@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Spelade strider den här säsongen",
     "battles-hint": "Vad läget har räknat för dig sedan det öppnade.",
-    "points": "Gradpoäng",
+    "points": "Rankningspoäng",
     "points-hint": "{champion} starter på {entry}, vilket också är botten av den här topplistan.",
     "pace": "Strider om dagen härifrån",
     "pace-hint": "Hur mycket du tänker spela tills säsongen stabiliseras.",

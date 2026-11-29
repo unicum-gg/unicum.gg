@@ -1,0 +1,17 @@
+{
+  "title": "Rangering for {mode}",
+  "loading": "Laster inn klanens rekord…",
+  "no-season": "Ingen sesong er registrert på denne serveren ennå.",
+  "no-place": "Ingen av klanens spillere holdt en plass på tavlen for {season}.",
+  "see-board": "Se klanens tavle",
+  "of-clans": "av {count} klaner med en rangert spiller",
+  "ranked": "Rangerte spillere",
+  "avg-rating": "Gj.sn. vurderingspoeng",
+  "battles": "Kamper",
+  "past": "#{place} av {clans} · {ranked} rangerte · {legend}: {legends}",
+  "members": "{count} spillere på tavlen",
+  "rank": "Rang",
+  "player": "Spiller",
+  "tier": "Nivå",
+  "rating": "Vurderingspoeng"
+}

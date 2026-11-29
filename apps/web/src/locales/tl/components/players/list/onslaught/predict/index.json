@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Mga labang nilaro ngayong season",
     "battles-hint": "Ang bilang ng mga laban na binilang para sa iyo mula nang maging bukas ang mode.",
-    "points": "Mga puntos ng rating",
+    "points": "Puntos ng rating",
     "points-hint": "Magsisimula ang {champion} sa {entry}, na siya ring pinakamababang bahagi ng talaan ng ranggo na ito.",
     "pace": "Mga laban bawat araw mula rito",
     "pace-hint": "Kung gaano karami ang balak mong laruin hanggang maging matatag ang season.",

@@ -9,7 +9,7 @@
   "clan": "Klan",
   "ranked": "Rangerede spillere",
   "ranked-hint": "Spillere fra klanen på sæsonens rangliste, {legend} og {champion} tilsammen. Ranglisten rangerer klaner efter dette og derefter efter, hvor mange af dem der er {legend}.",
-  "avg-rating": "Gennemsnitlige vurderingspoint",
+  "avg-rating": "Gns. ratingpoint",
   "avg-rating-hint": "Gennemsnittet af klanens rangerede spilleres vurderingspoint.",
   "battles": "Kampe",
   "best-player": "Bedste spiller",

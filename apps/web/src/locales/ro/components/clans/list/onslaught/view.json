@@ -9,9 +9,9 @@
   "clan": "Clan",
   "ranked": "Jucători clasați",
   "ranked-hint": "Jucătorii clanului din clasamentul sezonului, {legend} și {champion} împreună. Clasamentul ordonează clanurile după acest criteriu, apoi după numărul celor care sunt {legend}.",
-  "avg-rating": "Media punctelor de rating",
+  "avg-rating": "Puncte medii de rating",
   "avg-rating-hint": "Media punctelor de rating ale jucătorilor clasați ai clanului.",
-  "battles": "Bătălii",
+  "battles": "Lupte",
   "best-player": "Cel mai bun jucător",
   "no-match": "Niciun clan din clasament nu corespunde acestor filtre."
 }

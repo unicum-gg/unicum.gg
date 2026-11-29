@@ -9,7 +9,7 @@
   "clan": "Klan",
   "ranked": "Rangerte spillere",
   "ranked-hint": "Klanens spillere på sesongens tavle, {legend} og {champion} sammen. Tavlen rangerer klaner etter dette, deretter etter hvor mange av dem som er {legend}.",
-  "avg-rating": "Gjennomsnittlige vurderingspoeng",
+  "avg-rating": "Gj.sn. vurderingspoeng",
   "avg-rating-hint": "Gjennomsnittet av vurderingspoengene til klanens rangerte spillere.",
   "battles": "Kamper",
   "best-player": "Beste spiller",

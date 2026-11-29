@@ -9,7 +9,7 @@
   "clan": "클랜",
   "ranked": "순위권 플레이어",
   "ranked-hint": "시즌 리더보드에 오른 해당 클랜의 플레이어 수입니다. {legend}와 {champion}을 함께 포함합니다. 리더보드는 이 수를 기준으로 클랜을 순위 매긴 다음, 그중 {legend}인 플레이어 수를 기준으로 합니다.",
-  "avg-rating": "평균 평점 점수",
+  "avg-rating": "평균 레이팅 포인트",
   "avg-rating-hint": "클랜의 랭크 플레이어들이 획득한 평점 점수의 평균입니다.",
   "battles": "전투",
   "best-player": "최고 플레이어",

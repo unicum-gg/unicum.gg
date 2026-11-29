@@ -9,7 +9,7 @@
   "clan": "Klan",
   "ranked": "Rankade spelare",
   "ranked-hint": "Klanens spelare på säsongens topplista, {legend} och {champion} tillsammans. Topplistan rankar klaner efter detta, sedan efter hur många av dem som är {legend}.",
-  "avg-rating": "Genomsnittliga betygspoäng",
+  "avg-rating": "Genomsnittliga rankningspoäng",
   "avg-rating-hint": "Genomsnittet av betygspoängen för klanens rankade spelare.",
   "battles": "Strider",
   "best-player": "Bästa spelare",
