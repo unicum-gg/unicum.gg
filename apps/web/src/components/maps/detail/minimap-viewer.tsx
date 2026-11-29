@@ -224,32 +224,41 @@ export function MinimapViewer({
         </Group>
       </div>
 
-      <div className="relative aspect-square w-full overflow-hidden border-y border-fd-border bg-fd-muted">
-        <MinimapImage
-          key={view?.minimapUrl ?? detail.minimapUrl}
-          src={view?.minimapUrl ?? detail.minimapUrl}
-          arenaId={view?.arenaId ?? detail.arenaId}
-          commonTest={view?.commonTest ?? detail.commonTest}
-          alt={`${detail.name} minimap`}
-          sizes="(max-width: 1024px) 100vw, 640px"
-          priority
-          emptyLabel={detail.retired ? t("no-minimap") : undefined}
-        >
-          {eventLayers.length > 0 && (
-            <MinimapLayers urls={eventLayers} />
-          )}
-          {showGrid && hasGrid && <MinimapGrid cols={gridCols} rows={gridRows} />}
-          {view && (
-            <Overlay
-              geometry={view}
-              capX={capX}
-              capY={capY}
-              mapWidth={width}
-              mapHeight={height}
-            />
-          )}
-        </MinimapImage>
-        <GuideOverlay state={guideState} guide={guide} />
+      {/* The minimap is square and its column now runs the width the sidebar
+          leaves, so at full width it stood taller than the window and the
+          bottom of the map was always off screen. It is capped so the toolbar
+          and the whole map fit under the sticky header, and the band either
+          side takes the page's hatching, the way the site fills any space a
+          cell does not use. The square itself never changes shape: every
+          marker over it is placed in percentages of it. */}
+      <div className="diagonal-pattern border-y border-fd-border">
+        <div className="relative mx-auto aspect-square w-full max-w-[min(calc(100dvh_-_12rem),44rem)] overflow-hidden bg-fd-muted">
+          <MinimapImage
+            key={view?.minimapUrl ?? detail.minimapUrl}
+            src={view?.minimapUrl ?? detail.minimapUrl}
+            arenaId={view?.arenaId ?? detail.arenaId}
+            commonTest={view?.commonTest ?? detail.commonTest}
+            alt={`${detail.name} minimap`}
+            sizes="(max-width: 1024px) 100vw, 640px"
+            priority
+            emptyLabel={detail.retired ? t("no-minimap") : undefined}
+          >
+            {eventLayers.length > 0 && (
+              <MinimapLayers urls={eventLayers} />
+            )}
+            {showGrid && hasGrid && <MinimapGrid cols={gridCols} rows={gridRows} />}
+            {view && (
+              <Overlay
+                geometry={view}
+                capX={capX}
+                capY={capY}
+                mapWidth={width}
+                mapHeight={height}
+              />
+            )}
+          </MinimapImage>
+          <GuideOverlay state={guideState} guide={guide} />
+        </div>
       </div>
 
       {view &&
