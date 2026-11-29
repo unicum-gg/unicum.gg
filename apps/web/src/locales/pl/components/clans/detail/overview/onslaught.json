@@ -13,5 +13,6 @@
   "rank": "Stopień",
   "player": "Gracz",
   "tier": "Poziom",
-  "rating": "Punkty ratingowe"
+  "rating": "Punkty ratingowe",
+  "no-match": "Żaden z graczy klanu w tabeli nie ma bitwy spełniającej te filtry."
 }

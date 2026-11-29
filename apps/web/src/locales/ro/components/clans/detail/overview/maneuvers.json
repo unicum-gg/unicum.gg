@@ -10,5 +10,6 @@
   "player": "Jucător",
   "fame-points": "Puncte de faimă",
   "bonds": "Bonduri",
-  "bonds-hint": "Bonduri pe care le câștigă locul conform regulamentului, cu multiplicatorul clanului aplicat, dacă jucătorul a jucat bătăliile solicitate"
+  "bonds-hint": "Bonduri pe care le câștigă locul conform regulamentului, cu multiplicatorul clanului aplicat, dacă jucătorul a jucat bătăliile solicitate",
+  "no-match": "Niciun jucător al clanului din clasament nu are meci cu aceste filtre."
 }

@@ -13,5 +13,6 @@
   "rank": "Rang",
   "player": "Igrač",
   "tier": "Nivo",
-  "rating": "Poeni rejtinga"
+  "rating": "Poeni rejtinga",
+  "no-match": "Ниједни igrači клана на табели не одговарају овим филтерима."
 }

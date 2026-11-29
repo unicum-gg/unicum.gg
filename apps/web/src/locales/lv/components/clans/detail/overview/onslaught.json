@@ -13,5 +13,6 @@
   "rank": "Rangs",
   "player": "Spēlētājs",
   "tier": "Līmenis",
-  "rating": "Reitings"
+  "rating": "Reitinga punkti",
+  "no-match": "Neviens no klana spēlētājiem tabulā neatbilst šiem filtriem."
 }

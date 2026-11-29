@@ -3,5 +3,6 @@
   "clan": "Klán",
   "total": "Összesen",
   "came-from": "Től jött",
-  "no-previous-clan-history-recorded": "A jelenlegi névsorhoz nincs rögzített korábbi klántagsági előzmény."
+  "no-previous-clan-history-recorded": "A jelenlegi névsorhoz nincs rögzített korábbi klántagsági előzmény.",
+  "no-match": "Egyetlen klán sem felel meg ezeknek a szűrőknek."
 }

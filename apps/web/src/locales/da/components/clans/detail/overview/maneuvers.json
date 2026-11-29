@@ -10,5 +10,6 @@
   "player": "Spiller",
   "fame-points": "Berømmelsespoint",
   "bonds": "Obligationer",
-  "bonds-hint": "Obligationer, som placeringen optjener efter reglerne, med klanens multiplikator anvendt, hvis spilleren kæmpede de kampe, den spørger efter"
+  "bonds-hint": "Obligationer, som placeringen optjener efter reglerne, med klanens multiplikator anvendt, hvis spilleren kæmpede de kampe, den spørger efter",
+  "no-match": "Der er ingen kampe mellem disse filtre og klanens spillere på ranglisten."
 }

@@ -3,5 +3,6 @@
   "clan": "Klaani",
   "total": "Kaikkiaan",
   "came-from": "Tuli paikasta",
-  "no-previous-clan-history-recorded": "Nykyisestä kokoonpanosta ei ole tallennettu aiempien klaanien historiaa."
+  "no-previous-clan-history-recorded": "Nykyisestä kokoonpanosta ei ole tallennettu aiempien klaanien historiaa.",
+  "no-match": "Yksikään klaani ei vastaa näitä suodattimia."
 }

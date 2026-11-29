@@ -13,5 +13,6 @@
   "rank": "Grad",
   "player": "Spelare",
   "tier": "Nivå",
-  "rating": "Rankning"
+  "rating": "Rankningspoäng",
+  "no-match": "Ingen av klanens spelare på topplistan matchar dessa filter."
 }

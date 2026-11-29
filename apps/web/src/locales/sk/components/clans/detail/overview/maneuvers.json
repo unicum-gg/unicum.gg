@@ -10,5 +10,6 @@
   "player": "Hráč",
   "fame-points": "Body slávy",
   "bonds": "obveznice",
-  "bonds-hint": "Obveznice, ktoré miesto získa podľa pravidiel, s použitím násobiteľa klanu, ak hráč odohral požadované bitky"
+  "bonds-hint": "Obveznice, ktoré miesto získa podľa pravidiel, s použitím násobiteľa klanu, ak hráč odohral požadované bitky",
+  "no-match": "Noben igralec klana na lestvici ne ustreza tem filtrom."
 }

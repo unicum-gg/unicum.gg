@@ -10,5 +10,6 @@
   "player": "Spiller",
   "fame-points": "Berømmelsespoeng",
   "bonds": "Sedler",
-  "bonds-hint": "Sedler plasseringen tjener i henhold til regelverket, med klanens multiplikator brukt, hvis spilleren kjempet kampene den spør etter"
+  "bonds-hint": "Sedler plasseringen tjener i henhold til regelverket, med klanens multiplikator brukt, hvis spilleren kjempet kampene den spør etter",
+  "no-match": "Ingen av klanens spillere på tavlen har kamper som samsvarer med disse filtrene."
 }

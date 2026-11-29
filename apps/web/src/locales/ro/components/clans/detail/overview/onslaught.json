@@ -13,5 +13,6 @@
   "rank": "Grad",
   "player": "Jucător",
   "tier": "nivel",
-  "rating": "Puncte de rating"
+  "rating": "Puncte de rating",
+  "no-match": "Niciun jucător al clanului din clasament nu are meci cu aceste filtre."
 }

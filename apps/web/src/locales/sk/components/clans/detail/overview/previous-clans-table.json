@@ -3,5 +3,6 @@
   "clan": "Clan",
   "total": "Celkom",
   "came-from": "Prišlo od",
-  "no-previous-clan-history-recorded": "Pre aktuálnu zostavu nie sú zaznamenané žiadne údaje o predchádzajúcich klanoch."
+  "no-previous-clan-history-recorded": "Pre aktuálnu zostavu nie sú zaznamenané žiadne údaje o predchádzajúcich klanoch.",
+  "no-match": "Noben klan ne ustreza tem filtrom."
 }

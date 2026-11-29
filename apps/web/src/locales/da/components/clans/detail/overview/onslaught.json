@@ -13,5 +13,6 @@
   "rank": "Rang",
   "player": "Spiller",
   "tier": "Niveau",
-  "rating": "Rangering"
+  "rating": "Ratingpoint",
+  "no-match": "Der er ingen kampe mellem disse filtre og klanens spillere på ranglisten."
 }

@@ -13,5 +13,6 @@
   "rank": "Kademe",
   "player": "Oyuncu",
   "tier": "Seviye",
-  "rating": "Derecelendirme puanları"
+  "rating": "Derecelendirme puanları",
+  "no-match": "Klanın tablodaki oyuncularının hiçbiri bu filtrelerle maç yapmıyor."
 }

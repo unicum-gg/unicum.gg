@@ -10,5 +10,6 @@
   "player": "Jugador",
   "fame-points": "Puntos de fama",
   "bonds": "Bonos",
-  "bonds-hint": "Bonos que obtiene la posición según el reglamento, con el multiplicador del clan aplicado, si el jugador libró las batallas que se piden"
+  "bonds-hint": "Bonos que obtiene la posición según el reglamento, con el multiplicador del clan aplicado, si el jugador libró las batallas que se piden",
+  "no-match": "Ninguno de los jugadores del clan en la clasificación tiene una batalla que coincida con estos filtros."
 }

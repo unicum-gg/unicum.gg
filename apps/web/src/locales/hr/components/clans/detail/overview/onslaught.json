@@ -13,5 +13,6 @@
   "rank": "Rang",
   "player": "Igrač",
   "tier": "Razina",
-  "rating": "Ocjena"
+  "rating": "Bodovi rejtinga",
+  "no-match": "Nijedan igrač klana na ljestvici ne odgovara ovim filtrima."
 }

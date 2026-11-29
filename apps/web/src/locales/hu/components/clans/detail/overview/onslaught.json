@@ -13,5 +13,6 @@
   "rank": "Rang",
   "player": "Játékos",
   "tier": "Szint",
-  "rating": "Értékelési pontok"
+  "rating": "Értékelési pontok",
+  "no-match": "A ranglistán szereplő klán játékosai közül egyik sem felel meg ezeknek a szűrőknek."
 }

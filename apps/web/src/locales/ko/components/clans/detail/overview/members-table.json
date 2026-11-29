@@ -9,5 +9,7 @@
   "wr": "WR",
   "wnx": "WNX",
   "pr": "PR",
-  "wtr": "WTR"
+  "wtr": "WTR",
+  "days-in-clan": "클랜 가입 일수",
+  "no-match": "이 필터에 해당하는 구성원이 없습니다."
 }

@@ -13,5 +13,6 @@
   "rank": "Bậc",
   "player": "Người chơi",
   "tier": "Cấp",
-  "rating": "Chỉ số"
+  "rating": "Điểm xếp hạng",
+  "no-match": "Không có người chơi nào của Clan trên bảng xếp hạng phù hợp với các bộ lọc này."
 }

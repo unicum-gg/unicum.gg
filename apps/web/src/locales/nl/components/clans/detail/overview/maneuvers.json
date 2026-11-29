@@ -10,5 +10,6 @@
   "player": "Speler",
   "fame-points": "Roempunten",
   "bonds": "Obligaties",
-  "bonds-hint": "Obligaties die de plaats volgens de reglementen verdient, met de vermenigvuldigingsfactor van de clan toegepast, als de speler de gevraagde gevechten heeft gevochten"
+  "bonds-hint": "Obligaties die de plaats volgens de reglementen verdient, met de vermenigvuldigingsfactor van de clan toegepast, als de speler de gevraagde gevechten heeft gevochten",
+  "no-match": "Geen van de spelers van de clan in het klassement voldoet aan deze filters."
 }

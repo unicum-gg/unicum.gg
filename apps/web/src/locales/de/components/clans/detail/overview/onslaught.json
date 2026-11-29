@@ -13,5 +13,6 @@
   "rank": "Rang",
   "player": "Spieler",
   "tier": "Stufe",
-  "rating": "Wertungspunkte"
+  "rating": "Wertungspunkte",
+  "no-match": "Keiner der Spieler des Clans in der Rangliste entspricht diesen Filtern."
 }

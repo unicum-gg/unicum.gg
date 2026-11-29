@@ -3,5 +3,6 @@
   "clan": "Klan",
   "total": "Kabuuan",
   "came-from": "Nagmula sa",
-  "no-previous-clan-history-recorded": "Walang naitalang kasaysayan ng mga nakaraang clan para sa kasalukuyang talaan."
+  "no-previous-clan-history-recorded": "Walang naitalang kasaysayan ng mga nakaraang clan para sa kasalukuyang talaan.",
+  "no-match": "Walang klano ang may mga laban sa mga filter na ito."
 }

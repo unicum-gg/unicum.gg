@@ -3,5 +3,6 @@
   "clan": "Klan",
   "total": "Suma",
   "came-from": "Pochodzi z",
-  "no-previous-clan-history-recorded": "Nie zarejestrowano historii poprzednich klanów dla obecnego składu."
+  "no-previous-clan-history-recorded": "Nie zarejestrowano historii poprzednich klanów dla obecnego składu.",
+  "no-match": "Żaden klan nie ma bitwy spełniającej te filtry."
 }

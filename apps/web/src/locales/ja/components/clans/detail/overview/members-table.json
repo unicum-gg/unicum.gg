@@ -9,5 +9,7 @@
   "wr": "WR",
   "wnx": "WNX",
   "pr": "PR",
-  "wtr": "WTR"
+  "wtr": "WTR",
+  "days-in-clan": "クラン在籍日数",
+  "no-match": "これらのフィルターに該当するメンバーの戦闘はありません。"
 }

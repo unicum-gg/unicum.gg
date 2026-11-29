@@ -13,5 +13,6 @@
   "rank": "Posto",
   "player": "Jogador",
   "tier": "Nível",
-  "rating": "Pontos de classificação"
+  "rating": "Pontos de classificação",
+  "no-match": "Nenhum dos jogadores do clã na classificação tem batalhas com estes filtros."
 }

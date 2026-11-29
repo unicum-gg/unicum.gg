@@ -13,5 +13,6 @@
   "rank": "Rangas",
   "player": "Žaidėjas",
   "tier": "Lygis",
-  "rating": "Reitingo taškai"
+  "rating": "Reitingo taškai",
+  "no-match": "Nė vienas klano žaidėjas lentelėje neatitinka šių filtrų."
 }

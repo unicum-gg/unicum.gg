@@ -13,5 +13,6 @@
   "rank": "Rang",
   "player": "Igrač",
   "tier": "Nivo",
-  "rating": "Bodovi rejtinga"
+  "rating": "Bodovi rejtinga",
+  "no-match": "Nijedan igrač klana na rang-listi nema bitke koje odgovaraju ovim filterima."
 }

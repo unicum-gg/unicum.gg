@@ -13,5 +13,6 @@
   "rank": "Hodnost",
   "player": "Hráč",
   "tier": "Úroveň",
-  "rating": "Hodnoticí body"
+  "rating": "Hodnoticí body",
+  "no-match": "Žádní hráči klanu v žebříčku nemají bitvy odpovídající těmto filtrům."
 }

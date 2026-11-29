@@ -13,5 +13,6 @@
   "rank": "Rango",
   "player": "Giocatore",
   "tier": "Livello",
-  "rating": "Punti di valutazione"
+  "rating": "Punti di valutazione",
+  "no-match": "Nessun giocatore del clan nella classifica corrisponde a questi filtri."
 }

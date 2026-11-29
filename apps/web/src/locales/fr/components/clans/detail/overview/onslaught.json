@@ -13,5 +13,6 @@
   "rank": "Rang",
   "player": "Joueur",
   "tier": "Rang",
-  "rating": "Points de cote"
+  "rating": "Points de cote",
+  "no-match": "Aucun des joueurs du clan dans le classement ne correspond à ces filtres."
 }

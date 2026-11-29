@@ -3,5 +3,6 @@
   "clan": "Clan",
   "total": "Tổng",
   "came-from": "Đến từ",
-  "no-previous-clan-history-recorded": "Chưa ghi nhận lịch sử Clan trước đây của danh sách hiện tại."
+  "no-previous-clan-history-recorded": "Chưa ghi nhận lịch sử Clan trước đây của danh sách hiện tại.",
+  "no-match": "Không có Clan nào phù hợp với các bộ lọc này."
 }

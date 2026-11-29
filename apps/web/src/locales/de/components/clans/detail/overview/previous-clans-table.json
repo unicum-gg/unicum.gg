@@ -3,5 +3,6 @@
   "clan": "Clan",
   "total": "Gesamt",
   "came-from": "Kamen von",
-  "no-previous-clan-history-recorded": "Für die aktuelle Mitgliederliste wurde keine Historie früherer Clans erfasst."
+  "no-previous-clan-history-recorded": "Für die aktuelle Mitgliederliste wurde keine Historie früherer Clans erfasst.",
+  "no-match": "Kein Clan entspricht diesen Filtern."
 }

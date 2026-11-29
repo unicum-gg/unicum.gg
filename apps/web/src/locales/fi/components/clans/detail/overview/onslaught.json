@@ -13,5 +13,6 @@
   "rank": "Sijoitusluokka",
   "player": "Pelaaja",
   "tier": "Taso",
-  "rating": "Luokituspisteet"
+  "rating": "Luokituspisteet",
+  "no-match": "Yksikään klaanin tulostaulukossa olevista pelaajista ei vastaa näitä suodattimia."
 }

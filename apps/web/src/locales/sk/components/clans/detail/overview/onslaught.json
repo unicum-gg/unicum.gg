@@ -13,5 +13,6 @@
   "rank": "Uvrstitev",
   "player": "Hráč",
   "tier": "Stopnja",
-  "rating": "Točke ocenjevanja"
+  "rating": "Točke ocenjevanja",
+  "no-match": "Noben igralec klana na lestvici ne ustreza tem filtrom."
 }

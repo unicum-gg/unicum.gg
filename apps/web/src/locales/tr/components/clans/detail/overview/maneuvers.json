@@ -10,5 +10,6 @@
   "player": "Oyuncu",
   "fame-points": "Şöhret Puanları",
   "bonds": "Tahviller",
-  "bonds-hint": "Oyuncu istenen savaşları savaştıysa, klanın çarpanı uygulanarak, düzenlemelere göre yerin kazandığı tahviller"
+  "bonds-hint": "Oyuncu istenen savaşları savaştıysa, klanın çarpanı uygulanarak, düzenlemelere göre yerin kazandığı tahviller",
+  "no-match": "Klanın tablodaki oyuncularının hiçbiri bu filtrelerle maç yapmıyor."
 }
