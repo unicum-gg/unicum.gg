@@ -78,8 +78,13 @@ export function navSections(
           description: t("links.players-marks.description"),
         },
         {
+          // The mode's name plus the board's subject, like Maneuvers below:
+          // the clan half sits under Clans, and two bare "Onslaught" entries
+          // would read as one listed twice.
           id: "players-onslaught",
-          label: tGame("player-modes.onslaught"),
+          label: t("links.players-onslaught.label", {
+            onslaught: tGame("player-modes.onslaught"),
+          }),
           href: ROUTES.PLAYERS_ONSLAUGHT(region),
           description: t("links.players-onslaught.description"),
         },
@@ -123,6 +128,17 @@ export function navSections(
           label: tGame("features.stronghold"),
           href: ROUTES.STRONGHOLD(region, StrongholdTier.T10),
           description: t("links.stronghold.description"),
+        },
+        {
+          // The mode's name plus the board's subject, so it does not read as the
+          // player board listed twice. Before Maneuvers, in the order the
+          // Players section lists the two events.
+          id: "clans-onslaught",
+          label: t("links.clans-onslaught.label", {
+            onslaught: tGame("player-modes.onslaught"),
+          }),
+          href: ROUTES.CLANS_ONSLAUGHT(region),
+          description: t("links.clans-onslaught.description"),
         },
         {
           id: "clans-maneuvers",

@@ -41,7 +41,12 @@
       "label": "{maneuvers} clans",
       "description": "Clan standings of the Stronghold event"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} clans",
+      "description": "Clans with the most players on the ranked ladder"
+    },
     "players-onslaught": {
+      "label": "{onslaught} players",
       "description": "Ranked Onslaught ladder"
     },
     "servers-population": {

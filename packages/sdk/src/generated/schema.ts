@@ -859,6 +859,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/clans/onslaught": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Onslaught clan leaderboard
+         * @description The Onslaught (Competitive 7) board read by clan. Wargaming ranks players only, so this folds one season's standings by the clan each player wore on the board: how many of its players reached Champion or Legend, how many of those are Legends, their average rating points and battles, and its best placed player. Every clan with a ranked player, in the board's own order.
+         */
+        get: operations["get-{region}-clans-onslaught"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/maneuvers": {
         parameters: {
             query?: never;
@@ -5976,6 +5996,44 @@ export interface components {
             /** @description The measured points per battle of those same rows, in the same order, to three decimals. */
             ratePerBattle: number[];
         };
+        /** @description An Onslaught clan board row. */
+        OnslaughtClanRow: {
+            /** @description Place on the board's own order: most ranked players, then most Legends, then the higher average rating. */
+            place: number;
+            /** @description The clan behind the tag, null when the tag matches no clan we track. */
+            clan_id: number | null;
+            tag: string;
+            color: string | null;
+            name: string | null;
+            emblem: string | null;
+            /** @description Players of the clan on the season's board, Legends and Champions together. */
+            ranked: number;
+            legends: number;
+            champions: number;
+            /** @description Mean rating points of those players, rounded. */
+            avg_rating: number;
+            /** @description Battles those players fought in the mode, summed. */
+            battles: number;
+            /** @description Board position of the clan's best placed player. */
+            best_rank: number;
+            best_account_id: number;
+            best_nickname: string;
+            badges?: components["schemas"]["ClanRankBadge"][];
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+        };
+        OnslaughtClansResponse: {
+            season: components["schemas"]["OnslaughtSeason"] | null;
+            seasons: components["schemas"]["OnslaughtSeasonRef"][];
+            clans: components["schemas"]["OnslaughtClanRow"][];
+            totals: {
+                /** @description Every ranked player of the season. */
+                ranked: number;
+                /** @description Those of them who played it in a clan. */
+                in_clan: number;
+            };
+        };
         /** @description Median overall rating of a cohort, per metric. */
         OnslaughtCohortRatings: {
             wn7: number | null;
@@ -11040,6 +11098,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClanLanguagesResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-onslaught": {
+        parameters: {
+            query?: {
+                /** @description Season event id to load (default the current season). From the seasons list on the leaderboard. */
+                season?: string;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnslaughtClansResponse"];
                 };
             };
         };

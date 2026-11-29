@@ -90,6 +90,13 @@ const ROUTES = {
     region === Region.EU
       ? "/clans/maneuvers"
       : pathcat("/:region/clans/maneuvers", { region }),
+  // The Onslaught board read by clan. Wargaming ranks players only, so this is
+  // our own fold of the season's standings, filed under /clans beside the
+  // Maneuvers clan board and linked across to the player board.
+  CLANS_ONSLAUGHT: (region: Region) =>
+    region === Region.EU
+      ? "/clans/onslaught"
+      : pathcat("/:region/clans/onslaught", { region }),
   // The Marks of Excellence board: who holds the most three-mark guns. Its own
   // section rather than a sort of the overall board, because it ranks a count
   // of achievements rather than a career average and the two put entirely

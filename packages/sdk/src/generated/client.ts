@@ -718,6 +718,8 @@ type ClansNamespace = ((tag: string) => ClanClient) & {
   compare(tags: NonNullable<QueryOf<"/{region}/clans/compare">>["tags"]): RequestHandle<Data<"/{region}/clans/compare">>;
   /** Clan languages */
   languages(): RequestHandle<Data<"/{region}/clans/languages">>;
+  /** Onslaught clan leaderboard */
+  onslaught(season?: NonNullable<QueryOf<"/{region}/clans/onslaught">>["season"]): RequestHandle<Data<"/{region}/clans/onslaught">>;
   /** Search clans */
   search(q: NonNullable<QueryOf<"/{region}/clans/search">>["q"]): RequestHandle<Data<"/{region}/clans/search">>;
   /** Top clans */
@@ -928,6 +930,14 @@ class RegionClient {
         () =>
           this.api.GET("/{region}/clans/languages", {
             params: { path: { region: this.region } },
+          }),
+      );
+    ns.onslaught = (season) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/clans/onslaught", { region: this.region }, { season }),
+        () =>
+          this.api.GET("/{region}/clans/onslaught", {
+            params: { path: { region: this.region }, query: { season } },
           }),
       );
     ns.search = (q) =>

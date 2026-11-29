@@ -49,6 +49,7 @@ export const NAV_LINK_ICON: Record<string, ReactNode> = {
   // One glyph for the event on both boards, like the marks above.
   "players-maneuvers": <ManeuversIcon />,
   "clans-maneuvers": <ManeuversIcon />,
+  "clans-onslaught": <OnslaughtIcon />,
   "top-clans": <UsersThreeIcon />,
   stronghold: <StrongholdIcon />,
   advances: <FlagBannerIcon />,

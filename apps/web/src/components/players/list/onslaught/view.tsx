@@ -1,4 +1,3 @@
-import { dateFormat } from "@/lib/format";
 import PAGINATION from "@/constants/pagination";
 import ROUTES from "@/constants/routes";
 import { assertPageInRange } from "@/lib/pagination";
@@ -12,7 +11,8 @@ import { getTranslation } from "@/lib/translations.server";
 import { battleTypeName } from "@/components/game-name";
 import { Interpolate } from "@/components/interpolate";
 import { BattleType, onslaughtAggregates } from "@unicum.gg/shared";
-import { seasonName } from "@/components/game-name";
+import { onslaughtSeasonLine } from "@/components/players/list/onslaught/season-line";
+import { PlayersClansSwitch } from "@/components/players-clans-switch";
 import { CalendarCrossLink } from "@/components/calendar/cross-link";
 
 // One page of the standings, and the page this route names.
@@ -100,15 +100,12 @@ export async function OnslaughtView({
   const pagedRows = initial.aggregates.ranked;
   assertPageInRange(page, pagedRows, PAGE);
 
-  const [{ t }, { t: tGame }, { t: tSeasons }] = await Promise.all([
+  const [{ t }, { t: tGame }, seasonLine] = await Promise.all([
     getTranslation("components/players/list/onslaught/view", locale),
     getTranslation("game/vocabulary", locale),
-    getTranslation("game/onslaught-seasons", locale),
+    onslaughtSeasonLine(initial.season, locale),
   ]);
   const mode = battleTypeName(BattleType.Onslaught, tGame);
-  // The reader's own calendar: a season's dates are read, not parsed, and
-  // "2 sept. 2026" is what a French reader expects where "Sep 2, 2026" is not.
-  const dateFmt = dateFormat(locale, "d MMM yyyy");
   const { season } = initial;
   // Unix seconds from the source, so it is the instant the standings were
   // recomputed and not the instant our page rendered.
@@ -116,23 +113,6 @@ export async function OnslaughtView({
     season?.lastRecalculationTs != null
       ? new Date(season.lastRecalculationTs * 1000)
       : null;
-  const seasonLine = season
-    ? [
-        // The season's own name, in the reader's language: the client ships
-        // it under the ordinal it was released in, and the board itself serves
-        // only dates. Falls back to the English codename core resolved.
-        seasonName(season.seasonOrdinal, season.codename ?? season.name, tSeasons),
-        season.startDate && season.endDate
-          ? t("season.range", {
-              start: dateFmt.format(new Date(season.startDate)),
-              end: dateFmt.format(new Date(season.endDate)),
-            })
-          : null,
-        t(season.ended ? "season.final" : "season.live"),
-      ]
-        .filter(Boolean)
-        .join(" · ")
-    : null;
 
   return (
     <div className="mx-auto w-full max-w-7xl">
@@ -161,6 +141,14 @@ export async function OnslaughtView({
           <p className="mx-auto mt-4 max-w-2xl text-fd-muted-foreground">
             {t("intro", { mode, region: REGION_LABEL[region] })}
           </p>
+          <div className="mt-6 flex justify-center">
+            <PlayersClansSwitch
+              current="players"
+              playersHref={ROUTES.PLAYERS_ONSLAUGHT(region)}
+              clansHref={ROUTES.CLANS_ONSLAUGHT(region)}
+              locale={locale}
+            />
+          </div>
           {seasonLine ? (
             <p className="mt-3 text-sm text-fd-muted-foreground">
               {seasonLine}
