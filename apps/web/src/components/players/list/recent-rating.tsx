@@ -6,6 +6,7 @@ import {
   ratingColorClass,
   wnRatingMetric,
 } from "@unicum.gg/shared";
+import { HeadLabel } from "@/components/head-label";
 import { TableCell, TableHead } from "@/components/ui/table";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
@@ -54,16 +55,19 @@ export function RecentRatingHead({
       data-rating-col={ratingCol ? metric : undefined}
       data-rating-wn-col={wnCol ? metric : undefined}
       className={cn("w-24 text-right!", className)}
-      title={
-        shown === metric
-          ? t("head-hint", { metric: label })
-          : t("head-hint-fallback", {
-              metric: RATING_METRIC_LABEL[metric],
-              shown: label,
-            })
-      }
     >
-      {t("head", { metric: label })}
+      <HeadLabel
+        label={t("head", { metric: label })}
+        tip={
+          shown === metric
+            ? t("head-hint", { metric: label })
+            : t("head-hint-fallback", {
+                metric: RATING_METRIC_LABEL[metric],
+                shown: label,
+              })
+        }
+        className="ml-auto max-w-20"
+      />
     </TableHead>
   );
 }
