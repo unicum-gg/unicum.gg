@@ -208,7 +208,7 @@ async function BotPage({
       {/* Hero — same treatment as the site's other landing heroes (coverage,
           etc.): eyebrow, big heading with orange keyword spans, muted subline. */}
       <Panel>
-        <PanelContent className="px-4 py-12 text-center sm:py-16">
+        <PanelContent className="px-4 py-12 text-center">
           <div className="mb-2 inline-flex items-center gap-1.5 text-sm uppercase tracking-wide text-fd-muted-foreground">
             <DiscordLogoIcon weight="fill" className="size-4 text-[#5865F2]" />
             {t("eyebrow")}

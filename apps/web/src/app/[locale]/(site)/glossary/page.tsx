@@ -73,7 +73,7 @@ async function GlossaryPage({
       />
 
       <Panel>
-        <PanelContent className="px-4 py-12 text-center sm:py-16">
+        <PanelContent className="px-4 py-12 text-center">
           <div className="mb-2 text-sm uppercase tracking-wide text-fd-muted-foreground">
             {t("count", { count: terms.length })}
           </div>
