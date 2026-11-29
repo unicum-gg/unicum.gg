@@ -39,6 +39,13 @@ const STORAGE = {
     // NA. The name is shared with `@unicum.gg/core/auth`, which writes it.
     AUTH_REGION: AUTH_REGION_COOKIE,
     RATING: "unicum.rating",
+    // Whether the reader hid the desktop sidebar. A cookie rather than local
+    // storage so the pre-paint script in `components/document` can mirror it
+    // onto `html[data-sidebar]` before the first frame, like the rating.
+    SIDEBAR: "unicum.sidebar",
+    // The sidebar groups the reader folded, space-separated ids. Mirrored onto
+    // `html[data-sidebar-collapsed]` before paint for the same reason.
+    SIDEBAR_COLLAPSED: "unicum.sidebar-collapsed",
     PERIOD: "unicum.period",
     // The three period columns of the player and clan stats tables, as the
     // reader set them (`7d,1000b,30d`). The reader's own choice rather than
