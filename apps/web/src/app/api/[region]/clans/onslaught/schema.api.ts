@@ -3,10 +3,10 @@
 // contains "api"); a plain `schema.ts` resolves by name but builds empty.
 import { z } from "zod";
 import {
+  clanRankBadge,
   onslaughtSeason,
   onslaughtSeasonRef,
-} from "@/app/api/[region]/players/onslaught/schema.api";
-import { clanRankBadge } from "@/services/openapi/schemas";
+} from "@/services/openapi/schemas";
 
 /** One clan of the Onslaught clan board: its ranked players, folded. */
 export const onslaughtClanRow = z

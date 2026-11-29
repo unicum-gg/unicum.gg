@@ -850,6 +850,75 @@ export const playerSummary = z
   });
 
 /**
+ * The Onslaught season shapes, shared rather than co-located because three
+ * endpoints describe the same seasons: the player board, the clan board and a
+ * clan's own record. next-openapi-gen resolves a schema imported from another
+ * route's file for its first importer only and emits a bare object for the
+ * next, so a shape more than one route reads lives here.
+ */
+/** The current Onslaught season: window plus the rank thresholds the board
+ * colors by (Elite / Master). */
+export const onslaughtSeason = z
+  .object({
+    eventId: z.string(),
+    name: z.string(),
+    codename: z.string().nullable().meta({
+      description:
+        "Season codename ('Season of the Jade Dragon'), from the client; null if unavailable.",
+    }),
+    seasonOrdinal: z.string().nullable().meta({
+      description:
+        "Season ordinal word ('third' for Jade), selecting its themed rank art.",
+    }),
+    assetsRef: z.string().nullable().meta({
+      description:
+        "Mirror commit to build rank-art URLs from (null = live branch); pins a past season's art to when it was live.",
+    }),
+    startDate: z.string().nullable(),
+    endDate: z.string().nullable(),
+    ended: z.boolean().meta({
+      description: "True once the season has ended (standings are final).",
+    }),
+    elitePosition: z.number().nullable().meta({
+      description: "Top N ranks that are Elite tier.",
+    }),
+    masterPosition: z.number().nullable().meta({
+      description:
+        "Top N ranks that are at least Master (as far as the board reaches).",
+    }),
+    lastRecalculationTs: z.number().nullable().meta({
+      description: "Unix seconds of the source's last leaderboard recompute.",
+    }),
+  })
+  .meta({
+    id: "OnslaughtSeason",
+    description: "Onslaught season metadata.",
+  });
+
+/** One entry of the season selector. Mirrors the game's full season history so
+ * the list is complete; `available` marks the seasons we hold data for (the rest
+ * render disabled). */
+export const onslaughtSeasonRef = z
+  .object({
+    key: z.string().meta({ description: "Stable list key." }),
+    label: z.string().meta({
+      description:
+        "Display label ('Season of the Jade Dragon' or 'Year of the Griffin').",
+    }),
+    ordinal: z.string().nullable().meta({
+      description:
+        "Season ordinal word ('third'), which is how the client keys its own season names. Null for a year archive.",
+    }),
+    available: z.boolean().meta({
+      description: "True when we hold standings for this season (selectable).",
+    }),
+    eventId: z.string().nullable().meta({
+      description: "Season id to navigate to (available seasons only).",
+    }),
+  })
+  .meta({ id: "OnslaughtSeasonRef", description: "A season selector entry." });
+
+/**
  * A podium position on one of the clan leaderboards. Shared rather than
  * co-located because it rides along with a clan wherever one is returned: the
  * detail payload, the leaderboard rows, search.
