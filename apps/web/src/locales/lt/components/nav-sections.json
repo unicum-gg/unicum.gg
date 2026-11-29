@@ -34,9 +34,11 @@
       "description": "Kas turi daugiausia pabūklų su trimis ženklais"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} žaidėjai",
       "description": "Tvirtovės įvykio Šlovės taškų įskaita"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klanai",
       "description": "Tvirtovės įvykio klanų įskaita"
     },
     "players-onslaught": {

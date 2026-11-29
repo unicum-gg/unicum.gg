@@ -1,7 +1,8 @@
 {
   "tier": "Lygis {tier}",
-  "read": "Garažas perskaitytas",
+  "read": "Transporto priemonės",
   "empty": "Šioje lentelėje dar nėra nė vieno žaidėjo.",
   "no-match": "Nė vienas žaidėjas neatitinka dabartinio filtro.",
-  "read-at": "Garažas perskaitytas {when}"
+  "read-at": "Meistriškumo ženklai perskaityti {when}",
+  "read-hint": "Kiek šios paskyros transporto priemonių Meistriškumo ženklus perskaitėme. 80 transporto priemonių su trimis Meistriškumo ženklais iš 100 pasako daugiau nei 80 iš 900."
 }

@@ -1,0 +1,15 @@
+{
+  "nav": "网站导航",
+  "groups": {
+    "game": "游戏",
+    "tools": "工具"
+  },
+  "hide": "隐藏侧栏",
+  "show": "显示侧栏",
+  "open": "打开菜单",
+  "featured": {
+    "replays": "战斗回放"
+  },
+  "new": "新",
+  "api-reference": "API 参考"
+}

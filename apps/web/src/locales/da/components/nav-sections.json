@@ -34,9 +34,11 @@
       "description": "Hvem har flest kanoner med tre mærker"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}-spillere",
       "description": "Placeringer i Berømmelsespoint for Højborg-begivenheden"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}-klaner",
       "description": "Klanplaceringer for Højborg-begivenheden"
     },
     "players-onslaught": {

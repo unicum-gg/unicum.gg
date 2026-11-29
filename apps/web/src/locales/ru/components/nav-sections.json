@@ -34,9 +34,11 @@
       "description": "Кто владеет наибольшим количеством орудий с тремя отметками"
     },
     "players-maneuvers": {
+      "label": "Игроки режима {maneuvers}",
       "description": "Рейтинг Очков славы события «Укрепрайон»"
     },
     "clans-maneuvers": {
+      "label": "Кланы режима {maneuvers}",
       "description": "Рейтинг кланов события «Укрепрайон»"
     },
     "players-onslaught": {

@@ -4,7 +4,7 @@
   "join": "Discord beitreten",
   "link": "Mein Discord verknüpfen",
   "own-profile": {
-    "description": "Verknüpfe dein Discord, und wir fügen dich unter deinem Namen im Spiel mit der Rolle deines Servers unserem Server hinzu. /player und /clan geben dort ebenfalls Antwort.",
+    "description": "Verknüpfe dein Discord-Konto, und wir fügen dich unter deinem Namen im Spiel mit deiner Serverrolle zu unserem Server hinzu. /player und /clan antworten dort ebenfalls.",
     "heading": "Sei auf unserem Discord unter dem Namen {name}"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Höchste Stufe zuerst.",
     "tank-title": "Aktualisieren 2.4.2 · 50 Fahrzeuge geändert",
     "starts": "Beginnt",
-    "ends": "Endet"
+    "ends": "Endet",
+    "map-title": "Aktualisierung 2.4.2 · 6 Karten geändert"
   },
   "tank": {
     "description": "Jede Aktualisierung und jeder Gemeinsame Test wird am Tag seiner Veröffentlichung in #tank-changes veröffentlicht, einschließlich {tank}. Nimm die Rolle „Panzeränderungen“ an, um erwähnt zu werden.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Alle Ereignisse auf Discord erhalten",
     "description": "Jedes offizielle Ereignis, jedes Angebot und jede Aktualisierung wird in #events veröffentlicht und dem Events-Tab des Servers hinzugefügt, damit Discord dich erinnert, wenn es beginnt. Übernimm die Events-Rolle, um benachrichtigt zu werden."
+  },
+  "follow": "Folge {channel} von deinem Server aus",
+  "tank-changes": {
+    "heading": "Erhalte jede Verstärkung und Abschwächung in Discord",
+    "description": "Jede Aktualisierung und jeder Gemeinsame Test wird am Tag der Veröffentlichung in {channel} gepostet. Übernimm die {role}-Rolle, um Erwähnungen zu erhalten, oder folge dem Kanal vom Server deines Clans aus."
+  },
+  "map-changes": {
+    "heading": "Erhalte jede Kartenänderung in Discord",
+    "description": "Jede Aktualisierung und jeder Gemeinsame Test wird am Tag der Veröffentlichung in {channel} gepostet. Übernimm die {role}-Rolle, um Erwähnungen zu erhalten, oder folge dem Kanal vom Server deines Clans aus."
   }
 }

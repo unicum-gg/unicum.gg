@@ -34,9 +34,11 @@
       "description": "Ποιος κρατά τα περισσότερα πυροβόλα με τρία σήματα"
     },
     "players-maneuvers": {
+      "label": "Παίκτες της {maneuvers}",
       "description": "Κατάταξη Πόντων Φήμης στην εκδήλωση Οχυρώσεις"
     },
     "clans-maneuvers": {
+      "label": "Κλαν της {maneuvers}",
       "description": "Κατάταξη κλαν στην εκδήλωση Οχυρώσεις"
     },
     "players-onslaught": {

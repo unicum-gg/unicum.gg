@@ -15,7 +15,7 @@
     },
     "badges": {
       "label": "Ženkleliai",
-      "description": "Kiekvienas herbas, kurį gali uždirbti žaidėjas arba klanas, ir kaip tai padaryti"
+      "description": "Kiekvienas žaidėjo ar klano uždirbamas ženklelis ir kaip jį uždirbti"
     },
     "bot": {
       "label": "Discord bot",

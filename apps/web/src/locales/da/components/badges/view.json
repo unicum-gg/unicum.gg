@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "{board} rangliste",
-  "carried-beside-a-clan-tag": "Bæres ved siden af et klan-tag. Et rangemblem er en placering i en konkurrence: tallet viser placeringen, og farven viser, hvilken rangliste det er. Vurderinger giver ingen, fordi en høj WN8 ikke er noget, en klan vinder.",
+  "carried-beside-a-clan-tag": "Bæres ved siden af et klanmærke. Et rangmærke er en placering i en konkurrence: Tallet på det er placeringen, og farven fortæller, hvilken rangliste det gælder. Bedømmelser giver ingen, fordi det at ligge højt på WN8 ikke er noget, en klan vinder.",
   "clan-badges": "Klanmærker",
   "clan-board": {
     "name": "{board}, top {rank}",
     "how": "En placering i top {rank} på {board}. Beholdes, så længe klanen har placeringen, og mistes, når den ikke længere har den."
   },
-  "clan-overflow": "En klan med mere end tre placeringer samler resten i et {plus}-emblem, bedste først, så tagget forbliver læsbart. Hold markøren over det for at se navnene.",
+  "clan-overflow": "En klan, der har mere end tre placeringer, samler resten i et {plus}-mærke, med den bedste først, så mærket forbliver læseligt. Når du holder markøren over det, vises deres navne.",
   "featured-tournament-winner": {
     "name": "Fremhævet turneringsvinder",
     "how": "Det samme, vundet ved et arrangement, Wargaming har fremhævet. Guld i stedet for stål, præcis som på spillersiden."
@@ -24,11 +24,11 @@
     "how": "Havde en placering inden for sæsonens Legend-grænse, som er en placering og ikke en score: kun et bestemt antal findes ad gangen, og grænsen vurderes i forhold til den sæson, hvor placeringen blev opnået. Violet i stedet for stålblå, den farve ranglisten selv bruger til Legend."
   },
   "player-badges": "Spillermærker",
-  "player-overflow": "En spiller med mere end tre mærker samler resten i et {plus}-emblem i rækkefølgen ovenfor, så et brugernavn forbliver læsbart i en tabel. Hold markøren over det for at se navnene, og hvert mærke linker stadig til det samme som før.",
+  "player-overflow": "En spiller, der har mere end tre mærker, samler resten i et {plus}-mærke i rækkefølgen ovenfor, så et navn forbliver læseligt i en tabel. Når du holder markøren over det, vises deres navne, og hvert mærke linker stadig til det samme sted som før.",
   "ranked-standings": "rangerede stillinger",
   "streamer": {
     "name": "Streamer",
-    "how": "En Twitch-kanal er knyttet til kontoen. Forbind Twitch på din egen profil for at bekræfte den, så emblemet linker til din kanal. Det vises, uanset om du er live."
+    "how": "En Twitch-kanal, der er knyttet til kontoen. Forbind Twitch på din egen profil for at bekræfte det, så linker mærket til din kanal. Det viser, om du er live eller ej."
   },
   "streamer-who-is-on-air": "En streamer, der er live, bærer også en rød LIVE-pille. Den optjenes ikke og beholdes ikke: den vises, når streamen starter, og forsvinder, når den slutter, så den samles aldrig væk.",
   "support-subscription": "støtte abonnement",
@@ -36,6 +36,18 @@
     "name": "Supporter"
   },
   "supporter-note": "Et aktivt {link}, som holdes offentlig. Supportere, der vælger at forblive anonyme, bærer efter eget valg intet mærke, og en engangsdonation giver heller ikke noget mærke, mærket viser, at kontoen finansierer webstedet lige nu.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Bronze-bidragyder"
+    },
+    "silver": {
+      "name": "Sølv-bidragyder"
+    },
+    "gold": {
+      "name": "Guld-bidragyder"
+    },
+    "how": "Bidragydermærket i den relevante metalfarve bæres, når det aktuelle bidrag har løbet i {months} måneder. Det ændres automatisk, efterhånden som månederne går, og når du holder markøren over det, kan du se, hvor længe det har været aktivt."
+  },
   "the-marks-a-player-or": "De mærker, en spiller eller klan kan bære på {NAME}, hvad hvert af dem betyder, og præcis hvad der skal til for at få det.",
   "tournament-winner": {
     "name": "Turneringsvinder",

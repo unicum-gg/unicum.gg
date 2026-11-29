@@ -1,7 +1,8 @@
 {
   "tier": "Nivel {tier}",
-  "read": "Garaje leído",
+  "read": "Vehículos",
   "empty": "Aún no hay ningún jugador en esta clasificación.",
   "no-match": "Ningún jugador coincide con el filtro actual.",
-  "read-at": "Garaje leído {when}"
+  "read-at": "Marcas leídas {when}",
+  "read-hint": "Cuántos vehículos de esta cuenta hemos leído con sus Marcas. 80 cañones con tres Marcas de un total de 100 dicen más que 80 de un total de 900."
 }

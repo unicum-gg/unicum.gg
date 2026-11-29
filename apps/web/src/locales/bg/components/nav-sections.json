@@ -34,9 +34,11 @@
       "description": "Кой притежава най-много оръдия с три знака"
     },
     "players-maneuvers": {
+      "label": "Игачи на {maneuvers}",
       "description": "Класиране по Точки за слава в събитието Укрепление"
     },
     "clans-maneuvers": {
+      "label": "Кланове на {maneuvers}",
       "description": "Класиране на клановете в събитието Укрепление"
     },
     "players-onslaught": {

@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "Wat je hier vindt",
-    "profiles": {
-      "title": "Spelersprofielen",
-      "description": "Gedetailleerde statistieken met totaalwaarden en verschillen over 24 u / 7 d / 30 d, WN7, WN8, WNX en Persoonlijke beoordeling."
+    "replays": {
+      "title": "Herhalingen",
+      "description": "Elk gevecht dat spelers delen, met het volledige rapport, de uitrusting van elk voertuig en een herhaling die je in de browser kunt bekijken."
+    },
+    "players": {
+      "title": "Spelers",
+      "description": "Elke spelmodus op een eigen tabblad, 24 uur, 7 dagen en 30 dagen tegenover de carrière, Markeringen van uitmuntendheid en meesterschap per niveau, WN7, WN8, WNX, PR en WTR."
     },
     "clans": {
-      "title": "Clanpagina’s",
-      "description": "Tabel met leden, beoordelingen, recente activiteit, beschrijving en clanmetadata."
+      "title": "Clans",
+      "description": "Leden en hun ratings, het Bolwerk en Clanoorlogen, elke clan waarin een speler heeft gezeten en de toernooien waarin de clan heeft gespeeld."
     },
-    "history": {
-      "title": "Clangeschiedenis",
-      "description": "Volledige tijdlijn van elke clan waarvan een speler lid is geweest, inclusief rollen en datums."
+    "tanks": {
+      "title": "Tanks",
+      "description": "Volledige kenmerken, het 3D-pantser, wat spelers eigenlijk uitrusten, de wijzigingen van elke update en het oordeel van de community."
     },
-    "live": {
-      "title": "Live-updates",
-      "description": "Gevolgde spelers worden via ons momentopnamesysteem elke 24 uur op de achtergrond bijgewerkt."
+    "maps": {
+      "title": "Kaarten",
+      "description": "Elke kaart, ook gepensioneerde kaarten, met de spawnpunten en bases, hoe die sinds 2012 per update is gewijzigd en video’s met tactieken."
     },
     "leaderboards": {
       "title": "Ranglijsten",
-      "description": "Top spelers (24 u, 7 d, aller tijden) en beste clans, gerangschikt op WNX en berekend op basis van onze momentopnames."
+      "description": "Over 24 uur, 7 dagen, 30 dagen of een hele carrière, per niveau, per taal en voor 3 Marks, Bestorming, Manoeuvres en Razernij."
     },
-    "open-source": {
-      "title": "Open source · AGPL",
-      "description": "De code staat op GitHub. Bekijk, fork en draag bij. Geen advertenties, alleen analyses na toestemming."
+    "tournaments": {
+      "title": "Toernooien en servers",
+      "description": "Het toernooiarchief, doorzoekbaar op speler, en de bezetting van elke server sinds we die zijn gaan registreren."
+    },
+    "tools": {
+      "title": "Mod, bot en API",
+      "description": "De mod voor het spel die je gevechten deelt, de Discord-bot, de openbare API en de MCP-server, allemaal gratis. Open source (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Snel aan de slag",
-    "search": {
-      "title": "🔍 Spelers of clans zoeken",
-      "description": "Druk op {shortcut} om de zoekfunctie te openen en typ daarna een nickname of clantag."
-    },
-    "region": {
-      "title": "🌍 Van regio wisselen",
-      "description": "Gebruik de selectieknop {selector} in de navigatiebalk. De ranglijsten worden hierop aangepast."
-    },
-    "leaderboards": {
-      "title": "🏆 Ranglijsten bekijken",
-      "description": "Top spelers (24 u, 7 d, aller tijden) en beste clans, gerangschikt op gemiddelde WNX en berekend op basis van onze momentopnames."
-    },
-    "colors": {
-      "title": "📊 De kleuren begrijpen",
-      "description": "WR, WN7, WN8 en WNX gebruiken dezelfde kleuren per niveau (oranje → groen → cyaan → paars). Bekijk de schaal hierboven."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / AZIË",
   "featured-on": "Uitgelicht op"
 }

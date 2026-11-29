@@ -34,9 +34,11 @@
       "description": "Kto posiada najwięcej dział z trzema odznakami"
     },
     "players-maneuvers": {
+      "label": "Gracze {maneuvers}",
       "description": "Klasyfikacja Punktów sławy w wydarzeniu Twierdza"
     },
     "clans-maneuvers": {
+      "label": "Klany {maneuvers}",
       "description": "Klasyfikacja klanów w wydarzeniu Twierdza"
     },
     "players-onslaught": {

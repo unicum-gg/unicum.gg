@@ -34,9 +34,11 @@
       "description": "Tko drži najviše topova s tri oznake"
     },
     "players-maneuvers": {
+      "label": "Igrači za {maneuvers}",
       "description": "Poredak Bodova slave za događaj Utvrde"
     },
     "clans-maneuvers": {
+      "label": "Klanovi za {maneuvers}",
       "description": "Poredak klanova za događaj Utvrde"
     },
     "players-onslaught": {

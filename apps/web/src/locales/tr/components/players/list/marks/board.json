@@ -1,7 +1,8 @@
 {
   "tier": "Seviye {tier}",
-  "read": "Garaj okuma",
+  "read": "Araçlar",
   "empty": "Bu tabloda henüz oyuncu yok.",
   "no-match": "Mevcut filtreyle eşleşen oyuncu yok.",
-  "read-at": "Garaj okuma zamanı: {when}"
+  "read-at": "İşaretler {when} okundu",
+  "read-hint": "Bu hesabın araçlarından kaçında İşaretleri okuduğumuzu gösterir. 100 araçtan 80’inde üç İşaret bulunması, 900 araçtan 80’inde bulunmasından daha çok şey anlatır."
 }

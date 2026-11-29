@@ -1,0 +1,15 @@
+{
+  "nav": "Vietnes navigācija",
+  "groups": {
+    "game": "Spēle",
+    "tools": "Rīki"
+  },
+  "hide": "Paslēpt sānjoslu",
+  "show": "Rādīt sānjoslu",
+  "open": "Atvērt izvēlni",
+  "featured": {
+    "replays": "Atkārtojumi"
+  },
+  "new": "Jauns",
+  "api-reference": "API atsauce"
+}

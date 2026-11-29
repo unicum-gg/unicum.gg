@@ -34,9 +34,11 @@
       "description": "Wer die meisten Geschütze mit 3 Marks hält"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}-Spieler",
       "description": "Rangliste der Ruhmpunkte im Festungsereignis"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}-Clans",
       "description": "Clanrangliste des Festungsereignisses"
     },
     "players-onslaught": {

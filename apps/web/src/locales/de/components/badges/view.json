@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Bestenliste von {board}",
-  "carried-beside-a-clan-tag": "Wird neben einem Clan-Tag angezeigt. Ein Rangwappen steht für eine Platzierung in einem Wettbewerb: Die Zahl darauf gibt den Platz an, die Farbe zeigt die zugehörige Rangliste. Für Bewertungen gibt es keines, denn ein hoher WN8-Wert ist nichts, was ein Clan gewinnen kann.",
+  "carried-beside-a-clan-tag": "Wird neben einem Clan-Tag getragen. Ein Rangabzeichen steht für einen Platz in einem Wettbewerb: Die Zahl darauf ist dieser Platz, die Farbe zeigt die Rangliste. Wertungen bringen keine ein, weil eine hohe WN8 nichts ist, was ein Clan gewinnt.",
   "clan-badges": "Clanabzeichen",
   "clan-board": {
     "name": "Top {rank} auf {board}",
     "how": "Ein Platz unter den besten {rank} auf der Rangliste {board}. Bleibt erhalten, solange der Clan diesen Platz belegt, und geht verloren, sobald das nicht mehr der Fall ist."
   },
-  "clan-overflow": "Belegt ein Clan mehr als drei Plätze, werden die übrigen in einem {plus}-Wappen zusammengefasst, mit dem besten zuerst, damit der Tag lesbar bleibt. Wenn man den Mauszeiger darüberführt, werden ihre Namen angezeigt.",
+  "clan-overflow": "Ein Clan, der mehr als drei Plätze hält, fasst den Rest in einem {plus}-Abzeichen zusammen, zuerst den besten, damit der Tag lesbar bleibt. Beim Darüberfahren werden die Namen angezeigt.",
   "featured-tournament-winner": {
     "name": "Ausgewähltes Turnier: Gewinner",
     "how": "Dasselbe, aber bei einem Event gewonnen, das Wargaming als hervorgehoben kennzeichnet. Gold statt Stahl, genau wie bei den Spielern."
@@ -24,11 +24,11 @@
     "how": "Einen Platz innerhalb des Legende-Bereichs der Saison belegt. Dabei geht es um eine Position und nicht um eine Punktzahl: Es gibt gleichzeitig nur eine begrenzte Zahl solcher Plätze, und maßgeblich ist die Saison, in der der Platz belegt wurde. Violett statt Stahlblau, entsprechend der Farbe, mit der die Rangliste selbst Legende kennzeichnet."
   },
   "player-badges": "Spielerabzeichen",
-  "player-overflow": "Trägt ein Spieler mehr als drei, werden die übrigen in der oben genannten Reihenfolge in einem {plus}-Wappen zusammengefasst, damit der Nickname in einer Tabelle lesbar bleibt. Wenn man den Mauszeiger darüberführt, werden ihre Namen angezeigt, und jede Markierung verlinkt weiterhin auf dasselbe Ziel wie ihr eigenes Wappen.",
+  "player-overflow": "Ein Spieler, der mehr als drei Abzeichen trägt, fasst den Rest in der Reihenfolge oben in einem {plus}-Abzeichen zusammen, damit ein Name in einer Tabelle lesbar bleibt. Beim Darüberfahren werden die Namen angezeigt, und jedes verlinkt weiterhin dorthin, wohin sein eigenes Abzeichen verlinkt hat.",
   "ranked-standings": "Ranglisten",
   "streamer": {
     "name": "Streamer",
-    "how": "Ein mit dem Konto verknüpfter Twitch-Kanal. Verknüpfe Twitch in deinem eigenen Profil, um ihn zu bestätigen. Das Wappen verlinkt dann auf deinen Kanal. Es wird unabhängig davon angezeigt, ob du live bist."
+    "how": "Ein mit dem Konto verknüpfter Twitch-Kanal. Verbinde Twitch in deinem eigenen Profil, um ihn zu bestätigen, und das Abzeichen verlinkt auf deinen Kanal. Es zeigt, ob du gerade live bist oder nicht."
   },
   "streamer-who-is-on-air": "Ein Streamer, der gerade auf Sendung ist, trägt außerdem ein rotes LIVE-Label. Dieses wird weder verdient noch behalten: Es erscheint beim Start des Streams und verschwindet, wenn er endet, weshalb es nie zusammengefasst wird.",
   "support-subscription": "Unterstützungsabonnement",
@@ -36,6 +36,18 @@
     "name": "Unterstützer"
   },
   "supporter-note": "Ein aktiver {link}, der öffentlich bleibt. Unterstützer, die anonym bleiben möchten, tragen aus eigener Entscheidung kein Abzeichen, ebenso wenig wie bei einer einmaligen Spende. Das Abzeichen zeigt, dass das Konto die Website derzeit finanziert.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Bronze-Unterstützer"
+    },
+    "silver": {
+      "name": "Silber-Unterstützer"
+    },
+    "gold": {
+      "name": "Gold-Unterstützer"
+    },
+    "how": "Das Unterstützerabzeichen aus einem eigenen Metall, getragen, sobald die aktuelle Unterstützung seit {months} Monaten läuft. Es ändert sich im Laufe der Monate automatisch, und beim Darüberfahren wird angezeigt, wie lange es bereits besteht."
+  },
   "the-marks-a-player-or": "Die Markierungen, die ein Spieler oder Clan auf {NAME} tragen kann, wofür jede steht und was genau nötig ist, um sie zu erhalten.",
   "tournament-winner": {
     "name": "Gewinner des Turniers",

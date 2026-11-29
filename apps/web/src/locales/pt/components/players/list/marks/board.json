@@ -1,7 +1,8 @@
 {
   "tier": "Nível {tier}",
-  "read": "Garagem lida",
+  "read": "Veículos",
   "empty": "Ainda não há nenhum jogador nesta classificação.",
   "no-match": "Nenhum jogador corresponde ao filtro atual.",
-  "read-at": "Garagem lida {when}"
+  "read-at": "Marcas lidas {when}",
+  "read-hint": "Quantos veículos desta conta tiveram suas Marcas lidas por nós. 80 armas com três Marcas em 100 dizem mais do que 80 em 900."
 }

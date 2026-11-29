@@ -4,7 +4,7 @@
   "join": "Csatlakozz a Discordhoz",
   "link": "Discordom összekapcsolása",
   "own-profile": {
-    "description": "Kapcsold össze a Discordodat, és játékbeli neveddel, szervered szerepével hozzáadunk a szerverünkhöz. A /player és a /clan parancsokra ott is válasz érkezik.",
+    "description": "Kapcsold össze a Discordodat, és a játékbeli neveddel, valamint a szerveredhez tartozó szereppel felveszünk a szerverünkre. A /player és a /clan ott is választ ad.",
     "heading": "Legyél {name} a Discordunkon"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "A legmagasabb szint elöl.",
     "tank-title": "Frissítés 2.4.2 · 50 jármű változott",
     "starts": "Kezdődik",
-    "ends": "Véget ér"
+    "ends": "Véget ér",
+    "map-title": "2.4.2-es frissítés · 6 pálya módosult"
   },
   "tank": {
     "description": "Minden frissítés és minden Közönséges Teszt a megjelenés napján közzétéve a #tank-changes csatornán, a {tank} nevét is tartalmazva. Vedd fel a Tank-változások szerepet, hogy pinget kapj.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Kapj meg minden eseményt Discordon",
     "description": "Minden hivatalos eseményt, akciót és frissítést közzéteszünk a #events csatornán, és hozzáadjuk a szerver Események lapjához, így a Discord emlékeztet, amikor elkezdődik. Vedd fel az Események szerepet, hogy pinget kapj."
+  },
+  "follow": "Kövesd {channel} csatornáját a szerveredről",
+  "tank-changes": {
+    "heading": "Kapj meg minden erősítést és gyengítést Discordon",
+    "description": "Minden frissítést és minden Közönséges Tesztet közzéteszünk {channel} csatornáján a megjelenés napján. Vedd fel a {role} szerepet, hogy értesítést kapj, vagy kövesd a csatornát a klánod szerveréről."
+  },
+  "map-changes": {
+    "heading": "Kapj meg minden pályaváltozást Discordon",
+    "description": "Minden frissítést és minden Közönséges Tesztet közzéteszünk {channel} csatornáján a megjelenés napján. Vedd fel a {role} szerepet, hogy értesítést kapj, vagy kövesd a csatornát a klánod szerveréről."
   }
 }

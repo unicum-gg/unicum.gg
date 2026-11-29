@@ -4,7 +4,7 @@
   "join": "Pievienoties Discord",
   "link": "Saistīt manu Discord",
   "own-profile": {
-    "description": "Saisti savu Discord, un mēs pievienosim tevi mūsu serverim, izmantojot tavu spēles nosaukumu un tava servera lomu. /player un /clan arī tur sniedz atbildi.",
+    "description": "Savienojiet savu Discord, un mēs pievienosim jūs mūsu serverim ar jūsu spēles vārdu un jūsu servera lomu. Tur atbild arī /player un /clan.",
     "heading": "Esi mūsu Discord lietotājs ar vārdu {name}"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Vispirms augstākais līmenis.",
     "tank-title": "Atjaunināt 2.4.2 · izmaiņas 50 transportlīdzekļiem",
     "starts": "Sākas",
-    "ends": "Beidzas"
+    "ends": "Beidzas",
+    "map-title": "Atjauninājums 2.4.2 · 6 kartes mainītas"
   },
   "tank": {
     "description": "Katrs atjauninājums un katrs Kopējais tests tiek publicēts kanālā #tank-changes tajā pašā dienā, kad tas iznāk, tostarp izmaiņas {tank}. Izvēlies lomu „Tanks izmaiņas”, lai saņemtu paziņojumus.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Saņemiet visus notikumus Discord",
     "description": "Katrs oficiāls notikums, izpārdošana un atjauninājums tiek publicēts kanālā #events un pievienots servera Notikumu cilnei, lai Discord atgādinātu, kad tas sākas. Izvēlieties Notikumu lomu, lai saņemtu paziņojumu."
+  },
+  "follow": "Sekojiet {channel} savā serverī",
+  "tank-changes": {
+    "heading": "Saņemiet katru uzlabojumu un vājinājumu Discord",
+    "description": "Katrs atjauninājums un katrs Kopējais tests tiek publicēts {channel} tā iznākšanas dienā. Izvēlieties {role}, lai saņemtu paziņojumus, vai sekojiet kanālam no sava klana servera."
+  },
+  "map-changes": {
+    "heading": "Saņemiet katru kartes izmaiņu Discord",
+    "description": "Katrs atjauninājums un katrs Kopējais tests tiek publicēts {channel} tā iznākšanas dienā. Izvēlieties {role}, lai saņemtu paziņojumus, vai sekojiet kanālam no sava klana servera."
   }
 }

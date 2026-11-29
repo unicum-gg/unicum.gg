@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "O que encontrará aqui",
-    "profiles": {
-      "title": "Perfis de jogadores",
-      "description": "Estatísticas detalhadas com dados gerais, variações de 24 h / 7 d / 30 d, WN7, WN8, WNX e Classificação Pessoal."
+    "replays": {
+      "title": "Replays",
+      "description": "Todas as batalhas compartilhadas pelos jogadores, com o relatório completo, o equipamento de cada veículo e um replay que você pode assistir no navegador."
+    },
+    "players": {
+      "title": "Jogadores",
+      "description": "Cada modo em sua própria aba, 24 horas, 7 dias e 30 dias contra a carreira, as Marcas de Excelência e a maestria por nível, WN7, WN8, WNX, PR e WTR."
     },
     "clans": {
-      "title": "Páginas de clãs",
-      "description": "Tabela de membros com classificações, feed de atividade recente, descrição e metadados do clã."
+      "title": "Clãs",
+      "description": "Membros e suas classificações, Fortaleza e Guerras de Clãs, todos os clãs dos quais um jogador já fez parte e os torneios disputados pelo clã."
     },
-    "history": {
-      "title": "Histórico de clãs",
-      "description": "Cronologia completa de todos os clãs a que um jogador pertenceu, com funções e datas."
+    "tanks": {
+      "title": "Tanques",
+      "description": "Características completas, a blindagem 3D, o que os jogadores realmente equipam, as alterações de cada atualização e a opinião da comunidade."
     },
-    "live": {
-      "title": "Atualizações em tempo real",
-      "description": "Os jogadores monitorizados são atualizados em segundo plano a cada 24 h através do nosso sistema de registos."
+    "maps": {
+      "title": "Mapas",
+      "description": "Todos os mapas, incluindo os removidos, com seus pontos de surgimento e bases, como foram alterados a cada atualização desde 2012 e vídeos de táticas."
     },
     "leaderboards": {
       "title": "Classificações",
-      "description": "Melhores jogadores (24 h, 7 d, desde sempre) e melhores clãs ordenados por WNX, com base nos nossos registos."
+      "description": "Em 24 horas, 7 dias, 30 dias ou em toda a carreira, por nível, por idioma e para 3 Marcas, Massacre, Manobras e Fúria."
     },
-    "open-source": {
-      "title": "Código aberto · AGPL",
-      "description": "O código está no GitHub. Analise-o, faça um fork e contribua. Sem anúncios, com dados analíticos apenas mediante consentimento."
+    "tournaments": {
+      "title": "Torneios e servidores",
+      "description": "O arquivo de torneios pesquisável por jogador e a população de cada servidor desde que começamos a registrá-la."
+    },
+    "tools": {
+      "title": "Mod, bot e API",
+      "description": "O mod do jogo que compartilha suas batalhas, o bot do Discord, a API pública e o servidor MCP, tudo gratuito. Código aberto (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Início rápido",
-    "search": {
-      "title": "🔍 Pesquisar jogadores ou clãs",
-      "description": "Prima {shortcut} para abrir a pesquisa e, em seguida, introduza um nome de jogador ou uma tag de clã."
-    },
-    "region": {
-      "title": "🌍 Mudar de região",
-      "description": "Use o seletor {selector} na barra de navegação. As tabelas de classificação são atualizadas de acordo com a região."
-    },
-    "leaderboards": {
-      "title": "🏆 Consultar tabelas de classificação",
-      "description": "Melhores jogadores (24 h, 7 d, desde sempre) e melhores clãs ordenados por WNX médio, com base nos nossos registos."
-    },
-    "colors": {
-      "title": "📊 Interpretar as cores",
-      "description": "WR, WN7, WN8 e WNX partilham as mesmas cores por escalão (laranja → verde → ciano → roxo). Consulte a escala acima."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Destaque em"
 }

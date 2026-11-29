@@ -36,7 +36,7 @@
   "the-server-publishes-a-standard-mcp-server-c": "Server zverejňuje štandardnú kartu servera MCP a zručnosť agenta, takže agenti môžu nástroje sami nájsť a naučiť sa ich používať.",
   "title": "Server MCP pre World of Tanks",
   "tool": "Nástroj",
-  "tools": "Nástroje",
+  "tools": "Orodja",
   "tools-are-derived-from-the-public-openapi-sp": "Nástroje sa pri zostavení generujú z verejnej špecifikácie OpenAPI. Nové koncové body sa automaticky stanú novými nástrojmi, takže nevznikajú žiadne rozdiely.",
   "use-the-button-below-or-settings-connectors-": "Použite tlačidlo nižšie alebo vyberte Nastavenia, Konektory, Vytvoriť"
 }

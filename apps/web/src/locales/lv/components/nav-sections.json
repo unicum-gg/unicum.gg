@@ -34,9 +34,11 @@
       "description": "Kuriem ir visvairāk trīs atzīmju lielgabalu"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} spēlētāji",
       "description": "Slavas punktu klasifikācija Stronghold notikumā"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klani",
       "description": "Klanu klasifikācija Stronghold notikumā"
     },
     "players-onslaught": {

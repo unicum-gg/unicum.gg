@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "{board} reitingas",
-  "carried-beside-a-clan-tag": "Nešamas šalia klano žymos. Reitingo herbas reiškia vietą varžybose: skaičius ant jo nurodo tą vietą, o spalva parodo, kurios lentelės tai vieta. Reitingai jų negauna, nes aukštas WN8 nėra tai, ką laimi klanas.",
+  "carried-beside-a-clan-tag": "Nešamas šalia klano žymos. Reitingo ženklelis nurodo vietą varžybose: skaičius jame yra ta vieta, o jo spalva nurodo lentelę. Reitingai ženklelių nesuteikia, nes aukštas WN8 rodiklis nėra tai, ką laimi klanas.",
   "clan-badges": "Klanų ženkleliai",
   "clan-board": {
     "name": "{board}, tarp geriausiųjų: {rank} vieta",
     "how": "Vieta tarp {rank} geriausiųjų lentelėje „{board}“. Išlieka, kol klanas išlaiko šią vietą, ir prarandama, kai jos nebeišlaiko."
   },
-  "clan-overflow": "Klanas, užimantis daugiau nei tris vietas, likusią dalį sutraukia į {plus} herbą, pirmiausia rodydamas geriausią vietą, kad žyma išliktų įskaitoma. Užvedus pelę rodomi vardai.",
+  "clan-overflow": "Jei klanas užima daugiau nei tris vietas, likusi dalis sutraukiama į {plus} ženklelį, pirmiausia rodant geriausius rezultatus, kad žyma išliktų įskaitoma. Užvedus pelės žymeklį ant jo, rodomi jų vardai.",
   "featured-tournament-winner": {
     "name": "Iškeltas turnyro nugalėtojas",
     "how": "Tas pats ženklelis, laimėtas įvykyje, kurį Wargaming pažymėjo kaip iškeltą. Plieną pakeičia auksas, tiksliai kaip žaidėjo pusėje."
@@ -24,11 +24,11 @@
     "how": "Užimta vieta sezono Legend ribos viduje. Tai vieta, o ne rezultatas: vienu metu jų yra tik tam tikras skaičius, o riba vertinama pagal sezoną, kuriame vieta buvo užimta. Violetinė spalva vietoj plieno mėlynos, tokia spalva Legend nudažyta pačioje įskaitoje."
   },
   "player-badges": "Žaidėjo ženkleliai",
-  "player-overflow": "Žaidėjas, nešantis daugiau nei tris ženklelius, likusią dalį sutraukia į {plus} herbą aukščiau nurodyta tvarka, kad slapyvardis lentelėje išliktų įskaitomas. Užvedus pelę rodomi vardai, o kiekvienas ženklelis vis dar nukreipia ten, kur nukreipė jo paties herbas.",
+  "player-overflow": "Jei žaidėjas turi daugiau nei tris ženklelius, likusi dalis sutraukiama į {plus} ženklelį pirmiau nurodyta tvarka, kad slapyvardis lentelėje išliktų įskaitomas. Užvedus pelės žymeklį ant jo, rodomi jų vardai, o kiekvienas ženklelis vis dar nukreipia ten, kur nukreipė jo atskiras ženklelis.",
   "ranked-standings": "įvertinimų reitingas",
   "streamer": {
     "name": "Streamer",
-    "how": "Su paskyra susietas Twitch kanalas. Prijunkite Twitch savo profilyje, kad tai patvirtintumėte, o herbas nukreips į jūsų kanalą. Jis rodo, ar transliuojate tiesiogiai."
+    "how": "Su paskyra susietas Twitch kanalas. Prisijunkite prie Twitch savo profilyje, kad tai patvirtintumėte, o ženklelis nukreips į jūsų kanalą. Jis rodo, ar šiuo metu transliuojate."
   },
   "streamer-who-is-on-air": "Tiesiogiai transliuojantis asmuo taip pat nešioja raudoną LIVE žymą. Ji neuždirbama ir neišlaikoma: pasirodo prasidėjus transliacijai ir dingsta jai pasibaigus, todėl niekada nesutraukiama.",
   "support-subscription": "pagalbininko prenumerata",
@@ -36,6 +36,18 @@
     "name": "Rėmėjas"
   },
   "supporter-note": "Aktyvus {link}, išlaikytas viešas. Rėmėjai, pasirinkę likti anonimiški, savo pasirinkimu neturi ženklelio, jo neturi ir vienkartinė auka. Ženklelis sako, kad paskyra šiuo metu finansuoja svetainę.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Bronzos rėmėjas"
+    },
+    "silver": {
+      "name": "Sidabro rėmėjas"
+    },
+    "gold": {
+      "name": "Aukso rėmėjas"
+    },
+    "how": "Rėmėjo ženklelis iš tam tikro metalo, nešiojamas, kai dabartinė parama tęsiasi {months} mėnesius. Jis automatiškai keičiasi bėgant mėnesiams, o užvedus pelės žymeklį rodoma, kiek laiko ji tęsiama."
+  },
   "the-marks-a-player-or": "Ženklai, kuriuos žaidėjas arba klanas gali nešioti {NAME}, ką kiekvienas jų sako ir ko tiksliai reikia, kad jį uždirbtumėte.",
   "tournament-winner": {
     "name": "Turnyro nugalėtojas",

@@ -1,0 +1,15 @@
+{
+  "nav": "Navigace webu",
+  "groups": {
+    "game": "Hra",
+    "tools": "Nástroje"
+  },
+  "hide": "Skrýt postranní panel",
+  "show": "Zobrazit postranní panel",
+  "open": "Otevřít nabídku",
+  "featured": {
+    "replays": "Záznamy bitev"
+  },
+  "new": "Nové",
+  "api-reference": "Dokumentace API"
+}

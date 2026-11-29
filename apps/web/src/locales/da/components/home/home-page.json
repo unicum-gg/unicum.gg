@@ -11,7 +11,7 @@
     "title": "Bedømmelsesskala"
   },
   "replays": {
-    "title": "Replays",
+    "title": "Kampafspilninger",
     "heading": "Se dine kampe igen",
     "description": "Hver kamp, spillerne deler, kommer med sin fulde rapport, hvad hver kampvogn havde monteret, og en replay, du kan se i browseren. Installér vores mod for at dele din, når hver kamp slutter.",
     "browse": "Gennemse replays",
@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "Det finder du her",
-    "profiles": {
-      "title": "Spillerprofiler",
-      "description": "Detaljeret statistik med samlet plus ændringer på 24 t / 7 d / 30 d, WN7, WN8, WNX og Personlig rating."
+    "replays": {
+      "title": "Kampafspilninger",
+      "description": "Alle kampe, som spillere deler, med den fulde rapport, opstillingen for hvert køretøj og en kampafspilning, du kan se i browseren."
+    },
+    "players": {
+      "title": "Spillere",
+      "description": "Alle spiltilstande på hver sin fane, 24 timer, 7 dage og 30 dage mod karrieren, Fortræffelighedsmærker og mestring pr. niveau, WN7, WN8, WNX, PR og WTR."
     },
     "clans": {
-      "title": "Klansider",
-      "description": "Medlemstabel med vurderinger, seneste aktivitetsfeed, beskrivelse og klanmetadata."
+      "title": "Klaner",
+      "description": "Medlemmer og deres bedømmelser, Højborg og Klankrige, alle klaner en spiller har været medlem af, og de turneringer, klanen har spillet."
     },
-    "history": {
-      "title": "Klanhistorik",
-      "description": "Komplet tidslinje over alle klaner, en spiller har været i, med roller og datoer."
+    "tanks": {
+      "title": "Tanks",
+      "description": "Fuldstændige egenskaber, 3D-pansret, hvad spillere faktisk monterer, ændringerne i hver opdatering og fællesskabets dom."
     },
-    "live": {
-      "title": "Liveopdateringer",
-      "description": "Sporede spillere opdateres i baggrunden hver 24. time via vores øjebliksbilledsystem."
+    "maps": {
+      "title": "Kort",
+      "description": "Alle kort, også pensionerede kort, med deres startpunkter og baser, hvordan de er ændret fra opdatering til opdatering siden 2012, samt taktikvideoer."
     },
     "leaderboards": {
       "title": "Toplister",
-      "description": "Top spillere (24t, 7d, nogensinde) og top klaner rangeret efter WNX, beregnet ud fra vores øjebliksbilleder."
+      "description": "Over 24 timer, 7 dage, 30 dage eller en hel karriere, efter niveau, sprog og for 3 Marks, Onslaught, Maneuvers og Raseri."
     },
-    "open-source": {
-      "title": "Open source · AGPL",
-      "description": "Koden er på GitHub. Se den, fork den, bidrag. Ingen reklamer, kun tilvalgt analyse."
+    "tournaments": {
+      "title": "Turneringer og servere",
+      "description": "Turneringsarkivet, der kan søges efter spiller, samt spillerantallet på hver server, siden vi begyndte at registrere det."
+    },
+    "tools": {
+      "title": "Mod, bot og API",
+      "description": "Moddet til spillet, der deler dine kampe, Discord-botten, den offentlige API og MCP-serveren, alt sammen gratis. Åben kildekode (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Kom hurtigt i gang",
-    "search": {
-      "title": "🔍 Søg efter spillere eller klaner",
-      "description": "Tryk på {shortcut} for at åbne søgningen, og skriv derefter et kaldenavn eller klan-tag."
-    },
-    "region": {
-      "title": "🌍 Skift region",
-      "description": "Brug {selector}-vælgeren i navigationslinjen. Ranglisterne opdateres tilsvarende."
-    },
-    "leaderboards": {
-      "title": "🏆 Gennemse ranglister",
-      "description": "Top spillere (24t, 7d, nogensinde) og top klaner rangeret efter gennemsnitlig WNX, beregnet ud fra vores øjebliksbilleder."
-    },
-    "colors": {
-      "title": "📊 Læs farverne",
-      "description": "WR, WN7, WN8 og WNX bruger de samme niveaufarver (orange → grøn → cyan → lilla). Se skalaen ovenfor."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Fremhævet på"
 }

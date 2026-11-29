@@ -4,7 +4,7 @@
   "join": "Připojit se k Discordu",
   "link": "Propojit můj Discord",
   "own-profile": {
-    "description": "Propojte svůj Discord a přidáme vás na náš server pod jménem ve hře s rolí vašeho serveru. Odpověď na /player a /clan získáte i tam.",
+    "description": "Propojte svůj Discord a přidáme vás na náš server pod vaším herním jménem s rolí vašeho serveru. /player a /clan tam také vracejí odpověď.",
     "heading": "Buďte na našem Discordu jako {name}"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Nejvyšší úroveň jako první.",
     "tank-title": "Aktualizovat 2.4.2 · změněno 50 vozidel",
     "starts": "Začíná",
-    "ends": "Končí"
+    "ends": "Končí",
+    "map-title": "Aktualizace 2.4.2 · změněno 6 map"
   },
   "tank": {
     "description": "Každá aktualizace a každý Společný test jsou zveřejněny v kanálu #tank-changes v den vydání, přičemž je zahrnuto i {tank}. Přijměte roli změn tanků, abyste dostávali upozornění.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Získejte každou událost na Discordu",
     "description": "Každá oficiální událost, nabídka a aktualizace je zveřejněna v kanálu #events a přidána na kartu Události serveru, takže vám Discord připomene, kdy začíná. Získejte roli Události, aby vás bylo možné označit."
+  },
+  "follow": "Sledujte {channel} ze svého serveru",
+  "tank-changes": {
+    "heading": "Mějte v Discordu každé posílení a oslabení",
+    "description": "Každá aktualizace a každý Společný test se v den vydání zveřejní na {channel}. Přijměte {role}, aby vás bylo možné označit, nebo sledujte kanál ze serveru svého klanu."
+  },
+  "map-changes": {
+    "heading": "Mějte v Discordu každou změnu map",
+    "description": "Každá aktualizace a každý Společný test se v den vydání zveřejní na {channel}. Přijměte {role}, aby vás bylo možné označit, nebo sledujte kanál ze serveru svého klanu."
   }
 }

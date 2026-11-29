@@ -34,9 +34,11 @@
       "description": "Kdo drží nejvíce děl se třemi známkami"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} hráči",
       "description": "Pořadí podle Bodů slávy v události Pevnost"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klany",
       "description": "Pořadí klanů v události Pevnost"
     },
     "players-onslaught": {

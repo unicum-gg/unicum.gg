@@ -4,7 +4,7 @@
   "join": "Únete a Discord",
   "link": "Vincular mi Discord",
   "own-profile": {
-    "description": "Vincula tu Discord y te añadimos a nuestro servidor con el rol de tu servidor, usando tu nombre dentro del juego. /player y /clan también dan respuesta allí.",
+    "description": "Enlaza tu Discord y te añadiremos a nuestro servidor con tu nombre del juego y el rol que tengas en el servidor. Allí también responden /player y /clan.",
     "heading": "Sé {name} en nuestro Discord"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Primero, el nivel más alto.",
     "tank-title": "Actualización 2.4.2 · 50 vehículos con cambios",
     "starts": "Comienza",
-    "ends": "Finaliza"
+    "ends": "Finaliza",
+    "map-title": "Actualización 2.4.2 · 6 mapas cambiados"
   },
   "tank": {
     "description": "Cada actualización y cada Prueba común se publica en #tank-changes el día de su lanzamiento, incluido {tank}. Elige el rol de cambios de Tanque para recibir notificaciones.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Recibe todos los eventos en Discord",
     "description": "Cada evento oficial, oferta y actualización se publica en #events y se añade a la pestaña Eventos del servidor, para que Discord te recuerde cuándo comienza. Obtén el rol Eventos para recibir una notificación."
+  },
+  "follow": "Sigue a {channel} desde tu servidor",
+  "tank-changes": {
+    "heading": "Recibe cada mejora y debilitamiento en Discord",
+    "description": "Cada actualización y cada Prueba común se publica en {channel} el día de su lanzamiento. Adopta el {role} para recibir menciones, o sigue el canal desde el servidor de tu clan."
+  },
+  "map-changes": {
+    "heading": "Recibe cada cambio de mapa en Discord",
+    "description": "Cada actualización y cada Prueba común se publica en {channel} el día de su lanzamiento. Adopta el {role} para recibir menciones, o sigue el canal desde el servidor de tu clan."
   }
 }

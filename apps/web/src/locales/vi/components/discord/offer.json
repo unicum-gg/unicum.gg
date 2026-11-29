@@ -4,7 +4,7 @@
   "join": "Tham gia Discord",
   "link": "Liên kết Discord của tôi",
   "own-profile": {
-    "description": "Liên kết Discord của bạn và chúng tôi sẽ thêm bạn vào máy chủ của chúng tôi dưới tên trong trò chơi của bạn, với vai trò trên máy chủ của bạn. /player và /clan cũng có câu trả lời ở đó.",
+    "description": "Liên kết Discord của bạn và chúng tôi sẽ thêm bạn vào máy chủ của mình dưới tên trong trò chơi, cùng vai trò trên máy chủ của bạn. /player và /clan cũng trả lời ở đó.",
     "heading": "Là {name} trên Discord của chúng tôi"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Cấp cao nhất trước.",
     "tank-title": "Cập nhật 2.4.2 · 50 xe tăng đã thay đổi",
     "starts": "Bắt đầu",
-    "ends": "Kết thúc"
+    "ends": "Kết thúc",
+    "map-title": "Cập nhật 2.4.2 · 6 Bản đồ đã thay đổi"
   },
   "tank": {
     "description": "Mọi cập nhật và mọi Kiểm tra chung đều đã đăng lên #tank-changes vào ngày phát hành, bao gồm cả {tank}. Chọn vai trò thay đổi Xe tăng để được ping.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Nhận mọi sự kiện trên Discord",
     "description": "Mọi sự kiện, đợt giảm giá và bản cập nhật chính thức đều được đăng lên #events và thêm vào thẻ Sự kiện của máy chủ, để Discord nhắc bạn khi chúng bắt đầu. Nhận vai trò Sự kiện để được nhắc tên."
+  },
+  "follow": "Theo dõi {channel} từ máy chủ của bạn",
+  "tank-changes": {
+    "heading": "Nhận mọi lần tăng và giảm sức mạnh trong Discord",
+    "description": "Mọi cập nhật và mọi Kiểm tra chung đều được đăng lên {channel} ngay trong ngày phát hành. Nhận vai trò {role} để được ping, hoặc theo dõi kênh từ máy chủ của Clan bạn."
+  },
+  "map-changes": {
+    "heading": "Nhận mọi thay đổi Bản đồ trong Discord",
+    "description": "Mọi cập nhật và mọi Kiểm tra chung đều được đăng lên {channel} ngay trong ngày phát hành. Nhận vai trò {role} để được ping, hoặc theo dõi kênh từ máy chủ của Clan bạn."
   }
 }

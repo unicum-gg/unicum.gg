@@ -1,7 +1,7 @@
 {
   "active-days": "Aktif günler",
   "add-workflow": "İş akışı ekle",
-  "connect-discord": "Discord’a Bağlan",
+  "connect-discord": "Discord’u bağla",
   "discord-notifications": "Discord bildirimleri",
   "each-workflow-activates-its-reserves": "Her iş akışı, yeterli sayıda üye canlı bir oyun oturumundayken rezervlerini belirli bir zaman aralığında etkinleştirir. Hesabınızda çalışır, çevrimiçi olmanız gerekmez. İhtiyacınız kadar ekleyin.",
   "enabled": "Etkinleştirildi",

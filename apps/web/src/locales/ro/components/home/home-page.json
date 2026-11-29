@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "Ce vei găsi aici",
-    "profiles": {
-      "title": "Profiluri de jucători",
-      "description": "Statistici detaliate cu valori generale și diferențe pentru 24 h, 7 zile și 30 de zile, WN7, WN8, WNX și Scor personal."
+    "replays": {
+      "title": "Repetări",
+      "description": "Fiecare bătălie distribuită de jucători, cu raportul complet, echiparea fiecărui vehicul și o repetare pe care o poți viziona în browser."
+    },
+    "players": {
+      "title": "Jucători",
+      "description": "Fiecare mod pe propria filă, 24 de ore, 7 zile și 30 de zile împotriva carierei, Însemne de Excelenţă și măiestriei pentru fiecare nivel, WN7, WN8, WNX, PR și WTR."
     },
     "clans": {
-      "title": "Pagini de clan",
-      "description": "Tabelul membrilor cu evaluări, flux de activitate recentă, descriere și metadate ale clanului."
+      "title": "Clanuri",
+      "description": "Membrii și evaluările lor, Fortăreață și Războaie de clan, fiecare clan din care a făcut parte un jucător și turneele la care a participat clanul."
     },
-    "history": {
-      "title": "Istoricul clanurilor",
-      "description": "Cronologia completă a fiecărui clan în care s-a aflat un jucător, cu roluri și date."
+    "tanks": {
+      "title": "Tancuri",
+      "description": "Caracteristici complete, blindajul 3D, ce echipează de fapt jucătorii, schimbările din fiecare actualizare și verdictul comunității."
     },
-    "live": {
-      "title": "Actualizări în timp real",
-      "description": "Jucătorii urmăriți sunt reîmprospătați în fundal la fiecare 24 de ore prin sistemul nostru de capturi."
+    "maps": {
+      "title": "Hărți",
+      "description": "Fiecare hartă, inclusiv cele retrase, cu punctele de apariție și bazele sale, cum s-a schimbat la fiecare actualizare începând din 2012 și videoclipuri cu tactici."
     },
     "leaderboards": {
       "title": "Clasamente",
-      "description": "Jucători de top (24h, 7z, din toate timpurile) și clanuri de top clasate după WNX, calculat din capturile noastre."
+      "description": "În ultimele 24 de ore, 7 zile, 30 de zile sau pe întreaga carieră, după nivel, după limbă și pentru 3 Marks, Violență, Manevre și Exterminare."
     },
-    "open-source": {
-      "title": "Open source · AGPL",
-      "description": "Codul este pe GitHub. Examinează-l, creează un fork, contribuie. Fără reclame, doar analiză cu acordul utilizatorului."
+    "tournaments": {
+      "title": "Turnee și servere",
+      "description": "Arhiva turneelor, în care poți căuta după jucător, și populația fiecărui server de când am început să o înregistrăm."
+    },
+    "tools": {
+      "title": "Mod, bot și API",
+      "description": "Modul de joc care îți distribuie bătăliile, botul Discord, API-ul public și serverul MCP, toate gratuite. Sursă deschisă (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Pornire rapidă",
-    "search": {
-      "title": "🔍 Caută jucători sau clanuri",
-      "description": "Apasă {shortcut} pentru a deschide căutarea, apoi introdu un nume de jucător sau o etichetă de clan."
-    },
-    "region": {
-      "title": "🌍 Schimbă regiunea",
-      "description": "Folosește selectorul {selector} din bara de navigare. Clasamentele se actualizează corespunzător."
-    },
-    "leaderboards": {
-      "title": "🏆 Răsfoiește clasamentele",
-      "description": "Jucători de top (24h, 7z, din toate timpurile) și clanuri de top clasate după media WNX, calculată din capturile noastre."
-    },
-    "colors": {
-      "title": "📊 Înțelege culorile",
-      "description": "WR, WN7, WN8 și WNX folosesc aceleași culori pentru niveluri (portocaliu → verde → cyan → mov). Vezi scara de mai sus."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Prezentat pe"
 }

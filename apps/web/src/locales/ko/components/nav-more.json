@@ -15,7 +15,7 @@
     },
     "badges": {
       "label": "배지",
-      "description": "플레이어나 클랜이 획득할 수 있는 모든 문장과 획득 방법"
+      "description": "플레이어 또는 클랜이 획득할 수 있는 모든 배지와 획득 방법"
     },
     "bot": {
       "label": "Discord 봇",

@@ -4,7 +4,7 @@
   "join": "Discord’a katıl",
   "link": "Discord’umu bağla",
   "own-profile": {
-    "description": "Discord’unuzu bağlayın, sizi oyun içi adınızla ve sunucunuzdaki rolünüzle sunucumuza ekleyelim. /player ve /clan komutları orada da cevap verir.",
+    "description": "Discord’unuzu bağlayın, sizi oyun içi adınız ve sunucunuzdaki rolünüzle sunucumuza ekleyelim. /player ve /clan komutları da orada cevap verir.",
     "heading": "Discord’umuzda {name} olun"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Önce en yüksek seviye.",
     "tank-title": "Güncelle 2.4.2 · 50 araçta değişiklik yapıldı",
     "starts": "başlangıç",
-    "ends": "bitiş"
+    "ends": "bitiş",
+    "map-title": "2.4.2 güncellemesi · 6 harita değiştirildi"
   },
   "tank": {
     "description": "Her güncelleme ve her Ortak Test, yayınlandığı gün #tank-changes kanalında paylaşıldı, {tank} da dahil. Bildirim almak için Tank değişiklikleri rolünü alın.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Her etkinliği Discord’da al",
     "description": "Her resmi etkinlik, indirim ve güncelleme #events kanalında paylaşılır ve sunucunun Etkinlikler sekmesine eklenir, böylece Discord başlangıç zamanını size hatırlatır. Bildirim almak için Etkinlikler rolünü alın."
+  },
+  "follow": "Sunucundan {channel} kanalını takip et",
+  "tank-changes": {
+    "heading": "Her güçlendirme ve zayıflatmayı Discord’da al",
+    "description": "Her güncelleme ve her Ortak Test, yayınlandığı gün {channel} kanalında paylaşılır. Bildirim almak için {role} rolünü al veya kanalı klanının sunucusundan takip et."
+  },
+  "map-changes": {
+    "heading": "Her harita değişikliğini Discord’da al",
+    "description": "Her güncelleme ve her Ortak Test, yayınlandığı gün {channel} kanalında paylaşılır. Bildirim almak için {role} rolünü al veya kanalı klanının sunucusundan takip et."
   }
 }

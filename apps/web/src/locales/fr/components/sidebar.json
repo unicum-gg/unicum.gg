@@ -1,0 +1,15 @@
+{
+  "nav": "Navigation du site",
+  "groups": {
+    "game": "Jeu",
+    "tools": "Outils"
+  },
+  "hide": "Masquer la barre latérale",
+  "show": "Afficher la barre latérale",
+  "open": "Ouvrir le menu",
+  "featured": {
+    "replays": "Replays"
+  },
+  "new": "Nouveau",
+  "api-reference": "Référence de l’API"
+}

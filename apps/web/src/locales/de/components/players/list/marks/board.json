@@ -1,7 +1,8 @@
 {
   "tier": "Stufe {tier}",
-  "read": "Garage gelesen",
+  "read": "Fahrzeuge",
   "empty": "Noch kein Spieler auf dieser Rangliste.",
   "no-match": "Kein Spieler entspricht dem aktuellen Filter.",
-  "read-at": "Garage gelesen: {when}"
+  "read-at": "Zeichen gelesen {when}",
+  "read-hint": "Wie viele Zeichen der Fahrzeuge dieses Kontos wir gelesen haben. 80 Fahrzeuge mit drei Zeichen von 100 sagen mehr aus als 80 von 900."
 }

@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "Co zde najdete",
-    "profiles": {
-      "title": "Profily hráčů",
-      "description": "Podrobné statistiky: celkové hodnoty + změny za 24 h / 7 d / 30 d, WN7, WN8, WNX a Osobní hodnocení."
+    "replays": {
+      "title": "Záznamy bitev",
+      "description": "Každá bitva, kterou hráči sdílejí, s úplným reportem, výbavou každého vozidla a záznamem, který můžete sledovat v prohlížeči."
+    },
+    "players": {
+      "title": "Hráči",
+      "description": "Každý režim na vlastní kartě, 24 hodin, 7 dní a 30 dní proti kariéře, Vítězným znakům a mistrovství podle úrovně, WN7, WN8, WNX, PR a WTR."
     },
     "clans": {
-      "title": "Stránky klanů",
-      "description": "Členové v tabulce: hodnocení, nedávná aktivita, popis a metadata klanu."
+      "title": "Klany",
+      "description": "Členové a jejich hodnocení, Pevnost a Klanové války, každý klan, ve kterém hráč byl, a turnaje, kterých se klan zúčastnil."
     },
-    "history": {
-      "title": "Historie klanů",
-      "description": "Kompletní časová osa všech klanů, ve kterých hráč působil, včetně rolí a dat."
+    "tanks": {
+      "title": "Tanky",
+      "description": "Kompletní vlastnosti, 3D pancéřování, co hráči ve skutečnosti nasazují, změny v každé aktualizaci a verdikt komunity."
     },
-    "live": {
-      "title": "Automatické aktualizace",
-      "description": "Sledovaní hráči se na pozadí aktualizují každých 24 h prostřednictvím našeho systému snímků."
+    "maps": {
+      "title": "Mapy",
+      "description": "Každá mapa včetně vyřazených, s místy nasazení a základnami, jak se měnila v jednotlivých aktualizacích od roku 2012, a videa s taktikami."
     },
     "leaderboards": {
       "title": "Žebříčky",
-      "description": "Nejlepší hráči za 24 h, 7 d a celou dobu i nejlepší klany seřazení podle WNX vypočteného z našich snímků."
+      "description": "Za 24 hodin, 7 dní, 30 dní nebo celou kariéru, podle úrovně, jazyka a pro 3 Záplaty, Nápor, Manévry a Běsnění."
     },
-    "open-source": {
-      "title": "Otevřený zdrojový kód · AGPL",
-      "description": "Kód najdete na GitHub. Prohlédněte si ho, vytvořte fork a přispějte. Žádné reklamy, pouze dobrovolně zapnutá analytika."
+    "tournaments": {
+      "title": "Turnaje a servery",
+      "description": "Archiv turnajů s vyhledáváním podle hráče a počet hráčů na každém serveru od začátku našeho zaznamenávání."
+    },
+    "tools": {
+      "title": "Mod, bot a API",
+      "description": "Herní mod, který sdílí vaše bitvy, bot Discordu, veřejné API a server MCP, vše zdarma. Open source (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Rychlý začátek",
-    "search": {
-      "title": "🔍 Najít hráče nebo klany",
-      "description": "Stisknutím {shortcut} otevřete vyhledávání, poté zadejte přezdívku nebo značku klanu."
-    },
-    "region": {
-      "title": "🌍 Přepnout region",
-      "description": "V navigační liště použijte volič {selector}. Žebříčky se odpovídajícím způsobem aktualizují."
-    },
-    "leaderboards": {
-      "title": "🏆 Procházet žebříčky",
-      "description": "Nejlepší hráči za 24 h, 7 d a celou dobu i nejlepší klany seřazení podle průměrného WNX vypočteného z našich snímků."
-    },
-    "colors": {
-      "title": "📊 Jak číst barvy",
-      "description": "WR, WN7, WN8 a WNX používají stejné barvy výkonnostních úrovní (oranžová → zelená → azurová → fialová). Stupnice je uvedena výše."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Hlavní na"
 }

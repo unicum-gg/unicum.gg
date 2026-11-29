@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "Cosa troverai qui",
-    "profiles": {
-      "title": "Profili dei giocatori",
-      "description": "Statistiche dettagliate con variazioni complessive e a 24 h / 7 g / 30 g, WN7, WN8, WNX e Punteggio Personale."
+    "replays": {
+      "title": "Replay",
+      "description": "Ogni battaglia condivisa dai giocatori, con il rapporto completo, la configurazione di ogni veicolo e un replay che puoi guardare nel browser."
+    },
+    "players": {
+      "title": "Giocatori",
+      "description": "Ogni modalità nella propria scheda, 24 ore, 7 giorni e 30 giorni contro la carriera, i Marchi d’Eccellenza e la maestria per livello, WN7, WN8, WNX, PR e WTR."
     },
     "clans": {
-      "title": "Pagine dei clan",
-      "description": "Tabella dei membri con valutazioni, feed delle attività recenti, descrizione e metadati del clan."
+      "title": "Clan",
+      "description": "I membri e le loro valutazioni, la Roccaforte e le Clan Wars, ogni clan di cui un giocatore ha fatto parte e i tornei a cui il clan ha partecipato."
     },
-    "history": {
-      "title": "Cronologia dei clan",
-      "description": "Cronologia completa di tutti i clan di cui un giocatore ha fatto parte, con ruoli e date."
+    "tanks": {
+      "title": "Carri",
+      "description": "Caratteristiche complete, corazza 3D, ciò che i giocatori montano effettivamente, le modifiche di ogni aggiornamento e il verdetto della community."
     },
-    "live": {
-      "title": "Aggiornamenti in tempo reale",
-      "description": "I giocatori monitorati vengono aggiornati in background ogni 24 ore tramite il nostro sistema di snapshot."
+    "maps": {
+      "title": "Mappe",
+      "description": "Ogni mappa, comprese quelle ritirate, con i suoi punti di schieramento e le basi, come è cambiata aggiornamento dopo aggiornamento dal 2012 e i video sulle tattiche."
     },
     "leaderboards": {
       "title": "Classifiche",
-      "description": "Migliori giocatori (24 h, 7 giorni, di sempre) e migliori clan classificati in base al WNX, calcolato dai nostri snapshot."
+      "description": "In 24 ore, 7 giorni, 30 giorni o nell’intera carriera, per livello, per lingua e per 3 Marks, Aggressione, Manovre e Furia."
     },
-    "open-source": {
-      "title": "Open source · AGPL",
-      "description": "Il codice è su GitHub. Esaminalo, crea un fork, contribuisci. Nessuna pubblicità, analisi solo previo consenso."
+    "tournaments": {
+      "title": "Tornei e server",
+      "description": "L’archivio dei tornei, ricercabile per giocatore, e la popolazione di ogni server da quando abbiamo iniziato a registrarla."
+    },
+    "tools": {
+      "title": "Mod, bot e API",
+      "description": "La mod di gioco che condivide le tue battaglie, il bot di Discord, l’API pubblica e il server MCP, tutto gratis. Open source (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Per iniziare",
-    "search": {
-      "title": "🔍 Cerca giocatori o clan",
-      "description": "Premi {shortcut} per aprire la ricerca, quindi digita il nickname o il tag di un clan."
-    },
-    "region": {
-      "title": "🌍 Cambia regione",
-      "description": "Usa il selettore {selector} nella barra di navigazione. Le classifiche si aggiorneranno di conseguenza."
-    },
-    "leaderboards": {
-      "title": "🏆 Consulta le classifiche",
-      "description": "Migliori giocatori (24 h, 7 giorni, di sempre) e migliori clan classificati in base al WNX medio, calcolato dai nostri snapshot."
-    },
-    "colors": {
-      "title": "📊 Interpreta i colori",
-      "description": "WR, WN7, WN8 e WNX usano gli stessi colori per le fasce (arancione → verde → ciano → viola). Consulta la scala qui sopra."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "In evidenza su"
 }

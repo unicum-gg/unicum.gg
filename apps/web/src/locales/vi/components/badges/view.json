@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Bảng Xếp Hạng {board}",
-  "carried-beside-a-clan-tag": "Được gánh đội bên cạnh thẻ Clan. Một biểu trưng cấp bậc là một vị trí trong một cuộc thi, con số trên đó là vị trí đó, màu sắc cho biết bảng nào. Xếp hạng không kiếm được biểu trưng nào, vì có vị trí cao trên WN8 không phải là điều một Clan giành được.",
+  "carried-beside-a-clan-tag": "Được mang bên cạnh thẻ Clan. Huy hiệu thứ hạng là một vị trí trong cuộc thi, con số trên đó là vị trí, màu sắc cho biết bảng xếp hạng nào. Điểm xếp hạng không kiếm được huy hiệu nào, vì có WN8 cao không phải là điều một Clan giành được.",
   "clan-badges": "Huy hiệu của Clan",
   "clan-board": {
     "name": "{board}, top {rank}",
     "how": "Một vị trí trong top {rank} của {board}. Được giữ khi Clan vẫn giữ vị trí đó và bị mất khi không còn giữ được."
   },
-  "clan-overflow": "A Clan giữ hơn ba vị trí sẽ gộp phần còn lại vào một biểu trưng {plus}, theo thứ tự tốt nhất trước, để thẻ vẫn dễ đọc. Di chuột lên đó sẽ hiển thị tên của chúng.",
+  "clan-overflow": "Clan giữ hơn ba vị trí sẽ gộp phần còn lại vào một huy hiệu {plus}, theo thứ tự tốt nhất trước, để thẻ vẫn dễ đọc. Di chuột lên đó sẽ hiển thị tên các vị trí.",
   "featured-tournament-winner": {
     "name": "Người chiến thắng Giải đấu nổi bật",
     "how": "Tương tự, nhưng chiến thắng tại một sự kiện được Wargaming đánh dấu là Nổi bật. Màu vàng thay vì thép, chính xác như ở phía người chơi."
@@ -24,11 +24,11 @@
     "how": "Giữ một vị trí trong ngưỡng Legend của mùa giải, đây là một vị trí chứ không phải điểm số: tại một thời điểm chỉ có một số lượng giới hạn, và ngưỡng được đánh giá dựa trên mùa giải mà vị trí đó được giữ. Màu tím thay vì xanh thép, chính là màu mà bảng xếp hạng tô cho Legend."
   },
   "player-badges": "Huy hiệu của Người chơi",
-  "player-overflow": "A người chơi gánh đội hơn ba biểu trưng sẽ gộp phần còn lại vào một biểu trưng {plus}, theo thứ tự ở trên, để biệt danh vẫn dễ đọc trong bảng. Di chuột lên đó sẽ hiển thị tên của chúng, và mỗi biểu trưng vẫn liên kết đến nơi biểu trưng riêng của nó từng liên kết.",
+  "player-overflow": "Người chơi mang hơn ba huy hiệu sẽ gộp phần còn lại vào một huy hiệu {plus}, theo thứ tự ở trên, để tên người chơi vẫn dễ đọc trong bảng. Di chuột lên đó sẽ hiển thị tên các huy hiệu, và mỗi huy hiệu vẫn liên kết đến nơi huy hiệu đó vốn liên kết.",
   "ranked-standings": "bảng xếp hạng có thứ hạng",
   "streamer": {
     "name": "Streamer",
-    "how": "Một kênh Twitch được liên kết với tài khoản. Kết nối Twitch trên hồ sơ của bạn để xác nhận, và biểu trưng sẽ liên kết đến kênh của bạn. Biểu trưng cho biết bạn có đang trực tiếp hay không."
+    "how": "Một kênh Twitch được liên kết với tài khoản. Kết nối Twitch trên hồ sơ của bạn để xác nhận, huy hiệu sẽ liên kết đến kênh của bạn. Huy hiệu cho biết bạn có đang phát trực tiếp hay không."
   },
   "streamer-who-is-on-air": "Một streamer đang phát trực tiếp cũng có một nhãn LIVE màu đỏ. Nhãn đó không được kiếm được và không được giữ lại: nó xuất hiện khi buổi phát bắt đầu và biến mất khi kết thúc, vì vậy không bao giờ bị gộp.",
   "support-subscription": "đăng ký hỗ trợ",
@@ -36,6 +36,18 @@
     "name": "Người hỗ trợ"
   },
   "supporter-note": "Một {link} đang hoạt động, được giữ công khai. Những người hỗ trợ chọn ẩn danh sẽ không có huy hiệu, theo lựa chọn của họ, và khoản quyên góp một lần cũng không có huy hiệu: huy hiệu cho biết tài khoản đang tài trợ cho trang web ngay lúc này.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Người ủng hộ Bronze"
+    },
+    "silver": {
+      "name": "Người ủng hộ Silver"
+    },
+    "gold": {
+      "name": "Người ủng hộ Gold"
+    },
+    "how": "Huy hiệu người ủng hộ bằng kim loại tương ứng, được mang sau khi khoản ủng hộ hiện tại đã kéo dài {months} tháng. Huy hiệu tự thay đổi theo thời gian, và phần hiển thị khi di chuột cho biết huy hiệu đã tồn tại bao lâu."
+  },
   "the-marks-a-player-or": "Các dấu hiệu mà một người chơi hoặc một Clan có thể gánh đội trên {NAME}, điều mỗi dấu hiệu nói lên và chính xác điều kiện để kiếm được nó.",
   "tournament-winner": {
     "name": "Người thắng Giải đấu",

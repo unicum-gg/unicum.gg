@@ -1,7 +1,8 @@
 {
   "tier": "Nivå {tier}",
-  "read": "Garage läst",
+  "read": "Fordon",
   "empty": "Ingen spelare på denna topplista ännu.",
   "no-match": "Ingen spelare matchar det aktuella filtret.",
-  "read-at": "Garage läst {when}"
+  "read-at": "Märken lästa {when}",
+  "read-hint": "Hur många av kontots fordon vars märken vi har läst. 80 vapen med tre märken av 100 säger mer än 80 av 900."
 }

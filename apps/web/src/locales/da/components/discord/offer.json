@@ -4,7 +4,7 @@
   "join": "Bliv medlem af Discord",
   "link": "Forbind min Discord",
   "own-profile": {
-    "description": "Forbind din Discord, så føjer vi dig til vores server under dit navn i spillet, med din rolle på serveren. /player og /clan giver også svar der.",
+    "description": "Link din Discord, så tilføjer vi dig til vores server under dit navn i spillet med din rolle på serveren. /player og /clan svarer også der.",
     "heading": "Vær {name} på vores Discord"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Højeste niveau først.",
     "tank-title": "Opdatering 2.4.2 · 50 køretøjer ændret",
     "starts": "Starter",
-    "ends": "Slutter"
+    "ends": "Slutter",
+    "map-title": "Opdatering 2.4.2 · 6 kort ændret"
   },
   "tank": {
     "description": "Hver opdatering og hver Offentlig Test opslås i #tank-changes den dag, den udgives, med {tank} inkluderet. Tag rollen Tank changes for at blive pinget.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Få alle begivenheder på Discord",
     "description": "Alle officielle begivenheder, udsalg og opdateringer slås op i #events og tilføjes til serverens Begivenheder-fane, så Discord minder dig om, hvornår de starter. Tag rollen Begivenheder for at blive pinget."
+  },
+  "follow": "Følg {channel} fra din server",
+  "tank-changes": {
+    "heading": "Få alle forbedringer og svækkelser i Discord",
+    "description": "Hver opdatering og hver Offentlig Test bliver opslået på {channel} den dag, den skibes. Tag rollen {role} for at blive pinget, eller følg kanalen fra din klans server."
+  },
+  "map-changes": {
+    "heading": "Få alle kortændringer i Discord",
+    "description": "Hver opdatering og hver Offentlig Test offentliggøres på {channel} den dag, den udkommer. Tag rollen {role} for at få en notifikation, eller følg kanalen fra din klans server."
   }
 }

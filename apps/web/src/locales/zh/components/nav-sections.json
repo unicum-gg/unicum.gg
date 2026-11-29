@@ -34,9 +34,11 @@
       "description": "谁持有最多三标炮管"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}玩家",
       "description": "要塞活动的名望点数排名"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}军团",
       "description": "要塞活动的军团排名"
     },
     "players-onslaught": {

@@ -34,9 +34,11 @@
       "description": "Qui détient le plus de canons avec trois marques"
     },
     "players-maneuvers": {
+      "label": "Joueurs de {maneuvers}",
       "description": "Classement des Points de renommée de l’événement Bastion"
     },
     "clans-maneuvers": {
+      "label": "Clans de {maneuvers}",
       "description": "Classement des clans de l’événement Bastion"
     },
     "players-onslaught": {

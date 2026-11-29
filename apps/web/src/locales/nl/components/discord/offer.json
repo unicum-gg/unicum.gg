@@ -4,7 +4,7 @@
   "join": "Word lid van Discord",
   "link": "Mijn Discord koppelen",
   "own-profile": {
-    "description": "Koppel je Discord en we voegen je toe aan onze server onder je in-game naam, met de rol van je server. /player en /clan geven daar ook antwoord.",
+    "description": "Koppel je Discord en we voegen je onder je in-game naam toe aan onze server, met de rol van je server. /player en /clan geven daar ook antwoord.",
     "heading": "Word {name} op onze Discord"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Hoogste niveau eerst.",
     "tank-title": "Update 2.4.2 · 50 voertuigen gewijzigd",
     "starts": "Begint",
-    "ends": "Eindigt"
+    "ends": "Eindigt",
+    "map-title": "Update 2.4.2 · 6 kaarten gewijzigd"
   },
   "tank": {
     "description": "Elke update en elke Algemene Test wordt op de dag dat deze uitkomt op #tank-changes geplaatst, inclusief {tank}. Neem de rol voor tankwijzigingen aan om een melding te krijgen.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Ontvang elk evenement op Discord",
     "description": "Elk officieel evenement, elke aanbieding en elke update wordt in #events geplaatst en toegevoegd aan het tabblad Evenementen van de server, zodat Discord je eraan herinnert wanneer het begint. Neem de rol Evenementen aan om een melding te krijgen."
+  },
+  "follow": "Volg {channel} vanaf je server",
+  "tank-changes": {
+    "heading": "Ontvang elke buff en nerf in Discord",
+    "description": "Elke update en elke Algemene Test wordt op de dag van verschijnen in {channel} geplaatst. Neem {role} aan om een melding te krijgen, of volg het kanaal vanaf de server van je clan."
+  },
+  "map-changes": {
+    "heading": "Ontvang elke wijziging van kaarten in Discord",
+    "description": "Elke update en elke Algemene Test wordt op de dag van verschijnen in {channel} geplaatst. Neem {role} aan om een melding te krijgen, of volg het kanaal vanaf de server van je clan."
   }
 }

@@ -1,0 +1,15 @@
+{
+  "nav": "Webbplatsnavigering",
+  "groups": {
+    "game": "Spel",
+    "tools": "Verktyg"
+  },
+  "hide": "Dölj sidofältet",
+  "show": "Visa sidofältet",
+  "open": "Öppna menyn",
+  "featured": {
+    "replays": "Stridsrepriser"
+  },
+  "new": "Nytt",
+  "api-reference": "API-referens"
+}

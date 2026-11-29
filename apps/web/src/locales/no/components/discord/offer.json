@@ -4,7 +4,7 @@
   "join": "Bli med på Discord",
   "link": "Koble til Discord-kontoen min",
   "own-profile": {
-    "description": "Koble til Discord-kontoen din, så legger vi deg til på serveren vår under navnet ditt i spillet, med rollen din på serveren. /player og /clan svarer der også.",
+    "description": "Koble til Discord, så legger vi deg til på serveren vår under navnet ditt i spillet, med rollen din på serveren. /player og /clan svarer også der.",
     "heading": "Vær {name} på Discord-serveren vår"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Høyeste nivå først.",
     "tank-title": "Oppdatér 2.4.2 · 50 kjøretøy endret",
     "starts": "Starter",
-    "ends": "Slutter"
+    "ends": "Slutter",
+    "map-title": "Oppdatering 2.4.2 · 6 kart endret"
   },
   "tank": {
     "description": "Hver oppdatering og hver Vanlig test legges ut i #tank-changes samme dag som den sendes ut, inkludert {tank}. Ta rollen Kampvognendringer for å få varsler.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Få alle hendelser på Discord",
     "description": "Alle offisielle hendelser, salg og oppdateringer legges ut i #events og blir lagt til i serverens Arrangementer-fane, slik at Discord minner deg på når de starter. Ta Arrangementer-rollen for å bli pinget."
+  },
+  "follow": "Følg {channel} fra din server",
+  "tank-changes": {
+    "heading": "Få med deg alle forbedringer og svekkelser i Discord",
+    "description": "Hver oppdatering og hver Vanlig test publiseres i {channel} samme dag som den kommer ut. Ta rollen {role} for å få varsler, eller følg kanalen fra klanens server."
+  },
+  "map-changes": {
+    "heading": "Få med deg alle kartendringer i Discord",
+    "description": "Hver oppdatering og hver Vanlig test publiseres i {channel} samme dag som den kommer ut. Ta rollen {role} for å få varsler, eller følg kanalen fra klanens server."
   }
 }

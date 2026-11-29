@@ -34,9 +34,11 @@
       "description": "Хто валодае найбольшай колькасцю гармат з трыма знакамі"
     },
     "players-maneuvers": {
+      "label": "Гульцы рэжыму {maneuvers}",
       "description": "Рэйтынгі па ачках славы ў падзеі «Умацаваны раён»"
     },
     "clans-maneuvers": {
+      "label": "Кланы рэжыму {maneuvers}",
       "description": "Рэйтынгі кланаў у падзеі «Умацаваны раён»"
     },
     "players-onslaught": {

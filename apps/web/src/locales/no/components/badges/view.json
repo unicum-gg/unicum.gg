@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Resultatliste for {board}",
-  "carried-beside-a-clan-tag": "Bæres ved siden av en klan-tag. Et rangeringsemblem viser en plass i en konkurranse: tallet er plassen, og fargen viser hvilken rangering. Vurderinger gir ingen merker, fordi det å ligge høyt på WN8 ikke er noe en klan vinner.",
+  "carried-beside-a-clan-tag": "Bæres ved siden av en klan-tag. Et rangmerke er en plass i en konkurranse: tallet på det er plassen, og fargen sier hvilken tavle. Rangeringer gir ingen, fordi det å være høyt på WN8 ikke er noe en klan vinner.",
   "clan-badges": "Klanmerker",
   "clan-board": {
     "name": "{board}, topp {rank}",
     "how": "En plass blant de {rank} beste på {board}. Beholdes så lenge klanen beholder plassen, og mistes når den ikke gjør det."
   },
-  "clan-overflow": "En klan med mer enn tre plasser samler resten i et {plus}-emblem, beste først, slik at taggen forblir lesbar. Hold markøren over det for å se navnene.",
+  "clan-overflow": "En klan som har mer enn tre plasser, samler resten i et {plus}-merke, med den beste først, slik at taggen forblir lesbar. Når du holder pekeren over det, vises navnene på dem.",
   "featured-tournament-winner": {
     "name": "Fremhevet turneringsvinner",
     "how": "Det samme merket, vunnet i et arrangement Wargaming har fremhevet. Gull i stedet for stål, akkurat som på spillersiden."
@@ -24,11 +24,11 @@
     "how": "Hadde en plass innenfor sesongens Legend-grense, som er en plassering og ikke en poengsum: bare et bestemt antall finnes samtidig, og grensen vurderes mot sesongen plassen ble holdt i. Fiolett i stedet for stålblått, fargen rangeringen selv gir Legend."
   },
   "player-badges": "Spillermerker",
-  "player-overflow": "En spiller med mer enn tre merker samler resten i et {plus}-emblem, i rekkefølgen over, slik at kallenavnet forblir lesbart i en tabell. Hold markøren over det for å se navnene, og hvert merke lenker fortsatt dit det opprinnelige emblemet gjorde.",
+  "player-overflow": "En spiller som bærer mer enn tre, samler resten i et {plus}-merke, i rekkefølgen ovenfor, slik at et kallenavn forblir lesbart i en tabell. Når du holder pekeren over det, vises navnene på dem, og hvert av dem lenker fortsatt dit det egne merket gjorde.",
   "ranked-standings": "rangert stilling",
   "streamer": {
     "name": "Streamer",
-    "how": "En Twitch-kanal koblet til kontoen. Koble Twitch til din egen profil for å bekrefte den, så lenker emblemet til kanalen din. Det viser om du er direkte eller ikke."
+    "how": "En Twitch-kanal som er koblet til kontoen. Koble Twitch til din egen profil for å bekrefte det, så lenker merket til kanalen din. Det viser om du er live eller ikke."
   },
   "streamer-who-is-on-air": "En streamer som er direkte, bærer også en rød LIVE-pill. Den opptjenes ikke og beholdes ikke: den vises når strømmen starter og forsvinner når den slutter, så den samles aldri bort.",
   "support-subscription": "støtteabonnement",
@@ -36,6 +36,18 @@
     "name": "Supporter"
   },
   "supporter-note": "En aktiv {link} som holdes offentlig. Supportere som velger å være anonyme, bærer ikke noe merke, etter eget valg, og en engangsdonasjon gir heller ikke noe merke: Merket sier at kontoen finansierer nettstedet akkurat nå.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Bronze-støttespiller"
+    },
+    "silver": {
+      "name": "Sølvstøttespiller"
+    },
+    "gold": {
+      "name": "Gullstøttespiller"
+    },
+    "how": "Støttespillermerket i sitt eget metall, båret når det nåværende bidraget har vart i {months} måneder. Det endrer seg automatisk etter hvert som månedene går, og teksten som vises når du holder pekeren over det, sier hvor lenge det har vært slik."
+  },
   "the-marks-a-player-or": "Merkene en spiller eller klan kan bære på {NAME}, hva hvert av dem betyr, og nøyaktig hva som kreves for å få det.",
   "tournament-winner": {
     "name": "Turneringsvinner",

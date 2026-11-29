@@ -34,9 +34,11 @@
       "description": "من يملك أكبر عدد من المدافع ذات علامات التميز الثلاث"
     },
     "players-maneuvers": {
+      "label": "لاعبو {maneuvers}",
       "description": "ترتيب نقاط الشهرة في حدث المعقل"
     },
     "clans-maneuvers": {
+      "label": "عشائر {maneuvers}",
       "description": "ترتيب العشائر في حدث المعقل"
     },
     "players-onslaught": {

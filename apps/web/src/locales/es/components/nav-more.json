@@ -15,7 +15,7 @@
     },
     "badges": {
       "label": "Insignias",
-      "description": "Cada emblema que un jugador o clan puede obtener y cómo"
+      "description": "Todas las insignias que puede obtener un jugador o un clan y cómo hacerlo"
     },
     "bot": {
       "label": "bot de Discord",

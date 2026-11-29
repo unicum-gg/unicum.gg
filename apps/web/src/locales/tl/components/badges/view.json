@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "{board} nangungunang listahan",
-  "carried-beside-a-clan-tag": "Carry sa tabi ng tag ng klano. Ang sagisag ng ranggo ay isang lugar sa isang kompetisyon: ang numero rito ang lugar na iyon, at ang kulay nito ang nagsasabi kung aling talaan. Walang nakukuha ang mga rating, dahil ang pagiging mataas sa WN8 ay hindi isang bagay na napapanalunan ng klano.",
+  "carried-beside-a-clan-tag": "Dala katabi ng tag ng klano. Ang insignia ng ranggo ay isang lugar sa isang kompetisyon: ang numerong nasa loob nito ang lugar na iyon, at ang kulay nito ang nagsasabi kung aling talahanayan ng ranggo. Walang kinikita ang mga rating, dahil ang pagiging mataas sa WN8 ay hindi isang bagay na napapanalunan ng klano.",
   "clan-badges": "Mga badge ng Klan",
   "clan-board": {
     "name": "{board}, pinakamahusay na {rank}",
     "how": "Isang lugar sa pinakamahusay na {rank} ng {board}. Nanatili ito habang hawak ng klano ang lugar, at nawawala kapag hindi na."
   },
-  "clan-overflow": "Kapag higit sa tatlong lugar ang hawak ng isang klano, tinutupi nito ang iba pa sa isang sagisag na {plus}, mula sa pinakamahusay pababa, para manatiling madaling basahin ang tag. Kapag itinapat dito ang cursor, ipinapakita ang mga pangalan nila.",
+  "clan-overflow": "Kapag ang isang klano ay may hawak na higit sa tatlong lugar, isinasama ang iba pa sa isang insignia na {plus}, mula sa pinakamahusay pababa, para manatiling madaling basahin ang tag. Kapag itinapat dito ang pointer, ipinapakita ang mga pangalan nila.",
   "featured-tournament-winner": {
     "name": "Itinatampok na nagwagi sa torneo",
     "how": "Pareho ito, ngunit napanalunan sa isang kaganapang itinampok ng Wargaming. Ginto sa halip na bakal, eksaktong katulad sa panig ng manlalaro."
@@ -24,11 +24,11 @@
     "how": "Hawak ang isang lugar sa loob ng cutoff ng Legend ngayong season, na isang posisyon at hindi score: iilan lamang ang maaaring umiral nang sabay-sabay, at hinuhusgahan ang pamantayan laban sa season kung kailan ito hawak. Violet sa halip na steel blue, ang kulay na ginagamit mismo ng ranggo para sa Legend."
   },
   "player-badges": "Mga badge ng Manlalaro",
-  "player-overflow": "Kapag ang isang manlalaro ay may higit sa tatlong insignia, tinutupi nito ang iba pa sa isang sagisag na {plus}, ayon sa pagkakasunod sa itaas, para manatiling madaling basahin ang palayaw sa isang talahanayan. Kapag itinapat dito ang cursor, ipinapakita ang mga pangalan nila, at may link pa rin ang bawat isa kung saan may link ang sarili nitong sagisag.",
+  "player-overflow": "Kapag ang isang manlalaro ay may dalang higit sa tatlong insignia, isinasama ang iba pa sa isang insignia na {plus}, ayon sa pagkakasunod sa itaas, para manatiling madaling basahin ang pangalan sa isang talahanayan. Kapag itinapat dito ang pointer, ipinapakita ang mga pangalan nila, at may link pa rin ang bawat isa sa dating pinagkakabitan ng sarili nitong insignia.",
   "ranked-standings": "nakasalang na standings",
   "streamer": {
     "name": "Streamer",
-    "how": "Isang Twitch channel na nakakonekta sa account. Ikonekta ang Twitch sa sarili mong profile para kumpirmahin ito, at may link ang sagisag sa channel mo. Ipinapakita nito kung live ka man o hindi."
+    "how": "Isang Twitch channel na naka-link sa account. Kumonekta sa Twitch mula sa sarili mong profile para kumpirmahin ito, at ang insignia ay may link papunta sa iyong channel. Ipinapakita nito kung live ka man o hindi."
   },
   "streamer-who-is-on-air": "Ang streamer na nasa ere ay may dala ring pulang LIVE pill. Hindi ito kinikita at hindi ito nananatili: lumilitaw ito kapag nagsimula ang stream at napupunta kapag natapos, kaya hindi ito kailanman tinutupi.",
   "support-subscription": "suporta sa subscription",
@@ -36,6 +36,18 @@
     "name": "Sumusuporta"
   },
   "supporter-note": "Isang aktibong {link} na pinananatiling pampubliko. Ang mga Sumusuporta na pinipiling manatiling anonymous ay walang insignia, ayon sa sarili nilang pasya, at wala ring dala ang isang donasyon nang isang beses lang: sinasabi ng insignia na pinopondohan ng account ang website sa ngayon.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Tagasuportang Bronse"
+    },
+    "silver": {
+      "name": "Tagasuportang Pilak"
+    },
+    "gold": {
+      "name": "Tagasuportang Ginto"
+    },
+    "how": "Ang insignia ng tagasuporta na may sariling metal, na isinusuot kapag tumagal na ng {months} buwan ang kasalukuyang pangako. Awtomatiko itong nagbabago habang lumilipas ang mga buwan, at sinasabi sa hover kung gaano na ito katagal."
+  },
   "the-marks-a-player-or": "Ang mga markang maaaring dalhin ng manlalaro o klano sa {NAME}, ang sinasabi ng bawat isa, at eksakto kung ano ang kailangan para makuha ito.",
   "tournament-winner": {
     "name": "Nagwagi ng torneo",

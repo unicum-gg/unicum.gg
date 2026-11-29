@@ -1,0 +1,15 @@
+{
+  "nav": "Sivuston navigointi",
+  "groups": {
+    "game": "Peli",
+    "tools": "Työkalut"
+  },
+  "hide": "Piilota sivupalkki",
+  "show": "Näytä sivupalkki",
+  "open": "Avaa valikko",
+  "featured": {
+    "replays": "Uusinnat"
+  },
+  "new": "Uusi",
+  "api-reference": "API-dokumentaatio"
+}

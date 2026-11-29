@@ -1,0 +1,15 @@
+{
+  "nav": "Nabigasyon ng site",
+  "groups": {
+    "game": "Laro",
+    "tools": "Mga tool"
+  },
+  "hide": "Itago ang panig",
+  "show": "Ipakita ang panig",
+  "open": "Buksan ang menu",
+  "featured": {
+    "replays": "Mga replay"
+  },
+  "new": "Bago",
+  "api-reference": "Sanggunian ng API"
+}

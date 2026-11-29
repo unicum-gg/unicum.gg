@@ -34,9 +34,11 @@
       "description": "सबसे अधिक तीन-निशान वाली तोपें किसके पास हैं"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} के खिलाड़ी",
       "description": "गढ़ इवेंट की प्रसिद्धि अंक रैंकिंग"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} के क्लान",
       "description": "गढ़ इवेंट की क्लान रैंकिंग"
     },
     "players-onslaught": {

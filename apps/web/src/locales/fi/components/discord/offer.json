@@ -4,7 +4,7 @@
   "join": "Liity Discordiin",
   "link": "Linkitä Discordini",
   "own-profile": {
-    "description": "Linkitä Discordisi, niin lisäämme sinut palvelimellemme pelinimelläsi ja palvelimesi roolilla. /player ja /clan vastaavat sielläkin.",
+    "description": "Yhdistä Discordisi, niin lisäämme sinut palvelimellemme pelinimelläsi ja palvelimesi roolilla. /player ja /clan vastaavat sielläkin.",
     "heading": "Ole Discordissamme nimellä {name}"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Korkein taso ensin.",
     "tank-title": "Päivitys 2.4.2 · 50 ajoneuvoa muutettu",
     "starts": "Alkaa",
-    "ends": "Päättyy"
+    "ends": "Päättyy",
+    "map-title": "Päivitys 2.4.2 · 6 karttaa muutettu"
   },
   "tank": {
     "description": "Jokainen päivitys ja jokainen Yhteinen testi julkaistaan #tank-changes-kanavalla julkaisupäivänä, myös {tank}. Ota Panssarihyökkäyksen muutokset -rooli saadaksesi ilmoituksia.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Hanki kaikki tapahtumat Discordissa",
     "description": "Jokainen virallinen tapahtuma, tarjous ja päivitys julkaistaan kanavalla #events ja lisätään palvelimen Tapahtumat-välilehdelle, jotta Discord muistuttaa sinua sen alkaessa. Ota Tapahtumat-rooli saadaksesi ilmoituksen."
+  },
+  "follow": "Seuraa palvelimeltasi kanavaa {channel}",
+  "tank-changes": {
+    "heading": "Saa kaikki vahvistukset ja heikennykset Discordissa",
+    "description": "Jokainen päivitys ja jokainen Yhteinen testi julkaistaan kanavalle {channel} samana päivänä. Ota rooli {role}, niin saat ilmoitukset, tai seuraa kanavaa klaanisi palvelimelta."
+  },
+  "map-changes": {
+    "heading": "Saa kaikki karttamuutokset Discordissa",
+    "description": "Jokainen päivitys ja jokainen Yhteinen testi julkaistaan kanavalle {channel} samana päivänä. Ota rooli {role}, niin saat ilmoitukset, tai seuraa kanavaa klaanisi palvelimelta."
   }
 }

@@ -34,9 +34,11 @@
       "description": "Cine deține cele mai multe tunuri cu trei semne"
     },
     "players-maneuvers": {
+      "label": "Jucători de {maneuvers}",
       "description": "Clasamente cu Puncte de faimă ale evenimentului Fortăreață"
     },
     "clans-maneuvers": {
+      "label": "Clanuri de {maneuvers}",
       "description": "Clasamente ale clanurilor în cadrul evenimentului Fortăreață"
     },
     "players-onslaught": {

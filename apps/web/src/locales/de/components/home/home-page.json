@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "Das findest du hier",
-    "profiles": {
-      "title": "Spielerprofile",
-      "description": "Detaillierte Statistiken mit Gesamtwerten und Veränderungen über 24 Std. / 7 T. / 30 T., WN7, WN8, WNX und Persönliche Wertung."
+    "replays": {
+      "title": "Wiederholungen",
+      "description": "Jedes Gefecht, das Spieler teilen, mit dem vollständigen Bericht, der Ausrüstung jedes Fahrzeugs und einer Wiederholung, die du im Browser ansehen kannst."
+    },
+    "players": {
+      "title": "Spieler",
+      "description": "Jeder Modus in einem eigenen Tab, 24 Stunden, 7 Tage und 30 Tage im Vergleich zur Karriere, Erfolgsmarkierungen und Meisterschaft je Stufe, WN7, WN8, WNX, PR und WTR."
     },
     "clans": {
-      "title": "Clanseiten",
-      "description": "Tabelle mit Mitgliedern und ihren Wertungen, Feed zur vergangenen Aktivität, Beschreibung und Clan-Metadaten."
+      "title": "Clans",
+      "description": "Mitglieder und ihre Wertungen, Festung und Clan Wars, jeder Clan, in dem ein Spieler war, sowie die Turniere, an denen der Clan teilgenommen hat."
     },
-    "history": {
-      "title": "Clanverlauf",
-      "description": "Vollständige Zeitleiste aller Clans, denen ein Spieler angehört hat, mit Rollen und Datumsangaben."
+    "tanks": {
+      "title": "Panzer",
+      "description": "Vollständige Eigenschaften, die 3D-Panzerung, was Spieler tatsächlich ausrüsten, die Änderungen jeder Aktualisierung und das Urteil der Community."
     },
-    "live": {
-      "title": "Live-Updates",
-      "description": "Erfasste spieler werden über unser Snapshot-System alle 24 Std. im Hintergrund aktualisiert."
+    "maps": {
+      "title": "Karten",
+      "description": "Jede Karte, auch ausgemusterte, mit ihren Startpunkten und Basen, ihren Änderungen von Aktualisierung zu Aktualisierung seit 2012 sowie Taktikvideos."
     },
     "leaderboards": {
       "title": "Ranglisten",
-      "description": "Top-Spieler (24 Std., 7 T., Gesamtzeitraum) und Top-Clans nach WNX, berechnet anhand unserer Snapshots."
+      "description": "Über 24 Stunden, 7 Tage, 30 Tage oder eine ganze Karriere, nach Stufe, Sprache und für 3 Marks, Ansturm, Manöver und Verwüstung."
     },
-    "open-source": {
-      "title": "Open Source · AGPL",
-      "description": "Der Code ist auf GitHub. Ansehen, forken, mitarbeiten. Keine Werbung, Analysen nur nach Einwilligung."
+    "tournaments": {
+      "title": "Turniere und Server",
+      "description": "Das nach Spielern durchsuchbare Turnierarchiv und die Population jedes Servers, seit wir sie aufzeichnen."
+    },
+    "tools": {
+      "title": "Mod, Bot und API",
+      "description": "Der Spiel-Mod, der deine Gefechte teilt, der Discord-Bot, die öffentliche API und der MCP-Server, alles kostenlos. Open Source (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Schnellstart",
-    "search": {
-      "title": "🔍 Spieler oder Clans suchen",
-      "description": "Drücke {shortcut}, um die Suche zu öffnen, und gib dann einen Spielernamen oder ein Clan-Kürzel ein."
-    },
-    "region": {
-      "title": "🌍 Region wechseln",
-      "description": "Verwende die Auswahl {selector} in der Navigationsleiste. Die Ranglisten werden entsprechend aktualisiert."
-    },
-    "leaderboards": {
-      "title": "🏆 Ranglisten durchsuchen",
-      "description": "Top-Spieler (24 Std., 7 T., Gesamtzeitraum) und Top-Clans nach durchschnittlichem WNX, berechnet anhand unserer Snapshots."
-    },
-    "colors": {
-      "title": "📊 Farben verstehen",
-      "description": "WR, WN7, WN8 und WNX verwenden dieselben Stufenfarben (Orange → Grün → Cyan → Violett). Siehe die Skala oben."
-    }
-  },
-  "ctrl": "Strg",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Empfohlen auf"
 }

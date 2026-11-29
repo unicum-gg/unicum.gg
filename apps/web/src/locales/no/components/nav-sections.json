@@ -34,9 +34,11 @@
       "description": "Hvem holder flest kanoner med tre merker"
     },
     "players-maneuvers": {
+      "label": "Spillere i {maneuvers}",
       "description": "Rangering for Berømmelsespoeng i Festning-hendelsen"
     },
     "clans-maneuvers": {
+      "label": "Klaner i {maneuvers}",
       "description": "Klanrangering for Festning-hendelsen"
     },
     "players-onslaught": {

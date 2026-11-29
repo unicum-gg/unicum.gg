@@ -1,7 +1,8 @@
 {
   "tier": "Antas {tier}",
-  "read": "Nabasa na ang garahe",
+  "read": "Mga sasakyan",
   "empty": "Wala pang manlalaro sa talahanayan ng ranggo na ito.",
   "no-match": "Walang manlalarong tumutugma sa kasalukuyang salaan.",
-  "read-at": "Binasa ang garahe noong {when}"
+  "read-at": "Nabasa ang Mga Marka noong {when}",
+  "read-hint": "Ilang sasakyan ng account na ito ang nabasa namin ang Mga Marka. Mas marami ang sinasabi ng 80 baril na may tatlong marka mula sa 100 kaysa sa 80 mula sa 900."
 }

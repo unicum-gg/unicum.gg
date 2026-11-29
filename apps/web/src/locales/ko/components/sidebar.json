@@ -1,0 +1,15 @@
+{
+  "nav": "사이트 탐색",
+  "groups": {
+    "game": "게임",
+    "tools": "도구"
+  },
+  "hide": "사이드바 숨기기",
+  "show": "사이드바 표시",
+  "open": "메뉴 열기",
+  "featured": {
+    "replays": "리플레이"
+  },
+  "new": "새로 만들기",
+  "api-reference": "API 레퍼런스"
+}

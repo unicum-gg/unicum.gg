@@ -34,9 +34,11 @@
       "description": "ใครครอบครองปืนที่มีเครื่องหมายสามอันมากที่สุด"
     },
     "players-maneuvers": {
+      "label": "ผู้เล่นการซ้อมรบ {maneuvers}",
       "description": "อันดับคะแนนชื่อเสียงของกิจกรรมฐานที่มั่น"
     },
     "clans-maneuvers": {
+      "label": "แคลนการซ้อมรบ {maneuvers}",
       "description": "อันดับแคลนของกิจกรรมฐานที่มั่น"
     },
     "players-onslaught": {

@@ -34,9 +34,11 @@
       "description": "Wie de meeste kanonnen met drie markeringen in bezit heeft"
     },
     "players-maneuvers": {
+      "label": "Spelers van {maneuvers}",
       "description": "Klassementen op basis van Roempunten van het Bolwerk-evenement"
     },
     "clans-maneuvers": {
+      "label": "Clans van {maneuvers}",
       "description": "Clanklassementen van het Bolwerk-evenement"
     },
     "players-onslaught": {

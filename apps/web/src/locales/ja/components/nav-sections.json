@@ -34,9 +34,11 @@
       "description": "3マークの砲を最も多く保有しているプレイヤー"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}のプレイヤー",
       "description": "拠点イベントの名声ポイント順位"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}のクラン",
       "description": "拠点イベントのクラン順位"
     },
     "players-onslaught": {

@@ -1,7 +1,8 @@
 {
   "tier": "Poziom {tier}",
-  "read": "Odczyt garażu",
+  "read": "Pojazdy",
   "empty": "Na tej tabeli nie ma jeszcze żadnego gracza.",
   "no-match": "Żaden gracz nie pasuje do obecnego filtra.",
-  "read-at": "Garaż przeczytaj {when}"
+  "read-at": "Przeczytaj odznaki {when}",
+  "read-hint": "Ile pojazdów tego konta ma odczytane odznaki. 80 dział z trzema odznakami na 100 mówi więcej niż 80 na 900."
 }

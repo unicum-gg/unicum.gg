@@ -34,9 +34,11 @@
       "description": "Kenellä on hallussaan eniten kolmen merkin tykkejä"
     },
     "players-maneuvers": {
+      "label": "Pelaajat tilassa {maneuvers}",
       "description": "Linnoitus-tapahtuman Mainepisteiden sijoitukset"
     },
     "clans-maneuvers": {
+      "label": "Klaanit tilassa {maneuvers}",
       "description": "Linnoitus-tapahtuman klaanien sijoitukset"
     },
     "players-onslaught": {

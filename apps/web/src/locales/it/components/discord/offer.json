@@ -4,7 +4,7 @@
   "join": "Unisciti a Discord",
   "link": "Collega il mio Discord",
   "own-profile": {
-    "description": "Collega il tuo Discord e ti aggiungeremo al nostro server con il ruolo del tuo server, usando il tuo nome di gioco. /player e /clan rispondono anche lì.",
+    "description": "Collega il tuo Discord e ti aggiungeremo al nostro server con il tuo nome di gioco e il ruolo del tuo server. Anche /player e /clan rispondono lì.",
     "heading": "Sii {name} sul nostro Discord"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "Prima i livelli più alti.",
     "tank-title": "Aggiornamento 2.4.2 · 50 veicoli modificati",
     "starts": "Inizia",
-    "ends": "Termina"
+    "ends": "Termina",
+    "map-title": "Aggiornamento 2.4.2 · 6 mappe modificate"
   },
   "tank": {
     "description": "Ogni aggiornamento e ogni Test comune vengono pubblicati su #tank-changes il giorno stesso in cui vengono rilasciati, incluso {tank}. Scegli il ruolo Modifiche dei carri per ricevere una notifica.",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Ricevi ogni evento su Discord",
     "description": "Ogni evento ufficiale, vendita e aggiornamento viene pubblicato su #events e aggiunto alla scheda Eventi del server, così Discord ti ricorda quando inizia. Assumi il ruolo Eventi per ricevere una notifica."
+  },
+  "follow": "Segui {channel} dal tuo server",
+  "tank-changes": {
+    "heading": "Ricevi ogni potenziamento e penalità su Discord",
+    "description": "Ogni aggiornamento e ogni Test comune viene pubblicato su {channel} il giorno della sua uscita. Assumi il {role} per ricevere una notifica, oppure segui il canale dal server del tuo clan."
+  },
+  "map-changes": {
+    "heading": "Ricevi ogni modifica alle mappe su Discord",
+    "description": "Ogni aggiornamento e ogni Test comune viene pubblicato su {channel} il giorno della sua uscita. Assumi il {role} per ricevere una notifica, oppure segui il canale dal server del tuo clan."
   }
 }

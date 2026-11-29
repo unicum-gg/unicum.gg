@@ -34,9 +34,11 @@
       "description": "Үш белгісі бар ең көп зеңбіректерді кім иеленеді"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} ойыншылары",
       "description": "Бекініс оқиғасындағы Даңқ ұпайлары рейтингтері"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} кландар",
       "description": "Бекініс оқиғасындағы клан рейтингтері"
     },
     "players-onslaught": {

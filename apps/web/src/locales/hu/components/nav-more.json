@@ -15,7 +15,7 @@
     },
     "badges": {
       "label": "Jelek",
-      "description": "Minden címer, amelyet játékos vagy klán megszerezhet, valamint a megszerzésük módja"
+      "description": "Minden jelvény, amelyet egy játékos vagy klán megszerezhet, és hogyan"
     },
     "bot": {
       "label": "Discord bot",

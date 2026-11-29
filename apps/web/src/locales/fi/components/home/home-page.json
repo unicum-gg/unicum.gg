@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "Mitä löydät täältä",
-    "profiles": {
-      "title": "Pelaajaprofiilit",
-      "description": "Yksityiskohtaiset tilastot kokonaisuutena plus 24 h / 7 d / 30 d muutokset, WN7, WN8, WNX ja Henkilökohtainen luokitus."
+    "replays": {
+      "title": "Uusinnat",
+      "description": "Jokainen pelaajien jakama taistelu täydellisen raportin, jokaisen ajoneuvon varustuksen ja selaimessa katsottavan uusinnan kera."
+    },
+    "players": {
+      "title": "Pelaajat",
+      "description": "Jokainen pelitila omalla välilehdellään, 24 tuntia, 7 päivää ja 30 päivää verrattuna uraan, Merkit erinomaisuudesta ja mestaruus tasoittain, WN7, WN8, WNX, PR ja WTR."
     },
     "clans": {
-      "title": "Klaanien sivut",
-      "description": "Jäsentaulukko arvioineen, viimeaikaisine tapahtumineen, kuvauksineen ja klaanin metatietoineen."
+      "title": "Klaanit",
+      "description": "Jäsenet ja heidän arvosanansa, Linnoitus ja Klaanisodat, jokainen klaani, jossa pelaaja on ollut, sekä turnaukset, joihin klaani on osallistunut."
     },
-    "history": {
-      "title": "Klaanihistoria",
-      "description": "Täydellinen aikajana jokaisesta klaanista, jossa pelaaja on ollut, rooleineen ja päivämäärineen."
+    "tanks": {
+      "title": "Panssarivaunut",
+      "description": "Täydelliset ominaisuudet, 3D-panssari, mitä pelaajat itse asiassa varustavat, jokaisen päivityksen muutokset ja yhteisön tuomio."
     },
-    "live": {
-      "title": "Automaattiset päivitykset",
-      "description": "Seuratut pelaajat päivitetään taustalla 24 tunnin välein tilannekuvajärjestelmämme avulla."
+    "maps": {
+      "title": "Kartat",
+      "description": "Jokainen kartta, myös käytöstä poistetut, sekä niiden lähtöpaikat ja tukikohdat, miten ne ovat muuttuneet päivitys päivitykseltä vuodesta 2012 lähtien ja taktiikkavideot."
     },
     "leaderboards": {
       "title": "Tulostaulut",
-      "description": "Parhaat pelaajat (24 tuntia, 7 päivää, kaikkien aikojen) ja parhaat klaanit WNX:n mukaan rankattuina, laskettuna tilannekuvistamme."
+      "description": "24 tunnin, 7 päivän, 30 päivän tai koko uran ajalta, tasoittain ja kielen mukaan sekä 3 Markkia, Rynnistystä, Manöövereitä ja Teräsmyrskyä varten."
     },
-    "open-source": {
-      "title": "Avoin lähdekoodi · AGPL",
-      "description": "Koodi on GitHubissa. Tutki, haarauta, osallistu. Ei mainoksia, vain valinnainen analytiikka."
+    "tournaments": {
+      "title": "Turnaukset ja palvelimet",
+      "description": "Pelaajan mukaan haettava turnausarkisto ja jokaisen palvelimen pelaajamäärä siitä lähtien, kun aloimme tallentaa sitä."
+    },
+    "tools": {
+      "title": "Mod, botti ja API",
+      "description": "Taistelusi jakava pelin mod, Discord-botti, julkinen API ja MCP-palvelin, kaikki ilmaiseksi. Avoin lähdekoodi (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Pika-aloitus",
-    "search": {
-      "title": "🔍 Etsi pelaajia tai klaaneja",
-      "description": "Avaa haku painamalla {shortcut} ja kirjoita sitten lempinimi tai klaanitunnus."
-    },
-    "region": {
-      "title": "🌍 Vaihda aluetta",
-      "description": "Käytä navigointipalkin {selector}-valitsinta. Tulostaulukot päivittyvät vastaavasti."
-    },
-    "leaderboards": {
-      "title": "🏆 Selaa tulostaulukoita",
-      "description": "Parhaat pelaajat (24 tuntia, 7 päivää, kaikkien aikojen) ja parhaat klaanit keskimääräisen WNX:n mukaan rankattuina, laskettuna tilannekuvistamme."
-    },
-    "colors": {
-      "title": "📊 Lue värit",
-      "description": "WR, WN7, WN8 ja WNX käyttävät samoja tasovärejä (oranssi → vihreä → syaani → violetti). Katso asteikko yllä."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Esittelyssä"
 }

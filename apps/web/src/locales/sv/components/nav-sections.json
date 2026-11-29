@@ -34,9 +34,11 @@
       "description": "Vem håller flest kanoner med tre märken"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}-spelare",
       "description": "Ärepoängsställningar för evenemanget Befästning"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}-klaner",
       "description": "Klanställningar för evenemanget Befästning"
     },
     "players-onslaught": {

@@ -11,7 +11,7 @@
     "title": "Skala ocjena"
   },
   "replays": {
-    "title": "Snimci",
+    "title": "Snimci bitaka",
     "heading": "Ponovo gledajte svoje bitke",
     "description": "Svaka bitka koju igrači podijele dolazi s punim izvještajem, podacima o tome šta je svaki tenk imao ugrađeno i snimkom koji možete gledati u pregledniku. Instalirajte naš mod da podijelite svoje snimke nakon završetka svake bitke.",
     "browse": "Pregledajte snimke",
@@ -26,51 +26,38 @@
   },
   "features": {
     "title": "Šta ćeš ovdje pronaći",
-    "profiles": {
-      "title": "Profili igrača",
-      "description": "Detaljne statistike s ukupnim vrijednostima i razlikama za 24 sata, 7 i 30 dana, WN7, WN8, WNX i ličnim rejtingom."
+    "replays": {
+      "title": "Snimci bitaka",
+      "description": "Svaka bitka koju igrači podijele, s punim izvještajem, opremom svakog vozila i snimkom koji možete gledati u pregledniku."
+    },
+    "players": {
+      "title": "Igrači",
+      "description": "Svaki mode na vlastitoj kartici, 24 sata, 7 dana i 30 dana protiv karijere, Oznaka izvrsnosti i majstorstva po nivou, WN7, WN8, WNX, PR i WTR."
     },
     "clans": {
-      "title": "Stranice Klana",
-      "description": "Tabela članova s rejtingima, pregledom nedavne aktivnosti, opisom i podacima o klanu."
+      "title": "Klana",
+      "description": "Članovi i njihove ocjene, Utvrda i Klan ratovi, svaki klan u kojem je igrač bio i turniri na kojima je klan igrao."
     },
-    "history": {
-      "title": "Historija klana",
-      "description": "Potpuna vremenska linija svakog klana čiji je igrač bio član, s ulogama i datumima."
+    "tanks": {
+      "title": "Oklopna vozila",
+      "description": "Pune karakteristike, 3D oklop, šta igrači zapravo ugrađuju, promjene iz svakog ažuriranja i presuda zajednice."
     },
-    "live": {
-      "title": "Ažuriranja uživo",
-      "description": "Praćeni igrači osvježavaju se u pozadini svakih 24 sata pomoću našeg sistema snimaka."
+    "maps": {
+      "title": "Mape",
+      "description": "Svaka mapa, uključujući i povučene, s mjestima pojavljivanja i bazama, kako se mijenjala kroz svako ažuriranje od 2012. godine i videozapisima taktika."
     },
     "leaderboards": {
       "title": "Ljestvice",
-      "description": "Najbolji igrači (24 sata, 7 dana, ukupno) i najbolji klanovi rangirani prema WNX-u, izračunatom iz naših snimaka."
+      "description": "Za 24 sata, 7 dana, 30 dana ili cijelu karijeru, po nivou, jeziku i za 3 Marke, Ofenzivu, Manevre i Rampage."
     },
-    "open-source": {
-      "title": "Otvorenog koda · AGPL",
-      "description": "Kod je na GitHubu. Pregledaj ga, napravi fork, doprinesi. Bez oglasa, samo analitika uz pristanak."
+    "tournaments": {
+      "title": "Turniri i serveri",
+      "description": "Arhiva turnira pretraživa po igraču i broj igrača na svakom serveru otkako smo ga počeli bilježiti."
+    },
+    "tools": {
+      "title": "Mod, bot i API",
+      "description": "Mod za igru koji dijeli vaše bitke, Discord bot, javni API i MCP server, sve besplatno. Otvorenog koda, AGPL."
     }
   },
-  "quick-start": {
-    "title": "Brzi početak",
-    "search": {
-      "title": "🔍 Pretraži igrače ili klanove",
-      "description": "Pritisni {shortcut} da otvoriš pretragu, zatim upiši nadimak ili oznaku klana."
-    },
-    "region": {
-      "title": "🌍 Promijeni regiju",
-      "description": "Koristi birač {selector} u navigacijskoj traci. Ljestvice se ažuriraju u skladu s tim."
-    },
-    "leaderboards": {
-      "title": "🏆 Pregledaj ljestvice",
-      "description": "Najbolji igrači (24 sata, 7 dana, ukupno) i najbolji klanovi rangirani prema prosjeku WNX-a, izračunatom iz naših snimaka."
-    },
-    "colors": {
-      "title": "📊 Protumači boje",
-      "description": "WR, WN7, WN8 i WNX koriste iste boje nivoa (narandžasta → zelena → cijan → ljubičasta). Pogledaj skalu iznad."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / AZIJA",
   "featured-on": "Istaknuto na"
 }

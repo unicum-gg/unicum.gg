@@ -958,7 +958,14 @@
     "Removed": "تمت الإزالة",
     "Retired": "متقاعد",
     "positions": "المراكز",
-    "survived": "نجا"
+    "survived": "نجا",
+    "API reference": "مرجع API",
+    "Game": "اللعبة",
+    "New": "جديد",
+    "Replays": "الإعادات",
+    "Tools": "الأدوات",
+    "browser": "المتصفح",
+    "changed": "تم التغيير"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -1920,7 +1927,14 @@
     "Removed": "Выдалена",
     "Retired": "Выведзены",
     "positions": "пазіцыі",
-    "survived": "выжыў"
+    "survived": "выжыў",
+    "API reference": "Даведнік API",
+    "Game": "Гульня",
+    "New": "Новае",
+    "Replays": "Рэплэі",
+    "Tools": "Інструменты",
+    "browser": "браўзер",
+    "changed": "зменена"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3099,7 +3113,14 @@
     "Removed": "Премахнато",
     "Retired": "Изведено от употреба",
     "positions": "позиции",
-    "survived": "оцелели"
+    "survived": "оцелели",
+    "Menu": "Меню",
+    "API reference": "API справочник",
+    "Game": "Игра",
+    "Replays": "Реплеи",
+    "Tools": "Инструменти",
+    "browser": "браузър",
+    "changed": "променен"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4069,7 +4090,14 @@
     "Removed": "Uklonjeno",
     "Retired": "Povučeno",
     "positions": "pozicije",
-    "survived": "preživio"
+    "survived": "preživio",
+    "API reference": "API referenca",
+    "Game": "Igra",
+    "New": "Novo",
+    "Replays": "Replayi",
+    "Tools": "Alati",
+    "browser": "preglednik",
+    "changed": "promijenjeno"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5260,7 +5288,14 @@
     "Removed": "Odstraněno",
     "Retired": "Vyřazeno",
     "positions": "pozice",
-    "survived": "přežil"
+    "survived": "přežil",
+    "Menu": "Menu",
+    "API reference": "Dokumentace API",
+    "Game": "Hra",
+    "Replays": "Záznamy",
+    "Tools": "Nástroje",
+    "browser": "prohlížeč",
+    "changed": "změněno"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6457,7 +6492,14 @@
     "Removed": "Fjernet",
     "Retired": "Udgået",
     "positions": "positioner",
-    "survived": "overlevede"
+    "survived": "overlevede",
+    "Menu": "Menu",
+    "API reference": "API-reference",
+    "Game": "Spil",
+    "Replays": "Genafspilninger",
+    "Tools": "Værktøjer",
+    "browser": "browser",
+    "changed": "ændret"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7647,7 +7689,14 @@
     "Removed": "Entfernt",
     "Retired": "Ausgemustert",
     "positions": "Positionen",
-    "survived": "Überlebt"
+    "survived": "Überlebt",
+    "Menu": "Menü",
+    "API reference": "API-Referenz",
+    "Game": "Spiel",
+    "Replays": "Replays",
+    "Tools": "Tools",
+    "browser": "Browser",
+    "changed": "geändert"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -8843,7 +8892,14 @@
     "Removed": "Αφαιρέθηκε",
     "Retired": "Αποσύρθηκε",
     "positions": "θέσεις",
-    "survived": "επιβίωσε"
+    "survived": "επιβίωσε",
+    "Menu": "Μενού",
+    "API reference": "Αναφορά API",
+    "Game": "Παιχνίδι",
+    "Replays": "Επαναλήψεις",
+    "Tools": "Εργαλεία",
+    "browser": "πρόγραμμα περιήγησης",
+    "changed": "άλλαξε"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10020,7 +10076,14 @@
     "Removed": "Eliminado",
     "Retired": "Retirado",
     "positions": "posiciones",
-    "survived": "sobrevivió"
+    "survived": "sobrevivió",
+    "Menu": "Menú",
+    "API reference": "Referencia de la API",
+    "Game": "Juego",
+    "Replays": "Repeticiones",
+    "Tools": "Herramientas",
+    "browser": "navegador",
+    "changed": "cambiado"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11221,7 +11284,14 @@
     "Removed": "Poistettu",
     "Retired": "Käytöstä poistettu",
     "positions": "sijoitukset",
-    "survived": "selviytyi"
+    "survived": "selviytyi",
+    "Menu": "Menu",
+    "API reference": "API-dokumentaatio",
+    "Game": "Peli",
+    "Replays": "Uusinnat",
+    "Tools": "Työkalut",
+    "browser": "selain",
+    "changed": "muutettu"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12400,7 +12470,14 @@
     "Removed": "Supprimé",
     "Retired": "Retiré",
     "positions": "positions",
-    "survived": "survécu"
+    "survived": "survécu",
+    "Menu": "Menu",
+    "API reference": "Référence de l’API",
+    "Game": "Jeu",
+    "Replays": "Replays",
+    "Tools": "Outils",
+    "browser": "navigateur",
+    "changed": "modifié"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13363,7 +13440,14 @@
     "Removed": "हटाया गया",
     "Retired": "रिटायर किया गया",
     "positions": "पोज़ीशन",
-    "survived": "जीवित बचा"
+    "survived": "जीवित बचा",
+    "API reference": "API संदर्भ",
+    "Game": "गेम",
+    "New": "नया",
+    "Replays": "रीप्ले",
+    "Tools": "टूल्स",
+    "browser": "ब्राउज़र",
+    "changed": "बदला हुआ"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -14557,7 +14641,14 @@
     "Removed": "Uklonjeno",
     "Retired": "Povučeno",
     "positions": "pozicije",
-    "survived": "preživio"
+    "survived": "preživio",
+    "Menu": "Izbornik",
+    "API reference": "API dokumentacija",
+    "Game": "Igra",
+    "Replays": "Reprize",
+    "Tools": "Alati",
+    "browser": "preglednik",
+    "changed": "promijenjeno"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -15753,7 +15844,14 @@
     "Removed": "Eltávolítva",
     "Retired": "Visszavonva",
     "positions": "pozíciók",
-    "survived": "túlélte"
+    "survived": "túlélte",
+    "Menu": "Menü",
+    "API reference": "API-referencia",
+    "Game": "Játék",
+    "Replays": "Visszajátszások",
+    "Tools": "Eszközök",
+    "browser": "böngésző",
+    "changed": "módosítva"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -16945,7 +17043,14 @@
     "Removed": "Rimosso",
     "Retired": "Ritirato",
     "positions": "posizioni",
-    "survived": "sopravvissuto"
+    "survived": "sopravvissuto",
+    "Menu": "Menu",
+    "API reference": "Riferimento API",
+    "Game": "Gioco",
+    "Replays": "Replay",
+    "Tools": "Strumenti",
+    "browser": "browser",
+    "changed": "modificato"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18144,7 +18249,14 @@
     "Removed": "削除",
     "Retired": "退役",
     "positions": "ポジション",
-    "survived": "生還"
+    "survived": "生還",
+    "Menu": "メニュー",
+    "API reference": "APIリファレンス",
+    "Game": "ゲーム",
+    "Replays": "リプレイ",
+    "Tools": "ツール",
+    "browser": "ブラウザ",
+    "changed": "変更"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19107,7 +19219,14 @@
     "Removed": "Жойылған",
     "Retired": "Қолданыстан шығарылған",
     "positions": "позициялар",
-    "survived": "аман қалды"
+    "survived": "аман қалды",
+    "API reference": "API анықтамалығы",
+    "Game": "Ойын",
+    "New": "Жаңа",
+    "Replays": "Реплейлер",
+    "Tools": "Құралдар",
+    "browser": "браузер",
+    "changed": "өзгертілді"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -20310,7 +20429,14 @@
     "Removed": "제거",
     "Retired": "퇴역",
     "positions": "위치",
-    "survived": "생존"
+    "survived": "생존",
+    "Menu": "메뉴",
+    "API reference": "API 레퍼런스",
+    "Game": "게임",
+    "Replays": "리플레이",
+    "Tools": "도구",
+    "browser": "브라우저",
+    "changed": "변경됨"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -21509,7 +21635,14 @@
     "Removed": "Pašalinta",
     "Retired": "Nebenaudojamas",
     "positions": "pozicijos",
-    "survived": "išgyveno"
+    "survived": "išgyveno",
+    "Menu": "Meniu",
+    "API reference": "API dokumentacija",
+    "Game": "Žaidimas",
+    "Replays": "Mūšių įrašai",
+    "Tools": "Įrankiai",
+    "browser": "naršyklė",
+    "changed": "pakeista"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -22695,7 +22828,14 @@
     "Removed": "Noņemts",
     "Retired": "Izņemts no aprites",
     "positions": "pozīcijas",
-    "survived": "izdzīvotas"
+    "survived": "izdzīvotas",
+    "Menu": "Izvēlne",
+    "API reference": "API atsauce",
+    "Game": "Spēle",
+    "Replays": "Atkārtojumi",
+    "Tools": "Rīki",
+    "browser": "pārlūks",
+    "changed": "mainīts"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -23896,7 +24036,14 @@
     "Removed": "Verwijderd",
     "Retired": "Uit dienst",
     "positions": "posities",
-    "survived": "overleefd"
+    "survived": "overleefd",
+    "Menu": "Menu",
+    "API reference": "API-referentie",
+    "Game": "Spel",
+    "Replays": "Herhalingen",
+    "Tools": "Hulpmiddelen",
+    "browser": "browser",
+    "changed": "gewijzigd"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -25088,7 +25235,14 @@
     "Removed": "Fjernet",
     "Retired": "Utfaset",
     "positions": "plasseringer",
-    "survived": "overlevde"
+    "survived": "overlevde",
+    "Menu": "Meny",
+    "API reference": "API-referanse",
+    "Game": "Spill",
+    "Replays": "Repriser",
+    "Tools": "Verktøy",
+    "browser": "nettleser",
+    "changed": "endret"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -26277,7 +26431,14 @@
     "Removed": "Usunięto",
     "Retired": "Wycofana",
     "positions": "pozycje",
-    "survived": "przetrwał"
+    "survived": "przetrwał",
+    "Menu": "Menu",
+    "API reference": "Dokumentacja API",
+    "Game": "Gra",
+    "Replays": "Powtórki",
+    "Tools": "Narzędzia",
+    "browser": "przeglądarka",
+    "changed": "zmieniono"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -27459,7 +27620,14 @@
     "Removed": "Removido",
     "Retired": "Retirado",
     "positions": "posições",
-    "survived": "sobreviveu"
+    "survived": "sobreviveu",
+    "Menu": "Menu",
+    "API reference": "Referência da API",
+    "Game": "Jogo",
+    "Replays": "Replays",
+    "Tools": "Ferramentas",
+    "browser": "navegador",
+    "changed": "alterado"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -28642,7 +28810,14 @@
     "Removed": "Eliminat",
     "Retired": "Retras",
     "positions": "poziții",
-    "survived": "supraviețuit"
+    "survived": "supraviețuit",
+    "Menu": "Meniu",
+    "API reference": "Referință API",
+    "Game": "Joc",
+    "Replays": "Reluări",
+    "Tools": "Instrumente",
+    "browser": "browser",
+    "changed": "modificat"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -29813,7 +29988,14 @@
     "Removed": "Удалено",
     "Retired": "Выведено",
     "positions": "позиции",
-    "survived": "выжил"
+    "survived": "выжил",
+    "Menu": "Меню",
+    "API reference": "Справочник API",
+    "Game": "Игра",
+    "Replays": "Реплеи",
+    "Tools": "Инструменты",
+    "browser": "браузер",
+    "changed": "изменено"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -30779,7 +30961,14 @@
     "Removed": "Odstránené",
     "Retired": "Vyradené",
     "positions": "položaji",
-    "survived": "preživel"
+    "survived": "preživel",
+    "API reference": "Referenca API-ja",
+    "Game": "Igra",
+    "New": "Novo",
+    "Replays": "Ponovitve",
+    "Tools": "Orodja",
+    "browser": "brskalnik",
+    "changed": "spremenjeno"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -31975,7 +32164,14 @@
     "Removed": "Уклоњено",
     "Retired": "Повучено",
     "positions": "pozicije",
-    "survived": "preživeli"
+    "survived": "preživeli",
+    "Menu": "Meni",
+    "API reference": "API референца",
+    "Game": "Игра",
+    "Replays": "Реплеји",
+    "Tools": "Алати",
+    "browser": "прегледач",
+    "changed": "промењено"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -33177,7 +33373,14 @@
     "Removed": "Borttagna",
     "Retired": "Pensionerade",
     "positions": "positioner",
-    "survived": "överlevde"
+    "survived": "överlevde",
+    "Menu": "Meny",
+    "API reference": "API-referens",
+    "Game": "Spel",
+    "Replays": "Repriser",
+    "Tools": "Verktyg",
+    "browser": "webbläsare",
+    "changed": "ändrad"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -34374,7 +34577,14 @@
     "Removed": "นำออกแล้ว",
     "Retired": "เลิกใช้แล้ว",
     "positions": "ตำแหน่ง",
-    "survived": "รอดชีวิต"
+    "survived": "รอดชีวิต",
+    "Menu": "รายการ",
+    "API reference": "ข้อมูลอ้างอิง API",
+    "Game": "เกม",
+    "Replays": "รีเพลย์",
+    "Tools": "เครื่องมือ",
+    "browser": "เบราว์เซอร์",
+    "changed": "เปลี่ยนแปลงแล้ว"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -35339,7 +35549,14 @@
     "Removed": "Inalis",
     "Retired": "Retirado",
     "positions": "posisyon",
-    "survived": "nakaligtas"
+    "survived": "nakaligtas",
+    "API reference": "Sanggunian ng API",
+    "Game": "Laro",
+    "New": "Bago",
+    "Replays": "Mga replay",
+    "Tools": "Mga tool",
+    "browser": "browser",
+    "changed": "binago"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -36533,7 +36750,14 @@
     "Removed": "Kaldırıldı",
     "Retired": "Emekliye ayrıldı",
     "positions": "pozisyonlar",
-    "survived": "hayatta kaldı"
+    "survived": "hayatta kaldı",
+    "Menu": "Menü",
+    "API reference": "API referansı",
+    "Game": "Oyun",
+    "Replays": "Tekrarlar",
+    "Tools": "Araçlar",
+    "browser": "tarayıcı",
+    "changed": "değiştirildi"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -37719,7 +37943,14 @@
     "Removed": "Видалено",
     "Retired": "Виведено з гри",
     "positions": "позиції",
-    "survived": "вижив"
+    "survived": "вижив",
+    "Menu": "Меню",
+    "API reference": "Довідник API",
+    "Game": "Гра",
+    "Replays": "Реплеї",
+    "Tools": "Інструменти",
+    "browser": "браузер",
+    "changed": "змінено"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -38894,7 +39125,14 @@
     "Removed": "Đã xóa",
     "Retired": "Đã ngừng sử dụng",
     "positions": "vị trí",
-    "survived": "sống sót"
+    "survived": "sống sót",
+    "Menu": "Menu",
+    "API reference": "Tài liệu tham khảo API",
+    "Game": "Trò chơi",
+    "Replays": "Bản phát lại",
+    "Tools": "Công cụ",
+    "browser": "trình duyệt",
+    "changed": "đã thay đổi"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -40091,6 +40329,13 @@
     "Removed": "移除",
     "Retired": "退役",
     "positions": "位置",
-    "survived": "存活"
+    "survived": "存活",
+    "Menu": "菜  单",
+    "API reference": "API 参考",
+    "Game": "游戏",
+    "Replays": "回放",
+    "Tools": "工具",
+    "browser": "浏览器",
+    "changed": "已更改"
   }
 }

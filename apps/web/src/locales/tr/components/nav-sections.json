@@ -34,9 +34,11 @@
       "description": "En çok üç işaretli topu kim tutuyor"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} oyuncuları",
       "description": "Tahkimat etkinliğinin Şöhret Puanları sıralamaları"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klanları",
       "description": "Tahkimat etkinliğinin klan sıralamaları"
     },
     "players-onslaught": {

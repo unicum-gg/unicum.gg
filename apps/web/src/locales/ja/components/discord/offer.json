@@ -4,7 +4,7 @@
   "join": "Discordに参加",
   "link": "Discordを連携",
   "own-profile": {
-    "description": "Discordを連携すると、ゲーム内の名前とサーバーの役割で私たちのサーバーに追加されます。/playerと/clanにもそこで回答します。",
+    "description": "Discordをリンクすると、ゲーム内の名前とサーバーでの役割を使って、こちらのサーバーに追加されます。そこでは/playerと/clanにも回答します。",
     "heading": "Discordで{name}として参加"
   },
   "player": {
@@ -16,7 +16,8 @@
     "tank-description": "最高Tierから表示。",
     "tank-title": "更新 2.4.2 · 50車両の変更",
     "starts": "開始",
-    "ends": "終了日"
+    "ends": "終了日",
+    "map-title": "更新 2.4.2 · 6マップを変更"
   },
   "tank": {
     "description": "各更新と各共通テストは、リリース当日に#tank-changesへ投稿されます。{tank}も含まれます。通知を受け取るには、戦車変更の役割を取得してください。",
@@ -25,5 +26,14 @@
   "events": {
     "heading": "Discordですべてのイベントを受け取る",
     "description": "すべての公式イベント、セール、更新は#eventsに投稿済みで、サーバーのイベントタブにも追加されます。そのため、開始時にDiscordからリマインダーを受け取れます。通知を受け取るにはイベントの役割を取得してください。"
+  },
+  "follow": "サーバーから{channel}をフォロー",
+  "tank-changes": {
+    "heading": "すべてのバフとナーフをDiscordで受け取る",
+    "description": "すべての更新と共通テストは、公開された当日に{channel}へ投稿されます。通知を受け取るには{role}役割を取得するか、クランのサーバーからチャンネルをフォローしてください。"
+  },
+  "map-changes": {
+    "heading": "すべてのマップ変更をDiscordで受け取る",
+    "description": "すべての更新と共通テストは、公開された当日に{channel}へ投稿されます。通知を受け取るには{role}役割を取得するか、クランのサーバーからチャンネルをフォローしてください。"
   }
 }

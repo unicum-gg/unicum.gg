@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Classifica {board}",
-  "carried-beside-a-clan-tag": "Mostrati accanto al tag di un clan. Uno stemma di classifica indica un piazzamento in una competizione: il numero riportato corrisponde alla posizione, mentre il colore indica la classifica. Le valutazioni non ne fanno ottenere alcuno, perché avere un WN8 alto non è qualcosa che un clan possa vincere.",
+  "carried-beside-a-clan-tag": "Portato accanto a un tag del clan. Un distintivo di classifica indica un posto in una competizione: il numero indica quel posto, il colore indica la classifica. Le valutazioni non ne fanno guadagnare nessuno, perché essere in alto nella classifica WN8 non è qualcosa che un clan vince.",
   "clan-badges": "Distintivi clan",
   "clan-board": {
     "name": "Primi {rank} in {board}",
     "how": "Un posto tra i primi {rank} della classifica {board}. Lo stemma resta finché il clan mantiene la posizione e viene perso quando non la mantiene più."
   },
-  "clan-overflow": "Un clan che occupa più di tre posizioni raggruppa le altre in uno stemma {plus}, in ordine dalla migliore, così che il tag resti leggibile. Passandoci sopra con il cursore ne vengono mostrati i nomi.",
+  "clan-overflow": "Un clan che occupa più di tre posti trascina il resto in un distintivo {plus}, prima i migliori, così il tag rimane leggibile. Passandoci sopra, ne mostra i nomi.",
   "featured-tournament-winner": {
     "name": "Vincitore di un torneo in evidenza",
     "how": "Lo stesso riconoscimento, ottenuto in un evento che Wargaming segnala come in evidenza. Oro anziché acciaio, esattamente come per i giocatori."
@@ -24,11 +24,11 @@
     "how": "Ha occupato un posto entro la soglia Leggenda della stagione. Conta la posizione, non il punteggio: i posti disponibili nello stesso momento sono limitati e la soglia viene valutata in base alla stagione in cui il posto è stato occupato. Viola anziché blu acciaio, lo stesso colore con cui la classifica contrassegna Leggenda."
   },
   "player-badges": "Distintivi giocatore",
-  "player-overflow": "Un giocatore che ne possiede più di tre raggruppa gli altri in uno stemma {plus}, nell’ordine indicato sopra, così che il nickname resti leggibile in una tabella. Passandoci sopra con il cursore se ne vedono i nomi e ciascuno mantiene il collegamento del proprio stemma.",
+  "player-overflow": "Un giocatore che porta più di tre distintivi trascina il resto in un distintivo {plus}, nell’ordine indicato sopra, così un nome rimane leggibile in una tabella. Passandoci sopra, ne mostra i nomi, e ciascuno mantiene il link che aveva il proprio distintivo.",
   "ranked-standings": "classifiche classificate",
   "streamer": {
     "name": "Streamer",
-    "how": "Un canale Twitch collegato all’account. Collega Twitch dal tuo profilo per confermarlo e lo stemma rimanderà al tuo canale. Viene mostrato sia quando sei in diretta sia quando non lo sei."
+    "how": "Un canale Twitch collegato all’account. Connetti Twitch al tuo profilo per confermarlo, e il distintivo rimanda al tuo canale. Mostra se sei in diretta oppure no."
   },
   "streamer-who-is-on-air": "Uno streamer in diretta mostra anche un’etichetta LIVE rossa. Questa non si ottiene e non si conserva: compare quando inizia la diretta e scompare quando finisce, quindi non viene mai raggruppata.",
   "support-subscription": "abbonamento al supporto",
@@ -36,6 +36,18 @@
     "name": "Sostenitore"
   },
   "supporter-note": "Un {link} attivo, mantenuto pubblico. I Sostenitori che scelgono di restare anonimi non hanno alcun distintivo, per loro scelta, e nemmeno una donazione una tantum ne assegna uno: il distintivo indica che l’account sta finanziando il sito al momento.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Sostenitore di Bronzo"
+    },
+    "silver": {
+      "name": "Sostenitore d’Argento"
+    },
+    "gold": {
+      "name": "Sostenitore d’Oro"
+    },
+    "how": "Il distintivo del sostenitore, nel proprio metallo, viene mostrato quando l’impegno attuale dura da {months} mesi. Cambia automaticamente con il passare dei mesi, e al passaggio del mouse indica da quanto tempo è attivo."
+  },
   "the-marks-a-player-or": "I contrassegni che un giocatore o un clan può mostrare su {NAME}, che cosa indica ciascuno e i requisiti esatti per ottenerlo.",
   "tournament-winner": {
     "name": "Vincitore del torneo",

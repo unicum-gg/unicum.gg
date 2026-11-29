@@ -34,9 +34,11 @@
       "description": "Kinél van a legtöbb háromjeles ágyú"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} játékos",
       "description": "Az Erődítmény eseményének Dicsőségpontok szerinti ranglistája"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klán",
       "description": "Az Erődítmény eseményének klánranglistája"
     },
     "players-onslaught": {
