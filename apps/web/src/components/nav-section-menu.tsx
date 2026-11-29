@@ -11,6 +11,7 @@ import { StrongholdIcon } from "@/components/icons/stronghold";
 import { ClanWarsIcon } from "@/components/icons/clan-wars";
 import { FrontlineIcon } from "@/components/icons/frontline";
 import { GrandBattleIcon } from "@/components/icons/grand-battle";
+import { RandomBattleIcon } from "@/components/icons/random-battle";
 import { regionFromPathname } from "@unicum.gg/wargaming";
 import {
   ChartLineUpIcon,
@@ -24,7 +25,6 @@ import {
   PencilRulerIcon,
   RankingIcon,
   ScalesIcon,
-  ShuffleIcon,
   StarIcon,
   TrophyIcon,
   UsersThreeIcon,
@@ -62,7 +62,7 @@ export const NAV_LINK_ICON: Record<string, ReactNode> = {
   "tank-community": <ChatsCircleIcon />,
   "tank-videos": <VideoCameraIcon />,
   "all-maps": <MapTrifoldIcon />,
-  "maps-random": <ShuffleIcon />,
+  "maps-random": <RandomBattleIcon />,
   "maps-frontline": <FrontlineIcon />,
   "maps-onslaught": <OnslaughtIcon />,
   "maps-onslaught-night": <MoonStarsIcon />,
