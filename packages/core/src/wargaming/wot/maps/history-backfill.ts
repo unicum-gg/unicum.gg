@@ -232,33 +232,38 @@ export async function backfillMapHistory({
       for (const arenaId of prev.keys()) {
         if (!maps.has(arenaId)) changes.push(presence(arenaId, false));
       }
-      for (const { arenaId, change } of visuals.get(gameVersion) ?? []) {
-        // A map this version did not define, or one the history does not
-        // follow (no name), has no page to carry the row.
-        if (!maps.has(arenaId) || !prev.has(arenaId)) continue;
-        const row = (field: string, next: string) =>
-          changes.push({ arenaId, gameVersion, capturedAt, field, previous: null, next });
-        // An index written before the relief and objects were measured carries
-        // neither, which reads as nothing measured rather than as a failure.
-        if (change.relief) row(MAP_RELIEF_FIELD, JSON.stringify(change.relief));
-        if (change.objects) row(MAP_OBJECTS_FIELD, JSON.stringify(change.objects));
-        if (change.aspects?.length) row(MAP_VISUALS_FIELD, JSON.stringify(change.aspects));
-        if (change.through) {
-          row(MAP_VISUAL_SPAN_FIELD, JSON.stringify({ from: change.from, through: change.through }));
-        }
-        if (change.minimap) {
-          changes.push({
-            arenaId,
-            gameVersion,
-            capturedAt,
-            field: MAP_MINIMAP_FIELD,
-            previous: change.minimap.before,
-            next: change.minimap.after,
-          });
-        }
-      }
-      await insertChunked(changes, (chunk) => db.insert(mapChanges).values(chunk));
     }
+    // Unlike the definitions, a look change is measured on its own and needs no
+    // previous version here, so it is recorded on the first version too: 0.7.4,
+    // the oldest one with anything to diff, is also the update that repainted
+    // ten minimaps, and skipping it left a reader going from the 0.7.0 drawing
+    // to a row whose "before" was a different one.
+    for (const { arenaId, change } of visuals.get(gameVersion) ?? []) {
+      // A map this version did not define, or one the history does not
+      // follow (no name), has no page to carry the row.
+      if (!maps.has(arenaId) || (prev && !prev.has(arenaId))) continue;
+      const row = (field: string, next: string) =>
+        changes.push({ arenaId, gameVersion, capturedAt, field, previous: null, next });
+      // An index written before the relief and objects were measured carries
+      // neither, which reads as nothing measured rather than as a failure.
+      if (change.relief) row(MAP_RELIEF_FIELD, JSON.stringify(change.relief));
+      if (change.objects) row(MAP_OBJECTS_FIELD, JSON.stringify(change.objects));
+      if (change.aspects?.length) row(MAP_VISUALS_FIELD, JSON.stringify(change.aspects));
+      if (change.through) {
+        row(MAP_VISUAL_SPAN_FIELD, JSON.stringify({ from: change.from, through: change.through }));
+      }
+      if (change.minimap) {
+        changes.push({
+          arenaId,
+          gameVersion,
+          capturedAt,
+          field: MAP_MINIMAP_FIELD,
+          previous: change.minimap.before,
+          next: change.minimap.after,
+        });
+      }
+    }
+    await insertChunked(changes, (chunk) => db.insert(mapChanges).values(chunk));
 
     // One snapshot per map per version, not just the final state. It is what
     // lets a reader be told what a map looked like at a given update, it keeps
