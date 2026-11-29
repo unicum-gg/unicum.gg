@@ -2,6 +2,7 @@ import { PortalCalendarMissingError, PortalChallengeError, REGIONS } from "@unic
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { createStallAlert } from "@unicum.gg/core/cron/stall-alert";
 import { capturePortalEvents } from "./capture";
+import { checkMonthlyArticles } from "./article-check";
 import { captureMonthlyEvents, monthsAround } from "./monthly";
 import { portalEventsPublishingEnabled, publishPortalEvents } from "./publish";
 import { publishMonthlyEvents } from "./publish-monthly";
@@ -71,6 +72,14 @@ export function startPortalEventsCron(): void {
     scheduleCron("portal-events-cron", SCHEDULE, async () => {
       const counts = await captureAllPortalEvents();
       console.log("[portal-events-cron] captured", counts);
+      // Before publishing, which links an article only once it answers.
+      await Promise.all(
+        REGIONS.map((region) =>
+          checkMonthlyArticles(region).catch((err) =>
+            console.error(`[portal-events-cron] ${region} article check failed:`, err),
+          ),
+        ),
+      );
       if (!publishing) return;
       // The widget first: an entry both sources carry is the widget's, and
       // the monthly pass skips whatever the widget already published.

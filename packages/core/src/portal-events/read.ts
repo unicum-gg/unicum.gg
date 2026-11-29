@@ -110,7 +110,9 @@ export async function readPortalCalendar(region: Region): Promise<PortalCalendar
     start: row.startAt,
     end: row.endAt,
     allDay: false,
-    link: row.link,
+    // The banner is read from the article and stays null until it answers:
+    // the widget carries entries whose article is still a draft (a 404).
+    link: row.banner === null ? null : row.link,
     // `''` records an article without one, which is no banner to a reader.
     banner: row.banner || null,
     thumbnail: row.thumbnail,
@@ -142,7 +144,9 @@ export async function readPortalCalendar(region: Region): Promise<PortalCalendar
       start,
       end,
       allDay: true,
-      link: row.link,
+      // Only once the article answers (`checkMonthlyArticles`): the editors
+      // link articles still in draft.
+      link: row.articleAnswers ? row.link : null,
       banner: absoluteImage(row.image),
       thumbnail: null,
       discordEventId: null,

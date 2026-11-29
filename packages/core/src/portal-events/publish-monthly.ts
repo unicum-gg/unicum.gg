@@ -7,11 +7,10 @@ import {
   portalMonthlyEventsByRegion,
   type PortalMonthlyEventRow,
 } from "@unicum.gg/shared";
-import { REGIONS, WargamingHttpError, type Region } from "@unicum.gg/wargaming";
+import { REGIONS, type Region } from "@unicum.gg/wargaming";
 import { and, eq, gte, isNull } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { botFetch } from "@unicum.gg/core/discord";
-import { wg } from "@unicum.gg/core/wargaming/client";
 import { clamp } from "@unicum.gg/core/discord/announce";
 import {
   calendarUrlForRegions,
@@ -21,7 +20,6 @@ import {
 } from "./discord";
 import { bannerImage, EVENT_ACTIVE } from "./publish";
 import { sameEntry, titleKey } from "./article-slug";
-import { paced, readPastChallenge } from "./paced";
 
 /**
  * The monthly articles' entries as Discord scheduled events, all-day.
@@ -57,9 +55,11 @@ type MonthlyGroup = {
   rows: { region: Region; row: PortalMonthlyEventRow }[];
   /** Each region's dates, from its latest article. */
   spans: Map<Region, PortalMonthlyEventRow>;
-  /** The lead's article when it answers, null while it is a draft (or has none). */
-  article: string | null;
 };
+
+/** The lead's article once it answers (`checkMonthlyArticles`), null while it
+ * is a draft or unchecked: an event never sends a reader to a 404. */
+const article = (group: MonthlyGroup) => (group.lead.articleAnswers ? group.lead.link : null);
 
 /** The entries to publish: open, of a published kind, not already a widget
  * entry, one per entry across regions and months. */
@@ -108,7 +108,6 @@ async function readMonthlyGroups(now: Date): Promise<{ groups: MonthlyGroup[]; t
         lead: row,
         rows: [],
         spans: new Map(),
-        article: null,
         from: row.startDate,
         to: row.endDate,
       };
@@ -178,7 +177,7 @@ function eventDescription(group: MonthlyGroup): string {
   ];
   if (text) lines.push("", text);
   lines.push("", "Source: WoT Monthly");
-  if (group.article) lines.push(group.article);
+  if (article(group)) lines.push(article(group)!);
   lines.push("", `Every event, day by day: ${calendarUrlForRegions(group.regions)}`);
   return clamp(lines.join("\n"), EVENT_LIMITS.description);
 }
@@ -186,14 +185,14 @@ function eventDescription(group: MonthlyGroup): string {
 function eventHash(group: MonthlyGroup, now: Date): string {
   const { end } = window(group, now);
   return createHash("sha1")
-    .update([eventName(group), eventDescription(group), days(group).first, end.toISOString(), group.article ?? "", group.regions.join()].join("|"))
+    .update([eventName(group), eventDescription(group), days(group).first, end.toISOString(), article(group) ?? "", group.regions.join()].join("|"))
     .digest("hex");
 }
 
 function eventBody(group: MonthlyGroup, now: Date, opts: { image?: string | null; started?: boolean } = {}) {
   const { start, end } = window(group, now);
   // An entry with no page to send to is located at our calendar, which has it.
-  const location = group.article ?? calendarUrlForRegions(group.regions);
+  const location = article(group) ?? calendarUrlForRegions(group.regions);
   return {
     name: eventName(group),
     description: eventDescription(group),
@@ -204,24 +203,6 @@ function eventBody(group: MonthlyGroup, now: Date, opts: { image?: string | null
     scheduled_end_time: end.toISOString(),
     ...(opts.image ? { image: opts.image } : {}),
   };
-}
-
-/**
- * Whether an article answers: true, false on a 404, null when the portal could
- * not tell (the shield, a timeout). The December 2026 articles linked Winter
- * Raid, the Tankmas stream and the AMD Winter Invitational to pages still in
- * draft, and the events sent readers to a 404.
- */
-async function articleAnswers(region: Region, link: string): Promise<boolean | null> {
-  try {
-    await paced();
-    await readPastChallenge(() => wg.region(region).portal.events.articleImage({ link }));
-    return true;
-  } catch (err) {
-    if (err instanceof WargamingHttpError && err.status === 404) return false;
-    console.warn(`[portal-monthly] ${region} article ${link}:`, err);
-    return null;
-  }
 }
 
 async function updateRows(
@@ -278,22 +259,8 @@ export async function publishMonthlyEvents({ dry = false }: { dry?: boolean } = 
       const extras = [
         ...new Set(group.rows.map(({ row }) => row.discordEventId).filter((id) => id && id !== existing)),
       ] as string[];
-      const synced = (hash: string) =>
-        existing && !extras.length && group.rows.every(({ row }) => row.discordSyncedHash === hash);
-      // Written with the article first: an event already synced that way is
-      // left alone without asking the portal anything.
-      group.article = group.lead.link;
-      if (synced(eventHash(group, now))) continue;
-      if (group.lead.link) {
-        const region = group.rows.find(({ row }) => row === group.lead)!.region;
-        const answers = await articleAnswers(region, group.lead.link);
-        // Unknown is not "missing": asked again next run rather than flipping
-        // the event to the calendar and back.
-        if (answers === null) continue;
-        if (!answers) group.article = null;
-      }
       const hash = eventHash(group, now);
-      if (synced(hash)) continue;
+      if (existing && !extras.length && group.rows.every(({ row }) => row.discordSyncedHash === hash)) continue;
       if (dry) for (const id of extras) log.push(`delete monthly event ${id}: merged into ${existing}`);
       const body = eventBody(group, now);
       if (dry) {

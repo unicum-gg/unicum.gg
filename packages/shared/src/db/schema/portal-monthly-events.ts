@@ -1,4 +1,5 @@
 import {
+  boolean,
   date,
   index,
   integer,
@@ -52,6 +53,9 @@ export function makePortalMonthlyEventsTable(region: string) {
       image: text("image"),
       /** The "learn more" link, when the entry has one. */
       link: text("link"),
+      /** Whether the link answers: null until asked, false on a 404 (an
+       * article still in draft), true once it does. Nothing links it before. */
+      articleAnswers: boolean("article_answers"),
       firstSeenAt: timestamp("first_seen_at", { withTimezone: true })
         .notNull()
         .defaultNow(),
