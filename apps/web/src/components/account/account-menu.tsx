@@ -55,14 +55,15 @@ export const SIDEBAR_ROW =
  * the account row, rather than a rounded card floating over the links. Flush on
  * the row, square, ruled on top like the row is, and its entries drawn as the
  * sidebar's own link rows (height, inset, icon size, the muted ink that lights
- * up under the pointer). A pixel wider than the row, with a right rule of its
- * own: the row stops at the column's border, so a menu its width covered the
- * links up to that border and left the line missing beside itself. Set on the
+ * up under the pointer). Exactly the row's width, with a right rule of its own:
+ * the row is laid out at the column's full 288px, border included (the column
+ * clips it), so the menu's last pixel is the column's border and its rule
+ * redraws that line where the menu covers it. Set on the
  * content and reaching the entries through it, so the strip's menu, which is a
  * card, keeps its look.
  */
 const SIDEBAR_MENU = cn(
-  "w-[calc(var(--radix-dropdown-menu-trigger-width)_+_1px)] rounded-none border-t border-r border-fd-border bg-fd-background p-0 py-1 shadow-none ring-0 data-open:zoom-in-100 data-closed:zoom-out-100",
+  "w-(--radix-dropdown-menu-trigger-width) rounded-none border-t border-r border-fd-border bg-fd-background p-0 py-1 shadow-none ring-0 data-open:zoom-in-100 data-closed:zoom-out-100",
   "[&_[role=menuitem]]:h-9 [&_[role=menuitem]]:gap-3 [&_[role=menuitem]]:rounded-none [&_[role=menuitem]]:px-4 [&_[role=menuitem]]:font-medium [&_[role=menuitem]]:text-fd-muted-foreground",
   "[&_[role=menuitem]:focus]:bg-fd-secondary/20! [&_[role=menuitem]:focus]:text-fd-foreground! [&_[role=menuitem]_svg]:size-[18px]!",
   "[&_[role=menuitem][data-inset]]:pl-[46px]",
