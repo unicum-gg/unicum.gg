@@ -13,5 +13,6 @@
   "offline": "Obrazovka při odpojení",
   "offline-hint": "Zobrazuje se na vašem kanálu, když nevysíláte.",
   "offline-qr": "Obrazovka při odpojení s QR kódem",
-  "offline-qr-hint": "Stejná verze s QR kódem, který lze naskenovat. Používejte ji pouze na této obrazovce, protože ve video streamu komprese znemožní QR kód přečíst."
+  "offline-qr-hint": "Stejná verze s QR kódem, který lze naskenovat. Používejte ji pouze na této obrazovce, protože ve video streamu komprese znemožní QR kód přečíst.",
+  "og-subtitle": "Překryv streamu, panel a obrazovka při odpojení"
 }

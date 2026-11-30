@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks {mode}-klanrangliste ({region})",
-  "description": "Klanplaceringer for {name} i {region} for {mode}, World of Tanks’ konkurrenceprægede rangerede spiltilstand med 7 mod 7: hvilke klaner havde flest spillere på sæsonens rangliste, og hvor mange af dem nåede den højeste placering."
+  "description": "Klanplaceringer for {name} i {region} for {mode}, World of Tanks’ konkurrenceprægede rangerede spiltilstand med 7 mod 7: hvilke klaner havde flest spillere på sæsonens rangliste, og hvor mange af dem nåede den højeste placering.",
+  "og-title": "Bedste klaner i {mode}",
+  "og-subtitle": "Placeringer for klaner i {region} denne sæson"
 }

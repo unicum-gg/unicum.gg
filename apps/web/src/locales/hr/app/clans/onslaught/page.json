@@ -1,4 +1,6 @@
 {
   "title": "Ljestvica klanova za način {mode} u igri World of Tanks ({region})",
-  "description": "Poredak klanova za {name} {region} i način {mode}, natjecateljski način igre 7 na 7 u igri World of Tanks: koji su klanovi postavili najviše igrača na sezonsku ljestvicu i koliko ih je dosegnulo najviši rang."
+  "description": "Poredak klanova za {name} {region} i način {mode}, natjecateljski način igre 7 na 7 u igri World of Tanks: koji su klanovi postavili najviše igrača na sezonsku ljestvicu i koliko ih je dosegnulo najviši rang.",
+  "og-title": "Najbolji klanovi u načinu {mode}",
+  "og-subtitle": "Poredak klanova za {region} ove sezone"
 }

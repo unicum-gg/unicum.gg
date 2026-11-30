@@ -4,5 +4,7 @@
   "live-one": "{count} tournoi ouvert ou en cours sur {region} en ce moment,",
   "no-live": "Des tournois ont lieu sur {region} tous les jours,",
   "title": "{tournaments} dans World of Tanks",
-  "what-you-find": "allant des classements 1v1 avec de l’or à la clé aux championnats de clans offrant des récompenses en argent réel. Tableaux et scores complets, ainsi que l’effectif et le camp de départ de chaque équipe, carte par carte."
+  "what-you-find": "allant des classements 1v1 avec de l’or à la clé aux championnats de clans offrant des récompenses en argent réel. Tableaux et scores complets, ainsi que l’effectif et le camp de départ de chaque équipe, carte par carte.",
+  "meta-title": "World of Tanks {tournaments} ({region})",
+  "og-subtitle": "Tableaux, effectifs et résultats de {region}"
 }

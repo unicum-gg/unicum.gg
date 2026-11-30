@@ -13,5 +13,6 @@
   "offline": "Offline képernyő",
   "offline-hint": "A csatornádon jelenik meg, amikor nem streamelsz.",
   "offline-qr": "Offline képernyő QR-kóddal",
-  "offline-qr-hint": "Ugyanez beolvasható QR-kóddal. Csak ezen a képernyőn használd: a videostreamen belül a tömörítés olvashatatlanná teszi a QR-kódot."
+  "offline-qr-hint": "Ugyanez beolvasható QR-kóddal. Csak ezen a képernyőn használd: a videostreamen belül a tömörítés olvashatatlanná teszi a QR-kódot.",
+  "og-subtitle": "Streamátfedés, panel és offline képernyő"
 }

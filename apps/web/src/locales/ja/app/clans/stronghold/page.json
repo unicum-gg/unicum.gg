@@ -1,4 +1,6 @@
 {
   "title": "{tier}クラン上位（{region}地域）",
-  "description": "{region}地域の{tier}クランランキング。SR（小競り合いレーティング）、ELO、戦闘数、勝率の順に表示します。最低{battles}戦。"
+  "description": "{region}地域の{tier}クランランキング。SR（小競り合いレーティング）、ELO、戦闘数、勝率の順に表示します。最低{battles}戦。",
+  "og-title": "Tier {tier}の上位クラン",
+  "og-subtitle": "SR、Elo、勝率による{region}のランキング"
 }

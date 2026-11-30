@@ -13,5 +13,6 @@
   "offline": "Frakopla skjerm",
   "offline-hint": "Vises på kanalen din mens du ikke strømmer.",
   "offline-qr": "Frakopla skjerm med QR-kode",
-  "offline-qr-hint": "Det samme med en QR-kode som kan skannes. Begrens den til denne skjermen: Inne i videostrømmen gjør komprimering en QR-kode uleselig."
+  "offline-qr-hint": "Det samme med en QR-kode som kan skannes. Begrens den til denne skjermen: Inne i videostrømmen gjør komprimering en QR-kode uleselig.",
+  "og-subtitle": "Stream-overlegg, panel og frakopla skjerm"
 }

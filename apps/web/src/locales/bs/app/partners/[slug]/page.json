@@ -13,5 +13,6 @@
   "offline": "Ekran van mreže",
   "offline-hint": "Prikazuje se na vašem kanalu dok ne strimujete.",
   "offline-qr": "Ekran van mreže s QR kodom",
-  "offline-qr-hint": "Isti ekran s QR kodom koji se može skenirati. Koristite ga samo na ovom ekranu, jer kompresija unutar video prenosa čini QR kod nemogućim za pročitano."
+  "offline-qr-hint": "Isti ekran s QR kodom koji se može skenirati. Koristite ga samo na ovom ekranu, jer kompresija unutar video prenosa čini QR kod nemogućim za pročitano.",
+  "og-subtitle": "Prekrivanje prijenosa, panel i ekran van mreže"
 }

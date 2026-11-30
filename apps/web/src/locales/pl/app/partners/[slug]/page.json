@@ -13,5 +13,6 @@
   "offline": "Ekran odłączonego kanału",
   "offline-hint": "Wyświetlane na Twoim kanale, gdy nie prowadzisz transmisji.",
   "offline-qr": "Ekran odłączonego kanału z kodem QR",
-  "offline-qr-hint": "Ta sama wersja z kodem QR do zeskanowania. Używaj jej tylko na tym ekranie, ponieważ wewnątrz filmu kompresja sprawia, że kod QR staje się nieczytelny."
+  "offline-qr-hint": "Ta sama wersja z kodem QR do zeskanowania. Używaj jej tylko na tym ekranie, ponieważ wewnątrz filmu kompresja sprawia, że kod QR staje się nieczytelny.",
+  "og-subtitle": "Nakładka transmisji, panel i odłączony ekran"
 }

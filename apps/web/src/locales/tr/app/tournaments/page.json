@@ -4,5 +4,7 @@
   "live-one": "Şu anda {region} bölgesinde {count} turnuva açık veya oynanıyor,",
   "no-live": "Turnuvalar {region} bölgesinde her gün düzenlenir,",
   "title": "World of Tanks’taki {tournaments}",
-  "what-you-find": "altın için oynanan 1’e 1 liderlik tablolarından para ödüllü klan şampiyonalarına kadar. Tam fikstürler ve skorlar, kadrosuyla birlikte her takım ve harita harita başladığı taraf."
+  "what-you-find": "altın için oynanan 1’e 1 liderlik tablolarından para ödüllü klan şampiyonalarına kadar. Tam fikstürler ve skorlar, kadrosuyla birlikte her takım ve harita harita başladığı taraf.",
+  "meta-title": "World of Tanks {tournaments} ({region})",
+  "og-subtitle": "{region} turnuva tabloları, kadroları ve sonuçları"
 }

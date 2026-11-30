@@ -1,4 +1,6 @@
 {
   "title": "قائمة المتصدرين لعشائر World of Tanks {maneuvers} ({region})",
-  "description": "ترتيب عشائر {name} في {region} لـ {maneuvers}، حدث المعقل المتكرر لعشائر World of Tanks، مصنّف حسب نقاط الشهرة، مع توضيح عدد النقاط اللازم حاليًا للاحتفاظ بمركز يحصل على مكافأة."
+  "description": "ترتيب عشائر {name} في {region} لـ {maneuvers}، حدث المعقل المتكرر لعشائر World of Tanks، مصنّف حسب نقاط الشهرة، مع توضيح عدد النقاط اللازم حاليًا للاحتفاظ بمركز يحصل على مكافأة.",
+  "og-title": "أفضل عشائر {maneuvers}",
+  "og-subtitle": "ترتيب نقاط الشهرة في {region}"
 }

@@ -3,13 +3,17 @@
     "intro": "Alle {count} Schlachtfelder in World of Tanks. Filtere nach Tarnung und Spielmodus und öffne dann eine Karte, um ihre Minikarte, Größe sowie die Basisflaggen und Startpunkte für jeden Modus anzuzeigen.",
     "title": "Alle Karten in World of Tanks ({region}), jedes Schlachtfeld",
     "description": "Durchsuche alle Karten in World of Tanks in der Region {region}: Minikarten, Größe, Tarnung und unterstützte Spielmodi sowie Basisflaggen und Startpunkte für jeden Modus.",
-    "heading": "Alle <accent>Karten</accent>"
+    "heading": "Alle <accent>Karten</accent>",
+    "og-title": "Alle Karten",
+    "og-subtitle": "Minikarten, Basen und Startpunkte jeder Arena ({region})"
   },
   "battle-type": {
     "intro": "Die {count} Karten in World of Tanks für {type}, {blurb}. Öffne eine Karte, um ihre Minikarte, Größe sowie die Basisflaggen und Startpunkte für jeden Modus anzuzeigen.",
     "title": "World of Tanks-Karten für {type} ({region}), jedes Schlachtfeld in der Rotation",
     "description": "Alle Karten in World of Tanks aus der Rotation für {type} in der Region {region}: Minikarten, Größe, Tarnung und unterstützte Spielmodi sowie Basisflaggen und Startpunkte.",
-    "heading": "{type} <accent>Karten</accent>"
+    "heading": "{type} <accent>Karten</accent>",
+    "og-title": "{type}-Karten",
+    "og-subtitle": "Minikarten, Basen und Startpunkte jeder Arena ({region})"
   },
   "blurbs": {
     "random": "die Standard-15-gegen-15-Rotation",

@@ -13,5 +13,6 @@
   "offline": "Tela offline",
   "offline-hint": "Exibido no seu canal enquanto você não estiver transmitindo.",
   "offline-qr": "Tela offline com código QR",
-  "offline-qr-hint": "A mesma, com um código QR escaneável. Mantenha-o apenas nesta tela: dentro do vídeo da transmissão, a compressão torna um código QR ilegível."
+  "offline-qr-hint": "A mesma, com um código QR escaneável. Mantenha-o apenas nesta tela: dentro do vídeo da transmissão, a compressão torna um código QR ilegível.",
+  "og-subtitle": "Sobreposição de stream, painel e tela offline"
 }

@@ -1,4 +1,6 @@
 {
   "title": "Schimbări ale hărților World of Tanks ({region}), refaceri după actualizare",
-  "description": "Fluxul {name} {region} cu fiecare schimbare de hartă World of Tanks: zone de joc redimensionate, baze și puncte de apariție mutate, moduri de joc adăugate și eliminate, hărți adăugate și scoase, actualizare după actualizare, direct din clientul jocului."
+  "description": "Fluxul {name} {region} cu fiecare schimbare de hartă World of Tanks: zone de joc redimensionate, baze și puncte de apariție mutate, moduri de joc adăugate și eliminate, hărți adăugate și scoase, actualizare după actualizare, direct din clientul jocului.",
+  "og-title": "Schimbări ale hărților",
+  "og-subtitle": "Schimbări ale hărților din {region}, actualizare cu actualizare"
 }

@@ -1,4 +1,6 @@
 {
   "title": "Cele mai bune clanuri de nivel {tier} ({region})",
-  "description": "Clasamentul clanurilor de nivel {tier} din {region}. Clasat după SR (rating de încăierări), ELO, bătălii și rată de victorii. Minimum {battles} bătălii."
+  "description": "Clasamentul clanurilor de nivel {tier} din {region}. Clasat după SR (rating de încăierări), ELO, bătălii și rată de victorii. Minimum {battles} bătălii.",
+  "og-title": "Cele mai bune clanuri de nivel {tier}",
+  "og-subtitle": "Clasamentul din {region} după SR, Elo și rata victoriilor"
 }

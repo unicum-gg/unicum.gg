@@ -3,13 +3,17 @@
     "intro": "Všech {count} bitevních arén ve World of Tanks. Filtrujte podle typu kamufláže a herního režimu, poté otevřete mapu a zobrazte její minimapu, rozměry, vlajky základen a místa nasazení pro jednotlivé režimy.",
     "title": "Všechny mapy World of Tanks ({region}), každá bitevní aréna",
     "description": "Procházejte všechny mapy World of Tanks na serveru {region}: minimapy, rozměry, typy kamufláže a podporované herní režimy včetně vlajek základen a míst nasazení pro jednotlivé režimy.",
-    "heading": "Všechny <accent>mapy</accent>"
+    "heading": "Všechny <accent>mapy</accent>",
+    "og-title": "Všechny mapy",
+    "og-subtitle": "Minimapy, základny a startovní pozice každé arény ({region})"
   },
   "battle-type": {
     "intro": "Přehled všech {count} map World of Tanks pro režim {type}: {blurb}. Otevřete mapu a zobrazte její minimapu, rozměry, vlajky základen a místa nasazení pro jednotlivé režimy.",
     "title": "Mapy World of Tanks pro režim {type} ({region}), všechny arény v rotaci",
     "description": "Všechny mapy World of Tanks v rotaci pro režim {type} na serveru {region}: minimapy, rozměry, typy kamufláže a podporované herní režimy včetně vlajek základen a míst nasazení.",
-    "heading": "{type} <accent>mapy</accent>"
+    "heading": "{type} <accent>mapy</accent>",
+    "og-title": "Mapy typu {type}",
+    "og-subtitle": "Minimapy, základny a startovní pozice každé arény ({region})"
   },
   "blurbs": {
     "random": "standardní rotace 15v15",

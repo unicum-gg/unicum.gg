@@ -13,5 +13,6 @@
   "offline": "Zaslon kada niste u igri",
   "offline-hint": "Prikazuje se na vašem kanalu dok ne emitirate.",
   "offline-qr": "Zaslon kada niste u igri s QR kodom",
-  "offline-qr-hint": "Isti zaslon sa skenirajućim QR kodom. Koristite ga samo na ovom zaslonu, jer kompresija unutar videos­treama čini QR kod nečitljivim."
+  "offline-qr-hint": "Isti zaslon sa skenirajućim QR kodom. Koristite ga samo na ovom zaslonu, jer kompresija unutar videos­treama čini QR kod nečitljivim.",
+  "og-subtitle": "Prekrivanje streama, panel i zaslon kad nisi u igri"
 }

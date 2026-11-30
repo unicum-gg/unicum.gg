@@ -1,4 +1,6 @@
 {
   "title": "World of Tanksin {mode}-pelimuodon klaanien tulostaulukko ({region})",
-  "description": "Palvelimen {name} alueen {region} klaanien sijoitukset pelimuodossa {mode}, World of Tanksin kilpailullisessa rankatussa 7v7-pelimuodossa: mitkä klaanit saivat eniten pelaajia kauden tulostaulukkoon ja kuinka moni niistä saavutti parhaan sijoitusluokan."
+  "description": "Palvelimen {name} alueen {region} klaanien sijoitukset pelimuodossa {mode}, World of Tanksin kilpailullisessa rankatussa 7v7-pelimuodossa: mitkä klaanit saivat eniten pelaajia kauden tulostaulukkoon ja kuinka moni niistä saavutti parhaan sijoitusluokan.",
+  "og-title": "Parhaat klaanit pelimuodossa {mode}",
+  "og-subtitle": "{region}-alueen klaanien sijoitukset tällä kaudella"
 }

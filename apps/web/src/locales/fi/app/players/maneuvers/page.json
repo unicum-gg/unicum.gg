@@ -1,4 +1,6 @@
 {
   "title": "World of Tanksin {maneuvers}-pelaajatulostaulukko ({region})",
-  "description": "{name} {region}-alueen pelaajasijoitukset {maneuvers}-tapahtumassa, World of Tanksin toistuvassa Linnoitus-klaanitapahtumassa, rankattuina Mainepisteiden mukaan. Mukana myös, kuinka monta pistettä palkitun sijoituksen säilyttäminen tällä hetkellä vaatii."
+  "description": "{name} {region}-alueen pelaajasijoitukset {maneuvers}-tapahtumassa, World of Tanksin toistuvassa Linnoitus-klaanitapahtumassa, rankattuina Mainepisteiden mukaan. Mukana myös, kuinka monta pistettä palkitun sijoituksen säilyttäminen tällä hetkellä vaatii.",
+  "og-title": "Parhaat pelaajat pelimuodossa {maneuvers}",
+  "og-subtitle": "{region}-alueen mainepisteiden sijoitukset"
 }

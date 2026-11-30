@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks {maneuvers} ранг-листа igrača ({region})",
-  "description": "Пласман igrača за {name}, {region}, за {maneuvers}, периодични klanski događaj Утврђење у игри World of Tanks, рангиран према Poeni slave, уз податак колико је бодова тренутно потребно за задржавање награђеног места."
+  "description": "Пласман igrača за {name}, {region}, за {maneuvers}, периодични klanski događaj Утврђење у игри World of Tanks, рангиран према Poeni slave, уз податак колико је бодова тренутно потребно за задржавање награђеног места.",
+  "og-title": "Najbolji igrači u {maneuvers}",
+  "og-subtitle": "Пласман poena slave za {region}"
 }

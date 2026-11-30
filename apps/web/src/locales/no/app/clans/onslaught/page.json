@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks-rangering for klaner i {mode} ({region})",
-  "description": "{name} {region}-rangering for klaner i {mode}, den konkurransepregede rangerte 7-mot-7-modusen i World of Tanks: hvilke klaner fikk flest spillere på sesongens tavle, og hvor mange av dem nådde topp-plasseringen."
+  "description": "{name} {region}-rangering for klaner i {mode}, den konkurransepregede rangerte 7-mot-7-modusen i World of Tanks: hvilke klaner fikk flest spillere på sesongens tavle, og hvor mange av dem nådde topp-plasseringen.",
+  "og-title": "Beste klaner i {mode}",
+  "og-subtitle": "Rangering for klaner i {region} denne sesongen"
 }

@@ -1,4 +1,6 @@
 {
   "title": "Ranking klanów World of Tanks {maneuvers} ({region})",
-  "description": "{name}, klasyfikacja klanów regionu {region} dla {maneuvers}, cyklicznego klanowego wydarzenia Twierdzy w World of Tanks, według Punktów sławy, wraz z informacją, ile punktów obecnie potrzeba do utrzymania nagradzanego miejsca."
+  "description": "{name}, klasyfikacja klanów regionu {region} dla {maneuvers}, cyklicznego klanowego wydarzenia Twierdzy w World of Tanks, według Punktów sławy, wraz z informacją, ile punktów obecnie potrzeba do utrzymania nagradzanego miejsca.",
+  "og-title": "Najlepsze klany w {maneuvers}",
+  "og-subtitle": "Klasyfikacja Punktów sławy regionu {region}"
 }

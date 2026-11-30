@@ -13,5 +13,6 @@
   "offline": "Ekrāns stāvoklim “nav spēlē”",
   "offline-hint": "Tiek rādīts jūsu kanālā, kamēr nestraumējat.",
   "offline-qr": "Ekrāns stāvoklim “nav spēlē” ar QR kodu",
-  "offline-qr-hint": "Tas pats ar noskenējamu QR kodu. Izmantojiet to tikai šajā ekrānā, jo video straumes kompresija padara QR kodu neiespējamu lasīt."
+  "offline-qr-hint": "Tas pats ar noskenējamu QR kodu. Izmantojiet to tikai šajā ekrānā, jo video straumes kompresija padara QR kodu neiespējamu lasīt.",
+  "og-subtitle": "Straumes pārklājums, panelis un ekrāns, kad nav spēlē"
 }

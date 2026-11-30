@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks kopienas tanku vērtējumi ({region}), labākie un pārvērtētākie tanki",
-  "description": "{name} {region} kopienas vērtējumi: katrs World of Tanks transportlīdzeklis novērtēts piecu punktu skalā no spēlētājiem, kuriem tas patiešām pieder, ar atšķirību starp kopienas viedokli par tanku un tā uzvaru procentu. To var vērtēt tikai konti ar īstām kaujām ar šo tanku."
+  "description": "{name} {region} kopienas vērtējumi: katrs World of Tanks transportlīdzeklis novērtēts piecu punktu skalā no spēlētājiem, kuriem tas patiešām pieder, ar atšķirību starp kopienas viedokli par tanku un tā uzvaru procentu. To var vērtēt tikai konti ar īstām kaujām ar šo tanku.",
+  "og-title": "Kopienas tanku vērtējumi",
+  "og-subtitle": "{region} tanki, ko novērtējuši spēlētāji, kuriem tie pieder"
 }

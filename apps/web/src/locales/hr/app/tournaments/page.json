@@ -4,5 +4,7 @@
   "live-one": "{count} turnir trenutačno je otvoren ili se igra na regiji {region},",
   "no-live": "Turniri se na regiji {region} održavaju svaki dan,",
   "title": "{tournaments} u igri World of Tanks",
-  "what-you-find": "od ljestvica 1 na 1 za zlato do prvenstava klanova za novčane nagrade. Potpune tablice i rezultati, svaki tim sa svojim sastavom i stranom na kojoj je započeo, kartu po kartu."
+  "what-you-find": "od ljestvica 1 na 1 za zlato do prvenstava klanova za novčane nagrade. Potpune tablice i rezultati, svaki tim sa svojim sastavom i stranom na kojoj je započeo, kartu po kartu.",
+  "meta-title": "World of Tanks {tournaments} ({region})",
+  "og-subtitle": "Skupine, sastavi i rezultati za {region}"
 }

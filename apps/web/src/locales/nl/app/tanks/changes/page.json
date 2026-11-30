@@ -1,4 +1,6 @@
 {
   "title": "Wijzigingen in World of Tanks ({region}), buffs en nerfs voor Tanks per update",
-  "description": "De {region}-feed van {name} met elke wijziging aan de eigenschappen van Tanks in World of Tanks: buffs en nerfs voor vuurkracht, mobiliteit, overlevingsvermogen en camouflage die Wargaming update na update doorvoert, rechtstreeks uit de gameclient."
+  "description": "De {region}-feed van {name} met elke wijziging aan de eigenschappen van Tanks in World of Tanks: buffs en nerfs voor vuurkracht, mobiliteit, overlevingsvermogen en camouflage die Wargaming update na update doorvoert, rechtstreeks uit de gameclient.",
+  "og-title": "Tankverbeteringen en nerfs",
+  "og-subtitle": "Wijzigingen in kenmerken in {region}, per update"
 }

@@ -968,7 +968,12 @@
     "changed": "تم التغيير",
     "Avg. rating points": "متوسط نقاط التقييم",
     "Rank": "الترتيب",
-    "Rating points": "نقاط التقييم"
+    "Rating points": "نقاط التقييم",
+    "Map changes": "تغييرات الخرائط",
+    "Tank economics": "اقتصاد الدبابات",
+    "World of Tanks": "World of Tanks",
+    "reworks": "إعادة التصميم",
+    "rosters": "قوائم اللاعبين"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -1940,7 +1945,12 @@
     "changed": "зменена",
     "Avg. rating points": "Сяр. рэйтынгавыя ачкі",
     "Rank": "Месца",
-    "Rating points": "Рэйтынгавыя ачкі"
+    "Rating points": "Рэйтынгавыя ачкі",
+    "Map changes": "Змены карт",
+    "Tank economics": "Эканоміка танкаў",
+    "World of Tanks": "World of Tanks",
+    "reworks": "перапрацоўкі",
+    "rosters": "склады"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3128,7 +3138,12 @@
     "browser": "браузър",
     "changed": "променен",
     "Avg. rating points": "Средни рейтингови точки",
-    "Rating points": "Рейтингови точки"
+    "Rating points": "Рейтингови точки",
+    "Map changes": "Промени по картите",
+    "Tank economics": "Икономика на танковете",
+    "World of Tanks": "World of Tanks",
+    "reworks": "преработки",
+    "rosters": "състави"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4108,7 +4123,12 @@
     "changed": "promijenjeno",
     "Avg. rating points": "Prosj. bodova rejtinga",
     "Rank": "Rang",
-    "Rating points": "Bodovi rejtinga"
+    "Rating points": "Bodovi rejtinga",
+    "Map changes": "Promjene mapa",
+    "Tank economics": "Ekonomija tenkova",
+    "World of Tanks": "World of Tanks",
+    "reworks": "prepravke",
+    "rosters": "sastavi"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5308,7 +5328,12 @@
     "browser": "prohlížeč",
     "changed": "změněno",
     "Avg. rating points": "Prům. hodnoticích bodů",
-    "Rating points": "Hodnoticí body"
+    "Rating points": "Hodnoticí body",
+    "Map changes": "Změny map",
+    "Tank economics": "Ekonomika tanků",
+    "World of Tanks": "World of Tanks",
+    "reworks": "přepracování",
+    "rosters": "soupisky"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6514,7 +6539,12 @@
     "browser": "browser",
     "changed": "ændret",
     "Avg. rating points": "Gns. ratingpoint",
-    "Rating points": "Ratingpoint"
+    "Rating points": "Ratingpoint",
+    "Map changes": "Kortændringer",
+    "Tank economics": "Tankøkonomi",
+    "World of Tanks": "World of Tanks",
+    "reworks": "omarbejdninger",
+    "rosters": "holdopstillinger"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7713,7 +7743,12 @@
     "browser": "Browser",
     "changed": "geändert",
     "Avg. rating points": "Durchschn. Wertungspunkte",
-    "Rating points": "Wertungspunkte"
+    "Rating points": "Wertungspunkte",
+    "Map changes": "Kartenänderungen",
+    "Tank economics": "Panzerökonomie",
+    "World of Tanks": "World of Tanks",
+    "reworks": "Überarbeitungen",
+    "rosters": "Aufstellungen"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -8918,7 +8953,12 @@
     "browser": "πρόγραμμα περιήγησης",
     "changed": "άλλαξε",
     "Avg. rating points": "Μέσος όρος βαθμών αξιολόγησης",
-    "Rating points": "Βαθμοί αξιολόγησης"
+    "Rating points": "Βαθμοί αξιολόγησης",
+    "Map changes": "Αλλαγές χαρτών",
+    "Tank economics": "Οικονομία αρμάτων",
+    "World of Tanks": "World of Tanks",
+    "reworks": "ανασχεδιασμοί",
+    "rosters": "ρόστερ"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10104,7 +10144,12 @@
     "browser": "navegador",
     "changed": "cambiado",
     "Avg. rating points": "Prom. puntos de clasificación",
-    "Rating points": "Puntos de clasificación"
+    "Rating points": "Puntos de clasificación",
+    "Map changes": "Cambios de mapas",
+    "Tank economics": "Economía de los vehículos",
+    "World of Tanks": "World of Tanks",
+    "reworks": "rediseños",
+    "rosters": "alineaciones"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11314,7 +11359,12 @@
     "browser": "selain",
     "changed": "muutettu",
     "Avg. rating points": "Keskim. luokituspisteet",
-    "Rating points": "Luokituspisteet"
+    "Rating points": "Luokituspisteet",
+    "Map changes": "Karttamuutokset",
+    "Tank economics": "Tankkien talous",
+    "World of Tanks": "World of Tanks",
+    "reworks": "uudistukset",
+    "rosters": "Kokoonpanot"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12502,7 +12552,12 @@
     "browser": "navigateur",
     "changed": "modifié",
     "Avg. rating points": "Points de cote moyens",
-    "Rating points": "Points de cote"
+    "Rating points": "Points de cote",
+    "Map changes": "Modifications de cartes",
+    "Tank economics": "Économie des chars",
+    "World of Tanks": "World of Tanks",
+    "reworks": "refontes",
+    "rosters": "effectifs"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13475,7 +13530,12 @@
     "changed": "बदला हुआ",
     "Avg. rating points": "औसत रेटिंग पॉइंट",
     "Rank": "रैंक",
-    "Rating points": "रेटिंग पॉइंट"
+    "Rating points": "रेटिंग पॉइंट",
+    "Map changes": "मैप बदलाव",
+    "Tank economics": "टैंक अर्थव्यवस्था",
+    "World of Tanks": "World of Tanks",
+    "reworks": "रीवर्क",
+    "rosters": "रोस्टर"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -14678,7 +14738,12 @@
     "browser": "preglednik",
     "changed": "promijenjeno",
     "Avg. rating points": "Prosj. bodova rejtinga",
-    "Rating points": "Bodovi rejtinga"
+    "Rating points": "Bodovi rejtinga",
+    "Map changes": "Promjene karata",
+    "Tank economics": "Ekonomija tenkova",
+    "World of Tanks": "World of Tanks",
+    "reworks": "prerade",
+    "rosters": "sastavi"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -15883,7 +15948,12 @@
     "browser": "böngésző",
     "changed": "módosítva",
     "Avg. rating points": "Átl. értékelési pontok",
-    "Rating points": "Értékelési pontok"
+    "Rating points": "Értékelési pontok",
+    "Map changes": "Térképmódosítások",
+    "Tank economics": "Tankgazdaság",
+    "World of Tanks": "World of Tanks",
+    "reworks": "átdolgozások",
+    "rosters": "keretek"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17084,7 +17154,12 @@
     "browser": "browser",
     "changed": "modificato",
     "Avg. rating points": "Punti di valutazione medi",
-    "Rating points": "Punti di valutazione"
+    "Rating points": "Punti di valutazione",
+    "Map changes": "Modifiche alle mappe",
+    "Tank economics": "Economia dei carri",
+    "World of Tanks": "World of Tanks",
+    "reworks": "rimaneggiamenti",
+    "rosters": "formazioni"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18292,7 +18367,12 @@
     "browser": "ブラウザ",
     "changed": "変更",
     "Avg. rating points": "平均レーティングポイント",
-    "Rating points": "レーティングポイント"
+    "Rating points": "レーティングポイント",
+    "Map changes": "マップ変更",
+    "Tank economics": "車輌経済",
+    "World of Tanks": "World of Tanks",
+    "reworks": "リワーク",
+    "rosters": "ロスター"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19265,7 +19345,12 @@
     "changed": "өзгертілді",
     "Avg. rating points": "Орташа рейтинг ұпайы",
     "Rank": "Орын",
-    "Rating points": "Рейтинг ұпайлары"
+    "Rating points": "Рейтинг ұпайлары",
+    "Map changes": "Карта өзгерістері",
+    "Tank economics": "Танк экономикасы",
+    "World of Tanks": "World of Tanks",
+    "reworks": "қайта өңдеулер",
+    "rosters": "құрамдар"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -20477,7 +20562,12 @@
     "browser": "브라우저",
     "changed": "변경됨",
     "Avg. rating points": "평균 레이팅 포인트",
-    "Rating points": "레이팅 포인트"
+    "Rating points": "레이팅 포인트",
+    "Map changes": "지도 변경",
+    "Tank economics": "전차 경제",
+    "World of Tanks": "World of Tanks",
+    "reworks": "개편",
+    "rosters": "명단"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -21685,7 +21775,12 @@
     "browser": "naršyklė",
     "changed": "pakeista",
     "Avg. rating points": "Vid. reitingo taškai",
-    "Rating points": "Reitingo taškai"
+    "Rating points": "Reitingo taškai",
+    "Map changes": "Žemėlapių pakeitimai",
+    "Tank economics": "Tankų ekonomika",
+    "World of Tanks": "World of Tanks",
+    "reworks": "perdarymai",
+    "rosters": "sąrašai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -22880,7 +22975,12 @@
     "browser": "pārlūks",
     "changed": "mainīts",
     "Avg. rating points": "Vid. reitinga punkti",
-    "Rating points": "Reitinga punkti"
+    "Rating points": "Reitinga punkti",
+    "Map changes": "Kartes izmaiņas",
+    "Tank economics": "Tanku ekonomika",
+    "World of Tanks": "World of Tanks",
+    "reworks": "pārstrādes",
+    "rosters": "sastāvi"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24090,7 +24190,12 @@
     "browser": "browser",
     "changed": "gewijzigd",
     "Avg. rating points": "Gem. beoordelingspunten",
-    "Rating points": "Beoordelingspunten"
+    "Rating points": "Beoordelingspunten",
+    "Map changes": "Kaartwijzigingen",
+    "Tank economics": "Tankeconomie",
+    "World of Tanks": "World of Tanks",
+    "reworks": "herzieningen",
+    "rosters": "opstellingen"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -25291,7 +25396,12 @@
     "browser": "nettleser",
     "changed": "endret",
     "Avg. rating points": "Gj.sn. vurderingspoeng",
-    "Rating points": "Vurderingspoeng"
+    "Rating points": "Vurderingspoeng",
+    "Map changes": "Kartendringer",
+    "Tank economics": "Tankøkonomi",
+    "World of Tanks": "World of Tanks",
+    "reworks": "omarbeidelser",
+    "rosters": "spillerlister"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -26489,7 +26599,12 @@
     "browser": "przeglądarka",
     "changed": "zmieniono",
     "Avg. rating points": "Śr. punktów ratingowych",
-    "Rating points": "Punkty ratingowe"
+    "Rating points": "Punkty ratingowe",
+    "Map changes": "Zmiany map",
+    "Tank economics": "Ekonomia czołgów",
+    "World of Tanks": "World of Tanks",
+    "reworks": "przeróbki",
+    "rosters": "składy"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -27680,7 +27795,12 @@
     "browser": "navegador",
     "changed": "alterado",
     "Avg. rating points": "Média de pontos de classificação",
-    "Rating points": "Pontos de classificação"
+    "Rating points": "Pontos de classificação",
+    "Map changes": "Alterações de mapas",
+    "Tank economics": "Economia de tanques",
+    "World of Tanks": "World of Tanks",
+    "reworks": "reformulações",
+    "rosters": "elencos"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -28872,7 +28992,12 @@
     "browser": "browser",
     "changed": "modificat",
     "Avg. rating points": "Puncte medii de rating",
-    "Rating points": "Puncte de rating"
+    "Rating points": "Puncte de rating",
+    "Map changes": "Schimbări ale hărților",
+    "Tank economics": "Economia tancurilor",
+    "World of Tanks": "World of Tanks",
+    "reworks": "reconfigurări",
+    "rosters": "loturi"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -30052,7 +30177,12 @@
     "browser": "браузер",
     "changed": "изменено",
     "Avg. rating points": "Среднее количество очков рейтинга",
-    "Rating points": "Очки рейтинга"
+    "Rating points": "Очки рейтинга",
+    "Map changes": "Изменения карт",
+    "Tank economics": "Экономика танков",
+    "World of Tanks": "World of Tanks",
+    "reworks": "переработки",
+    "rosters": "составы"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -31028,7 +31158,12 @@
     "changed": "spremenjeno",
     "Avg. rating points": "Povp. točke ocenjevanja",
     "Rank": "Uvrstitev",
-    "Rating points": "Točke ocenjevanja"
+    "Rating points": "Točke ocenjevanja",
+    "Map changes": "Spremembe zemljevidov",
+    "Tank economics": "Ekonomija tankov",
+    "World of Tanks": "World of Tanks",
+    "reworks": "predelave",
+    "rosters": "postave"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -32233,7 +32368,12 @@
     "browser": "прегледач",
     "changed": "промењено",
     "Avg. rating points": "Prosečni poeni rejtinga",
-    "Rating points": "Poeni rejtinga"
+    "Rating points": "Poeni rejtinga",
+    "Map changes": "Promene mapa",
+    "Tank economics": "Ekonomija tenkova",
+    "World of Tanks": "World of Tanks",
+    "reworks": "prerade",
+    "rosters": "sastavi"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -33444,7 +33584,12 @@
     "browser": "webbläsare",
     "changed": "ändrad",
     "Avg. rating points": "Genomsnittliga rankningspoäng",
-    "Rating points": "Rankningspoäng"
+    "Rating points": "Rankningspoäng",
+    "Map changes": "Kartändringar",
+    "Tank economics": "Tankekonomi",
+    "World of Tanks": "World of Tanks",
+    "reworks": "omarbetningar",
+    "rosters": "laguppställningar"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -34650,7 +34795,12 @@
     "browser": "เบราว์เซอร์",
     "changed": "เปลี่ยนแปลงแล้ว",
     "Avg. rating points": "คะแนนเรตติ้งเฉลี่ย",
-    "Rating points": "คะแนนเรตติ้ง"
+    "Rating points": "คะแนนเรตติ้ง",
+    "Map changes": "การเปลี่ยนแปลงแผนที่",
+    "Tank economics": "เศรษฐกิจรถถัง",
+    "World of Tanks": "World of Tanks",
+    "reworks": "การปรับปรุงใหม่",
+    "rosters": "รายชื่อ"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -35625,7 +35775,12 @@
     "changed": "binago",
     "Avg. rating points": "Avg. puntos ng rating",
     "Rank": "Ranggo",
-    "Rating points": "Puntos ng rating"
+    "Rating points": "Puntos ng rating",
+    "Map changes": "Mga pagbabago sa mapa",
+    "Tank economics": "Ekonomiya ng tangke",
+    "World of Tanks": "World of Tanks",
+    "reworks": "mga rework",
+    "rosters": "mga roster"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -36828,7 +36983,12 @@
     "browser": "tarayıcı",
     "changed": "değiştirildi",
     "Avg. rating points": "Ort. derecelendirme puanları",
-    "Rating points": "Derecelendirme puanları"
+    "Rating points": "Derecelendirme puanları",
+    "Map changes": "Harita değişiklikleri",
+    "Tank economics": "Tank ekonomisi",
+    "World of Tanks": "World of Tanks",
+    "reworks": "yenilemeler",
+    "rosters": "kadrolar"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -38023,7 +38183,12 @@
     "browser": "браузер",
     "changed": "змінено",
     "Avg. rating points": "Сер. очок рейтингу",
-    "Rating points": "Очки рейтингу"
+    "Rating points": "Очки рейтингу",
+    "Map changes": "Зміни карт",
+    "Tank economics": "Економіка танків",
+    "World of Tanks": "World of Tanks",
+    "reworks": "переробки",
+    "rosters": "склади"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -39207,7 +39372,12 @@
     "browser": "trình duyệt",
     "changed": "đã thay đổi",
     "Avg. rating points": "Điểm xếp hạng trung bình",
-    "Rating points": "Điểm xếp hạng"
+    "Rating points": "Điểm xếp hạng",
+    "Map changes": "Thay đổi bản đồ",
+    "Tank economics": "Kinh tế xe tăng",
+    "World of Tanks": "World of Tanks",
+    "reworks": "tái thiết kế",
+    "rosters": "đội hình"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -40413,6 +40583,11 @@
     "browser": "浏览器",
     "changed": "已更改",
     "Avg. rating points": "平均评级点数",
-    "Rating points": "评级点数"
+    "Rating points": "评级点数",
+    "Map changes": "地图改动",
+    "Tank economics": "坦克经济",
+    "World of Tanks": "World of Tanks",
+    "reworks": "重制",
+    "rosters": "名单"
   }
 }

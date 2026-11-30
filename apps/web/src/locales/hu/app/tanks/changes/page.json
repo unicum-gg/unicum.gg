@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks-változások ({region}), tankerősítések és -gyengítések frissítésenként",
-  "description": "Tankparaméter-változások hírfolyama, {name} ({region}): a Wargaming által a World of Tanksban élesített tűzerő-, mozgékonyság-, túlélőképesség- és álcázáserősítések és -gyengítések frissítésről frissítésre, közvetlenül a játékkliensből."
+  "description": "Tankparaméter-változások hírfolyama, {name} ({region}): a Wargaming által a World of Tanksban élesített tűzerő-, mozgékonyság-, túlélőképesség- és álcázáserősítések és -gyengítések frissítésről frissítésre, közvetlenül a játékkliensből.",
+  "og-title": "Tankok erősítései és gyengítései",
+  "og-subtitle": "{region} járműjellemzőinek változásai, frissítésről frissítésre"
 }

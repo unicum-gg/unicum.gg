@@ -3,13 +3,17 @@
     "intro": "World of Tanks 的全部{count}个战斗场地。按迷彩和游戏模式筛选，然后打开地图查看小地图、大小以及各模式的基地标志和出生点。",
     "title": "全部 World of Tanks 地图（{region}），每个战斗场地",
     "description": "浏览{region}上的每张 World of Tanks 地图：小地图、大小、迷彩和支持的游戏模式，以及各模式的基地标志和出生点。",
-    "heading": "所有<accent>地图</accent>"
+    "heading": "所有<accent>地图</accent>",
+    "og-title": "所有地图",
+    "og-subtitle": "每张地图的小地图、基地和出生点（{region}）"
   },
   "battle-type": {
     "intro": "在{type}中进行的{count}张 World of Tanks 地图，{blurb}。打开地图查看小地图、大小以及各模式的基地标志和出生点。",
     "title": "World of Tanks {type}地图（{region}），轮换中的每个战斗场地",
     "description": "{region}上{type}轮换中的每张 World of Tanks 地图：小地图、大小、迷彩和支持的游戏模式，以及基地标志和出生点。",
-    "heading": "{type} <accent>地图</accent>"
+    "heading": "{type} <accent>地图</accent>",
+    "og-title": "{type}地图",
+    "og-subtitle": "每张地图的小地图、基地和出生点（{region}）"
   },
   "blurbs": {
     "random": "标准15v15轮换",

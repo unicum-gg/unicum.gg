@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks {maneuvers} クランランキング（{region}）",
-  "description": "{name}の{region}クラン順位。World of Tanksで定期開催される拠点クランイベント、{maneuvers}の順位を名声ポイント順に掲載し、報酬対象順位を保持するために現在必要なポイント数も表示します。"
+  "description": "{name}の{region}クラン順位。World of Tanksで定期開催される拠点クランイベント、{maneuvers}の順位を名声ポイント順に掲載し、報酬対象順位を保持するために現在必要なポイント数も表示します。",
+  "og-title": "{maneuvers}のトップクラン",
+  "og-subtitle": "{region}の名声ポイント順位"
 }

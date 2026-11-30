@@ -4,5 +4,7 @@
   "live-one": "W regionie {region} trwa teraz rywalizacja w {count} otwartym lub rozgrywanym turnieju,",
   "no-live": "W regionie {region} turnieje odbywają się codziennie,",
   "title": "{tournaments} w World of Tanks",
-  "what-you-find": "od drabinek 1v1 z nagrodami w postaci złota po mistrzostwa klanów z nagrodami pieniężnymi. Pełne drabinki i wyniki, każda drużyna wraz ze swoim składem, a także strona, po której zaczynała na poszczególnych mapach."
+  "what-you-find": "od drabinek 1v1 z nagrodami w postaci złota po mistrzostwa klanów z nagrodami pieniężnymi. Pełne drabinki i wyniki, każda drużyna wraz ze swoim składem, a także strona, po której zaczynała na poszczególnych mapach.",
+  "meta-title": "World of Tanks: {tournaments} ({region})",
+  "og-subtitle": "Drabinki, składy i wyniki w regionie {region}"
 }

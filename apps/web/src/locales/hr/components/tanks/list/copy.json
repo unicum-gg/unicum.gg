@@ -3,36 +3,48 @@
     "intro": "Svako od {count} vozila igre World of Tanks na {region}. Filtriraj prema razini, naciji, klasi i ulozi, zatim otvori tenk za njegove statistike, najbolje igrače i očekivane vrijednosti.",
     "title": "Svi tenkovi igre World of Tanks ({region}), pregledaj svako vozilo",
     "description": "Pregledaj svaki tenk igre World of Tanks na {region}: filtriraj prema razini, naciji, klasi i ulozi, zatim pogledaj statistike pojedinog tenka, najbolje igrače i očekivane vrijednosti.",
-    "heading": "Svi <accent>tenki</accent>"
+    "heading": "Svi <accent>tenki</accent>",
+    "og-title": "Svi tenkovi",
+    "og-subtitle": "Stopa pobjeda, WN8 i popularnost svakog vozila ({region})"
   },
   "specifications": {
     "intro": "DPM, probojnost, oklop, domet pogleda i pokretljivost za svih {count} vozila igre World of Tanks na {region}. Sortiraj prema bilo kojem stupcu, zatim filtriraj prema razini, naciji, klasi i ulozi.",
     "title": "Karakteristike tenkova igre World of Tanks ({region}), usporedi svako vozilo",
     "description": "Usporedi karakteristike svakog tenka igre World of Tanks na {region}: DPM, probojnost, oklop, domet pogleda i pokretljivost, uz sortiranje i filtriranje prema razini, naciji, klasi i ulozi.",
-    "heading": "Tenek <accent>specifikacije</accent>"
+    "heading": "Tenek <accent>specifikacije</accent>",
+    "og-title": "Specifikacije tenka",
+    "og-subtitle": "Vatrena moć, oklop i pokretljivost svakog vozila ({region})"
   },
   "economics": {
     "intro": "Troškovi kupnje i popravka, cijene granata i zarada kredita za svih {count} vozila igre World of Tanks na {region}. Sortiraj prema bilo kojem stupcu, zatim filtriraj prema razini, naciji, klasi i ulozi.",
     "title": "Ekonomija tenkova igre World of Tanks ({region}), troškovi kredita i XP-a",
     "description": "Troškovi kredita i XP-a, cijene popravka i granata za svaki tenk igre World of Tanks na {region}, uz sortiranje i filtriranje prema razini, naciji, klasi i ulozi.",
-    "heading": "Tenek <accent>ekonomija</accent>"
+    "heading": "Tenek <accent>ekonomija</accent>",
+    "og-title": "Ekonomija tenka",
+    "og-subtitle": "Krediti i XP svakog vozila ({region})"
   },
   "marks-of-excellence": {
     "intro": "Pomični prosjek potrebne štete za jednu, dvije i tri oznake na svih {count} vozila igre World of Tanks na {region}. Sortiraj prema bilo kojem stupcu, zatim filtriraj prema razini, naciji, klasi i ulozi.",
     "title": "Uvjeti za oznake izvrsnosti igre World of Tanks ({region})",
     "description": "Potrebna šteta za jednu, dvije i tri oznake izvrsnosti na svakom tenku igre World of Tanks na {region}, uz sortiranje i filtriranje prema razini, naciji, klasi i ulozi.",
-    "heading": "<accent>Oznake izvrsnosti</accent>"
+    "heading": "<accent>Oznake izvrsnosti</accent>",
+    "og-title": "Oznake izvrsnosti",
+    "og-subtitle": "Šteta potrebna za svaku oznaku, vozilo po vozilo ({region})"
   },
   "marks-of-mastery": {
     "intro": "Pragovi XP-a za značke Ace Tanker i majstorstva za svih {count} vozila igre World of Tanks na {region}. Sortiraj prema bilo kojem stupcu, zatim filtriraj prema razini, naciji, klasi i ulozi.",
     "title": "Uvjeti za oznake majstorstva igre World of Tanks ({region})",
     "description": "Pragovi XP-a za značke Ace Tanker i majstorstva za svaki tenk igre World of Tanks na {region}, uz sortiranje i filtriranje prema razini, naciji, klasi i ulozi.",
-    "heading": "<accent>Oznake majstorstva</accent>"
+    "heading": "<accent>Oznake majstorstva</accent>",
+    "og-title": "Oznake majstorstva",
+    "og-subtitle": "XP potreban za svaku značku, vozilo po vozilo ({region})"
   },
   "videos": {
     "intro": "{count} bitki koje je zajednica povezala na {region}, pri čemu se svaka otvara u sekundi početka. Predložene su sa stranica tenkova i provjerene prije prikaza ovdje.",
     "title": "Videozapisi igranja igre World of Tanks ({region})",
     "description": "Bitke igre World of Tanks koje je predložila zajednica na {region}, pri čemu se svaka otvara u sekundi početka: igrani tenk, mapa, njegova strana i završetak bitke.",
-    "heading": "Gameplay <accent>video</accent>"
+    "heading": "Gameplay <accent>video</accent>",
+    "og-title": "Videozapisi igranja",
+    "og-subtitle": "Najbolje bitke, vozilo po vozilo ({region})"
   }
 }

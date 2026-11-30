@@ -1,4 +1,6 @@
 {
   "title": "Talaan ng ranggo ng mga clan sa {mode} ng World of Tanks ({region})",
-  "description": "Mga ranggo ng mga clan sa {region} ng {name} para sa {mode}, ang mapagkumpitensyang ranked mode na 7v7 ng World of Tanks: aling mga clan ang may pinakamaraming mga manlalaro sa talahanayan ng ranggo ng season, at ilan sa mga ito ang nakaabot sa pinakamataas na ranggo."
+  "description": "Mga ranggo ng mga clan sa {region} ng {name} para sa {mode}, ang mapagkumpitensyang ranked mode na 7v7 ng World of Tanks: aling mga clan ang may pinakamaraming mga manlalaro sa talahanayan ng ranggo ng season, at ilan sa mga ito ang nakaabot sa pinakamataas na ranggo.",
+  "og-title": "Mga nangungunang clan sa {mode}",
+  "og-subtitle": "Ranggo ng mga clan sa {region} ngayong season"
 }

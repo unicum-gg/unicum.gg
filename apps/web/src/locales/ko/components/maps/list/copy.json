@@ -3,13 +3,17 @@
     "intro": "World of Tanks 전투 경기장 {count}개를 모두 확인하세요. 위장과 게임 모드로 필터링한 다음 지도를 열어 미니맵, 크기, 모드별 기지 깃발과 출현 지점을 확인할 수 있습니다.",
     "title": "모든 World of Tanks 지도 ({region}), 모든 전투 경기장",
     "description": "{region}의 모든 World of Tanks 지도를 둘러보세요. 미니맵, 크기, 위장 및 지원되는 게임 모드와 모드별 기지 깃발 및 출현 지점을 제공합니다.",
-    "heading": "모든 <accent>지도</accent>"
+    "heading": "모든 <accent>지도</accent>",
+    "og-title": "모든 지도",
+    "og-subtitle": "모든 아레나의 미니맵, 기지 및 스폰 ({region})"
   },
   "battle-type": {
     "intro": "{type}에서 플레이하는 World of Tanks 지도 {count}개입니다. {blurb} 지도를 열어 미니맵, 크기, 모드별 기지 깃발과 출현 지점을 확인할 수 있습니다.",
     "title": "World of Tanks {type} 지도 ({region}), 로테이션의 모든 전투 경기장",
     "description": "{region}의 {type} 로테이션에 포함된 모든 World of Tanks 지도입니다. 미니맵, 크기, 위장 및 지원되는 게임 모드와 기지 깃발 및 출현 지점을 제공합니다.",
-    "heading": "{type} <accent>지도</accent>"
+    "heading": "{type} <accent>지도</accent>",
+    "og-title": "{type} 지도",
+    "og-subtitle": "모든 아레나의 미니맵, 기지 및 스폰 ({region})"
   },
   "blurbs": {
     "random": "표준 15대15 로테이션",

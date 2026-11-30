@@ -13,5 +13,6 @@
   "offline": "Çevrimdışı ekran",
   "offline-hint": "Yayın yapmadığınız sırada kanalınızda gösterilir.",
   "offline-qr": "QR kodlu çevrimdışı ekran",
-  "offline-qr-hint": "Taranabilir QR kodu olan aynı ekran. Bunu yalnızca bu ekranda kullanın, video akışının içindeki sıkıştırma QR kodunu okunamaz hâle getirir."
+  "offline-qr-hint": "Taranabilir QR kodu olan aynı ekran. Bunu yalnızca bu ekranda kullanın, video akışının içindeki sıkıştırma QR kodunu okunamaz hâle getirir.",
+  "og-subtitle": "Yayın akışı kaplaması, paneli ve çevrimdışı ekranı"
 }

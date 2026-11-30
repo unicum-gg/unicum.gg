@@ -1,4 +1,6 @@
 {
   "title": "Classificações da comunidade dos mapas de World of Tanks ({region}), melhores mapas e mapas mais controversos",
-  "description": "Classificações da comunidade de {name} na {region}: cada mapa de World of Tanks recebe uma pontuação de zero a cinco dos jogadores enviados para ele, dividida por quão bem esses jogadores jogam. Equilíbrio, variedade, fluxo e se cada classe de veículo tem uma função ali."
+  "description": "Classificações da comunidade de {name} na {region}: cada mapa de World of Tanks recebe uma pontuação de zero a cinco dos jogadores enviados para ele, dividida por quão bem esses jogadores jogam. Equilíbrio, variedade, fluxo e se cada classe de veículo tem uma função ali.",
+  "og-title": "Classificações de mapas da Comunidade",
+  "og-subtitle": "Mapas da região {region}, avaliados pelos jogadores que jogaram neles"
 }

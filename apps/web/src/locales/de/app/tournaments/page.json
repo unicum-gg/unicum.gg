@@ -4,5 +4,7 @@
   "live-one": "Auf {region} ist derzeit {count} Turnier zur Anmeldung offen oder läuft,",
   "no-live": "Auf {region} finden täglich Turniere statt,",
   "title": "{tournaments} in World of Tanks",
-  "what-you-find": "von 1v1-Ranglisten um Gold bis hin zu Clanmeisterschaften um Preisgeld. Vollständige Turnierbäume und Ergebnisse, jedes Team mit seiner Aufstellung und für jede Karte die Seite, auf der es gestartet ist."
+  "what-you-find": "von 1v1-Ranglisten um Gold bis hin zu Clanmeisterschaften um Preisgeld. Vollständige Turnierbäume und Ergebnisse, jedes Team mit seiner Aufstellung und für jede Karte die Seite, auf der es gestartet ist.",
+  "meta-title": "World of Tanks {tournaments} ({region})",
+  "og-subtitle": "Turnierbäume, Aufstellungen und Ergebnisse in {region}"
 }

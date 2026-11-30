@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks kopienas karšu vērtējumi ({region}), labākās un vispretrunīgākās kartes",
-  "description": "{name} {region} kopienas vērtējumi: katra World of Tanks karte novērtēta piecu punktu skalā no spēlētājiem, kuri uz to tiek nosūtīti, sadalījumā pēc tā, cik labi šie spēlētāji spēlē. Līdzsvars, daudzveidība, kaujas plūsma un tas, vai katrai klasei tur ir savs uzdevums."
+  "description": "{name} {region} kopienas vērtējumi: katra World of Tanks karte novērtēta piecu punktu skalā no spēlētājiem, kuri uz to tiek nosūtīti, sadalījumā pēc tā, cik labi šie spēlētāji spēlē. Līdzsvars, daudzveidība, kaujas plūsma un tas, vai katrai klasei tur ir savs uzdevums.",
+  "og-title": "Kopienas karšu vērtējumi",
+  "og-subtitle": "{region} kartes, ko novērtējuši uz tām nosūtītie spēlētāji"
 }

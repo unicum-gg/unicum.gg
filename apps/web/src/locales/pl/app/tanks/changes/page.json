@@ -1,4 +1,6 @@
 {
   "title": "Zmiany w World of Tanks ({region}), wzmocnienia i osłabienia czołgów w kolejnych aktualizacjach",
-  "description": "Zestawienie {name} dla regionu {region}, obejmujące wszystkie zmiany parametrów czołgów w World of Tanks: wzmocnienia i osłabienia siły ognia, mobilności, żywotności i maskowania wprowadzane przez Wargaming w kolejnych aktualizacjach, prosto z klienta gry."
+  "description": "Zestawienie {name} dla regionu {region}, obejmujące wszystkie zmiany parametrów czołgów w World of Tanks: wzmocnienia i osłabienia siły ognia, mobilności, żywotności i maskowania wprowadzane przez Wargaming w kolejnych aktualizacjach, prosto z klienta gry.",
+  "og-title": "Wzmocnienia i osłabienia czołgów",
+  "og-subtitle": "Zmiany charakterystyki w regionie {region}, aktualizacja po aktualizacji"
 }

@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks {mode} 클랜 순위표 ({region})",
-  "description": "{name} {region} 지역 {mode} 클랜 순위입니다. World of Tanks의 경쟁 7대7 랭크 모드에서 시즌 리더보드에 가장 많은 플레이어를 올린 클랜과 최고 순위에 도달한 플레이어 수를 확인할 수 있습니다."
+  "description": "{name} {region} 지역 {mode} 클랜 순위입니다. World of Tanks의 경쟁 7대7 랭크 모드에서 시즌 리더보드에 가장 많은 플레이어를 올린 클랜과 최고 순위에 도달한 플레이어 수를 확인할 수 있습니다.",
+  "og-title": "상위 {mode} 클랜",
+  "og-subtitle": "{region} 이번 시즌 클랜 순위"
 }

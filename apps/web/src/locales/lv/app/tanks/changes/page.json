@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks izmaiņas ({region}), tanku uzlabojumi un vājinājumi pēc atjauninājuma",
-  "description": "{name} {region} plūsma ar katru tanka raksturlielumu izmaiņu spēlē World of Tanks: Wargaming ieviestie ugunsjaudas, mobilitātes, izturības un maskēšanās uzlabojumi un vājinājumi, atjauninājumu pēc atjauninājuma, tieši no spēles klienta."
+  "description": "{name} {region} plūsma ar katru tanka raksturlielumu izmaiņu spēlē World of Tanks: Wargaming ieviestie ugunsjaudas, mobilitātes, izturības un maskēšanās uzlabojumi un vājinājumi, atjauninājumu pēc atjauninājuma, tieši no spēles klienta.",
+  "og-title": "Tanku uzlabojumi un vājinājumi",
+  "og-subtitle": "Transportlīdzekļu raksturlielumu izmaiņas reģionā {region}, atjauninājums pēc atjauninājuma"
 }

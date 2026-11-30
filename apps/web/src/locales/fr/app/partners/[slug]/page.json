@@ -13,5 +13,6 @@
   "offline": "Écran hors-ligne",
   "offline-hint": "S’affiche sur votre chaîne lorsque vous ne diffusez pas.",
   "offline-qr": "Écran hors-ligne avec un code QR",
-  "offline-qr-hint": "Le même avec un code QR scannable. Limitez-le à cet écran : dans la vidéo du stream, la compression rend un code QR illisible."
+  "offline-qr-hint": "Le même avec un code QR scannable. Limitez-le à cet écran : dans la vidéo du stream, la compression rend un code QR illisible.",
+  "og-subtitle": "Overlay de stream, panneau et écran hors-ligne"
 }

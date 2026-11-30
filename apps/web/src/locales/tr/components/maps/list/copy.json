@@ -3,13 +3,17 @@
     "intro": "{count} World of Tanks savaş arenasının tamamı. Kamuflaja ve oyun moduna göre filtrele, ardından mini haritası, boyutu, moda göre üs bayrakları ve doğma noktaları için bir harita aç.",
     "title": "Tüm World of Tanks haritaları ({region}), her savaş arenası",
     "description": "{region} üzerindeki her World of Tanks haritasına göz at: mini haritalar, boyut, kamuflaj ve desteklenen oyun modları, moda göre üs bayrakları ve doğma noktaları.",
-    "heading": "Tüm <accent>haritalar</accent>"
+    "heading": "Tüm <accent>haritalar</accent>",
+    "og-title": "Tüm haritalar",
+    "og-subtitle": "Her arenanın minimapleri, üsleri ve başlangıç noktaları ({region})"
   },
   "battle-type": {
     "intro": "{type} modunda oynanan {count} World of Tanks haritası, {blurb}. Mini haritası, boyutu, moda göre üs bayrakları ve doğma noktaları için bir harita aç.",
     "title": "World of Tanks {type} haritaları ({region}), rotasyondaki her arena",
     "description": "{region} üzerindeki {type} rotasyonunda bulunan her World of Tanks haritası: mini haritalar, boyut, kamuflaj ve desteklenen oyun modları, üs bayrakları ve doğma noktaları.",
-    "heading": "{type} <accent>haritalar</accent>"
+    "heading": "{type} <accent>haritalar</accent>",
+    "og-title": "{type} haritaları",
+    "og-subtitle": "Her arenanın minimapleri, üsleri ve başlangıç noktaları ({region})"
   },
   "blurbs": {
     "random": "standart 15’e 15 rotasyonu",

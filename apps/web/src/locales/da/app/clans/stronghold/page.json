@@ -1,4 +1,6 @@
 {
   "title": "Bedste {tier}-klan­er ({region})",
-  "description": "{region} {tier}-klanrangliste. Rangeret efter SR (træfningsvurdering), ELO, kampe og sejrsrate. Minimum {battles} kampe."
+  "description": "{region} {tier}-klanrangliste. Rangeret efter SR (træfningsvurdering), ELO, kampe og sejrsrate. Minimum {battles} kampe.",
+  "og-title": "Bedste klaner på niveau {tier}",
+  "og-subtitle": "Rangliste i {region} efter SR, Elo og sejrsbedømmelse"
 }

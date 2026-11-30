@@ -1,4 +1,6 @@
 {
   "title": "Bảng xếp hạng người chơi {maneuvers} của World of Tanks (khu vực {region})",
-  "description": "Bảng xếp hạng người chơi khu vực {region} của {name} cho {maneuvers}, sự kiện Clan Pháo đài định kỳ của World of Tanks, được xếp hạng theo Điểm Danh tiếng, kèm số điểm hiện tại cần để giữ một vị trí nhận thưởng."
+  "description": "Bảng xếp hạng người chơi khu vực {region} của {name} cho {maneuvers}, sự kiện Clan Pháo đài định kỳ của World of Tanks, được xếp hạng theo Điểm Danh tiếng, kèm số điểm hiện tại cần để giữ một vị trí nhận thưởng.",
+  "og-title": "Người chơi {maneuvers} hàng đầu",
+  "og-subtitle": "Bảng xếp hạng Điểm Danh tiếng của khu vực {region}"
 }

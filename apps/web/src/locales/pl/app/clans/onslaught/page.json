@@ -1,4 +1,6 @@
 {
   "title": "Ranking klanów w trybie {mode} w World of Tanks ({region})",
-  "description": "Klasyfikacja klanów {name} {region} dla trybu {mode}, rywalizacyjnego rankingowego trybu 7 na 7 w World of Tanks: które klany umieściły najwięcej graczy w tabeli sezonu i ilu z nich osiągnęło najwyższe miejsce."
+  "description": "Klasyfikacja klanów {name} {region} dla trybu {mode}, rywalizacyjnego rankingowego trybu 7 na 7 w World of Tanks: które klany umieściły najwięcej graczy w tabeli sezonu i ilu z nich osiągnęło najwyższe miejsce.",
+  "og-title": "Najlepsze klany w trybie {mode}",
+  "og-subtitle": "Klasyfikacja klanów w regionie {region} w tym sezonie"
 }

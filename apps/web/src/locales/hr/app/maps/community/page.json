@@ -1,4 +1,6 @@
 {
   "title": "Ocjene zajednice za mape World of Tanks u regiji {region}, najbolje i najspornije mape",
-  "description": "Ocjene zajednice za {name} u regiji {region}: svaka mapa World of Tanks ocijenjena je ocjenom od jedan do pet od strane igrača koji su poslani na nju, podijeljeno prema tome koliko dobro ti igrači igraju. Ravnoteža, raznolikost, tijek i ima li svaka klasa svoju ulogu na toj mapi."
+  "description": "Ocjene zajednice za {name} u regiji {region}: svaka mapa World of Tanks ocijenjena je ocjenom od jedan do pet od strane igrača koji su poslani na nju, podijeljeno prema tome koliko dobro ti igrači igraju. Ravnoteža, raznolikost, tijek i ima li svaka klasa svoju ulogu na toj mapi.",
+  "og-title": "Ocjene karata zajednice",
+  "og-subtitle": "Mape za {region} koje su ocijenili igrači poslani na njih"
 }

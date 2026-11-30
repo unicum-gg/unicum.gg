@@ -1,4 +1,6 @@
 {
   "title": "Kartenänderungen in World of Tanks ({region}), Überarbeitungen nach Update",
-  "description": "Der {region}-Feed von {name} zu allen Kartenänderungen in World of Tanks: vergrößerte oder verkleinerte Spielbereiche, verlegte Basen und Spawnpunkte, hinzugefügte und entfernte Spielmodi und Karten, Update für Update, direkt aus dem Spielclient."
+  "description": "Der {region}-Feed von {name} zu allen Kartenänderungen in World of Tanks: vergrößerte oder verkleinerte Spielbereiche, verlegte Basen und Spawnpunkte, hinzugefügte und entfernte Spielmodi und Karten, Update für Update, direkt aus dem Spielclient.",
+  "og-title": "Kartenänderungen",
+  "og-subtitle": "Kartenüberarbeitungen in {region}, Aktualisierung für Aktualisierung"
 }

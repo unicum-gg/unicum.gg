@@ -4,5 +4,7 @@
   "live-one": "Práve teraz je na serveri {region} otvorený alebo rozohraný {count} turnaj,",
   "no-live": "Turnaje sa na serveri {region} konajú každý deň,",
   "title": "{tournaments} vo World of Tanks",
-  "what-you-find": "od rebríčkov 1v1 o zlato až po klanové majstrovstvá o peniaze. Kompletné pavúky a výsledky, súpisky všetkých tímov a pri každej mape aj strana, na ktorej tím začínal."
+  "what-you-find": "od rebríčkov 1v1 o zlato až po klanové majstrovstvá o peniaze. Kompletné pavúky a výsledky, súpisky všetkých tímov a pri každej mape aj strana, na ktorej tím začínal.",
+  "meta-title": "World of Tanks {tournaments} ({region})",
+  "og-subtitle": "Skupiny, zostavy a výsledky v regióne {region}"
 }
