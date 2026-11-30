@@ -79,6 +79,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/clanless": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clanless players
+         * @description Active players with no clan, ranked by rating. The ranking by fit for one clan is `/me`, for the signed-in player's own clan only.
+         */
+        get: operations["get-{region}-players-clanless"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/players/clanless/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clanless players for my clan
+         * @description The active players with no clan, ranked by how well each fits the signed-in player's own clan (its active members' rating, rhythm and language). Any member may ask. Signed out, clanless, or signed in on another server answers with no ranking rather than an error.
+         */
+        get: operations["get-{region}-players-clanless-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/compare": {
         parameters: {
             query?: never;
@@ -831,6 +871,46 @@ export interface paths {
          * @description Inputs for a side-by-side comparison of up to 4 clans (`?tags=a,b,c`): each clan's profile, rated members and per-tank aggregates, plus the vehicle catalogue and the WN8/WNX expected-value tables. Dates are ISO 8601 strings.
          */
         get: operations["get-{region}-clans-compare"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/clans/finder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clan finder
+         * @description Clans with room for one more, described by their active members and ranked by their median rating. The ranking by fit for one player is `/me`, for the signed-in account only.
+         */
+        get: operations["get-{region}-clans-finder"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/clans/finder/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clans for me
+         * @description The clans with room for one more, ranked by how well each fits the signed-in player (rating, rhythm and language), their own clan left out. Signed out, or signed in on another server, is not an error: it answers with no ranking and says which, so the page can offer the sign-in or the right server.
+         */
+        get: operations["get-{region}-clans-finder-me"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3795,6 +3875,62 @@ export interface components {
             oldRank: number | null;
             newRank: number | null;
         };
+        clanFinderLanguage: {
+            code: string;
+            total: number;
+        };
+        ClanFinderMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A ranking exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player the clans are ranked for, null when signed out or when the account is on another server. */
+            player: components["schemas"]["clanFinderPlayer"] | null;
+            results: components["schemas"]["clanFinderRow"][];
+            total: number;
+        };
+        clanFinderPlayer: {
+            account_id: number;
+            nickname: string;
+            clan_id: number | null;
+            battles: number | null;
+            battles_30d: number | null;
+            winrate: number | null;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+            languages: string[];
+        };
+        ClanFinderResponse: {
+            results: components["schemas"]["clanFinderRow"][];
+            languages: components["schemas"]["clanFinderLanguage"][];
+            /** @description Rows matching the filters before `limit` was applied. */
+            total: number;
+            computed_at: string | null;
+        };
+        clanFinderRow: {
+            clan_id: number;
+            tag: string;
+            name: string;
+            color: string;
+            emblem: string | null;
+            languages: string[];
+            members_count: number;
+            /** @description Members with at least 20 battles in the last 30 days. */
+            active_members: number;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+            /** @description Median lifetime win rate (0..1) of the active members. */
+            winrate: number | null;
+            /** @description Median 30-day battle count of the active members. */
+            battles_30d: number | null;
+            stronghold_battles_30d: number;
+            fit: components["schemas"]["RecruitmentFit"] | null;
+        };
         /** @description A clan's Global Map (Clan Wars) Elo, battles and wins per tier (6/8/10) and its province count. */
         ClanGlobalMapStats: {
             gmEloT10: number | null;
@@ -3837,6 +3973,70 @@ export interface components {
             code: string;
             total: number;
             strict: number;
+        };
+        clanlessClan: {
+            clan_id: number;
+            tag: string;
+            name: string;
+            color: string;
+            emblem: string | null;
+            languages: string[];
+            members_count: number;
+            active_members: number;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+            winrate: number | null;
+            battles_30d: number | null;
+            stronghold_battles_30d: number;
+        };
+        clanlessLanguage: {
+            code: string;
+            total: number;
+        };
+        ClanlessMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A ranking exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's own clan the players are ranked for, null when signed out, clanless, or on another server. */
+            clan: components["schemas"]["clanlessClan"] | null;
+            results: components["schemas"]["clanlessRow"][];
+            total: number;
+        };
+        ClanlessResponse: {
+            results: components["schemas"]["clanlessRow"][];
+            languages: components["schemas"]["clanlessLanguage"][];
+            /** @description Rows matching the filters before `limit` was applied. */
+            total: number;
+            computed_at: string | null;
+        };
+        clanlessRow: {
+            account_id: number;
+            nickname: string;
+            battles: number;
+            battles_30d: number;
+            winrate: number | null;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+            last_battle_at: string | null;
+            /** @description Languages inferred from the clans the player was in before; empty for a player never in one. */
+            languages: string[];
+            last_clan_tag: string | null;
+            last_clan_color: string | null;
+            /** @description When the player left their last clan, so how long they have been without one. Null for a player never in a clan. */
+            last_clan_left_at: string | null;
+            /** @description Career Skirmish (Stronghold) battles. */
+            skirmish_battles: number;
+            /** @description Career Advances battles. */
+            advances_battles: number;
+            /** @description Career Clan Wars (Global Map) battles, every tier. Career rather than recent: a player with no clan cannot play any clan mode. */
+            clan_wars_battles: number;
+            fit: components["schemas"]["RecruitmentFit"] | null;
         };
         /** @description The clan's row on the newest edition (fields as on `ClanManeuversEdition`), with the day's move. */
         ClanManeuversCurrent: {
@@ -6607,6 +6807,8 @@ export interface components {
                 recordedAt: Date;
             }[];
             isSupporter: boolean;
+            /** @description Languages the player chose to add in their settings, beside the ones inferred from their clan history. */
+            spokenLanguages?: string[];
             isVerified: boolean;
             twitchLogin: string | null;
             /** @description How many Wargaming tournaments this account was on the winning roster of. Counts only tournaments that decided an overall winner: a draw played as parallel groups crowns a winner per group and none overall. */
@@ -7704,6 +7906,18 @@ export interface components {
                 wnx: components["schemas"]["DistributionBucket"][];
             };
         };
+        RecruitmentFit: {
+            /** @description Overall fit, 0 to 100. */
+            score: number;
+            /** @description How close the two ratings are, 0 to 1 (1 when equal, about 0.6 at 20% apart). */
+            level: number;
+            /** @description How close the two 30-day battle counts are, 0 to 1. Far looser than the level. */
+            activity: number;
+            /** @description 1 when the two share a language, 0 when they share none, 0.5 when either side has none we know. */
+            language: number;
+        };
+        /** @description Two-letter language code. When set, only the rows that speak it are returned: the clans declaring it, or the clanless players whose past clans infer it (a player never in a clan has no inferred language and is left out). */
+        recruitmentLangField: string;
         refreshPolicyBucket: {
             /** @enum {string} */
             bucket: "unfetched" | "hidden" | "active_24h" | "active_7d" | "recent_30d" | "recent_90d" | "dormant_1y" | "inactive";
@@ -7785,7 +7999,7 @@ export interface components {
              * @description Where the languages came from: `declared` (the clan owner set them), `inferred` (weighted over the account's clan history, the same answer the player page shows) or `clan` (no clan history for this account, so their current clan's declared set stood in). Null when we hold no language.
              * @enum {string|null}
              */
-            languageSource: "declared" | "inferred" | "clan" | null;
+            languageSource: "declared" | "inferred" | "clan" | "chosen" | null;
             /** @description Aggregated over the clan's own roster, battle-weighted. */
             ratings: {
                 total: components["schemas"]["RatingWindow"];
@@ -7816,7 +8030,7 @@ export interface components {
              * @description Where the languages came from: `declared` (the clan owner set them), `inferred` (weighted over the account's clan history, the same answer the player page shows) or `clan` (no clan history for this account, so their current clan's declared set stood in). Null when we hold no language.
              * @enum {string|null}
              */
-            languageSource: "declared" | "inferred" | "clan" | null;
+            languageSource: "declared" | "inferred" | "clan" | "chosen" | null;
             /** @description Lifetime, and the last 30 days. */
             ratings: {
                 total: components["schemas"]["RatingWindow"];
@@ -10022,6 +10236,62 @@ export interface operations {
             };
         };
     };
+    "get-{region}-players-clanless": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["recruitmentLangField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanlessResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-clanless-me": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["recruitmentLangField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanlessMeResponse"];
+                };
+            };
+        };
+    };
     "get-{region}-players-compare": {
         parameters: {
             query: {
@@ -11141,6 +11411,62 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClansCompare"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-finder": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["recruitmentLangField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanFinderResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-finder-me": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["recruitmentLangField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanFinderMeResponse"];
                 };
             };
         };

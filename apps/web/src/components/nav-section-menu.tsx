@@ -20,6 +20,7 @@ import {
   FilmSlateIcon,
   FlagBannerIcon,
   GaugeIcon,
+  HandshakeIcon,
   MapTrifoldIcon,
   MoonStarsIcon,
   PencilRulerIcon,
@@ -27,6 +28,7 @@ import {
   ScalesIcon,
   StarIcon,
   TrophyIcon,
+  UserPlusIcon,
   UsersThreeIcon,
   VideoCameraIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -50,6 +52,10 @@ export const NAV_LINK_ICON: Record<string, ReactNode> = {
   "players-maneuvers": <ManeuversIcon />,
   "clans-maneuvers": <ManeuversIcon />,
   "clans-onslaught": <OnslaughtIcon />,
+  // The two sides of one pairing: a hand offered from the clan, a seat for
+  // the player.
+  "clan-finder": <HandshakeIcon />,
+  "players-clanless": <UserPlusIcon />,
   "top-clans": <UsersThreeIcon />,
   stronghold: <StrongholdIcon />,
   advances: <FlagBannerIcon />,

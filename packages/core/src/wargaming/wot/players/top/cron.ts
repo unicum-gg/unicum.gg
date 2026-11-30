@@ -7,6 +7,8 @@ import {
 } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { recomputeMarksLanguages } from "@unicum.gg/core/players/mark-languages";
+import { recomputeClanlessPlayers } from "@unicum.gg/core/recruitment/clanless-pool";
+import { seedIfEmpty } from "@unicum.gg/core/recruitment/seed";
 import { db } from "@unicum.gg/core/db";
 import { REGIONS, type Region } from "@unicum.gg/wargaming";
 import { computeTopPlayersAllMetrics, TopPlayersPeriod } from ".";
@@ -82,6 +84,8 @@ async function runInitialIfEmpty(): Promise<void> {
           console.error(`[top-players cron] ${region}/period-ratings seed failed:`, err);
         }
       }
+      // And the clanless board's pool, added after both.
+      await seedIfEmpty("top-players cron", region, "clanless");
     }
   } catch (err) {
     console.error("[top-players cron] initial refresh failed:", err);
@@ -185,5 +189,17 @@ async function refreshRegion(region: Region): Promise<void> {
     );
   } catch (err) {
     console.error(`[top-players cron] ${region}/marks-languages failed:`, err);
+  }
+  // The clanless board's pool, which needs the same clan history read for its
+  // languages and nothing this pass computed, so its place in the order is only
+  // about sharing the lease.
+  try {
+    const start = Date.now();
+    const n = await recomputeClanlessPlayers(region);
+    console.log(
+      `[top-players cron] ${region}/clanless: ${n} rows in ${Date.now() - start}ms`,
+    );
+  } catch (err) {
+    console.error(`[top-players cron] ${region}/clanless failed:`, err);
   }
 }

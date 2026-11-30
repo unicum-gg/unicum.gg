@@ -22,6 +22,12 @@ export enum LanguageSource {
   /** No clan history at all for this account, so their current clan's declared
    * set stood in for it. A snapshot, not an inference. */
   Clan = "clan",
+  /**
+   * The player chose it themselves in their settings, a supporter's option,
+   * added to whatever we inferred. Their own word, not ours: shown apart so a
+   * reader can tell the two.
+   */
+  Chosen = "chosen",
 }
 
 const LANGUAGE_TO_COUNTRY: Record<string, string> = {
@@ -82,6 +88,14 @@ const LANGUAGE_TO_COUNTRY: Record<string, string> = {
   tl: "PH",
   uz: "UZ",
 };
+
+/**
+ * Every language a player can say they speak: the ones we can draw. The two
+ * regional Chinese variants are left out, `zh` being the one clans declare.
+ */
+export const SPOKEN_LANGUAGE_CODES: readonly string[] = Object.keys(
+  LANGUAGE_TO_COUNTRY,
+).filter((code) => code !== "zh-cn" && code !== "zh-tw");
 
 /**
  * Region-scoped override: a flag isn't really a language identifier, but

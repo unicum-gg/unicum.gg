@@ -25,6 +25,9 @@ export type AccountState = {
   /** How the nickname is drawn, null for a plain one. Absent from an answer
    * served before the field existed. */
   nameStyle?: NameStyle | null;
+  /** The languages the player added to the ones we infer (a supporter's
+   * option). Absent from an answer served before the field existed. */
+  spokenLanguages?: string[];
   /** Null when the site takes no payments at all. */
   billing: {
     /** Everything this account has given, one-off gifts included. */

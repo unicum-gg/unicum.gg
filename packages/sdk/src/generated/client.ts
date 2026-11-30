@@ -695,6 +695,8 @@ class TwitchChannelClient {
 type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   /** Player activity by band */
   activity(window?: NonNullable<QueryOf<"/{region}/players/activity">>["window"]): RequestHandle<Data<"/{region}/players/activity">>;
+  /** Clanless players */
+  clanless(query?: QueryOf<"/{region}/players/clanless">): RequestHandle<Data<"/{region}/players/clanless">>;
   /** Compare players */
   compare(names: NonNullable<QueryOf<"/{region}/players/compare">>["names"]): RequestHandle<Data<"/{region}/players/compare">>;
   /** Player distribution */
@@ -713,6 +715,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   top(query?: QueryOf<"/{region}/players/top">): RequestHandle<Data<"/{region}/players/top">>;
   /** Win rate by tier and rating band */
   winrateByTier(): RequestHandle<Data<"/{region}/players/winrate-by-tier">>;
+  /** Clanless players for my clan */
+  clanlessMe(query?: QueryOf<"/{region}/players/clanless/me">): RequestHandle<Data<"/{region}/players/clanless/me">>;
   /** Onslaught season history */
   onslaughtHistory(season?: NonNullable<QueryOf<"/{region}/players/onslaught/history">>["season"]): RequestHandle<Data<"/{region}/players/onslaught/history">>;
   /** Streamed player search: NDJSON chunks (local DB first, then Wargaming). */
@@ -725,6 +729,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
 type ClansNamespace = ((tag: string) => ClanClient) & {
   /** Compare clans */
   compare(tags: NonNullable<QueryOf<"/{region}/clans/compare">>["tags"]): RequestHandle<Data<"/{region}/clans/compare">>;
+  /** Clan finder */
+  finder(query?: QueryOf<"/{region}/clans/finder">): RequestHandle<Data<"/{region}/clans/finder">>;
   /** Clan languages */
   languages(): RequestHandle<Data<"/{region}/clans/languages">>;
   /** Onslaught clan leaderboard */
@@ -733,6 +739,8 @@ type ClansNamespace = ((tag: string) => ClanClient) & {
   search(q: NonNullable<QueryOf<"/{region}/clans/search">>["q"]): RequestHandle<Data<"/{region}/clans/search">>;
   /** Top clans */
   top(query?: QueryOf<"/{region}/clans/top">): RequestHandle<Data<"/{region}/clans/top">>;
+  /** Clans for me */
+  finderMe(query?: QueryOf<"/{region}/clans/finder/me">): RequestHandle<Data<"/{region}/clans/finder/me">>;
   /** Stronghold clan leaderboard */
   strongholdTop(query?: QueryOf<"/{region}/clans/stronghold/top">): RequestHandle<Data<"/{region}/clans/stronghold/top">>;
   /** Streamed clan search: NDJSON chunks (local DB first, then Wargaming). */
@@ -829,6 +837,14 @@ class RegionClient {
             params: { path: { region: this.region }, query: { window } },
           }),
       );
+    ns.clanless = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/clanless", { region: this.region }, query),
+        () =>
+          this.api.GET("/{region}/players/clanless", {
+            params: { path: { region: this.region }, query },
+          }),
+      );
     ns.compare = (names) =>
       handle(
         buildUrl(this.baseUrl, "/{region}/players/compare", { region: this.region }, { names }),
@@ -901,6 +917,14 @@ class RegionClient {
             params: { path: { region: this.region } },
           }),
       );
+    ns.clanlessMe = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/clanless/me", { region: this.region }, query),
+        () =>
+          this.api.GET("/{region}/players/clanless/me", {
+            params: { path: { region: this.region }, query },
+          }),
+      );
     ns.onslaughtHistory = (season) =>
       handle(
         buildUrl(this.baseUrl, "/{region}/players/onslaught/history", { region: this.region }, { season }),
@@ -933,6 +957,14 @@ class RegionClient {
             params: { path: { region: this.region }, query: { tags } },
           }),
       );
+    ns.finder = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/clans/finder", { region: this.region }, query),
+        () =>
+          this.api.GET("/{region}/clans/finder", {
+            params: { path: { region: this.region }, query },
+          }),
+      );
     ns.languages = () =>
       handle(
         buildUrl(this.baseUrl, "/{region}/clans/languages", { region: this.region }),
@@ -962,6 +994,14 @@ class RegionClient {
         buildUrl(this.baseUrl, "/{region}/clans/top", { region: this.region }, query),
         () =>
           this.api.GET("/{region}/clans/top", {
+            params: { path: { region: this.region }, query },
+          }),
+      );
+    ns.finderMe = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/clans/finder/me", { region: this.region }, query),
+        () =>
+          this.api.GET("/{region}/clans/finder/me", {
             params: { path: { region: this.region }, query },
           }),
       );

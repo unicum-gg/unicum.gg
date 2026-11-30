@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Ranked by fit for",
+  "clan": "Clan",
+  "members": "Members",
+  "members-of": "{count}/{max}",
+  "active": "Active",
+  "wr": "WR",
+  "battles-30d": "Battles 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Fit",
+  "empty": "No clan matches this filter."
+}

@@ -218,6 +218,7 @@ export function PlayerProfile({
             updatedAt={detail.player.updatedAt}
             currentStint={detail.clanHistory.currentStint}
             inferredLanguages={inferPlayerLanguages(detail.clanHistory, nowMs)}
+            spokenLanguages={detail.spokenLanguages ?? []}
             supporterBadge={supporterBadge}
             verified={detail.isVerified}
             tournamentWins={detail.tournamentWins}

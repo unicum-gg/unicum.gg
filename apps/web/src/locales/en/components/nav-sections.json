@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Who ranked highest in Rampage."
+    },
+    "players-clanless": {
+      "label": "Clanless players",
+      "description": "Active players looking for a clan, matched to yours"
+    },
+    "clan-finder": {
+      "label": "Clan finder",
+      "description": "Clans with room for you, ranked by how well they fit"
     }
   }
 }

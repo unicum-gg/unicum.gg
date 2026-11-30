@@ -335,6 +335,10 @@ export const PlayerDetailResponse = z.object({
         "Previous nicknames of this account, newest first. Empty until a rename is observed (WG exposes no historical names).",
     }),
   isSupporter: z.boolean(),
+  spokenLanguages: z.array(z.string()).optional().meta({
+    description:
+      "Languages the player chose to add in their settings, beside the ones inferred from their clan history.",
+  }),
   isVerified: z.boolean(),
   twitchLogin: z.string().nullable(),
   tournamentWins: z.number().meta({

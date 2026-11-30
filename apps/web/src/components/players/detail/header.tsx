@@ -7,6 +7,7 @@ import { clanAddress } from "@unicum.gg/shared";
 import { buildPlayerBadges } from "@/components/entity/badges/player-badges";
 import { BadgeCluster } from "@/components/entity/badges/badge-cluster";
 import { CompareWithButton } from "@/components/players/detail/compare-with-button";
+import { MatchButton } from "@/components/recruitment/match-button";
 import { LanguageFlags } from "@/components/language-flags";
 import { RefreshBeacon, RefreshKind } from "@/components/refresh-beacon";
 import { RelativeTime } from "@/components/relative-time";
@@ -41,6 +42,8 @@ export function PlayerHeader(
         updatedAt: Date;
         currentStint: ClanStint | null;
         inferredLanguages: string[];
+        /** Languages the player added in their settings (a supporter's option). */
+        spokenLanguages: string[];
         supporterBadge: SupporterBadgeState | null;
         verified: boolean;
         tournamentWins: number;
@@ -82,6 +85,7 @@ export function PlayerHeader(
     updatedAt,
     currentStint,
     inferredLanguages,
+    spokenLanguages,
     supporterBadge,
     verified,
     tournamentWins,
@@ -92,6 +96,9 @@ export function PlayerHeader(
     onslaughtSeasons,
     twitchLogin,
   } = props;
+  const addedLanguages = spokenLanguages.filter(
+    (lang) => !inferredLanguages.includes(lang),
+  );
 
   // Built by the shared resolver, so the header cannot fall behind the crests
   // the rest of the site draws. It passes the supporter state through rather
@@ -139,6 +146,7 @@ export function PlayerHeader(
             />
           </h1>
           <CompareWithButton region={region} current={nickname} />
+          <MatchButton region={region} accountId={accountId} />
           {/* Renders nothing on anybody else's profile. */}
           <PlayerSettingsButton region={region} accountId={accountId} />
           <PlayerActionsMenu
@@ -198,12 +206,21 @@ export function PlayerHeader(
               updatedAt={updatedAt}
             />
           </ScrollRail>
-          {inferredLanguages.length > 0 && (
+          {(inferredLanguages.length > 0 || addedLanguages.length > 0) && (
             <div className="flex h-6 shrink-0 items-center self-end sm:h-full sm:self-auto">
               <LanguageFlags
                 languages={inferredLanguages}
                 size="l"
                 source={LanguageSource.Inferred}
+                region={region}
+              />
+              {/* The player's own word, after ours and told apart from it on
+                  hover. A language we inferred anyway keeps its inferred
+                  flag, since both say the same thing. */}
+              <LanguageFlags
+                languages={addedLanguages}
+                size="l"
+                source={LanguageSource.Chosen}
                 region={region}
               />
             </div>

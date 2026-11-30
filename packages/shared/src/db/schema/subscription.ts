@@ -96,6 +96,12 @@ export const supportProfile = pgTable(
     nameEffect: text("name_effect"),
     nameColor: text("name_color"),
     nameColor2: text("name_color2"),
+    // The languages the player says they speak, added to the ones inferred
+    // from their clan history everywhere a player's languages are shown. A
+    // list so more can be allowed later (`MAX_SPOKEN_LANGUAGES`, one today).
+    // Kept after a pledge ends, like the name style: the reads only honour it
+    // while the subscription is active.
+    spokenLanguages: text("spoken_languages").array().notNull().default([]),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")
       .defaultNow()

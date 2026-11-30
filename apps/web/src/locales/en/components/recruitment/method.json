@@ -1,0 +1,9 @@
+{
+  "title": "How the fit is measured",
+  "active": "A clan is described by its active members only, those with at least {battles} battles in the last 30 days, never by its whole roster: the accounts that stopped playing years ago are not who a recruit would be playing with. Each figure is the median of those members.",
+  "level": "Rating ({weight}): how close the player’s rating is to the clan’s median, in the rating you picked in the menu. The same rating scores highest, 20% apart still scores well, twice as strong or half as strong scores close to nothing, in either direction.",
+  "activity": "Rhythm ({weight}): how close the player’s battles over the last 30 days are to the clan’s. Far more forgiving than the rating, since playing half as much as a clan still means playing with it.",
+  "language": "Language ({weight}): whether the two share a language. A clan’s languages are the ones it declares, a player’s are inferred from the clans they were in before, and a player never in a clan counts as neither a match nor a mismatch.",
+  "freshness": "The lists are rebuilt every hour from the accounts and rosters this site tracks. The ranking by fit is always for the account you are signed in with, never for anybody else.",
+  "gate": "The rating also multiplies the other two: a clan far from the player’s level scores close to nothing, however well its rhythm and language match."
+}

@@ -749,6 +749,26 @@ export const playerMarksQuery = z.object({
   strict: strictField.optional(),
 });
 
+/** Rows the clan finder and the clanless board answer with at most. Both pull
+ * the whole list once and paginate client-side, like every other board. */
+export const RECRUITMENT_MAX_LIMIT = 500;
+
+const recruitmentLangField = z.string().meta({
+  description:
+    "Two-letter language code. When set, only the rows that speak it are returned: the clans declaring it, or the clanless players whose past clans infer it (a player never in a clan has no inferred language and is left out).",
+});
+
+/**
+ * The clan finder and the clanless board, general or ranked for the signed-in
+ * reader (`/me`). The subject of a personal ranking is never a parameter: it is
+ * the account the session belongs to, so nobody ranks for somebody else.
+ */
+export const recruitmentQuery = z.object({
+  limit: limitField(RECRUITMENT_MAX_LIMIT).optional(),
+  metric: metricField.optional(),
+  lang: recruitmentLangField.optional(),
+});
+
 // The Onslaught board is the game's own full ranked standings (every player down
 // to the Master cutoff, a few thousand), not a top-N of a huge population, so it
 // gets a much higher cap than the WNX/SH boards.
@@ -957,6 +977,25 @@ export const clanSummary = z
     description: "Clan row (additional fields may be present).",
   });
 
+
+/** How well one pairing fits, every axis 0..1 and the score 0..100. */
+export const recruitmentFit = z
+  .object({
+    score: z.number().meta({ description: "Overall fit, 0 to 100." }),
+    level: z.number().meta({
+      description:
+        "How close the two ratings are, 0 to 1 (1 when equal, about 0.6 at 20% apart).",
+    }),
+    activity: z.number().meta({
+      description:
+        "How close the two 30-day battle counts are, 0 to 1. Far looser than the level.",
+    }),
+    language: z.number().meta({
+      description:
+        "1 when the two share a language, 0 when they share none, 0.5 when either side has none we know.",
+    }),
+  })
+  .meta({ id: "RecruitmentFit" });
 
 /**
  * One bar of a five-star community histogram.

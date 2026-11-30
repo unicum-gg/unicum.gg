@@ -22,6 +22,9 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   "tank-performances": "2026-11-22",
   coverage: "2026-11-26",
   support: "2026-11-25",
+  // Move both to the day they ship: the badge counts its fifteen days from here.
+  "clan-finder": "2026-11-30",
+  "players-clanless": "2026-11-30",
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;

@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Find a <accent>clan</accent> that fits you",
+    "language": "Find a {language} <accent>clan</accent> that fits you"
+  },
+  "intro": {
+    "all": "{region} clans with room for one more, described by the members who actually play. Sign in and they are ranked by how well they fit you.",
+    "language": "{region} clans declaring {language} with room for one more, described by the members who actually play. Sign in and they are ranked by how well they fit you."
+  },
+  "board": {
+    "all": "{count} clans with room",
+    "language": "{count} {language} clans with room"
+  },
+  "method": {
+    "listed": "Signed out, the list holds the clans under the 100-member cap with at least {active} active members, ranked by their median rating. Signed in, it is ranked for your own account, smaller active clans are included too, and your current clan is left out."
+  }
+}

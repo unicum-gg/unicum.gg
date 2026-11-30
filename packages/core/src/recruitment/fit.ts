@@ -1,0 +1,97 @@
+import { sql, type SQL } from "drizzle-orm";
+import {
+  FIT_ACTIVITY_SPREAD,
+  FIT_UNKNOWN,
+  FIT_LEVEL_SPREAD,
+  FIT_WEIGHT_ACTIVITY,
+  FIT_WEIGHT_LANGUAGE,
+  FIT_WEIGHT_LEVEL,
+} from "@unicum.gg/shared";
+
+/** The two sides of one pairing, each as SQL: a bind for the side the reader
+ * named, a column for the side being ranked. */
+export type FitInputs = {
+  level: [SQL, SQL];
+  rhythm: [SQL, SQL];
+  languages: [SQL, SQL];
+};
+
+/**
+ * Closeness of two positive figures on a log scale, 1 when equal, falling as a
+ * Gaussian of the log ratio. Symmetric on purpose: a player far above a clan is
+ * as poor a fit as one far below it, since neither enjoys the other's battles.
+ */
+function closeness(a: SQL, b: SQL, spread: number): SQL {
+  const denominator = 2 * spread * spread;
+  // Floored at -50 before `exp`: Postgres raises "value out of range:
+  // underflow" rather than answering 0 for a pairing far enough apart (a
+  // 3800 clan against a 600 player), and e^-50 is 0 to every digit we show.
+  return sql`(CASE WHEN ${a} > 0 AND ${b} > 0
+    THEN exp(GREATEST(-50::float8,
+      -power(ln((${a})::float8 / (${b})::float8), 2) / ${denominator}::float8))
+    ELSE 0 END)`;
+}
+
+/**
+ * The fit of a pairing, as four columns named `fit_level`, `fit_activity`,
+ * `fit_language` and `fit_score`.
+ *
+ * The level MULTIPLIES the rest rather than adding to it. Added, it let a clan
+ * of 900 score 30 for a player of 5,000 on rhythm and language alone, and fill
+ * the top of a unicum's list with clans nobody would send him to; multiplied, a
+ * clan far from the player's level scores near nothing whatever else matches,
+ * and a perfect match on all three is still 100. The one definition of the score: both the
+ * clan finder and the clanless board select it, so a player ranked 87 for a
+ * clan reads 87 on the clan's side too.
+ */
+export function fitColumns({ level, rhythm, languages }: FitInputs): SQL {
+  const levelFit = closeness(level[0], level[1], FIT_LEVEL_SPREAD);
+  // A subject whose thirty days we never measured (an account not snapshotted
+  // inside the window) is neither in rhythm nor out of it, like an unknown
+  // language. A measured zero is still a zero: that player does not play.
+  const activityFit = sql`(CASE WHEN ${rhythm[0]} IS NULL
+    THEN ${FIT_UNKNOWN}::float8
+    ELSE ${closeness(rhythm[0], rhythm[1], FIT_ACTIVITY_SPREAD)} END)`;
+  const languageFit = sql`(CASE
+    WHEN cardinality(${languages[0]}) = 0 OR cardinality(${languages[1]}) = 0
+      THEN ${FIT_UNKNOWN}::float8
+    WHEN ${languages[0]} && ${languages[1]} THEN 1::float8
+    ELSE 0::float8 END)`;
+  return sql`
+    ${levelFit} AS fit_level,
+    ${activityFit} AS fit_activity,
+    ${languageFit} AS fit_language,
+    round(100 * ${levelFit} * (
+      ${FIT_WEIGHT_LEVEL}::float8
+      + ${FIT_WEIGHT_ACTIVITY}::float8 * ${activityFit}
+      + ${FIT_WEIGHT_LANGUAGE}::float8 * ${languageFit}
+    ))::int AS fit_score`;
+}
+
+/** A text array as one bind per element, for the reason
+ * `recomputeMarksLanguages` documents: drizzle spreads a JS array into a
+ * parameter list. */
+export function textArray(values: string[]): SQL {
+  if (values.length === 0) return sql`ARRAY[]::text[]`;
+  return sql`ARRAY[${sql.join(
+    values.map((v) => sql`${v}`),
+    sql`, `,
+  )}]::text[]`;
+}
+
+export type FitColumnsRow = {
+  fit_level: number | null;
+  fit_activity: number | null;
+  fit_language: number | null;
+  fit_score: number | null;
+};
+
+export function readFit(row: FitColumnsRow) {
+  if (row.fit_score == null) return null;
+  return {
+    score: Number(row.fit_score),
+    level: Number(row.fit_level),
+    activity: Number(row.fit_activity),
+    language: Number(row.fit_language),
+  };
+}

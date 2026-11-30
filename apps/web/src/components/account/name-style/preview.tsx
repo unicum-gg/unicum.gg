@@ -107,6 +107,7 @@ export function NameStylePreview({
                 updatedAt={data.player.updatedAt}
                 currentStint={stint}
                 inferredLanguages={inferPlayerLanguages(data.clanHistory, nowMs)}
+                spokenLanguages={data.spokenLanguages ?? []}
                 supporterBadge={SupporterBadgeState.Active}
                 verified={data.isVerified}
                 tournamentWins={data.tournamentWins}

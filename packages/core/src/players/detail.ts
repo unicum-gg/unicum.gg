@@ -1,3 +1,4 @@
+import { readSpokenLanguages } from "@unicum.gg/core/languages/spoken";
 import {
   RatingMetric,
   buildPlayerDerivedStats,
@@ -103,6 +104,9 @@ export async function buildPlayerDetail(args: {
   initial: PlayerInitialData;
 }): Promise<PlayerDetailData> {
   const { region, accountId, player, latest, tanks, initial } = args;
+  // Started before the block below rather than joining it: one indexed read
+  // of a handful of supporter rows, with nothing to wait for.
+  const spokenRead = readSpokenLanguages(region, [accountId]);
 
   const [
     // Whether each of those clans still exists is resolved here rather than
@@ -318,6 +322,7 @@ export async function buildPlayerDetail(args: {
     isSupporter,
     isVerified,
     twitchLogin,
+    spokenLanguages: (await spokenRead).get(accountId) ?? [],
     // Straight off the player row, written when a tournament settles.
     tournamentWins: player.tournamentWins,
     tournamentFeaturedWins: player.tournamentFeaturedWins,

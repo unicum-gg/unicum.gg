@@ -1,0 +1,12 @@
+{
+  "sign-in": "Sign in with Wargaming",
+  "password": "You type your password on Wargaming’s own page. We never see it.",
+  "finder": {
+    "heading": "Which of these clans fit you?",
+    "description": "Sign in and every clan with room is ranked for you: your rating against its active members, how much you each play, and the language you share."
+  },
+  "clanless": {
+    "heading": "Which of these players fit your clan?",
+    "description": "Sign in and every player with no clan is ranked for your clan: their rating against your active members, how much they play, and the language you share."
+  }
+}

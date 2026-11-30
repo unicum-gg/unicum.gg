@@ -116,6 +116,20 @@ const ROUTES = {
         : pathcat("/:region/players/marks/lang/:language", { region, language });
     return strict ? `${base}/strict` : base;
   },
+  // Active players with no clan, the clanless board. A signed-in member of a
+  // clan sees it ranked for that clan, in the browser, so the address stays
+  // one static page.
+  PLAYERS_CLANLESS: (region: Region) =>
+    region === Region.EU
+      ? "/players/clanless"
+      : pathcat("/:region/players/clanless", { region }),
+  PLAYERS_CLANLESS_BY_LANGUAGE: (region: Region, language: string) =>
+    region === Region.EU
+      ? pathcat("/players/clanless/lang/:language", { language })
+      : pathcat("/:region/players/clanless/lang/:language", {
+          region,
+          language,
+        }),
   PLAYERS_BY_LANGUAGE: (
     region: Region,
     language: string,
@@ -291,6 +305,16 @@ const ROUTES = {
         : pathcat("/:region/clans/stronghold", { region });
     return tier ? `${base}/${tier}` : base;
   },
+  // The clan finder, the other side of the clanless board: clans with room for
+  // one more, ranked for the signed-in player.
+  CLANS_FINDER: (region: Region) =>
+    region === Region.EU
+      ? "/clans/finder"
+      : pathcat("/:region/clans/finder", { region }),
+  CLANS_FINDER_BY_LANGUAGE: (region: Region, language: string) =>
+    region === Region.EU
+      ? pathcat("/clans/finder/lang/:language", { language })
+      : pathcat("/:region/clans/finder/lang/:language", { region, language }),
   CLANS_BY_LANGUAGE: (
     region: Region,
     language: string,

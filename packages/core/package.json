@@ -32,6 +32,7 @@
     "./players/mode-ratings": "./src/players/mode-ratings.ts",
     "./search": "./src/search/index.ts",
     "./languages": "./src/languages/index.ts",
+    "./recruitment": "./src/recruitment/index.ts",
     "./resolve": "./src/resolve/index.ts",
     "./discovery": "./src/discovery/index.ts",
     "./discord": "./src/discord/index.ts",

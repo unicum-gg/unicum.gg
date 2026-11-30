@@ -105,6 +105,14 @@ export function navSections(
           href: ROUTES.PLAYERS_RAMPAGE(region),
           description: t("links.players-rampage.description"),
         },
+        {
+          // The other side of the clan finder under Clans: the same pairing,
+          // read by a clan looking for players.
+          id: "players-clanless",
+          label: t("links.players-clanless.label"),
+          href: ROUTES.PLAYERS_CLANLESS(region),
+          description: t("links.players-clanless.description"),
+        },
       ],
     },
     {
@@ -147,6 +155,12 @@ export function navSections(
           }),
           href: ROUTES.CLANS_MANEUVERS(region),
           description: t("links.clans-maneuvers.description"),
+        },
+        {
+          id: "clan-finder",
+          label: t("links.clan-finder.label"),
+          href: ROUTES.CLANS_FINDER(region),
+          description: t("links.clan-finder.description"),
         },
       ],
     },

@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Players without a clan in World of Tanks ({region})",
+    "description": "{name} lists every active {region} player with no clan, and ranks them by how well they fit your clan: rating, rhythm and language.",
+    "og-title": "Players without a clan"
+  },
+  "language": {
+    "title": "{language} players without a clan ({region})",
+    "description": "{name} lists every active {region} player with no clan whose past clans spoke {language}, ranked by how well they fit your clan.",
+    "og-title": "{language} players without a clan"
+  },
+  "og-subtitle": "{region} recruits for your clan"
+}

@@ -22,6 +22,7 @@ import { useSession } from "@/lib/auth-client";
 import { wgIdentityFromEmail } from "@/lib/wg-session";
 import { ClanActionsMenu } from "@/components/clans/detail/actions-menu";
 import { CompareWithButton } from "@/components/clans/detail/compare-with-button";
+import { MatchButton } from "@/components/recruitment/match-button";
 import { LanguageFlags } from "@/components/language-flags";
 import { RelativeTime } from "@/components/relative-time";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -243,6 +244,7 @@ export function ClanHeader(
             <RosterBoostBadge boostRatio={boostRatio} />
             <span className="ml-auto flex shrink-0 items-center gap-3">
               <CompareWithButton region={region} current={clan.tag} />
+              <MatchButton region={region} member={viewerIsMember} />
               <ClanActionsMenu
                 region={region}
                 clan={{

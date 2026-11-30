@@ -21,3 +21,4 @@ export * from "./tank-modes";
 export * from "./tank-columns";
 export * from "./tanks";
 export * from "./valuation";
+export * from "./spoken-languages";

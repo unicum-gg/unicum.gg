@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Active players with <accent>no clan</accent>",
+    "language": "{language} players with <accent>no clan</accent>"
+  },
+  "intro": {
+    "all": "{region} players who play every week and belong to no clan. Sign in and they are ranked by how well they fit your clan.",
+    "language": "{region} players with no clan whose past clans spoke {language}. Sign in and they are ranked by how well they fit your clan."
+  },
+  "board": {
+    "all": "{count} players with no clan",
+    "language": "{count} {language} players with no clan"
+  },
+  "method": {
+    "listed": "The list holds every account with no clan that has at least {battles} battles in total and {recent} over the last 30 days. Signed out, it is ranked by rating. Signed in, any member of a clan sees it ranked for that clan."
+  }
+}

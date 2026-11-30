@@ -28,6 +28,7 @@ import { SettingsBilling } from "./settings-billing";
 import { SettingsNameStyle } from "./settings-name-style";
 import { SettingsPrivacy } from "./settings-privacy";
 import { SettingsRow } from "./settings-row";
+import { SettingsSpokenLanguages } from "./settings-spoken-languages";
 
 /** The sections of the dialog, in the order the rail lists them. */
 enum SettingsSection {
@@ -239,7 +240,10 @@ export function SettingsDialog({
             {section === SettingsSection.Account ? (
               <AccountSection />
             ) : section === SettingsSection.Profile ? (
-              <SettingsNameStyle />
+              <>
+                <SettingsSpokenLanguages />
+                <SettingsNameStyle />
+              </>
             ) : section === SettingsSection.Privacy ? (
               <SettingsPrivacy />
             ) : (

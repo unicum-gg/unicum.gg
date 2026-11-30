@@ -1,6 +1,7 @@
 import { sql, type SQL } from "drizzle-orm";
 import { playerClanHistoryByRegion } from "@unicum.gg/shared";
 import { type Region } from "@unicum.gg/wargaming";
+import { spokenLanguagesSql } from "@unicum.gg/core/languages/spoken";
 
 // A language survives inference if it scores at least half the player's leader
 // (matches `inferPlayerLanguages`).
@@ -17,6 +18,10 @@ const KEEP_RATIO = 0.5;
  * (`recomputePlayerPeriodRatings`) so a player cannot be French on one and
  * German on the other. `accounts` is a subquery yielding `account_id`, the
  * only accounts whose history is read.
+ *
+ * The languages a supporter chose in their settings are added on top
+ * (`spokenLanguagesSql`), so a player can be on a board their clan history
+ * alone would not have put them on.
  */
 export function languageInferenceCtes(region: Region, accounts: SQL): SQL {
   const history = playerClanHistoryByRegion[region];
@@ -63,9 +68,29 @@ export function languageInferenceCtes(region: Region, accounts: SQL): SQL {
       FROM ranked
       WHERE score >= max_score * ${KEEP_RATIO}
     ),
-    langs AS (
+    inferred AS (
       SELECT account_id, array_agg(lang ORDER BY lang) AS languages
       FROM survivors
       GROUP BY account_id
+    ),
+    spoken AS (
+      SELECT account_id, languages
+      FROM (${spokenLanguagesSql(region)}) s
+      WHERE account_id IN (${accounts})
+    ),
+    langs AS (
+      SELECT account_id,
+        -- Inferred first, then the chosen ones, each code once: the order
+        -- withSpokenLanguages gives on the TypeScript side.
+        ARRAY(
+          SELECT u.lang
+          FROM unnest(
+            COALESCE(i.languages, '{}'::text[]) || COALESCE(sp.languages, '{}'::text[])
+          ) WITH ORDINALITY AS u(lang, n)
+          GROUP BY u.lang
+          ORDER BY min(u.n)
+        ) AS languages
+      FROM inferred i
+      FULL JOIN spoken sp USING (account_id)
     )`;
 }
