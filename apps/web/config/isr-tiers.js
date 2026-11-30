@@ -76,6 +76,18 @@ function tierBytesKey(index) {
  * a drifting counter cannot hold an over-budget tier, it can only make us look
  * at one that is fine.
  *
+ * **Which is a property of HOW the pass re-anchors, not a given**, and the
+ * first version of it did not hold: the pass published its measured total with
+ * a plain `SET`, which wipes the increments of every write that landed while
+ * it was reading 1,500 members, so the counter came out BELOW the store by
+ * about one entry per pass. Measured in production three minutes after the
+ * deploy, 1.2 MiB under on a tier whose entries average 1.17 MB, and
+ * reproduced by writing during a pass. `trimTier` now reads the counter in the
+ * same transaction as the index and re-anchors with a relative `INCRBY` of the
+ * difference, so a concurrent increment survives the pass and the result is
+ * the measured total PLUS whatever arrived, which is the overstating side
+ * again.
+ *
  * The member cap is read with it rather than inferred, since a tier of small
  * entries can reach it while staying well under its bytes, and `zcard` is
  * O(1).
@@ -123,9 +135,17 @@ async function tierNeedsTrim(redis, { maxKeys }, index, budget) {
  * and slowly make the budget meaningless.
  */
 async function trimTier(redis, { prefix, sizes, maxKeys, ttl }, index, budget) {
-  const members = await redis.zrange(index, 0, -1);
+  // One transaction, so the counter read belongs to the same instant as the
+  // member list: the re-anchor below is relative to THIS value, and a snapshot
+  // taken a moment apart would hand back bytes that arrived in between.
+  const [[, members], [, snapshot]] = await redis
+    .multi()
+    .zrange(index, 0, -1)
+    .get(tierBytesKey(index))
+    .exec();
+  const held = Number(snapshot) || 0;
   if (!members.length) {
-    await redis.del(tierBytesKey(index));
+    await anchorTierBytes(redis, index, 0, held, ttl);
     return;
   }
   // Oldest first, so anything past the member cap goes before the pass below
@@ -154,15 +174,31 @@ async function trimTier(redis, { prefix, sizes, maxKeys, ttl }, index, budget) {
     total -= bytes;
   }
   const pipe = redis.pipeline();
-  // The measured total, which is what the gate reads until the next write.
-  // Given the same TTL as the index it describes, so neither outlives the
-  // other and a tier cannot come back with a counter for entries it has lost.
-  pipe.set(tierBytesKey(index), total, "EX", ttl);
   for (const key of drop) pipe.del(prefix + key);
   if (drop.length) {
     pipe.zrem(index, ...drop);
     pipe.hdel(sizes, ...drop);
   }
+  await pipe.exec();
+  await anchorTierBytes(redis, index, total, held, ttl);
+}
+
+/**
+ * Publish what a pass measured, without losing what arrived during it.
+ *
+ * `INCRBY` of the difference rather than `SET` of the total, because a write
+ * that landed between the snapshot and here has already added its own bytes
+ * and a `SET` would discard them (see `tierNeedsTrim`). Relative, the two
+ * commute: the counter ends at the measured total plus whatever arrived, which
+ * overstates by exactly those bytes until the next pass. Given the same TTL as
+ * the index it describes, so neither outlives the other and a tier cannot come
+ * back with a counter for entries it has lost.
+ */
+async function anchorTierBytes(redis, index, total, held, ttl) {
+  const key = tierBytesKey(index);
+  const pipe = redis.pipeline();
+  pipe.incrby(key, total - held);
+  pipe.expire(key, ttl);
   await pipe.exec();
 }
 
