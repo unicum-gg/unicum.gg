@@ -51,6 +51,58 @@ function isSectionKey(key) {
   return SECTION_PATTERNS.has(path);
 }
 
+/** Where a tier's running byte total lives, beside the index it describes. */
+function tierBytesKey(index) {
+  return `${index}:bytes`;
+}
+
+/**
+ * Whether a tier is worth a full pass, in one small round trip.
+ *
+ * `trimTier` is the authority and it is expensive: it reads a tier's whole
+ * index and weighs every member, 1,500 of each on this store, and it ran on
+ * EVERY write (3.5% of a web worker's allocations, measured 2026-11-23).
+ * What it answers is almost always "nothing to drop", because the two budgets
+ * sum BELOW the Redis ceiling on purpose, so a tier with headroom was paying
+ * the whole cost of the pass to learn that it has headroom.
+ *
+ * So the counter read here gates the pass and NEVER decides an eviction. A
+ * write only ever adds to it and `trimTier` re-anchors it on the store's own
+ * sizes at the end of every pass, so between two passes it can only OVERSTATE:
+ * an overwritten entry is counted twice, and an entry that aged out is still
+ * counted. Overstating opens the gate early, which costs a pass that finds
+ * nothing to drop, which is what used to happen on every write anyway. That
+ * asymmetry is the whole reason this is safe to put in front of the authority:
+ * a drifting counter cannot hold an over-budget tier, it can only make us look
+ * at one that is fine.
+ *
+ * The member cap is read with it rather than inferred, since a tier of small
+ * entries can reach it while staying well under its bytes, and `zcard` is
+ * O(1).
+ *
+ * **A counter that is absent while the index has members is not zero bytes.**
+ * Its TTL is refreshed by every write, but the ISR instance runs `allkeys-lru`
+ * at its ceiling, so Redis may evict it like any other key, and read as zero it
+ * would close the gate on a full tier for good. Absent therefore means "ask
+ * the store", and the pass is what rebuilds it.
+ */
+async function tierNeedsTrim(redis, { maxKeys }, index, budget) {
+  const read = await redis
+    .pipeline()
+    .zcard(index)
+    .get(tierBytesKey(index))
+    .exec();
+  // A pipeline that answered nothing says nothing about the tier, so let the
+  // authority decide rather than skipping it on a failed read.
+  if (!read) return true;
+  const [[, members], [, counted]] = read;
+  if (!Number(members)) return false;
+  if (Number(members) > maxKeys) return true;
+  if (counted === null || counted === undefined) return true;
+  const bytes = Number(counted);
+  return !Number.isFinite(bytes) || bytes > budget;
+}
+
 /**
  * Trim one tier to its byte budget, oldest access first.
  *
@@ -61,13 +113,21 @@ function isSectionKey(key) {
  * prevent. One `hmget` over a tier's members is a single round trip, and this
  * runs on a write (a page regeneration), never on a read.
  *
+ * It is no longer run on every write, though: `tierNeedsTrim` decides whether
+ * it is worth one. What that changes here is the last write, which re-anchors
+ * the tier's counter on the total this pass just measured, so the gate is
+ * reading the store's own sizes again rather than its own history.
+ *
  * A member whose size is missing has expired underneath the index, so it is
  * dropped from the index too: left there it would be weighed at zero forever
  * and slowly make the budget meaningless.
  */
-async function trimTier(redis, { prefix, sizes, maxKeys }, index, budget) {
+async function trimTier(redis, { prefix, sizes, maxKeys, ttl }, index, budget) {
   const members = await redis.zrange(index, 0, -1);
-  if (!members.length) return;
+  if (!members.length) {
+    await redis.del(tierBytesKey(index));
+    return;
+  }
   // Oldest first, so anything past the member cap goes before the pass below
   // even weighs what remains.
   const overflow = members.length - maxKeys;
@@ -93,11 +153,16 @@ async function trimTier(redis, { prefix, sizes, maxKeys }, index, budget) {
     drop.push(member);
     total -= bytes;
   }
-  if (!drop.length) return;
   const pipe = redis.pipeline();
+  // The measured total, which is what the gate reads until the next write.
+  // Given the same TTL as the index it describes, so neither outlives the
+  // other and a tier cannot come back with a counter for entries it has lost.
+  pipe.set(tierBytesKey(index), total, "EX", ttl);
   for (const key of drop) pipe.del(prefix + key);
-  pipe.zrem(index, ...drop);
-  pipe.hdel(sizes, ...drop);
+  if (drop.length) {
+    pipe.zrem(index, ...drop);
+    pipe.hdel(sizes, ...drop);
+  }
   await pipe.exec();
 }
 
@@ -144,4 +209,28 @@ async function sweepStaleNamespaces(redis, deploy, batch = 500) {
   return dropped;
 }
 
-module.exports = { isSectionKey, trimTier, sweepStaleNamespaces };
+/**
+ * Trim the tier a write landed in, if its gate says it is worth a pass.
+ *
+ * **The tier that was written is the only one that can need it.** A tier's
+ * total grows when something is written to it and nothing else: an expiry and
+ * a tag invalidation only ever remove entries, and no page's write lands in
+ * two tiers. So trimming the other one here could only re-measure what its own
+ * last write already settled, which is half of what this cost before the gate
+ * is even consulted.
+ */
+async function trimWrittenTier(redis, context, index) {
+  const budget = context.budgets.get(index);
+  if (budget === undefined) return;
+  if (!(await tierNeedsTrim(redis, context, index, budget))) return;
+  await trimTier(redis, context, index, budget);
+}
+
+module.exports = {
+  isSectionKey,
+  tierBytesKey,
+  tierNeedsTrim,
+  trimTier,
+  trimWrittenTier,
+  sweepStaleNamespaces,
+};

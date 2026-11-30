@@ -280,7 +280,8 @@ function withTimeout(promise) {
 
 const {
   isSectionKey,
-  trimTier,
+  tierBytesKey,
+  trimWrittenTier,
   sweepStaleNamespaces,
 } = require("./isr-tiers");
 
@@ -291,14 +292,19 @@ const TIER_CONTEXT = {
   prefix: CACHE_PREFIX,
   sizes: SIZES,
   maxKeys: MAX_REDIS_KEYS,
+  ttl: TTL_SECONDS,
+  budgets: new Map([
+    [SECTION_INDEX, SECTION_BYTES],
+    [TAIL_INDEX, TAIL_BYTES],
+  ]),
 };
 
-// Trim both tiers to their budgets. Best-effort and never awaited by a request.
-async function evictIfNeeded() {
+// Trim the written tier if it needs it. Best-effort and never awaited by a
+// request, so a store that cannot be read costs the page nothing.
+async function evictIfNeeded(index) {
   if (!redis || !ready) return;
   try {
-    await trimTier(redis, TIER_CONTEXT, SECTION_INDEX, SECTION_BYTES);
-    await trimTier(redis, TIER_CONTEXT, TAIL_INDEX, TAIL_BYTES);
+    await trimWrittenTier(redis, TIER_CONTEXT, index);
   } catch {
     // eviction is best-effort
   }
@@ -377,14 +383,21 @@ module.exports = class CacheHandler {
       pipe.set(CACHE_PREFIX + key, buf, "EX", TTL_SECONDS);
       pipe.zadd(index, Date.now(), key);
       pipe.hset(SIZES, key, buf.length);
+      // What the tier's gate reads. Folded into this pipeline so a write pays
+      // no extra round trip for it, and deliberately blind to whether this key
+      // is new or an overwrite: reading the old size first would be a
+      // read-modify-write across five workers, and the one error that costs is
+      // an overstatement, which `tierNeedsTrim` is built to absorb.
+      pipe.incrby(tierBytesKey(index), buf.length);
       pipe.expire(index, TTL_SECONDS); // don't let the index outlive its entries
       pipe.expire(SIZES, TTL_SECONDS);
+      pipe.expire(tierBytesKey(index), TTL_SECONDS);
       for (const tag of tags) {
         pipe.sadd(TAGS_PREFIX + tag, key);
         pipe.expire(TAGS_PREFIX + tag, TTL_SECONDS);
       }
       await withTimeout(pipe.exec());
-      evictIfNeeded(); // async, non-blocking
+      evictIfNeeded(index); // async, non-blocking
     } catch {
       // best-effort write; the in-memory tier still holds the entry
     }
