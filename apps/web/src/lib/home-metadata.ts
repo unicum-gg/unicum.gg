@@ -24,6 +24,10 @@ export async function homeMetadata(
     locale,
     title: t("title"),
     description: t("description"),
+    // The home's social card, the one the locale layout draws for the pages
+    // that declare none.
+    ogTitle: t("og-title"),
+    ogSubtitle: t("og-subtitle"),
     canonical: ROUTES.HOME(region),
   });
 }
