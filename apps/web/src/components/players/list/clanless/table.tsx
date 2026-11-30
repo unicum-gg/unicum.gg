@@ -120,7 +120,7 @@ export function ClanlessTable({
           <TableHead className="hidden w-36 text-right! 2xl:table-cell">
             {t("last-battle")}
           </TableHead>
-          {ranked && <TableHead className="w-16 text-right!">{t("fit")}</TableHead>}
+          {ranked && <TableHead className="w-32 text-right!">{t("fit")}</TableHead>}
         </TableRow>
       </TableHeader>
       <TableBody>

@@ -2,6 +2,7 @@
 
 import {
   CLAN_MAX_MEMBERS,
+  RECRUITMENT_ACTIVE_BATTLES_30D,
   LanguageSource,
   RATING_COLOR_CLASS,
   winrateColor,
@@ -10,6 +11,7 @@ import {
 import type { Region } from "@unicum.gg/wargaming";
 import { ClanName } from "@/components/entity/clan-name";
 import { clanIdentityFromRow } from "@/components/entity/clan-identity";
+import { HeadLabel } from "@/components/head-label";
 import { LanguageFlags } from "@/components/language-flags";
 import { FitCell } from "@/components/recruitment/fit-cell";
 import { RatingCells, RatingHeads } from "@/components/recruitment/rating-cells";
@@ -72,6 +74,9 @@ export function FinderTable({
   const { t } = useTranslation("components/clans/finder/board");
   // The mode's name is Wargaming's, already written down per language.
   const { t: tGame } = useTranslation("game/vocabulary");
+  const medianTip = t("median-tip", {
+    battles: num(INT).format(RECRUITMENT_ACTIVE_BATTLES_30D),
+  });
   return (
     <Table
       aria-busy={loading}
@@ -91,17 +96,25 @@ export function FinderTable({
             {t("members")}
           </TableHead>
           <TableHead className="w-20 text-right!">{t("active")}</TableHead>
-          <RatingHeads />
-          <TableHead className="hidden w-20 text-right! sm:table-cell">
-            {t("wr")}
+          {/* Medians of the ACTIVE members, which is not what the clan page's
+              averages are (battle-weighted, over the whole roster), so the
+              heading says so and the tooltip says why: the same clan showing
+              two different numbers under one name read as a bug. */}
+          <RatingHeads
+            className="w-32"
+            label={(metric) => t("median-rating", { metric })}
+            tip={medianTip}
+          />
+          <TableHead className="hidden w-28 text-right! sm:table-cell">
+            <HeadLabel label={t("median-wr")} tip={medianTip} />
           </TableHead>
-          <TableHead className="hidden w-28 text-right! lg:table-cell">
-            {t("battles-30d")}
+          <TableHead className="hidden w-32 text-right! lg:table-cell">
+            <HeadLabel label={t("battles-30d")} tip={medianTip} />
           </TableHead>
           <TableHead className="hidden w-28 text-right! xl:table-cell">
             {t("stronghold-30d", { stronghold: tGame("features.stronghold") })}
           </TableHead>
-          {ranked && <TableHead className="w-16 text-right!">{t("fit")}</TableHead>}
+          {ranked && <TableHead className="w-32 text-right!">{t("fit")}</TableHead>}
         </TableRow>
       </TableHeader>
       <TableBody>

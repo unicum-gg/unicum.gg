@@ -8,5 +8,8 @@
   "battles-30d": "Battles 30d",
   "stronghold-30d": "{stronghold} 30d",
   "fit": "Fit",
-  "empty": "No clan matches this filter."
+  "empty": "No clan matches this filter.",
+  "median-rating": "Median {metric}",
+  "median-wr": "Median WR",
+  "median-tip": "The median of the clan’s active members, those with at least {battles} battles in the last 30 days. The clan’s own page shows an average of the whole roster weighted by battles, so its figures differ."
 }

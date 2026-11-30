@@ -1,5 +1,6 @@
 "use client";
 
+import { HeadLabel } from "@/components/head-label";
 import { TableCell, TableHead } from "@/components/ui/table";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
@@ -51,20 +52,32 @@ export function RatingCells({
 }
 
 /** The heading over `RatingCells`, gated the same way so the column that
- * shows always has its own name above it. */
-export function RatingHeads({ className }: { className?: string }) {
+ * shows always has its own name above it. `label` rewrites the metric's name
+ * (the clan finder's "Median WNX"), and `tip` says what the figure is. */
+export function RatingHeads({
+  className,
+  label,
+  tip,
+}: {
+  className?: string;
+  label?: (metric: string) => string;
+  tip?: string;
+}) {
   const { t } = useTranslation("components/players/list/view");
   return (
     <>
-      {RATING_METRICS.map((metric) => (
-        <TableHead
-          key={metric}
-          data-rating-col={metric}
-          className={cn("w-20 text-right!", className)}
-        >
-          {t(metric)}
-        </TableHead>
-      ))}
+      {RATING_METRICS.map((metric) => {
+        const name = label ? label(t(metric)) : t(metric);
+        return (
+          <TableHead
+            key={metric}
+            data-rating-col={metric}
+            className={cn("w-20 text-right!", className)}
+          >
+            {tip ? <HeadLabel label={name} tip={tip} /> : name}
+          </TableHead>
+        );
+      })}
     </>
   );
 }
