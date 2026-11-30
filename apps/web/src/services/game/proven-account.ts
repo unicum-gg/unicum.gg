@@ -4,7 +4,11 @@ import {
   verifyGameToken,
 } from "@unicum.gg/core/auth/game-client-account";
 import { wargamingAccountOf } from "@unicum.gg/core/game-link";
-import { gameClientUser } from "@/services/game";
+import { gameClientSecret, gameClientUser } from "@/services/game";
+import {
+  looksLikeClientProof,
+  readClientProof,
+} from "@unicum.gg/core/auth/game-client-proof";
 
 export type ProvenAccount = WgIdentity;
 
@@ -59,6 +63,15 @@ export type AccountProof =
  * battle endpoint does, against the cluster in the results).
  */
 export async function accountProof(req: Request): Promise<AccountProof> {
+  // Our own minted secret first: a signature check, no database row and no
+  // call to Wargaming. A client that has one sends nothing else, and one
+  // whose proof has expired falls through to prove itself again below rather
+  // than being refused for holding an old one.
+  const bearer = gameClientSecret(req);
+  if (bearer && looksLikeClientProof(bearer)) {
+    const minted = readClientProof(bearer);
+    if (minted) return { account: minted };
+  }
   const linked = await linkedAccount(req);
   if (linked) return { account: linked };
   const region = req.headers.get("x-wargaming-region");
