@@ -3,7 +3,13 @@ import { APP_IDENTITY, CalendarKind, calendarKind } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
 import type { Announcement } from "@unicum.gg/core/discord/announce";
 import { clamp } from "@unicum.gg/core/discord/announce";
-import { isEverywhere, regionsLabel, type PortalEventGroup } from "./group";
+import {
+  isEverywhere,
+  POINT_ENTRY_MS,
+  regionSpans,
+  regionsLabel,
+  type PortalEventGroup,
+} from "./group";
 
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
@@ -17,7 +23,6 @@ export const EVENT_LIMITS = { name: 100, description: 1000, location: 100 } as c
  * moment it goes live, and Discord requires an event to end. Two hours is what
  * the servers' maintenance usually takes.
  */
-const POINT_ENTRY_MS = 10 * MINUTE_MS;
 const POINT_EVENT_MS = 2 * HOUR_MS;
 
 /**
@@ -114,7 +119,14 @@ export function calendarUrlForRegions(regions: Region[]): string {
 function eventDescription(group: PortalEventGroup): string {
   const { lead } = group;
   const lines = [`${emoji(lead.icon)} ${lead.category} · ${regionsLabel(group.regions)}`];
-  lines.push(`${utc(lead.startAt)} to ${utc(lead.endAt)}`);
+  const spans = regionSpans(group);
+  if (spans) {
+    for (const { region, start, end } of spans) {
+      lines.push(`${region.toUpperCase()}: ${utc(start)} to ${utc(end)}`);
+    }
+  } else {
+    lines.push(`${utc(lead.startAt)} to ${utc(lead.endAt)}`);
+  }
   // An article still in draft 404s: the event is rewritten once it answers.
   const article = articleLink(group);
   if (article) lines.push("", "Source: official Wargaming calendar", article);
@@ -142,6 +154,11 @@ export function eventHash(group: PortalEventGroup): string {
   // to link it.
   // The link it falls back on, so an article that answers on the monthly side
   // first rewrites the event once.
+  // Only when the regions' dates differ, for the same reason.
+  const spans = regionSpans(group);
+  if (spans) {
+    parts.push(spans.map(({ start, end }) => `${start.toISOString()}/${end.toISOString()}`).join());
+  }
   if (!articlePublished(group)) parts.push(`article-missing:${group.monthlyLink ?? "calendar"}`);
   return createHash("sha1").update(parts.join("|")).digest("hex");
 }
@@ -203,6 +220,8 @@ export function eventAnnouncement(
   const start = stamp(lead.startAt);
   const end = stamp(lead.endAt);
   const point = lead.endAt.getTime() - lead.startAt.getTime() < POINT_ENTRY_MS;
+  // A region on other hours than the rest gets its own line.
+  const spans = regionSpans(group);
   // No link to an article still in draft: the card is edited once it answers.
   const article = articleLink(group);
   return {
@@ -219,7 +238,13 @@ export function eventAnnouncement(
         // field, leaving the hour alone on a line of its own.
         fields: point
           ? [{ name: "When", value: `<t:${start}:f>\n<t:${start}:R>`, inline: true }]
-          : [
+          : spans
+            ? spans.map((span) => ({
+                name: span.region.toUpperCase(),
+                value: `Starts <t:${stamp(span.start)}:f> (<t:${stamp(span.start)}:R>)\nEnds <t:${stamp(span.end)}:f>`,
+                inline: false,
+              }))
+            : [
               { name: "Starts", value: `<t:${start}:f>\n<t:${start}:R>`, inline: true },
               { name: "Ends", value: `<t:${end}:f>\n<t:${end}:R>`, inline: true },
             ],
