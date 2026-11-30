@@ -640,6 +640,7 @@ The modal also carries the reassurance block, which is not decoration: we are ne
 
 # Conventions
 
+- **A new page or a visible change to one moves its date in `NAV_UPDATED_AT`** (`components/sidebar/updates.ts`), in the same commit. That table is the only thing that puts the "New" badge on a sidebar link, keyed by the link's id (`navSections`, the "More" menu or the project group), and the badge goes away by itself after `NEW_BADGE_DAYS`. A link with no entry never announces itself: the Onslaught clan board shipped without one and was only badged a day later.
 - Enums over union types or `as const` arrays. The codebase uses real TypeScript `enum` declarations consistently (`enum SortColumn`, `enum RatingMetric`, etc.).
 - Keep files under ~400 lines. When one grows past that, extract a component/module into its own file instead of letting it sprawl.
 - No section divider comments (e.g. `// ─── X ───`). Split the file instead.
