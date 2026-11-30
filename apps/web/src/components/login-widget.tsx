@@ -5,6 +5,7 @@ import {
   AccountMenu,
   AccountPlacement,
   SIDEBAR_ROW,
+  SidebarAccountSkeleton,
 } from "@/components/account/account-menu";
 import { LoginButton } from "@/components/login-button";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -34,7 +35,7 @@ export function LoginWidget({
 
   if (!hydrated || isPending) {
     return inSidebar ? (
-      <div aria-hidden className={SIDEBAR_ROW} />
+      <SidebarAccountSkeleton />
     ) : (
       <span className="shrink-0 text-fd-muted-foreground">—</span>
     );

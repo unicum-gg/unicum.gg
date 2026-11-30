@@ -19,6 +19,7 @@ import { ClanTag } from "@/components/entity/clan-tag";
 import { LoginModal } from "@/components/login-modal";
 import { SettingsDialog } from "@/components/account/settings-dialog";
 import { Dialog } from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -49,6 +50,21 @@ export enum AccountPlacement {
  * the row keeps its height whatever the session says. */
 export const SIDEBAR_ROW =
   "flex h-14 w-full min-w-0 items-center gap-3 px-4 text-sm transition-colors hover:bg-fd-secondary/20";
+
+/**
+ * The sidebar row while the account is on its way: the icon, the nickname and
+ * the region drawn as placeholders in the places they will land, so the row
+ * reads as loading rather than as an empty strip, and keeps its height.
+ */
+export function SidebarAccountSkeleton() {
+  return (
+    <div aria-hidden className={cn(SIDEBAR_ROW, "hover:bg-transparent")}>
+      <Skeleton className="size-5 shrink-0 rounded-full bg-fd-muted-foreground/20" />
+      <Skeleton className="h-3.5 w-28 rounded-sm bg-fd-muted-foreground/20" />
+      <Skeleton className="ml-auto h-3 w-6 rounded-sm bg-fd-muted-foreground/20" />
+    </div>
+  );
+}
 
 /**
  * The menu as the sidebar opens it: the column itself unfolding upwards from
@@ -138,7 +154,7 @@ export function AccountMenu({
   // popping in beside it a moment later, read as the bar glitching.
   if (!accounts) {
     return inSidebar ? (
-      <div aria-hidden className={SIDEBAR_ROW} />
+      <SidebarAccountSkeleton />
     ) : (
       <span className="shrink-0 text-fd-muted-foreground">—</span>
     );
