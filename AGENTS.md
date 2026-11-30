@@ -394,6 +394,14 @@ The grid inherits that pass's rules rather than inventing its own: a vehicle cou
 
 `percentileOf` (in `@unicum.gg/shared/wot/player-distribution`) situates one account against the stored histogram, interpolating inside the bucket that holds it, which is what the player page's "Top 0.1%" reads. It is arithmetic over a payload that already exists, so a player's standing costs no query of its own.
 
+## Notifications
+
+The bell in the top bar (`components/notifications/bell`) is what the site has to tell a signed-in account, stored in the global `notifications` table (migration `0160`, `@unicum.gg/core/notifications`) and read through the internal `/api/account/notifications` (plus `/read`, which marks everything read when the bell opens). Two kinds today: **a comment of yours was published** (a battle comment, or the written half of a vehicle or map rating, raised from the same place that already DMs the author: `battles/comments`, `tanks/rating-author-notice`, `maps/rating-author-notice`), and **somebody commented on a replay you recorded** (`notifications/replay-owners`: every recorder of the battle with an account here, found by their `<region>-<account id>` Wargaming link, minus the author). Both are raised when a moderator PUBLISHES, never when the text is written, since until then only its author can read it. A rejection raises nothing: the Discord message explains it and the page shows it.
+
+**The row is the record and the Discord DM is the courtesy beside it**, so both always go out and neither may fail the moderator's press (`raiseNotifications` logs and swallows). The payload is frozen at the moment it is raised (a site path without its language prefix, the arena id or the vehicle's name, an excerpt, the commenter), so the bell still says what was true when it arrived after the comment is taken down. A reader who has not linked Discord is offered the link at the foot of the bell and under the comment form (`DiscordNudge`, which offers the link ALONE when linking is possible, since the link already joins the server through `guilds.join`).
+
+`NEXT_PUBLIC_MOCK_NOTIFICATIONS=1` on `pnpm dev` draws the bell signed in with made-up rows (`hooks/use-notifications.mock.ts`), for a machine that cannot sign in; it is inert in any build that is not development.
+
 ## Usage figures
 
 The coverage page's **Usage** tab (`/coverage/usage`, endpoint `/usage/site`) and the "In numbers" panels on `/mod` and `/bot` (`/usage/mod`, `/usage/bot`) publish who uses the site, the mod and the bot, read from our own records rather than from analytics (`@unicum.gg/core/usage/*`). Signups, linked services and supporters come straight from the Better Auth and subscription tables, which keep their history; the mod's figures come from `*_battles` and `*_tank_loadouts`, the same definition as the coverage tile they replaced.

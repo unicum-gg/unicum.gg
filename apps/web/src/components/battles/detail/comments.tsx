@@ -9,6 +9,7 @@ import {
   MIN_BATTLE_COMMENT_LENGTH,
 } from "@unicum.gg/shared";
 import { isRegion, type Region } from "@unicum.gg/wargaming";
+import { DiscordNudge, NudgeSubject } from "@/components/discord/nudge";
 import Link from "@/components/link";
 import { LoginButton } from "@/components/login-button";
 import {
@@ -21,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import ROUTES from "@/constants/routes";
+import { useAccount } from "@/hooks/use-account";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { apiErrorStatus } from "@/lib/api-error";
@@ -82,6 +84,12 @@ export function BattleComments({
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Set once a comment has been sent, so the invitation to link Discord shows
+   * at the one moment it is not an interruption. */
+  const [sent, setSent] = useState(false);
+  // Read only after a send: whether this account has linked Discord, which is
+  // what decides the invitation's wording. Shared with the settings dialog.
+  const { data: account } = useAccount(sent);
 
   const comments = data?.comments ?? [];
   const published = comments.filter((c) => c.status === BattleCommentStatus.Approved);
@@ -95,6 +103,7 @@ export function BattleComments({
     try {
       await battle.comment({ body: draft.trim() });
       setDraft("");
+      setSent(true);
       await mutate();
     } catch (err) {
       const status = apiErrorStatus(err);
@@ -218,6 +227,12 @@ export function BattleComments({
               </Button>
             </div>
             {error ? <p className="text-sm text-red-500">{error}</p> : null}
+            {sent && account?.loggedIn && account.discordAvailable ? (
+              <DiscordNudge
+                subject={NudgeSubject.Comment}
+                linked={account.discord !== null}
+              />
+            ) : null}
           </div>
         )}
       </PanelContent>

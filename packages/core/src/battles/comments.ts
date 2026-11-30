@@ -1,8 +1,10 @@
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
-import type { Region } from "@unicum.gg/wargaming";
+import { isRegion, type Region } from "@unicum.gg/wargaming";
 import {
   APP_IDENTITY,
   BattleCommentStatus,
+  NotificationKind,
+  NotificationSubject,
   battleComments,
   battlesByRegion,
   BRAND_COLOR_INT,
@@ -19,6 +21,12 @@ import {
   REJECTED_COLOR,
   sendAuthorNotice,
 } from "@unicum.gg/core/community/author-notice";
+import {
+  excerptOf,
+  raiseNotifications,
+  sitePath,
+} from "@unicum.gg/core/notifications";
+import { notifyReplayOwners } from "@unicum.gg/core/notifications/replay-owners";
 
 /**
  * Comments under a battle's replay.
@@ -185,6 +193,21 @@ export async function submitBattleComment(input: {
   return { outcome: SubmitBattleCommentOutcome.Queued, id: row.id };
 }
 
+/** The battle's arena id, null when the region or the battle is unknown. */
+async function battleMapOf(
+  region: string,
+  arenaUniqueId: string,
+): Promise<string | null> {
+  if (!isRegion(region)) return null;
+  const table = battlesByRegion[region];
+  const [row] = await db
+    .select({ map: table.mapName })
+    .from(table)
+    .where(eq(table.arenaUniqueId, arenaUniqueId))
+    .limit(1);
+  return row?.map ?? null;
+}
+
 /** The battle's own page, which a card and a notice both link to. */
 function battlePageUrl(region: string, arenaUniqueId: string): string {
   return `${APP_IDENTITY.URL}/${region}/battles/${arenaUniqueId}?tab=replay`;
@@ -254,6 +277,7 @@ export async function reviewBattleComment(
   region?: string;
   arenaUniqueId?: string;
   userId?: string;
+  nickname?: string;
   body?: string;
 }> {
   const from =
@@ -280,6 +304,7 @@ export async function reviewBattleComment(
       region: battleComments.region,
       arenaUniqueId: battleComments.arenaUniqueId,
       userId: battleComments.userId,
+      nickname: battleComments.nickname,
       body: battleComments.body,
     });
   if (row) {
@@ -296,10 +321,36 @@ export async function reviewBattleComment(
 }
 
 async function notifyAuthor(
-  comment: { region: string; arenaUniqueId: string; userId: string; body: string },
+  comment: {
+    region: string;
+    arenaUniqueId: string;
+    userId: string;
+    nickname: string;
+    body: string;
+  },
   approved: boolean,
 ): Promise<void> {
   const url = battlePageUrl(comment.region, comment.arenaUniqueId);
+  if (approved) {
+    // The bell is told what the Discord message below says, and the people
+    // who recorded the battle are told somebody spoke under their replay.
+    const map = await battleMapOf(comment.region, comment.arenaUniqueId);
+    await raiseNotifications([
+      {
+        userId: comment.userId,
+        kind: NotificationKind.CommentPublished,
+        payload: {
+          subject: NotificationSubject.Battle,
+          path: sitePath(url),
+          name: map,
+          excerpt: excerptOf(comment.body),
+        },
+      },
+    ]);
+    await notifyReplayOwners({ ...comment, url, map }).catch((err) =>
+      console.error("[battle-comments] replay owners not told:", err),
+    );
+  }
   await sendAuthorNotice({
     userId: comment.userId,
     scope: "battle-comments",

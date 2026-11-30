@@ -4,10 +4,14 @@
   "link-my-discord": "Link my Discord",
   "linked": {
     "review": "The verdict on your review will reach you as a Discord message, as long as we share a server with you.",
-    "video": "The verdict on your suggestion will reach you as a Discord message, as long as we share a server with you."
+    "video": "The verdict on your suggestion will reach you as a Discord message, as long as we share a server with you.",
+    "comment": "When a moderator publishes your comment, you will get a Discord message, as long as we share a server with you.",
+    "notifications": "Your notifications also reach you as Discord messages, as long as we share a server with you."
   },
   "unlinked": {
-    "review": "Nobody will tell you what becomes of your review. Link your Discord, which also adds you to our server, and the verdict arrives as a message.",
-    "video": "Nobody will tell you what becomes of your suggestion. Link your Discord, which also adds you to our server, and the verdict arrives as a message."
+    "review": "Once your review is published, the bell at the top of the page tells you. Link your Discord, which also adds you to our server, and it reaches you as a message too.",
+    "video": "Nobody will tell you what becomes of your suggestion. Link your Discord, which also adds you to our server, and the verdict arrives as a message.",
+    "comment": "Once your comment is published, and whenever somebody comments on one of your replays, the bell at the top of the page tells you. Link your Discord, which also adds you to our server, and it reaches you as a message too.",
+    "notifications": "Get these as Discord messages too, wherever you are. Link your Discord, which also adds you to our server."
   }
 }

@@ -5,6 +5,7 @@ import ROUTES from "@/constants/routes";
 import { useTranslation } from "@/hooks/use-translation";
 import { FeedbackWidget } from "./feedback/feedback-widget";
 import { LoginWidget } from "./login-widget";
+import { NotificationBell } from "./notifications/bell";
 import { MiniFundingBar } from "./support/mini-funding-bar";
 import { PlayersOnline } from "./players-online";
 
@@ -62,6 +63,10 @@ export function TopBar({ feedbackEnabled }: { feedbackEnabled: boolean }) {
               {t("support")}
             </Link>
             {feedbackEnabled && <FeedbackWidget />}
+            {/* At every width, unlike the account beside it: the sidebar
+                carries the account on a desktop, but news belongs where the
+                eye already is. Renders nothing while signed out. */}
+            <NotificationBell />
             {/* Shown where the sidebar is not (below `lg`, or folded away),
                 which carries the account at its foot otherwise. */}
             <span className="flex min-w-0 lg:hidden lg:in-data-[sidebar=hidden]:flex">

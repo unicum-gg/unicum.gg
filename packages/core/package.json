@@ -35,6 +35,7 @@
     "./resolve": "./src/resolve/index.ts",
     "./discovery": "./src/discovery/index.ts",
     "./discord": "./src/discord/index.ts",
+    "./notifications": "./src/notifications/index.ts",
     "./changelog": "./src/changelog/index.ts",
     "./changelog/cron": "./src/changelog/cron.ts",
     "./changelog/mod": "./src/changelog/mod/index.ts",
