@@ -4,6 +4,7 @@ import {
   CLAN_FINDER_MIN_ACTIVE,
   RatingMetric,
   clanRecruitmentByRegion,
+  type DaysWithoutClan,
   clanlessPlayersByRegion,
   playersByRegion,
   type RecruitmentFit,
@@ -49,7 +50,7 @@ export type ClanlessPlayer = {
   accountId: number;
   nickname: string;
   battles: number;
-  battles30d: number;
+  battles30d: number | null;
   winrate: number | null;
   ratings: RatingFigures;
   lastBattleAt: Date | null;
@@ -237,6 +238,27 @@ export async function findClans(
 }
 
 /**
+ * The same day count the board's range column reads, floor((now - left) / 1 day),
+ * bounded: at most `max` is "left more recently than max + 1 days ago" (a
+ * player never in a clan has no such day), at least `min` is "left at least min
+ * days ago" or never in a clan, who has been without one for ever.
+ */
+function daysWithoutClanFilter({ min, max }: DaysWithoutClan): SQL {
+  const parts: SQL[] = [];
+  if (max !== null) {
+    parts.push(
+      sql`AND t.last_clan_left_at > now() - make_interval(days => ${max + 1})`,
+    );
+  }
+  if (min !== null) {
+    parts.push(
+      sql`AND (t.last_clan_left_at IS NULL OR t.last_clan_left_at <= now() - make_interval(days => ${min}))`,
+    );
+  }
+  return sql.join(parts, sql` `);
+}
+
+/**
  * Clanless players for a clan, best fit first, or with no clan the clanless
  * players ranked by their rating.
  */
@@ -247,11 +269,14 @@ export async function findClanless(
     lang,
     clan,
     limit,
+    daysWithoutClan = { min: null, max: null },
   }: {
     metric: RatingMetric;
     lang: string | null;
     clan: FinderClan | null;
     limit: number;
+    /** Bounds on the whole days since the player left their last clan. */
+    daysWithoutClan?: DaysWithoutClan;
   },
 ): Promise<{
   results: Fitted<ClanlessPlayer>[];
@@ -266,14 +291,15 @@ export async function findClanless(
     languages: sql`t.languages`,
   });
   const order = clan
-    ? sql`fit_score DESC, t.battles_30d DESC`
-    : sql`t.${column} DESC NULLS LAST, t.battles_30d DESC`;
+    ? sql`fit_score DESC, t.battles_30d DESC NULLS LAST`
+    : sql`t.${column} DESC NULLS LAST, t.battles_30d DESC NULLS LAST`;
 
   const rows = (await db.execute(sql`
     SELECT t.*, ${fit}, COUNT(*) OVER () AS total
     FROM ${table} t
     WHERE t.${column} IS NOT NULL
       ${languageFilter(lang, sql`t.languages`)}
+      ${daysWithoutClanFilter(daysWithoutClan)}
     ORDER BY ${order}
     LIMIT ${limit}
   `)) as unknown as (Record<string, unknown> & FitColumnsRow)[];
@@ -282,7 +308,7 @@ export async function findClanless(
     accountId: Number(r.account_id),
     nickname: String(r.nickname),
     battles: Number(r.battles),
-    battles30d: Number(r.battles_30d),
+    battles30d: r.battles_30d == null ? null : Number(r.battles_30d),
     winrate: r.winrate == null ? null : Number(r.winrate),
     ratings: ratingsOf(r),
     lastBattleAt: toDate(r.last_battle_at),

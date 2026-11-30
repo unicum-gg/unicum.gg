@@ -274,6 +274,8 @@ The figures are computed by the snapshot path (`computeWindowRatings`, `@unicum.
 
 **The pages are ISR and the personal ranking happens in the browser** (`useRecruitmentRanking`): the server renders the general list (by median rating, on the default metric), which is what a crawler indexes, and a signed-in reader's list replaces it once `/me` answers.
 
+**The "days without a clan" range is the server's, not the loaded rows'.** Every other range column on the board narrows the 500 rows the page loaded; this one is sent as `min_days_without_clan`/`max_days_without_clan` on both clanless endpoints once typing settles, because those rows are the best by rating and the same bound over them alone saw 4 of the 133 players who had left a clan in the last three days on EU. The server applies it before the `LIMIT`, counting days exactly as the column does (whole days since the last clan was left, a player never in a clan being without one for ever), and the ranking orders what is left.
+
 ## Languages a player chooses
 
 A supporter can add a language to the ones we infer from their clan history (Settings, Profile section). It is stored on `support_profile.spoken_languages` (migration `0162`), a list with one entry allowed today (`MAX_SPOKEN_LANGUAGES` in `@unicum.gg/shared`, enforced at the write by `parseSpokenLanguages` and again at the read), and honoured only while the subscription is active, so it stops counting with the pledge and comes back with it. Unlike the name style it is refused to non-supporters rather than stored for later: what it changes is which boards a player appears on.

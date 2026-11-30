@@ -24,6 +24,7 @@ import { buildSafe, unicum } from "@/services/sdk";
 import {
   CLANLESS_MIN_BATTLES,
   CLANLESS_MIN_BATTLES_30D,
+  CLANLESS_RECENT_LEFT_DAYS,
   DEFAULT_RATING_METRIC,
   languageToCountryCode,
 } from "@unicum.gg/shared";
@@ -143,6 +144,7 @@ export async function ClanlessView({
         listed={t("method.listed", {
           battles: num.format(CLANLESS_MIN_BATTLES),
           recent: num.format(CLANLESS_MIN_BATTLES_30D),
+          left: num.format(CLANLESS_RECENT_LEFT_DAYS),
         })}
       />
 

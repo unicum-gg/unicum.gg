@@ -3,14 +3,14 @@ import { isRegion } from "@unicum.gg/wargaming";
 import { attachPlayerBadges } from "@/services/players/attach-badges";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { measured } from "@/services/perf";
-import { clanlessRow, readRecruitmentQuery } from "@/services/recruitment";
+import { clanlessRow, readDaysWithoutClan, readRecruitmentQuery } from "@/services/recruitment";
 import { ClanlessResponse } from "./schema.api";
 
 /**
  * Clanless players
  * @description Active players with no clan, ranked by rating. The ranking by fit for one clan is `/me`, for the signed-in player's own clan only.
  * @pathParams regionParams
- * @queryParams recruitmentQuery
+ * @queryParams clanlessQuery
  * @response ClanlessResponse
  * @tag Players
  * @openapi
@@ -29,7 +29,13 @@ async function GET__perf(
   const { limit, metric, lang } = readRecruitmentQuery(req);
   try {
     const [{ results, total, computedAt }, languages] = await Promise.all([
-      findClanless(region, { metric, lang, clan: null, limit }),
+      findClanless(region, {
+        metric,
+        lang,
+        clan: null,
+        limit,
+        daysWithoutClan: readDaysWithoutClan(req),
+      }),
       recruitmentLanguages(region, "players"),
     ]);
     return jsonResponse(

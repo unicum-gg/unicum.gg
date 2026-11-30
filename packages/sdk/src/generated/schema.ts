@@ -4016,7 +4016,7 @@ export interface components {
             account_id: number;
             nickname: string;
             battles: number;
-            battles_30d: number;
+            battles_30d: number | null;
             winrate: number | null;
             wn7: number | null;
             wn8: number | null;
@@ -10243,6 +10243,10 @@ export interface operations {
                 limit?: number;
                 metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
                 lang?: components["schemas"]["recruitmentLangField"];
+                /** @description Only the players without a clan for at least this many whole days since they left their last one. A player never in a clan counts as without one for ever, so is kept. Applied before `limit`. */
+                min_days_without_clan?: number;
+                /** @description Only the players without a clan for at most this many whole days (0 is today, 2 is the last three days). A player never in a clan is left out. Applied before `limit`, so the rows are the best of those players rather than the few of them among the best. */
+                max_days_without_clan?: number;
             };
             header?: never;
             path: {
@@ -10271,6 +10275,10 @@ export interface operations {
                 limit?: number;
                 metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
                 lang?: components["schemas"]["recruitmentLangField"];
+                /** @description Only the players without a clan for at least this many whole days since they left their last one. A player never in a clan counts as without one for ever, so is kept. Applied before `limit`. */
+                min_days_without_clan?: number;
+                /** @description Only the players without a clan for at most this many whole days (0 is today, 2 is the last three days). A player never in a clan is left out. Applied before `limit`, so the rows are the best of those players rather than the few of them among the best. */
+                max_days_without_clan?: number;
             };
             header?: never;
             path: {

@@ -8,7 +8,7 @@ import {
 import { isRegion } from "@unicum.gg/wargaming";
 import { attachPlayerBadges } from "@/services/players/attach-badges";
 import { jsonResponse } from "@/services/openapi/json-response";
-import { clanSubject, clanlessRow, readRecruitmentQuery } from "@/services/recruitment";
+import { clanSubject, clanlessRow, readDaysWithoutClan, readRecruitmentQuery } from "@/services/recruitment";
 import { wgIdentityFromEmail } from "@/lib/wg-session";
 import { ClanlessMeResponse } from "./schema.api";
 
@@ -20,7 +20,7 @@ const NO_STORE = { headers: { "cache-control": "private, no-store" } };
  * Clanless players for my clan
  * @description The active players with no clan, ranked by how well each fits the signed-in player's own clan (its active members' rating, rhythm and language). Any member may ask. Signed out, clanless, or signed in on another server answers with no ranking rather than an error.
  * @pathParams regionParams
- * @queryParams recruitmentQuery
+ * @queryParams clanlessQuery
  * @response ClanlessMeResponse
  * @tag Players
  * @openapi
@@ -58,6 +58,7 @@ export async function GET(
       lang,
       clan,
       limit,
+      daysWithoutClan: readDaysWithoutClan(req),
     });
     return jsonResponse(
       ClanlessMeResponse,

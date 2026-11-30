@@ -92,7 +92,7 @@ export function makeClanlessPlayersTable(region: string) {
       accountId: bigint("account_id", { mode: "number" }).primaryKey(),
       nickname: text("nickname").notNull(),
       battles: integer("battles").notNull(),
-      battles30d: integer("battles_30d").notNull(),
+      battles30d: integer("battles_30d"),
       winrate: real("winrate"),
       wn7: real("wn7"),
       wn8: real("wn8"),

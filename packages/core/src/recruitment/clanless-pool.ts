@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   CLANLESS_MIN_BATTLES,
   CLANLESS_MIN_BATTLES_30D,
+  CLANLESS_RECENT_LEFT_DAYS,
   clanlessPlayersByRegion,
   playerClanHistoryByRegion,
   playerSnapshotsByRegion,
@@ -21,7 +22,7 @@ type PlayerRow = {
   account_id: string | number;
   nickname: string;
   battles: number;
-  battles_30d: number;
+  battles_30d: number | null;
   winrate: number | null;
   wn7: number | null;
   wn8: number | null;
@@ -45,7 +46,10 @@ type StintRow = {
 
 /**
  * Rebuild the region's clanless pool: every account with no clan that clears
- * `CLANLESS_MIN_BATTLES` career and `CLANLESS_MIN_BATTLES_30D` recent battles.
+ * `CLANLESS_MIN_BATTLES` career and `CLANLESS_MIN_BATTLES_30D` recent battles,
+ * or that left a clan in the last `CLANLESS_RECENT_LEFT_DAYS` and played in
+ * that window. The second half reads the clan history, so it is asked only of
+ * the accounts that played recently (3s on EU warm, against 78s unbounded).
  *
  * "No clan" is `*_players.clan_id`, which `account/info` rewrites on every
  * snapshot, so it is as fresh as the player's last battle we saw, which for an
@@ -75,7 +79,21 @@ export async function recomputeClanlessPlayers(region: Region): Promise<number> 
     WHERE p.clan_id IS NULL
       AND p.soft_deleted_at IS NULL
       AND p.battles >= ${CLANLESS_MIN_BATTLES}
-      AND p.battles_30d >= ${CLANLESS_MIN_BATTLES_30D}
+      AND (
+        p.battles_30d >= ${CLANLESS_MIN_BATTLES_30D}
+        OR (
+          p.last_battle_at > now() - make_interval(days => ${CLANLESS_RECENT_LEFT_DAYS})
+          AND EXISTS (
+            SELECT 1
+            FROM ${history} rh,
+              LATERAL jsonb_array_elements(rh.data->'pastStints') rs
+            WHERE rh.account_id = p.account_id
+              AND rs->>'leftAt' IS NOT NULL
+              AND (rs->>'leftAt')::timestamptz
+                > now() - make_interval(days => ${CLANLESS_RECENT_LEFT_DAYS})
+          )
+        )
+      )
   `;
 
   // The last clan left is the past stint with the latest `leftAt`, picked in

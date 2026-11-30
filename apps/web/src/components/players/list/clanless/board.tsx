@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import type { RatingMetric } from "@unicum.gg/shared";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { DaysWithoutClan, RatingMetric } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { ClanName } from "@/components/entity/clan-name";
 import { FilterSubject } from "@/components/filter-subject";
@@ -27,6 +27,17 @@ import { useTranslation } from "@/hooks/use-translation";
 export type { ClanlessRow };
 
 const INT = { maximumFractionDigits: 0 } as const;
+
+/** The range column the server bounds rather than the loaded rows. */
+const DAYS_WITHOUT_CLAN = "days-without-clan";
+
+const NO_BOUNDS: DaysWithoutClan = { min: null, max: null };
+
+/** One typed bound as whole days, or null when empty or not a day count. */
+function dayBound(raw: string): number | null {
+  const n = Number(raw);
+  return raw !== "" && Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+}
 
 type ClanlessClanRow = {
   tag: string;
@@ -58,14 +69,26 @@ export function ClanlessBoard({
   const { num } = useFormat();
   const { t } = useTranslation("components/players/list/clanless/board");
   const metric = usePaintedRatingMetric(initialMetric);
+  // The range filter's "days without a clan" bounds, sent to the server once
+  // typing settles: over the loaded rows alone, which are the best by rating,
+  // it would find a handful of the players it asks for. Held here because the
+  // filter is declared after the ranking it feeds.
+  const [days, setDays] = useState<DaysWithoutClan>(NO_BOUNDS);
   const ranking = useRecruitmentRanking<ClanlessRow, ClanlessClanRow>(
     "clanless",
     region,
     metric,
     initialMetric,
     language,
+    days,
   );
-  const rows = useMemo(() => ranking.rows ?? initial, [ranking.rows, initial]);
+  const bounded = days.min !== null || days.max !== null;
+  // The prerendered rows are the unbounded list: while bounds are asked for
+  // and their rows are on their way, show none rather than the wrong ones.
+  const rows = useMemo(
+    () => ranking.rows ?? (bounded ? [] : initial),
+    [ranking.rows, initial, bounded],
+  );
   const subject = ranking.subject;
   const ranked = subject !== null;
 
@@ -85,7 +108,7 @@ export function ClanlessBoard({
       { key: "battles-30d", label: "Battles (30d)", value: (r) => r.battles_30d },
       { key: "clan-battles", label: "Clan battles", value: clanBattles },
       {
-        key: "days-without-clan",
+        key: DAYS_WITHOUT_CLAN,
         label: "Days without a clan",
         // A player never in a clan has been without one for their whole
         // account, which sorts them past everybody who ever left one.
@@ -103,7 +126,19 @@ export function ClanlessBoard({
     rangeCols,
     initialRangeCol: "battles-30d",
     syncUrl: true,
+    total: bounded ? (ranking.total ?? undefined) : undefined,
   });
+  const onDays = filters.rangeCol === DAYS_WITHOUT_CLAN;
+  const min = dayBound(onDays ? filters.minVal.trim() : "");
+  const max = dayBound(onDays ? filters.maxVal.trim() : "");
+  // Once typing settles, so a bound is one request rather than one a keystroke.
+  useEffect(() => {
+    const id = setTimeout(
+      () => setDays((prev) => (prev.min === min && prev.max === max ? prev : { min, max })),
+      400,
+    );
+    return () => clearTimeout(id);
+  }, [min, max]);
   const { paged, pager } = usePagination(filtered, PAGINATION.SIZE.LEADERBOARD);
   const notice = ranking.gap && ranking.gap !== RecruitmentGap.SignedOut;
 
@@ -150,7 +185,7 @@ export function ClanlessBoard({
       </div>
       {filtered.length === 0 ? (
         <div className="px-4 py-12 text-center text-sm text-muted-foreground">
-          {t("empty")}
+          {ranking.loading ? t("loading") : t("empty")}
         </div>
       ) : (
         <ClanlessTable

@@ -1,4 +1,9 @@
-import { ratingMetricFromCookie, type RatingMetric } from "@unicum.gg/shared";
+import {
+  CLANLESS_MAX_DAYS_WITHOUT_CLAN,
+  ratingMetricFromCookie,
+  type DaysWithoutClan,
+  type RatingMetric,
+} from "@unicum.gg/shared";
 import type {
   ClanlessPlayer,
   FinderClan,
@@ -24,6 +29,26 @@ export function readRecruitmentQuery(req: Request): {
     ),
     metric: ratingMetricFromCookie(url.searchParams.get("metric")),
     lang: url.searchParams.get("lang") || null,
+  };
+}
+
+/** The clanless board's days-without-a-clan bounds, an invalid one ignored. */
+export function readDaysWithoutClan(req: Request): DaysWithoutClan {
+  const url = new URL(req.url);
+  const bound = (name: string): number | null => {
+    const raw = url.searchParams.get(name);
+    const days = Number(raw);
+    return raw !== null &&
+      raw.trim() !== "" &&
+      Number.isInteger(days) &&
+      days >= 0 &&
+      days <= CLANLESS_MAX_DAYS_WITHOUT_CLAN
+      ? days
+      : null;
+  };
+  return {
+    min: bound("min_days_without_clan"),
+    max: bound("max_days_without_clan"),
   };
 }
 

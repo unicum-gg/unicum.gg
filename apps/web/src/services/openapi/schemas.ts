@@ -769,6 +769,25 @@ export const recruitmentQuery = z.object({
   lang: recruitmentLangField.optional(),
 });
 
+/**
+ * The clanless board's query: the recruitment one plus bounds on how long the
+ * players have been without a clan. Written out rather than `.extend`ed, since the
+ * OpenAPI generator reads these objects off the AST.
+ */
+export const clanlessQuery = z.object({
+  limit: limitField(RECRUITMENT_MAX_LIMIT).optional(),
+  metric: metricField.optional(),
+  lang: recruitmentLangField.optional(),
+  min_days_without_clan: z.coerce.number().int().min(0).max(36500).optional().meta({
+    description:
+      "Only the players without a clan for at least this many whole days since they left their last one. A player never in a clan counts as without one for ever, so is kept. Applied before `limit`.",
+  }),
+  max_days_without_clan: z.coerce.number().int().min(0).max(36500).optional().meta({
+    description:
+      "Only the players without a clan for at most this many whole days (0 is today, 2 is the last three days). A player never in a clan is left out. Applied before `limit`, so the rows are the best of those players rather than the few of them among the best.",
+  }),
+});
+
 // The Onslaught board is the game's own full ranked standings (every player down
 // to the Master cutoff, a few thousand), not a top-N of a huge population, so it
 // gets a much higher cap than the WNX/SH boards.

@@ -8,7 +8,7 @@ export const clanlessRow = z.object({
   account_id: z.number(),
   nickname: z.string(),
   battles: z.number(),
-  battles_30d: z.number(),
+  battles_30d: z.number().nullable(),
   winrate: n(),
   wn7: n(),
   wn8: n(),

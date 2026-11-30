@@ -39,6 +39,15 @@ export const CLANLESS_MIN_BATTLES = 1000;
 export const CLANLESS_MIN_BATTLES_30D = 50;
 
 /**
+ * A player who left a clan within this many days is on the board whatever
+ * their thirty-day count, provided they played in that window at all. Leaving
+ * a clan usually follows a quiet spell, so the floor above dropped exactly the
+ * players a recruiter looks for first: one who left yesterday with 10 battles
+ * that month and 22,000 in their career was nowhere on the board.
+ */
+export const CLANLESS_RECENT_LEFT_DAYS = 30;
+
+/**
  * Spread of each axis, in natural-log units of the ratio between the two sides.
  *
  * A rating 20% apart is ln(1.2) = 0.18, one spread, and scores 0.61 on that
@@ -90,3 +99,15 @@ export function fitBand(score: number): FitBand {
   if (score >= 40) return FitBand.Fair;
   return FitBand.Poor;
 }
+
+/** The API's ceiling on the days-without-a-clan bounds. */
+export const CLANLESS_MAX_DAYS_WITHOUT_CLAN = 36500;
+
+/**
+ * A bound on how long a clanless player has been without a clan, in whole days
+ * since they left their last one (a player never in a clan counts as without
+ * one for ever). Applied by the server before it keeps the list's first rows,
+ * since the same bound over those rows alone saw 4 of the 133 players who had
+ * left a clan in the last three days on EU.
+ */
+export type DaysWithoutClan = { min: number | null; max: number | null };

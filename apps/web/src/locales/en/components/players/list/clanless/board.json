@@ -11,5 +11,6 @@
   "empty": "No player matches this filter.",
   "left-clan": "Left clan",
   "never-in-clan": "Never in a clan",
-  "clan-battles": "Clan battles"
+  "clan-battles": "Clan battles",
+  "loading": "Loading…"
 }

@@ -36,7 +36,7 @@ export type ClanlessRow = {
   account_id: number;
   nickname: string;
   battles: number;
-  battles_30d: number;
+  battles_30d: number | null;
   winrate: number | null;
   wn7: number | null;
   wn8: number | null;
@@ -174,7 +174,7 @@ export function ClanlessTable({
               {num(INT).format(r.battles)}
             </TableCell>
             <TableCell className="text-right tabular-nums">
-              {num(INT).format(r.battles_30d)}
+              {r.battles_30d == null ? "—" : num(INT).format(r.battles_30d)}
             </TableCell>
             <TableCell
               className={cn(
