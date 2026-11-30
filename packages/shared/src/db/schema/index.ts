@@ -66,3 +66,4 @@ export * from "./tier-winrate";
 export * from "./mode-economy";
 export * from "./battle-comments";
 export * from "./battle-replays";
+export * from "./notifications";
