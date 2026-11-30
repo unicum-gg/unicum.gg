@@ -80,7 +80,8 @@ export async function generateMetadata({
       .url()
       .replace(/^https?:\/\/[^/]+/, ""),
     canonical: ROUTES.PLAYER_TANK(region, decoded, slug),
-    googleIndexDefaultLocaleOnly: true,
+    // One vehicle of the profile's Tanks tab, which Google is kept off.
+    googleNoIndex: true,
   });
 }
 

@@ -59,6 +59,10 @@ const PCT_FORMAT = {
 } as const;
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
 
+// The profiles Google is shown (see `googleNoIndex` in `playerMetadata`).
+const GOOGLE_MIN_BATTLES = 1000;
+const GOOGLE_MAX_IDLE_MS = 365 * 24 * 60 * 60 * 1000;
+
 // The page consumes its own public API through the SDK: one metric-agnostic
 // payload (liftDrag + ratingHistory carry all three metrics), the same
 // `GET /{region}/players/{nickname}` the client refetches on LiveSync. The
@@ -203,7 +207,7 @@ export async function playerMetadata(
       }),
       ogImage: `/api/og/${region}/players/${encodeURIComponent(decoded)}`,
       canonical: playerViewHref(ROUTES.PLAYER(region, decoded), view),
-      googleIndexDefaultLocaleOnly: true,
+      googleNoIndex: true,
     });
   }
 
@@ -220,12 +224,12 @@ export async function playerMetadata(
       }),
       ogImage: `/api/og/${region}/players/${encodeURIComponent(decoded)}`,
       canonical: playerViewHref(ROUTES.PLAYER(region, decoded), view),
-      googleIndexDefaultLocaleOnly: true,
+      googleNoIndex: true,
     });
   }
 
-  // The medal cabinet is kept out of the index. Not because it is a tab —
-  // Tanks and Value are indexed and should be — but because of what is
+  // The medal cabinet is kept out of the index. Not because it is a tab (Value
+  // is indexed, and Tanks too outside Google) but because of what is
   // actually on it: ~126 of the player's own counts against 510 catalogue
   // entries whose names, descriptions and conditions are byte-identical on
   // every player's page. Indexed across 2M profiles that is ~250 KB of the
@@ -252,6 +256,26 @@ export async function playerMetadata(
     (view.section === PlayerSection.Overview &&
       !hasPlayedMode(detail, view.mode));
 
+  // Google alone is kept off the profiles with too little on them, and off the
+  // Tanks tab of every profile (see `googleNoIndex`). Bing and the AI crawlers
+  // read none of it and keep every page.
+  //
+  // The floor was measured on the three regions on 2026-11-26: 1,000 battles
+  // and a battle inside the last year keeps ~1.35M of the ~2.97M accounts
+  // (EU 1.15M of 2.34M, NA 109K of 359K, Asia 93K of 267K). Below it a profile
+  // is a handful of numbers on the same template as every other, which is what
+  // Google had read the whole site as: five pages indexed of 185K it knew.
+  //
+  // The Tanks tab is the profile's vehicle list a second time, and the
+  // per-vehicle records under it follow it (their own page sets the same flag).
+  const lastBattleAt = detail.player.lastBattleAt
+    ? new Date(detail.player.lastBattleAt).getTime()
+    : 0;
+  const googleNoIndex =
+    view.section === PlayerSection.Tanks ||
+    detail.current.battles < GOOGLE_MIN_BATTLES ||
+    Date.now() - lastBattleAt > GOOGLE_MAX_IDLE_MS;
+
   const { current } = detail;
   const copy = viewCopy(
     view,
@@ -271,6 +295,7 @@ export async function playerMetadata(
     ogImage: `/api/og/${region}/players/${encodeURIComponent(decoded)}`,
     canonical: playerViewHref(ROUTES.PLAYER(region, decoded), view),
     googleIndexDefaultLocaleOnly: true,
+    googleNoIndex,
     noIndex,
   });
 }

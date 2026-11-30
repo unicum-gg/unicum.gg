@@ -73,6 +73,7 @@ export function constructMetadata({
   ogType = "website",
   noIndex = false,
   googleIndexDefaultLocaleOnly = false,
+  googleNoIndex = false,
   canonical: explicitCanonical,
   locale,
 }: OgCard & {
@@ -92,6 +93,15 @@ export function constructMetadata({
   // reads none of this: it ranks those same translated profiles, and keeps
   // every one of them.
   googleIndexDefaultLocaleOnly?: boolean;
+  // Keep Google, and Google alone, off this page in EVERY language, the
+  // default one included: same `googlebot: noindex, follow`, same untouched
+  // robots tag and sitemaps, so Bing and the AI crawlers keep it.
+  //
+  // For the pages that are a profile's thin twin rather than a page of their
+  // own: an account with almost nothing on it, a tab repeating the profile it
+  // hangs off. Google judges the site as a whole and had read millions of those
+  // as filler, so it is shown the pages that carry something instead.
+  googleNoIndex?: boolean;
   // The page's own absolute path (e.g. "/eu/players/Straik", usually a
   // `ROUTES.X(...)`). Required and never auto-derived: a static (ISR) page is
   // rendered without a request, so there is no path to read — the old
@@ -155,8 +165,8 @@ export function constructMetadata({
     icons: { icon: "/icon.svg" },
     ...(noIndex
       ? { robots: { index: false, follow: false } }
-      : googleIndexDefaultLocaleOnly &&
-        resolved !== DEFAULT_LOCALE && {
+      : (googleNoIndex ||
+          (googleIndexDefaultLocaleOnly && resolved !== DEFAULT_LOCALE)) && {
           robots: { googleBot: { index: false, follow: true } },
         }),
   };

@@ -108,6 +108,7 @@ export async function generateMetadata({
     description: `Side-by-side comparison of the ${tierPart}${list}: firepower, mobility, survivability and concealment with your own equipment and crew, plus server-average winrate, damage and marks. ${APP.NAME}.`,
     ogImage,
     canonical: ROUTES.COMPARE_TANKS(region, data.vehicles.map(vehicleRef)),
+    googleIndexDefaultLocaleOnly: true,
   });
 }
 
