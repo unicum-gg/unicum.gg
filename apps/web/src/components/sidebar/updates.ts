@@ -15,6 +15,7 @@ export const NEW_BADGE_DAYS = 15;
  */
 export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   battles: "2026-11-20",
+  "clans-onslaught": "2026-11-29",
   calendar: "2026-11-26",
   "all-maps": "2026-11-27",
   "map-changes": "2026-11-26",
