@@ -10,7 +10,7 @@ import fs from "node:fs";
 import { config } from "./config.js";
 import { ensureLoggedIn, loggedIn, securityTokenExpiry, showLogin, withBrowser } from "./browser.js";
 import { readAllNotes, readRelease, verifySignature } from "./github.js";
-import { addVersion, cancelReview, hasVersion, missingNotes, reviewReport, syncChangeLog, versionInReview } from "./hub.js";
+import { addVersion, cancelReview, hasVersion, hideVersion, missingNotes, reviewReport, syncChangeLog, versionInReview } from "./hub.js";
 import { loginLink, notify } from "./notify.js";
 import { serveRemote, upgradeRemote } from "./remote.js";
 import { readState, updateState } from "./state.js";
@@ -35,11 +35,18 @@ async function publish(tag: string): Promise<void> {
     if (!(await ensureLoggedIn(context))) return "logged-out" as const;
     const release = await readRelease(tag);
     if (await hasVersion(context, release.version)) return "already" as const;
-    // Never stacked on a version in review: see `versionInReview`.
+    // A newer release replaces the one in review rather than waiting behind
+    // it: the hub reviews what it is shown, and a release held for a review
+    // that never comes is never reviewed at all. Cancelled when the hub
+    // allows it, hidden when it refuses (see `cancelReview`).
     const inReview = await versionInReview(context);
     if (inReview) {
-      if (!(await cancelReview(context, inReview.id))) return { held: inReview.version };
-      log(`${tag}: review of ${inReview.version} cancelled to send ${release.version} in its place`);
+      if (await cancelReview(context, inReview.id)) {
+        log(`${tag}: review of ${inReview.version} cancelled to send ${release.version} in its place`);
+      } else {
+        await hideVersion(context, inReview.id);
+        log(`${tag}: ${inReview.version} hidden, the hub refuses to cancel its review`);
+      }
     }
     const id = await addVersion(context, release);
     log(`${tag}: version ${id} created for client ${release.client}`);
@@ -50,23 +57,6 @@ async function publish(tag: string): Promise<void> {
       state.pending = tag;
     });
     await alertLoggedOut(`${tag} is waiting for it.`);
-    return;
-  }
-  if (typeof outcome === "object") {
-    // Kept as pending, so every keep-alive pass tries again once the review is
-    // settled; a newer release replaces it and only the newest is sent.
-    const announced = readState().held === tag;
-    updateState((state) => {
-      state.pending = tag;
-      state.held = tag;
-    });
-    log(`${tag}: held, ${outcome.held} is in review and the hub refuses to cancel it`);
-    if (!announced) {
-      await notify(
-        `${tag} is held: ${outcome.held} is still in review on wgmods and the hub refuses to cancel it. ` +
-          `It goes out on the first pass after the review is settled.`,
-      );
-    }
     return;
   }
   updateState((state) => {

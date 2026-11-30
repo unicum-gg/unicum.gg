@@ -21,8 +21,9 @@ export type State = {
    */
   notesLost?: string;
   /**
-   * The tag last announced as held behind a version in review, so the wait is
-   * said once per release rather than on every pass.
+   * The tag last announced as held behind a version in review. Releases are
+   * no longer held (a version in review is hidden instead), so this is only
+   * cleared, for a state file written before that.
    */
   held?: string;
   /**

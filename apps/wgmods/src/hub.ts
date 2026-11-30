@@ -197,6 +197,21 @@ export async function cancelReview(context: BrowserContext, id: number): Promise
   throw new Error(`${VERSIONS}${id}/: HTTP ${response.status()} ${(await response.text()).slice(0, 400)}`);
 }
 
+/**
+ * Takes a version off the mod's page without deleting it: what is left when
+ * the hub refuses `cancelReview`. Reversible with `is_visible: true`.
+ */
+export async function hideVersion(context: BrowserContext, id: number): Promise<void> {
+  const response = await context.request.patch(`${VERSIONS}${id}/`, {
+    headers: { ...(await hubHeaders(context)), "Content-Type": "application/json" },
+    data: { is_visible: false },
+    failOnStatusCode: false,
+  });
+  if (![200, 202].includes(response.status())) {
+    throw new Error(`${VERSIONS}${id}/: HTTP ${response.status()} ${(await response.text()).slice(0, 400)}`);
+  }
+}
+
 /** Upload the archive and create the version. Wargaming reviews it before it shows. */
 export async function addVersion(context: BrowserContext, release: Release): Promise<number> {
   const clientId = await gameVersionId(context, release.client);
