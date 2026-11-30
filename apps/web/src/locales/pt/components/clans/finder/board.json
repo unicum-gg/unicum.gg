@@ -8,5 +8,8 @@
   "battles-30d": "Batalhas 30d",
   "stronghold-30d": "{stronghold} 30d",
   "fit": "Compatibilidade",
-  "empty": "Nenhum clã corresponde a este filtro."
+  "empty": "Nenhum clã corresponde a este filtro.",
+  "median-rating": "Mediana de {metric}",
+  "median-wr": "Mediana de WR",
+  "median-tip": "A mediana dos membros com status ativo do clã, esses com pelo menos {battles} batalhas nos últimos 30 dias. A página do próprio clã mostra um valor médio da lista inteira, ponderado pelas batalhas, por isso os valores diferem."
 }

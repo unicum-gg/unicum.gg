@@ -8,5 +8,8 @@
   "battles-30d": "Csaták az elmúlt 30 napban",
   "stronghold-30d": "{stronghold} az elmúlt 30 napban",
   "fit": "Illeszkedés",
-  "empty": "Egyetlen klán sem felel meg ennek a szűrőnek."
+  "empty": "Egyetlen klán sem felel meg ennek a szűrőnek.",
+  "median-rating": "Medián: {metric}",
+  "median-wr": "WR mediánja",
+  "median-tip": "A klán aktív tagjainak mediánja, vagyis azoké, akik az elmúlt 30 napban legalább {battles} csatát vívtak. A klán saját oldala az egész névsor csaták száma alapján súlyozott átlagos értékét jeleníti meg, ezért az adatok eltérnek."
 }

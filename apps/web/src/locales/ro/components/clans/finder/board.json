@@ -8,5 +8,8 @@
   "battles-30d": "Bătălii în ultimele 30 de zile",
   "stronghold-30d": "{stronghold} în ultimele 30 de zile",
   "fit": "Compatibilitate",
-  "empty": "Niciun clan nu corespunde acestui filtru."
+  "empty": "Niciun clan nu corespunde acestui filtru.",
+  "median-rating": "Mediană {metric}",
+  "median-wr": "WR mediană",
+  "median-tip": "Mediana membrilor activi ai clanului, aceia cu cel puțin {battles} bătălii în ultimele 30 de zile. Pagina clanului afișează o medie a întregii liste, ponderată în funcție de bătălii, astfel că cifrele sale diferă."
 }

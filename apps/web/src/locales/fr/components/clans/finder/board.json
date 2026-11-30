@@ -8,5 +8,8 @@
   "battles-30d": "Batailles 30 j",
   "stronghold-30d": "{stronghold} 30 j",
   "fit": "Compatibilité",
-  "empty": "Aucun clan ne correspond à ce filtre."
+  "empty": "Aucun clan ne correspond à ce filtre.",
+  "median-rating": "Médiane {metric}",
+  "median-wr": "WR médian",
+  "median-tip": "Médiane des membres actifs du clan, c’est-à-dire ceux qui ont livré au moins {battles} batailles au cours des 30 derniers jours. La page du clan affiche une moyenne de tout l’effectif, pondérée par le nombre de batailles, ses chiffres diffèrent donc."
 }

@@ -8,5 +8,8 @@
   "battles-30d": "Bitvy za 30 dní",
   "stronghold-30d": "{stronghold} za 30 dní",
   "fit": "Shoda",
-  "empty": "Žádný klan neodpovídá tomuto filtru."
+  "empty": "Žádný klan neodpovídá tomuto filtru.",
+  "median-rating": "Medián {metric}",
+  "median-wr": "Medián WR",
+  "median-tip": "Medián aktivních členů klanu, tedy těch, kteří mají za posledních 30 dní alespoň {battles} bitev. Vlastní stránka klanu zobrazuje průměr celé soupisky vážený podle bitev, takže se jeho údaje liší."
 }

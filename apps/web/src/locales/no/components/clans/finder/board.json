@@ -8,5 +8,8 @@
   "battles-30d": "Kamper 30d",
   "stronghold-30d": "{stronghold} 30d",
   "fit": "Egnethet",
-  "empty": "Ingen klan samsvarer med dette filteret."
+  "empty": "Ingen klan samsvarer med dette filteret.",
+  "median-rating": "Median {metric}",
+  "median-wr": "Median WR",
+  "median-tip": "Medianen for klanens aktive medlemmer, det vil si disse som har minst {battles} kamper i løpet av de siste 30 dager. Klanens egen side viser et gjennomsnitt av hele lagoppstillingen, vektet etter kamper, så tallene er forskjellige."
 }

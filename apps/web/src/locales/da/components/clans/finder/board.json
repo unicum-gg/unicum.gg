@@ -8,5 +8,8 @@
   "battles-30d": "Kampe 30d",
   "stronghold-30d": "{stronghold} 30d",
   "fit": "Match",
-  "empty": "Ingen klaner matcher dette filter."
+  "empty": "Ingen klaner matcher dette filter.",
+  "median-rating": "Median for {metric}",
+  "median-wr": "Median for WR",
+  "median-tip": "Median for klanens aktive medlemmer, de med mindst {battles} kampe i de seneste 30 dage. Klanens egen side viser et gennemsnit for hele holdopstillingen, vægtet efter kampe, så dens tal er forskellige."
 }

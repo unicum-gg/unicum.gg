@@ -8,5 +8,8 @@
   "battles-30d": "近30天战斗场次",
   "stronghold-30d": "{stronghold} 近30天",
   "fit": "匹配度",
-  "empty": "没有军团符合此筛选条件。"
+  "empty": "没有军团符合此筛选条件。",
+  "median-rating": "{metric} 的中位数",
+  "median-wr": "WR 中位数",
+  "median-tip": "军团活跃成员的中位数，这些成员在过去30天内的战斗场次至少为 {battles}。军团自己的页面显示整个名单按战斗场次加权后的平均值，因此其数值会有所不同。"
 }

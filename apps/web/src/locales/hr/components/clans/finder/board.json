@@ -8,5 +8,8 @@
   "battles-30d": "Bitke u zadnjih 30 dana",
   "stronghold-30d": "{stronghold} u zadnjih 30 dana",
   "fit": "Usklađenost",
-  "empty": "Nijedan klan ne odgovara ovom filtru."
+  "empty": "Nijedan klan ne odgovara ovom filtru.",
+  "median-rating": "Medijan {metric}",
+  "median-wr": "Medijan WR",
+  "median-tip": "Medijan aktivnih članova klana, onih s najmanje {battles} bitke u posljednjih 30 dana. Vlastita stranica klana prikazuje prosjek cijele postave ponderiran prema bitkama, pa se njegove brojke razlikuju."
 }

@@ -8,5 +8,8 @@
   "battles-30d": "Kaujas 30 d.",
   "stronghold-30d": "{stronghold} 30 d.",
   "fit": "Atbilstība",
-  "empty": "Neviens klans neatbilst šim filtram."
+  "empty": "Neviens klans neatbilst šim filtram.",
+  "median-rating": "Mediāna {metric}",
+  "median-wr": "WR mediāna",
+  "median-tip": "Klana aktīvo biedru, proti, to, kuriem pēdējās 30 dienās ir vismaz {battles} kaujas, mediāna. Klana lapa rāda visa sastāva vidējo, kas svērts pēc kauju skaita, tāpēc tā rādītāji atšķiras."
 }

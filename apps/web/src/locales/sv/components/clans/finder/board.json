@@ -8,5 +8,8 @@
   "battles-30d": "Strider 30d",
   "stronghold-30d": "{stronghold} 30d",
   "fit": "Lämplighet",
-  "empty": "Ingen klan matchar detta filter."
+  "empty": "Ingen klan matchar detta filter.",
+  "median-rating": "Median {metric}",
+  "median-wr": "Median WR",
+  "median-tip": "Median för klanens aktiva medlemmar, de med minst {battles} strider under de senaste 30 dagarna. Klanens egen sida visar ett genomsnitt för hela laguppställningen, viktat efter strider, så siffrorna skiljer sig."
 }

@@ -8,5 +8,8 @@
   "battles-30d": "Gevechten 30d",
   "stronghold-30d": "{stronghold} 30d",
   "fit": "Geschiktheid",
-  "empty": "Geen enkele clan voldoet aan dit filter."
+  "empty": "Geen enkele clan voldoet aan dit filter.",
+  "median-rating": "Mediaan {metric}",
+  "median-wr": "Mediaan WR",
+  "median-tip": "De mediaan van de actieve leden van de clan, die minstens {battles} gevechten hebben gevoerd in de afgelopen 30 dagen. De eigen pagina van de clan toont een gemiddelde van de gehele selectie, gewogen op basis van gevechten, dus de cijfers verschillen."
 }

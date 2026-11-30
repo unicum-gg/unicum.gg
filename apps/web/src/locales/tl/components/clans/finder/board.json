@@ -8,5 +8,8 @@
   "battles-30d": "Mga laban sa nakaraang 30d",
   "stronghold-30d": "{stronghold} sa nakaraang 30d",
   "fit": "Pagkakatugma",
-  "empty": "Walang clan na tumutugma sa salain na ito."
+  "empty": "Walang clan na tumutugma sa salain na ito.",
+  "median-rating": "Medyan ng {metric}",
+  "median-wr": "Medyan ng WR",
+  "median-tip": "Ang medyan ng mga miyembro ng klano na aktibo, mga iyon na may hindi bababa sa {battles} mga laban sa nakalipas na 30 araw. Ang sariling pahina ng klano ay nagpapakita ng karaniwang bilang ng buong talaan na tinimbang ayon sa mga laban, kaya naiiba ang mga bilang nito."
 }

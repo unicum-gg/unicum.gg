@@ -1,12 +1,15 @@
 {
   "ranked-for": "Рангиране према уклапању за",
-  "clan": "Клан",
-  "members": "Чланови",
+  "clan": "Klan",
+  "members": "Članovi",
   "members-of": "{count}/{max}",
   "active": "Aktivno",
   "wr": "WR",
   "battles-30d": "Битке 30д",
   "stronghold-30d": "{stronghold} 30д",
   "fit": "Уклапање",
-  "empty": "Ниједан клан не одговара овом филтеру."
+  "empty": "Ниједан клан не одговара овом филтеру.",
+  "median-rating": "Medijana {metric}",
+  "median-wr": "Medijana WR",
+  "median-tip": "Medijana aktivnih članova klana, onih sa najmanje {battles} bitaka u poslednjih 30 dana. Stranica samog klana prikazuje prosečno stanje celog sastava, ponderisano brojem bitaka, pa se njegove brojke razlikuju."
 }

@@ -8,5 +8,8 @@
   "battles-30d": "Bitwy 30 dni",
   "stronghold-30d": "{stronghold} 30 dni",
   "fit": "Dopasowanie",
-  "empty": "Żaden klan nie pasuje do tego filtra."
+  "empty": "Żaden klan nie pasuje do tego filtra.",
+  "median-rating": "Mediana {metric}",
+  "median-wr": "Mediana WR",
+  "median-tip": "Mediana aktywnych członków klanu, czyli tych, którzy rozegrali co najmniej {battles} bitew w ciągu ostatnich 30 dni. Strona klanu pokazuje średnią całego składu ważoną liczbą bitew, dlatego statystyki się różnią."
 }

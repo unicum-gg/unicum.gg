@@ -8,5 +8,8 @@
   "battles-30d": "Gefechte 30T",
   "stronghold-30d": "{stronghold} 30T",
   "fit": "Passend",
-  "empty": "Kein Clan entspricht diesem Filter."
+  "empty": "Kein Clan entspricht diesem Filter.",
+  "median-rating": "Median für {metric}",
+  "median-wr": "Median-Siegrate",
+  "median-tip": "Der Median der aktiven Mitglieder des Clans, also dieser mit mindestens {battles} Gefechten in den letzten 30 Tagen. Die eigene Seite des Clans zeigt den Durchschnitt der ganzen Aufstellung, gewichtet nach Gefechten. Daher unterscheiden sich die Werte."
 }
