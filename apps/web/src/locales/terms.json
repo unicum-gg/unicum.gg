@@ -973,7 +973,9 @@
     "Tank economics": "اقتصاد الدبابات",
     "World of Tanks": "World of Tanks",
     "reworks": "إعادة التصميم",
-    "rosters": "قوائم اللاعبين"
+    "rosters": "قوائم اللاعبين",
+    "comment": "تعليق",
+    "long": "طويل"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -1950,7 +1952,9 @@
     "Tank economics": "Эканоміка танкаў",
     "World of Tanks": "World of Tanks",
     "reworks": "перапрацоўкі",
-    "rosters": "склады"
+    "rosters": "склады",
+    "comment": "каментарый",
+    "long": "доўгі"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3143,7 +3147,9 @@
     "Tank economics": "Икономика на танковете",
     "World of Tanks": "World of Tanks",
     "reworks": "преработки",
-    "rosters": "състави"
+    "rosters": "състави",
+    "comment": "коментар",
+    "long": "дълъг"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4128,7 +4134,9 @@
     "Tank economics": "Ekonomija tenkova",
     "World of Tanks": "World of Tanks",
     "reworks": "prepravke",
-    "rosters": "sastavi"
+    "rosters": "sastavi",
+    "comment": "komentar",
+    "long": "dug"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5333,7 +5341,9 @@
     "Tank economics": "Ekonomika tanků",
     "World of Tanks": "World of Tanks",
     "reworks": "přepracování",
-    "rosters": "soupisky"
+    "rosters": "soupisky",
+    "comment": "komentář",
+    "long": "dlouhý"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6544,7 +6554,9 @@
     "Tank economics": "Tankøkonomi",
     "World of Tanks": "World of Tanks",
     "reworks": "omarbejdninger",
-    "rosters": "holdopstillinger"
+    "rosters": "holdopstillinger",
+    "comment": "kommentar",
+    "long": "lang"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7748,7 +7760,9 @@
     "Tank economics": "Panzerökonomie",
     "World of Tanks": "World of Tanks",
     "reworks": "Überarbeitungen",
-    "rosters": "Aufstellungen"
+    "rosters": "Aufstellungen",
+    "comment": "kommentar",
+    "long": "lang"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -8958,7 +8972,9 @@
     "Tank economics": "Οικονομία αρμάτων",
     "World of Tanks": "World of Tanks",
     "reworks": "ανασχεδιασμοί",
-    "rosters": "ρόστερ"
+    "rosters": "ρόστερ",
+    "comment": "σχόλιο",
+    "long": "μακρύ"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10149,7 +10165,9 @@
     "Tank economics": "Economía de los vehículos",
     "World of Tanks": "World of Tanks",
     "reworks": "rediseños",
-    "rosters": "alineaciones"
+    "rosters": "alineaciones",
+    "comment": "comentario",
+    "long": "largo"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11364,7 +11382,9 @@
     "Tank economics": "Tankkien talous",
     "World of Tanks": "World of Tanks",
     "reworks": "uudistukset",
-    "rosters": "Kokoonpanot"
+    "rosters": "Kokoonpanot",
+    "comment": "kommentti",
+    "long": "pitkä"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12557,7 +12577,9 @@
     "Tank economics": "Économie des chars",
     "World of Tanks": "World of Tanks",
     "reworks": "refontes",
-    "rosters": "effectifs"
+    "rosters": "effectifs",
+    "comment": "commentaire",
+    "long": "long"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13535,7 +13557,9 @@
     "Tank economics": "टैंक अर्थव्यवस्था",
     "World of Tanks": "World of Tanks",
     "reworks": "रीवर्क",
-    "rosters": "रोस्टर"
+    "rosters": "रोस्टर",
+    "comment": "टिप्पणी",
+    "long": "लंबा"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -14743,7 +14767,9 @@
     "Tank economics": "Ekonomija tenkova",
     "World of Tanks": "World of Tanks",
     "reworks": "prerade",
-    "rosters": "sastavi"
+    "rosters": "sastavi",
+    "comment": "komentar",
+    "long": "dugo"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -15953,7 +15979,9 @@
     "Tank economics": "Tankgazdaság",
     "World of Tanks": "World of Tanks",
     "reworks": "átdolgozások",
-    "rosters": "keretek"
+    "rosters": "keretek",
+    "comment": "megjegyzés",
+    "long": "hosszú"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17159,7 +17187,9 @@
     "Tank economics": "Economia dei carri",
     "World of Tanks": "World of Tanks",
     "reworks": "rimaneggiamenti",
-    "rosters": "formazioni"
+    "rosters": "formazioni",
+    "comment": "commento",
+    "long": "lungo"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18372,7 +18402,9 @@
     "Tank economics": "車輌経済",
     "World of Tanks": "World of Tanks",
     "reworks": "リワーク",
-    "rosters": "ロスター"
+    "rosters": "ロスター",
+    "comment": "コメント",
+    "long": "長い"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19350,7 +19382,9 @@
     "Tank economics": "Танк экономикасы",
     "World of Tanks": "World of Tanks",
     "reworks": "қайта өңдеулер",
-    "rosters": "құрамдар"
+    "rosters": "құрамдар",
+    "comment": "пікір",
+    "long": "ұзақ"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -20567,7 +20601,9 @@
     "Tank economics": "전차 경제",
     "World of Tanks": "World of Tanks",
     "reworks": "개편",
-    "rosters": "명단"
+    "rosters": "명단",
+    "comment": "댓글",
+    "long": "긴"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -21780,7 +21816,9 @@
     "Tank economics": "Tankų ekonomika",
     "World of Tanks": "World of Tanks",
     "reworks": "perdarymai",
-    "rosters": "sąrašai"
+    "rosters": "sąrašai",
+    "comment": "komentaras",
+    "long": "ilgas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -22980,7 +23018,9 @@
     "Tank economics": "Tanku ekonomika",
     "World of Tanks": "World of Tanks",
     "reworks": "pārstrādes",
-    "rosters": "sastāvi"
+    "rosters": "sastāvi",
+    "comment": "komentārs",
+    "long": "garš"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24195,7 +24235,9 @@
     "Tank economics": "Tankeconomie",
     "World of Tanks": "World of Tanks",
     "reworks": "herzieningen",
-    "rosters": "opstellingen"
+    "rosters": "opstellingen",
+    "comment": "opmerking",
+    "long": "lang"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -25401,7 +25443,9 @@
     "Tank economics": "Tankøkonomi",
     "World of Tanks": "World of Tanks",
     "reworks": "omarbeidelser",
-    "rosters": "spillerlister"
+    "rosters": "spillerlister",
+    "comment": "kommentar",
+    "long": "lang"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -26604,7 +26648,9 @@
     "Tank economics": "Ekonomia czołgów",
     "World of Tanks": "World of Tanks",
     "reworks": "przeróbki",
-    "rosters": "składy"
+    "rosters": "składy",
+    "comment": "komentarz",
+    "long": "długi"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -27800,7 +27846,9 @@
     "Tank economics": "Economia de tanques",
     "World of Tanks": "World of Tanks",
     "reworks": "reformulações",
-    "rosters": "elencos"
+    "rosters": "elencos",
+    "comment": "comentário",
+    "long": "longo"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -28997,7 +29045,9 @@
     "Tank economics": "Economia tancurilor",
     "World of Tanks": "World of Tanks",
     "reworks": "reconfigurări",
-    "rosters": "loturi"
+    "rosters": "loturi",
+    "comment": "comentariu",
+    "long": "lung"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -30182,7 +30232,9 @@
     "Tank economics": "Экономика танков",
     "World of Tanks": "World of Tanks",
     "reworks": "переработки",
-    "rosters": "составы"
+    "rosters": "составы",
+    "comment": "комментарий",
+    "long": "длинный"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -31163,7 +31215,9 @@
     "Tank economics": "Ekonomija tankov",
     "World of Tanks": "World of Tanks",
     "reworks": "predelave",
-    "rosters": "postave"
+    "rosters": "postave",
+    "comment": "komentar",
+    "long": "dolg"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -32373,7 +32427,9 @@
     "Tank economics": "Ekonomija tenkova",
     "World of Tanks": "World of Tanks",
     "reworks": "prerade",
-    "rosters": "sastavi"
+    "rosters": "sastavi",
+    "comment": "коментар",
+    "long": "дугачак"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -33589,7 +33645,9 @@
     "Tank economics": "Tankekonomi",
     "World of Tanks": "World of Tanks",
     "reworks": "omarbetningar",
-    "rosters": "laguppställningar"
+    "rosters": "laguppställningar",
+    "comment": "kommentar",
+    "long": "lång"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -34800,7 +34858,9 @@
     "Tank economics": "เศรษฐกิจรถถัง",
     "World of Tanks": "World of Tanks",
     "reworks": "การปรับปรุงใหม่",
-    "rosters": "รายชื่อ"
+    "rosters": "รายชื่อ",
+    "comment": "ความคิดเห็น",
+    "long": "ยาว"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -35780,7 +35840,9 @@
     "Tank economics": "Ekonomiya ng tangke",
     "World of Tanks": "World of Tanks",
     "reworks": "mga rework",
-    "rosters": "mga roster"
+    "rosters": "mga roster",
+    "comment": "komento",
+    "long": "mahaba"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -36988,7 +37050,9 @@
     "Tank economics": "Tank ekonomisi",
     "World of Tanks": "World of Tanks",
     "reworks": "yenilemeler",
-    "rosters": "kadrolar"
+    "rosters": "kadrolar",
+    "comment": "yorum",
+    "long": "uzun"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -38188,7 +38252,9 @@
     "Tank economics": "Економіка танків",
     "World of Tanks": "World of Tanks",
     "reworks": "переробки",
-    "rosters": "склади"
+    "rosters": "склади",
+    "comment": "коментар",
+    "long": "довгий"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -39377,7 +39443,9 @@
     "Tank economics": "Kinh tế xe tăng",
     "World of Tanks": "World of Tanks",
     "reworks": "tái thiết kế",
-    "rosters": "đội hình"
+    "rosters": "đội hình",
+    "comment": "bình luận",
+    "long": "dài"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -40588,6 +40656,8 @@
     "Tank economics": "坦克经济",
     "World of Tanks": "World of Tanks",
     "reworks": "重制",
-    "rosters": "名单"
+    "rosters": "名单",
+    "comment": "评论",
+    "long": "长"
   }
 }

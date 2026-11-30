@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Comentariul tău despre o bătălie pe {name} este publicat",
+      "unnamed": "Comentariul tău despre o bătălie este publicat"
+    },
+    "tank": {
+      "named": "Recenzia ta pentru {name} este publicată",
+      "unnamed": "Recenzia ta despre un vehicul este publicată"
+    },
+    "map": {
+      "named": "Recenzia ta despre {name} este publicată",
+      "unnamed": "Recenzia ta despre o hartă este publicată"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} a comentat la reluarea ta de pe {map}",
+    "unnamed": "{by} a comentat la reluarea ta"
+  }
+}

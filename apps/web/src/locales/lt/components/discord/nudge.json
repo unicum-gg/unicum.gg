@@ -4,10 +4,14 @@
   "link-my-discord": "Susieti mano „Discord“",
   "linked": {
     "review": "Jūsų apžvalgos verdiktas jus pasieks kaip Discord žinutė, jei tik dalijamės serveriu su jumis.",
-    "video": "Jūsų pasiūlymo verdiktas jus pasieks kaip Discord žinutė, jei tik dalijamės serveriu su jumis."
+    "video": "Jūsų pasiūlymo verdiktas jus pasieks kaip Discord žinutė, jei tik dalijamės serveriu su jumis.",
+    "comment": "Kai paskelbta tai, ką parašėte komentare, gausite Discord žinutę, jei esame tame pačiame serveryje kaip jūs.",
+    "notifications": "Jūsų pranešimai taip pat pasiekia jus Discord žinutėmis, jei esame tame pačiame serveryje kaip jūs."
   },
   "unlinked": {
-    "review": "Niekas jums nepasakys, kas nutiks jūsų apžvalgai. Susiekite savo Discord paskyrą, kuri taip pat prideda jus prie mūsų serverio, ir verdiktas ateis kaip žinutė.",
-    "video": "Niekas jums nepasakys, kas nutiks jūsų pasiūlymui. Susiekite savo Discord paskyrą, kuri taip pat prideda jus prie mūsų serverio, ir verdiktas ateis kaip žinutė."
+    "review": "Kai paskelbta jūsų apžvalga, apie tai praneša puslapio viršuje esantis varpelis. Susiekite Discord, taip pat būsite pridėti prie mūsų serverio, ir apie tai gausite žinutę.",
+    "video": "Niekas jums nepasakys, kas nutiks jūsų pasiūlymui. Susiekite savo Discord paskyrą, kuri taip pat prideda jus prie mūsų serverio, ir verdiktas ateis kaip žinutė.",
+    "comment": "Kai paskelbta tai, ką parašėte komentare, ir kai kas nors pakomentuoja vieną iš jūsų pakartojimų, apie tai praneša puslapio viršuje esantis varpelis. Susiekite Discord, taip pat būsite pridėti prie mūsų serverio, ir apie tai gausite žinutę.",
+    "notifications": "Gaukite šiuos pranešimus ir Discord žinutėmis, kad ir kur būtumėte. Susiekite Discord, taip pat būsite pridėti prie mūsų serverio."
   }
 }

@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Objavljeno je: vaš коментар na bitci na mapi {name}",
+      "unnamed": "Objavljeno je: vaš коментар na bitci"
+    },
+    "tank": {
+      "named": "Objavljeno je: vaša рецензија vozila {name}",
+      "unnamed": "Objavljeno je: vaša рецензија vozila"
+    },
+    "map": {
+      "named": "Objavljeno je: vaša рецензија mape {name}",
+      "unnamed": "Objavljeno je: vaša рецензија mape"
+    }
+  },
+  "replay-comment": {
+    "named": "Коментар korisnika {by} na vašem snimku bitke na mapi {map}",
+    "unnamed": "Коментар korisnika {by} na vašem snimku bitke"
+  }
+}

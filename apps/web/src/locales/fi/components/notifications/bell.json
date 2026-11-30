@@ -1,0 +1,6 @@
+{
+  "trigger": "Ilmoitukset",
+  "trigger-unread": "Ilmoitukset, {count} lukematonta",
+  "title": "Ilmoitukset",
+  "empty": "Ei vielä mitään. Saat tiedon täällä, kun kommenttisi on julkaistu ja kun joku kommentoi jotakin uusintaasi."
+}

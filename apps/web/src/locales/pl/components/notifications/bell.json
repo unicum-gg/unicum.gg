@@ -1,0 +1,6 @@
+{
+  "trigger": "Powiadomienia",
+  "trigger-unread": "Powiadomienia, {count} nieprzeczytane",
+  "title": "Powiadomienia",
+  "empty": "Na razie nic. Tutaj dowiesz się, gdy opublikowano Twój komentarz oraz gdy ktoś skomentuje jedną z Twoich powtórek."
+}

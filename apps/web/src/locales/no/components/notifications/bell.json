@@ -1,0 +1,6 @@
+{
+  "trigger": "Varsler",
+  "trigger-unread": "Varsler, {count} uleste",
+  "title": "Varsler",
+  "empty": "Ingenting ennå. Du får vite det her når en kommentar fra deg blir publisert, og når noen kommenterer på en av dine replays."
+}

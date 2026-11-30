@@ -1,0 +1,6 @@
+{
+  "trigger": "Notificări",
+  "trigger-unread": "Notificări, {count} necitite",
+  "title": "Notificări",
+  "empty": "Nimic încă. Vei fi anunțat aici când un comentariu de-al tău este publicat și când cineva comentează la una dintre reluările tale."
+}

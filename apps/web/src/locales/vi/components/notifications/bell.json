@@ -1,0 +1,6 @@
+{
+  "trigger": "Thông báo",
+  "trigger-unread": "Thông báo, {count} chưa đọc",
+  "title": "Thông báo",
+  "empty": "Không có gì. Bạn sẽ nhận thông báo tại đây khi bình luận của bạn đã đăng và khi ai đó bình luận về một trong các bản phát lại của bạn."
+}

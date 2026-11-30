@@ -1,0 +1,6 @@
+{
+  "trigger": "Notificações",
+  "trigger-unread": "Notificações, {count} não lidas",
+  "title": "Notificações",
+  "empty": "Nada por enquanto. Você será avisado aqui quando um comentário seu for publicado e quando alguém comentar em um dos seus replays."
+}

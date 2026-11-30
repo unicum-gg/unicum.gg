@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Paskelbta tai, ką parašėte komentare apie mūšį {name}",
+      "unnamed": "Paskelbta tai, ką parašėte komentare apie mūšį"
+    },
+    "tank": {
+      "named": "Paskelbta jūsų apžvalga apie tanką {name}",
+      "unnamed": "Paskelbta jūsų transporto priemonės apžvalga"
+    },
+    "map": {
+      "named": "Paskelbta jūsų apžvalga apie žemėlapį {name}",
+      "unnamed": "Paskelbta jūsų žemėlapio apžvalga"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} pakomentavo jūsų pakartojimą žemėlapyje {map}",
+    "unnamed": "{by} pakomentavo jūsų pakartojimą"
+  }
+}

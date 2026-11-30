@@ -4,10 +4,14 @@
   "link-my-discord": "Forbind min Discord",
   "linked": {
     "review": "Bedømmelsen af din anmeldelse kommer til dig som en Discord-besked, så længe vi deler en server med dig.",
-    "video": "Bedømmelsen af dit forslag kommer til dig som en Discord-besked, så længe vi deler en server med dig."
+    "video": "Bedømmelsen af dit forslag kommer til dig som en Discord-besked, så længe vi deler en server med dig.",
+    "comment": "Når en moderator offentliggør din kommentar, får du en Discord-besked, så længe vi deler en server med dig.",
+    "notifications": "Dine notifikationer når også frem til dig som Discord-beskeder, så længe vi deler en server med dig."
   },
   "unlinked": {
-    "review": "Ingen vil fortælle dig, hvad der kommer til at ske med din anmeldelse. Forbind din Discord, som også tilføjer dig til vores server, og bedømmelsen kommer som en besked.",
-    "video": "Ingen vil fortælle dig, hvad der kommer til at ske med dit forslag. Forbind din Discord, som også tilføjer dig til vores server, og bedømmelsen kommer som en besked."
+    "review": "Når din anmeldelse er offentliggjort, fortæller klokken øverst på siden dig det. Link din Discord, så du også bliver føjet til vores server, og så når beskeden dig også.",
+    "video": "Ingen vil fortælle dig, hvad der kommer til at ske med dit forslag. Forbind din Discord, som også tilføjer dig til vores server, og bedømmelsen kommer som en besked.",
+    "comment": "Når din kommentar er offentliggjort, og hver gang nogen kommenterer på en af dine replays, fortæller klokken øverst på siden dig det. Link din Discord, så du også bliver føjet til vores server, og så når beskeden dig også.",
+    "notifications": "Modtag også disse som Discord-beskeder, uanset hvor du er. Link din Discord, så du også bliver føjet til vores server."
   }
 }

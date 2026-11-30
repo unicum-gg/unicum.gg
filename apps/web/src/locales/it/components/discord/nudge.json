@@ -4,10 +4,14 @@
   "link-my-discord": "Collega il mio Discord",
   "linked": {
     "review": "Il verdetto sulla tua recensione ti arriverà come messaggio su Discord, purché condividiamo un server con te.",
-    "video": "Il verdetto sul tuo suggerimento ti arriverà come messaggio su Discord, purché condividiamo un server con te."
+    "video": "Il verdetto sul tuo suggerimento ti arriverà come messaggio su Discord, purché condividiamo un server con te.",
+    "comment": "Quando un moderatore pubblica il tuo commento, riceverai un messaggio su Discord, purché condividiamo un server con te.",
+    "notifications": "Le tue notifiche ti arrivano anche come messaggi su Discord, purché condividiamo un server con te."
   },
   "unlinked": {
-    "review": "Nessuno ti dirà che fine farà la tua recensione. Collega il tuo Discord, che ti aggiunge anche al nostro server, e il verdetto arriva come messaggio.",
-    "video": "Nessuno ti dirà che fine farà il tuo suggerimento. Collega il tuo Discord, che ti aggiunge anche al nostro server, e il verdetto arriva come messaggio."
+    "review": "Dopo la pubblicazione della tua recensione, la campanella in cima alla pagina te lo segnala. Collega il tuo Discord, che ti aggiunge anche al nostro server, e riceverai anche un messaggio.",
+    "video": "Nessuno ti dirà che fine farà il tuo suggerimento. Collega il tuo Discord, che ti aggiunge anche al nostro server, e il verdetto arriva come messaggio.",
+    "comment": "Dopo la pubblicazione del tuo commento e ogni volta che qualcuno commenta uno dei tuoi replay, la campanella in cima alla pagina te lo segnala. Collega il tuo Discord, che ti aggiunge anche al nostro server, e riceverai anche un messaggio.",
+    "notifications": "Ricevi anche queste notifiche come messaggi su Discord, ovunque ti trovi. Collega il tuo Discord, che ti aggiunge anche al nostro server."
   }
 }

@@ -4,10 +4,14 @@
   "link-my-discord": "Conectează-mi Discordul",
   "linked": {
     "review": "Verdictul recenziei tale îți va ajunge ca mesaj pe Discord, atât timp cât distribuim un server cu tine.",
-    "video": "Verdictul sugestiei tale îți va ajunge ca mesaj pe Discord, atât timp cât distribuim un server cu tine."
+    "video": "Verdictul sugestiei tale îți va ajunge ca mesaj pe Discord, atât timp cât distribuim un server cu tine.",
+    "comment": "Când un moderator îți publică comentariul, vei primi un mesaj Discord, atât timp cât avem un server comun cu tine.",
+    "notifications": "Notificările tale ajung la tine și ca mesaje Discord, atât timp cât avem un server comun cu tine."
   },
   "unlinked": {
-    "review": "Nimeni nu îți va spune ce se întâmplă cu recenzia ta. Conectează-ți Discord, ceea ce te adaugă și pe serverul nostru, iar verdictul vine sub forma unui mesaj.",
-    "video": "Nimeni nu îți va spune ce se întâmplă cu sugestia ta. Conectează-ți Discord, ceea ce te adaugă și pe serverul nostru, iar verdictul vine sub forma unui mesaj."
+    "review": "După ce recenzia ta este publicată, clopoțelul din partea de sus a paginii te anunță. Link Discordul, ceea ce te adaugă și pe serverul nostru, iar notificarea ajunge la tine și ca mesaj.",
+    "video": "Nimeni nu îți va spune ce se întâmplă cu sugestia ta. Conectează-ți Discord, ceea ce te adaugă și pe serverul nostru, iar verdictul vine sub forma unui mesaj.",
+    "comment": "După ce comentariul tău este publicat și ori de câte ori cineva comentează la una dintre reluările tale, clopoțelul din partea de sus a paginii te anunță. Link Discordul, ceea ce te adaugă și pe serverul nostru, iar notificarea ajunge la tine și ca mesaj.",
+    "notifications": "Primește-le și ca mesaje Discord, oriunde te-ai afla. Link Discordul, ceea ce te adaugă și pe serverul nostru."
   }
 }

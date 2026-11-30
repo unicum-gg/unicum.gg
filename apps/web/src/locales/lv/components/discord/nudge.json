@@ -4,10 +4,14 @@
   "link-my-discord": "Saistīt manu Discord",
   "linked": {
     "review": "Spriedums par jūsu apskatu būs jūsu sasniedzamībā kā Discord ziņa, ja vien mēs ar jums dalāmies serverī.",
-    "video": "Spriedums par jūsu ieteikumu būs jūsu sasniedzamībā kā Discord ziņa, ja vien mēs ar jums dalāmies serverī."
+    "video": "Spriedums par jūsu ieteikumu būs jūsu sasniedzamībā kā Discord ziņa, ja vien mēs ar jums dalāmies serverī.",
+    "comment": "Kad moderators publicē jūsu komentāru, jūs saņemsiet Discord ziņu, ja vien mēs ar jums dalāmies serverī.",
+    "notifications": "Jūsu paziņojumi jūs sasniedz arī kā Discord ziņas, ja vien mēs ar jums dalāmies serverī."
   },
   "unlinked": {
-    "review": "Neviens jums nepateiks, kas notiks ar jūsu apskatu. Saistiet savu Discord, kas arī jūs pievieno mūsu serverim, un spriedums nāk kā ziņa.",
-    "video": "Neviens jums nepateiks, kas notiks ar jūsu ieteikumu. Saistiet savu Discord, kas arī jūs pievieno mūsu serverim, un spriedums nāk kā ziņa."
+    "review": "Kad jūsu apskats ir publicēts, par to jūs informē zvaniņš lapas augšdaļā. Saistiet savu Discord kontu, kas arī pievieno jūs mūsu serverim, un jūs to saņemsiet arī kā ziņu.",
+    "video": "Neviens jums nepateiks, kas notiks ar jūsu ieteikumu. Saistiet savu Discord, kas arī jūs pievieno mūsu serverim, un spriedums nāk kā ziņa.",
+    "comment": "Kad jūsu komentārs ir publicēts un ikreiz, kad kāds komentē kādu no jūsu atkārtojumiem, par to jūs informē zvaniņš lapas augšdaļā. Saistiet savu Discord kontu, kas arī pievieno jūs mūsu serverim, un jūs to saņemsiet arī kā ziņu.",
+    "notifications": "Saņemiet arī šos paziņojumus kā Discord ziņas neatkarīgi no tā, kur atrodaties. Saistiet savu Discord kontu, kas arī pievieno jūs mūsu serverim."
   }
 }

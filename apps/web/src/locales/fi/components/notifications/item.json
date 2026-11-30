@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Taistelua {name} koskeva kommenttisi on julkaistu",
+      "unnamed": "Taistelua koskeva kommenttisi on julkaistu"
+    },
+    "tank": {
+      "named": "Arvostelusi ajoneuvosta {name} on julkaistu",
+      "unnamed": "Ajoneuvoa koskeva arvostelusi on julkaistu"
+    },
+    "map": {
+      "named": "Arvostelusi kartasta {name} on julkaistu",
+      "unnamed": "Karttaa koskeva arvostelusi on julkaistu"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} kommentoi uusintaasi kartalla {map}",
+    "unnamed": "{by} kommentoi uusintaasi"
+  }
+}

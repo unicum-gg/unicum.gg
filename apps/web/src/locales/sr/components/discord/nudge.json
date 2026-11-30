@@ -4,10 +4,14 @@
   "link-my-discord": "Poveži moj Discord",
   "linked": {
     "review": "Пресуда о вашој рецензији стићи ће вам као Discord порука, под условом да делимо сервер са вама.",
-    "video": "Пресуда о вашем предлогу стићи ће вам као Discord порука, под условом да делимо сервер са вама."
+    "video": "Пресуда о вашем предлогу стићи ће вам као Discord порука, под условом да делимо сервер са вама.",
+    "comment": "Kada moderator objavi vaš коментар, dobićete Discord порука, pod uslovom da delimo сервер sa vama.",
+    "notifications": "Vaša obaveštenja takođe stižu kao Discord поруке, pod uslovom da delimo сервер sa vama."
   },
   "unlinked": {
-    "review": "Нико ти неће рећи шта ће бити с твојом рецензијом. Повежи свој Discord, што те такође dodaje на наш сервер, и пресуда dolazi као порука.",
-    "video": "Нико ти неће рећи шта ће бити с твојим предлогом. Повежи свој Discord, што те такође dodaje на наш сервер, и пресуда dolazi као порука."
+    "review": "Kada vaša рецензија bude objavljeno, zvonce na vrhu странице vas obaveštava. Poveži svoj Discord, što vas takođe dodaje na naš сервер, pa će vam stići i kao порука.",
+    "video": "Нико ти неће рећи шта ће бити с твојим предлогом. Повежи свој Discord, што те такође dodaje на наш сервер, и пресуда dolazi као порука.",
+    "comment": "Kada vaš коментар bude objavljeno, kao i svaki put kada neko ostavi коментар na jednom od vaših snimci bitaka, zvonce na vrhu странице vas obaveštava. Poveži svoj Discord, što vas takođe dodaje na naš сервер, pa će vam stići i kao порука.",
+    "notifications": "Primajte ovo i kao Discord поруке, gde god da se nalazite. Poveži svoj Discord, što vas takođe dodaje na naš сервер."
   }
 }

@@ -1,0 +1,6 @@
+{
+  "trigger": "Obvestila",
+  "trigger-unread": "Obvestila, {count} neprebranih",
+  "title": "Obvestila",
+  "empty": "Za zdaj Nič. Tukaj boš izvedel, ko bo tvoj komentar zverejnen in ko bo kdo komentiral katerega od tvojih záznamov."
+}

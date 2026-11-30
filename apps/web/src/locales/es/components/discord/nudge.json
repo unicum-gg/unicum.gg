@@ -4,10 +4,14 @@
   "link-my-discord": "Vincular mi Discord",
   "linked": {
     "review": "El veredicto de tu reseña estará a tu alcance en un mensaje de Discord, siempre que compartamos un servidor contigo.",
-    "video": "El veredicto de tu sugerencia estará a tu alcance en un mensaje de Discord, siempre que compartamos un servidor contigo."
+    "video": "El veredicto de tu sugerencia estará a tu alcance en un mensaje de Discord, siempre que compartamos un servidor contigo.",
+    "comment": "Cuando un moderador publica tu comentario, recibirás un mensaje de Discord, siempre que compartamos un servidor contigo.",
+    "notifications": "Tus notificaciones también te llegan como mensajes de Discord, siempre que compartamos un servidor contigo."
   },
   "unlinked": {
-    "review": "Nadie te dirá qué será de tu reseña. Vincula tu Discord, que también te añade a nuestro servidor, y el veredicto llegará en un mensaje.",
-    "video": "Nadie te dirá qué será de tu sugerencia. Vincula tu Discord, que también te añade a nuestro servidor, y el veredicto llegará en un mensaje."
+    "review": "Una vez publicada tu reseña, la campana de la parte superior de la página te avisa. Vincular tu Discord, que también te añade a nuestro servidor, hace que también te llegue como mensaje.",
+    "video": "Nadie te dirá qué será de tu sugerencia. Vincula tu Discord, que también te añade a nuestro servidor, y el veredicto llegará en un mensaje.",
+    "comment": "Una vez publicado tu comentario, y cada vez que alguien comenta una de tus repeticiones, la campana de la parte superior de la página te avisa. Vincular tu Discord, que también te añade a nuestro servidor, hace que también te llegue como mensaje.",
+    "notifications": "Recibe también estas notificaciones como mensajes de Discord, estés donde estés. Vincular tu Discord también te añade a nuestro servidor."
   }
 }

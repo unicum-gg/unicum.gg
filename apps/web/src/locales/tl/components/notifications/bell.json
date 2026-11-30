@@ -1,0 +1,6 @@
+{
+  "trigger": "Mga notification",
+  "trigger-unread": "Mga notification, {count} hindi pa nababasa",
+  "title": "Mga notification",
+  "empty": "Wala pa. Malalaman mo rito kapag na-publish ang iyong komento at kapag may naglagay ng komento sa isa sa iyong mga replay."
+}

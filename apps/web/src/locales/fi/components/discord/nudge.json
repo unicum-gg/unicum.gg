@@ -4,10 +4,14 @@
   "link-my-discord": "Linkitä Discordini",
   "linked": {
     "review": "Arvostelusi tuomio tulee sinulle Discord-viestinä, kunhan olemme samalla palvelimella kanssasi.",
-    "video": "Ehdotuksesi tuomio tulee sinulle Discord-viestinä, kunhan olemme samalla palvelimella kanssasi."
+    "video": "Ehdotuksesi tuomio tulee sinulle Discord-viestinä, kunhan olemme samalla palvelimella kanssasi.",
+    "comment": "Kun moderaattori julkaisee kommenttisi, saat Discord-viestin, kunhan olemme kanssasi samalla palvelimella.",
+    "notifications": "Ilmoituksesi tulevat sinulle myös Discord-viesteinä, kunhan olemme kanssasi samalla palvelimella."
   },
   "unlinked": {
-    "review": "Ei kukaan kerro sinulle, mitä arvostelullesi tulee tapahtumaan. Linkitä Discordisi, mikä myös lisää sinut palvelimellemme, ja tuomio saapuu viestinä.",
-    "video": "Ei kukaan kerro sinulle, mitä ehdotuksellesi tulee tapahtumaan. Linkitä Discordisi, mikä myös lisää sinut palvelimellemme, ja tuomio saapuu viestinä."
+    "review": "Kun arvostelusi on julkaistu, sivun yläreunassa oleva kello kertoo siitä. Linkitä Discordisi, mikä lisää sinut myös palvelimellemme, niin saat ilmoituksen myös viestinä.",
+    "video": "Ei kukaan kerro sinulle, mitä ehdotuksellesi tulee tapahtumaan. Linkitä Discordisi, mikä myös lisää sinut palvelimellemme, ja tuomio saapuu viestinä.",
+    "comment": "Kun kommenttisi on julkaistu ja joku kommentoi jotakin uusintaasi, sivun yläreunassa oleva kello kertoo siitä. Linkitä Discordisi, mikä lisää sinut myös palvelimellemme, niin saat ilmoituksen myös viestinä.",
+    "notifications": "Saat nämä myös Discord-viesteinä, missä ikinä oletkin. Linkitä Discordisi, mikä lisää sinut myös palvelimellemme."
   }
 }

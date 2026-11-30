@@ -1,0 +1,6 @@
+{
+  "trigger": "Notificaciones",
+  "trigger-unread": "Notificaciones, {count} sin leer",
+  "title": "Notificaciones",
+  "empty": "Nada todavía. Aquí te enterarás cuando un comentario tuyo sea publicado y cuando alguien comente una de tus repeticiones."
+}

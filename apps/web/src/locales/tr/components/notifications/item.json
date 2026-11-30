@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "{name} adlı savaştaki yorumunuz yayınlandı",
+      "unnamed": "Savaş hakkındaki yorumunuz yayınlandı"
+    },
+    "tank": {
+      "named": "{name} adlı araç hakkındaki incelemeniz yayınlandı",
+      "unnamed": "Bir araç hakkındaki incelemeniz yayınlandı"
+    },
+    "map": {
+      "named": "{name} adlı harita hakkındaki incelemeniz yayınlandı",
+      "unnamed": "Bir harita hakkındaki incelemeniz yayınlandı"
+    }
+  },
+  "replay-comment": {
+    "named": "{by}, {map} haritasındaki tekrarınıza yorum yaptı",
+    "unnamed": "{by}, tekrarınıza yorum yaptı"
+  }
+}

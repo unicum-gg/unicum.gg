@@ -4,10 +4,14 @@
   "link-my-discord": "Discordom összekapcsolása",
   "linked": {
     "review": "Az értékelésedről szóló verdikt Discord-üzenetként érkezik el hozzád, amennyiben megosztunk veled egy szervert.",
-    "video": "A javaslatodról szóló verdikt Discord-üzenetként érkezik el hozzád, amennyiben megosztunk veled egy szervert."
+    "video": "A javaslatodról szóló verdikt Discord-üzenetként érkezik el hozzád, amennyiben megosztunk veled egy szervert.",
+    "comment": "Amikor egy moderátor közzéteszi a megjegyzésedet, Discord-üzenetet kapsz, feltéve, hogy ugyanazon a szerveren vagyunk.",
+    "notifications": "Az értesítéseid is Discord-üzenetként jutnak el hozzád, feltéve, hogy ugyanazon a szerveren vagyunk."
   },
   "unlinked": {
-    "review": "Senki nem fogja megmondani, mi lesz az értékeléseddel. Kapcsold össze a Discordodat, ami a szerverünkhöz is hozzáad, és a verdikt üzenetként érkezik.",
-    "video": "Senki nem fogja megmondani, mi lesz a javaslatoddal. Kapcsold össze a Discordodat, ami a szerverünkhöz is hozzáad, és a verdikt üzenetként érkezik."
+    "review": "Miután az értékelésed közzétéve lett, az oldal tetején lévő csengő értesít róla. Kapcsold össze a Discordodat, amivel a szerverünkhöz is hozzáadunk, így üzenetként is eljut hozzád.",
+    "video": "Senki nem fogja megmondani, mi lesz a javaslatoddal. Kapcsold össze a Discordodat, ami a szerverünkhöz is hozzáad, és a verdikt üzenetként érkezik.",
+    "comment": "Miután a megjegyzésed közzétéve lett, illetve amikor valaki megjegyzést ír valamelyik visszajátszásodhoz, az oldal tetején lévő csengő értesít róla. Kapcsold össze a Discordodat, amivel a szerverünkhöz is hozzáadunk, így üzenetként is eljut hozzád.",
+    "notifications": "Ezeket Discord-üzenetként is megkaphatod, bárhol is vagy. Kapcsold össze a Discordodat, amivel a szerverünkhöz is hozzáadunk."
   }
 }
