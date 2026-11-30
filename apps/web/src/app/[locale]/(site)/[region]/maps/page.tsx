@@ -47,7 +47,8 @@ export async function mapsIndexMetadata(
     locale,
     title: copy.title(regionLabel),
     description: copy.description(regionLabel),
-    ogImage: false,
+    ogTitle: copy.ogTitle,
+    ogSubtitle: copy.ogSubtitle(regionLabel),
     // Points at this tab's own segment so the battle types don't compete.
     canonical: mapsTabHref(ROUTES.MAPS(region), tab),
   });

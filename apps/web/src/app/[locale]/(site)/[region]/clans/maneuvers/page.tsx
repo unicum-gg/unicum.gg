@@ -29,6 +29,8 @@ export async function maneuversClansMetadata(
     locale,
     title: t("title", { maneuvers, region: label }),
     description: t("description", { name: APP.NAME, maneuvers, region: label }),
+    ogTitle: t("og-title", { maneuvers }),
+    ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.CLANS_MANEUVERS(region),
   });
 }

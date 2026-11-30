@@ -1,4 +1,6 @@
 {
   "title": "Top {tier} clans ({region})",
-  "description": "{region} {tier} clan leaderboard. Ranked by SR (skirmish rating), ELO, battles, and win rate. Minimum {battles} battles."
+  "description": "{region} {tier} clan leaderboard. Ranked by SR (skirmish rating), ELO, battles, and win rate. Minimum {battles} battles.",
+  "og-title": "Top {tier} clans",
+  "og-subtitle": "{region} leaderboard by SR, Elo and win rate"
 }

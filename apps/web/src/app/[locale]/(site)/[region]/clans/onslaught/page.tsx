@@ -33,6 +33,8 @@ export async function onslaughtClansMetadata(
     locale,
     title: t("title", { mode, region: label }),
     description: t("description", { name: APP.NAME, mode, region: label }),
+    ogTitle: t("og-title", { mode }),
+    ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.CLANS_ONSLAUGHT(region),
   });
 }

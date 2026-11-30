@@ -63,6 +63,8 @@ export async function generateMetadata({
       // literal this used to sit in stringified it as "[object Object]".
       battles: STRONGHOLD_MIN_BATTLES[tierEnum][StrongholdPeriod.Overall],
     }),
+    ogTitle: t("og-title", { tier: tierLabel }),
+    ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.STRONGHOLD(region, tierEnum),
   });
 }

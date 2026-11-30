@@ -48,6 +48,8 @@ export async function generateMetadata({
     return constructMetadata({
       locale,
       title: t("creator-kit"),
+      ogTitle: t("creator-kit"),
+      ogSubtitle: t("og-subtitle"),
       canonical,
       noIndex: true,
     });
@@ -55,6 +57,8 @@ export async function generateMetadata({
     locale,
     title: t("title", { NAME: kit.name }),
     description: t("description", { NAME: kit.name }),
+    ogTitle: t("title", { NAME: kit.name }),
+    ogSubtitle: t("og-subtitle"),
     canonical,
     noIndex: true,
   });

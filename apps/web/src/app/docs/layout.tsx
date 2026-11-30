@@ -20,6 +20,8 @@ export function generateMetadata(): Metadata {
     title: "API Docs",
     description:
       "Interactive reference for the unicum.gg public API: player, clan and tank search, leaderboards and live updates across EU, NA and Asia.",
+    ogTitle: "API reference",
+    ogSubtitle: "Players, clans, tanks and leaderboards",
     canonical: ROUTES.DOCS,
   });
 }

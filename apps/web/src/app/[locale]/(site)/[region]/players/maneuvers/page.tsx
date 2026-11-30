@@ -32,6 +32,8 @@ export async function maneuversPlayersMetadata(
     locale,
     title: t("title", { maneuvers, region: label }),
     description: t("description", { name: APP.NAME, maneuvers, region: label }),
+    ogTitle: t("og-title", { maneuvers }),
+    ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.PLAYERS_MANEUVERS(region),
   });
 }

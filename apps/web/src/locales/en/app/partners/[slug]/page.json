@@ -13,5 +13,6 @@
   "offline": "Offline screen",
   "offline-hint": "Shown on your channel while you are not streaming.",
   "offline-qr": "Offline screen with a QR code",
-  "offline-qr-hint": "The same one with a scannable QR code. Keep it to this screen: inside the video stream, compression makes a QR code unreadable."
+  "offline-qr-hint": "The same one with a scannable QR code. Keep it to this screen: inside the video stream, compression makes a QR code unreadable.",
+  "og-subtitle": "Stream overlay, panel and offline screen"
 }

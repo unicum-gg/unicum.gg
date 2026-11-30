@@ -23,6 +23,8 @@ export async function generateMetadata({
     // description is passed explicitly rather than left to `constructMetadata`'s
     // constant, which is the English one every page still falls back to.
     description: t("description"),
+    ogTitle: t("og-title"),
+    ogSubtitle: t("og-subtitle"),
     canonical: ROUTES.HOME(Region.EU),
   });
 }

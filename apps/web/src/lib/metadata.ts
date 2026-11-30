@@ -49,6 +49,21 @@ export function stripSiteName(documentTitle: string): string {
     : documentTitle;
 }
 
+/**
+ * The card a shared link to the page renders, which every page must declare.
+ *
+ * Either a dedicated `/api/og/...` route (an entity page drawing its own data),
+ * or a title AND a subtitle written for the page, set on the generic card. There
+ * is deliberately no third way: leaving both out used to fall back to the
+ * site-wide "World of Tanks" card, and `ogImage: false` dropped the preview
+ * entirely, so a reader posting the Onslaught clan board in a Discord channel
+ * posted a card that said nothing about it, and nothing anywhere said the page
+ * had been forgotten. Required here, a page without one does not compile.
+ */
+export type OgCard =
+  | { ogImage: string; ogTitle?: string; ogSubtitle?: string }
+  | { ogImage?: never; ogTitle: string; ogSubtitle: string };
+
 export function constructMetadata({
   title,
   description = SITE_DESCRIPTION,
@@ -60,14 +75,9 @@ export function constructMetadata({
   googleIndexDefaultLocaleOnly = false,
   canonical: explicitCanonical,
   locale,
-}: {
+}: OgCard & {
   title?: string;
   description?: string;
-  ogTitle?: string;
-  ogSubtitle?: string;
-  // A stable `/api/og/...` route URL for the page's card, or `false` to skip the
-  // images field entirely (a listing/index page with no per-entity card).
-  ogImage?: string | false;
   ogType?: "website" | "article";
   noIndex?: boolean;
   // Keep Google, and Google alone, to the untranslated version of the page:
@@ -109,10 +119,7 @@ export function constructMetadata({
   // reachable through `llms.txt` and the Markdown sitemap: an agent landing on
   // the HTML page has no way to learn that a Markdown rendering exists.
   const markdown = markdownPath(localizePath(path, resolved));
-  const resolvedOgImage =
-    ogImage === false
-      ? null
-      : (ogImage ?? buildOgImageUrl(ogTitle, ogSubtitle));
+  const resolvedOgImage = ogImage ?? buildOgImageUrl(ogTitle, ogSubtitle);
 
   return {
     title: formattedTitle,
@@ -130,22 +137,20 @@ export function constructMetadata({
       title: formattedTitle,
       description,
       siteName: SITE_NAME,
-      ...(resolvedOgImage && {
-        images: [
-          {
-            url: resolvedOgImage,
-            width: 1200,
-            height: 630,
-            alt: title ?? SITE_NAME,
-          },
-        ],
-      }),
+      images: [
+        {
+          url: resolvedOgImage,
+          width: 1200,
+          height: 630,
+          alt: title ?? SITE_NAME,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: formattedTitle,
       description,
-      ...(resolvedOgImage && { images: [resolvedOgImage] }),
+      images: [resolvedOgImage],
     },
     icons: { icon: "/icon.svg" },
     ...(noIndex
@@ -180,8 +185,7 @@ function buildOgImageUrl(title?: string, subtitle?: string): string {
   const params = new URLSearchParams();
   if (title) params.set("title", title);
   if (subtitle) params.set("subtitle", subtitle);
-  const qs = params.toString();
-  return qs ? `/api/og?${qs}` : "/api/og";
+  return `/api/og?${params.toString()}`;
 }
 
 /**

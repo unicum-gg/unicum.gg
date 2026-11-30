@@ -56,12 +56,17 @@ export async function tanksIndexMetadata(
 ): Promise<Metadata> {
   if (!isRegion(region)) return {};
   const { t } = await getTranslation("components/tanks/list/copy", locale);
-  const { title, description } = tankTabCopy(tab, region.toUpperCase(), t);
+  const { title, description, ogTitle, ogSubtitle } = tankTabCopy(
+    tab,
+    region.toUpperCase(),
+    t,
+  );
   return constructMetadata({
     locale,
     title,
     description,
-    ogImage: false,
+    ogTitle,
+    ogSubtitle,
     // Static (ISR) page: canonical must be explicit, since generateCanonical()
     // reads headers() which isn't available during static generation. Points at
     // this tab's own segment so the five don't compete.

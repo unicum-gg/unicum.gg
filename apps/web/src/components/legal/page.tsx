@@ -131,13 +131,17 @@ export async function legalMetadata(
   locale: string,
   id: LegalDocumentId,
 ): Promise<Metadata> {
-  const { content } = await loadLegalDocument(locale, id);
+  const [{ content }, { t }] = await Promise.all([
+    loadLegalDocument(locale, id),
+    getTranslation("components/legal/page", locale),
+  ]);
   const title = fillLegal(content.title);
   return constructMetadata({
     locale,
     title,
     description: fillLegal(content.description),
     ogTitle: title,
+    ogSubtitle: t("og-subtitle"),
     canonical: DOCUMENT_ROUTES[id],
   });
 }

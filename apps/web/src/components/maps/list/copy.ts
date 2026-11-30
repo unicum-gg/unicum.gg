@@ -19,6 +19,8 @@ export type MapsTabCopy = {
   intro: (count: number, regionLabel: string) => string;
   title: (regionLabel: string) => string;
   description: (regionLabel: string) => string;
+  ogTitle: string;
+  ogSubtitle: (regionLabel: string) => string;
 };
 
 export function mapsTabCopy(
@@ -32,6 +34,8 @@ export function mapsTabCopy(
       intro: (count) => t("all.intro", { count }),
       title: (region) => t("all.title", { region }),
       description: (region) => t("all.description", { region }),
+      ogTitle: t("all.og-title"),
+      ogSubtitle: (region) => t("all.og-subtitle", { region }),
     };
   }
 
@@ -44,5 +48,7 @@ export function mapsTabCopy(
     intro: (count) => t("battle-type.intro", { count, type, blurb }),
     title: (region) => t("battle-type.title", { type, region }),
     description: (region) => t("battle-type.description", { type, region }),
+    ogTitle: t("battle-type.og-title", { type }),
+    ogSubtitle: (region) => t("battle-type.og-subtitle", { region }),
   };
 }

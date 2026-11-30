@@ -49,7 +49,7 @@ export async function generateMetadata({
     locale: DEFAULT_LOCALE,
       title: `${data.title ?? page.url} | API`,
       description: data.description ?? APP.DESCRIPTION,
-      ogTitle: data.title,
+      ogTitle: data.title ?? "API reference",
       ogSubtitle: "API reference",
       canonical: page.url,
     });
@@ -75,6 +75,7 @@ export async function generateMetadata({
     title: "API reference",
     description: `Interactive reference for the ${APP.NAME} public API: player, clan and tank search, leaderboards and live updates across EU, NA and Asia.`,
     ogTitle: "API reference",
+    ogSubtitle: "Players, clans, tanks and leaderboards",
     canonical: ROUTES.DOCS,
   });
 }
