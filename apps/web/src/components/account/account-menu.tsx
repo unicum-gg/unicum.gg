@@ -76,10 +76,12 @@ export function SidebarAccountSkeleton() {
  * clips it), so the menu's last pixel is the column's border and its rule
  * redraws that line where the menu covers it. Set on the
  * content and reaching the entries through it, so the strip's menu, which is a
- * card, keeps its look.
+ * card, keeps its look. Painted the tone the row takes while the menu is open
+ * (`bg-fd-secondary/40` over the column), mixed opaque so the links behind it
+ * do not show through: row and menu read as one surface.
  */
 const SIDEBAR_MENU = cn(
-  "w-(--radix-dropdown-menu-trigger-width) rounded-none border-t border-r border-fd-border bg-fd-background p-0 py-1 shadow-none ring-0 data-open:zoom-in-100 data-closed:zoom-out-100",
+  "w-(--radix-dropdown-menu-trigger-width) rounded-none border-t border-r border-fd-border bg-[color-mix(in_srgb,var(--color-fd-secondary)_40%,var(--color-fd-background))] p-0 py-1 shadow-none ring-0 data-open:zoom-in-100 data-closed:zoom-out-100",
   "[&_[role=menuitem]]:h-9 [&_[role=menuitem]]:gap-3 [&_[role=menuitem]]:rounded-none [&_[role=menuitem]]:px-4 [&_[role=menuitem]]:font-medium [&_[role=menuitem]]:text-fd-muted-foreground",
   "[&_[role=menuitem]:focus]:bg-fd-secondary/20! [&_[role=menuitem]:focus]:text-fd-foreground! [&_[role=menuitem]_svg]:size-[18px]!",
   "[&_[role=menuitem][data-inset]]:pl-[46px]",
