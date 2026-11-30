@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Klaania vailla olevat pelaajat World of Tanksissa ({region})",
+    "description": "{name} listaa kaikki aktiiviset {region}-alueen pelaajat, jotka eivät kuulu klaaniin, ja rankkaa heidät sen mukaan, kuinka hyvin he sopivat klaaniisi: arvosanan, tahdin ja kielen perusteella.",
+    "og-title": "Klaania vailla olevat pelaajat"
+  },
+  "language": {
+    "title": "{language}-kieliset klaania vailla olevat pelaajat ({region})",
+    "description": "{name} listaa kaikki aktiiviset {region}-alueen pelaajat, jotka eivät kuulu klaaniin ja joiden aiemmissa klaaneissa puhuttiin kieltä {language}. Pelaajat rankataan sen mukaan, kuinka hyvin he sopivat klaaniisi.",
+    "og-title": "{language}-kieliset klaania vailla olevat pelaajat"
+  },
+  "og-subtitle": "{region}-alueen rekrytoitavat pelaajat klaanillesi"
+}

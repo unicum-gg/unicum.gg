@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Napakagandang pagkakatugma",
+    "good": "Mabuting pagkakatugma",
+    "fair": "Katamtamang pagkakatugma",
+    "poor": "Hindi magandang pagkakatugma"
+  },
+  "level": "Marka: {value}",
+  "activity": "Ritmo: {value}",
+  "language": "Wika: {value}"
+}

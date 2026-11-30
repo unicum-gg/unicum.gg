@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "クラン検索: World of Tanksで募集しているクラン（{region}）",
+    "description": "{name}は、あと1人分の空きがある{region}のすべてのクランを、実際にプレイしているメンバーの情報とともに一覧表示し、レーティング、リズム、言語に基づいてあなたとの適合度でランクします。",
+    "og-title": "クラン検索"
+  },
+  "language": {
+    "title": "クラン検索: {language}を使用する募集クラン（{region}）",
+    "description": "{name}は、{language}を使用言語として掲げ、あと1人分の空きがある{region}のすべてのクランを一覧表示し、レーティング、リズム、言語に基づいてあなたとの適合度でランクします。",
+    "og-title": "{language}のクラン検索"
+  },
+  "og-subtitle": "あなたのために空きがある{region}のクラン"
+}

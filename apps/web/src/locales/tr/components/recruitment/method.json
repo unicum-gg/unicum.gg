@@ -1,0 +1,9 @@
+{
+  "title": "Uyum nasıl ölçülür?",
+  "active": "Bir klan, tüm kadrosuyla değil, yalnızca aktif üyeleriyle tanımlanır. Bunlar son 30 günde en az {battles} savaş yapan üyelerdir. Yıllar önce oynamayı bırakan hesaplar, bir işe alımın birlikte oynayacağı kişiler değildir. Her sayı bu üyelerin medyanıdır.",
+  "level": "Reyting ({weight}): Oyuncunun reytinginin, menüde seçtiğiniz reyting türünde, klanın medyanına ne kadar yakın olduğu. Aynı reyting en yüksek skoru alır, aradaki fark %20 olsa da skor hâlâ iyidir, iki kat daha güçlü veya yarı güçte olmak her iki yönde de sıfıra yakın skor anlamına gelir.",
+  "activity": "Tempo ({weight}): Oyuncunun son 30 gündeki savaşlarının klanın savaşlarına ne kadar yakın olduğu. Reytingden çok daha hoşgörülüdür, çünkü bir klan kadar oynamanın yarısı kadar oynamak bile o klanla birlikte oynamak anlamına gelir.",
+  "language": "Dil ({weight}): İki tarafın bir dili paylaşıp paylaşmadığı. Bir klanın dilleri, klanın belirttiği dillerdir. Oyuncunun dilleri, daha önce bulunduğu klanlardan çıkarılır. Hiçbir zaman bir klanda bulunmamış oyuncu ne eşleşme ne de uyuşmazlık olarak sayılır.",
+  "freshness": "Listeler, bu sitenin takip ettiği hesaplar ve kadrolardan her saat yeniden oluşturulur. Uyum sıralaması her zaman oturum açtığınız hesap içindir, başka hiç kimse için değildir.",
+  "gate": "Reyting, diğer iki değeri de çarpar. Bir klanın seviyesi oyuncunun seviyesinden uzaktaysa, temposu ve dili ne kadar eşleşirse eşleşsin skoru sıfıra yakın olur."
+}

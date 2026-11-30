@@ -1,0 +1,9 @@
+{
+  "title": "So wird die Eignung gemessen",
+  "active": "Ein Clan wird nur durch seine aktiven Mitglieder beschrieben, also durch diejenigen mit mindestens {battles} Gefechten in den letzten 30 Tagen, und nie durch seine gesamte Aufstellung. Konten, die vor Jahren aufgehört haben zu spielen, sind nicht diejenigen, mit denen ein Rekrut spielen würde. Jede Zahl ist der Median dieser Mitglieder.",
+  "level": "Wertung ({weight}): wie nah die Wertung des Spielers am Median des Clans liegt, bei der im Menü ausgewählten Wertung. Dieselbe Wertung erzielt die höchste Punktzahl, ein Abstand von 20 % erzielt immer noch eine gute Punktzahl, doppelt so stark oder halb so stark erzielt in beide Richtungen fast keine Punktzahl.",
+  "activity": "Spielrhythmus ({weight}): wie nah die Gefechtsanzahl des Spielers in den letzten 30 Tagen an der des Clans liegt. Viel großzügiger als die Wertung, denn halb so viel zu spielen wie ein Clan bedeutet immer noch, mit ihm zu spielen.",
+  "language": "Sprache ({weight}): ob beide eine Sprache teilen. Die Sprachen eines Clans sind die von ihm angegebenen, die eines Spielers werden aus den Clans abgeleitet, in denen er zuvor war, und ein Spieler, der nie in einem Clan war, zählt weder als Gefecht noch als Nicht-Gefecht.",
+  "freshness": "Die Listen werden jede Stunde anhand der Konten und Aufstellungen neu erstellt, die diese Website verfolgt. Die Wertung nach Eignung gilt immer für das Konto, mit dem du angemeldet bist, und nie für jemand anderen.",
+  "gate": "Die Wertung multipliziert außerdem die beiden anderen Werte: Ein Clan, der weit von der Stufe des Spielers entfernt ist, erzielt fast keine Punktzahl, ganz gleich, wie gut Spielrhythmus und Sprache übereinstimmen."
+}

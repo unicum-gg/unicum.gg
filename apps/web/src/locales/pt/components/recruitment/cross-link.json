@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Está recrutando para o seu clã?",
+    "body": "Veja os jogadores ativos sem clã, classificados de acordo com o quanto se encaixam nos seus membros."
+  },
+  "player": {
+    "title": "Você está procurando um clã?",
+    "body": "Veja os clãs com espaço para mais um, classificados de acordo com o quanto se encaixam em você."
+  }
+}

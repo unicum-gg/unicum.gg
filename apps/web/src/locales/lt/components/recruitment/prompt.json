@@ -1,0 +1,13 @@
+{
+  "go-region": "Atidaryti {region} sąrašą",
+  "go-finder": "Vietoj to rasti klaną",
+  "finder": {
+    "other-region": "Jūsų paskyra yra {region}, todėl šie klanai negali būti reitinguojami jums.",
+    "untracked": "Dar neturime jūsų paskyros įrašo. Kartą atidarykite savo profilį ir grįžkite."
+  },
+  "clanless": {
+    "other-region": "Jūsų paskyra yra {region}, todėl šie žaidėjai negali būti reitinguojami jūsų klanui.",
+    "untracked": "Dar neturime jūsų paskyros įrašo. Kartą atidarykite savo profilį ir grįžkite.",
+    "no-clan": "Jūs nesate klane su aktyviais nariais, todėl nėra pagal ką reitinguoti šių žaidėjų."
+  }
+}

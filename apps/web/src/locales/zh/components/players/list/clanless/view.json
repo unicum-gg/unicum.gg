@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "活跃且<accent>无军团</accent>的玩家",
+    "language": "<accent>无军团</accent>的{language}玩家"
+  },
+  "intro": {
+    "all": "每周对战且无军团的{region}玩家。登录后，他们会根据与您的军团的匹配度排名。",
+    "language": "无军团的{region}玩家，他们过去加入的军团使用{language}。登录后，他们会根据与您的军团的匹配度排名。"
+  },
+  "board": {
+    "all": "{count}名无军团玩家",
+    "language": "{count}名无军团的{language}玩家"
+  },
+  "method": {
+    "listed": "列表包含所有无军团且总战斗场次至少为{battles}、过去30天内战斗场次至少为{recent}的账号。退出登录时，列表按评分排名。登录后，军团成员看到的列表会按该军团进行排名。"
+  }
+}

@@ -38,5 +38,9 @@
   "section-profile": "Profil",
   "section-profile-description": "La façon dont vous apparaissez pour les autres sur unicum.gg.",
   "name-style-title": "Style du pseudonyme",
-  "name-style-description": "Comment votre pseudonyme est affiché partout sur le site : votre profil, les classements, les listes de clans et les effectifs des tournois."
+  "name-style-description": "Comment votre pseudonyme est affiché partout sur le site : votre profil, les classements, les listes de clans et les effectifs des tournois.",
+  "spoken-language": "Langue parlée",
+  "spoken-language-description": "Ajouté aux langues que nous relevons dans l’historique de votre clan : sur votre profil, dans les classements par langue et sur les pages de recrutement.",
+  "spoken-language-none": "Aucune",
+  "spoken-language-saved": "Enregistré. Votre profil l’affiche maintenant, les classements dans l’heure."
 }

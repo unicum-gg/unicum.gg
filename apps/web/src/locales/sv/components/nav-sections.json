@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Spelare med högst placering i Härjning."
+    },
+    "players-clanless": {
+      "label": "Spelare utan klan",
+      "description": "Aktiva spelare som söker en klan, matchade mot din"
+    },
+    "clan-finder": {
+      "label": "Klanfinder",
+      "description": "Klaner med plats för dig, rankade efter hur väl de passar"
     }
   }
 }

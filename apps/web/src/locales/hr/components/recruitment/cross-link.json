@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Tražite članove za svoj klan?",
+    "body": "Pogledajte aktivne igrače bez klana, rangirane prema tome koliko odgovaraju vašim članovima."
+  },
+  "player": {
+    "title": "I sami tražite klan?",
+    "body": "Pogledajte klanove koji imaju prostora za još jednog člana, rangirane prema tome koliko vam odgovaraju."
+  }
+}

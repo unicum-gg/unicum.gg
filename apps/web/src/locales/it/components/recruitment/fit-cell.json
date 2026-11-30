@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Compatibilità ottima",
+    "good": "Buona compatibilità",
+    "fair": "Compatibilità discreta",
+    "poor": "Scarsa compatibilità"
+  },
+  "level": "Valutazione: {value}",
+  "activity": "Ritmo: {value}",
+  "language": "Lingua: {value}"
+}

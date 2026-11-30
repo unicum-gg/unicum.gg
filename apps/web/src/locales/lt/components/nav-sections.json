@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Kas užėmė aukščiausią vietą Siautėjime."
+    },
+    "players-clanless": {
+      "label": "Žaidėjai be klano",
+      "description": "Aktyvūs žaidėjai, ieškantys klano, atrinkti pagal tinkamumą jūsų klanui"
+    },
+    "clan-finder": {
+      "label": "Klano paieška",
+      "description": "Klanai, turintys jums vietos, reitinguojami pagal tai, kaip gerai jums tinka"
     }
   }
 }

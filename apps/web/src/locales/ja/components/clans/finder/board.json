@@ -1,0 +1,12 @@
+{
+  "ranked-for": "適合度でランク",
+  "clan": "クラン",
+  "members": "メンバー",
+  "members-of": "{count}/{max}",
+  "active": "有効",
+  "wr": "WR",
+  "battles-30d": "30日間の戦闘数",
+  "stronghold-30d": "{stronghold} 30日",
+  "fit": "適合",
+  "empty": "このフィルターに一致するクランはありません。"
+}

@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "巅峰战中排名最高的玩家。"
+    },
+    "players-clanless": {
+      "label": "无军团玩家",
+      "description": "正在寻找军团、并与你的军团匹配的活跃玩家"
+    },
+    "clan-finder": {
+      "label": "军团查找器",
+      "description": "有空间招募你的军团，并按与你的匹配度排名"
     }
   }
 }

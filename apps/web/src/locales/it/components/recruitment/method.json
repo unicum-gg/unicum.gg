@@ -1,0 +1,9 @@
+{
+  "title": "Come viene misurata la compatibilità",
+  "active": "Un clan è descritto solo dai suoi membri attivi, cioè quelli con almeno {battles} battaglie negli ultimi 30 giorni, mai dal suo intero elenco. Gli account che hanno smesso di giocare anni fa non sono le persone con cui giocherebbe una recluta. Ogni dato è la mediana di quei membri.",
+  "level": "Valutazione ({weight}): quanto è vicina la valutazione del giocatore alla mediana del clan, nella valutazione scelta nel menu. La stessa valutazione ottiene il punteggio massimo, una differenza del 20% ottiene comunque un buon punteggio, una valutazione doppia o dimezzata ottiene un punteggio quasi nullo, in entrambi i sensi.",
+  "activity": "Ritmo ({weight}): quanto si avvicinano le battaglie del giocatore negli ultimi 30 giorni a quelle del clan. È molto più tollerante della valutazione, perché giocare la metà delle battaglie del clan significa comunque giocare con il clan.",
+  "language": "Lingua ({weight}): se i due condividono una lingua. Le lingue di un clan sono quelle che dichiara, quelle di un giocatore sono dedotte dai clan di cui ha fatto parte in precedenza, mentre un giocatore che non è mai stato in un clan non conta né come compatibilità né come incompatibilità.",
+  "freshness": "Le liste vengono ricreate ogni ora a partire dagli account e dagli elenchi che questo sito tiene sotto controllo. La posizione in base alla compatibilità è sempre calcolata per l’account con cui hai effettuato l’accesso, mai per quello di qualcun altro.",
+  "gate": "La valutazione moltiplica anche gli altri due punteggi: un clan molto lontano dal livello del giocatore ottiene un punteggio quasi nullo, per quanto ritmo e lingua corrispondano."
+}

@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "<accent>Maghanap</accent> ng clan na angkop sa iyo",
+    "language": "<accent>Maghanap</accent> ng {language} clan na angkop sa iyo"
+  },
+  "intro": {
+    "all": "Mga {region} clan na may puwang para sa isa pa, na inilalarawan ng mga miyembrong talaga namang naglalaro. Mag-sign in upang ma-ranggo ang mga ito ayon sa kung gaano sila kaangkop sa iyo.",
+    "language": "Mga {region} clan na gumagamit ng {language} at may puwang para sa isa pa, na inilalarawan ng mga miyembrong talaga namang naglalaro. Mag-sign in upang ma-ranggo ang mga ito ayon sa kung gaano sila kaangkop sa iyo."
+  },
+  "board": {
+    "all": "{count} clan na may puwang",
+    "language": "{count} {language} clan na may puwang"
+  },
+  "method": {
+    "listed": "Kapag naka-sign out, hawak ng listahan ang mga clan na wala pang 100 miyembro at may hindi bababa sa {active} aktibong miyembro, na niranggo ayon sa kanilang medyan na rating. Kapag naka-sign in, niranggo ito para sa sarili mong account, kasama rin ang mas maliliit na aktibong clan, at hindi kasama ang kasalukuyan mong clan."
+  }
+}

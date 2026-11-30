@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Classificato in base alla compatibilità con",
+  "clan": "Clan",
+  "members": "Membri",
+  "members-of": "{count}/{max}",
+  "active": "Attivo",
+  "wr": "WR",
+  "battles-30d": "Battaglie 30g",
+  "stronghold-30d": "{stronghold} 30g",
+  "fit": "Compatibilità",
+  "empty": "Nessun clan corrisponde a questo filtro."
+}

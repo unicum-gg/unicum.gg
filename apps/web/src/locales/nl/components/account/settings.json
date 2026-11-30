@@ -38,5 +38,9 @@
   "section-profile": "Profiel",
   "section-profile-description": "Hoe je voor alle overige gebruikers op unicum.gg verschijnt.",
   "name-style-title": "Bijnaamstijl",
-  "name-style-description": "Hoe je bijnaam overal op de site wordt weergegeven: je profiel, de klassementen, clanlijsten en toernooiselecties."
+  "name-style-description": "Hoe je bijnaam overal op de site wordt weergegeven: je profiel, de klassementen, clanlijsten en toernooiselecties.",
+  "spoken-language": "Taal die je spreekt",
+  "spoken-language-description": "Toegevoegd aan de talen die we uit je clangeschiedenis halen: op je profiel, in de taalranglijsten en op de rekruteringspagina’s.",
+  "spoken-language-none": "Geen",
+  "spoken-language-saved": "Opgeslagen. Je profiel toont het nu, de klassementen binnen een uur."
 }

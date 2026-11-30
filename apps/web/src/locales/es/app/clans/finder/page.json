@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Buscador de clanes: clanes que reclutan en World of Tanks ({region})",
+    "description": "{name} muestra todos los clanes de {region} que tienen espacio para uno más, descritos por sus miembros activos, y los clasifica según lo bien que encajan contigo: valoración, ritmo e idioma.",
+    "og-title": "Buscador de clanes"
+  },
+  "language": {
+    "title": "Buscador de clanes: clanes de {language} que reclutan ({region})",
+    "description": "{name} muestra todos los clanes de {region} que declaran {language} y tienen espacio para uno más, y los clasifica según lo bien que encajan contigo: valoración, ritmo e idioma.",
+    "og-title": "Buscador de clanes de {language}"
+  },
+  "og-subtitle": "Clanes de {region} con espacio para ti"
+}

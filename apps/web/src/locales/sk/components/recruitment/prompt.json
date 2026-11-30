@@ -1,0 +1,13 @@
+{
+  "go-region": "Odpri seznam regije {region}",
+  "go-finder": "Najdi klan namesto tega",
+  "finder": {
+    "other-region": "Vaš račun je v regiji {region}, zato teh klanov ni mogoče oceniti za vas.",
+    "untracked": "O vašem računu še nimamo zapisa. Enkrat odprite svoj profil, nato se vrnite."
+  },
+  "clanless": {
+    "other-region": "Vaš račun je v regiji {region}, zato teh igralcev ni mogoče oceniti za vaš klan.",
+    "untracked": "O vašem računu še nimamo zapisa. Enkrat odprite svoj profil, nato se vrnite.",
+    "no-clan": "Niste v klanu z aktivno člani, zato teh igralcev ni mogoče za nič uvrstiti."
+  }
+}

@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Tko je najbolje rangiran u Divljanju."
+    },
+    "players-clanless": {
+      "label": "Igrači bez klana",
+      "description": "Aktivni igrači koji traže klan, usklađeni s vašim"
+    },
+    "clan-finder": {
+      "label": "Tražilica klanova",
+      "description": "Klanovi koji imaju prostora za vas, rangirani prema tome koliko vam odgovaraju"
     }
   }
 }

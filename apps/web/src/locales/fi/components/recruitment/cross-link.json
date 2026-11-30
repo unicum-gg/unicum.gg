@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Rekrytoitko klaaniisi?",
+    "body": "Katso aktiiviset pelaajat, joilla ei ole klaania, sijoitettuna sen mukaan, kuinka hyvin he sopivat jäsenillesi."
+  },
+  "player": {
+    "title": "Etsitkö itse klaania?",
+    "body": "Katso klaanit, joissa on tilaa vielä yhdelle, sijoitettuna sen mukaan, kuinka hyvin ne sopivat sinulle."
+  }
+}

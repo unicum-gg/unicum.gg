@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "무한 결사전에서 가장 높게 랭크된 플레이어들"
+    },
+    "players-clanless": {
+      "label": "클랜이 없는 플레이어들",
+      "description": "클랜을 찾는 활성 플레이어 중 여러분의 클랜에 맞는 플레이어"
+    },
+    "clan-finder": {
+      "label": "클랜 찾기",
+      "description": "여러분을 위한 자리가 있는 클랜을 적합도 순으로 표시"
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Rekrutterer du til din klan?",
+    "body": "Se de aktive spillere uden klan, rangeret efter hvor godt de passer til dine medlemmer."
+  },
+  "player": {
+    "title": "Leder du selv efter en klan?",
+    "body": "Se klaner med plads til én mere, rangeret efter hvor godt de passer til dig."
+  }
+}

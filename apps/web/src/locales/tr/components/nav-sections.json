@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Hücum’da en üst sırada yer alan oyuncular."
+    },
+    "players-clanless": {
+      "label": "Klanı olmayan oyuncular",
+      "description": "Klan arayan, klanınızla eşleştirilen aktif oyuncular"
+    },
+    "clan-finder": {
+      "label": "Klan bulucu",
+      "description": "Sizin için odası bulunan, uyumlarına göre sıralanan klanlar"
     }
   }
 }

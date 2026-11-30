@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Jucători fără clan în World of Tanks ({region})",
+    "description": "{name} listează fiecare jucător activ din {region} fără clan și îi clasează în funcție de cât de bine se potrivește clanului tău: rating, ritm și limbă.",
+    "og-title": "Jucători fără clan"
+  },
+  "language": {
+    "title": "Jucători în {language} fără clan ({region})",
+    "description": "{name} listează fiecare jucător activ din {region} fără clan, ale cărui clanuri anterioare foloseau {language}, clasat în funcție de cât de bine se potrivește clanului tău.",
+    "og-title": "Jucători în {language} fără clan"
+  },
+  "og-subtitle": "Recruți din {region} pentru clanul tău"
+}

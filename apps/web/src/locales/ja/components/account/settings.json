@@ -38,5 +38,9 @@
   "section-profile": "個人ファイル",
   "section-profile-description": "unicum.ggで他のすべてのユーザーに表示される内容です。",
   "name-style-title": "ニックネームのスタイル",
-  "name-style-description": "サイトのどこでも表示されるニックネームの表示方法: プロフィール、リーダーボード、クランリスト、トーナメントロスター。"
+  "name-style-description": "サイトのどこでも表示されるニックネームの表示方法: プロフィール、リーダーボード、クランリスト、トーナメントロスター。",
+  "spoken-language": "使用する言語",
+  "spoken-language-description": "クラン履歴から読み取る言語に追加されます。プロフィール、言語のリーダーボード、募集ページに表示されます。",
+  "spoken-language-none": "なし",
+  "spoken-language-saved": "保存しました。プロフィールには今すぐ、リーダーボードには1時間以内に表示されます。"
 }

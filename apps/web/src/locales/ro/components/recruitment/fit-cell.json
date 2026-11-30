@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Compatibilitate excelentă",
+    "good": "Compatibilitate bună",
+    "fair": "Compatibilitate acceptabilă",
+    "poor": "Compatibilitate slabă"
+  },
+  "level": "Rating: {value}",
+  "activity": "Ritm: {value}",
+  "language": "Limbă: {value}"
+}

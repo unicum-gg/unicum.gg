@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Jugadores activos <accent>sin clan</accent>",
+    "language": "Jugadores de {language} <accent>sin clan</accent>"
+  },
+  "intro": {
+    "all": "Jugadores de {region} que juegan cada semana y no pertenecen a ningún clan. Inicia sesión y se clasificarán según lo bien que encajen con tu clan.",
+    "language": "Jugadores de {region} sin clan cuyos clanes anteriores hablaban {language}. Inicia sesión y se clasificarán según lo bien que encajen con tu clan."
+  },
+  "board": {
+    "all": "{count} jugadores sin clan",
+    "language": "{count} jugadores de {language} sin clan"
+  },
+  "method": {
+    "listed": "La lista tiene todas las cuentas sin clan que tienen al menos {battles} batallas en total y {recent} en los últimos 30 días. Sin iniciar sesión, se clasifica por valoración. Al iniciar sesión, cualquier miembro de un clan la ve clasificada para ese clan."
+  }
+}

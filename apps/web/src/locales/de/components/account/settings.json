@@ -38,5 +38,9 @@
   "section-profile": "Profil",
   "section-profile-description": "So erscheinen Sie für alle anderen auf der Website.",
   "name-style-title": "Spitzname-stil",
-  "name-style-description": "Wie dein Spitzname überall auf der Website dargestellt wird: in deinem Profil, in den Bestenlisten, in Clan-Listen und in Turnieraufstellungen."
+  "name-style-description": "Wie dein Spitzname überall auf der Website dargestellt wird: in deinem Profil, in den Bestenlisten, in Clan-Listen und in Turnieraufstellungen.",
+  "spoken-language": "Gesprochene Sprache",
+  "spoken-language-description": "Wird zu den Sprachen hinzugefügt, die wir aus deinem Clan-Verlauf auslesen: in deinem Profil, auf den Sprachbestenlisten und auf den Rekrutierungsseiten.",
+  "spoken-language-none": "Keine",
+  "spoken-language-saved": "Gespeichert. Dein Profil zeigt sie jetzt an, die bestenlisten innerhalb einer Stunde."
 }

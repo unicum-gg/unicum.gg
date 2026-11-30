@@ -38,5 +38,9 @@
   "section-profile": "Profil",
   "section-profile-description": "unicum.gg’de diğer herkese nasıl göründüğünüz.",
   "name-style-title": "Takma ad stili",
-  "name-style-description": "Takma adınızın sitede her yerde nasıl gösterildiği: profilinizde, liderlik tablolarında, klan listelerinde ve turnuva kadrolarında."
+  "name-style-description": "Takma adınızın sitede her yerde nasıl gösterildiği: profilinizde, liderlik tablolarında, klan listelerinde ve turnuva kadrolarında.",
+  "spoken-language": "Konuştuğunuz dil",
+  "spoken-language-description": "Klan geçmişinizden okuduğumuz dillere eklenir: profilinizde, dil liderlik tablolarında ve işe alım sayfalarında gösterilir.",
+  "spoken-language-none": "Yok",
+  "spoken-language-saved": "Kaydedildi. Profilinizde şimdi, liderlik tablolarında bir saat içinde görünür."
 }

@@ -1,0 +1,12 @@
+{
+  "ranked-for": "적합도 기준 대상",
+  "clan": "클랜",
+  "members": "회원",
+  "members-of": "{count}/{max}",
+  "active": "활성",
+  "wr": "WR",
+  "battles-30d": "최근 30일 전투",
+  "stronghold-30d": "{stronghold} 최근 30일",
+  "fit": "적합도",
+  "empty": "이 필터와 일치하는 클랜이 없습니다."
+}

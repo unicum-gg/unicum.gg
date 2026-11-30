@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Ktorí hráči boli najvyššie hodnotení v režime Rampage."
+    },
+    "players-clanless": {
+      "label": "Hráči bez klanu",
+      "description": "Aktívni hráči hľadajúci klan, ktorí sa hodia k vášmu"
+    },
+    "clan-finder": {
+      "label": "Iskalnik klanov",
+      "description": "Klany s priestorom pre vás, hodnotené podľa toho, ako dobre sa hodia"
     }
   }
 }

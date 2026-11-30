@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Spieler ohne Clan in World of Tanks ({region})",
+    "description": "{name} listet jeden aktiven {region}-Spieler ohne Clan auf und bewertet sie danach, wie gut sie zu deinem Clan passen: Wertung, Rhythmus und Sprache.",
+    "og-title": "Spieler ohne Clan"
+  },
+  "language": {
+    "title": "{language}-Spieler ohne Clan ({region})",
+    "description": "{name} listet jeden aktiven {region}-Spieler ohne Clan auf, in dessen vergangenen Clans {language} gesprochen wurde, und bewertet sie danach, wie gut sie zu deinem Clan passen.",
+    "og-title": "{language}-Spieler ohne Clan"
+  },
+  "og-subtitle": "{region}-Rekruten für deinen Clan"
+}

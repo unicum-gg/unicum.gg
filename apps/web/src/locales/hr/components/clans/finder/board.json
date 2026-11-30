@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Rangirano prema usklađenosti s",
+  "clan": "Klan",
+  "members": "Članovi",
+  "members-of": "{count}/{max}",
+  "active": "Aktivno",
+  "wr": "WR",
+  "battles-30d": "Bitke u zadnjih 30 dana",
+  "stronghold-30d": "{stronghold} u zadnjih 30 dana",
+  "fit": "Usklađenost",
+  "empty": "Nijedan klan ne odgovara ovom filtru."
+}

@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Rankattu sopivuuden perusteella",
+  "clan": "Klaani",
+  "members": "Jäsenet",
+  "members-of": "{count}/{max}",
+  "active": "Aktiivinen",
+  "wr": "WR",
+  "battles-30d": "Taistelut 30 pv",
+  "stronghold-30d": "{stronghold} 30 pv",
+  "fit": "Sopivuus",
+  "empty": "Mikään klaani ei vastaa tätä suodatinta."
+}

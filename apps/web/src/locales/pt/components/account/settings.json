@@ -38,5 +38,9 @@
   "section-profile": "Perfil",
   "section-profile-description": "Como você aparece para todos os outros no unicum.gg.",
   "name-style-title": "Estilo do apelido",
-  "name-style-description": "Como seu apelido é exibido em todo lugar no site: seu perfil, as classificações, listas de clãs e listas de torneios."
+  "name-style-description": "Como seu apelido é exibido em todo lugar no site: seu perfil, as classificações, listas de clãs e listas de torneios.",
+  "spoken-language": "Idioma falado",
+  "spoken-language-description": "Adicionado aos idiomas que lemos do histórico do seu clã: no seu perfil, nas classificações de idiomas e nas páginas de recrutamento.",
+  "spoken-language-none": "Nenhum",
+  "spoken-language-saved": "Guardado. O seu perfil mostra-o agora, e as classificações, dentro de uma hora."
 }

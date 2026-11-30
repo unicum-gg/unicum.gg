@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Odlično ujemanje",
+    "good": "Dobro ujemanje",
+    "fair": "Primerno ujemanje",
+    "poor": "Slabo ujemanje"
+  },
+  "level": "Ocena: {value}",
+  "activity": "Ritem: {value}",
+  "language": "Jezik: {value}"
+}

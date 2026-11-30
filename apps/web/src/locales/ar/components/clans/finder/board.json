@@ -1,0 +1,12 @@
+{
+  "ranked-for": "مصنّف حسب التوافق مع",
+  "clan": "عشيرة",
+  "members": "أعضاء",
+  "members-of": "{count}/{max}",
+  "active": "نشط",
+  "wr": "WR",
+  "battles-30d": "معارك آخر 30 يومًا",
+  "stronghold-30d": "{stronghold} آخر 30 يومًا",
+  "fit": "التوافق",
+  "empty": "لا توجد عشيرة تطابق هذا المرشح."
+}

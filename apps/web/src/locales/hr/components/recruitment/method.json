@@ -1,0 +1,9 @@
+{
+  "title": "Kako se mjeri usklađenost",
+  "active": "Klan se opisuje samo svojim aktivnim članovima, onima s najmanje {battles} bitki u posljednjih 30 dana, a nikad cijelom postavom. Računi koji su prestali igrati prije mnogo godina nisu oni s kojima bi novak igrao. Svaka brojka predstavlja medijan tih članova.",
+  "level": "Ocjena ({weight}): koliko je ocjena igrača blizu medijanu klana, prema ocjeni koju ste odabrali u izborniku. Ista ocjena donosi najveći rezultat, razlika od 20 % i dalje donosi dobar rezultat, a dvostruko veća ili upola manja ocjena donosi gotovo nula bodova, u bilo kojem smjeru.",
+  "activity": "Ritam ({weight}): koliko je broj bitki igrača u posljednjih 30 dana blizu broju bitki klana. Mnogo je tolerantaniji od ocjene, jer igranje upola manje od klana i dalje znači igranje s njim.",
+  "language": "Jezik ({weight}): dijele li igrač i klan jezik. Jezici klana su oni koje klan navodi, a jezici igrača zaključuju se iz klanova u kojima je prije bio. Igrač koji nikad nije bio u klanu ne računa se ni kao podudaranje ni kao nepodudaranje.",
+  "freshness": "Popisi se svaki sat iznova izrađuju na temelju računa i postava koje ova stranica prati. Rangiranje prema usklađenosti uvijek se odnosi na račun kojim ste prijavljeni, a nikad na bilo koga drugog.",
+  "gate": "Ocjena također množi druga dva rezultata: klan koji je daleko od razine igrača donosi gotovo nula bodova, bez obzira na to koliko se dobro podudaraju njegov ritam i jezik."
+}

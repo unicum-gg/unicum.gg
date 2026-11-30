@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Rất phù hợp",
+    "good": "Phù hợp tốt",
+    "fair": "Khá phù hợp",
+    "poor": "Ít phù hợp"
+  },
+  "level": "Chỉ số đánh giá: {value}",
+  "activity": "Nhịp độ: {value}",
+  "language": "Ngôn ngữ: {value}"
+}

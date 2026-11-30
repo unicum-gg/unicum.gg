@@ -38,5 +38,9 @@
   "section-profile": "Profil",
   "section-profile-description": "Kako se pojavljate svima ostalima na stranici unicum.gg.",
   "name-style-title": "Stil nadimka",
-  "name-style-description": "Kako se vaš nadimak prikazuje svuda na stranici: u vašem profilu, na rang-listama, u listama klanova i u sastavima turnira."
+  "name-style-description": "Kako se vaš nadimak prikazuje svuda na stranici: u vašem profilu, na rang-listama, u listama klanova i u sastavima turnira.",
+  "spoken-language": "Jezik koji govorite",
+  "spoken-language-description": "Dodano jezicima koje čitamo iz historije vašeg klana: na vašem profilu, na rang-listama jezika i na stranicama za regrutaciju.",
+  "spoken-language-none": "Nijedan",
+  "spoken-language-saved": "Sačuvano. Vaš profil to sada prikazuje, a rang-liste u roku od sat vremena."
 }

@@ -1,0 +1,12 @@
+{
+  "sign-in": "Mit Wargaming anmelden",
+  "password": "Du gibst dein Passwort auf der eigenen Seite von Wargaming ein. Wir sehen es nie.",
+  "finder": {
+    "heading": "Welche dieser Clans passen zu dir?",
+    "description": "Melde dich an, damit jeder Clan mit Platz für dich gewertet wird: deine Wertung im Vergleich zu seinen aktiven Mitgliedern, wie viel ihr jeweils spielt und welche Sprache ihr teilt."
+  },
+  "clanless": {
+    "heading": "Welche dieser Spieler passen zu deinem Clan?",
+    "description": "Melde dich an, damit jeder Spieler ohne Clan für deinen Clan gewertet wird: seine Wertung im Vergleich zu deinen aktiven Mitgliedern, wie viel er spielt und welche Sprache ihr teilt."
+  }
+}

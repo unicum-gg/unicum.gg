@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktivno igralci brez <accent>klana</accent>",
+    "language": "{language} igralci brez <accent>klana</accent>"
+  },
+  "intro": {
+    "all": "Igralci iz regije {region}, ki vsak teden igrajo in niso v nobenem klanu. Prijavite se in razvrščeni bodo glede na to, kako dobro ustrezajo vašemu klanu.",
+    "language": "Igralci iz regije {region} brez klana, katerih prejšnji klani so govorili jezik {language}. Prijavite se in razvrščeni bodo glede na to, kako dobro ustrezajo vašemu klanu."
+  },
+  "board": {
+    "all": "{count} igralcev brez klana",
+    "language": "{count} igralcev z jezikom {language} brez klana"
+  },
+  "method": {
+    "listed": "Seznam ima vsak račun brez klana, ki ima skupaj vsaj {battles} bitk in {recent} bitk v zadnjih 30 dneh. Odjavljeni uporabniki so razvrščeni po oceni. Ko ste prijavljeni, vsak član klana vidi seznam, razvrščen za svoj klan."
+  }
+}

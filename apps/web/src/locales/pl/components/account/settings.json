@@ -38,5 +38,9 @@
   "section-profile": "Profil",
   "section-profile-description": "Jak pojawiasz się wszystkim innym na unicum.gg.",
   "name-style-title": "Styl nicku",
-  "name-style-description": "Sposób wyświetlania Twojego nicku wszędzie w witrynie: w profilu, rankingach, na listach klanów i w składach turniejów."
+  "name-style-description": "Sposób wyświetlania Twojego nicku wszędzie w witrynie: w profilu, rankingach, na listach klanów i w składach turniejów.",
+  "spoken-language": "Język, którym się posługujesz",
+  "spoken-language-description": "Dodano do języków odczytywanych z historii Twojego klanu: na Twoim profilu, w rankingach językowych i na stronach rekrutacyjnych.",
+  "spoken-language-none": "Brak",
+  "spoken-language-saved": "Zapisano. Twój profil pokazuje to teraz, a rankingi w ciągu godziny."
 }

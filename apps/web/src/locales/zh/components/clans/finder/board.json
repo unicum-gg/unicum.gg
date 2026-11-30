@@ -1,0 +1,12 @@
+{
+  "ranked-for": "按与其的匹配度排名",
+  "clan": "军团",
+  "members": "成员",
+  "members-of": "{count}/{max}",
+  "active": "激活",
+  "wr": "WR",
+  "battles-30d": "近30天战斗场次",
+  "stronghold-30d": "{stronghold} 近30天",
+  "fit": "匹配度",
+  "empty": "没有军团符合此筛选条件。"
+}

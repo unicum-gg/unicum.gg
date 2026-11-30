@@ -38,5 +38,9 @@
   "section-profile": "Profilo",
   "section-profile-description": "Come puoi comparire a tutti gli altri su unicum.gg.",
   "name-style-title": "Stile del nickname",
-  "name-style-description": "Come viene visualizzato il tuo nickname ovunque sul sito: profilo, classifiche, liste dei clan ed elenchi dei tornei."
+  "name-style-description": "Come viene visualizzato il tuo nickname ovunque sul sito: profilo, classifiche, liste dei clan ed elenchi dei tornei.",
+  "spoken-language": "Lingua parlata",
+  "spoken-language-description": "Aggiunta alle lingue che ricaviamo dalla cronologia del tuo clan: nel tuo profilo, nelle classifiche per lingua e nelle pagine di reclutamento.",
+  "spoken-language-none": "Nessuna",
+  "spoken-language-saved": "Salvata. Ora compare nel tuo profilo, nelle classifiche entro un’ora."
 }

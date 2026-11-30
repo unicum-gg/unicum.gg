@@ -1,0 +1,12 @@
+{
+  "sign-in": "Jelentkezz be Wargaming-fiókkal",
+  "password": "A jelszavadat a Wargaming saját oldalán adod meg. Mi soha nem látjuk.",
+  "finder": {
+    "heading": "Melyik klán illik hozzád?",
+    "description": "Jelentkezz be, és minden olyan klán rangsorolva lesz számodra, ahol van hely. A rangsorolás az értékelésedet az aktív tagjaiéhoz, a játékotok mennyiségét és a közös nyelvet veszi figyelembe."
+  },
+  "clanless": {
+    "heading": "Melyik játékos illik a klánodhoz?",
+    "description": "Jelentkezz be, és minden klán nélküli játékos rangsorolva lesz a klánod számára. A rangsorolás az értékelésüket az aktív tagjaidéhoz, a játékuk mennyiségét és a közös nyelvet veszi figyelembe."
+  }
+}

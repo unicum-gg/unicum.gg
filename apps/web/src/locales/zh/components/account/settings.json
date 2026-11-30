@@ -38,5 +38,9 @@
   "section-profile": "档案",
   "section-profile-description": "你在 unicum.gg 上向其他人展示的样子。",
   "name-style-title": "昵称风格",
-  "name-style-description": "您的昵称在网站所有地方的显示方式：您的个人资料、排行榜、军团列表和锦标赛名单。"
+  "name-style-description": "您的昵称在网站所有地方的显示方式：您的个人资料、排行榜、军团列表和锦标赛名单。",
+  "spoken-language": "你使用的语言",
+  "spoken-language-description": "该语言会与我们从你的军团历史中读取的语言合并，用于你的个人资料、语言排行榜和招募页面。",
+  "spoken-language-none": "无",
+  "spoken-language-saved": "已保存。现在你的个人资料会显示该语言，排行榜将在一小时内显示。"
 }

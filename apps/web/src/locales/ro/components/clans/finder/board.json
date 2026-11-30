@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Clasat în funcție de compatibilitatea cu",
+  "clan": "Clan",
+  "members": "Membri",
+  "members-of": "{count}/{max}",
+  "active": "Activ",
+  "wr": "WR",
+  "battles-30d": "Bătălii în ultimele 30 de zile",
+  "stronghold-30d": "{stronghold} în ultimele 30 de zile",
+  "fit": "Compatibilitate",
+  "empty": "Niciun clan nu corespunde acestui filtru."
+}

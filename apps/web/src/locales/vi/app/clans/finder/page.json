@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Tìm Clan: các Clan đang tuyển người trong World of Tanks ({region})",
+    "description": "{name} liệt kê mọi Clan trong {region} còn chỗ trống cho thêm một người, được mô tả bởi các thành viên đang hoạt động, và xếp hạng dựa trên mức độ phù hợp với bạn: chỉ số đánh giá, nhịp độ và ngôn ngữ.",
+    "og-title": "Tìm Clan"
+  },
+  "language": {
+    "title": "Tìm Clan: các Clan sử dụng {language} đang tuyển người ({region})",
+    "description": "{name} liệt kê mọi Clan trong {region} cho biết sử dụng {language} và còn chỗ trống cho thêm một người, rồi xếp hạng dựa trên mức độ phù hợp với bạn: chỉ số đánh giá, nhịp độ và ngôn ngữ.",
+    "og-title": "Tìm Clan sử dụng {language}"
+  },
+  "og-subtitle": "Các Clan trong {region} còn chỗ trống cho bạn"
+}

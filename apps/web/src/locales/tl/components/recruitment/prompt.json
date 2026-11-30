@@ -1,0 +1,13 @@
+{
+  "go-region": "Buksan ang listahan para sa {region}",
+  "go-finder": "Maghanap na lang ng klano",
+  "finder": {
+    "other-region": "Nasa {region} ang iyong account, kaya hindi maaaring i-ranked para sa iyo ang mga klanong ito.",
+    "untracked": "Wala pa kaming rekord ng iyong account. Buksan muna ang iyong profile, pagkatapos ay bumalik."
+  },
+  "clanless": {
+    "other-region": "Nasa {region} ang iyong account, kaya hindi maaaring i-ranked para sa iyong klano ang mga manlalarong ito.",
+    "untracked": "Wala pa kaming rekord ng iyong account. Buksan muna ang iyong profile, pagkatapos ay bumalik.",
+    "no-clan": "Wala ka sa isang klanong may mga aktibong miyembro, kaya walang mapag-rarangkohan para sa mga manlalarong ito."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "匹配度很高",
+    "good": "匹配度良好",
+    "fair": "匹配度一般",
+    "poor": "匹配度较低"
+  },
+  "level": "等级：{value}",
+  "activity": "节奏：{value}",
+  "language": "语言：{value}"
+}

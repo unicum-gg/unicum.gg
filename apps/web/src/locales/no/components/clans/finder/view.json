@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Finn en <accent>klan</accent> som passer deg",
+    "language": "Finn en {language} <accent>klan</accent> som passer deg"
+  },
+  "intro": {
+    "all": "Klaner i {region} med rom for én til, beskrevet av medlemmene som faktisk spiller. Logg inn, så rangeres de etter hvor godt de passer deg.",
+    "language": "Klaner i {region} som oppgir {language} og har rom for én til, beskrevet av medlemmene som faktisk spiller. Logg inn, så rangeres de etter hvor godt de passer deg."
+  },
+  "board": {
+    "all": "{count} klaner med rom",
+    "language": "{count} klaner på {language} med rom"
+  },
+  "method": {
+    "listed": "Når du er logget ut, har listen klanene under grensen på 100 medlemmer med minst {active} aktive medlemmer, rangert etter medianvurderingen. Når du er logget inn, er den rangert for din egen konto, mindre aktive klaner er også inkludert, og din nåværende klan er utelatt."
+  }
+}

@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Wer in Verwüstung den höchsten Rang erreicht hat."
+    },
+    "players-clanless": {
+      "label": "Spieler ohne Clan",
+      "description": "Aktive Spieler auf der Suche nach einem Clan, passend zu deinem"
+    },
+    "clan-finder": {
+      "label": "Clansuche",
+      "description": "Clans mit Platz für dich, gewertet danach, wie gut sie passen"
     }
   }
 }

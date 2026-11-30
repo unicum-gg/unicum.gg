@@ -1,0 +1,15 @@
+{
+  "ranked-for": "按与你的军团的匹配度排名",
+  "active-members": "（{count} 名活跃成员）",
+  "player": "玩家",
+  "previously-in": "曾加入",
+  "battles": "战斗场次",
+  "battles-30d": "近30天战斗场次",
+  "wr": "WR",
+  "last-battle": "最近战斗",
+  "fit": "匹配度",
+  "empty": "没有玩家符合此筛选条件。",
+  "left-clan": "离开军团",
+  "never-in-clan": "从未加入军团",
+  "clan-battles": "军团战斗"
+}

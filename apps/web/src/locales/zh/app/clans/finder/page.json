@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "军团查找器：World of Tanks 中正在招募的军团（{region}）",
+    "description": "{name} 列出所有有空间再招募一名成员的 {region} 军团，这些军团由实际对战的活跃成员描述，并按与你的匹配度进行排名：评分、节奏和语言。",
+    "og-title": "军团查找器"
+  },
+  "language": {
+    "title": "军团查找器：正在招募的 {language} 军团（{region}）",
+    "description": "{name} 列出所有声明使用 {language}、有空间再招募一名成员的 {region} 军团，并按与你的匹配度进行排名：评分、节奏和语言。",
+    "og-title": "{language} 军团查找器"
+  },
+  "og-subtitle": "有空间招募你的 {region} 军团"
+}

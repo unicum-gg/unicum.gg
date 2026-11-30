@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Ranžēts pēc atbilstības",
+  "clan": "Klans",
+  "members": "Dalībnieki",
+  "members-of": "{count}/{max}",
+  "active": "Aktīvs",
+  "wr": "WR",
+  "battles-30d": "Kaujas 30 d.",
+  "stronghold-30d": "{stronghold} 30 d.",
+  "fit": "Atbilstība",
+  "empty": "Neviens klans neatbilst šim filtram."
+}

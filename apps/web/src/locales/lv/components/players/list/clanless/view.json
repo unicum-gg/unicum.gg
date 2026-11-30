@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktīvi spēlētāji <accent>bez klana</accent>",
+    "language": "{language} spēlētāji <accent>bez klana</accent>"
+  },
+  "intro": {
+    "all": "{region} spēlētāji, kuri spēlē katru nedēļu un nepieder nevienam klanam. Pieteikties, un viņi tiks ranžēti pēc tā, cik labi atbilst jūsu klanam.",
+    "language": "{region} spēlētāji bez klana, kuru iepriekšējie klani runāja {language}. Pieteikties, un viņi tiks ranžēti pēc tā, cik labi atbilst jūsu klanam."
+  },
+  "board": {
+    "all": "{count} spēlētāji bez klana",
+    "language": "{count} {language} spēlētāji bez klana"
+  },
+  "method": {
+    "listed": "Sarakstā ir katrs konts bez klana, kuram kopā ir vismaz {battles} kaujas un pēdējo 30 dienu laikā {recent} kaujas. Bez pieteikšanās tas tiek ranžēts pēc vērtējuma. Piesakoties, ikviens klana biedrs to redz ranžētu šim klanam."
+  }
+}

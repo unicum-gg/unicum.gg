@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "World of Tanks의 클랜 찾기: 모집 중인 클랜 ({region})",
+    "description": "{name}에서 한 명 더 들어갈 자리가 있는 모든 {region} 클랜을 실제로 플레이하는 활성 구성원에 대한 정보와 함께 목록으로 표시하고, 평점, 활동 주기, 언어를 기준으로 나와 얼마나 잘 맞는지 순위를 매깁니다.",
+    "og-title": "클랜 찾기"
+  },
+  "language": {
+    "title": "클랜 찾기: 모집 중인 {language} 클랜 ({region})",
+    "description": "{name}에서 {language}를 사용한다고 밝힌, 한 명 더 들어갈 자리가 있는 모든 {region} 클랜을 목록으로 표시하고 나와 얼마나 잘 맞는지 순위를 매깁니다.",
+    "og-title": "{language} 클랜 찾기"
+  },
+  "og-subtitle": "여러분을 위한 자리가 있는 {region} 클랜"
+}

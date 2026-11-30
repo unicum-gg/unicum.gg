@@ -1,0 +1,12 @@
+{
+  "sign-in": "Mag-sign in gamit ang Wargaming",
+  "password": "Sa sariling pahina ng Wargaming mo tina-type ang iyong password. Hindi namin ito kailanman nakikita.",
+  "finder": {
+    "heading": "Alin sa mga klanong ito ang angkop sa iyo?",
+    "description": "Mag-sign in at ira-ranggo para sa iyo ang bawat klanong may puwang: ang iyong rating laban sa mga aktibong miyembro nito, kung gaano kayo kadalas maglaro, at ang wikang ibinabahagi ninyo."
+  },
+  "clanless": {
+    "heading": "Alin sa mga manlalarong ito ang angkop sa iyong klano?",
+    "description": "Mag-sign in at ira-ranggo para sa iyong klano ang bawat manlalarong walang klano: ang kanilang rating laban sa iyong mga aktibong miyembro, kung gaano sila kadalas maglaro, at ang wikang ibinabahagi ninyo."
+  }
+}

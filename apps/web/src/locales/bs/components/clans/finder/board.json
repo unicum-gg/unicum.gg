@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Rangirano prema uklapanju u",
+  "clan": "Klana",
+  "members": "Članovi",
+  "members-of": "{count}/{max}",
+  "active": "Aktivno",
+  "wr": "WR",
+  "battles-30d": "Bitke 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Uklapanje",
+  "empty": "Nijedan klan ne odgovara ovom filteru."
+}

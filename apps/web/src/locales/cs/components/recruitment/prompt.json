@@ -1,0 +1,13 @@
+{
+  "go-region": "Otevřít seznam regionu {region}",
+  "go-finder": "Místo toho najít klan",
+  "finder": {
+    "other-region": "Váš účet je v regionu {region}, takže tyto klany pro vás nelze hodnotit.",
+    "untracked": "O vašem účtu zatím nemáme žádný záznam. Jednou otevřete svůj profil a potom se vraťte."
+  },
+  "clanless": {
+    "other-region": "Váš účet je v regionu {region}, takže tyto hráče nelze hodnotit pro váš klan.",
+    "untracked": "O vašem účtu zatím nemáme žádný záznam. Jednou otevřete svůj profil a potom se vraťte.",
+    "no-clan": "Nejste v klanu s aktivními členy, takže pro váš klan není co hodnotit."
+  }
+}

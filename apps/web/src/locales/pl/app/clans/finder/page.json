@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Wyszukiwarka klanów: klany rekrutujące w World of Tanks ({region})",
+    "description": "{name} listy każdy {region} klan z miejscem dla jeszcze jednej osoby, opisany przez aktywne osoby z klanu, i szereguje je według dopasowania do Ciebie: ocena, rytm i język.",
+    "og-title": "Wyszukiwarka klanów"
+  },
+  "language": {
+    "title": "Wyszukiwarka klanów: klany w języku {language} rekrutujące ({region})",
+    "description": "{name} listy każdy {region} klan deklarujący język {language}, z miejscem dla jeszcze jednej osoby, i szereguje je według dopasowania do Ciebie: ocena, rytm i język.",
+    "og-title": "Wyszukiwarka klanów w języku {language}"
+  },
+  "og-subtitle": "{region} klany z miejscem dla Ciebie"
+}

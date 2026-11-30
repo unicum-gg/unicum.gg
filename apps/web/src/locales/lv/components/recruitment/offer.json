@@ -1,0 +1,12 @@
+{
+  "sign-in": "Pieteikties ar Wargaming",
+  "password": "Paroli ievadāt Wargaming lapā. Mēs to nekad neredzam.",
+  "finder": {
+    "heading": "Kuri no šiem klaniem jums atbilst?",
+    "description": "Piesakieties, un visi klani, kuros ir vieta, tiks ranžēti jums: jūsu vērtējums pret to aktīvajiem biedriem, cik daudz jūs katrs spēlējat un kāda valoda jums ir kopīga."
+  },
+  "clanless": {
+    "heading": "Kuri no šiem spēlētājiem atbilst jūsu klanam?",
+    "description": "Piesakieties, un ikviens spēlētājs bez klana tiks ranžēts jūsu klanam: viņa vērtējums pret jūsu aktīvajiem biedriem, cik daudz viņš spēlē un kāda valoda jums ir kopīga."
+  }
+}

@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Kto zajął najwyższe miejsce w Rozwałce."
+    },
+    "players-clanless": {
+      "label": "Gracze bez klanu",
+      "description": "Aktywni gracze szukający klanu, dopasowani do Twojego"
+    },
+    "clan-finder": {
+      "label": "Wyszukiwarka klanów",
+      "description": "Klany z miejscem dla Ciebie, uszeregowane według dopasowania"
     }
   }
 }

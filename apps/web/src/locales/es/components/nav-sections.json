@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Quién obtuvo el puesto más alto en Devastación."
+    },
+    "players-clanless": {
+      "label": "Jugadores sin clan",
+      "description": "Jugadores activos que buscan un clan, comparados con el tuyo"
+    },
+    "clan-finder": {
+      "label": "Buscador de clanes",
+      "description": "Clanes con espacio para ti, clasificados según lo bien que encajan"
     }
   }
 }

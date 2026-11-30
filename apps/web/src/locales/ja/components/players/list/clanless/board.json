@@ -1,0 +1,15 @@
+{
+  "ranked-for": "あなたのクランとの適合度でランク",
+  "active-members": "（有効なメンバー{count}人）",
+  "player": "プレイヤー",
+  "previously-in": "以前所属していたクラン",
+  "battles": "戦闘数",
+  "battles-30d": "30日間の戦闘数",
+  "wr": "WR",
+  "last-battle": "最終戦闘",
+  "fit": "適合",
+  "empty": "このフィルターに一致するプレイヤーはいません。",
+  "left-clan": "クラン退出中",
+  "never-in-clan": "クラン所属なし",
+  "clan-battles": "クラン戦"
+}

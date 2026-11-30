@@ -1,0 +1,12 @@
+{
+  "sign-in": "Merkki sisään Wargamingilla",
+  "password": "Kirjoitat salasanasi Wargamingin omalla sivulla. Emme koskaan näe sitä.",
+  "finder": {
+    "heading": "Mitkä näistä klaaneista sopivat sinulle?",
+    "description": "Merkki sisään, niin jokainen tilaa tarjoava klaani sijoitetaan sinua varten: arvosanasi sen aktiivisiin jäseniin verrattuna, kuinka paljon kumpikin pelaa ja mikä kieli teitä yhdistää."
+  },
+  "clanless": {
+    "heading": "Mitkä näistä pelaajista sopivat klaaniisi?",
+    "description": "Merkki sisään, niin jokainen pelaaja, jolla ei ole klaania, sijoitetaan klaaniasi varten: heidän arvosanansa aktiivisiin jäseniisi verrattuna, kuinka paljon he pelaavat ja mikä kieli teitä yhdistää."
+  }
+}

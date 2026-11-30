@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Chi ha ottenuto la posizione più alta in Furia."
+    },
+    "players-clanless": {
+      "label": "Giocatori senza clan",
+      "description": "Giocatori attivi in cerca di un clan, compatibili con il tuo"
+    },
+    "clan-finder": {
+      "label": "Ricerca clan",
+      "description": "Clan con spazio per te, classificati in base a quanto si adattano a te"
     }
   }
 }

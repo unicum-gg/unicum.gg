@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Illeszkedés alapján rangsorolva",
+  "clan": "Klán",
+  "members": "Tagok",
+  "members-of": "{count}/{max}",
+  "active": "Aktív",
+  "wr": "WR",
+  "battles-30d": "Csaták az elmúlt 30 napban",
+  "stronghold-30d": "{stronghold} az elmúlt 30 napban",
+  "fit": "Illeszkedés",
+  "empty": "Egyetlen klán sem felel meg ennek a szűrőnek."
+}

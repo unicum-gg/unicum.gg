@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "من حقق أعلى ترتيب في Rampage."
+    },
+    "players-clanless": {
+      "label": "اللاعبون بدون عشيرة",
+      "description": "لاعبون نشطون يبحثون عن عشيرة، ومتوافقون مع عشيرتك"
+    },
+    "clan-finder": {
+      "label": "البحث عن عشيرة",
+      "description": "عشائر لديها مساحة لك، ومصنّفة حسب مدى توافقها معك"
     }
   }
 }

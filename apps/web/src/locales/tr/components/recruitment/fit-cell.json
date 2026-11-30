@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Harika uyum",
+    "good": "İyi uyum",
+    "fair": "Orta düzeyde uyum",
+    "poor": "Zayıf uyum"
+  },
+  "level": "Reyting: {value}",
+  "activity": "Tempo: {value}",
+  "language": "Dil: {value}"
+}

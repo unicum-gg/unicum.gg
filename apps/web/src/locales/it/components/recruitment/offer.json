@@ -1,0 +1,12 @@
+{
+  "sign-in": "Accedi con Wargaming",
+  "password": "Digiti la password sulla pagina di Wargaming. Noi non la vediamo.",
+  "finder": {
+    "heading": "Quali di questi clan sono compatibili con te?",
+    "description": "Accedi e ogni clan con spazio disponibile verrà classificato per te in base alla tua valutazione rispetto ai suoi membri attivi, a quanto giocate entrambi e alla lingua che condividete."
+  },
+  "clanless": {
+    "heading": "Quali di questi giocatori sono compatibili con il tuo clan?",
+    "description": "Accedi e ogni giocatore senza clan verrà classificato per il tuo clan in base alla sua valutazione rispetto ai tuoi membri attivi, a quanto gioca e alla lingua che condividete."
+  }
+}

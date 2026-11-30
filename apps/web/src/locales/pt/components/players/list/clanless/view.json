@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Jogadores ativos <accent>sem clã</accent>",
+    "language": "Jogadores de {language} <accent>sem clã</accent>"
+  },
+  "intro": {
+    "all": "Jogadores da {region} que jogam toda semana e não pertencem a nenhum clã. Entre para que eles sejam classificados de acordo com o quanto se encaixam no seu clã.",
+    "language": "Jogadores da {region} sem clã cujos clãs anteriores usavam {language}. Entre para que eles sejam classificados de acordo com o quanto se encaixam no seu clã."
+  },
+  "board": {
+    "all": "{count} jogadores sem clã",
+    "language": "{count} jogadores de {language} sem clã"
+  },
+  "method": {
+    "listed": "A lista contém todas as contas sem clã que têm pelo menos {battles} batalhas no total e {recent} nos últimos 30 dias. Sem entrar, ela é ordenada por classificação. Depois de entrar, qualquer membro de um clã a vê ordenada para esse clã."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "go-region": "De lijst voor regio {region} openen",
+  "go-finder": "In plaats daarvan een clan zoeken",
+  "finder": {
+    "other-region": "Je account staat in regio {region}, dus deze clans kunnen niet voor je worden gerangschikt.",
+    "untracked": "We hebben nog geen gegevens over je account. Open je profiel eenmaal en kom dan terug."
+  },
+  "clanless": {
+    "other-region": "Je account staat in regio {region}, dus deze spelers kunnen niet voor je clan worden gerangschikt.",
+    "untracked": "We hebben nog geen gegevens over je account. Open je profiel eenmaal en kom dan terug.",
+    "no-clan": "Je zit niet in een clan met actieve leden, dus er is niets waarvoor deze spelers kunnen worden gerangschikt."
+  }
+}

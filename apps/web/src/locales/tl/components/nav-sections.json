@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Sino ang may pinakamataas na ranggo sa Rampage."
+    },
+    "players-clanless": {
+      "label": "Mga manlalarong walang clan",
+      "description": "Mga aktibong manlalarong naghahanap ng clan, na itinugma sa clan mo"
+    },
+    "clan-finder": {
+      "label": "Tagahanap ng clan",
+      "description": "Mga clan na may puwang para sa iyo, na niranggo ayon sa pagkakatugma"
     }
   }
 }

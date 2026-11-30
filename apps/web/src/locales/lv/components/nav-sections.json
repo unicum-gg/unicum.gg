@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Kurš Plosīšanās režīmā ieguva augstāko vietu."
+    },
+    "players-clanless": {
+      "label": "Spēlētāji bez klana",
+      "description": "Aktīvi spēlētāji, kas meklē klanu un atbilst tavējam"
+    },
+    "clan-finder": {
+      "label": "Klanu meklētājs",
+      "description": "Klani, kuros ir vieta tev, ranžēti pēc tā, cik labi tie atbilst"
     }
   }
 }

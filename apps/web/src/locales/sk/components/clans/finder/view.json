@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Nájdi <accent>klan</accent>, ktorý ti vyhovuje",
+    "language": "Najdi {language} <accent>klan</accent>, ki ti ustreza"
+  },
+  "intro": {
+    "all": "Klany z regiónu {region} s priestorom pre ďalšieho člena, opísané členmi, ktorí skutočne hrajú. Prihláste sa a klany budú hodnotené podľa toho, ako dobre sa k vám hodia.",
+    "language": "Klany z regiónu {region}, ktoré uvádzajú jazyk {language} a majú priestor pre ďalšieho člena, opísané členmi, ktorí skutočne hrajú. Prihláste sa a klany budú hodnotené podľa toho, ako dobre sa k vám hodia."
+  },
+  "board": {
+    "all": "{count} klanov s priestorom",
+    "language": "{count} klanov s jazykom {language} a priestorom"
+  },
+  "method": {
+    "listed": "Po odhlásení seznam obsahuje klany pod limitom 100 členov s najmenej {active} aktívnymi členmi, zoradené podľa mediánu hodnotenia. Po prihlásení je zoznam hodnotený pre váš účet, zahrnuté sú aj menšie aktívne klany a váš aktuálny klan je vynechaný."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Busca de clãs: clãs recrutando no World of Tanks ({region})",
+    "description": "{name} lista todos os clãs de {region} com espaço para mais um, descritos pelos seus membros ativos, e os classifica por compatibilidade com você: classificação, ritmo e idioma.",
+    "og-title": "Busca de clãs"
+  },
+  "language": {
+    "title": "Busca de clãs: clãs de {language} recrutando ({region})",
+    "description": "{name} lista todos os clãs de {region} que indicam {language} e têm espaço para mais um, classificando-os por compatibilidade com você: classificação, ritmo e idioma.",
+    "og-title": "Busca de clãs de {language}"
+  },
+  "og-subtitle": "Clãs de {region} com espaço para você"
+}

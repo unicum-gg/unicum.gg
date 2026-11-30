@@ -1,0 +1,15 @@
+{
+  "ranked-for": "Klanınıza uyuma göre sıralamalı",
+  "active-members": "({count} aktif üye)",
+  "player": "Oyuncu",
+  "previously-in": "Daha önce bulunduğu klanlar",
+  "battles": "Savaşlar",
+  "battles-30d": "Son 30 gündeki savaşlar",
+  "wr": "WR",
+  "last-battle": "Son savaş",
+  "fit": "Uyum",
+  "empty": "Bu filtreyle eşleşen oyuncu yok.",
+  "left-clan": "Klandan ayrıldı",
+  "never-in-clan": "Hiçbir zaman bir klanda olmadı",
+  "clan-battles": "Klan savaşları"
+}

@@ -38,5 +38,9 @@
   "section-profile": "Profil",
   "section-profile-description": "Ako sa pojavijo všetkým ostatným na unicum.gg.",
   "name-style-title": "Štýl prezývky",
-  "name-style-description": "Ako sa vaša prezývka zobrazuje povsod na stránke: vo vašom profile, rebríčkoch, zoznamoch klanov a zostavách turnajov."
+  "name-style-description": "Ako sa vaša prezývka zobrazuje povsod na stránke: vo vašom profile, rebríčkoch, zoznamoch klanov a zostavách turnajov.",
+  "spoken-language": "Jazyk, ktorým hovoríte",
+  "spoken-language-description": "Pridané k jazykom, ktoré čítame z histórie vášho klanu: vo vašom profile, v jazykových rebríčkoch a na náborových stránkach.",
+  "spoken-language-none": "Žiadny",
+  "spoken-language-saved": "Uložené. Teraz sa zobrazuje vo vašom profile, v rebríčkoch do hodiny."
 }

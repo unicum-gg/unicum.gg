@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Şuna uyuma göre sıralamalı",
+  "clan": "Klan",
+  "members": "Üyeler",
+  "members-of": "{count}/{max}",
+  "active": "Aktif",
+  "wr": "WR",
+  "battles-30d": "Son 30 gündeki savaşlar",
+  "stronghold-30d": "{stronghold} Son 30 gündeki savaşlar",
+  "fit": "Uyum",
+  "empty": "Bu filtreyle eşleşen klan yok."
+}

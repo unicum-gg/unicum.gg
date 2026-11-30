@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Qui a obtenu le meilleur classement en Ravages."
+    },
+    "players-clanless": {
+      "label": "Joueurs sans clan",
+      "description": "Joueurs actifs cherchant un clan, compatibles avec le vôtre"
+    },
+    "clan-finder": {
+      "label": "Recherche de clans",
+      "description": "Clans ayant une place pour vous, classés selon leur compatibilité"
     }
   }
 }

@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "乱戦で最も高い順位のプレイヤー。"
+    },
+    "players-clanless": {
+      "label": "クラン未所属プレイヤー",
+      "description": "クランを探している有効なプレイヤーを、あなたのクランに合わせて表示"
+    },
+    "clan-finder": {
+      "label": "クラン検索",
+      "description": "空きがあるクランを、適合度でランクして表示"
     }
   }
 }

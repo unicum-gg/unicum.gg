@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Rankad efter lämplighet för",
+  "clan": "Klan",
+  "members": "Medlemmar",
+  "members-of": "{count}/{max}",
+  "active": "Aktiv",
+  "wr": "WR",
+  "battles-30d": "Strider 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Lämplighet",
+  "empty": "Ingen klan matchar detta filter."
+}

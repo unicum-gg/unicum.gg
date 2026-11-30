@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Vous recrutez pour votre clan ?",
+    "body": "Consultez les joueurs actifs n’appartenant à aucun clan, classés selon leur compatibilité avec vos membres."
+  },
+  "player": {
+    "title": "Vous cherchez vous-même un clan ?",
+    "body": "Consultez les clans ayant une place disponible, classés selon leur compatibilité avec vous."
+  }
+}

@@ -38,5 +38,9 @@
   "section-profile": "Profile",
   "section-profile-description": "Kung paano ka lumilitaw sa lahat ng iba pa sa unicum.gg.",
   "name-style-title": "Istilo ng palayaw",
-  "name-style-description": "Kung paano ipinapakita ang iyong palayaw kahit saan sa website: sa iyong profile, mga leaderboard, listahan ng klano at mga talaan ng torneo."
+  "name-style-description": "Kung paano ipinapakita ang iyong palayaw kahit saan sa website: sa iyong profile, mga leaderboard, listahan ng klano at mga talaan ng torneo.",
+  "spoken-language": "Wikang ginagamit mo",
+  "spoken-language-description": "Idinagdag sa mga wikang binabasa namin mula sa kasaysayan ng clan mo: sa profile mo, sa mga leaderboard ng wika at sa mga pahina ng recruitment.",
+  "spoken-language-none": "Wala",
+  "spoken-language-saved": "Nai-save. Ipinapakita na ito ngayon ng profile mo, at ng mga leaderboard sa loob ng isang oras."
 }

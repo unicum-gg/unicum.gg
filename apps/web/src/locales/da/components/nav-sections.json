@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Hvem der blev rangeret højest i Raseri."
+    },
+    "players-clanless": {
+      "label": "Spillere uden klan",
+      "description": "Aktive spillere, der leder efter en klan, matchet med din"
+    },
+    "clan-finder": {
+      "label": "Klanfinder",
+      "description": "Klaner med plads til dig, rangeret efter hvor godt de passer"
     }
   }
 }

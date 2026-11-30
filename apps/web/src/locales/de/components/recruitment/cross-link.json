@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Rekrutierst du für deinen Clan?",
+    "body": "Sieh dir die aktiven Spieler ohne Clan an, gewertet danach, wie gut sie zu deinen Mitgliedern passen."
+  },
+  "player": {
+    "title": "Suchst du selbst einen Clan?",
+    "body": "Sieh dir die Clans mit Platz für ein weiteres Mitglied an, gewertet danach, wie gut sie zu dir passen."
+  }
+}

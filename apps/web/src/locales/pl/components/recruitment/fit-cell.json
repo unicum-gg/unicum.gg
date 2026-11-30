@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Świetne dopasowanie",
+    "good": "Dobre dopasowanie",
+    "fair": "Przeciętne dopasowanie",
+    "poor": "Słabe dopasowanie"
+  },
+  "level": "Klasyfikacja: {value}",
+  "activity": "Rytm: {value}",
+  "language": "Język: {value}"
+}

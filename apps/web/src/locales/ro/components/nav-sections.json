@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Cine s-a clasat cel mai sus în Exterminare."
+    },
+    "players-clanless": {
+      "label": "Jucători fără clan",
+      "description": "Jucători activi care caută un clan, potriviți cu al tău"
+    },
+    "clan-finder": {
+      "label": "Căutare clan",
+      "description": "Clanuri cu loc pentru tine, clasate în funcție de cât de bine se potrivesc"
     }
   }
 }

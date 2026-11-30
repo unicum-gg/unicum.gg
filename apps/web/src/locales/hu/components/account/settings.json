@@ -38,5 +38,9 @@
   "section-profile": "Profil",
   "section-profile-description": "Hogyan jelensz meg mindenki más számára az unicum.gg webhelyen.",
   "name-style-title": "Becenévstílus",
-  "name-style-description": "A beceneved megjelenése a webhelyen mindenhol: a profilodban, a ranglistákon, a klánlistákon és a versenyek névsoraiban."
+  "name-style-description": "A beceneved megjelenése a webhelyen mindenhol: a profilodban, a ranglistákon, a klánlistákon és a versenyek névsoraiban.",
+  "spoken-language": "Beszélt nyelv",
+  "spoken-language-description": "Hozzáadva azokhoz a nyelvekhez, amelyeket a klánelőzményeidből olvasunk ki, a profilodon, a nyelvi ranglistákon és a toborzási oldalakon.",
+  "spoken-language-none": "Nincs",
+  "spoken-language-saved": "Mentve. Mostantól megjelenik a profilodon, a ranglistákon pedig egy órán belül."
 }

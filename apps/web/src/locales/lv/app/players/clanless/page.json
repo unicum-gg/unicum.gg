@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Spēlētāji bez klana World of Tanks ({region})",
+    "description": "{name} saraksti katru aktīvo {region} spēlētāju bez klana un ranžē tos pēc tā, cik labi tie atbilst tavam klanam: vērtējuma, ritma un valodas.",
+    "og-title": "Spēlētāji bez klana"
+  },
+  "language": {
+    "title": "{language} spēlētāji bez klana ({region})",
+    "description": "{name} saraksti katru aktīvo {region} spēlētāju bez klana, kura iepriekšējos klanos runāja valodā {language}, un ranžē tos pēc tā, cik labi tie atbilst tavam klanam.",
+    "og-title": "{language} spēlētāji bez klana"
+  },
+  "og-subtitle": "{region} spēlētāji tavam klanam"
+}

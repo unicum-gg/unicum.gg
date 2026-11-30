@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Ranking według dopasowania do",
+  "clan": "Klan",
+  "members": "Członkowie",
+  "members-of": "{count}/{max}",
+  "active": "Aktywne",
+  "wr": "WR",
+  "battles-30d": "Bitwy 30 dni",
+  "stronghold-30d": "{stronghold} 30 dni",
+  "fit": "Dopasowanie",
+  "empty": "Żaden klan nie pasuje do tego filtra."
+}

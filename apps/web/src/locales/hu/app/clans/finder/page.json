@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Klánkereső: World of Tanks-klánok, amelyek toboroznak ({region})",
+    "description": "{name} felsorolja az összes {region} klánt, ahol még van hely egy játékosnak, és az aktív tagjaik alapján mutatja be, majd az értékelés, a ritmus és a nyelv alapján rangsorolja őket, hogy mennyire illenek hozzád.",
+    "og-title": "Klánkereső"
+  },
+  "language": {
+    "title": "Klánkereső: {language} nyelvet használó klánok, amelyek toboroznak ({region})",
+    "description": "{name} felsorolja az összes {region} klánt, amely {language} nyelvet jelölte meg, és ahol még van hely egy játékosnak, majd az alapján rangsorolja őket, hogy mennyire illenek hozzád.",
+    "og-title": "{language} nyelvű klánok keresése"
+  },
+  "og-subtitle": "{region} klánok, ahol van számodra hely"
+}

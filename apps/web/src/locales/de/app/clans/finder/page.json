@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Clansuche: Clans, die in World of Tanks rekrutieren ({region})",
+    "description": "{name} listet jeden {region}-Clan mit Platz für ein weiteres Mitglied auf, beschrieben durch seine aktiven Mitglieder, und bewertet sie danach, wie gut sie zu dir passen: Wertung, Rhythmus und Sprache.",
+    "og-title": "Clansuche"
+  },
+  "language": {
+    "title": "Clansuche: {language}-Clans, die rekrutieren ({region})",
+    "description": "{name} listet jeden {region}-Clan auf, der {language} als Sprache angibt und Platz für ein weiteres Mitglied hat, und bewertet sie danach, wie gut sie zu dir passen: Wertung, Rhythmus und Sprache.",
+    "og-title": "{language}-Clansuche"
+  },
+  "og-subtitle": "{region}-Clans mit Platz für dich"
+}

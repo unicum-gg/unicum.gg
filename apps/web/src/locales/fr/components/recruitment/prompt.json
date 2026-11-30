@@ -1,0 +1,13 @@
+{
+  "go-region": "Ouvrir la liste de la {region}",
+  "go-finder": "Trouver un clan à la place",
+  "finder": {
+    "other-region": "Votre compte est associé à {region}, ces clans ne peuvent donc pas être classés pour vous.",
+    "untracked": "Nous n’avons pas encore de record de votre compte. Ouvrez votre profil une fois, puis revenez."
+  },
+  "clanless": {
+    "other-region": "Votre compte est associé à {region}, ces joueurs ne peuvent donc pas être classés pour votre clan.",
+    "untracked": "Nous n’avons pas encore de record de votre compte. Ouvrez votre profil une fois, puis revenez.",
+    "no-clan": "Vous n’êtes pas dans un clan avec des membres actifs, il n’y a donc rien pour classer ces joueurs."
+  }
+}

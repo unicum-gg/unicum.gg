@@ -1,0 +1,12 @@
+{
+  "sign-in": "Wargaming ile giriş yapın",
+  "password": "Şifrenizi Wargaming’in kendi sayfasında yazarsınız. Biz şifrenizi asla görmeyiz.",
+  "finder": {
+    "heading": "Bu klanlardan hangileri size uygun?",
+    "description": "Giriş yapın, yer açığı olan her klan sizin için sıralansın: puanınız aktif üyelerinin puanlarına, ne kadar oynadığınız ve paylaştığınız dile göre."
+  },
+  "clanless": {
+    "heading": "Bu oyunculardan hangileri klanınıza uygun?",
+    "description": "Giriş yapın, klanı olmayan her oyuncu klanınız için sıralansın: oyuncuların puanı aktif üyelerinizin puanlarına, ne kadar oynadıkları ve paylaştığınız dile göre."
+  }
+}

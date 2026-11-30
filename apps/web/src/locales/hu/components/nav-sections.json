@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Kik értek el legmagasabb helyezést a Dühöngésben?"
+    },
+    "players-clanless": {
+      "label": "Klán nélküli játékosok",
+      "description": "Aktív játékosok, akik klánt keresnek, a tiédhez illesztve"
+    },
+    "clan-finder": {
+      "label": "Klánkereső",
+      "description": "Klánok, ahol van számodra hely, az illeszkedés alapján rangsorolva"
     }
   }
 }

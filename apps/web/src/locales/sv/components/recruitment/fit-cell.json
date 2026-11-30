@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Utmärkt lämplighet",
+    "good": "Bra lämplighet",
+    "fair": "Godtagbar lämplighet",
+    "poor": "Dålig lämplighet"
+  },
+  "level": "Rankning: {value}",
+  "activity": "Speltakt: {value}",
+  "language": "Språk: {value}"
+}

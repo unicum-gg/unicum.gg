@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Ieškote žaidėjų savo klanui?",
+    "body": "Peržiūrėkite aktyvius žaidėjus be klano, reitinguojamus pagal tai, kaip gerai jie tinka jūsų nariams."
+  },
+  "player": {
+    "title": "Ieškote klano sau?",
+    "body": "Peržiūrėkite klanus, kuriuose yra vietos dar vienam nariui, reitinguojamus pagal tai, kaip gerai jie jums tinka."
+  }
+}

@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Quem alcançou a melhor posição em Fúria."
+    },
+    "players-clanless": {
+      "label": "Jogadores sem clã",
+      "description": "Jogadores ativos à procura de um clã, compatíveis com o seu clã"
+    },
+    "clan-finder": {
+      "label": "Busca de clãs",
+      "description": "Clãs com espaço para você, classificados por compatibilidade"
     }
   }
 }

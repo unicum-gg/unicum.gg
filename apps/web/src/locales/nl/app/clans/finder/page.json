@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Clanzoeker: clans die rekruteren in World of Tanks ({region})",
+    "description": "{name} toont elke {region}-clan met ruimte voor nog één speler, beschreven door de leden die actief spelen, en rangschikt ze op hoe goed ze bij je passen: beoordeling, ritme en taal.",
+    "og-title": "Clanzoeker"
+  },
+  "language": {
+    "title": "Clanzoeker: {language}-clans die rekruteren ({region})",
+    "description": "{name} toont elke {region}-clan die aangeeft {language} te spreken en ruimte heeft voor nog één speler, en rangschikt ze op hoe goed ze bij je passen: beoordeling, ritme en taal.",
+    "og-title": "{language}-clanzoeker"
+  },
+  "og-subtitle": "{region}-clans met ruimte voor jou"
+}

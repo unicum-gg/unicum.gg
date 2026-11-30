@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "매우 적합",
+    "good": "좋은 적합도",
+    "fair": "보통 적합도",
+    "poor": "낮은 적합도"
+  },
+  "level": "평점: {value}",
+  "activity": "플레이 주기: {value}",
+  "language": "언어: {value}"
+}

@@ -38,5 +38,9 @@
   "section-profile": "Profiili",
   "section-profile-description": "Miltä näytät kaikille muille unicum.gg-sivustolla.",
   "name-style-title": "Nimimerkin tyyli",
-  "name-style-description": "Miten nimimerkkisi näkyy kaikkialla sivustolla: profiilissasi, tulostaulukoissa, klaanilistoissa ja turnausten kokoonpanoissa."
+  "name-style-description": "Miten nimimerkkisi näkyy kaikkialla sivustolla: profiilissasi, tulostaulukoissa, klaanilistoissa ja turnausten kokoonpanoissa.",
+  "spoken-language": "Puhumasi kieli",
+  "spoken-language-description": "Lisätään klaanihistoriastasi lukemiimme kieliin, profiiliisi, kielten tulostaulukoihin ja rekrytointisivuille.",
+  "spoken-language-none": "Ei mitään",
+  "spoken-language-saved": "Tallennettu. Profiilisi näyttää sen nyt ja tulostaulukot tunnin kuluessa."
 }

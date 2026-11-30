@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Actieve spelers <accent>zonder clan</accent>",
+    "language": "{language}-spelers <accent>zonder clan</accent>"
+  },
+  "intro": {
+    "all": "Spelers in regio {region} die elke week spelen en bij geen clan horen. Aanmelden en ze worden gerangschikt op hoe goed ze bij je clan passen.",
+    "language": "Spelers in regio {region} zonder clan, van wie in eerdere clans {language} werd gesproken. Aanmelden en ze worden gerangschikt op hoe goed ze bij je clan passen."
+  },
+  "board": {
+    "all": "{count} spelers zonder clan",
+    "language": "{count} {language}-spelers zonder clan"
+  },
+  "method": {
+    "listed": "De lijst bevat elk account zonder clan met minstens {battles} gevechten in totaal en {recent} in de afgelopen 30 dagen. Uitgelogd wordt de lijst gerangschikt op beoordeling. Ingelogd ziet elk lid van een clan de lijst gerangschikt voor die clan."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "go-region": "Otvori listu za regiju {region}",
+  "go-finder": "Umjesto toga pronađi klan",
+  "finder": {
+    "other-region": "Tvoj račun je na regiji {region}, pa ovi klanovi ne mogu biti rangirani za tebe.",
+    "untracked": "Još nemamo zapis o tvom računu. Jednom otvori svoj profil, a zatim se vrati."
+  },
+  "clanless": {
+    "other-region": "Tvoj račun je na regiji {region}, pa ovi igrači ne mogu biti rangirani za tvoj klan.",
+    "untracked": "Još nemamo zapis o tvom računu. Jednom otvori svoj profil, a zatim se vrati.",
+    "no-clan": "Nisi u klanu s aktivnim članovima, pa nema ničega za šta bi se ovi igrači mogli rangirati."
+  }
+}

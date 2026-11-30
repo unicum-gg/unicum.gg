@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Căutare clan: clanuri care recrutează în World of Tanks ({region})",
+    "description": "{name} listează fiecare clan din {region} care are loc pentru încă un membru, descris de membrii săi activi, și le clasează în funcție de cât de bine ți se potrivesc: rating, ritm și limbă.",
+    "og-title": "Căutare clan"
+  },
+  "language": {
+    "title": "Căutare clan: clanuri în {language} care recrutează ({region})",
+    "description": "{name} listează fiecare clan din {region} care declară {language} și are loc pentru încă un membru, apoi le clasează în funcție de cât de bine ți se potrivesc: rating, ritm și limbă.",
+    "og-title": "Căutare clanuri în {language}"
+  },
+  "og-subtitle": "Clanuri din {region} cu loc pentru tine"
+}

@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Niranggo ayon sa pagkakatugma para sa",
+  "clan": "Klan",
+  "members": "Mga miyembro",
+  "members-of": "{count}/{max}",
+  "active": "Aktibo",
+  "wr": "WR",
+  "battles-30d": "Mga laban sa nakaraang 30d",
+  "stronghold-30d": "{stronghold} sa nakaraang 30d",
+  "fit": "Pagkakatugma",
+  "empty": "Walang clan na tumutugma sa salain na ito."
+}

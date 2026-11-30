@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Рангиране према уклапању за",
+  "clan": "Клан",
+  "members": "Чланови",
+  "members-of": "{count}/{max}",
+  "active": "Aktivno",
+  "wr": "WR",
+  "battles-30d": "Битке 30д",
+  "stronghold-30d": "{stronghold} 30д",
+  "fit": "Уклапање",
+  "empty": "Ниједан клан не одговара овом филтеру."
+}

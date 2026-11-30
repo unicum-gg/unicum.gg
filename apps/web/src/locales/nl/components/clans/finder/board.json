@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Gerangschikt op geschiktheid voor",
+  "clan": "Clan",
+  "members": "Leden",
+  "members-of": "{count}/{max}",
+  "active": "Actief",
+  "wr": "WR",
+  "battles-30d": "Gevechten 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Geschiktheid",
+  "empty": "Geen enkele clan voldoet aan dit filter."
+}

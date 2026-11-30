@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Rangert etter egnethet for",
+  "clan": "Klan",
+  "members": "Medlemmer",
+  "members-of": "{count}/{max}",
+  "active": "Aktiv",
+  "wr": "WR",
+  "battles-30d": "Kamper 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Egnethet",
+  "empty": "Ingen klan samsvarer med dette filteret."
+}

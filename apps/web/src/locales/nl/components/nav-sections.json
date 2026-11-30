@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Wie het hoogst gerangschikt is in Razernij."
+    },
+    "players-clanless": {
+      "label": "Spelers zonder clan",
+      "description": "Actieve spelers die een clan zoeken, afgestemd op die van jou"
+    },
+    "clan-finder": {
+      "label": "Clanzoeker",
+      "description": "Clans met ruimte voor jou, gerangschikt op hoe goed ze bij je passen"
     }
   }
 }

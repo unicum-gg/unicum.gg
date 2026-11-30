@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Klano paieška: World of Tanks klanai, ieškantys narių ({region})",
+    "description": "{name} pateikia visus {region} klanus, turinčius vietos dar vienam nariui, apibūdintus jų aktyvių narių, ir reitinguoja juos pagal tai, kaip gerai jie jums tinka: reitingą, ritmą ir kalbą.",
+    "og-title": "Klano paieška"
+  },
+  "language": {
+    "title": "Klano paieška: {language} kalbą naudojantys klanai, ieškantys narių ({region})",
+    "description": "{name} pateikia visus {region} klanus, nurodžiusius {language} kalbą ir turinčius vietos dar vienam nariui, bei reitinguoja juos pagal tai, kaip gerai jie jums tinka: reitingą, ritmą ir kalbą.",
+    "og-title": "{language} kalbos klano paieška"
+  },
+  "og-subtitle": "{region} klanai, turintys jums vietos"
+}

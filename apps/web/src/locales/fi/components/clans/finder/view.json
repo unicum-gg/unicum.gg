@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Hae itsellesi sopiva <accent>klaani</accent>",
+    "language": "Hae itsellesi sopiva {language}-kielinen <accent>klaani</accent>"
+  },
+  "intro": {
+    "all": "{region}-alueen klaanit, joissa on tilaa vielä yhdelle jäsenelle. Niitä kuvailevat jäsenet, jotka todella pelaavat. Kirjaudu sisään, niin klaanit rankataan sen mukaan, kuinka hyvin ne sopivat sinulle.",
+    "language": "{region}-alueen {language}-kieliset klaanit, joissa on tilaa vielä yhdelle jäsenelle. Niitä kuvailevat jäsenet, jotka todella pelaavat. Kirjaudu sisään, niin klaanit rankataan sen mukaan, kuinka hyvin ne sopivat sinulle."
+  },
+  "board": {
+    "all": "{count} klaanissa on tilaa",
+    "language": "{count} {language}-kielisessä klaanissa on tilaa"
+  },
+  "method": {
+    "listed": "Uloskirjautuneena lista sisältää alle 100 jäsenen klaanit, joissa on vähintään {active} aktiivista jäsentä. Ne rankataan mediaaniarvosanan perusteella. Sisäänkirjautuneena lista rankataan oman tilisi perusteella, myös pienemmät aktiiviset klaanit sisällytetään ja nykyinen klaanisi jätetään pois."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Como a compatibilidade é medida",
+  "active": "Um clã é descrito apenas por seus membros ativos, aqueles com pelo menos {battles} batalhas nos últimos 30 dias, nunca por toda a sua lista. As contas que pararam de jogar há anos não são as pessoas com quem um recruta jogaria. Cada valor é a mediana desses membros.",
+  "level": "Classificação ({weight}): o quanto a classificação do jogador se aproxima da mediana do clã, na classificação escolhida no menu. A mesma classificação recebe a maior pontuação, uma diferença de 20% ainda recebe uma boa pontuação, enquanto o dobro ou a metade da força recebe uma pontuação próxima de zero, em qualquer direção.",
+  "activity": "Ritmo ({weight}): o quanto as batalhas do jogador nos últimos 30 dias se aproximam das do clã. É muito mais tolerante do que a classificação, pois jogar metade do que um clã joga ainda significa jogar com ele.",
+  "language": "Idioma ({weight}): se os dois compartilham um idioma. Os idiomas de um clã são os que ele declara, os de um jogador são inferidos dos clãs em que esteve antes, e um jogador que nunca esteve em um clã não conta como compatibilidade nem incompatibilidade.",
+  "freshness": "As listas são reconstruídas a cada hora a partir das contas e listas que este site acompanha. A classificação por compatibilidade é sempre para a conta com a qual você entrou, nunca para outra pessoa.",
+  "gate": "A classificação também multiplica as outras duas, portanto um clã muito distante do nível do jogador recebe uma pontuação próxima de zero, por melhor que seja a compatibilidade de ritmo e idioma."
+}

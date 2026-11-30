@@ -1,0 +1,9 @@
+{
+  "title": "Sådan måles matchet",
+  "active": "En klan beskrives kun ud fra sine aktive medlemmer, altså dem med mindst {battles} kampe i de seneste 30 dage, aldrig ud fra hele holdopstillingen. Konti, der stoppede med at spille for flere år siden, er ikke dem, en rekrut ville spille sammen med. Hvert tal er medianen for disse medlemmer.",
+  "level": "Vurdering ({weight}): hvor tæt spillerens vurdering er på klanens median, baseret på den vurdering, du valgte i menuen. Den samme vurdering giver den højeste score, en forskel på 20 % giver stadig en god score, og dobbelt så stærk eller halvt så stærk giver næsten ingen score, i begge retninger.",
+  "activity": "Rytme ({weight}): hvor tæt spillerens antal kampe i de seneste 30 dage er på klanens. Den er langt mere tilgivende end vurderingen, fordi det stadig betyder, at man spiller sammen med en klan, selv om man spiller halvt så meget som den.",
+  "language": "Sprog ({weight}): om de to deler et sprog. En klans sprog er dem, den angiver, mens en spillers sprog udledes af de klaner, spilleren tidligere har været i. En spiller, der aldrig har været i en klan, tæller hverken som match eller mismatch.",
+  "freshness": "Listerne gendannes hver time ud fra de konti og holdopstillinger, som dette site følger. Rangeringen efter match gælder altid for den konto, du er logget ind med, aldrig for andre.",
+  "gate": "Vurderingen ganger også de to andre værdier: en klan, der ligger langt fra spillerens niveau, får næsten ingen score, uanset hvor godt dens rytme og sprog matcher."
+}

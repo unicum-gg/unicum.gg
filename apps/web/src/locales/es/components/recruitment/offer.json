@@ -1,0 +1,12 @@
+{
+  "sign-in": "Iniciar sesión con Wargaming",
+  "password": "Escribes tu contraseña en la propia página de Wargaming. Nunca la vemos.",
+  "finder": {
+    "heading": "¿Cuál de estos clanes encaja contigo?",
+    "description": "Inicia sesión y todos los clanes con espacio se clasificarán para ti: tu valoración frente a la de sus miembros activos, cuánto juega cada uno y el idioma que compartís."
+  },
+  "clanless": {
+    "heading": "¿Cuál de estos jugadores encaja con tu clan?",
+    "description": "Inicia sesión y todos los jugadores sin clan se clasificarán para tu clan: su valoración frente a la de tus miembros activos, cuánto juegan y el idioma que compartís."
+  }
+}

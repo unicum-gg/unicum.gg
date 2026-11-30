@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Spillere uten klan i World of Tanks ({region})",
+    "description": "{name} lister alle aktive spillere i {region} uten klan, og rangerer dem etter hvor godt de passer klanen din: vurdering, rytme og språk.",
+    "og-title": "Spillere uten klan"
+  },
+  "language": {
+    "title": "Spillere uten klan som snakker {language} ({region})",
+    "description": "{name} lister alle aktive spillere i {region} uten klan som hadde tidligere klaner som snakket {language}, rangert etter hvor godt de passer klanen din.",
+    "og-title": "Spillere uten klan som snakker {language}"
+  },
+  "og-subtitle": "Rekrutter i {region} til klanen din"
+}

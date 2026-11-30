@@ -1,0 +1,13 @@
+{
+  "go-region": "Mở danh sách {region}",
+  "go-finder": "Tìm Clan thay vì vậy",
+  "finder": {
+    "other-region": "Tài khoản của bạn ở {region}, vì vậy các Clan này không thể được xếp hạng cho bạn.",
+    "untracked": "Chúng tôi chưa có thông tin về tài khoản của bạn. Hãy mở hồ sơ của bạn một lần rồi quay lại."
+  },
+  "clanless": {
+    "other-region": "Tài khoản của bạn ở {region}, vì vậy những người chơi này không thể được xếp hạng cho Clan của bạn.",
+    "untracked": "Chúng tôi chưa có thông tin về tài khoản của bạn. Hãy mở hồ sơ của bạn một lần rồi quay lại.",
+    "no-clan": "Bạn không ở trong Clan có các thành viên đang hoạt động, vì vậy không có gì để xếp hạng những người chơi này."
+  }
+}

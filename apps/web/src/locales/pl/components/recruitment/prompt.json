@@ -1,0 +1,13 @@
+{
+  "go-region": "Otwórz listę regionu {region}",
+  "go-finder": "Znajdź zamiast tego klan",
+  "finder": {
+    "other-region": "Twoje konto znajduje się w regionie {region}, dlatego tych klanów nie można uporządkować dla Ciebie.",
+    "untracked": "Nie mamy jeszcze informacji o Twoim koncie. Otwórz raz swój profil, a następnie wróć tutaj."
+  },
+  "clanless": {
+    "other-region": "Twoje konto znajduje się w regionie {region}, dlatego tych graczy nie można uporządkować dla Twojego klanu.",
+    "untracked": "Nie mamy jeszcze informacji o Twoim koncie. Otwórz raz swój profil, a następnie wróć tutaj.",
+    "no-clan": "Nie należysz do klanu z aktywnymi członkami, więc nie ma dla kogo uporządkować tych graczy."
+  }
+}

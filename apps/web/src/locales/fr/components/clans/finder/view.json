@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Trouver un <accent>clan</accent> qui vous convient",
+    "language": "Trouver un <accent>clan</accent> déclarant {language} qui vous convient"
+  },
+  "intro": {
+    "all": "Clans de {region} ayant une place pour un membre supplémentaire, décrits par les membres qui jouent réellement. Se connecter pour les classer selon leur compatibilité avec vous.",
+    "language": "Clans de {region} déclarant {language} et ayant une place pour un membre supplémentaire, décrits par les membres qui jouent réellement. Se connecter pour les classer selon leur compatibilité avec vous."
+  },
+  "board": {
+    "all": "{count} clans ayant une place",
+    "language": "{count} clans déclarant {language} et ayant une place"
+  },
+  "method": {
+    "listed": "Déconnecté, le classement maintient les clans sous la limite de 100 membres comptant au moins {active} membres actifs, classés selon leur notation médiane. Connecté, il est établi pour votre propre compte, les petits clans actifs sont également inclus et votre clan actuel est exclu."
+  }
+}

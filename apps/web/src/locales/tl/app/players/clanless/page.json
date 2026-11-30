@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Mga manlalarong walang clan sa World of Tanks ({region})",
+    "description": "Inililista ng {name} ang bawat aktibong {region} manlalarong walang clan, at niraranggo sila ayon sa kung gaano sila kaangkop sa clan mo: rating, ritmo at wika.",
+    "og-title": "Mga manlalarong walang clan"
+  },
+  "language": {
+    "title": "Mga {language} manlalarong walang clan ({region})",
+    "description": "Inililista ng {name} ang bawat aktibong {region} manlalarong walang clan na ang mga dating clan ay gumamit ng {language}, na niraranggo ayon sa kung gaano sila kaangkop sa clan mo.",
+    "og-title": "Mga {language} manlalarong walang clan"
+  },
+  "og-subtitle": "Mga {region} recruit para sa clan mo"
+}

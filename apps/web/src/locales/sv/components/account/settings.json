@@ -38,5 +38,9 @@
   "section-profile": "Profil",
   "section-profile-description": "Hur du visas för alla andra på unicum.gg.",
   "name-style-title": "Smeknamnsstil",
-  "name-style-description": "Hur ditt smeknamn visas överallt på webbplatsen: i din profil, topplistorna, klanlistor och turneringars laguppställningar."
+  "name-style-description": "Hur ditt smeknamn visas överallt på webbplatsen: i din profil, topplistorna, klanlistor och turneringars laguppställningar.",
+  "spoken-language": "Språk du talar",
+  "spoken-language-description": "Läggs till i de språk vi läser från din klanhistorik, på din profil, på språkstopplistorna och på rekryteringssidorna.",
+  "spoken-language-none": "Inget",
+  "spoken-language-saved": "Sparat. Din profil visar det nu, topplistorna inom en timme."
 }

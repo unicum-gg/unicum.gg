@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Ricerca clan: clan che reclutano in World of Tanks ({region})",
+    "description": "{name} elenca ogni clan della regione {region} con spazio per un altro membro, descritto dai suoi membri attivi, e li classifica in base a quanto si adattano a te: valutazione, ritmo e lingua.",
+    "og-title": "Ricerca clan"
+  },
+  "language": {
+    "title": "Ricerca clan: clan di lingua {language} che reclutano ({region})",
+    "description": "{name} elenca ogni clan della regione {region} che dichiara {language} e ha spazio per un altro membro, classificandoli in base a quanto si adattano a te: valutazione, ritmo e lingua.",
+    "og-title": "Ricerca clan di lingua {language}"
+  },
+  "og-subtitle": "Clan della regione {region} con spazio per te"
+}

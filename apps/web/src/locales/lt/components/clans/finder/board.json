@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Reitinguojama pagal tinkamumą",
+  "clan": "Klanas",
+  "members": "Nariai",
+  "members-of": "{count}/{max}",
+  "active": "Aktyvus",
+  "wr": "WR",
+  "battles-30d": "Mūšiai per 30 d.",
+  "stronghold-30d": "{stronghold} per 30 d.",
+  "fit": "Tinkamumas",
+  "empty": "Nė vienas klanas neatitinka šio filtro."
+}

@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Người chơi đang hoạt động <accent>không có Clan</accent>",
+    "language": "Người chơi nói {language} <accent>không có Clan</accent>"
+  },
+  "intro": {
+    "all": "Người chơi ở {region} chơi mỗi tuần và không thuộc Clan nào. Đăng nhập để họ được xếp hạng dựa trên mức độ phù hợp với Clan của bạn.",
+    "language": "Người chơi ở {region} không có Clan, trước đây từng ở trong các Clan sử dụng {language}. Đăng nhập để họ được xếp hạng dựa trên mức độ phù hợp với Clan của bạn."
+  },
+  "board": {
+    "all": "{count} người chơi không có Clan",
+    "language": "{count} người chơi nói {language} không có Clan"
+  },
+  "method": {
+    "listed": "Danh sách giữ mọi tài khoản không có Clan có ít nhất {battles} trận đấu tổng cộng và {recent} trận đấu trong 30 ngày qua. Khi chưa đăng nhập, danh sách được xếp hạng theo chỉ số đánh giá. Khi đã đăng nhập, mọi thành viên của Clan sẽ thấy danh sách được xếp hạng cho Clan đó."
+  }
+}

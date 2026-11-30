@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Vai vervējat savam klanam?",
+    "body": "Skatiet aktīvos spēlētājus bez klana, ranžētus pēc tā, cik labi viņi atbilst jūsu biedriem."
+  },
+  "player": {
+    "title": "Vai meklējat klanu?",
+    "body": "Skatiet klanus, kuros ir vieta vēl vienam spēlētājam, ranžētus pēc tā, cik labi tie atbilst jums."
+  }
+}

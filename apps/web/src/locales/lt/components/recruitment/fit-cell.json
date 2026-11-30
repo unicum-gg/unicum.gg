@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Puikus tinkamumas",
+    "good": "Geras tinkamumas",
+    "fair": "Vidutinis tinkamumas",
+    "poor": "Prastas tinkamumas"
+  },
+  "level": "Reitingas: {value}",
+  "activity": "Tempas: {value}",
+  "language": "Kalba: {value}"
+}

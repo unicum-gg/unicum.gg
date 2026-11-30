@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Rasti jums tinkantį <accent>klaną</accent>",
+    "language": "Rasti jums tinkantį <accent>klaną</accent>, kuriame vartojama {language} kalba"
+  },
+  "intro": {
+    "all": "{region} klanai, turintys vietos dar vienam nariui ir apibūdinti narių, kurie iš tikrųjų žaidžia. Prisijunkite, ir jie bus reitinguojami pagal tai, kaip gerai jums tinka.",
+    "language": "{region} klanai, nurodę {language} kalbą, turintys vietos dar vienam nariui ir apibūdinti narių, kurie iš tikrųjų žaidžia. Prisijunkite, ir jie bus reitinguojami pagal tai, kaip gerai jums tinka."
+  },
+  "board": {
+    "all": "{count} klanų, turinčių vietos",
+    "language": "{count} {language} klanų, turinčių vietos"
+  },
+  "method": {
+    "listed": "Atsijungus sąraše pateikiami klanai, neviršijantys 100 narių ribos ir turintys bent {active} aktyvių narių, reitinguojami pagal jų medianinį reitingą. Prisijungus sąrašas reitinguojamas pagal jūsų paskyrą, įtraukiami ir mažesni aktyvūs klanai, o jūsų dabartinis klanas nerodomas."
+  }
+}

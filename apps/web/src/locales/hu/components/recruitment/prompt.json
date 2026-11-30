@@ -1,0 +1,13 @@
+{
+  "go-region": "A {region} lista megnyitása",
+  "go-finder": "Keress inkább klánt",
+  "finder": {
+    "other-region": "A fiókod a(z) {region} régióban van, ezért ezeket a klánokat nem lehet számodra rangsorolni.",
+    "untracked": "Még nincs rekordunk a fiókodról. Nyisd meg egyszer a profilodat, majd gyere vissza."
+  },
+  "clanless": {
+    "other-region": "A fiókod a(z) {region} régióban van, ezért ezeket a játékosokat nem lehet a klánod számára rangsorolni.",
+    "untracked": "Még nincs rekordunk a fiókodról. Nyisd meg egyszer a profilodat, majd gyere vissza.",
+    "no-clan": "Nem vagy aktív tagokkal rendelkező klánban, ezért nincs mihez rangsorolni ezeket a játékosokat."
+  }
+}

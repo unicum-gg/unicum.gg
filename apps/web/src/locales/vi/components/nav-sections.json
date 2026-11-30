@@ -100,6 +100,14 @@
     },
     "players-rampage": {
       "description": "Ai được xếp hạng cao nhất trong Chiến đấu Tới cùng."
+    },
+    "players-clanless": {
+      "label": "Người chơi không có Clan",
+      "description": "Người chơi đang hoạt động tìm Clan, được đối chiếu với Clan của bạn"
+    },
+    "clan-finder": {
+      "label": "Tìm Clan",
+      "description": "Các Clan còn chỗ trống cho bạn, được xếp hạng dựa trên mức độ phù hợp"
     }
   }
 }

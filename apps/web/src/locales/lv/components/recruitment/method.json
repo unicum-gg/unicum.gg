@@ -1,0 +1,9 @@
+{
+  "title": "Kā tiek mērīta atbilstība",
+  "active": "Klanu raksturo tikai tā aktīvie biedri, proti, tie, kuriem pēdējo 30 dienu laikā ir vismaz {battles} kaujas, nevis viss tā sastāvs. Konti, kuri pārtrauca spēlēt pirms gadiem, nav tie, ar kuriem jaunais biedrs spēlētu. Katra skaitļa mediāna tiek aprēķināta šiem biedriem.",
+  "level": "Vērtējums ({weight}): cik tuvs ir spēlētāja vērtējums klana mediānai tajā vērtējumā, ko izvēlējāties izvēlnē. Vienāds vērtējums saņem visaugstāko rezultātu, arī 20% atšķirība joprojām dod labu rezultātu, bet divreiz lielāks vai divreiz mazāks spēks abos virzienos dod gandrīz nulles rezultātu.",
+  "activity": "Ritms ({weight}): cik tuvs ir spēlētāja kauju skaits pēdējo 30 dienu laikā klana kauju skaitam. Tas ir daudz pielaidīgāks par vērtējumu, jo spēlēšana uz pusi mazāk nekā klanam joprojām nozīmē spēlēšanu kopā ar to.",
+  "language": "Valoda ({weight}): vai abiem ir kopīga valoda. Klana valodas ir tās, ko tas deklarē, spēlētāja valodas tiek secinātas no klaniem, kuros viņš iepriekš bija, un spēlētājs, kurš nekad nav bijis klanā, netiek skaitīts ne kā atbilstība, ne kā neatbilstība.",
+  "freshness": "Saraksti tiek atjaunoti katru stundu, izmantojot kontus un sastāvus, kuriem šī lapa seko. Atbilstības reitings vienmēr ir paredzēts kontam, ar kuru esat pieteicies, nevis kādam citam.",
+  "gate": "Vērtējums arī reizina pārējos divus rādītājus. Klans, kas ir tālu no spēlētāja līmeņa, saņem gandrīz nulles rezultātu neatkarīgi no tā, cik labi sakrīt tā ritms un valoda."
+}

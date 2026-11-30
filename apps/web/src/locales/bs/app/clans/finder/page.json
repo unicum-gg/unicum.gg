@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Pretraga klanova: klanovi koji regrutuju u World of Tanks (regija {region})",
+    "description": "{name} navodi svaki klan iz regije {region} s mjestom za još jednog člana, opisan svojim aktivnim članovima, i rangira ih prema tome koliko vam dobro odgovaraju: rejting, ritam i jezik.",
+    "og-title": "Pretraga klanova"
+  },
+  "language": {
+    "title": "Pretraga klanova: klanovi koji koriste jezik {language} i regrutuju (regija {region})",
+    "description": "{name} navodi svaki klan iz regije {region} koji navodi jezik {language} i ima mjesto za još jednog člana, a rangira ih prema tome koliko vam dobro odgovaraju: rejting, ritam i jezik.",
+    "og-title": "Pretraga klanova na jeziku {language}"
+  },
+  "og-subtitle": "Klanovi u regiji {region} s mjestom za vas"
+}

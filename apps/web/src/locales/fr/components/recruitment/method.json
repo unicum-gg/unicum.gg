@@ -1,0 +1,9 @@
+{
+  "title": "Comment la compatibilité est mesurée",
+  "active": "Un clan est décrit uniquement par ses membres actifs, c’est-à-dire ceux qui ont livré au moins {battles} batailles au cours des 30 derniers jours, jamais par l’ensemble de son effectif. Les comptes qui ont cessé de jouer il y a des années ne sont pas ceux avec lesquels une recrue jouerait. Chaque chiffre est la médiane de ces membres.",
+  "level": "Notation ({weight}) : mesure à quel point la notation du joueur est proche de la médiane du clan, selon la notation choisie dans le menu. Une notation identique obtient le meilleur score, un écart de 20 % reste bien noté, tandis qu’une notation deux fois supérieure ou deux fois inférieure obtient un score proche de rien, dans un cas comme dans l’autre.",
+  "activity": "Rythme ({weight}) : mesure à quel point le nombre de batailles du joueur au cours des 30 derniers jours est proche de celui du clan. Ce critère est bien plus indulgent que la notation, car jouer deux fois moins qu’un clan signifie tout de même jouer avec lui.",
+  "language": "Langue ({weight}) : indique si les deux partagent une langue. Les langues d’un clan sont celles qu’il déclare, celles d’un joueur sont déduites des clans auxquels il a appartenu auparavant, et un joueur qui n’a jamais appartenu à un clan ne compte ni comme correspondance ni comme incompatibilité.",
+  "freshness": "Les listes sont reconstruites chaque heure à partir des comptes et des effectifs suivis par ce site. Le classement selon la compatibilité concerne toujours le compte avec lequel vous êtes connecté, jamais celui de quelqu’un d’autre.",
+  "gate": "La notation multiplie également les deux autres critères : un clan dont le niveau est très éloigné de celui du joueur obtient un score proche de rien, même si son rythme et sa langue correspondent bien."
+}

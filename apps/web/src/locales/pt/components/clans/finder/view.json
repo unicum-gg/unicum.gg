@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Encontre um <accent>clã</accent> que combine com você",
+    "language": "Encontre um <accent>clã</accent> de {language} que combine com você"
+  },
+  "intro": {
+    "all": "Clãs de {region} com espaço para mais um, descritos pelos membros que realmente jogam. Entre, e eles serão classificados por compatibilidade com você.",
+    "language": "Clãs de {region} que indicam {language} e têm espaço para mais um, descritos pelos membros que realmente jogam. Entre, e eles serão classificados por compatibilidade com você."
+  },
+  "board": {
+    "all": "{count} clãs com espaço",
+    "language": "{count} clãs de {language} com espaço"
+  },
+  "method": {
+    "listed": "Sem entrar, a lista mantém os clãs abaixo do limite de 100 membros com pelo menos {active} membros ativos, classificados pela sua classificação mediana. Ao entrar, ela é classificada para a sua própria conta, clãs ativos menores também são incluídos e o seu clã atual é excluído."
+  }
+}

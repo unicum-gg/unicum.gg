@@ -1,0 +1,12 @@
+{
+  "ranked-for": "Hodnoceno podle shody pro",
+  "clan": "Klan",
+  "members": "Členové",
+  "members-of": "{count}/{max}",
+  "active": "Aktivní",
+  "wr": "WR",
+  "battles-30d": "Bitvy za 30 dní",
+  "stronghold-30d": "{stronghold} za 30 dní",
+  "fit": "Shoda",
+  "empty": "Žádný klan neodpovídá tomuto filtru."
+}
