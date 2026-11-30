@@ -50,9 +50,35 @@ export async function readOpenPortalEventGroups(
       }
     }
   }
-  return [...groups.values()].sort(
+  return mergeRelinked([...groups.values()]).sort(
     (a, b) => a.lead.startAt.getTime() - b.lead.startAt.getTime(),
   );
+}
+
+/**
+ * Join the groups that hold one Discord event. Only `supersedeRelinked` puts
+ * one event on two articles: a region whose link Wargaming corrected before the
+ * others' carries the event over to its new article, and left as two groups the
+ * event would be rewritten for each in turn every hour. The lead is a row whose
+ * article answers, which is the corrected one.
+ */
+function mergeRelinked(groups: PortalEventGroup[]): PortalEventGroup[] {
+  const byEvent = new Map<string, PortalEventGroup>();
+  const merged: PortalEventGroup[] = [];
+  for (const group of groups) {
+    const eventId = group.rows.find(({ row }) => row.discordEventId)?.row.discordEventId;
+    const into = eventId ? byEvent.get(eventId) : undefined;
+    if (!into) {
+      if (eventId) byEvent.set(eventId, group);
+      merged.push(group);
+      continue;
+    }
+    into.rows.push(...group.rows);
+    into.rows.sort((a, b) => REGIONS.indexOf(a.region) - REGIONS.indexOf(b.region));
+    into.regions = into.rows.map(({ region }) => region);
+    into.lead = (into.rows.find(({ row }) => row.banner !== null) ?? into.rows[0]).row;
+  }
+  return merged;
 }
 
 /** "EU · NA · ASIA", the regions an entry runs on. */

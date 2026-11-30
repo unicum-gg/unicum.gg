@@ -6,6 +6,7 @@ import { wg } from "@unicum.gg/core/wargaming/client";
 import { PORTAL_EVENTS_LANGUAGE, PORTAL_EVENTS_LANGUAGES } from "./languages";
 import { paced, readPastChallenge } from "./paced";
 import { isPortalLink } from "./article-slug";
+import { supersedeRelinked } from "./relink";
 
 /**
  * The article a widget entry points at, without its language segment, so the
@@ -169,6 +170,7 @@ export async function capturePortalEvents(region: Region): Promise<number> {
       );
   }
 
+  await supersedeRelinked(region, rows, seenAt);
   await fillBanners(region, paths);
   return rows.length;
 }
