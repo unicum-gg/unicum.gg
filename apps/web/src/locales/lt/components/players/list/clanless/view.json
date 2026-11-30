@@ -12,6 +12,6 @@
     "language": "{count} {language} kalbantys žaidėjai be klano"
   },
   "method": {
-    "listed": "Sąraše yra visos paskyros be klano, turinčios bent {battles} mūšių iš viso ir {recent} per pastarąsias 30 dienų. Neprisijungusios paskyros reitinguojamos pagal reitingą. Prisijungusios paskyros klano nariui sąrašas reitinguojamas pagal tą klaną."
+    "listed": "Sąrašas turi kiekvieną paskyrą, neturinčią klano, kuri turi bent {battles} mūšių iš viso ir {recent} per pastarąsias 30 dienų, pliusas bet kas, kas išėjo iš klano per paskutines {left} dienas ir nuo tada žaista. Atsijungus, jis reitinguojamas pagal reitingą. Prisijungus, bet kuris klano narys mato jį reitinguojamą tam klanui."
   }
 }

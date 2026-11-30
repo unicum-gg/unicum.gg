@@ -12,6 +12,6 @@
     "language": "{count} igrača koji govore jezik {language} bez klana"
   },
   "method": {
-    "listed": "Popis sadrži svaki račun bez klana koji ima najmanje {battles} bitki ukupno i najmanje {recent} bitki u posljednjih 30 dana. Odjavljeni korisnici rangirani su prema ocjeni. Prijavljeni članovi klana vide popis rangiran prema tom klanu."
+    "listed": "Popis drži svaki račun bez klana koji ima najmanje {battles} bitke ukupno i {recent} u posljednjih 30 dana, plus bilo koga tko je otišao iz klana u posljednjih {left} dana i od tada igrao. Kada niste prijavljeni, popis je rangiran prema ocjeni. Kada ste prijavljeni, bilo koji član klana vidi ga rangiranog za taj klan."
   }
 }

@@ -11,5 +11,6 @@
   "empty": "Nessun giocatore corrisponde a questo filtro.",
   "left-clan": "Ha lasciato il clan",
   "never-in-clan": "Mai in un clan",
-  "clan-battles": "Battaglie di clan"
+  "clan-battles": "Battaglie di clan",
+  "loading": "Caricamento…"
 }

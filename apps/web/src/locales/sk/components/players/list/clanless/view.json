@@ -12,6 +12,6 @@
     "language": "{count} igralcev z jezikom {language} brez klana"
   },
   "method": {
-    "listed": "Seznam ima vsak račun brez klana, ki ima skupaj vsaj {battles} bitk in {recent} bitk v zadnjih 30 dneh. Odjavljeni uporabniki so razvrščeni po oceni. Ko ste prijavljeni, vsak član klana vidi seznam, razvrščen za svoj klan."
+    "listed": "Zoznam má každý účet bez klanu, ktorý má celkom aspoň {battles} bitiek a {recent} za posledných 30 dni, plus kdokoľvek, kto za posledných {left} dni zostáva bez klanu a má odvtedy odohrané bitky. Bez prihlásenia je hodnotený podľa hodnotenia. Po prihlásení každý člen klanu vidí zoznam hodnotený pre tento klan."
   }
 }

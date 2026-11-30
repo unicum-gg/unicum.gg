@@ -12,6 +12,6 @@
     "language": "{count} joueurs {language} n’appartenant à aucun clan"
   },
   "method": {
-    "listed": "La liste contient chaque compte n’appartenant à aucun clan qui possède au moins {battles} batailles au total et {recent} au cours des 30 jours précédents. Déconnecté, le compte est classé selon sa notation. Connecté, tout membre d’un clan la voit classée selon sa compatibilité avec ce clan."
+    "listed": "La liste possède chaque compte sans clan qui a au moins {battles} batailles au total et {recent} au cours des 30 derniers jours, plus n’importe qui a quitté un clan au cours des {left} derniers jours et a joué depuis. Hors connexion, elle est classée par notation. Une fois connecté, tout membre d’un clan la voit classée pour ce clan."
   }
 }

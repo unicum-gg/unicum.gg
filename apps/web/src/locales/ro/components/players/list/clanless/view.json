@@ -12,6 +12,6 @@
     "language": "{count} jucători {language} fără clan"
   },
   "method": {
-    "listed": "Lista conține fiecare cont fără clan care are cel puțin {battles} bătălii în total și {recent} în ultimele 30 de zile. Când nu ești conectat, lista este clasată după rating. Când ești conectat, orice membru al unui clan o vede clasată pentru clanul respectiv."
+    "listed": "Lista deține fiecare cont fără clan care are cel puțin {battles} bătălii în total și {recent} în ultimele 30 de zile, plus oricine a ieşit dintr-un clan în ultimele {left} zile și a jucat de atunci. Fără autentificare, lista este clasată după rating. Autentificat, orice membru al unui clan o vede clasată pentru clanul respectiv."
   }
 }

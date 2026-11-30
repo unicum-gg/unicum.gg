@@ -12,6 +12,6 @@
     "language": "{count} spelare på {language} utan klan"
   },
   "method": {
-    "listed": "Listan har alla konton utan klan som har minst {battles} strider totalt och {recent} under de senaste 30 dagarna. När du är utloggad rankas de efter betyg. När du är inloggad ser alla medlemmar i en klan listan rankad för den klanen."
+    "listed": "Listan har alla konton utan klan som har minst {battles} strider totalt och {recent} under de senaste 30 dagar, plus vem som helst som lämnade en klan under de senaste {left} dagar och har spelat sedan dess. När du inte är inloggad är den rankad efter betyg. När du är inloggad ser alla medlemmar i en klan den rankad för den klanen."
   }
 }

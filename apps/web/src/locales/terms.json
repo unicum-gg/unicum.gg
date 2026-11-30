@@ -991,7 +991,8 @@
     "rhythm": "الوتيرة",
     "room": "مساحة",
     "whether": "ما إذا كان",
-    "within": "ضمن"
+    "within": "ضمن",
+    "Loading…": "جارٍ التحميل…"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -1986,7 +1987,8 @@
     "rhythm": "рытм",
     "room": "месца",
     "whether": "ці",
-    "within": "у межах"
+    "within": "у межах",
+    "Loading…": "Загрузка…"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3199,7 +3201,8 @@
     "rhythm": "ритъм",
     "room": "място",
     "whether": "дали",
-    "within": "в рамките на"
+    "within": "в рамките на",
+    "Loading…": "Зареждане…"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4202,7 +4205,8 @@
     "rhythm": "ritam",
     "room": "mjesto",
     "whether": "da li",
-    "within": "unutar"
+    "within": "unutar",
+    "Loading…": "Učitavanje…"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5427,7 +5431,8 @@
     "rhythm": "tempo",
     "room": "místo",
     "whether": "zda",
-    "within": "v rámci"
+    "within": "v rámci",
+    "Loading…": "Načítání…"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6658,7 +6663,8 @@
     "rhythm": "rytme",
     "room": "plads",
     "whether": "om",
-    "within": "inden for"
+    "within": "inden for",
+    "Loading…": "Indlæser…"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7882,7 +7888,8 @@
     "rhythm": "Rhythmus",
     "room": "Platz",
     "whether": "ob",
-    "within": "innerhalb"
+    "within": "innerhalb",
+    "Loading…": "Wird geladen…"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9112,7 +9119,8 @@
     "rhythm": "ρυθμός",
     "room": "χώρος",
     "whether": "αν",
-    "within": "εντός"
+    "within": "εντός",
+    "Loading…": "Φόρτωση…"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10323,7 +10331,8 @@
     "rhythm": "ritmo",
     "room": "espacio",
     "whether": "si",
-    "within": "dentro de"
+    "within": "dentro de",
+    "Loading…": "Cargando…"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11558,7 +11567,8 @@
     "rhythm": "tahti",
     "room": "tila",
     "whether": "onko",
-    "within": "sisällä"
+    "within": "sisällä",
+    "Loading…": "Ladataan…"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12771,7 +12781,8 @@
     "rhythm": "rythme",
     "room": "place",
     "whether": "si",
-    "within": "dans"
+    "within": "dans",
+    "Loading…": "Chargement…"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13767,7 +13778,8 @@
     "rhythm": "लय",
     "room": "जगह",
     "whether": "क्या",
-    "within": "के भीतर"
+    "within": "के भीतर",
+    "Loading…": "लोड हो रहा है…"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -14995,7 +15007,8 @@
     "rhythm": "ritam",
     "room": "prostor",
     "whether": "je li",
-    "within": "unutar"
+    "within": "unutar",
+    "Loading…": "Učitavanje…"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16225,7 +16238,8 @@
     "rhythm": "ritmus",
     "room": "hely",
     "whether": "vajon",
-    "within": "belül"
+    "within": "belül",
+    "Loading…": "Betöltés…"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17451,7 +17465,8 @@
     "rhythm": "ritmo",
     "room": "spazio",
     "whether": "se",
-    "within": "entro"
+    "within": "entro",
+    "Loading…": "Caricamento…"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18684,7 +18699,8 @@
     "rhythm": "リズム",
     "room": "空き",
     "whether": "かどうか",
-    "within": "以内"
+    "within": "以内",
+    "Loading…": "読み込み中…"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19680,7 +19696,8 @@
     "rhythm": "ырғақ",
     "room": "орын",
     "whether": "ма/ме",
-    "within": "ішінде"
+    "within": "ішінде",
+    "Loading…": "Жүктелуде…"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -20917,7 +20934,8 @@
     "rhythm": "활동 주기",
     "room": "자리",
     "whether": "여부",
-    "within": "이내"
+    "within": "이내",
+    "Loading…": "로드 중…"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22150,7 +22168,8 @@
     "rhythm": "ritmas",
     "room": "vieta",
     "whether": "ar",
-    "within": "per"
+    "within": "per",
+    "Loading…": "Kraunama…"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23370,7 +23389,8 @@
     "rhythm": "ritms",
     "room": "vieta",
     "whether": "vai",
-    "within": "ietvaros"
+    "within": "ietvaros",
+    "Loading…": "Notiek ielāde…"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24605,7 +24625,8 @@
     "rhythm": "ritme",
     "room": "ruimte",
     "whether": "of",
-    "within": "binnen"
+    "within": "binnen",
+    "Loading…": "Laden…"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -25831,7 +25852,8 @@
     "rhythm": "rytme",
     "room": "rom",
     "whether": "om",
-    "within": "innenfor"
+    "within": "innenfor",
+    "Loading…": "Laster inn…"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27054,7 +27076,8 @@
     "rhythm": "rytm",
     "room": "miejsce",
     "whether": "czy",
-    "within": "w ciągu"
+    "within": "w ciągu",
+    "Loading…": "Ładowanie…"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28270,7 +28293,8 @@
     "rhythm": "ritmo",
     "room": "espaço",
     "whether": "se",
-    "within": "dentro de"
+    "within": "dentro de",
+    "Loading…": "Carregando…"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29487,7 +29511,8 @@
     "rhythm": "ritm",
     "room": "loc",
     "whether": "dacă",
-    "within": "în"
+    "within": "în",
+    "Loading…": "Se încarcă…"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -30692,7 +30717,8 @@
     "rhythm": "ритм",
     "room": "место",
     "whether": "ли",
-    "within": "в пределах"
+    "within": "в пределах",
+    "Loading…": "Загрузка…"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -31691,7 +31717,8 @@
     "rhythm": "ritem",
     "room": "prostor",
     "whether": "ali",
-    "within": "znotraj"
+    "within": "znotraj",
+    "Loading…": "Nalaganje…"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -32921,7 +32948,8 @@
     "rhythm": "ритам",
     "room": "место",
     "whether": "да ли",
-    "within": "у оквиру"
+    "within": "у оквиру",
+    "Loading…": "Учитавање…"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34157,7 +34185,8 @@
     "rhythm": "rytm",
     "room": "plats",
     "whether": "om",
-    "within": "inom"
+    "within": "inom",
+    "Loading…": "Läser in…"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35388,7 +35417,8 @@
     "rhythm": "จังหวะ",
     "room": "ห้อง",
     "whether": "หรือไม่",
-    "within": "ภายใน"
+    "within": "ภายใน",
+    "Loading…": "กำลังโหลด…"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36386,7 +36416,8 @@
     "rhythm": "ritmo",
     "room": "puwang",
     "whether": "kung",
-    "within": "sa loob"
+    "within": "sa loob",
+    "Loading…": "Naglo-load…"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -37614,7 +37645,8 @@
     "rhythm": "ritim",
     "room": "oda",
     "whether": "olup olmadığı",
-    "within": "içinde"
+    "within": "içinde",
+    "Loading…": "Yükleniyor…"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -38834,7 +38866,8 @@
     "rhythm": "ритм",
     "room": "місце",
     "whether": "чи",
-    "within": "у межах"
+    "within": "у межах",
+    "Loading…": "Завантаження…"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40043,7 +40076,8 @@
     "rhythm": "nhịp độ",
     "room": "chỗ trống",
     "whether": "liệu",
-    "within": "trong vòng"
+    "within": "trong vòng",
+    "Loading…": "Đang tải…"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41274,6 +41308,7 @@
     "rhythm": "节奏",
     "room": "空间",
     "whether": "是否",
-    "within": "以内"
+    "within": "以内",
+    "Loading…": "加载中…"
   }
 }

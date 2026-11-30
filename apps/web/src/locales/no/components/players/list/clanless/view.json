@@ -12,6 +12,6 @@
     "language": "{count} {language}-spillere uten klan"
   },
   "method": {
-    "listed": "Listen har alle kontoer uten klan som har minst {battles} kamper totalt og {recent} de siste 30 dagene. Når du er logget ut, er de rangert etter vurdering. Når du er logget inn, ser alle medlemmer av en klan listen rangert for den klanen."
+    "listed": "Listen har alle kontoer uten klan som har minst {battles} kamper totalt og {recent} de siste 30 dager, pluss alle som har forlatt en klan de siste {left} dager og har spilt siden. Når du er logget ut, er den rangert etter vurdering. Når du er logget inn, ser alle medlemmer av en klan den rangert for den klanen."
   }
 }

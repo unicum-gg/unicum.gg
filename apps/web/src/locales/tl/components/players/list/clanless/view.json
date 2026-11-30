@@ -12,6 +12,6 @@
     "language": "{count} mga manlalaro ng {language} na walang klano"
   },
   "method": {
-    "listed": "May hawak ang listahan ng bawat account na walang klano na may hindi bababa sa {battles} sa kabuuan at {recent} sa nakalipas na 30 araw. Kapag naka-sign out, naka-ranggo ito ayon sa rating. Kapag naka-sign in, makikita ito ng bawat miyembro ng klano na naka-ranggo para sa klanong iyon."
+    "listed": "Ang listahan ay may hawak ng bawat account na walang klano, na may hindi bababa sa {battles} mga laban sa kabuuan at {recent} laban kamakailan sa nakalipas na 30 araw, dagdag ang sinuman na umalis sa isang klano sa nakalipas na {left} mga araw at naglaro mula noon. Kapag hindi nakapirma, naka-ranked ito ayon sa rating. Kapag nakapirma, nakikita ito ng sinumang miyembro ng klano na naka-ranked para sa klano na iyon."
   }
 }

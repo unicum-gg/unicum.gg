@@ -12,6 +12,6 @@
     "language": "{count} giocatori di {language} senza clan"
   },
   "method": {
-    "listed": "La lista contiene ogni account senza clan che ha almeno {battles} battaglie in totale e {recent} negli ultimi 30 giorni. Senza aver effettuato l’accesso, è classificata per valutazione. Dopo aver effettuato l’accesso, ogni membro di un clan la vede classificata per quel clan."
+    "listed": "La lista detiene ogni account senza clan che abbia almeno {battles} battaglie totali e {recent} negli ultimi 30 giorni, più chiunque abbia lasciato un clan negli ultimi {left} giorni e abbia giocato da allora. Se non hai effettuato l’accesso, è classificata per valutazione. Dopo aver effettuato l’accesso, ogni membro di un clan la vede classificata per quel clan."
   }
 }

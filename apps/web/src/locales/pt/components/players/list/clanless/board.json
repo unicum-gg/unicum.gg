@@ -11,5 +11,6 @@
   "empty": "Nenhum jogador corresponde a este filtro.",
   "left-clan": "Saiu do clã",
   "never-in-clan": "Nunca esteve em um clã",
-  "clan-battles": "Batalhas de clã"
+  "clan-battles": "Batalhas de clã",
+  "loading": "Carregando…"
 }

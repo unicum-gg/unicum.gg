@@ -12,6 +12,6 @@
     "language": "{count} {language} spēlētāji bez klana"
   },
   "method": {
-    "listed": "Sarakstā ir katrs konts bez klana, kuram kopā ir vismaz {battles} kaujas un pēdējo 30 dienu laikā {recent} kaujas. Bez pieteikšanās tas tiek ranžēts pēc vērtējuma. Piesakoties, ikviens klana biedrs to redz ranžētu šim klanam."
+    "listed": "Sarakstā vietu ieņem ikviens konts bez klana, kam kopā ir vismaz {battles} kaujas un pēdējās 30 dienās {recent} kaujas, plus ikviens, kurš izgāja no klana pēdējās {left} dienas un kopš tā laika ir spēlējis. Ja neesat pieteicies, saraksts ir ranžēts pēc vērtējuma. Ja esat pieteicies, ikviens klana biedrs redz to ranžētu savam klanam."
   }
 }

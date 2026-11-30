@@ -12,6 +12,6 @@
     "language": "{count} graczy posługujących się językiem {language}, bez klanu"
   },
   "method": {
-    "listed": "Lista zawiera każde konto bez klanu, które ma łącznie co najmniej {battles} bitew oraz co najmniej {recent} w ciągu ostatnich 30 dni. Po wylogowaniu lista jest uporządkowana według oceny. Po zalogowaniu każdy członek klanu widzi ją uporządkowaną dla tego klanu."
+    "listed": "Lista posiada każde konto bez klanu, które ma co najmniej {battles} bitew łącznie i {recent} w ciągu ostatnich 30 dni, plus każdego, kto wyszedł z klanu w ciągu ostatnich {left} dni i od tego czasu ma rozegrane bitwy. Po wylogowaniu lista ma charakter rankingowy według oceny. Po zalogowaniu każdy członek klanu widzi ją w rankingu tego klanu."
   }
 }

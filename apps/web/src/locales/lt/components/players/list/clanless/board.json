@@ -11,5 +11,6 @@
   "empty": "Nė vienas žaidėjas neatitinka šio filtro.",
   "left-clan": "Išėjo iš klano",
   "never-in-clan": "Niekada nebuvo klane",
-  "clan-battles": "Klano mūšiai"
+  "clan-battles": "Klano mūšiai",
+  "loading": "Kraunama…"
 }

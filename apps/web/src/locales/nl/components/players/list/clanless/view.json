@@ -12,6 +12,6 @@
     "language": "{count} {language}-spelers zonder clan"
   },
   "method": {
-    "listed": "De lijst bevat elk account zonder clan met minstens {battles} gevechten in totaal en {recent} in de afgelopen 30 dagen. Uitgelogd wordt de lijst gerangschikt op beoordeling. Ingelogd ziet elk lid van een clan de lijst gerangschikt voor die clan."
+    "listed": "De lijst heeft elk account zonder clan dat in totaal minstens {battles} gevechten en {recent} in de afgelopen 30 dagen heeft, plus iedereen die in de afgelopen {left} dagen een clan heeft verlaten en sindsdien heeft gespeeld. Uitgelogd wordt de lijst gerangschikt op beoordeling. Ingelogd ziet elk lid van een clan de lijst gerangschikt voor die clan."
   }
 }

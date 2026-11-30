@@ -11,5 +11,6 @@
   "empty": "Žiadny hráč nezodpovedá tomuto filtru.",
   "left-clan": "Opustil klan",
   "never-in-clan": "Nikoli v klane",
-  "clan-battles": "Klanske bitke"
+  "clan-battles": "Klanske bitke",
+  "loading": "Nalaganje…"
 }

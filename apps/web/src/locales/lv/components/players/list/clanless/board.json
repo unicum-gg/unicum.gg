@@ -11,5 +11,6 @@
   "empty": "Neviens spēlētājs neatbilst šim filtram.",
   "left-clan": "Izgāja no klana",
   "never-in-clan": "Nekad nav bijis klanā",
-  "clan-battles": "Klanu kaujas"
+  "clan-battles": "Klanu kaujas",
+  "loading": "Notiek ielāde…"
 }

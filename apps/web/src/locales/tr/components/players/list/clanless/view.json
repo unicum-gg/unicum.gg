@@ -12,6 +12,6 @@
     "language": "Klanı olmayan {count} {language} oyuncusu"
   },
   "method": {
-    "listed": "Liste, toplamda en az {battles} savaşı ve son 30 günde {recent} savaşı bulunan klanı olmayan her hesaba sahiptir. Oturum kapalıyken puana göre sıralanır. Oturum açıkken, bir klanın her üyesi listeyi o klan için sıralanmış olarak görür."
+    "listed": "Liste, toplamda en az {battles} savaşı ve son 30 gün içinde {recent} savaşı bulunan klanı olmayan her hesabı, ayrıca son {left} gün içinde bir klandan ayrılmış ve o zamandan beri oynamış herkesi içerir. Oturum açılmadığında puana göre sıralanır. Oturum açıldığında, bir klanın herhangi bir üyesi listeyi o klana göre sıralanmış şekilde görür."
   }
 }

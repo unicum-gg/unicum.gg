@@ -11,5 +11,6 @@
   "empty": "Mikään pelaaja ei vastaa tätä suodatinta.",
   "left-clan": "Poistui klaanista",
   "never-in-clan": "Ei ole koskaan kuulunut klaaniin",
-  "clan-battles": "Klaanin taistelut"
+  "clan-battles": "Klaanin taistelut",
+  "loading": "Ladataan…"
 }

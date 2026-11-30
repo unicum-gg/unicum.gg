@@ -12,6 +12,6 @@
     "language": "{count} jugadores de {language} sin clan"
   },
   "method": {
-    "listed": "La lista tiene todas las cuentas sin clan que tienen al menos {battles} batallas en total y {recent} en los últimos 30 días. Sin iniciar sesión, se clasifica por valoración. Al iniciar sesión, cualquier miembro de un clan la ve clasificada para ese clan."
+    "listed": "La lista tiene todas las cuentas sin clan que tienen al menos {battles} batallas en total y {recent} batallas en los últimos 30 días, más cualquiera que haya quedado ausente de un clan en los últimos {left} días y haya jugado desde entonces. Sin iniciar sesión, se clasifica por valoración. Al iniciar sesión, cualquier miembro de un clan la ve clasificada para ese clan."
   }
 }

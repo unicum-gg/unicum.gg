@@ -12,6 +12,6 @@
     "language": "{count} {language}-Spieler ohne Clan"
   },
   "method": {
-    "listed": "Die Liste enthält jedes Konto ohne Clan mit mindestens {battles} Gefechten insgesamt und {recent} in den letzten 30 Tagen. Abgemeldet wird die Liste nach Wertung gewertet. Angemeldet sieht jedes Mitglied eines Clans die Liste nach der Eignung für diesen Clan gewertet."
+    "listed": "Die Liste hält jedes Konto ohne Clan mit mindestens {battles} Gefechten insgesamt und {recent} über die letzten 30 Tage sowie jeden, der in den letzten {left} Tagen einen Clan verlassen hat und danach gespielt hat. Ohne Anmeldung ist sie nach Wertung gewertet. Angemeldet sieht jedes Mitglied eines Clans sie nach diesem Clan gewertet."
   }
 }

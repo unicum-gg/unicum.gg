@@ -12,6 +12,6 @@
     "language": "{count} igrača koji govore jezik {language} bez klana"
   },
   "method": {
-    "listed": "Lista sadrži svaki račun bez klana koji ima najmanje {battles} bitki ukupno i {recent} u posljednjih 30 dana. Kada nisi prijavljen, rangirano je prema rejtingu. Kada si prijavljen, svaki član klana vidi rangirano za taj klan."
+    "listed": "Lista drži svaki račun bez klana koji ima najmanje {battles} bitki ukupno i {recent} u posljednjih 30 dana, plus bilo koga ko je napustio klan u posljednjih {left} dana i od tada igrao. Ako niste prijavljeni, lista je rangirana prema rejtingu. Ako ste prijavljeni, svaki član klana vidi listu rangiranu za taj klan."
   }
 }

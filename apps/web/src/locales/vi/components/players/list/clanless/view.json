@@ -12,6 +12,6 @@
     "language": "{count} người chơi nói {language} không có Clan"
   },
   "method": {
-    "listed": "Danh sách giữ mọi tài khoản không có Clan có ít nhất {battles} trận đấu tổng cộng và {recent} trận đấu trong 30 ngày qua. Khi chưa đăng nhập, danh sách được xếp hạng theo chỉ số đánh giá. Khi đã đăng nhập, mọi thành viên của Clan sẽ thấy danh sách được xếp hạng cho Clan đó."
+    "listed": "Danh sách sở hữu mọi tài khoản không thuộc Clan có ít nhất {battles} trận đấu tổng cộng và {recent} trận đấu trong 30 ngày gần đây, cộng với bất kỳ ai đã thoát Clan trong {left} ngày qua và đã chơi kể từ đó. Khi chưa Đăng nhập, danh sách được xếp hạng theo chỉ số đánh giá. Khi Đăng nhập, mọi thành viên của một Clan sẽ thấy danh sách được xếp hạng cho Clan đó."
   }
 }

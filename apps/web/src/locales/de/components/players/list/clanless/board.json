@@ -11,5 +11,6 @@
   "empty": "Kein Spieler entspricht diesem Filter.",
   "left-clan": "Clan desertiert",
   "never-in-clan": "Nie in einem Clan",
-  "clan-battles": "Clangefechte"
+  "clan-battles": "Clangefechte",
+  "loading": "Wird geladen…"
 }

@@ -11,5 +11,6 @@
   "empty": "이 필터와 일치하는 플레이어가 없습니다.",
   "left-clan": "클랜 퇴장",
   "never-in-clan": "클랜 소속 없음",
-  "clan-battles": "클랜 전투"
+  "clan-battles": "클랜 전투",
+  "loading": "로드 중…"
 }

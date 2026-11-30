@@ -12,6 +12,6 @@
     "language": "{count} играча на језику {language} без клана"
   },
   "method": {
-    "listed": "Листа садржи сваки nalog без клана који има најмање {battles} битака укупно и {recent} у последњих 30 dana. Када ниси пријављен, рангирање се врши према рејтингу. Када си пријављен, сваки члан клана види листу рангирану за тај клан."
+    "listed": "Lista drži svaki nalog bez клана koji ima najmanje {battles} bitke ukupno i {recent} nedavnih bitaka tokom poslednjih 30 dana, plus bilo ko ko je otišao iz клана tokom poslednjih {left} дана i od tada je одиграно. Kada niste prijavljeni, lista je рангирана prema рејтингу. Kada ste prijavljeni, svaki члан клана vidi listu рангирану za taj клан."
   }
 }

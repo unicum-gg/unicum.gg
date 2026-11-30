@@ -11,5 +11,6 @@
   "empty": "Nijedan igrač ne odgovara ovom filteru.",
   "left-clan": "Preostali klan",
   "never-in-clan": "Nikad u klanu",
-  "clan-battles": "Klanovske bitke"
+  "clan-battles": "Klanovske bitke",
+  "loading": "Učitavanje…"
 }

@@ -11,5 +11,6 @@
   "empty": "Egyetlen játékos sem felel meg ennek a szűrőnek.",
   "left-clan": "Távozott a klánból",
   "never-in-clan": "Soha nem volt klánban",
-  "clan-battles": "Kláncsaták"
+  "clan-battles": "Kláncsaták",
+  "loading": "Betöltés…"
 }

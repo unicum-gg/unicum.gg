@@ -11,5 +11,6 @@
   "empty": "Ingen spillere matcher dette filter.",
   "left-clan": "Forlod klan",
   "never-in-clan": "Aldrig i en klan",
-  "clan-battles": "Klankampe"
+  "clan-battles": "Klankampe",
+  "loading": "Indlæser…"
 }

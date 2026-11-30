@@ -12,6 +12,6 @@
     "language": "{count} hráčů používajících jazyk {language} bez klanu"
   },
   "method": {
-    "listed": "Seznam obsahuje každý účet bez klanu, který má celkem alespoň {battles} bitev a za posledních 30 dní alespoň {recent} bitev. Po odhlášení je pořadí podle hodnocení. Po přihlášení ho každý člen klanu vidí seřazené pro svůj klan."
+    "listed": "Seznam drží každý účet bez klanu, který má celkem alespoň {battles} bitev a {recent} za posledních 30 dní, plus kohokoli, kdo odešel z klanu během posledních {left} dní a od té doby hrál. Po odhlášení je hodnocen podle hodnocení. Po přihlášení ho každý člen klanu vidí hodnocený pro daný klan."
   }
 }

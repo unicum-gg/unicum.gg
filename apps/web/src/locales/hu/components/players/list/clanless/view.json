@@ -12,6 +12,6 @@
     "language": "{count} {language} nyelvű, klán nélküli játékos"
   },
   "method": {
-    "listed": "A lista minden olyan klán nélküli fiókot tartalmaz, amelynek legalább {battles} csatája van összesen, és {recent} csatája az elmúlt 30 napban. Kijelentkezve a lista értékelés szerint rangsorolt. Bejelentkezve bármely klán tagja az adott klán számára rangsorolva látja."
+    "listed": "A lista minden olyan klán nélküli fiókot tartalmaz, amely összesen legalább {battles} csatát és az elmúlt 30 napban legalább {recent} csatát játszott, plusz bárkit, aki az elmúlt {left} napban távozott egy klánból, és azóta játszott. Kijelentkezve a lista az értékelés alapján rangsorolt. Bejelentkezve bármely klán tagja az adott klán szerint rangsorolva látja a listát."
   }
 }
