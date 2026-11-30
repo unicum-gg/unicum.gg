@@ -12,7 +12,7 @@
     "title": "World of Tanks tankų specifikacijos ({region}), palyginkite kiekvieną transporto priemonę",
     "description": "Palyginkite kiekvieno World of Tanks tanko regione {region} specifikacijas: žalą per minutę, pramušimą, šarvus, matymo nuotolį ir mobilumą. Rikiuokite ir filtruokite pagal lygį, tautą, klasę ir vaidmenį.",
     "heading": "Tankas <accent>specifikacijos</accent>",
-    "og-title": "Tankų charakteristikos",
+    "og-title": "Tankų specifikacijos",
     "og-subtitle": "Kiekvienos transporto priemonės šaunamoji galia, šarvai ir mobilumas ({region})"
   },
   "economics": {

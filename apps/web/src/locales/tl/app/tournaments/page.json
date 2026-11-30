@@ -5,5 +5,6 @@
   "no-live": "Araw-araw ginaganap ang mga torneo sa {region},",
   "title": "{tournaments} sa World of Tanks",
   "what-you-find": "mula sa mga 1v1 ladder na naglalaro para sa gold hanggang sa mga kampeonato ng klano na naglalaro para sa pera. Buong mga bracket at score, bawat koponan kasama ang talaan nito, at ang panig kung saan nagsimula ang bawat isa, mapa kada mapa.",
+  "meta-title": "{tournaments} ng World of Tanks ({region})",
   "og-subtitle": "Mga bracket, roster at mga resulta sa {region}"
 }
