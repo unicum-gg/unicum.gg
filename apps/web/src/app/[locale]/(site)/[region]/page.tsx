@@ -4,6 +4,8 @@ import { HomePage } from "@/components/home/home-page";
 import ROUTES from "@/constants/routes";
 import { isRegion, Region } from "@unicum.gg/wargaming";
 import { withDictionaries } from "@/components/dictionaries";
+import type { Metadata } from "next";
+import { homeMetadata } from "@/lib/home-metadata";
 
 
 
@@ -27,6 +29,16 @@ export const revalidate = 600;
 
 export async function generateStaticParams() {
   return [Region.NA, Region.ASIA].map((region) => ({ region }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; region: string }>;
+}): Promise<Metadata> {
+  const { locale, region } = await params;
+  if (!isRegion(region)) return {};
+  return homeMetadata(region, locale);
 }
 
 async function Page({
