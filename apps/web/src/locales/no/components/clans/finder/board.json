@@ -11,7 +11,7 @@
   "empty": "Ingen klan samsvarer med dette filteret.",
   "median-rating": "Median {metric}",
   "median-wr": "Median WR",
-  "apply": "Bruk for å bli med",
+  "apply": "Be om å bli med",
   "apply-tip": "Åpner klanens side på Wargaming-portalen, der søknaden blir sendt.",
   "median-tip": "Medianen for klanens aktive medlemmer, det vil si disse som har minst {battles} kamper i løpet av de siste 30 dager. Klanens egen side viser et gjennomsnitt av hele lagoppstillingen, vektet etter kamper, så tallene er forskjellige."
 }

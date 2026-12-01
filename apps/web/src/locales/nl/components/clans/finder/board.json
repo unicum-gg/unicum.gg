@@ -11,7 +11,7 @@
   "empty": "Geen enkele clan voldoet aan dit filter.",
   "median-rating": "Mediaan {metric}",
   "median-wr": "Mediaan WR",
-  "apply": "Toepassen om deel te nemen",
+  "apply": "Verzoek om deel te nemen",
   "apply-tip": "Opent de pagina van de clan op het Wargaming-portaal, waar de aanvraag wordt verzonden.",
   "median-tip": "De mediaan van de actieve leden van de clan, die minstens {battles} gevechten hebben gevoerd in de afgelopen 30 dagen. De eigen pagina van de clan toont een gemiddelde van de gehele selectie, gewogen op basis van gevechten, dus de cijfers verschillen."
 }

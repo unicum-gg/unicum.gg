@@ -11,7 +11,7 @@
   "empty": "Żaden klan nie pasuje do tego filtra.",
   "median-rating": "Mediana {metric}",
   "median-wr": "Mediana WR",
-  "apply": "Zastosuj i dołącz",
+  "apply": "Poproś o dołączenie",
   "apply-tip": "Otwórz stronę klanu w portalu Wargaming, gdzie wysłano zgłoszenie.",
   "median-tip": "Mediana aktywnych członków klanu, czyli tych, którzy rozegrali co najmniej {battles} bitew w ciągu ostatnich 30 dni. Strona klanu pokazuje średnią całego składu ważoną liczbą bitew, dlatego statystyki się różnią."
 }
