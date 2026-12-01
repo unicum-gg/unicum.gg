@@ -1,5 +1,6 @@
 // Co-located response schema (`.api.ts` suffix is load-bearing for the generator).
 import { z } from "zod";
+import { regionPath } from "@/services/openapi/schemas";
 
 const modUsageDay = z.object({
   day: z.string().meta({ description: "UTC day, YYYY-MM-DD." }),
@@ -31,7 +32,7 @@ export const ModUsageResponse = z
     regions: z
       .array(
         z.object({
-          region: z.enum(["eu", "na", "asia"]),
+          region: regionPath,
           users: z.number(),
           battles: z.number(),
           activeMonth: z.number(),
