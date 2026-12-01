@@ -1,0 +1,13 @@
+{
+  "go-region": "Avaa alueen {region} lista",
+  "go-finder": "Hae sen sijaan klaania",
+  "finder": {
+    "other-region": "Tilisi on alueella {region}, joten näitä klaaneja ei voi sijoittaa sinua varten.",
+    "untracked": "Meillä ei ole vielä tietoja tilistäsi. Avaa profiilisi kerran ja tule sitten takaisin."
+  },
+  "clanless": {
+    "other-region": "Tilisi on alueella {region}, joten näitä pelaajia ei voi sijoittaa klaaniasi varten.",
+    "untracked": "Meillä ei ole vielä tietoja tilistäsi. Avaa profiilisi kerran ja tule sitten takaisin.",
+    "no-clan": "Et kuulu klaaniin, jolla on aktiivisia jäseniä, joten näitä pelaajia ei ole mahdollista sijoittaa."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "World of Tanks {calendar}",
+  "calendar": "Eventkalender",
+  "intro": "Alle offiziellen {label}-Ereignisse, Turniere, Livestreams, Angebote, Gefechtspass-Saisons und Aktualisierungen, in deiner Zeitzone, aus den eigenen Kalendern von Wargaming gelesen und beibehalten, nachdem sie entfernt wurden.",
+  "recorded-since": "Bis {date} zurück.",
+  "event-description": "Ein offizielles Ereignis von {label}, das im Spiel stattfindet."
+}

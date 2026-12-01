@@ -1,4 +1,6 @@
 {
   "title": "A World of Tanks pályaváltozásai ({region}), átdolgozások frissítésenként",
-  "description": "{name}, {region}: hírfolyam a World of Tanks összes pályaváltozásáról: átméretezett játékterületek, áthelyezett bázisok és kezdőpontok, hozzáadott és eltávolított játékmódok és pályák, frissítésről frissítésre, közvetlenül a játékkliensből."
+  "description": "{name}, {region}: hírfolyam a World of Tanks összes pályaváltozásáról: átméretezett játékterületek, áthelyezett bázisok és kezdőpontok, hozzáadott és eltávolított játékmódok és pályák, frissítésről frissítésre, közvetlenül a játékkliensből.",
+  "og-title": "Térképmódosítások",
+  "og-subtitle": "{region} pályaátdolgozásai, frissítésről frissítésre"
 }

@@ -1,0 +1,6 @@
+{
+  "trigger": "Obavještenja",
+  "trigger-unread": "Obavještenja, {count} nepročitanih",
+  "title": "Obavještenja",
+  "empty": "Još ništa. Ovdje ćete biti obaviješteni kada vaš komentar bude objavljen i kada neko ostavi komentar na jednom od vaših snimaka."
+}

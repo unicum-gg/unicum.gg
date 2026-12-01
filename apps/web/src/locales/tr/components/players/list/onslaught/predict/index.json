@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Bu sezonda oynanan savaşlar",
     "battles-hint": "Mod açıldığından beri senin için sayılan savaşlar.",
-    "points": "Reyting puanı",
+    "points": "Derecelendirme puanları",
     "points-hint": "{champion}, bu liderlik tablosunun en altı olan {entry} puanından başlıyor.",
     "pace": "Buradan sonra günde savaşlar",
     "pace-hint": "Sezon sona erene kadar ne kadar oynamayı planladığın.",

@@ -3,5 +3,6 @@
   "clan": "Klan",
   "total": "Ukupno",
   "came-from": "Došao je od",
-  "no-previous-clan-history-recorded": "За тренутни састав није забележена историја претходних кланова."
+  "no-previous-clan-history-recorded": "За тренутни састав није забележена историја претходних кланова.",
+  "no-match": "Ниједан клан не одговара овим филтерима."
 }

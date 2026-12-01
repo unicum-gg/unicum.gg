@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktiiviset pelaajat, joiden <accent>klaani</accent> puuttuu",
+    "language": "{language}-kieliset pelaajat, joiden <accent>klaani</accent> puuttuu"
+  },
+  "intro": {
+    "all": "Alueen {region} pelaajat, jotka pelaavat joka viikko eivätkä kuulu klaaniin. Merkki sisään, niin heidät sijoitetaan sen mukaan, kuinka hyvin he sopivat klaaniisi.",
+    "language": "Alueen {region} pelaajat, joilla ei ole klaania ja joiden aiemmissa klaaneissa puhuttiin kieltä {language}. Merkki sisään, niin heidät sijoitetaan sen mukaan, kuinka hyvin he sopivat klaaniisi."
+  },
+  "board": {
+    "all": "{count} pelaajaa, joilla ei ole klaania",
+    "language": "{count} kieltä {language} puhuvaa pelaajaa, joilla ei ole klaania"
+  },
+  "method": {
+    "listed": "Lista pitää hallussaan kaikki tilit, joilla ei ole klaania ja joilla on vähintään {battles} taistelua yhteensä sekä {recent} taistelua viimeisten 30 päivän aikana, plus kuka tahansa, joka poistui klaanista viimeisten {left} päivän aikana ja on pelannut sen jälkeen. Kirjautumatta lista on rankattu arvosanan mukaan. Kirjautuneena kuka tahansa klaanin jäsen näkee sen rankattuna kyseisen klaanin mukaan."
+  }
+}

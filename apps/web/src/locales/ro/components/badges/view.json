@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Clasamentul {board}",
-  "carried-beside-a-clan-tag": "Purtată lângă eticheta unui clan. O emblemă de rang reprezintă un loc într-o competiție: numărul indică locul, iar culoarea arată clasamentul. Ratingurile nu oferă astfel de embleme, deoarece un clan nu câștigă pentru că are un WN8 mare.",
+  "carried-beside-a-clan-tag": "Este purtată lângă eticheta unui clan. O insignă de rang reprezintă un loc într-o competiție: numărul de pe ea este locul, iar culoarea indică clasamentul. Evaluările nu câștigă nicio insignă, deoarece faptul că ai un WN8 ridicat nu este ceva ce câștigă un clan.",
   "clan-badges": "Insigne clan",
   "clan-board": {
     "name": "{board}, top {rank}",
     "how": "Un loc în top {rank} al clasamentului {board}. Este păstrat cât timp clanul ocupă locul și pierdut când nu îl mai ocupă."
   },
-  "clan-overflow": "Un clan care ocupă mai mult de trei locuri grupează restul într-o emblemă {plus}, începând cu cel mai bun, astfel încât eticheta să rămână lizibilă. Trecerea cursorului peste ea le afișează numele.",
+  "clan-overflow": "Un clan care menține mai mult de trei locuri pliază restul într-o insignă {plus}, începând cu cel mai bun, astfel încât eticheta să rămână lizibilă. La trecerea cursorului peste ea, sunt afișate numele lor.",
   "featured-tournament-winner": {
     "name": "Câștigător al turneului recomandat",
     "how": "La fel, câștigată la un eveniment marcat de Wargaming ca recomandat. Aur în loc de oțel, exact ca în secțiunea jucătorului."
@@ -24,11 +24,11 @@
     "how": "A ocupat un loc în limita Legend a sezonului, care este o poziție, nu un scor: există doar un anumit număr de astfel de locuri simultan, iar pragul este evaluat în raport cu sezonul în care locul a fost ocupat. Violet în loc de albastru-oțel, culoarea cu care clasamentul însuși afișează Legend."
   },
   "player-badges": "Insigne jucător",
-  "player-overflow": "Un jucător care poartă mai mult de trei insigne grupează restul într-o emblemă {plus}, în ordinea de mai sus, astfel încât porecla să rămână lizibilă într-un tabel. Trecerea cursorului peste ea îi afișează numele, iar fiecare insignă păstrează linkul propriu.",
+  "player-overflow": "Un jucător care poartă mai mult de trei insigne pliază restul într-o insignă {plus}, în ordinea de mai sus, astfel încât un nume să rămână lizibil într-un tabel. La trecerea cursorului peste ea, sunt afișate numele lor, iar fiecare păstrează linkul pe care îl avea insigna proprie.",
   "ranked-standings": "clasamente rankate",
   "streamer": {
     "name": "Streamer",
-    "how": "Un canal Twitch conectat la cont. Conectează Twitch din profilul propriu pentru confirmare, iar emblema va trimite la canal. Arată dacă ești live sau nu."
+    "how": "Un canal Twitch asociat contului. Conectează Twitch din propriul profil pentru a-l confirma, iar insigna va conține un link către canalul tău. Ea arată dacă ești live sau nu."
   },
   "streamer-who-is-on-air": "Un streamer care este live poartă și o etichetă roșie LIVE. Aceasta nu se câștigă și nu se păstrează: apare când începe transmisia și dispare când se termină, astfel că nu este niciodată grupată.",
   "support-subscription": "asistență pentru abonament",
@@ -36,6 +36,18 @@
     "name": "Suportator"
   },
   "supporter-note": "Un {link} activ, păstrat public. Suportatorii care aleg să rămână anonimi nu poartă nicio insignă, la alegerea lor, iar o donație unică nu poartă niciuna. Insigna arată că acest cont finanțează site-ul în acest moment.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Susținător de bronz"
+    },
+    "silver": {
+      "name": "Susținător de argint"
+    },
+    "gold": {
+      "name": "Susținător de aur"
+    },
+    "how": "Insigna de susținător dintr-un metal propriu, purtată după ce susținerea curentă a durat {months} luni. Se schimbă automat pe măsură ce trec lunile, iar la trecerea cursorului peste ea este afișat de cât timp există."
+  },
   "the-marks-a-player-or": "Emblemele pe care un jucător sau clan le poate purta pe {NAME}, ce spune fiecare și exact ce trebuie făcut pentru a o obține.",
   "tournament-winner": {
     "name": "Câștigător de turneu",

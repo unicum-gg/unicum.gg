@@ -266,6 +266,10 @@ export interface TopBattle {
   onslaughtBestTier: string | null;
   onslaughtBestRank: number | null;
   onslaughtSeasons: number;
+  /** For a replay in the catalogue: how often its page was opened and its file
+   * downloaded. Absent wherever the battle is not a replay of the catalogue. */
+  views?: number;
+  downloads?: number;
 }
 
 /** How many players and battles one mode holds for a vehicle, whoever they
@@ -286,6 +290,9 @@ export interface LoadoutModeBreakdown {
 export interface TopPlayer {
   nickname: string;
   accountId: number;
+  /** The vehicle their latest recorded battle, and the career beside it, are
+   * on: the tab's own, or a twin when the reader asked for them. */
+  tankId: number;
   clanTag: string | null;
   clanColor: string | null;
   isVerified: boolean;

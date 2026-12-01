@@ -13,5 +13,6 @@
   "offline": "Nedkopplad skärm",
   "offline-hint": "Visas på din kanal när du inte streamar.",
   "offline-qr": "Nedkopplad skärm med en QR-kod",
-  "offline-qr-hint": "Samma med en skanningsbar QR-kod. Använd den bara på den här skärmen, inne i videoströmmen gör komprimeringen en QR-kod oläslig."
+  "offline-qr-hint": "Samma med en skanningsbar QR-kod. Använd den bara på den här skärmen, inne i videoströmmen gör komprimeringen en QR-kod oläslig.",
+  "og-subtitle": "Streamöverlägg, panel och nedkopplad skärm"
 }

@@ -1,0 +1,17 @@
+{
+  "heading": "Toppklaner i <accent>{mode}</accent>",
+  "intro": "Wargaming rankar endast spelare i {mode}. Den här topplistan grupperar ställningarna för {region} efter klan: varje spelare räknas för den klan som spelaren representerade på säsongens topplista.",
+  "board": "{count} klaner med en rankad spelare",
+  "coverage": "{inClan} av de {ranked} rankade spelarna spelade säsongen i en klan.",
+  "empty": "Ingen på den här säsongens topplista spelade den i en klan.",
+  "no-season": "Ingen säsong har registrerats för den här servern ännu.",
+  "place": "#",
+  "clan": "Klan",
+  "ranked": "Rankade spelare",
+  "ranked-hint": "Klanens spelare på säsongens topplista, {legend} och {champion} tillsammans. Topplistan rankar klaner efter detta, sedan efter hur många av dem som är {legend}.",
+  "avg-rating": "Genomsnittliga rankningspoäng",
+  "avg-rating-hint": "Genomsnittet av betygspoängen för klanens rankade spelare.",
+  "battles": "Strider",
+  "best-player": "Bästa spelare",
+  "no-match": "Ingen klan på topplistan matchar dessa filter."
+}

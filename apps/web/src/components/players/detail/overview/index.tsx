@@ -28,7 +28,7 @@ import {
 import { PlayerStatsTable } from "@/components/players/detail/overview/stats-table";
 import { PlayerPercentile } from "@/components/players/detail/overview/percentile";
 import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-select";
-import { StatsPeriodSelect } from "@/components/stats-period-select";
+import { StatWindowPeriodSelect } from "@/components/stat-window/period-select";
 import { TanksLiftDrag } from "@/components/players/detail/overview/tanks-lift-drag";
 import { styles } from "@/lib/styles";
 import type {
@@ -139,14 +139,17 @@ export function OverallTab({
             {t("stats-title", { nickname })}
             {/* Phone-only: the table has room for the stat names and one
                 column of figures, and this is which one. */}
-            <StatsPeriodSelect />
+            <StatWindowPeriodSelect />
           </PanelTitle>
         </PanelHeader>
         <PanelContent className="p-0">
           <PlayerStatsTable
+            region={region}
+            nickname={nickname}
             current={current}
             periods={periods}
             derived={derived}
+            tanksHref={tanksHref}
           />
         </PanelContent>
         {/* Under the numbers rather than beside them: it says nothing new about
@@ -164,6 +167,18 @@ export function OverallTab({
               [RatingMetric.Wnx]: derived.wnx.total,
               [RatingMetric.Pr]: current.globalRating,
               [RatingMetric.Wtr]: current.wtr,
+            }}
+            recent={{
+              battles: periods.d30?.battles ?? 0,
+              winrate:
+                periods.d30 && periods.d30.battles > 0
+                  ? periods.d30.wins / periods.d30.battles
+                  : null,
+              ratings: {
+                [RatingMetric.Wn7]: derived.wn7.d30,
+                [RatingMetric.Wn8]: derived.wn8.d30,
+                [RatingMetric.Wnx]: derived.wnx.d30,
+              },
             }}
           />
         </PanelContent>

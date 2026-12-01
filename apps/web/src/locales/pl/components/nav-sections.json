@@ -34,12 +34,19 @@
       "description": "Kto posiada najwięcej dział z trzema odznakami"
     },
     "players-maneuvers": {
+      "label": "Gracze {maneuvers}",
       "description": "Klasyfikacja Punktów sławy w wydarzeniu Twierdza"
     },
     "clans-maneuvers": {
+      "label": "Klany {maneuvers}",
       "description": "Klasyfikacja klanów w wydarzeniu Twierdza"
     },
+    "clans-onslaught": {
+      "label": "Klany w trybie {onslaught}",
+      "description": "Klany z największą liczbą graczy w rankingu"
+    },
     "players-onslaught": {
+      "label": "Gracze w trybie {onslaught}",
       "description": "Drabinka rankingowa w trybie Natarcie"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Najlepsi gracze",
       "description": "Klasyfikacja graczy wszech czasów"
     },
+    "battles": {
+      "label": "Bitwy",
+      "description": "Bitwy i powtórki udostępnione przez graczy"
+    },
     "players-rampage": {
       "description": "Kto zajął najwyższe miejsce w Rozwałce."
+    },
+    "players-clanless": {
+      "label": "Gracze bez klanu",
+      "description": "Aktywni gracze szukający klanu, dopasowani do Twojego"
+    },
+    "clan-finder": {
+      "label": "Wyszukiwarka klanów",
+      "description": "Klany z miejscem dla Ciebie, uszeregowane według dopasowania"
     }
   }
 }

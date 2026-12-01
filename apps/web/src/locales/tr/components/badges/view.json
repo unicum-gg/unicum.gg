@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "{board} Skor Tahtası",
-  "carried-beside-a-clan-tag": "Klan etiketinin yanında taşınır. Rütbe arması bir yarışmadaki yerdir: üzerindeki sayı o yeri, rengi ise hangi tabloyu gösterir. Puanlar hiçbir rozet kazandırmaz, çünkü WN8’de üst sıralarda olmak bir klanın kazandığı bir şey değildir.",
+  "carried-beside-a-clan-tag": "Klan etiketinin yanında taşınır. Rütbe rozeti bir yarışmadaki yerdir, üzerindeki sayı bu yeri, rengi ise hangi tabloya ait olduğunu gösterir. Derecelendirmeler rozet kazandırmaz, çünkü WN8’de üst sıralarda olmak bir klanın kazandığı bir şey değildir.",
   "clan-badges": "Klan rozetleri",
   "clan-board": {
     "name": "{board}, ilk {rank}",
     "how": "{board} tablosunda ilk {rank} içindeki bir yer. Klan o yeri koruduğu sürece tutulur, koruyamadığında kaybedilir."
   },
-  "clan-overflow": "Üçten fazla yer tutan bir klan, etiketi okunabilir kalsın diye geri kalanları en iyisi önce olacak şekilde {plus} armasında toplar. Üzerine gelindiğinde isimleri gösterilir.",
+  "clan-overflow": "Üçten fazla yer tutan bir klan, etiket okunabilir kalsın diye geri kalanı en iyiden başlayarak bir {plus} rozetinde toplar. Üzerine gelindiğinde adları gösterilir.",
   "featured-tournament-winner": {
     "name": "Öne çıkan turnuva kazananı",
     "how": "Aynısı, Wargaming’in öne çıkan olarak işaretlediği bir etkinlikte kazanılmıştır. Oyuncu tarafında olduğu gibi çelik yerine altın."
@@ -24,11 +24,11 @@
     "how": "Sezonun Legend kesim noktası içinde bir yer tutuldu. Bu bir puan değil, konumdur: aynı anda yalnızca belirli sayıda bulunur ve eşik, tutulduğu sezona göre değerlendirilir. Liderlik tablolarının Legend için kullandığı renk olan çelik mavisi yerine mor."
   },
   "player-badges": "Oyuncu rozetleri",
-  "player-overflow": "Üçten fazla rozet taşıyan bir oyuncu, tablo içinde takma ad okunabilir kalsın diye geri kalanları yukarıdaki sırayla bir {plus} armasında toplar. Üzerine gelindiğinde isimleri gösterilir ve her biri kendi arması gibi bağlantısını korur.",
+  "player-overflow": "Üçten fazla rozet taşıyan bir oyuncu, adı tabloda okunabilir kalsın diye geri kalanı yukarıdaki sırayla bir {plus} rozetinde toplar. Üzerine gelindiğinde adları gösterilir ve her biri kendi rozetinin bağlantısına yönlendirir.",
   "ranked-standings": "dereceli sıralamalar",
   "streamer": {
     "name": "Yayıncı",
-    "how": "Hesaba bağlı bir Twitch kanalı. Onaylamak için kendi profilinizde Twitch’i bağlayın. Arma kanalınıza bağlantı verir. Canlı olup olmadığınızı gösterir."
+    "how": "Hesaba bağlı bir Twitch kanalıdır. Onaylamak için kendi profilinizden Twitch’i bağlayın, rozet de kanalınıza bağlantı versin. Canlı olup olmadığınızı gösterir."
   },
   "streamer-who-is-on-air": "Yayında olan bir yayıncı ayrıca kırmızı CANLI etiketi taşır. Bu kazanılan veya korunan bir şey değildir: yayın başladığında görünür ve bittiğinde kaybolur, bu yüzden asla bir armanın içinde toplanmaz.",
   "support-subscription": "destekçi aboneliği",
@@ -36,6 +36,18 @@
     "name": "Destekçi"
   },
   "supporter-note": "Herkese açık tutulan aktif bir {link}. Anonim kalmayı seçen Destekçiler kendi tercihleriyle rozet taşımaz, tek seferlik bağışta da rozet yoktur. Rozet, hesabın şu anda siteyi finanse ettiğini gösterir.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Bronz destekçi"
+    },
+    "silver": {
+      "name": "Gümüş destekçi"
+    },
+    "gold": {
+      "name": "Altın destekçi"
+    },
+    "how": "Mevcut taahhüt {months} aydır devam ettiğinde takılan, kendine ait metal türündeki destekçi rozeti. Aylar geçtikçe kendi kendine değişir ve üzerine gelindiğinde ne kadar süredir bulunduğu gösterilir."
+  },
   "the-marks-a-player-or": "Bir oyuncunun veya klanın {NAME} üzerinde taşıyabileceği işaretler, her birinin anlattığı ve onu kazanmak için tam olarak gerekenler.",
   "tournament-winner": {
     "name": "Turnuva kazananı",

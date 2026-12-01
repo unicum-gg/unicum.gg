@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Iskalnik klanov: klany vo World of Tanks, ktoré naberajú členov v regióne {region}",
+    "description": "{name} uvádza každý klan z regiónu {region}, ktorý má priestor pre ďalšieho člena. Opisujú ho jeho aktívni členovia a klany sú hodnotené podľa toho, ako dobre sa k vám hodia: podľa hodnotenia, rytmu a jazyka.",
+    "og-title": "Iskalnik klanov"
+  },
+  "language": {
+    "title": "Iskalnik klanov: klany s jazykom {language}, ktoré naberajú členov v regióne {region}",
+    "description": "{name} uvádza každý klan z regiónu {region}, ktorý uvádza jazyk {language} a má priestor pre ďalšieho člena. Klany sú hodnotené podľa toho, ako dobre sa k vám hodia: podľa hodnotenia, rytmu a jazyka.",
+    "og-title": "Iskalnik klanov s jazykom {language}"
+  },
+  "og-subtitle": "Klany z regiónu {region} s priestorom pre vás"
+}

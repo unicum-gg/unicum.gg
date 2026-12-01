@@ -23,12 +23,11 @@
     "wtr": "Rating World of Tanks",
     "wn7": "WN7",
     "wn8": "WN8",
-    "wnx": "WNX"
+    "wnx": "WNX",
+    "vehicles": "Vehicule jucate"
   },
   "periods": {
-    "total": "Total",
-    "day": "Ultimele 24h",
-    "week": "Ultimele 7d",
-    "month": "Ultimele 30d"
-  }
+    "total": "Total"
+  },
+  "see-vehicles": "Deschide aceste vehicule în fila Tancuri"
 }

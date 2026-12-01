@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Buscar un <accent>clan</accent> que encaje contigo",
+    "language": "Buscar un <accent>clan</accent> de {language} que encaje contigo"
+  },
+  "intro": {
+    "all": "Clanes de {region} con espacio para uno más, descritos por los miembros que realmente juegan. Inicia sesión y se clasificarán según lo bien que encajen contigo.",
+    "language": "Clanes de {region} que declaran {language} y tienen espacio para uno más, descritos por los miembros que realmente juegan. Inicia sesión y se clasificarán según lo bien que encajen contigo."
+  },
+  "board": {
+    "all": "{count} clanes con espacio",
+    "language": "{count} clanes de {language} con espacio"
+  },
+  "method": {
+    "listed": "Sin iniciar sesión, la lista tiene los clanes que no superan el límite de 100 miembros y cuentan con al menos {active} miembros activos, clasificados según su valoración mediana. Con la sesión iniciada, se clasifican para tu propia cuenta, también se incluyen clanes activos más pequeños y se excluye tu clan actual."
+  }
+}

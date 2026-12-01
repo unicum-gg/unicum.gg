@@ -1,7 +1,8 @@
 {
   "tier": "Livello {tier}",
-  "read": "Officina letta",
+  "read": "Veicoli",
   "empty": "Nessun giocatore è ancora in questa classifica.",
   "no-match": "Nessun giocatore corrisponde al filtro attuale.",
-  "read-at": "Officina letta {when}"
+  "read-at": "Marchi letti {when}",
+  "read-hint": "Quanti veicoli dell’account abbiamo letto per i Marchi. 80 veicoli con tre Marchi su 100 dicono più di 80 su 900."
 }

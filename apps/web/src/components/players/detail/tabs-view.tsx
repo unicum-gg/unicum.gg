@@ -3,7 +3,7 @@
 import { useLocale } from "@onruntime/translations/react";
 import { useRouter } from "@/hooks/use-router";
 import { useAccount } from "@/hooks/use-account";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import useSWR from "swr";
 import { Panel, PanelHeader, PanelSeparator } from "@/components/panel";
@@ -12,7 +12,7 @@ import {
   PlayerSectionNav,
 } from "@/components/players/detail/tabs-nav";
 import {
-  ARCHIVED_PLAYER_MODES,
+  PLAYER_MODES,
   PlayerMode,
   PlayerSection,
   playerModeHref,
@@ -31,14 +31,20 @@ import {
 } from "@/components/players/detail/overview/stronghold";
 import { modeRatingRows } from "@/components/players/detail/overview/stronghold-stats-table";
 import {
+  useSkirmishTierSections,
+  type PlayerSkirmishData,
+} from "@/components/players/detail/overview/skirmish-tiers";
+import {
   PLAYER_MODE_TANK_VIEW,
-  archivedModeRecord,
+  hasPlayedMode,
 } from "@/components/players/detail/overview/mode-tank-view";
 import { PLAYER_MODE_RATING } from "@/components/players/detail/overview/mode-rating";
+import { STAT_WINDOW_MODE } from "@/components/players/detail/overview/mode-window";
 import { AchievementsTab } from "@/components/players/detail/achievements";
 import { SessionsTab } from "@/components/players/detail/sessions";
 import { TanksTab } from "@/components/players/detail/tanks";
 import { useTankMode } from "@/hooks/use-tank-mode";
+import { useTankWindow } from "@/hooks/use-tank-window";
 import {
   OnslaughtTab,
   type PlayerOnslaughtData,
@@ -54,8 +60,11 @@ import { ValueTab } from "@/components/players/detail/value";
 import { unicum } from "@/services/sdk";
 import {
   DEFAULT_TANK_BATTLE_MODE,
+  StatWindowUnit,
+  formatStatWindow,
   SessionGranularity,
   modeWinrateColor,
+  playerTankRows,
   wnRatingMetric,
 } from "@unicum.gg/shared";
 import type {
@@ -63,7 +72,7 @@ import type {
   PlayerDetailData,
   PlayerSession,
   PlayerTankRecord,
-  PlayerTanksPayload,
+  PlayerTanksColumnsPayload,
   RatingMetric,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
@@ -115,7 +124,7 @@ export type PlayerTabsViewProps = {
   // Present only when Tanks is the section the server rendered, so its content
   // is in the initial HTML (SEO for `?section=tanks`); null otherwise, so the
   // section fetches on demand when first opened.
-  initialTanks: PlayerTanksPayload | null;
+  initialTanks: PlayerTanksColumnsPayload | null;
   /** The vehicle record the URL names, server-rendered beside the table. */
   tankDetail: PlayerTankRecord | null;
   /** The loadout panel for the open vehicle, rendered on the SERVER and
@@ -138,6 +147,8 @@ export type PlayerTabsViewProps = {
   /** Maneuvers record, server-rendered on a direct `/maneuvers` landing; null
    * on every other view, where the client fetches it when the mode is opened. */
   initialManeuvers: PlayerManeuversData | null;
+  /** Skirmishes by tier, server-rendered on a direct `/skirmish` landing. */
+  initialSkirmish: PlayerSkirmishData | null;
   /** Battles shared through the mod, server-rendered under Overview (its last
    * ten) and on the Battles tab (its first page). */
   initialBattles: PlayerBattlesPayload | null;
@@ -167,6 +178,7 @@ export function PlayerTabsView({
   initialTournaments,
   initialOnslaught,
   initialManeuvers,
+  initialSkirmish,
   initialBattles,
   initialEncounters,
   isOwnProfile,
@@ -201,8 +213,23 @@ export function PlayerTabsView({
   // costs the two sections the one request they used to share, which is a
   // second fetch only for a reader who opens both.
   const tanksMode = section === PlayerSection.Value ? undefined : tankMode;
+  // The window applies to Random only (see `TankWindowSelect`), and Value
+  // prices the whole garage, so neither asks for one.
+  const [tankWindow, setTankWindow] = useTankWindow();
+  const tanksWindow =
+    tanksMode === DEFAULT_TANK_BATTLE_MODE ? tankWindow : null;
   const tanksReq = () =>
-    unicum.region(region).players(nickname).tanks(tanksMode);
+    unicum
+      .region(region)
+      .players(nickname)
+      .tanks({
+        mode: tanksMode,
+        ...(tanksWindow?.unit === StatWindowUnit.Days
+          ? { days: tanksWindow.value }
+          : tanksWindow
+            ? { battles: tanksWindow.value }
+            : {}),
+      });
   const seededTanks = initialTanks != null;
   const needsTanks =
     section === PlayerSection.Tanks || section === PlayerSection.Value;
@@ -211,22 +238,30 @@ export function PlayerTabsView({
     // The URL carries the mode, so switching mode is a new key and a new fetch
     // rather than a stale table under a new label.
     needsTanks ? tanksReq().url() : null,
-    () => tanksReq().then((r) => r as unknown as PlayerTanksPayload),
+    () => tanksReq().then((r) => r as unknown as PlayerTanksColumnsPayload),
     {
       // The server renders the default mode, so it only seeds the default: a
       // reader who arrives with `?mode=` already set gets a fetch rather than a
       // brief flash of another mode's rows under this one's name.
       fallbackData:
-        tanksMode === DEFAULT_TANK_BATTLE_MODE
+        tanksMode === DEFAULT_TANK_BATTLE_MODE && !tanksWindow
           ? (initialTanks ?? undefined)
           : undefined,
-      revalidateOnMount: !seededTanks || tanksMode !== DEFAULT_TANK_BATTLE_MODE,
+      revalidateOnMount:
+        !seededTanks || tanksMode !== DEFAULT_TANK_BATTLE_MODE || tanksWindow != null,
       // The option list is a property of the garage, not of the chosen mode, so
       // it must not blink away between two fetches.
       keepPreviousData: true,
     },
   );
-  const tanks = tanksData?.tanks;
+  // The list crosses the wire as one array per field, which is what keeps a
+  // 972-vehicle garage to a third of its former weight both here and in the
+  // prerendered page this tab is sometimes seeded from. Expanded once, where it
+  // lands: everything below reads the rows it always did.
+  const tanks = useMemo(
+    () => (tanksData ? playerTankRows(tanksData.tanks) : undefined),
+    [tanksData],
+  );
   // `keepPreviousData` holds the previous mode's rows while the next ones load,
   // which is what keeps the option list from blinking. The payload says which
   // mode its rows describe, so anything that LABELS them reads that rather than
@@ -234,7 +269,14 @@ export function PlayerTabsView({
   // mode's name, the WN column vanishes over rows that still carry ratings, and
   // every row link stamps a mode its vehicle may have no record in.
   const rowsMode = tanksData?.mode ?? DEFAULT_TANK_BATTLE_MODE;
-  const switchingMode = tanksMode !== undefined && rowsMode !== tanksMode;
+  const rowsWindow = tanksData?.window ?? null;
+  // Same lag as the mode: the previous window's rows stay up while the next
+  // ones load, so the payload's own window says which ones are on screen.
+  const switchingMode =
+    tanksMode !== undefined &&
+    (rowsMode !== tanksMode ||
+      (rowsWindow?.window ? formatStatWindow(rowsWindow.window) : null) !==
+        (tanksWindow ? formatStatWindow(tanksWindow) : null));
   // The modes the garage has anything in. Taken from whichever payload is in
   // hand: every one of them carries the same list.
   const tankModes = tanksData?.modes ?? initialTanks?.modes ?? [];
@@ -290,6 +332,26 @@ export function PlayerTabsView({
       revalidateOnFocus: false,
       shouldRetryOnError: false,
     },
+  );
+
+  // Same on-demand shape for the Skirmishes by tier.
+  const skirmishReq = () =>
+    unicum.region(region).players(nickname).skirmish();
+  const onSkirmish =
+    section === PlayerSection.Overview && mode === PlayerMode.Skirmish;
+  const { data: skirmish } = useSWR(
+    onSkirmish ? skirmishReq().url() : null,
+    () => skirmishReq(),
+    {
+      fallbackData: initialSkirmish ?? undefined,
+      revalidateOnMount: initialSkirmish == null,
+      revalidateOnFocus: false,
+      shouldRetryOnError: false,
+    },
+  );
+  const skirmishTiers = useSkirmishTierSections(
+    onSkirmish ? skirmish : null,
+    playerSectionHref(basePath, PlayerSection.Tanks),
   );
 
   // Same on-demand shape for the Maneuvers record.
@@ -372,13 +434,11 @@ export function PlayerTabsView({
     [PlayerMode.PermanentTeams]: detail.strongholds.regularTeam ?? EMPTY_MODE,
     [PlayerMode.Historical]: detail.strongholds.historical ?? EMPTY_MODE,
   };
-  // Which ended modes this account actually has, so the nav offers only those.
-  // Through the same lookup the page uses to decide the route exists at all, or
-  // a tab could be offered for a URL that redirects away.
-  const playedArchived = new Set<PlayerMode>(
-    ARCHIVED_PLAYER_MODES.filter(
-      (m) => archivedModeRecord(detail, m) !== null,
-    ),
+  // Which modes this account has played, so the nav offers only those.
+  // Through the same check the page uses to keep an empty mode out of the
+  // index, so the two cannot disagree on which tabs exist.
+  const playedModes = new Set<PlayerMode>(
+    PLAYER_MODES.map((m) => m.id).filter((m) => hasPlayedMode(detail, m)),
   );
   // Which mode's own population this tab's rating reads against, when it has
   // one. Undefined drops the rating rows rather than dashing them, the same
@@ -396,7 +456,10 @@ export function PlayerTabsView({
     !onAchievements &&
     !onSessions &&
     !onTournaments &&
-    !onBattles;
+    !onBattles &&
+    // A row holding Random Battles alone is a tab bar with nowhere to go,
+    // which is most accounts that never left random battles.
+    (mode !== PlayerMode.Overall || playedModes.size > 1);
 
   return (
     <>
@@ -426,7 +489,7 @@ export function PlayerTabsView({
               <PlayerModeNav
                 basePath={basePath}
                 mode={mode}
-                played={playedArchived}
+                played={playedModes}
                 onSelect={selectMode}
               />
             </PanelHeader>
@@ -491,6 +554,9 @@ export function PlayerTabsView({
           mode={tankMode}
           rowsMode={rowsMode}
           onSelectMode={setTankMode}
+          window={tankWindow}
+          rowsWindow={rowsWindow}
+          onSelectWindow={setTankWindow}
         />
       ) : mode === PlayerMode.Overall ? (
         <OverallTab region={region} nickname={nickname} {...overall} />
@@ -510,6 +576,8 @@ export function PlayerTabsView({
         />
       ) : (
         <StrongholdTab
+          region={region}
+          windowMode={STAT_WINDOW_MODE[mode]}
           nickname={nickname}
           label={STRONGHOLD_MODES.find((s) => s.id === mode)?.label ?? ""}
           data={strongholds[mode]}
@@ -528,6 +596,7 @@ export function PlayerTabsView({
           // block for, which is where the link would promise one.
           tankView={PLAYER_MODE_TANK_VIEW[mode]}
           tanksHref={overall.tanksHref}
+          {...(mode === PlayerMode.Skirmish ? skirmishTiers : {})}
         />
       )}
     </>

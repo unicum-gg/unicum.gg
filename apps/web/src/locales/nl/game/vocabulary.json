@@ -9,6 +9,8 @@
     "clan_wars": "Clanoorlogen",
     "waffentrager": "Waffenträger",
     "last_stand": "Last Stand",
+    "mapbox": "Mapbox",
+    "black_signal": "Zwart signaal",
     "arcade": "Arcade",
     "story_mode": "Verhaalmodus",
     "training": "Training"
@@ -100,7 +102,7 @@
     "clan_wars": "Clanoorlogen",
     "advances": "Offensieven",
     "skirmish": "Schermutseling",
-    "maneuvers": "Maneuvers",
+    "maneuvers": "Manoeuvres",
     "onslaught": "Bestorming",
     "tournament": "Toernooi"
   },

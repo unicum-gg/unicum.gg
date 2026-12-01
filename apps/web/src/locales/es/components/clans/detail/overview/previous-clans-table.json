@@ -3,5 +3,6 @@
   "clan": "Clan",
   "total": "Total",
   "came-from": "Desde",
-  "no-previous-clan-history-recorded": "No se ha registrado ningún historial de clanes anteriores para la plantilla actual."
+  "no-previous-clan-history-recorded": "No se ha registrado ningún historial de clanes anteriores para la plantilla actual.",
+  "no-match": "No hay ningún clan con una batalla que coincida con estos filtros."
 }

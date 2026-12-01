@@ -104,6 +104,11 @@ async function startCrons(): Promise<void> {
   );
   startStreamerReconcileCron();
 
+  const { startSupporterRoleCron } = await import(
+    "@unicum.gg/core/discord/supporter-role-cron"
+  );
+  startSupporterRoleCron();
+
   const { startGarageSyncCron } = await import(
     "@unicum.gg/core/players/garage-cron"
   );
@@ -127,6 +132,16 @@ async function startCrons(): Promise<void> {
   );
   startModChangelogCron();
 
+  const { startGameChangesCron } = await import(
+    "@unicum.gg/core/game-changes/cron"
+  );
+  startGameChangesCron();
+
+  const { startMemberIdentityCron } = await import(
+    "@unicum.gg/core/discord/member-identity-cron"
+  );
+  startMemberIdentityCron();
+
   const { startTankWarmCron } = await import(
     "@unicum.gg/core/wargaming/wot/tanks/warm-cron"
   );
@@ -147,10 +162,19 @@ async function startCrons(): Promise<void> {
   );
   startServerOnlineCron();
 
+  const { startPortalEventsCron, startPortalMonthlyCron } = await import(
+    "@unicum.gg/core/portal-events/cron"
+  );
+  startPortalEventsCron();
+  startPortalMonthlyCron();
+
   const { startServerOnlineWatchdogCron } = await import(
     "@unicum.gg/core/wargaming/wot/server/watchdog"
   );
   startServerOnlineWatchdogCron();
+
+  const { startUsageSampleCron } = await import("@unicum.gg/core/usage/cron");
+  startUsageSampleCron();
 
   const { startPlayerDistributionCron } = await import(
     "@unicum.gg/core/players/distribution"

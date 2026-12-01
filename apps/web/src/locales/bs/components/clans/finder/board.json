@@ -1,0 +1,17 @@
+{
+  "ranked-for": "Rangirano prema uklapanju u",
+  "clan": "Klana",
+  "members": "Članovi",
+  "members-of": "{count}/{max}",
+  "active": "Aktivno",
+  "wr": "WR",
+  "battles-30d": "Bitke 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Uklapanje",
+  "empty": "Nijedan klan ne odgovara ovom filteru.",
+  "median-rating": "Medijana {metric}",
+  "median-wr": "Medijana WR",
+  "apply": "Primijeni za pridruživanje",
+  "apply-tip": "Otvara stranicu klana na portalu Wargaming, gdje se prijava šalje.",
+  "median-tip": "Medijana aktivnih članova klana, onih sa najmanje {battles} bitki u posljednjih 30 dana. Vlastita stranica klana prikazuje prosjek cijelog sastava, ponderisan prema broju bitki, pa se njegove brojke razlikuju."
+}

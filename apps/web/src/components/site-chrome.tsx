@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import { HomeLayout } from "fumadocs-ui/layouts/home";
 import type { GlossaryAnchorPayload } from "@unicum.gg/shared";
 import { GlossaryAnchorProvider } from "@/components/glossary/anchor-context";
 import { TopBar } from "@/components/top-bar";
 import { Footer } from "@/components/footer";
 import { NavDebug } from "@/components/nav-debug";
 import { RatingMetricRoot } from "@/components/rating-metric-root";
-import { baseOptions } from "@/lib/layout.shared";
+import { SiteHeader } from "@/components/sidebar/header";
+import { SiteSidebar } from "@/components/sidebar";
 import { isFeedbackEnabled } from "@/services/discord/feedback";
 import { unicum } from "@/services/sdk";
 import { DEFAULT_LOCALE } from "@/lib/translations";
@@ -17,8 +17,11 @@ const NO_ANCHORS: GlossaryAnchorPayload = {
   byLabel: {},
 };
 
-// The main site chrome: the funding/online top bar, the fumadocs HomeLayout nav,
-// and the footer. Used by the `(site)` layout for every page, and by the root
+// The main site chrome: the funding/online top bar, the sidebar beside the page
+// with its header (search and settings) above it, and the footer. The page runs
+// the full width the sidebar leaves: the shell lifts the `max-w-7xl` column every
+// page and the top strip are built in, rather than each of the forty pages being
+// rewritten, so the old width comes back by removing one class. Used by the `(site)` layout for every page, and by the root
 // `not-found` so the global 404 keeps the nav + footer (the root layout itself
 // is chrome-less so `/docs` can be standalone).
 export async function SiteChrome({
@@ -29,7 +32,6 @@ export async function SiteChrome({
   /** The route's own segment, so the tooltips read the reader's glossary. */
   locale?: string;
 }>) {
-  const layoutProps = await baseOptions();
   // Loaded for the whole group rather than per section. It is ~15 KB of JSON
   // (4 KB on the wire) on every page, including the ones that name no term
   // today, and that is the deliberate trade: the anchors are transverse by
@@ -49,19 +51,43 @@ export async function SiteChrome({
       console.warn("[glossary] anchors unavailable, tooltips disabled:", error);
       return NO_ANCHORS;
     });
+  // The page column runs the whole width the sidebar leaves. Its frame was drawn
+  // for a centred column, with a rule down each side, and at full width the left
+  // one doubled the sidebar's border and the right one boxed the page in. So the
+  // column is widened by a pixel each side, which puts those two rules just past
+  // its edges, where `overflow-x-clip` below cuts them, while every rule INSIDE
+  // the page (two panels side by side) stays. The top bar sits outside that
+  // clip and drops its rules instead (`data-site-frame`).
   return (
-    <>
+    <div
+      data-site-frame
+      className="flex flex-1 flex-col [&_.max-w-7xl]:-mx-px [&_.max-w-7xl]:w-[calc(100%_+_2px)] [&_.max-w-7xl]:max-w-none"
+    >
       <NavDebug />
       <RatingMetricRoot />
       <TopBar feedbackEnabled={isFeedbackEnabled()} />
-      <HomeLayout {...layoutProps}>
-        <GlossaryAnchorProvider payload={anchors}>
-          <div id="page-content" className="flex flex-col">
-            {children}
-          </div>
-        </GlossaryAnchorProvider>
-        <Footer />
-      </HomeLayout>
-    </>
+      <div className="flex flex-1">
+        <SiteSidebar />
+        {/* `overflow-x-clip` because a page's full-width rules
+            (`screen-line-*`) reach 100vw either side and would otherwise run
+            under the sidebar. */}
+        {/* At least the window's height, so the sidebar never sets the
+            page's: its height follows the scroll (`custom.css`), and on a page
+            shorter than it, growing it lengthened the page, which moved the
+            scroll, which grew it again, and the page shook. */}
+        <div className="flex min-h-dvh min-w-0 flex-1 flex-col overflow-x-clip">
+          <SiteHeader />
+          <GlossaryAnchorProvider payload={anchors}>
+            {/* Pulled up a pixel so a page opening on a full-width rule
+                (`screen-line-before`) lays it on the header's own border
+                instead of drawing a second line right under it. */}
+            <div id="page-content" className="-mt-px flex flex-1 flex-col">
+              {children}
+            </div>
+          </GlossaryAnchorProvider>
+          <Footer />
+        </div>
+      </div>
+    </div>
   );
 }

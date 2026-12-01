@@ -4,6 +4,7 @@
     "leaderboards": "Tulostaulut",
     "tanks": "Panssarivaunut",
     "maps": "Kartat",
+    "game": "Peli",
     "integrations": "Integraatiot",
     "project": "Projekti"
   },
@@ -19,8 +20,14 @@
     "support": "Tukee meitä",
     "source": "Lähdekoodi",
     "status": "Tila",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Tapahtumakalenteri"
   },
   "disclaimer": "Ei sidoksissa Wargamingiin",
-  "cookies": "Hallitse evästeitä"
+  "cookies": "Hallitse evästeitä",
+  "legal": {
+    "company": "Oikeudellinen ilmoitus",
+    "privacy": "Yksityisyys",
+    "terms": "Termit"
+  }
 }

@@ -1,4 +1,8 @@
 {
+  "minimap-alt": "{map} minitérképe",
+  "no-minimap": "Egyetlen minitérkép sem élte túl az archívumba kerülést",
   "random-events": "A Véletlenszerű események csata közben megváltoztathatják ezt a pályát",
-  "minimap-alt": "{map} minitérképe"
+  "retired-span": "A játékban {first} frissítéstől {last} frissítésig",
+  "retired-until": "{version} verzióig",
+  "retired-single": "A játékban csak a {version} verziójú frissítésben"
 }

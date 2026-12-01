@@ -9,6 +9,8 @@
     "clan_wars": "クラン戦",
     "waffentrager": "Waffenträger",
     "last_stand": "Last Stand",
+    "mapbox": "Mapbox",
+    "black_signal": "ブラックシグナル",
     "arcade": "アーケード",
     "story_mode": "ストーリーモード",
     "training": "訓練"
@@ -100,7 +102,7 @@
     "clan_wars": "クラン戦",
     "advances": "進撃戦",
     "skirmish": "前衛戦",
-    "maneuvers": "Maneuvers",
+    "maneuvers": "機略戦",
     "onslaught": "オンスロート",
     "tournament": "トーナメント"
   },

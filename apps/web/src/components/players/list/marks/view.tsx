@@ -10,7 +10,6 @@ import { PaginationRelLinks } from "@/components/pagination-rel-links";
 import { PlayerBoard } from "@/components/players/list/boards";
 import { PlayerLanguageSelect } from "@/components/players/list/language-select";
 import { PlayerStrictModeToggle } from "@/components/players/list/strict-mode-toggle";
-import { PlayersModeTabs } from "@/components/players/list/mode-tabs";
 import {
   MarksBoard,
   type MarksRow,
@@ -165,9 +164,6 @@ export async function MarksLandingView({
 
       <PanelSeparator />
 
-      <PlayersModeTabs region={region} active={PlayerBoard.Marks} locale={locale} />
-
-      <PanelSeparator />
 
       <Panel>
         <PanelHeader className="flex flex-wrap items-center justify-between gap-3">

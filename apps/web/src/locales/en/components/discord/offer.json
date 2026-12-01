@@ -1,0 +1,39 @@
+{
+  "add-bot": "Add the bot to your server",
+  "example": "Example",
+  "join": "Join the Discord",
+  "link": "Link my Discord",
+  "own-profile": {
+    "description": "Link your Discord and we add you to our server under your in-game name, with your server’s role. /player and /clan answer there too.",
+    "heading": "Be {name} on our Discord"
+  },
+  "player": {
+    "description": "/player and /clan answer right in Discord, and every buff and nerf of each update is posted there the day it ships.",
+    "heading": "Look up any player from Discord"
+  },
+  "preview": {
+    "invocation": "Someone used /player {name}",
+    "tank-description": "Highest tier first.",
+    "tank-title": "Update 2.4.2 · 50 vehicles changed",
+    "starts": "Starts",
+    "ends": "Ends",
+    "map-title": "Update 2.4.2 · 6 maps changed"
+  },
+  "tank": {
+    "description": "Every update and every Common Test is posted to #tank-changes the day it ships, {tank} included. Take the Tank changes role to be pinged.",
+    "heading": "Hear about the next {tank} buff or nerf in Discord"
+  },
+  "events": {
+    "heading": "Get every event in Discord",
+    "description": "Every official event, sale and update is posted to #events and added to the server’s Events tab, so Discord reminds you when it starts. Take the Events role to be pinged."
+  },
+  "follow": "Follow {channel} from your server",
+  "tank-changes": {
+    "heading": "Get every buff and nerf in Discord",
+    "description": "Every update and every Common Test is posted to {channel} the day it ships. Take the {role} role to be pinged, or follow the channel from your clan’s server."
+  },
+  "map-changes": {
+    "heading": "Get every map change in Discord",
+    "description": "Every update and every Common Test is posted to {channel} the day it ships. Take the {role} role to be pinged, or follow the channel from your clan’s server."
+  }
+}

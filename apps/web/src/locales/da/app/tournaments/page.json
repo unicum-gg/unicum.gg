@@ -4,5 +4,7 @@
   "live-one": "{count} turnering åben eller i gang på {region} lige nu,",
   "no-live": "Turneringer afholdes på {region} hver dag,",
   "title": "{tournaments} i World of Tanks",
-  "what-you-find": "fra 1-mod-1-ranglister om guld til klanmesterskaber om penge. Fuld bracket og resultater, hvert hold med sin opstilling og den side, det startede på, kort for kort."
+  "what-you-find": "fra 1-mod-1-ranglister om guld til klanmesterskaber om penge. Fuld bracket og resultater, hvert hold med sin opstilling og den side, det startede på, kort for kort.",
+  "meta-title": "World of Tanks {tournaments} ({region})",
+  "og-subtitle": "Turneringsskemaer, holdopstillinger og resultater i {region}"
 }

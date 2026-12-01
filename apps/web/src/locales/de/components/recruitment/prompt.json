@@ -1,0 +1,13 @@
+{
+  "go-region": "Öffne die Liste für {region}",
+  "go-finder": "Stattdessen einen Clan suchen",
+  "finder": {
+    "other-region": "Dein Konto befindet sich in {region}, daher können diese Clans nicht für dich gewertet werden.",
+    "untracked": "Wir haben noch keinen Eintrag für dein Konto. Öffne einmal dein Profil und komm dann zurück."
+  },
+  "clanless": {
+    "other-region": "Dein Konto befindet sich in {region}, daher können diese Spieler nicht für deinen Clan gewertet werden.",
+    "untracked": "Wir haben noch keinen Eintrag für dein Konto. Öffne einmal dein Profil und komm dann zurück.",
+    "no-clan": "Du bist in keinem Clan mit aktiven Mitgliedern, daher gibt es nichts, wofür diese Spieler gewertet werden können."
+  }
+}

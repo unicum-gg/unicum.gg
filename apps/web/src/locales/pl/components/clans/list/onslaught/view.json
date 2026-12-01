@@ -1,0 +1,17 @@
+{
+  "heading": "Najlepsze klany w <accent>{mode}</accent>",
+  "intro": "Wargaming klasyfikuje wyłącznie graczy trybu {mode}. Ta tabela przedstawia klasyfikację {region} według klanów: każdego gracza uwzględniono w klanie, który reprezentował w tabeli sezonu.",
+  "board": "{count} klanów z graczem w rankingu",
+  "coverage": "W klanie grało {inClan} z {ranked} graczy w rankingu.",
+  "empty": "Nikt z graczy w tabeli tego sezonu nie grał w klanie.",
+  "no-season": "Na tym serwerze nie zarejestrowano jeszcze żadnego sezonu.",
+  "place": "#",
+  "clan": "Klan",
+  "ranked": "Gracze w rankingu",
+  "ranked-hint": "Gracze klanu w tabeli sezonu, w rangach {legend} i {champion} razem. Tabela szereguje klany według tej liczby, a następnie według liczby graczy w randze {legend}.",
+  "avg-rating": "Śr. punktów ratingowych",
+  "avg-rating-hint": "Średnia punktów oceny graczy klanu w rankingu.",
+  "battles": "Bitwy",
+  "best-player": "Najlepszy gracz",
+  "no-match": "Żaden klan w tabeli nie pasuje do tych filtrów."
+}

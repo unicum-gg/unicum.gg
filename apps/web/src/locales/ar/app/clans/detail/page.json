@@ -11,6 +11,10 @@
     "title": "[{tag}] {name}، إحصائيات حروب العشائر ({region})",
     "description": "أداء حروب عشائر {name} [{tag}] في {region}: تقييمات كل عضو، والمعارك ونسبة الفوز عبر حملات الخريطة العالمية."
   },
+  "onslaught": {
+    "title": "ترتيب {onslaught} لـ [{tag}] {name} ({region})",
+    "description": "‏{name} [{tag}] في {onslaught} على {region}: مركز القبيلة بين العشائر في لوحة المتصدرين المصنفة لكل موسم، واللاعبون فيها الذين بلغوا الرتب العليا."
+  },
   "maneuvers": {
     "title": "ترتيب {maneuvers} لـ [{tag}] {name} ({region})",
     "description": "{name} [{tag}] في {maneuvers} على {region}: مركز القبيلة ونقاط الشهرة، وصعودها خلال النسخة، وأعضاؤها على لوحة المتصدرين."

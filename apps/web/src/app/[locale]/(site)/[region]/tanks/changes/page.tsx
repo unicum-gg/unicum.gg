@@ -29,6 +29,8 @@ export async function tankChangesMetadata(
     locale,
     title: t("title", { region: label }),
     description: t("description", { name: APP.NAME, region: label }),
+    ogTitle: t("og-title"),
+    ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.TANKS_CHANGES(region),
   });
 }

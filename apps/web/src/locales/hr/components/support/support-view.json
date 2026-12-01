@@ -1,5 +1,5 @@
 {
-  "become-a-supporter": "Postanite podržavatelj",
+  "become-a-supporter": "Postani podupiratelj",
   "community-funded-ad-free": "Financira zajednica · Bez oglasa",
   "coverage-page": "stranica pokrivenosti",
   "every-euro-keeps-running-supporters": "Svaki euro zadržava {NAME} u tijeku: uplaćujte mjesečno ili dajte jednom ako se radije ne biste ni na što obvezali. Oboje se računa na podiju u nastavku, dok uz mjesečnu obvezu dolaze značka na vašoj stranici igrača i uloga podržavatelja na Discordu. Ništa nikad nije zaključano iza toga i nikad neće biti oglasa.",
@@ -12,5 +12,10 @@
   "same-numbers-as": "Potpuno isti podaci kao na stranici {link}.",
   "title": "Potpora {name}",
   "top-supporters": "Najbolji podržavatelji",
-  "where-your-money-goes": "Kamo odlazi vaš novac"
+  "where-your-money-goes": "Kamo odlazi vaš novac",
+  "top-clans": "Najbolje klanske jedinice",
+  "clans-ranked-by": "Rangirano prema ukupno doniranom iznosu njihovih trenutnih članova koji svoju podršku računaju za klan.",
+  "no-clans-yet": "Još nema klana na ljestvici. Ubroj svoju podršku za svoj klan kako bi ga postavio ovdje.",
+  "clan-supporters-one": "{count} podržavatelj",
+  "clan-supporters": "{count} podržavatelja"
 }

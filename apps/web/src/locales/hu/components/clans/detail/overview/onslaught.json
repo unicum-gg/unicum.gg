@@ -1,0 +1,18 @@
+{
+  "title": "{mode} ranglista",
+  "loading": "A klán rekordjának betöltése…",
+  "no-season": "Ezen a szerveren még nincs rögzített szezon.",
+  "no-place": "A klán játékosai közül senki sem szerzett helyet {season} szezonranglistáján.",
+  "see-board": "A klán ranglistájának megtekintése",
+  "of-clans": "{count} rangsorolt játékossal rendelkező klán közül",
+  "ranked": "Rangsorolt játékosok",
+  "avg-rating": "Átl. értékelési pontok",
+  "battles": "Csaták",
+  "past": "# {place}. hely, {clans} közül · {ranked} rangsorolt · {legend}: {legends}",
+  "members": "{count} játékos a ranglistán",
+  "rank": "Rang",
+  "player": "Játékos",
+  "tier": "Szint",
+  "rating": "Értékelési pontok",
+  "no-match": "A ranglistán szereplő klán játékosai közül egyik sem felel meg ezeknek a szűrőknek."
+}

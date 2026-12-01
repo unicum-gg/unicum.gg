@@ -1,0 +1,18 @@
+{
+  "title": "{mode} klasifikācija",
+  "loading": "Ielādē klana rekordu…",
+  "no-season": "Šajā serverī vēl nav reģistrēta neviena sezona.",
+  "no-place": "Neviens no klana spēlētājiem neieguva vietu tabulā {season}.",
+  "see-board": "Skatīt klana tabulu",
+  "of-clans": "no {count} klaniem ar ranžētu spēlētāju",
+  "ranked": "Ranga spēlētāji",
+  "avg-rating": "Vid. reitinga punkti",
+  "battles": "Kaujas",
+  "past": "#{place} no {clans} · {ranked} ranžēti · {legend}: {legends}",
+  "members": "{count} spēlētāji tabulā",
+  "rank": "Rangs",
+  "player": "Spēlētājs",
+  "tier": "Līmenis",
+  "rating": "Reitinga punkti",
+  "no-match": "Neviens no klana spēlētājiem tabulā neatbilst šiem filtriem."
+}

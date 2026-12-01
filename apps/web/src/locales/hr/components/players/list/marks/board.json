@@ -1,7 +1,8 @@
 {
   "tier": "Razina {tier}",
-  "read": "Pročitana garaža",
+  "read": "Vozila",
   "empty": "Na ovoj ljestvici još nema igrača.",
   "no-match": "Nijedan igrač ne odgovara trenutačnom filtru.",
-  "read-at": "Garaža, pročitano {when}"
+  "read-at": "Oznake pročitane {when}",
+  "read-hint": "Broj vozila ovog računa čije smo Oznake pročitano zabilježili. 80 topova s tri oznake od 100 govori više nego 80 od 900."
 }

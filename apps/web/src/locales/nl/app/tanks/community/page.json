@@ -1,4 +1,6 @@
 {
   "title": "Beoordelingen van Tanks door de World of Tanks-community ({region}), beste en meest overschatte Tanks",
-  "description": "Communitybeoordelingen voor {name} in {region}: elk World of Tanks-voertuig wordt door spelers die het daadwerkelijk bezitten beoordeeld met maximaal vijf punten. Ook wordt het verschil getoond tussen wat de community van een Tank vindt en wat het winstpercentage aangeeft. Alleen accounts waarmee daadwerkelijk gevechten in een Tank zijn gespeeld, kunnen deze beoordelen."
+  "description": "Communitybeoordelingen voor {name} in {region}: elk World of Tanks-voertuig wordt door spelers die het daadwerkelijk bezitten beoordeeld met maximaal vijf punten. Ook wordt het verschil getoond tussen wat de community van een Tank vindt en wat het winstpercentage aangeeft. Alleen accounts waarmee daadwerkelijk gevechten in een Tank zijn gespeeld, kunnen deze beoordelen.",
+  "og-title": "Community-beoordelingen van tanks",
+  "og-subtitle": "Tanks in {region}, beoordeeld door de spelers die ze bezitten"
 }

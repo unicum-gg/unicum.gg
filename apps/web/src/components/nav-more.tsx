@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   BookOpenIcon,
+  CalendarDotsIcon,
   FileCodeIcon,
   PlugsConnectedIcon,
   PulseIcon,
@@ -11,16 +12,17 @@ import {
   RobotIcon,
   SealCheckIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { NavMoreMenu } from "@/components/nav-more-menu";
+import { NavMoreMenu, type MoreMenuItem } from "@/components/nav-more-menu";
 import ROUTES from "@/constants/routes";
 import { useRegion } from "@/hooks/use-region";
 import { useTranslation } from "@/hooks/use-translation";
 
 /**
  * The navbar's "More" dropdown: everything that is not one of the four
- * catalogue sections, as two families of four, a row each: the tools that take
- * unicum.gg out of the site, then the pages about the game. As one grid of nine
- * in three columns they fell on the rows in no order a reader could see.
+ * catalogue sections, as two families, a row each: the four tools that take
+ * unicum.gg out of the site, then the five pages about the game. As one grid of
+ * nine in three columns they fell on the rows in no order a reader could see,
+ * so each row is its own width (`rows`) rather than the grid deciding.
  *
  * A Client Component because one of its destinations is regional. The list used
  * to be built inline in `layout.shared.tsx`, which is fine while every URL is
@@ -30,39 +32,65 @@ import { useTranslation } from "@/hooks/use-translation";
  * `useRegion` reads it from the path, the same way the section menus do.
  */
 export function NavMore() {
-  const { region } = useRegion();
   const { t } = useTranslation("components/nav-more");
-
-  const item = (key: string, url: string, icon: ReactNode) => ({
-    text: t(`items.${key}.label`),
-    description: t(`items.${key}.description`),
-    url,
-    icon,
-  });
+  const { tools, game } = useMoreFamilies();
 
   return (
     <NavMoreMenu
       id="more"
       text={t("label")}
-      // Eight cards, so four across (see NavMoreMenu): each family is one
-      // row, the same cards as every other menu, ordered rather than titled.
-      items={[
-        // What takes unicum.gg out of the site: into the game, Discord, an AI
-        // assistant or someone's code. First, since the mod is here.
-        item("mod", ROUTES.MOD, <PuzzlePieceIcon />),
-        item("bot", ROUTES.BOT, <RobotIcon />),
-        item("mcp", ROUTES.MCP, <PlugsConnectedIcon />),
-        item("api", ROUTES.DOCS, <FileCodeIcon />),
-        // Pages about the game itself. Two are regional, which is why this
-        // menu is a Client Component.
-        item("tournaments", ROUTES.TOURNAMENTS(region), <RankingIcon />),
-        item("servers", ROUTES.SERVERS(region), <PulseIcon />),
-        item("badges", ROUTES.BADGES, <SealCheckIcon />),
-        item("glossary", ROUTES.GLOSSARY, <BookOpenIcon />),
-        // Not "Support us": the top strip shows it on every page, in the brand
-        // colour, and the footer links it too. A ninth card also left a row
-        // with one card on it.
-      ]}
+      // Each family is one row, the same cards as every other menu, ordered
+      // rather than titled.
+      items={[...tools, ...game]}
+      // The tools, then the five pages about the game, each family a row.
+      rows={[4, 5]}
     />
   );
+}
+
+export type MoreFamilyItem = MoreMenuItem & {
+  /** Stable key, also the translation key under `items`. */
+  id: string;
+};
+
+/**
+ * The two families the "More" menu holds, shared with the sidebar, which titles
+ * them where this menu only orders them: the same pages, icons and wording in
+ * both, written once.
+ */
+export function useMoreFamilies(): {
+  tools: MoreFamilyItem[];
+  game: MoreFamilyItem[];
+} {
+  const { region } = useRegion();
+  const { t } = useTranslation("components/nav-more");
+
+  const item = (id: string, url: string, icon: ReactNode) => ({
+    id,
+    text: t(`items.${id}.label`),
+    description: t(`items.${id}.description`),
+    url,
+    icon,
+  });
+
+  return {
+    // What takes unicum.gg out of the site: into the game, Discord, an AI
+    // assistant or someone's code. First, since the mod is here.
+    tools: [
+      item("mod", ROUTES.MOD, <PuzzlePieceIcon />),
+      item("bot", ROUTES.BOT, <RobotIcon />),
+      item("mcp", ROUTES.MCP, <PlugsConnectedIcon />),
+      item("api", ROUTES.DOCS, <FileCodeIcon />),
+    ],
+    // Pages about the game itself. Three are regional, which is why this is a
+    // client hook. Not "Support us": the top strip shows it on every page, in
+    // the brand colour, and the footer links it too.
+    game: [
+      item("tournaments", ROUTES.TOURNAMENTS(region), <RankingIcon />),
+      item("calendar", ROUTES.CALENDAR(region), <CalendarDotsIcon />),
+      item("servers", ROUTES.SERVERS(region), <PulseIcon />),
+      item("badges", ROUTES.BADGES, <SealCheckIcon />),
+      item("glossary", ROUTES.GLOSSARY, <BookOpenIcon />),
+    ],
+  };
 }

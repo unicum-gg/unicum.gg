@@ -11,6 +11,10 @@
     "title": "Statystyki wojen klanowych: [{tag}] {name} ({region})",
     "description": "Klan {name} [{tag}], region {region}, wyniki wojen klanowych: rankingi poszczególnych członków, liczba bitew i współczynnik zwycięstw w kampaniach na mapie globalnej."
   },
+  "onslaught": {
+    "title": "[{tag}] {name}, klasyfikacja trybu {onslaught} ({region})",
+    "description": "{name} [{tag}] w trybie {onslaught} w regionie {region}: miejsce klanu wśród klanów w tabeli rankingowej każdego sezonu oraz jego gracze, którzy osiągnęli najwyższe rangi."
+  },
   "maneuvers": {
     "title": "Klasyfikacja dla {maneuvers}, klan [{tag}] {name} ({region})",
     "description": "{name} [{tag}] w {maneuvers} w regionie {region}: miejsce klanu i Punkty sławy, jego awans w edycji oraz członkowie w tabeli graczy."

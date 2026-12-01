@@ -32,6 +32,7 @@ const ORIGIN_KEY: Record<LanguageSource, string> = {
   [LanguageSource.Declared]: "declared",
   [LanguageSource.Inferred]: "inferred",
   [LanguageSource.Clan]: "from-clan",
+  [LanguageSource.Chosen]: "chosen",
 };
 
 function tooltipFor(

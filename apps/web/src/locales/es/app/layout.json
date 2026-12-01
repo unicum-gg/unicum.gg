@@ -2,5 +2,7 @@
   "title": "Estadísticas de jugadores, clanes y tanques de World of Tanks",
   "description": "Estadísticas gratis de World of Tanks para todos los jugadores, clanes y tanques de EU, NA y Asia. WN8, WNX, porcentaje de victorias, progresión de tanques, clasificación de miembros de clanes e historial.",
   "paginated-title": "{title} - Página {page}",
-  "paginated-description": "{description} Página {page}."
+  "paginated-description": "{description} Página {page}.",
+  "og-title": "World of Tanks",
+  "og-subtitle": "Estadísticas de jugadores, clanes y tanques"
 }

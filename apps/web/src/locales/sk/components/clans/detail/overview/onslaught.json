@@ -1,0 +1,18 @@
+{
+  "title": "Poradie režimu {mode}",
+  "loading": "Nalaganje záznamu klanu…",
+  "no-season": "Na tomto serveri ešte nebola zaznamenaná žiadna sezóna.",
+  "no-place": "Žiadny hráč klanu nemal miesto na lestvici {season}.",
+  "see-board": "Zobraziť lestvicu klanu",
+  "of-clans": "z {count} klanov s hodnoteným hráčom",
+  "ranked": "Hodnotení hráči",
+  "avg-rating": "Povp. točke ocenjevanja",
+  "battles": "Bitky",
+  "past": "#{place}. mesto z {clans} · {ranked} hodnotených · {legend}: {legends}",
+  "members": "{count} hráčov na lestvici",
+  "rank": "Uvrstitev",
+  "player": "Hráč",
+  "tier": "Stopnja",
+  "rating": "Točke ocenjevanja",
+  "no-match": "Noben igralec klana na lestvici ne ustreza tem filtrom."
+}

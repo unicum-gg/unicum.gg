@@ -1,0 +1,6 @@
+{
+  "trigger": "Obavijesti",
+  "trigger-unread": "Obavijesti, {count} nepročitanih",
+  "title": "Obavijesti",
+  "empty": "Ništa još. Ovdje ćete saznati kada vaš komentar bude objavljen i kada netko komentira jednu od vaših snimki."
+}

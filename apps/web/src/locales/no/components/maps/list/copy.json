@@ -3,13 +3,17 @@
     "intro": "Alle {count} World of Tanks-kamparenaene. Filtrer etter kamuflasje og spillmodus, og åpne deretter et kart for minimap, størrelse og baseflagg og startpunkter per modus.",
     "title": "Alle World of Tanks-kart ({region}), hver kamparena",
     "description": "Se gjennom alle World of Tanks-kart på {region}: minimap, størrelse, kamuflasje og støttede spillmoduser, med baseflagg og startpunkter per modus.",
-    "heading": "Alle <accent>kart</accent>"
+    "heading": "Alle <accent>kart</accent>",
+    "og-title": "Alle kart",
+    "og-subtitle": "Minikart, baser og spawnpunkter for hver arena ({region})"
   },
   "battle-type": {
     "intro": "De {count} World of Tanks-kartene som spilles i {type}, {blurb}. Åpne et kart for minimap, størrelse og baseflagg og startpunkter per modus.",
     "title": "World of Tanks-kart for {type} ({region}), hver arena i rotasjonen",
     "description": "Alle World of Tanks-kart i {type}-rotasjonen på {region}: minimap, størrelse, kamuflasje og støttede spillmoduser, med baseflagg og startpunkter per modus.",
-    "heading": "{type} <accent>kart</accent>"
+    "heading": "{type} <accent>kart</accent>",
+    "og-title": "{type}-kart",
+    "og-subtitle": "Minikart, baser og spawnpunkter for hver arena ({region})"
   },
   "blurbs": {
     "random": "standardrotasjonen med 15 mot 15",

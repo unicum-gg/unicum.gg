@@ -9,6 +9,8 @@
     "clan_wars": "Klan Savaşları",
     "waffentrager": "Waffenträger",
     "last_stand": "Son Direniş",
+    "mapbox": "Mapbox",
+    "black_signal": "Kara İşaret",
     "arcade": "Atari Salonu",
     "story_mode": "Hikâye Kipi",
     "training": "Eğitim"
@@ -100,7 +102,7 @@
     "clan_wars": "Klan Savaşları",
     "advances": "İlerlemeler",
     "skirmish": "Çatışma",
-    "maneuvers": "Manevralar",
+    "maneuvers": "Tatbikat",
     "onslaught": "Hücum",
     "tournament": "Turnuva"
   },

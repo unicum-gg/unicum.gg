@@ -36,7 +36,7 @@
   "the-server-publishes-a-standard-mcp-server-c": "Serverul publică un card standard de server MCP și o abilitate pentru agenți, astfel încât aceștia să poată găsi și învăța singuri instrumentele.",
   "title": "Server MCP World of Tanks",
   "tool": "Unealtă",
-  "tools": "Unelte",
+  "tools": "Instrumente",
   "tools-are-derived-from-the-public-openapi-sp": "Instrumentele sunt derivate la compilare din specificația publică OpenAPI. Endpointurile noi devin automat instrumente noi, fără abateri.",
   "use-the-button-below-or-settings-connectors-": "Folosește butonul de mai jos sau Setări, Conectori, Creează"
 }

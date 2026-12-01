@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Žaidėjai be klano žaidime World of Tanks ({region})",
+    "description": "{name} pateikia visus aktyvius {region} žaidėjus be klano ir reitinguoja juos pagal tai, kaip gerai jie tinka jūsų klanui: reitingą, ritmą ir kalbą.",
+    "og-title": "Žaidėjai be klano"
+  },
+  "language": {
+    "title": "{language} kalbantys žaidėjai be klano ({region})",
+    "description": "{name} pateikia visus aktyvius {region} žaidėjus be klano, kurių ankstesniuose klanuose buvo vartojama {language} kalba, ir reitinguoja juos pagal tai, kaip gerai jie tinka jūsų klanui.",
+    "og-title": "{language} kalbantys žaidėjai be klano"
+  },
+  "og-subtitle": "{region} žaidėjai jūsų klanui"
+}

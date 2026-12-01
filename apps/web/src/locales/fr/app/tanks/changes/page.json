@@ -1,4 +1,6 @@
 {
   "title": "Modifications de World of Tanks ({region}), améliorations et affaiblissements des chars par mise à jour",
-  "description": "Flux {name} ({region}) recensant chaque modification des caractéristiques des chars dans World of Tanks : améliorations et affaiblissements de la puissance de feu, de la mobilité, de la capacité de survie et de la dissimulation déployés par Wargaming, mise à jour après mise à jour, directement depuis le client du jeu."
+  "description": "Flux {name} ({region}) recensant chaque modification des caractéristiques des chars dans World of Tanks : améliorations et affaiblissements de la puissance de feu, de la mobilité, de la capacité de survie et de la dissimulation déployés par Wargaming, mise à jour après mise à jour, directement depuis le client du jeu.",
+  "og-title": "Bonus et nerfs des chars",
+  "og-subtitle": "Modifications des caractéristiques de {region}, mise à jour après mise à jour"
 }

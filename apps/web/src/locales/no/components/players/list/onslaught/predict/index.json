@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Kamper spilt denne sesongen",
     "battles-hint": "Det modusen har telt for deg siden den åpnet.",
-    "points": "Rangeringspoeng",
+    "points": "Vurderingspoeng",
     "points-hint": "{champion} starter på {entry}, som også er bunnen av denne rangeringen.",
     "pace": "Kamper per dag herfra",
     "pace-hint": "Hvor mye du har tenkt å spille til sesongen har satt seg.",

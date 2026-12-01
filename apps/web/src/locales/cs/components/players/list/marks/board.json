@@ -1,7 +1,8 @@
 {
   "tier": "Úroveň {tier}",
-  "read": "Garáž přečtena",
+  "read": "Vozidla",
   "empty": "Na tomto žebříčku zatím není žádný hráč.",
   "no-match": "Žádný hráč neodpovídá aktuálnímu filtru.",
-  "read-at": "Garáž přečíst {when}"
+  "read-at": "Znaky přečteny {when}",
+  "read-hint": "Kolik vozidel tohoto účtu jsme přečetli z hlediska znaků. 80 děl se třemi Znaky ze 100 vypovídá více než 80 z 900."
 }

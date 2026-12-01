@@ -1,13 +1,17 @@
 {
   "feedback": "Toto pristane v našom súkromnom kanáli a ľudia, ktorí to vedia čítať, sú na našom Discorde. Pridruž sa a povedz to aj tam alebo sleduj, čo sa ďalej zgodi.",
   "join-the-server": "Pridruž sa k serveru",
-  "link-my-discord": "Odkaz na môj Discord",
+  "link-my-discord": "Prepojiť môj Discord",
   "linked": {
     "review": "Sodba o vašej recenzii k vám prihádza ako sporočilo na Discorde, ak s vami delíme server.",
-    "video": "Sodba o vašom návrhu k vám prihádza ako sporočilo na Discorde, ak s vami delíme server."
+    "video": "Sodba o vašom návrhu k vám prihádza ako sporočilo na Discorde, ak s vami delíme server.",
+    "comment": "Ko moderátor zverejni tvoj komentar, boš prejel sporočilo v Discordu, če si z nami na istem serverju.",
+    "notifications": "Tvoja obvestila te dosežejo tudi kot sporočila v Discordu, če si z nami na istem serverju."
   },
   "unlinked": {
-    "review": "Nihče vám nepovie, čo sa stane s vašou recenziou. Pridajte odkaz na svoj Discord a pridruž sa k serveru, sodba prihádza ako sporočilo.",
-    "video": "Nihče vám nepovie, čo sa stane s vaším návrhom. Pridajte odkaz na svoj Discord a pridruž sa k serveru, sodba prihádza ako sporočilo."
+    "review": "Ko je tvoja recenzija zverejnena, te o tem obvesti zvonec na vrhu strani. Uporabi Odkaz za povezavo svojega Discorda, kar te tudi doda na naš server, in obvestilo boš prejel tudi kot sporočilo.",
+    "video": "Nihče ti ne bo povedal, kaj se bo zgodilo s tvojim návrhom. Poveži svoj Discord, ki te tudi pridáva v naš server, in sodba prispe kot sporočilo.",
+    "comment": "Ko je tvoj komentar zverejnen, in kadar kdo komentira katerega od tvojih záznamov, te o tem obvesti zvonec na vrhu strani. Uporabi Odkaz za povezavo svojega Discorda, kar te tudi doda na naš server, in obvestilo boš prejel tudi kot sporočilo.",
+    "notifications": "Prejemaj jih tudi kot sporočila v Discordu, kjer koli si. Uporabi Odkaz za povezavo svojega Discorda, kar te tudi doda na naš server."
   }
 }

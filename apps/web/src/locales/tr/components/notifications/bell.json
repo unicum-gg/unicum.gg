@@ -1,0 +1,6 @@
+{
+  "trigger": "Bildirimler",
+  "trigger-unread": "Bildirimler, {count} okunmamış bildirim",
+  "title": "Bildirimler",
+  "empty": "Henüz bir şey yok. Yorumlarınız yayınlandığında ve birisi tekrarlarınızdan birine yorum yaptığında buradan haberdar olacaksınız."
+}

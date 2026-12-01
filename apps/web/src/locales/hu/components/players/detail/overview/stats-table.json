@@ -23,12 +23,11 @@
     "wtr": "World of Tanks-értékelés",
     "wn7": "WN7",
     "wn8": "WN8",
-    "wnx": "WNX"
+    "wnx": "WNX",
+    "vehicles": "Játszott járművek"
   },
   "periods": {
-    "total": "Összesen",
-    "day": "Utolsó 24 óra",
-    "week": "Utolsó 7 nap",
-    "month": "Utolsó 30 nap"
-  }
+    "total": "Összesen"
+  },
+  "see-vehicles": "Ezen járművek megnyitása a Tankok lapon"
 }

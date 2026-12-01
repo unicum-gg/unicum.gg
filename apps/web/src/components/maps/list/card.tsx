@@ -4,6 +4,7 @@ import { useLocale } from "@onruntime/translations/react";
 import { numberFormat } from "@/lib/format";
 
 import {
+  ArchiveIcon,
   ArrowsOutCardinalIcon,
   WarningIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -106,13 +107,33 @@ export function MapCard({
           alt={tCard("minimap-alt", { map: map.name })}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
           className="transition-transform duration-300 group-hover:scale-105"
-        />
-        {!variant && <ThumbBases bases={map.bases} />}
+          emptyLabel={map.retired ? tCard("no-minimap") : undefined}
+        >
+          {!variant && <ThumbBases bases={map.bases} />}
+        </MinimapImage>
         {(variant ? variant.commonTest : map.commonTest) && (
           <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-[11px] font-medium text-fd-foreground backdrop-blur-sm">
             <MapCommonTestBadge size={12} />
             {tGame("features.common-test")}
           </span>
+        )}
+        {map.retired && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-[11px] font-medium text-fd-foreground backdrop-blur-sm">
+                <ArchiveIcon weight="fill" className="size-3" />
+                {tCard("retired-until", { version: map.retired.lastVersion })}
+              </span>
+            </TooltipTrigger>
+            <TooltipContent>
+              {map.retired.firstVersion === map.retired.lastVersion
+                ? tCard("retired-single", { version: map.retired.lastVersion })
+                : tCard("retired-span", {
+                    first: map.retired.firstVersion,
+                    last: map.retired.lastVersion,
+                  })}
+            </TooltipContent>
+          </Tooltip>
         )}
         <Tooltip>
           <TooltipTrigger asChild>

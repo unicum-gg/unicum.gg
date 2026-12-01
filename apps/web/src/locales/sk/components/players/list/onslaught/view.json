@@ -9,7 +9,7 @@
   "board": "Režim {mode}: {count} najlepších hráčov",
   "columns": {
     "player": "Hráč",
-    "rank": "Hodnosť",
+    "rank": "Uvrstitev",
     "battles": "Bitky",
     "rating": "točke ocene",
     "battles-per-day": "Bitky/Deň",

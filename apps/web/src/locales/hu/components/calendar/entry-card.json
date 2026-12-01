@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Esemény",
+    "competitive": "Kompetitív",
+    "livestream": "Élő közvetítés",
+    "battle-pass": "Csata Bérlet",
+    "specials": "Akciók",
+    "update": "Frissítés",
+    "other": "Egyéb"
+  },
+  "live": "Élő",
+  "status": {
+    "starts": "Kezdődik: {when}",
+    "ends": "Véget ér: {when}",
+    "ended": "Véget ért: {when}",
+    "lands": "Érkezik: {when}",
+    "landed": "Megérkezett: {when}"
+  },
+  "read-the-news": "További információ",
+  "remind-me": "Kapj emlékeztetőt Discordon"
+}

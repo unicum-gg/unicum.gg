@@ -4,6 +4,7 @@
     "leaderboards": "Рейтингтер",
     "tanks": "Танкылар",
     "maps": "Карталар",
+    "game": "Ойын",
     "integrations": "Интеграциялар",
     "project": "Жоба"
   },
@@ -19,8 +20,14 @@
     "support": "Бізді қолдаңыз",
     "source": "Бастапқы код",
     "status": "Статус",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Оқиғалар күнтізбесі"
   },
   "disclaimer": "Wargaming-пен байланысы жоқ",
-  "cookies": "Cookie файлдарын басқару"
+  "cookies": "Cookie файлдарын басқару",
+  "legal": {
+    "company": "Құқықтық ескерту",
+    "privacy": "Құпиялылық",
+    "terms": "терминдер"
+  }
 }

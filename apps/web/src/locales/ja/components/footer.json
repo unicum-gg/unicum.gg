@@ -4,6 +4,7 @@
     "leaderboards": "リーダーボード",
     "tanks": "戦車",
     "maps": "マップ",
+    "game": "ゲーム",
     "integrations": "連携",
     "project": "プロジェクト"
   },
@@ -19,8 +20,14 @@
     "support": "サポートしてください",
     "source": "ソースコード",
     "status": "ステータス",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "イベントカレンダー"
   },
   "disclaimer": "Wargamingとは提携していません",
-  "cookies": "Cookieを管理"
+  "cookies": "Cookieを管理",
+  "legal": {
+    "company": "法的通知",
+    "privacy": "プライバシー",
+    "terms": "用語"
+  }
 }

@@ -1,0 +1,18 @@
+{
+  "title": "Clasificación de {mode}",
+  "loading": "Cargando el récord del clan…",
+  "no-season": "Todavía no se ha registrado ninguna temporada en este servidor.",
+  "no-place": "Ningún jugador del clan ocupó una posición en la clasificación correspondiente a {season}.",
+  "see-board": "Ver la clasificación del clan",
+  "of-clans": "de {count} clanes con un jugador clasificado",
+  "ranked": "Jugadores clasificados",
+  "avg-rating": "Prom. puntos de clasificación",
+  "battles": "Batallas",
+  "past": "N.º {place} de {clans} · {ranked} clasificados · {legend}: {legends}",
+  "members": "{count} jugadores en la clasificación",
+  "rank": "Rango",
+  "player": "Jugador",
+  "tier": "nivel",
+  "rating": "Puntos de clasificación",
+  "no-match": "Ninguno de los jugadores del clan en la clasificación tiene una batalla que coincida con estos filtros."
+}

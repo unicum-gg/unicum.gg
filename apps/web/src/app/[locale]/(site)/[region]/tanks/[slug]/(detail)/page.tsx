@@ -127,6 +127,7 @@ export async function tankMetadata(
     canonical: tankDetailTabHref(ROUTES.TANK(region, detail.slug), tab),
     ogImage: `/api/og/${region}/tanks/${encodeURIComponent(detail.slug)}`,
     noIndex,
+    googleIndexDefaultLocaleOnly: true,
   });
 }
 

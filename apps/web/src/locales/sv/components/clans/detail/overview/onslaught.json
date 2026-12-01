@@ -1,0 +1,18 @@
+{
+  "title": "Ställningar för {mode}",
+  "loading": "Laddar klanens rekord…",
+  "no-season": "Ingen säsong har ännu registrerats på den här servern.",
+  "no-place": "Ingen av klanens spelare hade en plats på topplistan för {season}.",
+  "see-board": "Se klanens topplista",
+  "of-clans": "av {count} klaner med en rankad spelare",
+  "ranked": "Rankade spelare",
+  "avg-rating": "Genomsnittliga rankningspoäng",
+  "battles": "Strider",
+  "past": "#{place} av {clans} · {ranked} rankade · {legend}: {legends}",
+  "members": "{count} spelare på topplistan",
+  "rank": "Grad",
+  "player": "Spelare",
+  "tier": "Nivå",
+  "rating": "Rankningspoäng",
+  "no-match": "Ingen av klanens spelare på topplistan matchar dessa filter."
+}

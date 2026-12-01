@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktyvūs žaidėjai, <accent>neturintys klano</accent>",
+    "language": "{language} kalbantys žaidėjai, <accent>neturintys klano</accent>"
+  },
+  "intro": {
+    "all": "{region} žaidėjai, kurie žaidžia kiekvieną savaitę ir neturi klano. Prisijunkite, ir jie bus reitinguojami pagal tai, kaip gerai tinka jūsų klanui.",
+    "language": "{region} žaidėjai, neturintys klano, kurių ankstesniuose klanuose buvo kalbama {language}. Prisijunkite, ir jie bus reitinguojami pagal tai, kaip gerai tinka jūsų klanui."
+  },
+  "board": {
+    "all": "{count} žaidėjų be klano",
+    "language": "{count} {language} kalbantys žaidėjai be klano"
+  },
+  "method": {
+    "listed": "Sąrašas turi kiekvieną paskyrą, neturinčią klano, kuri turi bent {battles} mūšių iš viso ir {recent} per pastarąsias 30 dienų, pliusas bet kas, kas išėjo iš klano per paskutines {left} dienas ir nuo tada žaista. Atsijungus, jis reitinguojamas pagal reitingą. Prisijungus, bet kuris klano narys mato jį reitinguojamą tam klanui."
+  }
+}

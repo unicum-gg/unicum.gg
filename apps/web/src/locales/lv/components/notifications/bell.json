@@ -1,0 +1,6 @@
+{
+  "trigger": "Paziņojumi",
+  "trigger-unread": "Paziņojumi, {count} nelasīti",
+  "title": "Paziņojumi",
+  "empty": "Pagaidām nekas. Šeit jūs uzzināsiet, kad jūsu komentārs būs publicēts un kad kāds komentēs kādu no jūsu atkārtojumiem."
+}

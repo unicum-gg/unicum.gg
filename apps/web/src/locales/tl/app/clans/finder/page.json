@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Tagahanap ng clan: mga clan sa World of Tanks na naghahanap ng miyembro ({region})",
+    "description": "Inililista ng {name} ang bawat {region} clan na may puwang para sa isa pa, na inilalarawan ng mga aktibong miyembro nito, at niraranggo ayon sa kung gaano ito kaangkop sa iyo: rating, ritmo at wika.",
+    "og-title": "Tagahanap ng clan"
+  },
+  "language": {
+    "title": "Tagahanap ng clan: mga {language} clan na naghahanap ng miyembro ({region})",
+    "description": "Inililista ng {name} ang bawat {region} clan na gumagamit ng {language} at may puwang para sa isa pa, at niraranggo ayon sa kung gaano ito kaangkop sa iyo: rating, ritmo at wika.",
+    "og-title": "Tagahanap ng {language} clan"
+  },
+  "og-subtitle": "Mga {region} clan na may puwang para sa iyo"
+}

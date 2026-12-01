@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "حدث",
+    "competitive": "تنافسي",
+    "livestream": "البث المباشر",
+    "battle-pass": "بطاقة المعركة",
+    "specials": "العروض الخاصة",
+    "update": "تحديث",
+    "other": "آخر"
+  },
+  "live": "مباشر",
+  "status": {
+    "starts": "يبدأ {when}",
+    "ends": "ينتهي {when}",
+    "ended": "انتهى {when}",
+    "lands": "يصل {when}",
+    "landed": "وصل {when}"
+  },
+  "read-the-news": "تعرّف على المزيد",
+  "remind-me": "احصل على تذكير في Discord"
+}

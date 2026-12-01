@@ -1,0 +1,9 @@
+{
+  "title": "Kaip matuojamas tinkamumas",
+  "active": "Klanas apibūdinamas tik pagal savo aktyvius narius, turinčius bent {battles} mūšių per pastarąsias 30 dienų, o ne pagal visą sudėtį. Paskyros, kurios nustojo žaisti prieš kelerius metus, nėra tie žmonės, su kuriais žaistų naujas narys. Kiekvienas skaičius yra šių narių mediana.",
+  "level": "Reitingas ({weight}): kaip arti žaidėjo reitingas yra klano medianos, pasirinkto reitingo atžvilgiu meniu. Toks pats reitingas gauna aukščiausią rezultatą, 20 % skirtumas vis dar duoda gerą rezultatą, o dvigubai didesnis arba perpus mažesnis reitingas gauna beveik nulį bet kuria kryptimi.",
+  "activity": "Tempas ({weight}): kaip arti žaidėjo mūšių skaičius per pastarąsias 30 dienų yra klano skaičiaus. Šis rodiklis daug atlaidesnis nei reitingas, nes žaisti perpus mažiau nei klanas vis tiek reiškia žaisti kartu su juo.",
+  "language": "Kalba ({weight}): ar abu dalijasi ta pačia kalba. Klano kalbos yra tos, kurias jis nurodo, o žaidėjo kalbos numanomos iš klanų, kuriuose jis buvo anksčiau. Žaidėjas, niekada nebuvęs klane, nelaikomas nei atitinkančiu, nei neatitinkančiu.",
+  "freshness": "Sąrašai kas valandą sudaromi iš paskyrų ir sudėčių, kurias seka ši svetainė. Tinkamumo reitingas visada sudaromas pagal paskyrą, su kuria esate prisijungę, o ne pagal kieno nors kito paskyrą.",
+  "gate": "Reitingas taip pat padaugina kitus du rodiklius: klanas, kurio lygis labai skiriasi nuo žaidėjo lygio, gauna beveik nulį, kad ir kaip gerai sutaptų jo tempas ir kalba."
+}

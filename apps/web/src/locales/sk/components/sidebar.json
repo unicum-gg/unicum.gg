@@ -1,0 +1,15 @@
+{
+  "nav": "Krmarjenje po spletnem mestu",
+  "groups": {
+    "game": "Igra",
+    "tools": "Orodja"
+  },
+  "hide": "Skrij stransko vrstico",
+  "show": "Prikaži stransko vrstico",
+  "open": "Odpri meni",
+  "featured": {
+    "replays": "Ponovitve"
+  },
+  "new": "Novo",
+  "api-reference": "Referenca API-ja"
+}

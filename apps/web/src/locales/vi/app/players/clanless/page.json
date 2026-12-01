@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Người chơi không có Clan trong World of Tanks ({region})",
+    "description": "{name} liệt kê mọi người chơi đang hoạt động trong {region} không có Clan, và xếp hạng họ dựa trên mức độ phù hợp với Clan của bạn: chỉ số đánh giá, nhịp độ và ngôn ngữ.",
+    "og-title": "Người chơi không có Clan"
+  },
+  "language": {
+    "title": "Người chơi sử dụng {language} không có Clan ({region})",
+    "description": "{name} liệt kê mọi người chơi đang hoạt động trong {region} không có Clan, có các Clan trước đây sử dụng {language}, và xếp hạng họ dựa trên mức độ phù hợp với Clan của bạn.",
+    "og-title": "Người chơi sử dụng {language} không có Clan"
+  },
+  "og-subtitle": "Người chơi trong {region} đang tìm Clan cho Clan của bạn"
+}

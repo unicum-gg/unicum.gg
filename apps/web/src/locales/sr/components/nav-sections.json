@@ -34,12 +34,19 @@
       "description": "Ко има највише topova са три ознаке"
     },
     "players-maneuvers": {
+      "label": "Igrači za {maneuvers}",
       "description": "Пласман Poena slave у догађају Утврђење"
     },
     "clans-maneuvers": {
+      "label": "Klanovi za {maneuvers}",
       "description": "Пласман кланова у догађају Утврђење"
     },
+    "clans-onslaught": {
+      "label": "Кланови у режиму {onslaught}",
+      "description": "Кланови са највише играча на рангираној lestvici"
+    },
     "players-onslaught": {
+      "label": "Играчи у режиму {onslaught}",
       "description": "Ранг-листа рангираног Juriš-а"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Najbolji igrači",
       "description": "Ранг-листа играча за све време"
     },
+    "battles": {
+      "label": "Borbi",
+      "description": "Bitke i snimci bitaka koje dele igrači"
+    },
     "players-rampage": {
       "description": "Ko ima najviši rang u režimu Boj do poslednjeg."
+    },
+    "players-clanless": {
+      "label": "Igrači без клана",
+      "description": "Aktivan играчи који траже клан, упарени са вашим"
+    },
+    "clan-finder": {
+      "label": "Претрага кланова",
+      "description": "Кланови са местом за вас, рангиране према томе колико одговарају"
     }
   }
 }

@@ -34,12 +34,19 @@
       "description": "Cine deține cele mai multe tunuri cu trei semne"
     },
     "players-maneuvers": {
+      "label": "Jucători de {maneuvers}",
       "description": "Clasamente cu Puncte de faimă ale evenimentului Fortăreață"
     },
     "clans-maneuvers": {
+      "label": "Clanuri de {maneuvers}",
       "description": "Clasamente ale clanurilor în cadrul evenimentului Fortăreață"
     },
+    "clans-onslaught": {
+      "label": "Clanuri în {onslaught}",
+      "description": "Clanuri cu cei mai mulți jucători în clasamentul jucătorilor clasați"
+    },
     "players-onslaught": {
+      "label": "Jucători în {onslaught}",
       "description": "Clasamentul Violență"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Jucători de top",
       "description": "Clasamentul jucătorilor din toate timpurile"
     },
+    "battles": {
+      "label": "Lupte",
+      "description": "Lupte și reluări partajate de jucători"
+    },
     "players-rampage": {
       "description": "Cine s-a clasat cel mai sus în Exterminare."
+    },
+    "players-clanless": {
+      "label": "Jucători fără clan",
+      "description": "Jucători activi care caută un clan, potriviți cu al tău"
+    },
+    "clan-finder": {
+      "label": "Căutare clan",
+      "description": "Clanuri cu loc pentru tine, clasate în funcție de cât de bine se potrivesc"
     }
   }
 }

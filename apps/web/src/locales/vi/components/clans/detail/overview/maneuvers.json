@@ -10,5 +10,6 @@
   "player": "Người chơi",
   "fame-points": "Điểm Danh tiếng",
   "bonds": "Trái phiếu",
-  "bonds-hint": "Trái phiếu mà vị trí kiếm được theo quy định, sau khi áp dụng hệ số của Clan, nếu người chơi đã tham chiến số trận đấu được yêu cầu"
+  "bonds-hint": "Trái phiếu mà vị trí kiếm được theo quy định, sau khi áp dụng hệ số của Clan, nếu người chơi đã tham chiến số trận đấu được yêu cầu",
+  "no-match": "Không có người chơi nào của Clan trên bảng xếp hạng phù hợp với các bộ lọc này."
 }

@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Size uyan bir <accent>klan</accent> bulun",
+    "language": "Size uyan bir {language} <accent>klan</accent> bulun"
+  },
+  "intro": {
+    "all": "Bir kişilik odası bulunan {region} bölgesi klanları, gerçekten oynayan üyeleri tarafından tanımlanır. Oturum açtığınızda sizin için ne kadar iyi olduklarına göre sıralanırlar.",
+    "language": "Bir kişilik odası bulunan ve {language} dilini belirten {region} bölgesi klanları, gerçekten oynayan üyeleri tarafından tanımlanır. Oturum açtığınızda sizin için ne kadar iyi olduklarına göre sıralanırlar."
+  },
+  "board": {
+    "all": "Odası bulunan {count} klan",
+    "language": "Odası bulunan {count} {language} dili klanı"
+  },
+  "method": {
+    "listed": "Oturum kapalıyken liste, 100 üye sınırının altında bulunan ve en az {active} aktif üyeye sahip klanları medyan puanlarına göre sıralı olarak tutar. Oturum açtığınızda liste, kendi hesabınıza göre sıralanır, daha küçük aktif klanlar da dahil edilir ve mevcut klanınız listeden çıkarılır."
+  }
+}

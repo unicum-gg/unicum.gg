@@ -4,6 +4,7 @@
     "leaderboards": "Рейтинги",
     "tanks": "Танки",
     "maps": "Карты",
+    "game": "Игра",
     "integrations": "Интеграции",
     "project": "Проект"
   },
@@ -19,8 +20,14 @@
     "support": "Поддержите нас",
     "source": "Исходный код",
     "status": "Статус",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Календарь событий"
   },
   "disclaimer": "Не связано с Общий",
-  "cookies": "Настроить cookies"
+  "cookies": "Настроить cookies",
+  "legal": {
+    "company": "Юридическая информация",
+    "privacy": "Конфиденциальность",
+    "terms": "Термины"
+  }
 }

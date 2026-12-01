@@ -4,10 +4,14 @@
   "link-my-discord": "Lier mon Discord",
   "linked": {
     "review": "Le verdict de votre analyse vous atteindra sous forme de message Discord, à condition que nous partagions un serveur avec vous.",
-    "video": "Le verdict de votre suggestion vous atteindra sous forme de message Discord, à condition que nous partagions un serveur avec vous."
+    "video": "Le verdict de votre suggestion vous atteindra sous forme de message Discord, à condition que nous partagions un serveur avec vous.",
+    "comment": "Lorsqu’un modérateur publie votre commentaire, vous recevrez un message Discord, à condition que nous partagions un serveur avec vous.",
+    "notifications": "Vos notifications vous parviennent aussi sous forme de messages Discord, à condition que nous partagions un serveur avec vous."
   },
   "unlinked": {
-    "review": "Personne ne vous dira ce qu’il advient de votre analyse. Liez votre Discord et rejoignez le serveur, et le verdict vous atteindra sous forme de message.",
-    "video": "Personne ne vous dira ce qu’il advient de votre suggestion. Liez votre Discord et rejoignez le serveur, et le verdict vous atteindra sous forme de message."
+    "review": "Une fois votre analyse publiée, la cloche en haut de la page vous en informe. Liez votre Discord, ce qui vous ajoute également à notre serveur, et vous la recevrez aussi sous forme de message.",
+    "video": "Personne ne vous dira ce qu’il advient de votre suggestion. Connectez votre Discord, ce qui vous ajoute également à notre serveur, et le verdict arrive sous forme de message.",
+    "comment": "Une fois votre commentaire publié, et chaque fois que quelqu’un commente l’un de vos replays, la cloche en haut de la page vous en informe. Liez votre Discord, ce qui vous ajoute également à notre serveur, et vous recevrez aussi un message.",
+    "notifications": "Recevez aussi ces notifications sous forme de messages Discord, où que vous soyez. Liez votre Discord, ce qui vous ajoute également à notre serveur."
   }
 }

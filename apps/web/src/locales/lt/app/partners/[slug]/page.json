@@ -13,5 +13,6 @@
   "offline": "Atsijungė ekranas",
   "offline-hint": "Rodoma jūsų kanale, kol nevykdote transliacijos.",
   "offline-qr": "Atsijungė ekranas su QR kodu",
-  "offline-qr-hint": "Tas pats ekranas su nuskaitomu QR kodu. Naudokite jį tik šiame ekrane, nes vaizdo įrašo sraute dėl glaudinimo QR kodo neįmanoma perskaityti."
+  "offline-qr-hint": "Tas pats ekranas su nuskaitomu QR kodu. Naudokite jį tik šiame ekrane, nes vaizdo įrašo sraute dėl glaudinimo QR kodo neįmanoma perskaityti.",
+  "og-subtitle": "Srauto perdanga, skydelis ir atsijungimo ekranas"
 }

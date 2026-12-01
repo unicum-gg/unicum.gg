@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Échelle de notation"
   },
+  "replays": {
+    "title": "Replays",
+    "heading": "Revoyez vos batailles",
+    "description": "Chaque bataille partagée par les joueurs est accompagnée de son rapport complet, de tout ce qui était monté sur chaque char et d’un replay que vous pouvez regarder dans le navigateur. Installez notre mod pour partager le vôtre à la fin de chaque bataille.",
+    "browse": "Parcourir les replays",
+    "mod": "Obtenir le mod"
+  },
   "community": {
     "title": "Rejoignez la communauté",
     "heading": "Échangez avec des joueurs de WoT",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Ce que vous trouverez ici",
-    "profiles": {
-      "title": "Profils des joueurs",
-      "description": "Statistiques détaillées avec valeurs globales et écarts sur 24 h / 7 j / 30 j, WN7, WN8, WNX et cote personnelle."
+    "replays": {
+      "title": "Replays",
+      "description": "Chaque bataille partagée par les joueurs, avec son rapport complet, l’équipement de chaque véhicule et un replay que vous pouvez regarder dans le navigateur."
+    },
+    "players": {
+      "title": "Joueurs",
+      "description": "Chaque mode dans son propre onglet, sur 24 heures, 7 jours et 30 jours contre la carrière, les Marques d’excellence et la maîtrise par rang, ainsi que WN7, WN8, WNX, PR et WTR."
     },
     "clans": {
-      "title": "Pages des clans",
-      "description": "Tableau des membres avec leurs cotes, fil d’activité récente, description et métadonnées du clan."
+      "title": "Clans",
+      "description": "Les membres et leurs classements, le Bastion et les Guerres de clan, chaque clan dont un joueur a fait partie et les tournois auxquels le clan a participé."
     },
-    "history": {
-      "title": "Historique des clans",
-      "description": "Chronologie complète de tous les clans auxquels un joueur a appartenu, avec ses rôles et les dates."
+    "tanks": {
+      "title": "Chars",
+      "description": "Les caractéristiques complètes, le blindage en 3D, ce que les joueurs équipent réellement, les modifications de chaque mise à jour et l’avis de la communauté."
     },
-    "live": {
-      "title": "Mises à jour en continu",
-      "description": "Les joueurs suivis sont actualisés en arrière-plan toutes les 24h via notre système de captures."
+    "maps": {
+      "title": "Cartes",
+      "description": "Chaque carte, y compris celles qui ont été retirées, avec ses points de départ et ses bases, son évolution à chaque mise à jour depuis 2012 et des vidéos de tactiques."
     },
     "leaderboards": {
       "title": "Classements",
-      "description": "Meilleurs joueurs (24h, 7j, depuis toujours) et meilleurs clans classés par WNX, calculés à partir de nos captures."
+      "description": "Sur 24 heures, 7 jours, 30 jours ou toute une carrière, par rang, par langue et pour les 3 Marques, Offensive, Manœuvres et Ravages."
     },
-    "open-source": {
-      "title": "Open source · AGPL",
-      "description": "Le code est sur GitHub. Consultez-le, créez-en un fork et contribuez. Aucune publicité, uniquement des analyses facultatives."
+    "tournaments": {
+      "title": "Tournois et serveurs",
+      "description": "Les archives des tournois, consultables par joueur, et la population de chaque serveur depuis le début de nos relevés."
+    },
+    "tools": {
+      "title": "Mod, bot et API",
+      "description": "Le mod du jeu qui partage vos batailles, le bot Discord, l’API publique et le serveur MCP, le tout gratuitement. Open source (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Démarrage rapide",
-    "search": {
-      "title": "🔍 Rechercher des joueurs ou des clans",
-      "description": "Appuyez sur {shortcut} pour ouvrir la recherche, puis saisissez un pseudo ou un tag de clan."
-    },
-    "region": {
-      "title": "🌍 Changer de région",
-      "description": "Utilisez le sélecteur {selector} dans la barre de navigation. Les classements s’actualisent en conséquence."
-    },
-    "leaderboards": {
-      "title": "🏆 Consulter les classements",
-      "description": "Meilleurs joueurs (24h, 7j, depuis toujours) et meilleurs clans classés par moyenne de WNX, calculés à partir de nos captures."
-    },
-    "colors": {
-      "title": "📊 Comprendre les couleurs",
-      "description": "Le WR, le WN7, le WN8 et le WNX utilisent les mêmes couleurs de niveau (orange → vert → cyan → violet). Consultez l’échelle ci-dessus."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIE",
   "featured-on": "À la une sur"
 }

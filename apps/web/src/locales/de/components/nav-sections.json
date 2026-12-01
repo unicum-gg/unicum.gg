@@ -34,12 +34,19 @@
       "description": "Wer die meisten Geschütze mit 3 Marks hält"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}-Spieler",
       "description": "Rangliste der Ruhmpunkte im Festungsereignis"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}-Clans",
       "description": "Clanrangliste des Festungsereignisses"
     },
+    "clans-onslaught": {
+      "label": "{onslaught}-Clans",
+      "description": "Clans mit den meisten Spielern auf der Rangliste"
+    },
     "players-onslaught": {
+      "label": "{onslaught}-Spieler",
       "description": "Rangliste für Ansturm"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Top-Spieler",
       "description": "Ewige Bestenliste der Spieler"
     },
+    "battles": {
+      "label": "Gefechte",
+      "description": "Gefechte und von Spielern geteilte Replays"
+    },
     "players-rampage": {
       "description": "Wer in Verwüstung den höchsten Rang erreicht hat."
+    },
+    "players-clanless": {
+      "label": "Spieler ohne Clan",
+      "description": "Aktive Spieler auf der Suche nach einem Clan, passend zu deinem"
+    },
+    "clan-finder": {
+      "label": "Clansuche",
+      "description": "Clans mit Platz für dich, gewertet danach, wie gut sie passen"
     }
   }
 }

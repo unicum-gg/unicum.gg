@@ -1,4 +1,6 @@
 {
   "title": "Najlepsze klany {tier} ({region})",
-  "description": "Ranking klanów {tier} w regionie {region}. Klasyfikacja według SR (rankingu potyczek), ELO, liczby bitew i współczynnika zwycięstw. Minimum {battles} bitew."
+  "description": "Ranking klanów {tier} w regionie {region}. Klasyfikacja według SR (rankingu potyczek), ELO, liczby bitew i współczynnika zwycięstw. Minimum {battles} bitew.",
+  "og-title": "Najlepsze klany poziomu {tier}",
+  "og-subtitle": "Ranking w regionie {region} według SR, Elo i oceny zwycięstw"
 }

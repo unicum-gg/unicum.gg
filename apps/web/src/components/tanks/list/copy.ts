@@ -26,6 +26,8 @@ export type TankTabCopy = {
   intro: (count: string) => string;
   title: string;
   description: string;
+  ogTitle: string;
+  ogSubtitle: string;
 };
 
 export function tankTabCopy(
@@ -41,5 +43,7 @@ export function tankTabCopy(
     intro: (count) => t(`${key}.intro`, { count, region: regionLabel }),
     title: t(`${key}.title`, { region: regionLabel }),
     description: t(`${key}.description`, { region: regionLabel }),
+    ogTitle: t(`${key}.og-title`),
+    ogSubtitle: t(`${key}.og-subtitle`, { region: regionLabel }),
   };
 }

@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Klan bulucu: World of Tanks’taki {region} bölgesi klanları",
+    "description": "{name}, bir kişilik odası bulunan her {region} bölgesi klanını, aktif üyeleri tarafından tanımlanan özelliklerle listeler ve sizin için ne kadar iyi olduklarına göre sıralar: puan, ritim ve dil.",
+    "og-title": "Klan bulucu"
+  },
+  "language": {
+    "title": "Klan bulucu: {region} bölgesinde {language} dilini kullanan klanlar",
+    "description": "{name}, {language} dilini belirten ve bir kişilik odası bulunan her {region} bölgesi klanını listeler ve sizin için ne kadar iyi olduklarına göre sıralar: puan, ritim ve dil.",
+    "og-title": "{language} dili klan bulucusu"
+  },
+  "og-subtitle": "Sizin için odası bulunan {region} bölgesi klanları"
+}

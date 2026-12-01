@@ -1,0 +1,6 @@
+{
+  "trigger": "Notifications",
+  "trigger-unread": "Notifications, {count} unread",
+  "title": "Notifications",
+  "empty": "Nothing yet. You will hear here when a comment of yours is published, and when somebody comments on one of your replays."
+}

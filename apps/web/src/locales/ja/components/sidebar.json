@@ -1,0 +1,15 @@
+{
+  "nav": "サイトナビゲーション",
+  "groups": {
+    "game": "ゲーム",
+    "tools": "ツール"
+  },
+  "hide": "サイドバーを隠す",
+  "show": "サイドバーを表示",
+  "open": "メニューを開く",
+  "featured": {
+    "replays": "リプレイ"
+  },
+  "new": "追加",
+  "api-reference": "APIリファレンス"
+}

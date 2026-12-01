@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Din kommentar om en strid på {name} är publicerad",
+      "unnamed": "Din kommentar om en strid är publicerad"
+    },
+    "tank": {
+      "named": "Din recension av {name} är publicerad",
+      "unnamed": "Din recension av ett fordon är publicerad"
+    },
+    "map": {
+      "named": "Din recension av {name} är publicerad",
+      "unnamed": "Din recension av en karta är publicerad"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} kommenterade på din repris på {map}",
+    "unnamed": "{by} kommenterade på din repris"
+  }
+}

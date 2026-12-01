@@ -33,10 +33,14 @@ export function OnslaughtSeasonSelect({
   seasons,
   current,
   region,
+  path,
 }: {
   seasons: OnslaughtSeasonRef[];
   current: string | null;
   region: Region;
+  /** The board the picker navigates within: the player board unless another
+   * one (the clan board) reads the same seasons. */
+  path?: string;
 }) {
   const { t: tSeasons } = useTranslation("game/onslaught-seasons");
   const router = useRouter();
@@ -44,7 +48,7 @@ export function OnslaughtSeasonSelect({
 
   const latest = seasons.find((s) => s.available)?.eventId ?? null;
   const onChange = (eventId: string) => {
-    const base = ROUTES.PLAYERS_ONSLAUGHT(region);
+    const base = path ?? ROUTES.PLAYERS_ONSLAUGHT(region);
     router.push(
       eventId === latest
         ? base

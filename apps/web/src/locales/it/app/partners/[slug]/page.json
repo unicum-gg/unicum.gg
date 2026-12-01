@@ -13,5 +13,6 @@
   "offline": "Schermata offline",
   "offline-hint": "Visualizzato sul tuo canale quando non sei in streaming.",
   "offline-qr": "Schermata offline con codice QR",
-  "offline-qr-hint": "La stessa schermata con un codice QR scansionabile. Usala solo su questa schermata: all’interno del video, la compressione rende il codice QR illeggibile."
+  "offline-qr-hint": "La stessa schermata con un codice QR scansionabile. Usala solo su questa schermata: all’interno del video, la compressione rende il codice QR illeggibile.",
+  "og-subtitle": "Overlay per lo streaming, pannello e schermata offline"
 }

@@ -63,6 +63,12 @@ export function navSections(
           description: t("links.top-players.description"),
         },
         {
+          id: "battles",
+          label: t("links.battles.label"),
+          href: ROUTES.BATTLES(region),
+          description: t("links.battles.description"),
+        },
+        {
           // Wargaming's own name for the mark level, like the mode names below
           // it: a label that is nothing but a name is already written down per
           // language, so it is looked up rather than written here.
@@ -72,14 +78,24 @@ export function navSections(
           description: t("links.players-marks.description"),
         },
         {
+          // The mode's name plus the board's subject, like Maneuvers below:
+          // the clan half sits under Clans, and two bare "Onslaught" entries
+          // would read as one listed twice.
           id: "players-onslaught",
-          label: tGame("player-modes.onslaught"),
+          label: t("links.players-onslaught.label", {
+            onslaught: tGame("player-modes.onslaught"),
+          }),
           href: ROUTES.PLAYERS_ONSLAUGHT(region),
           description: t("links.players-onslaught.description"),
         },
         {
+          // The mode's name from the catalogue plus the board's subject: the
+          // clan board under Clans is the other half of the same event, and two
+          // entries both reading "Maneuvers" looked like one listed twice.
           id: "players-maneuvers",
-          label: tGame("battle-formats.maneuvers"),
+          label: t("links.players-maneuvers.label", {
+            maneuvers: tGame("battle-formats.maneuvers"),
+          }),
           href: ROUTES.PLAYERS_MANEUVERS(region),
           description: t("links.players-maneuvers.description"),
         },
@@ -88,6 +104,14 @@ export function navSections(
           label: tGame("player-modes.rampage"),
           href: ROUTES.PLAYERS_RAMPAGE(region),
           description: t("links.players-rampage.description"),
+        },
+        {
+          // The other side of the clan finder under Clans: the same pairing,
+          // read by a clan looking for players.
+          id: "players-clanless",
+          label: t("links.players-clanless.label"),
+          href: ROUTES.PLAYERS_CLANLESS(region),
+          description: t("links.players-clanless.description"),
         },
       ],
     },
@@ -114,10 +138,29 @@ export function navSections(
           description: t("links.stronghold.description"),
         },
         {
+          // The mode's name plus the board's subject, so it does not read as the
+          // player board listed twice. Before Maneuvers, in the order the
+          // Players section lists the two events.
+          id: "clans-onslaught",
+          label: t("links.clans-onslaught.label", {
+            onslaught: tGame("player-modes.onslaught"),
+          }),
+          href: ROUTES.CLANS_ONSLAUGHT(region),
+          description: t("links.clans-onslaught.description"),
+        },
+        {
           id: "clans-maneuvers",
-          label: tGame("battle-formats.maneuvers"),
+          label: t("links.clans-maneuvers.label", {
+            maneuvers: tGame("battle-formats.maneuvers"),
+          }),
           href: ROUTES.CLANS_MANEUVERS(region),
           description: t("links.clans-maneuvers.description"),
+        },
+        {
+          id: "clan-finder",
+          label: t("links.clan-finder.label"),
+          href: ROUTES.CLANS_FINDER(region),
+          description: t("links.clan-finder.description"),
         },
       ],
     },

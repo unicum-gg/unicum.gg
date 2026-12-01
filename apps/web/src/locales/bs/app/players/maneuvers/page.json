@@ -1,4 +1,6 @@
 {
   "title": "Ljestvica igrača za {maneuvers} u igri World of Tanks ({region})",
-  "description": "{name}, poredak igrača u regiji {region} za {maneuvers}, ponavljajući klanski događaj Utvrde u igri World of Tanks, rangiran prema Bodovima slave, uz informaciju koliko je bodova trenutno potrebno za zadržavanje nagrađenog mjesta."
+  "description": "{name}, poredak igrača u regiji {region} za {maneuvers}, ponavljajući klanski događaj Utvrde u igri World of Tanks, rangiran prema Bodovima slave, uz informaciju koliko je bodova trenutno potrebno za zadržavanje nagrađenog mjesta.",
+  "og-title": "Najbolji igrači u režimu {maneuvers}",
+  "og-subtitle": "Poredak po Bodovima slave za regiju {region}"
 }

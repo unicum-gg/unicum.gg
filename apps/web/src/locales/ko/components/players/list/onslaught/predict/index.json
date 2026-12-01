@@ -3,7 +3,7 @@
   "fields": {
     "battles": "이번 시즌 플레이한 전투",
     "battles-hint": "모드가 열린 후 지금까지 기록된 전투 수입니다.",
-    "points": "레이팅 점수",
+    "points": "레이팅 포인트",
     "points-hint": "{champion}은 {entry}에서 시작하며, 이 점수가 순위표의 최하위이기도 합니다.",
     "pace": "지금부터 하루 전투 수",
     "pace-hint": "시즌이 안정될 때까지 플레이할 예정인 양입니다.",

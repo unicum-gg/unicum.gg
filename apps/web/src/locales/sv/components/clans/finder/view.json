@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Hitta en <accent>klan</accent> som passar dig",
+    "language": "Hitta en {language}-<accent>klan</accent> som passar dig"
+  },
+  "intro": {
+    "all": "Klaner i {region} med plats för en till, beskrivna av medlemmarna som faktiskt spelar. Logga in så rankas de efter hur väl de passar dig.",
+    "language": "Klaner i {region} som anger {language} och har plats för en till, beskrivna av medlemmarna som faktiskt spelar. Logga in så rankas de efter hur väl de passar dig."
+  },
+  "board": {
+    "all": "{count} klaner med plats",
+    "language": "{count} {language}-klaner med plats"
+  },
+  "method": {
+    "listed": "När du är utloggad har listan klanerna under gränsen på 100 medlemmar med minst {active} aktiva medlemmar, rankade efter sitt medianbetyg. När du är inloggad rankas den efter ditt eget konto, mindre aktiva klaner inkluderas också och din aktuella klan lämnas ute."
+  }
+}

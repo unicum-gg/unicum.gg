@@ -11,6 +11,10 @@
     "title": "[{tag}] {name}, thống kê Clan Wars ({region})",
     "description": "Thành tích Clan Wars của {name} [{tag}] tại {region}: các chỉ số đánh giá, trận đấu và tỷ lệ thắng của từng thành viên trên các chiến dịch bản đồ toàn cầu."
   },
+  "onslaught": {
+    "title": "Bảng xếp hạng {onslaught} của [{tag}] {name} ({region})",
+    "description": "{name} [{tag}] trong {onslaught} tại {region}: vị trí của Clan trong số Các Clan trên bảng xếp hạng của từng mùa, và những người chơi của Clan đã đạt được các thứ hạng cao nhất."
+  },
   "maneuvers": {
     "title": "Bảng xếp hạng {maneuvers} của {name} [{tag}] ({region})",
     "description": "Clan {name} [{tag}] trong {maneuvers} tại {region}: vị trí và Điểm Danh tiếng của Clan, quá trình leo hạng trong đợt, cùng các thành viên trên bảng xếp hạng người chơi."

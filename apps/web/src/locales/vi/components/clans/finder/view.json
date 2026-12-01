@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Tìm <accent>Clan</accent> phù hợp với bạn",
+    "language": "Tìm <accent>Clan</accent> sử dụng {language} phù hợp với bạn"
+  },
+  "intro": {
+    "all": "Các Clan trong {region} còn chỗ trống cho thêm một người, được mô tả bởi các thành viên thực sự chơi. Đăng nhập để xem thứ hạng dựa trên mức độ phù hợp với bạn.",
+    "language": "Các Clan trong {region} cho biết sử dụng {language} và còn chỗ trống cho thêm một người, được mô tả bởi các thành viên thực sự chơi. Đăng nhập để xem thứ hạng dựa trên mức độ phù hợp với bạn."
+  },
+  "board": {
+    "all": "{count} Clan còn chỗ trống",
+    "language": "{count} Clan sử dụng {language} còn chỗ trống"
+  },
+  "method": {
+    "listed": "Khi chưa đăng nhập, danh sách giữ lại các Clan dưới giới hạn 100 thành viên có ít nhất {active} thành viên đang hoạt động, được xếp hạng theo chỉ số đánh giá trung vị. Khi đã đăng nhập, danh sách được xếp hạng cho tài khoản của bạn, bao gồm cả các Clan nhỏ hơn nhưng đang hoạt động, đồng thời loại Clan hiện tại của bạn."
+  }
+}

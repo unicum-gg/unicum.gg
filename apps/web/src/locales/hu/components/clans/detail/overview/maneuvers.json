@@ -10,5 +10,6 @@
   "player": "Játékos",
   "fame-points": "Dicsőségpontok",
   "bonds": "Kötvények",
-  "bonds-hint": "A helyezés által a szabályzat szerint megszerzett kötvények, a klán szorzójával alkalmazva, ha a játékos lejátszotta a szükséges csatákat"
+  "bonds-hint": "A helyezés által a szabályzat szerint megszerzett kötvények, a klán szorzójával alkalmazva, ha a játékos lejátszotta a szükséges csatákat",
+  "no-match": "A ranglistán szereplő klán játékosai közül egyik sem felel meg ezeknek a szűrőknek."
 }

@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Vyhledávač klanů: klany nabírající hráče ve World of Tanks ({region})",
+    "description": "{name} seznamy každý {region} klan s místem pro dalšího člena, popsaný svými aktivními členy, a řadí je podle toho, jak dobře se k vám hodí: hodnocení, tempo a jazyk.",
+    "og-title": "Vyhledávač klanů"
+  },
+  "language": {
+    "title": "Vyhledávač klanů: klany v jazyce {language} nabírající hráče ({region})",
+    "description": "{name} seznamy každý {region} klan uvádějící {language}, který má místo pro dalšího člena, a řadí je podle toho, jak dobře se k vám hodí: hodnocení, tempo a jazyk.",
+    "og-title": "Vyhledávač klanů v jazyce {language}"
+  },
+  "og-subtitle": "{region} klany s volným místem pro vás"
+}

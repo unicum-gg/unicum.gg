@@ -34,12 +34,19 @@
       "description": "Kas turi daugiausia pabūklų su trimis ženklais"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} žaidėjai",
       "description": "Tvirtovės įvykio Šlovės taškų įskaita"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klanai",
       "description": "Tvirtovės įvykio klanų įskaita"
     },
+    "clans-onslaught": {
+      "label": "Režimo {onslaught} klanai",
+      "description": "Klanai, turintys daugiausia žaidėjų reitingų lentelėje"
+    },
     "players-onslaught": {
+      "label": "Režimo {onslaught} žaidėjai",
       "description": "Reitinginio Prasiveržimo lyderių lentelė"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Geriausi žaidėjai",
       "description": "Viso laiko žaidėjų lyderių lentelė"
     },
+    "battles": {
+      "label": "Mūšiai",
+      "description": "Mūšiai ir bendri žaidėjų pakartojimai"
+    },
     "players-rampage": {
       "description": "Kas užėmė aukščiausią vietą Siautėjime."
+    },
+    "players-clanless": {
+      "label": "Žaidėjai be klano",
+      "description": "Aktyvūs žaidėjai, ieškantys klano, atrinkti pagal tinkamumą jūsų klanui"
+    },
+    "clan-finder": {
+      "label": "Klano paieška",
+      "description": "Klanai, turintys jums vietos, reitinguojami pagal tai, kaip gerai jums tinka"
     }
   }
 }

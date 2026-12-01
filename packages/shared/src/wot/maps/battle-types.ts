@@ -1,3 +1,5 @@
+import { EVENT_ARENAS } from "../event-modes.generated";
+
 // Every top-level battle type a map can belong to. Derived from the game's
 // static client scripts, except Clan Wars, whose map pool is the live Global Map
 // season (set server-side), and Onslaught Night, which is the maps that have a
@@ -13,6 +15,12 @@ export enum BattleType {
   ClanWars = "clan_wars",
   Waffentrager = "waffentrager",
   LastStand = "last_stand",
+  Mapbox = "mapbox",
+  // The event modes the client's packs declare, written by
+  // `scripts/generate-event-modes` between these two lines. Edit above them.
+  // generated:event-battle-types
+  BlackSignal = "black_signal",
+  // end:event-battle-types
   Arcade = "arcade",
   StoryMode = "story_mode",
   Training = "training",
@@ -34,6 +42,10 @@ export const BATTLE_TYPE_LABEL: Record<BattleType, string> = {
   [BattleType.ClanWars]: "Clan Wars",
   [BattleType.Waffentrager]: "Waffenträger",
   [BattleType.LastStand]: "Last Stand",
+  [BattleType.Mapbox]: "Mapbox",
+  // generated:event-battle-type-labels
+  [BattleType.BlackSignal]: "Black Signal",
+  // end:event-battle-type-labels
   [BattleType.Arcade]: "Arcade",
   [BattleType.StoryMode]: "Story Mode",
   [BattleType.Training]: "Training",
@@ -106,6 +118,16 @@ const VARIANT_RULES: {
     battleType: BattleType.StoryMode,
     foldedIntoBase: true,
   },
+  // `_mb` = a map as the Mapbox survey played it (1.20.1, 1.26.1): the mode
+  // where players tried a reworked layout and rated it before it shipped. Its
+  // own arena under the map's own name, so listed apart it read as a second
+  // Himmelsdorf retired from the game; it is that map's test layout.
+  {
+    re: /^(.*)_mb$/,
+    tag: "Mapbox",
+    battleType: BattleType.Mapbox,
+    foldedIntoBase: true,
+  },
   // `_comp7_nb` = the night version of a map for Onslaught, shipped as its own
   // arena beside the map it darkens: its own `spaces/<id>` geometry, a single
   // `comp7` gameplay type, the base map's own Onslaught spawns on a 1 km play
@@ -126,6 +148,29 @@ const VARIANT_RULES: {
 
 /** Classify an arena id as an event/mode variant of a base map, or null. */
 export function variantOf(arenaId: string): MapVariant | null {
+  return manualVariantOf(arenaId) ?? eventVariantOf(arenaId);
+}
+
+/**
+ * The event arenas the client's packs declare as a version of a map, generated
+ * (`scripts/generate-event-modes`): an arena named after the map it replays and
+ * played in the pack's own mode, `114_czech_fortrush_26` for Black Signal on
+ * Pilsen. Behind the rules above, which win where both apply.
+ */
+function eventVariantOf(arenaId: string): MapVariant | null {
+  const event = EVENT_ARENAS[arenaId];
+  if (!event?.baseId || !event.battleType) return null;
+  const battleType = event.battleType as BattleType;
+  return {
+    baseId: event.baseId,
+    tag: BATTLE_TYPE_LABEL[battleType] ?? event.battleType,
+    battleType,
+    foldedIntoBase: true,
+  };
+}
+
+/** The hand-written rules alone, which the event generator defers to. */
+export function manualVariantOf(arenaId: string): MapVariant | null {
   for (const rule of VARIANT_RULES) {
     const m = rule.re.exec(arenaId);
     if (m) {

@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Tabela de Classificação de {board}",
-  "carried-beside-a-clan-tag": "Apresentado junto a uma tag de clã. Um emblema de classificação representa uma posição numa competição. O número indica a posição e a cor identifica a tabela. As classificações por pontuação não atribuem nenhum, pois uma posição elevada no WN8 não é algo que um clã possa ganhar.",
+  "carried-beside-a-clan-tag": "Carregado ao lado da etiqueta do clã. Um distintivo de posição representa um lugar em uma competição: o número indica esse lugar e a cor mostra qual classificação. As classificações não conquistam nenhum, porque estar no topo do WN8 não é algo que um clã vence.",
   "clan-badges": "Emblemas de Clã",
   "clan-board": {
     "name": "Entre os {rank} primeiros na tabela {board}",
     "how": "Uma posição entre as {rank} primeiras na tabela {board}. Mantido enquanto o clã ocupar essa posição e perdido quando deixar de a ocupar."
   },
-  "clan-overflow": "Quando um clã ocupa mais de três posições, as restantes são agrupadas num emblema {plus}, começando pela melhor, para que a tag continue legível. Ao passar o cursor sobre o emblema, são apresentados os respetivos nomes.",
+  "clan-overflow": "Um clã que mantém mais de três lugares reúne o restante em um distintivo de {plus}, começando pelo melhor, para que a etiqueta permaneça legível. Ao passar o cursor sobre ele, os nomes são exibidos.",
   "featured-tournament-winner": {
     "name": "Vencedor de torneio em destaque",
     "how": "Conquistado da mesma forma, mas num evento que a Wargaming assinala como destaque. Dourado em vez de cor de aço, exatamente como na versão para jogadores."
@@ -24,11 +24,11 @@
     "how": "Ocupou uma posição dentro do limite de Lenda da temporada, que corresponde a uma posição e não a uma pontuação. Só existe um número limitado dessas posições de cada vez e o limite é determinado pela temporada em que a posição foi ocupada. Violeta em vez de azul-aço, a cor usada pela própria classificação para Lenda."
   },
   "player-badges": "Emblemas de Jogador",
-  "player-overflow": "Quando um jogador apresenta mais de três marcas, as restantes são agrupadas num emblema {plus}, pela ordem acima, para que a alcunha continue legível numa tabela. Ao passar o cursor sobre o emblema, são apresentados os respetivos nomes, e cada marca continua a apontar para o mesmo destino que o seu próprio emblema.",
+  "player-overflow": "Um jogador que carrega mais de três reúne o restante em um distintivo de {plus}, na ordem acima, para que um nome permaneça legível em uma tabela. Ao passar o cursor sobre ele, os nomes são exibidos, e cada um ainda mantém o link de onde vinha seu próprio distintivo.",
   "ranked-standings": "classificações ranqueadas",
   "streamer": {
     "name": "Streamer",
-    "how": "Um canal Twitch associado à conta. Associe a Twitch no seu próprio perfil para o confirmar, e o emblema passará a apontar para o seu canal. É apresentado quer esteja ou não em direto."
+    "how": "Um canal da Twitch vinculado à conta. Conecte a Twitch ao seu próprio perfil para confirmá-lo, e o distintivo terá um link para o seu canal. Ele mostra se você está ao vivo ou não."
   },
   "streamer-who-is-on-air": "Um streamer que esteja em direto também apresenta um indicador vermelho «EM DIRETO». Este não é conquistado nem mantido. Aparece quando a transmissão começa e desaparece quando termina, por isso nunca é agrupado.",
   "support-subscription": "assinatura de suporte",
@@ -36,6 +36,18 @@
     "name": "Apoiador"
   },
   "supporter-note": "Um {link} ativo, mantido público. Apoiadores que escolhem permanecer anônimos não carregam nenhum distintivo, por escolha própria, e uma doação única também não concede nenhum: o distintivo diz que a conta está financiando o site agora.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Apoiador Bronze"
+    },
+    "silver": {
+      "name": "Apoiador Prata"
+    },
+    "gold": {
+      "name": "Apoiador Ouro"
+    },
+    "how": "O distintivo de apoiador em um metal próprio, usado quando a contribuição atual já dura {months} meses. Ele muda sozinho à medida que os meses passam, e o texto exibido ao passar o cursor informa há quanto tempo isso acontece."
+  },
   "the-marks-a-player-or": "As marcas que um jogador ou um clã pode apresentar em {NAME}, o significado de cada uma e os requisitos exatos para as obter.",
   "tournament-winner": {
     "name": "Vencedor do torneio",

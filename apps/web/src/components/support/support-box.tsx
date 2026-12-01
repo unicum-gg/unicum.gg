@@ -1,6 +1,6 @@
 "use client";
 
-import { DiscordLogoIcon } from "@phosphor-icons/react/dist/ssr";
+import { DiscordLogoIcon, PaintBrushIcon } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SupportMode } from "@unicum.gg/shared";
@@ -15,6 +15,7 @@ import { useMoney } from "@/hooks/use-money";
 import { useRouter } from "@/hooks/use-router";
 import { useTranslation } from "@/hooks/use-translation";
 import { useSession } from "@/lib/auth-client";
+import { ClanSupportSwitch, type SupportBoxClan } from "./clan-switch";
 import { PaymentMarks } from "./payment-marks";
 import { SupportForm } from "./support-form";
 
@@ -25,6 +26,8 @@ type MeStatus = {
   contributedCents: number;
   discordRoleEnabled: boolean;
   discordLinked: boolean;
+  currentClan: SupportBoxClan | null;
+  supportClan: SupportBoxClan | null;
 };
 
 const UNKNOWN: MeStatus = {
@@ -34,6 +37,8 @@ const UNKNOWN: MeStatus = {
   contributedCents: 0,
   discordRoleEnabled: false,
   discordLinked: false,
+  currentClan: null,
+  supportClan: null,
 };
 
 async function postJson(
@@ -194,6 +199,39 @@ export function SupportBox() {
       <Switch checked={me.anonymous} onCheckedChange={toggleAnonymous} />
     </div>
   ) : null;
+  // Absent from a response served before the field existed, hence `??`.
+  const clanSwitch = me.currentClan ? (
+    <ClanSupportSwitch
+      currentClan={me.currentClan}
+      supportClan={me.supportClan ?? null}
+      onChange={(clan) =>
+        setStatus((s) => (s ? { ...s, supportClan: clan } : s))
+      }
+    />
+  ) : null;
+
+  // The style itself is set in the account settings, where the other things
+  // a supporter can choose live; this only says it exists and opens it there.
+  const namePicker = (
+    <div className="flex items-center justify-between gap-3 border-t border-fd-border pt-4">
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <span className="text-sm font-semibold">{t("name-style-title")}</span>
+        <span className="text-xs text-fd-muted-foreground">
+          {t("name-style-hint", { NAME: APP.NAME })}
+        </span>
+      </div>
+      <Button
+        size="sm"
+        variant="secondary"
+        onClick={() => {
+          window.location.hash = "#settings/profile";
+        }}
+      >
+        <PaintBrushIcon className="size-4" />
+        {t("name-style-open")}
+      </Button>
+    </div>
+  );
 
   if (me.isSupporter) {
     return (
@@ -202,6 +240,8 @@ export function SupportBox() {
           {t("you-are-a-supporter-thank", { NAME: APP.NAME })}
         </p>
         {anonymitySwitch}
+        {clanSwitch}
+        {namePicker}
         {me.discordRoleEnabled && (
           <div className="flex flex-col gap-2">
             <Button
@@ -262,6 +302,11 @@ export function SupportBox() {
         busy={busy}
         onCheckout={checkout}
       />
+      {/* Offered before anything has been given too: someone deciding whether
+          to give should see that it can be counted for their clan. */}
+      {clanSwitch && (
+        <div className="border-t border-fd-border pt-4">{clanSwitch}</div>
+      )}
       {contributed && (
         <div className="flex flex-col gap-4 border-t border-fd-border pt-4">
           <p className="text-center text-sm text-fd-muted-foreground">
@@ -272,6 +317,7 @@ export function SupportBox() {
           {anonymitySwitch}
         </div>
       )}
+      {namePicker}
     </div>
   );
 }

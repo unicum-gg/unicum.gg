@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Spelers zonder clan in World of Tanks ({region})",
+    "description": "{name} toont elke actieve {region}-speler zonder clan en rangschikt ze op hoe goed ze bij jouw clan passen: beoordeling, ritme en taal.",
+    "og-title": "Spelers zonder clan"
+  },
+  "language": {
+    "title": "{language}-spelers zonder clan ({region})",
+    "description": "{name} toont elke actieve {region}-speler zonder clan die in eerdere clans {language} sprak, gerangschikt op hoe goed ze bij jouw clan passen.",
+    "og-title": "{language}-spelers zonder clan"
+  },
+  "og-subtitle": "{region}-rekruten voor jouw clan"
+}

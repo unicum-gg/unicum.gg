@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Suchen Sie einen <accent>Clan</accent>, der zu Ihnen passt",
+    "language": "Suchen Sie einen <accent>Clan</accent> für {language}, der zu Ihnen passt"
+  },
+  "intro": {
+    "all": "{region}-Clans mit Platz für ein weiteres Mitglied, beschrieben durch die Mitglieder, die tatsächlich spielen. Melden Sie sich an, und sie werden danach gewertet, wie gut sie zu Ihnen passen.",
+    "language": "{region}-Clans, die {language} angeben und Platz für ein weiteres Mitglied haben, beschrieben durch die Mitglieder, die tatsächlich spielen. Melden Sie sich an, und sie werden danach gewertet, wie gut sie zu Ihnen passen."
+  },
+  "board": {
+    "all": "{count} Clans mit Platz",
+    "language": "{count} {language}-Clans mit Platz"
+  },
+  "method": {
+    "listed": "Abgemeldet hält die Liste die Clans unter der Grenze von 100 Mitgliedern mit mindestens {active} aktiven Mitgliedern und wertet sie nach ihrer Median-Wertung. Angemeldet wird sie für Ihr eigenes Konto gewertet, kleinere aktive Clans sind ebenfalls enthalten und Ihr aktueller Clan wird ausgelassen."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Pronađi <accent>klan</accent> koji ti odgovara",
+    "language": "Pronađi <accent>klan</accent> na jeziku {language} koji ti odgovara"
+  },
+  "intro": {
+    "all": "Klanovi u regiji {region} s mjestom za još jednog člana, opisani članovima koji zapravo igraju. Prijavi se i oni će biti rangirani prema tome koliko ti dobro odgovaraju.",
+    "language": "Klanovi u regiji {region} koji navode jezik {language} i imaju mjesto za još jednog člana, opisani članovima koji zapravo igraju. Prijavi se i oni će biti rangirani prema tome koliko ti dobro odgovaraju."
+  },
+  "board": {
+    "all": "{count} klanova s mjestom",
+    "language": "{count} klanova na jeziku {language} s mjestom"
+  },
+  "method": {
+    "listed": "Kada nisi prijavljen, lista drži klanove ispod ograničenja od 100 članova s najmanje {active} aktivnih članova, rangirane prema njihovoj medijani rejtinga. Kada si prijavljen, rangirano je prema tvom računu, uključeni su i manji aktivni klanovi, a tvoj trenutni klan je izostavljen."
+  }
+}

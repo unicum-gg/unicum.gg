@@ -1,0 +1,12 @@
+{
+  "sign-in": "Tegn ind med Wargaming",
+  "password": "Du indtaster din adgangskode på Wargamings egen side. Vi ser den aldrig.",
+  "finder": {
+    "heading": "Hvilke af disse klaner passer til dig?",
+    "description": "Tegn ind, så bliver alle klaner med plads rangeret for dig: din vurdering sammenlignet med deres aktive medlemmer, hvor meget I hver især spiller, og hvilket sprog I deler."
+  },
+  "clanless": {
+    "heading": "Hvilke af disse spillere passer til din klan?",
+    "description": "Tegn ind, så bliver alle spillere uden klan rangeret for din klan: deres vurdering sammenlignet med dine aktive medlemmer, hvor meget de spiller, og hvilket sprog I deler."
+  }
+}

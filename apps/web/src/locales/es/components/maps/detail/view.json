@@ -2,8 +2,10 @@
   "battle-time": "Tiempo de batalla",
   "camouflage": "Camuflaje de {camouflage}",
   "mode": "Modo",
-  "n-random-events": "{count, plural, one {# evento aleatorio} other {# eventos aleatorios}}",
   "random-events": "Eventos aleatorios",
   "size": "Tamaño",
-  "team-size": "Tamaño de equipo"
+  "team-size": "Tamaño de equipo",
+  "retired": "Retirado",
+  "retired-span": "En el juego desde la actualización {first} hasta la actualización {last}",
+  "retired-single": "En el juego únicamente en la actualización {version}"
 }

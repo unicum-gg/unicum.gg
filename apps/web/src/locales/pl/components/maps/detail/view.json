@@ -2,8 +2,10 @@
   "battle-time": "Czas bitwy",
   "camouflage": "Kamuflaż {camouflage}",
   "mode": "Tryb",
-  "n-random-events": "{count, plural, one {# losowe wydarzenie} few {# losowe wydarzenia} many {# losowych wydarzeń} other {# losowych wydarzeń}}",
   "random-events": "Losowe wydarzenia",
   "size": "Rozmiar",
-  "team-size": "Wielkość drużyny"
+  "team-size": "Wielkość drużyny",
+  "retired": "Wycofana",
+  "retired-span": "W grze od aktualizacji {first} do aktualizacji {last}",
+  "retired-single": "Tylko w grze w aktualizacji {version}"
 }

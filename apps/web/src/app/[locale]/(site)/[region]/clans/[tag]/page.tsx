@@ -18,6 +18,7 @@ import { JsonLd } from "@/components/json-ld";
 import APP from "@/constants/app";
 import type { TankVideoCardData } from "@/components/tanks/detail/videos/card";
 import type { ClanManeuversData } from "@/components/clans/detail/overview/maneuvers";
+import type { ClanOnslaughtData } from "@/components/clans/detail/overview/onslaught";
 import type { ClanTournamentRecord } from "@/components/clans/detail/tournaments/row";
 import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
@@ -28,7 +29,7 @@ import { UnicumError } from "@unicum.gg/sdk";
 import type {
   ClanRankBadge as ClanRankBadgeData,
   ClanRatings,
-  ClanVehicleRow,
+  ClanVehicleColumns,
 } from "@unicum.gg/shared";
 import type { ClanFullInfo } from "@unicum.gg/core/wargaming/wot/clans/info";
 import type { ClanNameHistoryEntry } from "@unicum.gg/core/clans/name-history";
@@ -116,6 +117,7 @@ function viewCopy(
   members: string,
   t: TranslateFunction,
   maneuvers: string,
+  onslaught: string,
 ): { title: string; description: string } {
   const key = view.mode === ClanMode.RandomBattles ? view.section : view.mode;
   const block =
@@ -125,12 +127,14 @@ function viewCopy(
         ? "clan-wars"
         : key === ClanMode.Maneuvers
           ? "maneuvers"
+        : key === ClanMode.Onslaught
+          ? "onslaught"
         : key === ClanSection.Tanks
           ? "tanks"
           : key === ClanSection.Manage
             ? "manage"
             : "overview";
-  const values = { name, tag, region: regionLabel, members, maneuvers };
+  const values = { name, tag, region: regionLabel, members, maneuvers, onslaught };
   return {
     title: t(`${block}.title`, values),
     description: t(`${block}.description`, values),
@@ -155,9 +159,10 @@ export async function clanMetadata(
   ]);
   // The event's own name, as the reader's client writes it.
   const maneuvers = tGame("battle-formats.maneuvers");
+  const onslaught = tGame("player-modes.onslaught");
   const overview = await loadOverview(region, decoded).catch(() => null);
   if (!overview) {
-    const copy = viewCopy(view, "", decoded, regionLabel, "", t, maneuvers);
+    const copy = viewCopy(view, "", decoded, regionLabel, "", t, maneuvers, onslaught);
     return constructMetadata({
       locale,
       title: copy.title.replace("[" + decoded + "]  ", "[" + decoded + "] "),
@@ -202,8 +207,27 @@ export async function clanMetadata(
       .then((r) => r.current != null || r.editions.length > 0)
       .catch(() => false));
   }
+  // Same rule for Onslaught: a clan none of whose players ever ranked has a
+  // tab that says only that, identical across every such clan.
+  if (view.mode === ClanMode.Onslaught && !noIndex) {
+    noIndex = !(await unicum
+      .region(region)
+      .clans(clanAddress(clan))
+      .onslaught()
+      .then((r) => r.history.length > 0)
+      .catch(() => false));
+  }
   const members = numberFormat(locale, INT_FORMAT).format(clan.membersCount);
-  const copy = viewCopy(view, clan.name, clan.tag, regionLabel, members, t, maneuvers);
+  const copy = viewCopy(
+    view,
+    clan.name,
+    clan.tag,
+    regionLabel,
+    members,
+    t,
+    maneuvers,
+    onslaught,
+  );
   return constructMetadata({
     locale,
     title: copy.title,
@@ -318,6 +342,7 @@ async function ClanProfileServer({
     tournaments,
     videos,
     maneuvers,
+    onslaught,
   ] = await Promise.all([
     clanApi.members(),
     clanApi.previousClans(),
@@ -343,6 +368,10 @@ async function ClanProfileServer({
     mode === ClanMode.Maneuvers
       ? clanApi.maneuvers().catch(() => null)
       : Promise.resolve(null),
+    // Same terms as Maneuvers: in the HTML when it is the mode served.
+    mode === ClanMode.Onslaught
+      ? clanApi.onslaught().catch(() => null)
+      : Promise.resolve(null),
   ]);
 
   const initialData = {
@@ -353,7 +382,7 @@ async function ClanProfileServer({
     clanWars,
   } as unknown as ClanTabsInitialData;
   const initialVehicles = vehicles
-    ? (vehicles.vehicles as unknown as ClanVehicleRow[])
+    ? (vehicles.vehicles as unknown as ClanVehicleColumns)
     : null;
   const initialVideos = videos.videos as unknown as TankVideoCardData[];
   const initialTournaments = tournaments
@@ -361,6 +390,9 @@ async function ClanProfileServer({
     : null;
   const initialManeuvers = maneuvers
     ? (maneuvers as unknown as ClanManeuversData)
+    : null;
+  const initialOnslaught = onslaught
+    ? (onslaught as unknown as ClanOnslaughtData)
     : null;
 
   // The tabs, and everything else that builds a URL under this page, hang off
@@ -420,6 +452,7 @@ async function ClanProfileServer({
         initialVehicles={initialVehicles}
         initialTournaments={initialTournaments}
         initialManeuvers={initialManeuvers}
+        initialOnslaught={initialOnslaught}
         initialVehiclesCount={overview.vehiclesCount ?? null}
         initialVideos={initialVideos}
         initialBadges={overview.badges}

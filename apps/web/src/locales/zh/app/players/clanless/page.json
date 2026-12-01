@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "World of Tanks 中无军团的玩家（{region}）",
+    "description": "{name} 列出所有活跃的 {region} 无军团玩家，并按与你的军团的匹配度进行排名：评分、节奏和语言。",
+    "og-title": "无军团玩家"
+  },
+  "language": {
+    "title": "无军团的 {language} 玩家（{region}）",
+    "description": "{name} 列出所有活跃的 {region} 无军团玩家，这些玩家过去所在的军团使用 {language}，并按与你的军团的匹配度进行排名。",
+    "og-title": "无军团的 {language} 玩家"
+  },
+  "og-subtitle": "为你的军团招募 {region} 玩家"
+}

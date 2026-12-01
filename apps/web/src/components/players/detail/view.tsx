@@ -7,12 +7,16 @@ import { wgIdentityFromEmail } from "@/lib/wg-session";
 import { LiveSync } from "@/components/live-sync";
 import { Panel, PanelContent, PanelSeparator } from "@/components/panel";
 import { PlayerHeader } from "@/components/players/detail/header";
+import { SupportNudge } from "@/components/players/detail/support-nudge";
 import { SupporterBadgeState } from "@/components/entity/badges/supporter-badge";
 import { PlayerMode, PlayerSection } from "@/components/players/detail/tabs";
 import { PlayerTabsView } from "@/components/players/detail/tabs-view";
+import { DiscordOffer, type DiscordOfferFigures } from "@/components/discord/offer";
+import { DiscordOfferKind } from "@/components/discord/offer-kind";
 import type { PlayerTournamentRecord } from "@/components/players/detail/tournaments/row";
 import type { PlayerOnslaughtData } from "@/components/players/detail/onslaught";
 import type { PlayerManeuversData } from "@/components/players/detail/maneuvers";
+import type { PlayerSkirmishData } from "@/components/players/detail/overview/skirmish-tiers";
 import type { PlayerBattlesPayload } from "@/components/players/detail/overview/battles";
 import type { PlayerBattleEncounters } from "@unicum.gg/core/battles/met";
 import type { PlayerModeEconomy } from "@unicum.gg/shared";
@@ -22,12 +26,13 @@ import { unicum } from "@/services/sdk";
 import {
   DEFAULT_RATING_METRIC,
   RATING_METRIC_LABEL,
+  wnRatingMetric,
   isRatingMetric,
   type PlayerAchievements,
   type PlayerDetailData,
   type PlayerSession,
   type PlayerTankRecord,
-  type PlayerTanksPayload,
+  type PlayerTanksColumnsPayload,
   inferPlayerLanguages,
 } from "@unicum.gg/shared";
 import type { LiveUpdate } from "@unicum.gg/sdk";
@@ -55,6 +60,7 @@ export function PlayerProfile({
   initialTournaments,
   initialOnslaught,
   initialManeuvers,
+  initialSkirmish,
   initialBattles,
   initialEncounters,
   initialEconomy,
@@ -70,7 +76,7 @@ export function PlayerProfile({
   initialData: PlayerDetailData;
   // Present only when Tanks is the section the server rendered (so its rows are
   // in the initial HTML); null otherwise, so the tabs view fetches on demand.
-  initialTanks: PlayerTanksPayload | null;
+  initialTanks: PlayerTanksColumnsPayload | null;
   /** The vehicle record the URL names, rendered beside the tank table. */
   tankDetail: PlayerTankRecord | null;
   /** The loadout panel for the open vehicle, rendered on the SERVER and
@@ -90,6 +96,8 @@ export function PlayerProfile({
   initialOnslaught: PlayerOnslaughtData | null;
   /** Maneuvers record, server-rendered on a direct `/maneuvers` landing. */
   initialManeuvers: PlayerManeuversData | null;
+  /** Skirmishes by tier, server-rendered on a direct `/skirmish` landing. */
+  initialSkirmish: PlayerSkirmishData | null;
   /** Battles shared through the mod, server-rendered under Overview. */
   initialBattles: PlayerBattlesPayload | null;
   /** Who the player meets in those battles, server-rendered on the Battles tab. */
@@ -137,17 +145,18 @@ export function PlayerProfile({
   // The owner's private support status (public `detail.isSupporter` is false for
   // anonymous supporters, so it cannot tell "anonymous" from "not a supporter").
   const [me, setMe] = useState<{
+    enabled: boolean;
     isSupporter: boolean;
     anonymous: boolean;
+    contributedCents: number;
+    discordLinked: boolean;
   } | null>(null);
   useEffect(() => {
     if (!isOwnProfile) return;
     let alive = true;
     fetch("/api/support/me")
       .then((r) => r.json())
-      .then(
-        (d: { isSupporter: boolean; anonymous: boolean }) => alive && setMe(d),
-      )
+      .then((d: NonNullable<typeof me>) => alive && setMe(d))
       .catch(() => {});
     return () => {
       alive = false;
@@ -169,6 +178,28 @@ export function PlayerProfile({
     [region, nickname],
   );
 
+  // The preview's `/player` reply, from the figures this page already shows,
+  // in the rating the reader picked (its WN fallback for PR and WTR, which
+  // have no 30-day figure).
+  const ratingMetric = wnRatingMetric(metric);
+  const d30 = detail.periods.d30;
+  const offerFigures: DiscordOfferFigures = {
+    ratingLabel: RATING_METRIC_LABEL[ratingMetric],
+    total: {
+      battles: detail.current.battles,
+      winRate: detail.current.battles ? detail.current.wins / detail.current.battles : null,
+      rating: detail.derived[ratingMetric].total,
+    },
+    d30:
+      d30 && d30.battles > 0
+        ? {
+            battles: d30.battles,
+            winRate: d30.wins / d30.battles,
+            rating: detail.derived[ratingMetric].d30,
+          }
+        : null,
+  };
+
   return (
     <>
       <LiveSync
@@ -187,6 +218,7 @@ export function PlayerProfile({
             updatedAt={detail.player.updatedAt}
             currentStint={detail.clanHistory.currentStint}
             inferredLanguages={inferPlayerLanguages(detail.clanHistory, nowMs)}
+            spokenLanguages={detail.spokenLanguages ?? []}
             supporterBadge={supporterBadge}
             verified={detail.isVerified}
             tournamentWins={detail.tournamentWins}
@@ -199,6 +231,9 @@ export function PlayerProfile({
           />
         </PanelContent>
       </Panel>
+      {isOwnProfile && me?.enabled && !me.isSupporter && (
+        <SupportNudge contributedCents={me.contributedCents} />
+      )}
       <PanelSeparator />
       <PlayerTabsView
         region={region}
@@ -218,11 +253,25 @@ export function PlayerProfile({
         initialTournaments={initialTournaments}
         initialOnslaught={initialOnslaught}
         initialManeuvers={initialManeuvers}
+        initialSkirmish={initialSkirmish}
         initialBattles={initialBattles}
         initialEncounters={initialEncounters}
         isOwnProfile={isOwnProfile}
         initialEconomy={initialEconomy}
       />
+      {!(isOwnProfile && me?.discordLinked !== false) && (
+        <>
+          <PanelSeparator />
+          <Panel>
+            <DiscordOffer
+              kind={isOwnProfile ? DiscordOfferKind.OwnProfile : DiscordOfferKind.Player}
+              name={nickname}
+              region={region}
+              figures={offerFigures}
+            />
+          </Panel>
+        </>
+      )}
     </>
   );
 }

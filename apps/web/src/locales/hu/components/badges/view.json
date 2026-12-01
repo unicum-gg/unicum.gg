@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "{board} ranglista",
-  "carried-beside-a-clan-tag": "A klánjelzés mellett látható. A helyezési címer egy versenyben elért helyet jelöl: a rajta lévő szám a helyezést, a színe pedig a ranglistát mutatja. Értékelések alapján nem jár ilyen, mert a magas WN8 nem olyasmi, amit egy klán megnyer.",
+  "carried-beside-a-clan-tag": "Kláncímke mellett viselve. A rangjelvény egy versenyben elért helyet jelöl: a rajta lévő szám ezt a helyet, a színe pedig azt mutatja, melyik ranglistáról van szó. A minősítésekért nem jár jelvény, mert az, hogy valaki magasan áll a WN8 ranglistán, nem olyasmi, amit egy klán megnyer.",
   "clan-badges": "Klán jelek",
   "clan-board": {
     "name": "Ranglista: {board}, legjobb {rank}",
     "how": "Helyezés az első {rank} között ezen a ranglistán: {board}. Addig marad meg, amíg a klán tartja a helyezést, és elveszik, amikor már nem."
   },
-  "clan-overflow": "Ha egy klán háromnál több helyezést ér el, a többit egy {plus} címerbe vonja össze, a legjobbtól kezdve, hogy a klánjelzés olvasható maradjon. Rámutatva megjelenik a nevük.",
+  "clan-overflow": "A háromnál több helyet tartó klán a többit egy {plus} jelvénybe vonja össze, a legjobbal kezdve, így a címke olvasható marad. Rámutatva megjelennek a nevek.",
   "featured-tournament-winner": {
     "name": "Kiemelt verseny: Győztes",
     "how": "Ugyanez, egy olyan eseményen megszerezve, amelyet a Wargaming Kiemelt verseny megjelöléssel lát el. Acél helyett aranyszínű, pontosan úgy, mint a játékosoknál."
@@ -24,11 +24,11 @@
     "how": "A szezon Legenda-határán belüli helyezést ért el. Ez helyezés, nem pontszám, így egyszerre csak meghatározott számú ilyen hely létezik, a határt pedig ahhoz a szezonhoz mérik, amelyben a helyezést elérte. Acélkék helyett lila, ugyanaz a szín, amellyel maga a tabella jelöli a Legenda rangot."
   },
   "player-badges": "Játékos jelek",
-  "player-overflow": "Ha egy játékos háromnál több jelzést visel, a többit egy {plus} címerbe vonja össze a fenti sorrendben, hogy a becenév olvasható maradjon a táblázatban. Rámutatva megjelenik a nevük, és mindegyik továbbra is ugyanoda hivatkozik, ahová a saját címere hivatkozna.",
+  "player-overflow": "A háromnál több jelvényt cipelő játékos a többit egy {plus} jelvénybe vonja össze, a fenti sorrendben, így a becenév olvasható marad a táblázatban. Rámutatva megjelennek a nevek, és mindegyik ugyanoda hivatkozik, ahová a saját jelvénye hivatkozott.",
   "ranked-standings": "rangsorolt állások",
   "streamer": {
     "name": "Streamer",
-    "how": "A fiókhoz kapcsolt Twitch-csatorna. A megerősítéshez csatlakoztasd a Twitch szolgáltatást a saját profilodon, ezután a címer a csatornádra hivatkozik. Attól függetlenül látható, hogy éppen élőben közvetítesz-e."
+    "how": "A fiókhoz kapcsolt Twitch-csatorna. A megerősítéshez csatlakoztasd a Twitchet a saját profilodhoz, és a jelvény a csatornádra hivatkozik. Megmutatja, hogy éppen élőben közvetítesz-e."
   },
   "streamer-who-is-on-air": "Az éppen élőben közvetítő streamer egy piros LIVE címkét is visel. Ezt nem kell megszerezni, és nem is marad meg: a közvetítés kezdetekor megjelenik, a végén pedig eltűnik, ezért soha nem kerül az összevont elemek közé.",
   "support-subscription": "támogató előfizetés",
@@ -36,6 +36,18 @@
     "name": "Támogató"
   },
   "supporter-note": "Egy aktív, nyilvános {link}. Azok a Támogatók, akik saját döntésükből névtelenek maradnak, nem kapnak jelvényt, és az egyszeri adományhoz sem jár jelvény, mert a jelvény azt mutatja, hogy a fiók jelenleg finanszírozza a webhelyet.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Bronz támogató"
+    },
+    "silver": {
+      "name": "Ezüst támogató"
+    },
+    "gold": {
+      "name": "Arany támogató"
+    },
+    "how": "A támogató jelvény a saját fémfokozatában, amely akkor jelenik meg, amikor az aktuális felajánlás {months} hónapja fut. A hónapok múlásával magától változik, a rámutatás pedig megmutatja, mióta aktív."
+  },
   "the-marks-a-player-or": "A játékosok és klánok által viselhető Jelzések ezen az oldalon: {NAME}. Mit jelent mindegyik, és pontosan mi kell a megszerzésükhöz.",
   "tournament-winner": {
     "name": "Torna győztes",

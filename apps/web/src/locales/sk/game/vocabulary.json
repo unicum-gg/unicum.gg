@@ -9,6 +9,8 @@
     "clan_wars": "Klanské vojny",
     "waffentrager": "Waffenträger",
     "last_stand": "Posledný vzdor",
+    "mapbox": "Mapa",
+    "black_signal": "Čierny Znak",
     "arcade": "Arkádový režim",
     "story_mode": "Príbehový režim",
     "training": "Výcvik"
@@ -132,8 +134,8 @@
   },
   "onslaught-tiers": {
     "iron": "Železo",
-    "bronze": "Bron",
-    "silver": "Srebro",
+    "bronze": "Bronz",
+    "silver": "Striebro",
     "gold": "Zlato",
     "champion": "Šampión",
     "legend": "Legenda",

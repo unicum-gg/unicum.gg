@@ -24,9 +24,11 @@ import { wardrobe } from "./styling";
 
 import { runningGear } from "./running-gear";
 import { materialShop, type Brush } from "./materials";
+import { arrive } from "./dressing";
 import { layBelts } from "./belts";
 import { mechanism, type Animated } from "./mechanism";
 import { mendPositions } from "./mending";
+import { ghostMaterial, ghostOf } from "./ghosts";
 
 /** The groups the pieces hang off, shared with whatever else draws this vehicle
  * so a turret keeps pointing where it was when the view changes. */
@@ -156,7 +158,17 @@ export async function loadVisual({
     { renderer, model, root, fresh, definition },
     brush,
   );
-  const { texture, material, materials, painted, surfaces, arriving, upgradeDetail } = shop;
+  const {
+    texture,
+    material,
+    painted,
+    surfaces,
+    arriving,
+    upgradeDetail,
+    dress,
+    define,
+    dressing,
+  } = shop;
 
 
   // A vehicle ships several turrets and guns, one per module a player can
@@ -263,6 +275,8 @@ export async function loadVisual({
   // **Placed off the vehicle itself**, like the chassis, since the copies are
   // published in its space. A clone shares the original's geometry and
   // materials, and a skinned leg needs its skeleton cloned with it.
+  const ghostly = ghostMaterial();
+  const ghosts: THREE.Object3D[] = [];
   for (const copy of model.copies ?? []) {
     const original = copies.get(copy.piece);
     if (!original) continue;
@@ -271,6 +285,12 @@ export async function loadVisual({
     scene.quaternion.fromArray(copy.rotation);
     mounts.scene.add(scene);
     parts.push(scene);
+    // Its stand-in for the armour views, which have no plate for it.
+    const ghost = ghostOf(original, ghostly);
+    ghost.position.copy(scene.position);
+    ghost.quaternion.copy(scene.quaternion);
+    mounts.scene.add(ghost);
+    ghosts.push(ghost);
   }
 
   const { belts, links, triangles: laid } = await layBelts({
@@ -303,6 +323,11 @@ export async function loadVisual({
     triangles,
     links,
     pieces,
+    /**
+     * Whether this vehicle walks on legs drawn per copy, the spider's case,
+     * rather than running on the tracks its chassis is built on.
+     */
+    legged: ghosts.length > 0,
     /**
      * Vertices the client shipped with no position, folded onto one that has
      * one. Zero on all but a handful of pieces, and worth reading when a
@@ -358,12 +383,16 @@ export async function loadVisual({
           }
         });
       }
+      for (const ghost of ghosts) ghost.parent?.remove(ghost);
+      ghostly.dispose();
       shop.dispose();
       room.dispose();
     },
-    /** Show or hide the whole thing, lighting included. */
+    /** Show or hide the whole thing, lighting included. Hidden, it leaves its
+     * ghosts behind, which is what the armour views want of it. */
     show(on: boolean) {
       for (const part of parts) part.visible = on;
+      for (const ghost of ghosts) ghost.visible = !on;
       lights.visible = on;
       lit(on);
     },
@@ -384,6 +413,25 @@ export async function loadVisual({
      * vehicle was raised on is replaced when it lands.
      */
     upgradeDetail,
+    /**
+     * Put the vehicle's own maps on, once they have all landed.
+     *
+     * Beside the atlas rather than inside it: both happen once there is a
+     * vehicle to look at, but one is a close-up layer nobody is waiting for and
+     * this is the paint, which is most of what a reader came to see.
+     */
+    dress,
+    /**
+     * Bring the vehicle into the room, which has been on screen for a while.
+     *
+     * **Nothing of it is drawn before this.** The studio is shown as soon as it
+     * is lit, so everything between that moment and this one would otherwise be
+     * a tank assembling itself in front of the reader: its hull landing, then
+     * its turret, then a belt being laid round its wheels. Every fragment is
+     * dropped until this is called, and what calls it is the vehicle being
+     * finished.
+     */
+    stand: (awake?: (ms: number) => void) => arrive(dressing, room.ground, awake),
     /** Whether the mirror has a high-definition set for this vehicle. */
     hasHd: model.materials.some((m) =>
       Object.values(m.textures ?? {}).some((t) => t.hd),
@@ -400,20 +448,16 @@ export async function loadVisual({
       // next one is asked for.
       while (arriving.size > 0) await Promise.all([...arriving]);
     },
-    /** Swap every material between the two definitions, in place. */
-    define(next: Definition) {
-      if (next === definition) return;
-      definition = next;
-      for (const { maps, built } of materials) {
-        if (!built) continue;
-        const surface = texture(maps.metallicGlossMap);
-        built.map = texture(maps.diffuseMap);
-        built.normalMap = texture(maps.normalMap);
-        built.aoMap = texture(maps.excludeMaskAndAOMap);
-        built.roughnessMap = surface;
-        built.metalnessMap = surface;
-        built.needsUpdate = true;
-      }
-    },
+    /**
+     * Swap every material between the two definitions, in place.
+     *
+     * **The shop's, not a second copy of it.** This used to walk the materials
+     * here and assign each map itself, which went wrong twice over: the paths
+     * came from the shop's own `definition` rather than from this one, so it
+     * reassigned the set the vehicle was already wearing and the sharp files
+     * were never once fetched, and it bound maps straight onto the slots the
+     * dressing holds stand-ins in, which would undress a standing tank.
+     */
+    define,
   };
 }

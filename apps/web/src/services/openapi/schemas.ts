@@ -20,6 +20,7 @@ import {
   ServerStatsRange,
   BattleResultFilter,
   SessionGranularity,
+  StatWindowMode,
   SpawnDirection,
   TankClient,
   TankRatingAxis,
@@ -99,6 +100,14 @@ export const battleParams = z.object({
   id: z.string().meta({
     description:
       "The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.",
+  }),
+});
+
+/** Which side of a battle its card is drawn from. */
+export const battleOgQuery = z.object({
+  player: z.coerce.number().int().optional().meta({
+    description:
+      "The account whose battle the card shows: their result, vehicle and figures. Without it, the battle as a whole.",
   }),
 });
 
@@ -205,6 +214,42 @@ export const playerSessionsQuery = z.object({
       description: "Bucket size for the sessions.",
       "x-enum-source": "SESSION_GRANULARITY",
     } as EnumMeta),
+});
+
+/**
+ * The window of one custom stats column. Exactly one of the two is given; the
+ * bounds are `STAT_WINDOW_MAX`, written as literals because the generator
+ * cannot read an imported value.
+ */
+export const playerStatWindowQuery = z.object({
+  days: z.coerce.number().int().min(1).max(365).optional().meta({
+    description: "Read back this many days from now (1 to 365). Give this or `battles`.",
+  }),
+  battles: z.coerce.number().int().min(1).max(10000).optional().meta({
+    description: "Read back over the player's last N battles (1 to 10000). Give this or `days`.",
+  }),
+});
+
+/** The window of one custom column on a mode tab, and the mode it reads. */
+export const playerModeStatWindowQuery = z.object({
+  mode: z.enum(StatWindowMode).meta({
+    description:
+      "The mode, by the player detail's own key under `strongholds`: skirmish, fortified (Advances), epic (Grand Battles), ranked, fallout (Rampage), cwAbsolute, cwChampion, cwMiddle (the three Clan Wars tiers).",
+    "x-enum-source": "STAT_WINDOW_MODE",
+  } as EnumMeta),
+  days: z.coerce.number().int().min(1).max(365).optional().meta({
+    description: "Read back this many days from now (1 to 365). Give this or `battles`.",
+  }),
+  battles: z.coerce.number().int().min(1).max(10000).optional().meta({
+    description: "Read back over the player's last N battles IN THIS MODE (1 to 10000). Give this or `days`.",
+  }),
+});
+
+/** The window of one custom column on the clan's stats tables. */
+export const clanStatWindowQuery = z.object({
+  days: z.coerce.number().int().min(1).max(365).meta({
+    description: "Read back this many days from now (1 to 365).",
+  }),
 });
 
 /**
@@ -712,6 +757,45 @@ export const playerMarksQuery = z.object({
   strict: strictField.optional(),
 });
 
+/** Rows the clan finder and the clanless board answer with at most. Both pull
+ * the whole list once and paginate client-side, like every other board. */
+export const RECRUITMENT_MAX_LIMIT = 500;
+
+const recruitmentLangField = z.string().meta({
+  description:
+    "Two-letter language code. When set, only the rows that speak it are returned: the clans declaring it, or the clanless players whose past clans infer it (a player never in a clan has no inferred language and is left out).",
+});
+
+/**
+ * The clan finder and the clanless board, general or ranked for the signed-in
+ * reader (`/me`). The subject of a personal ranking is never a parameter: it is
+ * the account the session belongs to, so nobody ranks for somebody else.
+ */
+export const recruitmentQuery = z.object({
+  limit: limitField(RECRUITMENT_MAX_LIMIT).optional(),
+  metric: metricField.optional(),
+  lang: recruitmentLangField.optional(),
+});
+
+/**
+ * The clanless board's query: the recruitment one plus bounds on how long the
+ * players have been without a clan. Written out rather than `.extend`ed, since the
+ * OpenAPI generator reads these objects off the AST.
+ */
+export const clanlessQuery = z.object({
+  limit: limitField(RECRUITMENT_MAX_LIMIT).optional(),
+  metric: metricField.optional(),
+  lang: recruitmentLangField.optional(),
+  min_days_without_clan: z.coerce.number().int().min(0).max(36500).optional().meta({
+    description:
+      "Only the players without a clan for at least this many whole days since they left their last one. A player never in a clan counts as without one for ever, so is kept. Applied before `limit`.",
+  }),
+  max_days_without_clan: z.coerce.number().int().min(0).max(36500).optional().meta({
+    description:
+      "Only the players without a clan for at most this many whole days (0 is today, 2 is the last three days). A player never in a clan is left out. Applied before `limit`, so the rows are the best of those players rather than the few of them among the best.",
+  }),
+});
+
 // The Onslaught board is the game's own full ranked standings (every player down
 // to the Master cutoff, a few thousand), not a top-N of a huge population, so it
 // gets a much higher cap than the WNX/SH boards.
@@ -721,6 +805,10 @@ export const ONSLAUGHT_MAX_LIMIT = 60000;
 // order. `limit` caps the rows; `season` picks a past season (default current).
 export const onslaughtQuery = z.object({
   limit: limitField(ONSLAUGHT_MAX_LIMIT).optional(),
+  offset: z.coerce.number().int().min(0).optional().meta({
+    description:
+      "Rows to skip before the page begins, applied to the standings AND to the lost places, so one pair of parameters pages both. The aggregates always describe the whole board, whatever the slice.",
+  }),
   season: z.string().optional().meta({
     description:
       "Season event id to load (default the current season). From the seasons list in the response.",
@@ -809,6 +897,75 @@ export const playerSummary = z
   });
 
 /**
+ * The Onslaught season shapes, shared rather than co-located because three
+ * endpoints describe the same seasons: the player board, the clan board and a
+ * clan's own record. next-openapi-gen resolves a schema imported from another
+ * route's file for its first importer only and emits a bare object for the
+ * next, so a shape more than one route reads lives here.
+ */
+/** The current Onslaught season: window plus the rank thresholds the board
+ * colors by (Elite / Master). */
+export const onslaughtSeason = z
+  .object({
+    eventId: z.string(),
+    name: z.string(),
+    codename: z.string().nullable().meta({
+      description:
+        "Season codename ('Season of the Jade Dragon'), from the client; null if unavailable.",
+    }),
+    seasonOrdinal: z.string().nullable().meta({
+      description:
+        "Season ordinal word ('third' for Jade), selecting its themed rank art.",
+    }),
+    assetsRef: z.string().nullable().meta({
+      description:
+        "Mirror commit to build rank-art URLs from (null = live branch); pins a past season's art to when it was live.",
+    }),
+    startDate: z.string().nullable(),
+    endDate: z.string().nullable(),
+    ended: z.boolean().meta({
+      description: "True once the season has ended (standings are final).",
+    }),
+    elitePosition: z.number().nullable().meta({
+      description: "Top N ranks that are Elite tier.",
+    }),
+    masterPosition: z.number().nullable().meta({
+      description:
+        "Top N ranks that are at least Master (as far as the board reaches).",
+    }),
+    lastRecalculationTs: z.number().nullable().meta({
+      description: "Unix seconds of the source's last leaderboard recompute.",
+    }),
+  })
+  .meta({
+    id: "OnslaughtSeason",
+    description: "Onslaught season metadata.",
+  });
+
+/** One entry of the season selector. Mirrors the game's full season history so
+ * the list is complete; `available` marks the seasons we hold data for (the rest
+ * render disabled). */
+export const onslaughtSeasonRef = z
+  .object({
+    key: z.string().meta({ description: "Stable list key." }),
+    label: z.string().meta({
+      description:
+        "Display label ('Season of the Jade Dragon' or 'Year of the Griffin').",
+    }),
+    ordinal: z.string().nullable().meta({
+      description:
+        "Season ordinal word ('third'), which is how the client keys its own season names. Null for a year archive.",
+    }),
+    available: z.boolean().meta({
+      description: "True when we hold standings for this season (selectable).",
+    }),
+    eventId: z.string().nullable().meta({
+      description: "Season id to navigate to (available seasons only).",
+    }),
+  })
+  .meta({ id: "OnslaughtSeasonRef", description: "A season selector entry." });
+
+/**
  * A podium position on one of the clan leaderboards. Shared rather than
  * co-located because it rides along with a clan wherever one is returned: the
  * detail payload, the leaderboard rows, search.
@@ -847,6 +1004,25 @@ export const clanSummary = z
     description: "Clan row (additional fields may be present).",
   });
 
+
+/** How well one pairing fits, every axis 0..1 and the score 0..100. */
+export const recruitmentFit = z
+  .object({
+    score: z.number().meta({ description: "Overall fit, 0 to 100." }),
+    level: z.number().meta({
+      description:
+        "How close the two ratings are, 0 to 1 (1 when equal, about 0.6 at 20% apart).",
+    }),
+    activity: z.number().meta({
+      description:
+        "How close the two 30-day battle counts are, 0 to 1. Far looser than the level.",
+    }),
+    language: z.number().meta({
+      description:
+        "1 when the two share a language, 0 when they share none, 0.5 when either side has none we know.",
+    }),
+  })
+  .meta({ id: "RecruitmentFit" });
 
 /**
  * One bar of a five-star community histogram.

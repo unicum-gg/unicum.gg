@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Событие",
+    "competitive": "Соревновательный",
+    "livestream": "Стрим",
+    "battle-pass": "Боевой пропуск",
+    "specials": "Акции",
+    "update": "Обновить",
+    "other": "Другие"
+  },
+  "live": "В эфире",
+  "status": {
+    "starts": "Начинается {when}",
+    "ends": "Окончание {when}",
+    "ended": "Завершено {when}",
+    "lands": "Оказывается {when}",
+    "landed": "Оказалось {when}"
+  },
+  "read-the-news": "Подробнее",
+  "remind-me": "Получить напоминание в Discord"
+}

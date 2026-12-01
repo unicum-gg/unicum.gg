@@ -3,13 +3,17 @@
     "intro": "Toate cele {count} arene de bătălie din World of Tanks. Filtrează după camuflaj și mod de joc, apoi deschide o hartă pentru minimapă, dimensiune și indicatoarele bazelor și punctele de apariție pentru fiecare mod.",
     "title": "Toate hărțile World of Tanks ({region}), fiecare arenă de bătălie",
     "description": "Explorează fiecare hartă World of Tanks din {region}: minimape, dimensiune, camuflaj și moduri de joc acceptate, cu indicatoare ale bazelor și puncte de apariție pentru fiecare mod.",
-    "heading": "Toate <accent>hărţile</accent>"
+    "heading": "Toate <accent>hărţile</accent>",
+    "og-title": "Toate hărțile",
+    "og-subtitle": "Mini-hărți, baze și puncte de apariție pentru fiecare arenă ({region})"
   },
   "battle-type": {
     "intro": "Cele {count} hărți World of Tanks jucate în {type}, {blurb}. Deschide o hartă pentru minimapă, dimensiune și indicatoarele bazelor și punctele de apariție pentru fiecare mod.",
     "title": "Hărți World of Tanks pentru {type} ({region}), fiecare arenă din rotație",
     "description": "Fiecare hartă World of Tanks din rotația {type} în {region}: minimape, dimensiune, camuflaj și moduri de joc acceptate, cu indicatoare ale bazelor și puncte de apariție pentru fiecare mod.",
-    "heading": "{type} <accent>hărţile</accent>"
+    "heading": "{type} <accent>hărţile</accent>",
+    "og-title": "Hărți pentru {type}",
+    "og-subtitle": "Mini-hărți, baze și puncte de apariție pentru fiecare arenă ({region})"
   },
   "blurbs": {
     "random": "rotația standard 15v15",

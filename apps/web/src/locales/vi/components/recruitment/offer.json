@@ -1,0 +1,12 @@
+{
+  "sign-in": "Đăng nhập bằng Wargaming",
+  "password": "Bạn nhập mật khẩu trên trang riêng của Wargaming. Chúng tôi không bao giờ thấy mật khẩu đó.",
+  "finder": {
+    "heading": "Clan nào trong số này phù hợp với bạn?",
+    "description": "Đăng nhập để mọi Clan còn chỗ trống được xếp hạng cho bạn: chỉ số đánh giá của bạn so với các thành viên đang hoạt động của Clan, mức độ chơi của hai bên và ngôn ngữ mà hai bên chia sẻ."
+  },
+  "clanless": {
+    "heading": "Người chơi nào trong số này phù hợp với Clan của bạn?",
+    "description": "Đăng nhập để mọi người chơi không có Clan được xếp hạng cho Clan của bạn: chỉ số đánh giá của họ so với các thành viên đang hoạt động của bạn, mức độ họ chơi và ngôn ngữ mà hai bên chia sẻ."
+  }
+}

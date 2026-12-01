@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks {mode}クランランキング（{region}）",
+  "description": "{name}の{region}クラン順位。World of Tanksの競技7v7ランク戦モードである{mode}について、シーズンのランキングに最も多くのプレイヤーを載せたクランと、そのうち最高ランクに到達したプレイヤー数を確認できます。",
+  "og-title": "{mode}の上位クラン",
+  "og-subtitle": "今シーズンの{region}クラン順位"
+}

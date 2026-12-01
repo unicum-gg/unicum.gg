@@ -1,0 +1,17 @@
+{
+  "ranked-for": "Hodnotené podľa vhodnosti pre",
+  "clan": "Clan",
+  "members": "Členovia",
+  "members-of": "{count}/{max}",
+  "active": "Aktivno",
+  "wr": "WR",
+  "battles-30d": "Bitke v zadnjih 30 dneh",
+  "stronghold-30d": "{stronghold} za posledných 30 dní",
+  "fit": "Ujemanje",
+  "empty": "Žiadny klan nezodpovedá tomuto filtru.",
+  "median-rating": "Mediana {metric}",
+  "median-wr": "Mediana WR",
+  "apply": "Uporabi za pridružitev",
+  "apply-tip": "Odpre stran klana na portalu Wargaming, kjer se pošlje prijava.",
+  "median-tip": "Mediana aktivnych členov klanu, teda tých, ktorí odohrali aspoň {battles} bitky za posledných 30 dni. Vlastná stránka klanu zobrazuje povprečno celej zostavy vážené podľa bitky, preto sa jeho podatki líšia."
+}

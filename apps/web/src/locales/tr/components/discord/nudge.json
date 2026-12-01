@@ -4,10 +4,14 @@
   "link-my-discord": "Discord’umu bağla",
   "linked": {
     "review": "İncelemenizle ilgili karar, sizinle aynı sunucuyu paylaştığımız sürece size Discord mesajı olarak gelir.",
-    "video": "Önerinizle ilgili karar, sizinle aynı sunucuyu paylaştığımız sürece size Discord mesajı olarak gelir."
+    "video": "Önerinizle ilgili karar, sizinle aynı sunucuyu paylaştığımız sürece size Discord mesajı olarak gelir.",
+    "comment": "Bir moderatör yorumunuzu yayınladığında, sizinle aynı sunucuyu paylaştığımız sürece Discord mesajı alırsınız.",
+    "notifications": "Bildirimleriniz de sizinle aynı sunucuyu paylaştığımız sürece size Discord mesajları olarak ulaşır."
   },
   "unlinked": {
-    "review": "Kimse incelemenizin ne olduğunu size söylemeyecek. Discord’unuzu bağlayın ve sunucuya katılın, karar mesaj olarak gelir.",
-    "video": "Kimse önerinizin ne olduğunu size söylemeyecek. Discord’unuzu bağlayın ve sunucuya katılın, karar mesaj olarak gelir."
+    "review": "İncelemeniz yayınlandığında sayfanın üst kısmındaki zil sizi bilgilendirir. Discord’unuzu bağlayın, bu işlem sizi sunucumuza da ekler ve bildirim size mesaj olarak da ulaşır.",
+    "video": "Kimse önerinizin sonucunu size söylemez. Discord’unuzu bağlayın, bu işlem sizi sunucumuza da ekler ve karar mesaj olarak gelir.",
+    "comment": "Yorumunuz yayınlandığında ve birisi tekrarlarınızdan birine yorum yaptığında sayfanın üst kısmındaki zil sizi bilgilendirir. Discord’unuzu bağlayın, bu işlem sizi sunucumuza da ekler ve bildirim size mesaj olarak da ulaşır.",
+    "notifications": "Bunları nerede olursanız olun Discord mesajları olarak da alın. Discord’unuzu bağlayın, bu işlem sizi sunucumuza da ekler."
   }
 }

@@ -1,0 +1,39 @@
+{
+  "add-bot": "Adicionar o bot ao seu servidor",
+  "example": "Exemplo",
+  "join": "Entrar no Discord",
+  "link": "Vincular meu Discord",
+  "own-profile": {
+    "description": "Vincule seu Discord e nós adicionaremos você ao nosso servidor usando seu nome no jogo, com a função que você tem no servidor. /player e /clan também respondem lá.",
+    "heading": "Seja {name} no nosso Discord"
+  },
+  "player": {
+    "description": "/player e /clan dão resposta diretamente no Discord, e cada buff e nerf de cada atualização é publicado lá no dia em que chega.",
+    "heading": "Consultar qualquer jogador pelo Discord"
+  },
+  "preview": {
+    "invocation": "Alguém usou /player {name}",
+    "tank-description": "Nível mais alto primeiro.",
+    "tank-title": "Actualizar 2.4.2 · 50 veículos alterados",
+    "starts": "Começa",
+    "ends": "Termina",
+    "map-title": "Atualização 2.4.2 · 6 mapas alterados"
+  },
+  "tank": {
+    "description": "Cada atualização e cada Teste Comum são publicadas em #tank-changes no dia em que chegam, com {tank} incluído. Assuma a função de alterações de Tanque para receber notificações.",
+    "heading": "Saiba do próximo buff ou nerf de {tank} no Discord"
+  },
+  "events": {
+    "heading": "Receba todos os eventos no Discord",
+    "description": "Todos os eventos oficiais, promoções e atualizações são publicados em #events e adicionados ao separador Eventos do servidor, para que o Discord o lembre quando começarem. Atribua a si próprio a função Eventos para receber uma menção."
+  },
+  "follow": "Seguir {channel} do seu servidor",
+  "tank-changes": {
+    "heading": "Receba todas as melhorias e enfraquecimentos no Discord",
+    "description": "Todas as atualizações e cada Teste Comum são publicados em {channel} no dia em que são lançados. Escolha a função {role} para receber uma menção ou siga o canal pelo servidor do seu clã."
+  },
+  "map-changes": {
+    "heading": "Receba todas as alterações de mapas no Discord",
+    "description": "Todas as atualizações e cada Teste Comum são publicados em {channel} no dia em que são lançados. Escolha a função {role} para receber uma menção ou siga o canal pelo servidor do seu clã."
+  }
+}

@@ -9,6 +9,8 @@
     "clan_wars": "Klankrig",
     "waffentrager": "Waffenträger",
     "last_stand": "Sista Striden",
+    "mapbox": "Karta",
+    "black_signal": "Svart signal",
     "arcade": "Arkadläge",
     "story_mode": "Berättelseläge",
     "training": "Träning"
@@ -100,7 +102,7 @@
     "clan_wars": "Klankrig",
     "advances": "Offensiver",
     "skirmish": "Skärmytsling",
-    "maneuvers": "Manövrar",
+    "maneuvers": "Fältmanöver",
     "onslaught": "Pansarstorm",
     "tournament": "Turnering"
   },

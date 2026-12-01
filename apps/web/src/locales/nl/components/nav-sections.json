@@ -34,12 +34,19 @@
       "description": "Wie de meeste kanonnen met drie markeringen in bezit heeft"
     },
     "players-maneuvers": {
+      "label": "Spelers van {maneuvers}",
       "description": "Klassementen op basis van Roempunten van het Bolwerk-evenement"
     },
     "clans-maneuvers": {
+      "label": "Clans van {maneuvers}",
       "description": "Clanklassementen van het Bolwerk-evenement"
     },
+    "clans-onslaught": {
+      "label": "Clans in {onslaught}",
+      "description": "Clans met de meeste spelers op de gerangschikte ranglijst"
+    },
     "players-onslaught": {
+      "label": "Spelers in {onslaught}",
       "description": "Klassement voor gerangschikte Bestorming"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Top spelers",
       "description": "Klassement aller tijden voor spelers"
     },
+    "battles": {
+      "label": "Gevechten",
+      "description": "Gevechten en herhalingen gedeeld door spelers"
+    },
     "players-rampage": {
       "description": "Wie het hoogst gerangschikt is in Razernij."
+    },
+    "players-clanless": {
+      "label": "Spelers zonder clan",
+      "description": "Actieve spelers die een clan zoeken, afgestemd op die van jou"
+    },
+    "clan-finder": {
+      "label": "Clanzoeker",
+      "description": "Clans met ruimte voor jou, gerangschikt op hoe goed ze bij je passen"
     }
   }
 }

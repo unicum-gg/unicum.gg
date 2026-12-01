@@ -1,5 +1,5 @@
 {
-  "become-a-supporter": "Staňte sa podporovateľom",
+  "become-a-supporter": "Postanite podpornik",
   "community-funded-ad-free": "Financovanie komunitou · Bez reklám",
   "coverage-page": "stran pokritosti",
   "every-euro-keeps-running-supporters": "Každé euro ohranja {NAME} v chode: prispievajte mesačne alebo prispejte jednorazovo, ak sa radšej nechcete k ničomu zaviazať. Obe možnosti sa započítavajú do počtu v nižšie uvedenom rebríčku, pričom značka na vašej stránke hráča a vloga podporovateľa na Discorde sú spojené s mesačným príspevkom. Nič nie je za tým nikdy uzamknuté a nikdy nebudú reklamy.",
@@ -12,5 +12,10 @@
   "same-numbers-as": "Presne rovnaké čísla ako {link}.",
   "title": "Podpora {name}",
   "top-supporters": "Najboljši podporniki",
-  "where-your-money-goes": "Kam idú vaše peniaze"
+  "where-your-money-goes": "Kam idú vaše peniaze",
+  "top-clans": "Najlepšie clany",
+  "clans-ranked-by": "Uvrščeno podľa celkovej sumy danej ich aktuálnymi členmi, ktorí započítavajú svoju podporu pre klan.",
+  "no-clans-yet": "Na lestvici zatiaľ nie je žiadny klan. Započítajte svoju podporu pre svoj klan a umiestnite ho sem.",
+  "clan-supporters-one": "{count} podporovateľ",
+  "clan-supporters": "{count} podporovatelia"
 }

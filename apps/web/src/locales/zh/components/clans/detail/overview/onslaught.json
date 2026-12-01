@@ -1,0 +1,18 @@
+{
+  "title": "{mode} 排名",
+  "loading": "加载中，军团的纪录…",
+  "no-season": "此服务器上尚未记录任何赛季。",
+  "no-place": "军团的玩家没有人在 {season} 榜单上占据名次。",
+  "see-board": "查看军团榜单",
+  "of-clans": "在拥有排位玩家的 {count} 个军团中",
+  "ranked": "排名玩家",
+  "avg-rating": "平均评级点数",
+  "battles": "战斗场次",
+  "past": "第 {place} 名，共 {clans} 个军团 · {ranked} 名排位玩家 · {legend}：{legends}",
+  "members": "榜单上有 {count} 名玩家",
+  "rank": "段位",
+  "player": "玩家",
+  "tier": "等级",
+  "rating": "评级点数",
+  "no-match": "榜单上没有军团玩家符合这些筛选条件。"
+}

@@ -8,10 +8,13 @@ import {
   CLAN_BADGE_MAX_RANK,
   ClanBoard,
   StrongholdTier,
+  SUPPORTER_TIER_MONTHS,
+  SupporterTier,
 } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
 import { ClanRankBadge } from "@/components/entity/badges/clan-rank-badge";
 import { Crest, CrestKind } from "@/components/entity/badges/crest";
+import { SUPPORTER_TIER_CREST } from "@/components/entity/badges/supporter-tier";
 import {
   PANEL_ROW_CLASS,
   PANEL_ROW_ICON_CELL_CLASS,
@@ -75,8 +78,15 @@ function BadgeRow({
   );
 }
 
+/** The metals a supporter's crest turns with seniority, lowest first. */
+const SUPPORTER_TIERS = [
+  SupporterTier.Bronze,
+  SupporterTier.Silver,
+  SupporterTier.Gold,
+] as const;
+
 /** Counted rather than typed, so the hero cannot drift from the list. */
-const PLAYER_BADGE_COUNT = 7;
+const PLAYER_BADGE_COUNT = 7 + SUPPORTER_TIERS.length;
 
 const CLAN_BOARDS = [
   { board: ClanBoard.Advances, tier: StrongholdTier.Advances },
@@ -101,7 +111,7 @@ export function BadgesView() {
           rather than starting mid-list. The count is computed from the rows
           below, not typed, so adding a badge cannot leave the number wrong. */}
       <Panel>
-        <PanelContent className="px-4 py-12 text-center sm:py-16">
+        <PanelContent className="px-4 py-12 text-center">
           <div className="mb-2 text-sm tracking-wide text-fd-muted-foreground uppercase">
             {t("n-badges", { count: PLAYER_BADGE_COUNT + CLAN_BADGE_COUNT })}
           </div>
@@ -156,6 +166,16 @@ export function BadgesView() {
                 />
               }
             />
+            {SUPPORTER_TIERS.map((tier) => (
+              <BadgeRow
+                key={tier}
+                crest={<Crest kind={SUPPORTER_TIER_CREST[tier]} size={20} />}
+                name={t(`supporter-tiers.${tier}.name`)}
+                how={t("supporter-tiers.how", {
+                  months: SUPPORTER_TIER_MONTHS[tier],
+                })}
+              />
+            ))}
             <BadgeRow
               crest={<Crest kind={CrestKind.Streamer} size={20} />}
               name={t("streamer.name")}

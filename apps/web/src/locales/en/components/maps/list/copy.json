@@ -3,13 +3,17 @@
     "intro": "Every one of the {count} World of Tanks battle arenas. Filter by camouflage and game mode, then open a map for its minimap, size and per-mode base flags and spawn points.",
     "title": "All World of Tanks maps ({region}), every battle arena",
     "description": "Browse every World of Tanks map on {region}: minimaps, size, camouflage and supported game modes, with per-mode base flags and spawn points.",
-    "heading": "All <accent>maps</accent>"
+    "heading": "All <accent>maps</accent>",
+    "og-title": "All maps",
+    "og-subtitle": "Minimaps, bases and spawns of every arena ({region})"
   },
   "battle-type": {
     "intro": "The {count} World of Tanks maps played in {type}, {blurb}. Open a map for its minimap, size and per-mode base flags and spawn points.",
     "title": "World of Tanks {type} maps ({region}), every arena in the rotation",
     "description": "Every World of Tanks map in the {type} rotation on {region}: minimaps, size, camouflage and supported game modes, with base flags and spawn points.",
-    "heading": "{type} <accent>maps</accent>"
+    "heading": "{type} <accent>maps</accent>",
+    "og-title": "{type} maps",
+    "og-subtitle": "Minimaps, bases and spawns of every arena ({region})"
   },
   "blurbs": {
     "random": "the standard 15v15 rotation",

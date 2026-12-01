@@ -222,6 +222,16 @@ const ONE_OFF_EXPENSES: readonly OneOffExpense[] = [
     incurredAt: "2026-11-03",
     note: "Getting the site in front of World of Tanks players",
   },
+  // From here on, one line a month rather than one per payment, dated at the
+  // end of the month it covers. A line dated the day something starts running
+  // pairs itself with that thing whatever the label says, and the amounts are
+  // the half that is not already public. A month's total matches none of them.
+  {
+    label: "Marketing",
+    eur: 346.46,
+    incurredAt: "2026-11-29",
+    note: "Getting the site in front of World of Tanks players",
+  },
 ];
 
 /**

@@ -1,3 +1,4 @@
+import { readSpokenLanguages } from "@unicum.gg/core/languages/spoken";
 import {
   RatingMetric,
   buildPlayerDerivedStats,
@@ -20,7 +21,6 @@ import {
   cwAbsoluteStatsFromSnapshot,
   cwChampionStatsFromSnapshot,
   cwMiddleStatsFromSnapshot,
-  diffStats,
   diffStrongholdStats,
   epicStatsFromSnapshot,
   falloutStatsFromSnapshot,
@@ -54,6 +54,7 @@ import {
   type TankSnapshotMap,
 } from "@unicum.gg/core/players/tanks";
 import { tankPeriod } from "@unicum.gg/core/players/tank-periods";
+import { accountPeriodDiff } from "@unicum.gg/core/players/stat-window";
 import {
   loadPlayerClanHistoryFromWG,
   storePlayerClanHistory,
@@ -68,6 +69,7 @@ import type { Region } from "@unicum.gg/wargaming";
 import { countEarnedAchievements } from "@unicum.gg/core/players/achievements";
 import { countPlayerTournaments } from "@unicum.gg/core/tournaments/read";
 import { countPlayerBattles } from "@unicum.gg/core/battles/read";
+import { countPlayerManeuversEditions } from "@unicum.gg/core/maneuvers/count";
 import { isBattlesHidden } from "@unicum.gg/core/battles/privacy";
 import { getVehicleEncyclopedia } from "@unicum.gg/core/wargaming/wot/tanks/encyclopedia";
 import { getAllTankSpecs } from "@unicum.gg/core/wargaming/wot/tanks/specs";
@@ -102,6 +104,9 @@ export async function buildPlayerDetail(args: {
   initial: PlayerInitialData;
 }): Promise<PlayerDetailData> {
   const { region, accountId, player, latest, tanks, initial } = args;
+  // Started before the block below rather than joining it: one indexed read
+  // of a handful of supporter rows, with nothing to wait for.
+  const spokenRead = readSpokenLanguages(region, [accountId]);
 
   const [
     // Whether each of those clans still exists is resolved here rather than
@@ -122,6 +127,7 @@ export async function buildPlayerDetail(args: {
     achievementCount,
     tournamentCount,
     battleCount,
+    maneuversEditions,
     moeThresholds,
     garage,
     battlesHidden,
@@ -149,6 +155,9 @@ export async function buildPlayerDetail(args: {
     // reasoning as the tournaments above: the GIN index on `player_ids`
     // answers it in milliseconds, and the label belongs on every section.
     countPlayerBattles(region, accountId),
+    // Maneuvers editions ranked in, which decides whether the mode row offers
+    // the tab at all. Same index scan shape as the two above.
+    countPlayerManeuversEditions(region, accountId),
     // The region's Marks of Excellence bars, for the profile's marks panel.
     // A cached catalogue read (see `@unicum.gg/core/moe`), so it rides here
     // without adding a scan per profile view.
@@ -174,17 +183,9 @@ export async function buildPlayerDetail(args: {
   }
 
   const current = statsFromSnapshot(latest);
-  // The account's own diff, kept for the two figures only the account carries
-  // (PR and WTR). An empty first fetch (battles === 0, the poisoned snapshot
-  // where WG's aggregate lagged) means the whole period is "everything since
-  // we started tracking", so its ratings are the lifetime ones: that baseline
-  // carried a non-zero wtr (e.g. 8313) even with battles 0, and a naive diff
-  // showed +1759 instead of the real +10072.
-  function accountDiff(baseline: PlayerSnapshot | null): typeof current | null {
-    if (!baseline) return null;
-    if (baseline.battles === 0) return current;
-    return diffStats(current, statsFromSnapshot(baseline));
-  }
+  // The account's own diff, kept for PR and WTR (see `accountPeriodDiff`).
+  const accountDiff = (baseline: PlayerSnapshot | null) =>
+    accountPeriodDiff(latest, baseline);
   // Every other counter of a period column, and the per-vehicle breakdown its
   // tier, damage and ratings are computed from, is one diff of the vehicles
   // (see `tankPeriod`): Wargaming refreshes the account only at logout, so the
@@ -248,12 +249,17 @@ export async function buildPlayerDetail(args: {
 
   function mode(
     fromSnap: (s: PlayerSnapshot) => StrongholdStats | null,
+    /** The mode's total experience, which the period average is built from
+     * (see `diffStrongholdStats`). */
+    xpOf: (s: PlayerSnapshot) => number | null | undefined,
   ): StrongholdModeData {
     const current = fromSnap(latest);
     function diffFor(snap: PlayerSnapshot | null): StrongholdStats | null {
       if (!current || !snap) return null;
       const past = fromSnap(snap);
-      return past !== null ? diffStrongholdStats(current, past) : null;
+      return past !== null
+        ? diffStrongholdStats(current, past, { curr: xpOf(latest), prev: xpOf(snap) })
+        : null;
     }
     return {
       current,
@@ -316,6 +322,7 @@ export async function buildPlayerDetail(args: {
     isSupporter,
     isVerified,
     twitchLogin,
+    spokenLanguages: (await spokenRead).get(accountId) ?? [],
     // Straight off the player row, written when a tournament settles.
     tournamentWins: player.tournamentWins,
     tournamentFeaturedWins: player.tournamentFeaturedWins,
@@ -332,6 +339,7 @@ export async function buildPlayerDetail(args: {
     tankCount: vehicles.length,
     achievementCount,
     tournamentCount,
+    maneuversEditions,
     ...(battlesHidden ? { battlesHidden } : { battleCount }),
     valuation: computePlayerValuation(vehicles, region, garage?.verifiedAt),
     markProgress,
@@ -361,14 +369,14 @@ export async function buildPlayerDetail(args: {
     ratingHistory: ratingHistory.points,
     clanHistory,
     strongholds: {
-      skirmish: mode(skirmishStatsFromSnapshot),
-      fortified: mode(fortifiedStatsFromSnapshot),
-      epic: mode(epicStatsFromSnapshot),
-      ranked: mode(rankedStatsFromSnapshot),
-      fallout: mode(falloutStatsFromSnapshot),
-      cwAbsolute: mode(cwAbsoluteStatsFromSnapshot),
-      cwChampion: mode(cwChampionStatsFromSnapshot),
-      cwMiddle: mode(cwMiddleStatsFromSnapshot),
+      skirmish: mode(skirmishStatsFromSnapshot, (s) => s.skirmishXp),
+      fortified: mode(fortifiedStatsFromSnapshot, (s) => s.fortifiedXp),
+      epic: mode(epicStatsFromSnapshot, (s) => s.epicXp),
+      ranked: mode(rankedStatsFromSnapshot, (s) => s.rankedXp),
+      fallout: mode(falloutStatsFromSnapshot, (s) => s.falloutXp),
+      cwAbsolute: mode(cwAbsoluteStatsFromSnapshot, (s) => s.cwAbsoluteXp),
+      cwChampion: mode(cwChampionStatsFromSnapshot, (s) => s.cwChampionXp),
+      cwMiddle: mode(cwMiddleStatsFromSnapshot, (s) => s.cwMiddleXp),
       // Finished records, so a total and no periods. Null where the account
       // never played the mode, which is what keeps its tab off the nav.
       ...archivedModes(initial.archivedModes),

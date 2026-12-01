@@ -1,13 +1,17 @@
 {
   "feedback": "Das landet in unserem privaten kanal, und die Spieler, die es lesen, sind auf unserem Discord. Komm und sag es dort auch, oder verfolge, was als Nächstes passiert.",
   "join-the-server": "Dem Server beitreten",
-  "link-my-discord": "Meinen Discord verknüpfen",
+  "link-my-discord": "Mein Discord verknüpfen",
   "linked": {
     "review": "Das Urteil zu deiner Bewertung kommt als Discord-Nachricht bei dir an, solange wir einen Server mit dir teilen.",
-    "video": "Das Urteil zu deinem Vorschlag kommt als Discord-Nachricht bei dir an, solange wir einen Server mit dir teilen."
+    "video": "Das Urteil zu deinem Vorschlag kommt als Discord-Nachricht bei dir an, solange wir einen Server mit dir teilen.",
+    "comment": "Wenn ein Moderator deinen kommentar veröffentlicht, erhältst du eine Discord-Nachricht, sofern wir einen Server mit dir teilen.",
+    "notifications": "Deine Benachrichtigungen erreichen dich ebenfalls als Discord-Nachrichten, sofern wir einen Server mit dir teilen."
   },
   "unlinked": {
-    "review": "Niemand wird dir sagen, was aus deiner Bewertung wird. Verknüpfe deinen Discord und tritt dem Server bei, dann kommt das Urteil als Nachricht.",
-    "video": "Niemand wird dir sagen, was aus deinem Vorschlag wird. Verknüpfe deinen Discord und tritt dem Server bei, dann kommt das Urteil als Nachricht."
+    "review": "Sobald deine Bewertung veröffentlicht wurde, informiert dich die Glocke oben auf der Seite. Verknüpfe dein Discord, was dich außerdem unserem Server hinzufügt, und du erhältst die Benachrichtigung ebenfalls als Nachricht.",
+    "video": "Niemand wird dir mitteilen, was aus deinem Vorschlag wird. Verknüpfe dein Discord-Konto, wodurch du auch unserem Server hinzugefügt wirst, und das Urteil kommt als Nachricht.",
+    "comment": "Sobald dein kommentar veröffentlicht wurde und jemand einen kommentar zu einem deiner Replays schreibt, informiert dich die Glocke oben auf der Seite. Verknüpfe dein Discord, was dich außerdem unserem Server hinzufügt, und du erhältst die Benachrichtigung ebenfalls als Nachricht.",
+    "notifications": "Erhalte diese ebenfalls als Discord-Nachrichten, egal, wo du bist. Verknüpfe dein Discord, was dich außerdem unserem Server hinzufügt."
   }
 }

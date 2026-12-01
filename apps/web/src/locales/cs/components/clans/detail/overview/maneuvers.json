@@ -10,5 +10,6 @@
   "player": "Hráč",
   "fame-points": "Body slávy",
   "bonds": "Bony",
-  "bonds-hint": "Bony, které umístění získá podle pravidel, s použitím násobitele klanu, pokud hráč odehrál bitvy, na které se pravidla ptají"
+  "bonds-hint": "Bony, které umístění získá podle pravidel, s použitím násobitele klanu, pokud hráč odehrál bitvy, na které se pravidla ptají",
+  "no-match": "Žádní hráči klanu v žebříčku nemají bitvy odpovídající těmto filtrům."
 }

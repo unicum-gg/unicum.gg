@@ -34,12 +34,19 @@
       "description": "Chi possiede il maggior numero di cannoni con tre marchi"
     },
     "players-maneuvers": {
+      "label": "Giocatori di {maneuvers}",
       "description": "Classifiche dei Punti fama dell’evento Roccaforte"
     },
     "clans-maneuvers": {
+      "label": "Clan di {maneuvers}",
       "description": "Classifiche dei clan dell’evento Roccaforte"
     },
+    "clans-onslaught": {
+      "label": "Clan di {onslaught}",
+      "description": "Clan con più giocatori nella classifica dei classificati"
+    },
     "players-onslaught": {
+      "label": "Giocatori di {onslaught}",
       "description": "Classifica di Aggressione classificata"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Top giocatori",
       "description": "Classifica giocatori di tutti i tempi"
     },
+    "battles": {
+      "label": "Battaglie",
+      "description": "Battaglie e replay condivisi dai giocatori"
+    },
     "players-rampage": {
       "description": "Chi ha ottenuto la posizione più alta in Furia."
+    },
+    "players-clanless": {
+      "label": "Giocatori senza clan",
+      "description": "Giocatori attivi in cerca di un clan, compatibili con il tuo"
+    },
+    "clan-finder": {
+      "label": "Ricerca clan",
+      "description": "Clan con spazio per te, classificati in base a quanto si adattano a te"
     }
   }
 }

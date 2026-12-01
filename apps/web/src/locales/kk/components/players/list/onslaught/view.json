@@ -9,7 +9,7 @@
   "board": "{mode} ішіндегі үздік {count} ойыншы",
   "columns": {
     "player": "Ойыншы",
-    "rank": "Дәреже",
+    "rank": "Орын",
     "battles": "Соғыстар",
     "rating": "Рейтинг ұпайлары",
     "battles-per-day": "Соғыстар/Күн",

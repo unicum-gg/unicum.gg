@@ -1,0 +1,6 @@
+{
+  "trigger": "Aviseringar",
+  "trigger-unread": "Aviseringar, {count} olästa",
+  "title": "Aviseringar",
+  "empty": "Inget än. Du får veta här när en kommentar från dig är publicerad och när någon kommenterar en av dina repriser."
+}

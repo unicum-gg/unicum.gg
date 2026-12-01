@@ -34,12 +34,19 @@
       "description": "Quién tiene más cañones con tres marcas"
     },
     "players-maneuvers": {
+      "label": "Jugadores de {maneuvers}",
       "description": "Clasificación de Puntos de fama del evento de Fortaleza"
     },
     "clans-maneuvers": {
+      "label": "Clanes de {maneuvers}",
       "description": "Clasificación de clanes del evento de Fortaleza"
     },
+    "clans-onslaught": {
+      "label": "Clanes de {onslaught}",
+      "description": "Clanes con más jugadores en la clasificación de clasificados"
+    },
     "players-onslaught": {
+      "label": "Jugadores de {onslaught}",
       "description": "Clasificación de Asedio por Rango"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Mejores jugadores",
       "description": "Tabla clasificatoria histórica de jugadores"
     },
+    "battles": {
+      "label": "Batallas",
+      "description": "Batallas y repeticiones compartidas por jugadores"
+    },
     "players-rampage": {
       "description": "Quién obtuvo el puesto más alto en Devastación."
+    },
+    "players-clanless": {
+      "label": "Jugadores sin clan",
+      "description": "Jugadores activos que buscan un clan, comparados con el tuyo"
+    },
+    "clan-finder": {
+      "label": "Buscador de clanes",
+      "description": "Clanes con espacio para ti, clasificados según lo bien que encajan"
     }
   }
 }

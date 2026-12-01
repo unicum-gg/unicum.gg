@@ -1,4 +1,6 @@
 {
   "title": "Classifica dei clan di World of Tanks per {maneuvers} ({region})",
-  "description": "Classifiche dei clan di {name} nella regione {region} per {maneuvers}, l’evento clan ricorrente della Roccaforte di World of Tanks, classificate per Punti fama, con il numero di punti attualmente richiesto per mantenere un posto premiato."
+  "description": "Classifiche dei clan di {name} nella regione {region} per {maneuvers}, l’evento clan ricorrente della Roccaforte di World of Tanks, classificate per Punti fama, con il numero di punti attualmente richiesto per mantenere un posto premiato.",
+  "og-title": "Migliori clan di {maneuvers}",
+  "og-subtitle": "Classifiche dei Punti fama di {region}"
 }

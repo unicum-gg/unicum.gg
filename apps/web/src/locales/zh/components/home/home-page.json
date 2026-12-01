@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "评分标准"
   },
+  "replays": {
+    "title": "回放",
+    "heading": "重新观看您的战斗",
+    "description": "每场玩家分享的战斗都会附带完整报告、每辆坦克的已安装配置以及可在浏览器中观看的战斗录像。安装我们的模组，在每场战斗结束时分享您的战斗录像。",
+    "browse": "浏览战斗录像",
+    "mod": "获取模组"
+  },
   "community": {
     "title": "加入社区",
     "heading": "与 WoT 玩家交流",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "你将在这里找到什么",
-    "profiles": {
-      "title": "玩家档案",
-      "description": "详细数据，包含总体数据及 24h / 7d / 30d 变化、WN7、WN8、WNX 和个人评级。"
+    "replays": {
+      "title": "回放",
+      "description": "玩家分享的每场战斗，包含完整报告、每辆车辆的配置，以及可在浏览器中观看的回放。"
+    },
+    "players": {
+      "title": "玩家",
+      "description": "每种模式都有独立标签页，提供24小时、7天和30天数据与生涯数据的对抗比较，以及各等级的特级标识和精通度、WN7、WN8、WNX、PR 和 WTR。"
     },
     "clans": {
-      "title": "军团页面",
-      "description": "成员表格，包含评级、近期活动动态、描述和军团元数据。"
+      "title": "军团",
+      "description": "成员及其评分、要塞和军团战、玩家加入过的每个军团，以及军团参加过的赛事。"
     },
-    "history": {
-      "title": "军团历史",
-      "description": "玩家加入过的每个军团的完整时间线，包含职位和日期。"
+    "tanks": {
+      "title": "坦克",
+      "description": "完整特性、3D 装甲、玩家实际上会装配的配置、每次更新的变更，以及社区的评价。"
     },
-    "live": {
-      "title": "实时更新",
-      "description": "已追踪玩家通过我们的快照系统在后台每 24小时刷新一次。"
+    "maps": {
+      "title": "地图",
+      "description": "每张地图，包括已退役地图，均提供其出生点和基地、从2012年开始每次更新的变更记录，以及战术视频。"
     },
     "leaderboards": {
       "title": "排行榜",
-      "description": "顶级玩家（24小时、7天、全部时间）和按 WNX 排位的顶级军团，数据根据我们的快照计算。"
+      "description": "按等级、语言以及3星、天梯战、战术行动和巅峰战，查看24小时、7天、30天或整个生涯的数据。"
     },
-    "open-source": {
-      "title": "打开源代码 · AGPL",
-      "description": "代码位于 GitHub。查看、派生、贡献。无广告，仅使用自愿开启的分析功能。"
+    "tournaments": {
+      "title": "赛事与服务器",
+      "description": "可按玩家搜索的赛事档案，以及自我们开始记录以来每台服务器的玩家数量。"
+    },
+    "tools": {
+      "title": "模组、机器人和 API",
+      "description": "分享你的战斗的游戏模组、Discord 机器人、公共 API 和 MCP 服务器，全部免费。开源（AGPL）。"
     }
   },
-  "quick-start": {
-    "title": "快速开始",
-    "search": {
-      "title": "🔍 搜 索玩家或军团",
-      "description": "按下 {shortcut} 打开搜 索，然后输入昵称或军团标签。"
-    },
-    "region": {
-      "title": "🌍 切换地区",
-      "description": "使用导航栏中的 {selector} 选择器。排行榜会相应更新。"
-    },
-    "leaderboards": {
-      "title": "🏆 浏览排行榜",
-      "description": "顶级玩家（24小时、7天、全部时间）和按平均 WNX 排位的顶级军团，数据根据我们的快照计算。"
-    },
-    "colors": {
-      "title": "📊 了解颜色",
-      "description": "WR、WN7、WN8 和 WNX 使用相同的等级颜色（橙色 → 绿色 → 青色 → 紫色）。请查看上方的范围。"
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "推荐于"
 }

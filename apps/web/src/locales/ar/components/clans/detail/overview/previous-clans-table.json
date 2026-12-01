@@ -3,5 +3,6 @@
   "clan": "عشيرة",
   "total": "الإجمالي",
   "came-from": "جاء من",
-  "no-previous-clan-history-recorded": "لا يوجد سجل للعشائر السابقة للتشكيلة الحالية."
+  "no-previous-clan-history-recorded": "لا يوجد سجل للعشائر السابقة للتشكيلة الحالية.",
+  "no-match": "لا تتطابق أي قبيلة مع هذه المرشحات."
 }

@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Great fit",
+    "good": "Good fit",
+    "fair": "Fair fit",
+    "poor": "Poor fit"
+  },
+  "level": "Rating: {value}",
+  "activity": "Rhythm: {value}",
+  "language": "Language: {value}"
+}

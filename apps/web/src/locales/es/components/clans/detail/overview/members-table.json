@@ -9,5 +9,7 @@
   "wr": "WR",
   "wnx": "WNX",
   "pr": "PR",
-  "wtr": "WTR"
+  "wtr": "WTR",
+  "days-in-clan": "Días en el clan",
+  "no-match": "No hay ningún miembro con una batalla que coincida con estos filtros."
 }

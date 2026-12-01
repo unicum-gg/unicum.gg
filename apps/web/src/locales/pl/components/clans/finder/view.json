@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Znajdź <accent>klan</accent> dopasowany do Ciebie",
+    "language": "Znajdź <accent>klan</accent> w języku {language}, dopasowany do Ciebie"
+  },
+  "intro": {
+    "all": "{region} klany z miejscem dla jeszcze jednej osoby, opisane przez osoby, które rzeczywiście grają. Zaloguj się, a zostaną uszeregowane według dopasowania do Ciebie.",
+    "language": "{region} klany deklarujące język {language}, z miejscem dla jeszcze jednej osoby, opisane przez osoby, które rzeczywiście grają. Zaloguj się, a zostaną uszeregowane według dopasowania do Ciebie."
+  },
+  "board": {
+    "all": "{count} klanów z miejscem",
+    "language": "{count} klanów w języku {language} z miejscem"
+  },
+  "method": {
+    "listed": "Po wylogowaniu lista posiada klany poniżej limitu 100 członków, z co najmniej {active} aktywnymi członkami, uszeregowane według mediany oceny. Po zalogowaniu ranking jest tworzony dla Twojego konta, uwzględniane są także mniejsze aktywne klany, a Twój obecny klan zostaje pominięty."
+  }
+}

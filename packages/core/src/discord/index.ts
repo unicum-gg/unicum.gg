@@ -37,7 +37,9 @@ export function discordLinkEnabled(): boolean {
   return Boolean(env.DISCORD_APP_ID && env.DISCORD_CLIENT_SECRET);
 }
 
-async function botFetch<T>(
+/** One bot-token REST call, null on any failure. Exported for `./announce`,
+ * which builds the channel announcements on top of it. */
+export async function botFetch<T>(
   path: string,
   init?: RequestInit,
 ): Promise<T | null> {
@@ -106,9 +108,9 @@ export async function listGuildChannels(
     .map((c) => ({ id: c.id, name: c.name, position: c.position }));
 }
 
-/** Bot-token request that only cares about success (role ops return 204, which
+/** Bot-token request that only cares about success (role and member ops return 204, which
  * `botFetch` can't distinguish from a failure since it parses JSON). */
-async function botRequestOk(path: string, init: RequestInit): Promise<boolean> {
+export async function botRequestOk(path: string, init: RequestInit): Promise<boolean> {
   if (!env.DISCORD_BOT_TOKEN) return false;
   const res = await fetch(`${API}${path}`, {
     ...init,
@@ -119,6 +121,22 @@ async function botRequestOk(path: string, init: RequestInit): Promise<boolean> {
     },
   }).catch(() => null);
   return Boolean(res?.ok);
+}
+
+/**
+ * Put a user on our server with their own OAuth token (the `guilds.join` scope
+ * the Discord link asks for). A no-op answer (204) when they are already in.
+ * Needs the bot on the server with Create Invite. Best-effort boolean.
+ */
+export async function joinGuild(
+  guildId: string,
+  discordUserId: string,
+  accessToken: string,
+): Promise<boolean> {
+  return botRequestOk(`/guilds/${guildId}/members/${discordUserId}`, {
+    method: "PUT",
+    body: JSON.stringify({ access_token: accessToken }),
+  });
 }
 
 /** Grant a role to a guild member as the bot. Idempotent (204 whether or not the
@@ -312,6 +330,27 @@ export async function sendDirectMessage(
   const res = await botFetch(`/channels/${channel.id}/messages`, {
     method: "POST",
     body: JSON.stringify({ embeds: [embed] }),
+  });
+  return res !== null;
+}
+
+/**
+ * `sendDirectMessage` for a full message body (embeds AND link buttons), as the
+ * welcome and the one-off "what's new" build it. Same best-effort contract:
+ * false means "could not be told", which closed DMs make ordinary.
+ */
+export async function sendDirectMessageBody(
+  discordUserId: string,
+  body: { embeds: unknown[]; components?: unknown[] },
+): Promise<boolean> {
+  const channel = await botFetch<{ id: string }>("/users/@me/channels", {
+    method: "POST",
+    body: JSON.stringify({ recipient_id: discordUserId }),
+  });
+  if (!channel?.id) return false;
+  const res = await botFetch(`/channels/${channel.id}/messages`, {
+    method: "POST",
+    body: JSON.stringify(body),
   });
   return res !== null;
 }

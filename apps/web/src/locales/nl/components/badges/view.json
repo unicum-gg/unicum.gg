@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "{board} klassement",
-  "carried-beside-a-clan-tag": "Wordt naast een clantag gedragen. Een rangembleem staat voor een plaats in een competitie: het getal erop is die plaats en de kleur geeft aan om welk klassement het gaat. Beoordelingen leveren geen embleem op, want hoog staan op basis van WN8 is niet iets wat een clan wint.",
+  "carried-beside-a-clan-tag": "Wordt naast een clantag weergegeven. Een rangbadge is een plaats in een competitie: het nummer erop is die plaats en de kleur ervan geeft aan op welk klassement. Beoordelingen leveren geen badges op, omdat hoog staan op WN8 niet iets is wat een clan wint.",
   "clan-badges": "Clan badges",
   "clan-board": {
     "name": "Beste {rank} in {board}",
     "how": "Een plaats bij de beste {rank} in {board}. Wordt gedragen zolang de clan die plaats behoudt en verdwijnt zodra dat niet meer zo is."
   },
-  "clan-overflow": "Een clan die meer dan drie plaatsen bezet, bundelt de rest in een {plus}-embleem, met de beste eerst, zodat de tag leesbaar blijft. Als je erover beweegt, zie je welke het zijn.",
+  "clan-overflow": "Een clan die meer dan drie plaatsen vasthoudt, vouwt de rest samen in een {plus}-badge, met de beste eerst, zodat de tag leesbaar blijft. Als je erover beweegt, worden hun namen getoond.",
   "featured-tournament-winner": {
     "name": "Winnaar van een Uitgelicht toernooi",
     "how": "Hetzelfde, maar gewonnen tijdens een evenement dat Wargaming als Uitgelicht aanmerkt. Goud in plaats van staal, precies zoals aan de spelerskant."
@@ -24,11 +24,11 @@
     "how": "Een plaats bezet binnen de seizoensgrens voor Legende. Die grens is een positie en geen score: er bestaan er maar een beperkt aantal tegelijk en de grens wordt beoordeeld aan de hand van het seizoen waarin de plaats werd bezet. Violet in plaats van staalblauw, de kleur die het klassement zelf voor Legende gebruikt."
   },
   "player-badges": "Speler badges",
-  "player-overflow": "Een speler met meer dan drie bundelt de rest in een {plus}-embleem, in de bovenstaande volgorde, zodat een spelersnaam in een tabel leesbaar blijft. Als je erover beweegt, zie je hun namen en elk ervan linkt nog steeds naar dezelfde pagina als het eigen embleem.",
+  "player-overflow": "Een speler die meer dan drie badges draagt, vouwt de rest samen in een {plus}-badge, in de bovenstaande volgorde, zodat een bijnaam leesbaar blijft in een tabel. Als je erover beweegt, worden hun namen getoond, en elke badge linkt nog steeds naar de plek waar de eigen badge naartoe linkte.",
   "ranked-standings": "gerangschikte standen",
   "streamer": {
     "name": "Streamer",
-    "how": "Een Twitch-kanaal dat aan het account is gekoppeld. Koppel Twitch via je eigen profiel om het te bevestigen. Het embleem linkt naar je kanaal en wordt weergegeven ongeacht of je live bent."
+    "how": "Een Twitch-kanaal dat aan het account is gekoppeld. Verbind Twitch op je eigen profiel om dit te bevestigen, en de badge linkt naar je kanaal. De badge laat zien of je live bent of niet."
   },
   "streamer-who-is-on-air": "Een streamer die live is, draagt ook een rood LIVE-label. Dat wordt niet verdiend en niet behouden: het verschijnt wanneer de stream begint en verdwijnt wanneer die eindigt, zodat het nooit wordt samengevoegd.",
   "support-subscription": "ondersteuning abonnement",
@@ -36,6 +36,18 @@
     "name": "Supporter"
   },
   "supporter-note": "Een actieve {link}, die openbaar blijft. Supporters die ervoor kiezen anoniem te blijven, hebben uit eigen keuze geen badge, en een eenmalige donatie draagt er ook geen: de badge zegt dat het account de site momenteel financiert.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Bronzen supporter"
+    },
+    "silver": {
+      "name": "Zilveren supporter"
+    },
+    "gold": {
+      "name": "Gouden supporter"
+    },
+    "how": "De supporterbadge in een eigen metaal, gedragen zodra de huidige toezegging {months} maanden heeft gelopen. De badge verandert vanzelf naarmate de maanden verstrijken, en bij het aanwijzen zie je hoe lang dat al zo is."
+  },
   "the-marks-a-player-or": "De Markeringen die een speler of clan op {NAME} kan dragen, wat elk ervan betekent en precies wat ervoor nodig is om ze te krijgen.",
   "tournament-winner": {
     "name": "Toernooiwinnaar",

@@ -92,7 +92,7 @@ export function OnslaughtBoardRow({
       </TableCell>
       <TableCell className="hidden text-right sm:table-cell">
         {tier ? (
-          <span className="inline-flex items-center justify-end gap-1.5">
+          <span className="flex items-center justify-end gap-1.5">
             <Image
               src={onslaughtRankIcon(tier, seasonOrdinal, assetsRef)}
               alt=""

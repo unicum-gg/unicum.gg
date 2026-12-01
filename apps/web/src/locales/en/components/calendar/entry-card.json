@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Event",
+    "competitive": "Competitive",
+    "livestream": "Livestream",
+    "battle-pass": "Battle Pass",
+    "specials": "Specials",
+    "update": "Update",
+    "other": "Other"
+  },
+  "live": "Live",
+  "status": {
+    "starts": "Starts {when}",
+    "ends": "Ends {when}",
+    "ended": "Ended {when}",
+    "lands": "Lands {when}",
+    "landed": "Landed {when}"
+  },
+  "read-the-news": "Learn more",
+  "remind-me": "Get a reminder on Discord"
+}

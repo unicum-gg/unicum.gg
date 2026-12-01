@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Skala ocenjivanja"
   },
+  "replays": {
+    "title": "Реплеји",
+    "heading": "Ponovo gledaj svoje bitke",
+    "description": "Svaka bitka koju igrači podele dolazi sa potpunim izveštajem, podacima o tome šta je svaki тенк imao opremljeno i snimkom bitke koji možete gledati u pregledaču. Instalirajte naš mod da biste delili svoje snimke po završetku svake bitke.",
+    "browse": "Pregledaj snimke bitaka",
+    "mod": "Преузми мод"
+  },
   "community": {
     "title": "Придружи се заједници",
     "heading": "Повежи се са WoT играчима",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Шта ћеш овде пронаћи",
-    "profiles": {
-      "title": "Profili igrača",
-      "description": "Detaljna statistika sa ukupnim i promenama za 24 h, 7 d i 30 d, WN7, WN8, WNX i Ličnim rejtingom."
+    "replays": {
+      "title": "Реплеји",
+      "description": "Svaka bitka koju igrači podele, sa potpunim izveštajem, opremom svakog vozila i snimkom koji možeš da gledaš u прегледачу."
+    },
+    "players": {
+      "title": "Igrači",
+      "description": "Svaki režim na sopstvenoj kartici, 24 часа, 7 dana i 30 dana u poređenju sa karijerom, Ocenama Izvrsnosti i majstorstvom po nivou, WN7, WN8, WNX, PR i WTR."
     },
     "clans": {
-      "title": "Stranice klanova",
-      "description": "Табела чланова са оценама, током недавних активности, описом и метаподацима клана."
+      "title": "Klanovi",
+      "description": "Članovi i njihove ocene, Утврђење i Klanske ratove, svaki клан u kojem je igrač bio i turniri na kojima je клан učestvovao."
     },
-    "history": {
-      "title": "Istorija klanova",
-      "description": "Потпуна временска линија сваког клана чији је играч био члан, са улогама и датумима."
+    "tanks": {
+      "title": "Tenkovi",
+      "description": "Potpune karakteristike, 3D оклоп, šta igrači zapravo ugrađuju, promene u svakom ažuriranju i stav zajednice."
     },
-    "live": {
-      "title": "Ажурирања уживо",
-      "description": "Праћени играчи се освежавају у позадини свака 24h путем нашег система снимака."
+    "maps": {
+      "title": "Mape",
+      "description": "Svaka mapa, uključujući i povučene, sa svojim početnim pozicijama i bazama, kako se menjala u svakom ažuriranju od 2012. godine i video-snimcima taktika."
     },
     "leaderboards": {
       "title": "Tabela lidera",
-      "description": "Најбољи играчи (24h, 7 дана, све време) и најбољи кланови рангирани по WNX, израчунато из наших снимака."
+      "description": "Za 24 часа, 7 dana, 30 dana ili celu karijeru, po nivou, jeziku, kao i za 3 Marke, Juriš, Manevre i Boj do poslednjeg."
     },
-    "open-source": {
-      "title": "Отворени код · AGPL",
-      "description": "Код је на GitHub-у. Прегледај, fork-уј, допринеси. Без огласа, само аналитика уз пристанак."
+    "tournaments": {
+      "title": "Turniri i serveri",
+      "description": "Arhiva turnira koja se može pretraživati po igraču i broj igrača na svakom serveru otkako smo počeli da ga beležimo."
+    },
+    "tools": {
+      "title": "Mod, bot i API",
+      "description": "Mod za igru koji deli tvoje bitke, Discord bot, javni API i MCP server, sve besplatno. Otvorenog koda (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Брзи почетак",
-    "search": {
-      "title": "🔍 Претражи играче или кланове",
-      "description": "Притисни {shortcut} да отвориш претрагу, па унеси надимак или ознаку клана."
-    },
-    "region": {
-      "title": "🌍 Промени регион",
-      "description": "Користи бирач {selector} у навигационој траци. Ранг-листе се сходно томе ажурирају."
-    },
-    "leaderboards": {
-      "title": "🏆 Прегледај ранг-листе",
-      "description": "Најбољи играчи (24h, 7 дана, све време) и најбољи кланови рангирани по просечном WNX, израчунато из наших снимака."
-    },
-    "colors": {
-      "title": "📊 Прочитај боје",
-      "description": "WR, WN7, WN8 и WNX користе исте боје нивоа (наранџаста → зелена → цијан → љубичаста). Погледај скалу изнад."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Istaknuto na"
 }

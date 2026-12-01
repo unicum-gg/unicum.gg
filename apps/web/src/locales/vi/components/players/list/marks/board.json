@@ -1,7 +1,8 @@
 {
   "tier": "Cấp {tier}",
-  "read": "Đọc Ga-ra",
+  "read": "Xe",
   "empty": "Chưa có người chơi nào trên bảng xếp hạng này.",
   "no-match": "Không có người chơi nào khớp với bộ lọc hiện tại.",
-  "read-at": "Ga-ra được đọc {when}"
+  "read-at": "Đọc Dấu hiệu {when}",
+  "read-hint": "Số xe tăng của tài khoản này mà chúng tôi đã đọc Dấu hiệu. 80 xe tăng có 3 Dấu hiệu trên tổng số 100 xe tăng cho biết nhiều hơn 80 trên tổng số 900."
 }

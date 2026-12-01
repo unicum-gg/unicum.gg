@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Caută un <accent>clan</accent> compatibil cu tine",
+    "language": "Caută un <accent>clan</accent> în {language}, compatibil cu tine"
+  },
+  "intro": {
+    "all": "Clanuri din {region} cu loc pentru încă un membru, descrise de membrii care chiar joacă. Conectează-te, iar acestea vor fi clasate în funcție de cât de bine ți se potrivesc.",
+    "language": "Clanuri din {region} care declară {language} și au loc pentru încă un membru, descrise de membrii care chiar joacă. Conectează-te, iar acestea vor fi clasate în funcție de cât de bine ți se potrivesc."
+  },
+  "board": {
+    "all": "{count} clanuri cu locuri disponibile",
+    "language": "{count} clanuri în {language} cu locuri disponibile"
+  },
+  "method": {
+    "listed": "Când nu ești conectat, lista menține clanurile cu mai puțin de 100 de membri și cel puțin {active} membri activi, clasate după ratingul median. După conectare, lista este clasată pentru contul tău, sunt incluse și clanurile active mai mici, iar clanul tău curent este exclus."
+  }
+}

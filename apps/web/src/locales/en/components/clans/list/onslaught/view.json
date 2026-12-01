@@ -1,0 +1,17 @@
+{
+  "heading": "Top clans in <accent>{mode}</accent>",
+  "intro": "Wargaming ranks {mode} players only. This board folds the {region} standings by clan: every player is counted for the clan they wore on the season’s board.",
+  "board": "{count} clans with a ranked player",
+  "coverage": "{inClan} of the {ranked} ranked players played the season in a clan.",
+  "empty": "Nobody on this season’s board played it in a clan.",
+  "no-season": "No season has been recorded for this server yet.",
+  "place": "#",
+  "clan": "Clan",
+  "ranked": "Ranked players",
+  "ranked-hint": "Players of the clan on the season’s board, {legend} and {champion} together. The board ranks clans by this, then by how many of them are {legend}.",
+  "avg-rating": "Avg. rating points",
+  "avg-rating-hint": "The mean rating points of the clan’s ranked players.",
+  "battles": "Battles",
+  "best-player": "Best player",
+  "no-match": "No clan on the board matches these filters."
+}

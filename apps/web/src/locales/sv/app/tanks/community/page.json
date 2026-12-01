@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks-communityns betyg på Tanken ({region}), bästa och mest överskattade Tanken",
-  "description": "Communitybetyg för {name} i {region}: varje World of Tanks-fordon betygsätts på en femgradig skala av spelare som faktiskt äger det, tillsammans med skillnaden mellan vad communityn tycker om en Tank och vad dess vinstfrekvens visar. Endast konton som har spelat verkliga strider med en Tank kan betygsätta den."
+  "description": "Communitybetyg för {name} i {region}: varje World of Tanks-fordon betygsätts på en femgradig skala av spelare som faktiskt äger det, tillsammans med skillnaden mellan vad communityn tycker om en Tank och vad dess vinstfrekvens visar. Endast konton som har spelat verkliga strider med en Tank kan betygsätta den.",
+  "og-title": "Community-betyg för vagnar",
+  "og-subtitle": "{region}: vagnar betygsatta av spelarna som äger dem"
 }

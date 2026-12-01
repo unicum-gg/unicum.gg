@@ -1,3 +1,5 @@
+import { isVehiclePage } from "@/components/tanks/detail/tabs";
+
 /**
  * The hangar held still while one vehicle gives way to another.
  *
@@ -41,31 +43,6 @@ type Held = {
 
 let sheet: HTMLCanvasElement | null = null;
 let held: Held | null = null;
-/**
- * Whether the page being moved to is another vehicle's.
- *
- * **A frame is held for someone, or not at all.** The sheet exists to cover the
- * moment between two vehicles, and nothing about the outgoing one says whether
- * there is an incoming one: it is torn down the same way whether the reader
- * picked another tank or left the section entirely. Held regardless, the last
- * tank stayed painted over whatever came next, the home page, the maps, a
- * player's profile, until the window above ran out.
- *
- * Read from the address rather than from the incoming viewer, which cannot be
- * asked in time: the teardown and the next viewer's first line race, and which
- * of them runs first depends on whether the router suspended. The address does
- * not race. It is already the new one by the time a page is torn down, since
- * that teardown is the transition committing.
- */
-// **Both prefixes, because a tank page can carry two.** The region has always
-// been in the path and the language joined it: `/tanks/is-7` is also
-// `/eu/tanks/is-7` and `/fr/eu/tanks/is-7`, and the same page in Spanish on NA
-// is three segments deep. Written for one optional prefix, this matched an
-// English reader's URL and no other, so every reader browsing in a language
-// lost the held frame: the hangar went black between two vehicles, and between
-// two 3D styles on the same vehicle, which is where it shows most since
-// nothing about the page changed.
-const TANK_PAGE = /^\/(?:[a-z]{2,4}(?:-[a-z]{2,4})?\/){0,2}tanks\/[^/]+/;
 let fading: ReturnType<typeof setTimeout> | null = null;
 /** Drops the sheet if no vehicle arrives to draw over it. */
 let abandoned: ReturnType<typeof setTimeout> | null = null;
@@ -115,9 +92,19 @@ export function hold(
   // where this used to read its geometry from: the sheet was painted, lifted
   // and sized to nothing, so the room went out exactly as before.
   if (box.width < 1 || box.height < 1) return;
-  // Nobody is coming: this is a reader leaving the section, and the room they
-  // are leaving has no business following them onto the next page.
-  if (!TANK_PAGE.test(window.location.pathname)) return;
+  // **A frame is held for someone, or not at all.** The sheet exists to cover
+  // the moment between two vehicles, and nothing about the outgoing one says
+  // whether there is an incoming one: it is torn down the same way whether the
+  // reader picked another tank or left the section entirely. Held regardless,
+  // the last tank stayed painted over whatever came next, the home page, the
+  // maps, a player's profile, until the window above ran out.
+  //
+  // Read from the address rather than from the incoming viewer, which cannot be
+  // asked in time: the teardown and the next viewer's first line race, and
+  // which of them runs first depends on whether the router suspended. The
+  // address does not race. It is already the new one by the time a page is torn
+  // down, since that teardown is the transition committing.
+  if (!isVehiclePage(window.location.pathname)) return;
   const made = surfaceFor();
   if (fading) {
     clearTimeout(fading);
@@ -153,6 +140,23 @@ export function inherited(): Held["from"] | null {
   // than as long as an unclaimed frame gets.
   expire(CLAIMED);
   return held.from;
+}
+
+/**
+ * How much of the held frame is still on screen, from 1 to 0.
+ *
+ * Read so the room arriving underneath can draw itself at the complement and
+ * the two never come to more than one floor. See `Room.fade`.
+ *
+ * **Computed rather than specified**: `style.opacity` answers the value that
+ * was asked for, which is 0 from the instant the dissolve is set going, so the
+ * room would come up whole on the first frame of a fade that has 320
+ * milliseconds left to run.
+ */
+export function holding(): number {
+  if (!sheet || !sheet.isConnected) return 0;
+  const over = Number.parseFloat(getComputedStyle(sheet).opacity);
+  return Number.isFinite(over) ? over : 0;
 }
 
 /** Let the sheet go, now that there is a vehicle underneath it. */

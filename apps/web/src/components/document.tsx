@@ -57,6 +57,13 @@ const INITIAL_METRIC_SCRIPT = `(function(){var d=document.documentElement.datase
 // the rest of the session, since this only runs once.
 const HIDE_STREAMS_SCRIPT = `(function(){try{if(localStorage.getItem(${JSON.stringify(STORAGE.LOCAL_STORAGE.HIDE_STREAMS)})==='1'){document.documentElement.dataset.hideStreams='1';}}catch(e){}})();`;
 
+// Ran before paint for the same reason again: a reader who hid the sidebar, or
+// folded some of its groups, must not watch them paint and then vanish on
+// hydration. Mirrored onto `html[data-sidebar]` and `html[data-sidebar-collapsed]`,
+// which the layout is keyed on, and kept in step afterwards by `useSidebarHidden`
+// and `useCollapsedGroups`.
+const SIDEBAR_SCRIPT = `(function(){try{var c=document.cookie,d=document.documentElement.dataset;if(/(?:^|;\\s*)${STORAGE.COOKIES.SIDEBAR.replace(/\./g, "\\.")}=hidden(?:;|$)/.test(c)){d.sidebar='hidden';}var g=c.match(/(?:^|;\\s*)${STORAGE.COOKIES.SIDEBAR_COLLAPSED.replace(/[.-]/g, "\\$&")}=([^;]+)/);if(g){d.sidebarCollapsed=decodeURIComponent(g[1]);}}catch(e){}})();`;
+
 // Ran before the app boots, which is the whole point of it being here.
 //
 // The video player's YouTube provider keeps a promise per command it has sent
@@ -114,6 +121,7 @@ export async function Document({
       <head>
         <script dangerouslySetInnerHTML={{ __html: INITIAL_METRIC_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: HIDE_STREAMS_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SIDEBAR_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{ __html: SILENCE_PLAYER_TEARDOWN_SCRIPT }}
         />

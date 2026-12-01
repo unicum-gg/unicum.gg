@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktive Spieler <accent>ohne Clan</accent>",
+    "language": "{language}-Spieler <accent>ohne Clan</accent>"
+  },
+  "intro": {
+    "all": "{region}-Spieler, die jede Woche spielen und keinem Clan angehören. Melde dich an, damit sie danach gewertet werden, wie gut sie zu deinem Clan passen.",
+    "language": "{region}-Spieler ohne Clan, deren frühere Clans {language} gesprochen haben. Melde dich an, damit sie danach gewertet werden, wie gut sie zu deinem Clan passen."
+  },
+  "board": {
+    "all": "{count} Spieler ohne Clan",
+    "language": "{count} {language}-Spieler ohne Clan"
+  },
+  "method": {
+    "listed": "Die Liste hält jedes Konto ohne Clan mit mindestens {battles} Gefechten insgesamt und {recent} über die letzten 30 Tage sowie jeden, der in den letzten {left} Tagen einen Clan verlassen hat und danach gespielt hat. Ohne Anmeldung ist sie nach Wertung gewertet. Angemeldet sieht jedes Mitglied eines Clans sie nach diesem Clan gewertet."
+  }
+}

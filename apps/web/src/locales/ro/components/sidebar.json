@@ -1,0 +1,15 @@
+{
+  "nav": "Navigarea site-ului",
+  "groups": {
+    "game": "Joc",
+    "tools": "Instrumente"
+  },
+  "hide": "Ascunde bara laterală",
+  "show": "Afișează bara laterală",
+  "open": "Deschide meniul",
+  "featured": {
+    "replays": "Reluări"
+  },
+  "new": "Nou",
+  "api-reference": "Referință API"
+}

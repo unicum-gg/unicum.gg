@@ -1,0 +1,7 @@
+{
+  "title": "{calendar} igre World of Tanks",
+  "calendar": "kalendar događaja",
+  "intro": "Svi službeni događaji igre {label}, turniri, prijenosi uživo, rasprodaje, sezone Bitke Propusnice i ažuriranja u vašoj vremenskoj zoni, pročitano iz vlastitih Wargamingovih kalendara i zadržano nakon uklanjanja.",
+  "recorded-since": "Seže natrag do {date}.",
+  "event-description": "Službeni događaj igre World of Tanks za {label}, koji se igra u igri."
+}

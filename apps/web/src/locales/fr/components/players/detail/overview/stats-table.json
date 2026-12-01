@@ -23,12 +23,11 @@
     "wtr": "Cote World of Tanks",
     "wn7": "WN7",
     "wn8": "WN8",
-    "wnx": "WNX"
+    "wnx": "WNX",
+    "vehicles": "Véhicules joués"
   },
   "periods": {
-    "total": "Total",
-    "day": "Dernières 24h",
-    "week": "Derniers 7j",
-    "month": "Derniers 30j"
-  }
+    "total": "Total"
+  },
+  "see-vehicles": "Ouvrir ces véhicules dans l’onglet Chars"
 }

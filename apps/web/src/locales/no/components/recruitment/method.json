@@ -1,0 +1,9 @@
+{
+  "title": "Slik måles egnethet",
+  "active": "En klan beskrives bare av de aktive medlemmene, de som har minst {battles} kamper de siste 30 dagene, aldri av hele lagoppstillingen. Kontoene som sluttet å spille for flere år siden, er ikke dem en rekrutt ville spilt med. Hvert tall er medianen for disse medlemmene.",
+  "level": "Vurdering ({weight}): hvor nær spillerens vurdering er klanens median, med vurderingen du valgte i menyen. Samme vurdering gir høyest poengsum, 20 % forskjell gir fortsatt god poengsum, dobbelt så sterk eller halvparten så sterk gir nesten ingen poengsum, i begge retninger.",
+  "activity": "Spillerytme ({weight}): hvor nær spillerens kamper de siste 30 dagene er klanens. Den er langt mer tilgivende enn vurderingen, siden det å spille halvparten så mye som en klan fortsatt betyr at du spiller med den.",
+  "language": "Språk ({weight}): om de to deler et språk. En klans språk er de den oppgir, en spillers språk utledes fra klanene spilleren tidligere var i, og en spiller som aldri har vært i en klan regnes verken som kamp eller avvik.",
+  "freshness": "Listene bygges på nytt hver time fra kontoene og lagoppstillingene denne siden følger. Rangeringen etter egnethet gjelder alltid kontoen du er logget inn med, aldri noen andre.",
+  "gate": "Vurderingen multipliserer også de to andre, så en klan som ligger langt fra spillerens nivå, får nesten ingen poengsum, uansett hvor godt spillerytmen og språket passer."
+}

@@ -10,5 +10,6 @@
   "player": "Gracz",
   "fame-points": "Punkty sławy",
   "bonds": "Obligacje",
-  "bonds-hint": "Obligacje zdobywane za miejsce zgodnie z regulaminem, z uwzględnieniem mnożnika klanu, jeśli gracz rozegrał wymagane bitwy"
+  "bonds-hint": "Obligacje zdobywane za miejsce zgodnie z regulaminem, z uwzględnieniem mnożnika klanu, jeśli gracz rozegrał wymagane bitwy",
+  "no-match": "Żaden z graczy klanu w tabeli nie ma bitwy spełniającej te filtry."
 }

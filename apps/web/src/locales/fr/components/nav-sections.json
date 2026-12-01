@@ -34,12 +34,19 @@
       "description": "Qui détient le plus de canons avec trois marques"
     },
     "players-maneuvers": {
+      "label": "Joueurs de {maneuvers}",
       "description": "Classement des Points de renommée de l’événement Bastion"
     },
     "clans-maneuvers": {
+      "label": "Clans de {maneuvers}",
       "description": "Classement des clans de l’événement Bastion"
     },
+    "clans-onslaught": {
+      "label": "Clans en {onslaught}",
+      "description": "Clans comptant le plus de joueurs dans le classement"
+    },
     "players-onslaught": {
+      "label": "Joueurs en {onslaught}",
       "description": "Échelon classé de l’Offensive"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Meilleurs joueurs",
       "description": "Classement des joueurs de tous les temps"
     },
+    "battles": {
+      "label": "Batailles",
+      "description": "Batailles et replays partagés par les joueurs"
+    },
     "players-rampage": {
       "description": "Qui a obtenu le meilleur classement en Ravages."
+    },
+    "players-clanless": {
+      "label": "Joueurs sans clan",
+      "description": "Joueurs actifs cherchant un clan, compatibles avec le vôtre"
+    },
+    "clan-finder": {
+      "label": "Recherche de clans",
+      "description": "Clans ayant une place pour vous, classés selon leur compatibilité"
     }
   }
 }

@@ -1,0 +1,18 @@
+{
+  "title": "Пласман у режиму {mode}",
+  "loading": "Učitavanje rekorda klana…",
+  "no-season": "На овом серверу још није забележена ниједна сезона.",
+  "no-place": "Ниједан играч клана није заузео место на табли сезоне {season}.",
+  "see-board": "Погледајте табелу клана",
+  "of-clans": "од {count} кланова са рангираним играчем",
+  "ranked": "Rangirani igrači",
+  "avg-rating": "Prosečni poeni rejtinga",
+  "battles": "Borbi",
+  "past": "#{place} од {clans} · {ranked} рангиране · {legend}: {legends}",
+  "members": "{count} играча на табли",
+  "rank": "Rang",
+  "player": "Igrač",
+  "tier": "Nivo",
+  "rating": "Poeni rejtinga",
+  "no-match": "Ниједни igrači клана на табели не одговарају овим филтерима."
+}

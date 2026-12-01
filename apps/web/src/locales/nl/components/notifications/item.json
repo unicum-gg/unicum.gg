@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Jouw opmerking over een gevecht op {name} is gepubliceerd",
+      "unnamed": "Jouw opmerking over een gevecht is gepubliceerd"
+    },
+    "tank": {
+      "named": "Jouw beoordeling van tank {name} is gepubliceerd",
+      "unnamed": "Jouw beoordeling van een voertuig is gepubliceerd"
+    },
+    "map": {
+      "named": "Jouw beoordeling van {name} is gepubliceerd",
+      "unnamed": "Jouw beoordeling van een kaart is gepubliceerd"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} heeft een opmerking geplaatst bij jouw herhaling op {map}",
+    "unnamed": "{by} heeft een opmerking geplaatst bij jouw herhaling"
+  }
+}

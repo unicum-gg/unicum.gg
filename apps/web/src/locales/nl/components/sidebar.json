@@ -1,0 +1,15 @@
+{
+  "nav": "Navigatie op de site",
+  "groups": {
+    "game": "Spel",
+    "tools": "Hulpmiddelen"
+  },
+  "hide": "Zijbalk verbergen",
+  "show": "Zijbalk tonen",
+  "open": "Menu openen",
+  "featured": {
+    "replays": "Herhalingen"
+  },
+  "new": "Nieuw",
+  "api-reference": "API-referentie"
+}

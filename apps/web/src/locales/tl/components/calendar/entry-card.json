@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Kaganapan",
+    "competitive": "Mapagkumpitensya",
+    "livestream": "Livestream",
+    "battle-pass": "Labanan Pass",
+    "specials": "Mga espesyal na alok",
+    "update": "I-update",
+    "other": "Iba pa"
+  },
+  "live": "Live",
+  "status": {
+    "starts": "Magsisimula {when}",
+    "ends": "Nagtatapos {when}",
+    "ended": "Natapos {when}",
+    "lands": "Dumarating {when}",
+    "landed": "Dumating {when}"
+  },
+  "read-the-news": "Matuto pa",
+  "remind-me": "Magpaalala sa Discord"
+}

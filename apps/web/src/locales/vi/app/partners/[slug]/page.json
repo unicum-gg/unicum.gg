@@ -13,5 +13,6 @@
   "offline": "Màn hình offline",
   "offline-hint": "Được hiển thị trên kênh của bạn khi bạn không phát trực tuyến.",
   "offline-qr": "Màn hình offline có mã QR",
-  "offline-qr-hint": "Phiên bản tương tự có thêm mã QR có thể quét. Chỉ sử dụng mã này trên màn hình này, vì trong luồng video, việc nén khiến mã QR không thể đọc được."
+  "offline-qr-hint": "Phiên bản tương tự có thêm mã QR có thể quét. Chỉ sử dụng mã này trên màn hình này, vì trong luồng video, việc nén khiến mã QR không thể đọc được.",
+  "og-subtitle": "Lớp phủ stream, bảng điều khiển và màn hình offline"
 }

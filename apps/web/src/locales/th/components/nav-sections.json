@@ -34,12 +34,19 @@
       "description": "ใครครอบครองปืนที่มีเครื่องหมายสามอันมากที่สุด"
     },
     "players-maneuvers": {
+      "label": "ผู้เล่นการซ้อมรบ {maneuvers}",
       "description": "อันดับคะแนนชื่อเสียงของกิจกรรมฐานที่มั่น"
     },
     "clans-maneuvers": {
+      "label": "แคลนการซ้อมรบ {maneuvers}",
       "description": "อันดับแคลนของกิจกรรมฐานที่มั่น"
     },
+    "clans-onslaught": {
+      "label": "แคลน {onslaught}",
+      "description": "แคลนที่มีผู้เล่นมากที่สุดบนตารางจัดอันดับ"
+    },
     "players-onslaught": {
+      "label": "ผู้เล่น {onslaught}",
       "description": "ตารางอันดับการบุกรุกแบบจัดอันดับ"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "ผู้เล่นที่ดีที่สุด",
       "description": "ตารางอันดับผู้เล่นตลอดช่วงเวลา"
     },
+    "battles": {
+      "label": "การรบ",
+      "description": "การรบและรีเพลย์ที่ผู้เล่นแชร์"
+    },
     "players-rampage": {
       "description": "ผู้เล่นที่จัดอันดับสูงสุดในการรบอาละวาด"
+    },
+    "players-clanless": {
+      "label": "ผู้เล่นที่ไม่มีแคลน",
+      "description": "ผู้เล่นที่ใช้งานอยู่และกำลังมองหาแคลน ซึ่งจับคู่กับแคลนของคุณ"
+    },
+    "clan-finder": {
+      "label": "ค้นหาแคลน",
+      "description": "แคลนที่มีห้องสำหรับคุณ จัดอันดับตามความเหมาะสม"
     }
   }
 }

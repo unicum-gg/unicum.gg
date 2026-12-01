@@ -4,6 +4,7 @@
     "leaderboards": "Reitingų lentelės",
     "tanks": "Tankai",
     "maps": "Žemėlapiai",
+    "game": "Žaidimas",
     "integrations": "Integracijos",
     "project": "Projektas"
   },
@@ -19,8 +20,14 @@
     "support": "Palaikykite mus",
     "source": "Pirminis kodas",
     "status": "Statusas",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Renginių kalendorius"
   },
   "disclaimer": "Nesusiję su Wargaming",
-  "cookies": "Tvarkyti slapukus"
+  "cookies": "Tvarkyti slapukus",
+  "legal": {
+    "company": "Teisinis pranešimas",
+    "privacy": "Privatumas",
+    "terms": "terminai"
+  }
 }

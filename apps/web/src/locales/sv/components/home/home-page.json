@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Betygsskala"
   },
+  "replays": {
+    "title": "Repriser",
+    "heading": "Spela om dina strider",
+    "description": "Varje strid som spelare delar kommer med sin fullständiga rapport, vad varje vagn hade monterat och en repris du kan titta på i webbläsaren. Installera vår mod för att dela din repris när varje strid slutar.",
+    "browse": "Bläddra bland repriser",
+    "mod": "Ladda ner modden"
+  },
   "community": {
     "title": "Gå med i gemenskapen",
     "heading": "Kom i kontakt med WoT-spelare",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Det här hittar du här",
-    "profiles": {
-      "title": "Spelarprofiler",
-      "description": "Detaljerad statistik med totalvärden + förändringar för 24 t / 7 d / 30 d, WN7, WN8, WNX och Spelarbetyg."
+    "replays": {
+      "title": "Repriser",
+      "description": "Varje strid som spelare delar, med hela rapporten, utrustningen för varje fordon och en repris som du kan titta på i webbläsaren."
+    },
+    "players": {
+      "title": "Spelare",
+      "description": "Varje läge på sin egen flik, 24 timmar, 7 dagar och 30 dagar jämfört med karriären, Skyttemärken och mästerskap per nivå, WN7, WN8, WNX, PR och WTR."
     },
     "clans": {
-      "title": "Klansidor",
-      "description": "Medlemmar i en tabell med rankningar, flöde för senaste aktivitet, beskrivning och klanmetadata."
+      "title": "Klaner",
+      "description": "Medlemmar och deras betyg, Befästning och Klankrig, varje klan en spelare har varit med i och turneringarna som klanen har spelat."
     },
-    "history": {
-      "title": "Klanhistorik",
-      "description": "Fullständig tidslinje över alla klaner som en spelare har varit med i, med roller och datum."
+    "tanks": {
+      "title": "Tanken",
+      "description": "Fullständiga egenskaper, 3D-pansaret, vad spelare faktiskt utrustar, förändringarna i varje uppdatering och communityts omdöme."
     },
-    "live": {
-      "title": "Löpande uppdateringar",
-      "description": "Spårade spelare uppdateras i bakgrunden var 24:e timme via vårt system för ögonblicksbilder."
+    "maps": {
+      "title": "Kartor",
+      "description": "Varje karta, även pensionerade kartor, med sina startplatser och baser, hur den har ändrats i varje uppdatering sedan 2012 och taktiska videor."
     },
     "leaderboards": {
       "title": "Leaderboard",
-      "description": "Topp spelare (24 t, 7 d, genom tiderna) och toppklaner rankade efter WNX utifrån våra ögonblicksbilder."
+      "description": "Under 24 timmar, 7 dagar, 30 dagar eller en hel karriär, per nivå, per språk och för 3 Mark, Pansarstorm, Manövrar och Härjning."
     },
-    "open-source": {
-      "title": "Öppen källkod · AGPL",
-      "description": "Koden finns på GitHub. Granska, forka och bidra. Inga annonser, endast analys som du själv väljer att delta i."
+    "tournaments": {
+      "title": "Turneringar och servrar",
+      "description": "Turneringsarkivet, sökbart efter spelare, och antalet spelare på varje server sedan vi började registrera det."
+    },
+    "tools": {
+      "title": "Mod, bot och API",
+      "description": "Spelmodden som delar dina strider, Discord-botten, det offentliga API:t och MCP-servern, allt gratis. Öppen källkod (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Snabbstart",
-    "search": {
-      "title": "🔍 Sök spelare eller klaner",
-      "description": "Tryck på {shortcut} för att öppna sökningen och skriv sedan ett smeknamn eller en klantagg."
-    },
-    "region": {
-      "title": "🌍 Byt region",
-      "description": "Använd väljaren {selector} i navigeringsfältet. Leaderboard uppdateras i enlighet med valet."
-    },
-    "leaderboards": {
-      "title": "🏆 Utforska Leaderboard",
-      "description": "Topp spelare (24 t, 7 d, genom tiderna) och toppklaner rankade efter genomsnittlig WNX utifrån våra ögonblicksbilder."
-    },
-    "colors": {
-      "title": "📊 Tolka färgerna",
-      "description": "WR, WN7, WN8 och WNX använder samma nivåfärger (orange → grön → cyan → lila). Se skalan ovan."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Utvald på"
 }

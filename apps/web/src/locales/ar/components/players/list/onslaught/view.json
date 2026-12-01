@@ -9,7 +9,7 @@
   "board": "أفضل {count} لاعبين في {mode}",
   "columns": {
     "player": "لاعب",
-    "rank": "الرتبة",
+    "rank": "الترتيب",
     "battles": "معارك",
     "rating": "نقاط التقييم",
     "battles-per-day": "المعارك/اليوم",

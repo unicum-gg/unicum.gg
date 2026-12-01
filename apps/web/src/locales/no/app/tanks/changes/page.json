@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks-endringer ({region}), forbedringer og svekkelser av stridsvogner etter oppdatering",
-  "description": "{name} {region}-strøm med alle endringer i World of Tanks-stridsvognenes egenskaper: forbedringer og svekkelser av ildkraft, mobilitet, overlevelsesevne og kamuflasje som Wargaming leverer, oppdatering for oppdatering, direkte fra spillklienten."
+  "description": "{name} {region}-strøm med alle endringer i World of Tanks-stridsvognenes egenskaper: forbedringer og svekkelser av ildkraft, mobilitet, overlevelsesevne og kamuflasje som Wargaming leverer, oppdatering for oppdatering, direkte fra spillklienten.",
+  "og-title": "Forbedringer og svekkelser av stridsvogner",
+  "og-subtitle": "Endringer i egenskaper i {region}, oppdatering for oppdatering"
 }

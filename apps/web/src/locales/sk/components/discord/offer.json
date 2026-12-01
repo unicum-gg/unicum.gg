@@ -1,0 +1,39 @@
+{
+  "add-bot": "Pridaj bota na svoj server",
+  "example": "Príklad",
+  "join": "Pripojiť sa na Discord",
+  "link": "Prepojiť môj Discord",
+  "own-profile": {
+    "description": "Povežite svoj Discord in dodali vas bomo na naš strežnik pod vašim imenom v igri, z vlogo vašega strežnika. Tudi ukaza /player in /clan tam vrneta odgovor.",
+    "heading": "Buďte {name} na našom Discorde"
+  },
+  "player": {
+    "description": "Odpoveď na /player a /clan dostanete priamo v Discorde a každá úprava aj oslabenie v rámci každej aktualizácie sú tam zverejnené v deň vydania.",
+    "heading": "Vyhľadajte ľubovoľného hráča z Discordu"
+  },
+  "preview": {
+    "invocation": "Niekto použil /player {name}",
+    "tank-description": "Najvyššia úroveň ako prvá.",
+    "tank-title": "Posodobitev 2.4.2 · 50 vozidlá zmeny",
+    "starts": "Začne se",
+    "ends": "Konča se",
+    "map-title": "Posodobitev 2.4.2 · 6 zemljevidov spremenjenih"
+  },
+  "tank": {
+    "description": "Každá aktualizácia a každý Všeobecný test sú zverejnené v kanáli #tank-changes v deň vydania, zahrnuté je aj {tank}. Prijmite vloga Tank zmeny, aby ste dostávali upozornenia.",
+    "heading": "Dozviete sa o ďalšom vylepšení alebo oslabení vozidla {tank} na Discorde"
+  },
+  "events": {
+    "heading": "Prejmi vsako udalosť na Discordu",
+    "description": "Vsaka uradna udalosť, razprodaja in aktualizacija je objavljena v kanalu #events ter dodana na zavihek Dogodki strežnika, zato vas Discord opomni, ko se začne. Izberite vlogo Dogodki, da boste prejeli omembo."
+  },
+  "follow": "Sledi {channel} s svojega strežnika",
+  "tank-changes": {
+    "heading": "Prejemajte vsako izboljšavo in oslabitev na Discordu",
+    "description": "Vsaka posodobitev in vsak Všeobecni test sta objavljena v {channel} na dan izida. Prevzemite vlogo {role}, da boste prejeli omembo, ali sledite kanalu s strežnika svojega klana."
+  },
+  "map-changes": {
+    "heading": "Prejemajte vsako spremembo zemljevidov na Discordu",
+    "description": "Vsaka posodobitev in vsak Všeobecni test sta objavljena v {channel} na dan izida. Prevzemite vlogo {role}, da boste prejeli omembo, ali sledite kanalu s strežnika svojega klana."
+  }
+}

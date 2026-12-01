@@ -9,6 +9,8 @@
     "clan_wars": "Digmaan ng Clans",
     "waffentrager": "Waffenträger",
     "last_stand": "Last Stand",
+    "mapbox": "Mapbox",
+    "black_signal": "Itim na signal",
     "arcade": "Arcade",
     "story_mode": "Mode ng Kuwento",
     "training": "Pagsasanay"
@@ -132,7 +134,7 @@
   },
   "onslaught-tiers": {
     "iron": "Bakal",
-    "bronze": "Tanso",
+    "bronze": "Bronse",
     "silver": "Pilak",
     "gold": "Ginto",
     "champion": "Kampeon",

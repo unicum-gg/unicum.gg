@@ -11,6 +11,10 @@
     "title": "[{tag}] {name}军团战争数据（{region}）",
     "description": "{name} [{tag}]在{region}的军团战争表现：全球地图战役中的成员评分、战斗场次和胜率。"
   },
+  "onslaught": {
+    "title": "[{tag}] {name} {onslaught} 排名（{region}）",
+    "description": "{name} [{tag}] 在 {region} 的 {onslaught} 中：军团在每个赛季排位榜单中的名次，以及达到最高段位的军团玩家。"
+  },
   "maneuvers": {
     "title": "[{tag}] {name} 的{maneuvers}排名（{region}）",
     "description": "{name} [{tag}] 在{region}的{maneuvers}中：军团名次和名望点数、赛季中的攀升情况，以及玩家榜单上的成员。"

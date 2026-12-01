@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Klanfinder: klaner, der rekrutterer i World of Tanks ({region})",
+    "description": "{name} lister alle klaner i {region} med plads til én mere, beskrevet af deres aktive medlemmer, og rangerer dem efter, hvor godt de passer til dig: vurdering, rytme og sprog.",
+    "og-title": "Klanfinder"
+  },
+  "language": {
+    "title": "Klanfinder: {language}-klaner, der rekrutterer ({region})",
+    "description": "{name} lister alle klaner i {region}, der angiver {language} og har plads til én mere, og rangerer dem efter, hvor godt de passer til dig: vurdering, rytme og sprog.",
+    "og-title": "{language}-klanfinder"
+  },
+  "og-subtitle": "Klaner i {region} med plads til dig"
+}

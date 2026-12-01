@@ -34,12 +34,19 @@
       "description": "Ko posjeduje najviše topova sa tri oznake"
     },
     "players-maneuvers": {
+      "label": "Igrači za {maneuvers}",
       "description": "Poredak Bodova slave u događaju Utvrda"
     },
     "clans-maneuvers": {
+      "label": "Klana za {maneuvers}",
       "description": "Poredak klanova u događaju Utvrda"
     },
+    "clans-onslaught": {
+      "label": "Klanovi režima {onslaught}",
+      "description": "Klanovi s najviše igrača na rangiranoj ljestvici"
+    },
     "players-onslaught": {
+      "label": "Igrači režima {onslaught}",
       "description": "Ljestvica rangirane Ofenzive"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Najbolji igrači",
       "description": "Ljestvica igrača svih vremena"
     },
+    "battles": {
+      "label": "Bitke",
+      "description": "Bitke i snimci koje su podijelili igrači"
+    },
     "players-rampage": {
       "description": "Ko je imao najvišu poziciju u režimu Rampage."
+    },
+    "players-clanless": {
+      "label": "Igrači bez klana",
+      "description": "Aktivni igrači koji traže klan, usklađeni s vašim"
+    },
+    "clan-finder": {
+      "label": "Pretraga klanova",
+      "description": "Klanovi s mjestom za vas, rangirani prema tome koliko vam dobro odgovaraju"
     }
   }
 }

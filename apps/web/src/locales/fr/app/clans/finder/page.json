@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Recherche de clans : clans recrutant dans World of Tanks ({region})",
+    "description": "{name} liste tous les clans de {region} ayant une place pour un membre supplémentaire, décrits par leurs membres actifs, et les classe selon leur compatibilité avec vous : notation, rythme et langue.",
+    "og-title": "Recherche de clans"
+  },
+  "language": {
+    "title": "Recherche de clans : clans déclarant {language} et recrutant ({region})",
+    "description": "{name} liste tous les clans de {region} déclarant {language} et ayant une place pour un membre supplémentaire, puis les classe selon leur compatibilité avec vous : notation, rythme et langue.",
+    "og-title": "Recherche de clans en {language}"
+  },
+  "og-subtitle": "Clans de {region} ayant une place pour vous"
+}

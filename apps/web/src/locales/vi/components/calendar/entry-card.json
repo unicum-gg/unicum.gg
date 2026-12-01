@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Sự kiện",
+    "competitive": "Thi đấu",
+    "livestream": "Phát trực tiếp",
+    "battle-pass": "Trận đấu Pass",
+    "specials": "Sự kiện đặc biệt",
+    "update": "Cập nhật",
+    "other": "Khác"
+  },
+  "live": "Trực tiếp",
+  "status": {
+    "starts": "Bắt đầu {when}",
+    "ends": "Kết thúc {when}",
+    "ended": "Đã kết thúc {when}",
+    "lands": "Đổ bộ {when}",
+    "landed": "Đã đổ bộ {when}"
+  },
+  "read-the-news": "Tìm hiểu thêm",
+  "remind-me": "Nhận lời nhắc trên Discord"
+}

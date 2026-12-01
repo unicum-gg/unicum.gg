@@ -9,6 +9,8 @@
     "clan_wars": "Klanske ratove",
     "waffentrager": "Waffenträger",
     "last_stand": "Последњи отпор",
+    "mapbox": "Mapa",
+    "black_signal": "Crni signal",
     "arcade": "Аркада",
     "story_mode": "Режим приче",
     "training": "Trening"
@@ -100,7 +102,7 @@
     "clan_wars": "Klanske ratove",
     "advances": "Napadi",
     "skirmish": "Čarke",
-    "maneuvers": "Маневри",
+    "maneuvers": "Manevri",
     "onslaught": "Juriš",
     "tournament": "Turnir"
   },

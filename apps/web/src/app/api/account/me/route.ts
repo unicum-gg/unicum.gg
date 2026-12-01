@@ -23,7 +23,9 @@ import {
   setBattlesHidden,
 } from "@unicum.gg/core/battles/privacy";
 import { isRegion } from "@unicum.gg/wargaming";
+import { parseNameStyle } from "@unicum.gg/shared";
 import { revalidatePlayerProfile } from "@/services/players/revalidate";
+import { getSpokenLanguages } from "@unicum.gg/core/languages/spoken";
 
 // Per-session account state; not cacheable.
 export const dynamic = "force-dynamic";
@@ -64,6 +66,8 @@ export async function GET(): Promise<Response> {
       loadoutsHidden: false,
       battlesHidden: false,
       anonymous: false,
+      nameStyle: null,
+      spokenLanguages: [],
       billing: null,
     });
   }
@@ -79,6 +83,7 @@ export async function GET(): Promise<Response> {
     contributedCents,
     loadoutsHidden,
     battlesHidden,
+    spokenLanguages,
   ] = await Promise.all([
     listAccountConnections(userId),
     getSubscription(userId),
@@ -86,6 +91,7 @@ export async function GET(): Promise<Response> {
     stripeConfigured ? getContributedCents(userId) : 0,
     wargamingRead.then((w) => (w ? isLoadoutHidden(w) : false)),
     wargamingRead.then((w) => (w ? isBattlesHidden(w) : false)),
+    getSpokenLanguages(userId),
   ]);
   const supporter = sub ? isActiveStatus(sub.status) : false;
   return NextResponse.json({
@@ -96,6 +102,17 @@ export async function GET(): Promise<Response> {
     loadoutsHidden,
     battlesHidden,
     anonymous: profile?.anonymous ?? false,
+    // How their nickname is drawn, kept whether or not the pledge runs: the
+    // settings open on it, and the public read is what checks the pledge.
+    nameStyle: parseNameStyle({
+      font: profile?.nameFont,
+      effect: profile?.nameEffect,
+      color: profile?.nameColor,
+      color2: profile?.nameColor2,
+    }),
+    // What the player stored, whatever their pledge: the settings show it
+    // either way, and the site only honours it while the pledge runs.
+    spokenLanguages,
     // Null when the site takes no money at all, so the dialog has no billing
     // section to draw rather than one promising a portal that cannot open.
     // `pledge` is the live monthly support, kept while it runs out its period

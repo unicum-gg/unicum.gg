@@ -1,0 +1,39 @@
+{
+  "add-bot": "Pridėti botą prie savo serverio",
+  "example": "Pavyzdys",
+  "join": "Prisijungti prie „Discord“",
+  "link": "Susieti mano „Discord“",
+  "own-profile": {
+    "description": "Susiekite savo Discord paskyrą, ir pridėsime jus prie mūsų serverio jūsų žaidimo vardu, priskirdami serverio vaidmenį. Atsakymai į /player ir /clan taip pat pateikiami ten.",
+    "heading": "Būkite {name} mūsų „Discord“"
+  },
+  "player": {
+    "description": "/player ir /clan atsakymas tiesiai „Discord“, o kiekvienas atnaujinimo sustiprinimas ir susilpninimas paskelbiamas ten tą dieną, kai išleidžiamas atnaujinimas.",
+    "heading": "Ieškokite bet kurio žaidėjo naudodami „Discord“"
+  },
+  "preview": {
+    "invocation": "Kažkas panaudojo /player {name}",
+    "tank-description": "Pirmiausia rodomas aukščiausias lygis.",
+    "tank-title": "Atnaujinti 2.4.2 · pakeistos 50 transporto priemonių",
+    "starts": "Pradžia",
+    "ends": "Baigiasi",
+    "map-title": "Atnaujinimas 2.4.2 · pakeisti 6 žemėlapiai"
+  },
+  "tank": {
+    "description": "Kiekvienas atnaujinimas ir kiekvienas Bendras testas paskelbiami kanale #tank-changes tą dieną, kai išleidžiamas atnaujinimas, įtrauktas ir {tank}. Pasiimkite Tanko pakeitimų vaidmenį, kad gautumėte pranešimus.",
+    "heading": "Sužinokite „Discord“ apie kitą {tank} sustiprinimą arba susilpninimą"
+  },
+  "events": {
+    "heading": "Gaukite kiekvieną įvykį Discord",
+    "description": "Kiekvienas oficialus įvykis, išpardavimas ir atnaujinimas paskelbiamas kanale #events ir pridedamas prie serverio Renginių skirtuko, todėl Discord primena, kada jis prasideda. Pasirinkite Renginių vaidmenį, kad gautumėte paminėjimą."
+  },
+  "follow": "Sekite {channel} iš savo serverio",
+  "tank-changes": {
+    "heading": "Gaukite kiekvieną sustiprinimą ir susilpninimą Discord",
+    "description": "Kiekvienas atnaujinimas ir kiekvienas Bendras testas paskelbiamas kanale {channel} tą pačią dieną, kai išleidžiamas. Pasiimkite vaidmenį {role}, kad gautumėte paminėjimą, arba sekite kanalą iš savo klano serverio."
+  },
+  "map-changes": {
+    "heading": "Gaukite kiekvieną žemėlapio pakeitimą Discord",
+    "description": "Kiekvienas atnaujinimas ir kiekvienas Bendras testas paskelbiamas kanale {channel} tą pačią dieną, kai išleidžiamas. Pasiimkite vaidmenį {role}, kad gautumėte paminėjimą, arba sekite kanalą iš savo klano serverio."
+  }
+}

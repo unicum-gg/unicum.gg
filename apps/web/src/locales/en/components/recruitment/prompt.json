@@ -1,0 +1,13 @@
+{
+  "go-region": "Open the {region} list",
+  "go-finder": "Find a clan instead",
+  "finder": {
+    "other-region": "Your account is on {region}, so these clans cannot be ranked for you.",
+    "untracked": "We have no record of your account yet. Open your profile once, then come back."
+  },
+  "clanless": {
+    "other-region": "Your account is on {region}, so these players cannot be ranked for your clan.",
+    "untracked": "We have no record of your account yet. Open your profile once, then come back.",
+    "no-clan": "You are not in a clan with active members, so there is nothing to rank these players for."
+  }
+}

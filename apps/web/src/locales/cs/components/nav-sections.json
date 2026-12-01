@@ -34,12 +34,19 @@
       "description": "Kdo drží nejvíce děl se třemi známkami"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} hráči",
       "description": "Pořadí podle Bodů slávy v události Pevnost"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klany",
       "description": "Pořadí klanů v události Pevnost"
     },
+    "clans-onslaught": {
+      "label": "Klany v režimu {onslaught}",
+      "description": "Klany s nejvíce hráči na hodnoceném žebříčku"
+    },
     "players-onslaught": {
+      "label": "Hráči v režimu {onslaught}",
       "description": "Žebříček hodnocených bitev v režimu Nápor"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Nejlepší hráči",
       "description": "Žebříček za celou dobu v kategorii Hráč"
     },
+    "battles": {
+      "label": "Bitvy",
+      "description": "Bitvy a záznamy sdílené hráči"
+    },
     "players-rampage": {
       "description": "Kdo se umístil nejvýše v režimu Běsnění."
+    },
+    "players-clanless": {
+      "label": "Hráči bez klanu",
+      "description": "Aktivní hráči hledající klan, kteří se hodí k vašemu"
+    },
+    "clan-finder": {
+      "label": "Vyhledávač klanů",
+      "description": "Klany s místem pro vás, hodnocené podle toho, jak dobře se hodí"
     }
   }
 }

@@ -2,7 +2,7 @@
   "player-leaderboard": "กระดานผู้นำผู้เล่น",
   "clan-leaderboard": "กระดานผู้นำกองทัพ",
   "every-tank": "รถถังทุกคัน",
-  "tank-economics": "เศรษฐศาสตร์รถถัง",
+  "tank-economics": "เศรษฐกิจรถถัง",
   "marks-of-excellence-by-tank": "เครื่องหมายเชี่ยวชาญตามรถถัง",
   "mastery-thresholds-by-tank": "เกณฑ์ความเชี่ยวชาญตามรถถัง",
   "buffs-and-nerfs-by-update": "การเพิ่มและลดความสามารถตามอัปเดต",
@@ -11,7 +11,7 @@
   "advances-ranking": "อันดับการรบรุกคืบ",
   "onslaught-ladder": "อันดับการบุกรุก",
   "tracking-coverage": "การติดตามการครอบคลุม",
-  "api-reference": "เอกสาร API",
+  "api-reference": "ข้อมูลอ้างอิง API",
   "this-tank": "รถถังนี้",
   "this-map": "แผนที่นี้",
   "rampage-leaderboard": "ตารางอันดับการรบอาละวาด"

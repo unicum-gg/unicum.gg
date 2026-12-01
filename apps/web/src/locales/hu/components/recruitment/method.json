@@ -1,0 +1,9 @@
+{
+  "title": "Hogyan mérjük az illeszkedést?",
+  "active": "Egy klánt csak az aktív tagjai alapján írunk le, vagyis azok alapján, akiknek legalább {battles} csatájuk volt az elmúlt 30 napban, nem pedig a teljes névsora alapján. A több éve nem játszó fiókok nem azok, akikkel egy új tag együtt játszana. Minden érték ezeknek a tagoknak a mediánja.",
+  "level": "Értékelés ({weight}): azt mutatja, mennyire áll közel a játékos értékelése a klán mediánjához, a menüben kiválasztott értékelés szerint. Azonos értékelés esetén a pontszám a legmagasabb, 20%-os eltérésnél még jó, kétszeres vagy feleakkora értékelésnél pedig mindkét irányban közel nulla.",
+  "activity": "Játékrend ({weight}): azt mutatja, mennyire áll közel a játékos elmúlt 30 napban vívott csatáinak száma a klánéhoz. Sokkal engedékenyebb, mint az értékelés, mivel ha valaki feleannyit játszik, mint a klán, attól még együtt játszik vele.",
+  "language": "Nyelv ({weight}): azt mutatja, hogy a két fél beszél-e közös nyelvet. A klán nyelvei az általa megadott nyelvek, a játékos nyelveire pedig a korábbi klánjai alapján következtetünk. Aki még soha nem volt klánban, az sem egyezésnek, sem eltérésnek nem számít.",
+  "freshness": "A listák óránként épülnek újra az ezen az oldalon követett fiókok és névsorok alapján. Az illeszkedés szerinti rangsorolás mindig azzal a fiókkal készül, amellyel be vagy jelentkezve, soha nem valaki máséval.",
+  "gate": "Az értékelés a másik két értéket is megszorozza. Ha egy klán szintje messze van a játékosétól, a pontszáma közel nulla lesz, bármennyire is egyezik a játékrendjük és a nyelvük."
+}

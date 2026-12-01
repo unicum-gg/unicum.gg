@@ -1,0 +1,9 @@
+{
+  "title": "Cách đo mức độ phù hợp",
+  "active": "Một Clan được mô tả chỉ dựa trên các thành viên đang hoạt động, những người có ít nhất {battles} trận đấu trong 30 ngày qua, chứ không bao giờ dựa trên toàn bộ danh sách thành viên. Những tài khoản đã ngừng chơi từ nhiều năm trước không phải là những người mà tân binh sẽ chơi cùng. Mỗi chỉ số là trung vị của các thành viên đó.",
+  "level": "Chỉ số đánh giá ({weight}): mức độ gần nhau giữa chỉ số đánh giá của người chơi và trung vị của Clan, theo chỉ số đánh giá bạn đã chọn trong menu. Cùng một chỉ số đánh giá sẽ nhận điểm cao nhất, chênh lệch 20% vẫn nhận điểm tốt, mạnh gấp đôi hoặc yếu bằng một nửa thì điểm số gần như bằng không, theo một trong hai hướng.",
+  "activity": "Nhịp độ ({weight}): mức độ gần nhau giữa số trận đấu của người chơi trong 30 ngày qua và số trận đấu của Clan. Tiêu chí này dễ chịu hơn nhiều so với chỉ số đánh giá, vì chơi chỉ bằng một nửa so với Clan vẫn có nghĩa là đang chơi cùng Clan đó.",
+  "language": "Ngôn ngữ ({weight}): hai bên có chia sẻ cùng một ngôn ngữ hay không. Các ngôn ngữ của Clan là những ngôn ngữ Clan đó khai báo, còn ngôn ngữ của người chơi được suy đoán từ các Clan mà họ từng ở trước đây. Người chơi chưa bao giờ ở trong Clan nào không được tính là trận đấu cũng không phải là không phù hợp.",
+  "freshness": "Danh sách được xây dựng lại mỗi giờ từ các tài khoản và danh sách Clan mà trang này theo dõi. Xếp hạng theo mức độ phù hợp luôn dành cho tài khoản bạn đang đăng nhập, không dành cho bất kỳ ai khác.",
+  "gate": "Chỉ số đánh giá cũng nhân với hai chỉ số còn lại. Clan cách quá xa trình độ của người chơi sẽ có điểm số gần như bằng không, dù nhịp độ và ngôn ngữ có phù hợp đến đâu."
+}

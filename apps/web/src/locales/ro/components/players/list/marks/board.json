@@ -1,7 +1,8 @@
 {
   "tier": "Nivel {tier}",
-  "read": "Garaj citit",
+  "read": "Vehicule",
   "empty": "Niciun jucător nu se află încă în acest clasament.",
   "no-match": "Niciun jucător nu corespunde filtrului curent.",
-  "read-at": "Garaj citit {when}"
+  "read-at": "Însemne citite {when}",
+  "read-hint": "Câte vehicule ale acestui cont le-am citit însemnele. 80 de tunuri cu trei însemne din 100 spun mai mult decât 80 din 900."
 }

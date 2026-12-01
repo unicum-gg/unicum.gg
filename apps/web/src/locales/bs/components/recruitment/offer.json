@@ -1,0 +1,12 @@
+{
+  "sign-in": "Prijavi se putem Wargaminga",
+  "password": "Lozinku unosiš na vlastitoj stranici Wargaminga. Mi je nikad ne vidimo.",
+  "finder": {
+    "heading": "Koji od ovih klanova ti odgovaraju?",
+    "description": "Prijavi se i svaki klan koji ima mjesto biće rangirano za tebe: tvoj rejting u odnosu na njegove aktivne članove, koliko često oboje igrate i jezik koji dijelite."
+  },
+  "clanless": {
+    "heading": "Koji od ovih igrača odgovaraju tvom klanu?",
+    "description": "Prijavi se i svaki igrač bez klana biće rangirano za tvoj klan: njegov rejting u odnosu na tvoje aktivne članove, koliko igra i jezik koji dijelite."
+  }
+}

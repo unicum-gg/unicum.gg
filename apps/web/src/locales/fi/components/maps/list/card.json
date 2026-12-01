@@ -1,4 +1,8 @@
 {
+  "minimap-alt": "Kartan {map} minimappi",
+  "no-minimap": "Yksikään minikartta ei selviytynyt",
   "random-events": "Satunnaiset tapahtumat voivat muuttaa tätä karttaa kesken taistelun",
-  "minimap-alt": "Kartan {map} minimappi"
+  "retired-span": "Pelissä päivityksestä {first} päivitykseen {last}",
+  "retired-until": "Versioon {version} asti",
+  "retired-single": "Pelissä vain päivityksessä {version}"
 }

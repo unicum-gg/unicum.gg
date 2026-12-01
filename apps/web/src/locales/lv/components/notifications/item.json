@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Jūsu komentārs par kauju {name} ir publicēts",
+      "unnamed": "Jūsu komentārs par kauju ir publicēts"
+    },
+    "tank": {
+      "named": "Jūsu apskats par {name} ir publicēts",
+      "unnamed": "Jūsu transportlīdzekļa apskats ir publicēts"
+    },
+    "map": {
+      "named": "Jūsu apskats par {name} ir publicēts",
+      "unnamed": "Jūsu kartes apskats ir publicēts"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} komentēja jūsu atkārtojumu kartē {map}",
+    "unnamed": "{by} komentēja jūsu atkārtojumu"
+  }
+}

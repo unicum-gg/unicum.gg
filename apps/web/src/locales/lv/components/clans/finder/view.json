@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Atrast <accent>klanu</accent>, kas tev atbilst",
+    "language": "Atrast {language} <accent>klanu</accent>, kas tev atbilst"
+  },
+  "intro": {
+    "all": "{region} klani, kuros ir vieta vēl vienam, un kurus apraksta biedri, kuri patiešām spēlē. Piesakoties, tie tiek ranžēti pēc tā, cik labi tie tev atbilst.",
+    "language": "{region} klani, kas norāda valodu {language} un kuros ir vieta vēl vienam, un kurus apraksta biedri, kuri patiešām spēlē. Piesakoties, tie tiek ranžēti pēc tā, cik labi tie tev atbilst."
+  },
+  "board": {
+    "all": "{count} klani, kuros ir vieta",
+    "language": "{count} {language} klani, kuros ir vieta"
+  },
+  "method": {
+    "listed": "Ja neesi pieteicies, sarakstā ir klani, kuros ir mazāk nekā 100 biedru un vismaz {active} aktīvi biedri, ranžēti pēc to vidējā vērtējuma. Piesakoties, saraksts tiek ranžēts tavam kontam, iekļauti arī mazāki aktīvie klani, bet tavs pašreizējais klans tiek izlaists."
+  }
+}

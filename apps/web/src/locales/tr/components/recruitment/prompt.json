@@ -1,0 +1,13 @@
+{
+  "go-region": "{region} listesini açın",
+  "go-finder": "Bunun yerine bir klan bulun",
+  "finder": {
+    "other-region": "Hesabınız {region} bölgesinde, bu nedenle bu klanlar sizin için sıralanamaz.",
+    "untracked": "Hesabınıza dair henüz bir kaydımız yok. Profilinizi bir kez açın, sonra geri gelin."
+  },
+  "clanless": {
+    "other-region": "Hesabınız {region} bölgesinde, bu nedenle bu oyuncular klanınız için sıralanamaz.",
+    "untracked": "Hesabınıza dair henüz bir kaydımız yok. Profilinizi bir kez açın, sonra geri gelin.",
+    "no-clan": "Aktif üyeleri olan bir klanda değilsiniz, bu nedenle bu oyuncular için sıralanacak hiçbir şey yok."
+  }
+}

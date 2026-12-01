@@ -23,12 +23,11 @@
     "wtr": "World of Tanks -luokitus",
     "wn7": "WN7",
     "wn8": "WN8",
-    "wnx": "WNX"
+    "wnx": "WNX",
+    "vehicles": "Pelatut vaunut"
   },
   "periods": {
-    "total": "Kaikkiaan",
-    "day": "Viimeiset 24h",
-    "week": "Viimeiset 7pv",
-    "month": "Viimeiset 30pv"
-  }
+    "total": "Kaikkiaan"
+  },
+  "see-vehicles": "Avaa nämä ajoneuvot Panssarivaunut-välilehdellä"
 }

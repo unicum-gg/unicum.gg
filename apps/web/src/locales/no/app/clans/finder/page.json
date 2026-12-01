@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Klanfinner: klaner i World of Tanks som rekrutterer ({region})",
+    "description": "{name} lister alle klaner i {region} med rom for én til, beskrevet av sine aktive medlemmer, og rangerer dem etter hvor godt de passer deg: vurdering, rytme og språk.",
+    "og-title": "Klanfinner"
+  },
+  "language": {
+    "title": "Klanfinner: klaner i {region} som rekrutterer på {language}",
+    "description": "{name} lister alle klaner i {region} som oppgir {language} og har rom for én til, og rangerer dem etter hvor godt de passer deg: vurdering, rytme og språk.",
+    "og-title": "Spillere som snakker {language}, uten klan"
+  },
+  "og-subtitle": "Klaner i {region} med rom for deg"
+}

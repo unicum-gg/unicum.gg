@@ -5,7 +5,8 @@ import type { OrbitControls as Controls } from "three/examples/jsm/controls/Orbi
 import type { loadArmour } from "@/services/tank-viewer/armour";
 import type { loadVisual, Mounted } from "@/services/tank-viewer";
 import type { Collision } from "@/services/tank-viewer/armour/plates";
-import { hangar } from "@/components/tanks/detail/viewer/hangar";
+import { hangar, type Room } from "@/components/tanks/detail/viewer/hangar";
+import { anchorFrame, standCamera } from "@/components/tanks/detail/viewer/framing";
 import { SKIN_FOLDER } from "@/services/tank-viewer/styles";
 import { grab } from "@/services/tank-viewer/spare";
 
@@ -29,6 +30,8 @@ export type Built = {
   turret: Three.Group;
   gun: Three.Group;
   built: NonNullable<Awaited<ReturnType<typeof loadVisual>>>;
+  /** The room it stands in, which is drawn apart from it. */
+  room: Room;
   armour: Awaited<ReturnType<typeof loadArmour>> | null;
   collision: Collision | null;
   named: string[];
@@ -53,7 +56,10 @@ export async function buildStage({
   skin,
   undressed,
   live,
+  seen,
+  framing,
   nudge,
+  lit,
 }: {
   surface: HTMLCanvasElement;
   THREE: typeof import("three");
@@ -75,13 +81,49 @@ export async function buildStage({
   undressed?: () => void;
   /** Whether the page still wants this build, which a navigation ends. */
   live: () => boolean;
+  /**
+   * Where the vehicle being taken over from was last seen, where there is one.
+   *
+   * The room's first frame is drawn from it rather than from the empty stage's
+   * own guess, so the floor lands exactly where the held frame has it. See
+   * `standCamera`.
+   */
+  seen?: { position: number[]; target: number[] } | null;
+  /**
+   * Where the hero wants the vehicle to stand in the frame.
+   *
+   * The other half of the sentence above: the camera says where the room is
+   * seen from and this says where in the picture it lands, and the frame being
+   * handed over was drawn with both. Asked as a function because it reads the
+   * page's column, which is laid out by the time the room is drawn and not by
+   * the time this is called. See `anchorFrame`.
+   */
+  framing?: () => { column: DOMRect | null; centring: number };
   nudge: RefObject<((ms?: number) => void) | null>;
+  /**
+   * The studio is lit and has been drawn once, so the canvas is worth showing.
+   *
+   * Fired before a single byte of the vehicle has been asked for: a reader
+   * waits in the room the tank arrives into rather than in front of a band
+   * that stays empty until everything is ready.
+   */
+  lit?: () => void;
 }): Promise<Built | null> {
-  const renderer = new THREE.WebGLRenderer({
-    canvas: surface,
-    antialias: true,
-    alpha: true,
-  });
+  // **A browser without WebGL is a vehicle with no model, not a failure.** The
+  // constructor throws there (hardware acceleration off, a sandboxed GPU), and
+  // thrown it left the band waiting forever on a tank that could never come.
+  // Answered as absent, the caller shows the render, which is what that reader
+  // can have.
+  let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas: surface,
+      antialias: true,
+      alpha: true,
+    });
+  } catch {
+    return null;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -218,7 +260,12 @@ export async function buildStage({
   // nobody can trace back to the palette.
   // Resolved on the canvas, so the floor takes the hero's own theme rather
   // than the page's: the hero is dark in both.
-  hangar(THREE, scene, surface);
+  const room = hangar(THREE, scene, surface);
+  // **Out of sight while the frame it is taking over from holds it.** The room
+  // on that frame is this one, to the pixel, so this one has nothing to add
+  // until the sheet above starts letting go. The loop brings it up at the
+  // complement of what is still held. See `Room.fade`.
+  room.fade(seen ? 0 : 1);
   const vehicle = new THREE.Group();
   // **The point the body tips about, which is not where it hangs.** The
   // client names it along the hull and it is a metre out on some vehicles;
@@ -271,10 +318,34 @@ export async function buildStage({
       // fifty, stretched across a band eight times wider.
       ready: () => {
         const { clientWidth: w, clientHeight: h } = surface;
-        if (!w || !h) return;
-        renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
+        if (w && h) {
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        // Framed where the last vehicle was seen from, or, on a first visit,
+        // where the empty stage guesses: the correction the rig makes when it
+        // finally measures one is then a glide at the instant the tank
+        // appears rather than the floor moving under an empty room.
+        standCamera(camera, controls, seen);
+        // **And anchored in the band, which the loop cannot do from here.**
+        // The anchor is a shift of the frustum, so it is as much a part of
+        // where the floor lands as the camera is, and the loop that owns it
+        // does not exist until the vehicle has been raised. Left to it, this
+        // frame was the only one in the vehicle's life drawn without the
+        // anchor: the room stood a hundred and thirty pixels to one side of
+        // the frame it was taking over from, for as long as the model took to
+        // arrive, and then stepped into place.
+        const hero = framing?.();
+        if (hero) anchorFrame(camera, surface, hero.column, hero.centring);
+        // **One frame, and then nothing until the vehicle arrives.** What is in
+        // the scene at this moment is the floor, the grid and the lamps, and
+        // none of it moves, so a loop here would redraw the same picture a
+        // hundred times for nothing. The vehicle's own meshes go in as they are
+        // fetched and are drawn by a shader that discards every fragment of
+        // them until `stand`, so this frame is the room and only the room.
+        renderer.render(scene, camera);
+        lit?.();
       },
       // **A 3D style is the same vehicle from another folder.** It is a
       // complete set of pieces with textures of its own, published beside
@@ -346,6 +417,7 @@ export async function buildStage({
         camera,
         collision,
         shown: built?.pieces,
+        legged: built?.legged,
         parentFor: (part: string) =>
           part.startsWith("Chassis") || part.startsWith("Wheel")
             ? vehicle
@@ -373,6 +445,7 @@ export async function buildStage({
     turret,
     gun,
     built,
+    room,
     armour,
     collision,
     named,

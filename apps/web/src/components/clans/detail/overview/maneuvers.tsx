@@ -1,16 +1,20 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useMemo } from "react";
 import useSWR from "swr";
 import {
   ManeuversBoardKind,
   maneuversCutoffForecast,
   maneuversBonds,
   maneuversMultiplier,
+  crestsOf,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { TaggedTitle } from "@/components/clans/detail/tagged-title";
 import { PlayerName } from "@/components/entity/player-name";
+import { FilterSubject } from "@/components/filter-subject";
+import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
 import { maneuversEditionName } from "@/components/maneuvers/edition-name";
 import { GainCell } from "@/components/maneuvers/columns";
 import { FamePoints, FamePointsCell } from "@/components/maneuvers/fame-points";
@@ -38,6 +42,10 @@ import {
 } from "@/components/ui/table";
 import ROUTES from "@/constants/routes";
 import { useFormat } from "@/hooks/use-format";
+import {
+  type RangeColumn,
+  useLeaderboardFilter,
+} from "@/hooks/use-leaderboard-filter";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
 import { unicum } from "@/services/sdk";
@@ -55,6 +63,9 @@ export type ClanManeuversData = Awaited<
   ReturnType<ReturnType<ReturnType<typeof unicum.region>["clans"]>["maneuvers"]>
 >;
 type Member = ClanManeuversData["members"][number];
+
+// Module scope, so the filter hook sees one reference for the page's life.
+const searchMember = (m: Member) => [m.nickname];
 
 function boardHref(region: Region, eventName: string, isLatest: boolean) {
   const base = ROUTES.CLANS_MANEUVERS(region);
@@ -210,12 +221,30 @@ function ClanManeuversMembers({
   const { t: tCols } = useTranslation("components/maneuvers/columns");
   const { num } = useFormat();
   const fmt = num(INT_FORMAT);
-  // `members` is the SWR answer as it arrived, so its identity only moves when
-  // the data does, which is what the pager resets on.
-  const { paged, pager } = usePagination(members, MEMBERS_PAGE_SIZE, { param: "members" });
   const winning =
     vehiclePositions == null ? null : members.filter((m) => m.place <= vehiclePositions).length;
   const measured = members.some((m) => m.gain24h != null);
+  // The table's own figures, which a range can narrow on; the day's gain only
+  // once the captures reach back a day, like its column.
+  const rangeCols = useMemo<RangeColumn<Member>[]>(
+    () => [
+      { key: "place", label: t("place"), value: (m) => m.place },
+      { key: "fame-points", label: t("fame-points"), value: (m) => m.famePoints },
+      ...(measured
+        ? [{ key: "gain", label: tCols("gain"), value: (m: Member) => m.gain24h }]
+        : []),
+    ],
+    [t, tCols, measured],
+  );
+  const { filtered, filters } = useLeaderboardFilter(members, {
+    searchFields: searchMember,
+    rangeCols,
+    initialRangeCol: "fame-points",
+    syncUrl: true,
+  });
+  // Memoized by the hook, so its identity only moves when a filter does, which
+  // is what the pager resets on.
+  const { paged, pager } = usePagination(filtered, MEMBERS_PAGE_SIZE, { param: "members" });
 
   return (
     <>
@@ -230,6 +259,14 @@ function ClanManeuversMembers({
           ) : null}
         </PanelHeader>
         <PanelContent className="p-0">
+          <div className="border-b border-fd-border px-4 py-2.5">
+            <LeaderboardFilterBar filters={filters} searchNoun={FilterSubject.Players} />
+          </div>
+          {filtered.length === 0 ? (
+            <div className="px-4 py-12 text-center text-sm text-muted-foreground">
+              {t("no-match")}
+            </div>
+          ) : (
           <Table
             className={cn(
               "my-0! table-fixed",
@@ -275,15 +312,7 @@ function ClanManeuversMembers({
                       player={{
                         nickname: m.nickname ?? String(m.accountId),
                         accountId: m.accountId,
-                        isVerified: m.isVerified,
-                        isSupporter: m.isSupporter,
-                        twitchLogin: m.twitchLogin,
-                        tournamentWins: m.tournamentWins,
-                        tournamentFeaturedWins: m.tournamentFeaturedWins,
-                        tournamentBestTitle: m.tournamentBestTitle,
-                        onslaughtBestTier: m.onslaughtBestTier,
-                        onslaughtBestRank: m.onslaughtBestRank,
-                        onslaughtSeasons: m.onslaughtSeasons,
+                        ...crestsOf(m),
                       }}
                     />
                   </TableCell>
@@ -301,6 +330,7 @@ function ClanManeuversMembers({
               ))}
             </TableBody>
           </Table>
+          )}
           {pager.total > MEMBERS_PAGE_SIZE ? <TablePager pager={pager} /> : null}
         </PanelContent>
       </Panel>

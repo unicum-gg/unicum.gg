@@ -2,7 +2,7 @@
   "player-leaderboard": "Tabla clasificatoria de Jugador",
   "clan-leaderboard": "Tabla clasificatoria de Clan",
   "every-tank": "Todos los tanques",
-  "tank-economics": "Economía de tanques",
+  "tank-economics": "Economía de los vehículos",
   "marks-of-excellence-by-tank": "Marcas de excelencia por Tanque",
   "mastery-thresholds-by-tank": "Umbrales de Maestría por Tanque",
   "buffs-and-nerfs-by-update": "Mejoras y nerfs por Actualizar",
@@ -11,7 +11,7 @@
   "advances-ranking": "Clasificación de Avances",
   "onslaught-ladder": "Clasificación de Asedio",
   "tracking-coverage": "Cobertura de seguimiento",
-  "api-reference": "Referencia de API",
+  "api-reference": "Referencia de la API",
   "this-tank": "Este tanque",
   "this-map": "Este mapa",
   "rampage-leaderboard": "Clasificación de Devastación"

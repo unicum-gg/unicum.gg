@@ -34,12 +34,19 @@
       "description": "Хто утримує найбільше гармат із трьома відмітками"
     },
     "players-maneuvers": {
+      "label": "Гравці {maneuvers}",
       "description": "Рейтинг за Очками слави в події «Укріпрайон»"
     },
     "clans-maneuvers": {
+      "label": "Клани {maneuvers}",
       "description": "Рейтинг кланів у події «Укріпрайон»"
     },
+    "clans-onslaught": {
+      "label": "Клани режиму {onslaught}",
+      "description": "Клани з найбільшою кількістю гравців у таблиці лідерів"
+    },
     "players-onslaught": {
+      "label": "Гравці режиму {onslaught}",
       "description": "Рейтингова таблиця Натиску"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Топ гравці",
       "description": "Таблиця лідерів гравців за весь час"
     },
+    "battles": {
+      "label": "Бої",
+      "description": "Бої та спільні реплеї гравців"
+    },
     "players-rampage": {
       "description": "Хто посів найвище місце в Rampage."
+    },
+    "players-clanless": {
+      "label": "Гравці без клану",
+      "description": "Активні гравці, які шукають клан, підібрані для вашого"
+    },
+    "clan-finder": {
+      "label": "Пошук клану",
+      "description": "Клани із місцем для вас, ранжовані за відповідністю"
     }
   }
 }

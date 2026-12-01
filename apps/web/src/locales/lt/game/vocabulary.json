@@ -9,6 +9,8 @@
     "clan_wars": "Klano karai",
     "waffentrager": "Waffenträger",
     "last_stand": "Last Stand",
+    "mapbox": "Žemėlapis",
+    "black_signal": "Juodasis signalas",
     "arcade": "Arkadinis",
     "story_mode": "Istorijos režimas",
     "training": "Treniruotės"
@@ -100,7 +102,7 @@
     "clan_wars": "Klano karai",
     "advances": "Puolimai",
     "skirmish": "Išpuolis",
-    "maneuvers": "Manevrai",
+    "maneuvers": "Manevravimas",
     "onslaught": "Prasiveržimas",
     "tournament": "Turnyras"
   },

@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Evento",
+    "competitive": "Competitivo",
+    "livestream": "Stream in diretta",
+    "battle-pass": "Pass di battaglia",
+    "specials": "Speciali",
+    "update": "Aggiorna",
+    "other": "Altro"
+  },
+  "live": "Live",
+  "status": {
+    "starts": "Inizia {when}",
+    "ends": "Termina {when}",
+    "ended": "Terminato {when}",
+    "lands": "Approda {when}",
+    "landed": "Approdato {when}"
+  },
+  "read-the-news": "Scopri di più",
+  "remind-me": "Ricevi un promemoria su Discord"
+}

@@ -10,5 +10,6 @@
   "player": "Žaidėjas",
   "fame-points": "Šlovės taškai",
   "bonds": "Bonai",
-  "bonds-hint": "Bonai, kuriuos vieta uždirba pagal taisykles, pritaikius klano daugiklį, jei žaidėjas sužaidė reikiamus mūšius"
+  "bonds-hint": "Bonai, kuriuos vieta uždirba pagal taisykles, pritaikius klano daugiklį, jei žaidėjas sužaidė reikiamus mūšius",
+  "no-match": "Nė vienas klano žaidėjas lentelėje neatitinka šių filtrų."
 }

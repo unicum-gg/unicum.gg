@@ -3,13 +3,17 @@
     "intro": "Tutte le {count} arene di battaglia di World of Tanks. Filtra per mimetizzazione e modalità di gioco, poi apri una mappa per visualizzarne la minimappa, le dimensioni, le bandiere delle basi e i punti di generazione specifici per modalità.",
     "title": "Tutte le mappe di World of Tanks ({region}), ogni arena di battaglia",
     "description": "Esplora tutte le mappe di World of Tanks nella regione {region}: minimappe, dimensioni, mimetizzazione e modalità di gioco supportate, con bandiere delle basi e punti di generazione specifici per modalità.",
-    "heading": "Tutte le <accent>mappe</accent>"
+    "heading": "Tutte le <accent>mappe</accent>",
+    "og-title": "Tutte le mappe",
+    "og-subtitle": "Minimappe, basi e punti di schieramento di ogni arena ({region})"
   },
   "battle-type": {
     "intro": "Le {count} mappe di World of Tanks giocate in modalità {type}, {blurb}. Apri una mappa per visualizzarne la minimappa, le dimensioni, le bandiere delle basi e i punti di generazione specifici per modalità.",
     "title": "Mappe di World of Tanks per la modalità {type} ({region}), tutte le arene della rotazione",
     "description": "Tutte le mappe di World of Tanks nella rotazione della modalità {type} nella regione {region}: minimappe, dimensioni, mimetizzazione e modalità di gioco supportate, con bandiere delle basi e punti di generazione.",
-    "heading": "<accent>mappe</accent> {type}"
+    "heading": "<accent>mappe</accent> {type}",
+    "og-title": "Mappe di {type}",
+    "og-subtitle": "Minimappe, basi e punti di schieramento di ogni arena ({region})"
   },
   "blurbs": {
     "random": "la rotazione standard 15 contro 15",

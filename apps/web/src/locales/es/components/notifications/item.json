@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Tu comentario sobre una batalla en {name} se ha publicado",
+      "unnamed": "Tu comentario sobre una batalla se ha publicado"
+    },
+    "tank": {
+      "named": "Tu reseña sobre {name} se ha publicado",
+      "unnamed": "Tu reseña de un vehículo se ha publicado"
+    },
+    "map": {
+      "named": "Tu reseña sobre {name} se ha publicado",
+      "unnamed": "Tu reseña de un mapa se ha publicado"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} ha dejado un comentario en tu repetición de {map}",
+    "unnamed": "{by} ha dejado un comentario en tu repetición"
+  }
+}

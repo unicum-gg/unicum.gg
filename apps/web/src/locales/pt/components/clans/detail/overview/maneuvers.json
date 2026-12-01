@@ -10,5 +10,6 @@
   "player": "Jogador",
   "fame-points": "Pontos de fama",
   "bonds": "Títulos",
-  "bonds-hint": "Títulos que o lugar conquista conforme o regulamento, com o multiplicador do clã aplicado, caso o jogador tenha jogado as batalhas que o regulamento pergunta"
+  "bonds-hint": "Títulos que o lugar conquista conforme o regulamento, com o multiplicador do clã aplicado, caso o jogador tenha jogado as batalhas que o regulamento pergunta",
+  "no-match": "Nenhum dos jogadores do clã na classificação tem batalhas com estes filtros."
 }

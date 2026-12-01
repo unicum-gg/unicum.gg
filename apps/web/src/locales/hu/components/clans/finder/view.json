@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Keress egy <accent>klánt</accent>, amelyik illik hozzád",
+    "language": "Keress egy {language} nyelvű <accent>klánt</accent>, amelyik illik hozzád"
+  },
+  "intro": {
+    "all": "{region} klánok, ahol még van hely egy játékosnak, és amelyeket a valóban játszó tagok jellemeznek. Jelentkezz be, és az alapján rangsoroljuk őket, hogy mennyire illenek hozzád.",
+    "language": "{region} klánok, amelyek {language} nyelvet jelöltek meg, és ahol még van hely egy játékosnak, valamint amelyeket a valóban játszó tagok jellemeznek. Jelentkezz be, és az alapján rangsoroljuk őket, hogy mennyire illenek hozzád."
+  },
+  "board": {
+    "all": "{count} klán, ahol van hely",
+    "language": "{count} {language} nyelvű klán, ahol van hely"
+  },
+  "method": {
+    "listed": "Kijelentkezve a lista azokat a 100 tagos korlát alatt maradó klánokat tartalmazza, amelyeknek legalább {active} aktív tagjuk van, és mediánértékelésük alapján vannak rangsorolva. Bejelentkezve a rangsorolás a saját fiókodhoz igazodik, a kisebb aktív klánok is szerepelnek benne, a jelenlegi klánod pedig kimarad."
+  }
+}

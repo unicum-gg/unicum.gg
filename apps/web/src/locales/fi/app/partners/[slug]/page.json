@@ -13,5 +13,6 @@
   "offline": "Offline-tilan näyttö",
   "offline-hint": "Näytetään kanavallasi, kun et striimaa.",
   "offline-qr": "Offline-tilan näyttö QR-koodilla",
-  "offline-qr-hint": "Sama näyttö skannattavalla QR-koodilla. Pidä se vain tässä näytössä: videovirrassa pakkaus tekee QR-koodista lukukelvottoman."
+  "offline-qr-hint": "Sama näyttö skannattavalla QR-koodilla. Pidä se vain tässä näytössä: videovirrassa pakkaus tekee QR-koodista lukukelvottoman.",
+  "og-subtitle": "Striimin peittokuva, paneeli ja offline-tilan näyttö"
 }

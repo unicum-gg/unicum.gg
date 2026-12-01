@@ -34,12 +34,19 @@
       "description": "Кто владеет наибольшим количеством орудий с тремя отметками"
     },
     "players-maneuvers": {
+      "label": "Игроки режима {maneuvers}",
       "description": "Рейтинг Очков славы события «Укрепрайон»"
     },
     "clans-maneuvers": {
+      "label": "Кланы режима {maneuvers}",
       "description": "Рейтинг кланов события «Укрепрайон»"
     },
+    "clans-onslaught": {
+      "label": "Кланы режима «{onslaught}»",
+      "description": "Кланы с наибольшим количеством игроков в таблице лидеров"
+    },
     "players-onslaught": {
+      "label": "Игроки режима «{onslaught}»",
       "description": "Рейтинговая таблица Натиска"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Топ игроков",
       "description": "Таблица лидеров игроков за всё время"
     },
+    "battles": {
+      "label": "Бои",
+      "description": "Бои и реплеи, которыми поделились игроки"
+    },
     "players-rampage": {
       "description": "Кто занял самые высокие места в Rampage."
+    },
+    "players-clanless": {
+      "label": "Игроки без клана",
+      "description": "Активные игроки, ищущие клан, подходящие вашему"
+    },
+    "clan-finder": {
+      "label": "Поиск клана",
+      "description": "Кланы, где есть место для вас, ранжированные по соответствию"
     }
   }
 }

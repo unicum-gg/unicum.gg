@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Fantastisk match",
+    "good": "Godt match",
+    "fair": "Rimeligt match",
+    "poor": "Dårligt match"
+  },
+  "level": "Vurdering: {value}",
+  "activity": "Rytme: {value}",
+  "language": "Sprog: {value}"
+}

@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Odlična usklađenost",
+    "good": "Dobra usklađenost",
+    "fair": "Solidna usklađenost",
+    "poor": "Slaba usklađenost"
+  },
+  "level": "Ocjena: {value}",
+  "activity": "Ritam: {value}",
+  "language": "Jezik: {value}"
+}

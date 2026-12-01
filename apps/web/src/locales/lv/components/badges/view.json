@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "{board} Līderu Saraksts",
-  "carried-beside-a-clan-tag": "Nēsā blakus klana birkai. Ranga emblēma ir vieta sacensībās: skaitlis uz tās ir šī vieta, bet krāsa norāda, kurš līderu saraksts. Vērtējumi neko nenopelna, jo augsta vieta WN8 nav tas, ko klans uzvar.",
+  "carried-beside-a-clan-tag": "Nēsājama blakus klana tagam. Ranga nozīmīte ir vieta sacensībās: skaitlis uz tās ir šī vieta, bet tās krāsa norāda, kura tabula. Reitingi nevienu nozīmīti nepiešķir, jo augsta vieta WN8 tabulā nav tas, ko klans uzvar.",
   "clan-badges": "Klana zīmes",
   "clan-board": {
     "name": "{board}, labāko {rank}",
     "how": "Vieta {board} labāko {rank} vidū. To saglabā, kamēr klans šo vietu ieņem, un zaudē, kad vairs neieņem."
   },
-  "clan-overflow": "Klans, kas ieņem vairāk nekā trīs vietas, pārējās apvieno {plus} emblēmā, vispirms labākās, lai birka paliktu salasāma. Uzvirzot kursoru, tiek parādīti to nosaukumi.",
+  "clan-overflow": "Klans, kas tur vairāk nekā trīs vietas, pārējo apvieno {plus} nozīmītē, sākot ar labāko, lai tags paliktu salasāms. Novietojot kursoru uz tās, tiek parādīti to nosaukumi.",
   "featured-tournament-winner": {
     "name": "Izceltā turnīra uzvarētājs",
     "how": "Tas pats, tikai uzvara gūta pasākumā, ko Wargaming atzīmējis kā izceltu. Tērauda vietā zelts, tieši tāpat kā spēlētāja pusē."
@@ -24,11 +24,11 @@
     "how": "Ieņemta vieta sezonas Leģendas sliekšņa robežās, kas ir pozīcija, nevis rezultāts: vienlaikus pastāv tikai noteikts skaits vietu, un slieksni vērtē attiecībā pret sezonu, kurā vieta tika ieņemta. Violetā, nevis tēraudzilā krāsā, tāpat kā Leģendu iekrāso pats līderu saraksts."
   },
   "player-badges": "Spēlētāju zīmes",
-  "player-overflow": "Spēlētājs, kas nēsā vairāk nekā trīs nozīmītes, pārējās apvieno {plus} emblēmā iepriekš minētajā secībā, lai segvārds tabulā paliktu salasāms. Uzvirzot kursoru, tiek parādīti to nosaukumi, un katra joprojām ved uz to pašu vietu, kur veda tās emblēma.",
+  "player-overflow": "Spēlētājs, kurš nēsā vairāk nekā trīs nozīmītes, pārējās apvieno {plus} nozīmītē iepriekš norādītajā secībā, lai segvārds tabulā paliktu salasāms. Novietojot kursoru uz tās, tiek parādīti to nosaukumi, un katra joprojām ved uz turieni, kur veda tās nozīmīte.",
   "ranked-standings": "reitinga stāvokļi",
   "streamer": {
     "name": "Straumētājs",
-    "how": "Twitch kanāls, kas piesaistīts kontam. Pievienojiet Twitch savā profilā, lai to apstiprinātu, un emblēma vedīs uz jūsu kanālu. Tā rāda, vai pašlaik notiek tiešraide."
+    "how": "Twitch kanāls, kas saistīts ar kontu. Savā profilā savienojiet Twitch, lai to apstiprinātu, un nozīmīte vedīs uz jūsu kanālu. Tā rāda, vai pašlaik esat tiešraidē."
   },
   "streamer-who-is-on-air": "Straumētājs, kurš pašlaik raida, papildus nēsā sarkanu TIEŠRAIDE marķieri. Tas nav nopelnīts un netiek saglabāts: tas parādās, kad sākas straume, un pazūd, kad tā beidzas, tāpēc nekad netiek apvienots.",
   "support-subscription": "Atbalstītāja abonements",
@@ -36,6 +36,18 @@
     "name": "Atbalstītājs"
   },
   "supporter-note": "Aktīva {link}, kas tiek uzturēta publiska. Atbalstītāji, kuri izvēlas palikt anonīmi, pēc pašu izvēles nenēsā nozīmīti, un arī vienreizējs ziedojums to nepiešķir. Nozīmīte saka, ka konts pašlaik finansē vietni.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Bronzas atbalstītājs"
+    },
+    "silver": {
+      "name": "Sudraba atbalstītājs"
+    },
+    "gold": {
+      "name": "Zelta atbalstītājs"
+    },
+    "how": "Atbalstītāja nozīmīte savā metāla pakāpē, ko nēsā, kad pašreizējais atbalsts ir turpinājies {months} mēnešus. Tā mainās pati, mēnešiem ejot, un, novietojot kursoru uz tās, tiek parādīts, cik ilgi tas ir turpinājies."
+  },
   "the-marks-a-player-or": "Zīmes, ko spēlētājs vai klans var nēsāt vietnē {NAME}, ko katra nozīmē un precīzi, kas nepieciešams, lai to iegūtu.",
   "tournament-winner": {
     "name": "Turnīra uzvarētājs",

@@ -36,16 +36,28 @@ export function ClanLanguageSelect({
   active,
   region,
   strict = false,
+  finder = false,
 }: {
   available: ClanLanguageOption[];
   active: string | null;
   region: Region;
   strict?: boolean;
+  /** Navigate the clan finder's language views rather than the leaderboard's.
+   * The finder has no strict view, so `strict` is ignored there. */
+  finder?: boolean;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/clans/list/view");
   const router = useRouter();
   const onChange = (value: string) => {
+    if (finder) {
+      router.push(
+        value === ALL
+          ? ROUTES.CLANS_FINDER(region)
+          : ROUTES.CLANS_FINDER_BY_LANGUAGE(region, value),
+      );
+      return;
+    }
     router.push(
       value === ALL
         ? ROUTES.CLANS(region)

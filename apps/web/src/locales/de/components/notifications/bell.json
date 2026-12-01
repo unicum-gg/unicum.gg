@@ -1,0 +1,6 @@
+{
+  "trigger": "Benachrichtigungen",
+  "trigger-unread": "Benachrichtigungen, {count} ungelesen",
+  "title": "Benachrichtigungen",
+  "empty": "Nichts. Du erfährst hier, wenn ein kommentar von dir veröffentlicht wurde und jemand einen kommentar zu einem deiner Replays schreibt."
+}

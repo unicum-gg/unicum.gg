@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Na-publish ang iyong komento sa isang labanan sa {name}",
+      "unnamed": "Na-publish ang iyong komento sa isang labanan"
+    },
+    "tank": {
+      "named": "Na-publish ang iyong pagsusuri sa {name}",
+      "unnamed": "Na-publish ang iyong pagsusuri sa isang sasakyan"
+    },
+    "map": {
+      "named": "Na-publish ang iyong pagsusuri sa {name}",
+      "unnamed": "Na-publish ang iyong pagsusuri sa isang mapa"
+    }
+  },
+  "replay-comment": {
+    "named": "Nagkomento si {by} sa iyong replay sa {map}",
+    "unnamed": "Nagkomento si {by} sa iyong replay"
+  }
+}

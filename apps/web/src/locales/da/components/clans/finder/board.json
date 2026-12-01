@@ -1,0 +1,17 @@
+{
+  "ranked-for": "Rangeret efter match til",
+  "clan": "Klan",
+  "members": "Medlemmer",
+  "members-of": "{count}/{max}",
+  "active": "Aktiv",
+  "wr": "WR",
+  "battles-30d": "Kampe 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Match",
+  "empty": "Ingen klaner matcher dette filter.",
+  "median-rating": "Median for {metric}",
+  "median-wr": "Median for WR",
+  "apply": "Anvend for at deltage",
+  "apply-tip": "Åbner klanens side på Wargaming-portalen, hvor ansøgningen bliver sendt.",
+  "median-tip": "Median for klanens aktive medlemmer, de med mindst {battles} kampe i de seneste 30 dage. Klanens egen side viser et gennemsnit for hele holdopstillingen, vægtet efter kampe, så dens tal er forskellige."
+}

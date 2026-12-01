@@ -1,7 +1,8 @@
 {
   "tier": "Taso {tier}",
-  "read": "Talli luettu",
+  "read": "Vaunut",
   "empty": "Yhtään pelaajaa ei ole vielä tässä tulostaulukossa.",
   "no-match": "Yksikään pelaaja ei vastaa nykyistä suodatinta.",
-  "read-at": "Talli luettu {when}"
+  "read-at": "Merkit luettu {when}",
+  "read-hint": "Kuinka monen tämän tilin ajoneuvon merkit olemme lukeneet. 80 kolmen merkin tykkiä 100:sta kertoo enemmän kuin 80 yhdeksästä sadasta."
 }

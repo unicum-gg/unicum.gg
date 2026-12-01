@@ -34,12 +34,19 @@
       "description": "सबसे अधिक तीन-निशान वाली तोपें किसके पास हैं"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} के खिलाड़ी",
       "description": "गढ़ इवेंट की प्रसिद्धि अंक रैंकिंग"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} के क्लान",
       "description": "गढ़ इवेंट की क्लान रैंकिंग"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} क्लान्स",
+      "description": "रैंक्ड लीडरबोर्ड पर सबसे अधिक खिलाड़ियों वाले क्लान"
+    },
     "players-onslaught": {
+      "label": "{onslaught} खिलाड़ी",
       "description": "रैंक्ड ऑन्स्लॉट सीढ़ी"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "शीर्ष खिलाड़ी",
       "description": "अब तक का खिलाड़ी लीडरबोर्ड"
     },
+    "battles": {
+      "label": "युद्ध",
+      "description": "खिलाड़ियों द्वारा साझा किए गए युद्ध और रिप्ले"
+    },
     "players-rampage": {
       "description": "Rampage में सबसे ऊँची रैंक वाले खिलाड़ी।"
+    },
+    "players-clanless": {
+      "label": "बिना क्लान वाले खिलाड़ी",
+      "description": "क्लान की तलाश कर रहे सक्रिय खिलाड़ी, आपके क्लान के अनुसार चुने गए"
+    },
+    "clan-finder": {
+      "label": "क्लान खोजक",
+      "description": "आपके लिए जगह वाले क्लान, उनकी अनुकूलता के अनुसार रैंक्ड"
     }
   }
 }

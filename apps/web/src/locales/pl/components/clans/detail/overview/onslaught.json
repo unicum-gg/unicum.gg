@@ -1,0 +1,18 @@
+{
+  "title": "Klasyfikacja trybu {mode}",
+  "loading": "Ładowanie rekordu klanu…",
+  "no-season": "Na tym serwerze nie zarejestrowano jeszcze żadnego sezonu.",
+  "no-place": "Żaden z graczy klanu nie zajął miejsca w tabeli {season}.",
+  "see-board": "Zobacz tabelę klanu",
+  "of-clans": "spośród {count} klanów z graczem w rankingu",
+  "ranked": "Gracze w rankingu",
+  "avg-rating": "Śr. punktów ratingowych",
+  "battles": "Bitwy",
+  "past": "#{place} z {clans} · {ranked} rankingowych · {legend}: {legends}",
+  "members": "{count} graczy w tabeli",
+  "rank": "Stopień",
+  "player": "Gracz",
+  "tier": "Poziom",
+  "rating": "Punkty ratingowe",
+  "no-match": "Żaden z graczy klanu w tabeli nie ma bitwy spełniającej te filtry."
+}

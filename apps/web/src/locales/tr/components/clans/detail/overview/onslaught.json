@@ -1,0 +1,18 @@
+{
+  "title": "{mode} sıralamaları",
+  "loading": "Klanın rekoru yükleniyor…",
+  "no-season": "Bu sunucuda henüz sezon kaydedilmedi.",
+  "no-place": "{season} tablosunda klanın hiçbir oyuncusu yer almadı.",
+  "see-board": "Klan tablosunu gör",
+  "of-clans": "Dereceli oyuncusu olan {count} klanın",
+  "ranked": "Sıralamadaki oyuncular",
+  "avg-rating": "Ort. derecelendirme puanları",
+  "battles": "Savaşlar",
+  "past": "{clans} klan arasında #{place}. yer · {ranked} dereceli · {legend}: {legends}",
+  "members": "Tabloda {count} oyuncu",
+  "rank": "Kademe",
+  "player": "Oyuncu",
+  "tier": "Seviye",
+  "rating": "Derecelendirme puanları",
+  "no-match": "Klanın tablodaki oyuncularının hiçbiri bu filtrelerle maç yapmıyor."
+}

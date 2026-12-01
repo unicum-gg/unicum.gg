@@ -1,5 +1,5 @@
 {
-  "become-a-supporter": "Hazte Soporte",
+  "become-a-supporter": "Conviértete en colaborador",
   "community-funded-ad-free": "Financiado por la comunidad · Sin anuncios",
   "coverage-page": "página de cobertura",
   "every-euro-keeps-running-supporters": "Cada euro conserva a {NAME} en ejecución: comprométete con una aportación mensual o haz una donación única si más bien no quieres comprometerte a nada. Ambas opciones forman parte del recuento del podio de abajo, mientras que la insignia de la página del jugador y el rol de colaborador de Discord vienen con una aportación mensual. Nada queda nunca bloqueado detrás de esto y nunca habrá anuncios.",
@@ -12,5 +12,10 @@
   "same-numbers-as": "Exactamente las mismas cifras que en {link}.",
   "title": "Apoyo {name}",
   "top-supporters": "Mejores patrocinadores",
-  "where-your-money-goes": "Adónde va tu dinero"
+  "where-your-money-goes": "Adónde va tu dinero",
+  "top-clans": "Mejores clanes",
+  "clans-ranked-by": "Clasificados por el total donado por sus miembros actuales que hacen que su apoyo cuente para el clan.",
+  "no-clans-yet": "Todavía no hay ningún clan en la clasificación. Haz que tu apoyo cuente para el tuyo para ponerlo aquí.",
+  "clan-supporters-one": "{count} colaborador",
+  "clan-supporters": "{count} colaboradores"
 }

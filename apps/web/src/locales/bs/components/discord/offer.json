@@ -1,0 +1,39 @@
+{
+  "add-bot": "Dodaj bota na svoj server",
+  "example": "Primjer",
+  "join": "Pridruži se Discordu",
+  "link": "Poveži moj Discord",
+  "own-profile": {
+    "description": "Povežite svoj Discord i dodaćemo vas na naš server pod vašim imenom u igri, s ulogom na serveru. /player i /clan tamo takođe daju odgovor.",
+    "heading": "Budi {name} na našem Discordu"
+  },
+  "player": {
+    "description": "/player i /clan daju odgovor desno u Discordu, a svako poboljšanje i oslabljenje svakog ažuriranja objavljeno je tamo na dan kada brodovi isplove.",
+    "heading": "Potraži bilo kojeg igrača iz Discorda"
+  },
+  "preview": {
+    "invocation": "Neko je koristio /player {name}",
+    "tank-description": "Najviši nivo prvi.",
+    "tank-title": "Ažuriranje 2.4.2 · promijenjeno 50 vozila",
+    "starts": "Počinje",
+    "ends": "Završava",
+    "map-title": "Ažuriranje 2.4.2 · 6 promijenjenih mapa"
+  },
+  "tank": {
+    "description": "Svako ažuriranje i svaki Zajednički test objavljeno je na #tank-changes na dan kada brodovi isplove, uključeno je i {tank}. Preuzmi ulogu TenK promjene da bi dobijao obavijesti.",
+    "heading": "Saznaj na Discordu o sljedećem poboljšanju ili oslabljenju za {tank}"
+  },
+  "events": {
+    "heading": "Primaj svaki događaj na Discordu",
+    "description": "Svaki zvanični događaj, rasprodaja i ažuriranje objavljuju se na kanalu #events i dodaju na karticu Događaji na serveru, pa će te Discord podsjetiti kada počnu. Preuzmi ulogu Događaji da bi dobio obavijest."
+  },
+  "follow": "Pratiti {channel} sa svog servera",
+  "tank-changes": {
+    "heading": "Dobijte svako poboljšanje i oslabljivanje na Discordu",
+    "description": "Svako ažuriranje i svaki Zajednički test objavljuju se na {channel} istog dana kada budu dostupni. Preuzmite ulogu {role} da biste dobili obavijest ili pratite kanal sa servera svog klana."
+  },
+  "map-changes": {
+    "heading": "Dobijte svaku promjenu mape na Discordu",
+    "description": "Svako ažuriranje i svaki Zajednički test objavljuju se na {channel} istog dana kada budu dostupni. Preuzmite ulogu {role} da biste dobili obavijest ili pratite kanal sa servera svog klana."
+  }
+}

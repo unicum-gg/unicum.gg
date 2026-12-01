@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Skvělá shoda",
+    "good": "Dobrá shoda",
+    "fair": "Přijatelná shoda",
+    "poor": "Slabá shoda"
+  },
+  "level": "Hodnocení: {value}",
+  "activity": "Tempo: {value}",
+  "language": "Jazyk: {value}"
+}

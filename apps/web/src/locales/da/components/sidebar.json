@@ -1,0 +1,15 @@
+{
+  "nav": "Webstedsnavigation",
+  "groups": {
+    "game": "Spil",
+    "tools": "Værktøjer"
+  },
+  "hide": "Skjul sidepanelet",
+  "show": "Vis sidepanelet",
+  "open": "Åbn menuen",
+  "featured": {
+    "replays": "Genafspilninger"
+  },
+  "new": "Nyt",
+  "api-reference": "API-reference"
+}

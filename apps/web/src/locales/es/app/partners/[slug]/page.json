@@ -13,5 +13,6 @@
   "offline": "Pantalla inactiva",
   "offline-hint": "Se muestra en tu canal mientras no estás transmitiendo.",
   "offline-qr": "Pantalla inactiva con un código QR",
-  "offline-qr-hint": "La misma, con un código QR escaneable. Úsala solo en esta pantalla: dentro del vídeo de la transmisión, la compresión hace que un código QR sea ilegible."
+  "offline-qr-hint": "La misma, con un código QR escaneable. Úsala solo en esta pantalla: dentro del vídeo de la transmisión, la compresión hace que un código QR sea ilegible.",
+  "og-subtitle": "Superposición para streams, panel y pantalla inactiva"
 }

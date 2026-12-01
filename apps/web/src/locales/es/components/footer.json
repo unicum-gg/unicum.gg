@@ -4,6 +4,7 @@
     "leaderboards": "Clasificaciones",
     "tanks": "Tanques",
     "maps": "Mapas",
+    "game": "Juego",
     "integrations": "Integraciones",
     "project": "Proyecto"
   },
@@ -19,8 +20,14 @@
     "support": "Apóyanos",
     "source": "Código fuente",
     "status": "Estado",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Calendario de eventos"
   },
   "disclaimer": "No afiliado a Wargaming",
-  "cookies": "Gestionar cookies"
+  "cookies": "Gestionar cookies",
+  "legal": {
+    "company": "Aviso legal",
+    "privacy": "Privacidad",
+    "terms": "términos"
+  }
 }

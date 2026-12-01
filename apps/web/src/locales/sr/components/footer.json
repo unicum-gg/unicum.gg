@@ -4,6 +4,7 @@
     "leaderboards": "Tabela lidera",
     "tanks": "Tenkovi",
     "maps": "Mape",
+    "game": "Игра",
     "integrations": "Интеграције",
     "project": "Пројекат"
   },
@@ -19,8 +20,14 @@
     "support": "Podržite nas",
     "source": "Изворни код",
     "status": "Status",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Календар догађаја"
   },
   "disclaimer": "Није повезано са компанијом Wargaming",
-  "cookies": "Управљајте колачићима"
+  "cookies": "Управљајте колачићима",
+  "legal": {
+    "company": "Pravna napomena",
+    "privacy": "Privatnost",
+    "terms": "термини"
+  }
 }

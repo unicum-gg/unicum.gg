@@ -1,7 +1,8 @@
 {
   "tier": "Úroveň {tier}",
-  "read": "Garáž načítaná",
+  "read": "Vozidlá",
   "empty": "Na tejto lestvici zatiaľ nie je žiadny hráč.",
   "no-match": "Žiadny hráč nezodpovedá aktuálnemu filtru.",
-  "read-at": "Garáž prečítaná {when}"
+  "read-at": "Znaki odličnosti prebrani {when}",
+  "read-hint": "Koliko vozil tega računa, pri katerih smo prebrali Znake odličnosti. 80 pušk s tremi Znaki odličnosti od 100 pove več kot 80 od 900."
 }

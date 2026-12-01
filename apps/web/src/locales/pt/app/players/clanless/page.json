@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Jogadores sem clã no World of Tanks ({region})",
+    "description": "{name} lista todos os jogadores ativos de {region} sem clã e os classifica por compatibilidade com o seu clã: classificação, ritmo e idioma.",
+    "og-title": "Jogadores sem clã"
+  },
+  "language": {
+    "title": "Jogadores de {language} sem clã ({region})",
+    "description": "{name} lista todos os jogadores ativos de {region} sem clã cujos clãs anteriores usavam {language}, classificados por compatibilidade com o seu clã.",
+    "og-title": "Jogadores de {language} sem clã"
+  },
+  "og-subtitle": "Recrutas de {region} para o seu clã"
+}

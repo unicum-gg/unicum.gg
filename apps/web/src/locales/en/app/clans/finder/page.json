@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Clan finder: clans recruiting in World of Tanks ({region})",
+    "description": "{name} lists every {region} clan with room for one more, described by its active members, and ranks them by how well they fit you: rating, rhythm and language.",
+    "og-title": "Clan finder"
+  },
+  "language": {
+    "title": "Clan finder: {language} clans recruiting ({region})",
+    "description": "{name} lists every {region} clan declaring {language} with room for one more, and ranks them by how well they fit you: rating, rhythm and language.",
+    "og-title": "{language} clan finder"
+  },
+  "og-subtitle": "{region} clans with room for you"
+}

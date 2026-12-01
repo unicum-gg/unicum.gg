@@ -34,12 +34,19 @@
       "description": "Kinél van a legtöbb háromjeles ágyú"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} játékos",
       "description": "Az Erődítmény eseményének Dicsőségpontok szerinti ranglistája"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klán",
       "description": "Az Erődítmény eseményének klánranglistája"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} klánok",
+      "description": "A rangsorolt ranglistán legtöbb játékossal rendelkező klánok"
+    },
     "players-onslaught": {
+      "label": "{onslaught} játékosok",
       "description": "Roham ranglétra"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Legjobb játékosok",
       "description": "Játékosok teljes idős ranglistája"
     },
+    "battles": {
+      "label": "Csaták",
+      "description": "Játékosok által megosztott csaták és visszajátszások"
+    },
     "players-rampage": {
       "description": "Kik értek el legmagasabb helyezést a Dühöngésben?"
+    },
+    "players-clanless": {
+      "label": "Klán nélküli játékosok",
+      "description": "Aktív játékosok, akik klánt keresnek, a tiédhez illesztve"
+    },
+    "clan-finder": {
+      "label": "Klánkereső",
+      "description": "Klánok, ahol van számodra hely, az illeszkedés alapján rangsorolva"
     }
   }
 }

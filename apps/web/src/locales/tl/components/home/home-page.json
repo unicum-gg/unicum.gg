@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Sukatan ng rating"
   },
+  "replays": {
+    "title": "Mga replay",
+    "heading": "Panoorin muli ang iyong mga labanan",
+    "description": "Ang bawat labanan na ibinabahagi ng mga manlalaro ay may kasamang kumpletong ulat, impormasyon tungkol sa mga nakakabit sa bawat tank, at replay na maaari mong panoorin sa browser. I-install ang aming mod para maibahagi ang iyo habang nagtatapos ang bawat labanan.",
+    "browse": "Mag-browse ng mga replay",
+    "mod": "Kunin ang mod"
+  },
   "community": {
     "title": "Sumali sa komunidad",
     "heading": "Kumonekta sa mga manlalaro ng WoT",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Makikita mo rito",
-    "profiles": {
-      "title": "Mga profile ng manlalaro",
-      "description": "Detalyadong istatistika na may pangkalahatan at 24h / 7d / 30d na pagbabago, WN7, WN8, WNX, at Personal na Ranggo."
+    "replays": {
+      "title": "Mga replay",
+      "description": "Bawat laban na ibinabahagi ng mga manlalaro, kasama ang kumpletong ulat nito, ang loadout ng bawat sasakyan at isang replay na mapapanood sa browser."
+    },
+    "players": {
+      "title": "Mga manlalaro",
+      "description": "Bawat mode sa sarili nitong tab, 24 na oras, 7 araw at 30 araw laban sa career, Mga marka ng kahusayan at mastery sa bawat tier, WN7, WN8, WNX, PR at WTR."
     },
     "clans": {
-      "title": "Mga pahina ng Klan",
-      "description": "Talaan ng mga miyembro na may rating, kamakailang activity feed, paglalarawan at metadata ng clan."
+      "title": "Mga klan",
+      "description": "Mga miyembro at ang kanilang mga rating, Stronghold at Digmaan ng Clans, bawat klan na kinabilangan ng isang manlalaro, at ang mga torneo na nilaro ng klan."
     },
-    "history": {
-      "title": "Kasaysayan ng Klan",
-      "description": "Buong timeline ng bawat clan na kinabilangan ng isang manlalaro, kasama ang mga role at petsa."
+    "tanks": {
+      "title": "MMga tangke",
+      "description": "Mga kumpletong katangian, ang 3D na baluti, kung ano ang talagang ikinakabit ng mga manlalaro, ang mga pagbabago sa bawat update at ang hatol ng komunidad."
     },
-    "live": {
-      "title": "Mga live na update",
-      "description": "Ang mga sinusubaybayang manlalaro ay nire-refresh sa background bawat 24 oras gamit ang aming snapshot system."
+    "maps": {
+      "title": "Mga mapa",
+      "description": "Bawat Mapa, kasama ang mga retirado, pati ang mga spawn at base nito, kung paano ito binago sa bawat update mula pa noong 2012, at mga video ng taktika."
     },
     "leaderboards": {
       "title": "Mga leaderboard",
-      "description": "Mga nangungunang manlalaro (24h, 7d, all-time) at mga nangungunang clan na naka-rank ayon sa WNX, kinakalkula mula sa aming mga snapshot."
+      "description": "Sa loob ng 24 na oras, 7 araw, 30 araw o buong career, ayon sa tier, wika, at para sa 3 Marks, Sugod, Maneuvers at Rampage."
     },
-    "open-source": {
-      "title": "Open source · AGPL",
-      "description": "Nasa GitHub ang code. Suriin, i-fork, mag-ambag. Walang ads, opt-in analytics lamang."
+    "tournaments": {
+      "title": "Mga torneo at server",
+      "description": "Ang archive ng mga torneo na maaaring hanapan ayon sa manlalaro, at ang dami ng tao sa bawat server mula nang simulan namin itong itala."
+    },
+    "tools": {
+      "title": "Mod, bot at API",
+      "description": "Ang mod ng laro na nagbabahagi ng iyong mga laban, ang Discord bot, ang pampublikong API at ang MCP server, lahat libre. Open source (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Mabilisang pagsisimula",
-    "search": {
-      "title": "🔍 Maghanap ng mga manlalaro o clan",
-      "description": "Pindutin ang {shortcut} upang buksan ang paghahanap, pagkatapos ay mag-type ng palayaw o clan tag."
-    },
-    "region": {
-      "title": "🌍 Magpalit ng rehiyon",
-      "description": "Gamitin ang {selector} selector sa navbar. Awtomatikong nag-a-update ang mga talaan ng ranggo."
-    },
-    "leaderboards": {
-      "title": "🏆 Mag-browse ng mga talaan ng ranggo",
-      "description": "Mga nangungunang manlalaro (24h, 7d, all-time) at mga nangungunang clan na naka-rank ayon sa karaniwang WNX, kinakalkula mula sa aming mga snapshot."
-    },
-    "colors": {
-      "title": "📊 Basahin ang mga kulay",
-      "description": "Pare-pareho ang mga kulay ng tier ng WR, WN7, WN8 at WNX (orange → green → cyan → purple). Tingnan ang scale sa itaas."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Itinatampok sa"
 }

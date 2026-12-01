@@ -1,4 +1,4 @@
-import { desc, eq, inArray, sql } from "drizzle-orm";
+import { type AnyColumn, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import {
   type ClanRecentEventRow,
@@ -11,10 +11,25 @@ import { clanChannel, publish } from "@unicum.gg/core/live/pubsub";
 import type { Region } from "@unicum.gg/wargaming";
 import { getClanRecentEvents } from "@unicum.gg/core/wargaming/wot/clans/events";
 import { enqueueClanRefreshBackground } from "@unicum.gg/core/clans/refresh-queue";
-import type {
+import {
   ClanEventType,
-  ClanRecentEvent,
+  type ClanRecentEvent,
 } from "@unicum.gg/core/wargaming/wot/clans/event-types";
+
+/**
+ * The feed stamps a join and the promotion that follows it with the same
+ * second, so ordering on the time alone left the tie to Postgres, which could
+ * list "Joined" above "Recruit → Combat Officer" as though the promotion came
+ * first. Newest first, a leave sits above a role change, which sits above a
+ * join: the same tie-break the SDK applies to the live feed.
+ */
+function sameInstantOrder(type: AnyColumn) {
+  return sql`CASE ${type}
+    WHEN ${ClanEventType.LeaveClan} THEN 0
+    WHEN ${ClanEventType.ChangeRole} THEN 1
+    WHEN ${ClanEventType.JoinClan} THEN 2
+    ELSE 3 END`;
+}
 
 function eventFromRow(row: ClanRecentEventRow): ClanRecentEvent {
   return {
@@ -79,7 +94,7 @@ export async function getClanEventsCached(
     .select()
     .from(clanRecentEvents)
     .where(eq(clanRecentEvents.clanId, clanId))
-    .orderBy(desc(clanRecentEvents.createdAt))
+    .orderBy(desc(clanRecentEvents.createdAt), sameInstantOrder(clanRecentEvents.type))
     .limit(limit);
 
   if (rows.length > 0 || clanRow) {

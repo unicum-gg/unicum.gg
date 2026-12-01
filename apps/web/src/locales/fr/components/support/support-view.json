@@ -1,5 +1,5 @@
 {
-  "become-a-supporter": "Devenez supporter",
+  "become-a-supporter": "Devenir supporter",
   "community-funded-ad-free": "Financé par la communauté · Sans publicité",
   "coverage-page": "page de couverture",
   "every-euro-keeps-running-supporters": "Chaque euro permet à {NAME} de continuer à fonctionner : engagez-vous chaque mois ou faites un don ponctuel si vous préférez ne rien promettre. Les deux comptent pour le podium ci-dessous, tandis que le badge sur votre page de joueur et le rôle de supporter sur Discord sont associés à un engagement mensuel. Rien n’est jamais verrouillé derrière cela et il n’y aura jamais de publicités.",
@@ -12,5 +12,10 @@
   "same-numbers-as": "Exactement les mêmes chiffres que la {link}.",
   "title": "Soutenir {name}",
   "top-supporters": "Meilleurs supporters",
-  "where-your-money-goes": "Où va votre argent"
+  "where-your-money-goes": "Où va votre argent",
+  "top-clans": "Meilleurs clans",
+  "clans-ranked-by": "Classés selon le total versé par leurs membres actuels qui comptabilisent leur soutien pour le clan.",
+  "no-clans-yet": "Aucun clan dans le classement pour l’instant. Comptabilisez votre soutien pour le vôtre afin de l’y placer.",
+  "clan-supporters-one": "{count} supporter",
+  "clan-supporters": "{count} supporters"
 }

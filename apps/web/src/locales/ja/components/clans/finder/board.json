@@ -1,0 +1,17 @@
+{
+  "ranked-for": "適合度でランク",
+  "clan": "クラン",
+  "members": "メンバー",
+  "members-of": "{count}/{max}",
+  "active": "有効",
+  "wr": "WR",
+  "battles-30d": "30日間の戦闘数",
+  "stronghold-30d": "{stronghold} 30日",
+  "fit": "適合",
+  "empty": "このフィルターに一致するクランはありません。",
+  "median-rating": "{metric}の中央値",
+  "median-wr": "WRの中央値",
+  "apply": "参加するために適用",
+  "apply-tip": "申請が送信済みとなるWargaming ポータル上のクランページを開きます。",
+  "median-tip": "クランの有効なメンバーの中央値です。ここでいう有効なメンバーとは、過去30日間に少なくとも{battles}戦闘を行ったメンバーを指します。クランのページでは、ロスター全体を戦闘数で加重した平均が表示されるため、数値は異なります。"
+}

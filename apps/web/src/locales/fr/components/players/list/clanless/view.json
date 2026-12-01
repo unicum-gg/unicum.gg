@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Joueurs actifs n’appartenant à <accent>aucun clan</accent>",
+    "language": "Joueurs {language} n’appartenant à <accent>aucun clan</accent>"
+  },
+  "intro": {
+    "all": "Joueurs de la {region} qui jouent chaque semaine et n’appartiennent à aucun clan. Se connecter pour les classer selon leur compatibilité avec votre clan.",
+    "language": "Joueurs de la {region} n’appartenant à aucun clan dont les anciens clans parlaient {language}. Se connecter pour les classer selon leur compatibilité avec votre clan."
+  },
+  "board": {
+    "all": "{count} joueurs n’appartenant à aucun clan",
+    "language": "{count} joueurs {language} n’appartenant à aucun clan"
+  },
+  "method": {
+    "listed": "La liste possède chaque compte sans clan qui a au moins {battles} batailles au total et {recent} au cours des 30 derniers jours, plus n’importe qui a quitté un clan au cours des {left} derniers jours et a joué depuis. Hors connexion, elle est classée par notation. Une fois connecté, tout membre d’un clan la voit classée pour ce clan."
+  }
+}

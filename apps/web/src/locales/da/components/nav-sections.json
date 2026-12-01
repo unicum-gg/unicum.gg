@@ -34,12 +34,19 @@
       "description": "Hvem har flest kanoner med tre mærker"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}-spillere",
       "description": "Placeringer i Berømmelsespoint for Højborg-begivenheden"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}-klaner",
       "description": "Klanplaceringer for Højborg-begivenheden"
     },
+    "clans-onslaught": {
+      "label": "{onslaught}-klaner",
+      "description": "Klaner med flest spillere på den rangerede rangliste"
+    },
     "players-onslaught": {
+      "label": "{onslaught}-spillere",
       "description": "Rangeret Onslaught-rangliste"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Top spillere",
       "description": "Spillerrangliste gennem hele historikken"
     },
+    "battles": {
+      "label": "Kampe",
+      "description": "Kampe og replays delt af spillere"
+    },
     "players-rampage": {
       "description": "Hvem der blev rangeret højest i Raseri."
+    },
+    "players-clanless": {
+      "label": "Spillere uden klan",
+      "description": "Aktive spillere, der leder efter en klan, matchet med din"
+    },
+    "clan-finder": {
+      "label": "Klanfinder",
+      "description": "Klaner med plads til dig, rangeret efter hvor godt de passer"
     }
   }
 }

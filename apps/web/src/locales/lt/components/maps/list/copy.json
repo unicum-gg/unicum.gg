@@ -3,13 +3,17 @@
     "intro": "Visos {count} World of Tanks mūšių arenos. Filtruokite pagal maskuotę ir žaidimo režimą, tada atidarykite žemėlapį, kad pamatytumėte jo minimapą, dydį, bazių vėliavas ir atsiradimo taškus pagal režimą.",
     "title": "Visi World of Tanks žemėlapiai ({region}), kiekviena mūšio arena",
     "description": "Naršykite kiekvieną World of Tanks žemėlapį regione {region}: minimapas, dydis, maskuotė ir palaikomi žaidimo režimai su bazių vėliavomis ir atsiradimo taškais pagal režimą.",
-    "heading": "Visi <accent>žemėlapiai</accent>"
+    "heading": "Visi <accent>žemėlapiai</accent>",
+    "og-title": "Visi žemėlapiai",
+    "og-subtitle": "Visų arenų minižemėlapiai, bazės ir atsiradimo vietos ({region})"
   },
   "battle-type": {
     "intro": "{count} World of Tanks žemėlapiai, kuriuose žaidžiama režimu {type}, {blurb}. Atidarykite žemėlapį, kad pamatytumėte jo minimapą, dydį, bazių vėliavas ir atsiradimo taškus pagal režimą.",
     "title": "World of Tanks {type} žemėlapiai ({region}), kiekviena rotacijos arena",
     "description": "Kiekvienas World of Tanks žemėlapis režimo {type} rotacijoje regione {region}: minimapas, dydis, maskuotė ir palaikomi žaidimo režimai su bazių vėliavomis ir atsiradimo taškais pagal režimą.",
-    "heading": "{type} <accent>žemėlapiai</accent>"
+    "heading": "{type} <accent>žemėlapiai</accent>",
+    "og-title": "{type} žemėlapiai",
+    "og-subtitle": "Visų arenų minižemėlapiai, bazės ir atsiradimo vietos ({region})"
   },
   "blurbs": {
     "random": "standartinė 15 prieš 15 rotacija",

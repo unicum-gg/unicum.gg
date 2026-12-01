@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks -karttojen muutokset ({region}), uudistukset päivityksittäin",
-  "description": "{name} alueen {region} syöte kaikista World of Tanks -karttamuutoksista: pelialueiden koot muutettu, tukikohdat ja lähtöpaikat siirretty, pelimuotoja lisätty ja poistettu, karttoja lisätty ja poistettu päivitys päivitykseltä suoraan pelin asiakasohjelmasta."
+  "description": "{name} alueen {region} syöte kaikista World of Tanks -karttamuutoksista: pelialueiden koot muutettu, tukikohdat ja lähtöpaikat siirretty, pelimuotoja lisätty ja poistettu, karttoja lisätty ja poistettu päivitys päivitykseltä suoraan pelin asiakasohjelmasta.",
+  "og-title": "Karttamuutokset",
+  "og-subtitle": "{region}-alueen karttauudistukset päivityksittäin"
 }

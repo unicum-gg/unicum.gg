@@ -10,5 +10,6 @@
   "player": "Manlalaro",
   "fame-points": "Mga puntos ng katanyagan",
   "bonds": "Bonds",
-  "bonds-hint": "Mga Bonds na kinikita ng lugar ayon sa mga regulasyon, kasama ang multiplier ng klano, kung nakipaglaban ang manlalaro sa mga labanan na hinihingi nito"
+  "bonds-hint": "Mga Bonds na kinikita ng lugar ayon sa mga regulasyon, kasama ang multiplier ng klano, kung nakipaglaban ang manlalaro sa mga labanan na hinihingi nito",
+  "no-match": "Walang mga manlalaro ng klano sa talahanayan ng ranggo ang may mga laban sa mga filter na ito."
 }

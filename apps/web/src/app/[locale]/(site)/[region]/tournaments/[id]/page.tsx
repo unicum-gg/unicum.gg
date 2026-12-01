@@ -78,6 +78,7 @@ export async function generateMetadata({
       `${modes ? ` ${modes}` : ""}, with the full bracket, every score and every roster.`,
     canonical: ROUTES.TOURNAMENT(region, t.id),
     ogImage: `/api/og/${region}/tournaments/${t.id}`,
+    googleIndexDefaultLocaleOnly: true,
   });
 }
 

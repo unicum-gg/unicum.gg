@@ -50,6 +50,7 @@ async function MapHistoryPage({
 
   return (
     <MapChangesHistory
+      region={region}
       detail={{
         ...detail,
         name: mapName(detail.arenaId, detail.name, tMaps),
@@ -67,6 +68,7 @@ async function MapHistoryPage({
       removedVersion={history.removedVersion}
       removedAt={history.removedAt}
       present={history.present}
+      legacyMinimaps={history.minimaps}
       locale={locale}
     />
   );

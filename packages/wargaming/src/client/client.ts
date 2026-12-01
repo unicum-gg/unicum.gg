@@ -13,10 +13,12 @@ import { ApiStrongholdResource } from "../api/wot/stronghold";
 import { WgnClansResource } from "../api/wgn/clans";
 import { PortalClansResource } from "../portal/wot/clans";
 import { PortalProfileResource } from "../portal/wot/profile";
+import { PortalEventsResource } from "../portal/wot/events";
 import { StrongholdResource } from "../stronghold/wot";
 import { TournamentsResource } from "../tournaments/wot/resource";
 import { SourceVehiclesResource } from "../source/wot/vehicles";
 import { SourceArenasResource } from "../source/wot/arenas";
+import { SourceArchivedArenasResource } from "../source/wot/archived-arenas";
 import { SourceSpecsResource } from "../source/wot/specs";
 import { SourceEquipmentResource } from "../source/wot/equipment";
 import { SourceCrewResource } from "../source/wot/crew";
@@ -72,14 +74,16 @@ class ApiSurface {
 }
 
 /** The portal surface (clan portal on `<region>.wargaming.net`, plus the player
- * profile SPA on `worldoftanks.<tld>`). */
+ * profile SPA and the home page's events calendar on `worldoftanks.<tld>`). */
 class PortalSurface {
   readonly clans: PortalClansResource;
   readonly profile: PortalProfileResource;
+  readonly events: PortalEventsResource;
 
   constructor(transport: Transport, region: Region) {
     this.clans = new PortalClansResource(transport, region);
     this.profile = new PortalProfileResource(transport, region);
+    this.events = new PortalEventsResource(transport, region);
   }
 }
 
@@ -87,6 +91,8 @@ class PortalSurface {
 class SourceSurface {
   readonly vehicles: SourceVehiclesResource;
   readonly arenas: SourceArenasResource;
+  /** The maps the game no longer ships, as they were when they left. */
+  readonly archivedArenas: SourceArchivedArenasResource;
   readonly specs: SourceSpecsResource;
   readonly equipment: SourceEquipmentResource;
   readonly crew: SourceCrewResource;
@@ -97,6 +103,7 @@ class SourceSurface {
   constructor(transport: Transport, region: Region) {
     this.vehicles = new SourceVehiclesResource(transport, region);
     this.arenas = new SourceArenasResource(transport, region);
+    this.archivedArenas = new SourceArchivedArenasResource(transport);
     this.specs = new SourceSpecsResource(transport, region);
     this.equipment = new SourceEquipmentResource(transport, region);
     this.crew = new SourceCrewResource(transport, region);

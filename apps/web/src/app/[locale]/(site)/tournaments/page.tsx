@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Region, REGION_LABEL } from "@unicum.gg/wargaming";
-import ROUTES from "@/constants/routes";
-import { constructMetadata } from "@/lib/metadata";
-import { renderTournaments } from "@/app/[locale]/(site)/[region]/tournaments/page";
+import { Region } from "@unicum.gg/wargaming";
+import {
+  renderTournaments,
+  tournamentsMetadata,
+} from "@/app/[locale]/(site)/[region]/tournaments/page";
 import { withDictionaries } from "@/components/dictionaries";
 
 // The region-less shortcut, the same one `/players` and `/maps` carry: a short
@@ -21,16 +22,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-
-  const label = REGION_LABEL[Region.EU];
-  return constructMetadata({
-    locale,
-    title: `World of Tanks tournaments (${label})`,
-    description: `Every Wargaming tournament on ${label}: the daily gold ladders, the clan championships, who entered and who won. Full brackets, scores and rosters.`,
-    ogTitle: "Tournaments",
-    ogSubtitle: `${label} brackets and results`,
-    canonical: ROUTES.TOURNAMENTS(Region.EU),
-  });
+  return tournamentsMetadata(Region.EU, locale);
 }
 
 async function TournamentsShortcut({

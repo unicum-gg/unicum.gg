@@ -1,0 +1,17 @@
+{
+  "heading": "Mga nangungunang klan sa <accent>{mode}</accent>",
+  "intro": "Niraranggo lamang ng Wargaming ang mga manlalaro ng {mode}. Pinagsasama ng talahanayan ng ranggo na ito ang mga ranggo sa {region} ayon sa clan: bawat manlalaro ay nabilang para sa klan na kinatawan niya sa talahanayan ng ranggo ng season.",
+  "board": "{count} na mga clan na may ranked na manlalaro",
+  "coverage": "{inClan} sa {ranked} na ranked na mga manlalaro ang naglaro ng season sa isang klano.",
+  "empty": "Walang sinuman sa talahanayan ng ranggo ng season na ito ang naglaro nito sa isang klano.",
+  "no-season": "Wala pang season na naitala para sa server na ito.",
+  "place": "#",
+  "clan": "Klan",
+  "ranked": "Mga manlalaro ayon sa ranggo",
+  "ranked-hint": "Mga manlalaro ng klano sa talahanayan ng ranggo ng season, {legend} at {champion} na magkasama. Inaayos ang mga clan sa talahanayan ng ranggo batay rito, pagkatapos ay batay sa bilang ng mga ito na {legend}.",
+  "avg-rating": "Avg. puntos ng rating",
+  "avg-rating-hint": "Ang average na mga puntos ng rating ng mga ranked na manlalaro ng klano.",
+  "battles": "Mga labanan",
+  "best-player": "Pinakamahusay na manlalaro",
+  "no-match": "Walang clan sa talahanayan ng ranggo ang tumutugma sa mga filter na ito."
+}

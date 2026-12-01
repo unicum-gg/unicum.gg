@@ -1,0 +1,12 @@
+{
+  "sign-in": "Prisijungti naudojant Wargaming",
+  "password": "Slaptažodį įvedate pačiame Wargaming puslapyje. Mes jo niekada nematome.",
+  "finder": {
+    "heading": "Kurie iš šių klanų jums tinka?",
+    "description": "Prisijunkite, ir kiekvienas klanas, kuriame yra vietos, bus reitinguojamas jums pagal jūsų reitingą, palyginti su jo aktyviais nariais, tai, kiek abu žaidžiate, ir bendrą kalbą."
+  },
+  "clanless": {
+    "heading": "Kurie iš šių žaidėjų tinka jūsų klanui?",
+    "description": "Prisijunkite, ir kiekvienas žaidėjas be klano bus reitinguojamas jūsų klanui pagal jo reitingą, palyginti su jūsų aktyviais nariais, tai, kiek jis žaidžia, ir bendrą kalbą."
+  }
+}

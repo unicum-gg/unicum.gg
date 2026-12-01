@@ -4,6 +4,7 @@
     "leaderboards": "리더보드",
     "tanks": "탱크",
     "maps": "지도",
+    "game": "게임",
     "integrations": "연동",
     "project": "프로젝트"
   },
@@ -19,8 +20,14 @@
     "support": "후원해 주세요",
     "source": "소스 코드",
     "status": "상태",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "이벤트 캘린더"
   },
   "disclaimer": "워게이밍과 제휴하지 않음",
-  "cookies": "쿠키 관리"
+  "cookies": "쿠키 관리",
+  "legal": {
+    "company": "법적 고지",
+    "privacy": "개인정보 보호",
+    "terms": "용어"
+  }
 }

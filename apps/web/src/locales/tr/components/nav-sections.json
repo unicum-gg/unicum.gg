@@ -34,12 +34,19 @@
       "description": "En çok üç işaretli topu kim tutuyor"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} oyuncuları",
       "description": "Tahkimat etkinliğinin Şöhret Puanları sıralamaları"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klanları",
       "description": "Tahkimat etkinliğinin klan sıralamaları"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} klanları",
+      "description": "Dereceli sıralamada en çok oyuncuya sahip klanlar"
+    },
     "players-onslaught": {
+      "label": "{onslaught} oyuncuları",
       "description": "Dereceli Hücum merdiveni"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "En iyi oyuncular",
       "description": "Tüm zamanların oyuncu liderlik tablosu"
     },
+    "battles": {
+      "label": "Savaşlar",
+      "description": "Oyuncular tarafından paylaşılan savaşlar ve tekrarlar"
+    },
     "players-rampage": {
       "description": "Hücum’da en üst sırada yer alan oyuncular."
+    },
+    "players-clanless": {
+      "label": "Klanı olmayan oyuncular",
+      "description": "Klan arayan, klanınızla eşleştirilen aktif oyuncular"
+    },
+    "clan-finder": {
+      "label": "Klan bulucu",
+      "description": "Sizin için odası bulunan, uyumlarına göre sıralanan klanlar"
     }
   }
 }

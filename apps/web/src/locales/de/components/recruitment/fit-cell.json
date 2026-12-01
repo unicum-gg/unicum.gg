@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Sehr passend",
+    "good": "Gut passend",
+    "fair": "Ausreichend passend",
+    "poor": "Wenig passend"
+  },
+  "level": "Wertung: {value}",
+  "activity": "Spielrhythmus: {value}",
+  "language": "Sprache: {value}"
+}

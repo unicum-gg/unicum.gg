@@ -5,9 +5,17 @@
       "label": "Turnyrai",
       "description": "Lentelės, sudėtys ir rezultatai pagal regionus"
     },
+    "calendar": {
+      "label": "Kalendorius",
+      "description": "Oficialūs įvykiai, turnyrai ir išpardavimai, suskirstyti pagal dienas"
+    },
     "servers": {
       "label": "Serveriai",
       "description": "Prisijungę žaidėjai dabar ir laikui bėgant"
+    },
+    "badges": {
+      "label": "Ženkleliai",
+      "description": "Kiekvienas žaidėjo ar klano uždirbamas ženklelis ir kaip jį uždirbti"
     },
     "bot": {
       "label": "Discord bot",
@@ -24,10 +32,6 @@
     "api": {
       "label": "API",
       "description": "Nemokama vieša REST API, rakto nereikia"
-    },
-    "badges": {
-      "label": "Ženkleliai",
-      "description": "Kiekvienas žaidėjo ar klano gaunamas herbas ir kaip jį gauti"
     },
     "glossary": {
       "label": "Terminų žodynas",

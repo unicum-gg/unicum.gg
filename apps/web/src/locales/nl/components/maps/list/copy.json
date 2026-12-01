@@ -3,13 +3,17 @@
     "intro": "Alle {count} strijdtonelen van World of Tanks. Filter op camouflage en Modus en open daarna een map voor de minimap, de afmetingen en de basisvlaggen en spawnpunten voor elke Modus.",
     "title": "Alle World of Tanks-maps ({region}), elk strijdtoneel",
     "description": "Bekijk elke World of Tanks-map op {region}, met minimaps, afmetingen, camouflage en ondersteuning per Modus, plus basisvlaggen en spawnpunten voor elke Modus.",
-    "heading": "Alle <accent>kaarten</accent>"
+    "heading": "Alle <accent>kaarten</accent>",
+    "og-title": "Alle kaarten",
+    "og-subtitle": "Minikaarten, bases en spawnpunten van elke arena ({region})"
   },
   "battle-type": {
     "intro": "De {count} World of Tanks-maps die worden gespeeld in de Modus {type}, {blurb}. Open een map voor de minimap, de afmetingen en de basisvlaggen en spawnpunten voor elke Modus.",
     "title": "World of Tanks-maps voor {type} ({region}), elk strijdtoneel in de rotatie",
     "description": "Elke World of Tanks-map in de rotatie van de Modus {type} op {region}, met minimaps, afmetingen, camouflage en ondersteuning per Modus, plus basisvlaggen en spawnpunten.",
-    "heading": "{type} <accent>kaarten</accent>"
+    "heading": "{type} <accent>kaarten</accent>",
+    "og-title": "{type}-kaarten",
+    "og-subtitle": "Minikaarten, bases en spawnpunten van elke arena ({region})"
   },
   "blurbs": {
     "random": "de Standaard-rotatie voor 15 tegen 15",

@@ -1,0 +1,12 @@
+{
+  "sign-in": "Zaloguj się przez Wargaming",
+  "password": "Hasło wpisujesz na własnej stronie Wargaming. Nigdy go nie widzimy.",
+  "finder": {
+    "heading": "Które z tych klanów pasują do Ciebie?",
+    "description": "Zaloguj się, a każdy klan z wolnym miejscem zostanie uporządkowany dla Ciebie według Twojej oceny w porównaniu z jego aktywnymi członkami, tego, ile gracie, oraz wspólnego języka."
+  },
+  "clanless": {
+    "heading": "Którzy z tych graczy pasują do Twojego klanu?",
+    "description": "Zaloguj się, a każdy gracz bez klanu zostanie uporządkowany dla Twojego klanu według jego oceny w porównaniu z Twoimi aktywnymi członkami, tego, ile gra, oraz wspólnego języka."
+  }
+}

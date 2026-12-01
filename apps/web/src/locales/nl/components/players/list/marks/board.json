@@ -1,7 +1,8 @@
 {
   "tier": "Niveau {tier}",
-  "read": "Garage gelezen",
+  "read": "Voertuigen",
   "empty": "Nog geen speler in dit klassement.",
   "no-match": "Geen speler voldoet aan het huidige filter.",
-  "read-at": "Garage gelezen {when}"
+  "read-at": "Markeringen gelezen {when}",
+  "read-hint": "Van hoeveel voertuigen van dit account we de Markeringen hebben gelezen. 80 kanonnen met drie Markeringen van de 100 zeggen meer dan 80 van de 900."
 }

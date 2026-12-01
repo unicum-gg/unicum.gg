@@ -111,6 +111,11 @@ export async function register() {
     );
     startStreamerReconcileCron();
 
+    const { startSupporterRoleCron } = await import(
+      "@unicum.gg/core/discord/supporter-role-cron"
+    );
+    startSupporterRoleCron();
+
     const { startCommunityRatingsCron } = await import(
       "@unicum.gg/core/community/ratings-cron"
     );
@@ -125,6 +130,11 @@ export async function register() {
       "@unicum.gg/core/wargaming/wot/server/sample-cron"
     );
     startServerOnlineCron();
+
+    const { startUsageSampleCron } = await import(
+      "@unicum.gg/core/usage/cron"
+    );
+    startUsageSampleCron();
 
     const { startPlayerDistributionCron } = await import(
       "@unicum.gg/core/players/distribution"

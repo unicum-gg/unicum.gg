@@ -21,6 +21,7 @@ import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { buildSafe, unicum } from "@/services/sdk";
 import { withDictionaries } from "@/components/dictionaries";
+import { CalendarCrossLink } from "@/components/calendar/cross-link";
 
 // ISR like the other catalogue pages: the list moves only as tournaments open
 // and settle, and a navigation should serve prerendered HTML rather than pay a
@@ -42,6 +43,32 @@ async function loadRows(region: Region): Promise<TournamentListRow[]> {
   return res.results as unknown as TournamentListRow[];
 }
 
+/**
+ * This section's own metadata, shared by the regional page and the EU shortcut
+ * at its region-less address. The shortcut used to write its own, in English
+ * whatever the reader's language, while this one read the page heading's
+ * `{tournaments}` template and printed the placeholder raw in the title.
+ */
+export async function tournamentsMetadata(
+  region: Region,
+  locale: string,
+): Promise<Metadata> {
+  const regionLabel = REGION_LABEL[region];
+  const [{ t }, { t: tGame }] = await Promise.all([
+    getTranslation("app/tournaments/page", locale),
+    getTranslation("game/vocabulary", locale),
+  ]);
+  const tournaments = tGame("features.tournaments");
+  return constructMetadata({
+    locale,
+    title: t("meta-title", { tournaments, region: regionLabel }),
+    description: t("description", { region: regionLabel }),
+    ogTitle: tournaments,
+    ogSubtitle: t("og-subtitle", { region: regionLabel }),
+    canonical: ROUTES.TOURNAMENTS(region),
+  });
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -49,14 +76,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, region } = await params;
   if (!isRegion(region)) return {};
-  const regionLabel = region.toUpperCase();
-  const { t } = await getTranslation("app/tournaments/page", locale);
-  return constructMetadata({
-    locale,
-    title: t("title", { region: regionLabel }),
-    description: t("description", { region: regionLabel }),
-    canonical: ROUTES.TOURNAMENTS(region),
-  });
+  return tournamentsMetadata(region, locale);
 }
 
 async function TournamentsPage({
@@ -131,6 +151,9 @@ export async function renderTournaments(region: Region, locale: string) {
       <PanelSeparator />
 
       <TournamentsBoard region={region} rows={rows} />
+
+      <PanelSeparator />
+      <CalendarCrossLink region={region} locale={locale} />
     </div>
   );
 }

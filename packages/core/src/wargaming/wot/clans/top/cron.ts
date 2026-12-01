@@ -6,6 +6,8 @@ import { type Region } from "@unicum.gg/wargaming";
 import { recomputeStrongholdRatings } from "@unicum.gg/core/clans/stronghold-leaderboard";
 import { computeTopClansAllMetrics, TopClansPeriod } from ".";
 import { recomputeClanRatings } from "./ratings";
+import { recomputeClanRecruitment } from "@unicum.gg/core/recruitment/clan-pool";
+import { seedIfEmpty } from "@unicum.gg/core/recruitment/seed";
 
 const SCHEDULE = "0 * * * *";
 const TOP_N = 30;
@@ -70,6 +72,8 @@ async function runInitialIfEmpty(): Promise<void> {
           );
         }
       }
+      // And the clan finder's pool, which reads the stronghold board above.
+      await seedIfEmpty("top-clans cron", region, "clans");
     }
   } catch (err) {
     console.error("[top-clans cron] initial refresh failed:", err);
@@ -163,5 +167,16 @@ async function refreshRegion(region: Region): Promise<void> {
     );
   } catch (err) {
     console.error(`[top-clans cron] ${region}/stronghold failed:`, err);
+  }
+  // The clan finder's pool, after the stronghold board because it reads that
+  // board's thirty-day battles: in this order the two describe the same hour.
+  try {
+    const start = Date.now();
+    const n = await recomputeClanRecruitment(region);
+    console.log(
+      `[top-clans cron] ${region}/recruitment: ${n} rows in ${Date.now() - start}ms`,
+    );
+  } catch (err) {
+    console.error(`[top-clans cron] ${region}/recruitment failed:`, err);
   }
 }

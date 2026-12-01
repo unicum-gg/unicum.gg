@@ -1,0 +1,17 @@
+{
+  "ranked-for": "Clasificado según su compatibilidad con",
+  "clan": "Clan",
+  "members": "Miembros",
+  "members-of": "{count}/{max}",
+  "active": "Activo",
+  "wr": "WR",
+  "battles-30d": "Batallas 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Compatibilidad",
+  "empty": "Ningún clan coincide con este filtro.",
+  "median-rating": "Mediana de {metric}",
+  "median-wr": "Mediana de WR",
+  "apply": "Aplicar para unirse",
+  "apply-tip": "Abre la página del clan en el portal de Wargaming, donde se envía la solicitud.",
+  "median-tip": "La mediana de los miembros activos del clan, esos que tienen al menos {battles} batallas en los últimos 30 días. La página del clan muestra un promedio de todo lo que hay en la lista, ponderado por batallas, por lo que sus cifras difieren."
+}

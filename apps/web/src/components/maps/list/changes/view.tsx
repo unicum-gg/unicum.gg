@@ -1,4 +1,6 @@
 import { Interpolate } from "@/components/interpolate";
+import { DiscordOffer } from "@/components/discord/offer";
+import { DiscordOfferKind } from "@/components/discord/offer-kind";
 import { getTranslation } from "@/lib/translations.server";
 import {
   MapChangesFeed,
@@ -76,6 +78,10 @@ export async function MapChangesView({
         </PanelContent>
       </Panel>
 
+      <PanelSeparator />
+      <Panel>
+        <DiscordOffer kind={DiscordOfferKind.MapChanges} name="" region={region} />
+      </Panel>
       <PanelSeparator />
 
       {testMaps.length > 0 ? (

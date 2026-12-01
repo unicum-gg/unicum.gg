@@ -2,8 +2,10 @@
   "battle-time": "Stridstid",
   "camouflage": "{camouflage} kamouflage",
   "mode": "Läge",
-  "n-random-events": "{count, plural, one {# slumpmässigt evenemang} other {# slumpmässiga evenemang}}",
   "random-events": "Slumpevenemang",
   "size": "Storlek",
-  "team-size": "Lagstorlek"
+  "team-size": "Lagstorlek",
+  "retired": "Pensionerade",
+  "retired-span": "I spelet från uppdatering {first} till uppdatering {last}",
+  "retired-single": "Endast i spelet i uppdatering {version}"
 }

@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "World of Tanks’ta klanı olmadan oynayan oyuncular ({region})",
+    "description": "{name}, klanı olmayan her aktif {region} bölgesi oyuncusunu listeler ve klanınıza ne kadar iyi uyduklarına göre sıralar: puan, ritim ve dil.",
+    "og-title": "Klanı olmayan oyuncular"
+  },
+  "language": {
+    "title": "{language} dilini kullanan, klanı olmayan oyuncular ({region})",
+    "description": "{name}, geçmiş klanlarında {language} dilinin kullanıldığı her aktif {region} bölgesi oyuncusunu listeler ve klanınıza ne kadar iyi uyduklarına göre sıralar.",
+    "og-title": "{language} dilini kullanan, klanı olmayan oyuncular"
+  },
+  "og-subtitle": "Klanınız için {region} bölgesi oyuncuları"
+}

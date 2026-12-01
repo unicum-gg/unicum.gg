@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Mga aktibong manlalaro na <accent>walang klano</accent>",
+    "language": "Mga manlalaro ng {language} na <accent>walang klano</accent>"
+  },
+  "intro": {
+    "all": "Mga manlalaro sa {region} na naglalaro bawat linggo at walang klano. Mag-sign in at ira-ranggo sila batay sa kung gaano sila kaangkop sa iyong klano.",
+    "language": "Mga manlalaro sa {region} na walang klano at ang mga nakaraang klano ay nagsasalita ng {language}. Mag-sign in at ira-ranggo sila batay sa kung gaano sila kaangkop sa iyong klano."
+  },
+  "board": {
+    "all": "{count} mga manlalaro na walang klano",
+    "language": "{count} mga manlalaro ng {language} na walang klano"
+  },
+  "method": {
+    "listed": "Ang listahan ay may hawak ng bawat account na walang klano, na may hindi bababa sa {battles} mga laban sa kabuuan at {recent} laban kamakailan sa nakalipas na 30 araw, dagdag ang sinuman na umalis sa isang klano sa nakalipas na {left} mga araw at naglaro mula noon. Kapag hindi nakapirma, naka-ranked ito ayon sa rating. Kapag nakapirma, nakikita ito ng sinumang miyembro ng klano na naka-ranked para sa klano na iyon."
+  }
+}

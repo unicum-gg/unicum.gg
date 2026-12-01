@@ -1,0 +1,18 @@
+{
+  "title": "Rangliste für {mode}",
+  "loading": "Der Rekord des Clans wird geladen…",
+  "no-season": "Auf diesem Server wurde noch keine Saison aufgezeichnet.",
+  "no-place": "Keiner der Spieler des Clans hatte einen Platz in der Rangliste der {season}.",
+  "see-board": "Clan-Rangliste ansehen",
+  "of-clans": "von {count} Clans mit einem gewerteten Spieler",
+  "ranked": "Ranglistenspieler",
+  "avg-rating": "Durchschn. Wertungspunkte",
+  "battles": "Gefechte",
+  "past": "#{place} von {clans} · {ranked} Ranglistenspieler · {legend}: {legends}",
+  "members": "{count} Spieler in der Rangliste",
+  "rank": "Rang",
+  "player": "Spieler",
+  "tier": "Stufe",
+  "rating": "Wertungspunkte",
+  "no-match": "Keiner der Spieler des Clans in der Rangliste entspricht diesen Filtern."
+}

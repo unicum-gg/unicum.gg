@@ -3,13 +3,17 @@
     "intro": "Chacune des {count} arènes de combat de World of Tanks. Filtrez-les par type de camouflage et mode de jeu, puis ouvrez une carte pour afficher sa minicarte, ses dimensions ainsi que les drapeaux de base et les points d’apparition propres à chaque mode.",
     "title": "Toutes les cartes de World of Tanks ({region}), toutes les arènes de combat",
     "description": "Parcourez toutes les cartes de World of Tanks sur {region} : minicartes, dimensions, types de camouflage et modes de jeu disponibles, avec les drapeaux de base et les points d’apparition propres à chaque mode.",
-    "heading": "Toutes les <accent>cartes</accent>"
+    "heading": "Toutes les <accent>cartes</accent>",
+    "og-title": "Toutes les cartes",
+    "og-subtitle": "Minicartes, bases et points de départ de chaque arène ({region})"
   },
   "battle-type": {
     "intro": "Les {count} cartes de World of Tanks utilisées dans le mode {type}, {blurb}. Ouvrez une carte pour afficher sa minicarte, ses dimensions ainsi que les drapeaux de base et les points d’apparition propres à chaque mode.",
     "title": "Cartes de World of Tanks du mode {type} ({region}), toutes les arènes de la rotation",
     "description": "Toutes les cartes de World of Tanks dans la rotation du mode {type} sur {region} : minicartes, dimensions, types de camouflage et modes de jeu disponibles, avec les drapeaux de base et les points d’apparition.",
-    "heading": "<accent>Cartes</accent> {type}"
+    "heading": "<accent>Cartes</accent> {type}",
+    "og-title": "Cartes de {type}",
+    "og-subtitle": "Minicartes, bases et points de départ de chaque arène ({region})"
   },
   "blurbs": {
     "random": "la rotation standard en 15 contre 15",

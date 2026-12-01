@@ -2,7 +2,7 @@
   "player-leaderboard": "Igračka tabela",
   "clan-leaderboard": "Klan tabela",
   "every-tank": "Svaki tenajk",
-  "tank-economics": "Ekonomija tenajka",
+  "tank-economics": "Ekonomija tenkova",
   "marks-of-excellence-by-tank": "Ocene Izvrsnosti po tenku",
   "mastery-thresholds-by-tank": "Прагови мајсторства по тенку",
   "buffs-and-nerfs-by-update": "Побољшања и ослабљивања по ажурирању",
@@ -11,7 +11,7 @@
   "advances-ranking": "Rangiranje napada",
   "onslaught-ladder": "Juriš tabela",
   "tracking-coverage": "Pokriće praćenja",
-  "api-reference": "API referenca",
+  "api-reference": "API референца",
   "this-tank": "Ovaj tenajk",
   "this-map": "Ova mapa",
   "rampage-leaderboard": "Rang-lista režima Boj do poslednjeg"

@@ -13,5 +13,6 @@
   "offline": "Ecran deconectat",
   "offline-hint": "Afișat pe canalul tău cât timp nu transmiți live.",
   "offline-qr": "Ecran deconectat cu un cod QR",
-  "offline-qr-hint": "Același ecran cu un cod QR care poate fi scanat. Păstrează-l doar pe acest ecran: în fluxul video, compresia face codul QR imposibil de citit."
+  "offline-qr-hint": "Același ecran cu un cod QR care poate fi scanat. Păstrează-l doar pe acest ecran: în fluxul video, compresia face codul QR imposibil de citit.",
+  "og-subtitle": "Suprapunere pentru stream, panou și ecran deconectat"
 }

@@ -11,6 +11,10 @@
     "title": "[{tag}] {name} klankrigsstatistikk ({region})",
     "description": "{name} [{tag}] klankrigsprestasjoner på {region}: vurderinger, kamper og seiersprosent per medlem på tvers av kampanjene på det globale kartet."
   },
+  "onslaught": {
+    "title": "[{tag}] {name}, rangering for {onslaught} ({region})",
+    "description": "{name} [{tag}] i {onslaught} på {region}: klanens plass blant klanene på den rangerte tavlen for hver sesong, og spillerne som nådde de høyeste rangeringene."
+  },
   "maneuvers": {
     "title": "Rangering for {maneuvers}: [{tag}] {name} ({region})",
     "description": "{name} [{tag}] i {maneuvers} i {region}: klanens plass og Berømmelsespoeng, klatringen gjennom utgaven og medlemmene på spillertavlen."

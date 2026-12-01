@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Spelare utan klan i World of Tanks ({region})",
+    "description": "{name} listar alla aktiva spelare i {region} utan klan och rankar dem efter hur väl de passar din klan: betyg, rytm och språk.",
+    "og-title": "Spelare utan klan"
+  },
+  "language": {
+    "title": "{language}-spelare utan klan ({region})",
+    "description": "{name} listar alla aktiva spelare i {region} utan klan vars tidigare klaner talade {language}, rankade efter hur väl de passar din klan.",
+    "og-title": "{language}-spelare utan klan"
+  },
+  "og-subtitle": "Rekryter i {region} för din klan"
+}

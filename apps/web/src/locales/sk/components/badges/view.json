@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Rebríček {board}",
-  "carried-beside-a-clan-tag": "Zobrazuje sa vedľa značky klanu. Odznak umiestnenia vyjadruje miesto v súťaži: číslo na ňom označuje dané miesto a jeho farba určuje rebríček. Za samotné hodnotenie sa neudeľuje, pretože vysoké WN8 nie je niečo, čo môže klan vyhrať.",
+  "carried-beside-a-clan-tag": "Prikazana poleg oznake klana. Značka ranga predstavlja mesto v tekmovanju, številka na njej je to mesto, njena barva pa pove, kateri lestvici pripada. Ocene ne prinašajo nobene, saj visoka ocena WN8 ni nekaj, kar bi klan osvojil.",
   "clan-badges": "Odznaky clanu",
   "clan-board": {
     "name": "Rebríček {board}: medzi {rank} najlepšími",
     "how": "Umiestnenie medzi {rank} najlepšími v rebríčku {board}. Odznak zostáva, kým si klan drží dané miesto, a stratí ho, keď o toto miesto príde."
   },
-  "clan-overflow": "Ak klan drží viac než tri umiestnenia, ostatné sa skryjú pod odznak {plus}, zoradené od najlepšieho, aby značka zostala čitateľná. Po umiestnení kurzora sa zobrazia ich názvy.",
+  "clan-overflow": "Klan z več kot tremi mesti preostanek združi v značko {plus}, najprej najboljša mesta, da oznaka ostane berljiva. Ko se s kazalcem pomaknete nanjo, se prikažejo njihova imena.",
   "featured-tournament-winner": {
     "name": "Víťaz významného turnaja",
     "how": "Rovnaký odznak za víťazstvo na podujatí, ktoré Wargaming označil ako významné. Je zlatý namiesto oceľového, presne ako pri hráčoch."
@@ -24,11 +24,11 @@
     "how": "Obsadil miesto nad sezónnou hranicou hodnosti Legenda, ktorá závisí od umiestnenia, nie od skóre. Naraz existuje iba obmedzený počet takýchto miest a hranica sa posudzuje podľa sezóny, v ktorej hráč miesto držal. Odznak je fialový namiesto oceľovomodrého, teda vo farbe, ktorou samotný rebríček označuje hodnosť Legenda."
   },
   "player-badges": "Odznaky hráča",
-  "player-overflow": "Ak má hráč viac než tri označenia, ostatné sa skryjú pod odznak {plus} v poradí uvedenom vyššie, aby prezývka zostala v tabuľke čitateľná. Po umiestnení kurzora sa zobrazia ich názvy a každé z nich naďalej vedie tam, kam viedol jeho samostatný odznak.",
+  "player-overflow": "Igralec z več kot tremi značkami preostanek združi v značko {plus} v zgornjem vrstnem redu, da ime igralca ostane berljivo v tabeli. Ko se s kazalcem pomaknete nanjo, se prikažejo njihova imena, vsaka pa še vedno vodi na isto mesto kot njena značka.",
   "ranked-standings": "rebríček",
   "streamer": {
     "name": "Streamer",
-    "how": "Účet má prepojený kanál Twitch. Prepojte Twitch vo svojom profile, aby ste ho potvrdili, a odznak potom bude viesť na váš kanál. Zobrazuje sa bez ohľadu na to, či práve vysielate."
+    "how": "Kanal Twitch, povezan z računom. Povežite Twitch v svojem profilu, da ga potrdite, značka pa bo vodila na vaš kanal. Prikazuje, ali ste trenutno v živo."
   },
   "streamer-who-is-on-air": "Streamer, ktorý práve vysiela, má aj červený štítok LIVE. Ten sa nezískava ani nezostáva natrvalo. Objaví sa pri spustení vysielania a zmizne po jeho skončení, takže sa nikdy neskryje pod súhrnný odznak.",
   "support-subscription": "predplatné na podporu",
@@ -36,6 +36,18 @@
     "name": "Podpornik"
   },
   "supporter-note": "Aktívny {link}, ktorý zostáva verejný. Podpornici, ktorí sa rozhodnú zostať v anonymite, podľa vlastného želania nemajú žiadnu značku a jednorazový dar ju tiež neprináša. Značka uvádza, že účet stránku práve financuje.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Podpornik Bronze"
+    },
+    "silver": {
+      "name": "Srebrni podpornik"
+    },
+    "gold": {
+      "name": "Zlati podpornik"
+    },
+    "how": "Značka podpornika iz kovine lastne stopnje, ki jo nosite, ko trenutna podpora traja že {months} mesecev. Spreminja se sama, ko minevajo meseci, ob premiku kazalca nanjo pa piše, kako dolgo jo že imate."
+  },
   "the-marks-a-player-or": "Označenia, ktoré môžu mať hráči alebo klany na webe {NAME}, význam každého z nich a presné podmienky ich získania.",
   "tournament-winner": {
     "name": "Víťaz turnaja",

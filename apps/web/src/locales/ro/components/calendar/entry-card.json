@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Eveniment",
+    "competitive": "Competitiv",
+    "livestream": "Stream live",
+    "battle-pass": "Bătălie Pass",
+    "specials": "Speciale",
+    "update": "Actualizează",
+    "other": "Altele"
+  },
+  "live": "Live",
+  "status": {
+    "starts": "Începe {when}",
+    "ends": "Se încheie {when}",
+    "ended": "S-a încheiat {when}",
+    "lands": "Devine disponibil {when}",
+    "landed": "A devenit disponibil {when}"
+  },
+  "read-the-news": "Află mai multe",
+  "remind-me": "Primește un memento pe Discord"
+}

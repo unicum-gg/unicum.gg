@@ -3,13 +3,17 @@
     "intro": "Lahat ng {count} arena ng labanan sa World of Tanks. Mag-filter ayon sa camouflage at mode ng laro, pagkatapos ay magbukas ng mapa para sa minimap, laki at mga flag ng base at spawn point nito bawat mode.",
     "title": "Lahat ng mapa ng World of Tanks ({region}), bawat arena ng labanan",
     "description": "I-browse ang bawat mapa ng World of Tanks sa {region}: minimap, laki, camouflage at mga sinusuportahang mode ng laro, kasama ang mga flag ng base at spawn point bawat mode.",
-    "heading": "Lahat ng <accent>mga mapa</accent>"
+    "heading": "Lahat ng <accent>mga mapa</accent>",
+    "og-title": "Lahat ng mapa",
+    "og-subtitle": "Mga minimap, mga base at mga spawn ng bawat arena ({region})"
   },
   "battle-type": {
     "intro": "Ang {count} mapa ng World of Tanks na nilalaro sa {type}, {blurb}. Magbukas ng mapa para sa minimap, laki at mga flag ng base at spawn point nito bawat mode.",
     "title": "Mga mapa ng World of Tanks na {type} ({region}), bawat arena sa rotation",
     "description": "Bawat mapa ng World of Tanks sa rotation na {type} sa {region}: minimap, laki, camouflage at mga sinusuportahang mode ng laro, kasama ang mga flag ng base at spawn point.",
-    "heading": "{type} <accent>mga mapa</accent>"
+    "heading": "{type} <accent>mga mapa</accent>",
+    "og-title": "Mga mapa ng {type}",
+    "og-subtitle": "Mga minimap, mga base at mga spawn ng bawat arena ({region})"
   },
   "blurbs": {
     "random": "ang karaniwang 15v15 rotation",

@@ -1,4 +1,8 @@
 {
+  "minimap-alt": "الخريطة المصغّرة لـ {map}",
+  "no-minimap": "لم تنجُ الخريطة المصغرة",
   "random-events": "قد تغيّر الأحداث العشوائية هذه الخريطة أثناء المعركة",
-  "minimap-alt": "الخريطة المصغّرة لـ {map}"
+  "retired-span": "في اللعبة من التحديث {first} إلى التحديث {last}",
+  "retired-until": "حتى {version}",
+  "retired-single": "في اللعبة، في التحديث {version} فقط"
 }

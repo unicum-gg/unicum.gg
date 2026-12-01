@@ -23,12 +23,11 @@
     "wtr": "World of Tanks Rating",
     "wn7": "WN7",
     "wn8": "WN8",
-    "wnx": "WNX"
+    "wnx": "WNX",
+    "vehicles": "Vehicles played"
   },
   "periods": {
-    "total": "Total",
-    "day": "Last 24h",
-    "week": "Last 7d",
-    "month": "Last 30d"
-  }
+    "total": "Total"
+  },
+  "see-vehicles": "Open these vehicles in the Tanks tab"
 }

@@ -1,4 +1,8 @@
 {
+  "minimap-alt": "Minimapa mapy {map}",
+  "no-minimap": "Žiadny minizemljevid neprežil",
   "random-events": "Náhodné udalosti môžu zmeniť túto mapu počas bitky",
-  "minimap-alt": "Minimapa mapy {map}"
+  "retired-span": "V hre od aktualizácie {first} do aktualizácie {last}",
+  "retired-until": "Do verzie {version}",
+  "retired-single": "V igri iba v aktualizácii {version}"
 }

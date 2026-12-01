@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Událost",
+    "competitive": "Soutěžní",
+    "livestream": "Živý stream",
+    "battle-pass": "Battle Pass",
+    "specials": "Speciály",
+    "update": "Aktualizovat",
+    "other": "Jiný"
+  },
+  "live": "Živě",
+  "status": {
+    "starts": "Začíná {when}",
+    "ends": "Končí {when}",
+    "ended": "Skončeno {when}",
+    "lands": "Přistane {when}",
+    "landed": "Přistálo {when}"
+  },
+  "read-the-news": "Zjistit více",
+  "remind-me": "Získat připomenutí na Discordu"
+}

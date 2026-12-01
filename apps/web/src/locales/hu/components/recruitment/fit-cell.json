@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Kiváló illeszkedés",
+    "good": "Jó illeszkedés",
+    "fair": "Megfelelő illeszkedés",
+    "poor": "Gyenge illeszkedés"
+  },
+  "level": "Értékelés: {value}",
+  "activity": "Játékrend: {value}",
+  "language": "Nyelv: {value}"
+}

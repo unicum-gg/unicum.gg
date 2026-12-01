@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktywni gracze bez <accent>klanu</accent>",
+    "language": "Gracze posługujący się językiem {language}, bez <accent>klanu</accent>"
+  },
+  "intro": {
+    "all": "Gracze z regionu {region}, którzy grają co tydzień i nie należą do żadnego klanu. Zaloguj się, a zostaną uporządkowani według tego, jak dobrze pasują do Twojego klanu.",
+    "language": "Gracze z regionu {region}, którzy nie mają klanu, a ich wcześniejsze klany posługiwały się językiem {language}. Zaloguj się, a zostaną uporządkowani według tego, jak dobrze pasują do Twojego klanu."
+  },
+  "board": {
+    "all": "{count} graczy bez klanu",
+    "language": "{count} graczy posługujących się językiem {language}, bez klanu"
+  },
+  "method": {
+    "listed": "Lista posiada każde konto bez klanu, które ma co najmniej {battles} bitew łącznie i {recent} w ciągu ostatnich 30 dni, plus każdego, kto wyszedł z klanu w ciągu ostatnich {left} dni i od tego czasu ma rozegrane bitwy. Po wylogowaniu lista ma charakter rankingowy według oceny. Po zalogowaniu każdy członek klanu widzi ją w rankingu tego klanu."
+  }
+}

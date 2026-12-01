@@ -12,6 +12,8 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
+import { withDictionaries } from "@/components/dictionaries";
+import { BotUsagePanel } from "@/components/usage/bot-usage-panel";
 import { type Directory, ListedOn } from "@/components/listed-on";
 import {
   Panel,
@@ -181,7 +183,7 @@ const DIRECTORIES: Directory[] = [
   { name: "Discord Bot List", href: "https://discordbotlist.com/bots/unicumgg" },
 ];
 
-export default async function BotPage({
+async function BotPage({
   params,
   searchParams,
 }: {
@@ -206,7 +208,7 @@ export default async function BotPage({
       {/* Hero — same treatment as the site's other landing heroes (coverage,
           etc.): eyebrow, big heading with orange keyword spans, muted subline. */}
       <Panel>
-        <PanelContent className="px-4 py-12 text-center sm:py-16">
+        <PanelContent className="px-4 py-12 text-center">
           <div className="mb-2 inline-flex items-center gap-1.5 text-sm uppercase tracking-wide text-fd-muted-foreground">
             <DiscordLogoIcon weight="fill" className="size-4 text-[#5865F2]" />
             {t("eyebrow")}
@@ -315,6 +317,8 @@ export default async function BotPage({
         </PanelContent>
       </Panel>
 
+      <BotUsagePanel locale={locale} />
+
       <PanelSeparator />
 
       {/* Example output — the exact reply the bot posts */}
@@ -380,3 +384,11 @@ export default async function BotPage({
     </div>
   );
 }
+
+// Prerendered and refreshed in the background: the usage panel reads live
+// figures through the SDK, and without a window the page would hold the ones
+// from the build until the next deploy.
+export const dynamic = "force-static";
+export const revalidate = 3600;
+
+export default withDictionaries("[locale]/(site)/bot", BotPage);

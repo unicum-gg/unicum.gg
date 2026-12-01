@@ -1,0 +1,9 @@
+{
+  "title": "Jak se měří shoda",
+  "active": "Klan je popsán pouze svými aktivními členy, tedy těmi, kteří mají za posledních {battles} bitev, nikdy celou soupiskou. Účty, které přestaly hrát před lety, nejsou hráči, se kterými by rekrut hrál. Každý údaj je mediánem těchto členů.",
+  "level": "Hodnocení ({weight}): jak blízko je hodnocení hráče mediánu klanu v hodnocení vybraném v nabídce. Stejné hodnocení získá nejvyšší skóre, rozdíl 20 % stále znamená dobré skóre, dvojnásobné nebo poloviční hodnocení se blíží nulovému skóre, a to v obou směrech.",
+  "activity": "Tempo ({weight}): jak blízko je počet bitev hráče za posledních 30 dní počtu bitev klanu. Je mnohem shovívavější než hodnocení, protože i když hrajete o polovinu méně než klan, stále s ním hrajete.",
+  "language": "Jazyk ({weight}): zda oba sdílejí jazyk. Jazyky klanu jsou ty, které klan uvádí, jazyky hráče jsou odvozené z klanů, ve kterých byl dříve, a hráč, který nikdy nebyl v klanu, se nepočítá jako shoda ani neshoda.",
+  "freshness": "Seznamy se každou hodinu znovu sestavují z účtů a soupisek, které tento web sleduje. Pořadí podle shody je vždy určeno pro účet, pod kterým jste přihlášeni, nikdy pro nikoho jiného.",
+  "gate": "Hodnocení také násobí zbývající dvě hodnoty. Klan, který je výrazně vzdálený úrovni hráče, má téměř nulové skóre, i když jeho tempo a jazyk dobře odpovídají."
+}

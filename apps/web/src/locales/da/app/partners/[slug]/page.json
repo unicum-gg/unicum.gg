@@ -13,5 +13,6 @@
   "offline": "Offline-skærm",
   "offline-hint": "Vises på din kanal, mens du ikke streamer.",
   "offline-qr": "Offline-skærm med en QR-kode",
-  "offline-qr-hint": "Den samme med en QR-kode, der kan scannes. Begræns den til denne skærm, for inde i videostreamen gør komprimering en QR-kode ulæselig."
+  "offline-qr-hint": "Den samme med en QR-kode, der kan scannes. Begræns den til denne skærm, for inde i videostreamen gør komprimering en QR-kode ulæselig.",
+  "og-subtitle": "Stream-overlay, panel og offline-skærm"
 }

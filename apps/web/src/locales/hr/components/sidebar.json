@@ -1,0 +1,15 @@
+{
+  "nav": "Navigacija web-mjestom",
+  "groups": {
+    "game": "Igra",
+    "tools": "Alati"
+  },
+  "hide": "Sakrij bočnu traku",
+  "show": "Prikaži bočnu traku",
+  "open": "Otvori izbornik",
+  "featured": {
+    "replays": "Reprize"
+  },
+  "new": "Novi",
+  "api-reference": "API dokumentacija"
+}

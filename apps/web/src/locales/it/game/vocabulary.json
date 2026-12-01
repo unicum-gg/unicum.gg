@@ -9,6 +9,8 @@
     "clan_wars": "Clan Wars",
     "waffentrager": "Waffenträger",
     "last_stand": "Ultima resistenza",
+    "mapbox": "Mapbox",
+    "black_signal": "Segnale nero",
     "arcade": "Arcade",
     "story_mode": "Modalità Storia",
     "training": "Addestramento"
@@ -100,7 +102,7 @@
     "clan_wars": "Clan Wars",
     "advances": "Offensive",
     "skirmish": "Schermaglia",
-    "maneuvers": "Manovre",
+    "maneuvers": "Manovre militari",
     "onslaught": "Aggressione",
     "tournament": "Torneo"
   },

@@ -1,5 +1,5 @@
 {
-  "become-a-supporter": "후원자 되기",
+  "become-a-supporter": "후원자가 되기",
   "community-funded-ad-free": "커뮤니티 후원 · 광고 없음",
   "coverage-page": "커버리지 페이지",
   "every-euro-keeps-running-supporters": "유로 하나하나가 {NAME}의 실행 중 상태 보유를 가능하게 합니다: 월간 후원을 하거나, 오히려 아무것도 약속하지 않을 것이다 싶다면 한 번만 기부하세요. 두 방식 모두 아래 포디움의 수에 포함되지만, 플레이어 페이지의 배지와 Discord 후원자 역할은 월간 후원 시 제공됩니다. 그 뒤에는 잠긴 것이 없음, 광고는 절대 안 함.",
@@ -12,5 +12,10 @@
   "same-numbers-as": "{link}와(과) 정확히 같은 수치입니다.",
   "title": "지원 {name}",
   "top-supporters": "최고 후원자들",
-  "where-your-money-goes": "후원금 사용처"
+  "where-your-money-goes": "후원금 사용처",
+  "top-clans": "상위 클랜스",
+  "clans-ranked-by": "현재 후원을 클랜에 수로 반영하는 구성원들이 기부한 합계에 따라 순위별로 정렬됩니다.",
+  "no-clans-yet": "아직 리더보드에 클랜이 없습니다. 여러분의 클랜에 후원을 수로 반영하여 이곳에 표시하세요.",
+  "clan-supporters-one": "{count}명의 후원자",
+  "clan-supporters": "{count}명의 후원자"
 }

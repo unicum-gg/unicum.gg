@@ -103,6 +103,7 @@ export async function generateMetadata({
     description: `Every match ${team.title} played in ${loaded.tournament.title} on ${regionLabel}: the side they started on, the maps, the scores, and the roster they fielded.`,
     canonical: ROUTES.TOURNAMENT_TEAM(region, loaded.tournament.id, team.id),
     ogImage: `/api/og/${region}/tournaments/${loaded.tournament.id}/team/${team.id}`,
+    googleIndexDefaultLocaleOnly: true,
   });
 }
 

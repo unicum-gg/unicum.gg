@@ -49,6 +49,21 @@ export function stripSiteName(documentTitle: string): string {
     : documentTitle;
 }
 
+/**
+ * The card a shared link to the page renders, which every page must declare.
+ *
+ * Either a dedicated `/api/og/...` route (an entity page drawing its own data),
+ * or a title AND a subtitle written for the page, set on the generic card. There
+ * is deliberately no third way: leaving both out used to fall back to the
+ * site-wide "World of Tanks" card, and `ogImage: false` dropped the preview
+ * entirely, so a reader posting the Onslaught clan board in a Discord channel
+ * posted a card that said nothing about it, and nothing anywhere said the page
+ * had been forgotten. Required here, a page without one does not compile.
+ */
+export type OgCard =
+  | { ogImage: string; ogTitle?: string; ogSubtitle?: string }
+  | { ogImage?: never; ogTitle: string; ogSubtitle: string };
+
 export function constructMetadata({
   title,
   description = SITE_DESCRIPTION,
@@ -58,16 +73,12 @@ export function constructMetadata({
   ogType = "website",
   noIndex = false,
   googleIndexDefaultLocaleOnly = false,
+  googleNoIndex = false,
   canonical: explicitCanonical,
   locale,
-}: {
+}: OgCard & {
   title?: string;
   description?: string;
-  ogTitle?: string;
-  ogSubtitle?: string;
-  // A stable `/api/og/...` route URL for the page's card, or `false` to skip the
-  // images field entirely (a listing/index page with no per-entity card).
-  ogImage?: string | false;
   ogType?: "website" | "article";
   noIndex?: boolean;
   // Keep Google, and Google alone, to the untranslated version of the page:
@@ -82,6 +93,15 @@ export function constructMetadata({
   // reads none of this: it ranks those same translated profiles, and keeps
   // every one of them.
   googleIndexDefaultLocaleOnly?: boolean;
+  // Keep Google, and Google alone, off this page in EVERY language, the
+  // default one included: same `googlebot: noindex, follow`, same untouched
+  // robots tag and sitemaps, so Bing and the AI crawlers keep it.
+  //
+  // For the pages that are a profile's thin twin rather than a page of their
+  // own: an account with almost nothing on it, a tab repeating the profile it
+  // hangs off. Google judges the site as a whole and had read millions of those
+  // as filler, so it is shown the pages that carry something instead.
+  googleNoIndex?: boolean;
   // The page's own absolute path (e.g. "/eu/players/Straik", usually a
   // `ROUTES.X(...)`). Required and never auto-derived: a static (ISR) page is
   // rendered without a request, so there is no path to read — the old
@@ -109,10 +129,7 @@ export function constructMetadata({
   // reachable through `llms.txt` and the Markdown sitemap: an agent landing on
   // the HTML page has no way to learn that a Markdown rendering exists.
   const markdown = markdownPath(localizePath(path, resolved));
-  const resolvedOgImage =
-    ogImage === false
-      ? null
-      : (ogImage ?? buildOgImageUrl(ogTitle, ogSubtitle));
+  const resolvedOgImage = ogImage ?? buildOgImageUrl(ogTitle, ogSubtitle);
 
   return {
     title: formattedTitle,
@@ -130,28 +147,26 @@ export function constructMetadata({
       title: formattedTitle,
       description,
       siteName: SITE_NAME,
-      ...(resolvedOgImage && {
-        images: [
-          {
-            url: resolvedOgImage,
-            width: 1200,
-            height: 630,
-            alt: title ?? SITE_NAME,
-          },
-        ],
-      }),
+      images: [
+        {
+          url: resolvedOgImage,
+          width: 1200,
+          height: 630,
+          alt: title ?? SITE_NAME,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: formattedTitle,
       description,
-      ...(resolvedOgImage && { images: [resolvedOgImage] }),
+      images: [resolvedOgImage],
     },
     icons: { icon: "/icon.svg" },
     ...(noIndex
       ? { robots: { index: false, follow: false } }
-      : googleIndexDefaultLocaleOnly &&
-        resolved !== DEFAULT_LOCALE && {
+      : (googleNoIndex ||
+          (googleIndexDefaultLocaleOnly && resolved !== DEFAULT_LOCALE)) && {
           robots: { googleBot: { index: false, follow: true } },
         }),
   };
@@ -180,8 +195,7 @@ function buildOgImageUrl(title?: string, subtitle?: string): string {
   const params = new URLSearchParams();
   if (title) params.set("title", title);
   if (subtitle) params.set("subtitle", subtitle);
-  const qs = params.toString();
-  return qs ? `/api/og?${qs}` : "/api/og";
+  return `/api/og?${params.toString()}`;
 }
 
 /**

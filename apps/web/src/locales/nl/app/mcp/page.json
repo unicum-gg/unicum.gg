@@ -36,7 +36,7 @@
   "the-server-publishes-a-standard-mcp-server-c": "De Server publiceert een standaardkaart voor de MCP server en een agentvaardigheid, zodat agents de tools zelf kunnen vinden en leren gebruiken.",
   "title": "World of Tanks MCP server",
   "tool": "Tool",
-  "tools": "Tools",
+  "tools": "Hulpmiddelen",
   "tools-are-derived-from-the-public-openapi-sp": "De tools worden tijdens het bouwen afgeleid van de openbare OpenAPI-specificatie. Nieuwe endpoints worden automatisch als nieuwe tools toegevoegd, zodat alles synchroon blijft.",
   "use-the-button-below-or-settings-connectors-": "Gebruik de onderstaande knop (of Instellingen, Connectors, Maken)"
 }

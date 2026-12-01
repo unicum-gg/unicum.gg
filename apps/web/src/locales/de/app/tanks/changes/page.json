@@ -1,4 +1,6 @@
 {
   "title": "Änderungen in World of Tanks ({region}), Panzer-Buffs und -Nerfs nach Update",
-  "description": "Feed von {name} für {region} mit allen Änderungen an Panzerwerten in World of Tanks: Buffs und Nerfs bei Feuerkraft, Mobilität, Überlebensfähigkeit und Tarnung, die Wargaming mit jedem Update veröffentlicht, direkt aus dem Spielclient."
+  "description": "Feed von {name} für {region} mit allen Änderungen an Panzerwerten in World of Tanks: Buffs und Nerfs bei Feuerkraft, Mobilität, Überlebensfähigkeit und Tarnung, die Wargaming mit jedem Update veröffentlicht, direkt aus dem Spielclient.",
+  "og-title": "Panzerverbesserungen und Nerfs",
+  "og-subtitle": "Änderungen der Eigenschaften in {region}, Aktualisierung für Aktualisierung"
 }

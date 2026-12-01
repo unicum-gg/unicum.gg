@@ -34,12 +34,19 @@
       "description": "谁持有最多三标炮管"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}玩家",
       "description": "要塞活动的名望点数排名"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}军团",
       "description": "要塞活动的军团排名"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} 军团",
+      "description": "在排位天梯上拥有最多玩家的军团"
+    },
     "players-onslaught": {
+      "label": "{onslaught} 玩家",
       "description": "天梯战排名阶梯"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "顶级玩家",
       "description": "历史玩家排行榜"
     },
+    "battles": {
+      "label": "战斗场次",
+      "description": "玩家分享的战斗场次和战斗录像"
+    },
     "players-rampage": {
       "description": "巅峰战中排名最高的玩家。"
+    },
+    "players-clanless": {
+      "label": "无军团玩家",
+      "description": "正在寻找军团、并与你的军团匹配的活跃玩家"
+    },
+    "clan-finder": {
+      "label": "军团查找器",
+      "description": "有空间招募你的军团，并按与你的匹配度排名"
     }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Gracze bez klanu w World of Tanks ({region})",
+    "description": "{name} listy każdego aktywnego gracza z regionu {region} bez klanu i szereguje ich według dopasowania do Twojego klanu: ocena, rytm i język.",
+    "og-title": "Gracze bez klanu"
+  },
+  "language": {
+    "title": "Gracze bez klanu mówiący po {language} ({region})",
+    "description": "{name} listy każdego aktywnego gracza z regionu {region} bez klanu, którego poprzednie klany używały języka {language}, uszeregowanych według dopasowania do Twojego klanu.",
+    "og-title": "Gracze bez klanu mówiący po {language}"
+  },
+  "og-subtitle": "Rekruci z regionu {region} dla Twojego klanu"
+}

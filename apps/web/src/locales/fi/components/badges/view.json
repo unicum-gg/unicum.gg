@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "{board} tuloslista",
-  "carried-beside-a-clan-tag": "Kannetaan klaanitunnuksen vieressä. Sijoituksen vaakuna kertoo sijoituksen kilpailussa: sen numero on sijoitus ja väri kertoo, millä taululla sijoitus on. Arvosanat eivät saa vaakunaa, koska korkea WN8 ei ole asia, jonka klaani voi voittaa.",
+  "carried-beside-a-clan-tag": "Näkyy klaanin tunnisteen vieressä. Sijoitusmerkki kertoo sijoituksen kilpailussa: sen numero on sijoitus ja väri kertoo, mihin tulostaulukkoon se kuuluu. Arvioinneista ei saa merkkejä, koska korkea WN8-arvo ei ole asia, jonka klaani voittaa.",
   "clan-badges": "Klaanin merkit",
   "clan-board": {
     "name": "{board}, parhaiden joukossa sijalla {rank}",
     "how": "Sijoitus {board}-taulun parhaiden {rank} joukossa. Pysyy käytössä niin kauan kuin klaani pitää sijoituksen ja menetetään, kun se ei enää pidä sitä."
   },
-  "clan-overflow": "Yli kolme sijoitusta pitävä klaani kokoaa loput {plus}-vaakunaan, paras ensin, jotta tunnus pysyy luettavana. Sen päällä leijuttaessa näet niiden nimet.",
+  "clan-overflow": "Jos klaanilla on yli kolme sijoitusta, loput kootaan {plus}-merkkiin parhaasta alkaen, jotta tunniste pysyy luettavana. Sen päällä pitäminen näyttää niiden nimet.",
   "featured-tournament-winner": {
     "name": "Esittelyssä olevan turnauksen voittaja",
     "how": "Sama kuin edellä, mutta voitettu tapahtumassa, jonka Wargaming on merkinnyt esittelyyn. Teräksen sijaan kultaa, täsmälleen kuten pelaajan puolella."
@@ -24,11 +24,11 @@
     "how": "Piti sijoituksen kauden Legend-rajan sisällä. Kyseessä on sijoitus, ei tulos: niitä voi olla kerrallaan vain tietty määrä, ja raja arvioidaan sen kauden perusteella, jolla sijoitus saavutettiin. Teräksensinisestä poiketen violetti, eli väri jolla sijoitukset itse maalaavat Legend-sijoituksen."
   },
   "player-badges": "Pelaajan merkit",
-  "player-overflow": "Yli kolme merkkiä kantava pelaaja kokoaa loput {plus}-vaakunaan yllä olevassa järjestyksessä, jotta nimimerkki pysyy taulukossa luettavana. Sen päällä leijuttaessa näet merkkien nimet, ja jokainen niistä linkittää edelleen omaan kohteeseensa.",
+  "player-overflow": "Jos pelaajalla on yli kolme merkkiä, loput kootaan {plus}-merkkiin yllä olevassa järjestyksessä, jotta nimi pysyy taulukossa luettavana. Sen päällä pitäminen näyttää niiden nimet, ja jokainen niistä linkittää edelleen samaan paikkaan kuin oma merkkinsä.",
   "ranked-standings": "rankattuja sijoja",
   "streamer": {
     "name": "Streamer",
-    "how": "Tiliin yhdistetty Twitch-kanava. Vahvista se yhdistämällä Twitch omaan profiiliisi, jolloin vaakuna linkittää kanavallesi. Se näyttää, oletko parhaillasi lähetyksessä vai et."
+    "how": "Tiliin linkitetty Twitch-kanava. Vahvista se yhdistämällä Twitch omaan profiiliisi, niin merkki linkittää kanavallesi. Se näyttää, oletko parhaillaan lähetyksessä."
   },
   "streamer-who-is-on-air": "Lähetyksessä oleva striimaaja kantaa lisäksi punaista LIVE-merkintää. Sitä ei ansaita eikä säilytetä: se ilmestyy lähetyksen alkaessa ja poistuu sen päättyessä, joten sitä ei koskaan koota muiden joukkoon.",
   "support-subscription": "tukija-tilaus",
@@ -36,6 +36,18 @@
     "name": "Tukija"
   },
   "supporter-note": "Aktiivinen {link}, pidetty julkisena. Anonyymeinä pysyttelevät Tukijat eivät omasta tahdostaan saa merkkiä, eikä kertalahjoituksesta saa merkkiä myöskään. Merkki kertoo, että tili rahoittaa sivustoa juuri nyt.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Pronssitukija"
+    },
+    "silver": {
+      "name": "Hopeatukija"
+    },
+    "gold": {
+      "name": "Kultatukija"
+    },
+    "how": "Tukijan merkki omassa metallivärissään, jonka saa, kun nykyinen tukilupaus on kestänyt {months} kuukautta. Se vaihtuu automaattisesti kuukausien kuluessa, ja päällä pitäminen kertoo, kuinka kauan se on ollut käytössä."
+  },
   "the-marks-a-player-or": "Merkit, joita pelaaja tai klaani voi kantaa palvelussa {NAME}, mitä kukin niistä sanoo ja mitä niiden ansaitseminen täsmälleen vaatii.",
   "tournament-winner": {
     "name": "voittaja turnaus",

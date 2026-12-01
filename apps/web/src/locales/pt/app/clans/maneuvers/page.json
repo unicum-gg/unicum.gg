@@ -1,4 +1,6 @@
 {
   "title": "Classificação de clãs de {maneuvers} de World of Tanks ({region})",
-  "description": "Classificação de clãs de {name} na {region} para {maneuvers}, o evento recorrente de clãs da Fortaleza de World of Tanks, classificada por Pontos de fama, mostrando quantos pontos são necessários atualmente para manter um lugar recompensado."
+  "description": "Classificação de clãs de {name} na {region} para {maneuvers}, o evento recorrente de clãs da Fortaleza de World of Tanks, classificada por Pontos de fama, mostrando quantos pontos são necessários atualmente para manter um lugar recompensado.",
+  "og-title": "Melhores clãs de {maneuvers}",
+  "og-subtitle": "Classificação de Pontos de fama da região {region}"
 }

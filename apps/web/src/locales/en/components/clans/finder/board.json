@@ -1,0 +1,17 @@
+{
+  "ranked-for": "Ranked by fit for",
+  "clan": "Clan",
+  "members": "Members",
+  "members-of": "{count}/{max}",
+  "active": "Active",
+  "wr": "WR",
+  "battles-30d": "Battles 30d",
+  "stronghold-30d": "{stronghold} 30d",
+  "fit": "Fit",
+  "empty": "No clan matches this filter.",
+  "median-rating": "Median {metric}",
+  "median-wr": "Median WR",
+  "apply": "Request to join",
+  "apply-tip": "Opens the clan’s page on the Wargaming portal, where the application is sent.",
+  "median-tip": "The median of the clan’s active members, those with at least {battles} battles in the last 30 days. The clan’s own page shows an average of the whole roster weighted by battles, so its figures differ."
+}

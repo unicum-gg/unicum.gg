@@ -77,6 +77,24 @@ export const env = createEnv({
     // one without following the other. Worker-only, optional for the same
     // reason: unset means the cron doesn't schedule.
     DISCORD_MOD_CHANGELOG_CHANNEL_ID: z.string().optional(),
+    // The two game-change feeds: vehicle balance and map changes, live and on
+    // the Common Test, each in a channel of its own because a reader follows
+    // one without the other. Worker-only, optional: unset means that half of
+    // the cron has nowhere to post and is skipped.
+    DISCORD_TANK_CHANGES_CHANNEL_ID: z.string().optional(),
+    DISCORD_MAP_CHANGES_CHANNEL_ID: z.string().optional(),
+    // Where the portal's calendar entries are announced, one card per new
+    // entry. Worker-only, optional: unset still publishes them as the server's
+    // scheduled events, and only the cards are skipped.
+    DISCORD_EVENTS_CHANNEL_ID: z.string().optional(),
+    // The roles each announcement pings, one per channel, so a member opts into
+    // the updates they want rather than every post pinging the whole server.
+    // Optional: unset posts without a ping, never with `@here`.
+    DISCORD_WEBSITE_UPDATES_ROLE_ID: z.string().optional(),
+    DISCORD_MOD_UPDATES_ROLE_ID: z.string().optional(),
+    DISCORD_TANK_CHANGES_ROLE_ID: z.string().optional(),
+    DISCORD_MAP_CHANGES_ROLE_ID: z.string().optional(),
+    DISCORD_EVENTS_ROLE_ID: z.string().optional(),
     // Private channel the suggested tank videos queue up in, for moderation.
     // Read by the web (which posts the card) and the bot (which handles the
     // buttons). Optional: unset turns submissions off entirely rather than
@@ -113,10 +131,23 @@ export const env = createEnv({
     // to post". Unset = the default below.
     MOD_CHANGELOG_CRON: z.string().optional(),
     // Role id granted to active supporters who claim it (via the bot) in our
-    // guild. Web-only. Optional so the app/worker boot without it; the claim
+    // guild. Web and worker. Optional so the app/worker boot without it; the claim
     // button hides and the routes 404 when unset. The bot must have Manage Roles
     // and sit above this role in the hierarchy.
     DISCORD_SUPPORTER_ROLE_ID: z.string().optional(),
+    // The metal worn on top of it once the pledge has lasted 3, 6 and 12
+    // months, the crest's own tiers. Web and worker (the daily pass moves a
+    // supporter up). Each is optional on its own: an unset one is just not
+    // worn, the base role still is. Same hierarchy rule as above.
+    DISCORD_SUPPORTER_BRONZE_ROLE_ID: z.string().optional(),
+    DISCORD_SUPPORTER_SILVER_ROLE_ID: z.string().optional(),
+    DISCORD_SUPPORTER_GOLD_ROLE_ID: z.string().optional(),
+    // The server roles a linked member wears beside their `Nickname [EU]`
+    // (`@unicum.gg/core/discord/member-identity`). All three or the feature is
+    // off. The bot needs Manage Nicknames and Manage Roles, above these roles.
+    DISCORD_EU_ROLE_ID: z.string().optional(),
+    DISCORD_NA_ROLE_ID: z.string().optional(),
+    DISCORD_ASIA_ROLE_ID: z.string().optional(),
     // Stripe (support subscriptions). Web-only. Optional so the worker/bot boot
     // without them and the feature degrades off when unset (subscribe button
     // hidden). PRODUCT_ID is the "unicum.gg Support" product the pay-what-you-want
@@ -173,6 +204,15 @@ export const env = createEnv({
     DISCORD_CHANGELOG_CHANNEL_ID: process.env.DISCORD_CHANGELOG_CHANNEL_ID,
     DISCORD_MOD_CHANGELOG_CHANNEL_ID:
       process.env.DISCORD_MOD_CHANGELOG_CHANNEL_ID,
+    DISCORD_TANK_CHANGES_CHANNEL_ID: process.env.DISCORD_TANK_CHANGES_CHANNEL_ID,
+    DISCORD_MAP_CHANGES_CHANNEL_ID: process.env.DISCORD_MAP_CHANGES_CHANNEL_ID,
+    DISCORD_EVENTS_CHANNEL_ID: process.env.DISCORD_EVENTS_CHANNEL_ID,
+    DISCORD_WEBSITE_UPDATES_ROLE_ID:
+      process.env.DISCORD_WEBSITE_UPDATES_ROLE_ID,
+    DISCORD_MOD_UPDATES_ROLE_ID: process.env.DISCORD_MOD_UPDATES_ROLE_ID,
+    DISCORD_TANK_CHANGES_ROLE_ID: process.env.DISCORD_TANK_CHANGES_ROLE_ID,
+    DISCORD_MAP_CHANGES_ROLE_ID: process.env.DISCORD_MAP_CHANGES_ROLE_ID,
+    DISCORD_EVENTS_ROLE_ID: process.env.DISCORD_EVENTS_ROLE_ID,
     DISCORD_ALERTS_CHANNEL_ID: process.env.DISCORD_ALERTS_CHANNEL_ID,
     DISCORD_VIDEO_CHANNEL_ID: process.env.DISCORD_VIDEO_CHANNEL_ID,
     DISCORD_REVIEW_CHANNEL_ID: process.env.DISCORD_REVIEW_CHANNEL_ID,
@@ -181,6 +221,12 @@ export const env = createEnv({
     CHANGELOG_CRON: process.env.CHANGELOG_CRON,
     MOD_CHANGELOG_CRON: process.env.MOD_CHANGELOG_CRON,
     DISCORD_SUPPORTER_ROLE_ID: process.env.DISCORD_SUPPORTER_ROLE_ID,
+    DISCORD_SUPPORTER_BRONZE_ROLE_ID: process.env.DISCORD_SUPPORTER_BRONZE_ROLE_ID,
+    DISCORD_SUPPORTER_SILVER_ROLE_ID: process.env.DISCORD_SUPPORTER_SILVER_ROLE_ID,
+    DISCORD_SUPPORTER_GOLD_ROLE_ID: process.env.DISCORD_SUPPORTER_GOLD_ROLE_ID,
+    DISCORD_EU_ROLE_ID: process.env.DISCORD_EU_ROLE_ID,
+    DISCORD_NA_ROLE_ID: process.env.DISCORD_NA_ROLE_ID,
+    DISCORD_ASIA_ROLE_ID: process.env.DISCORD_ASIA_ROLE_ID,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
     STRIPE_PRODUCT_ID: process.env.STRIPE_PRODUCT_ID,

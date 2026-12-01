@@ -34,12 +34,19 @@
       "description": "Hvem holder flest kanoner med tre merker"
     },
     "players-maneuvers": {
+      "label": "Spillere i {maneuvers}",
       "description": "Rangering for Berømmelsespoeng i Festning-hendelsen"
     },
     "clans-maneuvers": {
+      "label": "Klaner i {maneuvers}",
       "description": "Klanrangering for Festning-hendelsen"
     },
+    "clans-onslaught": {
+      "label": "Klaner i {onslaught}",
+      "description": "Klaner med flest spillere på rangeringen over rangerte spillere"
+    },
     "players-onslaught": {
+      "label": "Spillere i {onslaught}",
       "description": "Rangert Onslaught-stige"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Topp spillere",
       "description": "Spillerrangering totalt"
     },
+    "battles": {
+      "label": "Kamper",
+      "description": "Kamper og replays delt av spillere"
+    },
     "players-rampage": {
       "description": "Hvem som er høyest rangert i Ødeleggelse."
+    },
+    "players-clanless": {
+      "label": "Spillere uten klan",
+      "description": "Aktive spillere som leter etter en klan, matchet med din klan"
+    },
+    "clan-finder": {
+      "label": "Klanfinner",
+      "description": "Klaner med rom for deg, rangert etter hvor godt de passer"
     }
   }
 }

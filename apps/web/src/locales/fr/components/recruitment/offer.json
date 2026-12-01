@@ -1,0 +1,12 @@
+{
+  "sign-in": "Se connecter avec Wargaming",
+  "password": "Vous saisissez votre mot de passe sur la propre page de Wargaming. Nous ne le voyons jamais.",
+  "finder": {
+    "heading": "Lesquels de ces clans vous correspondent ?",
+    "description": "Se connecter pour que chaque clan ayant une place soit classé pour vous : votre notation comparée à celle de ses membres actifs, votre rythme de jeu respectif et la langue que vous partagez."
+  },
+  "clanless": {
+    "heading": "Lesquels de ces joueurs correspondent à votre clan ?",
+    "description": "Se connecter pour que chaque joueur n’appartenant à aucun clan soit classé pour votre clan : sa notation comparée à celle de vos membres actifs, son rythme de jeu et la langue que vous partagez."
+  }
+}

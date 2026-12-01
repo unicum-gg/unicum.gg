@@ -1,0 +1,17 @@
+{
+  "heading": "Najlepšie clany v <accent>{mode}</accent>",
+  "intro": "Wargaming hodnotí iba hráčov režimu {mode}. Táto lestvica zoskupuje poradie regiónu {region} podľa klanov: každý hráč sa započítava klanu, za ktorý hral na lestvici sezóny.",
+  "board": "{count} klanov s hodnoteným hráčom",
+  "coverage": "V klane odohralo sezónu {inClan} z {ranked} hodnotených hráčov.",
+  "empty": "Nihče z hráčov na lestvici tejto sezóny ju neodohral v klane.",
+  "no-season": "Na tomto serveri zatiaľ nebola zaznamenaná žiadna sezóna.",
+  "place": "#",
+  "clan": "Clan",
+  "ranked": "Hodnotení hráči",
+  "ranked-hint": "Hráči klanu na lestvici sezóny, {legend} a {champion} spolu. Lestvica uvršťuje klany podľa tohto údaja a potom podľa počtu hráčov, ktorí sú {legend}.",
+  "avg-rating": "Povp. točke ocenjevanja",
+  "avg-rating-hint": "Priemer bodov hodnotenia hodnotených hráčov klanu.",
+  "battles": "Bitky",
+  "best-player": "Najlepší hráč",
+  "no-match": "Na lestvici nie je žiadny klan, ktorý by zodpovedal týmto filtrom."
+}

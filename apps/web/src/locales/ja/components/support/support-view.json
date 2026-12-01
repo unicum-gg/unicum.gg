@@ -1,5 +1,5 @@
 {
-  "become-a-supporter": "支援者になる",
+  "become-a-supporter": "サポーターになる",
   "community-funded-ad-free": "コミュニティ支援 · 広告なし",
   "coverage-page": "カバレッジページ",
   "every-euro-keeps-running-supporters": "1ユーロごとの支援で、{NAME}は実行中の状態を保有することができます。月間の誓約をするか、何にもコミットしたくないなら一度だけ寄付してください。どちらも下の表彰台で数に入り、プレイヤーページのバッジとDiscordの支援者役割は月間の誓約に付属します。その後方にロック済みのものはなしで、広告も決してありません。",
@@ -12,5 +12,10 @@
   "same-numbers-as": "{link} とまったく同じ数値",
   "title": "支援型 {name}",
   "top-supporters": "トップサポーター",
-  "where-your-money-goes": "支援金の使い道"
+  "where-your-money-goes": "支援金の使い道",
+  "top-clans": "トップクラン",
+  "clans-ranked-by": "クランへの支援を数えている現在のメンバーが寄付した合計額でランク付けされています。",
+  "no-clans-yet": "まだランキングにクランはありません。あなたのクランへの支援を数えて、ここに表示しましょう。",
+  "clan-supporters-one": "{count}人の支援者",
+  "clan-supporters": "{count}人の支援者"
 }

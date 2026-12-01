@@ -11,6 +11,10 @@
     "title": "[{tag}] {name}, statistike Clan Wars ({region})",
     "description": "Učinak klana {name} [{tag}] u Clan Wars na regiji {region}: rejtingzi po članu, bitke i procenat pobjeda širom kampanja na globalnoj mapi."
   },
+  "onslaught": {
+    "title": "[{tag}] Poredak klana {name} u režimu {onslaught} ({region})",
+    "description": "{name} [{tag}] u režimu {onslaught} na regiji {region}: mjesto klana među klanovima na rang-listi svake sezone i njegovi igrači koji su dostigli najviše rangove."
+  },
   "maneuvers": {
     "title": "Poredak za {maneuvers}, [{tag}] {name} ({region})",
     "description": "{name} [{tag}] u {maneuvers} u regiji {region}: mjesto klana i Bodovi slave, njegov uspon kroz izdanje i članovi na rang-listi igrača."

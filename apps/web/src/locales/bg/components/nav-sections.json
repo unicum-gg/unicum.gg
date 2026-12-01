@@ -34,12 +34,19 @@
       "description": "Кой притежава най-много оръдия с три знака"
     },
     "players-maneuvers": {
+      "label": "Игачи на {maneuvers}",
       "description": "Класиране по Точки за слава в събитието Укрепление"
     },
     "clans-maneuvers": {
+      "label": "Кланове на {maneuvers}",
       "description": "Класиране на клановете в събитието Укрепление"
     },
+    "clans-onslaught": {
+      "label": "Кланове в {onslaught}",
+      "description": "Кланове с най-много игачи в класацията"
+    },
     "players-onslaught": {
+      "label": "Играчи в {onslaught}",
       "description": "Стълбица на ранговата Атака"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Най-добри играчи",
       "description": "Класация на играчите за всички времена"
     },
+    "battles": {
+      "label": "Битки",
+      "description": "Битки и реплеи, споделени от играчи"
+    },
     "players-rampage": {
       "description": "Кои игачи са класирани най-високо в Буйство."
+    },
+    "players-clanless": {
+      "label": "Игачи без клан",
+      "description": "Активни играчи, търсещи клан, подбрани за вашия"
+    },
+    "clan-finder": {
+      "label": "Търсачка за кланове",
+      "description": "Кланове с място за вас, класирани според това колко добре ви подхождат"
     }
   }
 }

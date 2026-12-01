@@ -16,15 +16,27 @@ export async function generateMetadata({
   const { locale } = await params;
   const { t } = await getTranslation("app/layout", locale);
 
-  return constructMetadata({
+  // Site-wide defaults, inherited by any page that declares less (the 404
+  // above all). Everything that names an address is dropped: a default
+  // canonical can only ever be the home page's, and inherited it tells Google
+  // the page is a duplicate of the home. The home pages declare their own
+  // (`homeMetadata`).
+  const defaults = constructMetadata({
     locale,
     title: t("title"),
-    // Site-wide default; per-page generateMetadata overrides this. The
-    // description is passed explicitly rather than left to `constructMetadata`'s
-    // constant, which is the English one every page still falls back to.
+    // The description is passed explicitly rather than left to
+    // `constructMetadata`'s constant, which is the English one every page
+    // still falls back to.
     description: t("description"),
+    ogTitle: t("og-title"),
+    ogSubtitle: t("og-subtitle"),
     canonical: ROUTES.HOME(Region.EU),
   });
+  return {
+    ...defaults,
+    alternates: undefined,
+    openGraph: defaults.openGraph && { ...defaults.openGraph, url: undefined },
+  };
 }
 
 /**

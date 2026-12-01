@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "World of Tanks에서 클랜이 없는 플레이어들 ({region})",
+    "description": "{name}에서 클랜이 없는 모든 활성 {region} 플레이어를 목록으로 표시하고, 평점, 활동 주기, 언어를 기준으로 여러분의 클랜과 얼마나 잘 맞는지 순위를 매깁니다.",
+    "og-title": "클랜이 없는 플레이어들"
+  },
+  "language": {
+    "title": "클랜이 없는 {language} 플레이어들 ({region})",
+    "description": "{name}에서 과거 클랜이 {language}를 사용했던, 클랜이 없는 모든 활성 {region} 플레이어를 목록으로 표시하고 여러분의 클랜과 얼마나 잘 맞는지 순위를 매깁니다.",
+    "og-title": "클랜이 없는 {language} 플레이어들"
+  },
+  "og-subtitle": "여러분의 클랜을 위한 {region} 모집 대상"
+}

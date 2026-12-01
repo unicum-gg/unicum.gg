@@ -1,7 +1,8 @@
 {
   "tier": "{tier}. szint",
-  "read": "Garázs olvasva",
+  "read": "Járművek",
   "empty": "Még nincs játékos ezen a ranglistán.",
   "no-match": "Egyetlen játékos sem felel meg a jelenlegi szűrőnek.",
-  "read-at": "Garázs olvasott állapota: {when}"
+  "read-at": "A jelek olvasva: {when}",
+  "read-hint": "Hány járművön olvastuk ennek a fióknak a Kiválósági jeleit. A 100-ból 80 három Kiválósági jellel rendelkező löveg többet mond, mint a 900-ból 80."
 }

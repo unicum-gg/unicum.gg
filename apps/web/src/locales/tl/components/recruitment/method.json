@@ -1,0 +1,9 @@
+{
+  "title": "Paano sinusukat ang pagkakatugma",
+  "active": "Inilalarawan ang isang klano batay lamang sa mga aktibong miyembro nito, yaong may hindi bababa sa {battles} sa nakalipas na 30 araw, at hindi kailanman batay sa buong talaan nito. Ang mga account na tumigil nang maglaro maraming taon na ang nakalipas ay hindi ang mga makakalaro ng isang recruit. Ang bawat bilang ay ang medyan ng mga miyembrong iyon.",
+  "level": "Marka ({weight}): kung gaano kalapit ang rating ng manlalaro sa medyan ng klano, gamit ang rating na pinili mo sa menu. Pinakamataas ang score kapag pareho ang rating, mahusay pa rin ang score kapag 20% ang agwat, at halos walang score kapag doble o kalahati ang lakas, sa alinmang direksyon.",
+  "activity": "Ritmo ({weight}): kung gaano kalapit ang mga laban ng manlalaro sa nakalipas na 30 araw sa bilang ng klano. Mas mapagparaya ito kaysa sa rating, dahil ang paglalaro nang kalahati ng dami ng klano ay nangangahulugang naglalaro pa rin kasama nito.",
+  "language": "Wika ({weight}): kung nagbabahagi ng wika ang dalawa. Ang mga wika ng isang klano ay ang mga wikang ipinapahayag nito, ang mga wika ng isang manlalaro ay nahihinuha mula sa mga klanong kinabilangan nito dati, at ang isang manlalarong hindi kailanman naging kabilang sa klano ay hindi itinuturing na laban o hindi laban.",
+  "freshness": "Muling binubuo ang mga listahan bawat oras mula sa mga account at talaan na sinusubaybayan ng site na ito. Ang ranggo ayon sa pagkakatugma ay palaging para sa account na ginagamit mo sa pag-sign in, hindi para sa iba pa.",
+  "gate": "Pinaparami rin ng rating ang dalawang iba pa: halos walang score ang isang klanong malayo sa antas ng manlalaro, gaano man kaganda ang tugma ng ritmo at wika nito."
+}

@@ -1,0 +1,12 @@
+{
+  "sign-in": "Entrar com a Wargaming",
+  "password": "Você digita sua senha na própria página da Wargaming. Nós nunca a vemos.",
+  "finder": {
+    "heading": "Quais destes clãs são compatíveis com você?",
+    "description": "Entre para que todos os clãs com espaço recebam uma classificação para você, com base na sua classificação em comparação com os membros ativos deles, no quanto cada um de vocês joga e no idioma que compartilham."
+  },
+  "clanless": {
+    "heading": "Quais destes jogadores são compatíveis com o seu clã?",
+    "description": "Entre para que todos os jogadores sem clã recebam uma classificação para o seu clã, com base na classificação deles em comparação com os seus membros ativos, no quanto jogam e no idioma que compartilham."
+  }
+}

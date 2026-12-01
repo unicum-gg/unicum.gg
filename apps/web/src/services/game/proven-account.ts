@@ -1,7 +1,14 @@
 import { wgIdentityFromAccountKey, type WgIdentity } from "@unicum.gg/shared";
-import { verifyGameToken } from "@unicum.gg/core/auth/game-client-account";
+import {
+  verifyGameJwt,
+  verifyGameToken,
+} from "@unicum.gg/core/auth/game-client-account";
 import { wargamingAccountOf } from "@unicum.gg/core/game-link";
-import { gameClientUser } from "@/services/game";
+import { gameClientSecret, gameClientUser } from "@/services/game";
+import {
+  looksLikeClientProof,
+  readClientProof,
+} from "@unicum.gg/core/auth/game-client-proof";
 
 export type ProvenAccount = WgIdentity;
 
@@ -39,8 +46,10 @@ export type AccountProof =
  *
  * - a client whose player has linked their unicum.gg account authenticates
  *   with the link's own secret, and the account comes from the link;
- * - any other client sends its **WGNI web token**, the one the game mints for
- *   its own shop and portal, and Wargaming is asked whose it is.
+ * - any other client sends the game's own **WGNI_JWT**, and Wargaming's clan
+ *   gateway is asked to spend it, which only succeeds for a genuine token.
+ *   The older header sent half of a browser sign-in pair instead, which no
+ *   Wargaming API would ever accept: `verifyGameJwt` tells that story.
  *
  * The second is the one that matters, because most people running the mod have
  * never signed in here and a feature that only worked for those who had would
@@ -54,10 +63,30 @@ export type AccountProof =
  * battle endpoint does, against the cluster in the results).
  */
 export async function accountProof(req: Request): Promise<AccountProof> {
+  // Our own minted secret first: a signature check, no database row and no
+  // call to Wargaming. A client that has one sends nothing else, and one
+  // whose proof has expired falls through to prove itself again below rather
+  // than being refused for holding an old one.
+  const bearer = gameClientSecret(req);
+  if (bearer && looksLikeClientProof(bearer)) {
+    const minted = readClientProof(bearer);
+    if (minted) return { account: minted };
+  }
   const linked = await linkedAccount(req);
   if (linked) return { account: linked };
-  const token = req.headers.get("x-wargaming-token");
   const region = req.headers.get("x-wargaming-region");
+  // The game's own JWT, which is the proof that works: see `verifyGameJwt`.
+  // Tried before the old header so a client sending both is proven rather
+  // than refused, which is what every client does for one release while the
+  // mod rolls over.
+  const jwt = req.headers.get("x-wargaming-jwt");
+  if (jwt && region) {
+    const proven = await verifyGameJwt(region, jwt);
+    return "account" in proven
+      ? { account: proven.account }
+      : { refusal: proven.refused };
+  }
+  const token = req.headers.get("x-wargaming-token");
   if (!token || !region) {
     // A bearer that got this far reached us and named no link, which is a
     // different thing from a client that sent no proof at all: the first is

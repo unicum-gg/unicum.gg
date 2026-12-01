@@ -11,6 +11,10 @@
     "title": "Statistiky klanových válek: [{tag}] {name} ({region})",
     "description": "Klan {name} [{tag}] na serveru {region}: výkony v klanových válkách, hodnocení jednotlivých členů, bitvy a procento vítězství v kampaních na globální mapě."
   },
+  "onslaught": {
+    "title": "[{tag}] {name}, pořadí v režimu {onslaught} ({region})",
+    "description": "{name} [{tag}] v režimu {onslaught} na regionu {region}: umístění klanu mezi klany v žebříčku každé sezóny a jeho hráči, kteří dosáhli nejvyšších hodností."
+  },
   "maneuvers": {
     "title": "Pořadí {maneuvers} klanu [{tag}] {name} ({region})",
     "description": "Klan {name} [{tag}] v režimu {maneuvers} na serveru {region}: jeho umístění a Body slávy, stoupání během edice a jeho členové v žebříčku hráčů."

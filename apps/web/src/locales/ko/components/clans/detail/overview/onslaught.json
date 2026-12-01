@@ -1,0 +1,18 @@
+{
+  "title": "{mode} 순위",
+  "loading": "클랜 기록을 불러오는 중…",
+  "no-season": "이 서버에는 아직 시즌이 기록되지 않았습니다.",
+  "no-place": "클랜의 플레이어들 중 누구도 {season} 리더보드에서 순위를 차지하지 못했습니다.",
+  "see-board": "클랜 리더보드 보기",
+  "of-clans": "랭크 플레이어가 있는 {count}개 클랜 중",
+  "ranked": "순위권 플레이어",
+  "avg-rating": "평균 레이팅 포인트",
+  "battles": "전투",
+  "past": "#{place}위 · {clans}개 클랜 중 · 랭크 플레이어 {ranked}명 · {legend}: {legends}",
+  "members": "리더보드의 플레이어 {count}명",
+  "rank": "랭크",
+  "player": "플레이어",
+  "tier": "단계",
+  "rating": "레이팅 포인트",
+  "no-match": "리더보드에서 클랜의 플레이어들 중 이 필터에 해당하는 전투 기록이 없습니다."
+}

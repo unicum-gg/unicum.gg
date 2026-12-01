@@ -34,12 +34,19 @@
       "description": "Vem håller flest kanoner med tre märken"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}-spelare",
       "description": "Ärepoängsställningar för evenemanget Befästning"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}-klaner",
       "description": "Klanställningar för evenemanget Befästning"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} klaner",
+      "description": "Klaner med flest spelare på den rankade stegen"
+    },
     "players-onslaught": {
+      "label": "{onslaught} spelare",
       "description": "Rankningsstege för Pansarstorm"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Topp spelare",
       "description": "Topplista för spelare genom tiderna"
     },
+    "battles": {
+      "label": "Strider",
+      "description": "Strider och repriser som delats av spelare"
+    },
     "players-rampage": {
       "description": "Spelare med högst placering i Härjning."
+    },
+    "players-clanless": {
+      "label": "Spelare utan klan",
+      "description": "Aktiva spelare som söker en klan, matchade mot din"
+    },
+    "clan-finder": {
+      "label": "Klanfinder",
+      "description": "Klaner med plats för dig, rankade efter hur väl de passar"
     }
   }
 }

@@ -20,9 +20,10 @@ import { Button } from "@/components/ui/button";
  * the only channel we have, since a Wargaming login carries no address we could
  * write to. Joining the server is the community, and it is also what makes the
  * first one work at all, since Discord refuses a direct message from a bot that
- * shares no server with the recipient. So someone who has not linked is shown
- * both, and the wording never promises a message we might not be able to
- * deliver.
+ * shares no server with the recipient. Linking takes care of that on its own
+ * (it joins the server with the `guilds.join` scope), so someone who has not
+ * linked is offered the link alone, someone who has is offered the server, and
+ * the wording never promises a message we might not be able to deliver.
  */
 
 /** Which contribution this is following, since what can be promised differs by
@@ -30,6 +31,12 @@ import { Button } from "@/components/ui/button";
 export enum NudgeSubject {
   Video = "video",
   Review = "review",
+  /** A comment under a battle: its verdict comes, and so do the answers
+   * under the replays the commenter recorded. */
+  Comment = "comment",
+  /** The bell, whose news can reach the reader on Discord as well. Only shown
+   * to someone who has not linked. */
+  Notifications = "notifications",
   /** Feedback takes an anonymous message and promises no reply, so the only
    * honest ask is the server itself, whatever the sender has linked. */
   Feedback = "feedback",
@@ -73,17 +80,21 @@ export function DiscordNudge({
               {t("link-my-discord")}
             </a>
           </Button>
-        ) : null}
-        <Button size="sm" variant={askToLink ? "ghost" : "secondary"} asChild>
-          <a
-            href={APP.EXTERNAL.DISCORD}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <DiscordLogoIcon className="size-4" />
-            {t("join-the-server")}
-          </a>
-        </Button>
+        ) : (
+          // Only when there is no link to offer: linking already puts the
+          // player on the server (`guilds.join`), so a second button for the
+          // server beside it would ask for the same thing twice.
+          <Button size="sm" variant="secondary" asChild>
+            <a
+              href={APP.EXTERNAL.DISCORD}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <DiscordLogoIcon className="size-4" />
+              {t("join-the-server")}
+            </a>
+          </Button>
+        )}
       </div>
     </div>
   );

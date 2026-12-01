@@ -1,0 +1,17 @@
+{
+  "heading": "Najbolji klanovi u <accent>{mode}</accent>",
+  "intro": "Wargaming rangira samo igrače režima {mode}. Ova rang-lista prikazuje poredak {region} po klanovima: svaki igrač je izbrojan za klan koji je predstavljao na rang-listi sezone.",
+  "board": "{count} klanova s rangiranim igračem",
+  "coverage": "{inClan} od {ranked} rangiranih igrača odigralo je sezonu u klanu.",
+  "empty": "Niko s rang-liste ove sezone nije je odigrao u klanu.",
+  "no-season": "Na ovom serveru još nije zabilježena nijedna sezona.",
+  "place": "#",
+  "clan": "Klana",
+  "ranked": "Rangirani igrači",
+  "ranked-hint": "Igrači klana na rang-listi sezone, {legend} i {champion} zajedno. Rang-lista određuje poziciju klanova prema ovom broju, a zatim prema broju igrača koji su {legend}.",
+  "avg-rating": "Prosj. bodova rejtinga",
+  "avg-rating-hint": "Prosjek rejting bodova rangiranih igrača klana.",
+  "battles": "Bitke",
+  "best-player": "Najbolji igrač",
+  "no-match": "Nijedan klan na rang-listi ne odgovara ovim filterima."
+}

@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Begivenhed",
+    "competitive": "Konkurrencepræget",
+    "livestream": "Livestream",
+    "battle-pass": "Kamp Pas",
+    "specials": "Særtilbud",
+    "update": "Opdater",
+    "other": "Andet"
+  },
+  "live": "Live",
+  "status": {
+    "starts": "Starter {when}",
+    "ends": "Slutter {when}",
+    "ended": "Afsluttet {when}",
+    "lands": "Ankommer {when}",
+    "landed": "Ankom {when}"
+  },
+  "read-the-news": "Få mere at vide",
+  "remind-me": "Få en påmindelse på Discord"
+}

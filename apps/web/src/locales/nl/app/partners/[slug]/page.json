@@ -13,5 +13,6 @@
   "offline": "Offline scherm",
   "offline-hint": "Wordt op je kanaal getoond wanneer je niet streamt.",
   "offline-qr": "Offline scherm met QR-code",
-  "offline-qr-hint": "Dezelfde met een scanbare QR-code. Beperk deze tot dit scherm, want in de videostream maakt compressie een QR-code onleesbaar."
+  "offline-qr-hint": "Dezelfde met een scanbare QR-code. Beperk deze tot dit scherm, want in de videostream maakt compressie een QR-code onleesbaar.",
+  "og-subtitle": "Stream-overlay, paneel en offline scherm"
 }

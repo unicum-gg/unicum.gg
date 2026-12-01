@@ -4,6 +4,7 @@
     "leaderboards": "لوحات الترتيب",
     "tanks": "دبابات",
     "maps": "خرائط",
+    "game": "اللعبة",
     "integrations": "عمليات التكامل",
     "project": "المشروع"
   },
@@ -19,8 +20,14 @@
     "support": "ادعمنا",
     "source": "الشفرة المصدرية",
     "status": "حالة",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "تقويم الفعاليات"
   },
   "disclaimer": "غير تابع لـ Wargaming",
-  "cookies": "إدارة ملفات تعريف الارتباط"
+  "cookies": "إدارة ملفات تعريف الارتباط",
+  "legal": {
+    "company": "إشعار قانوني",
+    "privacy": "الخصوصية",
+    "terms": "المصطلحات"
+  }
 }

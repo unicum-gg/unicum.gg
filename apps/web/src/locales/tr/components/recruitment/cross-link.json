@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Klanınız için oyuncu mu arıyorsunuz?",
+    "body": "Aktif oyuncuları, klanınıza ne kadar uygun olduklarına göre sıralanmış şekilde görün."
+  },
+  "player": {
+    "title": "Siz de bir klan mı arıyorsunuz?",
+    "body": "Yer açığı olan klanları, size ne kadar uygun olduklarına göre sıralanmış şekilde görün."
+  }
+}

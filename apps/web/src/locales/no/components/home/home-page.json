@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Vurderingsskala"
   },
+  "replays": {
+    "title": "Repriser",
+    "heading": "Se kampene dine på nytt",
+    "description": "Hver kamp spillerne deler, kommer med sin fullstendige rapport, hva hver stridsvogn hadde montert og en replay du kan se i nettleseren. Installer modden vår for å dele din når hver kamp slutter.",
+    "browse": "Bla gjennom replays",
+    "mod": "Last ned modden"
+  },
   "community": {
     "title": "Bli med i fellesskapet",
     "heading": "Koble deg til WoT-spillere",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Dette finner du her",
-    "profiles": {
-      "title": "Spillerprofiler",
-      "description": "Detaljert statistikk med samlet utvikling samt endringer siste 24 timer, 7 dager og 30 dager, WN7, WN8, WNX og personlig rangering."
+    "replays": {
+      "title": "Repriser",
+      "description": "Alle kamper spillere deler, med hele rapporten, utrustningen til hvert kjøretøy og en reprise du kan se i nettleseren."
+    },
+    "players": {
+      "title": "Spillere",
+      "description": "Hver modus i sin egen fane, 24 timer, 7 dager og 30 dager mot karrieren, Merker for utmerkelse og mestring per nivå, WN7, WN8, WNX, PR og WTR."
     },
     "clans": {
-      "title": "Klansider",
-      "description": "Medlemstabell med rangeringer, nylig aktivitetsstrøm, beskrivelse og klanmetadata."
+      "title": "Klaner",
+      "description": "Medlemmer og rangeringene deres, Festning og Klankriger, hver klan en spiller har vært med i, og turneringene klanen har spilt."
     },
-    "history": {
-      "title": "Klanhistorikk",
-      "description": "Full tidslinje over hver klan en spiller har vært medlem av, med roller og datoer."
+    "tanks": {
+      "title": "Kjøretøy",
+      "description": "Fullstendige egenskaper, 3D-panseret, hva spillere faktisk utstyrer, endringene i hver oppdatering og fellesskapets vurdering."
     },
-    "live": {
-      "title": "Direkteoppdateringer",
-      "description": "Sporede spillere oppdateres i bakgrunnen hver 24. time via systemet vårt for øyeblikksbilder."
+    "maps": {
+      "title": "Kart",
+      "description": "Alle kart, også de som er tatt ut av spillet, med startposisjonene og basene deres, hvordan de har endret seg i hver oppdatering siden 2012, og taktikkvideoer."
     },
     "leaderboards": {
       "title": "Rangeringer",
-      "description": "Topp spillere (24 timer, 7 dager, totalt) og topp klaner rangert etter WNX, beregnet fra øyeblikksbildene våre."
+      "description": "I løpet av 24 timer, 7 dager, 30 dager eller hele karrieren, etter nivå, språk og for 3 Marks, Onslaught, Manøvrer og Ødeleggelse."
     },
-    "open-source": {
-      "title": "Åpen kildekode · AGPL",
-      "description": "Koden er på GitHub. Se gjennom, lag en fork og bidra. Ingen annonser, bare valgfri analyse."
+    "tournaments": {
+      "title": "Turneringer og servere",
+      "description": "Turneringsarkivet, søkbart etter spiller, og befolkningen på hver server siden vi begynte å registrere den."
+    },
+    "tools": {
+      "title": "Mod, bot og API",
+      "description": "Spillmodden som deler kampene dine, Discord-boten, det offentlige API-et og MCP-serveren, alt gratis. Åpen kildekode (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Kom raskt i gang",
-    "search": {
-      "title": "🔍 Søk etter spillere eller klaner",
-      "description": "Trykk {shortcut} for å åpne søket, og skriv deretter et kallenavn eller en klan-tag."
-    },
-    "region": {
-      "title": "🌍 Bytt region",
-      "description": "Bruk {selector}-velgeren i navigasjonsfeltet. Rangeringene oppdateres tilsvarende."
-    },
-    "leaderboards": {
-      "title": "🏆 Utforsk rangeringer",
-      "description": "Topp spillere (24 timer, 7 dager, totalt) og topp klaner rangert etter gjennomsnittlig WNX, beregnet fra øyeblikksbildene våre."
-    },
-    "colors": {
-      "title": "📊 Les fargene",
-      "description": "WR, WN7, WN8 og WNX bruker de samme nivåfargene (oransje → grønn → cyan → lilla). Se skalaen over."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Utvalgt på"
 }

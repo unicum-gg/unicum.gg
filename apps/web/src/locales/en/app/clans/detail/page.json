@@ -11,6 +11,10 @@
     "title": "[{tag}] {name} clan wars stats ({region})",
     "description": "{name} [{tag}] clan wars performance on {region}: per-member ratings, battles and win rate across the global map campaigns."
   },
+  "onslaught": {
+    "title": "[{tag}] {name} {onslaught} standings ({region})",
+    "description": "{name} [{tag}] in {onslaught} on {region}: the clan’s place among the clans of each season’s ranked board, and its players who reached the top ranks."
+  },
   "maneuvers": {
     "title": "[{tag}] {name} {maneuvers} standings ({region})",
     "description": "{name} [{tag}] in {maneuvers} on {region}: the clan’s place and Fame Points, its climb through the edition, and its members on the player board."

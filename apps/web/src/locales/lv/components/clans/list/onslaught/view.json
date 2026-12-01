@@ -1,0 +1,17 @@
+{
+  "heading": "Top klani režīmā <accent>{mode}</accent>",
+  "intro": "Wargaming ranžē tikai {mode} spēlētājus. Šī tabula apkopo {region} klasifikāciju pēc klaniem: katrs spēlētājs tiek uzskaitīts pie klana, kuru viņš pārstāvēja sezonas tabulā.",
+  "board": "{count} klani ar ranžētu spēlētāju",
+  "coverage": "{inClan} no {ranked} ranžētajiem spēlētājiem sezonu spēlēja klanā.",
+  "empty": "Neviens spēlētājs šīs sezonas tabulā to nespēlēja klanā.",
+  "no-season": "Šim serverim vēl nav reģistrēta neviena sezona.",
+  "place": "#",
+  "clan": "Klans",
+  "ranked": "Ranga spēlētāji",
+  "ranked-hint": "Klana spēlētāji sezonas tabulā, {legend} un {champion} kopā. Tabula ierindo klanus pēc šī rādītāja, pēc tam pēc tā, cik no viņiem ir {legend}.",
+  "avg-rating": "Vid. reitinga punkti",
+  "avg-rating-hint": "Klana ranžēto spēlētāju vidējie vērtējuma punkti.",
+  "battles": "Kaujas",
+  "best-player": "Labākais spēlētājs",
+  "no-match": "Neviens tabulas klans neatbilst šiem filtriem."
+}

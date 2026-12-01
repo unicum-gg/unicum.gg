@@ -1,5 +1,6 @@
 import React from "react"
 
+import { HeadLabel } from "@/components/head-label"
 import { ScrollRail } from "@/components/scroll-rail"
 import { cn } from "@/lib/utils"
 
@@ -83,7 +84,11 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+function TableHead({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
@@ -92,12 +97,23 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
       // longer: "Rating points" is "Points de classement" in French, half again
       // as wide, and without this it was drawn straight over the numbers beside
       // it. The heading gives way, not the layout.
+      //
+      // `whitespace-nowrap` because a heading on two lines makes every row of
+      // its table read as misaligned, and it kept happening one table at a
+      // time ("Battles 30d", "Last battle"...) because holding a heading to one
+      // line was each table's job. It is this primitive's now.
       className={cn(
-        "overflow-hidden p-2 font-medium text-foreground first:ps-0",
+        "overflow-hidden p-2 font-medium whitespace-nowrap text-foreground first:ps-0",
         className,
       )}
       {...props}
-    />
+    >
+      {/* A heading that is plain text is cut with an ellipsis rather than
+          wrapped, and read whole in the tooltip (with its glossary definition
+          when it has one). A heading that is a component (a sort button, a
+          gated label) brings its own. */}
+      {typeof children === "string" ? <HeadLabel label={children} /> : children}
+    </th>
   )
 }
 

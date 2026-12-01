@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Zoek een <accent>clan</accent> die bij je past",
+    "language": "Zoek een <accent>clan</accent> die {language} spreekt en bij je past"
+  },
+  "intro": {
+    "all": "{region}-clans met ruimte voor nog één speler, beschreven door de leden die eigenlijk spelen. Meld je aan en ze worden gerangschikt op hoe goed ze bij je passen.",
+    "language": "{region}-clans die aangeven {language} te spreken en ruimte hebben voor nog één speler, beschreven door de leden die eigenlijk spelen. Meld je aan en ze worden gerangschikt op hoe goed ze bij je passen."
+  },
+  "board": {
+    "all": "{count} clans met ruimte",
+    "language": "{count} {language}-clans met ruimte"
+  },
+  "method": {
+    "listed": "Als je niet bent aangemeld, bevat de lijst de clans onder de limiet van 100 leden met minstens {active} actieve leden, gerangschikt op hun mediane beoordeling. Als je bent aangemeld, wordt de lijst gerangschikt voor je eigen account, zijn kleinere actieve clans ook inbegrepen en blijft je huidige clan weg."
+  }
+}

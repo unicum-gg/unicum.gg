@@ -1,0 +1,12 @@
+{
+  "sign-in": "Aanmelden met Wargaming",
+  "password": "Je voert je wachtwoord in op de eigen pagina van Wargaming. Wij zien het nooit.",
+  "finder": {
+    "heading": "Welke van deze clans passen bij je?",
+    "description": "Aanmelden en elke clan met ruimte wordt voor je gerangschikt: je beoordeling tegenover de actieve leden, hoeveel jullie elk spelen en de taal die jullie delen."
+  },
+  "clanless": {
+    "heading": "Welke van deze spelers passen bij je clan?",
+    "description": "Aanmelden en elke speler zonder clan wordt voor je clan gerangschikt: hun beoordeling tegenover je actieve leden, hoeveel ze spelen en de taal die jullie delen."
+  }
+}

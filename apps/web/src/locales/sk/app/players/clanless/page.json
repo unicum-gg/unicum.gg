@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Hráči bez klanu vo World of Tanks z regiónu {region}",
+    "description": "{name} uvádza každého aktívneho hráča z regiónu {region} bez klanu a hodnotí ich podľa toho, ako dobre sa hodia k vášmu klanu: podľa hodnotenia, rytmu a jazyka.",
+    "og-title": "Hráči bez klanu"
+  },
+  "language": {
+    "title": "Hráči s jazykom {language} bez klanu z regiónu {region}",
+    "description": "{name} uvádza každého aktívneho hráča z regiónu {region} bez klanu, ktorého minulé klany používali jazyk {language}, a hodnotí ich podľa toho, ako dobre sa hodia k vášmu klanu.",
+    "og-title": "Hráči s jazykom {language} bez klanu"
+  },
+  "og-subtitle": "Hráči z regiónu {region} pre váš klan"
+}

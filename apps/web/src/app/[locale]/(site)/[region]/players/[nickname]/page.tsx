@@ -13,11 +13,15 @@ import {
   playerViewHref,
 } from "@/components/players/detail/tabs";
 import { PlayerProfile } from "@/components/players/detail/view";
-import { archivedModeRecord } from "@/components/players/detail/overview/mode-tank-view";
+import {
+  archivedModeRecord,
+  hasPlayedMode,
+} from "@/components/players/detail/overview/mode-tank-view";
 import { AccountLockedView } from "@/components/players/detail/account-locked";
 import type { PlayerTournamentRecord } from "@/components/players/detail/tournaments/row";
 import type { PlayerOnslaughtData } from "@/components/players/detail/onslaught";
 import type { PlayerManeuversData } from "@/components/players/detail/maneuvers";
+import type { PlayerSkirmishData } from "@/components/players/detail/overview/skirmish-tiers";
 import type { PlayerBattlesPayload } from "@/components/players/detail/overview/battles";
 import type { PlayerBattleEncounters } from "@unicum.gg/core/battles/met";
 import type { PlayerModeEconomy } from "@unicum.gg/shared";
@@ -42,7 +46,7 @@ import {
   type PlayerSession,
   type PlayerTankRecord,
   DEFAULT_TANK_BATTLE_MODE,
-  type PlayerTanksPayload,
+  type PlayerTanksColumnsPayload,
   type StoredPlayerLoadout,
 } from "@unicum.gg/shared";
 import { type Region, isRegion } from "@unicum.gg/wargaming";
@@ -54,6 +58,10 @@ const PCT_FORMAT = {
   maximumFractionDigits: 1,
 } as const;
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
+
+// The profiles Google is shown (see `googleNoIndex` in `playerMetadata`).
+const GOOGLE_MIN_BATTLES = 1000;
+const GOOGLE_MAX_IDLE_MS = 365 * 24 * 60 * 60 * 1000;
 
 // The page consumes its own public API through the SDK: one metric-agnostic
 // payload (liftDrag + ratingHistory carry all three metrics), the same
@@ -199,7 +207,7 @@ export async function playerMetadata(
       }),
       ogImage: `/api/og/${region}/players/${encodeURIComponent(decoded)}`,
       canonical: playerViewHref(ROUTES.PLAYER(region, decoded), view),
-      googleIndexDefaultLocaleOnly: true,
+      googleNoIndex: true,
     });
   }
 
@@ -216,12 +224,12 @@ export async function playerMetadata(
       }),
       ogImage: `/api/og/${region}/players/${encodeURIComponent(decoded)}`,
       canonical: playerViewHref(ROUTES.PLAYER(region, decoded), view),
-      googleIndexDefaultLocaleOnly: true,
+      googleNoIndex: true,
     });
   }
 
-  // The medal cabinet is kept out of the index. Not because it is a tab —
-  // Tanks and Value are indexed and should be — but because of what is
+  // The medal cabinet is kept out of the index. Not because it is a tab (Value
+  // is indexed, and Tanks too outside Google) but because of what is
   // actually on it: ~126 of the player's own counts against 510 catalogue
   // entries whose names, descriptions and conditions are byte-identical on
   // every player's page. Indexed across 2M profiles that is ~250 KB of the
@@ -238,19 +246,35 @@ export async function playerMetadata(
   // a battle shared, and their tab is an offer to install the mod, the same
   // across two million profiles.
   //
-  // The Maneuvers tab likewise when the event never ranked them: most accounts
-  // play no Stronghold event, and their tab is the same empty line across two
-  // million profiles. Same call the page makes, so it is deduped in the render.
+  // Any mode tab likewise when the account never played the mode: the nav
+  // no longer offers it, but the segment still resolves for a shared link, and
+  // its body is the same empty line across two million profiles. Same check
+  // the nav uses (`hasPlayedMode`), so a tab that exists is a page indexed.
   const noIndex =
     view.section === PlayerSection.Achievements ||
     (view.section === PlayerSection.Battles && !detail.battleCount) ||
-    (view.mode === PlayerMode.Maneuvers &&
-      !(await unicum
-        .region(region)
-        .players(decoded)
-        .maneuvers()
-        .then((r) => r.current != null || r.editions.length > 0)
-        .catch(() => false)));
+    (view.section === PlayerSection.Overview &&
+      !hasPlayedMode(detail, view.mode));
+
+  // Google alone is kept off the profiles with too little on them, and off the
+  // Tanks tab of every profile (see `googleNoIndex`). Bing and the AI crawlers
+  // read none of it and keep every page.
+  //
+  // The floor was measured on the three regions on 2026-11-26: 1,000 battles
+  // and a battle inside the last year keeps ~1.35M of the ~2.97M accounts
+  // (EU 1.15M of 2.34M, NA 109K of 359K, Asia 93K of 267K). Below it a profile
+  // is a handful of numbers on the same template as every other, which is what
+  // Google had read the whole site as: five pages indexed of 185K it knew.
+  //
+  // The Tanks tab is the profile's vehicle list a second time, and the
+  // per-vehicle records under it follow it (their own page sets the same flag).
+  const lastBattleAt = detail.player.lastBattleAt
+    ? new Date(detail.player.lastBattleAt).getTime()
+    : 0;
+  const googleNoIndex =
+    view.section === PlayerSection.Tanks ||
+    detail.current.battles < GOOGLE_MIN_BATTLES ||
+    Date.now() - lastBattleAt > GOOGLE_MAX_IDLE_MS;
 
   const { current } = detail;
   const copy = viewCopy(
@@ -271,6 +295,7 @@ export async function playerMetadata(
     ogImage: `/api/og/${region}/players/${encodeURIComponent(decoded)}`,
     canonical: playerViewHref(ROUTES.PLAYER(region, decoded), view),
     googleIndexDefaultLocaleOnly: true,
+    googleNoIndex,
     noIndex,
   });
 }
@@ -442,7 +467,7 @@ async function PlayerProfileServer({
   // demand. Server-render it only for a `?section=tanks` deep-link (SEO /
   // crawlers); with the static section default it is normally null, so the
   // client loads it lazily when the section is first opened.
-  const initialTanks: PlayerTanksPayload | null =
+  const initialTanks: PlayerTanksColumnsPayload | null =
     section === PlayerSection.Tanks
       ? ((await unicum
           .region(region)
@@ -450,7 +475,7 @@ async function PlayerProfileServer({
           // The mode the tab opens on, so the server renders the table the
           // client is about to want rather than one it would immediately
           // refetch. There is no overall view; see `DEFAULT_TANK_BATTLE_MODE`.
-          .tanks(DEFAULT_TANK_BATTLE_MODE)) as unknown as PlayerTanksPayload)
+          .tanks({ mode: DEFAULT_TANK_BATTLE_MODE })) as unknown as PlayerTanksColumnsPayload)
       : null;
   // Same treatment for the medal cabinet: server-rendered when the visitor
   // landed straight on `/achievements`, so a crawler (and the first paint) get
@@ -513,6 +538,15 @@ async function PlayerProfileServer({
           .players(decoded)
           .maneuvers()
           .then((r) => r as unknown as PlayerManeuversData)
+          .catch(() => null)
+      : null;
+  // And for the Skirmishes by tier, caught for the same reason.
+  const initialSkirmish: PlayerSkirmishData | null =
+    mode === PlayerMode.Skirmish
+      ? await unicum
+          .region(region)
+          .players(decoded)
+          .skirmish()
           .catch(() => null)
       : null;
   const initialSessions: PlayerSession[] | null =
@@ -617,6 +651,7 @@ async function PlayerProfileServer({
         initialTournaments={initialTournaments}
         initialOnslaught={initialOnslaught}
         initialManeuvers={initialManeuvers}
+        initialSkirmish={initialSkirmish}
         initialBattles={initialBattles}
         initialEncounters={initialEncounters}
         initialEconomy={initialEconomy}

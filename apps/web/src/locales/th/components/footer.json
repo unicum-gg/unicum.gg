@@ -4,6 +4,7 @@
     "leaderboards": "ตารางคะแนน",
     "tanks": "รถถัง",
     "maps": "แผนที่",
+    "game": "เกม",
     "integrations": "การเชื่อมต่อ",
     "project": "โปรเจกต์"
   },
@@ -19,8 +20,14 @@
     "support": "สนับสนุนเรา",
     "source": "ซอร์สโค้ด",
     "status": "สถานะ",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "ปฏิทินกิจกรรม"
   },
   "disclaimer": "ไม่มีส่วนเกี่ยวข้องกับ Wargaming",
-  "cookies": "จัดการคุกกี้"
+  "cookies": "จัดการคุกกี้",
+  "legal": {
+    "company": "ประกาศทางกฎหมาย",
+    "privacy": "ความเป็นส่วนตัว",
+    "terms": "คำศัพท์"
+  }
 }

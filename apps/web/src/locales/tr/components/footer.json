@@ -4,6 +4,7 @@
     "leaderboards": "Liderlik tabloları",
     "tanks": "Tanklar",
     "maps": "Haritalar",
+    "game": "Oyun",
     "integrations": "Entegrasyonlar",
     "project": "Proje"
   },
@@ -19,8 +20,14 @@
     "support": "Bizi destekle",
     "source": "Kaynak kodu",
     "status": "Durum",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Etkinlik takvimi"
   },
   "disclaimer": "Wargaming ile bağlantılı değildir",
-  "cookies": "Çerezleri yönet"
+  "cookies": "Çerezleri yönet",
+  "legal": {
+    "company": "Yasal bildirim",
+    "privacy": "Gizlilik",
+    "terms": "Terimler"
+  }
 }

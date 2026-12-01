@@ -3,13 +3,17 @@
     "intro": "Samtlige {count} World of Tanks-kamparealer. Filtrér efter camouflage og spiltilstand, og åbn derefter et kort for dets minimap, størrelse samt baseflag og startpositioner pr. spiltilstand.",
     "title": "Alle World of Tanks-kort ({region}), alle kamparealer",
     "description": "Gennemse alle World of Tanks-kort på {region}: minimaps, størrelse, camouflage og understøttede spiltilstande med baseflag og startpositioner for hver spiltilstand.",
-    "heading": "Alle <accent>kort</accent>"
+    "heading": "Alle <accent>kort</accent>",
+    "og-title": "Alle kort",
+    "og-subtitle": "Minikort, baser og spawnpunkter for alle arenaer ({region})"
   },
   "battle-type": {
     "intro": "De {count} World of Tanks-kort, der spilles i {type}, {blurb}. Åbn et kort for dets minimap, størrelse samt baseflag og startpositioner pr. spiltilstand.",
     "title": "World of Tanks {type}-kort ({region}), alle kamparealer i rotationen",
     "description": "Alle World of Tanks-kort i {type}-rotationen på {region}: minimaps, størrelse, camouflage og understøttede spiltilstande med baseflag og startpositioner.",
-    "heading": "{type} <accent>kort</accent>"
+    "heading": "{type} <accent>kort</accent>",
+    "og-title": "Kort til {type}",
+    "og-subtitle": "Minikort, baser og spawnpunkter for alle arenaer ({region})"
   },
   "blurbs": {
     "random": "den almindelige 15-mod-15-rotation",

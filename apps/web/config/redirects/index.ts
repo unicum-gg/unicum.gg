@@ -1,4 +1,4 @@
-import { BattleType } from "@unicum.gg/shared";
+import { BattleType, EVENT_ARENAS, slugifyMapName } from "@unicum.gg/shared";
 import type { NextConfig } from "next";
 
 // The tab definitions themselves, so the legacy-query rules below list the
@@ -8,7 +8,6 @@ import { PLAYER_VIEWS } from "../../src/components/players/detail/tabs";
 import { TANK_DETAIL_TABS } from "../../src/components/tanks/detail/tabs";
 import { TANK_TABS } from "../../src/components/tanks/list/tabs";
 import { legacyQueryRedirects, segmentsOf } from "./legacy-query";
-import { partnerRedirects } from "./partners";
 
 /** The map gallery filters by battle type, which is an enum rather than a tab
  * list, so it is shaped like one to go through the same builder. `all` is the
@@ -16,6 +15,25 @@ import { partnerRedirects } from "./partners";
 const MAP_TYPE_TABS = Object.values(BattleType).map((type) => ({
   segment: type,
 }));
+
+/**
+ * The event arenas folded onto the map they replay, derived rather than listed.
+ *
+ * Until its pack was read, an event's arena was a card of its own named after
+ * its raw id (`/maps/114-czech-fortrush-26` for Black Signal on Pilsen), so
+ * that slug may have been crawled. Generated from the same table that folds the
+ * arena (`EVENT_ARENAS`), so the next event's arenas redirect without a line
+ * added here. The base map's slug is its English name's, which is the arena's
+ * own name by construction: an arena only folds when it is called what its map
+ * is called.
+ */
+function eventVariantRedirects(): [string, string, string][] {
+  return Object.entries(EVENT_ARENAS).flatMap(([id, arena]) =>
+    arena.baseId && arena.battleType
+      ? [[slugifyMapName(id), slugifyMapName(arena.name), arena.battleType]]
+      : [],
+  );
+}
 
 /**
  * The variant pages that were folded into their base map, as permanent
@@ -33,6 +51,7 @@ const mapVariantRedirects = [
   ["nordskar-last-stand", "nordskar", BattleType.LastStand],
   ["siegfried-line-last-stand", "siegfried-line", BattleType.LastStand],
   ["nordskar-story-mode", "nordskar", BattleType.StoryMode],
+  ...eventVariantRedirects(),
 ].flatMap(([from, to, view]) => [
   {
     source: `/:region(eu|na|asia)/maps/${from}`,
@@ -45,6 +64,33 @@ const mapVariantRedirects = [
     permanent: true,
   },
 ]);
+
+/**
+ * The retired arenas taken off the gallery for having neither a name nor a
+ * minimap: event battlefields of 0.9.8 to 1.18 that only the decompiled client
+ * describes, carded under their raw id over an empty square for a day. Nothing
+ * replaces them, so each lands on the gallery rather than on a 404, in the
+ * reader's language: these redirects run before the proxy strips the prefix.
+ */
+const unlistedRetiredMapRedirects = [
+  "102-race", "108-normandy-se20", "111-paris", "112-eiffel-tower",
+  "116-himmelball", "117-canyon-ish", "119-lostcityball", "119-moon-pool",
+  "119-turning-point-if", "120-kharkiv-halloween", "120-moscowball",
+  "122-frozen-land", "122-somme", "123-dalny-gg", "125-highground-v",
+  "126-asia-ravine-ish", "130-anykey-if", "132-abruzzo", "136-kassel",
+].flatMap((slug) =>
+  ["", "/:locale([a-z]{2})"].flatMap((prefix) => {
+    const to = prefix ? "/:locale" : "";
+    return [
+      {
+        source: `${prefix}/:region(eu|na|asia)/maps/${slug}/:tab*`,
+        destination: `${to}/:region/maps`,
+        permanent: true,
+      },
+      { source: `${prefix}/maps/${slug}/:tab*`, destination: `${to}/maps`, permanent: true },
+    ];
+  }),
+);
 
 /**
  * The Steel Hunter rename.
@@ -182,10 +228,11 @@ export const redirects: NextConfig["redirects"] = async () => [
   // one. They are views of their base map now, and the slug is gone with the
   // card, so each old URL keeps its readers by landing on the view it named.
   ...mapVariantRedirects,
+  ...unlistedRetiredMapRedirects,
   ...rampageRenameRedirects,
   ...mrbRemovalRedirects,
-  // Creator vanity URLs (`/remi`). Declared rather than routed so they cannot
-  // shadow a real page: a catch-all `/[slug]` at the root would swallow every
-  // unmatched path on the site.
-  ...partnerRedirects,
+  // Creator vanity URLs (`/remi`) are deliberately NOT here any more. They are
+  // served by `proxy.ts`, which is the only place they can be counted: Next
+  // runs these redirects before the proxy, so an entry here means the proxy
+  // never sees the path. See `@unicum.gg/core/partners`.
 ];

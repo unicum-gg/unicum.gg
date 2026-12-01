@@ -4,10 +4,14 @@
   "link-my-discord": "Liên kết Discord của tôi",
   "linked": {
     "review": "Kết luận về đánh giá của bạn sẽ đến với bạn dưới dạng tin nhắn Discord, miễn là chúng tôi chia sẻ máy chủ với bạn.",
-    "video": "Kết luận về đề xuất của bạn sẽ đến với bạn dưới dạng tin nhắn Discord, miễn là chúng tôi chia sẻ máy chủ với bạn."
+    "video": "Kết luận về đề xuất của bạn sẽ đến với bạn dưới dạng tin nhắn Discord, miễn là chúng tôi chia sẻ máy chủ với bạn.",
+    "comment": "Khi người kiểm duyệt đăng bình luận của bạn, bạn sẽ nhận được một tin nhắn Discord, miễn là chúng tôi chia sẻ máy chủ với bạn.",
+    "notifications": "Các thông báo của bạn cũng sẽ đến với bạn dưới dạng tin nhắn Discord, miễn là chúng tôi chia sẻ máy chủ với bạn."
   },
   "unlinked": {
-    "review": "Không ai sẽ cho bạn biết chuyện gì xảy ra với đánh giá của bạn. Hãy liên kết Discord của bạn và tham gia máy chủ, kết luận sẽ đến dưới dạng một tin nhắn.",
-    "video": "Không ai sẽ cho bạn biết chuyện gì xảy ra với đề xuất của bạn. Hãy liên kết Discord của bạn và tham gia máy chủ, kết luận sẽ đến dưới dạng một tin nhắn."
+    "review": "Khi đánh giá của bạn đã đăng, chuông ở đầu trang sẽ cho bạn biết. Liên kết Discord của bạn, qua đó bạn cũng được thêm vào máy chủ của chúng tôi, và bạn cũng sẽ nhận được thông báo đó dưới dạng tin nhắn.",
+    "video": "Không ai sẽ cho bạn biết chuyện gì xảy ra với đề xuất của bạn. Liên kết Discord của bạn, thao tác này cũng thêm bạn vào máy chủ của chúng tôi, và kết luận sẽ đến dưới dạng tin nhắn.",
+    "comment": "Khi bình luận của bạn đã đăng, và bất cứ khi nào ai đó bình luận về một trong các bản phát lại của bạn, chuông ở đầu trang sẽ cho bạn biết. Liên kết Discord của bạn, qua đó bạn cũng được thêm vào máy chủ của chúng tôi, và bạn cũng sẽ nhận được thông báo đó dưới dạng tin nhắn.",
+    "notifications": "Nhận những thông báo này dưới dạng tin nhắn Discord dù bạn ở đâu. Liên kết Discord của bạn, qua đó bạn cũng được thêm vào máy chủ của chúng tôi."
   }
 }

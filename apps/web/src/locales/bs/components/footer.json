@@ -4,6 +4,7 @@
     "leaderboards": "Ljestvice",
     "tanks": "Oklopna vozila",
     "maps": "Mape",
+    "game": "Igra",
     "integrations": "Integracije",
     "project": "Projekt"
   },
@@ -19,8 +20,14 @@
     "support": "Podržite nas",
     "source": "Izvorni kod",
     "status": "Status",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Kalendar događaja"
   },
   "disclaimer": "Nije povezano s Wargamingom",
-  "cookies": "Upravljaj kolačićima"
+  "cookies": "Upravljaj kolačićima",
+  "legal": {
+    "company": "Pravna obavijest",
+    "privacy": "Privatnost",
+    "terms": "Pojmovi"
+  }
 }

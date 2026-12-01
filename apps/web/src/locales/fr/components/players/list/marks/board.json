@@ -1,7 +1,8 @@
 {
   "tier": "Rang {tier}",
-  "read": "Lecture du garage",
+  "read": "Véhicules",
   "empty": "Aucun joueur dans ce classement pour le moment.",
   "no-match": "Aucun joueur ne correspond au filtre actuel.",
-  "read-at": "Lecture du garage {when}"
+  "read-at": "Marques lues {when}",
+  "read-hint": "Nombre de marques lues sur les véhicules de ce compte. 80 canons avec trois marques sur 100 en disent plus que 80 sur 900."
 }

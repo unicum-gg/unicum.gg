@@ -9,6 +9,8 @@
     "clan_wars": "Klan ratovi",
     "waffentrager": "Waffenträger",
     "last_stand": "Posljednji otpor",
+    "mapbox": "Mapa",
+    "black_signal": "Crni signal",
     "arcade": "Arkadni režim",
     "story_mode": "Režim priče",
     "training": "Trening"
@@ -132,8 +134,8 @@
   },
   "onslaught-tiers": {
     "iron": "željezo",
-    "bronze": "bronza",
-    "silver": "srebro",
+    "bronze": "Bronza",
+    "silver": "Srebro",
     "gold": "Zlato",
     "champion": "Šampion",
     "legend": "Legenda",

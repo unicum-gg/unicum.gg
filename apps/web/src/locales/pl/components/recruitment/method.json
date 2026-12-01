@@ -1,0 +1,9 @@
+{
+  "title": "Jak mierzone jest dopasowanie",
+  "active": "Klan jest opisywany wyłącznie na podstawie aktywnych członków, czyli tych, którzy stoczyli co najmniej {battles} bitew w ciągu ostatnich 30 dni, a nigdy na podstawie całego składu. Konta, które przestały grać wiele lat temu, nie należą do osób, z którymi rekrut będzie grać. Każda liczba to mediana tych członków.",
+  "level": "Klasyfikacja ({weight}): jak bliska jest ocena gracza medianie klanu, według oceny wybranej w menu. Taka sama ocena daje najwyższy wynik, różnica 20% nadal daje dobry wynik, a dwukrotnie wyższa lub o połowę niższa ocena daje wynik bliski zeru, w obu kierunkach.",
+  "activity": "Rytm ({weight}): jak bliska jest liczba bitew gracza z ostatnich 30 dni liczbie bitew klanu. Jest znacznie bardziej wyrozumiały niż klasyfikacja, ponieważ granie o połowę mniej niż klan nadal oznacza granie razem z nim.",
+  "language": "Język ({weight}): czy obie strony posługują się wspólnym językiem. Języki klanu to te, które klan deklaruje, a języki gracza są wywnioskowane na podstawie klanów, w których wcześniej był. Gracz, który nigdy nie był w klanie, nie jest uznawany ani za dopasowanie, ani za brak dopasowania.",
+  "freshness": "Listy są przebudowywane co godzinę na podstawie kont i składów śledzonych przez tę stronę. Ranking według dopasowania jest zawsze tworzony dla konta, na które jesteś zalogowany, a nigdy dla kogokolwiek innego.",
+  "gate": "Ocena jest również mnożnikiem dwóch pozostałych wartości. Klan znacznie różniący się poziomem od gracza otrzymuje wynik bliski zeru, niezależnie od tego, jak dobrze pasują jego rytm i język."
+}

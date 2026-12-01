@@ -1,0 +1,6 @@
+{
+  "day": "Zadnjih 24h",
+  "days": "Poslednjih {count} d",
+  "battle": "Posljednja bitka",
+  "battles": "{count} bitke"
+}

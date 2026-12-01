@@ -6,8 +6,10 @@ import {
   playersByRegion,
   playerClanHistoryByRegion,
   scoreLanguageStints,
+  withSpokenLanguages,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import { readSpokenLanguages } from "@unicum.gg/core/languages/spoken";
 import type { Region } from "@unicum.gg/wargaming";
 
 /**
@@ -86,9 +88,13 @@ export async function recomputeMarksLanguages(
     byAccount.set(accountId, stints);
   }
 
+  // The languages supporters chose are added on top, for the accounts with no
+  // clan history as much as for the others.
+  const spoken = await readSpokenLanguages(region);
   const values: Array<{ accountId: number; languages: string[] }> = [];
-  for (const [accountId, stints] of byAccount) {
-    const languages = scoreLanguageStints(stints);
+  for (const accountId of new Set([...byAccount.keys(), ...spoken.keys()])) {
+    const inferred = scoreLanguageStints(byAccount.get(accountId) ?? []);
+    const languages = withSpokenLanguages(inferred, spoken.get(accountId));
     if (languages.length > 0) values.push({ accountId, languages });
   }
   if (values.length === 0) return 0;

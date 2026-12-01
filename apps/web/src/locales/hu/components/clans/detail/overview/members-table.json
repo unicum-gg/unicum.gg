@@ -9,5 +9,7 @@
   "wr": "WR",
   "wnx": "WNX",
   "pr": "PR",
-  "wtr": "WTR"
+  "wtr": "WTR",
+  "days-in-clan": "Klánban töltött napok",
+  "no-match": "Egyetlen tag sem felel meg ezeknek a szűrőknek."
 }

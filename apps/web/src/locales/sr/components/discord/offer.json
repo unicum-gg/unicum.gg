@@ -1,0 +1,39 @@
+{
+  "add-bot": "Dodaj bota na svoj сервер",
+  "example": "Primer",
+  "join": "Pridruži se Discordu",
+  "link": "Poveži moj Discord",
+  "own-profile": {
+    "description": "Poveži svoj Discord i dodaćemo te na naš сервер pod tvojim imenom u igri, sa ulogom sa tvog servera. /player i /clan tamo takođe daju odgovor.",
+    "heading": "Budi {name} na našem Discordu"
+  },
+  "player": {
+    "description": "/player и /clan одговарају директно на Discordu, а свако појачање и слабљење из сваког ажурирања тамо је објављено истог дана када тенкови стигну.",
+    "heading": "Potraži bilo kog igrača na Discordu"
+  },
+  "preview": {
+    "invocation": "Korišćeno je /player {name}",
+    "tank-description": "Najviši nivo prvi.",
+    "tank-title": "Osveži 2.4.2 · 50 vozila promenjeno",
+    "starts": "Почиње",
+    "ends": "Истиче",
+    "map-title": "Ažuriranje 2.4.2 · 6 mapa promenjeno"
+  },
+  "tank": {
+    "description": "Svako ažuriranje i svaki Zajednički test objavljeni su na #tank-changes istog dana kada тенкови stignu, укључено и {tank}. Preuzmi ulogu Tenajk promene da bi dobio obaveštenje.",
+    "heading": "Saznaj za sledeće pojačanje ili slabljenje vozila {tank} na Discordu"
+  },
+  "events": {
+    "heading": "Добијте сваки догађај на Discord-у",
+    "description": "Сваки званични догађај, распродаја и ажурирање објављују се на #events и додају на картицу Догађаји сервера, па вас Discord подсећа када почињу. Преузмите улогу Догађаји да бисте добијали обавештења."
+  },
+  "follow": "Prati {channel} sa svog servera",
+  "tank-changes": {
+    "heading": "Dobijaj svako poboljšanje i oslabljivanje na Discordu",
+    "description": "Svako ažuriranje i svaki Zajednički test objavljuju se na {channel} istog dana kada izađu. Preuzmi улогу {role} da dobijaš obaveštenja ili prati kanal sa servera svog klana."
+  },
+  "map-changes": {
+    "heading": "Dobijaj svaku promenu mape na Discordu",
+    "description": "Svako ažuriranje i svaki Zajednički test objavljuju se na {channel} istog dana kada izađu. Preuzmi улогу {role} da dobijaš obaveštenja ili prati kanal sa servera svog klana."
+  }
+}

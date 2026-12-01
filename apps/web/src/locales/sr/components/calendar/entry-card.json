@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Догађај",
+    "competitive": "Takmičarski",
+    "livestream": "Strim uživo",
+    "battle-pass": "Bitka Пропусница",
+    "specials": "Specijali",
+    "update": "Osveži",
+    "other": "Drugo"
+  },
+  "live": "Uživo",
+  "status": {
+    "starts": "Почиње {when}",
+    "ends": "Истиче {when}",
+    "ended": "Завршено {when}",
+    "lands": "Слеће {when}",
+    "landed": "Слетело {when}"
+  },
+  "read-the-news": "Saznajte više",
+  "remind-me": "Добијте подсетник на Discord-у"
+}

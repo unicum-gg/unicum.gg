@@ -1,5 +1,5 @@
 {
-  "become-a-supporter": "Bliv bidragyder",
+  "become-a-supporter": "Bliv støttemedlem",
   "community-funded-ad-free": "Fællesskabsfinansieret · Reklamefri",
   "coverage-page": "dækningsside",
   "every-euro-keeps-running-supporters": "Hver euro holder {NAME} kørende: giv et månedligt bidrag, eller giv et engangsbeløb, hvis du snarere ikke vil binde dig til noget. Begge dele tæller på podiet nedenfor, mens mærket på din spillerside og Discord-rollen som bidragyder følger med et månedligt bidrag. Intet er nogensinde låst bagved det, og der vil aldrig være reklamer.",
@@ -12,5 +12,10 @@
   "same-numbers-as": "Præcis de samme tal som {link}.",
   "title": "Støtte {name}",
   "top-supporters": "Top supportere",
-  "where-your-money-goes": "Hvor dine penge går hen"
+  "where-your-money-goes": "Hvor dine penge går hen",
+  "top-clans": "Top klaner",
+  "clans-ranked-by": "Rangliste efter det samlede beløb, der er givet af deres nuværende medlemmer, som tæller deres støtte med for klanen.",
+  "no-clans-yet": "Ingen klan på ranglisten endnu. Tæl din støtte med for din klan for at få den her.",
+  "clan-supporters-one": "{count} bidragyder",
+  "clan-supporters": "{count} bidragydere"
 }

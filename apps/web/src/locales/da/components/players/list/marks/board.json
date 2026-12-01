@@ -1,7 +1,8 @@
 {
   "tier": "Niveau {tier}",
-  "read": "Garage læst",
+  "read": "Køretøjer",
   "empty": "Ingen spiller på denne rangliste endnu.",
   "no-match": "Ingen spiller matcher det nuværende filter.",
-  "read-at": "Garage læst {when}"
+  "read-at": "Mærker læst {when}",
+  "read-hint": "Hvor mange af denne kontos køretøjer vi har læst mærkerne for. 80 kanoner med tre mærker ud af 100 siger mere end 80 ud af 900."
 }

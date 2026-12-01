@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Jucători activi <accent>fără clan</accent>",
+    "language": "Jucători {language} <accent>fără clan</accent>"
+  },
+  "intro": {
+    "all": "Jucători din {region} care joacă în fiecare săptămână și nu aparțin niciunui clan. Conectează-te pentru a-i vedea clasat după cât de bine se potrivesc clanului tău.",
+    "language": "Jucători din {region} fără clan, ale căror clanuri anterioare foloseau limba {language}. Conectează-te pentru a-i vedea clasat după cât de bine se potrivesc clanului tău."
+  },
+  "board": {
+    "all": "{count} jucători fără clan",
+    "language": "{count} jucători {language} fără clan"
+  },
+  "method": {
+    "listed": "Lista deține fiecare cont fără clan care are cel puțin {battles} bătălii în total și {recent} în ultimele 30 de zile, plus oricine a ieşit dintr-un clan în ultimele {left} zile și a jucat de atunci. Fără autentificare, lista este clasată după rating. Autentificat, orice membru al unui clan o vede clasată pentru clanul respectiv."
+  }
+}

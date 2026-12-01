@@ -7,6 +7,7 @@ import { clanAddress } from "@unicum.gg/shared";
 import { buildPlayerBadges } from "@/components/entity/badges/player-badges";
 import { BadgeCluster } from "@/components/entity/badges/badge-cluster";
 import { CompareWithButton } from "@/components/players/detail/compare-with-button";
+import { MatchButton } from "@/components/recruitment/match-button";
 import { LanguageFlags } from "@/components/language-flags";
 import { RefreshBeacon, RefreshKind } from "@/components/refresh-beacon";
 import { RelativeTime } from "@/components/relative-time";
@@ -18,6 +19,8 @@ import { LiveBadge } from "@/components/live-badge";
 import { PlayerActionsMenu } from "@/components/players/detail/actions-menu";
 import { PlayerSettingsButton } from "@/components/players/detail/settings-button";
 import { SupporterBadgeState } from "@/components/entity/badges/supporter-badge";
+import { useSupporterTier } from "@/components/entity/badges/supporter-tier";
+import { StyledNickname } from "@/components/entity/name-style";
 import type { ClanStint } from "@unicum.gg/shared";
 import { Interpolate } from "@/components/interpolate";
 import { DateShape } from "@/lib/date-shapes";
@@ -39,6 +42,8 @@ export function PlayerHeader(
         updatedAt: Date;
         currentStint: ClanStint | null;
         inferredLanguages: string[];
+        /** Languages the player added in their settings (a supporter's option). */
+        spokenLanguages: string[];
         supporterBadge: SupporterBadgeState | null;
         verified: boolean;
         tournamentWins: number;
@@ -58,6 +63,15 @@ export function PlayerHeader(
   );
   const { t: tStats } = useStatLabels();
   const formatDate = useDateFormat();
+  // Before the loading branch, as every hook must be: nothing is asked for
+  // until the header knows it is drawing an active supporter.
+  const { kind: supporterKind } = useSupporterTier(
+    !("loading" in props) &&
+      props.supporterBadge === SupporterBadgeState.Active
+      ? props.region
+      : undefined,
+    props.nickname,
+  );
   if ("loading" in props) {
     return <PlayerHeaderSkeleton nickname={props.nickname} />;
   }
@@ -71,6 +85,7 @@ export function PlayerHeader(
     updatedAt,
     currentStint,
     inferredLanguages,
+    spokenLanguages,
     supporterBadge,
     verified,
     tournamentWins,
@@ -81,6 +96,9 @@ export function PlayerHeader(
     onslaughtSeasons,
     twitchLogin,
   } = props;
+  const addedLanguages = spokenLanguages.filter(
+    (lang) => !inferredLanguages.includes(lang),
+  );
 
   // Built by the shared resolver, so the header cannot fall behind the crests
   // the rest of the site draws. It passes the supporter state through rather
@@ -94,6 +112,7 @@ export function PlayerHeader(
     nickname,
     isVerified: verified,
     supporterState: supporterBadge,
+    supporterKind,
     twitchLogin,
     tournamentWins,
     tournamentFeaturedWins,
@@ -109,7 +128,12 @@ export function PlayerHeader(
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3">
           <h1 className="min-w-0 flex-1 font-heading text-2xl font-bold tracking-tight wrap-break-word sm:text-4xl">
-            {nickname}
+            <StyledNickname
+              region={region}
+              nickname={nickname}
+              isSupporter={supporterBadge === SupporterBadgeState.Active}
+              animated
+            />
             {badges.length > 0 && (
               <span className="ml-2 inline-flex items-center gap-1 align-middle">
                 <BadgeCluster badges={badges} size={24} />
@@ -122,6 +146,7 @@ export function PlayerHeader(
             />
           </h1>
           <CompareWithButton region={region} current={nickname} />
+          <MatchButton region={region} accountId={accountId} />
           {/* Renders nothing on anybody else's profile. */}
           <PlayerSettingsButton region={region} accountId={accountId} />
           <PlayerActionsMenu
@@ -181,12 +206,21 @@ export function PlayerHeader(
               updatedAt={updatedAt}
             />
           </ScrollRail>
-          {inferredLanguages.length > 0 && (
+          {(inferredLanguages.length > 0 || addedLanguages.length > 0) && (
             <div className="flex h-6 shrink-0 items-center self-end sm:h-full sm:self-auto">
               <LanguageFlags
                 languages={inferredLanguages}
                 size="l"
                 source={LanguageSource.Inferred}
+                region={region}
+              />
+              {/* The player's own word, after ours and told apart from it on
+                  hover. A language we inferred anyway keeps its inferred
+                  flag, since both say the same thing. */}
+              <LanguageFlags
+                languages={addedLanguages}
+                size="l"
+                source={LanguageSource.Chosen}
                 region={region}
               />
             </div>

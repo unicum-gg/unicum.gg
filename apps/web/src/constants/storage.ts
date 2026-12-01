@@ -13,6 +13,9 @@ const STORAGE = {
     // answers rather than the vehicle's, which is why they are kept here and
     // not in the shared link.
     VIEWER_PREFS: "unicum.viewer-prefs",
+    // When the owner last answered "not now" to the support ask on their own
+    // profile, as epoch milliseconds.
+    SUPPORT_NUDGE_DISMISSED: "unicum.support-nudge-dismissed",
   },
   // BroadcastChannel names. Same `unicum.*` namespace as the rest: a channel
   // name is shared with every other script on the origin exactly like a storage
@@ -36,7 +39,19 @@ const STORAGE = {
     // NA. The name is shared with `@unicum.gg/core/auth`, which writes it.
     AUTH_REGION: AUTH_REGION_COOKIE,
     RATING: "unicum.rating",
+    // Whether the reader hid the desktop sidebar. A cookie rather than local
+    // storage so the pre-paint script in `components/document` can mirror it
+    // onto `html[data-sidebar]` before the first frame, like the rating.
+    SIDEBAR: "unicum.sidebar",
+    // The sidebar groups the reader folded, space-separated ids. Mirrored onto
+    // `html[data-sidebar-collapsed]` before paint for the same reason.
+    SIDEBAR_COLLAPSED: "unicum.sidebar-collapsed",
     PERIOD: "unicum.period",
+    // The three period columns of the player and clan stats tables, as the
+    // reader set them (`7d,1000b,30d`). The reader's own choice rather than
+    // the page's, so it follows them from one page to the next (see
+    // `StatWindowScope` for what a clan makes of a battle window).
+    STAT_WINDOWS: "unicum.stat-windows",
     // Free-XP pricing prefs shared across the tank page + economics table: the
     // tier you free-XP from, and the XP-to-gold conversion rate (25 normally,
     // 40 during a promo, editable).

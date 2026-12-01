@@ -47,7 +47,8 @@ export async function mapsIndexMetadata(
     locale,
     title: copy.title(regionLabel),
     description: copy.description(regionLabel),
-    ogImage: false,
+    ogTitle: copy.ogTitle,
+    ogSubtitle: copy.ogSubtitle(regionLabel),
     // Points at this tab's own segment so the battle types don't compete.
     canonical: mapsTabHref(ROUTES.MAPS(region), tab),
   });
@@ -86,10 +87,13 @@ export async function renderMapsIndex(
   const { t } = await getTranslation("components/maps/list/copy", locale);
   const { t: tGame } = await getTranslation("game/vocabulary", locale);
   const copy = mapsTabCopy(activeTab, t, tGame);
+  // The intro counts the maps that can be played today; the retired ones have a
+  // section and a count of their own further down.
+  const live = maps.filter((m) => !m.retired);
   const shown =
     activeTab === BATTLE_ALL
-      ? maps.length
-      : maps.filter((m) => m.battleTypes.includes(activeTab)).length;
+      ? live.length
+      : live.filter((m) => m.battleTypes.includes(activeTab)).length;
 
   return (
     <div className="mx-auto w-full max-w-7xl">

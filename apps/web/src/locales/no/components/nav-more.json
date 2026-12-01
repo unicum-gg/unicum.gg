@@ -5,9 +5,17 @@
       "label": "Turneringer",
       "description": "Tablåer, lagoppstillinger og resultater, region for region"
     },
+    "calendar": {
+      "label": "Kalender",
+      "description": "Offisielle hendelser, turneringer og salg, dag for dag"
+    },
     "servers": {
       "label": "Servere",
       "description": "Spillere pålogget nå og over tid"
+    },
+    "badges": {
+      "label": "Merker",
+      "description": "Alle merker en spiller eller klan kan tjene, og hvordan"
     },
     "bot": {
       "label": "Discord bot",
@@ -24,10 +32,6 @@
     "api": {
       "label": "API",
       "description": "Gratis offentlig REST API, ingen nøkkel nødvendig"
-    },
-    "badges": {
-      "label": "Merker",
-      "description": "Alle emblemer en spiller eller klan kan tjene, og hvordan"
     },
     "glossary": {
       "label": "Ordlista",

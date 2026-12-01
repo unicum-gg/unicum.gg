@@ -1,0 +1,9 @@
+{
+  "title": "Så mäts lämpligheten",
+  "active": "En klan beskrivs enbart av sina aktiva medlemmar, de som har minst {battles} strider under de senaste 30 dagarna, aldrig av hela laguppställningen. Konton som slutade spela för flera år sedan är inte de som en rekryt skulle spela med. Varje figur är medianen för dessa medlemmar.",
+  "level": "Rankning ({weight}): hur nära spelarens betyg ligger klanens median, enligt den rankning du valde i menyn. Samma rankning ger högst poäng, 20 % skillnad ger fortfarande bra poäng, medan dubbelt så stark eller hälften så stark ger nästan inga poäng, åt något håll.",
+  "activity": "Speltakt ({weight}): hur nära spelarens antal strider under de senaste 30 dagarna ligger klanens. Den är mycket mer förlåtande än rankningen, eftersom att spela hälften så mycket som en klan fortfarande betyder att spela med den.",
+  "language": "Språk ({weight}): om de två delar ett språk. En klans språk är de språk den anger, en spelares språk härleds från klanerna spelaren tidigare tillhörde, och en spelare som aldrig varit med i en klan räknas varken som match eller missmatch.",
+  "freshness": "Listorna byggs om varje timme utifrån de konton och laguppställningar som den här sidan följer. Placeringen efter lämplighet gäller alltid kontot du är inloggad med, aldrig någon annan.",
+  "gate": "Rankningen multiplicerar också de två andra värdena: en klan långt från spelarens nivå får nästan inga poäng, oavsett hur väl speltakt och språk matchar."
+}

@@ -34,12 +34,19 @@
       "description": "Хто валодае найбольшай колькасцю гармат з трыма знакамі"
     },
     "players-maneuvers": {
+      "label": "Гульцы рэжыму {maneuvers}",
       "description": "Рэйтынгі па ачках славы ў падзеі «Умацаваны раён»"
     },
     "clans-maneuvers": {
+      "label": "Кланы рэжыму {maneuvers}",
       "description": "Рэйтынгі кланаў у падзеі «Умацаваны раён»"
     },
+    "clans-onslaught": {
+      "label": "Кланы рэжыму {onslaught}",
+      "description": "Кланы з найбольшай колькасцю гульцоў у рэйтынгавай табліцы"
+    },
     "players-onslaught": {
+      "label": "Гульцы рэжыму {onslaught}",
       "description": "Рэйтынгавая табліца Наступу"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Топ гульцы",
       "description": "Табліца лідараў гульцоў за ўвесь час"
     },
+    "battles": {
+      "label": "Бої",
+      "description": "Біты і рэплэі, якімі падзяліліся гульцы"
+    },
     "players-rampage": {
       "description": "Хто заняў найвышэйшае месца ў Rampage."
+    },
+    "players-clanless": {
+      "label": "Гульцы без клана",
+      "description": "Актыўныя гульцы, якія шукаюць клан і падыходзяць вашаму"
+    },
+    "clan-finder": {
+      "label": "Пошук клана",
+      "description": "Кланы, дзе ёсць месца для вас, з рэйтынгам паводле адпаведнасці"
     }
   }
 }

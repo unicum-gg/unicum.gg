@@ -3,13 +3,17 @@
     "intro": "Cada uma das {count} arenas de batalha de World of Tanks. Filtre por tipo de camuflagem e modo de jogo, depois abra um mapa para ver o minimapa, o tamanho, as bandeiras das bases e os pontos de aparecimento de cada modo.",
     "title": "Todos os mapas de World of Tanks ({region}), todas as arenas de batalha",
     "description": "Explore todos os mapas de World of Tanks na região {region}: minimapas, tamanho, camuflagem e modos de jogo disponíveis, com bandeiras das bases e pontos de aparecimento para cada modo.",
-    "heading": "Todos os <accent>mapas</accent>"
+    "heading": "Todos os <accent>mapas</accent>",
+    "og-title": "Todos os mapas",
+    "og-subtitle": "Minimapas, bases e pontos de surgimento de cada arena ({region})"
   },
   "battle-type": {
     "intro": "Os {count} mapas de World of Tanks do modo {type}, {blurb}. Abra um mapa para ver o minimapa, o tamanho, as bandeiras das bases e os pontos de aparecimento de cada modo.",
     "title": "Mapas de World of Tanks para o modo {type} ({region}), todas as arenas da rotação",
     "description": "Todos os mapas de World of Tanks na rotação do modo {type} na região {region}: minimapas, tamanho, camuflagem e modos de jogo disponíveis, com bandeiras das bases e pontos de aparecimento.",
-    "heading": "<accent>mapas</accent> {type}"
+    "heading": "<accent>mapas</accent> {type}",
+    "og-title": "Mapas do tipo {type}",
+    "og-subtitle": "Minimapas, bases e pontos de surgimento de cada arena ({region})"
   },
   "blurbs": {
     "random": "a rotação padrão de 15 contra 15",

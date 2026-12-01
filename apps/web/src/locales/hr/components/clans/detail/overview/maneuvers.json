@@ -10,5 +10,6 @@
   "player": "Igrač",
   "fame-points": "Bodovi slave",
   "bonds": "Obveznice",
-  "bonds-hint": "Obveznice koje mjesto zarađuje prema pravilima, s primijenjenim množiteljem klana, ako se igrač borio u bitkama koje se traže"
+  "bonds-hint": "Obveznice koje mjesto zarađuje prema pravilima, s primijenjenim množiteljem klana, ako se igrač borio u bitkama koje se traže",
+  "no-match": "Nijedan igrač klana na ljestvici ne odgovara ovim filtrima."
 }

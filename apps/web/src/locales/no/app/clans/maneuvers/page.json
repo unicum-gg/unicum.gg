@@ -1,4 +1,6 @@
 {
   "title": "Klanrangering i World of Tanks for {maneuvers} ({region})",
-  "description": "{name}: klanrangering i {region} for {maneuvers}, World of Tanks’ tilbakevendende klanhendelse i Festning, rangert etter Berømmelsespoeng, med hvor mange poeng som for øyeblikket kreves for å beholde en belønnet plassering."
+  "description": "{name}: klanrangering i {region} for {maneuvers}, World of Tanks’ tilbakevendende klanhendelse i Festning, rangert etter Berømmelsespoeng, med hvor mange poeng som for øyeblikket kreves for å beholde en belønnet plassering.",
+  "og-title": "Beste klaner i {maneuvers}",
+  "og-subtitle": "Rangering i {region} etter Berømmelsespoeng"
 }

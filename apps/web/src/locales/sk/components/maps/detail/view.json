@@ -2,8 +2,10 @@
   "battle-time": "Čas bitke",
   "camouflage": "Maskovanie {camouflage}",
   "mode": "Mód",
-  "n-random-events": "{count, plural, one {# náhodná udalosť} few {# náhodné udalosti} other {# náhodných udalostí}}",
   "random-events": "Náhodné udalosti",
   "size": "Velikost",
-  "team-size": "Veľkosť tímu"
+  "team-size": "Veľkosť tímu",
+  "retired": "Vyradené",
+  "retired-span": "V hre od aktualizácie {first} do aktualizácie {last}",
+  "retired-single": "V igri iba v aktualizácii {version}"
 }

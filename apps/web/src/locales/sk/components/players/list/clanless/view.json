@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktivno igralci brez <accent>klana</accent>",
+    "language": "{language} igralci brez <accent>klana</accent>"
+  },
+  "intro": {
+    "all": "Igralci iz regije {region}, ki vsak teden igrajo in niso v nobenem klanu. Prijavite se in razvrščeni bodo glede na to, kako dobro ustrezajo vašemu klanu.",
+    "language": "Igralci iz regije {region} brez klana, katerih prejšnji klani so govorili jezik {language}. Prijavite se in razvrščeni bodo glede na to, kako dobro ustrezajo vašemu klanu."
+  },
+  "board": {
+    "all": "{count} igralcev brez klana",
+    "language": "{count} igralcev z jezikom {language} brez klana"
+  },
+  "method": {
+    "listed": "Zoznam má každý účet bez klanu, ktorý má celkom aspoň {battles} bitiek a {recent} za posledných 30 dni, plus kdokoľvek, kto za posledných {left} dni zostáva bez klanu a má odvtedy odohrané bitky. Bez prihlásenia je hodnotený podľa hodnotenia. Po prihlásení každý člen klanu vidí zoznam hodnotený pre tento klan."
+  }
+}

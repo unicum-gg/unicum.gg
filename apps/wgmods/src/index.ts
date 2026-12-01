@@ -10,7 +10,7 @@ import fs from "node:fs";
 import { config } from "./config.js";
 import { ensureLoggedIn, loggedIn, securityTokenExpiry, showLogin, withBrowser } from "./browser.js";
 import { readAllNotes, readRelease, verifySignature } from "./github.js";
-import { addVersion, hasVersion, reviewReport, syncChangeLog } from "./hub.js";
+import { addVersion, cancelReview, hasVersion, hideVersion, missingNotes, reviewReport, syncChangeLog, versionInReview } from "./hub.js";
 import { loginLink, notify } from "./notify.js";
 import { serveRemote, upgradeRemote } from "./remote.js";
 import { readState, updateState } from "./state.js";
@@ -23,6 +23,11 @@ const KEEPALIVE_MS = 6 * 60 * 60 * 1000;
 const EXPIRY_WARNING_S = 48 * 60 * 60;
 // How long a just-opened remote browser is watched for the login to land.
 const LOGIN_WATCH_MS = 20 * 60 * 1000;
+// How old a save must be before its loss is judged. A check five minutes
+// after saving reported 0.10.1 and 0.11.0 kept (2026-12-01) while every pass
+// found them gone again, so the hub is asked on the next pass instead. The
+// floor keeps the publish that follows a pass from judging a seconds-old save.
+const JUDGED_AFTER_MS = 60 * 60 * 1000;
 
 const log = (message: string) => console.log(`[wgmods] ${message}`);
 
@@ -31,6 +36,19 @@ async function publish(tag: string): Promise<void> {
     if (!(await ensureLoggedIn(context))) return "logged-out" as const;
     const release = await readRelease(tag);
     if (await hasVersion(context, release.version)) return "already" as const;
+    // A newer release replaces the one in review rather than waiting behind
+    // it: the hub reviews what it is shown, and a release held for a review
+    // that never comes is never reviewed at all. Cancelled when the hub
+    // allows it, hidden when it refuses (see `cancelReview`).
+    const inReview = await versionInReview(context);
+    if (inReview) {
+      if (await cancelReview(context, inReview.id)) {
+        log(`${tag}: review of ${inReview.version} cancelled to send ${release.version} in its place`);
+      } else {
+        await hideVersion(context, inReview.id);
+        log(`${tag}: ${inReview.version} hidden, the hub refuses to cancel its review`);
+      }
+    }
     const id = await addVersion(context, release);
     log(`${tag}: version ${id} created for client ${release.client}`);
     return "sent" as const;
@@ -45,6 +63,7 @@ async function publish(tag: string): Promise<void> {
   updateState((state) => {
     state.published = tag;
     if (state.pending === tag) delete state.pending;
+    if (state.held === tag) delete state.held;
   });
   await updateChangeLog();
   if (outcome === "sent") {
@@ -54,17 +73,63 @@ async function publish(tag: string): Promise<void> {
   }
 }
 
-/** The mod's change log, brought up to the releases. A failure costs nothing else. */
+/** The mod's change log, brought up to the releases, and said out loud.
+ *
+ * It used to swallow everything: it logged only when it added something and
+ * wrote its failures to the console alone. So a release whose notes never
+ * reached the hub said nothing anywhere, and the only way to find out was to
+ * look at the page. That is what this is for; the publishing itself was never
+ * the part that failed quietly.
+ */
 async function updateChangeLog(): Promise<void> {
   try {
+    const last = readState().notesAdded;
+    if (last && Date.now() - last.at >= JUDGED_AFTER_MS) await keptChangeLog(last.versions);
     const notes = await readAllNotes();
     const { added, moved } = await withBrowser((context) => syncChangeLog(context, notes));
-    if (added.length) log(`change log: added ${added.join(", ")}`);
     if (moved) await notify(`Saving the wgmods change log (${added.join(", ")}) also changed something else on the mod. The previous state is kept in the data volume.`);
+    if (!added.length) {
+      log(`change log: nothing to add, ${notes.length} release(s) read`);
+      return;
+    }
+    log(`change log: added ${added.join(", ")}`);
+    // Asked again on a later pass rather than trusted: see `JUDGED_AFTER_MS`.
+    updateState((state) => {
+      state.notesAdded = { versions: added, at: Date.now() };
+    });
   } catch (error) {
     console.error("[wgmods] updating the change log failed", error);
+    await notify(`The wgmods change log could not be updated: ${reason(error)}`);
   }
 }
+
+/** Whether the hub kept what the previous save added, asked on a later pass. */
+async function keptChangeLog(versions: string[]): Promise<void> {
+  try {
+    const lost = await withBrowser((context) =>
+      missingNotes(context, versions.map((version) => ({ version, body: "" }))),
+    );
+    const said = lost.join(", ");
+    const before = readState().notesLost ?? "";
+    if (said === before) return;
+    updateState((state) => {
+      if (said) state.notesLost = said;
+      else delete state.notesLost;
+    });
+    if (lost.length) {
+      await notify(
+        `wgmods accepted the change log for ${said} and dropped it again before the next pass. ` +
+          `The hub does that while a version is in review; every pass puts it back, and this says so once rather than every six hours.`,
+      );
+    } else if (before) {
+      await notify(`The wgmods change log kept ${versions.join(", ")} until the next pass this time.`);
+    }
+  } catch (error) {
+    console.error("[wgmods] checking the change log failed", error);
+  }
+}
+
+const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 async function alertLoggedOut(detail = ""): Promise<void> {
   if (readState().alerted.loggedOut) return;

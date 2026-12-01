@@ -1,0 +1,12 @@
+{
+  "sign-in": "Přihlásit se pomocí Wargaming",
+  "password": "Heslo zadáváte na vlastní stránce Wargaming. Nikdy ho nevidíme.",
+  "finder": {
+    "heading": "Které z těchto klanů se k vám hodí?",
+    "description": "Přihlaste se a každý klan s volným místem bude hodnocen pro vás: vaše hodnocení proti jeho aktivním členům, kolik každý z vás hraje a jaký jazyk sdílíte."
+  },
+  "clanless": {
+    "heading": "Kteří z těchto hráčů se hodí pro váš klan?",
+    "description": "Přihlaste se a každý hráč bez klanu bude hodnocen pro váš klan: jeho hodnocení proti vašim aktivním členům, kolik hraje a jaký jazyk sdílíte."
+  }
+}

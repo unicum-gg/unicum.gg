@@ -16,6 +16,7 @@ export enum PlayerBoard {
   Onslaught = "onslaught",
   Maneuvers = "maneuvers",
   Marks = "marks",
+  Clanless = "clanless",
 }
 
 /**
@@ -40,6 +41,13 @@ const LANGUAGE_ROUTES = {
   [PlayerBoard.Marks]: {
     all: ROUTES.PLAYERS_MARKS,
     byLanguage: ROUTES.PLAYERS_MARKS_BY_LANGUAGE,
+  },
+  // No strict view: the languages here are inferred, never declared, so
+  // "speaks only this one" is not a claim the board can make.
+  [PlayerBoard.Clanless]: {
+    all: ROUTES.PLAYERS_CLANLESS,
+    byLanguage: (region: Region, language: string) =>
+      ROUTES.PLAYERS_CLANLESS_BY_LANGUAGE(region, language),
   },
 } as const;
 

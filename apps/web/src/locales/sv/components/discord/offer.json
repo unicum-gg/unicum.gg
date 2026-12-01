@@ -1,0 +1,39 @@
+{
+  "add-bot": "Lägg till boten på din server",
+  "example": "Exempel",
+  "join": "Gå med i Discord",
+  "link": "Koppla min Discord",
+  "own-profile": {
+    "description": "Länka din Discord så lägger vi till dig på vår server under ditt namn i spelet, med din roll på servern. /player och /clan svarar där också.",
+    "heading": "Var {name} på vår Discord"
+  },
+  "player": {
+    "description": "/player och /clan svarar direkt i Discord, och varje buff och nerf i varje uppdatering publiceras där samma dag som den släpps.",
+    "heading": "Slå upp valfri spelare från Discord"
+  },
+  "preview": {
+    "invocation": "Någon använder /player {name}",
+    "tank-description": "Högsta nivå först.",
+    "tank-title": "Uppdatering 2.4.2 · 50 fordon förändrade",
+    "starts": "Starter",
+    "ends": "Slutar",
+    "map-title": "Uppdatering 2.4.2 · 6 kartor ändrade"
+  },
+  "tank": {
+    "description": "Varje uppdatering och varje Vanlig Test publiceras i #tank-changes samma dag som den släpps, inklusive {tank}. Ta rollen Tank changes för att bli pingad.",
+    "heading": "Få reda på nästa buff eller nerf för {tank} i Discord"
+  },
+  "events": {
+    "heading": "Få alla evenemang på Discord",
+    "description": "Alla officiella evenemang, reor och uppdateringar publiceras i #events och läggs till på serverns Evenemangsflik, så att Discord påminner dig när de startar. Ta rollen för Evenemang för att bli pingad."
+  },
+  "follow": "Följ {channel} från din server",
+  "tank-changes": {
+    "heading": "Få alla buffar och nerfar i Discord",
+    "description": "Varje uppdatering och varje Vanlig Test publiceras i {channel} samma dag som den släpps. Ta rollen {role} för att få en ping, eller följ kanalen från din klans server."
+  },
+  "map-changes": {
+    "heading": "Få alla kartförändringar i Discord",
+    "description": "Varje uppdatering och varje Vanlig Test publiceras i {channel} samma dag som den släpps. Ta rollen {role} för att få en ping, eller följ kanalen från din klans server."
+  }
+}

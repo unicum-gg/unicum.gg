@@ -1,4 +1,6 @@
 {
   "title": "Classement joueurs de {maneuvers} dans World of Tanks ({region})",
-  "description": "Classement des joueurs {name} {region} pour {maneuvers}, l’événement de Bastion récurrent de World of Tanks, classé selon les Points de renommée, avec le nombre de points actuellement nécessaire pour obtenir une place récompensée."
+  "description": "Classement des joueurs {name} {region} pour {maneuvers}, l’événement de Bastion récurrent de World of Tanks, classé selon les Points de renommée, avec le nombre de points actuellement nécessaire pour obtenir une place récompensée.",
+  "og-title": "Meilleurs joueurs de {maneuvers}",
+  "og-subtitle": "Classement des Points de renommée de {region}"
 }

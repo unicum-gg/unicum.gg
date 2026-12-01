@@ -3,13 +3,17 @@
     "intro": "Katra no {count} World of Tanks kauju arēnām. Filtrē pēc kamuflāžas un spēles režīma, pēc tam atver karti, lai skatītu tās minikarti, izmēru un katra režīma bāzu karogus un sākumpunktus.",
     "title": "Visas World of Tanks kartes ({region}), katra kauju arēna",
     "description": "Pārlūko visas World of Tanks kartes vietnē {region}: minikartes, izmērs, kamuflāža un atbalstītie spēles režīmi, kā arī katra režīma bāzu karogi un sākumpunkti.",
-    "heading": "Visas <accent>kartes</accent>"
+    "heading": "Visas <accent>kartes</accent>",
+    "og-title": "Visas kartes",
+    "og-subtitle": "Katras arēnas minikartes, bāzes un sākumpunkti ({region})"
   },
   "battle-type": {
     "intro": "{count} World of Tanks kartes, kurās spēlē režīmā {type}, {blurb}. Atver karti, lai skatītu tās minikarti, izmēru un katra režīma bāzu karogus un sākumpunktus.",
     "title": "World of Tanks {type} kartes ({region}), katra arēna rotācijā",
     "description": "Katra World of Tanks karte {type} rotācijā vietnē {region}: minikartes, izmērs, kamuflāža un atbalstītie spēles režīmi, kā arī bāzu karogi un sākumpunkti.",
-    "heading": "{type} <accent>kartes</accent>"
+    "heading": "{type} <accent>kartes</accent>",
+    "og-title": "Kartes tipam {type}",
+    "og-subtitle": "Katras arēnas minikartes, bāzes un sākumpunkti ({region})"
   },
   "blurbs": {
     "random": "standarta 15 pret 15 rotācija",

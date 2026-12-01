@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Hodnotiaca škála"
   },
+  "replays": {
+    "title": "Ponovitve",
+    "heading": "Znova si pozrite svoje bitky",
+    "description": "Každá bitka, ktorú hráči zdieľajú, obsahuje úplné poročilo, informácie o tom, čo mal každý tank nameščeno, a záznam, ktorý môžete sledovať v prehliadači. Nainštalujte si náš mod a zdieľajte svoje bitky po ich skončení.",
+    "browse": "Prehľadávať záznamy",
+    "mod": "Prenesi mod"
+  },
   "community": {
     "title": "Zapojte sa do komunity",
     "heading": "Spojte sa s hráčmi WoT",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Čo tu nájdete",
-    "profiles": {
-      "title": "Profily hráčov",
-      "description": "Podrobné štatistiky s celkovými hodnotami a zmenami za 24 h / 7 dní / 30 dní, WN7, WN8, WNX a osobným hodnotením."
+    "replays": {
+      "title": "Ponovitve",
+      "description": "Vsaka bitka, ki jo igralci delijo, z njenim popolnim poročilom, opremo vsakega vozila in ponovitvijo, ki si jo lahko ogledate v brskalniku."
+    },
+    "players": {
+      "title": "Hráči",
+      "description": "Vsak način na svojem zavihku, 24 ur, 7 dni in 30 dni v primerjavi s kariero, Značkami excelence in mojstrstvom po stopnjah, WN7, WN8, WNX, PR in WTR."
     },
     "clans": {
-      "title": "Stránky klanov",
-      "description": "Tabuľka členov s hodnoteniami, prehľadom nedávnej aktivity, opisom a metadátami klanu."
+      "title": "Clany",
+      "description": "Člani in njihove ocene, Pevnost in Klanske vojne, vsak klan, v katerem je bil igralec, ter turnaji, v katerih je klan igral."
     },
-    "history": {
-      "title": "História klanov",
-      "description": "Úplná časová os všetkých klanov, ktorých bol hráč členom, vrátane rolí a dátumov."
+    "tanks": {
+      "title": "Tanky",
+      "description": "Popolne lastnosti, 3D-pancir, kaj igralci pravzaprav vgradijo, spremembe ob vsaki posodobitvi in mnenje skupnosti."
     },
-    "live": {
-      "title": "Priebežné aktualizácie",
-      "description": "Údaje sledovaných hráčov sa prostredníctvom nášho systému snímok aktualizujú na pozadí každých 24 hodín."
+    "maps": {
+      "title": "Mapy",
+      "description": "Vsak zemljevid, tudi umaknjeni, z izhodišči in bazami, kako se je spreminjal z vsako posodobitvijo od leta 2012 ter z videoposnetki taktik."
     },
     "leaderboards": {
       "title": "Rebríčky",
-      "description": "Rebríčky najlepších hráčov (24 h, 7 dní, celé obdobie) a klanov podľa WNX vypočítaného z našich snímok."
+      "description": "V 24 urah, 7 dneh, 30 dneh ali v celotni karieri, po ravni, jeziku ter za 3 Marks, Ofenzivo, Manevre in Rampage."
     },
-    "open-source": {
-      "title": "Otvorený zdrojový kód · AGPL",
-      "description": "Kód nájdete na GitHub. Prezrite si ho, vytvorte fork a prispejte. Bez reklám, analytika len po udelení súhlasu."
+    "tournaments": {
+      "title": "Turnaji in strežniki",
+      "description": "Arhiv turnajev, ki ga lahko iščete po igralcu, in število uporabnikov vsakega strežnika, odkar ga beležimo."
+    },
+    "tools": {
+      "title": "Mod, bot in API",
+      "description": "Mod za igro, ki deli vaše bitke, Discord bot, javni API in strežnik MCP, vse brezplačno. Odprtokodno, AGPL."
     }
   },
-  "quick-start": {
-    "title": "Rýchly začiatok",
-    "search": {
-      "title": "🔍 Vyhľadajte hráčov alebo klany",
-      "description": "Stlačením {shortcut} otvorte vyhľadávanie a potom zadajte prezývku alebo značku klanu."
-    },
-    "region": {
-      "title": "🌍 Zmeňte región",
-      "description": "Použite prepínač {selector} v navigačnom paneli. Rebríčky sa podľa toho aktualizujú."
-    },
-    "leaderboards": {
-      "title": "🏆 Prezrite si rebríčky",
-      "description": "Rebríčky najlepších hráčov (24 h, 7 dní, celé obdobie) a klanov podľa priemerného WNX vypočítaného z našich snímok."
-    },
-    "colors": {
-      "title": "📊 Význam farieb",
-      "description": "WR, WN7, WN8 a WNX používajú rovnaké farby úrovní (oranžová → zelená → azúrová → fialová). Pozrite si stupnicu vyššie."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ÁZIA",
   "featured-on": "Zvýraznené na"
 }

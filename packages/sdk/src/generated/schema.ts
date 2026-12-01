@@ -59,6 +59,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/battles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Battles and replays
+         * @description Every battle whose `.wotreplay` file was archived, whether the unicum.gg mod sent it or a player uploaded it on the site, each drawn from the player who recorded it, which is the one point of view a replay holds: the map, the mode, their vehicle, what they did and what they had fitted, and a 2D replay on the battle's own page. Ranked by the recorder's damage by default, or their assisted damage, experience or kills, or by date (`recent`). Filtered by mode, map and game update on the battle, and by vehicle and result on the recorder (`version=latest` for the newest update the catalogue holds). A recorder who keeps their battle list private is left out, with their replays.
+         */
+        get: operations["get-{region}-battles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/players/clanless": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clanless players
+         * @description Active players with no clan, ranked by rating. The ranking by fit for one clan is `/me`, for the signed-in player's own clan only.
+         */
+        get: operations["get-{region}-players-clanless"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/players/clanless/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clanless players for my clan
+         * @description The active players with no clan, ranked by how well each fits the signed-in player's own clan (its active members' rating, rhythm and language). Any member may ask. Signed out, clanless, or signed in on another server answers with no ranking rather than an error.
+         */
+        get: operations["get-{region}-players-clanless-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/compare": {
         parameters: {
             query?: never;
@@ -88,7 +148,7 @@ export interface paths {
         };
         /**
          * Player distribution
-         * @description How the region's tracked players are spread across win rate and WNX, as histograms, and how its battles are spread across tiers and vehicle classes. Materialised hourly rather than read live: the histograms are a full scan of the region's players. 404 until the first run. Dates are ISO 8601 strings.
+         * @description How the region's tracked players are spread across win rate and each rating, as histograms, over their careers and over the last 30 days, and how its battles are spread across tiers and vehicle classes. Materialised hourly rather than read live: the histograms are a full scan of the region's players. 404 until the first run. Dates are ISO 8601 strings.
          */
         get: operations["get-{region}-players-distribution"];
         put?: never;
@@ -219,6 +279,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/replays/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a replay
+         * @description Add a finished battle to the site from its `.wotreplay` file, for players who do not run the mod. Requires a signed-in Wargaming account, and the file must have been recorded by that account: a replay names who recorded it, and a battle is a statement about thirty players, so the one claim an account is in a position to make is about the battles it played itself. The battle is read entirely out of the file (results, map, client version) through the same conversion and the same checks as the mod's live reports, so a battle uploaded here and the same battle reported by the mod are one row. The file itself is archived so the battle's 2D replay can be watched on its page. Answers 200 with the battle's id, whether this upload created it or it was already held. 401 when signed out, 413 when too large, 422 with a reason when the file cannot be taken, 429 past 30 uploads an hour.
+         */
+        post: operations["post-replays-upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/activity": {
         parameters: {
             query?: never;
@@ -259,6 +339,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/battles/{id}/comment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Comment on a battle
+         * @description Write a comment under a battle's replay. Requires a signed-in Wargaming account. The comment is queued for a moderator and shown to nobody but its author until it is published, so the answer is always `pending`. An account may comment as often as it likes on one battle, within ten comments an hour. 401 when signed out, 404 for an unknown battle or when this deployment takes no comments, 400 for an empty or overlong one, 429 past the hourly limit.
+         */
+        post: operations["post-{region}-battles-{id}-comment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/battles/{id}/comment/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete a battle comment
+         * @description Take down one of the caller's own comments, whether it is still waiting on a moderator or already published. 401 when signed out, 404 when the comment is not the caller's or is already gone.
+         */
+        post: operations["post-{region}-battles-{id}-comment-delete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/battles/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Battle comments
+         * @description What players wrote under a battle's replay, oldest first. Every comment is read by a moderator before it is shown, so this answers the published ones; a signed-in reader is also given their own that are still waiting or were turned down, which nobody else sees. `inBattle` says whether the author fought in the battle.
+         */
+        get: operations["get-{region}-battles-{id}-comments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/battles/{id}/replay": {
         parameters: {
             query?: never;
@@ -273,6 +413,26 @@ export interface paths {
         get: operations["get-{region}-battles-{id}-replay"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/battles/{id}/view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Count a replay view
+         * @description Record that a reader opened one recording of a battle, which the page shows beside its download count. Sent by the page itself once it is on screen, so a crawler or a link preview that never runs it is not counted, and counted once an hour per address. Always answers `ok`: a view that was not counted is not an error.
+         */
+        post: operations["post-{region}-battles-{id}-view"];
         delete?: never;
         options?: never;
         head?: never;
@@ -439,6 +599,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/{nickname}/period": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Player stats over a custom window
+         * @description The profile's period column for any window: the last N days (1 to 365) or the player's last N battles (1 to 10000). Same counters, average tier, assistance and WN7/WN8/WNX as the 24h/7d/30d columns of the player detail, each one the difference between the player's vehicles now and as they stood when the window began. A battle window can only start where we took a snapshot, so it holds the nearest count at or beyond the one asked for. When the window reaches past our history of the account it covers everything since we first tracked it, and says so in `truncated`. Give exactly one of `days` or `battles`, else 400. 404 when the player is unknown.
+         */
+        get: operations["get-{region}-players-{nickname}-period"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/players/{nickname}/period/mode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Player mode stats over a custom window
+         * @description A mode tab's period column for any window: the last N days (1 to 365) or the player's last N battles in that mode (1 to 10000), for Skirmish, Advances, Grand Battles, Ranked, Rampage and the three Clan Wars tiers. Same counters as the 24h/7d/30d columns under `strongholds` in the player detail, each one the difference between the account now and as it stood when the window began. These modes are read off the account, which Wargaming refreshes at logout, so a battle window starts where a session did and holds the nearest count at or beyond the one asked for. When the window reaches past our history it covers everything since, and says so in `truncated`. Give exactly one of `days` or `battles`, else 400. 404 when the player is unknown.
+         */
+        get: operations["get-{region}-players-{nickname}-period-mode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/{nickname}/sessions": {
         parameters: {
             query?: never;
@@ -459,6 +659,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/{nickname}/skirmish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Player Skirmishes by tier
+         * @description This player's Skirmishes split by tier (VI, VIII, X, XI), which Wargaming publishes for clans and not for players. Rebuilt from the player's per-vehicle Skirmish records, since a skirmish is fought with vehicles of its own tier; it adds up to the account's Skirmish total. Battles on vehicles of any other tier, from the years when a skirmish capped the tier instead of fixing it, land in one entry with a null tier. Each tier carries its lifetime totals and what it gained over the last 24 hours, 7 days and 30 days. 404 when the nickname is unknown in this region.
+         */
+        get: operations["get-{region}-players-{nickname}-skirmish"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/{nickname}/tanks": {
         parameters: {
             query?: never;
@@ -468,7 +688,7 @@ export interface paths {
         };
         /**
          * Player tanks
-         * @description Per-tank rows for a player: the tank-by-tank breakdown with per-battle averages and WN7/WN8/WNX ratings. This is the heavy list on the player page, so it lives on its own endpoint and is loaded on demand (a deep link to `?section=tanks` server-renders it; otherwise the client fetches it when the Tanks section is first opened). Pass `mode` to get the same rows for one battle mode instead of the vehicle's whole record, narrowed to the vehicles the player actually took into it. 404 when the player is unknown.
+         * @description Per-tank rows for a player: the tank-by-tank breakdown with per-battle averages and WN7/WN8/WNX ratings. This is the heavy list on the player page, so it lives on its own endpoint and is loaded on demand (a deep link to `?section=tanks` server-renders it; otherwise the client fetches it when the Tanks section is first opened). Pass `mode` to get the same rows for one battle mode instead of the vehicle's whole record, narrowed to the vehicles the player actually took into it. Pass `days` or `battles` to read every Random Battles row over that window instead of the career: only the vehicles played inside it are listed, each with its career figures beside it under `tanks.career`. A window cannot be combined with another mode (there is no per-mode history to diff) and is then ignored; giving both, or an out-of-range value, is a 400. 404 when the player is unknown.
          */
         get: operations["get-{region}-players-{nickname}-tanks"];
         put?: never;
@@ -659,6 +879,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/clans/finder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clan finder
+         * @description Clans with room for one more, described by their active members and ranked by their median rating. The ranking by fit for one player is `/me`, for the signed-in account only.
+         */
+        get: operations["get-{region}-clans-finder"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/clans/finder/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clans for me
+         * @description The clans with room for one more, ranked by how well each fits the signed-in player (rating, rhythm and language), their own clan left out. Signed out, or signed in on another server, is not an error: it answers with no ranking and says which, so the page can offer the sign-in or the right server.
+         */
+        get: operations["get-{region}-clans-finder-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/clans/languages": {
         parameters: {
             query?: never;
@@ -671,6 +931,26 @@ export interface paths {
          * @description Languages the region's clans declare, with total and strict (single-language) counts. Backs the by-language leaderboards.
          */
         get: operations["get-{region}-clans-languages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/clans/onslaught": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Onslaught clan leaderboard
+         * @description The Onslaught (Competitive 7) board read by clan. Wargaming ranks players only, so this folds one season's standings by the clan each player wore on the board: how many of its players reached Champion or Legend, how many of those are Legends, their average rating points and battles, and its best placed player. Every clan with a ranked player, in the board's own order.
+         */
+        get: operations["get-{region}-clans-onslaught"];
         put?: never;
         post?: never;
         delete?: never;
@@ -751,6 +1031,66 @@ export interface paths {
          * @description This clan's record in Maneuvers, the recurring Stronghold clan event: its place and Fame Points on the edition being played with the day's move, its climb through it, every edition it held a place on, and which of its players sit on the player board. The game keeps no history of its boards, so all of it comes from our own captures. 404 when the tag is unknown in this region.
          */
         get: operations["get-{region}-clans-{tag}-maneuvers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/clans/{tag}/onslaught": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clan Onslaught record
+         * @description This clan's record in Onslaught (Competitive 7): where it placed on each season's clan board (our own fold of the player board, by the clan each player wore on it), and which of its players held a place on the selected season, the newest unless `season` names another. 404 when the tag is unknown in this region.
+         */
+        get: operations["get-{region}-clans-{tag}-onslaught"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/clans/{tag}/period": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clan stats over a custom window
+         * @description The Stronghold and Clan Wars tables' period column for any number of days (1 to 365): the same figures as the 24h/7d/30d entries of `/stronghold` and `/clan-wars`, each one the difference between the clan's newest snapshot and the newest one at or before the window's start. A change that cannot honestly be attributed to the window (the snapshot before it is over twice as old) is null, while a figure that did not move reads 0. When we hold no snapshot that old the column covers everything since we started tracking the clan, and says so in `truncated`. Days only: a clan plays several tiers at once, so its last N battles name no single stretch of time. 400 on a missing or out-of-range `days`, 404 when the tag doesn't exist.
+         */
+        get: operations["get-{region}-clans-{tag}-period"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/clans/{tag}/supporters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Clan supporters
+         * @description How many of this clan's current members hold an active monthly pledge to unicum.gg and count it for the clan. A member only ever counts for the clan they are in, and stops counting the day they leave it. 404 when the tag is unknown in this region.
+         */
+        get: operations["get-{region}-clans-{tag}-supporters"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1071,6 +1411,26 @@ export interface paths {
          * @description Every vehicle players have rated, with what they think of it and how far that is from what it actually does. `overallBayes` is the mean shrunk towards the site-wide average and is what the board sorts on, so a tank three people liked cannot sit above one four hundred have judged. `hype` is the community's rank inside the tier minus the tank's measured win-rate rank inside the same tier: sort it descending for the most overrated vehicles in the game, ascending for the most underrated. Vehicles nobody has rated are absent rather than returned with nulls, so an unrated tank is never read as a badly rated one. The votes are global, the identities are the region's catalogue.
          */
         get: operations["get-{region}-tanks-ratings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/tanks/spotlight": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * New and upcoming tanks
+         * @description The eight newest vehicles: the ones only the Common Test client carries first, then the releases of each update, newest update first and best tier first within one, topped up from the previous update when the latest added fewer than eight. Event vehicles, event bots and mode reissues (the Onslaught 7x7 editions, Frontline and cybercafe copies) are left out, since they are another tank handed out again rather than a new one.
+         */
+        get: operations["get-{region}-tanks-spotlight"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1868,9 +2228,89 @@ export interface paths {
         };
         /**
          * Supporters board
-         * @description Everyone who has contributed, ranked by the net total they have given since launch, highest first, so a monthly pledge and a one-off donation are counted alike. Individual amounts are never exposed, only the ranking; anonymous supporters appear as "Anonymous". The aggregate monthly pledge is returned beside it for the funding run-rate.
+         * @description Everyone who has contributed, ranked by the net total they have given since launch, highest first, so a monthly pledge and a one-off donation are counted alike. Individual amounts are never exposed, only the ranking; anonymous supporters appear as "Anonymous". Beside it, the clans board ranks clans by what their current members have given and counted for them. The aggregate monthly pledge is returned beside it for the funding run-rate.
          */
         get: operations["get-support-podium"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/support/tiers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Supporter seniority
+         * @description Every public supporter with the start of their current monthly pledge. The supporter crest turns bronze after 3 months, silver after 6 and gold after 12; this is what it is read from, along with the style each one draws their nickname in. Anonymous supporters are not listed.
+         */
+        get: operations["get-support-tiers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/usage/bot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Bot usage
+         * @description How much the unicum.gg Discord bot is used: the servers it is in, sampled hourly since Discord keeps no history, and the slash commands it answered.
+         */
+        get: operations["get-usage-bot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/usage/mod": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mod usage
+         * @description How many players run the unicum.gg mod and how many battles it has sent, in total, over the last 30 days and server by server.
+         */
+        get: operations["get-usage-mod"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/usage/site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Site usage
+         * @description How many people use unicum.gg, read from our own records rather than from an analytics tool: accounts created, signed-in readers seen today, this week and this month, linked services and active supporters. Only signed-in readers can be counted, so anonymous traffic is not in these figures.
+         */
+        get: operations["get-usage-site"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1951,6 +2391,26 @@ export interface paths {
          * @description Search the battle-map catalogue by name (minimum 3 characters). Streams NDJSON with a single `local` chunk served from our in-memory catalogue. For a plain JSON response, use `/search`.
          */
         get: operations["get-{region}-maps-search-ndjson"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Official calendar
+         * @description Every entry of the region's official World of Tanks calendar: events, tournaments, livestreams, Battle Pass seasons, updates and specials, from the portal home page's calendar (captured hourly, since Wargaming shows the current week only) and the monthly "WoT Monthly" articles (since March 2025). An entry both carry is returned once. Dates are ISO 8601 strings.
+         */
+        get: operations["get-{region}-calendar"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2270,7 +2730,7 @@ export interface paths {
         put?: never;
         /**
          * Rate a map
-         * @description Cast or revise this account's opinion of a map. Requires a signed-in Wargaming account that has played enough of the game: unlike the vehicle ratings, the gate cannot read a record on the subject, because Wargaming publishes no per-arena record for anybody, so it reads the account's lifetime battle count instead and refuses with 403 below the threshold. The rotation is what makes that fair rather than arbitrary: nobody chooses where they are sent, so exposure follows from playing at all. One opinion per account per map, so sending again replaces the previous one rather than adding to it. The evidence the vote rests on (the account's battles, its trailing 30 days, its win rate and rating) is copied onto it at the moment it is cast, and the client version is stamped, so an opinion stays attached to the layout it was formed on. A written opinion is queued for moderation and never published here; the stars count immediately. The vote is recorded under the caller's own region, whatever region the page was opened on. 401 when signed out, 403 when the record is too thin, 404 for an unknown map.
+         * @description Cast or revise this account's opinion of a map. Requires a signed-in Wargaming account that has played enough of the game: unlike the vehicle ratings, the gate cannot read a record on the subject, because Wargaming publishes no per-arena record for anybody, so it reads the account's lifetime battle count instead and refuses with 403 below the threshold. The rotation is what makes that fair rather than arbitrary: nobody chooses where they are sent, so exposure follows from playing at all. One opinion per account per map, so sending again replaces the previous one rather than adding to it. The evidence the vote rests on (the account's battles, its trailing 30 days, its win rate and rating) is copied onto it at the moment it is cast, and the client version is stamped, so an opinion stays attached to the layout it was formed on. A written opinion is queued for moderation and never published here; the stars count immediately. The vote is recorded under the caller's own region, whatever region the page was opened on. 401 when signed out, 403 when the record is too thin, 404 for an unknown map, 409 for a map the game no longer ships.
          */
         post: operations["post-{region}-maps-{slug}-rate"];
         delete?: never;
@@ -2451,6 +2911,26 @@ export interface paths {
          * @description One glossary term in full: its definition, the body of the entry with every mention of another term already resolved to that term's slug, the terms it relates to, and the pages of the site it points at.
          */
         get: operations["get-glossary-{slug}"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/og/{region}/battles/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Battle OG card
+         * @description A battle's card as a stable, hash-free 1200×630 PNG: its map, mode and minimap, and either one player's side of it (result, vehicle, damage, assistance, kills, experience and WNX) or, without `player`, the battle as a whole (score, length, who recorded it, the top damage). Mirrors the battle pages' link-unfurl image for embedding directly (Discord, social share).
+         */
+        get: operations["get-og-{region}-battles-{id}"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2643,6 +3123,48 @@ export interface components {
             value: number | null;
             votes: number;
         };
+        BattleComment: {
+            id: number;
+            /** @description The author's name when they wrote it. */
+            nickname: string;
+            accountId: number;
+            authorRegion: string;
+            body: string;
+            /** Format: date-time */
+            createdAt: Date;
+            /**
+             * @description `approved` for every comment shown to everybody. A signed-in reader is also shown their own `pending` and `rejected` ones, which nobody else sees.
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected" | "removed";
+            /** @description Whether the author fought in this battle. */
+            inBattle: boolean;
+        };
+        BattleCommentBody: {
+            /** @description What to say, plain text. */
+            body: string;
+        };
+        BattleCommentDeleteBody: {
+            /** @description The comment, which must be the caller's own. */
+            id: number;
+        };
+        BattleCommentDeleteResponse: {
+            ok: boolean;
+        };
+        BattleCommentResponse: {
+            id: number;
+            /**
+             * @description Always `pending`: a comment is shown once a moderator has read it.
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected" | "removed";
+        };
+        BattleCommentsResponse: {
+            /** @description Oldest first, like a conversation. */
+            comments: components["schemas"]["BattleComment"][];
+            /** @description Whether comments can be written at all: they wait on a moderator, and a deployment without a moderation channel takes none. */
+            open: boolean;
+        };
         /** @description A whole battle, as the clients that played it reported it. */
         BattleDetailResponse: {
             /** @description The minimap this battle was played on, resolved for its own mode: a mode that redraws the map into a smaller play area ships its own picture, and this is that one. */
@@ -2682,6 +3204,52 @@ export interface components {
                 previous: number | null;
                 account: number;
             } | null;
+            /** @description Every archived recording of the battle, one per recorder: each is that player's own point of view, with what their own results say. Players who keep their battle list private and accounts we do not track are left out. */
+            recorders: {
+                accountId: number;
+                nickname: string;
+                clanTag: string | null;
+                /** @description Their economy, from their own results in the file. */
+                personal: components["schemas"]["BattleEconomy"] | null;
+                /** @description What they did to each vehicle they interacted with: the game's own 'battle performance', from their results. */
+                details: {
+                    /** @description The enemy's battle-scoped vehicle id. */
+                    vehicle: number;
+                    spotted: boolean;
+                    /** @description Assisted damage on it: spotting, tracking and stunning. */
+                    assisted: number;
+                    /** @description Whether they damaged a module or crew member of it. */
+                    crits: boolean;
+                    damageDealt: number;
+                    directHits: number;
+                    piercings: number;
+                    killed: boolean;
+                }[];
+                /** @description The mastery badge the battle earned them: 0 none, 1 to 3 third to first class, 4 Ace Tanker. */
+                markOfMastery: number;
+                views: number;
+                downloads: number;
+            }[];
+            /** @description Every client that reported the battle and may be named, in the order they reported it. Players who keep their battle list private and accounts we do not track are left out, so this can be shorter than `reporters`. */
+            reportedBy: {
+                accountId: number;
+                nickname: string;
+            }[];
+            /** @description The economy of the first reporter, whose results are the ones kept, with `accountId` naming whose it is. Null when they keep their battle list private. */
+            personal: {
+                accountId: number;
+                economy: components["schemas"]["BattleEconomy"];
+            } | null;
+            /** @description The medals awarded in this battle, keyed by the record id a participant's `medals` lists, named in the requested language and pictured. An id that is no medal is absent. */
+            medals: {
+                [key: string]: {
+                    /** @description The game's own name for the medal. */
+                    key: string;
+                    /** @description Its title in the requested language. */
+                    name: string;
+                    image: string;
+                };
+            };
             /** @description Every vehicle, both teams, by team then by damage. */
             participants: components["schemas"]["BattleParticipant"][];
         };
@@ -2801,6 +3369,13 @@ export interface components {
                 slug: string | null;
                 /** @description Exists only inside an event mode, so no player has a published record on it. */
                 isEvent: boolean;
+                /** @description The vehicle's view range in metres, in its top configuration and before crew, equipment or directives. Null when the catalogue holds no specs for it. */
+                viewRange?: number | null;
+            } | null;
+            /** @description The view range this vehicle had in the battle, in metres, with its crew, devices, directives, consumables and field modifications, moving and stationary (the binoculars only work once it stands still). Uncapped: the game spots no farther than 445 m whatever this says. Only for a vehicle whose whole loadout the recording holds, which is its recorder's; null for everybody else. */
+            vision?: {
+                moving: number;
+                still: number;
             } | null;
             /** @description Every tank this vehicle fought in, when it was more than one (Frontline respawns). `tank` is then only the first, and `own` and `rating` cover all of them. */
             lineup?: components["schemas"]["BattleLineupTank"][];
@@ -2944,10 +3519,52 @@ export interface components {
                 };
             } | null;
             mapOverlay: unknown | null;
+            /** @description Every shell the recording client saw fired: the muzzle, and where it burst or the vehicle it struck. From the game's own tracer and explosion events, matched by shot. A shell fired out of the client's sight is not here at all; one whose end it never saw keeps only its heading. */
+            shots: components["schemas"]["BattleReplayShot"][];
+            /** @description The recording player's own view range over time, `[clock ticks, metres]`, exactly as the server sent it to their client: crew, equipment, directives and binoculars included, one entry per change. Uncapped: nothing is spotted past 445 m whatever it says. Empty when the recording does not carry it. */
+            vision: [
+                number,
+                number
+            ][];
+            /** @description The recording player's rounds left, as [clock tick, place in the rack, rounds], one entry per change. The place is the order the client lists them in, which is the loadout's own. */
+            ammo: number[][];
+            /** @description The recording player's own modules and crew, as [clock tick, extra, code]: the extra is the client's vehicle extra (61 engine, 62 ammo rack, 63 fuel tank, 64 radio, 65 and 66 the tracks, 67 gun, 68 turret ring, 69 vision, 70 to 77 the crew), the code the index into the client's DAMAGE_INFO_CODES saying whether it was damaged, destroyed, injured or repaired. */
+            ownDamage: number[][];
+            /** @description The recording player's battle feed, as [clock tick, type, other vehicle, amount]: 7 damage dealt, 10 damage received, 1 radio assist, 2 track assist, 11 stun assist, 5 damage blocked (amount in hit points), 6 critical hits dealt and 9 received (amount in hits). The other vehicle is the target, or whoever did it for what was received or blocked. Never sent for a target the client could not see, so the damage dealt can fall short of the results. */
+            events: number[][];
+            /** @description What the recording player's commander could see of the vehicle under their crosshair: its damaged and destroyed extras (as in ownDamage), each time it changed. Only with the commander skill that shows them, and only for the vehicle aimed at; a vehicle of 0 is no target any more. */
+            targetDamage: {
+                at: number;
+                vehicle: number;
+                damaged: number[];
+                destroyed: number[];
+            }[];
+            /** @description Every hit the recording client heard about, as [clock tick, attacker, victim, hit points taken]. Heard about: a vehicle out of the client's sight reports no health, so a hit on it is missing here while the battle's results still count it. */
+            hits: number[][];
+            /** @description When the recording player was spotted by the enemy, in clock ticks: one entry per time the server told their client, each of which lit the game's sixth sense for two seconds. There is no "no longer spotted" signal. Empty when the recording does not carry it. */
+            observed: number[];
             /** @description One entry per vehicle this battle's recording client could see. A vehicle it never spotted has no track, which is honest fog of war rather than a gap. */
             tracks: components["schemas"]["BattleReplayTrack"][];
             /** @description What the player who recorded this had fitted, one entry per life: one for an ordinary battle, one per tank taken out in a mode with respawns. Only ever theirs, and empty for a recording whose client version this cannot be read from. */
             loadouts: components["schemas"]["BattleReplayLoadout"][];
+        };
+        BattleReplayShot: {
+            /** @description The clock tick it was fired, in the recording's clock. */
+            at: number;
+            /** @description The vehicle that fired it. */
+            by: number;
+            /** @description The muzzle, as [x, z] in the arena's own metres. */
+            from: number[];
+            /** @description Where it ended, as [x, z]: the point it burst on the ground or the scenery, or the vehicle it struck. When the recording never saw it land, a point along its heading, and `landed` is false. */
+            to: number[];
+            /** @description The clock tick it ended, or null when the recording never saw it land. */
+            endAt: number | null;
+            /** @description Whether `to` is where it really ended rather than its heading. */
+            landed: boolean;
+            /** @description The vehicle it struck, when it struck one and did damage. */
+            victim: number | null;
+            /** @description A ricochet the game drew as its own tracer. */
+            ricochet: boolean;
         };
         BattleReplayTrack: {
             /** @description The battle-scoped vehicle id, the same one the battle's participants are keyed by. */
@@ -2960,14 +3577,89 @@ export interface components {
             maxHealth: number;
             /** @description Hit points over time, as [clock tick, hit points], one entry per change. Starts implicitly at maxHealth. A vehicle the recording client lost sight of keeps the last value it was told, so a track can end above the health the results record: the same fog of war the positions have. */
             health: number[][];
+            /** @description Where the gun points over time, as [clock tick, radians from north towards east], the frame the positions use: the hull's heading plus the turret's angle on it, from the vehicle's own gun-angle property. One entry per change of about three degrees or more. Empty for a vehicle the recording client never saw aim, which is the same fog of war the positions have. */
+            aim: number[][];
             /** @description The path, as [clock ticks since the battle started, x, z in the arena's own metres]. Every position the recording client was shown, which is about ten a second; only the moments the vehicle actually moved are kept, so between two points it stood still. */
             points: number[][];
+            /** @description Where the vehicle was while more than 565 m from the recording player, as their minimap drew it: [clock tick, x, z], whole metres, checked every two seconds and sent only when it moved, so between two entries it stood still. Every ally, and every enemy the team had spotted. An entry at -32768, -32768 is the team losing it. Empty when it never left that range, or when the recording's far positions could not be matched to the battle's vehicles. */
+            far: number[][];
         };
         /**
          * @description How the battle ended, as declared by the submitter.
          * @enum {string}
          */
         battleResultField: "victory" | "defeat" | "draw";
+        /** @description One archived replay, drawn from the player who recorded it. */
+        BattlesCatalogEntry: {
+            player: components["schemas"]["BattlesCatalogPlayer"];
+            /** @description How often this recording's page was opened and its file downloaded, each counted at most once an hour per address. */
+            stats: {
+                views: number;
+                downloads: number;
+            };
+            /** @description The battle from the recorder's side, exactly as their own Battles tab answers it, loadout included. */
+            battle: components["schemas"]["PlayerBattle"];
+        };
+        BattlesCatalogPlayer: {
+            nickname: string;
+            accountId: number;
+            clanTag: string | null;
+            clanColor: string | null;
+            isVerified: boolean;
+            isSupporter: boolean;
+            twitchLogin: string | null;
+            tournamentWins: number;
+            tournamentFeaturedWins: number;
+            tournamentBestTitle: string | null;
+            onslaughtBestTier: string | null;
+            onslaughtBestRank: number | null;
+            onslaughtSeasons: number;
+        };
+        battlesCatalogQueryOutput: {
+            language?: Record<string, never>;
+            /** @description Which page of `limit` battles, counted from one. The first by default; `total` in the answer says how many there are. */
+            page?: number;
+            /** @description Battles per page, 20 by default, 100 at most. */
+            limit?: number;
+            /**
+             * @description What the replays are ranked by: the damage their recorder dealt (`damage`, the default), their assisted damage, experience or kills, the newest first (`recent`), or the most opened (`views`) or downloaded (`downloads`).
+             * @enum {string}
+             */
+            sort?: "recent" | "damage" | "assist" | "xp" | "kills" | "views" | "downloads";
+            /** @description Only battles of this mode, by the game's own `bonusType` (1 is random battles). `facets.modes` lists the ones the catalogue has. */
+            mode?: number;
+            /** @description Only replays recorded in this vehicle, by its tank id. `facets.tanks` lists the ones the catalogue has. */
+            tank?: number;
+            /** @description Only battles on this arena, by the game's own map id (`05_prohorovka`). `facets.maps` lists the ones the catalogue has. */
+            map?: string;
+            /**
+             * @description Only replays whose recorder won, lost or drew.
+             * @enum {string}
+             */
+            result?: "win" | "loss" | "draw";
+            /** @description Only battles of this game update, as `2.4.1` (any hotfix of it), or `latest` for the newest update the catalogue holds. `versions` lists the ones it has. */
+            version?: string;
+            /**
+             * @description `true` to also answer what each filter can take, counted.
+             * @enum {string}
+             */
+            facets?: "true" | "false";
+        };
+        /** @description Every battle whose replay file was archived, from the mod or from a replay uploaded on the site. */
+        BattlesCatalogResponse: {
+            battles: components["schemas"]["BattlesCatalogEntry"][];
+            /** @description How many battles match the filters across every page. */
+            total: number;
+            /** @description Present when `facets=true` was asked for, counted over the whole catalogue. */
+            facets?: components["schemas"]["PlayerBattleFacets"];
+            /** @description The game update the list is narrowed to, `latest` resolved, or null for every update. */
+            version: string | null;
+            /** @description The game updates the catalogue holds battles from, newest first, counted. Present with `facets=true`. */
+            versions?: {
+                value: string;
+                count: number;
+            }[];
+        };
         /** @description A vehicle as a battle row names it. */
         BattleTank: {
             /** @description `typeCompDescr`, which is the catalogue's own tank id. */
@@ -3020,6 +3712,62 @@ export interface components {
             health: number;
             maxHealth: number;
         };
+        BattleViewBody: {
+            /** @description The account whose recording was opened, one of the battle's `recorders`. */
+            recorder: number;
+        };
+        BattleViewResponse: {
+            ok: boolean;
+        };
+        /** @description How much the unicum.gg Discord bot is used: the servers it is in and the commands it answers. */
+        BotUsage: {
+            /** @description Discord servers the bot is in, at the latest reading. Null when it has never been read. */
+            guilds: number | null;
+            /** @description The server count on each of the last 30 UTC days, from the first day it was recorded. Discord only ever answers the present, so the history is what we sampled. */
+            guildsDaily: components["schemas"]["botUsageDay"][];
+            /** @description Slash commands answered on each of the last 30 UTC days, from the first day they were counted. */
+            commandsDaily: components["schemas"]["botUsageDay"][];
+            /** @description Slash commands answered over the last 30 days. */
+            commandsMonth: number;
+            /** @description Slash commands answered since they started being counted. */
+            commandsAllTime: number;
+            /** @description Each command's share of the last 30 days, most used first. */
+            commands: {
+                /**
+                 * @description The command's name, without the slash.
+                 * @example player
+                 */
+                command: string;
+                count: number;
+            }[];
+        };
+        botUsageDay: {
+            /** @description UTC day, YYYY-MM-DD. */
+            day: string;
+            count: number;
+        };
+        /** @description How much the unicum.gg Discord bot is used: the servers it is in and the commands it answers. */
+        BotUsageResponse: {
+            /** @description Discord servers the bot is in, at the latest reading. Null when it has never been read. */
+            guilds: number | null;
+            /** @description The server count on each of the last 30 UTC days, from the first day it was recorded. Discord only ever answers the present, so the history is what we sampled. */
+            guildsDaily: components["schemas"]["botUsageDay"][];
+            /** @description Slash commands answered on each of the last 30 UTC days, from the first day they were counted. */
+            commandsDaily: components["schemas"]["botUsageDay"][];
+            /** @description Slash commands answered over the last 30 days. */
+            commandsMonth: number;
+            /** @description Slash commands answered since they started being counted. */
+            commandsAllTime: number;
+            /** @description Each command's share of the last 30 days, most used first. */
+            commands: {
+                /**
+                 * @description The command's name, without the slash.
+                 * @example player
+                 */
+                command: string;
+                count: number;
+            }[];
+        };
         bracketVerdict: {
             bracket: components["schemas"]["voterBracketField"];
             votes: number;
@@ -3027,6 +3775,63 @@ export interface components {
             fun: number | null;
             /** @description Mean battles these voters have on the tank, which is what makes the slice credible or not. */
             avgBattles: number | null;
+        };
+        /** @description One entry of the official calendar. */
+        CalendarEntry: {
+            /** @description Stable identifier: the article path and the start. */
+            id: string;
+            /**
+             * @description Where the entry was read: `widget` is the portal home page's calendar (dated to the minute), `monthly` the month's "WoT Monthly" article (dated by the day). An entry both carry is returned once, as `widget`, with the monthly article's text.
+             * @enum {string}
+             */
+            source: "widget" | "monthly";
+            /** @description The English title. */
+            title: string;
+            /** @description Every title read, keyed by the portal's own language code (`en`, `fr`, `pt-br`, `zh-tw`...). Only the languages the region's portal publishes the calendar in. */
+            titles: {
+                [key: string]: string;
+            };
+            /** @description The entry's text, keyed like `titles`. Empty when the entry has none (the home page widget carries no text). */
+            descriptions: {
+                [key: string]: string;
+            };
+            /** @description The English category label, e.g. Specials, Battle Pass, Update, Event. */
+            category: string;
+            /** @description The portal widget's own colour token. */
+            color: string;
+            /** @description The portal widget's own icon token. */
+            icon: string;
+            /** Format: date-time */
+            start: Date;
+            /**
+             * Format: date-time
+             * @description Exclusive. An update is published as a one-minute entry marking the moment it goes live; an all-day entry ends at midnight UTC after its last day.
+             */
+            end: Date;
+            /** @description Dated by the day rather than the minute (`monthly` entries). */
+            allDay: boolean;
+            /** @description The official page the entry leads to, when it has one. */
+            link: string | null;
+            /** @description The article's full-size banner, when it has one. */
+            banner: string | null;
+            /** @description The calendar widget's own small image. */
+            thumbnail: string | null;
+            /** @description The scheduled event this entry is published as on the unicum.gg community server, when it is. */
+            discordEventId: string | null;
+        };
+        CalendarResponse: {
+            /**
+             * @description Game server region.
+             * @enum {string}
+             */
+            region: "eu" | "na" | "asia";
+            /**
+             * Format: date-time
+             * @description The earliest date this region's calendar is known from: the first monthly article with a calendar (March 2025), or the first capture of the home page widget if earlier.
+             */
+            recordedSince: Date | null;
+            /** @description Oldest first. */
+            entries: components["schemas"]["CalendarEntry"][];
         };
         /** @description A map and the changes a game version made to it. */
         ChangedMap: {
@@ -3070,6 +3875,62 @@ export interface components {
             oldRank: number | null;
             newRank: number | null;
         };
+        clanFinderLanguage: {
+            code: string;
+            total: number;
+        };
+        ClanFinderMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A ranking exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player the clans are ranked for, null when signed out or when the account is on another server. */
+            player: components["schemas"]["clanFinderPlayer"] | null;
+            results: components["schemas"]["clanFinderRow"][];
+            total: number;
+        };
+        clanFinderPlayer: {
+            account_id: number;
+            nickname: string;
+            clan_id: number | null;
+            battles: number | null;
+            battles_30d: number | null;
+            winrate: number | null;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+            languages: string[];
+        };
+        ClanFinderResponse: {
+            results: components["schemas"]["clanFinderRow"][];
+            languages: components["schemas"]["clanFinderLanguage"][];
+            /** @description Rows matching the filters before `limit` was applied. */
+            total: number;
+            computed_at: string | null;
+        };
+        clanFinderRow: {
+            clan_id: number;
+            tag: string;
+            name: string;
+            color: string;
+            emblem: string | null;
+            languages: string[];
+            members_count: number;
+            /** @description Members with at least 20 battles in the last 30 days. */
+            active_members: number;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+            /** @description Median lifetime win rate (0..1) of the active members. */
+            winrate: number | null;
+            /** @description Median 30-day battle count of the active members. */
+            battles_30d: number | null;
+            stronghold_battles_30d: number;
+            fit: components["schemas"]["RecruitmentFit"] | null;
+        };
         /** @description A clan's Global Map (Clan Wars) Elo, battles and wins per tier (6/8/10) and its province count. */
         ClanGlobalMapStats: {
             gmEloT10: number | null;
@@ -3112,6 +3973,70 @@ export interface components {
             code: string;
             total: number;
             strict: number;
+        };
+        clanlessClan: {
+            clan_id: number;
+            tag: string;
+            name: string;
+            color: string;
+            emblem: string | null;
+            languages: string[];
+            members_count: number;
+            active_members: number;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+            winrate: number | null;
+            battles_30d: number | null;
+            stronghold_battles_30d: number;
+        };
+        clanlessLanguage: {
+            code: string;
+            total: number;
+        };
+        ClanlessMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A ranking exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's own clan the players are ranked for, null when signed out, clanless, or on another server. */
+            clan: components["schemas"]["clanlessClan"] | null;
+            results: components["schemas"]["clanlessRow"][];
+            total: number;
+        };
+        ClanlessResponse: {
+            results: components["schemas"]["clanlessRow"][];
+            languages: components["schemas"]["clanlessLanguage"][];
+            /** @description Rows matching the filters before `limit` was applied. */
+            total: number;
+            computed_at: string | null;
+        };
+        clanlessRow: {
+            account_id: number;
+            nickname: string;
+            battles: number;
+            battles_30d: number | null;
+            winrate: number | null;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+            last_battle_at: string | null;
+            /** @description Languages inferred from the clans the player was in before; empty for a player never in one. */
+            languages: string[];
+            last_clan_tag: string | null;
+            last_clan_color: string | null;
+            /** @description When the player left their last clan, so how long they have been without one. Null for a player never in a clan. */
+            last_clan_left_at: string | null;
+            /** @description Career Skirmish (Stronghold) battles. */
+            skirmish_battles: number;
+            /** @description Career Advances battles. */
+            advances_battles: number;
+            /** @description Career Clan Wars (Global Map) battles, every tier. Career rather than recent: a player with no clan cannot play any clan mode. */
+            clan_wars_battles: number;
+            fit: components["schemas"]["RecruitmentFit"] | null;
         };
         /** @description The clan's row on the newest edition (fields as on `ClanManeuversEdition`), with the day's move. */
         ClanManeuversCurrent: {
@@ -3218,6 +4143,52 @@ export interface components {
         ClanMembersResponse: {
             members: components["schemas"]["ClanMember"][];
         };
+        /** @description One of the clan's players on the season's Onslaught board. */
+        ClanOnslaughtMember: {
+            /** @description Position on the season's player board. */
+            rank: number;
+            accountId: number;
+            /** @description Current nickname, falling back to the one the board recorded. */
+            nickname: string;
+            /** @description Rating points. */
+            rating: number;
+            battles: number;
+            isVerified: boolean;
+            isSupporter: boolean;
+            twitchLogin: string | null;
+            tournamentWins: number;
+            tournamentFeaturedWins: number;
+            tournamentBestTitle: string | null;
+            onslaughtBestTier: string | null;
+            onslaughtBestRank: number | null;
+            onslaughtSeasons: number;
+        };
+        ClanOnslaughtResponse: {
+            season: components["schemas"]["OnslaughtSeason"] | null;
+            seasons: components["schemas"]["OnslaughtSeasonRef"][];
+            /** @description Every season the clan placed in, newest first. The selected season is the entry whose eventId matches `season`; absent when none of its players ranked. */
+            history: components["schemas"]["ClanOnslaughtSeason"][];
+            /** @description The clan's players on the selected season's board, in rank order. */
+            members: components["schemas"]["ClanOnslaughtMember"][];
+        };
+        /** @description Where the clan placed on one season's Onslaught clan board. */
+        ClanOnslaughtSeason: {
+            eventId: string;
+            codename: string | null;
+            seasonOrdinal: string | null;
+            endDate: string | null;
+            /** @description Clans with a ranked player that season, the field the place is out of. */
+            clans: number;
+            place: number;
+            ranked: number;
+            legends: number;
+            champions: number;
+            avg_rating: number;
+            battles: number;
+            /** @description Board position of the clan's best placed player that season. */
+            best_rank: number;
+            best_nickname: string;
+        };
         ClanOverviewResponse: {
             clan: components["schemas"]["ClanInfo"];
             ratings: components["schemas"]["ClanRatings"];
@@ -3303,6 +4274,36 @@ export interface components {
         ClanSearchResponse: {
             results: components["schemas"]["ClanSummary"][];
         };
+        /** @description One period column of the clan's Stronghold and Clan Wars tables, over a window the caller chose. */
+        ClanStatWindow: {
+            days: number;
+            /** @description The change in the clan's Stronghold figures over the window, null when it has no Stronghold data or no snapshot to diff from. */
+            stronghold: components["schemas"]["ClanStrongholdStats"] | null;
+            /** @description The change in the clan's Global Map figures over the window, null when there is no snapshot to diff from. */
+            globalMap: components["schemas"]["ClanGlobalMapStats"] | null;
+            /**
+             * Format: date-time
+             * @description The snapshot the window was diffed from.
+             */
+            from: Date | null;
+            /** @description We hold no snapshot of the clan that old, so the column covers everything since `from` rather than the whole window. */
+            truncated: boolean;
+        };
+        /** @description One period column of the clan's Stronghold and Clan Wars tables, over a window the caller chose. */
+        ClanStatWindowResponse: {
+            days: number;
+            /** @description The change in the clan's Stronghold figures over the window, null when it has no Stronghold data or no snapshot to diff from. */
+            stronghold: components["schemas"]["ClanStrongholdStats"] | null;
+            /** @description The change in the clan's Global Map figures over the window, null when there is no snapshot to diff from. */
+            globalMap: components["schemas"]["ClanGlobalMapStats"] | null;
+            /**
+             * Format: date-time
+             * @description The snapshot the window was diffed from.
+             */
+            from: Date | null;
+            /** @description We hold no snapshot of the clan that old, so the column covers everything since `from` rather than the whole window. */
+            truncated: boolean;
+        };
         /** @description A period of membership in one clan. */
         ClanStint: {
             clan: {
@@ -3362,6 +4363,16 @@ export interface components {
             tournament_featured_wins?: number;
             tournament_best_title?: string | null;
         };
+        /** @description How many of a clan's current members fund unicum.gg in its name. Zero for nearly every clan. */
+        ClanSupporters: {
+            /** @description Current members holding an active monthly pledge to unicum.gg that they count for this clan. Anonymous supporters are counted, since a number names nobody. */
+            supporters: number;
+        };
+        /** @description How many of a clan's current members fund unicum.gg in its name. Zero for nearly every clan. */
+        ClanSupportersResponse: {
+            /** @description Current members holding an active monthly pledge to unicum.gg that they count for this clan. Anonymous supporters are counted, since a number names nobody. */
+            supporters: number;
+        };
         /** @description One tournament a clan entered, and how its team finished. */
         ClanTournamentEntry: {
             tournamentId: number;
@@ -3415,28 +4426,28 @@ export interface components {
             /** @description Entries whose team finished first in one of the brackets. */
             wins: number;
         };
-        /** @description A tank the clan has played, with battle-weighted averages and WN7/WN8/WNX ratings across all members. */
-        ClanVehicle: {
-            tankId: number;
-            name: string;
-            shortName: string | null;
-            tier: number | null;
-            nation: string | null;
-            type: string | null;
-            isPremium: boolean;
-            role: string | null;
-            isReward: boolean;
-            memberCount: number;
-            battles: number;
-            avgDamage: number | null;
-            avgXp: number | null;
-            winrate: number | null;
-            wn7: number | null;
-            wn8: number | null;
-            wnx: number | null;
+        /** @description The tanks the clan has played, one array per field, with battle-weighted averages and WN7/WN8/WNX ratings across all members. */
+        ClanVehicleColumns: {
+            tankId: (number | null)[] | null;
+            name: (string | null)[] | null;
+            shortName: (string | null)[] | null;
+            tier: (number | null)[] | null;
+            nation: (string | null)[] | null;
+            type: (string | null)[] | null;
+            isPremium: (boolean | null)[] | null;
+            role: (string | null)[] | null;
+            isReward: (boolean | null)[] | null;
+            memberCount: (number | null)[] | null;
+            battles: (number | null)[] | null;
+            avgDamage: (number | null)[] | null;
+            avgXp: (number | null)[] | null;
+            winrate: (number | null)[] | null;
+            wn7: (number | null)[] | null;
+            wn8: (number | null)[] | null;
+            wnx: (number | null)[] | null;
         };
         ClanVehiclesResponse: {
-            vehicles: components["schemas"]["ClanVehicle"][];
+            vehicles: components["schemas"]["ClanVehicleColumns"];
         };
         ClanVideosResponse: {
             videos: components["schemas"]["videoBattleWithTank"][];
@@ -3466,10 +4477,7 @@ export interface components {
         };
         /** @description Tracker coverage for one region: row counts, refresh-policy health, 30-day discovery/snapshot trends and infrastructure size/cost. */
         Coverage: {
-            /**
-             * @description Game server region.
-             * @enum {string}
-             */
+            /** @enum {string} */
             region: "eu" | "na" | "asia";
             /**
              * Format: date-time
@@ -3503,12 +4511,21 @@ export interface components {
             funFacts: {
                 /** Format: date-time */
                 oldestPlayerSnapshotAt: Date | null;
-                /** @description Accounts on this region that have run the unicum.gg mod: every account that sent a battle or a garage loadout. */
+                /**
+                 * @deprecated
+                 * @description Accounts on this region that have run the unicum.gg mod: every account that sent a battle or a garage loadout. Deprecated: read `GET /usage/mod`, which carries the same figure per region with its history.
+                 */
                 modUsers: number;
-                /** @description Battles the mod has sent on this region. */
+                /**
+                 * @deprecated
+                 * @description Battles the mod has sent on this region. Deprecated: read `GET /usage/mod`.
+                 */
                 modBattles: number;
                 totalBattlesTracked: number;
-                /** @description Discord servers our bot is in. Global, not per region. Null when Discord could not be reached. */
+                /**
+                 * @deprecated
+                 * @description Discord servers our bot is in. Global, not per region. Null when Discord could not be reached. Deprecated: read `GET /usage/bot`, which also keeps the daily history.
+                 */
                 discordServers: number | null;
             };
             trends: {
@@ -3539,10 +4556,7 @@ export interface components {
         };
         /** @description Tracker coverage for one region: row counts, refresh-policy health, 30-day discovery/snapshot trends and infrastructure size/cost. */
         CoverageResponse: {
-            /**
-             * @description Game server region.
-             * @enum {string}
-             */
+            /** @enum {string} */
             region: "eu" | "na" | "asia";
             /**
              * Format: date-time
@@ -3576,12 +4590,21 @@ export interface components {
             funFacts: {
                 /** Format: date-time */
                 oldestPlayerSnapshotAt: Date | null;
-                /** @description Accounts on this region that have run the unicum.gg mod: every account that sent a battle or a garage loadout. */
+                /**
+                 * @deprecated
+                 * @description Accounts on this region that have run the unicum.gg mod: every account that sent a battle or a garage loadout. Deprecated: read `GET /usage/mod`, which carries the same figure per region with its history.
+                 */
                 modUsers: number;
-                /** @description Battles the mod has sent on this region. */
+                /**
+                 * @deprecated
+                 * @description Battles the mod has sent on this region. Deprecated: read `GET /usage/mod`.
+                 */
                 modBattles: number;
                 totalBattlesTracked: number;
-                /** @description Discord servers our bot is in. Global, not per region. Null when Discord could not be reached. */
+                /**
+                 * @deprecated
+                 * @description Discord servers our bot is in. Global, not per region. Null when Discord could not be reached. Deprecated: read `GET /usage/bot`, which also keeps the daily history.
+                 */
                 discordServers: number | null;
             };
             trends: {
@@ -3954,10 +4977,7 @@ export interface components {
         };
         /** @description A tracked player currently live on Twitch, with ratings. */
         LiveStreamer: {
-            /**
-             * @description Game server region.
-             * @enum {string}
-             */
+            /** @enum {string} */
             region: "eu" | "na" | "asia";
             accountId: number;
             nickname: string;
@@ -3982,10 +5002,7 @@ export interface components {
             thumbnailUrl: string;
             /** @description Every WoT account linked to this channel. The fields above describe the one the card shows, which is the most active of them. Absent from a snapshot published before this field existed. */
             accounts?: {
-                /**
-                 * @description Game server region.
-                 * @enum {string}
-                 */
+                /** @enum {string} */
                 region: "eu" | "na" | "asia";
                 accountId: number;
             }[];
@@ -4180,6 +5197,11 @@ export interface components {
              */
             mode?: "random" | "onslaught" | "skirmish" | "advance";
             language?: Record<string, never>;
+            /**
+             * @description Count this vehicle's twins with it, false by default: the vehicles that are this one under another name, listed in the tank detail's `twins` (the Dream Chaser is the SDP wz 66 Grom). Wargaming records each id apart, so their battles are otherwise counted on their own page only. Each best player's `tankId` says which of them their row is on.
+             * @enum {string}
+             */
+            twins?: "true" | "false";
         };
         /** @description One Maneuvers edition for a region: its frame, both boards, and what a rewarded place costs right now. */
         ManeuversBoardResponse: {
@@ -4311,7 +5333,7 @@ export interface components {
          * @description Top-level battle type a map belongs to.
          * @enum {string}
          */
-        mapBattleTypeField: "random" | "battle_royale" | "frontline" | "onslaught" | "onslaught_night" | "grand_battle" | "clan_wars" | "waffentrager" | "last_stand" | "arcade" | "story_mode" | "training";
+        mapBattleTypeField: "random" | "battle_royale" | "frontline" | "onslaught" | "onslaught_night" | "grand_battle" | "clan_wars" | "waffentrager" | "last_stand" | "mapbox" | "black_signal" | "arcade" | "story_mode" | "training";
         mapBracketVerdict: {
             bracket: components["schemas"]["voterBracketField"];
             votes: number;
@@ -4373,6 +5395,8 @@ export interface components {
             commonTest: boolean;
             /** @description The map's variants in full, each its own arena drawn as its own view. */
             variants: components["schemas"]["mapVariantLayout"][];
+            /** @description Set on a map the current client no longer ships, read from the archived clients: when it was in the game. Null for a map that can be played today. */
+            retired: components["schemas"]["MapRetirement"] | null;
             description: string;
             /** @description Battle timer in seconds. */
             roundLength: number;
@@ -4416,6 +5440,13 @@ export interface components {
             /** @description The Common Test build these pending changes were read from. */
             testVersion: string | null;
             testChanges: components["schemas"]["MapChange"][];
+            /** @description The map's minimap as the archived full clients drew it (0.6.2 to 0.9.7, and 1.15.0), one image per version that redrew it, oldest first: the minimap of a version is the newest image at or below it, while the version is at or below that image's through. */
+            minimaps?: {
+                version: string;
+                /** @description The last game version this image is known to hold for. */
+                through: string;
+                url: string;
+            }[];
         };
         /** @description The changes a game version made to a map, with when they were recorded. */
         MapHistoryVersion: {
@@ -4686,6 +5717,15 @@ export interface components {
             camouflage: string;
             minimap_url: string;
         };
+        /** @description When a map the game no longer ships was in it. */
+        MapRetirement: {
+            /** @description The first game version that shipped the map (three-part, e.g. `0.7.0`). */
+            firstVersion: string;
+            /** @description The last game version that shipped the map. */
+            lastVersion: string;
+            /** @description When that last version shipped, as an ISO date: the last month the map could be played. Null when that version could not be dated. */
+            lastDate: string | null;
+        };
         mapReview: {
             id: number;
             nickname: string;
@@ -4820,6 +5860,8 @@ export interface components {
             commonTest: boolean;
             /** @description The arenas the client ships under this map's name for a mode of their own (Waffenträger, Last Stand, Story Mode, Onslaught night), each a view of this map rather than a map. */
             variants: components["schemas"]["MapVariantSummary"][];
+            /** @description Set on a map the current client no longer ships, read from the archived clients: when it was in the game. Null for a map that can be played today. */
+            retired: components["schemas"]["MapRetirement"] | null;
         };
         MapTankStats: {
             tankId: number;
@@ -4845,8 +5887,7 @@ export interface components {
         /** @description One player's best battle on this map by damage dealt. One battle per player. Players who asked not to be shown are absent here while still counting towards every figure above. */
         MapTopBattle: {
             player: components["schemas"]["MapTopBattlePlayer"];
-            /** @description The battle, exactly as the player's own Battles tab answers it, loadout included. */
-            battle: components["schemas"]["PlayerBattle"];
+            battle: Record<string, never>;
         };
         MapTopBattlePlayer: {
             nickname: string;
@@ -5127,6 +6168,57 @@ export interface components {
             type: string;
             tag: string;
         };
+        /** @description How many players run the unicum.gg mod and how much it sends, across the three servers. */
+        ModUsage: {
+            /** @description Accounts that have ever run the mod: every account that sent a battle or a garage. Both uploads are proven by the game client's own token. */
+            users: number;
+            /** @description Battles the mod has sent, each counted once however many players reported it. */
+            battles: number;
+            /** @description Distinct accounts that sent a battle over the last 7 days. */
+            activeWeek: number;
+            /** @description Distinct accounts that sent a battle over the last 30 days. */
+            activeMonth: number;
+            /** @description Battles played on each of the last 30 UTC days, as the mod reported them. */
+            battlesDaily: components["schemas"]["modUsageDay"][];
+            /** @description Distinct accounts that reported a battle played on each of the last 30 UTC days. */
+            uploadersDaily: components["schemas"]["modUsageDay"][];
+            /** @description The same figures, server by server. */
+            regions: {
+                /** @enum {string} */
+                region: "eu" | "na" | "asia";
+                users: number;
+                battles: number;
+                activeMonth: number;
+            }[];
+        };
+        modUsageDay: {
+            /** @description UTC day, YYYY-MM-DD. */
+            day: string;
+            count: number;
+        };
+        /** @description How many players run the unicum.gg mod and how much it sends, across the three servers. */
+        ModUsageResponse: {
+            /** @description Accounts that have ever run the mod: every account that sent a battle or a garage. Both uploads are proven by the game client's own token. */
+            users: number;
+            /** @description Battles the mod has sent, each counted once however many players reported it. */
+            battles: number;
+            /** @description Distinct accounts that sent a battle over the last 7 days. */
+            activeWeek: number;
+            /** @description Distinct accounts that sent a battle over the last 30 days. */
+            activeMonth: number;
+            /** @description Battles played on each of the last 30 UTC days, as the mod reported them. */
+            battlesDaily: components["schemas"]["modUsageDay"][];
+            /** @description Distinct accounts that reported a battle played on each of the last 30 UTC days. */
+            uploadersDaily: components["schemas"]["modUsageDay"][];
+            /** @description The same figures, server by server. */
+            regions: {
+                /** @enum {string} */
+                region: "eu" | "na" | "asia";
+                users: number;
+                battles: number;
+                activeMonth: number;
+            }[];
+        };
         MyVideosResponse: {
             videos: components["schemas"]["videoBattleWithTank"][];
             ownedIds: number[];
@@ -5135,6 +6227,87 @@ export interface components {
         offsetField: number;
         /** @description A 1200×630 PNG stats card. */
         ogImageResponse: string;
+        /** @description What the Onslaught board says about itself as a whole. */
+        OnslaughtAggregates: {
+            /** @description Players holding a place, which is the board's own length. */
+            ranked: number;
+            /** @description The rating at the last Legend position: what Legend costs. */
+            legendPoints: number | null;
+            /** @description The board's floor, which is Champion's threshold, since the board reaches exactly that far. */
+            championPoints: number | null;
+            /** @description Unix seconds of the newest capture on the board, which is the clock every activity figure is read against. Zero for a season we hold no captures of. */
+            reference: number;
+            /** @description Ranked players per activity bucket. */
+            activity: {
+                today: number;
+                week: number;
+                idle: number;
+            };
+            /** @description Ranked players per rank. */
+            tiers: {
+                legend: number;
+                champion: number;
+            };
+            profiles: components["schemas"]["OnslaughtTierProfile"][];
+            /** @description The rating a player enters the board at, which is Champion's threshold. */
+            entryBar: number;
+            /** @description Median battles the board's own players had played when they first appeared on it. */
+            entryBattles: number;
+            /** @description Quartiles of the season battles of everyone ranked, raw. Divided by the days the season has run to read as a pace, which is why they are published undivided: that divisor comes from the season curve, which is fetched apart from this board. */
+            battleQuantiles: number[];
+            /** @description Every ranked rating, descending, so a reader's own standing is counted rather than interpolated. */
+            ratings: number[];
+            /** @description The rating of every ranked row whose points per battle we measured, parallel to ratePerBattle. It is what lets a reader's own figure be read against the neighbourhood they are in rather than against the whole board, where the rate rises with the standings. */
+            rateRatings: number[];
+            /** @description The measured points per battle of those same rows, in the same order, to three decimals. */
+            ratePerBattle: number[];
+        };
+        /** @description An Onslaught clan board row. */
+        OnslaughtClanRow: {
+            /** @description Place on the board's own order: most ranked players, then most Legends, then the higher average rating. */
+            place: number;
+            /** @description The clan behind the tag, null when the tag matches no clan we track. */
+            clan_id: number | null;
+            tag: string;
+            color: string | null;
+            name: string | null;
+            emblem: string | null;
+            /** @description Players of the clan on the season's board, Legends and Champions together. */
+            ranked: number;
+            legends: number;
+            champions: number;
+            /** @description Mean rating points of those players, rounded. */
+            avg_rating: number;
+            /** @description Battles those players fought in the mode, summed. */
+            battles: number;
+            /** @description Board position of the clan's best placed player. */
+            best_rank: number;
+            best_account_id: number;
+            best_nickname: string;
+            badges?: components["schemas"]["ClanRankBadge"][];
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+        };
+        OnslaughtClansResponse: {
+            season: components["schemas"]["OnslaughtSeason"] | null;
+            seasons: components["schemas"]["OnslaughtSeasonRef"][];
+            clans: components["schemas"]["OnslaughtClanRow"][];
+            totals: {
+                /** @description Every ranked player of the season. */
+                ranked: number;
+                /** @description Those of them who played it in a clan. */
+                in_clan: number;
+            };
+        };
+        /** @description Median overall rating of a cohort, per metric. */
+        OnslaughtCohortRatings: {
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            pr: number | null;
+            wtr: number | null;
+        };
         /** @description A player who lost their place on the board this season. */
         OnslaughtDropout: {
             account_id: number;
@@ -5163,8 +6336,7 @@ export interface components {
         OnslaughtHistoryResponse: {
             /** @description The season these samples belong to. */
             eventId: string;
-            /** @description Samples in chronological order, oldest first. */
-            points: components["schemas"]["OnslaughtSeasonPoint"][];
+            series: components["schemas"]["OnslaughtSeasonSeries"];
         };
         /** @description How the previous Onslaught season ended. */
         OnslaughtPreviousSeason: {
@@ -5188,11 +6360,15 @@ export interface components {
         OnslaughtResponse: {
             season: components["schemas"]["OnslaughtSeason"] | null;
             seasons: components["schemas"]["OnslaughtSeasonRef"][];
+            /** @description One page of the standings, in rank order: `limit` rows from `offset`. The default is the whole board. */
             results: components["schemas"]["OnslaughtSummary"][];
+            aggregates: components["schemas"]["OnslaughtAggregates"];
             /** @description How the season before the one being served ended. Null when it is the first season we hold standings for. */
             previous: components["schemas"]["OnslaughtPreviousSeason"] | null;
-            /** @description Players who held a place this season and lost it, newest first. Recovered from our own daily fold, since the standings only carry who is ranked now. Empty for a season we hold no captures of. */
+            /** @description Players who held a place this season and lost it, newest first, one page of them on the same `limit` and `offset` as the standings. Recovered from our own daily fold, since the standings only carry who is ranked now. Empty for a season we hold no captures of. */
             dropouts: components["schemas"]["OnslaughtDropout"][];
+            /** @description How many lost their place in all, since `dropouts` is a page of them and the board names the count on its own tab. */
+            lost: number;
         };
         /** @description Onslaught season metadata. */
         OnslaughtSeason: {
@@ -5215,22 +6391,6 @@ export interface components {
             /** @description Unix seconds of the source's last leaderboard recompute. */
             lastRecalculationTs: number | null;
         };
-        /** @description One sample of an Onslaught season's board. */
-        OnslaughtSeasonPoint: {
-            /** @description Instant of the sample, unix seconds. */
-            t: number;
-            /** @description Players holding a place on the board at this instant. */
-            ranked: number;
-            /** @description Rating points needed for Legend, as published by the game. */
-            legendPoints: number | null;
-            /** @description Rating points sitting at the Champion position, read off the board. */
-            championPoints: number | null;
-            topRating: number | null;
-            /** @description The last ranked player's rating: the price of entry. */
-            minRating: number | null;
-            /** @description Battles summed over every ranked player. */
-            battles: number | null;
-        };
         /** @description A season selector entry. */
         OnslaughtSeasonRef: {
             /** @description Stable list key. */
@@ -5243,6 +6403,22 @@ export interface components {
             available: boolean;
             /** @description Season id to navigate to (available seasons only). */
             eventId: string | null;
+        };
+        /** @description An Onslaught season's board over time, as parallel columns. */
+        OnslaughtSeasonSeries: {
+            /** @description Instant of each sample, unix seconds, chronological and oldest first. Its length is the length of the curve. */
+            t: number[];
+            /** @description Players holding a place on the board at each instant. */
+            ranked: number[];
+            /** @description Rating points needed for Legend, as published by the game. */
+            legendPoints: (number | null)[];
+            /** @description Rating points sitting at the Champion position, read off the board. */
+            championPoints: (number | null)[];
+            topRating: (number | null)[];
+            /** @description The last ranked player's rating: the price of entry. */
+            minRating: (number | null)[];
+            /** @description Battles summed over every ranked player. */
+            battles: (number | null)[];
         };
         /** @description Onslaught leaderboard row (ranked by score). */
         OnslaughtSummary: {
@@ -5291,6 +6467,22 @@ export interface components {
             onslaught_seasons?: number;
             is_supporter?: boolean;
             twitch_login?: string | null;
+        };
+        /** @description Who the players of one Onslaught rank are. */
+        OnslaughtTierProfile: {
+            /**
+             * @description The rank this cohort holds.
+             * @enum {string}
+             */
+            tier: "legend" | "champion";
+            players: number;
+            ratings: components["schemas"]["OnslaughtCohortRatings"];
+            /** @description Median battles they had played when they first appeared on the board: the price of qualifying. */
+            entryBattles: number | null;
+            /** @description Median battles played over the whole season: the price of staying, which is the larger of the two. */
+            seasonBattles: number | null;
+            /** @description Median days they were actually seen playing. */
+            daysPlayed: number | null;
         };
         ownMapRating: {
             overall: number;
@@ -5585,7 +6777,7 @@ export interface components {
             /** @description Clan display color as a hex string. */
             color: string;
         };
-        /** @description Per-tank-breakdown derivations: average tier, assistance damages and WN7/WN8/WNX per column. */
+        /** @description Per-tank-breakdown derivations: average tier, assistance damages, WN7/WN8/WNX and the vehicles played per column. */
         PlayerDerivedStats: {
             tier: components["schemas"]["PeriodValues"];
             trackDamage: components["schemas"]["PeriodValues"];
@@ -5595,6 +6787,7 @@ export interface components {
             wn7: components["schemas"]["PeriodValues"];
             wn8: components["schemas"]["PeriodValues"];
             wnx: components["schemas"]["PeriodValues"];
+            vehicles?: components["schemas"]["PeriodValues"];
         };
         PlayerDetailResponse: {
             player: {
@@ -5614,6 +6807,8 @@ export interface components {
                 recordedAt: Date;
             }[];
             isSupporter: boolean;
+            /** @description Languages the player chose to add in their settings, beside the ones inferred from their clan history. */
+            spokenLanguages?: string[];
             isVerified: boolean;
             twitchLogin: string | null;
             /** @description How many Wargaming tournaments this account was on the winning roster of. Counts only tournaments that decided an overall winner: a draw played as parallel groups crowns a winner per group and none overall. */
@@ -5638,6 +6833,8 @@ export interface components {
             tankCount: number;
             achievementCount: number;
             tournamentCount: number;
+            /** @description Maneuvers editions this account held a place on. Absent from a payload cached before the field existed. */
+            maneuversEditions?: number;
             /** @description Battles shared through the unicum.gg mod that this account fought. Absent from a payload cached before the field existed, and when the player keeps their battles private. */
             battleCount?: number;
             /** @description The player keeps their battle list to themselves: the battles endpoint answers them alone, and `battleCount` is withheld. */
@@ -5701,6 +6898,8 @@ export interface components {
                 pr: components["schemas"]["DistributionBucket"][];
                 wtr: components["schemas"]["DistributionBucket"][];
             };
+            /** @description Null until the first pass that computes it. */
+            recent: components["schemas"]["RecentDistribution"] | null;
             byTier: components["schemas"]["TierShare"][];
             byType: components["schemas"]["TypeShare"][];
             /**
@@ -5729,6 +6928,8 @@ export interface components {
                 pr: components["schemas"]["DistributionBucket"][];
                 wtr: components["schemas"]["DistributionBucket"][];
             };
+            /** @description Null until the first pass that computes it. */
+            recent: components["schemas"]["RecentDistribution"] | null;
             byTier: components["schemas"]["TierShare"][];
             byType: components["schemas"]["TypeShare"][];
             /**
@@ -5886,6 +7087,58 @@ export interface components {
             netPerMinuteAlive: number;
             /** @description Share of those battles played with a premium account, 0..1. */
             premiumShare: number;
+        };
+        /** @description One period column of a mode tab of the profile, over a window the caller chose. */
+        PlayerModeStatWindow: {
+            accountId: number;
+            /**
+             * @description The mode the column reads.
+             * @enum {string}
+             */
+            mode: "skirmish" | "fortified" | "epic" | "ranked" | "fallout" | "cwAbsolute" | "cwChampion" | "cwMiddle";
+            window: {
+                /**
+                 * @description What the window counts: days from now, or the player's last battles in the mode.
+                 * @enum {string}
+                 */
+                unit: "days" | "battles";
+                value: number;
+            };
+            /** @description Null when the player has no battle in the mode, or no snapshot carrying its counters. */
+            stats: components["schemas"]["StrongholdStats"] | null;
+            /**
+             * Format: date-time
+             * @description The instant the window was read back from. These modes are read off the account, which Wargaming refreshes when the player logs out, so a battle window starts on a session boundary and can hold more than asked: read `stats.battles` for the real count.
+             */
+            from: Date | null;
+            /** @description The window reaches further back than our history of the mode on this account, so it covers everything since `from`. */
+            truncated: boolean;
+        };
+        /** @description One period column of a mode tab of the profile, over a window the caller chose. */
+        PlayerModeStatWindowResponse: {
+            accountId: number;
+            /**
+             * @description The mode the column reads.
+             * @enum {string}
+             */
+            mode: "skirmish" | "fortified" | "epic" | "ranked" | "fallout" | "cwAbsolute" | "cwChampion" | "cwMiddle";
+            window: {
+                /**
+                 * @description What the window counts: days from now, or the player's last battles in the mode.
+                 * @enum {string}
+                 */
+                unit: "days" | "battles";
+                value: number;
+            };
+            /** @description Null when the player has no battle in the mode, or no snapshot carrying its counters. */
+            stats: components["schemas"]["StrongholdStats"] | null;
+            /**
+             * Format: date-time
+             * @description The instant the window was read back from. These modes are read off the account, which Wargaming refreshes when the player logs out, so a battle window starts on a session boundary and can hold more than asked: read `stats.battles` for the real count.
+             */
+            from: Date | null;
+            /** @description The window reaches further back than our history of the mode on this account, so it covers everything since `from`. */
+            truncated: boolean;
         };
         /** @description A player's standing at one instant. */
         PlayerOnslaughtPoint: {
@@ -6052,6 +7305,42 @@ export interface components {
             granularity: string;
             sessions: components["schemas"]["PlayerSession"][];
         };
+        /** @description A player's Skirmishes split by tier, rebuilt from their per-vehicle records. */
+        PlayerSkirmishResponse: {
+            accountId: number;
+            nickname: string;
+            /** @description One entry per tier played, in tier order, the older formats last. Empty for a player who never fought a skirmish. */
+            tiers: components["schemas"]["PlayerSkirmishTier"][];
+        };
+        /** @description The player's Skirmishes at one tier. */
+        PlayerSkirmishTier: {
+            /** @description The tier the skirmishes were fought at (6, 8, 10 or 11). Null for the battles on vehicles of any other tier, from the years when a skirmish capped the tier (I-VI, I-VIII, I-X) instead of fixing it. */
+            tier: number | null;
+            /** @description How many of the player's vehicles carry these battles. */
+            vehicles: number;
+            stats: components["schemas"]["PlayerSkirmishTierStats"];
+            periods: components["schemas"]["PlayerSkirmishTierPeriods"];
+        };
+        /** @description What the tier gained over the last 24 hours, 7 days and 30 days. Null where our per-tier history does not reach back that far yet: it began in November 2026 and cannot be reconstructed before it. */
+        PlayerSkirmishTierPeriods: {
+            h24: components["schemas"]["PlayerSkirmishTierStats"] | null;
+            d7: components["schemas"]["PlayerSkirmishTierStats"] | null;
+            d30: components["schemas"]["PlayerSkirmishTierStats"] | null;
+        };
+        /** @description Skirmish totals at one tier, same fields as `StrongholdStats`. */
+        PlayerSkirmishTierStats: {
+            battles: number;
+            wins: number;
+            losses: number;
+            draws: number;
+            survivedBattles: number;
+            frags: number;
+            damageDealt: number;
+            spotted: number;
+            capturePoints: number;
+            droppedCapturePoints: number;
+            battleAvgXp: number;
+        };
         /** @description Random-battles totals from the account's latest snapshot. */
         PlayerStats: {
             battles: number;
@@ -6069,6 +7358,64 @@ export interface components {
             shots: number;
             globalRating: number;
             wtr: number | null;
+        };
+        /** @description One period column of the profile's stats table, over a window the caller chose. */
+        PlayerStatWindow: {
+            accountId: number;
+            nickname: string;
+            window: {
+                /**
+                 * @description What the window counts: days from now, or the player's last battles.
+                 * @enum {string}
+                 */
+                unit: "days" | "battles";
+                value: number;
+            };
+            /** @description Null when no snapshot of the account is held at all. */
+            stats: components["schemas"]["PlayerPeriodStats"] | null;
+            derived: components["schemas"]["PlayerStatWindowDerived"];
+            /**
+             * Format: date-time
+             * @description The instant the window was read back from. A battle window starts at the latest snapshot that sat at least that many battles back, so it can hold a few more than asked: read `stats.battles` for the real count.
+             */
+            from: Date | null;
+            /** @description The window reaches further back than our history of the account, so it covers everything since the account was first tracked (`from`). */
+            truncated: boolean;
+        };
+        /** @description The figures computed from the per-vehicle breakdown over the window: average tier, assistance per battle, the three WN ratings of those battles alone, and how many vehicles they were played in. */
+        PlayerStatWindowDerived: {
+            tier: number | null;
+            trackDamage: number | null;
+            spottingDamage: number | null;
+            assistingDamage: number | null;
+            combinedDamage: number | null;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            vehicles?: number | null;
+        };
+        /** @description One period column of the profile's stats table, over a window the caller chose. */
+        PlayerStatWindowResponse: {
+            accountId: number;
+            nickname: string;
+            window: {
+                /**
+                 * @description What the window counts: days from now, or the player's last battles.
+                 * @enum {string}
+                 */
+                unit: "days" | "battles";
+                value: number;
+            };
+            /** @description Null when no snapshot of the account is held at all. */
+            stats: components["schemas"]["PlayerPeriodStats"] | null;
+            derived: components["schemas"]["PlayerStatWindowDerived"];
+            /**
+             * Format: date-time
+             * @description The instant the window was read back from. A battle window starts at the latest snapshot that sat at least that many battles back, so it can hold a few more than asked: read `stats.battles` for the real count.
+             */
+            from: Date | null;
+            /** @description The window reaches further back than our history of the account, so it covers everything since the account was first tracked (`from`). */
+            truncated: boolean;
         };
         /** @description Player row (additional fields may be present). */
         PlayerSummary: {
@@ -6284,9 +7631,27 @@ export interface components {
             maxDamage: number | null;
         };
         PlayerTanksResponse: {
-            tanks: components["schemas"]["PlayerVehicle"][];
+            tanks: components["schemas"]["PlayerVehicleColumns"];
             /** @description The mode the rows describe, or null for the vehicle's whole record. */
             mode: components["schemas"]["battleMode"] | null;
+            /** @description The window the rows were read over, or null for the vehicles' whole records. Set, each row holds only what was played inside it and only the vehicles played inside it are listed. */
+            window: {
+                window: {
+                    /**
+                     * @description What the window counts: days from now, or the player's last battles.
+                     * @enum {string}
+                     */
+                    unit: "days" | "battles";
+                    value: number;
+                };
+                /**
+                 * Format: date-time
+                 * @description The instant the window was read back from. A battle window starts at the latest snapshot that sat at least that many battles back, so it can hold a few more than asked.
+                 */
+                from: Date | null;
+                /** @description The window reaches further back than our history of the account, so it covers everything since the account was first tracked (`from`). */
+                truncated: boolean;
+            } | null;
             /** @description Every mode this player has a record in, in mode order. Empty for a player whose vehicles predate the breakdown being collected, which fills in on their next refresh: Wargaming reports lifetime totals, so there is nothing historical to backfill. */
             modes: components["schemas"]["PlayerTankModeOption"][];
         };
@@ -6349,33 +7714,53 @@ export interface components {
              */
             lastAt: Date;
         };
-        /** @description A tank in the player's record, with per-battle averages and WN7/WN8/WNX ratings. Normally a tank they have battles in, which is all Wargaming publishes about a stranger. On an account whose owner has signed in here, the list is their actual garage instead: vehicles they have sold are marked `owned: false`, and vehicles they own but have never driven appear with zero battles and null averages. */
-        PlayerVehicle: {
-            tankId: number;
-            name: string;
-            shortName: string | null;
-            tag: string | null;
-            tier: number | null;
-            nation: string | null;
-            type: string | null;
-            isPremium: boolean;
-            /** @description Whether the account still holds this vehicle. Null means nobody has verified that garage: Wargaming answers `in_garage` null for every caller but the account itself, so a vehicle sold years ago is indistinguishable from one still owned. Only a player who has signed in with Wargaming.net ID can turn this into a real boolean, and when they have, a false row is a vehicle they no longer have. */
-            owned?: boolean | null;
-            mom: number | null;
-            moe: number | null;
-            /** @description Progress towards the next mark of excellence, 0-100 with two decimals. Only ever known for an account running the mod: the value lives in the client's own vehicle dossier and is in neither the public API nor the portal. Null when nobody has reported it. */
-            moePercent: number | null;
-            markReach?: components["schemas"]["TankMarkReach"] | null;
-            battles: number;
-            avgDamage: number | null;
-            avgXp: number | null;
-            winrate: number | null;
-            wn7: number | null;
-            wn8: number | null;
-            wnx: number | null;
-            buyGold: number | null;
-            buyCredits: number | null;
-            researchXp: number | null;
+        /** @description The player's vehicles, one array per field. Normally the tanks they have battles in, which is all Wargaming publishes about a stranger. On an account whose owner has signed in here, the list is their actual garage instead: vehicles they have sold are marked `owned: false`, and vehicles they own but have never driven appear with zero battles and null averages. */
+        PlayerVehicleColumns: {
+            tankId: (number | null)[] | null;
+            slug: (string | null)[] | null;
+            name: (string | null)[] | null;
+            shortName: (string | null)[] | null;
+            tag: (string | null)[] | null;
+            tier: (number | null)[] | null;
+            nation: (string | null)[] | null;
+            type: (string | null)[] | null;
+            role: (string | null)[] | null;
+            isPremium: (boolean | null)[] | null;
+            isReward: (boolean | null)[] | null;
+            /** @description Whether the account still holds each vehicle. Null for a vehicle means nobody has verified that garage: Wargaming answers `in_garage` null for every caller but the account itself, so a vehicle sold years ago is indistinguishable from one still owned. Only a player who has signed in with Wargaming.net ID can turn this into real booleans, and when they have, a false entry is a vehicle they no longer have. The whole column is null on an unverified garage. */
+            owned: (boolean | null)[] | null;
+            mom: (number | null)[] | null;
+            moe: (number | null)[] | null;
+            /** @description Progress towards the next mark of excellence, 0-100 with two decimals. Only ever known for an account running the mod: the value lives in the client's own vehicle dossier and is in neither the public API nor the portal. The whole column is null when nobody has reported it. */
+            moePercent: (number | null)[] | null;
+            battles: (number | null)[] | null;
+            avgDamage: (number | null)[] | null;
+            avgXp: (number | null)[] | null;
+            winrate: (number | null)[] | null;
+            wn7: (number | null)[] | null;
+            wn8: (number | null)[] | null;
+            wnx: (number | null)[] | null;
+            buyGold: (number | null)[] | null;
+            buyCredits: (number | null)[] | null;
+            researchXp: (number | null)[] | null;
+            markReach: components["schemas"]["TankMarkReachColumns"];
+            career: components["schemas"]["TankCareerColumns"];
+        };
+        /** @description One clan on the clans board, ranked by what its current members have given in total and counted for it. The amount is never exposed. */
+        PodiumClan: {
+            rank: number;
+            /**
+             * @description Game server region.
+             * @enum {string}
+             */
+            region: "eu" | "na" | "asia";
+            /** @description Wargaming clan id. */
+            id: number;
+            tag: string;
+            /** @description The clan's colour, as a CSS hex. */
+            color: string;
+            /** @description Current members who have given something and count it for this clan. */
+            supporters: number;
         };
         /** @description One supporter on the board, ranked by the net total they have given since launch. The amount is never exposed. */
         PodiumSupporter: {
@@ -6507,6 +7892,32 @@ export interface components {
             gold: number;
             amount: number;
         };
+        /** @description The same histograms over the last 30 days, against the accounts that played at least `minBattles` battles in that window. A different population from the career one: the players still active, who are better than the average account, so the same value ranks lower here. All tiers. */
+        RecentDistribution: {
+            /** @description Battles inside the last 30 days an account needs before it counts. */
+            minBattles: number;
+            /** @description Accounts that met the threshold. */
+            players: number;
+            winrate: components["schemas"]["DistributionBucket"][];
+            /** @description One histogram per WN rating over the last 30 days. PR and WTR are account figures with no 30-day value, so they have none. */
+            ratings: {
+                wn7: components["schemas"]["DistributionBucket"][];
+                wn8: components["schemas"]["DistributionBucket"][];
+                wnx: components["schemas"]["DistributionBucket"][];
+            };
+        };
+        RecruitmentFit: {
+            /** @description Overall fit, 0 to 100. */
+            score: number;
+            /** @description How close the two ratings are, 0 to 1 (1 when equal, about 0.6 at 20% apart). */
+            level: number;
+            /** @description How close the two 30-day battle counts are, 0 to 1. Far looser than the level. */
+            activity: number;
+            /** @description 1 when the two share a language, 0 when they share none, 0.5 when either side has none we know. */
+            language: number;
+        };
+        /** @description Two-letter language code. When set, only the rows that speak it are returned: the clans declaring it, or the clanless players whose past clans infer it (a player never in a clan has no inferred language and is left out). */
+        recruitmentLangField: string;
         refreshPolicyBucket: {
             /** @enum {string} */
             bucket: "unfetched" | "hidden" | "active_24h" | "active_7d" | "recent_30d" | "recent_90d" | "dormant_1y" | "inactive";
@@ -6554,6 +7965,19 @@ export interface components {
             overall: number | null;
             fun: number | null;
         };
+        ReplayUploadBody: {
+            /** @description The `.wotreplay` file of a finished battle, recorded by the signed-in account. */
+            replay: string;
+        };
+        ReplayUploadResponse: {
+            /**
+             * @description Game server region.
+             * @enum {string}
+             */
+            region: "eu" | "na" | "asia";
+            id: string;
+            created: boolean;
+        };
         researchPathItem: {
             tankId: number;
             slug: string;
@@ -6575,7 +7999,7 @@ export interface components {
              * @description Where the languages came from: `declared` (the clan owner set them), `inferred` (weighted over the account's clan history, the same answer the player page shows) or `clan` (no clan history for this account, so their current clan's declared set stood in). Null when we hold no language.
              * @enum {string|null}
              */
-            languageSource: "declared" | "inferred" | "clan" | null;
+            languageSource: "declared" | "inferred" | "clan" | "chosen" | null;
             /** @description Aggregated over the clan's own roster, battle-weighted. */
             ratings: {
                 total: components["schemas"]["RatingWindow"];
@@ -6606,7 +8030,7 @@ export interface components {
              * @description Where the languages came from: `declared` (the clan owner set them), `inferred` (weighted over the account's clan history, the same answer the player page shows) or `clan` (no clan history for this account, so their current clan's declared set stood in). Null when we hold no language.
              * @enum {string|null}
              */
-            languageSource: "declared" | "inferred" | "clan" | null;
+            languageSource: "declared" | "inferred" | "clan" | "chosen" | null;
             /** @description Lifetime, and the last 30 days. */
             ratings: {
                 total: components["schemas"]["RatingWindow"];
@@ -6855,6 +8279,65 @@ export interface components {
         SimilarTanks: {
             results: components["schemas"]["SimilarTank"][];
         };
+        /** @description How many people use unicum.gg: signups, returning signed-in readers and linked services. Counted from our own records rather than from an analytics tool, and published because the project is open source. */
+        SiteUsage: {
+            /** @description Accounts ever created, which is everyone who has signed in with Wargaming at least once. */
+            accounts: number;
+            /** @description Accounts created on each of the last 30 UTC days, today last. */
+            signupsDaily: components["schemas"]["siteUsageDay"][];
+            /** @description Distinct readers, never a sum of days: someone who came every day of the week counts once in `week`. */
+            active: {
+                /** @description Signed-in readers seen today (UTC). */
+                day: number;
+                /** @description Distinct signed-in readers seen over the last 7 days, today included. */
+                week: number;
+                /** @description Distinct signed-in readers seen over the last 30 days, today included. */
+                month: number;
+            };
+            /** @description Distinct signed-in readers seen on each of the last 30 UTC days. Only signed-in readers are counted: anonymous traffic has no identity to count by. */
+            activeDaily: components["schemas"]["siteUsageDay"][];
+            /** @description UTC day (YYYY-MM-DD) from which activity is recorded as it happens. Days before it were rebuilt from the sessions still on record and are a floor rather than a count. */
+            activeRecordedSince: string;
+            /** @description Accounts that have linked each service. */
+            linked: {
+                discord: number;
+                twitch: number;
+            };
+            /** @description Subscriptions currently active, which is what keeps the site running. */
+            supporters: number;
+        };
+        siteUsageDay: {
+            /** @description UTC day, YYYY-MM-DD. */
+            day: string;
+            count: number;
+        };
+        /** @description How many people use unicum.gg: signups, returning signed-in readers and linked services. Counted from our own records rather than from an analytics tool, and published because the project is open source. */
+        SiteUsageResponse: {
+            /** @description Accounts ever created, which is everyone who has signed in with Wargaming at least once. */
+            accounts: number;
+            /** @description Accounts created on each of the last 30 UTC days, today last. */
+            signupsDaily: components["schemas"]["siteUsageDay"][];
+            /** @description Distinct readers, never a sum of days: someone who came every day of the week counts once in `week`. */
+            active: {
+                /** @description Signed-in readers seen today (UTC). */
+                day: number;
+                /** @description Distinct signed-in readers seen over the last 7 days, today included. */
+                week: number;
+                /** @description Distinct signed-in readers seen over the last 30 days, today included. */
+                month: number;
+            };
+            /** @description Distinct signed-in readers seen on each of the last 30 UTC days. Only signed-in readers are counted: anonymous traffic has no identity to count by. */
+            activeDaily: components["schemas"]["siteUsageDay"][];
+            /** @description UTC day (YYYY-MM-DD) from which activity is recorded as it happens. Days before it were rebuilt from the sessions still on record and are a floor rather than a count. */
+            activeRecordedSince: string;
+            /** @description Accounts that have linked each service. */
+            linked: {
+                discord: number;
+                twitch: number;
+            };
+            /** @description Subscriptions currently active, which is what keeps the site running. */
+            supporters: number;
+        };
         skillNode: {
             id: number;
             /** @description Importance/size tier: common | major | final, or special (feature node). */
@@ -6893,6 +8376,12 @@ export interface components {
         specRange: {
             low: number;
             high: number;
+        };
+        /** @description A new or upcoming vehicle and the update it arrived in. */
+        SpotlightTank: {
+            identity: components["schemas"]["TankIdentity"];
+            /** @description The update that released the vehicle, or null for one only the Common Test client carries. */
+            releasedIn: string | null;
         };
         /** @description One bar of a five-star histogram. */
         StarBar: {
@@ -6968,9 +8457,39 @@ export interface components {
             results: components["schemas"]["StrongholdLeaderboardEntry"][];
             computed_at: string | null;
         };
+        /** @description How a supporter's nickname is drawn across the site. */
+        SupporterNameStyle: {
+            /** @description The typeface, by name (default, stencil, pixel, armour, script, …). An unknown one is drawn as the site's own. */
+            font: string;
+            /** @description What is done with the colours: solid, gradient, neon, toon, pop, gummy or prism. */
+            effect: string;
+            /** @description The main colour, a name from the fixed palette. */
+            color: string;
+            /** @description The second colour, read by the gradient and pop effects only. */
+            color2: string;
+        };
+        /** @description One public supporter and how long they have held their monthly pledge. */
+        SupporterSince: {
+            /**
+             * @description Game server region.
+             * @enum {string}
+             */
+            region: "eu" | "na" | "asia";
+            accountId: number;
+            nickname: string;
+            /**
+             * Format: date-time
+             * @description When the supporter's current monthly pledge began. Cancelling and coming back starts it again.
+             */
+            since: Date;
+            /** @description How their nickname is drawn. Null for a plain nickname. */
+            style: components["schemas"]["SupporterNameStyle"] | null;
+        };
         /** @description Everyone who has contributed, ranked by the net total given since launch, highest first. Individual amounts are never exposed; anonymous supporters appear as "Anonymous". */
         SupportersPodium: {
             supporters: components["schemas"]["PodiumSupporter"][];
+            /** @description The clans board: clans whose current members count their support for them, ranked by the net total those members have given. A member who leaves takes their share with them. */
+            clans: components["schemas"]["PodiumClan"][];
             /** @description Total monthly pledge across all active supporters, in EUR cents (aggregate only, for the funding bar's run-rate line). One-off donations are not in it: it answers what recurs every month, not what came in. */
             monthlyPledgedCents: number;
             /** @description Total amount received from supporters since launch, net of refunds, in EUR cents (aggregate only, for the cumulative funding bar). Monthly charges and one-off donations alike. */
@@ -6979,10 +8498,20 @@ export interface components {
         /** @description Everyone who has contributed, ranked by the net total given since launch, highest first. Individual amounts are never exposed; anonymous supporters appear as "Anonymous". */
         SupportersPodiumResponse: {
             supporters: components["schemas"]["PodiumSupporter"][];
+            /** @description The clans board: clans whose current members count their support for them, ranked by the net total those members have given. A member who leaves takes their share with them. */
+            clans: components["schemas"]["PodiumClan"][];
             /** @description Total monthly pledge across all active supporters, in EUR cents (aggregate only, for the funding bar's run-rate line). One-off donations are not in it: it answers what recurs every month, not what came in. */
             monthlyPledgedCents: number;
             /** @description Total amount received from supporters since launch, net of refunds, in EUR cents (aggregate only, for the cumulative funding bar). Monthly charges and one-off donations alike. */
             receivedCents: number;
+        };
+        /** @description Every public supporter with the start of their current monthly pledge, which is what the supporter crest's metal is read from: bronze after 3 months, silver after 6, gold after 12. Each carries the style their nickname is drawn in, if they picked one. Anonymous supporters are not listed. */
+        SupporterTiers: {
+            supporters: components["schemas"]["SupporterSince"][];
+        };
+        /** @description Every public supporter with the start of their current monthly pledge, which is what the supporter crest's metal is read from: bronze after 3 months, silver after 6, gold after 12. Each carries the style their nickname is drawn in, if they picked one. Anonymous supporters are not listed. */
+        SupporterTiersResponse: {
+            supporters: components["schemas"]["SupporterSince"][];
         };
         /** @description One medal earned on this vehicle. For a tiered medal the count is the tier reached, not a number of awards. */
         TankAward: {
@@ -7008,6 +8537,16 @@ export interface components {
          * @enum {string}
          */
         tankAxisField: "firepower" | "gun-handling" | "mobility" | "survivability" | "concealment" | "playstyle";
+        /** @description On a windowed list (`days` or `battles`), each vehicle's whole record, aligned with the rows: what the window's figures are read against. Null on the career list. */
+        TankCareerColumns: {
+            battles: (number | null)[] | null;
+            avgDamage: (number | null)[] | null;
+            avgXp: (number | null)[] | null;
+            winrate: (number | null)[] | null;
+            wn7: (number | null)[] | null;
+            wn8: (number | null)[] | null;
+            wnx: (number | null)[] | null;
+        } | null;
         TankChangesResponse: {
             versions: components["schemas"]["TankChangesVersion"][];
         };
@@ -7118,13 +8657,7 @@ export interface components {
             /** @description Canonical slug. Callers that reached the tank through a legacy id or wrong-case slug should redirect to it. */
             slug: string;
             meta: components["schemas"]["VehicleMeta"];
-            topByMetric: {
-                wn7: components["schemas"]["topTankPlayer"][];
-                wn8: components["schemas"]["topTankPlayer"][];
-                wnx: components["schemas"]["topTankPlayer"][];
-                /** Format: date-time */
-                computedAt: Date | null;
-            };
+            topByMetric: components["schemas"]["tankDetailTopByMetric"];
             serverStats: components["schemas"]["TankServerStats"] | null;
             wn8Expected: {
                 expDamage: number;
@@ -7219,6 +8752,13 @@ export interface components {
                 geometry: string[];
                 /** @description The maps those meshes wear, at the standard definition the hero opens on. The client's shared micro-grain is deliberately absent: it is six megabytes, every vehicle names it, and the viewer stands the tank up without it. */
                 textures: string[];
+            } | null;
+            /** @description The vehicles that are this one under another name: declared made from the same vehicle by the game client AND equal on every characteristic (the Dream Chaser is the SDP wz 66 Grom). Wargaming keeps a separate record for each id. Only twins with server stats, most played first. Empty for a vehicle that stands alone. */
+            twins: components["schemas"]["tankDetailTwin"][];
+            /** @description `topByMetric` and `serverStats` read across this vehicle and its `twins`. A player who owns several keeps their best row, tagged with the vehicle it was earned on. Null when there are no twins. */
+            withTwins: {
+                topByMetric: components["schemas"]["tankDetailTopByMetric"];
+                serverStats: components["schemas"]["TankServerStats"] | null;
             } | null;
         };
         /** @description Everything the tank page renders: identity, best players per rating metric, server averages, WN8/WNX expected values, combat specs, Marks of Excellence/Mastery (current and history) and the research path. */
@@ -7227,13 +8767,7 @@ export interface components {
             /** @description Canonical slug. Callers that reached the tank through a legacy id or wrong-case slug should redirect to it. */
             slug: string;
             meta: components["schemas"]["VehicleMeta"];
-            topByMetric: {
-                wn7: components["schemas"]["topTankPlayer"][];
-                wn8: components["schemas"]["topTankPlayer"][];
-                wnx: components["schemas"]["topTankPlayer"][];
-                /** Format: date-time */
-                computedAt: Date | null;
-            };
+            topByMetric: components["schemas"]["tankDetailTopByMetric"];
             serverStats: components["schemas"]["TankServerStats"] | null;
             wn8Expected: {
                 expDamage: number;
@@ -7329,6 +8863,27 @@ export interface components {
                 /** @description The maps those meshes wear, at the standard definition the hero opens on. The client's shared micro-grain is deliberately absent: it is six megabytes, every vehicle names it, and the viewer stands the tank up without it. */
                 textures: string[];
             } | null;
+            /** @description The vehicles that are this one under another name: declared made from the same vehicle by the game client AND equal on every characteristic (the Dream Chaser is the SDP wz 66 Grom). Wargaming keeps a separate record for each id. Only twins with server stats, most played first. Empty for a vehicle that stands alone. */
+            twins: components["schemas"]["tankDetailTwin"][];
+            /** @description `topByMetric` and `serverStats` read across this vehicle and its `twins`. A player who owns several keeps their best row, tagged with the vehicle it was earned on. Null when there are no twins. */
+            withTwins: {
+                topByMetric: components["schemas"]["tankDetailTopByMetric"];
+                serverStats: components["schemas"]["TankServerStats"] | null;
+            } | null;
+        };
+        tankDetailTopByMetric: {
+            wn7: components["schemas"]["topTankPlayer"][];
+            wn8: components["schemas"]["topTankPlayer"][];
+            wnx: components["schemas"]["topTankPlayer"][];
+            /** Format: date-time */
+            computedAt: Date | null;
+        };
+        tankDetailTwin: {
+            tankId: number;
+            slug: string;
+            name: string;
+            /** @description Players the nightly pass ranked on that vehicle. */
+            players: number;
         };
         /** @description A tank's economics: purchase price (credits / gold), shell and ammo cost, research XP from its direct parent, and total free XP to reach it from a tier 1 (cheapest path, prerequisite modules included). */
         TankEconomics: {
@@ -7396,8 +8951,10 @@ export interface components {
             isReward: boolean;
             /** @description Only on the Common Test client, not yet released. */
             isCommonTest: boolean;
-            /** @description Not a vehicle at all (training bot, story-mode prop). Always false here: these are excluded from the catalogue. */
+            /** @description Not a vehicle at all (training-room dummy, story-mode prop). Always false here: these are excluded from the catalogue. */
             isHidden: boolean;
+            /** @description The part an event's bot plays in it, as the game tags it ("boss", "sentry", ...). Null for every vehicle a player drives. */
+            eventRole: string | null;
             /** @description The parallel catalogue this vehicle comes from, spelled as the suffix its name ends with ("IGR" for the retired cybercafe reissues), or "EVENT" for a vehicle that exists only inside an event mode, whose name carries no suffix. Null for a normal vehicle. */
             variant: string | null;
             /** @description How many characteristics the current Common Test build changes on this vehicle; 0 when none. */
@@ -7452,19 +9009,19 @@ export interface components {
              */
             updatedAt: Date | null;
         };
-        /** @description Where the account's own combined damage sits against the region's three Marks of Excellence bars on this vehicle: `combined` over `markN` is how much of that mark's bar the player's average covers, and 1 or more means it already clears it. Null where no honest reading exists: below tier 5 (the game awards no marks there), under 25 battles on the vehicle, or when the region has no usable bars for it. This is an average against a published bar, never the game's own rolling-window progress, which is `moePercent`. */
-        TankMarkReach: {
-            combined: number;
-            battles: number;
+        /** @description Where the account's own combined damage sits against the region's three Marks of Excellence bars on each vehicle: `combined` over `markN` is how much of that mark's bar the player's average covers, and 1 or more means it already clears it. A vehicle's entry is absent (null in every column) where no honest reading exists: below tier 5 (the game awards no marks there), under 25 battles on the vehicle, or when the region has no usable bars for it. This is an average against a published bar, never the game's own rolling-window progress, which is `moePercent`. The whole object is null when no vehicle in the garage has a comparison. */
+        TankMarkReachColumns: {
+            combined: (number | null)[] | null;
+            battles: (number | null)[] | null;
             /**
-             * @description Which average `combined` was taken over: the last 30 days when the vehicle saw enough battles, its lifetime otherwise.
-             * @enum {string}
+             * @description Which average `combined` was taken over, per vehicle: the last 30 days when the vehicle saw enough battles, its lifetime otherwise. Null where no comparison exists for that vehicle.
+             * @enum {string|null}
              */
-            window: "recent" | "lifetime";
-            mark1: number;
-            mark2: number;
-            mark3: number;
-        };
+            window: "recent" | "lifetime" | null;
+            mark1: (number | null)[] | null;
+            mark2: (number | null)[] | null;
+            mark3: (number | null)[] | null;
+        } | null;
         /** @description The combined-damage thresholds for the 1st, 2nd and 3rd Marks of Excellence on a tank, mirrored per region. */
         TankMarksOfExcellence: {
             mark1: number | null;
@@ -7806,6 +9363,10 @@ export interface components {
         TankSpecsResponse: {
             results: components["schemas"]["TankSpecRow"][];
         };
+        TankSpotlightResponse: {
+            /** @description Up to eight vehicles: the Common Test's first, then each update's releases, newest update first and best tier first within one. */
+            tanks: components["schemas"]["SpotlightTank"][];
+        };
         /** @description Vehicle row (additional fields may be present). */
         TankSummary: {
             tank_id: number;
@@ -7840,6 +9401,8 @@ export interface components {
         TankTopPlayer: {
             nickname: string;
             accountId: number;
+            /** @description The vehicle their latest recorded battle and their career beside it are on: this one, or a twin with `twins=true`. */
+            tankId: number;
             clanTag: string | null;
             clanColor: string | null;
             isVerified: boolean;
@@ -8034,6 +9597,8 @@ export interface components {
             onslaught_best_tier?: string | null;
             onslaught_best_rank?: number | null;
             onslaught_seasons?: number;
+            /** @description The vehicle the row was earned on. Only on the board read across twins (`withTwins`), where it is not always this one. */
+            tank_id?: number;
         };
         /**
          * @description How a stage's teams are paired up.
@@ -8330,8 +9895,10 @@ export interface components {
             isReward: boolean;
             /** @description Only on the Common Test client, not yet released. */
             isCommonTest: boolean;
-            /** @description Not a vehicle at all (training bot, story-mode prop). Always false here: these are excluded from the catalogue. */
+            /** @description Not a vehicle at all (training-room dummy, story-mode prop). Always false here: these are excluded from the catalogue. */
             isHidden: boolean;
+            /** @description The part an event's bot plays in it, as the game tags it ("boss", "sentry", ...). Null for every vehicle a player drives. */
+            eventRole: string | null;
             /** @description The parallel catalogue this vehicle comes from, spelled as the suffix its name ends with ("IGR" for the retired cybercafe reissues). Null for a normal vehicle. */
             variant: string | null;
             role: string | null;
@@ -8626,6 +10193,113 @@ export interface operations {
             };
         };
     };
+    "get-{region}-battles": {
+        parameters: {
+            query?: {
+                language?: components["schemas"]["answerLanguageField"];
+                /** @description Which page of `limit` battles, counted from one. The first by default; `total` in the answer says how many there are. */
+                page?: number;
+                /** @description Battles per page, 20 by default, 100 at most. */
+                limit?: number;
+                /** @description What the replays are ranked by: the damage their recorder dealt (`damage`, the default), their assisted damage, experience or kills, the newest first (`recent`), or the most opened (`views`) or downloaded (`downloads`). */
+                sort?: "recent" | "damage" | "assist" | "xp" | "kills" | "views" | "downloads";
+                /** @description Only battles of this mode, by the game's own `bonusType` (1 is random battles). `facets.modes` lists the ones the catalogue has. */
+                mode?: number;
+                /** @description Only replays recorded in this vehicle, by its tank id. `facets.tanks` lists the ones the catalogue has. */
+                tank?: number;
+                /** @description Only battles on this arena, by the game's own map id (`05_prohorovka`). `facets.maps` lists the ones the catalogue has. */
+                map?: string;
+                /** @description Only replays whose recorder won, lost or drew. */
+                result?: "win" | "loss" | "draw";
+                /** @description Only battles of this game update, as `2.4.1` (any hotfix of it), or `latest` for the newest update the catalogue holds. `versions` lists the ones it has. */
+                version?: string;
+                /** @description `true` to also answer what each filter can take, counted. */
+                facets?: "true" | "false";
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BattlesCatalogResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-clanless": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["recruitmentLangField"];
+                /** @description Only the players without a clan for at least this many whole days since they left their last one. A player never in a clan counts as without one for ever, so is kept. Applied before `limit`. */
+                min_days_without_clan?: number;
+                /** @description Only the players without a clan for at most this many whole days (0 is today, 2 is the last three days). A player never in a clan is left out. Applied before `limit`, so the rows are the best of those players rather than the few of them among the best. */
+                max_days_without_clan?: number;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanlessResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-clanless-me": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["recruitmentLangField"];
+                /** @description Only the players without a clan for at least this many whole days since they left their last one. A player never in a clan counts as without one for ever, so is kept. Applied before `limit`. */
+                min_days_without_clan?: number;
+                /** @description Only the players without a clan for at most this many whole days (0 is today, 2 is the last three days). A player never in a clan is left out. Applied before `limit`, so the rows are the best of those players rather than the few of them among the best. */
+                max_days_without_clan?: number;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanlessMeResponse"];
+                };
+            };
+        };
+    };
     "get-{region}-players-compare": {
         parameters: {
             query: {
@@ -8736,6 +10410,8 @@ export interface operations {
             query?: {
                 /** @description Maximum number of rows to return. Out-of-range values are clamped. */
                 limit?: number;
+                /** @description Rows to skip before the page begins, applied to the standings AND to the lost places, so one pair of parameters pages both. The aggregates always describe the whole board, whatever the slice. */
+                offset?: number;
                 /** @description Season event id to load (default the current season). From the seasons list in the response. */
                 season?: string;
             };
@@ -8836,6 +10512,30 @@ export interface operations {
             };
         };
     };
+    "post-replays-upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["ReplayUploadBody"];
+            };
+        };
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReplayUploadResponse"];
+                };
+            };
+        };
+    };
     "get-{region}-players-activity": {
         parameters: {
             query?: {
@@ -8892,7 +10592,71 @@ export interface operations {
             };
         };
     };
-    "get-{region}-battles-{id}-replay": {
+    "post-{region}-battles-{id}-comment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.
+                 * @example 123
+                 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BattleCommentBody"];
+            };
+        };
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BattleCommentResponse"];
+                };
+            };
+        };
+    };
+    "post-{region}-battles-{id}-comment-delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.
+                 * @example 123
+                 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BattleCommentDeleteBody"];
+            };
+        };
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BattleCommentDeleteResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-battles-{id}-comments": {
         parameters: {
             query?: never;
             header?: never;
@@ -8915,7 +10679,70 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    "application/json": components["schemas"]["BattleCommentsResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-battles-{id}-replay": {
+        parameters: {
+            query?: {
+                /** @description The account whose recording to read, one of the battle's `recorders`. Each participant who recorded the battle has their own point of view; without it, the battle's first recording. */
+                recorder?: number;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.
+                 * @example 123
+                 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
                     "application/json": components["schemas"]["BattleReplayResponse"];
+                };
+            };
+        };
+    };
+    "post-{region}-battles-{id}-view": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.
+                 * @example 123
+                 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["BattleViewBody"];
+            };
+        };
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BattleViewResponse"];
                 };
             };
         };
@@ -9171,6 +10998,74 @@ export interface operations {
             };
         };
     };
+    "get-{region}-players-{nickname}-period": {
+        parameters: {
+            query?: {
+                /** @description Read back this many days from now (1 to 365). Give this or `battles`. */
+                days?: number;
+                /** @description Read back over the player's last N battles (1 to 10000). Give this or `days`. */
+                battles?: number;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description Player nickname.
+                 * @example Animal
+                 */
+                nickname: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerStatWindow"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-{nickname}-period-mode": {
+        parameters: {
+            query: {
+                /** @description The mode, by the player detail's own key under `strongholds`: skirmish, fortified (Advances), epic (Grand Battles), ranked, fallout (Rampage), cwAbsolute, cwChampion, cwMiddle (the three Clan Wars tiers). */
+                mode: "skirmish" | "fortified" | "epic" | "ranked" | "fallout" | "cwAbsolute" | "cwChampion" | "cwMiddle";
+                /** @description Read back this many days from now (1 to 365). Give this or `battles`. */
+                days?: number;
+                /** @description Read back over the player's last N battles IN THIS MODE (1 to 10000). Give this or `days`. */
+                battles?: number;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description Player nickname.
+                 * @example Animal
+                 */
+                nickname: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerModeStatWindow"];
+                };
+            };
+        };
+    };
     "get-{region}-players-{nickname}-sessions": {
         parameters: {
             query?: {
@@ -9202,10 +11097,42 @@ export interface operations {
             };
         };
     };
+    "get-{region}-players-{nickname}-skirmish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description Player nickname.
+                 * @example Animal
+                 */
+                nickname: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerSkirmishResponse"];
+                };
+            };
+        };
+    };
     "get-{region}-players-{nickname}-tanks": {
         parameters: {
             query?: {
                 mode?: components["schemas"]["battleMode"];
+                /** @description Read every row over the last N days (1 to 365) instead of the vehicle's career. Give at most one of this or `battles`. Random Battles only: ignored under any other `mode`. */
+                days?: number;
+                /** @description Read every row over the player's last N battles (1 to 10000) instead of the vehicle's career. Give at most one of this or `days`. Random Battles only: ignored under any other `mode`. */
+                battles?: number;
             };
             header?: never;
             path: {
@@ -9496,6 +11423,62 @@ export interface operations {
             };
         };
     };
+    "get-{region}-clans-finder": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["recruitmentLangField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanFinderResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-finder-me": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["recruitmentLangField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanFinderMeResponse"];
+                };
+            };
+        };
+    };
     "get-{region}-clans-languages": {
         parameters: {
             query?: never;
@@ -9515,6 +11498,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClanLanguagesResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-onslaught": {
+        parameters: {
+            query?: {
+                /** @description Season event id to load (default the current season). From the seasons list on the leaderboard. */
+                season?: string;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnslaughtClansResponse"];
                 };
             };
         };
@@ -9644,6 +11653,96 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClanManeuversResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-{tag}-onslaught": {
+        parameters: {
+            query?: {
+                /** @description Season event id to load (default the current season). From the seasons list on the leaderboard. */
+                season?: string;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description Clan tag.
+                 * @example FAME
+                 */
+                tag: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanOnslaughtResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-{tag}-period": {
+        parameters: {
+            query: {
+                /** @description Read back this many days from now (1 to 365). */
+                days: number;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description Clan tag.
+                 * @example FAME
+                 */
+                tag: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanStatWindow"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-{tag}-supporters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description Clan tag.
+                 * @example FAME
+                 */
+                tag: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClanSupporters"];
                 };
             };
         };
@@ -10068,6 +12167,29 @@ export interface operations {
             };
         };
     };
+    "get-{region}-tanks-spotlight": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TankSpotlightResponse"];
+                };
+            };
+        };
+    };
     "get-{region}-videos": {
         parameters: {
             query?: {
@@ -10384,6 +12506,8 @@ export interface operations {
                 /** @description Which battle mode to count, random by default. Modes are never pooled: each has its own economy and its own idea of a good result, so every figure in the response belongs to the one asked for. The modes field says which ones hold anything for this vehicle. */
                 mode?: "random" | "onslaught" | "skirmish" | "advance";
                 language?: components["schemas"]["answerLanguageField"];
+                /** @description Count this vehicle's twins with it, false by default: the vehicles that are this one under another name, listed in the tank detail's `twins` (the Dream Chaser is the SDP wz 66 Grom). Wargaming records each id apart, so their battles are otherwise counted on their own page only. Each best player's `tankId` says which of them their row is on. */
+                twins?: "true" | "false";
             };
             header?: never;
             path: {
@@ -11070,6 +13194,86 @@ export interface operations {
             };
         };
     };
+    "get-support-tiers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupporterTiers"];
+                };
+            };
+        };
+    };
+    "get-usage-bot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BotUsage"];
+                };
+            };
+        };
+    };
+    "get-usage-mod": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModUsage"];
+                };
+            };
+        };
+    };
+    "get-usage-site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteUsage"];
+                };
+            };
+        };
+    };
     "post-mcp": {
         parameters: {
             query?: never;
@@ -11171,6 +13375,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MapSearchChunk"];
+                };
+            };
+        };
+    };
+    "get-{region}-calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarResponse"];
                 };
             };
         };
@@ -11846,6 +14073,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GlossaryTermResponse"];
+                };
+            };
+        };
+    };
+    "get-og-{region}-battles-{id}": {
+        parameters: {
+            query?: {
+                /** @description The account whose battle the card shows: their result, vehicle and figures. Without it, the battle as a whole. */
+                player?: number;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia";
+                /**
+                 * @description The game's own battle id (`arenaUniqueID`), as digits. A string, not a number: it runs to 19 digits.
+                 * @example 123
+                 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": components["schemas"]["ogImageResponse"];
                 };
             };
         };

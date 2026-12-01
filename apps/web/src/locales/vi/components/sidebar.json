@@ -1,0 +1,15 @@
+{
+  "nav": "Điều hướng trang web",
+  "groups": {
+    "game": "Trò chơi",
+    "tools": "Công cụ"
+  },
+  "hide": "Ẩn thanh bên",
+  "show": "Hiện thanh bên",
+  "open": "Mở menu",
+  "featured": {
+    "replays": "Bản phát lại"
+  },
+  "new": "Mới",
+  "api-reference": "Tài liệu tham khảo API"
+}

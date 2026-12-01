@@ -1,9 +1,19 @@
-import { APP_IDENTITY, BRAND_COLOR_INT } from "@unicum.gg/shared";
+import {
+  APP_IDENTITY,
+  BRAND_COLOR_INT,
+  NotificationKind,
+  NotificationSubject,
+} from "@unicum.gg/shared";
 import {
   quoteBack,
   REJECTED_COLOR,
   sendAuthorNotice,
 } from "@unicum.gg/core/community/author-notice";
+import {
+  excerptOf,
+  raiseNotifications,
+  sitePath,
+} from "@unicum.gg/core/notifications";
 
 /**
  * Telling someone what became of the opinion they wrote under their stars.
@@ -37,6 +47,24 @@ export type RatingAuthorNotice = {
 export async function notifyRatingAuthor(
   notice: RatingAuthorNotice,
 ): Promise<void> {
+  // The bell hears of a published review too, Discord linked or not. Only the
+  // publication: a rejection is the Discord message's to explain, and the
+  // page already shows the author their text was withdrawn.
+  if (notice.approved && notice.userId && notice.url) {
+    await raiseNotifications([
+      {
+        userId: notice.userId,
+        kind: NotificationKind.CommentPublished,
+        payload: {
+          subject: NotificationSubject.Tank,
+          path: sitePath(notice.url),
+          name: notice.tankName ?? null,
+          excerpt: excerptOf(notice.review),
+        },
+      },
+    ]);
+  }
+
   const rewrite =
     "Your stars still count towards the average. Only the text came down, and you can write another one from the tank page.";
 

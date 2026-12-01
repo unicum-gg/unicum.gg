@@ -1,4 +1,8 @@
 {
+  "minimap-alt": "Мини-карта {map}",
+  "no-minimap": "Миникарта не выжила",
   "random-events": "Случайные события могут изменить эту карту во время боя",
-  "minimap-alt": "Мини-карта {map}"
+  "retired-span": "В игре с обновления {first} по обновление {last}",
+  "retired-until": "До версии {version}",
+  "retired-single": "Только в игре, в обновлении {version}"
 }

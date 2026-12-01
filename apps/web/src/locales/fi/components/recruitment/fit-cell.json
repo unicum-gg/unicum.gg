@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Erinomainen sopivuus",
+    "good": "Hyvä sopivuus",
+    "fair": "Kohtalainen sopivuus",
+    "poor": "Heikko sopivuus"
+  },
+  "level": "Luokitus: {value}",
+  "activity": "Rytmi: {value}",
+  "language": "Kieli: {value}"
+}

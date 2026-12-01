@@ -5,6 +5,7 @@ import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { useStatLabels } from "@/hooks/use-stat-labels";
 import { useMemo } from "react";
+import { updateAnchor } from "@unicum.gg/shared";
 import Link from "@/components/link";
 import { toRoman } from "roman-numerals";
 import { NationFlag } from "@/components/tanks/nation-flag";
@@ -104,7 +105,11 @@ export function TankChangesFeed({
             return (
               <div key={`${entry.version.gameVersion}:${entry.tank.identity.tankId}`}>
                 {newVersion ? <VersionHeader version={entry.version} /> : null}
-                <TankBlock region={region} tank={entry.tank} />
+                <TankBlock
+                  region={region}
+                  tank={entry.tank}
+                  version={entry.version.gameVersion}
+                />
               </div>
             );
           })}
@@ -119,7 +124,10 @@ function VersionHeader({ version }: { version: FeedVersion }) {
   const { date } = useFormat();
   const { t } = useTranslation("components/tanks/list/changes/feed");
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-fd-border bg-fd-secondary/20 px-4 py-2.5">
+    <div
+      id={updateAnchor(version.gameVersion)}
+      className="flex scroll-mt-24 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-fd-border bg-fd-secondary/20 px-4 py-2.5"
+    >
       <h2 className="font-heading text-sm font-semibold">
         {t("update", { version: version.gameVersion })}
         <span className="ml-2 text-xs font-normal text-fd-muted-foreground">
@@ -135,7 +143,17 @@ function VersionHeader({ version }: { version: FeedVersion }) {
   );
 }
 
-function TankBlock({ region, tank }: { region: Region; tank: FeedTank }) {
+function TankBlock({
+  region,
+  tank,
+  version,
+}: {
+  region: Region;
+  tank: FeedTank;
+  /** The update this block is under, whose section on the tank's History tab
+   * the link lands on. */
+  version: string;
+}) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/tanks/list/changes/feed");
   const { t: tStats } = useStatLabels();
@@ -151,10 +169,10 @@ function TankBlock({ region, tank }: { region: Region; tank: FeedTank }) {
   return (
     <div className="flex flex-col sm:flex-row">
       <Link
-        href={tankDetailTabHref(
+        href={`${tankDetailTabHref(
           ROUTES.TANK(region, identity.slug),
           TankDetailTab.History,
-        )}
+        )}#${updateAnchor(version)}`}
         className="group flex shrink-0 items-start gap-2 px-4 py-3 sm:w-52"
       >
         <TankIcon

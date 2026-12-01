@@ -1,0 +1,15 @@
+{
+  "nav": "Site navigasyonu",
+  "groups": {
+    "game": "Oyun",
+    "tools": "Araçlar"
+  },
+  "hide": "Kenar çubuğunu gizle",
+  "show": "Kenar çubuğunu göster",
+  "open": "Menüyü aç",
+  "featured": {
+    "replays": "Tekrarlar"
+  },
+  "new": "Yeni",
+  "api-reference": "API referansı"
+}

@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Bitvy odehrané v této sezóně",
     "battles-hint": "Co ti režim započítal od svého otevření.",
-    "points": "Body hodnocení",
+    "points": "Hodnoticí body",
     "points-hint": "Hodnost {champion} začíná na hodnotě {entry}, která je zároveň spodní hranicí tohoto žebříčku.",
     "pace": "Bitev denně odteď",
     "pace-hint": "Kolik hodláš hrát, než se sezóna ustálí.",

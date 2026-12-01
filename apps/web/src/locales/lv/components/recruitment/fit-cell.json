@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Lieliska atbilstība",
+    "good": "Laba atbilstība",
+    "fair": "Vidēja atbilstība",
+    "poor": "Slikta atbilstība"
+  },
+  "level": "Reitings: {value}",
+  "activity": "Ritms: {value}",
+  "language": "Valoda: {value}"
+}

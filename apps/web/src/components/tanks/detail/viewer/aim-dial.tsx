@@ -266,8 +266,8 @@ export function AimDial({
           setHeld((on) => !on);
         }}
       >
-        <circle cx={CENTRE} cy={CENTRE} r={EDGE} className="fill-white/4" />
-        <path d={shape.region} className="fill-white/8" />
+        <circle cx={CENTRE} cy={CENTRE} r={EDGE} className="fill-fd-foreground/4" />
+        <path d={shape.region} className="fill-fd-foreground/8" />
         {shape.level ? (
           <path
             d={shape.level}

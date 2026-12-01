@@ -36,7 +36,7 @@
   "the-server-publishes-a-standard-mcp-server-c": "Сервер објављује стандардну MCP server картицу и вештину за агенте, па агенти могу сами да пронађу алатке и науче како се користе.",
   "title": "MCP server за World of Tanks",
   "tool": "Alat",
-  "tools": "Alati",
+  "tools": "Алати",
   "tools-are-derived-from-the-public-openapi-sp": "Алатке се током конфигурације изводе из јавне OpenAPI спецификације. Нове крајње тачке аутоматски постају нове алатке, без разилажења.",
   "use-the-button-below-or-settings-connectors-": "Koristite дугме ispod (ili Podešavanja, Connectors, Create)"
 }

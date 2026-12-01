@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Bình luận của bạn về một trận đấu trên {name} đã đăng",
+      "unnamed": "Bình luận của bạn về một trận đấu đã đăng"
+    },
+    "tank": {
+      "named": "Đánh giá của bạn về {name} đã đăng",
+      "unnamed": "Đánh giá của bạn về một xe tăng đã đăng"
+    },
+    "map": {
+      "named": "Đánh giá của bạn về {name} đã đăng",
+      "unnamed": "Đánh giá của bạn về một bản đồ đã đăng"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} đã bình luận về bản phát lại của bạn trên {map}",
+    "unnamed": "{by} đã bình luận về bản phát lại của bạn"
+  }
+}

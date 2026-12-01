@@ -43,9 +43,20 @@ const ROUTES = {
     region === Region.EU
       ? "/coverage"
       : pathcat("/:region/coverage", { region }),
+  // The usage tab is the same figures on every server (the site, the mod and
+  // the bot are each one product), so its canonical is the region-less one.
+  COVERAGE_USAGE: (region: Region) =>
+    region === Region.EU
+      ? "/coverage/usage"
+      : pathcat("/:region/coverage/usage", { region }),
 
   // - Support (region-less)
   SUPPORT: "/support",
+
+  // - Legal (region-less: one publisher, one set of rules for every server)
+  COMPANY: "/company",
+  PRIVACY: "/privacy",
+  TERMS: "/terms",
 
   // - Glossary (region-less by design: a definition reads the same on every
   //   server, so one URL per term rather than three of the same page).
@@ -79,6 +90,13 @@ const ROUTES = {
     region === Region.EU
       ? "/clans/maneuvers"
       : pathcat("/:region/clans/maneuvers", { region }),
+  // The Onslaught board read by clan. Wargaming ranks players only, so this is
+  // our own fold of the season's standings, filed under /clans beside the
+  // Maneuvers clan board and linked across to the player board.
+  CLANS_ONSLAUGHT: (region: Region) =>
+    region === Region.EU
+      ? "/clans/onslaught"
+      : pathcat("/:region/clans/onslaught", { region }),
   // The Marks of Excellence board: who holds the most three-mark guns. Its own
   // section rather than a sort of the overall board, because it ranks a count
   // of achievements rather than a career average and the two put entirely
@@ -98,6 +116,20 @@ const ROUTES = {
         : pathcat("/:region/players/marks/lang/:language", { region, language });
     return strict ? `${base}/strict` : base;
   },
+  // Active players with no clan, the clanless board. A signed-in member of a
+  // clan sees it ranked for that clan, in the browser, so the address stays
+  // one static page.
+  PLAYERS_CLANLESS: (region: Region) =>
+    region === Region.EU
+      ? "/players/clanless"
+      : pathcat("/:region/players/clanless", { region }),
+  PLAYERS_CLANLESS_BY_LANGUAGE: (region: Region, language: string) =>
+    region === Region.EU
+      ? pathcat("/players/clanless/lang/:language", { language })
+      : pathcat("/:region/players/clanless/lang/:language", {
+          region,
+          language,
+        }),
   PLAYERS_BY_LANGUAGE: (
     region: Region,
     language: string,
@@ -135,6 +167,9 @@ const ROUTES = {
   // A clan's Maneuvers tab, which the Maneuvers clan board links to.
   CLAN_MANEUVERS: (region: Region, tag: string) =>
     pathcat("/:region/clans/:tag/maneuvers", { region, tag }),
+  // A clan's Onslaught tab, which the Onslaught clan board links to.
+  CLAN_ONSLAUGHT: (region: Region, tag: string) =>
+    pathcat("/:region/clans/:tag/onslaught", { region, tag }),
   // A clan's Tournaments tab, the target of its own winner's crest.
   CLAN_TOURNAMENTS: (region: Region, tag: string) =>
     pathcat("/:region/clans/:tag/tournaments", { region, tag }),
@@ -223,6 +258,10 @@ const ROUTES = {
   //   the region rather than of the game, so it is regional all the way down.
   SERVERS: (region: Region) =>
     region === Region.EU ? "/servers" : pathcat("/:region/servers", { region }),
+  // - Calendar. The official calendar each portal publishes, which differs by
+  //   region (an update reaches NA a day before EU), so regional too.
+  CALENDAR: (region: Region) =>
+    region === Region.EU ? "/calendar" : pathcat("/:region/calendar", { region }),
 
   // - Tournaments. The landing shortens for EU like every other catalogue's
   //   does, Servers included, so the section has a URL without a region in it.
@@ -232,12 +271,25 @@ const ROUTES = {
   //   battle was fought on one realm and its id is that realm's.
   BATTLE: (region: Region, id: string) =>
     pathcat("/:region/battles/:id", { region, id }),
+  // One player's side of a battle: any of the thirty, so the URL says nothing
+  // about who reported it. By account id, which a rename does not break.
+  BATTLE_PLAYER: (region: Region, id: string, accountId: number) =>
+    pathcat("/:region/battles/:id/players/:accountId", {
+      region,
+      id,
+      accountId: String(accountId),
+    }),
   TOURNAMENT: (region: Region, id: number | string) =>
     pathcat("/:region/tournaments/:id", { region, id: String(id) }),
   TOURNAMENTS: (region: Region) =>
     region === Region.EU
       ? "/tournaments"
       : pathcat("/:region/tournaments", { region }),
+  // Every battle whose replay was archived, the catalogue a reader browses
+  // replays in. Region-less on EU like the other sections; one battle keeps its
+  // own regional page (`BATTLE`).
+  BATTLES: (region: Region) =>
+    region === Region.EU ? "/battles" : pathcat("/:region/battles", { region }),
   // `team` singular, mirroring the path Wargaming addresses a tournament team
   // on, so a habit from their site lands somewhere familiar.
   TOURNAMENT_TEAM: (region: Region, id: number | string, teamId: number | string) =>
@@ -253,6 +305,16 @@ const ROUTES = {
         : pathcat("/:region/clans/stronghold", { region });
     return tier ? `${base}/${tier}` : base;
   },
+  // The clan finder, the other side of the clanless board: clans with room for
+  // one more, ranked for the signed-in player.
+  CLANS_FINDER: (region: Region) =>
+    region === Region.EU
+      ? "/clans/finder"
+      : pathcat("/:region/clans/finder", { region }),
+  CLANS_FINDER_BY_LANGUAGE: (region: Region, language: string) =>
+    region === Region.EU
+      ? pathcat("/clans/finder/lang/:language", { language })
+      : pathcat("/:region/clans/finder/lang/:language", { region, language }),
   CLANS_BY_LANGUAGE: (
     region: Region,
     language: string,

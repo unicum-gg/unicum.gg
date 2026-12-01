@@ -1,7 +1,8 @@
 {
   "tier": "Nivå {tier}",
-  "read": "Garasje lest",
+  "read": "Kjøretøy",
   "empty": "Ingen spiller på denne tavlen ennå.",
   "no-match": "Ingen spiller passer til nåværende filter.",
-  "read-at": "Garasje lest {when}"
+  "read-at": "Merker lest {when}",
+  "read-hint": "Hvor mange av kontoens kjøretøy vi har lest merkene til. 80 kanoner med tre merker av 100 sier mer enn 80 av 900."
 }

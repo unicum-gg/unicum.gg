@@ -1,0 +1,17 @@
+{
+  "ranked-for": "Rankattu sopivuuden perusteella",
+  "clan": "Klaani",
+  "members": "Jäsenet",
+  "members-of": "{count}/{max}",
+  "active": "Aktiivinen",
+  "wr": "WR",
+  "battles-30d": "Taistelut 30 pv",
+  "stronghold-30d": "{stronghold} 30 pv",
+  "fit": "Sopivuus",
+  "empty": "Mikään klaani ei vastaa tätä suodatinta.",
+  "median-rating": "Mediaani {metric}",
+  "median-wr": "WR:n mediaani",
+  "apply": "Käytä ja liity",
+  "apply-tip": "Avaa klaanin sivu Wargaming-portaalissa, jossa hakemus lähetetään.",
+  "median-tip": "Klaanin aktiivisten jäsenten mediaani, eli niiden, joilla on ollut vähintään {battles} taistelua viimeisten 30 päivän aikana. Klaanin oma sivu näyttää koko kokoonpanon taisteluilla painotetun keskiarvon, joten sen luvut eroavat toisistaan."
+}

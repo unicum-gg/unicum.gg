@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Notikums",
+    "competitive": "Sacensību",
+    "livestream": "Tiešraide",
+    "battle-pass": "Kaujas pase",
+    "specials": "Akcijas",
+    "update": "Atjaunināt",
+    "other": "Cits"
+  },
+  "live": "Tiešraidē",
+  "status": {
+    "starts": "Sākas {when}",
+    "ends": "Beidzas {when}",
+    "ended": "Beidzās {when}",
+    "lands": "Trāpa {when}",
+    "landed": "Trāpīja {when}"
+  },
+  "read-the-news": "Uzzināt vairāk",
+  "remind-me": "Saņemt atgādinājumu Discord"
+}

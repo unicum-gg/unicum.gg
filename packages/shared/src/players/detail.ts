@@ -76,6 +76,13 @@ export type PlayerDetailData = {
   // The owner has connected this account on the site (Wargaming.net ID sign-in),
   // for the verified badge.
   isVerified: boolean;
+  /**
+   * The languages the player chose to add in their settings (a supporter's
+   * option), shown beside the ones inferred from their clan history and told
+   * apart from them. Optional because the payload is cached: one written
+   * before the field existed must still read.
+   */
+  spokenLanguages?: string[];
   // The Twitch login of this account's linked channel (for the streamer badge's
   // link), or null when the account is not a streamer.
   twitchLogin: string | null;
@@ -120,6 +127,12 @@ export type PlayerDetailData = {
    * already inside the tab.
    */
   tournamentCount: number;
+  /**
+   * Maneuvers editions this account held a place on, which decides whether the
+   * mode row offers the tab. Optional for the reason `battleCount` is: an entry
+   * cached before the field existed is served without it.
+   */
+  maneuversEditions?: number;
   /**
    * Battles shared through the mod that this account fought, for the
    * "Battles (N)" tab label. Optional because the payload is cached as JSON,

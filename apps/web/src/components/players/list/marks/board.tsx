@@ -27,6 +27,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import ROUTES from "@/constants/routes";
+import { HeadLabel } from "@/components/head-label";
 import { cn } from "@/lib/utils";
 import { RecentRatingCell, RecentRatingHead } from "@/components/players/list/recent-rating";
 import { useTranslation } from "@/hooks/use-translation";
@@ -337,7 +338,11 @@ export function MarksBoard({
                 {tView("battles")}
               </TableHead>
               <TableHead className="hidden w-28 text-right! 2xl:table-cell">
-                {t("read")}
+                <HeadLabel
+                  label={t("read")}
+                  tip={t("read-hint")}
+                  className="ml-auto max-w-24"
+                />
               </TableHead>
               <RankingColumnHead
                 sortKey={MARKS_SORT_TOTAL}

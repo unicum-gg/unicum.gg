@@ -10,5 +10,6 @@
   "player": "Pelaaja",
   "fame-points": "Mainepisteet",
   "bonds": "Arvopaperit",
-  "bonds-hint": "Sijoituksen määräysten mukaan ansaitsemat arvopaperit klaanin kerroin huomioiden, jos pelaaja on taistellut sen edellyttämät taistelut"
+  "bonds-hint": "Sijoituksen määräysten mukaan ansaitsemat arvopaperit klaanin kerroin huomioiden, jos pelaaja on taistellut sen edellyttämät taistelut",
+  "no-match": "Yksikään klaanin tulostaulukossa olevista pelaajista ei vastaa näitä suodattimia."
 }

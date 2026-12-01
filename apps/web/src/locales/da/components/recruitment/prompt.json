@@ -1,0 +1,13 @@
+{
+  "go-region": "Åbn listen for {region}",
+  "go-finder": "Find en klan i stedet",
+  "finder": {
+    "other-region": "Din konto er på {region}, så disse klaner kan ikke rangeres for dig.",
+    "untracked": "Vi har endnu ingen registrering af din konto. Åbn din profil én gang, og kom så tilbage."
+  },
+  "clanless": {
+    "other-region": "Din konto er på {region}, så disse spillere kan ikke rangeres for din klan.",
+    "untracked": "Vi har endnu ingen registrering af din konto. Åbn din profil én gang, og kom så tilbage.",
+    "no-clan": "Du er ikke i en klan med aktive medlemmer, så der er ingenting at rangere disse spillere for."
+  }
+}

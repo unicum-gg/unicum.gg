@@ -53,6 +53,8 @@ export async function generateMetadata({
       tier: tierLabel,
       battles: STRONGHOLD_MIN_BATTLES[tierEnum][StrongholdPeriod.Overall],
     }),
+    ogTitle: t("og-title", { tier: tierLabel }),
+    ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.STRONGHOLD(Region.EU, tierEnum),
   });
 }

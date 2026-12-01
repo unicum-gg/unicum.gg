@@ -10,5 +10,6 @@
   "player": "Giocatore",
   "fame-points": "Punti fama",
   "bonds": "Titoli",
-  "bonds-hint": "Titoli che il posto guadagna secondo il regolamento, con il moltiplicatore del clan applicato, se il giocatore ha combattuto le battaglie richieste"
+  "bonds-hint": "Titoli che il posto guadagna secondo il regolamento, con il moltiplicatore del clan applicato, se il giocatore ha combattuto le battaglie richieste",
+  "no-match": "Nessun giocatore del clan nella classifica corrisponde a questi filtri."
 }

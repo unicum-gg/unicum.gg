@@ -34,12 +34,19 @@
       "description": "3マークの砲を最も多く保有しているプレイヤー"
     },
     "players-maneuvers": {
+      "label": "{maneuvers}のプレイヤー",
       "description": "拠点イベントの名声ポイント順位"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers}のクラン",
       "description": "拠点イベントのクラン順位"
     },
+    "clans-onslaught": {
+      "label": "{onslaught}クラン",
+      "description": "ランク戦ランキングに最も多くのプレイヤーがいるクラン"
+    },
     "players-onslaught": {
+      "label": "{onslaught}プレイヤー",
       "description": "ランク戦オンスロートのランキング"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "トッププレイヤー",
       "description": "全期間のプレイヤーランキング"
     },
+    "battles": {
+      "label": "戦闘数",
+      "description": "プレイヤーが共有した戦闘とリプレイ"
+    },
     "players-rampage": {
       "description": "乱戦で最も高い順位のプレイヤー。"
+    },
+    "players-clanless": {
+      "label": "クラン未所属プレイヤー",
+      "description": "クランを探している有効なプレイヤーを、あなたのクランに合わせて表示"
+    },
+    "clan-finder": {
+      "label": "クラン検索",
+      "description": "空きがあるクランを、適合度でランクして表示"
     }
   }
 }

@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Cerca un <accent>clan</accent> adatto a te",
+    "language": "Cerca un <accent>clan</accent> di lingua {language} adatto a te"
+  },
+  "intro": {
+    "all": "I clan della regione {region} con spazio per un altro membro, descritti dai membri che giocano effettivamente. Accedi e saranno classificati in base a quanto si adattano a te.",
+    "language": "I clan della regione {region} che dichiarano {language} e hanno spazio per un altro membro, descritti dai membri che giocano effettivamente. Accedi e saranno classificati in base a quanto si adattano a te."
+  },
+  "board": {
+    "all": "{count} clan con spazio",
+    "language": "{count} clan di lingua {language} con spazio"
+  },
+  "method": {
+    "listed": "Senza aver effettuato l’accesso, la lista contiene i clan sotto il limite di 100 membri con almeno {active} membri attivi, classificati in base alla loro valutazione mediana. Dopo aver effettuato l’accesso, la classifica è personalizzata per il tuo account, include anche clan attivi più piccoli ed esclude il tuo clan attuale."
+  }
+}

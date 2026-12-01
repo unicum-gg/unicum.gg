@@ -1,0 +1,6 @@
+{
+  "day": "Siste 24t",
+  "days": "Siste {count} d",
+  "battle": "Siste kamp",
+  "battles": "{count} kamper"
+}

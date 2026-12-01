@@ -5,9 +5,17 @@
       "label": "Turneringar",
       "description": "Turneringsträd, laguppställningar och resultat, region för region"
     },
+    "calendar": {
+      "label": "Kalender",
+      "description": "Officiella evenemang, turneringar och reor, dag för dag"
+    },
     "servers": {
       "label": "Servrar",
       "description": "Spelare online, nu och över tid"
+    },
+    "badges": {
+      "label": "Märken",
+      "description": "Alla märken en spelare eller klan kan tjäna och hur"
     },
     "bot": {
       "label": "Discord-bot",
@@ -24,10 +32,6 @@
     "api": {
       "label": "API",
       "description": "Gratis offentligt REST API, ingen nyckel krävs"
-    },
-    "badges": {
-      "label": "Märken",
-      "description": "Spelare och klaner: alla emblem de kan förtjäna och hur"
     },
     "glossary": {
       "label": "Ordlista",

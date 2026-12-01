@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Odlično uklapanje",
+    "good": "Dobro uklapanje",
+    "fair": "Solidno uklapanje",
+    "poor": "Slabo uklapanje"
+  },
+  "level": "Rejting: {value}",
+  "activity": "Ritam: {value}",
+  "language": "Jezik: {value}"
+}

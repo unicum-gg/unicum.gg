@@ -92,6 +92,7 @@ export async function POST(
   await notifyMapRatingAuthor({
     userId: reviewed.userId ?? null,
     mapName: map?.name ?? null,
+    arenaId: reviewed.arenaId ?? null,
     review: reviewed.review ?? null,
     approved: body.approved,
     url: mapUrl,

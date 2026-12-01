@@ -34,12 +34,19 @@
       "description": "Kenellä on hallussaan eniten kolmen merkin tykkejä"
     },
     "players-maneuvers": {
+      "label": "Pelaajat tilassa {maneuvers}",
       "description": "Linnoitus-tapahtuman Mainepisteiden sijoitukset"
     },
     "clans-maneuvers": {
+      "label": "Klaanit tilassa {maneuvers}",
       "description": "Linnoitus-tapahtuman klaanien sijoitukset"
     },
+    "clans-onslaught": {
+      "label": "Pelimuodon {onslaught} klaanit",
+      "description": "Klaanit, joilla on eniten pelaajia rankatulla tulostaulukolla"
+    },
     "players-onslaught": {
+      "label": "Pelimuodon {onslaught} pelaajat",
       "description": "Rankatun Rynnistyksen sijoituslista"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Parhaat pelaajat",
       "description": "Pelaajien kaikkien aikojen tulostaulukko"
     },
+    "battles": {
+      "label": "Taisteluita",
+      "description": "Taisteluita ja pelaajien jakamia uusintoja"
+    },
     "players-rampage": {
       "description": "Ketkä saavuttivat korkeimman sijoituksen Teräsmyrskyssä."
+    },
+    "players-clanless": {
+      "label": "Klaania vailla olevat pelaajat",
+      "description": "Aktiiviset pelaajat, jotka etsivät klaania ja sopivat sinun klaaniisi"
+    },
+    "clan-finder": {
+      "label": "Klaanin haku",
+      "description": "Klaanit, joissa on tilaa sinulle, rankattuna sopivuuden perusteella"
     }
   }
 }

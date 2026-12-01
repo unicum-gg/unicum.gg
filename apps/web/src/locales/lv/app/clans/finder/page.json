@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Klanu meklētājs: klani, kas pieņem jaunus biedrus World of Tanks ({region})",
+    "description": "{name} saraksti katru {region} klanu, kurā ir vieta vēl vienam biedram, aprakstot tos pēc aktīvajiem biedriem, un ranžē tos pēc tā, cik labi tie tev atbilst: vērtējuma, ritma un valodas.",
+    "og-title": "Klanu meklētājs"
+  },
+  "language": {
+    "title": "Klanu meklētājs: {language} klani, kas pieņem jaunus biedrus ({region})",
+    "description": "{name} saraksti katru {region} klanu, kas norāda valodu {language} un kurā ir vieta vēl vienam biedram, un ranžē tos pēc tā, cik labi tie tev atbilst: vērtējuma, ritma un valodas.",
+    "og-title": "{language} klanu meklētājs"
+  },
+  "og-subtitle": "{region} klani, kuros ir vieta tev"
+}

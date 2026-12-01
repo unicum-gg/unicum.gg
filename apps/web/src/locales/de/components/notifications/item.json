@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "Dein kommentar zu einem Gefecht mit dem Namen {name} wurde veröffentlicht",
+      "unnamed": "Dein kommentar zu einem Gefecht wurde veröffentlicht"
+    },
+    "tank": {
+      "named": "Deine Bewertung des Panzers {name} wurde veröffentlicht",
+      "unnamed": "Deine Bewertung eines Fahrzeugs wurde veröffentlicht"
+    },
+    "map": {
+      "named": "Deine Bewertung der Karte {name} wurde veröffentlicht",
+      "unnamed": "Deine Bewertung einer Karte wurde veröffentlicht"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} hat dein Replay auf der Karte {map} kommentiert",
+    "unnamed": "{by} hat dein Replay kommentiert"
+  }
+}

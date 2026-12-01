@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Etkinlik",
+    "competitive": "Rekabetçi",
+    "livestream": "Canlı yayın",
+    "battle-pass": "Savaş Bileti",
+    "specials": "Fırsatlar",
+    "update": "Güncelle",
+    "other": "Diğer"
+  },
+  "live": "Canlı",
+  "status": {
+    "starts": "Başlangıç: {when}",
+    "ends": "Bitiş: {when}",
+    "ended": "{when} sona erdi",
+    "lands": "{when} ulaşır",
+    "landed": "{when} ulaştı"
+  },
+  "read-the-news": "Daha fazla bilgi edin",
+  "remind-me": "Discord’da hatırlatıcı al"
+}

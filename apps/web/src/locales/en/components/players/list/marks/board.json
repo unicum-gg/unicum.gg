@@ -1,7 +1,8 @@
 {
   "tier": "Tier {tier}",
-  "read": "Garage read",
+  "read": "Vehicles",
   "empty": "No player on this board yet.",
   "no-match": "No player matches the current filter.",
-  "read-at": "Garage read {when}"
+  "read-at": "Marks read {when}",
+  "read-hint": "How many of this account’s vehicles we have read the marks of. 80 three-mark guns out of 100 say more than 80 out of 900."
 }

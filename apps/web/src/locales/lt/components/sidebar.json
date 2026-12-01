@@ -1,0 +1,15 @@
+{
+  "nav": "Svetainės navigacija",
+  "groups": {
+    "game": "Žaidimas",
+    "tools": "Įrankiai"
+  },
+  "hide": "Slėpti šoninę juostą",
+  "show": "Rodyti šoninę juostą",
+  "open": "Atidaryti meniu",
+  "featured": {
+    "replays": "Mūšių įrašai"
+  },
+  "new": "Nauja",
+  "api-reference": "API dokumentacija"
+}

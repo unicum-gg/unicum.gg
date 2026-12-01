@@ -12,6 +12,7 @@ import { LOADOUT_MODE_NAME_KEY } from "@/components/tanks/detail/loadouts/mode-n
 import { PlayerMode } from "@/components/players/detail/modes";
 import { ClanMode } from "@/components/clans/detail/tabs";
 import { vehicleModeKey } from "@/lib/vehicle-mode-key";
+import ONSLAUGHT_SEASONS_EN from "@/locales/en/game/onslaught-seasons.json";
 
 /**
  * A battle type's name in the reader's language.
@@ -96,7 +97,19 @@ export function mapName(
   tMaps: TranslateFunction,
 ): string {
   const name = tMaps(arenaId);
-  return name === arenaId ? fallback : name;
+  if (name !== arenaId) return name;
+  // An event plays an existing map under an arena of its own, named after it
+  // (`114_czech_fortrush_26` is Pilsen for Black Signal, `05_prohorovka_wt` for
+  // Waffenträger) and catalogued nowhere the site reads, or only in English. The
+  // map it is a version of is named in every language already, so each suffix is
+  // dropped in turn until an id the catalogue knows: no rule to write when the
+  // next event ships, and never a raw arena id on screen.
+  for (let cut = arenaId.lastIndexOf("_"); cut > 0; cut = arenaId.lastIndexOf("_", cut - 1)) {
+    const base = arenaId.slice(0, cut);
+    const baseName = tMaps(base);
+    if (baseName !== base) return baseName;
+  }
+  return fallback;
 }
 
 /**
@@ -164,6 +177,14 @@ export function seasonName(
   tSeasons: TranslateFunction,
 ): string | null {
   if (!ordinal) return fallback;
+  // The catalogue holds the CURRENT year only, and the ordinals restart every
+  // year, so "third" read for a season of a finished year would name this
+  // year's third season instead ("Jade Phoenix" for the Jade Dragon). The
+  // English entry says which year the catalogue is about: when it is not the
+  // season's own codename, no translation of that season exists and the
+  // English codename is the honest answer.
+  const english = (ONSLAUGHT_SEASONS_EN as Record<string, string>)[ordinal];
+  if (fallback && english && english !== fallback) return fallback;
   const name = tSeasons(ordinal);
   return name === ordinal ? fallback : name;
 }
@@ -261,11 +282,14 @@ export function playerModeName(mode: string, tGame: TranslateFunction): string {
 }
 
 /** A clan profile mode tab's name, Maneuvers read from `battle-formats` for
- * the reason `playerModeName` gives. */
+ * the reason `playerModeName` gives, and Onslaught from `player-modes`: it is a
+ * mode players are ranked in, which the clan tab reads by clan. */
 export function clanModeName(mode: string, tGame: TranslateFunction): string {
   return mode === ClanMode.Maneuvers
     ? tGame("battle-formats.maneuvers")
-    : tGame(`clan-modes.${mode}`);
+    : mode === ClanMode.Onslaught
+      ? tGame("player-modes.onslaught")
+      : tGame(`clan-modes.${mode}`);
 }
 
 /**

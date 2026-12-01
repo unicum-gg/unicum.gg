@@ -34,12 +34,19 @@
       "description": "Who holds the most three-mark guns"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} players",
       "description": "Fame Points standings of the Stronghold event"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} clans",
       "description": "Clan standings of the Stronghold event"
     },
+    "clans-onslaught": {
+      "label": "{onslaught} clans",
+      "description": "Clans with the most players on the ranked ladder"
+    },
     "players-onslaught": {
+      "label": "{onslaught} players",
       "description": "Ranked Onslaught ladder"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Top players",
       "description": "All-time player leaderboard"
     },
+    "battles": {
+      "label": "Battles",
+      "description": "Battles and replays shared by players"
+    },
     "players-rampage": {
       "description": "Who ranked highest in Rampage."
+    },
+    "players-clanless": {
+      "label": "Clanless players",
+      "description": "Active players looking for a clan, matched to yours"
+    },
+    "clan-finder": {
+      "label": "Clan finder",
+      "description": "Clans with room for you, ranked by how well they fit"
     }
   }
 }

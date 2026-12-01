@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Svært godt egnet",
+    "good": "Godt egnet",
+    "fair": "Passe egnet",
+    "poor": "Dårlig egnet"
+  },
+  "level": "Vurdering: {value}",
+  "activity": "Spillerytme: {value}",
+  "language": "Språk: {value}"
+}

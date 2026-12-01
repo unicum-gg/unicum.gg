@@ -1,0 +1,13 @@
+{
+  "go-region": "Deschide lista din {region}",
+  "go-finder": "Caută în schimb un clan",
+  "finder": {
+    "other-region": "Contul tău este în {region}, așa că aceste clanuri nu pot fi clasate pentru tine.",
+    "untracked": "Nu avem încă nicio înregistrare pentru contul tău. Deschide-ți profilul o dată, apoi revino."
+  },
+  "clanless": {
+    "other-region": "Contul tău este în {region}, așa că acești jucători nu pot fi clasificați pentru clanul tău.",
+    "untracked": "Nu avem încă nicio înregistrare pentru contul tău. Deschide-ți profilul o dată, apoi revino.",
+    "no-clan": "Nu faci parte dintr-un clan cu membri activi, așa că nu există nimic pentru care să fie clasați acești jucători."
+  }
+}

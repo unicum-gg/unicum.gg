@@ -3,7 +3,7 @@
   "fields": {
     "battles": "Bitwy rozegrane w tym sezonie",
     "battles-hint": "To, co tryb zliczył dla Ciebie od chwili jego otwarcia.",
-    "points": "Punkty rankingowe",
+    "points": "Punkty ratingowe",
     "points-hint": "{champion} rozpoczyna się od {entry}, co jest również dolną granicą tego rankingu.",
     "pace": "Bitwy dziennie od teraz",
     "pace-hint": "Ile zamierzasz grać do zakończenia sezonu.",

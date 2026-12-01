@@ -1,0 +1,21 @@
+{
+  "kind": {
+    "event": "Wydarzenie",
+    "competitive": "Rywalizacyjne",
+    "livestream": "Stream na żywo",
+    "battle-pass": "Przepustka bitewna",
+    "specials": "Promocje",
+    "update": "Odśwież",
+    "other": "Inne"
+  },
+  "live": "Na żywo",
+  "status": {
+    "starts": "Rozpoczyna się {when}",
+    "ends": "Kończy się {when}",
+    "ended": "Zakończone {when}",
+    "lands": "Trafia {when}",
+    "landed": "Trafiło {when}"
+  },
+  "read-the-news": "Dowiedz się więcej",
+  "remind-me": "Otrzymaj przypomnienie na Discordzie"
+}

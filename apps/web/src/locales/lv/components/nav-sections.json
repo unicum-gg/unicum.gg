@@ -34,12 +34,19 @@
       "description": "Kuriem ir visvairāk trīs atzīmju lielgabalu"
     },
     "players-maneuvers": {
+      "label": "{maneuvers} spēlētāji",
       "description": "Slavas punktu klasifikācija Stronghold notikumā"
     },
     "clans-maneuvers": {
+      "label": "{maneuvers} klani",
       "description": "Klanu klasifikācija Stronghold notikumā"
     },
+    "clans-onslaught": {
+      "label": "Klani režīmā {onslaught}",
+      "description": "Klani ar visvairāk spēlētājiem ranžētajā reitingu tabulā"
+    },
     "players-onslaught": {
+      "label": "Spēlētāji režīmā {onslaught}",
       "description": "Ranga Uzbrukuma līderu saraksts"
     },
     "servers-population": {
@@ -87,8 +94,20 @@
       "label": "Top spēlētāji",
       "description": "Spēlētāju līderu saraksts visā vēsturē"
     },
+    "battles": {
+      "label": "Kaujas",
+      "description": "Kaujas un spēlētāju koplietotie atkārtojumi"
+    },
     "players-rampage": {
       "description": "Kurš Plosīšanās režīmā ieguva augstāko vietu."
+    },
+    "players-clanless": {
+      "label": "Spēlētāji bez klana",
+      "description": "Aktīvi spēlētāji, kas meklē klanu un atbilst tavējam"
+    },
+    "clan-finder": {
+      "label": "Klanu meklētājs",
+      "description": "Klani, kuros ir vieta tev, ranžēti pēc tā, cik labi tie atbilst"
     }
   }
 }

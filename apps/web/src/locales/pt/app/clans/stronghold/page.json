@@ -1,4 +1,6 @@
 {
   "title": "Melhores clãs de nível {tier} ({region})",
-  "description": "Classificação dos clãs de nível {tier} na região {region}. Ordenados por SR (classificação de escaramuças), ELO, batalhas e taxa de vitórias. Mínimo de {battles} batalhas."
+  "description": "Classificação dos clãs de nível {tier} na região {region}. Ordenados por SR (classificação de escaramuças), ELO, batalhas e taxa de vitórias. Mínimo de {battles} batalhas.",
+  "og-title": "Melhores clãs de nível {tier}",
+  "og-subtitle": "Classificação da região {region} por SR, Elo e taxa de vitórias"
 }

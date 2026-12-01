@@ -13,5 +13,6 @@
   "offline": "Offline obrazovka",
   "offline-hint": "Zobrazuje sa na vašom kanáli, keď nevysielate.",
   "offline-qr": "Offline obrazovka s QR koda",
-  "offline-qr-hint": "Rovnaká verzia s QR koda na skenovanie. Ponechajte ju na tejto obrazovke, vo videostreame kompresia spôsobí, že QR koda nebude čitateľná."
+  "offline-qr-hint": "Rovnaká verzia s QR koda na skenovanie. Ponechajte ju na tejto obrazovke, vo videostreame kompresia spôsobí, že QR koda nebude čitateľná.",
+  "og-subtitle": "Prekrytie streamu, panel a obrazovka offline"
 }

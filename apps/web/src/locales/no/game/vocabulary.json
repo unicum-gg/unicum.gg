@@ -9,6 +9,8 @@
     "clan_wars": "Klankriger",
     "waffentrager": "Waffenträger",
     "last_stand": "Last Stand",
+    "mapbox": "Mapbox",
+    "black_signal": "Svart tegn",
     "arcade": "Arkade",
     "story_mode": "Historiemodus",
     "training": "Trening"
@@ -100,7 +102,7 @@
     "clan_wars": "Klankriger",
     "advances": "Fremrykkinger",
     "skirmish": "Trefning",
-    "maneuvers": "Manøvrer",
+    "maneuvers": "Maneuvers",
     "onslaught": "Onslaught",
     "tournament": "Turnering"
   },

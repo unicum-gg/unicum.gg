@@ -8,7 +8,9 @@ import {
   playerClanHistoryByRegion,
   playerRatingsByRegion,
   playersByRegion,
+  withSpokenLanguages,
 } from "@unicum.gg/shared";
+import { readSpokenLanguages } from "./spoken";
 import type { Region } from "@unicum.gg/wargaming";
 import {
   deserializeClanHistory,
@@ -69,10 +71,23 @@ export async function resolveLanguages(
   region: Region,
   ids: { players: number[]; clans: number[] },
 ): Promise<LanguageResolution> {
-  const [players, clans] = await Promise.all([
+  const [players, clans, spoken] = await Promise.all([
     resolvePlayerLanguages(region, ids.players),
     resolveClanLanguages(region, ids.clans),
+    readSpokenLanguages(region, ids.players),
   ]);
+  // A supporter's own languages, added to what we inferred. The source stays
+  // the inference's when there was one, since most of the set is still ours;
+  // an account with nothing else answers with its own word alone.
+  for (const [accountId, own] of spoken) {
+    const entry = players[accountId];
+    const languages = withSpokenLanguages(entry?.languages ?? [], own);
+    players[accountId] = {
+      languages,
+      countries: languagesToCountryCodes(languages, region),
+      source: entry?.source ?? LanguageSource.Chosen,
+    };
+  }
   return { players, clans };
 }
 

@@ -1,13 +1,17 @@
 {
   "feedback": "Dumarating ito sa aming pribadong channel, at ang mga taong nagbabasa nito ay nasa aming Discord. Halika at sabihin din ito roon, o tingnan kung ano ang susunod na nangyayari.",
   "join-the-server": "Sumali sa server",
-  "link-my-discord": "I-link ang aking Discord",
+  "link-my-discord": "I-link ang Discord ko",
   "linked": {
     "review": "Ang hatol sa iyong pagsusuri ay aabot sa iyo bilang mensahe sa Discord, basta may server kaming ibinabahagi sa iyo.",
-    "video": "Ang hatol sa iyong mungkahi ay aabot sa iyo bilang mensahe sa Discord, basta may server kaming ibinabahagi sa iyo."
+    "video": "Ang hatol sa iyong mungkahi ay aabot sa iyo bilang mensahe sa Discord, basta may server kaming ibinabahagi sa iyo.",
+    "comment": "Kapag nagpa-publish ang moderator ng iyong komento, makakatanggap ka ng mensahe sa Discord, basta may isang server kaming handang ibahagi sa iyo.",
+    "notifications": "Abot din sa iyo ang iyong mga notification bilang mga mensahe sa Discord, basta may isang server kaming handang ibahagi sa iyo."
   },
   "unlinked": {
-    "review": "Walang sinuman ang magsasabi sa iyo kung ano ang nangyayari sa iyong pagsusuri. I-link ang iyong Discord at sumali sa server, at dumarating ang hatol bilang mensahe.",
-    "video": "Walang sinuman ang magsasabi sa iyo kung ano ang nangyayari sa iyong mungkahi. I-link ang iyong Discord at sumali sa server, at dumarating ang hatol bilang mensahe."
+    "review": "Kapag na-publish ang iyong pagsusuri, ipinaaalam ito sa iyo ng kampana sa itaas ng pahina. I-link ang iyong Discord, na nagdaragdag din sa iyo sa aming server, at makakatanggap ka rin nito bilang mensahe.",
+    "video": "Walang sinuman ang magsasabi sa iyo kung ano ang mangyayari sa iyong mungkahi. I-link ang iyong Discord, na nagdaragdag din sa iyo sa aming server, at darating ang hatol bilang isang mensahe.",
+    "comment": "Kapag na-publish ang iyong komento, at tuwing may naglalagay ng komento sa isa sa iyong mga replay, ipinaaalam ito sa iyo ng kampana sa itaas ng pahina. I-link ang iyong Discord, na nagdaragdag din sa iyo sa aming server, at makakatanggap ka rin nito bilang mensahe.",
+    "notifications": "Tanggapin din ang mga ito bilang mga mensahe sa Discord, nasaan ka man. I-link ang iyong Discord, na nagdaragdag din sa iyo sa aming server."
   }
 }

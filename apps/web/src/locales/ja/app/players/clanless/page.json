@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "World of Tanksでクランに所属していないプレイヤー（{region}）",
+    "description": "{name}は、クランに所属していない有効な{region}のプレイヤーをすべて一覧表示し、レーティング、リズム、言語に基づいてあなたのクランとの適合度でランクします。",
+    "og-title": "クランに所属していないプレイヤー"
+  },
+  "language": {
+    "title": "クランに所属していない{language}のプレイヤー（{region}）",
+    "description": "{name}は、過去に所属したクランで{language}が使用されていた、有効な{region}のクラン未所属プレイヤーをすべて一覧表示し、あなたのクランとの適合度でランクします。",
+    "og-title": "クランに所属していない{language}のプレイヤー"
+  },
+  "og-subtitle": "あなたのクランのための{region}の募集プレイヤー"
+}

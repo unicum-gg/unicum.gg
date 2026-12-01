@@ -11,6 +11,10 @@
     "title": "Clan [{tag}] {name}: clan wars statistieken ({region})",
     "description": "Prestaties van {name} [{tag}] in clan wars op {region}: scores, gevechten en winstpercentage per lid in alle campagnes op de wereldkaart."
   },
+  "onslaught": {
+    "title": "[{tag}] {name}, klassementen van {onslaught} ({region})",
+    "description": "{name} [{tag}] in {onslaught} op {region}: de plaats van de clan onder de clans in het klassement van elk seizoen en de spelers die de hoogste rangen bereikten."
+  },
   "maneuvers": {
     "title": "[{tag}] {name} {maneuvers}-klassementen ({region})",
     "description": "{name} [{tag}] in {maneuvers} op {region}: de plaats en Roempunten van de clan, de stijging tijdens de editie en de leden in het spelersklassement."

@@ -1,4 +1,6 @@
 {
   "title": "Najlepšie klany úrovne {tier} ({region})",
-  "description": "Rebríček klanov úrovne {tier}, región: {region}. Poradie podľa SR (hodnotenia v šarvátkach), ELO, počtu bitiek a miery víťazstiev. Minimálne {battles} bitiek."
+  "description": "Rebríček klanov úrovne {tier}, región: {region}. Poradie podľa SR (hodnotenia v šarvátkach), ELO, počtu bitiek a miery víťazstiev. Minimálne {battles} bitiek.",
+  "og-title": "Najlepší klany na úrovni {tier}",
+  "og-subtitle": "Rebríček pre región {region} podľa SR, Elo a miery víťazstiev"
 }

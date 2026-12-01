@@ -4,6 +4,7 @@
     "leaderboards": "Līderu saraksti",
     "tanks": "Tvertne",
     "maps": "Kartes",
+    "game": "Spēle",
     "integrations": "Integrācijas",
     "project": "Projekts"
   },
@@ -19,8 +20,14 @@
     "support": "Atbalstiet mūs",
     "source": "Pirmkods",
     "status": "Status",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Notikumu kalendārs"
   },
   "disclaimer": "Nav saistīts ar Wargaming",
-  "cookies": "Pārvaldīt sīkfailus"
+  "cookies": "Pārvaldīt sīkfailus",
+  "legal": {
+    "company": "Juridiskais paziņojums",
+    "privacy": "Privātums",
+    "terms": "Termini"
+  }
 }

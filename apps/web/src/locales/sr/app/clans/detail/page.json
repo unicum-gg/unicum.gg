@@ -11,6 +11,10 @@
     "title": "[{tag}] {name}, статистика klanskih ratova ({region})",
     "description": "Učinak klanskih ratova клана {name} [{tag}] na regionu {region}: рејтинзи po članu, bitke i проценат победа širom kampanja na globalnoj mapi."
   },
+  "onslaught": {
+    "title": "[{tag}] {name}, пласман у режиму {onslaught} ({region})",
+    "description": "{name} [{tag}] у режиму {onslaught} на серверу {region}: пласман клана међу клановима сваке сезоне на рангираној табли и његови играчи који су достигли највише рангове."
+  },
   "maneuvers": {
     "title": "Пласман клана [{tag}] {name} у режиму {maneuvers} ({region})",
     "description": "{name} [{tag}] у режиму {maneuvers} на региону {region}: место клана и Poeni slave, његов успон кроз izdanje и његови чланови на табели igrača."

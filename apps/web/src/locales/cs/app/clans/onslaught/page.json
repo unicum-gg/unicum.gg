@@ -1,0 +1,6 @@
+{
+  "title": "Žebříček klanů World of Tanks v režimu {mode} ({region})",
+  "description": "Pořadí klanů {name} v regionu {region} pro režim {mode}, soutěžní hodnocený režim World of Tanks 7 na 7: které klany umístily nejvíce hráčů na žebříčku sezóny a kolik z nich dosáhlo nejvyšší hodnosti.",
+  "og-title": "Nejlepší klany v režimu {mode}",
+  "og-subtitle": "Pořadí klanů v regionu {region} v této sezóně"
+}

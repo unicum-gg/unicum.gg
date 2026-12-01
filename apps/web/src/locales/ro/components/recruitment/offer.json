@@ -1,0 +1,12 @@
+{
+  "sign-in": "Conectează-te cu Wargaming",
+  "password": "Îți introduci parola pe pagina oficială Wargaming. Noi nu o vedem niciodată.",
+  "finder": {
+    "heading": "Care dintre aceste clanuri ți se potrivesc?",
+    "description": "Conectează-te pentru ca fiecare clan cu loc liber să fie clasat pentru tine: ratingul tău comparat cu cel al membrilor săi activi, cât de mult jucați fiecare și limba pe care o aveți în comun."
+  },
+  "clanless": {
+    "heading": "Care dintre acești jucători se potrivesc clanului tău?",
+    "description": "Conectează-te pentru ca fiecare jucător fără clan să fie clasat pentru clanul tău: ratingul său comparat cu cel al membrilor tăi activi, cât de mult joacă și limba pe care o aveți în comun."
+  }
+}

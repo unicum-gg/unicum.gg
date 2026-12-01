@@ -1,0 +1,13 @@
+{
+  "go-region": "Atvērt {region} sarakstu",
+  "go-finder": "Tā vietā atrast klanu",
+  "finder": {
+    "other-region": "Jūsu konts ir reģionā {region}, tāpēc šos klanus nevar ranžēt jums.",
+    "untracked": "Mums vēl nav jūsu konta ieraksta. Vienreiz atveriet savu profilu un pēc tam atgriezieties."
+  },
+  "clanless": {
+    "other-region": "Jūsu konts ir reģionā {region}, tāpēc šos spēlētājus nevar ranžēt jūsu klanam.",
+    "untracked": "Mums vēl nav jūsu konta ieraksta. Vienreiz atveriet savu profilu un pēc tam atgriezieties.",
+    "no-clan": "Jūs neesat klanā ar aktīviem biedriem, tāpēc šos spēlētājus nav par ko ranžēt."
+  }
+}

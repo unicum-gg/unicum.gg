@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Topplista för {board}",
-  "carried-beside-a-clan-tag": "Bärs bredvid en klantagg. Ett placeringsemblem visar en placering i en tävling. Siffran på emblemet anger placeringen och färgen vilken topplista den gäller. Betyg ger inga sådana märken, eftersom ett högt WN8 inte är något som en klan vinner.",
+  "carried-beside-a-clan-tag": "Bärs bredvid en klantagg. Ett placeringsmärke visar en plats i en tävling: siffran på det är platsen och färgen visar vilken topplista det gäller. Betyg ger inga märken, eftersom det inte är något en klan vinner att ligga högt på WN8.",
   "clan-badges": "Märken för klanen",
   "clan-board": {
     "name": "{board}, topp {rank}",
     "how": "En placering bland de {rank} bästa på {board}. Märket behålls så länge klanen behåller placeringen och förloras när klanen tappar den."
   },
-  "clan-overflow": "En klan med fler än tre placeringar samlar resten i ett {plus}-emblem, med den bästa först, så att taggen förblir läsbar. Håll pekaren över emblemet för att se deras namn.",
+  "clan-overflow": "En klan som har fler än tre platser samlar resten i ett {plus}-märke, med de bästa först, så att taggen förblir läsbar. När du håller pekaren över det visas deras namn.",
   "featured-tournament-winner": {
     "name": "Vinnare av utvald turnering",
     "how": "Samma märke, men vunnet vid ett evenemang som Wargaming markerar som utvalt. Guld i stället för stål, precis som på spelarsidan."
@@ -24,11 +24,11 @@
     "how": "Höll en placering inom säsongens gräns för Legend, vilket är en placering snarare än ett poängvärde. Bara ett visst antal sådana platser finns samtidigt och gränsen bedöms utifrån den säsong då placeringen hölls. Violett i stället för stålblått, samma färg som själva topplistan använder för Legend."
   },
   "player-badges": "Märken för spelare",
-  "player-overflow": "En spelare med fler än tre märken samlar resten i ett {plus}-emblem, i ordningen ovan, så att spelarnamnet förblir läsbart i en tabell. Håll pekaren över emblemet för att se deras namn. Vart och ett länkar fortfarande till samma sida som det egna emblemet.",
+  "player-overflow": "En spelare som bär fler än tre märken samlar resten i ett {plus}-märke, i ordningen ovan, så att ett smeknamn förblir läsbart i en tabell. När du håller pekaren över det visas deras namn, och varje märke länkar fortfarande dit dess eget märke gjorde.",
   "ranked-standings": "rankade resultat",
   "streamer": {
     "name": "Streamer",
-    "how": "En Twitch-kanal är länkad till kontot. Anslut Twitch i din egen profil för att verifiera den, så länkar emblemet till din kanal. Märket visas oavsett om du sänder live eller inte."
+    "how": "En Twitch-kanal som är länkad till kontot. Anslut Twitch i din egen profil för att bekräfta den, så länkar märket till din kanal. Det visar om du är live eller inte."
   },
   "streamer-who-is-on-air": "En streamare som sänder live har också en röd, pillerformad DIREKT-etikett. Den förtjänas inte och behålls inte: den visas när streamen börjar och försvinner när den slutar, så den fälls aldrig undan.",
   "support-subscription": "understödsvagn prenumeration",
@@ -36,6 +36,18 @@
     "name": "Supporter"
   },
   "supporter-note": "En aktiv {link}, som hålls offentlig. Supporters som väljer att förbli anonyma bär inget märke, efter eget val, och en engångsdonation medför inte heller något märke. Märket säger att kontot finansierar webbplatsen just nu.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Brons-supporter"
+    },
+    "silver": {
+      "name": "Silver-supporter"
+    },
+    "gold": {
+      "name": "Guld-supporter"
+    },
+    "how": "Supportermärket i sin egen metall, som bärs när det aktuella stödet har löpt i {months} månader. Det ändras automatiskt när månaderna går, och när du håller pekaren över det visas hur länge det har funnits."
+  },
   "the-marks-a-player-or": "Märken på {NAME} som en spelare eller klan kan bära, vad vart och ett betyder och exakt vad som krävs för att få det.",
   "tournament-winner": {
     "name": "Turneringsvinnare",

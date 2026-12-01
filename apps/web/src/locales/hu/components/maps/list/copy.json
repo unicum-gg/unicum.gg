@@ -3,13 +3,17 @@
     "intro": "A World of Tanks összes harci arénája, szám szerint {count}. Szűrj álcázás és Mód szerint, majd nyiss meg egy pályát, hogy lásd a minitérképét, méretét, valamint a Módonkénti báziszászlókat és kezdőpontokat.",
     "title": "A World of Tanks összes pályája ({region}), minden harci aréna",
     "description": "Böngészd a World of Tanks összes pályáját a megadott régióban (régió: {region}): minitérképek, méret, álcázás és támogatott Módok, valamint Módonkénti báziszászlók és kezdőpontok.",
-    "heading": "Minden <accent>pályák</accent>"
+    "heading": "Minden <accent>pályák</accent>",
+    "og-title": "Minden pálya",
+    "og-subtitle": "Minden aréna minitérképei, bázisai és kezdőpontjai ({region})"
   },
   "battle-type": {
     "intro": "A World of Tanks összesen {count} pályája játszható a következő Módban: {type}, {blurb}. Nyiss meg egy pályát, hogy lásd a minitérképét, méretét, valamint a Módonkénti báziszászlókat és kezdőpontokat.",
     "title": "World of Tanks-pályák, Mód: {type} ({region}), a rotáció minden arénája",
     "description": "A World of Tanks teljes pályarotációja a megadott beállításokkal (Mód: {type}, régió: {region}): minitérképek, méret, álcázás és támogatott Módok, valamint báziszászlók és kezdőpontok.",
-    "heading": "{type} <accent>pályák</accent>"
+    "heading": "{type} <accent>pályák</accent>",
+    "og-title": "{type} játékmód pályái",
+    "og-subtitle": "Minden aréna minitérképei, bázisai és kezdőpontjai ({region})"
   },
   "blurbs": {
     "random": "a Standard 15v15-ös rotáció",

@@ -10,5 +10,6 @@
   "player": "Spēlētājs",
   "fame-points": "Slavas punkti",
   "bonds": "Bonas",
-  "bonds-hint": "Bonas, ko vieta nopelna saskaņā ar noteikumiem, piemērojot klana reizinātāju, ja spēlētājs izspēlēja nepieciešamās kaujas"
+  "bonds-hint": "Bonas, ko vieta nopelna saskaņā ar noteikumiem, piemērojot klana reizinātāju, ja spēlētājs izspēlēja nepieciešamās kaujas",
+  "no-match": "Neviens no klana spēlētājiem tabulā neatbilst šiem filtriem."
 }

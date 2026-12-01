@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Nabíráte hráče do svého klanu?",
+    "body": "Prohlédněte si aktivní hráče bez klanu, seřazené podle toho, jak dobře se hodí pro vaše členy."
+  },
+  "player": {
+    "title": "Hledáte sami klan?",
+    "body": "Prohlédněte si klany s místem pro dalšího hráče, seřazené podle toho, jak dobře se hodí pro vás."
+  }
+}

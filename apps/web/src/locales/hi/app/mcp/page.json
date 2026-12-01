@@ -36,7 +36,7 @@
   "the-server-publishes-a-standard-mcp-server-c": "सर्वर एक मानक MCP सर्वर कार्ड और एजेंट स्किल प्रकाशित करता है, ताकि एजेंट अपने आप टूल खोज और सीख सकें।",
   "title": "World of Tanks MCP सर्वर",
   "tool": "उपकरण",
-  "tools": "उपकरण",
+  "tools": "टूल्स",
   "tools-are-derived-from-the-public-openapi-sp": "बिल्ड के समय सार्वजनिक OpenAPI स्पेक से टूल बनाए जाते हैं। नए एंडपॉइंट अपने आप नए टूल बन जाते हैं, कुछ भी असंगत नहीं होता।",
   "use-the-button-below-or-settings-connectors-": "नीचे दिए गए बटन का उपयोग करें (या सेटिंग्स, कनेक्टर्स, बनाएँ)"
 }

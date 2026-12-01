@@ -1,0 +1,10 @@
+{
+  "clan": {
+    "title": "Toborozol a klánodba?",
+    "body": "Nézd meg az aktív, klán nélküli játékosokat, a tagjaidhoz való illeszkedésük szerint rangsorolva."
+  },
+  "player": {
+    "title": "Te magad keresel klánt?",
+    "body": "Nézd meg azokat a klánokat, ahol van még egy hely, a hozzád való illeszkedésük szerint rangsorolva."
+  }
+}

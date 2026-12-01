@@ -5,9 +5,17 @@
       "label": "Turniere",
       "description": "Turnierbäume, Teamaufstellungen und Ergebnisse nach Region"
     },
+    "calendar": {
+      "label": "Kalender",
+      "description": "Offizielle Ereignisse, Turniere und Verkäufe, Tag für Tag"
+    },
     "servers": {
       "label": "Server",
       "description": "Spieler online, jetzt und im Zeitverlauf"
+    },
+    "badges": {
+      "label": "Abzeichen",
+      "description": "Jedes Abzeichen, das ein Spieler oder Clan verdienen kann, und wie"
     },
     "bot": {
       "label": "Discord Bot",
@@ -24,10 +32,6 @@
     "api": {
       "label": "API",
       "description": "Kostenlos nutzbare öffentliche REST-API, kein Schlüssel erforderlich"
-    },
-    "badges": {
-      "label": "Abzeichen",
-      "description": "Alle Wappen, die Spieler oder Clans verdienen können, und wie das geht"
     },
     "glossary": {
       "label": "Glossar",

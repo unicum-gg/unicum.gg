@@ -5,9 +5,17 @@
       "label": "Turnaje",
       "description": "Turnajové pavúky, súpisky a výsledky podľa jednotlivých regiónov"
     },
+    "calendar": {
+      "label": "Koledar",
+      "description": "Uradni udalosti, turnaje a výpredaje, deň po dni"
+    },
     "servers": {
       "label": "Servery",
       "description": "Hráči online teraz aj v priebehu času"
+    },
+    "badges": {
+      "label": "Odznaky",
+      "description": "Vsaka značka, ki jo lahko igralec ali klan pridobi, in kako"
     },
     "bot": {
       "label": "Discord bot",
@@ -24,10 +32,6 @@
     "api": {
       "label": "API",
       "description": "Bezplatné verejné REST API bez potreby kľúča"
-    },
-    "badges": {
-      "label": "Odznaky",
-      "description": "Všetky odznaky, ktoré môže hráč alebo klan získať, aj ako ich získať"
     },
     "glossary": {
       "label": "Prehľad pojmov",

@@ -1,0 +1,6 @@
+{
+  "trigger": "Notifikationer",
+  "trigger-unread": "Notifikationer, {count} ulæste",
+  "title": "Notifikationer",
+  "empty": "Intet endnu. Du får besked her, når en kommentar fra dig er offentliggjort, og når nogen kommenterer på en af dine replays."
+}

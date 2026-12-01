@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Skala oceny"
   },
+  "replays": {
+    "title": "Powtórki",
+    "heading": "Oglądaj ponownie swoje bitwy",
+    "description": "Każda bitwa udostępniona przez graczy zawiera pełny raport, informacje o tym, co było zamontowane w każdym czołgu, oraz powtórkę, którą możesz oglądać w przeglądarce. Zainstaluj naszego moda, aby udostępniać swoje powtórki po zakończeniu każdej bitwy.",
+    "browse": "Przeglądaj powtórki",
+    "mod": "Pobierz mod"
+  },
   "community": {
     "title": "Dołącz do społeczności",
     "heading": "Nawiąż kontakt z graczami WoT",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Co tu znajdziesz",
-    "profiles": {
-      "title": "Profile graczy",
-      "description": "Szczegółowe statystyki ogólne i zmiany z 24 godz. / 7 dn. / 30 dn., a także WN7, WN8, WNX i Klasyfikacja osobista."
+    "replays": {
+      "title": "Powtórki",
+      "description": "Każda bitwa udostępniona przez graczy, z pełnym raportem, wyposażeniem każdego pojazdu i powtórką do obejrzenia w przeglądarce."
+    },
+    "players": {
+      "title": "Gracze",
+      "description": "Każdy tryb na osobnej karcie, 24 godziny, 7 dni i 30 dni w porównaniu z karierą, Odznakami biegłości i mistrzostwem na każdym poziomie, a także WN7, WN8, WNX, PR i WTR."
     },
     "clans": {
-      "title": "Strony klanów",
-      "description": "Zestawienie Członkowie z klasyfikacjami, sekcja ostatnia aktywność, opis i metadane klanu."
+      "title": "Klany",
+      "description": "Członkowie i ich oceny, Twierdza i Wojny klanowe, każdy klan, w którym gracz był, oraz turnieje, w których klan brał udział."
     },
-    "history": {
-      "title": "Historia klanów",
-      "description": "Pełna historia wszystkich klanów, do których należał gracz, wraz z rolami i datami."
+    "tanks": {
+      "title": "Czołgi",
+      "description": "Pełne charakterystyki, pancerz 3D, wyposażenie rzeczywiście używane przez graczy, zmiany w każdej aktualizacji i werdykt społeczności."
     },
-    "live": {
-      "title": "Aktualizacje na bieżąco",
-      "description": "Dane śledzonych graczy są odświeżane w tle co 24 godz. przez nasz system migawek."
+    "maps": {
+      "title": "Mapy",
+      "description": "Każda mapa, także wycofana, wraz z punktami odrodzenia i bazami, informacjami o zmianach w każdej aktualizacji od 2012 roku oraz filmami taktycznymi."
     },
     "leaderboards": {
       "title": "Tablice wyników",
-      "description": "Najlepsi gracze (24 godz., 7 dn., wszech czasów) oraz najlepsze klany według WNX, wyłonieni na podstawie naszych migawek."
+      "description": "Za 24 godziny, 7 dni, 30 dni lub całą karierę, według poziomu, języka, a także dla 3 Marek, Natarcia, Manewrów i Rozwałki."
     },
-    "open-source": {
-      "title": "Otwarty kod źródłowy · AGPL",
-      "description": "Kod znajdziesz na GitHub. Przeglądaj, twórz własne wersje i pomagaj w rozwoju. Bez reklam, analityka tylko za zgodą."
+    "tournaments": {
+      "title": "Turnieje i serwery",
+      "description": "Archiwum turniejów z wyszukiwaniem po graczu oraz liczba graczy na każdym serwerze od początku naszych pomiarów."
+    },
+    "tools": {
+      "title": "Mod, bot i API",
+      "description": "Mod do gry, który udostępnia Twoje bitwy, bot Discord, publiczne API i serwer MCP, wszystko bezpłatnie. Oprogramowanie open source na licencji AGPL."
     }
   },
-  "quick-start": {
-    "title": "Szybki start",
-    "search": {
-      "title": "🔍 Szukaj graczy lub klanów",
-      "description": "Naciśnij {shortcut}, aby otworzyć wyszukiwanie, a następnie wpisz pseudonim lub tag klanu."
-    },
-    "region": {
-      "title": "🌍 Zmień region",
-      "description": "Użyj selektora {selector} na pasku nawigacyjnym. Tablice wyników zostaną odpowiednio zaktualizowane."
-    },
-    "leaderboards": {
-      "title": "🏆 Przeglądaj tablice wyników",
-      "description": "Najlepsi gracze (24 godz., 7 dn., wszech czasów) oraz najlepsze klany według średniego WNX, wyłonieni na podstawie naszych migawek."
-    },
-    "colors": {
-      "title": "📊 Odczytuj kolory",
-      "description": "WR, WN7, WN8 i WNX używają tych samych kolorów poziomów (pomarańczowy → zielony → cyjanowy → fioletowy). Zobacz skalę powyżej."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Wyróżnione w dn."
 }

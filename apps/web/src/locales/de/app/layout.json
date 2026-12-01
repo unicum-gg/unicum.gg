@@ -2,5 +2,7 @@
   "title": "World of Tanks-Statistiken für Spieler, Clans und Panzer",
   "description": "Kostenlose World of Tanks-Statistiken für alle Spieler, Clans und Panzer in EU, NA und Asien. WN8, WNX, Siegrate, Panzerfortschritt, Ranglisten der Clanmitglieder und Verlauf.",
   "paginated-title": "{title} - Seite {page}",
-  "paginated-description": "{description}, Seite {page}."
+  "paginated-description": "{description}, Seite {page}.",
+  "og-title": "World of Tanks",
+  "og-subtitle": "Statistiken zu Spielern, Clans und Panzern"
 }

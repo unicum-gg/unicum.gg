@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Rating scale"
   },
+  "replays": {
+    "title": "Replays",
+    "heading": "Rewatch your battles",
+    "description": "Every battle players share comes with its full report, what each tank had fitted and a replay you can watch in the browser. Install our mod to share yours as each battle ends.",
+    "browse": "Browse replays",
+    "mod": "Get the mod"
+  },
   "community": {
     "title": "Join the community",
     "heading": "Connect with WoT players",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "What you’ll find here",
-    "profiles": {
-      "title": "Player profiles",
-      "description": "Detailed stats with overall + 24h / 7d / 30d deltas, WN7, WN8, WNX, and Personal Rating."
+    "replays": {
+      "title": "Replays",
+      "description": "Every battle players share, with its full report, the loadout of every vehicle and a replay you can watch in the browser."
+    },
+    "players": {
+      "title": "Players",
+      "description": "Every mode on its own tab, 24h, 7 days and 30 days against the career, Marks of Excellence and mastery per tier, WN7, WN8, WNX, PR and WTR."
     },
     "clans": {
-      "title": "Clan pages",
-      "description": "Members table with ratings, recent activity feed, description and clan metadata."
+      "title": "Clans",
+      "description": "Members and their ratings, Stronghold and Clan Wars, every clan a player has been in, and the tournaments the clan has played."
     },
-    "history": {
-      "title": "Clan history",
-      "description": "Full timeline of every clan a player has been in, with roles and dates."
+    "tanks": {
+      "title": "Tanks",
+      "description": "Full characteristics, the 3D armour, what players actually fit, the changes of every update and the community’s verdict."
     },
-    "live": {
-      "title": "Live updates",
-      "description": "Tracked players refresh in the background every 24h via our snapshot system."
+    "maps": {
+      "title": "Maps",
+      "description": "Every map, retired ones included, with its spawns and bases, how it changed update by update since 2012, and tactics videos."
     },
     "leaderboards": {
       "title": "Leaderboards",
-      "description": "Top players (24h, 7d, all-time) and top clans ranked by WNX, computed from our snapshots."
+      "description": "Over 24 hours, 7 days, 30 days or a whole career, by tier, by language, and for 3 Marks, Onslaught, Maneuvers and Rampage."
     },
-    "open-source": {
-      "title": "Open source · AGPL",
-      "description": "Code’s on GitHub. Inspect, fork, contribute. No ads, opt-in analytics only."
+    "tournaments": {
+      "title": "Tournaments & servers",
+      "description": "The tournament archive searchable by player, and the population of every server since we started recording it."
+    },
+    "tools": {
+      "title": "Mod, bot & API",
+      "description": "The game mod that shares your battles, the Discord bot, the public API and the MCP server, all free. Open source (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Quick start",
-    "search": {
-      "title": "🔍 Search players or clans",
-      "description": "Press {shortcut} to open the search, then type a nickname or clan tag."
-    },
-    "region": {
-      "title": "🌍 Switch region",
-      "description": "Use the {selector} selector in the navbar. Leaderboards update accordingly."
-    },
-    "leaderboards": {
-      "title": "🏆 Browse leaderboards",
-      "description": "Top players (24h, 7d, all-time) and top clans ranked by average WNX, computed from our snapshots."
-    },
-    "colors": {
-      "title": "📊 Read the colors",
-      "description": "WR, WN7, WN8 and WNX share the same tier colors (orange → green → cyan → purple). See the scale above."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Featured on"
 }

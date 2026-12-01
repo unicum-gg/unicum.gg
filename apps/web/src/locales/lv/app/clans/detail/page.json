@@ -11,6 +11,10 @@
     "title": "[{tag}] {name} Klanu karu statistika ({region})",
     "description": "{name} [{tag}] sniegums Klanu karos reģionā {region}: katra biedra vērtējumi, kaujas un uzvaru procents globālās kartes kampaņās."
   },
+  "onslaught": {
+    "title": "[{tag}] {name}, {onslaught} klasifikācija ({region})",
+    "description": "{name} [{tag}] režīmā {onslaught}, reģionā {region}: klana vieta starp katras sezonas klaniem ranžēšanas tabulā un tā spēlētāji, kuri sasniedza augstākās pakāpes."
+  },
   "maneuvers": {
     "title": "[{tag}] {name} {maneuvers} klasifikācija ({region})",
     "description": "Klans [{tag}] {name} {maneuvers} režīmā reģionā {region}: klana vieta un Slavas punkti, tā kāpums izdevumā un tā biedri spēlētāju tabulā."

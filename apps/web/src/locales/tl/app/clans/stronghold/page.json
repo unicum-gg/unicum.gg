@@ -1,4 +1,6 @@
 {
   "title": "Mga nangungunang klano na {tier} ({region})",
-  "description": "Talaan ng ranggo ng mga klano na {tier} sa {region}. Ranked ayon sa SR (skirmish rating), ELO, mga laban at rate ng panalo. Minimum na {battles} mga laban."
+  "description": "Talaan ng ranggo ng mga klano na {tier} sa {region}. Ranked ayon sa SR (skirmish rating), ELO, mga laban at rate ng panalo. Minimum na {battles} mga laban.",
+  "og-title": "Mga nangungunang clan sa {tier}",
+  "og-subtitle": "{region} na talaan ng ranggo ayon sa SR, Elo at rate ng panalo"
 }

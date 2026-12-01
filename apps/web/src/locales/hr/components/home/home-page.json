@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Skala ocjenjivanja"
   },
+  "replays": {
+    "title": "Reprize",
+    "heading": "Ponovno gledaj svoje bitke",
+    "description": "Svaka bitka koju igrači podijele dolazi s potpunim izvješćem, podacima o tome što je svaki tenk imao ugrađeno i snimkom koju možete gledati u pregledniku. Instalirajte naš mod da biste podijelili svoju snimku nakon završetka svake bitke.",
+    "browse": "Pregledaj snimke",
+    "mod": "Preuzmi mod"
+  },
   "community": {
     "title": "Pridružite se zajednici",
     "heading": "Povežite se s igračima WoT-a",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Što ćete ovdje pronaći",
-    "profiles": {
-      "title": "Profili igrača",
-      "description": "Detaljna statistika koja uključuje ukupno, razlike za 24 h / 7 d / 30 d, WN7, WN8, WNX i Osobni rejting."
+    "replays": {
+      "title": "Reprize",
+      "description": "Svaka bitka koju igrači podijele, s potpunim izvješćem, opremom svakog vozila i snimkom koju možete gledati u pregledniku."
+    },
+    "players": {
+      "title": "Igrači",
+      "description": "Svaki način rada na vlastitoj kartici, 24 sata, 7 dana i 30 dana u odnosu na karijeru, Oznake izvrsnosti i majstorstvo po razini, WN7, WN8, WNX, PR i WTR."
     },
     "clans": {
-      "title": "Stranice klanova",
-      "description": "Tablica članova s ocjenama, feedom nedavne aktivnosti, opisom i metapodacima klana."
+      "title": "Klanovi",
+      "description": "Članovi i njihove ocjene, Utvrda i Klanske ratove, svaki klan u kojem je igrač bio te turniri u kojima je klan sudjelovao."
     },
-    "history": {
-      "title": "Povijest klanova",
-      "description": "Potpuna vremenska crta svakog klana čiji je igrač bio član, s ulogama i datumima."
+    "tanks": {
+      "title": "Tenki",
+      "description": "Potpune karakteristike, 3D oklop, što igrači zapravo postavljaju, promjene u svakom ažuriranju i mišljenje zajednice."
     },
-    "live": {
-      "title": "Ažuriranja uživo",
-      "description": "Praćeni igrači osvježavaju se u pozadini svakih 24 h putem našeg sustava snimki."
+    "maps": {
+      "title": "Mape",
+      "description": "Svaka mapa, uključujući povučene, s mjestima pojavljivanja i bazama, načinom na koji se mijenjala ažuriranje po ažuriranje od 2012. te videozapisima taktika."
     },
     "leaderboards": {
       "title": "Ljestvice",
-      "description": "Najbolji igrači (24 h, 7 d, svih vremena) i najbolji klanovi rangirani prema WNX-u, izračunatom iz naših snimki."
+      "description": "Tijekom 24 sata, 7 dana, 30 dana ili cijele karijere, prema razini, jeziku te za 3 Marks, Navalu, Manevre i Divljanje."
     },
-    "open-source": {
-      "title": "Otvorenog koda · AGPL",
-      "description": "Kod je na GitHubu. Pregledajte ga, izradite fork, doprinesite. Bez oglasa, samo analitika uz pristanak."
+    "tournaments": {
+      "title": "Turniri i poslužitelji",
+      "description": "Arhiva turnira koja se može pretraživati prema igraču te broj igrača na svakom poslužitelju otkad ga bilježimo."
+    },
+    "tools": {
+      "title": "Mod, bot i API",
+      "description": "Mod igre koji dijeli vaše bitke, Discord bot, javni API i MCP poslužitelj, sve besplatno. Otvoreni kod (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Brzi početak",
-    "search": {
-      "title": "🔍 Traži igrače ili klanove",
-      "description": "Pritisnite {shortcut} za otvaranje pretraživanja, a zatim upišite nadimak ili oznaku klana."
-    },
-    "region": {
-      "title": "🌍 Promijeni regiju",
-      "description": "Upotrijebite izbornik {selector} na navigacijskoj traci. Ljestvice će se ažurirati u skladu s tim."
-    },
-    "leaderboards": {
-      "title": "🏆 Pregledaj ljestvice",
-      "description": "Najbolji igrači (24 h, 7 d, svih vremena) i najbolji klanovi rangirani prema prosječnom WNX-u, izračunatom iz naših snimki."
-    },
-    "colors": {
-      "title": "📊 Protumači boje",
-      "description": "WR, WN7, WN8 i WNX dijele iste boje razina (narančasta → zelena → cijan → ljubičasta). Pogledajte gornju ljestvicu."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / AZIJA",
   "featured-on": "Istaknuto na"
 }

@@ -1,4 +1,6 @@
 {
   "title": "Beste {tier}-klaner ({region})",
-  "description": "{region} {tier}-klanrangering. Rangert etter SR (trefningsvurdering), ELO, kamper og seiersprosent. Minst {battles} kamper."
+  "description": "{region} {tier}-klanrangering. Rangert etter SR (trefningsvurdering), ELO, kamper og seiersprosent. Minst {battles} kamper.",
+  "og-title": "Beste klaner på nivå {tier}",
+  "og-subtitle": "Rangering i {region} etter SR, Elo og seiersrate"
 }

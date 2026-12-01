@@ -1,0 +1,18 @@
+{
+  "title": "Placeringer i {mode}",
+  "loading": "Indlæser klanens rekord…",
+  "no-season": "Der er endnu ikke registreret nogen sæson på denne server.",
+  "no-place": "Ingen af klanens spillere havde en placering på ranglisten for {season}.",
+  "see-board": "Se klanens rangliste",
+  "of-clans": "ud af {count} klaner med en rangeret spiller",
+  "ranked": "Rangerede spillere",
+  "avg-rating": "Gns. ratingpoint",
+  "battles": "Kampe",
+  "past": "#{place} af {clans} · {ranked} rangerede · {legend}: {legends}",
+  "members": "{count} spillere på ranglisten",
+  "rank": "Rang",
+  "player": "Spiller",
+  "tier": "Niveau",
+  "rating": "Ratingpoint",
+  "no-match": "Der er ingen kampe mellem disse filtre og klanens spillere på ranglisten."
+}

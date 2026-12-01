@@ -9,6 +9,8 @@
     "clan_wars": "क्लान युद्ध",
     "waffentrager": "Waffenträger",
     "last_stand": "Last Stand",
+    "mapbox": "नक्शा बॉक्स",
+    "black_signal": "काला चिह्न",
     "arcade": "आर्केड",
     "story_mode": "कहानी मोड",
     "training": "प्रशिक्षण"
@@ -132,8 +134,8 @@
   },
   "onslaught-tiers": {
     "iron": "आयरन",
-    "bronze": "ब्रॉन्ज",
-    "silver": "सिल्वर",
+    "bronze": "कांस्य",
+    "silver": "रजत",
     "gold": "गोल्ड",
     "champion": "चैंपियन",
     "legend": "दिग्गज",

@@ -1,7 +1,8 @@
 {
   "tier": "Līmenis {tier}",
-  "read": "Angāra lasījums",
+  "read": "Bruņutehnika",
   "empty": "Šajā tabulā vēl nav neviena spēlētāja.",
   "no-match": "Neviens spēlētājs neatbilst pašreizējam filtram.",
-  "read-at": "Angārs lasīts {when}"
+  "read-at": "Izcilības zīmes nolasītas {when}",
+  "read-hint": "Cik šī konta transportlīdzekļiem esam nolasījuši Izcilības zīmes. 80 transportlīdzekļi ar trim zīmēm no 100 pasaka vairāk nekā 80 no 900."
 }

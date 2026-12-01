@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "非常に良い適合",
+    "good": "良い適合",
+    "fair": "妥当な適合",
+    "poor": "低い適合"
+  },
+  "level": "レーティング：{value}",
+  "activity": "プレイ頻度：{value}",
+  "language": "言語：{value}"
+}

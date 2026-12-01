@@ -2,5 +2,7 @@
   "title": "Статистика гравців, кланів і танків World of Tanks",
   "description": "Безкоштовна статистика World of Tanks для кожного гравця, клану й танка по всьому EU, NA та Asia. WN8, WNX, оцінка перемог, прогрес танків, рейтинги учасників клану та історія.",
   "paginated-title": "{title} - Сторінка {page}",
-  "paginated-description": "{description}, сторінка {page}."
+  "paginated-description": "{description}, сторінка {page}.",
+  "og-title": "World of Tanks",
+  "og-subtitle": "Статистика гравців, кланів і техніки"
 }

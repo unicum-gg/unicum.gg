@@ -4,10 +4,14 @@
   "link-my-discord": "Propojit můj Discord",
   "linked": {
     "review": "Verdikt vaší recenze se k vám dostane jako zpráva na Discordu, pokud s vámi sdílíme server.",
-    "video": "Verdikt vašeho návrhu se k vám dostane jako zpráva na Discordu, pokud s vámi sdílíme server."
+    "video": "Verdikt vašeho návrhu se k vám dostane jako zpráva na Discordu, pokud s vámi sdílíme server.",
+    "comment": "Když moderátor zveřejňuje váš komentář, dostanete zprávu v Discordu, pokud s vámi sdílíme server.",
+    "notifications": "Vaše oznámení se k vám také dostanou jako zprávy v Discordu, pokud s vámi sdílíme server."
   },
   "unlinked": {
-    "review": "Nikdo vám neřekne, co se stane s vaší recenzí. Propojte svůj Discord a připojte se k serveru, pak vám verdikt dorazí jako zpráva.",
-    "video": "Nikdo vám neřekne, co se stane s vaším návrhem. Propojte svůj Discord a připojte se k serveru, pak vám verdikt dorazí jako zpráva."
+    "review": "Po zveřejnění vaší recenze vás o tom informuje zvonek v horní části stránky. Klikněte na Odkaz na svůj Discord, čímž se také přidáte na náš server, a zpráva se k vám dostane také.",
+    "video": "Nikdo vám neřekne, co se stane s vaším návrhem. Propojte svůj Discord, což vás také přidává na náš server, a verdikt dorazí jako zpráva.",
+    "comment": "Po zveřejnění vašeho komentáře a pokaždé, když někdo okomentuje jeden z vašich záznamů, vás o tom informuje zvonek v horní části stránky. Klikněte na Odkaz na svůj Discord, čímž se také přidáte na náš server, a zpráva se k vám dostane také.",
+    "notifications": "Dostávejte tato oznámení také jako zprávy v Discordu, ať jste kdekoli. Klikněte na Odkaz na svůj Discord, čímž se také přidáte na náš server."
   }
 }

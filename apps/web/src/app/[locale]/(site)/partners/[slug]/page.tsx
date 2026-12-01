@@ -48,6 +48,8 @@ export async function generateMetadata({
     return constructMetadata({
       locale,
       title: t("creator-kit"),
+      ogTitle: t("creator-kit"),
+      ogSubtitle: t("og-subtitle"),
       canonical,
       noIndex: true,
     });
@@ -55,6 +57,8 @@ export async function generateMetadata({
     locale,
     title: t("title", { NAME: kit.name }),
     description: t("description", { NAME: kit.name }),
+    ogTitle: t("title", { NAME: kit.name }),
+    ogSubtitle: t("og-subtitle"),
     canonical,
     noIndex: true,
   });
@@ -73,7 +77,7 @@ export default async function PartnerKitPage({
   return (
     <div className="mx-auto w-full max-w-7xl">
       <Panel>
-        <PanelContent className="px-4 py-12 text-center sm:py-16">
+        <PanelContent className="px-4 py-12 text-center">
           <div className="mb-2 text-sm uppercase tracking-wide text-fd-muted-foreground">
             {t("creator-kit")}
           </div>

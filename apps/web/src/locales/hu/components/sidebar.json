@@ -1,0 +1,15 @@
+{
+  "nav": "Oldalnavigáció",
+  "groups": {
+    "game": "Játék",
+    "tools": "Eszközök"
+  },
+  "hide": "Oldalsáv elrejtése",
+  "show": "Oldalsáv megjelenítése",
+  "open": "Menü megnyitása",
+  "featured": {
+    "replays": "Visszajátszások"
+  },
+  "new": "Új",
+  "api-reference": "API-referencia"
+}

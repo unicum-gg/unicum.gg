@@ -16,6 +16,8 @@ const VERSIONS = `${HUB}/api/mods/versions/`;
 const COMMENTS = () => `${HUB}/api/mods/comments/?mod_id=${config.modId}`;
 // How the hub numbers a version's review (MOD_VERSION_STATUS in its own bundle).
 const VERSION_STATUS = ["in review", "published", "rejected"];
+// MOD_STATE.PUBLISHED_UPDATE_IN_REVIEW in the same bundle.
+const MOD_STATE_UPDATE_IN_REVIEW = 4;
 // The edit page carries the client versions it offers inside a JS string
 // literal, where every quote is the six characters ".
 const GAME_VERSIONS = /(?:\\u0022|")gameVersions(?:\\u0022|")\s*:\s*(\[.*?\])/s;
@@ -94,6 +96,24 @@ function untouched(mod: any): string {
 }
 
 /**
+ * The releases the mod's change log does not list, by version.
+ *
+ * Read-only, and the whole point of asking it twice: the hub takes a change
+ * log, answers the save with the new list, and has been measured DROPPING it
+ * again a minute or two later while a version of the mod is in review (0.10.0
+ * on 2026-11-18, three saves, two of them undone with nothing said). So "it
+ * saved" is not "it kept it", and only asking again later tells the two apart.
+ */
+export async function missingNotes(
+  context: BrowserContext,
+  releases: ReleaseNotes[],
+): Promise<string[]> {
+  const mod = await json(context, OWNER());
+  const listed = new Set((mod.change_log ?? []).map((entry: { version: string }) => entry.version));
+  return releases.filter((release) => !listed.has(release.version)).map((release) => release.version);
+}
+
+/**
  * Add the releases missing from the mod's own change log, which is what its
  * page lists. A version's `change_log` does not reach that list: only saving
  * the whole mod does, so this sends what the edit page's Save sends, built from
@@ -144,6 +164,52 @@ export async function syncChangeLog(
     added: missing.map((release) => release.version),
     moved: untouched(before) !== untouched(after) || before.state !== after.state,
   };
+}
+
+/**
+ * The version waiting for the reviewers, if any. The edit page offers no way
+ * to add a version while one is in review and the API does: adding anyway
+ * does not queue the new one behind it, it files the one under review away as
+ * though it were published (status still "in review", never approved, and
+ * refused deletion as the "last published version") and puts the new one in
+ * its place. Six releases sent that way between 2026-10-14 and 11-18 left five
+ * versions stranded and reset the review every time, so nothing was approved.
+ */
+export async function versionInReview(context: BrowserContext): Promise<{ id: number; version: string } | undefined> {
+  const mod = await json(context, OWNER());
+  if (mod.state !== MOD_STATE_UPDATE_IN_REVIEW) return undefined;
+  const newest = (mod.versions ?? [])[0];
+  return newest && newest.status === 0 ? { id: Number(newest.id), version: String(newest.version) } : undefined;
+}
+
+/**
+ * The edit page's "Cancel review": delete the version under review. False when
+ * the hub refuses, which it does while no version of the mod has ever been
+ * approved (403 "Last published version cannot be deleted.", 2026-11-21).
+ */
+export async function cancelReview(context: BrowserContext, id: number): Promise<boolean> {
+  const response = await context.request.delete(`${VERSIONS}${id}/`, {
+    headers: await hubHeaders(context),
+    failOnStatusCode: false,
+  });
+  if ([200, 202, 204].includes(response.status())) return true;
+  if (response.status() === 403) return false;
+  throw new Error(`${VERSIONS}${id}/: HTTP ${response.status()} ${(await response.text()).slice(0, 400)}`);
+}
+
+/**
+ * Takes a version off the mod's page without deleting it: what is left when
+ * the hub refuses `cancelReview`. Reversible with `is_visible: true`.
+ */
+export async function hideVersion(context: BrowserContext, id: number): Promise<void> {
+  const response = await context.request.patch(`${VERSIONS}${id}/`, {
+    headers: { ...(await hubHeaders(context)), "Content-Type": "application/json" },
+    data: { is_visible: false },
+    failOnStatusCode: false,
+  });
+  if (![200, 202].includes(response.status())) {
+    throw new Error(`${VERSIONS}${id}/: HTTP ${response.status()} ${(await response.text()).slice(0, 400)}`);
+  }
 }
 
 /** Upload the archive and create the version. Wargaming reviews it before it shows. */

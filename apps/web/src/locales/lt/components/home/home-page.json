@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Reitingo skalė"
   },
+  "replays": {
+    "title": "Mūšių įrašai",
+    "heading": "Dar kartą žiūrėkite savo mūšius",
+    "description": "Kiekvienas žaidėjų bendrinamas mūšis pateikiamas su visa ataskaita, informacija apie tai, kas buvo sumontuota kiekviename tanke, ir pakartojimu, kurį galite žiūrėti naršyklėje. Įdiekite mūsų modą, kad galėtumėte dalytis savais pakartojimais pasibaigus kiekvienam mūšiui.",
+    "browse": "Naršyti pakartojimus",
+    "mod": "Gauti modą"
+  },
   "community": {
     "title": "Prisijunkite prie bendruomenės",
     "heading": "Bendraukite su WoT žaidėjais",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Ką čia rasite",
-    "profiles": {
-      "title": "Žaidėjų profiliai",
-      "description": "Išsami statistika su bendra bei 24 val., 7 d. ir 30 d. pokyčiais, WN7, WN8, WNX ir asmeniniu reitingu."
+    "replays": {
+      "title": "Mūšių įrašai",
+      "description": "Kiekvienas žaidėjų bendrinamas mūšis su visa ataskaita, kiekvienos transporto priemonės komplektacija ir pakartojimu, kurį galite žiūrėti naršyklėje."
+    },
+    "players": {
+      "title": "Žaidėjai",
+      "description": "Kiekvienas režimas atskirame skirtuke, 24 valandos, 7 dienos ir 30 dienų, palyginti su karjera, Meistriškumo žymomis ir meistriškumu pagal lygį, WN7, WN8, WNX, PR ir WTR."
     },
     "clans": {
-      "title": "Klanų puslapiai",
-      "description": "Narių lentelė su reitingais, naujausios veiklos srautu, aprašymu ir klano metaduomenimis."
+      "title": "Klanai",
+      "description": "Nariai ir jų reitingai, Tvirtovė ir Klano karai, kiekvienas klanas, kuriame žaidėjas yra buvęs, ir turnyrai, kuriuose klanas dalyvavo."
     },
-    "history": {
-      "title": "Klanų istorija",
-      "description": "Visa kiekvieno klano, kuriame žaidėjas buvo, istorija su vaidmenimis ir datomis."
+    "tanks": {
+      "title": "Tankai",
+      "description": "Išsamios charakteristikos, 3D šarvai, ką žaidėjai iš tikrųjų įdeda, kiekvieno atnaujinimo pakeitimai ir bendruomenės nuomonė."
     },
-    "live": {
-      "title": "Tiesioginiai atnaujinimai",
-      "description": "Stebimi žaidėjai atnaujinami fone kas 24 val. naudojant mūsų momentinių kopijų sistemą."
+    "maps": {
+      "title": "Žemėlapiai",
+      "description": "Kiekvienas žemėlapis, įskaitant nebenaudojamus, su jo pradžios vietomis ir bazėmis, kaip jis keitėsi su kiekvienu atnaujinimu nuo 2012 m., ir taktikos vaizdo įrašais."
     },
     "leaderboards": {
       "title": "Reitingų lentelės",
-      "description": "Geriausi žaidėjai (24 val., 7 d., visų laikų) ir geriausi klanai, reitinguojami pagal WNX, apskaičiuotą iš mūsų momentinių kopijų."
+      "description": "Per 24 valandas, 7 dienas, 30 dienų arba visą karjerą, pagal lygį, kalbą ir 3 Markai, Prasiveržimą, Manevrus bei Siautėjimą."
     },
-    "open-source": {
-      "title": "Atvirasis kodas · AGPL",
-      "description": "Kodas yra GitHub. Peržiūrėkite, sukurkite atšaką, prisidėkite. Be reklamų, tik pasirenkama analizė."
+    "tournaments": {
+      "title": "Turnyrai ir serveriai",
+      "description": "Turnyrų archyvas, kuriame galima ieškoti pagal žaidėją, ir kiekvieno serverio žaidėjų skaičius nuo tada, kai pradėjome jį registruoti."
+    },
+    "tools": {
+      "title": "Modifikacija, botas ir API",
+      "description": "Žaidimo modifikacija, kuri dalijasi jūsų mūšiais, Discord botas, viešoji API ir MCP serveris, visa tai nemokamai. Atvirasis kodas, AGPL."
     }
   },
-  "quick-start": {
-    "title": "Greitoji pradžia",
-    "search": {
-      "title": "🔍 Ieškoti žaidėjų arba klanų",
-      "description": "Paspauskite {shortcut}, kad atidarytumėte paiešką, tada įveskite slapyvardį arba klano žymą."
-    },
-    "region": {
-      "title": "🌍 Keisti regioną",
-      "description": "Naudokite {selector} parinkiklį navigacijos juostoje. Lyderių lentelės atnaujinamos atitinkamai."
-    },
-    "leaderboards": {
-      "title": "🏆 Naršyti lyderių lenteles",
-      "description": "Geriausi žaidėjai (24 val., 7 d., visų laikų) ir geriausi klanai, reitinguojami pagal vidutinį WNX, apskaičiuotą iš mūsų momentinių kopijų."
-    },
-    "colors": {
-      "title": "📊 Skaityti spalvas",
-      "description": "WR, WN7, WN8 ir WNX naudoja tas pačias lygių spalvas (oranžinė → žalia → žydra → violetinė). Žr. pirmiau pateiktą skalę."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASIA",
   "featured-on": "Iškeltas"
 }

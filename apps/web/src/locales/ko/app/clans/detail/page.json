@@ -11,6 +11,10 @@
     "title": "[{tag}] {name} 클랜 전쟁 통계 ({region})",
     "description": "{region}에서의 {name} [{tag}] 클랜 전쟁 성과입니다. 글로벌 지도 캠페인 전체에서 구성원별 평점, 전투와 승률을 제공합니다."
   },
+  "onslaught": {
+    "title": "[{tag}] {name} {onslaught} 순위 ({region})",
+    "description": "{name} [{tag}], {region}의 {onslaught}: 각 시즌 리더보드에서 클랜 중 해당 클랜의 순위와 상위 계급에 도달한 플레이어들"
+  },
   "maneuvers": {
     "title": "[{tag}] {name} {maneuvers} 순위 ({region})",
     "description": "{name} [{tag}]의 {region} {maneuvers} 기록: 클랜의 순위와 명예 점수, 시즌 진행에 따른 상승, 플레이어 리더보드의 구성원입니다."

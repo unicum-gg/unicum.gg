@@ -23,12 +23,11 @@
     "wtr": "Ranking World of Tanks",
     "wn7": "WN7",
     "wn8": "WN8",
-    "wnx": "WNX"
+    "wnx": "WNX",
+    "vehicles": "Rozegrane pojazdy"
   },
   "periods": {
-    "total": "Suma",
-    "day": "Ostatnie 24h",
-    "week": "Ostatnie 7d",
-    "month": "Ostatnie 30d"
-  }
+    "total": "Suma"
+  },
+  "see-vehicles": "Otwórz te pojazdy na karcie Czołgi"
 }

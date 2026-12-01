@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Értékelési skála"
   },
+  "replays": {
+    "title": "Visszajátszások",
+    "heading": "Nézd vissza a csatáidat",
+    "description": "Minden, a játékosok által megosztott csatához tartozik egy teljes jelentés, amely megmutatja, mi volt felszerelve az egyes tankokra, valamint egy visszajátszás, amelyet a böngészőben is megtekinthetsz. Telepítsd a modunkat, hogy minden csata végén megoszthasd a sajátodat.",
+    "browse": "Visszajátszások böngészése",
+    "mod": "Mod letöltése"
+  },
   "community": {
     "title": "Csatlakozz a közösséghez",
     "heading": "Lépj kapcsolatba WoT-játékosokkal",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Mit találsz itt",
-    "profiles": {
-      "title": "Játékosprofilok",
-      "description": "Részletes statisztikák összesített, valamint 24 órás / 7 napos / 30 napos változásokkal, továbbá WN7, WN8, WNX és Személyes értékelés."
+    "replays": {
+      "title": "Visszajátszások",
+      "description": "Minden megosztott csata teljes jelentéssel, minden jármű felszerelésével és böngészőben megtekinthető visszajátszással."
+    },
+    "players": {
+      "title": "Játékosok",
+      "description": "Minden játékmód saját lapon, 24 óra, 7 nap és 30 nap a karrierhez viszonyítva, szintenkénti Kiválósági jelek és mesteri szint, WN7, WN8, WNX, PR és WTR."
     },
     "clans": {
-      "title": "Klánoldalak",
-      "description": "Tagok táblázata értékelésekkel, friss tevékenység, leírás és klánmetaadatok."
+      "title": "Klánok",
+      "description": "Tagok és minősítéseik, Erődítmény és Klán Háborúk, minden klán, amelynek egy játékos tagja volt, valamint a versenyek, amelyeken a klán részt vett."
     },
-    "history": {
-      "title": "Klántörténet",
-      "description": "A játékos összes korábbi klántagságának teljes idővonala szerepkörökkel és dátumokkal."
+    "tanks": {
+      "title": "Tankok",
+      "description": "Teljes jellemzők, a 3D-s páncélzat, hogy a játékosok mit szerelnek fel valójában, minden frissítés változásai és a közösség véleménye."
     },
-    "live": {
-      "title": "Élő frissítések",
-      "description": "A követett játékosok adatai pillanatkép-rendszerünkön keresztül 24 óránként frissülnek a háttérben."
+    "maps": {
+      "title": "Pályák",
+      "description": "Minden pálya, a kivont pályákat is beleértve, a kezdőpontjaival és bázisaival, a 2012 óta frissítésről frissítésre bekövetkezett változásaival és taktikai videókkal."
     },
     "leaderboards": {
       "title": "Feliratkozási listák",
-      "description": "Legjobb játékosok 24 órás, 7 napos és teljes időszakra vonatkozó rangsora, valamint a legjobb klánok WNX szerinti rangsora, pillanatképeinkből számítva."
+      "description": "24 óra, 7 nap, 30 nap vagy egy teljes karrier alapján, szintenként, nyelvenként, valamint 3 Mark, Roham, Manőverek és Dühöngés esetén."
     },
-    "open-source": {
-      "title": "Nyílt forráskód · AGPL",
-      "description": "A kód a GitHubon található. Nézd át, forgasd le saját változatként vagy járulj hozzá. Nincsenek hirdetések, az analitika csak beleegyezéssel működik."
+    "tournaments": {
+      "title": "Tornák és szerverek",
+      "description": "Játékos szerint kereshető versenyarchívum, valamint minden szerver játékosszáma azóta, hogy elkezdtük rögzíteni."
+    },
+    "tools": {
+      "title": "Mod, bot és API",
+      "description": "A csatákat megosztó játékbeli mod, a Discord-bot, a nyilvános API és az MCP-szerver, mind ingyenesen. Nyílt forráskódú, AGPL-licenc alatt."
     }
   },
-  "quick-start": {
-    "title": "Gyors kezdés",
-    "search": {
-      "title": "🔍 Játékosok vagy klánok keresése",
-      "description": "A keresés megnyitásához nyomd meg ezt: {shortcut}, majd írj be egy becenevet vagy kláncímkét."
-    },
-    "region": {
-      "title": "🌍 Régióváltás",
-      "description": "A navigációs sávon válassz régiót itt: {selector}. A Feliratkozási listák ennek megfelelően frissülnek."
-    },
-    "leaderboards": {
-      "title": "🏆 Feliratkozási listák böngészése",
-      "description": "Legjobb játékosok 24 órás, 7 napos és teljes időszakra vonatkozó rangsora, valamint a legjobb klánok átlagos WNX szerinti rangsora, pillanatképeinkből számítva."
-    },
-    "colors": {
-      "title": "📊 A színek értelmezése",
-      "description": "A WR, WN7, WN8 és WNX ugyanazokat a szintszíneket használja (narancssárga → zöld → cián → lila). Lásd a fenti skálát."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ÁZSIA",
   "featured-on": "Kiemelt itt"
 }

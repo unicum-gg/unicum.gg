@@ -1,5 +1,8 @@
 import { HomePage } from "@/components/home/home-page";
 import { withDictionaries } from "@/components/dictionaries";
+import type { Metadata } from "next";
+import { homeMetadata } from "@/lib/home-metadata";
+import { Region } from "@unicum.gg/wargaming";
 
 
 // ISR: served as prerendered HTML and revalidated in the background, so
@@ -19,6 +22,15 @@ import { withDictionaries } from "@/components/dictionaries";
 // nine tenths of the work.
 export const dynamic = "force-static";
 export const revalidate = 600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return homeMetadata(Region.EU, locale);
+}
 
 async function Page({
   params,

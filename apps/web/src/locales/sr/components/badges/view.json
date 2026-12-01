@@ -1,12 +1,12 @@
 {
   "board-leaderboard": "Tabela {board}",
-  "carried-beside-a-clan-tag": "Носи се поред ознаке клана. Амблем ранга представља место у такмичењу. Број на њему је то место, а боја показује о којој табли је реч. Оцене не добијају амблем, јер бити високо на WN8 није нешто што клан осваја.",
+  "carried-beside-a-clan-tag": "Nosi se pored oznake klana. Značka ranga predstavlja mesto u takmičenju, broj na njoj je to mesto, a njena boja pokazuje o kojoj je tabeli reč. Ocene ne donose nijednu, jer visoka vrednost WN8 nije nešto što клан osvaja.",
   "clan-badges": "Bedževi klana",
   "clan-board": {
     "name": "{board}, међу најбољих {rank}",
     "how": "Место међу најбољих {rank} на табли {board}. Остаје док клан држи то место, а губи се када га више не држи."
   },
-  "clan-overflow": "Клан који држи више од три места спаја остало у амблем {plus}, најбоље прво, како би ознака остала читљива. Прелазак мишем приказује њихова имена.",
+  "clan-overflow": "Klan sa više od tri mesta ostatak objedinjuje u značku {plus}, počevši od najboljeg, kako bi oznaka ostala čitljiva. Prelaskom pokazivača preko nje prikazuju se njihova имена.",
   "featured-tournament-winner": {
     "name": "Победник истакнутог турнира",
     "how": "Исто, освојено на догађају који је Wargaming означио као истакнут. Златно уместо челичног, тачно као на страни играча."
@@ -24,11 +24,11 @@
     "how": "Држано је место унутар сезонске границе за Легенду, што је позиција, а не резултат: истовремено постоји само одређен број таквих места, а граница се одређује у односу на сезону у којој је место држано. Љубичасто уместо челичноплавог, у боји којом сам пласман приказује Легенду."
   },
   "player-badges": "Bedževi igrača",
-  "player-overflow": "Играч који носи више од три спаја остало у амблем {plus}, наведеним редоследом, како би надимак остао читљив у табели. Прелазак мишем приказује њихова имена, а сваки и даље води тамо где је водио његов амблем.",
+  "player-overflow": "Igrač sa više od tri značke ostatak objedinjuje u značku {plus}, redosledom navedenim iznad, kako bi nadimak ostao čitljiv u tabeli. Prelaskom pokazivača preko nje prikazuju se њихова имена, a svaka i dalje vodi tamo gde je vodila njena značka.",
   "ranked-standings": "rangirane pozicije",
   "streamer": {
     "name": "Streamer",
-    "how": "Twitch канал повезан са налогом. Повежите Twitch на сопственом профилу да бисте га потврдили, а амблем води до вашег канала. Приказује да ли сте уживо."
+    "how": "Twitch kanal povezan sa nalogom. Poveži Twitch na svom profilu da ga potvrdiš, a značka vodi do tvog kanala. Pokazuje da li si trenutno uživo."
   },
   "streamer-who-is-on-air": "Стример који је уживо носи и црвену ознаку LIVE. Она се не зарађује и не задржава: појављује се када стрим почне и нестаје када се заврши, па се никад не спаја са осталима.",
   "support-subscription": "pretplata za podršku",
@@ -36,6 +36,18 @@
     "name": "Podržavalac"
   },
   "supporter-note": "Aktivna {link}, koja je javno dostupna. Podržavaoci koji odluče da ostanu anonimni po sopstvenom izboru nemaju značku, a ni jednokratna donacija je ne nosi, jer značka kaže da nalog trenutno finansira sajt.",
+  "supporter-tiers": {
+    "bronze": {
+      "name": "Podržavalac nivoa Bronza"
+    },
+    "silver": {
+      "name": "Podržavalac nivoa Srebro"
+    },
+    "gold": {
+      "name": "Podržavalac nivoa Zlato"
+    },
+    "how": "Značka подржаваоца od sopstvenog metala, koja se nosi kada trenutna podrška traje {months} meseci. Sama se menja kako meseci prolaze, a pri prelasku pokazivača piše koliko dugo traje."
+  },
   "the-marks-a-player-or": "Ознаке које играч или клан могу да носе на {NAME}, шта свака каже и шта је тачно потребно да би се добила.",
   "tournament-winner": {
     "name": "Pobednik turnira",

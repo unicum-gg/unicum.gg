@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "<accent>klanı olmayan</accent> aktif oyuncular",
+    "language": "<accent>klanı olmayan</accent> {language} oyuncuları"
+  },
+  "intro": {
+    "all": "Her hafta oynayan ve hiçbir klana ait olmayan {region} oyuncuları. Giriş yapın, oyuncular klanınıza ne kadar uygun olduklarına göre sıralansın.",
+    "language": "Geçmiş klanlarında {language} konuşulan, klanı olmayan {region} oyuncuları. Giriş yapın, oyuncular klanınıza ne kadar uygun olduklarına göre sıralansın."
+  },
+  "board": {
+    "all": "Klanı olmayan {count} oyuncu",
+    "language": "Klanı olmayan {count} {language} oyuncusu"
+  },
+  "method": {
+    "listed": "Liste, toplamda en az {battles} savaşı ve son 30 gün içinde {recent} savaşı bulunan klanı olmayan her hesabı, ayrıca son {left} gün içinde bir klandan ayrılmış ve o zamandan beri oynamış herkesi içerir. Oturum açılmadığında puana göre sıralanır. Oturum açıldığında, bir klanın herhangi bir üyesi listeyi o klana göre sıralanmış şekilde görür."
+  }
+}

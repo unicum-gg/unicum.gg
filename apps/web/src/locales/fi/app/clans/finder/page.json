@@ -1,0 +1,13 @@
+{
+  "plain": {
+    "title": "Klaanin haku: World of Tanksissa rekrytoivat klaanit ({region})",
+    "description": "{name} listaa kaikki {region}-alueella toimivat klaanit, joissa on tilaa vielä yhdelle jäsenelle, ja kuvailee niitä aktiivisten jäsenten perusteella. Klaanit rankataan sen mukaan, kuinka hyvin ne sopivat sinulle: arvosanan, tahdin ja kielen perusteella.",
+    "og-title": "Klaanin haku"
+  },
+  "language": {
+    "title": "Klaanin haku: {language}-kieliset klaanit rekrytoivat ({region})",
+    "description": "{name} listaa kaikki {region}-alueella toimivat {language}-kieliset klaanit, joissa on tilaa vielä yhdelle jäsenelle, ja rankkaa ne sen mukaan, kuinka hyvin ne sopivat sinulle: arvosanan, tahdin ja kielen perusteella.",
+    "og-title": "{language}-kielisten klaanien haku"
+  },
+  "og-subtitle": "{region}-alueen klaaneissa on tilaa sinulle"
+}

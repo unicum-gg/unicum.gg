@@ -10,6 +10,13 @@
   "rating-scale": {
     "title": "Derecelendirme ölçeği"
   },
+  "replays": {
+    "title": "Tekrarlar",
+    "heading": "Savaşlarını tekrar izle",
+    "description": "Oyuncuların paylaştığı her savaş, tam raporuyla, her tankta hangi donanımların takılı olduğu bilgisiyle ve tarayıcıda izleyebileceğiniz bir tekrarla gelir. Her savaş sona erdiğinde sizinkini paylaşmak için modumuzu yükleyin.",
+    "browse": "Tekrarları gözden geçir",
+    "mod": "Modu al"
+  },
   "community": {
     "title": "Topluluğa katılın",
     "heading": "WoT oyuncularıyla bağlantı kurun",
@@ -19,51 +26,38 @@
   },
   "features": {
     "title": "Burada neler bulacaksınız",
-    "profiles": {
-      "title": "Oyuncu profilleri",
-      "description": "Genel artı 24 sa. / 7 gün / 30 gün değişimleri, WN7, WN8, WNX ve Kişisel Reyting ile ayrıntılı istatistikler."
+    "replays": {
+      "title": "Tekrarlar",
+      "description": "Oyuncuların paylaştığı her savaşın tam raporu, her aracın donanımı ve tarayıcıda izleyebileceğiniz bir tekrarı."
+    },
+    "players": {
+      "title": "Oyuncular",
+      "description": "Her oyun modu kendi sekmesinde, kariyere karşı 24 saat, 7 gün ve 30 gün, seviye başına Mükemmellik İşaretleri ve ustalık, WN7, WN8, WNX, PR ve WTR."
     },
     "clans": {
-      "title": "Klan sayfaları",
-      "description": "Derecelendirmeleri, son etkinlik akışı, açıklaması ve klan meta verileri bulunan üye tablosu."
+      "title": "Klanlar",
+      "description": "Üyeler ve derecelendirmeleri, Tahkimat ve Klan Savaşları, bir oyuncunun yer aldığı tüm klanlar ve klanın katıldığı turnuvalar."
     },
-    "history": {
-      "title": "Klan geçmişi",
-      "description": "Bir oyuncunun bulunduğu her klanın roller ve tarihlerle birlikte tam zaman çizelgesi."
+    "tanks": {
+      "title": "Tanklar",
+      "description": "Eksiksiz özellikler, 3D zırh, oyuncuların aslında taktıkları donanımlar, her güncellemedeki değişiklikler ve topluluğun görüşü."
     },
-    "live": {
-      "title": "Canlı güncellemeler",
-      "description": "Takip edilen oyuncular, anlık görüntü sistemimiz aracılığıyla her 24 saatte bir arka planda yenilenir."
+    "maps": {
+      "title": "Haritalar",
+      "description": "Emekliye ayrılanlar da dahil her harita, doğma noktaları ve üsleri, 2012’den beri her güncellemede nasıl değiştiği ve taktik videoları."
     },
     "leaderboards": {
       "title": "Liderlik tabloları",
-      "description": "WNX’e göre hesaplanan en iyi oyuncular (24 saat, 7 gün, tüm zamanlar) ve en iyi klanlar."
+      "description": "24 saat, 7 gün, 30 gün veya tüm kariyer boyunca, seviyeye, dile, 3 Mark’a, Hücum’a, Manevralar’a ve Hücum’a göre."
     },
-    "open-source": {
-      "title": "Açık kaynak · AGPL",
-      "description": "Kod GitHub’da. İnceleyin, çatallayın, katkıda bulunun. Reklam yok, yalnızca isteğe bağlı analizler."
+    "tournaments": {
+      "title": "Turnuvalar ve sunucular",
+      "description": "Oyuncuya göre aranabilen turnuva arşivi ve kaydetmeye başladığımızdan beri her sunucunun nüfusu."
+    },
+    "tools": {
+      "title": "Mod, bot ve API",
+      "description": "Savaşlarınızı paylaşan oyun modu, Discord botu, herkese açık API ve MCP sunucusu, hepsi ücretsiz. Açık kaynak (AGPL)."
     }
   },
-  "quick-start": {
-    "title": "Hızlı başlangıç",
-    "search": {
-      "title": "🔍 Oyuncu veya klan ara",
-      "description": "Aramayı açmak için {shortcut} tuşuna basın, ardından bir kullanıcı adı veya klan etiketi yazın."
-    },
-    "region": {
-      "title": "🌍 Bölgeyi değiştir",
-      "description": "Navbar’daki {selector} seçiciyi kullanın. Liderlik tabloları buna göre güncellenir."
-    },
-    "leaderboards": {
-      "title": "🏆 Liderlik tablolarına göz at",
-      "description": "Anlık görüntülerimizden hesaplanan ortalama WNX’e göre sıralanmış en iyi oyuncular (24 saat, 7 gün, tüm zamanlar) ve en iyi klanlar."
-    },
-    "colors": {
-      "title": "📊 Renkleri okuyun",
-      "description": "WR, WN7, WN8 ve WNX aynı seviye renklerini paylaşır (turuncu → yeşil → camgöbeği → mor). Yukarıdaki ölçeğe bakın."
-    }
-  },
-  "ctrl": "Ctrl",
-  "eu-na-asia": "EU / NA / ASYA",
   "featured-on": "Öne Çıkanlar"
 }

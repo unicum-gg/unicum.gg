@@ -1,0 +1,20 @@
+{
+  "published": {
+    "battle": {
+      "named": "你在 {name} 这场战斗中的评论已发布",
+      "unnamed": "你在一场战斗中的评论已发布"
+    },
+    "tank": {
+      "named": "你对 {name} 的评价已发布",
+      "unnamed": "你对一辆车辆的评价已发布"
+    },
+    "map": {
+      "named": "你对 {name} 的评价已发布",
+      "unnamed": "你对一张地图的评价已发布"
+    }
+  },
+  "replay-comment": {
+    "named": "{by} 评论了你在 {map} 上的战斗录像",
+    "unnamed": "{by} 评论了你的战斗录像"
+  }
+}

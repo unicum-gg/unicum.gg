@@ -1,0 +1,11 @@
+{
+  "band": {
+    "great": "Uitstekende geschiktheid",
+    "good": "Goede geschiktheid",
+    "fair": "Redelijke geschiktheid",
+    "poor": "Slechte geschiktheid"
+  },
+  "level": "Beoordeling: {value}",
+  "activity": "Ritme: {value}",
+  "language": "Taal: {value}"
+}

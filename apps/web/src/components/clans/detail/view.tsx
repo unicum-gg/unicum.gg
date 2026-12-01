@@ -11,6 +11,7 @@ import type { ClanNameHistoryEntry } from "@unicum.gg/core/clans/name-history";
 import type { TankVideoCardData } from "@/components/tanks/detail/videos/card";
 import type { ClanTournamentRecord } from "@/components/clans/detail/tournaments/row";
 import type { ClanManeuversData } from "@/components/clans/detail/overview/maneuvers";
+import type { ClanOnslaughtData } from "@/components/clans/detail/overview/onslaught";
 import {
   ClanTabsView,
   type ClanTabsInitialData,
@@ -21,7 +22,7 @@ import type { ClanFullInfo } from "@unicum.gg/core/wargaming/wot/clans/info";
 import type {
   ClanMemberStats,
   ClanRatings,
-  ClanVehicleRow,
+  ClanVehicleColumns,
 } from "@unicum.gg/shared";
 import type { ClanRankBadge as ClanRankBadgeData } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
@@ -54,6 +55,7 @@ export function ClanProfile({
   initialVehicles,
   initialTournaments,
   initialManeuvers,
+  initialOnslaught,
   initialVehiclesCount,
   initialVideos,
   initialNameHistory,
@@ -73,10 +75,12 @@ export function ClanProfile({
   initialClan: ClanFullInfo;
   initialRatings: ClanRatings;
   initialData: ClanTabsInitialData;
-  initialVehicles: ClanVehicleRow[] | null;
+  initialVehicles: ClanVehicleColumns | null;
   initialTournaments: ClanTournamentRecord | null;
   /** Maneuvers record, server-rendered on a direct `/maneuvers` landing. */
   initialManeuvers: ClanManeuversData | null;
+  /** Onslaught record, server-rendered on a direct `/onslaught` landing. */
+  initialOnslaught: ClanOnslaughtData | null;
   initialVehiclesCount: number | null;
   /** Rendered by the server, so the tactics are in the HTML rather than fetched
    * once the browser has caught up. */
@@ -186,6 +190,7 @@ export function ClanProfile({
         initialVehicles={initialVehicles}
         initialTournaments={initialTournaments}
         initialManeuvers={initialManeuvers}
+        initialOnslaught={initialOnslaught}
         initialVideos={initialVideos}
         liveVersion={liveVersion}
       />

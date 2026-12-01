@@ -4,6 +4,7 @@
     "leaderboards": "Таблици с лидери",
     "tanks": "Танкове",
     "maps": "Карти",
+    "game": "Игра",
     "integrations": "Интеграции",
     "project": "Проект"
   },
@@ -19,8 +20,14 @@
     "support": "Подкрепете ни",
     "source": "Изходен код",
     "status": "Статус",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Календар на събитията"
   },
   "disclaimer": "Не е свързано с Общ",
-  "cookies": "Управление на бисквитките"
+  "cookies": "Управление на бисквитките",
+  "legal": {
+    "company": "Правна информация",
+    "privacy": "Поверителност",
+    "terms": "Термини"
+  }
 }

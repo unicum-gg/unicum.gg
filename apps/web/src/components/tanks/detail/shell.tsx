@@ -36,6 +36,7 @@ import { VehicleTypeIcon } from "@/components/tanks/vehicle-type-icon";
 import { Panel, PanelSeparator } from "@/components/panel";
 import ROUTES from "@/constants/routes";
 import {
+  EVENT_BOSS_ROLE,
   type PaintLock,
   type TankSpec,
   type VehicleMeta,
@@ -175,29 +176,24 @@ export function TankShell({
                 screenLines={false}
                 className="border-x-0 border-b border-fd-border"
               >
-                {/* The hero is always dark, in both themes. It sits on the hangar
-            photo, which is dark whatever the theme, so the fades below have to
-            darken rather than lighten: in light mode `fd-background` is
-            hsl(0,0%,96%) and the gradient washed the whole thing out in white.
-            Carrying the `dark` class re-resolves every design token inside this
-            subtree to its dark value, so the fades, the spotlight and the text
-            colors move together (a fade-only fix would leave the dark title
-            unreadable). `text-fd-foreground` is needed because `color` is
-            inherited as a computed value from `body`, so it would not pick the
-            re-resolved token on its own.
+                {/* **The hero follows the page's theme, except over the photograph.**
+            The vehicle stands in a room of its own (a floor and a grid read off
+            the palette), so it belongs to whichever theme the page is in. The
+            hangar photograph that stands in for a missing model is dark in both
+            themes, and the title and fades over it are drawn for that, so the
+            hero carries `dark` while it shows (`TankHero`, told by the stage).
+            Carrying `dark` re-resolves every design token inside this subtree,
+            so the fades, the spotlight and the text move together.
+            `text-fd-foreground` is needed because `color` is inherited as a
+            computed value from `body`, so it would not pick the re-resolved
+            token on its own.
 
-            **And `bg-background` for the same reason as the text.** Carrying
-            `dark` re-resolves the tokens here but paints nothing with them: this
-            subtree was transparent all the way up, so what showed through was
-            the page, which is dark only in the dark theme. It went unnoticed
-            while the hangar photograph covered the whole hero, and appeared the
-            moment an armour view replaced it with a plain floor: near-white
-            title on white, over a scene meant to be a lit studio.
-
-            It is `--background` and not fumadocs' `--fd-background`: the two are
-            separate tokens and not the same colour, rgb(22) against rgb(18), so
-            the `fd-` one made the hero a shade darker than the page it sits in
-            rather than continuous with it. */}
+            **And `bg-background` for the same reason as the text.** A class
+            re-resolves the tokens here but paints nothing with them, and a
+            transparent hero shows the page through it. It is `--background`
+            and not fumadocs' `--fd-background`: the two are separate tokens
+            and not the same colour, so the `fd-` one made the hero a shade off
+            the page it sits in rather than continuous with it. */}
                 {/* **Three layers on a desk, three blocks on a phone.** The title,
             the studio and the cost are stacked on top of each other here, which
             is the whole design at 1280 and unreadable at 390: a 300px band held
@@ -208,7 +204,7 @@ export function TankShell({
             order they read: what the tank is, what it looks like, what it
             costs. Above `sm` nothing moves: the column is `block` again and
             every layer goes back to `absolute inset-0`. */}
-                <TankHero className="dark relative flex flex-col overflow-hidden bg-background text-fd-foreground sm:block sm:min-h-0">
+                <TankHero className="relative flex flex-col overflow-hidden bg-background text-fd-foreground sm:block sm:min-h-0">
                   {/* The studio: the picture, its light, and the controls that
               belong to it. One box, so it is one band on a phone and the full
               hero on a desk. */}
@@ -353,6 +349,11 @@ export function TankShell({
                         ) : meta.isPremium ? (
                           <span className="text-[#FAB81B]">{t("premium")}</span>
                         ) : null}
+                        {meta.eventRole !== null && (
+                          <span className="text-[#F2555A]">
+                            {t(meta.eventRole === EVENT_BOSS_ROLE ? "boss" : "bot")}
+                          </span>
+                        )}
                         {meta.isCommonTest && (
                           <span className="pointer-events-auto">
                             <CommonTestBadge size={15} />
@@ -388,18 +389,23 @@ export function TankShell({
                         </p>
                       ) : null}
                       {/* `w-fit` so it takes the pointer back over the stars alone and
-                not across a band the width of the column. */}
-                      <div className="pointer-events-auto w-fit">
-                        <CommunityHeroBadge
-                          region={region}
-                          slug={slug}
-                          overall={rating.overall}
-                          votes={rating.votes}
-                        />
-                      </div>
+                not across a band the width of the column. A bot has no vote to
+                show and can never get one, so it leaves the badge out. */}
+                      {meta.eventRole === null && (
+                        <div className="pointer-events-auto w-fit">
+                          <CommunityHeroBadge
+                            region={region}
+                            slug={slug}
+                            overall={rating.overall}
+                            votes={rating.votes}
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
-                  {specs && (
+                  {/* Nobody can buy an event's bot, and the client prices it at a
+                  placeholder single credit, so it has no cost to show. */}
+                  {specs && meta.eventRole === null && (
                     /* Marked so the viewer's dial can stand clear of it. The two
                 share this corner from different components, one of them
                 rendered on the server with no ref to hand over, and the dial

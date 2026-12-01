@@ -1,0 +1,17 @@
+{
+  "ranked-for": "Reitinguojama pagal tinkamumą",
+  "clan": "Klanas",
+  "members": "Nariai",
+  "members-of": "{count}/{max}",
+  "active": "Aktyvus",
+  "wr": "WR",
+  "battles-30d": "Mūšiai per 30 d.",
+  "stronghold-30d": "{stronghold} per 30 d.",
+  "fit": "Tinkamumas",
+  "empty": "Nė vienas klanas neatitinka šio filtro.",
+  "median-rating": "Mediana: {metric}",
+  "median-wr": "WR mediana",
+  "apply": "Taikyti prisijungti",
+  "apply-tip": "Atidaro klano puslapį Wargaming portale, kuriame išsiunčiama paraiška.",
+  "median-tip": "Klano aktyvių narių mediana, tų, kurie per pastarąsias 30 dienų sužaidė bent {battles} mūšių. Klano puslapyje rodomas visos sudėties vidurkis, svertinis pagal mūšių skaičių, todėl jo rodikliai skiriasi."
+}

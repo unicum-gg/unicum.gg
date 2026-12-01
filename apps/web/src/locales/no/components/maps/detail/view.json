@@ -2,8 +2,10 @@
   "battle-time": "Kamp tid",
   "camouflage": "{camouflage} kamuflasje",
   "mode": "Modus",
-  "n-random-events": "{count, plural, one {# tilfeldig hendelse} other {# tilfeldige hendelser}}",
   "random-events": "Tilfeldige hendelser",
   "size": "Størrelse",
-  "team-size": "Teamstørrelse"
+  "team-size": "Teamstørrelse",
+  "retired": "Utfaset",
+  "retired-span": "I spillet fra oppdatering {first} til oppdatering {last}",
+  "retired-single": "Kun i spillet i oppdatering {version}"
 }

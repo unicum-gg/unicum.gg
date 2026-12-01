@@ -9,6 +9,8 @@
     "clan_wars": "สงครามแคลน",
     "waffentrager": "Waffenträger",
     "last_stand": "Last Stand",
+    "mapbox": "กล่องแผนที่",
+    "black_signal": "สัญญาณสีดำ",
     "arcade": "อาร์เคด",
     "story_mode": "โหมดเนื้อเรื่อง",
     "training": "การฝึก"
@@ -100,7 +102,7 @@
     "clan_wars": "สงครามแคลน",
     "advances": "การรบรุกคืบ",
     "skirmish": "การปะทะ",
-    "maneuvers": "การซ้อมรบ",
+    "maneuvers": "เดินกลยุทธ์",
     "onslaught": "การบุกรุก",
     "tournament": "ทัวร์นาเมนต์"
   },

@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktive spillere uden <accent>klan</accent>",
+    "language": "{language}-spillere uden <accent>klan</accent>"
+  },
+  "intro": {
+    "all": "{region}-spillere, der spiller hver uge og ikke tilhører nogen klan. Tegn ind, så bliver de rangeret efter, hvor godt de passer til din klan.",
+    "language": "{region}-spillere uden klan, hvis tidligere klaner talte {language}. Tegn ind, så bliver de rangeret efter, hvor godt de passer til din klan."
+  },
+  "board": {
+    "all": "{count} spillere uden klan",
+    "language": "{count} {language}-spillere uden klan"
+  },
+  "method": {
+    "listed": "Listen indeholder hver konto uden klan, som har mindst {battles} kampe i alt og {recent} i løbet af de seneste 30 dage, plus enhver, der forlod en klan i løbet af de seneste {left} dage og har spillet siden. Signeret ud er den rangeret efter vurdering. Signeret ind ser ethvert medlem af en klan den rangeret for samme klan."
+  }
+}

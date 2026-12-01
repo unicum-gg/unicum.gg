@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Find en <accent>klan</accent>, der passer til dig",
+    "language": "Find en {language}-<accent>klan</accent>, der passer til dig"
+  },
+  "intro": {
+    "all": "Klaner i {region} med plads til én mere, beskrevet af de medlemmer, der faktisk spiller. Log ind, så rangeres de efter, hvor godt de passer til dig.",
+    "language": "Klaner i {region}, der angiver {language} og har plads til én mere, beskrevet af de medlemmer, der faktisk spiller. Log ind, så rangeres de efter, hvor godt de passer til dig."
+  },
+  "board": {
+    "all": "{count} klaner med plads",
+    "language": "{count} {language}-klaner med plads"
+  },
+  "method": {
+    "listed": "Når du er logget ud, indeholder listen klanerne under grænsen på 100 medlemmer med mindst {active} aktive medlemmer, rangeret efter deres medianvurdering. Når du er logget ind, rangeres den efter din egen konto, mindre aktive klaner er også inkluderet, og din nuværende klan udelades."
+  }
+}

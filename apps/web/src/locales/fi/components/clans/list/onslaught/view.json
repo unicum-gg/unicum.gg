@@ -1,0 +1,17 @@
+{
+  "heading": "Parhaat klaanit pelimuodossa <accent>{mode}</accent>",
+  "intro": "Wargaming sijoittaa vain pelimuodon {mode} pelaajat. Tämä tulostaulukko kokoaa alueen {region} sijoitukset klaaneittain: jokainen pelaaja lasketaan sen klaanin mukaan, jonka jäsen hän oli kauden tulostaulukossa.",
+  "board": "{count} klaania, joilla on sijoittunut pelaaja",
+  "coverage": "Sijoittuneista pelaajista {inClan} / {ranked} pelasi kauden klaanissa.",
+  "empty": "Ei kukaan tämän kauden tulostaulukossa pelannut sitä klaanissa.",
+  "no-season": "Tälle palvelimelle ei ole vielä tallennettu yhtään kautta.",
+  "place": "#",
+  "clan": "Klaani",
+  "ranked": "Sijoittuneet pelaajat",
+  "ranked-hint": "Klaanin pelaajat kauden tulostaulukossa, {legend} ja {champion} yhdessä. Tulostaulukko sijoittaa klaanit tämän perusteella ja sen jälkeen sen mukaan, kuinka moni niistä on {legend}.",
+  "avg-rating": "Keskim. luokituspisteet",
+  "avg-rating-hint": "Klaanin sijoittuneiden pelaajien arvosanapisteiden keskiarvo.",
+  "battles": "Taisteluita",
+  "best-player": "Paras pelaaja",
+  "no-match": "Mikään tulostaulukon klaani ei täytä näitä suodattimia."
+}

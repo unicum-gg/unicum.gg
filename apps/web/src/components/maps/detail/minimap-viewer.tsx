@@ -150,6 +150,16 @@ export function MinimapViewer({
   // fallback the overlay draws with, so the legend never names a kind the map
   // does not show, nor leaves a drawn marker unnamed.
   const poiKinds = [...new Set((view?.pois ?? []).map((p) => poiKindOf(p.type)))];
+  // A team is named only where the view places something of its own, a base or
+  // a spawn: an event arena whose client definition declares neither (Black
+  // Signal's, where the server places everything at battle time) would otherwise
+  // show two teams that mark nothing.
+  const spawnTeams = ([1, 2] as const).filter(
+    (n) =>
+      (view?.spawns[`team${n}`].length ?? 0) +
+        (view?.bases[`team${n}`].length ?? 0) >
+      0,
+  );
   // Onslaught is played on its own reduced area and runs no events, so the
   // toggle only exists on the random-battle views.
   const canShowEvents = detail.randomEvents.length > 0 && !view?.onslaught;
@@ -214,33 +224,49 @@ export function MinimapViewer({
         </Group>
       </div>
 
-      <div className="relative aspect-square w-full overflow-hidden border-y border-fd-border bg-fd-muted">
-        <MinimapImage
-          key={view?.minimapUrl ?? detail.minimapUrl}
-          src={view?.minimapUrl ?? detail.minimapUrl}
-          arenaId={view?.arenaId ?? detail.arenaId}
-          commonTest={view?.commonTest ?? detail.commonTest}
-          alt={`${detail.name} minimap`}
-          sizes="(max-width: 1024px) 100vw, 640px"
-          priority
-        />
-        {eventLayers.length > 0 && (
-          <MinimapLayers urls={eventLayers} />
-        )}
-        {showGrid && hasGrid && <MinimapGrid cols={gridCols} rows={gridRows} />}
-        {view && (
-          <Overlay
-            geometry={view}
-            capX={capX}
-            capY={capY}
-            mapWidth={width}
-            mapHeight={height}
-          />
-        )}
-        <GuideOverlay state={guideState} guide={guide} />
+      {/* The minimap is square and its column now runs the width the sidebar
+          leaves, so at full width it stood taller than the window and the
+          bottom of the map was always off screen. It is capped so the toolbar
+          and the whole map fit under the sticky header, and the band either
+          side takes the page's hatching, the way the site fills any space a
+          cell does not use. The square itself never changes shape: every
+          marker over it is placed in percentages of it. */}
+      <div className="diagonal-pattern border-y border-fd-border">
+        <div className="relative mx-auto aspect-square w-full max-w-[min(calc(100dvh_-_12rem),44rem)] overflow-hidden bg-fd-muted">
+          <MinimapImage
+            key={view?.minimapUrl ?? detail.minimapUrl}
+            src={view?.minimapUrl ?? detail.minimapUrl}
+            arenaId={view?.arenaId ?? detail.arenaId}
+            commonTest={view?.commonTest ?? detail.commonTest}
+            alt={`${detail.name} minimap`}
+            sizes="(max-width: 1024px) 100vw, 640px"
+            priority
+            emptyLabel={detail.retired ? t("no-minimap") : undefined}
+          >
+            {eventLayers.length > 0 && (
+              <MinimapLayers urls={eventLayers} />
+            )}
+            {showGrid && hasGrid && <MinimapGrid cols={gridCols} rows={gridRows} />}
+            {view && (
+              <Overlay
+                geometry={view}
+                capX={capX}
+                capY={capY}
+                mapWidth={width}
+                mapHeight={height}
+              />
+            )}
+          </MinimapImage>
+          <GuideOverlay state={guideState} guide={guide} />
+        </div>
       </div>
 
-      {view && (
+      {view &&
+        (hasBases ||
+          spawnTeams.length > 0 ||
+          view.controlPoint ||
+          poiKinds.length > 0 ||
+          eventsOn) && (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-4 text-sm text-fd-muted-foreground">
           {hasBases && (
             <span className="flex items-center gap-2">
@@ -253,16 +279,13 @@ export function MinimapViewer({
               they spawned at the bottom of the minimap, not that they were
               team 1. The side is read off the geometry already drawn above, so
               the legend cannot disagree with the markers. */}
-          <span className="flex items-center gap-2">
-            <Image src={spawnUrl("team1", 0)} alt="" width={26} height={26} />
-            {tCopy("team", { n: 1 })}
-            {teamSide(view, 1) ? ` · ${teamSide(view, 1)}` : ""}
-          </span>
-          <span className="flex items-center gap-2">
-            <Image src={spawnUrl("team2", 0)} alt="" width={26} height={26} />
-            {tCopy("team", { n: 2 })}
-            {teamSide(view, 2) ? ` · ${teamSide(view, 2)}` : ""}
-          </span>
+          {spawnTeams.map((n) => (
+            <span key={n} className="flex items-center gap-2">
+              <Image src={spawnUrl(`team${n}`, 0)} alt="" width={26} height={26} />
+              {tCopy("team", { n })}
+              {teamSide(view, n, tGame) ? ` · ${teamSide(view, n, tGame)}` : ""}
+            </span>
+          ))}
           {view.controlPoint && (
             <span className="flex items-center gap-2">
               <Image src={CONTROL_POINT} alt="" width={28} height={28} />

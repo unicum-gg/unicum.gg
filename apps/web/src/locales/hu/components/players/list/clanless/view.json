@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Aktív játékosok <accent>klán nélkül</accent>",
+    "language": "{language} játékosok <accent>klán nélkül</accent>"
+  },
+  "intro": {
+    "all": "{region} játékosai, akik minden héten játszanak, és nem tartoznak klánhoz. Jelentkezz be, és a rendszer az alapján rangsorolja őket, hogy mennyire illenek a klánodhoz.",
+    "language": "{region} klán nélküli játékosai, akiknek korábbi klánjai {language} nyelven kommunikáltak. Jelentkezz be, és a rendszer az alapján rangsorolja őket, hogy mennyire illenek a klánodhoz."
+  },
+  "board": {
+    "all": "{count} klán nélküli játékos",
+    "language": "{count} {language} nyelvű, klán nélküli játékos"
+  },
+  "method": {
+    "listed": "A lista minden olyan klán nélküli fiókot tartalmaz, amely összesen legalább {battles} csatát és az elmúlt 30 napban legalább {recent} csatát játszott, plusz bárkit, aki az elmúlt {left} napban távozott egy klánból, és azóta játszott. Kijelentkezve a lista az értékelés alapján rangsorolt. Bejelentkezve bármely klán tagja az adott klán szerint rangsorolva látja a listát."
+  }
+}

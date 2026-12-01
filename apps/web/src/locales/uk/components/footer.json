@@ -4,6 +4,7 @@
     "leaderboards": "Рейтинги",
     "tanks": "Танки",
     "maps": "Мапи",
+    "game": "Гра",
     "integrations": "Інтеграції",
     "project": "Проєкт"
   },
@@ -19,8 +20,14 @@
     "support": "Підтримайте нас",
     "source": "Вихідний код",
     "status": "Статус",
-    "discord": "Discord"
+    "discord": "Discord",
+    "calendar": "Календар подій"
   },
   "disclaimer": "Не пов’язано із Загальний",
-  "cookies": "Керувати файлами cookie"
+  "cookies": "Керувати файлами cookie",
+  "legal": {
+    "company": "Юридична інформація",
+    "privacy": "Конфіденційність",
+    "terms": "Терміни"
+  }
 }

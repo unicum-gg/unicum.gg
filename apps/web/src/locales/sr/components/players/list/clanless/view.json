@@ -1,0 +1,17 @@
+{
+  "heading": {
+    "plain": "Активни играчи без <accent>клана</accent>",
+    "language": "Играчи на језику {language} без <accent>клана</accent>"
+  },
+  "intro": {
+    "all": "Играчи из региона {region} који играју сваке недеље и нису ни у једном клану. Пријави се и они ће бити рангиране према томе колико се добро уклапају у ваш клан.",
+    "language": "Играчи из региона {region} без клана чији су претходни кланови користили језик {language}. Пријави се и они ће бити рангиране према томе колико се добро уклапају у ваш клан."
+  },
+  "board": {
+    "all": "{count} играча без клана",
+    "language": "{count} играча на језику {language} без клана"
+  },
+  "method": {
+    "listed": "Lista drži svaki nalog bez клана koji ima najmanje {battles} bitke ukupno i {recent} nedavnih bitaka tokom poslednjih 30 dana, plus bilo ko ko je otišao iz клана tokom poslednjih {left} дана i od tada je одиграно. Kada niste prijavljeni, lista je рангирана prema рејтингу. Kada ste prijavljeni, svaki члан клана vidi listu рангирану za taj клан."
+  }
+}
