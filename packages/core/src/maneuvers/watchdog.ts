@@ -6,7 +6,8 @@ import {
 import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { createStallAlert } from "@unicum.gg/core/cron/stall-alert";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 
 /**
  * Watches that the Maneuvers capture is still capturing, the Onslaught
@@ -113,7 +114,12 @@ function minutes(ms: number): number {
  * are being lost from the first minute, which is the one thing worth hearing.
  */
 export async function checkManeuversFreshness(): Promise<ManeuversFreshness[]> {
-  const readings = await Promise.all(REGIONS.map(readManeuversFreshness));
+  // The realms a feeder actually runs on, not every served realm: a realm
+  // nobody deposits a token for has no edition to be late on, and judging it
+  // would alert forever on silence that is correct.
+  const readings = await Promise.all(
+    regionsWith(RegionCapability.Maneuvers).map(readManeuversFreshness),
+  );
 
   for (const r of readings) {
     if (r.eventName == null) continue;

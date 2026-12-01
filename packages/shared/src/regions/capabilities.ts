@@ -50,6 +50,26 @@ export enum RegionCapability {
    * anybody into.
    */
   Login = "login",
+  /**
+   * The Maneuvers stronghold event's boards.
+   *
+   * Apart from `Stronghold` because it is not read from that host, nor from
+   * any Wargaming endpoint: the feeder spends a session token taken from a
+   * game client, per realm, and a realm nobody has deposited one for records
+   * nothing at all. So this is capability as "somebody is feeding it" rather
+   * than "the data exists somewhere", which is the one case the other eight
+   * do not cover.
+   */
+  Maneuvers = "maneuvers",
+  /**
+   * Battle reports, their loadouts and the economy panels built on them.
+   *
+   * These come from our own mod, uploaded by the players who run it, so this
+   * one does not depend on Wargaming at all: it depends on having readers on
+   * that realm who installed it. A realm can therefore serve every player
+   * page and hold not one battle.
+   */
+  Battles = "battles",
 }
 
 const EVERYTHING = Object.freeze(
@@ -75,14 +95,41 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
     [Region.EU]: EVERYTHING,
     [Region.NA]: EVERYTHING,
     [Region.ASIA]: EVERYTHING,
-    // China serves the encyclopedia and nothing else yet. It needs no key and
-    // no account: the catalogue, the specs, the 3D, the maps, the crew and the
-    // equipment are all read from the game client through the wot-src mirror,
-    // and the Chinese client declares the same vehicles as the EU one, checked
-    // nation by nation. Every other section waits on the data behind it, and
-    // `Servers` cannot be added at any price, since `wgn/servers/info` has no
-    // portal equivalent.
-    [Region.CN]: [RegionCapability.Encyclopedia],
+    // China serves six of the eight, and which six was measured endpoint by
+    // endpoint on 2026-12-01 rather than inferred from the realm. The two it
+    // lacks are absences at the source: `wgn/servers/info` answers
+    // SOURCE_NOT_AVAILABLE there, the same outage EU/NA/Asia sat under for
+    // fourteen days in October, so it may well return on its own; and
+    // Onslaught has no portal page at all, its board being captured by a
+    // feeder we run per realm rather than read from anywhere.
+    //
+    // What the other six rest on, since the realm answers on three different
+    // surfaces and reading only the documented API is what made an earlier
+    // pass declare half of this dead: Players and Clans on the documented API
+    // (nickname search, account/info, tanks/stats, achievements, 32,319
+    // clans), Clans additionally on the portal's own claninfo (rating,
+    // position, treasury), Stronghold on the dedicated `wgsh-wotcn360` host
+    // (elo per vehicle tier), Tournaments on the tmsis lobby (1,310 settled),
+    // Login on the OpenID flow the realm serves through its operator's
+    // account system, and the Encyclopedia as before.
+    //
+    // The Encyclopedia stops being the trap it was in November, when it was
+    // served alone for a day and withdrawn: its catalogue is a strict subset
+    // of Europe's and every `stats` was null for want of a player to
+    // aggregate. Players is what fills those figures in, so the section now
+    // answers something `/eu` does not.
+    [Region.CN]: [
+      RegionCapability.Encyclopedia,
+      RegionCapability.Players,
+      RegionCapability.Clans,
+      RegionCapability.Stronghold,
+      RegionCapability.Tournaments,
+      RegionCapability.Login,
+      // Not `Maneuvers` and not `Battles`: both are fed by something we run
+      // rather than by the realm, and neither runs there. Measured 2026-12-01,
+      // zero rows against EU's 1,778 and 1,814. A page of dashes is exactly
+      // what the November encyclopedia lesson says not to serve.
+    ],
     // Russia serves nothing: it is not in `REGIONS` either, for the two
     // blockers spelled out there.
     [Region.RU]: [],

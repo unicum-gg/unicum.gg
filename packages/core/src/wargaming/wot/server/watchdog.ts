@@ -1,5 +1,6 @@
 import { SERVER_SAMPLE_INTERVAL_MINUTES } from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { createStallAlert } from "@unicum.gg/core/cron/stall-alert";
 import { readLastSampleAt } from "./history";
@@ -102,7 +103,12 @@ function describeInstant(at: Date): string {
  * which is the honest reading of three regions losing their history.
  */
 export async function checkSamplingFreshness(): Promise<SamplingFreshness[]> {
-  const readings = await Promise.all(REGIONS.map(readSamplingFreshness));
+  // Only the realms whose clusters we sample. A realm without `Servers` has
+  // no series to fall behind, so including it would raise an alert that can
+  // never clear.
+  const readings = await Promise.all(
+    regionsWith(RegionCapability.Servers).map(readSamplingFreshness),
+  );
 
   for (const r of readings) {
     // A region that has never been sampled is not stalled, it is new: there is

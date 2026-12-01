@@ -15,14 +15,30 @@ import { RegionCapability } from "./capabilities";
  */
 const SECTION_CAPABILITIES: readonly (readonly [string, RegionCapability])[] = [
   ["/clans/stronghold", RegionCapability.Stronghold],
+  // Onslaught has a board on each side, and BOTH belong to the mode rather
+  // than to the section they sit under. Only the players' one was listed, so
+  // `/clans/onslaught` fell through to `/clans` and answered 200 on a realm
+  // that serves no Onslaught at all: the longest-prefix match is only as good
+  // as the prefixes it is given.
+  ["/clans/onslaught", RegionCapability.Onslaught],
   ["/players/onslaught", RegionCapability.Onslaught],
+  ["/clans/maneuvers", RegionCapability.Maneuvers],
+  ["/players/maneuvers", RegionCapability.Maneuvers],
+  ["/battles", RegionCapability.Battles],
   ["/clans", RegionCapability.Clans],
   ["/players", RegionCapability.Players],
   ["/coverage", RegionCapability.Players],
-  ["/servers", RegionCapability.Servers],
-  // The API spells this one in the singular (`/{region}/server/stats`,
-  // `/server/online/sse`) while the page is `/servers`, so both are listed:
-  // this table is matched against route patterns from either side.
+  // The PAGE needs `Players`, not `Servers`, and the difference is most of
+  // what is on it: the cluster population is one block at the top, while the
+  // win-rate and rating histograms, the activity series and the win-rate grid
+  // are all built from our own player tables. A realm without
+  // `wgn/servers/info` still has all of those, so gating the page on the
+  // counter would withhold four panels to hide one. The counter's own blocks
+  // are gated inside the page instead.
+  ["/servers", RegionCapability.Players],
+  // The API spells the population endpoints in the singular
+  // (`/{region}/server/stats`, `/server/online/sse`), and those really are
+  // the counter, so they keep `Servers`.
   ["/server", RegionCapability.Servers],
   ["/search", RegionCapability.Players],
   ["/videos", RegionCapability.Encyclopedia],
