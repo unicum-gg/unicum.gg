@@ -78,7 +78,7 @@ export function newSkill(at: number): PlayerSkill {
 }
 
 /** Widen a player's variance for the days they did not play, up to the prior. */
-export function decaySkill(skill: PlayerSkill, at: number): void {
+export function decaySkill(skill: Pick<PlayerSkill, "s2" | "lastAt">, at: number): void {
   if (at <= skill.lastAt) return;
   skill.s2 = Math.min(PRIOR_VAR, skill.s2 + DAILY_VAR * ((at - skill.lastAt) / DAY_MS));
 }
@@ -102,7 +102,10 @@ export function seatWeight(rosterSize: number, seats: number = COMPETITIVE_SEATS
   return rosterSize > 0 ? Math.min(1, seats / rosterSize) : 0;
 }
 
-type Side = { skills: PlayerSkill[]; w: number; mu: number; s2: number };
+/** A roster summed into one side: the seat-weighted mean and variance. */
+export type TeamStrength = { mu: number; s2: number };
+
+type Side = TeamStrength & { skills: PlayerSkill[]; w: number };
 
 function side(skills: PlayerSkill[], seats: number): Side {
   const w = seatWeight(skills.length, seats);
@@ -113,6 +116,36 @@ function side(skills: PlayerSkill[], seats: number): Side {
     s2 += w * s.s2;
   }
   return { skills, w, mu, s2 };
+}
+
+/** The chance the first side beats the second, Bradley-Terry over the sum. */
+function winChance(a: TeamStrength, b: TeamStrength): { p: number; c: number } {
+  const c = Math.sqrt(a.s2 + b.s2 + 2 * BETA * BETA);
+  return { p: 1 / (1 + Math.exp((b.mu - a.mu) / c)), c };
+}
+
+/**
+ * A roster as the model would field it in a match about to be played: the same
+ * sum `rateMatch` reads, including the dynamics term it adds before every
+ * match, so a forecast and the figure the backtest scored are one number.
+ */
+export function teamStrength(
+  players: Pick<PlayerSkill, "mu" | "s2">[],
+  seats: number = COMPETITIVE_SEATS,
+): TeamStrength {
+  const w = seatWeight(players.length, seats);
+  let mu = 0;
+  let s2 = 0;
+  for (const s of players) {
+    mu += w * s.mu;
+    s2 += w * (s.s2 + TAU * TAU);
+  }
+  return { mu, s2 };
+}
+
+/** The chance the first side wins, without touching either roster. */
+export function winProbability(first: TeamStrength, second: TeamStrength): number {
+  return winChance(first, second).p;
 }
 
 /**
@@ -130,8 +163,7 @@ export function rateMatch(
   for (const s of second) s.s2 += TAU * TAU;
   const a = side(first, seats);
   const b = side(second, seats);
-  const c = Math.sqrt(a.s2 + b.s2 + 2 * BETA * BETA);
-  const pA = 1 / (1 + Math.exp((b.mu - a.mu) / c));
+  const { p: pA, c } = winChance(a, b);
   update(a, pA, firstWon, c);
   update(b, 1 - pA, !firstWon, c);
   return pA;

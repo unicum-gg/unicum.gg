@@ -30,7 +30,11 @@ import {
   winrateColor,
 } from "@unicum.gg/shared";
 import { TournamentTeamStatus, type Region } from "@unicum.gg/wargaming";
-import type { TournamentPrizeTier, TournamentTeam } from "./record";
+import type {
+  TournamentForecast,
+  TournamentPrizeTier,
+  TournamentTeam,
+} from "./record";
 import { placeSpans, type PlaceSpan } from "./placements";
 import { prizeBands, rewardFor, rewardLine } from "./rewards";
 import { useTournamentMetric } from "@/hooks/use-tournament-metric";
@@ -57,6 +61,7 @@ import { FilterSubject } from "@/components/filter-subject";
 const DASH = "—";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
+const FORECAST_FORMAT = { style: "percent", maximumFractionDigits: 0 } as const;
 const PCT_FORMAT = {
   style: "percent",
   minimumFractionDigits: 2,
@@ -106,6 +111,7 @@ export function TournamentTeams({
   maxPlayersInTeam,
   prizeTiers,
   advanced,
+  forecast,
   scouting,
 }: {
   region: Region;
@@ -122,6 +128,8 @@ export function TournamentTeams({
   /** Teams that went through, for a tournament that decided no overall order.
    * Empty when a placement column already answers the question. */
   advanced: Set<number>;
+  /** The tournament rating's forecast, while the tournament is undecided. */
+  forecast: TournamentForecast | null;
   /** Whether the tournament is still ahead or being played, which is when a
    * reader is sizing up the field rather than reading history. */
   scouting: boolean;
@@ -139,6 +147,12 @@ export function TournamentTeams({
   // A tournament that ended on parallel groups decided no overall order, so the
   // column is dropped rather than filled with dashes.
   const ranked = placements.size > 0;
+  const forecasts = useMemo(
+    () => new Map((forecast?.teams ?? []).map((f) => [f.teamId, f])),
+    [forecast],
+  );
+  // The column only exists while there is a forecast to put in it.
+  const forecasting = forecasts.size > 0;
 
   // Memoized, and that is load-bearing rather than an optimisation:
   // `usePagination` treats a new array identity as a new list and resets its
@@ -155,8 +169,9 @@ export function TournamentTeams({
         rating: ratingOf(team, metric),
         recent: scouting ? recentRatingOf(team, metric) : null,
         winrate: Number.isFinite(team.avgWinrate) ? team.avgWinrate : null,
+        forecast: forecasts.get(team.id) ?? null,
       })),
-    [teams, placements, spans, advanced, metric, scouting],
+    [teams, placements, spans, advanced, metric, scouting, forecasts],
   );
 
 
@@ -180,8 +195,18 @@ export function TournamentTeams({
         label: RATING_METRIC_LABEL[metric],
         value: (r) => r.rating,
       },
+      ...(forecasting
+        ? [
+            {
+              key: "forecast",
+              label: t("forecast"),
+              value: (r: TeamRow) =>
+                r.forecast === null ? null : Math.round(r.forecast.chance * 100),
+            },
+          ]
+        : []),
     ],
-    [metric],
+    [metric, forecasting, t],
   );
   const { filtered, filters } = useLeaderboardFilter(rows, {
     searchFields,
@@ -323,10 +348,20 @@ export function TournamentTeams({
                     >
                       {RATING_METRIC_LABEL[metric]}
                     </SortHead>
+                    {forecasting && (
+                      <SortHead
+                        column={TeamSortColumn.Forecast}
+                        state={sort}
+                        onToggle={toggleSort}
+                        className="hidden w-24 text-right! sm:table-cell"
+                      >
+                        {t("forecast")}
+                      </SortHead>
+                    )}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {paged.map(({ team, place, span, size, rating, recent, winrate, advanced: went }) => {
+                  {paged.map(({ team, place, span, size, rating, recent, winrate, advanced: went, forecast: odds }) => {
                     const reward = span ? rewardFor(span, bands) : null;
                     return (
                     <TableRow key={team.id}>
@@ -453,6 +488,21 @@ export function TournamentTeams({
                           num(INT_FORMAT).format(rating)
                         )}
                       </TableCell>
+                      {forecasting && (
+                        // Blank for a roster still short of seven, which the
+                        // rating does not weigh: there is no figure to stand in
+                        // for, and a dash would read as a zero chance.
+                        <TableCell
+                          className="hidden text-right font-semibold tabular-nums sm:table-cell"
+                          title={
+                            odds
+                              ? t("forecast-cell", { rated: odds.known, size: odds.players })
+                              : undefined
+                          }
+                        >
+                          {odds ? num(FORECAST_FORMAT).format(odds.chance) : ""}
+                        </TableCell>
+                      )}
                     </TableRow>
                   );
                 })}

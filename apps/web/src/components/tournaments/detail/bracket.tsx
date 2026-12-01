@@ -23,9 +23,11 @@ import { BracketType, type Region } from "@unicum.gg/wargaming";
 import type {
   TournamentGroup,
   TournamentMatch,
+  TournamentForecast,
   TournamentStage,
   TournamentTeam,
 } from "./record";
+import { MatchForecast } from "./match-forecast";
 import { ClanTag } from "@/components/entity/clan-tag";
 import { useTournamentMetric } from "@/hooks/use-tournament-metric";
 import {
@@ -231,6 +233,7 @@ function MatchCard({
   teamClans,
   metric,
   mapLinks,
+  chance,
 }: {
   region: Region;
   tournamentId: number;
@@ -240,6 +243,8 @@ function MatchCard({
   teamClans: Map<number, { tag: string; color: string | null }>;
   metric: TournamentMetric;
   mapLinks: Map<string, PoolMapRef>;
+  /** Team 1's forecast chance, for a tie still to be played. */
+  chance: number | null;
 }) {
   const decided = match.winnerTeamId !== null;
   // Exactly the height the layout placed it at (`h-full` of a CARD_H box), and
@@ -278,7 +283,11 @@ function MatchCard({
           third team: the two rows above are a name and a score, and without a
           break the map list sat in the same rhythm and looked like one. */}
       <div className="mt-auto flex items-center gap-1 truncate border-t border-fd-border bg-fd-secondary/40 px-2 py-1 text-[10px] text-fd-muted-foreground">
-        <MatchMaps maps={match.maps} mapLinks={mapLinks} />
+        {chance !== null && !decided ? (
+          <MatchForecast chance={chance} />
+        ) : (
+          <MatchMaps maps={match.maps} mapLinks={mapLinks} />
+        )}
       </div>
     </div>
   );
@@ -303,6 +312,7 @@ function KnockoutBracket({
   teamClans,
   metric,
   mapLinks,
+  forecasts,
 }: {
   region: Region;
   tournamentId: number;
@@ -313,6 +323,7 @@ function KnockoutBracket({
   teamClans: Map<number, { tag: string; color: string | null }>;
   metric: TournamentMetric;
   mapLinks: Map<string, PoolMapRef>;
+  forecasts: Map<string, number>;
 }) {
   const { t: tLayout } = useTranslation("components/tournaments/detail/layout");
   const layout = useMemo(
@@ -388,6 +399,7 @@ function KnockoutBracket({
               teamClans={teamClans}
               metric={metric}
               mapLinks={mapLinks}
+              chance={forecasts.get(p.match.uuid) ?? null}
             />
           </div>
         ))}
@@ -490,6 +502,7 @@ export function TournamentBracket({
   stages,
   teams,
   mapLinks,
+  forecast,
 }: {
   region: Region;
   tournamentId: number;
@@ -500,9 +513,15 @@ export function TournamentBracket({
   /** Map name (lowercased) to the page it opens, from the tournament's own
    * pool. A tie names its maps in prose, so this is what makes them links. */
   mapLinks: Map<string, PoolMapRef>;
+  /** The tournament rating's forecast, while the tournament is undecided. */
+  forecast: TournamentForecast | null;
 }) {
   const { t } = useTranslation("components/tournaments/detail/bracket");
   const metric = useTournamentMetric();
+  const forecasts = useMemo(
+    () => new Map((forecast?.matches ?? []).map((m) => [m.uuid, m.team1Chance])),
+    [forecast],
+  );
   const teamNames = useMemo(
     () => new Map(teams.map((team) => [team.id, team.title])),
     [teams],
@@ -563,6 +582,7 @@ export function TournamentBracket({
                   teamClans={teamClans}
                   metric={metric}
                   mapLinks={mapLinks}
+                  forecasts={forecasts}
                 />
               )}
             </PanelContent>

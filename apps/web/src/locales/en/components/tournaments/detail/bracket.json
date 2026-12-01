@@ -1,4 +1,6 @@
 {
+  "forecast": "Forecast",
+  "forecast-hint": "The tournament rating's chance for each side, from the players on both rosters",
   "group": "Group {order}",
   "n-teams": "{count} teams",
   "pts": "Pts",

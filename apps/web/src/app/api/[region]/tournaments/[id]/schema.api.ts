@@ -219,6 +219,48 @@ export const tournamentMapRef = z
     description: "One map in a tournament's pool, resolved against the catalogue.",
   });
 
+export const tournamentForecast = z
+  .object({
+    computedAt: z.date().meta({
+      description:
+        "When the skill estimates behind it were computed, by the nightly tournament rating pass. Matches played since then are not in them.",
+    }),
+    teams: z
+      .array(
+        z.object({
+          teamId: z.number(),
+          chance: z.number().meta({
+            description:
+              "The chance of beating an average team of this field, as a fraction (0.62, not 62). The field is the confirmed teams with a full roster, or every full roster while none is confirmed.",
+          }),
+          known: z.number().meta({
+            description:
+              "Roster accounts the rating has seen in a decided match. The rest stand at the model's prior, as a debut does.",
+          }),
+          players: z.number(),
+        }),
+      )
+      .meta({ description: "One entry per team whose roster reaches seven. A team still short of that has no entry and is not counted in the field. Empty when fewer than two qualify." }),
+    matches: z
+      .array(
+        z.object({
+          uuid: z.string(),
+          team1Chance: z.number().meta({
+            description: "The chance team 1 wins the tie, as a fraction. Team 2's is the rest.",
+          }),
+        }),
+      )
+      .meta({
+        description:
+          "Every tie still to be played whose two sides are drawn. A tie with a winner or a score is never forecast.",
+      }),
+  })
+  .meta({
+    id: "TournamentForecast",
+    description:
+      "Who the tournament rating favours, for a 7v7 Onslaught tournament still to be decided on a server that publishes the rating. Rates players, not teams: each roster is the seat-weighted sum of its players' estimates.",
+  });
+
 /** Response of `GET /{region}/tournaments/{id}`. */
 export const TournamentDetailResponse = z.object({
   id: z.number(),
@@ -256,6 +298,10 @@ export const TournamentDetailResponse = z.object({
   logoUrl: z.string().nullable(),
   teams: z.array(tournamentTeam),
   stages: z.array(tournamentStage),
+  forecast: tournamentForecast.nullable().optional().meta({
+    description:
+      "Null for a settled tournament, another format, or a server without the tournament rating.",
+  }),
   mirroredAt: z.date().meta({
     description:
       "When this copy was last read from Wargaming. It is the bracket's own stamp, from the pass that rewrites the tree, the rosters and the standings, and falls back to the catalogue sweep in the window where a status change has cleared it pending a re-read. Wargaming publishes no such date, so it describes our mirror rather than the tournament.",

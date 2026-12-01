@@ -4,6 +4,7 @@ import {
   playersByRegion,
   tournamentClanRatingsByRegion,
   tournamentPlayerRatingsByRegion,
+  tournamentPlayerSkillsByRegion,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { db } from "../../db";
@@ -31,7 +32,7 @@ export async function rebuildCompetitiveRatings(
   now: number = Date.now(),
 ): Promise<RatingRebuild> {
   const history = await readRatingHistory(region, format);
-  const { players, clans, tracked } = computeRatings(history, now);
+  const { players, clans, skills } = computeRatings(history, now);
   await useCurrentNicknames(region, players);
 
   // The clan lineups are built from the player rows, so they take the
@@ -43,10 +44,12 @@ export async function rebuildCompetitiveRatings(
 
   const playerTable = tournamentPlayerRatingsByRegion[region];
   const clanTable = tournamentClanRatingsByRegion[region];
+  const skillTable = tournamentPlayerSkillsByRegion[region];
   const computedAt = new Date(now);
   await db.transaction(async (tx) => {
     await tx.delete(playerTable).where(eq(playerTable.format, format));
     await tx.delete(clanTable).where(eq(clanTable.format, format));
+    await tx.delete(skillTable).where(eq(skillTable.format, format));
     for (let i = 0; i < players.length; i += INSERT_CHUNK) {
       await tx
         .insert(playerTable)
@@ -57,11 +60,16 @@ export async function rebuildCompetitiveRatings(
         .insert(clanTable)
         .values(clans.slice(i, i + INSERT_CHUNK).map((c) => ({ ...c, format, computedAt })));
     }
+    for (let i = 0; i < skills.length; i += INSERT_CHUNK) {
+      await tx
+        .insert(skillTable)
+        .values(skills.slice(i, i + INSERT_CHUNK).map((k) => ({ ...k, format, computedAt })));
+    }
   });
 
   return {
     matches: history.matches.length,
-    tracked,
+    tracked: skills.length,
     players: players.length,
     clans: clans.length,
   };

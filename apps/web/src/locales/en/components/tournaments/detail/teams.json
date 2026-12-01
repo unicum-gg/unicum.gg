@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Average over {rated} of {size} players",
   "average-over-recent": "Average over the {rated} of {size} players who played in the last 30 days",
+  "forecast": "Forecast",
+  "forecast-cell": "Chance of beating an average team of this field, from the tournament rating. {rated} of {size} players have one, the rest count as newcomers.",
   "metric-over-last-30-days": "{metric} over the last 30 days",
   "n-confirmed": "{count} confirmed",
   "no-team-matches-the-current": "No team matches the current filters.",

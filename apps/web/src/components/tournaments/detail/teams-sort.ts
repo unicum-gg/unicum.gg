@@ -4,7 +4,7 @@ import {
   type SortState,
 } from "@/components/tournaments/sort-head";
 import type { PlaceSpan } from "./placements";
-import type { TournamentTeam } from "./record";
+import type { TeamForecast, TournamentTeam } from "./record";
 
 export enum TeamSortColumn {
   Place = "place",
@@ -13,6 +13,7 @@ export enum TeamSortColumn {
   Winrate = "wr",
   Rating = "rating",
   Recent = "recent",
+  Forecast = "forecast",
 }
 
 export type TeamSortState = SortState<TeamSortColumn>;
@@ -44,6 +45,9 @@ export type TeamRow = {
    * tournament is still ahead: it is the form the field is scouted on. */
   recent: number | null;
   winrate: number | null;
+  /** The tournament rating's forecast, while the tournament is undecided and
+   * the roster is full. */
+  forecast: TeamForecast | null;
 };
 
 /**
@@ -69,6 +73,8 @@ function sortValue(row: TeamRow, column: TeamSortColumn): number | string {
       return row.rating ?? -1;
     case TeamSortColumn.Recent:
       return row.recent ?? -1;
+    case TeamSortColumn.Forecast:
+      return row.forecast?.chance ?? -1;
   }
 }
 

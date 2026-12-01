@@ -1,5 +1,6 @@
 import {
   bigint,
+  doublePrecision,
   index,
   integer,
   jsonb,
@@ -97,4 +98,36 @@ export const tournamentClanRatingsByRegion: Record<Region, TournamentClanRatings
   [Region.EU]: makeTournamentClanRatingsTable(Region.EU),
   [Region.NA]: makeTournamentClanRatingsTable(Region.NA),
   [Region.ASIA]: makeTournamentClanRatingsTable(Region.ASIA),
+};
+
+/**
+ * The model's estimate of EVERY account the nightly pass tracks, ranked or not:
+ * a forecast on a match about to be played needs both rosters, and most of a
+ * roster is players too new or too idle to be on the board. Stored as the model
+ * holds them at their last match (`mu`, the variance `s2`), so a reader decays
+ * them to its own instant. Rebuilt whole with the boards, in the same
+ * transaction (migration `0184`).
+ */
+export function makeTournamentPlayerSkillsTable(region: string) {
+  return pgTable(
+    `${region}_tournament_player_skills`,
+    {
+      format: text("format").notNull(),
+      accountId: bigint("account_id", { mode: "number" }).notNull(),
+      mu: doublePrecision("mu").notNull(),
+      s2: doublePrecision("s2").notNull(),
+      matches: integer("matches").notNull(),
+      lastMatchAt: timestamp("last_match_at", { withTimezone: true }).notNull(),
+      computedAt: timestamp("computed_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [primaryKey({ columns: [t.format, t.accountId] })],
+  );
+}
+
+export type TournamentPlayerSkillsTable = ReturnType<typeof makeTournamentPlayerSkillsTable>;
+
+export const tournamentPlayerSkillsByRegion: Record<Region, TournamentPlayerSkillsTable> = {
+  [Region.EU]: makeTournamentPlayerSkillsTable(Region.EU),
+  [Region.NA]: makeTournamentPlayerSkillsTable(Region.NA),
+  [Region.ASIA]: makeTournamentPlayerSkillsTable(Region.ASIA),
 };

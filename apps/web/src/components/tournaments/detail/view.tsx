@@ -474,6 +474,7 @@ export function TournamentView({
             stages={t.stages}
             teams={t.teams}
             mapLinks={mapLinks}
+            forecast={t.forecast ?? null}
           />
         </>
       )}
@@ -498,6 +499,7 @@ export function TournamentView({
         maxPlayersInTeam={t.maxPlayersInTeam}
         prizeTiers={t.prizeTiers}
         advanced={advanced}
+        forecast={t.forecast ?? null}
         // The 30-day column is form, which is what a reader wants while the
         // draw is still ahead and is not part of an archived result.
         scouting={isTournamentOpen(t.status) || isTournamentLive(t.status)}

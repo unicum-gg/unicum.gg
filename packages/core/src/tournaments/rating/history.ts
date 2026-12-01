@@ -46,6 +46,21 @@ export function formatFilter(format: CompetitiveFormat) {
 }
 
 /**
+ * The same test as `formatFilter`, on a tournament already in memory. Kept
+ * beside it so the two cannot drift: a forecast must only ever be offered on
+ * the tournaments the model was trained on.
+ */
+export function isFormatTournament(
+  format: CompetitiveFormat,
+  t: { gameModes: readonly string[]; maxPlayersInTeam: number },
+): boolean {
+  switch (format) {
+    case CompetitiveFormat.Onslaught:
+      return t.gameModes.includes("comp7") && t.maxPlayersInTeam >= 7 && t.maxPlayersInTeam <= 10;
+  }
+}
+
+/**
  * Every decided match of a format with both rosters, read from our mirror
  * alone (no Wargaming call), plus the rosters themselves. EU Onslaught is
  * about 7,700 matches and 40,000 roster lines, so the whole history fits in

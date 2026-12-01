@@ -38,6 +38,18 @@ export type RankedClan = {
   lineup: TournamentClanLineupEntry[];
 };
 
+/**
+ * The model's estimate of one tracked account as it stood after its last match,
+ * which is what a forecast decays to its own instant.
+ */
+export type TrackedSkill = {
+  accountId: number;
+  mu: number;
+  s2: number;
+  matches: number;
+  lastMatchAt: Date;
+};
+
 type Tracked = PlayerSkill & {
   nickname: string;
   lastTeam: number;
@@ -56,7 +68,7 @@ type Tracked = PlayerSkill & {
 export function computeRatings(
   history: RatingHistory,
   now: number,
-): { players: RankedPlayer[]; clans: RankedClan[]; tracked: number } {
+): { players: RankedPlayer[]; clans: RankedClan[]; skills: TrackedSkill[] } {
   const skills = new Map<number, Tracked>();
   const skillOf = (accountId: number, nickname: string, at: number): Tracked => {
     let s = skills.get(accountId);
@@ -105,6 +117,19 @@ export function computeRatings(
     }
   }
 
+  // Taken BEFORE the ranking below decays the active players to `now`: a reader
+  // decays from `lastMatchAt` itself, and a value already decayed would be
+  // widened twice.
+  const tracked: TrackedSkill[] = [...skills.entries()]
+    .filter(([, s]) => s.matches > 0)
+    .map(([accountId, s]) => ({
+      accountId,
+      mu: s.mu,
+      s2: s.s2,
+      matches: s.matches,
+      lastMatchAt: new Date(s.lastAt),
+    }));
+
   const cutoff = now - COMPETITIVE_ACTIVE_DAYS * DAY_MS;
   const active = [...skills.entries()]
     .filter(([, s]) => s.matches >= COMPETITIVE_MIN_MATCHES && s.lastAt >= cutoff)
@@ -133,7 +158,7 @@ export function computeRatings(
     };
   });
 
-  return { players, clans: rankClans(players), tracked: skills.size };
+  return { players, clans: rankClans(players), skills: tracked };
 }
 
 /** The clan a player entered the most matches under; the lower id on a tie. */

@@ -104,6 +104,23 @@ export type TournamentRulesSection = {
   order: number;
 };
 
+/** One team against an average team of its field. */
+export type TeamForecast = {
+  teamId: number;
+  /** A fraction (0.62), not a percentage. */
+  chance: number;
+  /** Roster accounts the rating has seen, out of `players`. */
+  known: number;
+  players: number;
+};
+
+export type TournamentForecast = {
+  computedAt: Date;
+  teams: TeamForecast[];
+  /** Team 1's chance, for each tie still to be played. */
+  matches: { uuid: string; team1Chance: number }[];
+};
+
 export type TournamentRecord = {
   id: number;
   title: string;
@@ -143,6 +160,10 @@ export type TournamentRecord = {
   logoUrl: string | null;
   teams: TournamentTeam[];
   stages: TournamentStage[];
+  /** Who the tournament rating favours, on a 7v7 Onslaught tournament still to
+   * be decided. Optional because the payload is cached across the deploy that
+   * added it. */
+  forecast?: TournamentForecast | null;
   /** When this copy was last read from Wargaming, which is what the header
    * dates. Their own system publishes no such stamp, so it describes our
    * mirror. */
