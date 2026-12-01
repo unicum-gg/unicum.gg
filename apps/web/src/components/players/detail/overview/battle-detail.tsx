@@ -2,7 +2,7 @@
 
 import useSWR from "swr";
 import { useLocale } from "@onruntime/translations/react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useRatingMetric } from "@/hooks/use-rating-metric";
 import { EarningsSummary } from "./battle-earnings";
 import { BattleSkeleton } from "./battle-skeleton";
@@ -29,6 +29,7 @@ import { BattlePlayerPanel } from "./battle-player";
 import { LineupMore } from "./battle-lineup";
 import { BattleReport } from "./battle-report";
 import { BattleReplay } from "./battle-replay";
+import { preloadReplay } from "./replay-request";
 import {
   BattleTab,
   type BattleDetailData,
@@ -291,6 +292,13 @@ export function BattleDetail({
       shouldRetryOnError: false,
     },
   );
+
+  // The replay is read as soon as the battle says it has one, not when its tab
+  // is clicked, so the tab usually opens on a map that has already arrived.
+  const hasReplay = data?.hasReplay ?? false;
+  useEffect(() => {
+    if (hasReplay) preloadReplay(region, battleId, recorder);
+  }, [hasReplay, region, battleId, recorder]);
 
   // The battle's own shape while it loads, not a spinner in a void: the rows
   // about to be read appear where they will be.

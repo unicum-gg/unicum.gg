@@ -7,7 +7,7 @@ import type { TranslateFunction } from "@onruntime/translations";
 import type { Region } from "@unicum.gg/wargaming";
 import { minimapUrl } from "@unicum.gg/shared";
 import { MinimapImage } from "@/components/maps/minimap-image";
-import { unicum } from "@/services/sdk";
+import { replayRead } from "./replay-request";
 import { Overlay } from "@/components/maps/detail/minimap-overlay";
 import type { MapOverlay, Participant } from "./battle-types";
 import { ReplaySkeleton } from "./replay-skeleton";
@@ -22,7 +22,7 @@ import { RosterContext } from "./replay-roster";
 import { Timeline } from "./replay-timeline";
 import { ChatColumn } from "./replay-chat";
 import { TeamStrip } from "./replay-strip";
-import type { Bounds, Motion } from "./replay-types";
+import type { Bounds } from "./replay-types";
 import { SURVIVED } from "./replay-math";
 
 /** How fast the drawing advances by default, in battle seconds per second. */
@@ -140,19 +140,14 @@ export function BattleReplay({
     return () => watch.disconnect();
   });
 
-  // Through the SDK like every other read on this page: a hand-written fetch
-  // against our own API is the one thing this repo does not allow, because the
-  // response type would stop being generated from the served spec.
-  const request = () => unicum.region(region).battles(battleId).replay(recorder);
-  // Hoisted: it is this read's cache key AND the identity of the replay
-  // currently on screen, which the reset below compares against. `.url()`
-  // is side-effect-free by contract, so naming it costs nothing.
-  const key = hasReplay ? request().url() : null;
-  const { data, isLoading, error } = useSWR(
-    key,
-    () => request().then((r) => r as unknown as Motion),
-    { revalidateOnFocus: false },
-  );
+  // Shared with the prefetch the battle starts when it opens, so the two are
+  // one request. The key is also the identity of the replay currently on
+  // screen, which the reset below compares against.
+  const read = replayRead(region, battleId, recorder);
+  const key = hasReplay ? read.key : null;
+  const { data, isLoading, error } = useSWR(key, read.fetch, {
+    revalidateOnFocus: false,
+  });
   const motion = data ?? null;
 
   // Not derived from a `state` variable: the three answers are exactly what

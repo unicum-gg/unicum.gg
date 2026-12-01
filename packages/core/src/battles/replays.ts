@@ -160,6 +160,54 @@ export async function fetchReplay(key: string): Promise<Uint8Array | null> {
 }
 
 /**
+ * Where the viewer's answer for one replay is kept once it has been decoded.
+ *
+ * Decoding is a megabyte of Blowfish, an inflate and a walk over ~3 MB of
+ * packets, all on the web's event loop, and the endpoint used to pay it on
+ * every view of a battle that can never change. Measured in production: 0.3 to
+ * 2 s on a quiet process and 15 s on a busy one, during which nothing else that
+ * process serves gets a turn. So it is paid once and the answer is kept beside
+ * the file, gzipped (~70 KB against the replay's 1 MB, under a tenth of the
+ * quota the file already takes).
+ *
+ * The answer's FORMAT is in the key, so a change of shape is a cache miss by
+ * construction rather than something to purge: the old objects are simply
+ * never asked for again.
+ */
+export function replayViewKey(key: string, format: number): string {
+  return `${key}.view${format}.json.gz`;
+}
+
+/** The kept answer, or null when it has not been decoded yet (or no bucket). */
+export async function fetchReplayView(key: string): Promise<Uint8Array | null> {
+  const target = replayStore();
+  if (!target) return null;
+  try {
+    const response = await s3Request(target, "GET", key);
+    return response.ok ? response.body : null;
+  } catch {
+    // A miss rather than a failure: the caller decodes the file instead,
+    // which is exactly what it did before this existed.
+    return null;
+  }
+}
+
+/** Keep one decoded answer. Best-effort: a failure only costs a decode later. */
+export async function storeReplayView(key: string, gzipped: Uint8Array): Promise<boolean> {
+  const target = replayStore();
+  if (!target) return false;
+  try {
+    const response = await s3Request(target, "PUT", key, {
+      body: gzipped,
+      contentType: "application/json",
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Where one piece of a replay waits while its siblings arrive.
  *
  * Pieces exist because the game cannot put more than 8000000 bytes of body on
