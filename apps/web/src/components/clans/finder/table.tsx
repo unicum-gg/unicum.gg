@@ -117,7 +117,7 @@ export function FinderTable({
             {t("stronghold-30d", { stronghold: tGame("features.stronghold") })}
           </TableHead>
           {ranked && <TableHead className="w-32 text-right!">{t("fit")}</TableHead>}
-          <TableHead className="w-28">
+          <TableHead className="w-40">
             <span className="sr-only">{t("apply")}</span>
           </TableHead>
         </TableRow>
