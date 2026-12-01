@@ -5,6 +5,8 @@ import {
   type ModeEconomy,
   type PlayerActivity,
   type PlayerDistribution,
+  RegionCapability,
+  regionHas,
   type ServerComparison,
   type ServerStats,
   ServerStatsRange,
@@ -118,6 +120,11 @@ export async function ServersView({
     ]);
 
   const label = REGION_LABEL[region];
+  // The cluster counter is one realm-specific source (`wgn/servers/info`) and
+  // the rest of the page is ours, so a realm without it keeps the page and
+  // loses the two blocks built on it. The heading has to follow, or it would
+  // promise a live count that is not below it.
+  const hasPopulation = regionHas(region, RegionCapability.Servers);
 
   return (
     <div className="mx-auto w-full max-w-7xl">
@@ -132,35 +139,45 @@ export async function ServersView({
               values={{
                 population: (
                   <span className="text-brand">
-                    {t("server-population", { label })}
+                    {hasPopulation
+                      ? t("server-population", { label })
+                      : t("player-population", { label })}
                   </span>
                 ),
               }}
             />
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-fd-muted-foreground">
-            {t("how-many-players-are-on", { label })}
+            {hasPopulation
+              ? t("how-many-players-are-on", { label })
+              : t("who-plays-on", { label })}
           </p>
-          <div className="mt-8">
-            <ServersLiveHeader
-              region={region}
-              fallbackTotal={stats.current}
-              fallbackClusters={stats.clusters}
-              rhythm={stats.rhythm}
-              until={stats.until}
-            />
-          </div>
+          {hasPopulation ? (
+            <div className="mt-8">
+              <ServersLiveHeader
+                region={region}
+                fallbackTotal={stats.current}
+                fallbackClusters={stats.clusters}
+                rhythm={stats.rhythm}
+                until={stats.until}
+              />
+            </div>
+          ) : null}
         </PanelContent>
       </Panel>
 
-      <PanelSeparator />
+      {hasPopulation ? (
+        <>
+          <PanelSeparator />
 
-      <ServersDashboard
-        region={region}
-        initialRange={DEFAULT_RANGE}
-        initialStats={stats}
-        initialComparison={comparison}
-      />
+          <ServersDashboard
+            region={region}
+            initialRange={DEFAULT_RANGE}
+            initialStats={stats}
+            initialComparison={comparison}
+          />
+        </>
+      ) : null}
 
       {distribution ? (
         <>
