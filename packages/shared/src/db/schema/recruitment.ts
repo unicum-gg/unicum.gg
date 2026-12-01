@@ -72,6 +72,8 @@ export const clanRecruitmentByRegion: Record<Region, ClanRecruitmentTable> = {
   [Region.EU]: makeClanRecruitmentTable(Region.EU),
   [Region.NA]: makeClanRecruitmentTable(Region.NA),
   [Region.ASIA]: makeClanRecruitmentTable(Region.ASIA),
+  [Region.CN]: makeClanRecruitmentTable(Region.CN),
+  [Region.RU]: makeClanRecruitmentTable(Region.RU),
 };
 
 /**
@@ -135,4 +137,6 @@ export const clanlessPlayersByRegion: Record<Region, ClanlessPlayersTable> = {
   [Region.EU]: makeClanlessPlayersTable(Region.EU),
   [Region.NA]: makeClanlessPlayersTable(Region.NA),
   [Region.ASIA]: makeClanlessPlayersTable(Region.ASIA),
+  [Region.CN]: makeClanlessPlayersTable(Region.CN),
+  [Region.RU]: makeClanlessPlayersTable(Region.RU),
 };
