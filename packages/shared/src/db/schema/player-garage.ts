@@ -118,4 +118,6 @@ export const playerGarageByRegion: Record<Region, PlayerGarageTable> = {
   [Region.EU]: makePlayerGarageTable(Region.EU),
   [Region.NA]: makePlayerGarageTable(Region.NA),
   [Region.ASIA]: makePlayerGarageTable(Region.ASIA),
+  [Region.CN]: makePlayerGarageTable(Region.CN),
+  [Region.RU]: makePlayerGarageTable(Region.RU),
 };

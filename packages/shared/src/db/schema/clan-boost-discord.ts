@@ -31,4 +31,6 @@ export const clanBoostDiscordByRegion: Record<Region, ClanBoostDiscordTable> = {
   [Region.EU]: makeClanBoostDiscordTable(Region.EU),
   [Region.NA]: makeClanBoostDiscordTable(Region.NA),
   [Region.ASIA]: makeClanBoostDiscordTable(Region.ASIA),
+  [Region.CN]: makeClanBoostDiscordTable(Region.CN),
+  [Region.RU]: makeClanBoostDiscordTable(Region.RU),
 };

@@ -64,4 +64,6 @@ export const playerTierWindowRatingsByRegion: Record<
   [Region.EU]: makePlayerTierWindowRatingsTable(Region.EU),
   [Region.NA]: makePlayerTierWindowRatingsTable(Region.NA),
   [Region.ASIA]: makePlayerTierWindowRatingsTable(Region.ASIA),
+  [Region.CN]: makePlayerTierWindowRatingsTable(Region.CN),
+  [Region.RU]: makePlayerTierWindowRatingsTable(Region.RU),
 };

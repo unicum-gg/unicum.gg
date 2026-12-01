@@ -8,6 +8,13 @@ export const images: NextConfig["images"] = {
     { protocol: "https", hostname: "eu.wargaming.net", pathname: "/clans/**" },
     { protocol: "https", hostname: "na.wargaming.net", pathname: "/clans/**" },
     { protocol: "https", hostname: "asia.wargaming.net", pathname: "/clans/**" },
+    // China's clan emblems, on the realm's own portal host rather than a
+    // `*.wargaming.net`. The API hands these URLs over with an EMPTY host
+    // (`https:///clans/media/...`), a defect of its own template that
+    // `healEmblemHost` repairs onto exactly this hostname, so the two have to
+    // agree: loosen one without the other and every Chinese clan page throws
+    // on an unconfigured host instead of simply missing a picture.
+    { protocol: "https", hostname: "wgn.wggames.cn", pathname: "/clans/**" },
     // Tournament logos. The tournament system's CDN names its regions
     // inconsistently (`tmswot-eu-` against `tms-static-na`), so all three are
     // listed as they actually appear in the mirrored rows rather than guessed
@@ -18,10 +25,16 @@ export const images: NextConfig["images"] = {
     { protocol: "https", hostname: "eu-wotp.wgcdn.co", pathname: "/**" },
     { protocol: "https", hostname: "na-wotp.wgcdn.co", pathname: "/**" },
     { protocol: "https", hostname: "sg-wotp.wgcdn.co", pathname: "/**" },
+    // China is not on wgcdn: the identical bundle is served from the portal's
+    // own domain, which is why this one is a bare host rather than a `*-wotp`.
+    // Russia is absent on purpose: Lesta publishes no equivalent tree, so RU
+    // reads EU's host above (see `cdn.ts`).
+    { protocol: "https", hostname: "static-cdn.wotgame.cn", pathname: "/**" },
     // Encyclopedia vehicle renders (the big tank image for the tank page hero).
     { protocol: "https", hostname: "api.worldoftanks.eu", pathname: "/static/**" },
     { protocol: "https", hostname: "api.worldoftanks.com", pathname: "/static/**" },
     { protocol: "https", hostname: "api.worldoftanks.asia", pathname: "/static/**" },
+    { protocol: "https", hostname: "api.wotgame.cn", pathname: "/static/**" },
     // Twitch live-stream thumbnails for the "streaming now" cards.
     { protocol: "https", hostname: "static-cdn.jtvnw.net", pathname: "/**" },
     // Our own mirrors, read through the CDN that fronts them: GitHub serves the

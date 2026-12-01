@@ -5,7 +5,7 @@ import {
   Region,
 } from "@unicum.gg/wargaming";
 import { buildTankSlugIndex, type VehicleMeta } from "@unicum.gg/shared";
-import { wg } from "../../client";
+import { catalogueApiRegion, wg } from "../../client";
 import { getVehicleEncyclopedia } from "./encyclopedia";
 
 /** A shell the gun fires (avg damage / penetration). */
@@ -163,7 +163,7 @@ export async function getTankModules(
   tankId: number,
 ): Promise<TankModuleNode[]> {
   const vehicles = await wg
-    .region(region)
+    .region(catalogueApiRegion(region))
     .api.wot.encyclopedia.vehicles({ tankId: [tankId], fields: ["modules_tree"] });
   const tree = vehicles[String(tankId)]?.modules_tree;
   if (!tree) return [];
@@ -172,7 +172,7 @@ export async function getTankModules(
   if (nodes.length === 0) return [];
 
   const [details, encyclopedia] = await Promise.all([
-    wg.region(region).api.wot.encyclopedia.modules({
+    wg.region(catalogueApiRegion(region)).api.wot.encyclopedia.modules({
       moduleId: nodes.map((n) => n.module_id),
       extra: [ModuleExtra.DefaultProfile],
     }),

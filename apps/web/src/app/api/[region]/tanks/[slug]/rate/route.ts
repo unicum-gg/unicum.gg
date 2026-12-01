@@ -9,10 +9,12 @@ import {
 import {
   MAX_REVIEW_LENGTH,
   MIN_REVIEW_LENGTH,
+  RegionCapability,
+  regionsWith,
   ReviewOutcome,
   TankRatingAxis,
 } from "@unicum.gg/shared";
-import { isRegion, REGIONS } from "@unicum.gg/wargaming";
+import { isRegion } from "@unicum.gg/wargaming";
 import { getDiscordUserId } from "@unicum.gg/core/discord/supporter-role";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { wgIdentityFromEmail } from "@/lib/wg-session";
@@ -119,7 +121,7 @@ export async function POST(
       // out the revalidation window before showing in its own histogram. Tanks
       // are the same on every region and the votes are global, so all three
       // copies of the page are dropped.
-      for (const r of REGIONS) {
+      for (const r of regionsWith(RegionCapability.Encyclopedia)) {
         revalidatePath(`${ROUTES.TANK(r, tank.slug)}/community`);
         revalidatePath(ROUTES.TANK(r, tank.slug));
       }

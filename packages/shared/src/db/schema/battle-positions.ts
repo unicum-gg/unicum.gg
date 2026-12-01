@@ -129,7 +129,9 @@ export function makeBattleHitsTable(region: string) {
         .defaultNow(),
     },
     (t) => [
-      primaryKey({ columns: [t.arenaUniqueId, t.victimId, t.attackerId, t.at] }),
+      primaryKey({
+        columns: [t.arenaUniqueId, t.victimId, t.attackerId, t.at],
+      }),
       index(`${region}_battle_hits_map_idx`).on(
         t.mapName,
         t.battleType,
@@ -148,10 +150,14 @@ export const battleSpotsByRegion: Record<Region, BattleSpotsTable> = {
   [Region.EU]: makeBattleSpotsTable(Region.EU),
   [Region.NA]: makeBattleSpotsTable(Region.NA),
   [Region.ASIA]: makeBattleSpotsTable(Region.ASIA),
+  [Region.CN]: makeBattleSpotsTable(Region.CN),
+  [Region.RU]: makeBattleSpotsTable(Region.RU),
 };
 
 export const battleHitsByRegion: Record<Region, BattleHitsTable> = {
   [Region.EU]: makeBattleHitsTable(Region.EU),
   [Region.NA]: makeBattleHitsTable(Region.NA),
   [Region.ASIA]: makeBattleHitsTable(Region.ASIA),
+  [Region.CN]: makeBattleHitsTable(Region.CN),
+  [Region.RU]: makeBattleHitsTable(Region.RU),
 };

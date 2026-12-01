@@ -1,6 +1,6 @@
 import { getCachedLiveStreamers } from "@/services/twitch";
 import { jsonResponse } from "@/services/openapi/json-response";
-import { LiveStreamersResponse } from "./schema.api";
+import { LiveStreamersResponse, type LiveStreamersPayload } from "./schema.api";
 import { measured } from "@/services/perf";
 
 /**
@@ -15,5 +15,12 @@ export async function GET(...args: Parameters<typeof GET__perf>) {
 }
 async function GET__perf() {
   const results = await getCachedLiveStreamers();
-  return jsonResponse(LiveStreamersResponse, { results });
+  // The payload carries `Region`, the documented response only the regions we
+  // serve. Identical sets until China and Russia were declared, so this
+  // narrowing is what declaring a realm before serving it costs at the
+  // boundary, and it is safe for the same reason those realms are unreachable:
+  // nothing produces a `cn` or a `ru` row.
+  return jsonResponse(LiveStreamersResponse, {
+    results: results as LiveStreamersPayload["results"],
+  });
 }

@@ -17,7 +17,7 @@ import {
   type MapReview,
   type RegionVerdict,
 } from "@unicum.gg/shared";
-import type { Region } from "@unicum.gg/wargaming";
+import type { Region, ServedRegion } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 
 /**
@@ -318,9 +318,10 @@ async function regionsFor(arenaId: string): Promise<RegionVerdict[]> {
 
   // The column is text, because a per-region table cannot be foreign-keyed to
   // an enum, but only the API ever writes it and it writes the session's own
-  // region. Narrowed rather than validated for that reason.
+  // region, which is always one we serve. Narrowed rather than validated for
+  // that reason.
   return rows.map((r) => ({
-    region: r.region as Region,
+    region: r.region as ServedRegion,
     votes: Number(r.votes),
     overall: nullableNumber(r.overall),
     fun: nullableNumber(r.fun),
@@ -369,7 +370,7 @@ export async function listMapReviews(arenaId: string): Promise<MapReview[]> {
           {
             id: r.id,
             nickname: r.nickname,
-            region: r.region as Region,
+            region: r.region as ServedRegion,
             overall: r.overall,
             fun: r.fun,
             battles: r.battles,

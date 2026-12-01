@@ -83,4 +83,6 @@ export const strongholdRatingsByRegion: Record<Region, StrongholdRatingsTable> =
     [Region.EU]: makeStrongholdRatingsTable(Region.EU),
     [Region.NA]: makeStrongholdRatingsTable(Region.NA),
     [Region.ASIA]: makeStrongholdRatingsTable(Region.ASIA),
+    [Region.CN]: makeStrongholdRatingsTable(Region.CN),
+    [Region.RU]: makeStrongholdRatingsTable(Region.RU),
   };

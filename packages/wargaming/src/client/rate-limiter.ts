@@ -127,6 +127,16 @@ export const DEFAULT_WG_RPS: RegionRps = {
   [Region.EU]: 12,
   [Region.NA]: 8,
   [Region.ASIA]: 8,
+  // Measured 2026-10-13 and deliberately the lowest of the five: 15/15 clean
+  // at 0.5 rps, 6 of 30 on a sustained 3, so roughly 1 rps PER SOURCE IP. That
+  // is a property of the credentials this realm is reached with rather than of
+  // the host, which very probably allows a great deal more. It stays at what
+  // was actually proved. Per-IP like the others, so lanes multiply it.
+  [Region.CN]: 1,
+  // Lesta blocks `application_id=demo` outright, so unlike China not even a
+  // shared-key probe is possible: this is a placeholder for a realm we have no
+  // key on, and the documented API is not called there at all today.
+  [Region.RU]: 4,
 };
 
 // Portal WAF is stricter: ~1 RPS sustained is negri/wotclans's long-running
@@ -136,6 +146,12 @@ export const DEFAULT_PORTAL_RPS: RegionRps = {
   [Region.EU]: 1,
   [Region.NA]: 1,
   [Region.ASIA]: 1,
+  [Region.CN]: 1,
+  // The portal is the ONE surface RU answers on without a key, so this bucket
+  // is the real constraint there rather than a placeholder. Same 1 rps as the
+  // others: it is the same portal software behind the same kind of WAF, and
+  // nothing suggests Lesta is more tolerant.
+  [Region.RU]: 1,
 };
 
 // The stronghold game_api host (`wgsh-*`) is NOT geo-routed through G-Core: it
@@ -161,6 +177,12 @@ export const DEFAULT_STRONGHOLD_RPS: RegionRps = {
   [Region.EU]: 5,
   [Region.NA]: 5,
   [Region.ASIA]: 5,
+  // China has its own host (`wgsh-wotcn360.wotgame.cn`), so this bucket is
+  // real. Same 5 as the others: its limits are as unpublished as theirs, and
+  // the steady-state cadence needs a fraction of it either way.
+  [Region.CN]: 5,
+  // Placeholder: the RU host is unconfirmed and the capability is off.
+  [Region.RU]: 5,
 };
 
 // The tournament system (`worldoftanks.<tld>/tmsis/`) is a third service again:
@@ -183,6 +205,8 @@ export const DEFAULT_TOURNAMENTS_RPS: RegionRps = {
   [Region.EU]: 3,
   [Region.NA]: 3,
   [Region.ASIA]: 3,
+  [Region.CN]: 3,
+  [Region.RU]: 3,
 };
 
 /** Pools whose ceiling belongs to the endpoint rather than to each source IP,
@@ -207,6 +231,8 @@ export function regionLimiters(
     [Region.EU]: make(Region.EU),
     [Region.NA]: make(Region.NA),
     [Region.ASIA]: make(Region.ASIA),
+    [Region.CN]: make(Region.CN),
+    [Region.RU]: make(Region.RU),
   };
 }
 
@@ -274,5 +300,7 @@ export function regionLanes(
     [Region.EU]: make(Region.EU),
     [Region.NA]: make(Region.NA),
     [Region.ASIA]: make(Region.ASIA),
+    [Region.CN]: make(Region.CN),
+    [Region.RU]: make(Region.RU),
   };
 }

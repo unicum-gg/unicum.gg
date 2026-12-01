@@ -1,6 +1,7 @@
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { mirrorTournament, pickLive, pickUnmirrored, sweepCatalog } from "./index";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 
 /**
  * Keeps the tournament mirror current, per region.
@@ -31,7 +32,7 @@ const ARCHIVE_SCHEDULE = "17 * * * *";
 const ARCHIVE_BATCH = 40;
 
 export function startTournamentsCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Tournaments)) {
     const live = `tournaments-live-cron-${region}`;
     if (scheduleCron(live, LIVE_SCHEDULE, () => syncLive(region))) {
       console.log(`[${live}] live tournament sync scheduled (${LIVE_SCHEDULE})`);

@@ -1,6 +1,6 @@
 import { db } from "@unicum.gg/core/db";
 import { createRegionCache } from "@unicum.gg/core/lib/region-cache";
-import { type TankMoe, moeByRegion } from "@unicum.gg/shared";
+import { RegionCapability, moeByRegion, regionHas, type TankMoe } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 
 // The combined-damage thresholds for the three Marks of Excellence, keyed by
@@ -46,6 +46,11 @@ async function loadTankMoe(region: Region): Promise<Map<number, MoeValues>> {
 export function getTankMoeByRegion(
   region: Region,
 ): Promise<Map<number, MoeValues>> {
+  // A region that does not serve players has no `<region>_tank_moe` table: the nightly
+  // walk that fills it never runs there. Empty rather than a query, since the
+  // relation itself is absent and every consumer already treats a missing row
+  // as "no data" (a dataset row's `moe` is nullable all the way to the UI).
+  if (!regionHas(region, RegionCapability.Players)) return Promise.resolve(new Map());
   return cache.get(region);
 }
 

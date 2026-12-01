@@ -1,10 +1,12 @@
 import { sql } from "drizzle-orm";
 import {
   coverageTrendsByRegion,
-  playerSnapshotsByRegion,
   playersByRegion,
+  playerSnapshotsByRegion,
+  RegionCapability,
+  regionsWith,
 } from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 
@@ -125,8 +127,14 @@ export function recomputeCoverageTrends(region: Region): Promise<void> {
       await tx.insert(target).values({
         id: 1,
         playerSnapshotsLast24h: last24h,
-        playerSnapshotsDaily: dailyRows.map((r) => ({ day: r.day, count: r.count })),
-        firstSnapshotsDaily: firstsRows.map((r) => ({ day: r.day, count: r.count })),
+        playerSnapshotsDaily: dailyRows.map((r) => ({
+          day: r.day,
+          count: r.count,
+        })),
+        firstSnapshotsDaily: firstsRows.map((r) => ({
+          day: r.day,
+          count: r.count,
+        })),
       });
     });
   })().finally(() => inFlight.delete(region));
@@ -143,7 +151,7 @@ export function recomputeCoverageTrends(region: Region): Promise<void> {
  */
 export async function refreshCoverageTrends(): Promise<number> {
   let ok = 0;
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     try {
       const start = Date.now();
       await recomputeCoverageTrends(region);
@@ -162,7 +170,7 @@ export async function refreshCoverageTrends(): Promise<number> {
 // zero) for up to an hour after a fresh deploy. Only regions with no row yet.
 async function runInitialIfEmpty(): Promise<void> {
   try {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Players)) {
       const table = coverageTrendsByRegion[region];
       const existing = await db.select({ id: table.id }).from(table).limit(1);
       if (existing.length > 0) continue;
@@ -183,11 +191,13 @@ export function startCoverageTrendsCron(): void {
     scheduleCron("coverage-trends-cron", COVERAGE_TRENDS_SCHEDULE, async () => {
       const n = await refreshCoverageTrends();
       console.log(
-        `[coverage-trends-cron] refreshed ${n}/${REGIONS.length} regions`,
+        `[coverage-trends-cron] refreshed ${n}/${regionsWith(RegionCapability.Players).length} regions`,
       );
     })
   ) {
-    console.log(`[coverage-trends-cron] scheduled (${COVERAGE_TRENDS_SCHEDULE})`);
+    console.log(
+      `[coverage-trends-cron] scheduled (${COVERAGE_TRENDS_SCHEDULE})`,
+    );
     void runInitialIfEmpty();
   }
 }

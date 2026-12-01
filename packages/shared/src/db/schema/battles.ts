@@ -395,4 +395,6 @@ export const battlesByRegion: Record<Region, BattlesTable> = {
   [Region.EU]: makeBattlesTable(Region.EU),
   [Region.NA]: makeBattlesTable(Region.NA),
   [Region.ASIA]: makeBattlesTable(Region.ASIA),
+  [Region.CN]: makeBattlesTable(Region.CN),
+  [Region.RU]: makeBattlesTable(Region.RU),
 };

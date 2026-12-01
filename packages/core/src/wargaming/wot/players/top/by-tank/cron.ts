@@ -1,4 +1,4 @@
-import { RATING_METRICS, RatingMetric, tankStatsByRegion, topPlayersByTankByRegion, buildWN8Fallback, computeWN7, computeWN8, computeWNX } from "@unicum.gg/shared";
+import { tankStatsByRegion, buildWN8Fallback, computeWN7, computeWN8, computeWNX, topPlayersByTankByRegion, RATING_METRICS, RatingMetric, RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import {
   createTierWinrateAccumulator,
@@ -12,7 +12,7 @@ import {
   getWN8ExpectedValues,
   getWNXExpectedValues,
 } from "@unicum.gg/core/wargaming/wot/wn-expected";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 
 const SCHEDULE = "30 3 * * *"; // nightly, after the other leaderboard crons
 const TOP_N = 30;
@@ -56,7 +56,7 @@ function offer(list: Entry[], entry: Entry): void {
 export function startTopPlayersByTankCron(): void {
   if (
     scheduleCron("top-players-by-tank cron", SCHEDULE, async () => {
-      for (const region of REGIONS) {
+      for (const region of regionsWith(RegionCapability.Players)) {
         try {
           await recomputeTopPlayersByTank(region);
         } catch (err) {

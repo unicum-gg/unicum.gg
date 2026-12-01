@@ -113,6 +113,14 @@ export const GOLD_PRICING: Record<Region, RegionGoldPricing | null> = {
   [Region.EU]: { currency: "EUR", bundles: EU_BUNDLES },
   [Region.NA]: { currency: "USD", bundles: NA_BUNDLES },
   [Region.ASIA]: { currency: "SGD", bundles: ASIA_BUNDLES },
+  // China sells gold in CNY through the 360 store, on its own bundle ladder we
+  // have never read. Null rather than a guess: the callers already hide the
+  // money estimate for a region with no table, which is the honest outcome.
+  [Region.CN]: null,
+  // Lesta sells its gold in roubles through its own store, again on a ladder
+  // we have never read, and the rouble is not in our rate table either. Null,
+  // for the same reason as China.
+  [Region.RU]: null,
 };
 
 function interpolate(b: RegionGoldPricing["bundles"], gold: number): number {
@@ -142,7 +150,10 @@ export function goldToMoney(
 ): { amount: number; currency: string } | null {
   const pricing = GOLD_PRICING[region];
   if (!pricing) return null;
-  return { amount: interpolate(pricing.bundles, gold), currency: pricing.currency };
+  return {
+    amount: interpolate(pricing.bundles, gold),
+    currency: pricing.currency,
+  };
 }
 
 /** ISO 4217 currency a region's store bills in, or null if unpriced. */

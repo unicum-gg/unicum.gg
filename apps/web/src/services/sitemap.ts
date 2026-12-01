@@ -14,6 +14,9 @@ import {
   clansByRegion,
   playersByRegion,
   tournamentsByRegion,
+  capabilityForPath,
+  RegionCapability,
+  regionHas,
 } from "@unicum.gg/shared";
 import { listTanks } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
 import { REGIONS, Region } from "@unicum.gg/wargaming";
@@ -89,6 +92,15 @@ export type RegionCounts = Record<
   { clans: number; players: number; tanks: number; tournaments: number }
 >;
 
+// A section the region does not serve counts zero rather than being queried:
+// its table may not even exist there, and a count of zero is also what makes
+// the index emit no stream for it, so the two follow from one check.
+const counted = (
+  region: Region,
+  capability: RegionCapability,
+  run: () => Promise<number>,
+) => (regionHas(region, capability) ? run() : Promise.resolve(0));
+
 export async function getSitemapCounts(): Promise<RegionCounts> {
   // Per-region counts so each region gets its own sitemap stream — Google can
   // crawl them in parallel and a small region (Asia) isn't blocked behind a
@@ -96,30 +108,36 @@ export async function getSitemapCounts(): Promise<RegionCounts> {
   const counts = await Promise.all(
     REGIONS.map(async (region) => {
       const [clans, players, tanks, tournaments] = await Promise.all([
-        db
-          .execute<{ count: string }>(
-            // Live clans only, matching the stream's own filter: a disbanded
-            // clan keeps an archive page but it is deliberately not submitted
-            // for indexing, and the two halves have to agree or the index
-            // advertises sitemaps the paged route answers 404 for.
-            sql`SELECT COUNT(*)::text AS count FROM ${clansByRegion[region]} WHERE is_disbanded = false`,
-          )
-          .then((rows) => Number(rows[0]?.count ?? 0)),
-        db
-          .execute<{ count: string }>(
-            sql`SELECT COUNT(*)::text AS count FROM ${playersByRegion[region]}`,
-          )
-          .then((rows) => Number(rows[0]?.count ?? 0)),
+        counted(region, RegionCapability.Clans, () =>
+          db
+            .execute<{ count: string }>(
+              // Live clans only, matching the stream's own filter: a disbanded
+              // clan keeps an archive page but it is deliberately not submitted
+              // for indexing, and the two halves have to agree or the index
+              // advertises sitemaps the paged route answers 404 for.
+              sql`SELECT COUNT(*)::text AS count FROM ${clansByRegion[region]} WHERE is_disbanded = false`,
+            )
+            .then((rows) => Number(rows[0]?.count ?? 0)),
+        ),
+        counted(region, RegionCapability.Players, () =>
+          db
+            .execute<{ count: string }>(
+              sql`SELECT COUNT(*)::text AS count FROM ${playersByRegion[region]}`,
+            )
+            .then((rows) => Number(rows[0]?.count ?? 0)),
+        ),
         // Tanks come from the bounded catalogue, not a DB table.
         listTanks(region).then((t) => t.length),
         // Only the mirrored ones: a catalogue row whose bracket has not been
         // read yet renders an empty page, and the sitemap must not offer one.
-        db
-          .execute<{ count: string }>(
-            sql`SELECT COUNT(*)::text AS count FROM ${tournamentsByRegion[region]}
-                WHERE detail_synced_at IS NOT NULL`,
-          )
-          .then((rows) => Number(rows[0]?.count ?? 0)),
+        counted(region, RegionCapability.Tournaments, () =>
+          db
+            .execute<{ count: string }>(
+              sql`SELECT COUNT(*)::text AS count FROM ${tournamentsByRegion[region]}
+                  WHERE detail_synced_at IS NOT NULL`,
+            )
+            .then((rows) => Number(rows[0]?.count ?? 0)),
+        ),
       ]);
       return [region, { clans, players, tanks, tournaments }] as const;
     }),
@@ -185,7 +203,12 @@ export function sectionPaths(): string[] {
   const regionless = new Set(REGIONLESS_PAGES.filter(bounded));
   const paths = new Set(regionless);
   for (const pattern of REGIONAL_PAGES.filter(bounded)) {
+    const capability = capabilityForPath(pattern);
     for (const region of REGIONS) {
+      // A section the region does not serve has no URL to submit: the proxy
+      // answers 404 there, and a sitemap offering it spends crawl budget on a
+      // page that will never exist.
+      if (capability !== null && !regionHas(region, capability)) continue;
       // `/eu/tanks` is `/tanks` with the default region spelled out, and the
       // page's own canonical says exactly that, so submitting both would offer
       // a crawler a URL we have already told it is not the one.

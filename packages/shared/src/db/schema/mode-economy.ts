@@ -56,4 +56,6 @@ export const modeEconomyByRegion: Record<Region, ModeEconomyTable> = {
   [Region.EU]: makeModeEconomyTable(Region.EU),
   [Region.NA]: makeModeEconomyTable(Region.NA),
   [Region.ASIA]: makeModeEconomyTable(Region.ASIA),
+  [Region.CN]: makeModeEconomyTable(Region.CN),
+  [Region.RU]: makeModeEconomyTable(Region.RU),
 };

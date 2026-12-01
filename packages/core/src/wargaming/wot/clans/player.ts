@@ -40,7 +40,7 @@ export const getPlayerCurrentClan = async (
       tag: entry.clan.tag,
       name: entry.clan.name,
       color: entry.clan.color,
-      emblem: pickEmblem(entry.clan.emblems),
+      emblem: pickEmblem(entry.clan.emblems, region),
       languages: [],
     },
     joinedAt: new Date(entry.joined_at * 1000),

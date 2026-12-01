@@ -231,12 +231,16 @@ export const maneuversEditionsByRegion: Record<Region, ManeuversEditionsTable> =
     [Region.EU]: makeManeuversEditionsTable(Region.EU),
     [Region.NA]: makeManeuversEditionsTable(Region.NA),
     [Region.ASIA]: makeManeuversEditionsTable(Region.ASIA),
+    [Region.CN]: makeManeuversEditionsTable(Region.CN),
+    [Region.RU]: makeManeuversEditionsTable(Region.RU),
   };
 
 export const maneuversPlayersByRegion: Record<Region, ManeuversPlayersTable> = {
   [Region.EU]: makeManeuversPlayersTable(Region.EU),
   [Region.NA]: makeManeuversPlayersTable(Region.NA),
   [Region.ASIA]: makeManeuversPlayersTable(Region.ASIA),
+  [Region.CN]: makeManeuversPlayersTable(Region.CN),
+  [Region.RU]: makeManeuversPlayersTable(Region.RU),
 };
 
 export const maneuversPlayerHistoryByRegion: Record<
@@ -246,12 +250,16 @@ export const maneuversPlayerHistoryByRegion: Record<
   [Region.EU]: makeManeuversPlayerHistoryTable(Region.EU),
   [Region.NA]: makeManeuversPlayerHistoryTable(Region.NA),
   [Region.ASIA]: makeManeuversPlayerHistoryTable(Region.ASIA),
+  [Region.CN]: makeManeuversPlayerHistoryTable(Region.CN),
+  [Region.RU]: makeManeuversPlayerHistoryTable(Region.RU),
 };
 
 export const maneuversClansByRegion: Record<Region, ManeuversClansTable> = {
   [Region.EU]: makeManeuversClansTable(Region.EU),
   [Region.NA]: makeManeuversClansTable(Region.NA),
   [Region.ASIA]: makeManeuversClansTable(Region.ASIA),
+  [Region.CN]: makeManeuversClansTable(Region.CN),
+  [Region.RU]: makeManeuversClansTable(Region.RU),
 };
 
 export const maneuversClanHistoryByRegion: Record<
@@ -261,6 +269,8 @@ export const maneuversClanHistoryByRegion: Record<
   [Region.EU]: makeManeuversClanHistoryTable(Region.EU),
   [Region.NA]: makeManeuversClanHistoryTable(Region.NA),
   [Region.ASIA]: makeManeuversClanHistoryTable(Region.ASIA),
+  [Region.CN]: makeManeuversClanHistoryTable(Region.CN),
+  [Region.RU]: makeManeuversClanHistoryTable(Region.RU),
 };
 
 export const maneuversSnapshotsByRegion: Record<
@@ -270,6 +280,8 @@ export const maneuversSnapshotsByRegion: Record<
   [Region.EU]: makeManeuversSnapshotsTable(Region.EU),
   [Region.NA]: makeManeuversSnapshotsTable(Region.NA),
   [Region.ASIA]: makeManeuversSnapshotsTable(Region.ASIA),
+  [Region.CN]: makeManeuversSnapshotsTable(Region.CN),
+  [Region.RU]: makeManeuversSnapshotsTable(Region.RU),
 };
 
 /**

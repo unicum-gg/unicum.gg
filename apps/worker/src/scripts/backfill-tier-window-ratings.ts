@@ -15,16 +15,20 @@
 // since that instant, the board rows and the player row's window columns
 // alike, since nothing else would until each of them plays again.
 import { numberArg, regionArgs } from "./args";
+import { RegionCapability } from "@unicum.gg/shared";
 import { backfillTierWindowRatings } from "@unicum.gg/core/players/window-ratings-backfill";
 
 async function main(): Promise<void> {
-  const regions = regionArgs();
+  const regions = regionArgs(RegionCapability.Players);
   const from = numberArg("--from");
   const limit = numberArg("--limit");
   const staleAt = process.argv.indexOf("--stale-before");
-  const staleBefore = staleAt < 0 ? undefined : new Date(process.argv[staleAt + 1] ?? "");
+  const staleBefore =
+    staleAt < 0 ? undefined : new Date(process.argv[staleAt + 1] ?? "");
   if (staleBefore && Number.isNaN(staleBefore.getTime())) {
-    console.error("--stale-before takes an ISO date, e.g. 2026-11-09T04:37:08Z.");
+    console.error(
+      "--stale-before takes an ISO date, e.g. 2026-11-09T04:37:08Z.",
+    );
     process.exit(1);
   }
   // A cursor is a position in ONE region's `players.id` sequence.

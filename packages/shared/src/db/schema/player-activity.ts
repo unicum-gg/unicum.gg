@@ -125,4 +125,6 @@ export const playerActivityByRegion: Record<Region, PlayerActivityTable> = {
   [Region.EU]: makePlayerActivityTable(Region.EU),
   [Region.NA]: makePlayerActivityTable(Region.NA),
   [Region.ASIA]: makePlayerActivityTable(Region.ASIA),
+  [Region.CN]: makePlayerActivityTable(Region.CN),
+  [Region.RU]: makePlayerActivityTable(Region.RU),
 };

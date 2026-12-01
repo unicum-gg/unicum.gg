@@ -38,4 +38,6 @@ export const clanRefreshQueueByRegion: Record<Region, ClanRefreshQueueTable> = {
   [Region.EU]: makeClanRefreshQueueTable(Region.EU),
   [Region.NA]: makeClanRefreshQueueTable(Region.NA),
   [Region.ASIA]: makeClanRefreshQueueTable(Region.ASIA),
+  [Region.CN]: makeClanRefreshQueueTable(Region.CN),
+  [Region.RU]: makeClanRefreshQueueTable(Region.RU),
 };

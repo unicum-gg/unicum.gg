@@ -1,4 +1,4 @@
-import type { Region, StrongholdModeStats } from "@unicum.gg/wargaming";
+import { Region, type StrongholdModeStats } from "@unicum.gg/wargaming";
 import { wg } from "../../client";
 
 export type { ClanStrongholdData } from "@unicum.gg/wargaming";
@@ -26,6 +26,16 @@ export async function fetchClanSkirmishT11(
   clanIds: number[],
 ): Promise<Map<number, StrongholdModeStats>> {
   const records = new Map<number, StrongholdModeStats>();
+  // China does not serve this endpoint, and asking anyway is not free. It
+  // answers INVALID_LANGUAGE whatever is sent, including nothing, which is
+  // how that realm reports a method it does not carry rather than anything
+  // to do with a language; the transport then retries a refusal that will
+  // never become an answer. Once per clan, against a realm whose whole budget
+  // is about one request a second, that is the clan backfill competing with
+  // itself. The tier is simply absent there, like the two capabilities the
+  // realm does not declare, and the other tiers come from the dedicated
+  // stronghold host as everywhere else.
+  if (region === Region.CN) return records;
   try {
     const rows = await wg.region(region).api.wot.stronghold.claninfoBatch({
       clanIds,

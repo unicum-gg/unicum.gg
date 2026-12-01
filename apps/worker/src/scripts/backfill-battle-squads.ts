@@ -7,10 +7,11 @@
 // cannot be recovered and are left as they are. Re-running it only revisits the
 // battles that turned out to have no platoon at all.
 import { regionArgs } from "./args";
+import { RegionCapability } from "@unicum.gg/shared";
 import { backfillBattleSquads } from "@unicum.gg/core/battles/squads-backfill";
 
 async function main(): Promise<void> {
-  for (const region of regionArgs()) {
+  for (const region of regionArgs(RegionCapability.Players)) {
     const at = Date.now();
     const stats = await backfillBattleSquads(region, (line) =>
       console.log(`[battle-squads-${region}] ${line}`),

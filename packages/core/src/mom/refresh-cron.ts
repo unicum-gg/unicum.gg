@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { type NewTankMom, momByRegion } from "@unicum.gg/shared";
+import { momByRegion, type NewTankMom, RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { fetchMomFromPoliroid } from "./poliroid";
 import { invalidateTankMomCache } from "./index";
 
@@ -65,7 +65,7 @@ export function startMomCron(): void {
 }
 
 async function refreshMomAllRegions(): Promise<void> {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     try {
       const count = await refreshTankMom(region);
       console.log(`[mom-cron] ${region} refreshed (${count} tanks)`);

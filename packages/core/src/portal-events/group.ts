@@ -90,7 +90,9 @@ function mergeOverlapping(groups: PortalEventGroup[]): PortalEventGroup[] {
  */
 function settle(group: PortalEventGroup): PortalEventGroup {
   const rows = [...group.rows].sort(
-    (a, b) => REGIONS.indexOf(a.region) - REGIONS.indexOf(b.region),
+    (a, b) =>
+      (REGIONS as readonly Region[]).indexOf(a.region) -
+      (REGIONS as readonly Region[]).indexOf(b.region),
   );
   const lead = (rows.find(({ row }) => row.banner !== null) ?? rows[0]).row;
   const start = Math.min(...rows.map(({ row }) => row.startAt.getTime()));

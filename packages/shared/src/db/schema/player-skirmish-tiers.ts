@@ -76,4 +76,12 @@ export const playerSkirmishTiersByRegion: Record<
     Region.ASIA,
     playersByRegion[Region.ASIA],
   ),
+  [Region.CN]: makePlayerSkirmishTiersTable(
+    Region.CN,
+    playersByRegion[Region.CN],
+  ),
+  [Region.RU]: makePlayerSkirmishTiersTable(
+    Region.RU,
+    playersByRegion[Region.RU],
+  ),
 };

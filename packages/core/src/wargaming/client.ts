@@ -149,12 +149,63 @@ const egress: EgressConfig | undefined = Object.values(egressTargets).some((v) =
  * Navigate `wg.<region>.<surface>.<resource>.<method>(...)`, e.g.
  * `wg.eu.api.wot.accounts.info({ accountId })` or `wg.region(region).portal.clans.members({ clanId })`.
  */
+/**
+ * Our application id per realm, empty for a realm we cannot call at all.
+ *
+ * Every realm's id comes from the environment, so which one a deployment uses
+ * is deployment configuration rather than something written down here.
+ */
+const APPLICATION_IDS: Record<Region, string> = {
+  [Region.EU]: env.WARGAMING_APPLICATION_ID_EU,
+  [Region.NA]: env.WARGAMING_APPLICATION_ID_NA,
+  [Region.ASIA]: env.WARGAMING_APPLICATION_ID_ASIA,
+  [Region.CN]: env.WARGAMING_APPLICATION_ID_CN ?? "",
+  [Region.RU]: "",
+};
+
+/**
+ * The realms whose API budget is ours to spend freely, which is what decides
+ * where catalogue data is read rather than whether a call is possible at all.
+ *
+ * Kept as an explicit list rather than derived from whether an id is set: the
+ * two questions are different, and a realm can be perfectly callable on a
+ * budget small enough that spending it on data another realm answers
+ * identically would be waste.
+ */
+const OWN_BUDGET_REALMS: ReadonlySet<Region> = new Set([
+  Region.EU,
+  Region.NA,
+  Region.ASIA,
+]);
+
+/**
+ * Whether `region` can be called at all through the documented API.
+ */
+export function isApiCallable(region: Region): boolean {
+  return APPLICATION_IDS[region].length > 0;
+}
+
+/**
+ * The region to ask the documented API for CATALOGUE data on behalf of
+ * `region`, which is `region` itself wherever we hold a key and EU otherwise.
+ *
+ * Only ever for data that is the same game's on every realm: a vehicle's
+ * modules, its research cost, its encyclopedia entry. Those are identical
+ * because the clients declare identical vehicles, checked nation by nation
+ * against the Chinese one (china 91/91, ussr 230/230, japan 58/58, germany
+ * 238/238), so asking EU for an IS-7's modules on behalf of CN returns the
+ * answer CN would have given.
+ *
+ * NEVER for a player, a clan, a rating or anything else a realm owns its own
+ * copy of: those are different data under the same shape, and the fallback
+ * would quietly serve one realm's people as another's.
+ */
+export function catalogueApiRegion(region: Region): Region {
+  return OWN_BUDGET_REALMS.has(region) ? region : Region.EU;
+}
+
 export const wg = new WargamingClient({
-  applicationId: {
-    [Region.EU]: env.WARGAMING_APPLICATION_ID_EU,
-    [Region.NA]: env.WARGAMING_APPLICATION_ID_NA,
-    [Region.ASIA]: env.WARGAMING_APPLICATION_ID_ASIA,
-  },
+  applicationId: APPLICATION_IDS,
   headers: botHeaders,
   trace: traced,
   cache,

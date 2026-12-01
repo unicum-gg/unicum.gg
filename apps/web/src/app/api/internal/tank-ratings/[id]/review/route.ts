@@ -1,10 +1,15 @@
 import { revalidatePath } from "next/cache";
-import { APP_IDENTITY, env } from "@unicum.gg/shared";
+import {
+  APP_IDENTITY,
+  env,
+  RegionCapability,
+  regionsWith,
+} from "@unicum.gg/shared";
 import { ReviewDecision } from "@unicum.gg/core/community/review-decision";
 import { reviewTankRating } from "@unicum.gg/core/tanks/ratings-moderation";
 import { notifyRatingAuthor } from "@unicum.gg/core/tanks/rating-author-notice";
 import { getTanksByIds } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
-import { REGIONS } from "@unicum.gg/wargaming";
+import {  } from "@unicum.gg/wargaming";
 import ROUTES from "@/constants/routes";
 
 export const dynamic = "force-dynamic";
@@ -60,7 +65,7 @@ export async function POST(
   // the vehicle's name are needed, the first to drop the pages and the second
   // to name the tank in the author's notice. A vehicle that has left the
   // catalogue resolves to neither, which is why nothing below assumes one.
-  const [tank] = await getTanksByIds(REGIONS[0], [reviewed.tankId!]).catch(
+  const [tank] = await getTanksByIds(regionsWith(RegionCapability.Encyclopedia)[0], [reviewed.tankId!]).catch(
     () => [],
   );
   // Tanks are the same on every region and the votes are global, so all three
@@ -68,7 +73,7 @@ export async function POST(
   // rejection too: the tab is cached and a review pulled down has to actually
   // disappear from it.
   if (tank) {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Encyclopedia)) {
       revalidatePath(`${ROUTES.TANK(region, tank.slug)}/community`);
       revalidatePath(ROUTES.TANK(region, tank.slug));
     }
@@ -77,7 +82,7 @@ export async function POST(
   // The Community tab, which is where a published opinion now shows and where a
   // rejected one is rewritten, so both verdicts can point at it.
   const communityUrl = tank
-    ? `${APP_IDENTITY.URL}${ROUTES.TANK(REGIONS[0], tank.slug)}/community`
+    ? `${APP_IDENTITY.URL}${ROUTES.TANK(regionsWith(RegionCapability.Encyclopedia)[0], tank.slug)}/community`
     : null;
 
   // Told after the decision is recorded and the pages are dropped, so a notice

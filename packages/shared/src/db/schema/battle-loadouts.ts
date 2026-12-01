@@ -251,4 +251,6 @@ export const battleLoadoutsByRegion: Record<Region, BattleLoadoutsTable> = {
   [Region.EU]: makeBattleLoadoutsTable(Region.EU),
   [Region.NA]: makeBattleLoadoutsTable(Region.NA),
   [Region.ASIA]: makeBattleLoadoutsTable(Region.ASIA),
+  [Region.CN]: makeBattleLoadoutsTable(Region.CN),
+  [Region.RU]: makeBattleLoadoutsTable(Region.RU),
 };

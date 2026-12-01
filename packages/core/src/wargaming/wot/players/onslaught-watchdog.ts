@@ -1,12 +1,14 @@
 import { desc, eq, sql } from "drizzle-orm";
 import {
-  onslaughtSeasonSnapshotsByRegion,
   onslaughtSeasonsByRegion,
+  onslaughtSeasonSnapshotsByRegion,
+  RegionCapability,
+  regionsWith,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { createStallAlert } from "@unicum.gg/core/cron/stall-alert";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 
 /**
  * Watches that the Onslaught capture is still capturing.
@@ -152,7 +154,9 @@ function minutes(ms: number): number {
  * rather than announced as a recovery, since nothing recovered.
  */
 export async function checkCaptureFreshness(): Promise<CaptureFreshness[]> {
-  const readings = await Promise.all(REGIONS.map(readCaptureFreshness));
+  const readings = await Promise.all(
+    regionsWith(RegionCapability.Onslaught).map(readCaptureFreshness),
+  );
 
   for (const r of readings) {
     // A region with no season at all is not stalled, it is unseeded: the very
@@ -191,7 +195,9 @@ export function describeFreshness(r: CaptureFreshness): string {
 export function startOnslaughtWatchdogCron(): void {
   const armed = scheduleCron("onslaught-watchdog", SCHEDULE, async () => {
     const readings = await checkCaptureFreshness();
-    console.log(`[onslaught-watchdog] ${readings.map(describeFreshness).join(" ")}`);
+    console.log(
+      `[onslaught-watchdog] ${readings.map(describeFreshness).join(" ")}`,
+    );
   });
   if (armed) console.log(`[onslaught-watchdog] scheduled (${SCHEDULE})`);
 }

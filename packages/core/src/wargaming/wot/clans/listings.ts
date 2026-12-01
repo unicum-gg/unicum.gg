@@ -77,7 +77,7 @@ export const getClansBriefInfo = async (
     tag: raw.tag,
     name: raw.name,
     color: raw.color,
-    emblem: pickEmblem(raw.emblems) || null,
+    emblem: pickEmblem(raw.emblems, region) || null,
     members: raw.members ?? [],
   }));
 };

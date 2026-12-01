@@ -1,6 +1,6 @@
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
-import { REGIONS } from "@unicum.gg/wargaming";
 import { BoostOutcome, runRegionBoostWorkflows } from "./index";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 
 // Every 3 minutes: frequent enough to catch the threshold being met early in
 // the window and to re-fire when a reserve expires, loose enough to stay well
@@ -13,7 +13,7 @@ const SCHEDULE = "*/3 * * * *";
  * and activates the configured Stronghold reserves when the rule fires.
  */
 export function startBoostWorkflowCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Clans)) {
     const name = `clan-boosts-${region}`;
     if (
       scheduleCron(name, SCHEDULE, async () => {

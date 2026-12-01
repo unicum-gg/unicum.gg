@@ -18,10 +18,11 @@
 // tournaments are skipped, and the cursor it prints is where to resume.
 import { numberArg, regionArgs } from "./args";
 import { enumerateRegion } from "@unicum.gg/core/tournaments/enumerate";
+import { RegionCapability } from "@unicum.gg/shared";
 
 
 async function main(): Promise<void> {
-  const regions = regionArgs();
+  const regions = regionArgs(RegionCapability.Tournaments);
   const from = numberArg("--from");
   const to = numberArg("--to");
   const limit = numberArg("--limit");

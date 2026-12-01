@@ -10,14 +10,24 @@ import { wg } from "../../client";
 
 export type Emblems = ClanEmblems;
 
-export function pickEmblem(emblems: Emblems): string {
-  return (
+/**
+ * The best emblem the API offers, with its host put back when the realm left
+ * it out (see `healEmblemHost`).
+ *
+ * The repair lives HERE rather than at each call site because this is the one
+ * place an emblem leaves the API, and there are five callers: the clan page,
+ * the search, the listings, a player's clans and the history behind it. Miss
+ * one and that surface alone throws, days later, on whichever realm serves a
+ * broken URL. The region is taken for that reason alone.
+ */
+export function pickEmblem(emblems: Emblems, region: Region): string {
+  const url =
     emblems?.x195?.portal ??
     emblems?.x64?.portal ??
     emblems?.x64?.wot ??
     emblems?.x32?.portal ??
-    ""
-  );
+    "";
+  return healEmblemHost(url, region);
 }
 
 export type ClanFullInfo = {
@@ -204,7 +214,10 @@ function clanFullInfoFromRaw(
     tag: record?.tag || raw.tag || "",
     name: record?.name || raw.name || "",
     color: record?.color || raw.color || "",
-    emblem: record ? portalEmblem(region, record) : pickEmblem(raw.emblems),
+    emblem: healEmblemHost(
+      record ? portalEmblem(region, record) : pickEmblem(raw.emblems, region),
+      region,
+    ),
     motto: record?.motto || raw.motto || "",
     descriptionHtml: sanitizeClanDescription(
       record?.description || raw.description_html || "",
@@ -229,13 +242,13 @@ function clanFullInfoFromRaw(
   };
 }
 
-function clanRefFromShort(raw: RawShortRef): ClanRef {
+function clanRefFromShort(raw: RawShortRef, region: Region): ClanRef {
   return {
     id: raw.clan_id,
     tag: raw.tag || "",
     name: raw.name || "",
     color: raw.color || "",
-    emblem: pickEmblem(raw.emblems),
+    emblem: pickEmblem(raw.emblems, region),
     languages: [],
   };
 }
@@ -266,6 +279,28 @@ const NO_PORTAL: ClanPortalLookup = { languages: [], record: null };
 function portalEmblem(region: Region, record: PortalClanRecord): string {
   const path = record.huge_emblem_url ?? record.large_emblem_url;
   return path ? `https://${REGION_PORTAL_HOST[region]}${path}` : "";
+}
+
+/**
+ * Put the host back into an emblem URL whose own API left it out.
+ *
+ * China answers `https:///clans/media/clans/emblems/...` on every size of
+ * every clan: their template never fills the host in, so what arrives is a
+ * URL with an empty authority. It is not ours to fix upstream and it is not a
+ * fetch we can retry differently, it is simply what the field contains, and
+ * stored as-is it reaches `next/image` as a src whose hostname is the literal
+ * `clans`, which throws rather than degrading to a missing picture.
+ *
+ * The file itself is there and is served by that realm's portal host, checked
+ * on 2026-12-01 (57 KB over HTTP 200 on `wgn.wggames.cn`), which is the same
+ * host `portalEmblem` builds on, so this heals onto it rather than inventing
+ * a CDN. Written as a repair of the one broken shape rather than a rewrite of
+ * every URL, so a realm that answers correctly is left untouched.
+ */
+function healEmblemHost(url: string, region: Region): string {
+  return url.startsWith("https:///")
+    ? `https://${REGION_PORTAL_HOST[region]}${url.slice("https://".length)}`
+    : url;
 }
 
 /** The portal writes its timestamps with no zone marker
@@ -384,7 +419,7 @@ export const getClansShortRefBatch = async (
     .api.wot.clans.infoBatch({ clanIds, fields: SHORT_REF_FIELDS });
   for (const [id, raw] of rawByClan) {
     if (!raw.tag) continue;
-    out.set(id, clanRefFromShort(raw));
+    out.set(id, clanRefFromShort(raw, region));
   }
   return out;
 };

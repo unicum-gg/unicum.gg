@@ -61,4 +61,6 @@ export const vehiclesByRegion: Record<Region, VehiclesTable> = {
   [Region.EU]: makeVehiclesTable(Region.EU),
   [Region.NA]: makeVehiclesTable(Region.NA),
   [Region.ASIA]: makeVehiclesTable(Region.ASIA),
+  [Region.CN]: makeVehiclesTable(Region.CN),
+  [Region.RU]: makeVehiclesTable(Region.RU),
 };

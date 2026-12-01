@@ -1,4 +1,4 @@
-import type { Region } from "@unicum.gg/wargaming";
+import type { Region, ServedRegion } from "@unicum.gg/wargaming";
 import { MAP_DETAIL_AXES, MapRatingAxis } from "../../db/schema/map-ratings";
 import type { VoterBracket } from "../../db/schema/tank-ratings";
 import { MIN_AXIS_VOTES } from "../tank-ratings";
@@ -49,7 +49,9 @@ export type MapAxisVerdict = {
 export type MapReview = {
   id: number;
   nickname: string;
-  region: Region;
+  /** A region we SERVE: a review is signed by the record of the account
+   * that cast it, on the realm it was cast from. */
+  region: ServedRegion;
   /** The author's own stars, so the text is read next to the verdict it
    * explains. */
   overall: number;

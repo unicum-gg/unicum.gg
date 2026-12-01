@@ -1,8 +1,10 @@
 import { and, eq } from "drizzle-orm";
 import {
-  RATING_METRICS,
   playerPeriodRatingsByRegion,
   playerRatingsByRegion,
+  RATING_METRICS,
+  RegionCapability,
+  regionsWith,
   topPlayersByRegion,
 } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
@@ -10,7 +12,7 @@ import { recomputeMarksLanguages } from "@unicum.gg/core/players/mark-languages"
 import { recomputeClanlessPlayers } from "@unicum.gg/core/recruitment/clanless-pool";
 import { seedIfEmpty } from "@unicum.gg/core/recruitment/seed";
 import { db } from "@unicum.gg/core/db";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { computeTopPlayersAllMetrics, TopPlayersPeriod } from ".";
 import { recomputePlayerRatings } from "./ratings";
 import { recomputePlayerPeriodRatings } from "./period-ratings";
@@ -39,14 +41,16 @@ export function startTopPlayersCron(): void {
 
 async function runInitialIfEmpty(): Promise<void> {
   try {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Players)) {
       const table = topPlayersByRegion[region];
       const existing = await db
         .select({ rank: table.rank })
         .from(table)
         .limit(1);
       if (existing.length === 0) {
-        console.log(`[top-players cron] ${region} empty, running initial refresh`);
+        console.log(
+          `[top-players cron] ${region} empty, running initial refresh`,
+        );
         await refreshRegion(region);
         continue;
       }
@@ -64,7 +68,10 @@ async function runInitialIfEmpty(): Promise<void> {
           const n = await recomputePlayerRatings(region);
           console.log(`[top-players cron] ${region}/ratings seeded: ${n} rows`);
         } catch (err) {
-          console.error(`[top-players cron] ${region}/ratings seed failed:`, err);
+          console.error(
+            `[top-players cron] ${region}/ratings seed failed:`,
+            err,
+          );
         }
       }
       // Same for the recent windows' pool, or the 24h/7d/30d boards on
@@ -75,13 +82,20 @@ async function runInitialIfEmpty(): Promise<void> {
         .from(periodRatings)
         .limit(1);
       if (hasPeriodRatings.length === 0) {
-        console.log(`[top-players cron] ${region} period ratings empty, seeding`);
+        console.log(
+          `[top-players cron] ${region} period ratings empty, seeding`,
+        );
         try {
           // Uncapped: an empty table has no previous answer to carry.
           const n = await recomputePlayerPeriodRatings(region, Infinity);
-          console.log(`[top-players cron] ${region}/period-ratings seeded: ${n} rows`);
+          console.log(
+            `[top-players cron] ${region}/period-ratings seeded: ${n} rows`,
+          );
         } catch (err) {
-          console.error(`[top-players cron] ${region}/period-ratings seed failed:`, err);
+          console.error(
+            `[top-players cron] ${region}/period-ratings seed failed:`,
+            err,
+          );
         }
       }
       // And the clanless board's pool, added after both.
@@ -93,7 +107,7 @@ async function runInitialIfEmpty(): Promise<void> {
 }
 
 async function refreshAll(): Promise<void> {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     await refreshRegion(region);
   }
 }

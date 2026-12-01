@@ -46,4 +46,6 @@ export const topClansByRegion: Record<Region, TopClansTable> = {
   [Region.EU]: makeTopClansTable(Region.EU),
   [Region.NA]: makeTopClansTable(Region.NA),
   [Region.ASIA]: makeTopClansTable(Region.ASIA),
+  [Region.CN]: makeTopClansTable(Region.CN),
+  [Region.RU]: makeTopClansTable(Region.RU),
 };

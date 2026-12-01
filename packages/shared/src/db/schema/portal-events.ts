@@ -89,4 +89,6 @@ export const portalEventsByRegion: Record<Region, PortalEventsTable> = {
   [Region.EU]: makePortalEventsTable(Region.EU),
   [Region.NA]: makePortalEventsTable(Region.NA),
   [Region.ASIA]: makePortalEventsTable(Region.ASIA),
+  [Region.CN]: makePortalEventsTable(Region.CN),
+  [Region.RU]: makePortalEventsTable(Region.RU),
 };

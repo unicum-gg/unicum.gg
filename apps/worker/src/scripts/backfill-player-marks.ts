@@ -17,10 +17,11 @@
 // pass back as `--from`. Re-running from the start is safe (every write is an
 // upsert), just slower than resuming.
 import { numberArg, regionArgs } from "./args";
+import { RegionCapability } from "@unicum.gg/shared";
 import { backfillPlayerMarks } from "@unicum.gg/core/players/mark-backfill";
 
 async function main(): Promise<void> {
-  const regions = regionArgs();
+  const regions = regionArgs(RegionCapability.Players);
   const from = numberArg("--from");
   const limit = numberArg("--limit");
   // A cursor is a position in ONE region's `players.id` sequence, and the three

@@ -2,6 +2,26 @@ import { pathcat } from "pathcat";
 import { StrongholdTier } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
 
+/**
+ * Escape the two characters App Router reads as a dynamic segment.
+ *
+ * A nickname is the player's, not ours, and Wargaming allows brackets in it.
+ * `next/link` parses its own href, so `/cn/players/[钢铁洪流]` is read as the
+ * route PATTERN `[nickname]` and throws "Dynamic href found in <Link>",
+ * taking down the whole page that rendered the link rather than that one
+ * link. Chinese players bracket their tag constantly, which is where this
+ * surfaced, but nothing about it is regional: one EU nickname shaped that way
+ * does the same.
+ *
+ * Only the brackets are escaped. `pathcat` encodes nothing at all, and every
+ * other character a nickname may hold already travels fine, so encoding the
+ * whole segment would rewrite thousands of working URLs to fix two
+ * characters.
+ */
+function segment(value: string): string {
+  return value.replace(/\[/g, "%5B").replace(/\]/g, "%5D");
+}
+
 const ROUTES = {
   NONE: "#",
   INDEX: "/",
@@ -142,28 +162,28 @@ const ROUTES = {
     return strict ? `${base}/strict` : base;
   },
   PLAYER: (region: Region, nickname: string) =>
-    pathcat("/:region/players/:nickname", { region, nickname }),
+    pathcat("/:region/players/:nickname", { region, nickname: segment(nickname) }),
   // A player's Rampage tab, so that leaderboard links straight to the
   // matching mode instead of the overview.
   PLAYER_RAMPAGE: (region: Region, nickname: string) =>
-    pathcat("/:region/players/:nickname/rampage", { region, nickname }),
+    pathcat("/:region/players/:nickname/rampage", { region, nickname: segment(nickname) }),
   // A player's Onslaught mode, so the Onslaught leaderboard links straight to
   // the matching mode instead of the overview, like Rampage above.
   PLAYER_ONSLAUGHT: (region: Region, nickname: string) =>
-    pathcat("/:region/players/:nickname/onslaught", { region, nickname }),
+    pathcat("/:region/players/:nickname/onslaught", { region, nickname: segment(nickname) }),
   // A player's Maneuvers mode, which the Maneuvers board links to the same way.
   PLAYER_MANEUVERS: (region: Region, nickname: string) =>
-    pathcat("/:region/players/:nickname/maneuvers", { region, nickname }),
+    pathcat("/:region/players/:nickname/maneuvers", { region, nickname: segment(nickname) }),
   // A player's account-value tab, which is where a sign-in started from this
   // page has to land: the whole point of signing in there is to watch the
   // figure change, so sending the reader back to the home page would hide the
   // one thing they did it for.
   PLAYER_VALUE: (region: Region, nickname: string) =>
-    pathcat("/:region/players/:nickname/value", { region, nickname }),
+    pathcat("/:region/players/:nickname/value", { region, nickname: segment(nickname) }),
   // A player's Tournaments tab, where the winner's crest sends a reader: the
   // crest says they have won, this is the record of what.
   PLAYER_TOURNAMENTS: (region: Region, nickname: string) =>
-    pathcat("/:region/players/:nickname/tournaments", { region, nickname }),
+    pathcat("/:region/players/:nickname/tournaments", { region, nickname: segment(nickname) }),
   // A clan's Maneuvers tab, which the Maneuvers clan board links to.
   CLAN_MANEUVERS: (region: Region, tag: string) =>
     pathcat("/:region/clans/:tag/maneuvers", { region, tag }),
@@ -178,7 +198,7 @@ const ROUTES = {
   PLAYER_TANK: (region: Region, nickname: string, slug: string) =>
     pathcat("/:region/players/:nickname/tanks/:slug", {
       region,
-      nickname,
+      nickname: segment(nickname),
       slug,
     }),
   COMPARE_PLAYERS: (region: Region, [first, ...rest]: string[]) =>

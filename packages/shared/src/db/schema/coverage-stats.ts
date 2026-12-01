@@ -46,4 +46,6 @@ export const coverageStatsByRegion: Record<Region, CoverageStatsTable> = {
   [Region.EU]: makeCoverageStatsTable(Region.EU),
   [Region.NA]: makeCoverageStatsTable(Region.NA),
   [Region.ASIA]: makeCoverageStatsTable(Region.ASIA),
+  [Region.CN]: makeCoverageStatsTable(Region.CN),
+  [Region.RU]: makeCoverageStatsTable(Region.RU),
 };

@@ -11,6 +11,7 @@ export * from "./env";
 export * from "./search";
 export * from "./shop";
 export * from "./constants";
+export * from "./regions";
 export * from "./lib";
 export * from "./db";
 export * from "./clans";

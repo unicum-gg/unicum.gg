@@ -10,7 +10,7 @@ import type {
   ServerStats,
   ServerStatsRange,
 } from "@unicum.gg/shared";
-import type { Region } from "@unicum.gg/wargaming";
+import type { ServedRegion } from "@unicum.gg/wargaming";
 
 /**
  * The servers endpoints' read path: the recorded population, cached.
@@ -77,11 +77,10 @@ function reviveSeries(series: RegionPopulationSeries): RegionPopulationSeries {
   };
 }
 
-const getServerStatsCached = unstable_cache(
-  loadServerStats,
-  ["server-stats"],
-  { revalidate: REVALIDATE_SECONDS, tags: ["server-stats"] },
-);
+const getServerStatsCached = unstable_cache(loadServerStats, ["server-stats"], {
+  revalidate: REVALIDATE_SECONDS,
+  tags: ["server-stats"],
+});
 
 /**
  * The all-time record and the first sample, cached per region rather than per
@@ -106,7 +105,7 @@ const getServerComparisonCached = unstable_cache(
 
 /** One region's recorded population over the range. */
 export async function getServerStats(
-  region: Region,
+  region: ServedRegion,
   range: ServerStatsRange,
 ): Promise<ServerStats> {
   const [stats, allTime] = await Promise.all([

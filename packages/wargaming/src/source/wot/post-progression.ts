@@ -184,39 +184,22 @@ export class SourcePostProgressionResource {
     return out;
   }
 
-  /** The localized display strings from `artefacts.po` (msgid -> msgstr); a
-   * modification's name lives under `<locName>/name`. */
+  /**
+   * The localized display strings from `artefacts.po` (msgid -> msgstr); a
+   * modification's name lives under `<locName>/name`.
+   *
+   * Read through `loadPo` rather than parsed here, which is what routes a
+   * single-language client's strings to the English branch: read straight off
+   * the branch, the Chinese client names a field modification
+   * `"弹药与给养武装"`, and the panel came back half in Chinese
+   * while `nodeTitles` beside it was fine. It also drops the colour markers the
+   * ability descriptions wrap their numbers in (`{green_Open}` and friends),
+   * which we render as plain text anyway.
+   */
   async names(branchOverride?: WotSrcBranch): Promise<Record<string, string>> {
     const branch = branchFor(this.region, branchOverride);
-    const po = await this.#text(
-      rawUrl(branch, "sources/res/text/lc_messages/artefacts.po"),
-    );
-    const out: Record<string, string> = {};
-    let id: string | null = null;
-    let value = "";
-    let inStr = false;
-    const unquote = (line: string): string =>
-      line.replace(/^"|"$/g, "").replace(/\\"/g, '"').replace(/\\n/g, "\n");
-    const flush = () => {
-      if (id) out[id] = value;
-      id = null;
-      value = "";
-    };
-    for (const raw of po.split("\n")) {
-      const line = raw.trim();
-      if (line.startsWith("msgid ")) {
-        flush();
-        id = unquote(line.slice(6).trim());
-        inStr = false;
-      } else if (line.startsWith("msgstr ")) {
-        value = unquote(line.slice(7).trim());
-        inStr = true;
-      } else if (line.startsWith('"') && inStr) {
-        value += unquote(line);
-      }
-    }
-    flush();
-    return out;
+    const po = await loadPo(branch, "artefacts", (url) => this.#text(url));
+    return Object.fromEntries(po);
   }
 
   /**

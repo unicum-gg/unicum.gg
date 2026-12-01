@@ -1,13 +1,8 @@
 import { and, asc, count, eq, lte, sql } from "drizzle-orm";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
-import {
-  type ClansTable,
-  clansByRegion,
-  StrongholdActivityBucket,
-  strongholdBucketFor,
-} from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { clansByRegion, type ClansTable, RegionCapability, regionsWith, StrongholdActivityBucket, strongholdBucketFor } from "@unicum.gg/shared";
+import { type Region } from "@unicum.gg/wargaming";
 import { recordClanSnapshot } from "./snapshots";
 import {
   fetchClanSkirmishT11,
@@ -56,7 +51,7 @@ const HEARTBEAT_MS = 60_000;
  * actually play every 6h and lets the idle 98% wait.
  */
 export function startClanStrongholdCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Stronghold)) {
     const name = `clan-stronghold-cron-${region}`;
     if (
       scheduleCron(name, SCHEDULE, async () => {

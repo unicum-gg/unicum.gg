@@ -2,7 +2,8 @@ import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { listTanks } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
 import { assembleTankDetail } from "@unicum.gg/core/wargaming/wot/tanks/detail-assemble";
 import { setCachedTankDetailJson } from "@unicum.gg/core/wargaming/wot/tanks/detail-cache";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 
 // Daily at 08:00, after the tank-data crons (vehicles 07:00, top-players-by-tank
 // 03:30, MoE/MoM). The tank-detail endpoint caches its ~16-source payload in
@@ -47,7 +48,7 @@ async function warmRegion(
 
 export function startTankWarmCron(): void {
   scheduleCron("tank-warm cron", SCHEDULE, async () => {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Encyclopedia)) {
       const start = Date.now();
       const { ok, fail } = await warmRegion(region);
       console.log(

@@ -205,4 +205,6 @@ export const tankLoadoutsByRegion: Record<Region, TankLoadoutsTable> = {
   [Region.EU]: makeTankLoadoutsTable(Region.EU),
   [Region.NA]: makeTankLoadoutsTable(Region.NA),
   [Region.ASIA]: makeTankLoadoutsTable(Region.ASIA),
+  [Region.CN]: makeTankLoadoutsTable(Region.CN),
+  [Region.RU]: makeTankLoadoutsTable(Region.RU),
 };

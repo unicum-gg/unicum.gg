@@ -3,6 +3,7 @@
 // "api", so a plain `schema.ts` would be found by name but built empty. Client
 // components import it too (the coverage view revives dates through the SDK).
 import { z } from "zod";
+import { regionPath } from "@/services/openapi/schemas";
 
 const dailyPoint = z.object({
   day: z.string().meta({ description: "UTC day, YYYY-MM-DD." }),
@@ -55,7 +56,7 @@ const refreshPolicyBucket = z.object({
  * covers, refresh-policy health, 30-day trends and infrastructure facts. */
 export const CoverageResponse = z
   .object({
-    region: z.enum(["eu", "na", "asia"]),
+    region: regionPath,
     /** When these figures were measured. Every number below is of this instant
      * rather than of the request: the figures come from full scans of the
      * players and clans tables, which are run on a schedule and read from a

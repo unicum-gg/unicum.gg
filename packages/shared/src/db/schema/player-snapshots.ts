@@ -183,4 +183,12 @@ export const playerSnapshotsByRegion: Record<Region, PlayerSnapshotsTable> = {
     Region.ASIA,
     playersByRegion[Region.ASIA],
   ),
+  [Region.CN]: makePlayerSnapshotsTable(
+    Region.CN,
+    playersByRegion[Region.CN],
+  ),
+  [Region.RU]: makePlayerSnapshotsTable(
+    Region.RU,
+    playersByRegion[Region.RU],
+  ),
 };

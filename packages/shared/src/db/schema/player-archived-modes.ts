@@ -72,8 +72,7 @@ export type PlayerArchivedModesTable = ReturnType<
   typeof makePlayerArchivedModesTable
 >;
 export type PlayerArchivedModeRow = PlayerArchivedModesTable["$inferSelect"];
-export type NewPlayerArchivedModeRow =
-  PlayerArchivedModesTable["$inferInsert"];
+export type NewPlayerArchivedModeRow = PlayerArchivedModesTable["$inferInsert"];
 
 export const playerArchivedModesByRegion: Record<
   Region,
@@ -90,5 +89,13 @@ export const playerArchivedModesByRegion: Record<
   [Region.ASIA]: makePlayerArchivedModesTable(
     Region.ASIA,
     playersByRegion[Region.ASIA],
+  ),
+  [Region.CN]: makePlayerArchivedModesTable(
+    Region.CN,
+    playersByRegion[Region.CN],
+  ),
+  [Region.RU]: makePlayerArchivedModesTable(
+    Region.RU,
+    playersByRegion[Region.RU],
   ),
 };

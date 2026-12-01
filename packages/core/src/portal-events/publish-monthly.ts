@@ -121,7 +121,11 @@ async function readMonthlyGroups(now: Date): Promise<{ groups: MonthlyGroup[]; t
     if (row.period > group.lead.period) group.lead = row;
   }
   for (const group of groups) {
-    group.regions.sort((a, b) => REGIONS.indexOf(a) - REGIONS.indexOf(b));
+    group.regions.sort(
+      (a, b) =>
+        (REGIONS as readonly Region[]).indexOf(a) -
+        (REGIONS as readonly Region[]).indexOf(b),
+    );
   }
   return { groups, twins };
 }

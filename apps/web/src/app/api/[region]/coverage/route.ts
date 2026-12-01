@@ -24,5 +24,9 @@ async function GET__perf(
     return Response.json({ error: "invalid_region" }, { status: 400 });
   }
   const stats = await getCoverageStats(region);
-  return jsonResponse(CoverageResponse, stats);
+  // The payload carries `Region`, the documented response only the regions we
+  // serve. Identical sets until China was declared, so this narrowing is what
+  // that declaration costs at the boundary, and it is safe for the same reason
+  // the realm is unreachable: nothing produces a `cn` row.
+  return jsonResponse(CoverageResponse, stats as typeof stats & { region: typeof region });
 }

@@ -3,10 +3,11 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@unicum.gg/core/auth";
 import { getTankBySlug } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
 import { deleteTankRating } from "@unicum.gg/core/tanks/ratings";
-import { isRegion, REGIONS } from "@unicum.gg/wargaming";
+import { isRegion } from "@unicum.gg/wargaming";
 import { jsonResponse } from "@/services/openapi/json-response";
 import ROUTES from "@/constants/routes";
 import { TankRateWithdrawResponse } from "./schema.api";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +38,7 @@ export async function POST(
 
   const removed = await deleteTankRating(tank.tankId, session.user.id);
   if (removed) {
-    for (const r of REGIONS) {
+    for (const r of regionsWith(RegionCapability.Encyclopedia)) {
       revalidatePath(`${ROUTES.TANK(r, tank.slug)}/community`);
       revalidatePath(ROUTES.TANK(r, tank.slug));
     }

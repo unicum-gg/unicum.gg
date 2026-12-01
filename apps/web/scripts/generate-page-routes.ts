@@ -42,6 +42,18 @@ const urlSegments = (file: string): string[] =>
     // Route groups (`(site)`) are organisational only: they never appear in a URL.
     .filter((s) => s && !s.startsWith("("));
 
+/**
+ * A route the proxy rewrites onto rather than one a reader can ask for.
+ *
+ * `__unserved` is the only one today: it exists so the capability gate has a
+ * static segment to send a section the region does not serve, and it answers
+ * 404 by construction. Listed, it would be published in the sitemap and
+ * crossed with every region, which is a URL submitted on purpose to be a 404.
+ * The `__` prefix is the marker, so a second one needs no change here.
+ */
+const internal = (segments: string[]): boolean =>
+  segments.some((s) => s.startsWith("__"));
+
 /** Whether a route lives under the localized tree at all. */
 const localized = (segments: string[]): boolean =>
   segments[0] === LOCALE_SEGMENT;
@@ -87,6 +99,7 @@ for (const file of filesNamed(appRoot, "route.ts").sort()) {
 
 for (const file of filesNamed(appRoot, "page.tsx").sort()) {
   const raw = urlSegments(file);
+  if (internal(raw)) continue;
   if (!localized(raw)) {
     unlocalized.add(`/${raw.join("/")}`);
     continue;

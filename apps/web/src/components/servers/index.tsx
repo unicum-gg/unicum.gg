@@ -5,12 +5,18 @@ import {
   type ModeEconomy,
   type PlayerActivity,
   type PlayerDistribution,
+  RegionCapability,
+  regionHas,
   type ServerComparison,
   type ServerStats,
   ServerStatsRange,
   type TierWinrate,
 } from "@unicum.gg/shared";
-import { REGION_EMOJI, REGION_LABEL, type Region } from "@unicum.gg/wargaming";
+import {
+  REGION_EMOJI,
+  REGION_LABEL,
+  type ServedRegion,
+} from "@unicum.gg/wargaming";
 import {
   Panel,
   PanelContent,
@@ -43,7 +49,7 @@ const DEFAULT_RANGE = ServerStatsRange.Day;
 /** What a build with no database (or a failed endpoint) prerenders: an empty
  * shell that heals on its first revalidation, like every other `buildSafe`
  * fallback on the site. */
-function emptyStats(region: Region): ServerStats {
+function emptyStats(region: ServedRegion): ServerStats {
   return {
     region,
     range: DEFAULT_RANGE,
@@ -61,7 +67,13 @@ function emptyStats(region: Region): ServerStats {
   };
 }
 
-export async function ServersView({ region, locale }: { region: Region; locale: string }) {
+export async function ServersView({
+  region,
+  locale,
+}: {
+  region: ServedRegion;
+  locale: string;
+}) {
   const { t } = await getTranslation("components/servers/index", locale);
   const [stats, comparison, distribution, tierWinrate, activity, modeEconomy] =
     await Promise.all([
@@ -108,6 +120,11 @@ export async function ServersView({ region, locale }: { region: Region; locale: 
     ]);
 
   const label = REGION_LABEL[region];
+  // The cluster counter is one realm-specific source (`wgn/servers/info`) and
+  // the rest of the page is ours, so a realm without it keeps the page and
+  // loses the two blocks built on it. The heading has to follow, or it would
+  // promise a live count that is not below it.
+  const hasPopulation = regionHas(region, RegionCapability.Servers);
 
   return (
     <div className="mx-auto w-full max-w-7xl">
@@ -122,34 +139,45 @@ export async function ServersView({ region, locale }: { region: Region; locale: 
               values={{
                 population: (
                   <span className="text-brand">
-                    {t("server-population", { label })}
+                    {hasPopulation
+                      ? t("server-population", { label })
+                      : t("player-population", { label })}
                   </span>
                 ),
               }}
             />
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-fd-muted-foreground">
-            {t("how-many-players-are-on", { label })}</p>
-          <div className="mt-8">
-            <ServersLiveHeader
-              region={region}
-              fallbackTotal={stats.current}
-              fallbackClusters={stats.clusters}
-              rhythm={stats.rhythm}
-              until={stats.until}
-            />
-          </div>
+            {hasPopulation
+              ? t("how-many-players-are-on", { label })
+              : t("who-plays-on", { label })}
+          </p>
+          {hasPopulation ? (
+            <div className="mt-8">
+              <ServersLiveHeader
+                region={region}
+                fallbackTotal={stats.current}
+                fallbackClusters={stats.clusters}
+                rhythm={stats.rhythm}
+                until={stats.until}
+              />
+            </div>
+          ) : null}
         </PanelContent>
       </Panel>
 
-      <PanelSeparator />
+      {hasPopulation ? (
+        <>
+          <PanelSeparator />
 
-      <ServersDashboard
-        region={region}
-        initialRange={DEFAULT_RANGE}
-        initialStats={stats}
-        initialComparison={comparison}
-      />
+          <ServersDashboard
+            region={region}
+            initialRange={DEFAULT_RANGE}
+            initialStats={stats}
+            initialComparison={comparison}
+          />
+        </>
+      ) : null}
 
       {distribution ? (
         <>
@@ -161,12 +189,15 @@ export async function ServersView({ region, locale }: { region: Region; locale: 
 
           <Panel>
             <PanelHeader>
-              <PanelTitle>{t("where-battles-are-fought", { label })}</PanelTitle>
+              <PanelTitle>
+                {t("where-battles-are-fought", { label })}
+              </PanelTitle>
             </PanelHeader>
             {/* Like the distribution panel: the sections carry their own
                 padding so their dividing rules reach the panel's borders. */}
             <PanelContent className="p-0">
-              <BattleShares locale={locale}
+              <BattleShares
+                locale={locale}
                 byTier={distribution.byTier}
                 byType={distribution.byType}
               />
@@ -209,11 +240,12 @@ export async function ServersView({ region, locale }: { region: Region; locale: 
                 configuration. */}
             {t("we-record-it")}{" "}
             {stats.since
-              ? t("series-starts", { at: formatMoment(stats.since, "UTC", locale) })
+              ? t("series-starts", {
+                  at: formatMoment(stats.since, "UTC", locale),
+                })
               : t("recording-just-started")}
           </p>
-          <p className="mt-2">
-            {t("wargaming-names-a-region-s")}</p>
+          <p className="mt-2">{t("wargaming-names-a-region-s")}</p>
         </PanelContent>
       </Panel>
     </div>

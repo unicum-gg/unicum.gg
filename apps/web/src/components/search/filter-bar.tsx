@@ -8,26 +8,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SegmentedControl } from "@/components/segmented-control";
-import { type Region, REGIONS } from "@unicum.gg/wargaming";
+import { type ServedRegion } from "@unicum.gg/wargaming";
+import {
+  SEARCHABLE_REGIONS,
+  SearchType,
+  searchTypesFor,
+} from "@/components/search/sources";
 import { useTranslation } from "@/hooks/use-translation";
-
-export enum SearchType {
-  All = "all",
-  Players = "players",
-  Clans = "clans",
-  Tanks = "tanks",
-  Maps = "maps",
-  Glossary = "glossary",
-}
-
-const SEARCH_TYPES: SearchType[] = [
-  SearchType.All,
-  SearchType.Players,
-  SearchType.Clans,
-  SearchType.Tanks,
-  SearchType.Maps,
-  SearchType.Glossary,
-];
 
 export function FilterBar({
   region,
@@ -35,8 +22,8 @@ export function FilterBar({
   searchType,
   onSearchTypeChange,
 }: {
-  region: Region;
-  onRegionChange: (r: Region) => void;
+  region: ServedRegion;
+  onRegionChange: (r: ServedRegion) => void;
   searchType: SearchType;
   onSearchTypeChange: (t: SearchType) => void;
 }) {
@@ -50,7 +37,10 @@ export function FilterBar({
           compact
           active={region}
           onSelect={onRegionChange}
-          segments={REGIONS.map((r) => ({ id: r, label: r.toUpperCase() }))}
+          segments={SEARCHABLE_REGIONS.map((r) => ({
+            id: r,
+            label: r.toUpperCase(),
+          }))}
         />
       </div>
       <div className="flex items-center gap-2">
@@ -63,7 +53,7 @@ export function FilterBar({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {SEARCH_TYPES.map((option) => (
+            {searchTypesFor(region).map((option) => (
               <SelectItem key={option} value={option}>
                 {t(`types.${option}`)}
               </SelectItem>

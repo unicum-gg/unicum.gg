@@ -18,10 +18,11 @@
 // and `--from` restarts it on the last id printed. The clan backfill marks any
 // clan that ends from here on, so this has nothing left to do once it has run.
 import { numberArg, regionArgs } from "./args";
+import { RegionCapability } from "@unicum.gg/shared";
 import { sweepDisbandedClans } from "@unicum.gg/core/clans/disbanded";
 
 async function main(): Promise<void> {
-  const regions = regionArgs();
+  const regions = regionArgs(RegionCapability.Clans);
   const fromId = numberArg("--from");
   // A cursor belongs to one region: clan ids are sequential per region, so
   // resuming with no region named would hand an EU id to NA and Asia too, where

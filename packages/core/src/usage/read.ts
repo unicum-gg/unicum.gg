@@ -10,7 +10,7 @@ import {
   userActivityDay,
   UsageMetric,
 } from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { REGIONS, type ServedRegion } from "@unicum.gg/wargaming";
 import { utcDay } from "./record";
 
 /** How many days every usage series spans, today included. */
@@ -106,7 +106,7 @@ export async function readSiteUsage() {
 }
 
 /** One region's mod figures: everyone who ever ran it, and the last 30 days. */
-async function readRegionModUsage(region: Region) {
+async function readRegionModUsage(region: ServedRegion) {
   const battles = battlesByRegion[region];
   const loadouts = tankLoadoutsByRegion[region];
   const since = windowStart();

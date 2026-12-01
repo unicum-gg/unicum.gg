@@ -11,7 +11,8 @@
 //
 // Idempotent: every row is upserted from the mirror, so a run that finds nothing
 // new rewrites the same values.
-import { REGIONS, isRegion } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
+import { isRegion } from "@unicum.gg/wargaming";
 import { refreshVehicles } from "@unicum.gg/core/wargaming/wot/tanks/encyclopedia";
 
 async function main(): Promise<void> {
@@ -20,7 +21,7 @@ async function main(): Promise<void> {
     console.error(`refresh-vehicles: unknown region "${arg}"`);
     process.exit(1);
   }
-  const regions = arg ? [arg] : [...REGIONS];
+  const regions = arg ? [arg] : [...regionsWith(RegionCapability.Encyclopedia)];
   for (const region of regions) {
     const start = Date.now();
     const rows = await refreshVehicles(region);

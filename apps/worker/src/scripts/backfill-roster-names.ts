@@ -9,9 +9,10 @@
 // history does not already hold.
 import { regionArgs } from "./args";
 import { backfillRosterNames } from "@unicum.gg/core/tournaments/names";
+import { RegionCapability } from "@unicum.gg/shared";
 
 async function main(): Promise<void> {
-  for (const region of regionArgs()) {
+  for (const region of regionArgs(RegionCapability.Tournaments)) {
     const at = Date.now();
     const recovered = await backfillRosterNames(region);
     console.log(

@@ -15,4 +15,13 @@ export const PORTAL_EVENTS_LANGUAGES: Record<Region, readonly string[]> = {
   [Region.EU]: ["en", "fr", "de", "pl", "cs", "es", "it", "hu", "tr", "uk", "ru"],
   [Region.NA]: ["en", "es-ar", "pt-br"],
   [Region.ASIA]: ["en", "zh-tw", "zh-sg", "ja", "ko"],
+  // China publishes one language and only one: `en`, `zh-tw` and `ru` all
+  // answer its own 404 page, and `zh-cn` 301s onto the bare root, which the
+  // transport follows. The widget itself is the same one (measured
+  // 2026-12-01: five events carrying the same keys the other portals use,
+  // category/color/end/icon/image/link/start/tag/title).
+  [Region.CN]: ["zh-cn"],
+  // Lesta's portal answers on both its languages and carries no such widget
+  // at all, so there is nothing here to read rather than a language missing.
+  [Region.RU]: [],
 };

@@ -43,4 +43,6 @@ export const topPlayersByRegion: Record<Region, TopPlayersTable> = {
   [Region.EU]: makeTopPlayersTable(Region.EU),
   [Region.NA]: makeTopPlayersTable(Region.NA),
   [Region.ASIA]: makeTopPlayersTable(Region.ASIA),
+  [Region.CN]: makeTopPlayersTable(Region.CN),
+  [Region.RU]: makeTopPlayersTable(Region.RU),
 };

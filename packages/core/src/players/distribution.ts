@@ -4,19 +4,21 @@ import {
   type PlayerDistribution,
   playerDistributionByRegion,
   playersByRegion,
-  type TierShare,
-  tankStatsByRegion,
-  type TypeShare,
-  vehiclesByRegion,
   RATING_DOMAINS,
+  RATING_METRICS,
   RATING_RANGES,
   type RatingDistributions,
-  RATING_METRICS,
   RatingMetric,
+  RegionCapability,
+  regionsWith,
+  tankStatsByRegion,
+  type TierShare,
+  type TypeShare,
+  vehiclesByRegion,
   WINRATE_DOMAIN,
   WINRATE_RANGE,
 } from "@unicum.gg/shared";
-import { REGIONS, type Region, type VehicleType } from "@unicum.gg/wargaming";
+import { type Region, type VehicleType } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { recomputeModeEconomy } from "@unicum.gg/core/battles/mode-economy";
@@ -175,7 +177,12 @@ async function recomputeNow(region: Region): Promise<void> {
   const ratings = Object.fromEntries(
     RATING_METRICS.map((metric) => [
       metric,
-      toBuckets(histograms, metric, RATING_RANGES[metric], RATING_DOMAINS[metric]),
+      toBuckets(
+        histograms,
+        metric,
+        RATING_RANGES[metric],
+        RATING_DOMAINS[metric],
+      ),
     ]),
   ) as RatingDistributions;
   const players = winrate.reduce((sum, b) => sum + b.count, 0);
@@ -262,7 +269,7 @@ export async function loadPlayerDistribution(
  */
 export async function refreshPlayerDistributions(): Promise<number> {
   let ok = 0;
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     try {
       const start = Date.now();
       await recomputePlayerDistribution(region);
@@ -305,7 +312,7 @@ export async function refreshPlayerDistributions(): Promise<number> {
 // Only regions with no row yet.
 async function runInitialIfEmpty(): Promise<void> {
   try {
-    for (const region of REGIONS) {
+    for (const region of regionsWith(RegionCapability.Players)) {
       const table = playerDistributionByRegion[region];
       const existing = await db.select({ id: table.id }).from(table).limit(1);
       if (existing.length > 0) continue;
@@ -326,7 +333,7 @@ export function startPlayerDistributionCron(): void {
     scheduleCron("player-distribution-cron", SCHEDULE, async () => {
       const n = await refreshPlayerDistributions();
       console.log(
-        `[player-distribution-cron] refreshed ${n}/${REGIONS.length} regions`,
+        `[player-distribution-cron] refreshed ${n}/${regionsWith(RegionCapability.Players).length} regions`,
       );
     })
   ) {

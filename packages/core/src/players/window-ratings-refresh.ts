@@ -2,10 +2,12 @@ import { eq, sql } from "drizzle-orm";
 import {
   playerSnapshotsByRegion,
   playersByRegion,
+  RegionCapability,
+  regionsWith,
   windowRefreshState,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import {
   type WindowRecomputeTarget,
@@ -43,7 +45,7 @@ const WINDOWS = ["1 day", "7 days", "30 days"] as const;
 type Crossing = WindowRecomputeTarget & { crossedAt: Date };
 
 export function startWindowRatingsRefreshCron(): void {
-  for (const region of REGIONS) {
+  for (const region of regionsWith(RegionCapability.Players)) {
     const name = `window-ratings-refresh-cron-${region}`;
     if (scheduleCron(name, SCHEDULE, () => refreshWindowRatings(region))) {
       console.log(`[${name}] scheduled (${SCHEDULE})`);

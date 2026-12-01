@@ -9,11 +9,12 @@
 // and `--from` restarts at the player id the last progress line printed, for the
 // one region named beside it.
 import { numberArg, regionArgs } from "./args";
+import { RegionCapability } from "@unicum.gg/shared";
 import { backfillAccountRatings } from "@unicum.gg/core/players/account-ratings";
 
 async function main(): Promise<void> {
   const from = numberArg("--from");
-  const regions = regionArgs();
+  const regions = regionArgs(RegionCapability.Players);
   // A player id belongs to one region's table, so resuming from one is only
   // meaningful for that region: applied to the others it would silently skip
   // every account below it there.
@@ -29,7 +30,9 @@ async function main(): Promise<void> {
       onProgress: (at, total) => {
         if (Date.now() - lastLog < 10_000) return;
         lastLog = Date.now();
-        console.log(`[backfill-account-ratings-${region}] up to id ${at}, ${total} written`);
+        console.log(
+          `[backfill-account-ratings-${region}] up to id ${at}, ${total} written`,
+        );
       },
     });
     console.log(

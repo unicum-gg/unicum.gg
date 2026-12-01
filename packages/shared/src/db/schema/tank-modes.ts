@@ -119,4 +119,6 @@ export const tankModesByRegion: Record<Region, TankModesTable> = {
   [Region.EU]: makeTankModesTable(Region.EU, playersByRegion[Region.EU]),
   [Region.NA]: makeTankModesTable(Region.NA, playersByRegion[Region.NA]),
   [Region.ASIA]: makeTankModesTable(Region.ASIA, playersByRegion[Region.ASIA]),
+  [Region.CN]: makeTankModesTable(Region.CN, playersByRegion[Region.ASIA]),
+  [Region.RU]: makeTankModesTable(Region.RU, playersByRegion[Region.ASIA]),
 };

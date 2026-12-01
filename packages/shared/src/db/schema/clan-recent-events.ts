@@ -45,4 +45,6 @@ export const clanRecentEventsByRegion: Record<Region, ClanRecentEventsTable> = {
   [Region.EU]: makeClanRecentEventsTable(Region.EU),
   [Region.NA]: makeClanRecentEventsTable(Region.NA),
   [Region.ASIA]: makeClanRecentEventsTable(Region.ASIA),
+  [Region.CN]: makeClanRecentEventsTable(Region.CN),
+  [Region.RU]: makeClanRecentEventsTable(Region.RU),
 };

@@ -4,7 +4,11 @@ import {
   calendarTitle,
   isCalendarMoment,
 } from "@unicum.gg/shared";
-import { REGION_EMOJI, REGION_LABEL, type Region } from "@unicum.gg/wargaming";
+import {
+  REGION_EMOJI,
+  REGION_LABEL,
+  type ServedRegion,
+} from "@unicum.gg/wargaming";
 import type { z } from "zod";
 import type { CalendarResponse } from "@/app/api/[region]/calendar/schema.api";
 import { DiscordOffer, type DiscordOfferEvent } from "@/components/discord/offer";
@@ -63,7 +67,13 @@ function featuredEntry(entries: Calendar["entries"], now: Date): DiscordOfferEve
  * started. Everything is rendered from one payload, and the list and month
  * views switch client-side so the page stays static.
  */
-export async function CalendarView({ region, locale }: { region: Region; locale: string }) {
+export async function CalendarView({
+  region,
+  locale,
+}: {
+  region: ServedRegion;
+  locale: string;
+}) {
   const { t } = await getTranslation("components/calendar/index", locale);
   const calendar = (await buildSafe(() => unicum.region(region).calendar(), {
     region,

@@ -64,4 +64,12 @@ export const playerAchievementsByRegion: Record<
     Region.ASIA,
     playersByRegion[Region.ASIA],
   ),
+  [Region.CN]: makePlayerAchievementsTable(
+    Region.CN,
+    playersByRegion[Region.CN],
+  ),
+  [Region.RU]: makePlayerAchievementsTable(
+    Region.RU,
+    playersByRegion[Region.RU],
+  ),
 };

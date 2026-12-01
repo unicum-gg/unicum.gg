@@ -16,10 +16,21 @@ const PERCENTILES = [65, 85, 95] as const;
 
 // Poliroid keys its realms by WG's internal codes, not our region slugs: North
 // America is `com` (worldoftanks.com), not `na`. EU and Asia already match.
+//
+// China is covered too, which is worth knowing because almost nothing else
+// about that realm is: the endpoint answers for `cn` with a full payload (43 KB
+// against EU's 42 KB), so the marks would work from day one if the realm is
+// ever switched on. Verified by asking, not assumed.
 const REALM: Record<Region, string> = {
   [Region.EU]: "eu",
   [Region.NA]: "com",
   [Region.ASIA]: "asia",
+  [Region.CN]: "cn",
+  // Lesta's realm is served too, under `ru`, and that was measured rather than
+  // assumed on 2026-11-08: `vehicles` answers 200 with 43,225 bytes of gun
+  // marks and 43,518 of mastery, against EU's 43,001 and 42,459. So the one
+  // thing Lesta's own API would never hand us without a key is already here.
+  [Region.RU]: "ru",
 };
 
 export type MoeEntry = {

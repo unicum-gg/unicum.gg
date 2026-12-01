@@ -40,4 +40,6 @@ export const playerRefreshQueueByRegion: Record<
   [Region.EU]: makePlayerRefreshQueueTable(Region.EU),
   [Region.NA]: makePlayerRefreshQueueTable(Region.NA),
   [Region.ASIA]: makePlayerRefreshQueueTable(Region.ASIA),
+  [Region.CN]: makePlayerRefreshQueueTable(Region.CN),
+  [Region.RU]: makePlayerRefreshQueueTable(Region.RU),
 };

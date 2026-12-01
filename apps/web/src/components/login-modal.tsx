@@ -25,14 +25,8 @@ import STORAGE from "@/constants/storage";
 import { useCookie } from "@/hooks/use-cookie";
 import { useRegion } from "@/hooks/use-region";
 import { cn } from "@/lib/utils";
-import {
-  isRegion,
-  REGION_EMOJI,
-  REGION_LABEL,
-  REGION_PORTAL_HOST,
-  REGIONS,
-  type Region,
-} from "@unicum.gg/wargaming";
+import { isRegion, REGION_EMOJI, REGION_LABEL, REGION_PORTAL_HOST, type Region } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 
 // The exact file this modal hands the player over to. Linking the login code
 // itself, rather than the repository, is the difference between "we are open
@@ -97,7 +91,7 @@ export function LoginModal({
       </DialogHeader>
 
       <div className="flex flex-col gap-2">
-        {REGIONS.map((region) => (
+        {regionsWith(RegionCapability.Login).map((region) => (
           <RegionChoice
             key={region}
             region={region}

@@ -2,10 +2,12 @@ import { sql, type SQL } from "drizzle-orm";
 import {
   mapRatings,
   playersByRegion,
+  RegionCapability,
+  regionsWith,
   tankRatings,
   VoterBracket,
 } from "@unicum.gg/shared";
-import { REGIONS } from "@unicum.gg/wargaming";
+import {} from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { recentBattlesSql } from "@unicum.gg/core/players/recent-rating";
 
@@ -48,10 +50,10 @@ function bracketCase(): SQL<unknown> {
  *
  * One branch per region, because the players tables are physically separate and
  * a vote carries the region it was cast from. Built rather than written out so
- * adding a fourth server is a change to `REGIONS`, not to this query.
+ * a realm is a change to the capability table, not to this query.
  */
 function playerSource(): SQL<unknown> {
-  const branches = REGIONS.map(
+  const branches = regionsWith(RegionCapability.Players).map(
     (region) => sql`
       SELECT account_id, wn8, battles, ${recentBattlesSql("p")} AS battles_30d, winrate, ${region} AS region
       FROM ${playersByRegion[region]} p

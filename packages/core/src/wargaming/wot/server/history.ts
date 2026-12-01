@@ -1,18 +1,20 @@
 import { sql } from "drizzle-orm";
 import {
+  RegionCapability,
   type RegionPopulationSeries,
+  regionsWith,
   SERVER_SAMPLE_MAX_AGE_MINUTES,
   SERVER_STATS_RANGE_SPAN,
   type ServerClusterStat,
   type ServerComparison,
+  serverOnlineByRegion,
   type ServerPopulationPoint,
   type ServerRecord,
   type ServerRhythmCell,
   type ServerStats,
   ServerStatsRange,
-  serverOnlineByRegion,
 } from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region, type ServedRegion } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 
 /**
@@ -244,7 +246,9 @@ async function readLatest(region: Region): Promise<Map<string, number>> {
 async function readClusterTotals(
   region: Region,
   range: ServerStatsRange,
-): Promise<Map<string, { peak: number; peakAt: Date | null; average: number }>> {
+): Promise<
+  Map<string, { peak: number; peakAt: Date | null; average: number }>
+> {
   const t = serverOnlineByRegion[region];
   const { days } = SERVER_STATS_RANGE_SPAN[range];
   const rows = await db.execute<{
@@ -323,7 +327,7 @@ function buildPoints(
  * aggregates do.
  */
 export async function loadServerStats(
-  region: Region,
+  region: ServedRegion,
   range: ServerStatsRange,
 ): Promise<ServerStats> {
   const [seriesRows, totals, allTime, rhythm, latest, clusterTotals, until] =
@@ -416,7 +420,9 @@ export async function loadServerComparison(
   range: ServerStatsRange,
 ): Promise<ServerComparison> {
   const regions = await Promise.all(
-    REGIONS.map((region) => loadRegionSeries(region, range)),
+    regionsWith(RegionCapability.Servers).map((region) =>
+      loadRegionSeries(region, range),
+    ),
   );
   return { range, regions };
 }

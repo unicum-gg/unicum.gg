@@ -9,10 +9,11 @@
 // its own. Idempotent: it writes only the rows whose value actually changes, so
 // re-running it is a no-op.
 import { regionArgs } from "./args";
+import { RegionCapability } from "@unicum.gg/shared";
 import { recomputeRampageRatings } from "@unicum.gg/core/players/mode-ratings";
 
 async function main(): Promise<void> {
-  for (const region of regionArgs()) {
+  for (const region of regionArgs(RegionCapability.Players)) {
     const at = Date.now();
     const written = await recomputeRampageRatings(region);
     console.log(

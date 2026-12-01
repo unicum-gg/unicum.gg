@@ -49,6 +49,8 @@ export const tournamentStagesByRegion: Record<Region, TournamentStagesTable> = {
   [Region.EU]: makeTournamentStagesTable(Region.EU),
   [Region.NA]: makeTournamentStagesTable(Region.NA),
   [Region.ASIA]: makeTournamentStagesTable(Region.ASIA),
+  [Region.CN]: makeTournamentStagesTable(Region.CN),
+  [Region.RU]: makeTournamentStagesTable(Region.RU),
 };
 
 /**
@@ -84,6 +86,8 @@ export const tournamentGroupsByRegion: Record<Region, TournamentGroupsTable> = {
   [Region.EU]: makeTournamentGroupsTable(Region.EU),
   [Region.NA]: makeTournamentGroupsTable(Region.NA),
   [Region.ASIA]: makeTournamentGroupsTable(Region.ASIA),
+  [Region.CN]: makeTournamentGroupsTable(Region.CN),
+  [Region.RU]: makeTournamentGroupsTable(Region.RU),
 };
 
 /**
@@ -146,6 +150,8 @@ export const tournamentMatchesByRegion: Record<Region, TournamentMatchesTable> =
   [Region.EU]: makeTournamentMatchesTable(Region.EU),
   [Region.NA]: makeTournamentMatchesTable(Region.NA),
   [Region.ASIA]: makeTournamentMatchesTable(Region.ASIA),
+  [Region.CN]: makeTournamentMatchesTable(Region.CN),
+  [Region.RU]: makeTournamentMatchesTable(Region.RU),
 };
 
 /**
@@ -199,4 +205,6 @@ export const tournamentStandingsByRegion: Record<Region, TournamentStandingsTabl
   [Region.EU]: makeTournamentStandingsTable(Region.EU),
   [Region.NA]: makeTournamentStandingsTable(Region.NA),
   [Region.ASIA]: makeTournamentStandingsTable(Region.ASIA),
+  [Region.CN]: makeTournamentStandingsTable(Region.CN),
+  [Region.RU]: makeTournamentStandingsTable(Region.RU),
 };

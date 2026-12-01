@@ -63,4 +63,6 @@ export const tankStatsByRegion: Record<Region, TankStatsTable> = {
   [Region.EU]: makeTankStatsTable(Region.EU),
   [Region.NA]: makeTankStatsTable(Region.NA),
   [Region.ASIA]: makeTankStatsTable(Region.ASIA),
+  [Region.CN]: makeTankStatsTable(Region.CN),
+  [Region.RU]: makeTankStatsTable(Region.RU),
 };

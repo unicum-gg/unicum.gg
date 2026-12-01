@@ -4,8 +4,10 @@ import { StrongholdLeaderboardPage } from "@/components/clans/list/stronghold";
 import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
-import { isRegion, REGION_LABEL, REGIONS } from "@unicum.gg/wargaming";
+import { isRegion, REGION_LABEL } from "@unicum.gg/wargaming";
 import {
+  RegionCapability,
+  regionsWith,
   STRONGHOLD_MIN_BATTLES,
   StrongholdPeriod,
   StrongholdTier,
@@ -28,7 +30,7 @@ export const dynamic = "force-static";
 export const revalidate = 1800; // 30 min, matches the other boards (data materialized hourly)
 
 export function generateStaticParams() {
-  return REGIONS.flatMap((region) =>
+  return regionsWith(RegionCapability.Stronghold).flatMap((region) =>
     (Object.values(StrongholdTier) as StrongholdTier[]).map((tier) => ({
       region,
       tier,

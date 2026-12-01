@@ -65,11 +65,31 @@ export function makePlayerPeriodRatingsTable(region: string) {
       ),
       // The unfiltered board is `WHERE period = $1 AND min_tier = $2 ORDER BY
       // <metric> DESC LIMIT 1000`, so each metric gets its ordering.
-      index(`${region}_player_period_ratings_wn7_idx`).on(t.period, t.minTier, t.wn7.desc()),
-      index(`${region}_player_period_ratings_wn8_idx`).on(t.period, t.minTier, t.wn8.desc()),
-      index(`${region}_player_period_ratings_wnx_idx`).on(t.period, t.minTier, t.wnx.desc()),
-      index(`${region}_player_period_ratings_pr_idx`).on(t.period, t.minTier, t.pr.desc()),
-      index(`${region}_player_period_ratings_wtr_idx`).on(t.period, t.minTier, t.wtr.desc()),
+      index(`${region}_player_period_ratings_wn7_idx`).on(
+        t.period,
+        t.minTier,
+        t.wn7.desc(),
+      ),
+      index(`${region}_player_period_ratings_wn8_idx`).on(
+        t.period,
+        t.minTier,
+        t.wn8.desc(),
+      ),
+      index(`${region}_player_period_ratings_wnx_idx`).on(
+        t.period,
+        t.minTier,
+        t.wnx.desc(),
+      ),
+      index(`${region}_player_period_ratings_pr_idx`).on(
+        t.period,
+        t.minTier,
+        t.pr.desc(),
+      ),
+      index(`${region}_player_period_ratings_wtr_idx`).on(
+        t.period,
+        t.minTier,
+        t.wtr.desc(),
+      ),
     ],
   );
 }
@@ -85,4 +105,6 @@ export const playerPeriodRatingsByRegion: Record<
   [Region.EU]: makePlayerPeriodRatingsTable(Region.EU),
   [Region.NA]: makePlayerPeriodRatingsTable(Region.NA),
   [Region.ASIA]: makePlayerPeriodRatingsTable(Region.ASIA),
+  [Region.CN]: makePlayerPeriodRatingsTable(Region.CN),
+  [Region.RU]: makePlayerPeriodRatingsTable(Region.RU),
 };

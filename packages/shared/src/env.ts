@@ -18,6 +18,10 @@ export const env = createEnv({
     WARGAMING_APPLICATION_ID_EU: z.string(),
     WARGAMING_APPLICATION_ID_NA: z.string(),
     WARGAMING_APPLICATION_ID_ASIA: z.string(),
+    // Optional, unlike the other three: China has no developer room that issues
+    // application_ids, so we hold no key. Required the day one is granted, and
+    // useless before `Region.CN` joins `REGIONS`.
+    WARGAMING_APPLICATION_ID_CN: z.string().optional(),
     // Optional comma-separated egress targets to spread WG API + portal traffic
     // across per region (each gets its own G-Core per-IP rate budget). Each entry
     // is an `apps/proxy` CONNECT proxy URL (http://<gateway>:<port>) that pins a
@@ -26,6 +30,7 @@ export const env = createEnv({
     WG_EGRESS_EU: z.string().optional(),
     WG_EGRESS_NA: z.string().optional(),
     WG_EGRESS_ASIA: z.string().optional(),
+    WG_EGRESS_CN: z.string().optional(),
     DATABASE_URL: z.url(),
     CRON_SECRET: z.string(),
     // Better Auth session/cookie signing + encryption key. Optional at the env
@@ -179,9 +184,11 @@ export const env = createEnv({
     WARGAMING_APPLICATION_ID_EU: process.env.WARGAMING_APPLICATION_ID_EU,
     WARGAMING_APPLICATION_ID_NA: process.env.WARGAMING_APPLICATION_ID_NA,
     WARGAMING_APPLICATION_ID_ASIA: process.env.WARGAMING_APPLICATION_ID_ASIA,
+    WARGAMING_APPLICATION_ID_CN: process.env.WARGAMING_APPLICATION_ID_CN,
     WG_EGRESS_EU: process.env.WG_EGRESS_EU,
     WG_EGRESS_NA: process.env.WG_EGRESS_NA,
     WG_EGRESS_ASIA: process.env.WG_EGRESS_ASIA,
+    WG_EGRESS_CN: process.env.WG_EGRESS_CN,
     DATABASE_URL: process.env.DATABASE_URL,
     CRON_SECRET: process.env.CRON_SECRET,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,

@@ -1,4 +1,8 @@
-import { type Region, REGION_LABEL } from "@unicum.gg/wargaming";
+import {
+  type Region,
+  REGION_LABEL,
+  type ServedRegion,
+} from "@unicum.gg/wargaming";
 import type { OnlinePayload } from "./server-online";
 
 /**
@@ -84,7 +88,6 @@ export const SERVER_STATS_RANGE_SPAN: Record<
 export function isServerStatsRange(value: string): value is ServerStatsRange {
   return (SERVER_STATS_RANGES as readonly string[]).includes(value);
 }
-
 
 /**
  * The name to show for a cluster.
@@ -217,7 +220,11 @@ export type ServerRhythmCell = {
 
 /** Everything the servers page shows for one region. */
 export type ServerStats = {
-  region: Region;
+  /** A region we SERVE, not any member of `Region`: this is the shape of a
+   * documented response, and the endpoint answers only where the region holds
+   * the `Servers` capability. Typing it wider would make the page's own
+   * fallback object unassignable to the response it stands in for. */
+  region: ServedRegion;
   range: ServerStatsRange;
   /** The clusters the region reported over the range, busiest first. Index into
    * this for a point's `values`. */

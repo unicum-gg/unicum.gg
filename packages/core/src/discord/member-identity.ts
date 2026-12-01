@@ -38,7 +38,15 @@ const WARGAMING_PROVIDER = "wargaming";
 /** Discord's ceiling on a guild nickname. */
 const NICKNAME_MAX = 32;
 
-type Config = { guildId: string; regionRoles: Record<Region, string> };
+/**
+ * A realm appears in `regionRoles` only when the guild has a role for it, so
+ * the map is partial: a realm can be served here long before the community
+ * server grows a role for its players.
+ */
+type Config = {
+  guildId: string;
+  regionRoles: Partial<Record<Region, string>>;
+};
 
 function config(): Config | null {
   const {
@@ -165,6 +173,7 @@ async function apply(
   if (member.nick !== nick) await setNickname(cfg, discordUserId, nick);
   for (const region of REGIONS) {
     const roleId = cfg.regionRoles[region];
+    if (!roleId) continue;
     const has = member.roles.includes(roleId);
     if (region === identity.region && !has) {
       await assignGuildRole(cfg.guildId, discordUserId, roleId);

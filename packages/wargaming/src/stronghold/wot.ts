@@ -15,6 +15,24 @@ const WGSH_HOST: Record<Region, string> = {
   [Region.EU]: "wgsh-woteu.wargaming.net",
   [Region.NA]: "wgsh-wotus.wargaming.net",
   [Region.ASIA]: "wgsh-wotsg.wargaming.net",
+  // China's is on its OWN domain, which is why every guess missed it: the
+  // internal realm code is `wotcn360` (as in the launcher's `wgus-cn360`) but
+  // the host hangs off `wotgame.cn`, not `wggames.cn` and not `wargaming.net`.
+  // No amount of DNS guessing found it; certificate transparency did, in one
+  // query for the domain's issued names. Verified against three CN clans:
+  // HTTP 200 with the same payload shape as EU (same six root keys, 48 shared
+  // paths), so the parser below needs no special case.
+  [Region.CN]: "wgsh-wotcn360.wotgame.cn",
+  // UNCONFIRMED, and nothing is allowed to call it: `shgw-ru.tanki.su` is what
+  // certificate transparency hands over for `tanki.su` (alongside
+  // `shevents-rpt-static`, which matches China's `wgshevents-cn360-static`
+  // with Lesta's usual `wg` prefix dropped, the same rename as `/gris/hof`
+  // against `/wgris/hof`), so it is very likely the stronghold gateway. But it
+  // answers a bare nginx 404 on the EU path and on every variant tried, root
+  // included, so the route is unknown. It is written here because the map is
+  // total; what keeps it from being called is that RU does not hold the
+  // `Stronghold` capability.
+  [Region.RU]: "shgw-ru.tanki.su",
 };
 
 type TierStats = {

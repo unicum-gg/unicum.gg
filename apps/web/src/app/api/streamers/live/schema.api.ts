@@ -1,9 +1,10 @@
 // Co-located response schema (`.api.ts` suffix is load-bearing for the generator).
 import { z } from "zod";
+import { regionPath } from "@/services/openapi/schemas";
 
 const liveStreamer = z
   .object({
-    region: z.enum(["eu", "na", "asia"]),
+    region: regionPath,
     accountId: z.number(),
     nickname: z.string(),
     clanTag: z.string().nullable(),
@@ -26,7 +27,7 @@ const liveStreamer = z
     accounts: z
       .array(
         z.object({
-          region: z.enum(["eu", "na", "asia"]),
+          region: regionPath,
           accountId: z.number(),
         }),
       )
@@ -45,3 +46,8 @@ const liveStreamer = z
 export const LiveStreamersResponse = z.object({
   results: z.array(liveStreamer),
 });
+
+/** The response as the handler must build it: every `region` narrowed to the
+ * realms we serve, which is what makes the narrowing at the boundary explicit
+ * rather than a cast spelled out by hand. */
+export type LiveStreamersPayload = z.infer<typeof LiveStreamersResponse>;

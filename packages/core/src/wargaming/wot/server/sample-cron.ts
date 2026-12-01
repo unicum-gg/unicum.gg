@@ -1,8 +1,5 @@
-import {
-  SERVER_SAMPLE_INTERVAL_MINUTES,
-  serverOnlineByRegion,
-} from "@unicum.gg/shared";
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith, SERVER_SAMPLE_INTERVAL_MINUTES, serverOnlineByRegion } from "@unicum.gg/shared";
+import { type Region } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { fetchPlayersOnline } from "./online";
@@ -88,7 +85,7 @@ export async function sampleAllServersOnline(): Promise<Record<string, number>> 
   // One instant for the whole tick, fixed before any call goes out.
   const sampledAt = floorToSamplePeriod(new Date());
   await Promise.all(
-    REGIONS.map(async (region) => {
+    regionsWith(RegionCapability.Servers).map(async (region) => {
       try {
         counts[region] = await sampleServerOnline(region, sampledAt);
       } catch (err) {

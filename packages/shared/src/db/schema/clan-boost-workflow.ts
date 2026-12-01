@@ -89,4 +89,6 @@ export const clanBoostWorkflowByRegion: Record<Region, ClanBoostWorkflowTable> =
     [Region.EU]: makeClanBoostWorkflowTable(Region.EU),
     [Region.NA]: makeClanBoostWorkflowTable(Region.NA),
     [Region.ASIA]: makeClanBoostWorkflowTable(Region.ASIA),
+    [Region.CN]: makeClanBoostWorkflowTable(Region.CN),
+    [Region.RU]: makeClanBoostWorkflowTable(Region.RU),
   };
