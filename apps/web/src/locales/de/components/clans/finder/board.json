@@ -13,5 +13,19 @@
   "median-wr": "Median-Siegrate",
   "apply": "Anfrage zum Beitreten",
   "apply-tip": "Öffnet die Seite des Clans im Wargaming-portal, auf der die Bewerbung gesendet wird.",
-  "median-tip": "Der Median der aktiven Mitglieder des Clans, also dieser mit mindestens {battles} Gefechten in den letzten 30 Tagen. Die eigene Seite des Clans zeigt den Durchschnitt der ganzen Aufstellung, gewichtet nach Gefechten. Daher unterscheiden sich die Werte."
+  "median-tip": "Der Median der aktiven Mitglieder des Clans, also dieser mit mindestens {battles} Gefechten in den letzten 30 Tagen. Die eigene Seite des Clans zeigt den Durchschnitt der ganzen Aufstellung, gewichtet nach Gefechten. Daher unterscheiden sich die Werte.",
+  "join": {
+    "closed": "Rekrutierung geschlossen",
+    "policy": {
+      "open": "Rekrutierung offen: Eine Bewerbung, die die anforderungen des Clans erfüllt, wird akzeptiert.",
+      "restricted": "Die Offiziere des Clans entscheiden über jede Bewerbung.",
+      "closed": "Rekrutierung geschlossen: Der Clan nimmt nur Spieler auf, die er einlädt."
+    },
+    "minimums": "anforderungen: {list}.",
+    "no-minimums": "Keine anforderungen.",
+    "min-winrate": "Siegquote: {value}",
+    "min-battles": "{value} Gefechte",
+    "you-meet": "Du erfüllst sie.",
+    "you-miss": "Du erfüllst sie noch nicht."
+  }
 }

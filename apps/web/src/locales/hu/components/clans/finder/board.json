@@ -13,5 +13,19 @@
   "median-wr": "WR mediánja",
   "apply": "Csatlakozási kérelem",
   "apply-tip": "Megnyitja a klán oldalát a Wargaming portálján, ahol elküldhető a jelentkezés.",
-  "median-tip": "A klán aktív tagjainak mediánja, vagyis azoké, akik az elmúlt 30 napban legalább {battles} csatát vívtak. A klán saját oldala az egész névsor csaták száma alapján súlyozott átlagos értékét jeleníti meg, ezért az adatok eltérnek."
+  "median-tip": "A klán aktív tagjainak mediánja, vagyis azoké, akik az elmúlt 30 napban legalább {battles} csatát vívtak. A klán saját oldala az egész névsor csaták száma alapján súlyozott átlagos értékét jeleníti meg, ezért az adatok eltérnek.",
+  "join": {
+    "closed": "A toborzás lezárva",
+    "policy": {
+      "open": "A toborzás nyitott: a követelményeknek megfelelő jelentkezést elfogadják.",
+      "restricted": "A klán tisztjei döntenek minden jelentkezésről.",
+      "closed": "A toborzás lezárva: a klán csak az általa meghívott játékosokat veszi fel."
+    },
+    "minimums": "Követelmények: {list}.",
+    "no-minimums": "Nincsenek követelmények.",
+    "min-winrate": "{value} győzelmi arány",
+    "min-battles": "{value} csaták",
+    "you-meet": "Megfelelsz nekik.",
+    "you-miss": "Még nem felelsz meg nekik."
+  }
 }

@@ -13,5 +13,19 @@
   "median-wr": "Medyan WR",
   "apply": "Katılma isteği gönder",
   "apply-tip": "Başvurunun gönderildiği Wargaming portalındaki klan sayfasını açar.",
-  "median-tip": "Son 30 gün içinde en az {battles} savaş gerçekleştiren aktif klan üyelerinin medyanı. Klanın kendi sayfası, savaşlara göre ağırlıklandırılmış tüm kadronun ortalamasını gösterir, bu nedenle değerler farklıdır."
+  "median-tip": "Son 30 gün içinde en az {battles} savaş gerçekleştiren aktif klan üyelerinin medyanı. Klanın kendi sayfası, savaşlara göre ağırlıklandırılmış tüm kadronun ortalamasını gösterir, bu nedenle değerler farklıdır.",
+  "join": {
+    "closed": "Acemi alımı kapalı",
+    "policy": {
+      "open": "Acemi alımı açık: klanın gereksinimlerini karşılayan bir başvuru kabul edilir.",
+      "restricted": "Klanın subayları her başvuruyu değerlendirir.",
+      "closed": "Acemi alımı kapalı: klan yalnızca davet ettiği oyuncuları alır."
+    },
+    "minimums": "Gereksinimler: {list}.",
+    "no-minimums": "Gereksinim yok.",
+    "min-winrate": "{value} kazanma oranı",
+    "min-battles": "{value} savaş",
+    "you-meet": "Gereksinimleri karşılıyorsun.",
+    "you-miss": "Gereksinimleri henüz karşılamıyorsun."
+  }
 }

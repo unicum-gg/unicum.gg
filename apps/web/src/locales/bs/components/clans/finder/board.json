@@ -13,5 +13,19 @@
   "median-wr": "Medijana WR",
   "apply": "Zahtjev za pridruživanje",
   "apply-tip": "Otvara stranicu klana na portalu Wargaming, gdje se prijava šalje.",
-  "median-tip": "Medijana aktivnih članova klana, onih sa najmanje {battles} bitki u posljednjih 30 dana. Vlastita stranica klana prikazuje prosjek cijelog sastava, ponderisan prema broju bitki, pa se njegove brojke razlikuju."
+  "median-tip": "Medijana aktivnih članova klana, onih sa najmanje {battles} bitki u posljednjih 30 dana. Vlastita stranica klana prikazuje prosjek cijelog sastava, ponderisan prema broju bitki, pa se njegove brojke razlikuju.",
+  "join": {
+    "closed": "Zatvoreno za regrutaciju",
+    "policy": {
+      "open": "Otvoren je prijem u klan: prihvata se prijava koja ispunjava zahtjeve klana.",
+      "restricted": "Ograničena regrutacija: oficiri klana odlučuju o svakoj prijavi.",
+      "closed": "Zatvoreno za regrutaciju: klan uzima samo igrače koje pozove."
+    },
+    "minimums": "Zahtjevi: {list}.",
+    "no-minimums": "Nema zahtjeva.",
+    "min-winrate": "Postotak pobjeda: {value}",
+    "min-battles": "Bitke: {value}",
+    "you-meet": "Ispunjavate ih.",
+    "you-miss": "Još ih ne ispunjavate."
+  }
 }

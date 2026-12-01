@@ -13,5 +13,19 @@
   "median-wr": "WR médian",
   "apply": "Demander à rejoindre",
   "apply-tip": "Ouvre la page du clan sur le portail Wargaming, où la candidature est envoyée.",
-  "median-tip": "Médiane des membres actifs du clan, c’est-à-dire ceux qui ont livré au moins {battles} batailles au cours des 30 derniers jours. La page du clan affiche une moyenne de tout l’effectif, pondérée par le nombre de batailles, ses chiffres diffèrent donc."
+  "median-tip": "Médiane des membres actifs du clan, c’est-à-dire ceux qui ont livré au moins {battles} batailles au cours des 30 derniers jours. La page du clan affiche une moyenne de tout l’effectif, pondérée par le nombre de batailles, ses chiffres diffèrent donc.",
+  "join": {
+    "closed": "Recrutement fermé",
+    "policy": {
+      "open": "Recrutement ouvert : toute candidature remplissant les conditions du clan est acceptée.",
+      "restricted": "Les officiers du clan décident pour chaque candidature.",
+      "closed": "Recrutement fermé : le clan ne prend que les joueurs qu’il invite."
+    },
+    "minimums": "Conditions : {list}.",
+    "no-minimums": "Aucune condition.",
+    "min-winrate": "Taux de victoires : {value}",
+    "min-battles": "{value} batailles",
+    "you-meet": "Vous remplissez ces conditions.",
+    "you-miss": "Vous ne remplissez pas encore ces conditions."
+  }
 }

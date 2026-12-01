@@ -994,7 +994,9 @@
     "within": "ضمن",
     "Loading…": "جارٍ التحميل…",
     "Apply": "تطبيق",
-    "portal": "البوابة"
+    "portal": "البوابة",
+    "closed": "مغلق",
+    "requirements": "المتطلبات"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -1992,7 +1994,9 @@
     "within": "у межах",
     "Loading…": "Загрузка…",
     "Apply": "Ужыць",
-    "portal": "партал"
+    "portal": "партал",
+    "closed": "закрыты",
+    "requirements": "патрабаванні"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3208,7 +3212,9 @@
     "within": "в рамките на",
     "Loading…": "Зареждане…",
     "Apply": "Приложи",
-    "portal": "портал"
+    "portal": "портал",
+    "closed": "затворен",
+    "requirements": "изисквания"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4214,7 +4220,9 @@
     "within": "unutar",
     "Loading…": "Učitavanje…",
     "Apply": "Primijeni",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "zatvoreno",
+    "requirements": "zahtjevi"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5442,7 +5450,9 @@
     "within": "v rámci",
     "Loading…": "Načítání…",
     "Apply": "Použít",
-    "portal": "portál"
+    "portal": "portál",
+    "closed": "uzavřené",
+    "requirements": "požadavky"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6676,7 +6686,9 @@
     "within": "inden for",
     "Loading…": "Indlæser…",
     "Apply": "Anvend",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "lukket",
+    "requirements": "krav"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7903,7 +7915,9 @@
     "within": "innerhalb",
     "Loading…": "Wird geladen…",
     "Apply": "Anwenden",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "geschlossen",
+    "requirements": "anforderungen"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9136,7 +9150,9 @@
     "within": "εντός",
     "Loading…": "Φόρτωση…",
     "Apply": "Εφαρμογή",
-    "portal": "πύλη"
+    "portal": "πύλη",
+    "closed": "κλειστό",
+    "requirements": "απαιτήσεις"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10350,7 +10366,9 @@
     "within": "dentro de",
     "Loading…": "Cargando…",
     "Apply": "Aplicar",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "cerrado",
+    "requirements": "requisitos"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11588,7 +11606,9 @@
     "within": "sisällä",
     "Loading…": "Ladataan…",
     "Apply": "Käytä",
-    "portal": "portaali"
+    "portal": "portaali",
+    "closed": "suljettu",
+    "requirements": "vaatimukset"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12804,7 +12824,9 @@
     "within": "dans",
     "Loading…": "Chargement…",
     "Apply": "Appliquer",
-    "portal": "portail"
+    "portal": "portail",
+    "closed": "fermé",
+    "requirements": "conditions"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13803,7 +13825,9 @@
     "within": "के भीतर",
     "Loading…": "लोड हो रहा है…",
     "Apply": "लागू करें",
-    "portal": "पोर्टल"
+    "portal": "पोर्टल",
+    "closed": "बंद",
+    "requirements": "आवश्यकताएँ"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15034,7 +15058,9 @@
     "within": "unutar",
     "Loading…": "Učitavanje…",
     "Apply": "Primijeni",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "zatvoreno",
+    "requirements": "zahtjevi"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16267,7 +16293,9 @@
     "within": "belül",
     "Loading…": "Betöltés…",
     "Apply": "Alkalmaz",
-    "portal": "portál"
+    "portal": "portál",
+    "closed": "lezárva",
+    "requirements": "követelmények"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17496,7 +17524,9 @@
     "within": "entro",
     "Loading…": "Caricamento…",
     "Apply": "Applica",
-    "portal": "portale"
+    "portal": "portale",
+    "closed": "chiuso",
+    "requirements": "requisiti"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18732,7 +18762,9 @@
     "within": "以内",
     "Loading…": "読み込み中…",
     "Apply": "適用",
-    "portal": "ポータル"
+    "portal": "ポータル",
+    "closed": "非公開",
+    "requirements": "条件"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19731,7 +19763,9 @@
     "within": "ішінде",
     "Loading…": "Жүктелуде…",
     "Apply": "Қолдану",
-    "portal": "портал"
+    "portal": "портал",
+    "closed": "жабық",
+    "requirements": "талаптар"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -20971,7 +21005,9 @@
     "within": "이내",
     "Loading…": "로드 중…",
     "Apply": "적용",
-    "portal": "포털"
+    "portal": "포털",
+    "closed": "닫힘",
+    "requirements": "요구 조건"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22207,7 +22243,9 @@
     "within": "per",
     "Loading…": "Kraunama…",
     "Apply": "Taikyti",
-    "portal": "portalas"
+    "portal": "portalas",
+    "closed": "uždaryta",
+    "requirements": "reikalavimai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23430,7 +23468,9 @@
     "within": "ietvaros",
     "Loading…": "Notiek ielāde…",
     "Apply": "Lietot",
-    "portal": "portāls"
+    "portal": "portāls",
+    "closed": "slēgts",
+    "requirements": "prasības"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24668,7 +24708,9 @@
     "within": "binnen",
     "Loading…": "Laden…",
     "Apply": "Toepassen",
-    "portal": "portaal"
+    "portal": "portaal",
+    "closed": "gesloten",
+    "requirements": "vereisten"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -25897,7 +25939,9 @@
     "within": "innenfor",
     "Loading…": "Laster inn…",
     "Apply": "Bruk",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "lukket",
+    "requirements": "krav"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27123,7 +27167,9 @@
     "within": "w ciągu",
     "Loading…": "Ładowanie…",
     "Apply": "Zastosuj",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "zamknięte",
+    "requirements": "wymagania"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28342,7 +28388,9 @@
     "within": "dentro de",
     "Loading…": "Carregando…",
     "Apply": "Aplicar",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "fechado",
+    "requirements": "requisitos"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29562,7 +29610,9 @@
     "within": "în",
     "Loading…": "Se încarcă…",
     "Apply": "Aplică",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "închis",
+    "requirements": "cerințe"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -30770,7 +30820,9 @@
     "within": "в пределах",
     "Loading…": "Загрузка…",
     "Apply": "Применить",
-    "portal": "портал"
+    "portal": "портал",
+    "closed": "закрыто",
+    "requirements": "требования"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -31772,7 +31824,9 @@
     "within": "znotraj",
     "Loading…": "Nalaganje…",
     "Apply": "Uporabi",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "uzavreté",
+    "requirements": "požiadavky"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -33005,7 +33059,9 @@
     "within": "у оквиру",
     "Loading…": "Учитавање…",
     "Apply": "Primeni",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "zatvoreno",
+    "requirements": "uslovi"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34244,7 +34300,9 @@
     "within": "inom",
     "Loading…": "Läser in…",
     "Apply": "Tillämpa",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "stängd",
+    "requirements": "krav"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35478,7 +35536,9 @@
     "within": "ภายใน",
     "Loading…": "กำลังโหลด…",
     "Apply": "นำไปใช้",
-    "portal": "พอร์ทัล"
+    "portal": "พอร์ทัล",
+    "closed": "ปิดแล้ว",
+    "requirements": "ข้อกำหนด"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36479,7 +36539,9 @@
     "within": "sa loob",
     "Loading…": "Naglo-load…",
     "Apply": "Ilapat",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "sarado",
+    "requirements": "mga kinakailangan"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -37710,7 +37772,9 @@
     "within": "içinde",
     "Loading…": "Yükleniyor…",
     "Apply": "Uygula",
-    "portal": "portal"
+    "portal": "portal",
+    "closed": "kapalı",
+    "requirements": "gereksinimler"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -38933,7 +38997,9 @@
     "within": "у межах",
     "Loading…": "Завантаження…",
     "Apply": "Застосувати",
-    "portal": "портал"
+    "portal": "портал",
+    "closed": "закрито",
+    "requirements": "вимоги"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40145,7 +40211,9 @@
     "within": "trong vòng",
     "Loading…": "Đang tải…",
     "Apply": "Áp dụng",
-    "portal": "cổng thông tin"
+    "portal": "cổng thông tin",
+    "closed": "đã đóng",
+    "requirements": "yêu cầu"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41379,6 +41447,8 @@
     "within": "以内",
     "Loading…": "加载中…",
     "Apply": "应用",
-    "portal": "门户"
+    "portal": "门户",
+    "closed": "已关闭",
+    "requirements": "要求"
   }
 }

@@ -13,5 +13,19 @@
   "median-wr": "Mediaan WR",
   "apply": "Verzoek om deel te nemen",
   "apply-tip": "Opent de pagina van de clan op het Wargaming-portaal, waar de aanvraag wordt verzonden.",
-  "median-tip": "De mediaan van de actieve leden van de clan, die minstens {battles} gevechten hebben gevoerd in de afgelopen 30 dagen. De eigen pagina van de clan toont een gemiddelde van de gehele selectie, gewogen op basis van gevechten, dus de cijfers verschillen."
+  "median-tip": "De mediaan van de actieve leden van de clan, die minstens {battles} gevechten hebben gevoerd in de afgelopen 30 dagen. De eigen pagina van de clan toont een gemiddelde van de gehele selectie, gewogen op basis van gevechten, dus de cijfers verschillen.",
+  "join": {
+    "closed": "Werving gesloten",
+    "policy": {
+      "open": "Werving open: een aanvraag die aan de vereisten van de clan voldoet, wordt geaccepteerd.",
+      "restricted": "De officieren van de clan beslissen over elke aanvraag.",
+      "closed": "Werving gesloten: de clan neemt alleen spelers aan die de clan uitnodigt."
+    },
+    "minimums": "Vereisten: {list}.",
+    "no-minimums": "Geen vereisten.",
+    "min-winrate": "{value} winstpercentage",
+    "min-battles": "{value} gevechten",
+    "you-meet": "Je voldoet eraan.",
+    "you-miss": "Je voldoet er nog niet aan."
+  }
 }

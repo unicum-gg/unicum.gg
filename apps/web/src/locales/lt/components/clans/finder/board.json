@@ -13,5 +13,19 @@
   "median-wr": "WR mediana",
   "apply": "Prašymas prisijungti",
   "apply-tip": "Atidaro klano puslapį Wargaming portale, kuriame išsiunčiama paraiška.",
-  "median-tip": "Klano aktyvių narių mediana, tų, kurie per pastarąsias 30 dienų sužaidė bent {battles} mūšių. Klano puslapyje rodomas visos sudėties vidurkis, svertinis pagal mūšių skaičių, todėl jo rodikliai skiriasi."
+  "median-tip": "Klano aktyvių narių mediana, tų, kurie per pastarąsias 30 dienų sužaidė bent {battles} mūšių. Klano puslapyje rodomas visos sudėties vidurkis, svertinis pagal mūšių skaičių, todėl jo rodikliai skiriasi.",
+  "join": {
+    "closed": "Naujokų paieška uždaryta",
+    "policy": {
+      "open": "Naujokų paieška atidaryta: priimama paraiška, atitinkanti klano reikalavimus.",
+      "restricted": "Klano pareigūnai sprendžia dėl kiekvienos paraiškos.",
+      "closed": "Naujokų paieška uždaryta: klanas priima tik savo pakviestus žaidėjus."
+    },
+    "minimums": "Reikalavimai: {list}.",
+    "no-minimums": "Reikalavimų nėra.",
+    "min-winrate": "Pergalės rodiklis: {value}",
+    "min-battles": "Mūšiai: {value}",
+    "you-meet": "Jūs atitinkate reikalavimus.",
+    "you-miss": "Kol kas neatitinkate reikalavimų."
+  }
 }

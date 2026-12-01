@@ -13,5 +13,19 @@
   "median-wr": "Medyan ng WR",
   "apply": "Humiling na sumali",
   "apply-tip": "Binubuksan ang pahina ng klano sa portal ng Wargaming, kung saan ipinadala ang aplikasyon.",
-  "median-tip": "Ang medyan ng mga miyembro ng klano na aktibo, mga iyon na may hindi bababa sa {battles} mga laban sa nakalipas na 30 araw. Ang sariling pahina ng klano ay nagpapakita ng karaniwang bilang ng buong talaan na tinimbang ayon sa mga laban, kaya naiiba ang mga bilang nito."
+  "median-tip": "Ang medyan ng mga miyembro ng klano na aktibo, mga iyon na may hindi bababa sa {battles} mga laban sa nakalipas na 30 araw. Ang sariling pahina ng klano ay nagpapakita ng karaniwang bilang ng buong talaan na tinimbang ayon sa mga laban, kaya naiiba ang mga bilang nito.",
+  "join": {
+    "closed": "Sarado ang rekrutment",
+    "policy": {
+      "open": "Bukas ang rekrutment: tinatanggap ang mga aplikasyon na nakakatugon sa mga kinakailangan ng klano.",
+      "restricted": "Ang mga opisyal ng klano ang nagpapasya sa bawat aplikasyon.",
+      "closed": "Sarado ang rekrutment: tinatanggap lamang ng klano ang mga manlalarong iniimbitahan nito."
+    },
+    "minimums": "Mga kinakailangan: {list}.",
+    "no-minimums": "Walang mga kinakailangan.",
+    "min-winrate": "{value} rate ng panalo",
+    "min-battles": "{value} mga laban",
+    "you-meet": "Natutugunan mo ang mga ito.",
+    "you-miss": "Hindi mo pa natutugunan ang mga ito."
+  }
 }

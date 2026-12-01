@@ -13,5 +13,19 @@
   "median-wr": "WR mediană",
   "apply": "Solicită alăturarea",
   "apply-tip": "Deschide pagina clanului pe portalul Wargaming, unde este trimisă cererea.",
-  "median-tip": "Mediana membrilor activi ai clanului, aceia cu cel puțin {battles} bătălii în ultimele 30 de zile. Pagina clanului afișează o medie a întregii liste, ponderată în funcție de bătălii, astfel că cifrele sale diferă."
+  "median-tip": "Mediana membrilor activi ai clanului, aceia cu cel puțin {battles} bătălii în ultimele 30 de zile. Pagina clanului afișează o medie a întregii liste, ponderată în funcție de bătălii, astfel că cifrele sale diferă.",
+  "join": {
+    "closed": "Recrutare închisă",
+    "policy": {
+      "open": "Recrutare deschisă: este acceptată o cerere care îndeplinește cerințele clanului.",
+      "restricted": "Ofițerii clanului decid asupra fiecărei cereri.",
+      "closed": "Recrutare închisă: clanul acceptă doar jucătorii pe care îi invită."
+    },
+    "minimums": "Cerințe: {list}.",
+    "no-minimums": "Nu există cerințe.",
+    "min-winrate": "Rată de câștig: {value}",
+    "min-battles": "{value} bătălii",
+    "you-meet": "Le îndeplinești.",
+    "you-miss": "Încă nu le îndeplinești."
+  }
 }

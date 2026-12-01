@@ -13,5 +13,19 @@
   "median-wr": "Mediana WR",
   "apply": "Žiadosť o pridruženie",
   "apply-tip": "Odpre stran klana na portalu Wargaming, kjer se pošlje prijava.",
-  "median-tip": "Mediana aktivnych členov klanu, teda tých, ktorí odohrali aspoň {battles} bitky za posledných 30 dni. Vlastná stránka klanu zobrazuje povprečno celej zostavy vážené podľa bitky, preto sa jeho podatki líšia."
+  "median-tip": "Mediana aktivnych členov klanu, teda tých, ktorí odohrali aspoň {battles} bitky za posledných 30 dni. Vlastná stránka klanu zobrazuje povprečno celej zostavy vážené podľa bitky, preto sa jeho podatki líšia.",
+  "join": {
+    "closed": "Nábor: uzavreté",
+    "policy": {
+      "open": "Nábor je otvorený: prijíma sa žiadosť, ktorá spĺňa požiadavky klanu.",
+      "restricted": "O každej žiadosti rozhodujú dôstojníci klanu.",
+      "closed": "Nábor: uzavreté, klan prijíma iba hráčov, ktorých pozve."
+    },
+    "minimums": "Požiadavky: {list}.",
+    "no-minimums": "Žiadne požiadavky.",
+    "min-winrate": "Miera výhier: {value}",
+    "min-battles": "Bitky: {value}",
+    "you-meet": "Spĺňate ich.",
+    "you-miss": "Zatiaľ ich nespĺňate."
+  }
 }

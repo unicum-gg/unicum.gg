@@ -13,5 +13,19 @@
   "median-wr": "Mediana WR",
   "apply": "Poproś o dołączenie",
   "apply-tip": "Otwórz stronę klanu w portalu Wargaming, gdzie wysłano zgłoszenie.",
-  "median-tip": "Mediana aktywnych członków klanu, czyli tych, którzy rozegrali co najmniej {battles} bitew w ciągu ostatnich 30 dni. Strona klanu pokazuje średnią całego składu ważoną liczbą bitew, dlatego statystyki się różnią."
+  "median-tip": "Mediana aktywnych członków klanu, czyli tych, którzy rozegrali co najmniej {battles} bitew w ciągu ostatnich 30 dni. Strona klanu pokazuje średnią całego składu ważoną liczbą bitew, dlatego statystyki się różnią.",
+  "join": {
+    "closed": "Rekrutacja: zamknięte",
+    "policy": {
+      "open": "Rekrutacja: otwórz. Akceptowane jest zgłoszenie spełniające wymagania klanu.",
+      "restricted": "Oficerowie klanu decydują o każdym zgłoszeniu.",
+      "closed": "Rekrutacja: zamknięte. Klan przyjmuje tylko zaproszonych graczy."
+    },
+    "minimums": "Wymagania: {list}.",
+    "no-minimums": "Nie ma wymagań.",
+    "min-winrate": "Współczynnik zwycięstw: {value}",
+    "min-battles": "Bitwy: {value}",
+    "you-meet": "Spełniasz je.",
+    "you-miss": "Nie spełniasz ich jeszcze."
+  }
 }

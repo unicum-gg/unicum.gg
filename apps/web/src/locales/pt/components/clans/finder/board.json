@@ -13,5 +13,19 @@
   "median-wr": "Mediana de WR",
   "apply": "Solicitar para entrar",
   "apply-tip": "Abre a página do clã no portal da Wargaming, onde o pedido é enviado.",
-  "median-tip": "A mediana dos membros com status ativo do clã, esses com pelo menos {battles} batalhas nos últimos 30 dias. A página do próprio clã mostra um valor médio da lista inteira, ponderado pelas batalhas, por isso os valores diferem."
+  "median-tip": "A mediana dos membros com status ativo do clã, esses com pelo menos {battles} batalhas nos últimos 30 dias. A página do próprio clã mostra um valor médio da lista inteira, ponderado pelas batalhas, por isso os valores diferem.",
+  "join": {
+    "closed": "Recrutamento fechado",
+    "policy": {
+      "open": "Recrutamento aberto: uma candidatura que atende aos requisitos do clã é aceita.",
+      "restricted": "Os oficiais do clã decidem sobre cada candidatura.",
+      "closed": "Recrutamento fechado: o clã leva apenas os jogadores que convida."
+    },
+    "minimums": "Requisitos: {list}.",
+    "no-minimums": "Não há requisitos.",
+    "min-winrate": "{value} de taxa de vitórias",
+    "min-battles": "{value} batalhas",
+    "you-meet": "Você atende a esses requisitos.",
+    "you-miss": "Você ainda não atende a esses requisitos."
+  }
 }

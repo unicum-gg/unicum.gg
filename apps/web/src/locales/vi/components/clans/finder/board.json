@@ -13,5 +13,19 @@
   "median-wr": "WR trung vị",
   "apply": "Yêu cầu tham gia",
   "apply-tip": "Mở trang của Clan trên cổng thông tin Wargaming, nơi bạn đã gửi đơn đăng ký.",
-  "median-tip": "Trung vị của các thành viên đang hoạt động của Clan, những người có ít nhất {battles} trận đấu trong 30 ngày qua. Trang riêng của Clan hiển thị mức trung bình của toàn bộ danh sách, có trọng số theo số trận đấu, nên các số liệu khác nhau."
+  "median-tip": "Trung vị của các thành viên đang hoạt động của Clan, những người có ít nhất {battles} trận đấu trong 30 ngày qua. Trang riêng của Clan hiển thị mức trung bình của toàn bộ danh sách, có trọng số theo số trận đấu, nên các số liệu khác nhau.",
+  "join": {
+    "closed": "Tuyển tân binh đã đóng",
+    "policy": {
+      "open": "Tuyển tân binh mở: đơn đăng ký đáp ứng yêu cầu của Clan sẽ được chấp nhận.",
+      "restricted": "Cán bộ Clan quyết định về mọi đơn đăng ký.",
+      "closed": "Tuyển tân binh đã đóng: Clan chỉ tiếp nhận người chơi được mời."
+    },
+    "minimums": "Yêu cầu: {list}.",
+    "no-minimums": "Không có yêu cầu.",
+    "min-winrate": "Tỷ lệ thắng {value}",
+    "min-battles": "{value} trận đấu",
+    "you-meet": "Bạn đáp ứng các yêu cầu này.",
+    "you-miss": "Bạn chưa đáp ứng các yêu cầu này."
+  }
 }

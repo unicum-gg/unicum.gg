@@ -13,5 +13,19 @@
   "median-wr": "Medián WR",
   "apply": "Žádost o připojení",
   "apply-tip": "Otevře stránku klanu na portálu Wargaming, kde se odesílá přihláška.",
-  "median-tip": "Medián aktivních členů klanu, tedy těch, kteří mají za posledních 30 dní alespoň {battles} bitev. Vlastní stránka klanu zobrazuje průměr celé soupisky vážený podle bitev, takže se jeho údaje liší."
+  "median-tip": "Medián aktivních členů klanu, tedy těch, kteří mají za posledních 30 dní alespoň {battles} bitev. Vlastní stránka klanu zobrazuje průměr celé soupisky vážený podle bitev, takže se jeho údaje liší.",
+  "join": {
+    "closed": "Nábor: uzavřené",
+    "policy": {
+      "open": "Nábor otevřený: žádost splňující požadavky klanu je přijata.",
+      "restricted": "Důstojníci klanu rozhodují o každé žádosti.",
+      "closed": "Nábor: uzavřené. Klan přijímá pouze hráče, které pozve."
+    },
+    "minimums": "Požadavky: {list}.",
+    "no-minimums": "Žádné požadavky.",
+    "min-winrate": "Procento vítězství: {value}",
+    "min-battles": "Bitvy: {value}",
+    "you-meet": "Splňujete je.",
+    "you-miss": "Zatím je nesplňujete."
+  }
 }

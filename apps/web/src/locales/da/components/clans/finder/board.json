@@ -13,5 +13,19 @@
   "median-wr": "Median for WR",
   "apply": "Anmod om at deltage",
   "apply-tip": "Åbner klanens side på Wargaming-portalen, hvor ansøgningen bliver sendt.",
-  "median-tip": "Median for klanens aktive medlemmer, de med mindst {battles} kampe i de seneste 30 dage. Klanens egen side viser et gennemsnit for hele holdopstillingen, vægtet efter kampe, så dens tal er forskellige."
+  "median-tip": "Median for klanens aktive medlemmer, de med mindst {battles} kampe i de seneste 30 dage. Klanens egen side viser et gennemsnit for hele holdopstillingen, vægtet efter kampe, så dens tal er forskellige.",
+  "join": {
+    "closed": "Rekruttering lukket",
+    "policy": {
+      "open": "Rekruttering åben: En ansøgning, der opfylder klanens krav, accepteres.",
+      "restricted": "Klanens officerer træffer afgørelse om hver ansøgning.",
+      "closed": "Rekruttering lukket: Klanen optager kun spillere, den inviterer."
+    },
+    "minimums": "Krav: {list}.",
+    "no-minimums": "Ingen krav.",
+    "min-winrate": "{value} vindrate",
+    "min-battles": "{value} kampe",
+    "you-meet": "Du opfylder dem.",
+    "you-miss": "Du opfylder dem ikke endnu."
+  }
 }
