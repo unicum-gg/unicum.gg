@@ -49,10 +49,29 @@ export type Partner = {
    */
   source?: string;
   medium?: string;
+  /**
+   * Where the link lands, when the creator's own profile is the wrong answer.
+   *
+   * The default below sends a viewer to the page of the person who sent them,
+   * on the reasoning that a filled profile demonstrates the site where an
+   * empty catalogue does not. Remi_iD asked for his to be the site instead,
+   * and the reason generalises further than the exception does: a creator
+   * announces the SITE, so landing on their own page reads to their audience
+   * as them promoting themselves, which is the one thing an announcement must
+   * not do. It stays per person rather than becoming the default because
+   * nobody else has said it, and the demonstration argument is still true.
+   *
+   * His is `/fr` rather than the language-neutral path for a reason that is
+   * his and not ours: he chose that URL himself in September and said why,
+   * his community is almost entirely francophone. Negotiating the language
+   * would be right in general and would serve a French speaker whose browser
+   * is in English the wrong page.
+   */
+  destination?: string;
 };
 
 export const PARTNERS: Partner[] = [
-  { slug: "remi", region: "eu", nickname: "Remi_iD" },
+  { slug: "remi", region: "eu", nickname: "Remi_iD", destination: "/fr" },
   { slug: "ophacker", region: "na", nickname: "O_P_Hacker" },
   { slug: "orzanel", region: "eu", nickname: "Orzanel" },
   { slug: "kajzoo", region: "eu", nickname: "_kajzoo_" },
@@ -74,9 +93,10 @@ export const PARTNER_BY_PATH = new Map<string, Partner>(
 /**
  * Where a vanity URL lands, with the attribution the visit carries.
  *
- * Language-neutral on purpose: the destination carries no locale prefix, so a
- * viewer lands in whatever language the site negotiates for them rather than in
- * the creator's. Their audience is not necessarily francophone.
+ * Language-neutral by default on purpose: the destination carries no locale
+ * prefix, so a viewer lands in whatever language the site negotiates for them
+ * rather than in the creator's. Their audience is not necessarily francophone.
+ * A creator who knows theirs is can say so through `destination`.
  *
  * The UTM parameters are kept now that the redirect counts its own hits,
  * because they answer a question the counter cannot: the counter says how many
@@ -88,7 +108,8 @@ export function partnerDestination(partner: Partner): {
   utm: Record<string, string>;
 } {
   return {
-    pathname: `/${partner.region}/players/${partner.nickname}`,
+    pathname:
+      partner.destination ?? `/${partner.region}/players/${partner.nickname}`,
     utm: {
       utm_source: partner.source ?? "twitch",
       utm_medium: partner.medium ?? "overlay",
