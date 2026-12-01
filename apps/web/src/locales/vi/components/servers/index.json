@@ -8,5 +8,5 @@
   "wargaming-names-a-region-s": "Wargaming đặt tên cho các cụm đầu tiên của một khu vực và để phần còn lại là mã định danh, vì vậy 203 được hiển thị là EU3, tiếp tục cách đánh số riêng của khu vực. Mã định danh là thứ chúng tôi ghi nhận và là thông tin tên hiển thị khi di chuột, đồng thời cũng là cơ sở của nhãn. Đánh số các cụm theo mức độ bận rộn sẽ khiến tên máy chủ thay đổi mỗi khi hai cụm đổi vị trí. Một máy chủ không xuất hiện trong mẫu là máy chủ hoàn toàn không được báo cáo, không đồng nghĩa với không có người chơi.",
   "we-record-it": "Wargaming công bố số người chơi trên mỗi máy chủ theo thời điểm hiện tại và không lưu lịch sử, nên mọi con số sau phút hiện tại đều do chúng tôi tự ghi nhận, mỗi năm phút một lần.",
   "where-battles-are-fought": "Các trận đấu {label} diễn ra ở đâu",
-  "who-plays-on": "Ai chơi trên {label}: tỷ lệ thắng và các chỉ số đánh giá trên máy chủ được phân bổ như thế nào, và còn bao nhiêu người trong số đó vẫn xuất hiện."
+  "who-plays-on": "Ai chơi trên {label}: tỷ lệ thắng và các chỉ số đánh giá trên máy chủ được phân bổ như thế nào, và còn bao nhiêu lượt chơi được ghi nhận."
 }

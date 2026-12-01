@@ -8,5 +8,5 @@
   "wargaming-names-a-region-s": "Wargaming navngiver en regions første klynger og lader resten stå som nøgne identifikatorer, så 203 vises som EU3 og fortsætter regionens egen nummerering. Identifikatoren er det, vi registrerer, og det, hvert navn afslører ved mouseover. Den følger også etiketten. Hvis klyngerne blev nummereret efter, hvor travle de er, ville et navn flytte fra den ene server til den anden, når to af dem byttede plads. En server, der mangler i en stikprøve, blev slet ikke rapporteret, hvilket ikke er det samme som tom.",
   "we-record-it": "Wargaming offentliggør hver servers spillerantal som et øjeblikstal og gemmer ingen historik over det, så hvert tal efter det aktuelle minut er et, vi selv har registreret hvert femte minut.",
   "where-battles-are-fought": "Hvor {label}-kampe spilles",
-  "who-plays-on": "Hvem spiller på {label}: sådan fordeler serverens sejrsprocenter og vurderinger sig, og hvor meget af det der stadig dukker op."
+  "who-plays-on": "Hvem spiller på {label}: sådan er serverens sejrsbedømmelser og vurderinger fordelt, og hvor meget af det der stadig dukker op."
 }

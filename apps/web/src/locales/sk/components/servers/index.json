@@ -8,5 +8,5 @@
   "wargaming-names-a-region-s": "Wargaming pomenúva prvé klastre v regióne a ostatným ponecháva len samotné identifikátory, takže 203 sa zobrazuje ako EU3 a pokračuje tak vo vlastnom číslovaní regiónu. Zaznamenávame identifikátor, ktorý sa tiež zobrazí pri umiestnení kurzora na každý názov a podľa ktorého sa tvorí označenie. Číslovanie klastrov podľa ich vyťaženosti by pri každej zmene poradia presunulo názov z jedného servera na druhý. Ak server vo vzorke chýba, znamená to, že vôbec nebol nahlásený, čo nie je to isté ako nulový počet hráčov.",
   "we-record-it": "Wargaming zverejňuje počet hráčov na každom serveri len ako aktuálnu hodnotu a neuchováva jeho históriu, takže všetky údaje okrem tých za aktuálnu minútu sme každých päť minút zaznamenávali sami.",
   "where-battles-are-fought": "Kde sa odohrávajú bitky v regióne {label}",
-  "who-plays-on": "Kto hrá na serveri {label}: ako sú rozložené miery víťazstiev a hodnotenia servera a koľko hráčov sa na ňom ešte objavuje."
+  "who-plays-on": "Kdo igra na {label}: kako so porazdeljene mere zmag in hodnotenia strežnika ter koliko tega se še vedno pojavlja."
 }

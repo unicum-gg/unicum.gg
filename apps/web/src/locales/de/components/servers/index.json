@@ -8,5 +8,5 @@
   "wargaming-names-a-region-s": "Wargaming benennt die ersten Cluster einer Region und belässt die übrigen bei reinen Kennungen. Daher wird 203 als EU3 angezeigt und führt so die regionseigene Nummerierung fort. Wir zeichnen die Kennung auf, und beim Darüberfahren mit der Maus zeigt jeder Name diese Kennung an. Auch die Bezeichnung richtet sich danach: Würden die Cluster nach Auslastung nummeriert, würde ein Name jedes Mal von einem Server zum anderen wechseln, wenn zwei ihre Plätze tauschen. Ein Server, der in einer Stichprobe fehlt, wurde überhaupt nicht gemeldet, was nicht dasselbe ist wie leer.",
   "we-record-it": "Wargaming veröffentlicht die Spielerzahl jedes Servers nur als Momentaufnahme und speichert keinen Verlauf. Daher wurde jeder Wert, der älter als die aktuelle Minute ist, von uns selbst im Fünf-Minuten-Takt aufgezeichnet.",
   "where-battles-are-fought": "Wo Gefechte auf {label} ausgetragen werden",
-  "who-plays-on": "Wer spielt auf {label}: wie die Siegesrate und die Wertungen des Servers verteilt sind und wie viel davon noch auftaucht."
+  "who-plays-on": "Wer spielt auf {label}: wie sich Siegraten und Wertungen des Servers verteilen und wie viel davon noch auftaucht."
 }

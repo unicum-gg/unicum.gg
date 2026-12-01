@@ -8,5 +8,5 @@
   "wargaming-names-a-region-s": "Wargaming nimeää alueen ensimmäiset klusterit ja jättää loput pelkiksi tunnisteiksi. Siksi 203 näkyy muodossa EU3 alueen oman numeroinnin mukaisesti. Tunniste on se, minkä tallennamme, ja nimi näkyy osoittamalla. Myös nimiö seuraa tunnistetta, koska klustereiden numeroiminen kiireisyyden mukaan siirtäisi nimen palvelimelta toiselle aina, kun kaksi niistä vaihtaisi paikkaa. Näytteestä puuttuvaa palvelinta ei ilmoitettu lainkaan, mikä ei tarkoita samaa kuin tyhjä palvelin.",
   "we-record-it": "Wargaming julkaisee kunkin palvelimen pelaajamäärän hetkellisenä arvona eikä säilytä siitä historiaa. Siksi jokainen nykyhetkeä myöhempi luku on meidän itse tallentamamme, viiden minuutin välein.",
   "where-battles-are-fought": "Missä {label}-taistelut käydään",
-  "who-plays-on": "Ketkä pelaavat palvelimella {label}: miten palvelimen voittoarviot ja arvosanat jakautuvat ja kuinka paljon siitä näkyy edelleen."
+  "who-plays-on": "Kuka pelaa palvelimella {label}: miten palvelimen voittoarviot ja arvosanat jakautuvat ja kuinka paljon siitä edelleen näkyy."
 }

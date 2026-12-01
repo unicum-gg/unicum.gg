@@ -8,5 +8,5 @@
   "wargaming-names-a-region-s": "Wargaming namnger de första klustren i en region och lämnar resten som rena identifierare, så 203 visas som EU3 och fortsätter därmed regionens egen numrering. Identifieraren är det vi registrerar och det som varje namn visar när man håller muspekaren över det, och det är också identifieraren som etiketten följer. Att numrera klustren efter antalet spelare skulle flytta ett namn från en Server till en annan varje gång två av dem bytte plats. En Server som saknades i en mätning rapporterades inte alls, vilket inte är samma sak som att den var tom.",
   "we-record-it": "Serverbefolkning publiceras av Wargaming som ett separat ögonblicksvärde för varje Server, och ingen historik sparas, så varje värde före den aktuella minuten har vi själva registrerat, var femte minut.",
   "where-battles-are-fought": "Strider i {label}: var de utkämpas",
-  "who-plays-on": "Vilka spelar på {label}: hur serverns segergrader och betyg är fördelade, och hur mycket av det som fortfarande dyker upp."
+  "who-plays-on": "Vilka spelar på {label}: hur serverns vinstgrader och betyg är fördelade, och hur mycket av det som fortfarande dyker upp."
 }

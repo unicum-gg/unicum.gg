@@ -8,5 +8,5 @@
   "wargaming-names-a-region-s": "Wargaming imenuje prve klastere regije, a ostale ostavlja kao gole identifikatore, pa se 203 prikazuje kao EU3, nastavljajući vlastito numeriranje regije. Identifikator je ono što bilježimo i što svako ime otkriva pri prelasku pokazivača, a on određuje i naziv. Numeriranje klastera prema njihovoj opterećenosti premjestilo bi naziv s jednog poslužitelja na drugi svaki put kada bi zamijenili mjesta. Poslužitelj koji nedostaje u uzorku uopće nije bio prijavljen, što nije isto što i prazan poslužitelj.",
   "we-record-it": "Wargaming objavljuje populaciju svakog poslužitelja kao trenutačnu vrijednost i ne čuva njezinu povijest, pa smo svaku brojku stariju od trenutačne minute zabilježili sami, svakih pet minuta.",
   "where-battles-are-fought": "Gdje se vode bitke {label}",
-  "who-plays-on": "Tko igra na poslužitelju {label}: kako su raspoređene stope pobjeda i ocjene te koliko se igrača još uvijek pojavljuje."
+  "who-plays-on": "Tko igra na {label}: kako su raspoređene stope pobjeda i ocjene na poslužitelju te koliko se toga još uvijek prikazuje."
 }
