@@ -11,7 +11,7 @@
   "empty": "Bu filtreyle eşleşen klan yok.",
   "median-rating": "Medyan {metric}",
   "median-wr": "Medyan WR",
-  "apply": "Katılmak için Uygula",
+  "apply": "Katılma isteği gönder",
   "apply-tip": "Başvurunun gönderildiği Wargaming portalındaki klan sayfasını açar.",
   "median-tip": "Son 30 gün içinde en az {battles} savaş gerçekleştiren aktif klan üyelerinin medyanı. Klanın kendi sayfası, savaşlara göre ağırlıklandırılmış tüm kadronun ortalamasını gösterir, bu nedenle değerler farklıdır."
 }

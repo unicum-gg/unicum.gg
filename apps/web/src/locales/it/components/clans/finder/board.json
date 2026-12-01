@@ -11,7 +11,7 @@
   "empty": "Nessun clan corrisponde a questo filtro.",
   "median-rating": "Mediana {metric}",
   "median-wr": "WR mediano",
-  "apply": "Applica per unirti",
+  "apply": "Richiedi di unirti",
   "apply-tip": "Apre la pagina del clan sul portale Wargaming, dove viene inviata la candidatura.",
   "median-tip": "La mediana dei membri attivi del clan, quelli con almeno {battles} battaglie negli ultimi 30 giorni. La pagina del clan mostra la media dell’intero elenco, ponderata in base alle battaglie, quindi i valori differiscono."
 }
