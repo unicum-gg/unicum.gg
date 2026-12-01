@@ -11,5 +11,7 @@
   "empty": "Neviens klans neatbilst šim filtram.",
   "median-rating": "Mediāna {metric}",
   "median-wr": "WR mediāna",
+  "apply": "Lietot",
+  "apply-tip": "Atver klana lapu Wargaming portālā, kur tiek nosūtīts pieteikums.",
   "median-tip": "Klana aktīvo biedru, proti, to, kuriem pēdējās 30 dienās ir vismaz {battles} kaujas, mediāna. Klana lapa rāda visa sastāva vidējo, kas svērts pēc kauju skaita, tāpēc tā rādītāji atšķiras."
 }

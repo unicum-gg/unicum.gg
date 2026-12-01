@@ -11,5 +11,7 @@
   "empty": "Aucun clan ne correspond à ce filtre.",
   "median-rating": "Médiane {metric}",
   "median-wr": "WR médian",
+  "apply": "Appliquer",
+  "apply-tip": "Ouvre la page du clan sur le portail Wargaming, où la candidature est envoyée.",
   "median-tip": "Médiane des membres actifs du clan, c’est-à-dire ceux qui ont livré au moins {battles} batailles au cours des 30 derniers jours. La page du clan affiche une moyenne de tout l’effectif, pondérée par le nombre de batailles, ses chiffres diffèrent donc."
 }

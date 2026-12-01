@@ -992,7 +992,9 @@
     "room": "مساحة",
     "whether": "ما إذا كان",
     "within": "ضمن",
-    "Loading…": "جارٍ التحميل…"
+    "Loading…": "جارٍ التحميل…",
+    "Apply": "تطبيق",
+    "portal": "البوابة"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -1988,7 +1990,9 @@
     "room": "месца",
     "whether": "ці",
     "within": "у межах",
-    "Loading…": "Загрузка…"
+    "Loading…": "Загрузка…",
+    "Apply": "Ужыць",
+    "portal": "партал"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3202,7 +3206,9 @@
     "room": "място",
     "whether": "дали",
     "within": "в рамките на",
-    "Loading…": "Зареждане…"
+    "Loading…": "Зареждане…",
+    "Apply": "Приложи",
+    "portal": "портал"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4206,7 +4212,9 @@
     "room": "mjesto",
     "whether": "da li",
     "within": "unutar",
-    "Loading…": "Učitavanje…"
+    "Loading…": "Učitavanje…",
+    "Apply": "Primijeni",
+    "portal": "portal"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5432,7 +5440,9 @@
     "room": "místo",
     "whether": "zda",
     "within": "v rámci",
-    "Loading…": "Načítání…"
+    "Loading…": "Načítání…",
+    "Apply": "Použít",
+    "portal": "portál"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6664,7 +6674,9 @@
     "room": "plads",
     "whether": "om",
     "within": "inden for",
-    "Loading…": "Indlæser…"
+    "Loading…": "Indlæser…",
+    "Apply": "Anvend",
+    "portal": "portal"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7889,7 +7901,9 @@
     "room": "Platz",
     "whether": "ob",
     "within": "innerhalb",
-    "Loading…": "Wird geladen…"
+    "Loading…": "Wird geladen…",
+    "Apply": "Anwenden",
+    "portal": "portal"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9120,7 +9134,9 @@
     "room": "χώρος",
     "whether": "αν",
     "within": "εντός",
-    "Loading…": "Φόρτωση…"
+    "Loading…": "Φόρτωση…",
+    "Apply": "Εφαρμογή",
+    "portal": "πύλη"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10332,7 +10348,9 @@
     "room": "espacio",
     "whether": "si",
     "within": "dentro de",
-    "Loading…": "Cargando…"
+    "Loading…": "Cargando…",
+    "Apply": "Aplicar",
+    "portal": "portal"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11568,7 +11586,9 @@
     "room": "tila",
     "whether": "onko",
     "within": "sisällä",
-    "Loading…": "Ladataan…"
+    "Loading…": "Ladataan…",
+    "Apply": "Käytä",
+    "portal": "portaali"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12782,7 +12802,9 @@
     "room": "place",
     "whether": "si",
     "within": "dans",
-    "Loading…": "Chargement…"
+    "Loading…": "Chargement…",
+    "Apply": "Appliquer",
+    "portal": "portail"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13779,7 +13801,9 @@
     "room": "जगह",
     "whether": "क्या",
     "within": "के भीतर",
-    "Loading…": "लोड हो रहा है…"
+    "Loading…": "लोड हो रहा है…",
+    "Apply": "लागू करें",
+    "portal": "पोर्टल"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15008,7 +15032,9 @@
     "room": "prostor",
     "whether": "je li",
     "within": "unutar",
-    "Loading…": "Učitavanje…"
+    "Loading…": "Učitavanje…",
+    "Apply": "Primijeni",
+    "portal": "portal"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16239,7 +16265,9 @@
     "room": "hely",
     "whether": "vajon",
     "within": "belül",
-    "Loading…": "Betöltés…"
+    "Loading…": "Betöltés…",
+    "Apply": "Alkalmaz",
+    "portal": "portál"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17466,7 +17494,9 @@
     "room": "spazio",
     "whether": "se",
     "within": "entro",
-    "Loading…": "Caricamento…"
+    "Loading…": "Caricamento…",
+    "Apply": "Applica",
+    "portal": "portale"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18700,7 +18730,9 @@
     "room": "空き",
     "whether": "かどうか",
     "within": "以内",
-    "Loading…": "読み込み中…"
+    "Loading…": "読み込み中…",
+    "Apply": "適用",
+    "portal": "ポータル"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19697,7 +19729,9 @@
     "room": "орын",
     "whether": "ма/ме",
     "within": "ішінде",
-    "Loading…": "Жүктелуде…"
+    "Loading…": "Жүктелуде…",
+    "Apply": "Қолдану",
+    "portal": "портал"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -20935,7 +20969,9 @@
     "room": "자리",
     "whether": "여부",
     "within": "이내",
-    "Loading…": "로드 중…"
+    "Loading…": "로드 중…",
+    "Apply": "적용",
+    "portal": "포털"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22169,7 +22205,9 @@
     "room": "vieta",
     "whether": "ar",
     "within": "per",
-    "Loading…": "Kraunama…"
+    "Loading…": "Kraunama…",
+    "Apply": "Taikyti",
+    "portal": "portalas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23390,7 +23428,9 @@
     "room": "vieta",
     "whether": "vai",
     "within": "ietvaros",
-    "Loading…": "Notiek ielāde…"
+    "Loading…": "Notiek ielāde…",
+    "Apply": "Lietot",
+    "portal": "portāls"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24626,7 +24666,9 @@
     "room": "ruimte",
     "whether": "of",
     "within": "binnen",
-    "Loading…": "Laden…"
+    "Loading…": "Laden…",
+    "Apply": "Toepassen",
+    "portal": "portaal"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -25853,7 +25895,9 @@
     "room": "rom",
     "whether": "om",
     "within": "innenfor",
-    "Loading…": "Laster inn…"
+    "Loading…": "Laster inn…",
+    "Apply": "Bruk",
+    "portal": "portal"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27077,7 +27121,9 @@
     "room": "miejsce",
     "whether": "czy",
     "within": "w ciągu",
-    "Loading…": "Ładowanie…"
+    "Loading…": "Ładowanie…",
+    "Apply": "Zastosuj",
+    "portal": "portal"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28294,7 +28340,9 @@
     "room": "espaço",
     "whether": "se",
     "within": "dentro de",
-    "Loading…": "Carregando…"
+    "Loading…": "Carregando…",
+    "Apply": "Aplicar",
+    "portal": "portal"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29512,7 +29560,9 @@
     "room": "loc",
     "whether": "dacă",
     "within": "în",
-    "Loading…": "Se încarcă…"
+    "Loading…": "Se încarcă…",
+    "Apply": "Aplică",
+    "portal": "portal"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -30718,7 +30768,9 @@
     "room": "место",
     "whether": "ли",
     "within": "в пределах",
-    "Loading…": "Загрузка…"
+    "Loading…": "Загрузка…",
+    "Apply": "Применить",
+    "portal": "портал"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -31718,7 +31770,9 @@
     "room": "prostor",
     "whether": "ali",
     "within": "znotraj",
-    "Loading…": "Nalaganje…"
+    "Loading…": "Nalaganje…",
+    "Apply": "Uporabi",
+    "portal": "portal"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -32949,7 +33003,9 @@
     "room": "место",
     "whether": "да ли",
     "within": "у оквиру",
-    "Loading…": "Учитавање…"
+    "Loading…": "Учитавање…",
+    "Apply": "Primeni",
+    "portal": "portal"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34186,7 +34242,9 @@
     "room": "plats",
     "whether": "om",
     "within": "inom",
-    "Loading…": "Läser in…"
+    "Loading…": "Läser in…",
+    "Apply": "Tillämpa",
+    "portal": "portal"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35418,7 +35476,9 @@
     "room": "ห้อง",
     "whether": "หรือไม่",
     "within": "ภายใน",
-    "Loading…": "กำลังโหลด…"
+    "Loading…": "กำลังโหลด…",
+    "Apply": "นำไปใช้",
+    "portal": "พอร์ทัล"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36417,7 +36477,9 @@
     "room": "puwang",
     "whether": "kung",
     "within": "sa loob",
-    "Loading…": "Naglo-load…"
+    "Loading…": "Naglo-load…",
+    "Apply": "Ilapat",
+    "portal": "portal"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -37646,7 +37708,9 @@
     "room": "oda",
     "whether": "olup olmadığı",
     "within": "içinde",
-    "Loading…": "Yükleniyor…"
+    "Loading…": "Yükleniyor…",
+    "Apply": "Uygula",
+    "portal": "portal"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -38867,7 +38931,9 @@
     "room": "місце",
     "whether": "чи",
     "within": "у межах",
-    "Loading…": "Завантаження…"
+    "Loading…": "Завантаження…",
+    "Apply": "Застосувати",
+    "portal": "портал"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40077,7 +40143,9 @@
     "room": "chỗ trống",
     "whether": "liệu",
     "within": "trong vòng",
-    "Loading…": "Đang tải…"
+    "Loading…": "Đang tải…",
+    "Apply": "Áp dụng",
+    "portal": "cổng thông tin"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41309,6 +41377,8 @@
     "room": "空间",
     "whether": "是否",
     "within": "以内",
-    "Loading…": "加载中…"
+    "Loading…": "加载中…",
+    "Apply": "应用",
+    "portal": "门户"
   }
 }

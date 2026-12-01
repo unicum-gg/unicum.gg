@@ -11,5 +11,7 @@
   "empty": "Žádný klan neodpovídá tomuto filtru.",
   "median-rating": "Medián {metric}",
   "median-wr": "Medián WR",
+  "apply": "Použít",
+  "apply-tip": "Otevře stránku klanu na portálu Wargaming, kde se odesílá přihláška.",
   "median-tip": "Medián aktivních členů klanu, tedy těch, kteří mají za posledních 30 dní alespoň {battles} bitev. Vlastní stránka klanu zobrazuje průměr celé soupisky vážený podle bitev, takže se jeho údaje liší."
 }

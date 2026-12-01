@@ -899,6 +899,8 @@
   "components/clans/finder/board:empty": "cf2b28540719",
   "components/clans/finder/board:median-rating": "a423bf18171d",
   "components/clans/finder/board:median-wr": "5c605f589f2b",
+  "components/clans/finder/board:apply": "cfea419c3b4e",
+  "components/clans/finder/board:apply-tip": "f3d9b5d996c0",
   "components/clans/finder/board:median-tip": "eca6273787f9",
   "components/clans/finder/view:heading.plain": "4c851312194b",
   "components/clans/finder/view:heading.language": "164b4f96b44a",

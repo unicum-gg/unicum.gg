@@ -11,5 +11,7 @@
   "empty": "Không có Clan nào phù hợp với bộ lọc này.",
   "median-rating": "Trung vị {metric}",
   "median-wr": "WR trung vị",
+  "apply": "Áp dụng",
+  "apply-tip": "Mở trang của Clan trên cổng thông tin Wargaming, nơi bạn đã gửi đơn đăng ký.",
   "median-tip": "Trung vị của các thành viên đang hoạt động của Clan, những người có ít nhất {battles} trận đấu trong 30 ngày qua. Trang riêng của Clan hiển thị mức trung bình của toàn bộ danh sách, có trọng số theo số trận đấu, nên các số liệu khác nhau."
 }
