@@ -16,7 +16,12 @@ import { HeadLabel } from "@/components/head-label";
 import { LanguageFlags } from "@/components/language-flags";
 import { FitCell } from "@/components/recruitment/fit-cell";
 import { RatingCells, RatingHeads } from "@/components/recruitment/rating-cells";
-import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
   Table,
   TableBody,
@@ -80,6 +85,7 @@ export function FinderTable({
     battles: num(INT).format(RECRUITMENT_ACTIVE_BATTLES_30D),
   });
   return (
+    <TooltipProvider>
     <Table
       aria-busy={loading}
       className={cn(
@@ -117,7 +123,7 @@ export function FinderTable({
             {t("stronghold-30d", { stronghold: tGame("features.stronghold") })}
           </TableHead>
           {ranked && <TableHead className="w-32 text-right!">{t("fit")}</TableHead>}
-          <TableHead className="w-40">
+          <TableHead className="w-10">
             <span className="sr-only">{t("apply")}</span>
           </TableHead>
         </TableRow>
@@ -182,25 +188,29 @@ export function FinderTable({
                 : "—"}
             </TableCell>
             {ranked && <FitCell fit={r.fit} />}
-            <TableCell className="text-right">
+            <TableCell className="text-center">
               {/* Wargaming's API cannot file an application, so this hands the
                   reader to the clan's page on the portal, where they are
                   signed in already and the application button lives. */}
-              <Button asChild variant="outline" size="xs">
-                <a
-                  href={`https://${REGION_PORTAL_HOST[region]}/clans/wot/${r.clan_id}/`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={t("apply-tip")}
-                >
-                  {t("apply")}
-                  <ArrowSquareOutIcon data-icon="inline-end" weight="bold" />
-                </a>
-              </Button>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <a
+                    href={`https://${REGION_PORTAL_HOST[region]}/clans/wot/${r.clan_id}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t("apply")}
+                    className="inline-flex p-1 align-middle text-muted-foreground/60 transition-colors hover:text-foreground"
+                  >
+                    <ArrowSquareOutIcon className="size-4" weight="bold" />
+                  </a>
+                </TooltipTrigger>
+                <TooltipContent>{t("apply-tip")}</TooltipContent>
+              </Tooltip>
             </TableCell>
           </TableRow>
         ))}
       </TableBody>
     </Table>
+    </TooltipProvider>
   );
 }
