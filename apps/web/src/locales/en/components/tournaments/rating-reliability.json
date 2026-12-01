@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Low",
+    "2": "Medium",
+    "3": "High"
+  },
+  "hint": "Reliability: {level}, from {matches} matches. It turns medium from 30 matches and high from 100."
+}

@@ -45,6 +45,7 @@ export * from "./tanks";
 export * from "./maps";
 export * from "./tournaments";
 export * from "./tournament-placements";
+export * from "./competitive-rating";
 export * from "./language-flags";
 export * from "./rating-scales";
 export * from "./onslaught-forecast";

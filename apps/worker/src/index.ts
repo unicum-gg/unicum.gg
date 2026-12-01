@@ -197,6 +197,11 @@ async function startCrons(): Promise<void> {
   const { startTournamentsCron } = await import("@unicum.gg/core/tournaments/cron");
   startTournamentsCron();
 
+  const { startCompetitiveRatingCron } = await import(
+    "@unicum.gg/core/tournaments/rating/cron"
+  );
+  startCompetitiveRatingCron();
+
   const {
     startOnslaughtReconcileCron,
     startOnslaughtCrestCron,

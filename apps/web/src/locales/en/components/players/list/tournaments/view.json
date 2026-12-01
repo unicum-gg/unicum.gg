@@ -1,0 +1,20 @@
+{
+  "heading": "Tournament <accent>rating</accent>",
+  "intro": "Every 7v7 {mode} tournament match on {region}, scored player by player from the rosters. A team is a name its captain typed, so the rating follows the players instead: beating a strong team is worth more than beating a weak one.",
+  "ranked-rule": "Ranked from {matches} matches, while the last one is under {days} days old. Updated every night.",
+  "board": "{count} ranked players",
+  "empty": "Nobody has played enough tournament matches to be ranked yet.",
+  "unpublished": "This server does not have enough tournament matches yet to rank anybody fairly.",
+  "no-match": "No player on the board matches these filters.",
+  "rank": "#",
+  "player": "Player",
+  "rating": "Rating",
+  "rating-hint": "A cautious estimate of the player’s skill: it rises with wins against strong teams, and drops slowly for every day without a match.",
+  "reliability": "Reliability",
+  "peak": "Peak",
+  "peak-hint": "The highest rating the player has held since being ranked.",
+  "matches": "Matches",
+  "win-rate": "Win rate",
+  "last-team": "Last team",
+  "last-match": "Last match"
+}

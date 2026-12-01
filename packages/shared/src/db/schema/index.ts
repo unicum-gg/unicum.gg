@@ -49,6 +49,7 @@ export * from "./map-history";
 export * from "./map-ratings";
 export * from "./tournaments";
 export * from "./tournament-brackets";
+export * from "./tournament-ratings";
 export * from "./tank-stats";
 export * from "./top-clans";
 export * from "./top-players";

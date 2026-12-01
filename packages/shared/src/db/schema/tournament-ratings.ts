@@ -1,0 +1,100 @@
+import {
+  bigint,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
+import { Region } from "@unicum.gg/wargaming";
+
+/**
+ * The competitive rating's published board, one row per ranked player and
+ * format (`CompetitiveFormat`). Rebuilt whole by the nightly pass from the
+ * tournament mirror (`@unicum.gg/core/tournaments/rating`), so nothing here is
+ * a source of truth: dropping the table loses one night.
+ *
+ * Only RANKED players are stored (`COMPETITIVE_MIN_MATCHES` and a match inside
+ * `COMPETITIVE_ACTIVE_DAYS`), which is the board a reader sees, about a
+ * thousand rows on EU rather than the sixteen thousand accounts the model
+ * tracks.
+ */
+export function makeTournamentPlayerRatingsTable(region: string) {
+  return pgTable(
+    `${region}_tournament_player_ratings`,
+    {
+      format: text("format").notNull(),
+      rank: integer("rank").notNull(),
+      accountId: bigint("account_id", { mode: "number" }).notNull(),
+      // The current name when we track the account, else the newest roster's.
+      nickname: text("nickname").notNull(),
+      // The clan the player entered the most matches under, as the roster
+      // attribution read it (`tournament_teams.clan_id`), not their clan today.
+      clanId: bigint("clan_id", { mode: "number" }),
+      rating: integer("rating").notNull(),
+      peak: integer("peak").notNull(),
+      matches: integer("matches").notNull(),
+      wins: integer("wins").notNull(),
+      lastMatchAt: timestamp("last_match_at", { withTimezone: true }).notNull(),
+      lastTournamentId: bigint("last_tournament_id", { mode: "number" }).notNull(),
+      lastTeamTitle: text("last_team_title").notNull(),
+      computedAt: timestamp("computed_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [
+      primaryKey({ columns: [t.format, t.accountId] }),
+      index(`${region}_tournament_player_ratings_rank_idx`).on(t.format, t.rank),
+    ],
+  );
+}
+
+export type TournamentPlayerRatingsTable = ReturnType<typeof makeTournamentPlayerRatingsTable>;
+
+export const tournamentPlayerRatingsByRegion: Record<Region, TournamentPlayerRatingsTable> = {
+  [Region.EU]: makeTournamentPlayerRatingsTable(Region.EU),
+  [Region.NA]: makeTournamentPlayerRatingsTable(Region.NA),
+  [Region.ASIA]: makeTournamentPlayerRatingsTable(Region.ASIA),
+};
+
+/** One player of a clan's ranked lineup, as stored on the clan row. */
+export type TournamentClanLineupEntry = {
+  accountId: number;
+  nickname: string;
+  rating: number;
+  rank: number;
+};
+
+/**
+ * The clan half: a clan is ranked on the mean of its `COMPETITIVE_CLAN_LINEUP`
+ * best ranked players, so it needs that many. The lineup is stored on the row
+ * because it is what the board shows and it is derived from the player board of
+ * the same pass, so the two cannot disagree.
+ */
+export function makeTournamentClanRatingsTable(region: string) {
+  return pgTable(
+    `${region}_tournament_clan_ratings`,
+    {
+      format: text("format").notNull(),
+      rank: integer("rank").notNull(),
+      clanId: bigint("clan_id", { mode: "number" }).notNull(),
+      rating: integer("rating").notNull(),
+      // Every ranked player the clan holds, the lineup being the best of them.
+      players: integer("players").notNull(),
+      lineup: jsonb("lineup").$type<TournamentClanLineupEntry[]>().notNull(),
+      computedAt: timestamp("computed_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [
+      primaryKey({ columns: [t.format, t.clanId] }),
+      index(`${region}_tournament_clan_ratings_rank_idx`).on(t.format, t.rank),
+    ],
+  );
+}
+
+export type TournamentClanRatingsTable = ReturnType<typeof makeTournamentClanRatingsTable>;
+
+export const tournamentClanRatingsByRegion: Record<Region, TournamentClanRatingsTable> = {
+  [Region.EU]: makeTournamentClanRatingsTable(Region.EU),
+  [Region.NA]: makeTournamentClanRatingsTable(Region.NA),
+  [Region.ASIA]: makeTournamentClanRatingsTable(Region.ASIA),
+};

@@ -1,0 +1,15 @@
+{
+  "heading": "Tournament <accent>clans</accent>",
+  "intro": "Every clan on {region} ranked on the tournament rating of its {count} best players, each player counted for the clan they played the most 7v7 {mode} matches for.",
+  "board": "{count} ranked clans",
+  "empty": "No clan has {count} ranked players yet.",
+  "unpublished": "This server does not have enough tournament matches yet to rank anybody fairly.",
+  "no-match": "No clan on the board matches these filters.",
+  "rank": "#",
+  "clan": "Clan",
+  "rating": "Rating",
+  "rating-hint": "The average rating of the clan’s {count} best ranked players.",
+  "lineup": "Best {count}",
+  "players": "Ranked players",
+  "players-hint": "Every ranked player counted for the clan. A clan needs at least {count}."
+}

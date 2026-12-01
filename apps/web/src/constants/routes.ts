@@ -129,6 +129,18 @@ const ROUTES = {
     region === Region.EU
       ? "/clans/onslaught"
       : pathcat("/:region/clans/onslaught", { region }),
+  // The competitive rating: a skill rating per player learned from every 7v7
+  // Onslaught tournament match we mirror, and the clans ranked on their best
+  // seven. Filed under /players and /clans like the Onslaught and Maneuvers
+  // boards, each linking across to the other.
+  PLAYERS_TOURNAMENTS: (region: Region) =>
+    region === Region.EU
+      ? "/players/tournaments"
+      : pathcat("/:region/players/tournaments", { region }),
+  CLANS_TOURNAMENTS: (region: Region) =>
+    region === Region.EU
+      ? "/clans/tournaments"
+      : pathcat("/:region/clans/tournaments", { region }),
   // The Marks of Excellence board: who holds the most three-mark guns. Its own
   // section rather than a sort of the overall board, because it ranks a count
   // of achievements rather than a career average and the two put entirely

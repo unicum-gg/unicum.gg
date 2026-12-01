@@ -151,6 +151,13 @@ export function navSections(
           description: t("links.players-maneuvers.description"),
         },
         {
+          // The player half of the competitive rating, read from tournaments.
+          id: "players-tournaments",
+          label: t("links.players-tournaments.label"),
+          href: ROUTES.PLAYERS_TOURNAMENTS(region),
+          description: t("links.players-tournaments.description"),
+        },
+        {
           // The mode's name plus the board's subject, like Onslaught and
           // Maneuvers above it.
           id: "players-rampage",
@@ -202,6 +209,12 @@ export function navSections(
           }),
           href: ROUTES.CLANS_ONSLAUGHT(region),
           description: t("links.clans-onslaught.description"),
+        },
+        {
+          id: "clans-tournaments",
+          label: t("links.clans-tournaments.label"),
+          href: ROUTES.CLANS_TOURNAMENTS(region),
+          description: t("links.clans-tournaments.description"),
         },
         {
           id: "clans-maneuvers",

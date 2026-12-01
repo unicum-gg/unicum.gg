@@ -23,6 +23,7 @@ import {
   GaugeIcon,
   HandshakeIcon,
   MapTrifoldIcon,
+  MedalIcon,
   MoonStarsIcon,
   PencilRulerIcon,
   RankingIcon,
@@ -60,6 +61,9 @@ export const NAV_LINK_ICON: Record<string, ReactNode> = {
   // the player.
   "clan-finder": <HandshakeIcon />,
   "players-clanless": <UserPlusIcon />,
+  // One glyph for the rating on both boards, like the events above.
+  "players-tournaments": <MedalIcon />,
+  "clans-tournaments": <MedalIcon />,
   "top-clans": <UsersThreeIcon />,
   stronghold: <StrongholdIcon />,
   advances: <FlagBannerIcon />,

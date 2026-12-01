@@ -755,6 +755,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   tanks(query?: QueryOf<"/{region}/players/tanks">): RequestHandle<Data<"/{region}/players/tanks">>;
   /** Top players */
   top(query?: QueryOf<"/{region}/players/top">): RequestHandle<Data<"/{region}/players/top">>;
+  /** Competitive rating leaderboard */
+  tournaments(): RequestHandle<Data<"/{region}/players/tournaments">>;
   /** Win rate by tier and rating band */
   winrateByTier(): RequestHandle<Data<"/{region}/players/winrate-by-tier">>;
   /** Clanless players for my clan */
@@ -791,6 +793,8 @@ type ClansNamespace = ((tag: string) => ClanClient) & {
   search(q: NonNullable<QueryOf<"/{region}/clans/search">>["q"]): RequestHandle<Data<"/{region}/clans/search">>;
   /** Top clans */
   top(query?: QueryOf<"/{region}/clans/top">): RequestHandle<Data<"/{region}/clans/top">>;
+  /** Competitive rating clan leaderboard */
+  tournaments(): RequestHandle<Data<"/{region}/clans/tournaments">>;
   /** Clans for me */
   finderMe(query?: QueryOf<"/{region}/clans/finder/me">): RequestHandle<Data<"/{region}/clans/finder/me">>;
   /** My clan's place on the Onslaught clan board */
@@ -991,6 +995,14 @@ class RegionClient {
             params: { path: { region: this.region as ServedRegion }, query },
           }),
       );
+    ns.tournaments = () =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/tournaments", { region: this.region as ServedRegion }),
+        () =>
+          this.api.GET("/{region}/players/tournaments", {
+            params: { path: { region: this.region as ServedRegion } },
+          }),
+      );
     ns.winrateByTier = () =>
       handle(
         buildUrl(this.baseUrl, "/{region}/players/winrate-by-tier", { region: this.region as ServedRegion }),
@@ -1117,6 +1129,14 @@ class RegionClient {
         () =>
           this.api.GET("/{region}/clans/top", {
             params: { path: { region: this.region as ServedRegion }, query },
+          }),
+      );
+    ns.tournaments = () =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/clans/tournaments", { region: this.region as ServedRegion }),
+        () =>
+          this.api.GET("/{region}/clans/tournaments", {
+            params: { path: { region: this.region as ServedRegion } },
           }),
       );
     ns.finderMe = (query) =>
