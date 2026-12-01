@@ -23,7 +23,7 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   coverage: "2026-11-26",
   support: "2026-11-25",
   // Move both to the day they ship: the badge counts its fifteen days from here.
-  "clan-finder": "2026-11-30",
+  "clan-finder": "2026-12-01",
   "players-clanless": "2026-11-30",
 };
 

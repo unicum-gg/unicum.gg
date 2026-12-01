@@ -8,13 +8,15 @@ import {
   winrateColor,
   type RecruitmentFit,
 } from "@unicum.gg/shared";
-import type { Region } from "@unicum.gg/wargaming";
+import { REGION_PORTAL_HOST, type Region } from "@unicum.gg/wargaming";
+import { ArrowSquareOutIcon } from "@phosphor-icons/react";
 import { ClanName } from "@/components/entity/clan-name";
 import { clanIdentityFromRow } from "@/components/entity/clan-identity";
 import { HeadLabel } from "@/components/head-label";
 import { LanguageFlags } from "@/components/language-flags";
 import { FitCell } from "@/components/recruitment/fit-cell";
 import { RatingCells, RatingHeads } from "@/components/recruitment/rating-cells";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -115,6 +117,9 @@ export function FinderTable({
             {t("stronghold-30d", { stronghold: tGame("features.stronghold") })}
           </TableHead>
           {ranked && <TableHead className="w-32 text-right!">{t("fit")}</TableHead>}
+          <TableHead className="w-28">
+            <span className="sr-only">{t("apply")}</span>
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -177,6 +182,22 @@ export function FinderTable({
                 : "—"}
             </TableCell>
             {ranked && <FitCell fit={r.fit} />}
+            <TableCell className="text-right">
+              {/* Wargaming's API cannot file an application, so this hands the
+                  reader to the clan's page on the portal, where they are
+                  signed in already and the application button lives. */}
+              <Button asChild variant="outline" size="xs">
+                <a
+                  href={`https://${REGION_PORTAL_HOST[region]}/clans/wot/${r.clan_id}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t("apply-tip")}
+                >
+                  {t("apply")}
+                  <ArrowSquareOutIcon data-icon="inline-end" weight="bold" />
+                </a>
+              </Button>
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
