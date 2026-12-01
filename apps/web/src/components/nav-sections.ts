@@ -1,4 +1,9 @@
-import { BattleType, StrongholdTier } from "@unicum.gg/shared";
+import {
+  BattleType,
+  StrongholdTier,
+  capabilityForPath,
+  regionHas,
+} from "@unicum.gg/shared";
 import type { TranslateFunction } from "@onruntime/translations";
 import type { Region } from "@unicum.gg/wargaming";
 import ROUTES from "@/constants/routes";
@@ -44,6 +49,37 @@ export type NavSection = {
  * every language the game ships in has its own for them, so they are looked up
  * rather than written here (see `lib/game-vocabulary`).
  */
+/**
+ * Drop the links this region does not serve, and any section left empty.
+ *
+ * Read through `capabilityForPath`, the same table the proxy answers a URL
+ * with and the sitemap decides what to publish from, rather than a second
+ * list kept here: a menu offering what the proxy 404s is the one way those
+ * can disagree where a reader notices, by clicking. China is what made it
+ * visible, arriving without `Servers` or `Onslaught` while the navbar and the
+ * footer still listed both, but nothing about it is regional.
+ *
+ * A link keeps its own region's prefix, so the prefix is taken off before the
+ * lookup: the table is keyed on the route pattern (`/players/onslaught`),
+ * which is what the URL reads as once the realm is removed. EU carries no
+ * prefix at all, which the `startsWith` handles by matching nothing.
+ */
+function servedOnly(region: Region, sections: NavSection[]): NavSection[] {
+  const prefix = `/${region}`;
+  return sections
+    .map((section) => ({
+      ...section,
+      links: section.links.filter((link) => {
+        const pattern = link.href.startsWith(`${prefix}/`)
+          ? link.href.slice(prefix.length)
+          : link.href;
+        const capability = capabilityForPath(pattern);
+        return capability === null || regionHas(region, capability);
+      }),
+    }))
+    .filter((section) => section.links.length > 0);
+}
+
 export function navSections(
   region: Region,
   t: TranslateFunction,
@@ -51,7 +87,7 @@ export function navSections(
 ): NavSection[] {
   const tanks = ROUTES.TANKS(region);
   const maps = ROUTES.MAPS(region);
-  return [
+  return servedOnly(region, [
     {
       id: "players",
       label: t("sections.players"),
@@ -288,5 +324,5 @@ export function navSections(
         },
       ],
     },
-  ];
+  ]);
 }

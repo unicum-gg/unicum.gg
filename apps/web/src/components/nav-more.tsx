@@ -12,6 +12,7 @@ import {
   RobotIcon,
   SealCheckIcon,
 } from "@phosphor-icons/react/dist/ssr";
+import { RegionCapability, regionHas } from "@unicum.gg/shared";
 import { NavMoreMenu, type MoreMenuItem } from "@/components/nav-more-menu";
 import ROUTES from "@/constants/routes";
 import { useRegion } from "@/hooks/use-region";
@@ -85,10 +86,19 @@ export function useMoreFamilies(): {
     // Pages about the game itself. Three are regional, which is why this is a
     // client hook. Not "Support us": the top strip shows it on every page, in
     // the brand colour, and the footer links it too.
+    // The two regional ones are dropped on a realm that does not serve them,
+    // the same rule `navSections` applies to the navbar and the footer. This
+    // list is held by hand rather than read from `capabilityForPath` because
+    // it is three regional entries among five, and most of what it carries is
+    // not a section of the site at all.
     game: [
-      item("tournaments", ROUTES.TOURNAMENTS(region), <RankingIcon />),
+      ...(regionHas(region, RegionCapability.Tournaments)
+        ? [item("tournaments", ROUTES.TOURNAMENTS(region), <RankingIcon />)]
+        : []),
       item("calendar", ROUTES.CALENDAR(region), <CalendarDotsIcon />),
-      item("servers", ROUTES.SERVERS(region), <PulseIcon />),
+      ...(regionHas(region, RegionCapability.Servers)
+        ? [item("servers", ROUTES.SERVERS(region), <PulseIcon />)]
+        : []),
       item("badges", ROUTES.BADGES, <SealCheckIcon />),
       item("glossary", ROUTES.GLOSSARY, <BookOpenIcon />),
     ],

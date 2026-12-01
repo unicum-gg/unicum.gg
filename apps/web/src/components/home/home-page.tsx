@@ -61,7 +61,7 @@ import type {
   TopPlayersSnapshot,
 } from "@unicum.gg/core/wargaming/wot/players/top";
 import { buildSafe, optional, unicum } from "@/services/sdk";
-import { Region, REGIONS } from "@unicum.gg/wargaming";
+import { Region, REGIONS, type ServedRegion } from "@unicum.gg/wargaming";
 
 // The home consumes its own public API through the SDK: one `/top` call per
 // (region, period) in the DEFAULT metric, all precomputed leaderboards
@@ -180,7 +180,7 @@ export async function HomePage({
   regionOverride,
   locale,
 }: {
-  regionOverride?: Region;
+  regionOverride?: ServedRegion;
   locale: string;
 }) {
   const { t } = await getTranslation("components/home/home-page", locale);
@@ -192,6 +192,7 @@ export async function HomePage({
   const metric = DEFAULT_RATING_METRIC;
   const spotlightRegion = regionOverride ?? Region.EU;
   const linkRegion = regionOverride ?? REGIONS[0];
+  const showBattles = regionHas(linkRegion, RegionCapability.Battles);
   const [
     topClansOverall,
     topClansMonth,
@@ -334,15 +335,26 @@ export async function HomePage({
         </>
       ) : null}
 
-      <PanelSeparator />
-
-      <LatestReplays initial={latestReplays} regionOverride={regionOverride} />
+      {/* Both of these are the mod's output, so they are dropped whole on a
+          realm nobody runs it on: the panel would be an empty table and the
+          call to action a button onto a section that answers 404 there. The
+          Discord card beside it is not regional and stays. */}
+      {showBattles ? (
+        <>
+          <PanelSeparator />
+          <LatestReplays
+            initial={latestReplays}
+            regionOverride={regionOverride}
+          />
+        </>
+      ) : null}
 
       <PanelSeparator />
 
       {/* The two calls to action side by side rather than stacked: the same
           card twice in a column read as one block said twice. */}
       <div className="grid lg:grid-cols-2 *:min-w-0">
+        {showBattles ? (
         <Panel className="flex flex-col lg:border-r-0">
           <PanelHeader>
             <PanelTitle>{t("replays.title")}</PanelTitle>
@@ -367,6 +379,7 @@ export async function HomePage({
             </CtaCard>
           </PanelContent>
         </Panel>
+        ) : null}
 
         <Panel className="flex flex-col" screenLines={false}>
           <PanelHeader screenLines={false}>
