@@ -33,8 +33,14 @@ const digest = (value: string) => createHash("sha256").update(value).digest();
 // cookie read off a disk is not the link.
 const cookieValue = () => digest(`remote:${config.loginToken}`);
 
-/** Compared as digests, so the comparison takes the same time at any length. */
-const tokenMatches = (given: string | null) =>
+/**
+ * Compared as digests, so the comparison takes the same time at any length.
+ *
+ * Exported because `/review` is read with the same link token: it answers with
+ * the mod's own review state and nothing else, which is a part of what the
+ * remote browser already shows whoever holds that token.
+ */
+export const tokenMatches = (given: string | null) =>
   given !== null && timingSafeEqual(digest(given), digest(config.loginToken));
 
 function authorised(request: IncomingMessage): boolean {

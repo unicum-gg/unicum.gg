@@ -10,9 +10,9 @@ import fs from "node:fs";
 import { config } from "./config.js";
 import { ensureLoggedIn, loggedIn, securityTokenExpiry, showLogin, withBrowser } from "./browser.js";
 import { readAllNotes, readRelease, verifySignature } from "./github.js";
-import { addVersion, cancelReview, hasVersion, hideVersion, missingNotes, reviewReport, syncChangeLog, versionInReview } from "./hub.js";
+import { addVersion, cancelReview, hasVersion, hideVersion, mayReplace, missingNotes, reviewLines, reviewState, syncChangeLog } from "./hub.js";
 import { loginLink, notify } from "./notify.js";
-import { serveRemote, upgradeRemote } from "./remote.js";
+import { serveRemote, tokenMatches, upgradeRemote } from "./remote.js";
 import { readState, updateState } from "./state.js";
 
 // The wgmods session is a fixed 24h, so a pass every six hours re-mints it
@@ -37,10 +37,14 @@ async function publish(tag: string): Promise<void> {
     const release = await readRelease(tag);
     if (await hasVersion(context, release.version)) return "already" as const;
     // A newer release replaces the one in review rather than waiting behind
-    // it: the hub reviews what it is shown, and a release held for a review
-    // that never comes is never reviewed at all. Cancelled when the hub
-    // allows it, hidden when it refuses (see `cancelReview`).
-    const inReview = await versionInReview(context);
+    // it, but only while the mod has no approved version left to show: once it
+    // has one, replacing spends a slot that the page itself lives on. The
+    // whole measurement is on `mayReplace`.
+    const review = await reviewState(context);
+    const inReview = review.waiting[0];
+    if (inReview && !mayReplace(review)) {
+      return { held: review.waiting.map((slot) => slot.version).join(", ") };
+    }
     if (inReview) {
       if (await cancelReview(context, inReview.id)) {
         log(`${tag}: review of ${inReview.version} cancelled to send ${release.version} in its place`);
@@ -58,6 +62,25 @@ async function publish(tag: string): Promise<void> {
       state.pending = tag;
     });
     await alertLoggedOut(`${tag} is waiting for it.`);
+    return;
+  }
+  if (typeof outcome === "object") {
+    // Kept as pending, so every keep-alive pass tries again once the review is
+    // settled; a newer release replaces it and only the newest is sent.
+    const announced = readState().held === tag;
+    updateState((state) => {
+      state.pending = tag;
+      state.held = tag;
+    });
+    log(`${tag}: held, ${outcome.held} still waiting for a reviewer`);
+    if (!announced) {
+      await notify(
+        `${tag} is held: ${outcome.held} is still waiting for a reviewer on wgmods, and the mod ` +
+          `has an approved version the page is serving. Sending this one anyway would strand that ` +
+          `version for good and spend one of the mod's six slots, so it goes out on the first ` +
+          `pass after the review is settled.`,
+      );
+    }
     return;
   }
   updateState((state) => {
@@ -173,8 +196,8 @@ async function keepAlive(): Promise<void> {
   }
   // Said on every pass because nothing else does: the hub sends no notice when
   // a version is refused. A failed read must not cost the pass its publish.
-  await withBrowser(reviewReport)
-    .then((lines) => lines.forEach((line) => log(`hub: ${line}`)))
+  await withBrowser(reviewState)
+    .then((review) => reviewLines(review).forEach((line) => log(`hub: ${line}`)))
     .catch((error) => console.error("[wgmods] reading the review state failed", error));
   await updateChangeLog();
   if (state.pending) await publish(state.pending);
@@ -241,11 +264,31 @@ const server = http.createServer(async (request, response) => {
       return;
     }
 
+    // Where the mod's page actually stands, which used to live in a container
+    // log for six hours and nowhere else. Read with the login token: the mod's
+    // review state is what the remote browser shows the same holder anyway.
+    if (request.method === "GET" && url.pathname === "/review") {
+      if (!tokenMatches(url.searchParams.get("token"))) {
+        response.writeHead(403).end("forbidden");
+        return;
+      }
+      const hub = await withBrowser(reviewState);
+      response
+        .writeHead(200, { "Content-Type": "application/json" })
+        .end(JSON.stringify({ hub, service: readState() }, null, 2));
+      return;
+    }
+
     if (request.method === "GET" && url.pathname === "/health") {
       const state = readState();
       response.writeHead(200, { "Content-Type": "application/json" }).end(
         JSON.stringify({
-          loggedIn: !state.alerted.loggedOut,
+          // NOT a live check, and it used to be called `loggedIn`, which read
+          // as one: a call to the hub here would queue behind a publish, so
+          // this is only what the service last alerted about. `/review` asks
+          // the hub. Reading the old name as "the session is alive" has
+          // already cost one wrong answer.
+          loggedOutAlert: Boolean(state.alerted.loggedOut),
           tokenExpiry: state.tokenExpiry ? new Date(state.tokenExpiry * 1000).toISOString() : null,
           pending: state.pending ?? null,
           published: state.published ?? null,

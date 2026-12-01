@@ -14,10 +14,18 @@ const UPLOAD = `${HUB}/api/mods/mod_file_upload`;
 // answers 200 and adds nothing.
 const VERSIONS = `${HUB}/api/mods/versions/`;
 const COMMENTS = () => `${HUB}/api/mods/comments/?mod_id=${config.modId}`;
-// How the hub numbers a version's review (MOD_VERSION_STATUS in its own bundle).
+// How the hub numbers a version's review (MOD_VERSION_STATUS in its own bundle:
+// PENDING_REVIEW, PUBLISHED, REJECTED).
 const VERSION_STATUS = ["in review", "published", "rejected"];
-// MOD_STATE.PUBLISHED_UPDATE_IN_REVIEW in the same bundle.
-const MOD_STATE_UPDATE_IN_REVIEW = 4;
+/**
+ * How many versions the hub keeps for one mod, and the reason the rest of this
+ * file is careful: adding the seventh PURGES the oldest.
+ *
+ * Measured on 2026-12-01 over the hub's whole version table, which its own
+ * `/api/mods/versions/` serves unfiltered to anybody: 17098 versions across
+ * 6345 mods, and not one mod holds more than six. 1319 sit at exactly six.
+ */
+const SLOTS = 6;
 // The edit page carries the client versions it offers inside a JS string
 // literal, where every quote is the six characters ".
 const GAME_VERSIONS = /(?:\\u0022|")gameVersions(?:\\u0022|")\s*:\s*(\[.*?\])/s;
@@ -62,21 +70,78 @@ export async function hasVersion(context: BrowserContext, version: string): Prom
   return (mod.versions ?? []).some((entry: { version?: unknown }) => String(entry.version) === version);
 }
 
+/** A version as the hub holds it, in the one slot it occupies. */
+export type Slot = {
+  id: number;
+  version: string;
+  /** The hub's own number: 0 waiting, 1 approved, 2 refused. */
+  status: number;
+  review: string;
+  client?: string;
+  created: string;
+  notes: number;
+};
+
+/** Everything the owner's view says about where the mod stands. */
+export type ReviewState = {
+  /** MOD_STATE: 0 draft, 1 in review, 2 refused, 3 published, 4 published with
+   *  an update in review, 5 published with a refused update. */
+  state: number;
+  /** MOD_STATUS_TYPES, a different enum: 0 draft, 1 in review, 2 published, 3 refused. */
+  status: number;
+  hidden: boolean;
+  slots: Slot[];
+  waiting: Slot[];
+  approved: Slot[];
+  changeLog: string[];
+  comments: unknown;
+};
+
 /**
  * Where every version stands with the reviewers, and what they said. Only the
  * owner's view holds it: the public one lists what has already been accepted,
  * so a version waiting or refused looks exactly like one never sent.
+ *
+ * Returned as data rather than as log lines because nothing kept it: the state
+ * of the mod's page was readable for six hours in a container log and nowhere
+ * else, which is how the page could go dark unnoticed. `/review` serves this,
+ * and `reviewLines` is the same thing said out loud.
  */
-export async function reviewReport(context: BrowserContext): Promise<string[]> {
+export async function reviewState(context: BrowserContext): Promise<ReviewState> {
   const mod = await json(context, OWNER());
-  const comments = await json(context, COMMENTS());
-  const lines = [`mod state ${mod.state}, status ${mod.status}, owner fields: ${Object.keys(mod).join(", ")}`];
-  for (const entry of mod.versions ?? []) {
-    const review = VERSION_STATUS[entry.status] ?? `status ${entry.status}`;
-    lines.push(`${entry.version}: ${review}, security ${entry.security_status}, client ${entry.game_version?.version}, created ${entry.created_at}, notes ${String(entry.change_log ?? "").length} chars`);
+  const comments = await json(context, COMMENTS()).catch(() => null);
+  const slots: Slot[] = (mod.versions ?? []).map((entry: any) => ({
+    id: Number(entry.id),
+    version: String(entry.version),
+    status: Number(entry.status),
+    review: VERSION_STATUS[entry.status] ?? `status ${entry.status}`,
+    client: entry.game_version?.version,
+    created: entry.created_at,
+    notes: String(entry.change_log ?? "").length,
+  }));
+  return {
+    state: Number(mod.state),
+    status: Number(mod.status),
+    hidden: Boolean(mod.is_hidden),
+    slots,
+    waiting: slots.filter((slot) => slot.status === 0),
+    approved: slots.filter((slot) => slot.status === 1),
+    changeLog: (mod.change_log ?? []).map((entry: { version?: unknown }) => String(entry.version)),
+    comments,
+  };
+}
+
+/** The same state, as the lines every keep-alive pass logs. */
+export function reviewLines(review: ReviewState): string[] {
+  const lines = [
+    `mod state ${review.state}, status ${review.status}, hidden ${review.hidden}, ` +
+      `${review.slots.length}/${SLOTS} slots, ${review.approved.length} approved, ${review.waiting.length} waiting`,
+  ];
+  for (const slot of review.slots) {
+    lines.push(`${slot.version}: ${slot.review}, client ${slot.client}, created ${slot.created}, notes ${slot.notes} chars`);
   }
-  lines.push(`change log list: ${(mod.change_log ?? []).map((entry: { version?: unknown }) => entry.version).join(", ")}`);
-  lines.push(`comments: ${JSON.stringify(comments).slice(0, 6000)}`);
+  lines.push(`change log list: ${review.changeLog.join(", ")}`);
+  lines.push(`comments: ${JSON.stringify(review.comments).slice(0, 6000)}`);
   return lines;
 }
 
@@ -167,19 +232,41 @@ export async function syncChangeLog(
 }
 
 /**
- * The version waiting for the reviewers, if any. The edit page offers no way
- * to add a version while one is in review and the API does: adding anyway
- * does not queue the new one behind it, it files the one under review away as
- * though it were published (status still "in review", never approved, and
- * refused deletion as the "last published version") and puts the new one in
- * its place. Six releases sent that way between 2026-10-14 and 11-18 left five
- * versions stranded and reset the review every time, so nothing was approved.
+ * Whether a release may take the place of a version waiting for a reviewer.
+ *
+ * The edit page offers no way to add a version while one is in review; the API
+ * takes one. It does not queue the new one behind it: the version that was
+ * under review STAYS at "in review" for good, never reaching a reviewer and
+ * never approved, and it keeps the slot it occupies. With only `SLOTS` of
+ * them, each release sent that way purges the OLDEST version the hub holds.
+ *
+ * So the answer turns on one thing, and it is not the mod's state: whether the
+ * mod still has an APPROVED version. That is the one the page serves and the
+ * one players download.
+ *
+ *   It has one  -> wait. Holding costs nothing anybody can see: the page keeps
+ *                  serving the approved version. Replacing spends a slot to
+ *                  buy a queue position, and six of those purge the last
+ *                  approved version, after which the page answers 404 to
+ *                  everyone and its owner cannot undo it (the hub refuses to
+ *                  delete the version it calls the last published one, 403
+ *                  "Last published version cannot be deleted.", 2026-11-21,
+ *                  and nothing in its frontend asks for a review again,
+ *                  because adding a version IS the request).
+ *   It has none -> send. The page is already dark, there is nothing left to
+ *                  protect, and a release held for a review that never comes
+ *                  is never reviewed at all.
+ *
+ * Mod 7928 measured both halves of that the hard way. On 2026-12-01: sixteen
+ * releases out, six slots, every one waiting, the oldest from 2026-10-15, the
+ * ten others gone from the hub's table, nothing approved since the run began
+ * on 2026-10-14 with three releases in under two hours against a median review
+ * of about a day, and a page nobody can see. Of the seven mods hub-wide
+ * carrying an update in review that day, the five whose page still answered
+ * 200 each held at least one approved version and exactly one waiting.
  */
-export async function versionInReview(context: BrowserContext): Promise<{ id: number; version: string } | undefined> {
-  const mod = await json(context, OWNER());
-  if (mod.state !== MOD_STATE_UPDATE_IN_REVIEW) return undefined;
-  const newest = (mod.versions ?? [])[0];
-  return newest && newest.status === 0 ? { id: Number(newest.id), version: String(newest.version) } : undefined;
+export function mayReplace(review: ReviewState): boolean {
+  return review.approved.length === 0;
 }
 
 /**
