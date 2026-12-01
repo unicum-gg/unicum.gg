@@ -23,10 +23,11 @@ const KEEPALIVE_MS = 6 * 60 * 60 * 1000;
 const EXPIRY_WARNING_S = 48 * 60 * 60;
 // How long a just-opened remote browser is watched for the login to land.
 const LOGIN_WATCH_MS = 20 * 60 * 1000;
-// How long after a save the hub is asked whether it kept it. Measured on
-// 0.10.0: the drop came back within a minute both times, so five is late
-// enough to catch it and early enough to be read the same evening.
-const KEPT_AFTER_MS = 5 * 60 * 1000;
+// How old a save must be before its loss is judged. A check five minutes
+// after saving reported 0.10.1 and 0.11.0 kept (2026-12-01) while every pass
+// found them gone again, so the hub is asked on the next pass instead. The
+// floor keeps the publish that follows a pass from judging a seconds-old save.
+const JUDGED_AFTER_MS = 60 * 60 * 1000;
 
 const log = (message: string) => console.log(`[wgmods] ${message}`);
 
@@ -82,6 +83,8 @@ async function publish(tag: string): Promise<void> {
  */
 async function updateChangeLog(): Promise<void> {
   try {
+    const last = readState().notesAdded;
+    if (last && Date.now() - last.at >= JUDGED_AFTER_MS) await keptChangeLog(last.versions);
     const notes = await readAllNotes();
     const { added, moved } = await withBrowser((context) => syncChangeLog(context, notes));
     if (moved) await notify(`Saving the wgmods change log (${added.join(", ")}) also changed something else on the mod. The previous state is kept in the data volume.`);
@@ -90,15 +93,17 @@ async function updateChangeLog(): Promise<void> {
       return;
     }
     log(`change log: added ${added.join(", ")}`);
-    // Asked again later rather than trusted: see `missingNotes`.
-    setTimeout(() => void keptChangeLog(added), KEPT_AFTER_MS);
+    // Asked again on a later pass rather than trusted: see `JUDGED_AFTER_MS`.
+    updateState((state) => {
+      state.notesAdded = { versions: added, at: Date.now() };
+    });
   } catch (error) {
     console.error("[wgmods] updating the change log failed", error);
     await notify(`The wgmods change log could not be updated: ${reason(error)}`);
   }
 }
 
-/** Whether the hub kept what it said it saved, asked once, minutes later. */
+/** Whether the hub kept what the previous save added, asked on a later pass. */
 async function keptChangeLog(versions: string[]): Promise<void> {
   try {
     const lost = await withBrowser((context) =>
@@ -113,11 +118,11 @@ async function keptChangeLog(versions: string[]): Promise<void> {
     });
     if (lost.length) {
       await notify(
-        `wgmods accepted the change log for ${said} and dropped it again within ${Math.round(KEPT_AFTER_MS / 60000)} minutes. ` +
+        `wgmods accepted the change log for ${said} and dropped it again before the next pass. ` +
           `The hub does that while a version is in review; every pass puts it back, and this says so once rather than every six hours.`,
       );
     } else if (before) {
-      await notify(`The wgmods change log kept ${versions.join(", ")} this time.`);
+      await notify(`The wgmods change log kept ${versions.join(", ")} until the next pass this time.`);
     }
   } catch (error) {
     console.error("[wgmods] checking the change log failed", error);

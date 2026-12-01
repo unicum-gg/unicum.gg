@@ -21,6 +21,11 @@ export type State = {
    */
   notesLost?: string;
   /**
+   * What the last save added to the change log and when, judged on a later
+   * pass: the hub drops a save hours after accepting it, not minutes.
+   */
+  notesAdded?: { versions: string[]; at: number };
+  /**
    * The tag last announced as held behind a version in review. Releases are
    * no longer held (a version in review is hidden instead), so this is only
    * cleared, for a state file written before that.
