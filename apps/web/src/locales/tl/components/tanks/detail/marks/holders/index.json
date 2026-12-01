@@ -1,0 +1,21 @@
+{
+  "assist": "Tulong",
+  "battles": "Mga labanan",
+  "combined": "Pinagsama",
+  "damage": "Avg. pinsala",
+  "intro": "Ang mga manlalarong kumita ng tatlong marka sa {tank} sa pinakamakaunting mga laban, sa lahat ng may hawak na nasa aming kadena na may hindi bababa sa 100 mga laban dito. Binabasa ang mga marka mula sa portal ng Wargaming, kaya nawawala ang manlalarong hindi tiningnan ng sinuman sa halip na walang marka.",
+  "marked": "Minarkahan sa",
+  "marked-tip": "Mga laban sa sasakyan noong unang beses naming nakita ang marka rito, kaya hanggang ganoon lamang karami ang kinuha ng marka. Minarkahan ng “≤” kapag naroon na ito noong unang beses naming nakita ang sasakyan, ang bilang ay kung kailan namin sinimulang ilagay ito sa kadena.",
+  "marked-unobserved": "May marka na noong unang beses naming nakita ang sasakyang ito, sa {battles} mga laban, hanggang ganoon lamang karami ang kinuha.",
+  "marks": "{count, plural, other {# mga marka}}",
+  "marks-col": "Mga Marka",
+  "no-match": "Walang manlalaro ang tumutugma sa mga filter na ito.",
+  "player": "Manlalaro",
+  "progress": "Progreso",
+  "progress-tip": "Progreso tungo sa susunod na marka, ayon sa huling iniulat ng garahe ng manlalaro sa pamamagitan ng ang mod ng unicum.gg.",
+  "summary-all": "Lahat ng {total} may hawak ng tatlong marka, pagkatapos ay ang pinakamabilis na may dalawang marka at isang marka upang punan ang listahan.",
+  "summary-fastest": "Ipinakita ang {shown} pinakamabilis sa {total} may hawak ng tatlong marka.",
+  "summary-none": "Walang sinuman sa aming kadena ang may hawak ng tatlong marka rito, kaya ipinapakita ng listahan ang pinakamabilis na may dalawang marka at isang marka.",
+  "title": "Sino ang may hawak ng mga marka sa {tank}",
+  "wr": "WR"
+}

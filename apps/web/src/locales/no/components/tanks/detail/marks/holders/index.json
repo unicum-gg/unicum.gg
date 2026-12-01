@@ -1,0 +1,21 @@
+{
+  "assist": "Assistanse",
+  "battles": "Kamper",
+  "combined": "Kombinert",
+  "damage": "Gj.sn. skade",
+  "intro": "Spillerne som har opptjent tre merker på {tank} i færrest kamper, blant alle vi har på beltet med minst 100 kamper med den. Merker er lest fra Wargamings portal, så en spiller ingen har sett på mangler, i stedet for å være uten merker.",
+  "marked": "Merket ved",
+  "marked-tip": "Kamper med kjøretøyet første gang vi så merket på det, så merket tok høyst så mange. Merket med «≤» da det allerede var der første gang vi så kjøretøyet, tallet er da da vi startet å følge med på det.",
+  "marked-unobserved": "Kjøretøyet var allerede merket første gang vi så det, ved {battles} kamper, det tok høyst så mange kamper.",
+  "marks": "{count, plural, one {# merke} other {# merker}}",
+  "marks-col": "Merker",
+  "no-match": "Ingen spiller samsvarer med disse filtrene.",
+  "player": "Spiller",
+  "progress": "Fremgang",
+  "progress-tip": "Fremgang mot neste merke, slik spillerens egen garasje sist rapporterte den gjennom unicum.gg-modden.",
+  "summary-all": "Alle {total} som har tre merker, deretter de raskeste med to merker og med ett merke for å fylle listen.",
+  "summary-fastest": "Viser de {shown} raskeste av totalt {total} som har tre merker.",
+  "summary-none": "Ingen vi følger med på har tre merker på den ennå, så listen viser de raskeste med to merker og med ett merke.",
+  "title": "Hvem har merkene på {tank}",
+  "wr": "WR"
+}

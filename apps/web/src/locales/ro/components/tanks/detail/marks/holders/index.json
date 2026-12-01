@@ -1,0 +1,21 @@
+{
+  "assist": "Asistență",
+  "battles": "Lupte",
+  "combined": "Combinat",
+  "damage": "Daune medii",
+  "intro": "Jucătorii care au câștigat trei semne pentru {tank} în cele mai puține bătălii, dintre toți deținătorii pe care îi urmărim cu cel puțin 100 de bătălii pe acesta. Semnele sunt citite din portalul Wargaming, așa că un jucător pe care nimeni nu l-a vizualizat lipsește, nu este considerat fără semne.",
+  "marked": "Marcat în",
+  "marked-tip": "Bătăliile pe vehicul la prima dată când am văzut semnul pe acesta, deci semnul a necesitat cel mult atâtea. Marcat cu „≤” când semnul era deja acolo la prima dată când am văzut vehiculul, cifra reprezintă momentul în care am început să îl urmărim.",
+  "marked-unobserved": "Deja marcat când am văzut prima dată acest vehicul, după {battles} bătălii, a necesitat cel mult atâtea.",
+  "marks": "{count, plural, one {# semn} other {# semne}}",
+  "marks-col": "Semne de excelență",
+  "no-match": "Niciun jucător nu corespunde acestor filtre.",
+  "player": "Jucător",
+  "progress": "Progres",
+  "progress-tip": "Progresul către următorul semn, așa cum l-a raportat ultima dată garajul jucătorului prin mod-ul unicum.gg.",
+  "summary-all": "Toți cei {total} deținători de trei semne, apoi cei mai rapizi cu două semne și cu unul, pentru completarea listei.",
+  "summary-fastest": "Se afișează cei mai rapizi {shown} dintre cei {total} deținători cu trei semne.",
+  "summary-none": "Nimeni dintre cei pe care îi urmărim nu deține încă trei semne pentru acesta, așa că lista afișează cei mai rapizi cu două semne și cu unul.",
+  "title": "Cine deține semnele pentru {tank}",
+  "wr": "WR"
+}

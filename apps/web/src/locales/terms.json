@@ -996,7 +996,10 @@
     "Apply": "تطبيق",
     "portal": "البوابة",
     "closed": "مغلق",
-    "requirements": "المتطلبات"
+    "requirements": "المتطلبات",
+    "Avg dmg": "متوسط الضرر",
+    "Progress": "التقدم",
+    "fill": "ملء"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -1996,7 +1999,10 @@
     "Apply": "Ужыць",
     "portal": "партал",
     "closed": "закрыты",
-    "requirements": "патрабаванні"
+    "requirements": "патрабаванні",
+    "Avg dmg": "Сярэдні ўрон",
+    "Progress": "Прагрэс",
+    "fill": "запоўніць"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3214,7 +3220,10 @@
     "Apply": "Приложи",
     "portal": "портал",
     "closed": "затворен",
-    "requirements": "изисквания"
+    "requirements": "изисквания",
+    "Avg dmg": "Ср. щети",
+    "Progress": "Прогрес",
+    "fill": "запълване"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4222,7 +4231,10 @@
     "Apply": "Primijeni",
     "portal": "portal",
     "closed": "zatvoreno",
-    "requirements": "zahtjevi"
+    "requirements": "zahtjevi",
+    "Avg dmg": "Prosj. šteta",
+    "Progress": "Napredak",
+    "fill": "popuni"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5452,7 +5464,10 @@
     "Apply": "Použít",
     "portal": "portál",
     "closed": "uzavřené",
-    "requirements": "požadavky"
+    "requirements": "požadavky",
+    "Avg dmg": "Průměrné poškození",
+    "Progress": "Postup",
+    "fill": "vyplnit"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6688,7 +6703,10 @@
     "Apply": "Anvend",
     "portal": "portal",
     "closed": "lukket",
-    "requirements": "krav"
+    "requirements": "krav",
+    "Avg dmg": "Gns. skade",
+    "Progress": "Fremgang",
+    "fill": "udfyld"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7917,7 +7935,10 @@
     "Apply": "Anwenden",
     "portal": "portal",
     "closed": "geschlossen",
-    "requirements": "anforderungen"
+    "requirements": "anforderungen",
+    "Avg dmg": "Durchschnittsschaden",
+    "Progress": "Fortschritt",
+    "fill": "füllen"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9152,7 +9173,10 @@
     "Apply": "Εφαρμογή",
     "portal": "πύλη",
     "closed": "κλειστό",
-    "requirements": "απαιτήσεις"
+    "requirements": "απαιτήσεις",
+    "Avg dmg": "Μέση ζημιά",
+    "Progress": "Πρόοδος",
+    "fill": "συμπλήρωση"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10368,7 +10392,10 @@
     "Apply": "Aplicar",
     "portal": "portal",
     "closed": "cerrado",
-    "requirements": "requisitos"
+    "requirements": "requisitos",
+    "Avg dmg": "Daño medio",
+    "Progress": "Progreso",
+    "fill": "rellenar"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11608,7 +11635,10 @@
     "Apply": "Käytä",
     "portal": "portaali",
     "closed": "suljettu",
-    "requirements": "vaatimukset"
+    "requirements": "vaatimukset",
+    "Avg dmg": "Keskim. vahinko",
+    "Progress": "Edistyminen",
+    "fill": "täytä"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12826,7 +12856,10 @@
     "Apply": "Appliquer",
     "portal": "portail",
     "closed": "fermé",
-    "requirements": "conditions"
+    "requirements": "conditions",
+    "Avg dmg": "Dégâts moyens",
+    "Progress": "Progression",
+    "fill": "remplissage"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13827,7 +13860,10 @@
     "Apply": "लागू करें",
     "portal": "पोर्टल",
     "closed": "बंद",
-    "requirements": "आवश्यकताएँ"
+    "requirements": "आवश्यकताएँ",
+    "Avg dmg": "औसत क्षति",
+    "Progress": "प्रगति",
+    "fill": "भरें"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15060,7 +15096,10 @@
     "Apply": "Primijeni",
     "portal": "portal",
     "closed": "zatvoreno",
-    "requirements": "zahtjevi"
+    "requirements": "zahtjevi",
+    "Avg dmg": "Prosj. šteta",
+    "Progress": "Napredak",
+    "fill": "popuni"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16295,7 +16334,10 @@
     "Apply": "Alkalmaz",
     "portal": "portál",
     "closed": "lezárva",
-    "requirements": "követelmények"
+    "requirements": "követelmények",
+    "Avg dmg": "Átlagos sebzés",
+    "Progress": "Haladás",
+    "fill": "kitöltés"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17526,7 +17568,10 @@
     "Apply": "Applica",
     "portal": "portale",
     "closed": "chiuso",
-    "requirements": "requisiti"
+    "requirements": "requisiti",
+    "Avg dmg": "Danno medio",
+    "Progress": "Progressi",
+    "fill": "riempi"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18764,7 +18809,10 @@
     "Apply": "適用",
     "portal": "ポータル",
     "closed": "非公開",
-    "requirements": "条件"
+    "requirements": "条件",
+    "Avg dmg": "平均ダメージ",
+    "Progress": "進捗",
+    "fill": "埋める"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19765,7 +19813,10 @@
     "Apply": "Қолдану",
     "portal": "портал",
     "closed": "жабық",
-    "requirements": "талаптар"
+    "requirements": "талаптар",
+    "Avg dmg": "Орташа зақым",
+    "Progress": "Прогресс",
+    "fill": "толтыру"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21007,7 +21058,10 @@
     "Apply": "적용",
     "portal": "포털",
     "closed": "닫힘",
-    "requirements": "요구 조건"
+    "requirements": "요구 조건",
+    "Avg dmg": "평균 피해량",
+    "Progress": "진행도",
+    "fill": "채우기"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22245,7 +22299,10 @@
     "Apply": "Taikyti",
     "portal": "portalas",
     "closed": "uždaryta",
-    "requirements": "reikalavimai"
+    "requirements": "reikalavimai",
+    "Avg dmg": "Vid. žala",
+    "Progress": "Pažanga",
+    "fill": "užpildymas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23470,7 +23527,10 @@
     "Apply": "Lietot",
     "portal": "portāls",
     "closed": "slēgts",
-    "requirements": "prasības"
+    "requirements": "prasības",
+    "Avg dmg": "Vidējais bojājums",
+    "Progress": "Progress",
+    "fill": "aizpildījums"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24710,7 +24770,10 @@
     "Apply": "Toepassen",
     "portal": "portaal",
     "closed": "gesloten",
-    "requirements": "vereisten"
+    "requirements": "vereisten",
+    "Avg dmg": "Gem. schade",
+    "Progress": "Voortgang",
+    "fill": "vullen"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -25941,7 +26004,10 @@
     "Apply": "Bruk",
     "portal": "portal",
     "closed": "lukket",
-    "requirements": "krav"
+    "requirements": "krav",
+    "Avg dmg": "Gj.sn. skade",
+    "Progress": "Fremgang",
+    "fill": "fyll"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27169,7 +27235,10 @@
     "Apply": "Zastosuj",
     "portal": "portal",
     "closed": "zamknięte",
-    "requirements": "wymagania"
+    "requirements": "wymagania",
+    "Avg dmg": "Średnie uszkodzenia",
+    "Progress": "Postęp",
+    "fill": "wypełnij"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28390,7 +28459,10 @@
     "Apply": "Aplicar",
     "portal": "portal",
     "closed": "fechado",
-    "requirements": "requisitos"
+    "requirements": "requisitos",
+    "Avg dmg": "Dano médio",
+    "Progress": "Progresso",
+    "fill": "preencher"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29612,7 +29684,10 @@
     "Apply": "Aplică",
     "portal": "portal",
     "closed": "închis",
-    "requirements": "cerințe"
+    "requirements": "cerințe",
+    "Avg dmg": "Daune medii",
+    "Progress": "Progres",
+    "fill": "completare"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -30822,7 +30897,10 @@
     "Apply": "Применить",
     "portal": "портал",
     "closed": "закрыто",
-    "requirements": "требования"
+    "requirements": "требования",
+    "Avg dmg": "Средний урон",
+    "Progress": "Прогресс",
+    "fill": "заполненность"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -31826,7 +31904,10 @@
     "Apply": "Uporabi",
     "portal": "portal",
     "closed": "uzavreté",
-    "requirements": "požiadavky"
+    "requirements": "požiadavky",
+    "Avg dmg": "Povp. škoda",
+    "Progress": "Napredek",
+    "fill": "zapolnitev"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -33061,7 +33142,10 @@
     "Apply": "Primeni",
     "portal": "portal",
     "closed": "zatvoreno",
-    "requirements": "uslovi"
+    "requirements": "uslovi",
+    "Avg dmg": "Prosečna šteta",
+    "Progress": "Napredak",
+    "fill": "popuni"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34302,7 +34386,10 @@
     "Apply": "Tillämpa",
     "portal": "portal",
     "closed": "stängd",
-    "requirements": "krav"
+    "requirements": "krav",
+    "Avg dmg": "Genomsnittlig skada",
+    "Progress": "Framsteg",
+    "fill": "fyll i"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35538,7 +35625,10 @@
     "Apply": "นำไปใช้",
     "portal": "พอร์ทัล",
     "closed": "ปิดแล้ว",
-    "requirements": "ข้อกำหนด"
+    "requirements": "ข้อกำหนด",
+    "Avg dmg": "ความเสียหายเฉลี่ย",
+    "Progress": "ความคืบหน้า",
+    "fill": "เติม"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36541,7 +36631,10 @@
     "Apply": "Ilapat",
     "portal": "portal",
     "closed": "sarado",
-    "requirements": "mga kinakailangan"
+    "requirements": "mga kinakailangan",
+    "Avg dmg": "Avg. pinsala",
+    "Progress": "Progreso",
+    "fill": "punan"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -37774,7 +37867,10 @@
     "Apply": "Uygula",
     "portal": "portal",
     "closed": "kapalı",
-    "requirements": "gereksinimler"
+    "requirements": "gereksinimler",
+    "Avg dmg": "Ort. hasar",
+    "Progress": "İlerleme",
+    "fill": "doldur"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -38999,7 +39095,10 @@
     "Apply": "Застосувати",
     "portal": "портал",
     "closed": "закрито",
-    "requirements": "вимоги"
+    "requirements": "вимоги",
+    "Avg dmg": "Середня шкода",
+    "Progress": "Прогрес",
+    "fill": "заповнення"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40213,7 +40312,10 @@
     "Apply": "Áp dụng",
     "portal": "cổng thông tin",
     "closed": "đã đóng",
-    "requirements": "yêu cầu"
+    "requirements": "yêu cầu",
+    "Avg dmg": "ST trung bình",
+    "Progress": "Tiến trình",
+    "fill": "điền"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41449,6 +41551,9 @@
     "Apply": "应用",
     "portal": "门户",
     "closed": "已关闭",
-    "requirements": "要求"
+    "requirements": "要求",
+    "Avg dmg": "平均伤害",
+    "Progress": "进度",
+    "fill": "填充"
   }
 }

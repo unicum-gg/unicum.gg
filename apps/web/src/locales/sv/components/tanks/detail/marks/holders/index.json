@@ -1,0 +1,21 @@
+{
+  "assist": "Assistans",
+  "battles": "Strider",
+  "combined": "Kombinerad",
+  "damage": "Genomsnittlig skada",
+  "intro": "Spelarna som tjänade tre märken på {tank} på minst antal strider, bland alla hållare vi band med minst 100 strider på den. Märken läses från Wargamings portal, så en spelare som ingen har visad saknas hellre än att vara omärkt.",
+  "marked": "Märkt vid",
+  "marked-tip": "Strider med fordonet första gången vi såg märket på det, så märket tog högst så många. Märkt ”≤” när det redan fanns där första gången vi såg fordonet. Figuren anger då när vi startade band det.",
+  "marked-unobserved": "Redan märkt första gången vi såg detta fordon, vid {battles} strider. Det tog högst så många.",
+  "marks": "{count, plural, one {# märke} other {# märken}}",
+  "marks-col": "Märken",
+  "no-match": "Ingen spelare matchar dessa filter.",
+  "player": "Spelare",
+  "progress": "Framsteg",
+  "progress-tip": "Framsteg mot nästa märke, enligt spelarens eget garage som senast rapporterade det via unicum.gg-modden.",
+  "summary-all": "Alla {total} som har tre märken, sedan de snabbaste med två märken och med ett för att fylla i listan.",
+  "summary-fastest": "Visar de {shown} snabbaste av {total} som har tre märken.",
+  "summary-none": "Ingen vi band har tre märken på den ännu, så listan visar de snabbaste med två märken och med ett.",
+  "title": "Vem har märken på {tank}",
+  "wr": "WR"
+}

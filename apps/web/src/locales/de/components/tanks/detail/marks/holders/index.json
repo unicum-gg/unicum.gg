@@ -1,0 +1,21 @@
+{
+  "assist": "Unterstützung",
+  "battles": "Gefechte",
+  "combined": "Kombiniert",
+  "damage": "Durchschnittsschaden",
+  "intro": "Die Spieler, die auf dem {tank} in den wenigsten Gefechten drei Marken verdient haben, unter allen von uns erfassten Spielern mit mindestens 100 Gefechten darauf. Die Marken werden aus dem portal von Wargaming gelesen, daher fehlt ein Spieler, den niemand angesehen hat, statt als ohne Marken zu gelten.",
+  "marked": "Markiert in",
+  "marked-tip": "Gefechte auf dem Fahrzeug, als wir die Marke zum ersten Mal darauf gesehen haben, die Marke benötigte also höchstens so viele. Mit „≤“ markiert, wenn sie beim ersten Sehen des Fahrzeugs bereits vorhanden war: Die Zahl gibt dann an, wann wir mit der Erfassung begonnen haben.",
+  "marked-unobserved": "Beim ersten Sehen dieses Fahrzeugs bereits markiert, bei {battles} Gefechten: Es benötigte höchstens so viele.",
+  "marks": "{count, plural, one {# Marke} other {# Marken}}",
+  "marks-col": "Zeichen",
+  "no-match": "Kein Spieler passt zu diesen Filtern.",
+  "player": "Spieler",
+  "progress": "Fortschritt",
+  "progress-tip": "Fortschritt gegenüber der nächsten Marke, wie ihn die eigene Garage des Spielers zuletzt über den unicum.gg-Mod gemeldet hat.",
+  "summary-all": "Alle {total} Spieler mit drei Marken, danach die schnellsten mit zwei Marken und mit einer, um die Liste zu füllen.",
+  "summary-fastest": "Die {shown} schnellsten von insgesamt {total} Spielern mit drei Marken werden angezeigt.",
+  "summary-none": "Noch niemand, den wir erfassen, hält drei Marken auf diesem Fahrzeug. Daher zeigt die Liste die schnellsten mit zwei Marken und mit einer.",
+  "title": "Wer hält die Marken für {tank}",
+  "wr": "WR"
+}

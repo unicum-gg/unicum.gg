@@ -1,0 +1,21 @@
+{
+  "assist": "Asysta",
+  "battles": "Bitwy",
+  "combined": "Łącznie",
+  "damage": "Średnie uszkodzenia",
+  "intro": "Gracze, którzy zdobyli trzy odznaki na czołgu {tank} w najmniejszej liczbie bitew, spośród wszystkich posiadaczy, których śledzimy i którzy rozegrali nim co najmniej 100 bitew. Odznaki pochodzą z portalu Wargaming, więc gracz, którego nikt nie wyszukał, jest pomijany, a nie oznaczany jako nieposiadający odznaki.",
+  "marked": "Zdobyto w",
+  "marked-tip": "Bitwy na pojeździe w chwili, gdy po raz pierwszy zobaczyliśmy na nim odznakę, więc jej zdobycie zajęło co najwyżej tyle bitew. Oznaczono „≤”, gdy odznaka była już na pojeździe, gdy zobaczyliśmy go po raz pierwszy. Liczba oznacza wtedy moment rozpoczęcia śledzenia pojazdu.",
+  "marked-unobserved": "Odznaka była już zdobyta, gdy po raz pierwszy zobaczyliśmy ten pojazd, po {battles} bitwach. Jej zdobycie zajęło co najwyżej tyle.",
+  "marks": "{count, plural, one {# odznaka} few {# odznaki} many {# odznak} other {# odznaki}}",
+  "marks-col": "Odznaki",
+  "no-match": "Żaden gracz nie pasuje do tych filtrów.",
+  "player": "Gracz",
+  "progress": "Postęp",
+  "progress-tip": "Postęp w kierunku następnej odznaki, zgodnie z ostatnim raportem z własnego garażu gracza przesłanym przez mod unicum.gg.",
+  "summary-all": "Wszystkich {total} posiadaczy trzech odznak, a następnie najszybszych posiadaczy dwóch i jednej odznaki, aby wypełnić listę.",
+  "summary-fastest": "Wyświetlono {shown} najszybszych spośród {total} posiadaczy trzech odznak.",
+  "summary-none": "Nikt z graczy, których śledzimy, nie posiada jeszcze trzech odznak na tym czołgu, więc lista pokazuje najszybszych posiadaczy dwóch i jednej odznaki.",
+  "title": "Kto posiada odznaki na czołgu {tank}",
+  "wr": "WR"
+}

@@ -1,0 +1,21 @@
+{
+  "assist": "Segítség",
+  "battles": "Csaták",
+  "combined": "Összesített",
+  "damage": "Átlagos sebzés",
+  "intro": "Azok a játékosok, akik a {tank} járművön a legkevesebb csata alatt szereztek három kiválósági jelet, az általunk követett, legalább 100 csatával rendelkező összes játékos közül. A jeleket a Wargaming portáljáról olvassuk, ezért egy olyan játékos hiányzik a listáról, akit még senki sem tekintett meg, nem pedig jel nélküliként jelenik meg.",
+  "marked": "Megszerezve ennyi csatában",
+  "marked-tip": "A járművel vívott csaták száma, amikor először láttuk rajta a jelet, így a jel megszerzéséhez legfeljebb ennyi csata kellett. „≤” jelölést kapott, ha a jel már rajta volt, amikor először láttuk a járművet. Ilyenkor az ábra azt mutatja, hogy mikor kezdtük követni.",
+  "marked-unobserved": "Már rendelkezett a jellel, amikor először láttuk ezt a járművet, {battles} csata után, így legfeljebb ennyi csatába telt.",
+  "marks": "{count, plural, one {# jel} other {# jel}}",
+  "marks-col": "Kiválósági jelek",
+  "no-match": "Egyetlen játékos sem felel meg ezeknek a szűrőknek.",
+  "player": "Játékos",
+  "progress": "Haladás",
+  "progress-tip": "A következő jel felé elért haladás, ahogy azt a játékos garázsa az unicum.gg modon keresztül legutóbb bejelentette.",
+  "summary-all": "Mind a {total} háromjeles játékos, majd a két- és az egyjelesek közül a leggyorsabbak a lista kitöltéséhez.",
+  "summary-fastest": "A háromjeles játékosok közül a leggyorsabb {shown} megjelenítve, összesen {total} játékosból.",
+  "summary-none": "Az általunk követett játékosok közül még senki sem rendelkezik három jellel ezen a járművön, ezért a lista a két- és az egyjelesek közül a leggyorsabbakat mutatja.",
+  "title": "Kik rendelkeznek kiválósági jelekkel a {tank} esetében?",
+  "wr": "WR"
+}

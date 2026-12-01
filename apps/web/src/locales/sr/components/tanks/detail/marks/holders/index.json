@@ -1,0 +1,21 @@
+{
+  "assist": "Asistencija",
+  "battles": "Borbi",
+  "combined": "Kombinovano",
+  "damage": "Prosečna šteta",
+  "intro": "Igrači koji su zaradili tri ознаке na {tank} za najmanji broj bitke, među svim igračima koje pratimo sa najmanje 100 bitke na njemu. Ознаке se preuzimaju sa portala kompanije Wargaming, pa igrač koga niko nije pregledao nedostaje, umesto da bude prikazan bez oznake.",
+  "marked": "Označeno u",
+  "marked-tip": "Bitke na vozilu kada smo prvi put videli ознаку na njemu, pa je za nju trebalo najviše toliko. Oznaka je prikazana kao „≤” kada je već postojala pri prvom viđenju vozila, a broj predstavlja trenutak kada smo počeli da je pratimo.",
+  "marked-unobserved": "Već je imalo ознаку kada smo prvi put videli ovo vozilo, pri {battles} bitke, trebalo je najviše toliko.",
+  "marks": "{count, plural, one {# ознака} few {# ознаке} other {# ознака}}",
+  "marks-col": "Ознаке изврсности",
+  "no-match": "Нико od igrača ne odgovara ovim филтери.",
+  "player": "Igrač",
+  "progress": "Napredak",
+  "progress-tip": "Napredak према sledećoj ознаци, kako ga je garaža samog igrača poslednji put prijavila preko unicum.gg mod.",
+  "summary-all": "Укупно {total} igrača sa tri ознаке, zatim najbrži sa dve i jednom oznakom da se popuni lista.",
+  "summary-fastest": "Приказано je {shown} najbržih od укупно {total} igrača sa tri ознаке.",
+  "summary-none": "Нико koga pratimo još ne држи tri ознаке na njemu, pa lista приказује najbrže sa dve i jednom oznakom.",
+  "title": "Ko држи ознаке na {tank}",
+  "wr": "WR"
+}

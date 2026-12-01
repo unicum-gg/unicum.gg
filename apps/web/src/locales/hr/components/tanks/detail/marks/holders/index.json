@@ -1,0 +1,21 @@
+{
+  "assist": "Asistencija",
+  "battles": "Bitke",
+  "combined": "Kombinirano",
+  "damage": "Prosj. šteta",
+  "intro": "Igrači koji su zaradili tri oznake na tenku {tank} u najmanjem broju bitaka, među svim igračima koje pratimo s najmanje 100 bitaka na njemu. Oznake se čitaju s portala Wargaminga, pa igrač kojeg nitko nije pregledao nedostaje, umjesto da bude bez oznake.",
+  "marked": "Oznaka ostvarena u",
+  "marked-tip": "Bitke na vozilu pri prvom viđenju oznake na njemu, pa je oznaka zahtijevala najviše toliko bitaka. Označeno je „≤” ako je oznaka već bila tamo pri prvom viđenju vozila. Brojka tada označava kada smo ga počeli pratiti.",
+  "marked-unobserved": "Već je imalo oznaku pri prvom viđenju ovog vozila, nakon {battles} bitaka, pa je zahtijevala najviše toliko bitaka.",
+  "marks": "{count, plural, one {# oznaka} few {# oznake} other {# oznaka}}",
+  "marks-col": "Oznake",
+  "no-match": "Nijedan igrač ne odgovara ovim filtrima.",
+  "player": "Igrač",
+  "progress": "Napredak",
+  "progress-tip": "Napredak prema sljedećoj oznaci, kako ga je igračev vlastiti hangar posljednji put prijavio putem mod unicum.gg.",
+  "summary-all": "Svih {total} igrača koji drže tri oznake, zatim najbrži s dvije oznake i s jednom kako bi se popunio popis.",
+  "summary-fastest": "Prikazuje se {shown} najbržih od ukupno {total} igrača koji drže tri oznake.",
+  "summary-none": "Nitko koga pratimo još ne drži tri oznake na njemu, pa popis prikazuje najbrže s dvije oznake i s jednom.",
+  "title": "Tko drži oznake na tenku {tank}",
+  "wr": "WR"
+}

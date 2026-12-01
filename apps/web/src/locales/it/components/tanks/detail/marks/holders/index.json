@@ -1,0 +1,21 @@
+{
+  "assist": "Assistenza",
+  "battles": "Battaglie",
+  "combined": "Combinato",
+  "damage": "Danno medio",
+  "intro": "I giocatori che hanno guadagnato tre marchi sul {tank} nel minor numero di battaglie, tra tutti i detentori che monitoriamo con almeno 100 battaglie su di esso. I marchi vengono letti dal portale di Wargaming, quindi un giocatore che nessuno ha visualizzato risulta assente, non privo di marchi.",
+  "marked": "Segnato in",
+  "marked-tip": "Battaglie sul veicolo quando abbiamo visto per la prima volta il marchio su di esso, quindi il marchio ha richiesto al massimo quel numero di battaglie. Contrassegnato con «≤» quando il marchio era già presente la prima volta che abbiamo visto il veicolo, il dato indica quindi quando abbiamo iniziato a monitorarlo.",
+  "marked-unobserved": "Il veicolo aveva già il marchio la prima volta che lo abbiamo visto, a {battles} battaglie, quindi il marchio ha richiesto al massimo quel numero di battaglie.",
+  "marks": "{count, plural, one {# marchio} other {# marchi}}",
+  "marks-col": "Marchi d’eccellenza",
+  "no-match": "Nessun giocatore corrisponde a questi filtri.",
+  "player": "Giocatore",
+  "progress": "Progressi",
+  "progress-tip": "Progressi verso il marchio successivo, come l’officina del giocatore lo ha segnalato l’ultima volta tramite il mod unicum.gg.",
+  "summary-all": "Tutti i {total} detentori di tre marchi, poi i più veloci con due marchi e con uno per riempire la lista.",
+  "summary-fastest": "Sono mostrati i {shown} detentori più veloci tra i {total} detentori di tre marchi.",
+  "summary-none": "Nessuno tra quelli che monitoriamo detiene ancora tre marchi su di esso, quindi la lista mostra i più veloci con due marchi e con uno.",
+  "title": "Chi detiene i marchi sul {tank}",
+  "wr": "WR"
+}

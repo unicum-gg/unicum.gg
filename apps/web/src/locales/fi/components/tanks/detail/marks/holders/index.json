@@ -1,0 +1,21 @@
+{
+  "assist": "Avustus",
+  "battles": "Taisteluita",
+  "combined": "Yhdistetty",
+  "damage": "Keskim. vahinko",
+  "intro": "Pelaajat, jotka ansaitsivat kolme merkkiä vähimmillä taisteluilla panssarivaunulla nimeltä {tank}, kaikista seuraamistamme pelaajista, joilla on se hallussaan ja joilla on sillä vähintään 100 taistelua. Merkit luetaan Wargamingin portaalista, joten pelaaja, jota kukaan ei ole katsonut, puuttuu listalta eikä ole merkitsemätön.",
+  "marked": "Merkitty taisteluissa",
+  "marked-tip": "Taistelut ajoneuvolla ensimmäisellä kerralla, kun näimme merkin siinä, joten merkin saamiseen vei enintään tuo määrä. Merkintä on ”≤”, kun merkki oli jo siinä ensimmäisellä kerralla, kun näimme ajoneuvon. Luku kertoo silloin, milloin aloitimme sen seuraamisen.",
+  "marked-unobserved": "Merkki oli jo tässä ajoneuvossa, kun näimme sen ensimmäisen kerran, taistelumäärän ollessa {battles}. Sen saamiseen vei enintään tuo määrä.",
+  "marks": "{count, plural, one {# merkki} other {# merkkiä}}",
+  "marks-col": "Erinomaisuuden merkit",
+  "no-match": "Yksikään pelaaja ei vastaa näitä suodattimia.",
+  "player": "Pelaaja",
+  "progress": "Edistyminen",
+  "progress-tip": "Edistyminen kohti seuraavaa merkkiä, jonka pelaajan oma talli ilmoitti viimeksi unicum.gg-modin kautta.",
+  "summary-all": "Kaikki {total} pelaajaa, joilla on kolme merkkiä hallussaan, sitten nopeimmat kahden ja yhden merkin kohdalla listan täyttämiseksi.",
+  "summary-fastest": "Näytetään kolmen merkin hallussaan pitävistä {total} pelaajasta {shown} nopeinta.",
+  "summary-none": "Kukaan seuraamistamme pelaajista ei vielä pidä kolmea merkkiä hallussaan, joten listalla näytetään nopeimmat kahden ja yhden merkin kohdalla.",
+  "title": "Kuka pitää merkit hallussaan panssarivaunulla nimeltä {tank}",
+  "wr": "WR"
+}

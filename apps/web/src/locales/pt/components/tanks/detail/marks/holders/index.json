@@ -1,0 +1,21 @@
+{
+  "assist": "Assistência",
+  "battles": "Batalhas",
+  "combined": "Combinado",
+  "damage": "Dano médio",
+  "intro": "Os jogadores que conquistaram três marcas no tanque {tank} em menos batalhas, entre todos os jogadores que acompanhamos e que têm pelo menos 100 batalhas nele. As marcas são lidas no portal da Wargaming, portanto um jogador que ninguém visualizou fica ausente, em vez de aparecer sem marcas.",
+  "marked": "Marcas em",
+  "marked-tip": "Batalhas no veículo na primeira vez que vimos a marca nele, portanto a marca levou no máximo esse número. Marcada como «≤» quando ela já estava lá na primeira vez que vimos o veículo. Nesse caso, o valor corresponde ao momento em que começamos a acompanhá-lo.",
+  "marked-unobserved": "Já tinha a marca na primeira vez que vimos este veículo, com {battles} batalhas. Levou no máximo esse número.",
+  "marks": "{count, plural, one {# marca} other {# marcas}}",
+  "marks-col": "Marcas",
+  "no-match": "Nenhum jogador corresponde a estes filtros.",
+  "player": "Jogador",
+  "progress": "Progresso",
+  "progress-tip": "Progresso para a próxima marca, conforme a própria garagem do jogador o denunciou pela última vez através do mod unicum.gg.",
+  "summary-all": "Todos os {total} jogadores que detêm três marcas, depois os mais rápidos com duas marcas e com uma, para preencher a lista.",
+  "summary-fastest": "Exibidos os {shown} jogadores mais rápidos entre {total} jogadores que detêm três marcas.",
+  "summary-none": "Ninguém que acompanhamos detém três marcas nele ainda, portanto a lista mostra os mais rápidos com duas marcas e com uma.",
+  "title": "Quem detém as marcas no tanque {tank}",
+  "wr": "WR"
+}

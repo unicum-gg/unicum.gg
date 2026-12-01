@@ -1,0 +1,21 @@
+{
+  "assist": "Asistenca",
+  "battles": "Bitke",
+  "combined": "Kombinirane",
+  "damage": "Povp. škoda",
+  "intro": "Igralci, ki so na vozilu z imenom {tank} pridobili tri značke v najmanj bitkah, med vsemi imetniki, ki jih spremljamo in imajo na njem vsaj 100 bitk. Značke beremo s portala Wargaming, zato igralec, ki ga nihče ni poiskal, manjka, namesto da bi bil brez značke.",
+  "marked": "Označeno po",
+  "marked-tip": "Število bitk z vozilom, ko smo na njem prvič zaznali značko, zato je značka nastala v največ toliko bitkah. Označeno z »≤«, če je bila značka na njem že ob prvem zaznavanju vozila. Številka je v tem primeru število bitk, ko smo ga začeli spremljati.",
+  "marked-unobserved": "Značka je bila na tem vozilu že ob prvem zaznavanju, pri {battles} bitkah, zato je pridobitev trajala največ toliko bitk.",
+  "marks": "{count, plural, one {# značka} two {# znački} few {# značke} other {# značk}}",
+  "marks-col": "Znaki odličnosti",
+  "no-match": "Noben igralec ne ustreza tem filtrom.",
+  "player": "Igralec",
+  "progress": "Napredek",
+  "progress-tip": "Napredek proti naslednji znački, kot ga je garaža igralca nazadnje sporočila prek moda unicum.gg.",
+  "summary-all": "Vseh {total} igralcev, ki imajo tri značke, nato najhitrejši z dvema in z eno za zapolnitev seznama.",
+  "summary-fastest": "Prikazanih je {shown} najhitrejših od skupno {total} igralcev s tremi značkami.",
+  "summary-none": "Nihče od igralcev, ki jih spremljamo, še nima treh značk na tem vozilu, zato seznam prikazuje najhitrejše z dvema in z eno.",
+  "title": "Kdo ima značke na vozilu z imenom {tank}",
+  "wr": "WR"
+}

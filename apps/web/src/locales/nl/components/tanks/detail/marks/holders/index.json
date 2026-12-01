@@ -1,0 +1,21 @@
+{
+  "assist": "Assistentie",
+  "battles": "Gevechten",
+  "combined": "Gecombineerd",
+  "damage": "Gem. schade",
+  "intro": "De spelers die drie markeringen op {tank} in de minste gevechten hebben verdiend, van alle spelers die we bijhouden met minstens 100 gevechten ermee. Markeringen worden gelezen uit het portaal van Wargaming, dus een speler die niemand heeft bekeken ontbreekt in plaats van ongemarkeerd te zijn.",
+  "marked": "Gemarkeerd in",
+  "marked-tip": "Gevechten met het voertuig toen we de markering er voor het eerst op zagen, dus de markering duurde maximaal zo lang. Gemarkeerd met “≤” toen de markering er al was toen we het voertuig voor het eerst zagen. De figuur geeft dan aan wanneer we het zijn gaan bijhouden.",
+  "marked-unobserved": "Al gemarkeerd toen we dit voertuig voor het eerst zagen, na {battles} gevechten. Het duurde maximaal zo lang.",
+  "marks": "{count, plural, one {# markering} other {# markeringen}}",
+  "marks-col": "Markeringen",
+  "no-match": "Geen speler voldoet aan deze filters.",
+  "player": "Speler",
+  "progress": "Voortgang",
+  "progress-tip": "Voortgang naar de volgende markering, zoals de eigen garage van de speler dit voor het laatst via de unicum.gg-mod heeft gemeld.",
+  "summary-all": "Alle {total} spelers die drie markeringen hebben, daarna de snelste met twee markeringen en met één om de lijst te vullen.",
+  "summary-fastest": "De {shown} snelste van {total} spelers die drie markeringen hebben worden weergegeven.",
+  "summary-none": "Niemand die we bijhouden heeft er al drie markeringen op, dus toont de lijst de snelste met twee markeringen en met één.",
+  "title": "Wie heeft de markeringen voor {tank}",
+  "wr": "WR"
+}

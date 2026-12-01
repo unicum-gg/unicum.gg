@@ -1,0 +1,21 @@
+{
+  "assist": "Atbalsts",
+  "battles": "Kaujas",
+  "combined": "Kombinēts",
+  "damage": "Vidējais bojājums",
+  "intro": "Spēlētāji, kuri nopelnīja trīs atzīmes uz {tank} vismazākajā kauju skaitā, starp visiem mūsu izsekotajiem trīs atzīmju turētājiem, kuriem ar to ir vismaz 100 kaujas. Atzīmes tiek lasītas no Wargaming portāla, tāpēc spēlētājs, kura profils nav skatīts, tiek izlaists, nevis uzskatīts par tādu, kuram atzīmju nav.",
+  "marked": "Iegūts pēc",
+  "marked-tip": "Kauju skaits ar transportlīdzekli, kad pirmo reizi redzējām uz tā atzīmi, tātad atzīme tika saņemta ne vairāk kā tik kaujās. Atzīmēts ar “≤”, ja pirmajā reizē, kad redzējām transportlīdzekli, atzīme uz tā jau bija. Šis skaitlis tad norāda, kad sākām to izsekot.",
+  "marked-unobserved": "Pirmajā reizē, kad redzējām šo transportlīdzekli, atzīme jau bija iegūta pēc {battles} kaujām, tāpēc tās iegūšanai bija nepieciešamas ne vairāk kā tik kaujas.",
+  "marks": "{count, plural, zero {# atzīmes} one {# atzīme} other {# atzīmes}}",
+  "marks-col": "Izcilības zīmes",
+  "no-match": "Neviens spēlētājs neatbilst šiem filtriem.",
+  "player": "Spēlētājs",
+  "progress": "Progress",
+  "progress-tip": "Progress attiecībā uz nākamo atzīmi, par ko spēlētāja paša garāža pēdējo reizi ziņoja, izmantojot unicum.gg mod.",
+  "summary-all": "Visi {total} trīs atzīmju turētāji, pēc tam ātrākie ar divām un vienu atzīmi, lai aizpildītu sarakstu.",
+  "summary-fastest": "Rāda {shown} ātrākos no {total} trīs atzīmju turētājiem.",
+  "summary-none": "Neviens no mūsu izsekotajiem vēl neieņem trīs atzīmes uz tā, tāpēc sarakstā tiek rādīti ātrākie ar divām un vienu atzīmi.",
+  "title": "Kas ieņem atzīmes uz {tank}",
+  "wr": "WR"
+}

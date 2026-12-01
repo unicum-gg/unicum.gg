@@ -1,0 +1,21 @@
+{
+  "assist": "Asistence",
+  "battles": "Bitvy",
+  "combined": "Kombinované",
+  "damage": "Průměrné poškození",
+  "intro": "Hráči, kteří získali tři známky na tanku {tank} v nejmenším počtu bitev, mezi všemi držiteli, které sledujeme a kteří na něm mají alespoň 100 bitev. Známky lze přečíst na portálu Wargaming, takže hráč, kterého nikdo nevyhledal, chybí, nikoli že by neměl známku.",
+  "marked": "Získáno v",
+  "marked-tip": "Bitvy na vozidle při prvním zaznamenání známky, takže její získání zabralo nejvýše tento počet bitev. Označeno „≤“, pokud tam známka již byla při prvním spatření vozidla, údaj pak označuje, kdy jsme ho začali sledovat.",
+  "marked-unobserved": "Známka již byla na vozidle při prvním spatření, počet bitev: {battles}. Získání zabralo nejvýše tolik.",
+  "marks": "{count, plural, one {# známka} few {# známky} many {# známek} other {# známky}}",
+  "marks-col": "Znaky",
+  "no-match": "Těmto filtrům neodpovídá žádný hráč.",
+  "player": "Hráč",
+  "progress": "Postup",
+  "progress-tip": "Postup vůči další známce, jak ho naposledy nahlásila vlastní garáž hráče prostřednictvím modu unicum.gg.",
+  "summary-all": "Všech {total} držitelů tří známek, poté nejrychlejší držitelé dvou a jedné známky pro vyplnění seznamu.",
+  "summary-fastest": "Zobrazuje se {shown} nejrychlejších z celkem {total} držitelů tří známek.",
+  "summary-none": "Nikdo, koho sledujeme, na něm zatím nedrží tři známky, takže seznam zobrazuje nejrychlejší držitele dvou a jedné známky.",
+  "title": "Kdo drží známky na vozidle {tank}",
+  "wr": "WR"
+}

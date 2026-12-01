@@ -1,0 +1,21 @@
+{
+  "assist": "Pagalba",
+  "battles": "Mūšiai",
+  "combined": "Kombinuotas",
+  "damage": "Vid. žala",
+  "intro": "Žaidėjai, kurie uždirbo tris meistriškumo ženklus su {tank} per mažiausią mūšių skaičių, tarp visų mūsų stebimų turėtojų, turinčių su juo bent 100 mūšių. Ženklai nuskaitomi iš Wargaming portalo, todėl žaidėjas, kurio niekas neperžiūrėjo, nerodomas, o ne laikomas neturinčiu ženklo.",
+  "marked": "Pažymėta per",
+  "marked-tip": "Mūšiai su transporto priemone, kai pirmą kartą joje pamatėme ženklą, todėl ženklui pasiekti prireikė ne daugiau tiek mūšių. „≤“ rodoma, kai pirmą kartą pamatę transporto priemonę ženklą joje jau matėme, tokiu atveju šis skaičius nurodo, kada pradėjome ją sekti.",
+  "marked-unobserved": "Pirmą kartą pamatę šią transporto priemonę, ženklą joje jau matėme po {battles} mūšių, todėl jam pasiekti prireikė ne daugiau tiek.",
+  "marks": "{count, plural, one {# ženklas} few {# ženklai} many {# ženklų} other {# ženklų}}",
+  "marks-col": "Meistriškumo ženklai",
+  "no-match": "Nė vienas žaidėjas neatitinka šių filtrų.",
+  "player": "Žaidėjas",
+  "progress": "Pažanga",
+  "progress-tip": "Pažanga link kito ženklo, kaip paskutinį kartą apie ją pranešė paties žaidėjo garažas per unicum.gg modą.",
+  "summary-all": "Visi {total} turintys tris meistriškumo ženklus, tada greičiausi su dviem ir vienu ženklu, kad būtų užpildytas sąrašas.",
+  "summary-fastest": "Rodoma {shown} greičiausių iš {total} turėtojų, turinčių tris meistriškumo ženklus.",
+  "summary-none": "Nė vienas mūsų stebimas žaidėjas dar neturi trijų meistriškumo ženklų, todėl sąraše rodomi greičiausi su dviem ir vienu ženklu.",
+  "title": "Kas turi {tank} meistriškumo ženklus",
+  "wr": "WR"
+}
