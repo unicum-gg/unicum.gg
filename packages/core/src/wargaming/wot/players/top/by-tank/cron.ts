@@ -12,6 +12,7 @@ import {
   getWN8ExpectedValues,
   getWNXExpectedValues,
 } from "@unicum.gg/core/wargaming/wot/wn-expected";
+import { createMarkHoldersAccumulator, createMarkProgress } from "./marks";
 import { type Region } from "@unicum.gg/wargaming";
 
 const SCHEDULE = "30 3 * * *"; // nightly, after the other leaderboard crons
@@ -100,6 +101,14 @@ export async function recomputeTopPlayersByTank(
   // carrying twenty is the cheaper of the two here: this process has been
   // memory-bound before and has never been bound by the width of this row.
   const tierWinrate = createTierWinrateAccumulator(MIN_BATTLES);
+
+  // Who holds each mark level on each vehicle, for the Marks tab. Same walk,
+  // same floor as the holder counts below, so the list and the counts it sits
+  // beside describe one population (see `*_top_marks_by_tank`).
+  const markHolders = createMarkHoldersAccumulator();
+  // When each mark showed up in the pair being streamed, which is what that
+  // list is ranked on. Fed every row of the run, read when the run is scored.
+  const markProgress = createMarkProgress();
 
   // Server-wide running totals per tank (all qualifying players), for the
   // "average player on this tank" panel. Accumulated in the same pass.
@@ -258,6 +267,23 @@ export async function recomputeTopPlayersByTank(
     // Cumulative holders: a 3-mark player also counts toward 1 and 2 marks, an
     // Ace toward all lower classes.
     const marks = row.marks_on_gun == null ? 0 : Number(row.marks_on_gun);
+    const markedBy =
+      marks === 1 || marks === 2 || marks === 3
+        ? markProgress.firstAt(marks)
+        : null;
+    if ((marks === 1 || marks === 2 || marks === 3) && markedBy != null) {
+      markHolders.offer(tankId, marks, {
+        ...base,
+        avgAssist:
+          (tank.all.radio_assisted_damage + tank.all.track_assisted_damage) /
+          battles,
+        wn7,
+        wn8,
+        wnx,
+        markedBy,
+        markObserved: markProgress.observed(marks),
+      });
+    }
     if (marks >= 1) agg.moe1 += 1;
     if (marks >= 2) agg.moe2 += 1;
     if (marks >= 3) agg.moe3 += 1;
@@ -315,8 +341,10 @@ export async function recomputeTopPlayersByTank(
         const key = `${row.player_id}:${row.tank_id}`;
         if (key !== pendingKey) {
           if (pending) process(pending);
+          markProgress.reset();
           pendingKey = key;
         }
+        markProgress.see(Number(row.battles), row.marks_on_gun);
         pending = row; // ascending battles -> last row of the run is latest
       }
     });
@@ -473,6 +501,12 @@ export async function recomputeTopPlayersByTank(
   // inside a transaction that already rewrites two large tables would widen the
   // window in which the whole night's work can be lost to nothing.
   await writeTierWinrate(region, tierWinrate.rows());
+
+  try {
+    await markHolders.write(region);
+  } catch (err) {
+    console.error(`[top-players-by-tank cron] ${region} mark holders failed:`, err);
+  }
 
   return byTank.size;
 }

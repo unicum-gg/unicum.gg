@@ -1699,6 +1699,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/tanks/{slug}/mark-holders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tank mark holders
+         * @description The players holding Marks of Excellence on one vehicle: up to 500 per vehicle, the three-mark holders who took the fewest battles to earn it first and the two-mark and one-mark holders only where there are not enough of them to fill the list, ties broken on combined damage per battle (damage plus spotting and tracking assistance, what the marks are measured on), with their record on the vehicle. The battles are an upper bound read from the first snapshot already carrying the mark, and say whether we saw the mark land or found it already there. Ranked nightly over the players we track with at least 100 battles on it, the population the holder counts of the tank's server statistics are taken over; marks are read from the Wargaming portal, so a player nobody has looked up is absent rather than unmarked. 404 if the region's catalogue has no vehicle with this slug.
+         */
+        get: operations["get-{region}-tanks-{slug}-mark-holders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/tanks/{slug}/rate": {
         parameters: {
             query?: never;
@@ -9033,6 +9053,48 @@ export interface components {
              */
             updatedAt: Date | null;
         };
+        tankMarkHolder: {
+            /** @description Place in the vehicle's ranking, from 1, across the levels: every listed three-mark holder ranks above every two-mark one. */
+            rank: number;
+            /** @description Marks of Excellence on the gun: 1, 2 or 3. */
+            marks: number;
+            account_id: number;
+            nickname: string;
+            clan_tag: string | null;
+            clan_color: string | null;
+            /** @description Battles on this vehicle. */
+            battles: number;
+            /** @description Damage dealt per battle. */
+            avg_damage: number;
+            /** @description Spotting and tracking assistance per battle. */
+            avg_assist: number;
+            /** @description Win rate on this vehicle, 0-100. */
+            winrate: number;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            /** @description Battles on this vehicle at the first snapshot already carrying this many marks: an upper bound on the battles the mark took. Marks are read from Wargaming's portal now and then, so it can have landed at any point since the read before. */
+            marked_by: number;
+            /** @description Whether an earlier snapshot showed fewer marks. False means the mark was already there the first time the vehicle was seen, so marked_by is when tracking began rather than when the mark was earned. */
+            mark_observed: boolean;
+            /** @description Progress towards the next mark, 0-100, as the player's own garage last reported it through the unicum.gg mod. Null for players not running it. */
+            mark_percent: number | null;
+            is_verified: boolean;
+            is_supporter: boolean;
+            twitch_login: string | null;
+            tournament_wins: number;
+            tournament_featured_wins: number;
+            tournament_best_title: string | null;
+        };
+        TankMarkHolders: {
+            /** @description Up to 500 holders: the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list. */
+            holders: components["schemas"]["tankMarkHolder"][];
+            /**
+             * Format: date-time
+             * @description When the nightly pass last ranked them. Null before it has.
+             */
+            computedAt: Date | null;
+        };
         /** @description Where the account's own combined damage sits against the region's three Marks of Excellence bars on each vehicle: `combined` over `markN` is how much of that mark's bar the player's average covers, and 1 or more means it already clears it. A vehicle's entry is absent (null in every column) where no honest reading exists: below tier 5 (the game awards no marks there), under 25 battles on the vehicle, or when the region has no usable bars for it. This is an average against a published bar, never the game's own rolling-window progress, which is `moePercent`. The whole object is null when no vehicle in the garage has a comparison. */
         TankMarkReachColumns: {
             combined: (number | null)[] | null;
@@ -12554,6 +12616,34 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TankLoadoutsResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-tanks-{slug}-mark-holders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+                /**
+                 * @description Tank slug (e.g. is-7).
+                 * @example is-7
+                 */
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TankMarkHolders"];
                 };
             };
         };

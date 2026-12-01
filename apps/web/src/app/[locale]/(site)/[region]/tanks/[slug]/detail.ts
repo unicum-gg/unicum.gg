@@ -12,6 +12,7 @@ import type {
 } from "@/components/tanks/detail/loadouts/view";
 import type { SimilarTankRow } from "@/app/api/[region]/tanks/[slug]/similar/schema.api";
 import type { TankVideoCardData } from "@/components/tanks/detail/videos/card";
+import type { TankMarkHolder } from "@/app/api/[region]/tanks/[slug]/mark-holders/schema.api";
 import { buildSafe, unicum } from "@/services/sdk";
 
 // The page consumes its own public API through the SDK: one composite
@@ -25,6 +26,32 @@ export async function loadTankDetail(region: Region, slug: string) {
     if (error instanceof UnicumError && error.status === 404) return null;
     throw error;
   }
+}
+
+/**
+ * Who holds Marks of Excellence on a tank, for the Marks tab.
+ *
+ * Its own request rather than a field of the detail payload: that payload is
+ * cached under a shape version, and adding a field to it crashes every cache
+ * hit until the old shape expires. `buildSafe` for the reason the ratings
+ * loader gives: this page is ISR, so a runtime failure must keep the last good
+ * page rather than bake an empty table into the cache.
+ */
+export async function loadTankMarkHolders(
+  region: Region,
+  slug: string,
+): Promise<TankMarkHolder[]> {
+  return buildSafe(async () => {
+    try {
+      const r = await unicum.region(region).tanks(slug).markHolders();
+      return r.holders as TankMarkHolder[];
+    } catch (error) {
+      // The tab resolves the vehicle itself and 404s there; see the ratings
+      // loader for why a 404 must not escape from here.
+      if (error instanceof UnicumError && error.status === 404) return [];
+      throw error;
+    }
+  }, []);
 }
 
 export type TankDetail = NonNullable<

@@ -4,7 +4,9 @@ import {
   loadTankTab,
   tankMetadata,
 } from "@/app/[locale]/(site)/[region]/tanks/[slug]/(detail)/page";
+import { loadTankMarkHolders } from "@/app/[locale]/(site)/[region]/tanks/[slug]/detail";
 import { TankMarksMastery } from "@/components/tanks/detail/marks/mastery";
+import { TankMarkHolders } from "@/components/tanks/detail/marks/holders";
 import { TankDetailTab } from "@/components/tanks/detail/tabs";
 import { isRegion } from "@unicum.gg/wargaming";
 import { withDictionaries } from "@/components/dictionaries";
@@ -30,8 +32,12 @@ async function TankMarksPage({
 }) {
   const { locale, region, slug } = await params;
   if (!isRegion(region)) notFound();
-  const detail = await loadTankTab(region, slug, TankDetailTab.Marks, locale);
+  const [detail, holders] = await Promise.all([
+    loadTankTab(region, slug, TankDetailTab.Marks, locale),
+    loadTankMarkHolders(region, slug),
+  ]);
   return (
+    <>
     <TankMarksMastery locale={locale}
       moe={detail.moe}
       mom={detail.mom}
@@ -40,6 +46,14 @@ async function TankMarksPage({
       serverStats={detail.serverStats}
       tankName={detail.meta.name}
     />
+    <TankMarkHolders
+      region={region}
+      slug={detail.slug}
+      tankName={detail.meta.name}
+      holders={holders}
+      threeMarkHolders={detail.serverStats?.moe3 ?? null}
+    />
+    </>
   );
 }
 

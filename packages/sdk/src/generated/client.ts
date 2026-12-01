@@ -391,6 +391,15 @@ class TankClient {
     );
   }
 
+  /** Tank mark holders */
+  markHolders() {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/tanks/{slug}/mark-holders", path),
+      () => this.api.GET("/{region}/tanks/{slug}/mark-holders", { params: { path } }),
+    );
+  }
+
   /** Tank Marks of Excellence */
   marksOfExcellence() {
     const path = { region: this.region as ServedRegion, slug: this.slug };
