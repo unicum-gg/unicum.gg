@@ -127,11 +127,12 @@ export const DEFAULT_WG_RPS: RegionRps = {
   [Region.EU]: 12,
   [Region.NA]: 8,
   [Region.ASIA]: 8,
-  // Unmeasured, deliberately below the others: we hold no CN key, so the only
-  // probing possible was through the shared `demo` id, whose own ceiling (~1
-  // rps) says nothing about the host's. Raise it once a real key allows a
-  // measurement like the one that moved EU to 12.
-  [Region.CN]: 4,
+  // Measured 2026-10-13 and deliberately the lowest of the five: 15/15 clean
+  // at 0.5 rps, 6 of 30 on a sustained 3, so roughly 1 rps PER SOURCE IP. That
+  // is a property of the credentials this realm is reached with rather than of
+  // the host, which very probably allows a great deal more. It stays at what
+  // was actually proved. Per-IP like the others, so lanes multiply it.
+  [Region.CN]: 1,
   // Lesta blocks `application_id=demo` outright, so unlike China not even a
   // shared-key probe is possible: this is a placeholder for a realm we have no
   // key on, and the documented API is not called there at all today.

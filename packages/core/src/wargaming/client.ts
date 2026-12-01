@@ -150,14 +150,10 @@ const egress: EgressConfig | undefined = Object.values(egressTargets).some((v) =
  * `wg.eu.api.wot.accounts.info({ accountId })` or `wg.region(region).portal.clans.members({ clanId })`.
  */
 /**
- * Our application id per realm, empty for a realm that has issued us none.
+ * Our application id per realm, empty for a realm we cannot call at all.
  *
- * China's is pending with the operator and Russia's with Lesta, and both are
- * now SERVED regions, so "no key" stopped being theoretical the day they were
- * switched on: it is a state the code has to carry rather than a case that
- * cannot arise. What keeps it safe is `REGION_CAPABILITIES`, which gives those
- * two the encyclopedia alone, and the encyclopedia is read from the game
- * client rather than from this API.
+ * Every realm's id comes from the environment, so which one a deployment uses
+ * is deployment configuration rather than something written down here.
  */
 const APPLICATION_IDS: Record<Region, string> = {
   [Region.EU]: env.WARGAMING_APPLICATION_ID_EU,
@@ -168,9 +164,24 @@ const APPLICATION_IDS: Record<Region, string> = {
 };
 
 /**
- * Whether we hold a documented-API key for `region`.
+ * The realms whose API budget is ours to spend freely, which is what decides
+ * where catalogue data is read rather than whether a call is possible at all.
+ *
+ * Kept as an explicit list rather than derived from whether an id is set: the
+ * two questions are different, and a realm can be perfectly callable on a
+ * budget small enough that spending it on data another realm answers
+ * identically would be waste.
  */
-export function hasApiKey(region: Region): boolean {
+const OWN_BUDGET_REALMS: ReadonlySet<Region> = new Set([
+  Region.EU,
+  Region.NA,
+  Region.ASIA,
+]);
+
+/**
+ * Whether `region` can be called at all through the documented API.
+ */
+export function isApiCallable(region: Region): boolean {
   return APPLICATION_IDS[region].length > 0;
 }
 
@@ -190,7 +201,7 @@ export function hasApiKey(region: Region): boolean {
  * would quietly serve one realm's people as another's.
  */
 export function catalogueApiRegion(region: Region): Region {
-  return hasApiKey(region) ? region : Region.EU;
+  return OWN_BUDGET_REALMS.has(region) ? region : Region.EU;
 }
 
 export const wg = new WargamingClient({

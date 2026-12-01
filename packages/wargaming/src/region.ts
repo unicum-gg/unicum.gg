@@ -49,9 +49,10 @@ export enum Region {
  * player to aggregate, and the pages around it then offer a dozen sections
  * that answer 404. A realm whose every figure is a dash is not a thinner
  * version of a realm, it is a catalogue the reader already has at `/eu`.
- * Serving it waits on what would make it differ: `application_id=demo` wired
- * for CN, a pool of its own, a non-allowlisted egress, the `cn_*` tables, and
- * a discovery seed.
+ * Serving it waits on what would make it differ, which is players and clans
+ * rather than a catalogue: the `cn_*` tables, a limiter pool of its own, and
+ * a discovery seed walked from clan member lists, since no account directory
+ * exists to start from.
  *
  * Russia is blocked on something narrower, and on two measured counts. Its URL
  * space is already taken: `ru` is one of the site's 36 interface languages, so
@@ -67,9 +68,18 @@ export enum Region {
  * never migrated. Keeping both lists explicit rather than deriving them from
  * the env is what stops a stray variable from switching that on.
  */
-export type ServedRegion = Region.EU | Region.NA | Region.ASIA;
+export type ServedRegion =
+  | Region.EU
+  | Region.NA
+  | Region.ASIA
+  | Region.CN;
 
-export const REGIONS: ServedRegion[] = [Region.EU, Region.NA, Region.ASIA];
+export const REGIONS: ServedRegion[] = [
+  Region.EU,
+  Region.NA,
+  Region.ASIA,
+  Region.CN,
+];
 
 /**
  * Narrows to a region we SERVE, which is what every caller actually wants: it
