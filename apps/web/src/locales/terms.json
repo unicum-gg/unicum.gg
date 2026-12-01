@@ -999,7 +999,10 @@
     "requirements": "المتطلبات",
     "Avg dmg": "متوسط الضرر",
     "Progress": "التقدم",
-    "fill": "ملء"
+    "fill": "ملء",
+    "Mark": "علامة",
+    "exact": "دقيق",
+    "three-mark": "ثلاث علامات"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2002,7 +2005,10 @@
     "requirements": "патрабаванні",
     "Avg dmg": "Сярэдні ўрон",
     "Progress": "Прагрэс",
-    "fill": "запоўніць"
+    "fill": "запоўніць",
+    "Mark": "Адзнака",
+    "exact": "дакладны",
+    "three-mark": "тры адзнакі"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3223,7 +3229,10 @@
     "requirements": "изисквания",
     "Avg dmg": "Ср. щети",
     "Progress": "Прогрес",
-    "fill": "запълване"
+    "fill": "запълване",
+    "Mark": "Знак за превъзходство",
+    "exact": "точен",
+    "three-mark": "три знака за превъзходство"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4234,7 +4243,10 @@
     "requirements": "zahtjevi",
     "Avg dmg": "Prosj. šteta",
     "Progress": "Napredak",
-    "fill": "popuni"
+    "fill": "popuni",
+    "Mark": "Oznaka",
+    "exact": "tačno",
+    "three-mark": "tri oznake"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5467,7 +5479,10 @@
     "requirements": "požadavky",
     "Avg dmg": "Průměrné poškození",
     "Progress": "Postup",
-    "fill": "vyplnit"
+    "fill": "vyplnit",
+    "Mark": "Známka excelence",
+    "exact": "přesný",
+    "three-mark": "tři známky excelence"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6706,7 +6721,10 @@
     "requirements": "krav",
     "Avg dmg": "Gns. skade",
     "Progress": "Fremgang",
-    "fill": "udfyld"
+    "fill": "udfyld",
+    "Mark": "Mærke",
+    "exact": "præcis",
+    "three-mark": "tre mærker"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7938,7 +7956,10 @@
     "requirements": "anforderungen",
     "Avg dmg": "Durchschnittsschaden",
     "Progress": "Fortschritt",
-    "fill": "füllen"
+    "fill": "füllen",
+    "Mark": "Markierung",
+    "exact": "exakt",
+    "three-mark": "Dreifachmarkierung"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9176,7 +9197,10 @@
     "requirements": "απαιτήσεις",
     "Avg dmg": "Μέση ζημιά",
     "Progress": "Πρόοδος",
-    "fill": "συμπλήρωση"
+    "fill": "συμπλήρωση",
+    "Mark": "Σήμα",
+    "exact": "ακριβές",
+    "three-mark": "τρία σήματα"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10395,7 +10419,10 @@
     "requirements": "requisitos",
     "Avg dmg": "Daño medio",
     "Progress": "Progreso",
-    "fill": "rellenar"
+    "fill": "rellenar",
+    "Mark": "Marca",
+    "exact": "exacto",
+    "three-mark": "tres marcas"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11638,7 +11665,10 @@
     "requirements": "vaatimukset",
     "Avg dmg": "Keskim. vahinko",
     "Progress": "Edistyminen",
-    "fill": "täytä"
+    "fill": "täytä",
+    "Mark": "merkki",
+    "exact": "tarkka",
+    "three-mark": "kolme merkkiä"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12859,7 +12889,10 @@
     "requirements": "conditions",
     "Avg dmg": "Dégâts moyens",
     "Progress": "Progression",
-    "fill": "remplissage"
+    "fill": "remplissage",
+    "Mark": "Marque",
+    "exact": "exact",
+    "three-mark": "trois marques"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13863,7 +13896,10 @@
     "requirements": "आवश्यकताएँ",
     "Avg dmg": "औसत क्षति",
     "Progress": "प्रगति",
-    "fill": "भरें"
+    "fill": "भरें",
+    "Mark": "निशान",
+    "exact": "सटीक",
+    "three-mark": "तीन निशान"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15099,7 +15135,10 @@
     "requirements": "zahtjevi",
     "Avg dmg": "Prosj. šteta",
     "Progress": "Napredak",
-    "fill": "popuni"
+    "fill": "popuni",
+    "Mark": "Oznaka",
+    "exact": "točno",
+    "three-mark": "tri oznake"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16337,7 +16376,10 @@
     "requirements": "követelmények",
     "Avg dmg": "Átlagos sebzés",
     "Progress": "Haladás",
-    "fill": "kitöltés"
+    "fill": "kitöltés",
+    "Mark": "Kiválósági jel",
+    "exact": "pontos",
+    "three-mark": "három kiválósági jel"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17571,7 +17613,10 @@
     "requirements": "requisiti",
     "Avg dmg": "Danno medio",
     "Progress": "Progressi",
-    "fill": "riempi"
+    "fill": "riempi",
+    "Mark": "Marchio",
+    "exact": "esatto",
+    "three-mark": "tre marchi"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18812,7 +18857,10 @@
     "requirements": "条件",
     "Avg dmg": "平均ダメージ",
     "Progress": "進捗",
-    "fill": "埋める"
+    "fill": "埋める",
+    "Mark": "優等マーク",
+    "exact": "正確",
+    "three-mark": "3優等"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19816,7 +19864,10 @@
     "requirements": "талаптар",
     "Avg dmg": "Орташа зақым",
     "Progress": "Прогресс",
-    "fill": "толтыру"
+    "fill": "толтыру",
+    "Mark": "Белгі",
+    "exact": "нақты",
+    "three-mark": "үш белгі"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21061,7 +21112,10 @@
     "requirements": "요구 조건",
     "Avg dmg": "평균 피해량",
     "Progress": "진행도",
-    "fill": "채우기"
+    "fill": "채우기",
+    "Mark": "숙련의 증표",
+    "exact": "정확히 일치",
+    "three-mark": "3줄"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22302,7 +22356,10 @@
     "requirements": "reikalavimai",
     "Avg dmg": "Vid. žala",
     "Progress": "Pažanga",
-    "fill": "užpildymas"
+    "fill": "užpildymas",
+    "Mark": "Ženklas",
+    "exact": "tikslus",
+    "three-mark": "trijų ženklų"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23530,7 +23587,10 @@
     "requirements": "prasības",
     "Avg dmg": "Vidējais bojājums",
     "Progress": "Progress",
-    "fill": "aizpildījums"
+    "fill": "aizpildījums",
+    "Mark": "Izcilības zīme",
+    "exact": "precīzs",
+    "three-mark": "trīs izcilības zīmes"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24773,7 +24833,10 @@
     "requirements": "vereisten",
     "Avg dmg": "Gem. schade",
     "Progress": "Voortgang",
-    "fill": "vullen"
+    "fill": "vullen",
+    "Mark": "Markering",
+    "exact": "exact",
+    "three-mark": "drie markeringen"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26007,7 +26070,10 @@
     "requirements": "krav",
     "Avg dmg": "Gj.sn. skade",
     "Progress": "Fremgang",
-    "fill": "fyll"
+    "fill": "fyll",
+    "Mark": "Merke",
+    "exact": "nøyaktig",
+    "three-mark": "tre merker"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27238,7 +27304,10 @@
     "requirements": "wymagania",
     "Avg dmg": "Średnie uszkodzenia",
     "Progress": "Postęp",
-    "fill": "wypełnij"
+    "fill": "wypełnij",
+    "Mark": "Odznaka biegłości",
+    "exact": "dokładny",
+    "three-mark": "trzy odznaki biegłości"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28462,7 +28531,10 @@
     "requirements": "requisitos",
     "Avg dmg": "Dano médio",
     "Progress": "Progresso",
-    "fill": "preencher"
+    "fill": "preencher",
+    "Mark": "Marca",
+    "exact": "exato",
+    "three-mark": "três marcas"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29687,7 +29759,10 @@
     "requirements": "cerințe",
     "Avg dmg": "Daune medii",
     "Progress": "Progres",
-    "fill": "completare"
+    "fill": "completare",
+    "Mark": "Marcă",
+    "exact": "exact",
+    "three-mark": "trei mărci"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -30900,7 +30975,10 @@
     "requirements": "требования",
     "Avg dmg": "Средний урон",
     "Progress": "Прогресс",
-    "fill": "заполненность"
+    "fill": "заполненность",
+    "Mark": "Отметка",
+    "exact": "точный",
+    "three-mark": "три отметки"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -31907,7 +31985,10 @@
     "requirements": "požiadavky",
     "Avg dmg": "Povp. škoda",
     "Progress": "Napredek",
-    "fill": "zapolnitev"
+    "fill": "zapolnitev",
+    "Mark": "Znak",
+    "exact": "natančno",
+    "three-mark": "trije znaki"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -33145,7 +33226,10 @@
     "requirements": "uslovi",
     "Avg dmg": "Prosečna šteta",
     "Progress": "Napredak",
-    "fill": "popuni"
+    "fill": "popuni",
+    "Mark": "Oznaka",
+    "exact": "tačno",
+    "three-mark": "tri oznake"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34389,7 +34473,10 @@
     "requirements": "krav",
     "Avg dmg": "Genomsnittlig skada",
     "Progress": "Framsteg",
-    "fill": "fyll i"
+    "fill": "fyll i",
+    "Mark": "Märke",
+    "exact": "exakt",
+    "three-mark": "tre märken"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35628,7 +35715,10 @@
     "requirements": "ข้อกำหนด",
     "Avg dmg": "ความเสียหายเฉลี่ย",
     "Progress": "ความคืบหน้า",
-    "fill": "เติม"
+    "fill": "เติม",
+    "Mark": "เครื่องหมายความเป็นเลิศ",
+    "exact": "ตรงตามจริง",
+    "three-mark": "สามเครื่องหมายความเป็นเลิศ"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36634,7 +36724,10 @@
     "requirements": "mga kinakailangan",
     "Avg dmg": "Avg. pinsala",
     "Progress": "Progreso",
-    "fill": "punan"
+    "fill": "punan",
+    "Mark": "Marka",
+    "exact": "eksakto",
+    "three-mark": "tatlong marka"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -37870,7 +37963,10 @@
     "requirements": "gereksinimler",
     "Avg dmg": "Ort. hasar",
     "Progress": "İlerleme",
-    "fill": "doldur"
+    "fill": "doldur",
+    "Mark": "Üstünlük İşareti",
+    "exact": "tam",
+    "three-mark": "üç üstünlük işareti"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -39098,7 +39194,10 @@
     "requirements": "вимоги",
     "Avg dmg": "Середня шкода",
     "Progress": "Прогрес",
-    "fill": "заповнення"
+    "fill": "заповнення",
+    "Mark": "Відзнака",
+    "exact": "точний",
+    "three-mark": "три відзнаки"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40315,7 +40414,10 @@
     "requirements": "yêu cầu",
     "Avg dmg": "ST trung bình",
     "Progress": "Tiến trình",
-    "fill": "điền"
+    "fill": "điền",
+    "Mark": "Dấu Ấn",
+    "exact": "chính xác",
+    "three-mark": "ba dấu ấn"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41554,6 +41656,9 @@
     "requirements": "要求",
     "Avg dmg": "平均伤害",
     "Progress": "进度",
-    "fill": "填充"
+    "fill": "填充",
+    "Mark": "环",
+    "exact": "精确",
+    "three-mark": "三环"
   }
 }
