@@ -1,5 +1,6 @@
 import { isRegion } from "@unicum.gg/wargaming";
 import { getPlayerTournaments } from "@unicum.gg/core/tournaments/read";
+import { readPlayerCompetitiveStanding } from "@unicum.gg/core/tournaments/rating/standing";
 import { attachPlayerCrests } from "@/services/players/attach-badges";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { PlayerTournamentsResponse } from "./schema.api";
@@ -38,8 +39,11 @@ async function GET__perf(
   // read stays free of auth concerns like every other list producer. The
   // winner's crest already rides the query: it is denormalised on the player
   // row, while these three live in the auth and streamer tables.
-  const teammates = await attachPlayerCrests(region, data.teammates);
-  return jsonResponse(PlayerTournamentsResponse, { ...data, teammates }, {
+  const [teammates, rating] = await Promise.all([
+    attachPlayerCrests(region, data.teammates),
+    readPlayerCompetitiveStanding(region, data.accountId),
+  ]);
+  return jsonResponse(PlayerTournamentsResponse, { ...data, teammates, rating }, {
     headers: { "cache-control": "public, max-age=300" },
   });
 }

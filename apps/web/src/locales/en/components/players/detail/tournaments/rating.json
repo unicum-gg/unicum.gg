@@ -1,0 +1,14 @@
+{
+  "title": "7v7 {mode} tournament rating",
+  "see-board": "See the board",
+  "rating": "Rating",
+  "rank": "Rank",
+  "rank-of": "#{rank} of {of}",
+  "peak": "Peak",
+  "matches": "Matches",
+  "win-rate": "Win rate",
+  "updated": "Scored player by player from every match on the rosters. Updated every night, last on {date}.",
+  "unranked-matches": "Not ranked yet: {matches} of the {min} decided 7v7 {mode} tournament matches a ranking needs.",
+  "unranked-inactive": "Not ranked: the last match was on {date}, and a player stays on the board while their last match is under {days} days old.",
+  "unranked-pending": "Enough matches to be ranked. The board is rebuilt every night and lists this player from its next update."
+}

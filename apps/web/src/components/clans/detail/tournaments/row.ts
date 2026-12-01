@@ -46,10 +46,26 @@ export type ClanTournamentPlayer = {
   lastAt: Date;
 } & PlayerCrestFields;
 
+/** Where the clan stands on the tournament rating (7v7 Onslaught). */
+export type ClanTournamentRating = {
+  /** The board row, null while unranked. */
+  board: {
+    rating: number;
+    rank: number;
+    of: number;
+    lineup: { accountId: number; nickname: string; rating: number; rank: number }[];
+    computedAt: Date;
+  } | null;
+  /** The clan's players on the player board. */
+  rankedPlayers: number;
+};
+
 export type ClanTournamentRecord = {
   clanId: number;
   tag: string;
   entries: ClanTournamentEntry[];
   wins: number;
   players: ClanTournamentPlayer[];
+  /** Optional: a payload cached before the field existed carries none. */
+  rating?: ClanTournamentRating | null;
 };

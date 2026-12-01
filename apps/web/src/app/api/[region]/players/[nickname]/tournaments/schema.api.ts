@@ -77,6 +77,34 @@ export const playerTournamentTeammate = z
     description: "Someone this player has shared a tournament roster with.",
   });
 
+export const playerTournamentRating = z
+  .object({
+    board: z
+      .object({
+        rating: z.number(),
+        rank: z.number(),
+        of: z.number().meta({ description: "Players on the board." }),
+        peak: z.number().meta({
+          description: "The best rating the player has held since they were first ranked.",
+        }),
+        matches: z.number(),
+        wins: z.number(),
+        computedAt: z.date().meta({ description: "When the board was last rebuilt (nightly)." }),
+      })
+      .nullable()
+      .meta({ description: "The player's row on the 7v7 Onslaught rating board, null while unranked." }),
+    matches: z.number().meta({
+      description:
+        "Decided 7v7 Onslaught matches the player was on a roster for. A player is ranked from 10, the last inside 180 days.",
+    }),
+    lastMatchAt: z.date().nullable(),
+  })
+  .meta({
+    id: "PlayerTournamentRating",
+    description:
+      "Where the player stands on the tournament rating (7v7 Onslaught). Published for EU and NA only.",
+  });
+
 /** Response of `GET /{region}/players/{nickname}/tournaments`. */
 export const PlayerTournamentsResponse = z.object({
   accountId: z.number(),
@@ -88,5 +116,9 @@ export const PlayerTournamentsResponse = z.object({
   teammates: z.array(playerTournamentTeammate).meta({
     description:
       "Who this player competes with, most-played-with first. Answerable only from the mirrored rosters: Wargaming's tournament system is addressable from the tournament's side alone.",
+  }),
+  rating: playerTournamentRating.nullable().optional().meta({
+    description:
+      "The player's tournament rating. Null in a region with no rating and for a player who never played a decided 7v7 Onslaught match.",
   }),
 });

@@ -73,6 +73,36 @@ export const clanTournamentPlayer = z
       "A member of the clan and their tournament record. Both counters are given rather than a single score: the ratio between them is the signal, and a member with 6 wins from 87 entries wins far more often than one with 13 from 1,359.",
   });
 
+export const clanTournamentRating = z
+  .object({
+    board: z
+      .object({
+        rating: z.number().meta({ description: "The mean of the lineup's ratings." }),
+        rank: z.number(),
+        of: z.number().meta({ description: "Clans on the board." }),
+        lineup: z.array(
+          z.object({
+            accountId: z.number(),
+            nickname: z.string(),
+            rating: z.number(),
+            rank: z.number().meta({ description: "The player's rank on the player board." }),
+          }),
+        ),
+        computedAt: z.date().meta({ description: "When the board was last rebuilt (nightly)." }),
+      })
+      .nullable()
+      .meta({ description: "The clan's row on the 7v7 Onslaught clan board, null while unranked." }),
+    rankedPlayers: z.number().meta({
+      description:
+        "The clan's players on the player board. A clan is ranked on its best seven, so it needs seven.",
+    }),
+  })
+  .meta({
+    id: "ClanTournamentRating",
+    description:
+      "Where the clan stands on the tournament rating (7v7 Onslaught). Published for EU and NA only.",
+  });
+
 /** Response of `GET /{region}/clans/{tag}/tournaments`. */
 export const ClanTournamentsResponse = z.object({
   clanId: z.number(),
@@ -84,5 +114,9 @@ export const ClanTournamentsResponse = z.object({
   }),
   wins: z.number().meta({
     description: "Entries whose team finished first in one of the brackets.",
+  }),
+  rating: clanTournamentRating.nullable().optional().meta({
+    description:
+      "The clan's tournament rating. Null in a region with no rating and for a clan with no ranked player.",
   }),
 });

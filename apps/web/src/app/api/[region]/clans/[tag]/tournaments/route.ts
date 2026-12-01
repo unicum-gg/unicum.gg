@@ -1,5 +1,6 @@
 import { isRegion } from "@unicum.gg/wargaming";
 import { getClanTournaments } from "@unicum.gg/core/tournaments/read";
+import { readClanCompetitiveStanding } from "@unicum.gg/core/tournaments/rating/standing";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { attachPlayerCrests } from "@/services/players/attach-badges";
 import { ClanTournamentsResponse } from "./schema.api";
@@ -35,10 +36,13 @@ async function GET__perf(
   }
   // The members' crests, attached here like every other list producer, so a
   // name in the line-up reads the same as it does anywhere else on the site.
-  const playersWithBadges = await attachPlayerCrests(region, data.players);
+  const [playersWithBadges, rating] = await Promise.all([
+    attachPlayerCrests(region, data.players),
+    readClanCompetitiveStanding(region, data.clanId),
+  ]);
   return jsonResponse(
     ClanTournamentsResponse,
-    { ...data, players: playersWithBadges },
+    { ...data, players: playersWithBadges, rating },
     { headers: { "cache-control": "public, max-age=300" } },
   );
 }

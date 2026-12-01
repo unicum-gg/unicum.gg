@@ -4878,6 +4878,31 @@ export interface components {
             twitchLogin?: string | null;
             tournamentBestTitle?: string | null;
         };
+        /** @description Where the clan stands on the tournament rating (7v7 Onslaught). Published for EU and NA only. */
+        ClanTournamentRating: {
+            /** @description The clan's row on the 7v7 Onslaught clan board, null while unranked. */
+            board: {
+                /** @description The mean of the lineup's ratings. */
+                rating: number;
+                rank: number;
+                /** @description Clans on the board. */
+                of: number;
+                lineup: {
+                    accountId: number;
+                    nickname: string;
+                    rating: number;
+                    /** @description The player's rank on the player board. */
+                    rank: number;
+                }[];
+                /**
+                 * Format: date-time
+                 * @description When the board was last rebuilt (nightly).
+                 */
+                computedAt: Date;
+            } | null;
+            /** @description The clan's players on the player board. A clan is ranked on its best seven, so it needs seven. */
+            rankedPlayers: number;
+        };
         ClanTournamentsResponse: {
             clanId: number;
             tag: string;
@@ -4886,6 +4911,8 @@ export interface components {
             players: components["schemas"]["ClanTournamentPlayer"][];
             /** @description Entries whose team finished first in one of the brackets. */
             wins: number;
+            /** @description The clan's tournament rating. Null in a region with no rating and for a clan with no ranked player. */
+            rating?: components["schemas"]["ClanTournamentRating"] | null;
         };
         /** @description The tanks the clan has played, one array per field, with battle-weighted averages and WN7/WN8/WNX ratings across all members. */
         ClanVehicleColumns: {
@@ -8430,6 +8457,29 @@ export interface components {
             /** @description The best place the team reached in any ONE group, for a team the tournament placed nowhere: a pool won, a qualifier topped. It is not a tournament result and must not be read as one. Null whenever finalPlace is set, and null for a settled tournament whose brackets have not been read yet. */
             groupPlace: number | null;
         };
+        /** @description Where the player stands on the tournament rating (7v7 Onslaught). Published for EU and NA only. */
+        PlayerTournamentRating: {
+            /** @description The player's row on the 7v7 Onslaught rating board, null while unranked. */
+            board: {
+                rating: number;
+                rank: number;
+                /** @description Players on the board. */
+                of: number;
+                /** @description The best rating the player has held since they were first ranked. */
+                peak: number;
+                matches: number;
+                wins: number;
+                /**
+                 * Format: date-time
+                 * @description When the board was last rebuilt (nightly).
+                 */
+                computedAt: Date;
+            } | null;
+            /** @description Decided 7v7 Onslaught matches the player was on a roster for. A player is ranked from 10, the last inside 180 days. */
+            matches: number;
+            /** Format: date-time */
+            lastMatchAt: Date | null;
+        };
         PlayerTournamentsResponse: {
             accountId: number;
             nickname: string;
@@ -8438,6 +8488,8 @@ export interface components {
             wins: number;
             /** @description Who this player competes with, most-played-with first. Answerable only from the mirrored rosters: Wargaming's tournament system is addressable from the tournament's side alone. */
             teammates: components["schemas"]["PlayerTournamentTeammate"][];
+            /** @description The player's tournament rating. Null in a region with no rating and for a player who never played a decided 7v7 Onslaught match. */
+            rating?: components["schemas"]["PlayerTournamentRating"] | null;
         };
         /** @description Someone this player has shared a tournament roster with. */
         PlayerTournamentTeammate: {

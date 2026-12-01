@@ -56,10 +56,28 @@ export type PlayerTournamentTeammate = {
   lastAt: Date;
 };
 
+/** Where the player stands on the tournament rating (7v7 Onslaught). */
+export type PlayerTournamentRating = {
+  /** The board row, null while unranked. */
+  board: {
+    rating: number;
+    rank: number;
+    of: number;
+    peak: number;
+    matches: number;
+    wins: number;
+    computedAt: Date;
+  } | null;
+  matches: number;
+  lastMatchAt: Date | null;
+};
+
 export type PlayerTournamentRecord = {
   accountId: number;
   nickname: string;
   entries: PlayerTournamentEntry[];
   wins: number;
   teammates: PlayerTournamentTeammate[];
+  /** Optional: a payload cached before the field existed carries none. */
+  rating?: PlayerTournamentRating | null;
 };

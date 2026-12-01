@@ -59,6 +59,7 @@
     "./tournaments/rating": "./src/tournaments/rating/index.ts",
     "./tournaments/rating/board": "./src/tournaments/rating/board.ts",
     "./tournaments/rating/cron": "./src/tournaments/rating/cron.ts",
+    "./tournaments/rating/standing": "./src/tournaments/rating/standing.ts",
     "./clans/boost-workflow": "./src/clans/boost-workflow/index.ts",
     "./clans/boost-workflow/cron": "./src/clans/boost-workflow/cron.ts",
     "./clans/boost-workflow/console": "./src/clans/boost-workflow/console.ts",

@@ -19,6 +19,7 @@ import { PlayerTournamentsTable } from "./table";
 import { TOURNAMENTS_SKELETON_COLUMNS } from "./skeleton-columns";
 import type { PlayerTournamentRecord } from "./row";
 import { TournamentTeammates } from "./teammates";
+import { PlayerRatingPanel } from "./rating";
 
 /** One headline number, matching the summary strip the other tabs use. */
 function Stat({ label, value }: { label: string; value: string }) {
@@ -64,6 +65,9 @@ export function TournamentsTab({
 
   return (
     <>
+      {!loading && (
+        <PlayerRatingPanel region={region} nickname={nickname} rating={data?.rating} />
+      )}
       <PanelSeparator />
       <Panel>
         <PanelHeader

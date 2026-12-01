@@ -16,6 +16,7 @@ import { CLAN_TOURNAMENTS_SKELETON_COLUMNS } from "./columns";
 import { ClanTournamentsTable } from "./table";
 import { ClanTournamentLineup } from "./lineup";
 import type { ClanTournamentRecord } from "./row";
+import { ClanRatingPanel } from "./rating";
 
 /**
  * What the clan has entered, and how far it got.
@@ -42,6 +43,7 @@ export function ClanTournamentsTab({
   const entries = data?.entries ?? [];
   return (
     <>
+      <ClanRatingPanel region={region} tag={tag} rating={data?.rating} />
       {/* The rule every other clan section opens with. Without it the panel
           butted straight against the tab bar. */}
       <PanelSeparator />

@@ -38,7 +38,7 @@ export type RatingHistory = {
  * team size bound keeps out the handful of mislabelled 1v1 and 15v15 entries
  * the organisers have filed under it.
  */
-function formatFilter(format: CompetitiveFormat) {
+export function formatFilter(format: CompetitiveFormat) {
   switch (format) {
     case CompetitiveFormat.Onslaught:
       return sql`'comp7' = ANY(t.game_modes) AND t.max_players_in_team BETWEEN 7 AND 10`;

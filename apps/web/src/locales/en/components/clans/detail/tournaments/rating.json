@@ -1,0 +1,11 @@
+{
+  "title": "7v7 {mode} tournament rating",
+  "see-board": "See the board",
+  "rating": "Rating",
+  "rank": "Rank",
+  "rank-of": "#{rank} of {of}",
+  "ranked-players": "Ranked players",
+  "lineup": "Best {count} players",
+  "updated": "The clan’s rating is the mean of its {count} best ranked players. Updated every night, last on {date}.",
+  "unranked": "[{tag}] is not ranked yet: {count} of its players are on the 7v7 {mode} board, and a clan is ranked on its best {lineup}."
+}
