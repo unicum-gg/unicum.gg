@@ -48,11 +48,21 @@ const dbPoolMax = process.env.DB_POOL_MAX
 //
 // NON_HEAP_MB covers the two things a worker holds beyond its old space.
 // First, V8's other spaces: `--max-old-space-size=N` is not the heap limit,
-// `v8.getHeapStatistics().heap_size_limit` comes back at N + 192 MiB, and that
-// 192 is a constant, not a ratio (measured on node 22 at N = 512, 777, 900,
-// 1042 and 1500: +192 every time). Second, what lives outside the V8 heap
-// entirely: native buffers, sockets, stacks, compiled code. The rest of the
-// slice is the allowance for that.
+// `v8.getHeapStatistics().heap_size_limit` comes back above it by a constant
+// rather than by a ratio, and that constant is 48 MiB on the binary production
+// runs: measured on 2026-12-01 inside the web container on node 22.23.2 at
+// N = 512, 777, 900, 1042, 1230, 1500 and 2048, +48 at every one of them. It
+// was recorded here as +192 from a reading on an earlier node 22, so treat the
+// figure as belonging to the binary in the image and re-measure it after a node
+// upgrade rather than trusting this line. Second, what lives outside the V8
+// heap entirely: native buffers, sockets, stacks, compiled code.
+//
+// The rest of the slice is the allowance for that, and 1150 is generous for it
+// by about 400 MiB: a 1230 ceiling really tops out at 1278, which leaves 1102
+// for a non-heap measured between 520 and 720 MiB on a worker sitting at its
+// plateau (2026-11-30, the four unprofiled workers at 45 minutes of uptime,
+// holding 1799 to 2001 MiB of RSS). That surplus is the headroom a spike is
+// absorbed by, so it is doing work even though the name no longer describes it.
 //
 // 1150, measured again on 2026-09-15 after this number caused an outage. The
 // earlier 550 came from a run at a 900 MiB ceiling holding ~1200 MiB RSS. It
@@ -75,10 +85,19 @@ const dbPoolMax = process.env.DB_POOL_MAX
 //
 // The kill threshold is derived from the heap ceiling and not the reverse, so
 // that `heapCapMb + NON_HEAP_MB === killAtMb` holds even when the 512 floor
-// kicks in. Past ~13 instances the floor wins over the division and
-// instances x killAtMb climbs back over the budget: like the pool arithmetic
-// above, that is the signal to revisit the budget for a host that size rather
-// than to trust these numbers.
+// kicks in. One consequence is worth knowing before reaching for the budget to
+// buy headroom: NON_HEAP_MB cancels out of that identity, so `killAtMb` is just
+// `floor((memoryBudgetMb * 0.85) / instances)`. Raising the budget lifts the
+// heap ceiling and the kill threshold by the same amount, the plateau rises
+// with the ceiling, and the room left between them does not move. That room is
+// NON_HEAP_MB less the non-heap actually held, so this constant is the only
+// number here that changes it, and it pays for the margin in GC frequency on
+// workers that already run at ~110% CPU each.
+//
+// Past ~13 instances the floor wins over the division and instances x killAtMb
+// climbs back over the budget: like the pool arithmetic above, that is the
+// signal to revisit the budget for a host that size rather than to trust these
+// numbers.
 const memoryBudgetMb = Number(process.env.WEB_MEMORY_BUDGET_MB || 8192);
 const NON_HEAP_MB = 1150;
 const heapCapMb = Math.max(
