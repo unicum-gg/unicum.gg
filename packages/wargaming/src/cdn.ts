@@ -4,16 +4,26 @@ import { Region } from "./region";
 // Per-region wgcdn portal hosts. EU and NA follow `<region>-wotp`; ASIA is
 // served from Singapore via `sg-wotp`. All three host the same assets.
 //
-// China is NOT on wgcdn: it serves the identical bundle from its own portal
-// domain, verified byte for byte (the mastery badge is 9979 B and the hangar
-// backdrop 176457 B on both `eu-wotp.wgcdn.co` and `wotgame.cn`, same paths).
+// China is NOT on wgcdn: it serves the identical bundle from a static host of
+// its own, `static-cdn.wotgame.cn`, at the same paths.
+//
+// It was `wotgame.cn` until 2026-12-01, on a check that only ever covered the
+// `wotp_static` tree (the mastery badge at 9979 B, the hangar backdrop at
+// 176457 B), which that host really does serve. The `dcont` tree does not
+// follow it: every vehicle icon and render 404s on `wotgame.cn` and answers
+// on `static-cdn` (`ch02_type62_icon.svg` 612 B, its render 270313 B, against
+// a 41 KB error page on the bare domain). One host serves both trees and the
+// bare domain serves one, so this is the one to point at. Found by reading
+// the realm's own tankopedia, which is the check that should have been run
+// the first time: the page names the host it loads from.
+//
 // `cn-wotp.wgcdn.co` must not be used despite resolving: wgcdn answers DNS for
 // any subdomain, and that one accepts no connection at all.
 const HOST: Record<Region, string> = {
   [Region.EU]: "eu-wotp.wgcdn.co",
   [Region.NA]: "na-wotp.wgcdn.co",
   [Region.ASIA]: "sg-wotp.wgcdn.co",
-  [Region.CN]: "wotgame.cn",
+  [Region.CN]: "static-cdn.wotgame.cn",
   // Russia is NOT served by its own portal either, and unlike China that is not
   // a free win: Lesta's portal really does serve its assets from `tanki.su`,
   // but under a tree of its own (`/static/5.146.1_b77db1/common/img/...`), so

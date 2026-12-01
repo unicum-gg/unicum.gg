@@ -42,6 +42,6 @@ export const findClansByPrefix = async (
     name: c.name,
     color: c.color,
     members_count: c.members_count,
-    emblem: pickEmblem(c.emblems) || null,
+    emblem: pickEmblem(c.emblems, region) || null,
   }));
 };
