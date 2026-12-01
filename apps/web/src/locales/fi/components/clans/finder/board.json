@@ -11,7 +11,7 @@
   "empty": "Mikään klaani ei vastaa tätä suodatinta.",
   "median-rating": "Mediaani {metric}",
   "median-wr": "WR:n mediaani",
-  "apply": "Käytä",
+  "apply": "Käytä ja liity",
   "apply-tip": "Avaa klaanin sivu Wargaming-portaalissa, jossa hakemus lähetetään.",
   "median-tip": "Klaanin aktiivisten jäsenten mediaani, eli niiden, joilla on ollut vähintään {battles} taistelua viimeisten 30 päivän aikana. Klaanin oma sivu näyttää koko kokoonpanon taisteluilla painotetun keskiarvon, joten sen luvut eroavat toisistaan."
 }
