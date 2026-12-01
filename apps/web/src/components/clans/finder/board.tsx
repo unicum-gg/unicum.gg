@@ -28,6 +28,8 @@ export type { FinderClanRow };
 
 type FinderPlayerRow = {
   nickname: string;
+  battles: number | null;
+  winrate: number | null;
   battles_30d: number | null;
   languages: string[];
 } & Record<RatingMetric, number | null>;
@@ -147,6 +149,7 @@ export function ClanFinderBoard({
           ranked={ranked}
           firstRank={pager.firstShown}
           loading={ranking.loading}
+          reader={subject}
         />
       )}
       {pager.total > 0 && <TablePager pager={pager} />}

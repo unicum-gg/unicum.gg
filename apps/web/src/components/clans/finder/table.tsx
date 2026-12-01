@@ -8,20 +8,19 @@ import {
   winrateColor,
   type RecruitmentFit,
 } from "@unicum.gg/shared";
-import { REGION_PORTAL_HOST, type Region } from "@unicum.gg/wargaming";
-import { ArrowSquareOutIcon } from "@phosphor-icons/react";
+import type { Region } from "@unicum.gg/wargaming";
 import { ClanName } from "@/components/entity/clan-name";
 import { clanIdentityFromRow } from "@/components/entity/clan-identity";
 import { HeadLabel } from "@/components/head-label";
 import { LanguageFlags } from "@/components/language-flags";
 import { FitCell } from "@/components/recruitment/fit-cell";
 import { RatingCells, RatingHeads } from "@/components/recruitment/rating-cells";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  JoinLink,
+  type JoinLinkClan,
+  type JoinLinkReader,
+} from "@/components/clans/finder/join-link";
 import {
   Table,
   TableBody,
@@ -38,7 +37,7 @@ const INT = { maximumFractionDigits: 0 } as const;
 const PCT = { style: "percent", maximumFractionDigits: 1 } as const;
 
 /** One clan as `/clans/finder` answers it. */
-export type FinderClanRow = {
+export type FinderClanRow = JoinLinkClan & {
   clan_id: number;
   tag: string;
   name: string;
@@ -69,6 +68,7 @@ export function FinderTable({
   ranked,
   firstRank,
   loading = false,
+  reader = null,
 }: {
   region: Region;
   rows: FinderClanRow[];
@@ -76,6 +76,9 @@ export function FinderTable({
   ranked: boolean;
   firstRank: number;
   loading?: boolean;
+  /** The signed-in reader, whose figures the join link compares with each
+   * clan's minimums. */
+  reader?: JoinLinkReader | null;
 }) {
   const { num } = useFormat();
   const { t } = useTranslation("components/clans/finder/board");
@@ -189,23 +192,7 @@ export function FinderTable({
             </TableCell>
             {ranked && <FitCell fit={r.fit} />}
             <TableCell className="text-center">
-              {/* Wargaming's API cannot file an application, so this hands the
-                  reader to the clan's page on the portal, where they are
-                  signed in already and the application button lives. */}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href={`https://${REGION_PORTAL_HOST[region]}/clans/wot/${r.clan_id}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={t("apply")}
-                    className="inline-flex p-1 align-middle text-muted-foreground/60 transition-colors hover:text-foreground"
-                  >
-                    <ArrowSquareOutIcon className="size-4" weight="bold" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>{t("apply-tip")}</TooltipContent>
-              </Tooltip>
+              <JoinLink region={region} clan={r} reader={reader} />
             </TableCell>
           </TableRow>
         ))}

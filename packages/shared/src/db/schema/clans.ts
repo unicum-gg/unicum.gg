@@ -5,6 +5,7 @@ import {
   index,
   integer,
   pgTable,
+  real,
   text,
   timestamp,
   uniqueIndex,
@@ -41,6 +42,13 @@ export function makeClansTable(region: string) {
       // held the same tag, and resolving a tag has to pick the newest of them.
       disbandedAt: timestamp("disbanded_at", { withTimezone: true }),
       languages: text("languages").array().notNull().default([]),
+      // How the clan takes members and what it asks of them, off the same
+      // portal call as the languages (`ClanRecruiting` in `clans/recruitment`).
+      // Null until the clan's first refresh since migration 0164, and kept
+      // when a portal call fails, so a blip never reads as "anyone may join".
+      recruitingPolicy: text("recruiting_policy"),
+      recruitingMinWinrate: real("recruiting_min_winrate"),
+      recruitingMinBattles: integer("recruiting_min_battles"),
       firstSeenAt: timestamp("first_seen_at", { withTimezone: true })
         .notNull()
         .defaultNow(),

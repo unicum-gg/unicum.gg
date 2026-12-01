@@ -5,6 +5,8 @@ import {
   RatingMetric,
   clanRecruitmentByRegion,
   type DaysWithoutClan,
+  parseRecruitingPolicy,
+  type ClanRecruiting,
   clanlessPlayersByRegion,
   playersByRegion,
   type RecruitmentFit,
@@ -44,6 +46,8 @@ export type FinderClan = Subject & {
   activeMembers: number;
   winrate: number | null;
   strongholdBattles30d: number;
+  /** Null for a clan not refreshed since we started reading it. */
+  recruiting: ClanRecruiting | null;
 };
 
 export type ClanlessPlayer = {
@@ -81,6 +85,18 @@ function ratingsOf(row: Record<string, unknown>): RatingFigures {
     out[m] = v == null ? null : Number(v);
   }
   return out;
+}
+
+/** The pool's three recruiting columns, or null when the policy is unknown. */
+function recruitingOf(row: Record<string, unknown>): ClanRecruiting | null {
+  const policy = parseRecruitingPolicy(row.recruiting_policy);
+  if (!policy) return null;
+  const num = (v: unknown) => (v == null ? null : Number(v));
+  return {
+    policy,
+    minWinrate: num(row.recruiting_min_winrate),
+    minBattles: num(row.recruiting_min_battles),
+  };
 }
 
 const toDate = (v: unknown) => (v == null ? null : new Date(v as string));
@@ -146,6 +162,7 @@ export async function readFinderClan(
     activeMembers: row.active_members,
     winrate: row.winrate,
     strongholdBattles30d: Number(row.stronghold_battles_30d ?? 0),
+    recruiting: recruitingOf(row as unknown as Record<string, unknown>),
     ratings: ratingsOf(row as unknown as Record<string, unknown>),
     battles30d: row.battles_30d,
     languages: row.languages ?? [],
@@ -226,6 +243,7 @@ export async function findClans(
     activeMembers: Number(r.active_members),
     winrate: r.winrate == null ? null : Number(r.winrate),
     strongholdBattles30d: Number(r.stronghold_battles_30d),
+    recruiting: recruitingOf(r),
     ratings: ratingsOf(r),
     battles30d: r.battles_30d == null ? null : Number(r.battles_30d),
     languages: (r.languages as string[] | null) ?? [],

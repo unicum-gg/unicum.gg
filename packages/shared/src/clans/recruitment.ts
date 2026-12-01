@@ -111,3 +111,64 @@ export const CLANLESS_MAX_DAYS_WITHOUT_CLAN = 36500;
  * left a clan in the last three days on EU.
  */
 export type DaysWithoutClan = { min: number | null; max: number | null };
+
+/**
+ * How a clan takes new members, as the clan portal publishes it
+ * (`recruiting_policy` on `claninfo`). Read off the portal's own clan page,
+ * which is the only definition there is: `closed` greys the button out and
+ * says the clan is joined by invitation only, `restricted` sends an
+ * application its officers decide on, and `open` checks the application
+ * against the clan's requirements, letting a player who meets them in.
+ */
+export enum ClanRecruitingPolicy {
+  Open = "open",
+  Restricted = "restricted",
+  Closed = "closed",
+}
+
+const RECRUITING_POLICIES = Object.values(ClanRecruitingPolicy) as string[];
+
+/** A portal value we know, or null for anything else (a policy Wargaming adds
+ * later is not one we can describe). */
+export function parseRecruitingPolicy(
+  value: unknown,
+): ClanRecruitingPolicy | null {
+  return typeof value === "string" && RECRUITING_POLICIES.includes(value)
+    ? (value as ClanRecruitingPolicy)
+    : null;
+}
+
+/**
+ * What a clan says it takes. The two minimums are null where the clan asks
+ * for nothing: the portal sends 0 for that, and a zero read as a requirement
+ * would tell every reader they meet a bar nobody set.
+ */
+export type ClanRecruiting = {
+  policy: ClanRecruitingPolicy;
+  /** A fraction, like every other win rate on the site (the portal sends a
+   * percentage). */
+  minWinrate: number | null;
+  minBattles: number | null;
+};
+
+/** Whether a player clears a clan's published minimums, or null when we hold
+ * no figure to compare one of them against. */
+export function meetsRecruiting(
+  recruiting: Pick<ClanRecruiting, "minWinrate" | "minBattles">,
+  player: { winrate: number | null; battles: number | null },
+): boolean | null {
+  const checks: (boolean | null)[] = [];
+  if (recruiting.minWinrate !== null) {
+    checks.push(
+      player.winrate === null ? null : player.winrate >= recruiting.minWinrate,
+    );
+  }
+  if (recruiting.minBattles !== null) {
+    checks.push(
+      player.battles === null ? null : player.battles >= recruiting.minBattles,
+    );
+  }
+  if (checks.includes(false)) return false;
+  if (checks.includes(null)) return null;
+  return true;
+}

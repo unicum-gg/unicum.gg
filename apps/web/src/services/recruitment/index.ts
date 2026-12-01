@@ -67,6 +67,9 @@ export function clanRow(r: Fitted<FinderClan>) {
     winrate: r.winrate,
     battles_30d: r.battles30d,
     stronghold_battles_30d: r.strongholdBattles30d,
+    recruiting_policy: r.recruiting?.policy ?? null,
+    recruiting_min_winrate: r.recruiting?.minWinrate ?? null,
+    recruiting_min_battles: r.recruiting?.minBattles ?? null,
     fit: r.fit,
   };
 }

@@ -32,6 +32,9 @@ export type ClanProfileRow = {
   winrate: number | null;
   battles_30d: number | null;
   stronghold_battles_30d: number | string | null;
+  recruiting_policy: string | null;
+  recruiting_min_winrate: number | null;
+  recruiting_min_battles: number | null;
 };
 
 /**
@@ -85,6 +88,7 @@ export async function readClanProfiles(
     SELECT
       a.*,
       c.tag, c.name, c.color, c.emblem, c.languages, c.members_count,
+      c.recruiting_policy, c.recruiting_min_winrate, c.recruiting_min_battles,
       COALESCE(f.battles, 0) AS stronghold_battles_30d
     FROM active a
     INNER JOIN ${clans} c ON c.id = a.clan_id
@@ -130,6 +134,9 @@ export async function recomputeClanRecruitment(region: Region): Promise<number> 
     winrate: r.winrate,
     battles30d: r.battles_30d,
     strongholdBattles30d: Number(r.stronghold_battles_30d ?? 0),
+    recruitingPolicy: r.recruiting_policy,
+    recruitingMinWinrate: r.recruiting_min_winrate,
+    recruitingMinBattles: r.recruiting_min_battles,
     computedAt,
   }));
 

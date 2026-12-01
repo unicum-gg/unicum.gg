@@ -6,6 +6,10 @@ import {
   type PortalClanRecord,
   REGION_PORTAL_HOST,
 } from "@unicum.gg/wargaming";
+import {
+  parseRecruitingPolicy,
+  type ClanRecruiting,
+} from "@unicum.gg/shared";
 import { wg } from "../../client";
 
 export type Emblems = ClanEmblems;
@@ -46,6 +50,10 @@ export type ClanFullInfo = {
   creatorName: string;
   isDisbanded: boolean;
   languages: string[];
+  /** How the clan takes members, off the portal record; null when the portal
+   * did not answer, which the repository reads as "keep what we had". Optional
+   * because rows read back from the table do not carry it. */
+  recruiting?: ClanRecruiting | null;
   // Last time the clan's data was refreshed (from `clans.last_refreshed_at`);
   // drives the clan page's "Updated X ago" + refresh beacon. Null for a clan
   // never refreshed through the tracked pipeline.
@@ -237,6 +245,7 @@ function clanFullInfoFromRaw(
     // `tag_lower`, which every other one of them would then collide with.
     isDisbanded: isDisbandedPayload(raw),
     languages: portal.languages,
+    recruiting: recruitingOf(portal.record),
     // Fetched live from WG just now, so the data is current as of this moment.
     updatedAt: new Date(),
   };
@@ -273,6 +282,19 @@ type ClanPortalLookup = {
 };
 
 const NO_PORTAL: ClanPortalLookup = { languages: [], record: null };
+
+/** The portal sends 0 for a minimum the clan did not set and its win rate as
+ * a percentage; ours are null for "none" and a fraction. */
+function recruitingOf(record: PortalClanRecord | null): ClanRecruiting | null {
+  const policy = parseRecruitingPolicy(record?.recruiting_policy);
+  if (!record || !policy) return null;
+  const limits = record.recruiting_restrictions;
+  return {
+    policy,
+    minWinrate: limits?.win_rate ? limits.win_rate / 100 : null,
+    minBattles: limits?.battles_count ? limits.battles_count : null,
+  };
+}
 
 /** The portal serves its emblems as site-relative paths, where the API serves
  * the same files as absolute URLs on that same host. */

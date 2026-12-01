@@ -278,11 +278,13 @@ export async function refreshClanById(
       createdAtWg: info.createdAt,
       isDisbanded: info.isDisbanded,
       languages: info.languages,
+      ...recruitingValues(info),
       lastRefreshedAt: new Date(),
     })
     .onConflictDoUpdate({
       target: clans.id,
       set: {
+        ...keepRecruitingOnMiss(clans),
         tag: info.tag,
         tagLower: info.tag.toLowerCase(),
         name: info.name,
@@ -345,6 +347,7 @@ export async function refreshClansByIdsBatch(
     createdAtWg: info.createdAt,
     isDisbanded: info.isDisbanded,
     languages: info.languages,
+    ...recruitingValues(info),
     lastRefreshedAt: now,
   }));
 
@@ -374,6 +377,7 @@ export async function refreshClansByIdsBatch(
         // batch. Only the disband path writes that column; a clan that has
         // ended never comes back, so the one-way door costs nothing real.
         languages: sql`excluded.languages`,
+        ...keepRecruitingOnMiss(clans),
         lastRefreshedAt: sql`excluded.last_refreshed_at`,
       },
     });
@@ -382,4 +386,37 @@ export async function refreshClansByIdsBatch(
     publish(clanChannel(region, info.id), { kind: "info" });
   }
   return infos;
+}
+
+/** The recruiting columns of one clan row, null across the board when the
+ * portal did not answer. */
+function recruitingValues(info: ClanFullInfo) {
+  const r = info.recruiting ?? null;
+  return {
+    recruitingPolicy: r?.policy ?? null,
+    recruitingMinWinrate: r?.minWinrate ?? null,
+    recruitingMinBattles: r?.minBattles ?? null,
+  };
+}
+
+/**
+ * An upsert's recruiting columns: the incoming ones when the portal answered
+ * (a policy is the proof it did, since the portal always sends one), the
+ * stored ones otherwise. The three move together, so a clan that drops its
+ * minimums loses them, and a portal blip never reads as "anyone may join".
+ */
+function keepRecruitingOnMiss(clans: (typeof clansByRegion)[Region]) {
+  const pick = (column: string, current: unknown) =>
+    sql`CASE WHEN excluded.recruiting_policy IS NULL THEN ${current} ELSE ${sql.raw(`excluded.${column}`)} END`;
+  return {
+    recruitingPolicy: pick("recruiting_policy", clans.recruitingPolicy),
+    recruitingMinWinrate: pick(
+      "recruiting_min_winrate",
+      clans.recruitingMinWinrate,
+    ),
+    recruitingMinBattles: pick(
+      "recruiting_min_battles",
+      clans.recruitingMinBattles,
+    ),
+  };
 }

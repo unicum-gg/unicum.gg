@@ -53,6 +53,11 @@ export function makeClanRecruitmentTable(region: string) {
       strongholdBattles30d: integer("stronghold_battles_30d")
         .notNull()
         .default(0),
+      // Copied off the clan row: how it takes members and its minimums, null
+      // for a clan not refreshed since we started keeping them.
+      recruitingPolicy: text("recruiting_policy"),
+      recruitingMinWinrate: real("recruiting_min_winrate"),
+      recruitingMinBattles: integer("recruiting_min_battles"),
       computedAt: timestamp("computed_at", { withTimezone: true })
         .notNull()
         .defaultNow(),

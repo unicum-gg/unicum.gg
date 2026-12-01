@@ -13,5 +13,19 @@
   "median-wr": "Median WR",
   "apply": "Request to join",
   "apply-tip": "Opens the clan’s page on the Wargaming portal, where the application is sent.",
-  "median-tip": "The median of the clan’s active members, those with at least {battles} battles in the last 30 days. The clan’s own page shows an average of the whole roster weighted by battles, so its figures differ."
+  "median-tip": "The median of the clan’s active members, those with at least {battles} battles in the last 30 days. The clan’s own page shows an average of the whole roster weighted by battles, so its figures differ.",
+  "join": {
+    "closed": "Recruitment closed",
+    "policy": {
+      "open": "Recruitment open: an application that meets the clan’s requirements is accepted.",
+      "restricted": "The clan’s officers decide on every application.",
+      "closed": "Recruitment closed: the clan takes only the players it invites."
+    },
+    "minimums": "Requirements: {list}.",
+    "no-minimums": "No requirements.",
+    "min-winrate": "{value} win rate",
+    "min-battles": "{value} battles",
+    "you-meet": "You meet them.",
+    "you-miss": "You do not meet them yet."
+  }
 }

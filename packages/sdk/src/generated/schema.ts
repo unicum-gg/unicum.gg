@@ -3929,6 +3929,12 @@ export interface components {
             /** @description Median 30-day battle count of the active members. */
             battles_30d: number | null;
             stronghold_battles_30d: number;
+            /** @description How the clan takes members, as its portal page says: open (an application meeting the minimums gets in), restricted (officers decide) or closed (invitation only). Null until the clan is next refreshed. */
+            recruiting_policy: string | null;
+            /** @description The clan's minimum win rate (0..1), null when it sets none. */
+            recruiting_min_winrate: number | null;
+            /** @description The clan's minimum battle count, null when it sets none. */
+            recruiting_min_battles: number | null;
             fit: components["schemas"]["RecruitmentFit"] | null;
         };
         /** @description A clan's Global Map (Clan Wars) Elo, battles and wins per tier (6/8/10) and its province count. */

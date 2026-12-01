@@ -1,5 +1,6 @@
 // Co-located response schema (`.api.ts` so next-openapi-gen scans it).
 import { z } from "zod";
+import { ClanRecruitingPolicy } from "@unicum.gg/shared";
 import { recruitmentFit } from "@/services/openapi/schemas";
 
 const n = () => z.number().nullable();
@@ -27,6 +28,16 @@ export const clanFinderRow = z.object({
     description: "Median 30-day battle count of the active members.",
   }),
   stronghold_battles_30d: z.number(),
+  recruiting_policy: z.enum(ClanRecruitingPolicy).nullable().meta({
+    description:
+      "How the clan takes members, as its portal page says: open (an application meeting the minimums gets in), restricted (officers decide) or closed (invitation only). Null until the clan is next refreshed.",
+  }),
+  recruiting_min_winrate: n().meta({
+    description: "The clan's minimum win rate (0..1), null when it sets none.",
+  }),
+  recruiting_min_battles: n().meta({
+    description: "The clan's minimum battle count, null when it sets none.",
+  }),
   fit: recruitmentFit.nullable(),
 })
   // The badges and crests the shared name components draw ride along.
