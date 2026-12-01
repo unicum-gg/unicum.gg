@@ -9,6 +9,7 @@ import {
 import { db } from "@unicum.gg/core/db";
 import { resolvePlayerBadges } from "@unicum.gg/core/players/badges";
 import type { Region } from "@unicum.gg/wargaming";
+import { recentColumn } from "@unicum.gg/core/players/recent-rating";
 import { readModHolderRecords, readModMarks } from "./marks-mod";
 
 export type TankMarkHolder = {
@@ -25,6 +26,11 @@ export type TankMarkHolder = {
   wn7: number | null;
   wn8: number | null;
   wnx: number | null;
+  /** The account's ratings over its last 30 days, every vehicle together.
+   * Null past 30 days idle. */
+  wn7_30d: number | null;
+  wn8_30d: number | null;
+  wnx_30d: number | null;
   /** Battles on the vehicle at the first snapshot carrying the mark: what it
    * took at most. */
   marked_by: number;
@@ -147,23 +153,23 @@ export async function getTankMarkHolders(
   );
 
   const ids = rows.map((r) => r.accountId);
-  const [badges, clansOf] = await Promise.all([
+  const [badges, extrasOf] = await Promise.all([
     resolvePlayerBadges(region, ids),
-    readClans(region, ids),
+    readPlayerExtras(region, ids),
   ]);
 
   return {
     holders: rows.map((r, i) => {
       const b = badges.get(r.accountId);
-      const clan = clansOf.get(r.accountId);
+      const extras = extrasOf.get(r.accountId);
       return {
         rank: i + 1,
         marks: r.marks,
         account_id: r.accountId,
         nickname: r.nickname,
         // A blanked clan answers an empty tag (see `*_clans`): no clan.
-        clan_tag: clan?.tag || null,
-        clan_color: clan?.tag ? clan.color : null,
+        clan_tag: extras?.tag || null,
+        clan_color: extras?.tag ? extras.color : null,
         battles: r.battles,
         avg_damage: r.avgDamage,
         avg_assist: r.avgAssist,
@@ -171,6 +177,9 @@ export async function getTankMarkHolders(
         wn7: r.wn7,
         wn8: r.wn8,
         wnx: r.wnx,
+        wn7_30d: extras?.wn730d ?? null,
+        wn8_30d: extras?.wn830d ?? null,
+        wnx_30d: extras?.wnx30d ?? null,
         marked_by: r.markedBy,
         mark_observed: r.markObserved,
         mark_percent: r.percent,
@@ -187,14 +196,15 @@ export async function getTankMarkHolders(
 }
 
 /**
- * Each listed player's clan, from our own rows rather than stored with the
- * ranking (see the table): a few hundred lookups by key, and fresher than the
- * night.
+ * What the listed players carry on their own row: the clan, joined from our
+ * rows rather than stored with the ranking (see the table), and the account's
+ * 30-day ratings, which a recruiter reading a mark list wants beside it. Both
+ * fresher than the night, for a few hundred lookups by key.
  */
-async function readClans(
+async function readPlayerExtras(
   region: Region,
   accountIds: number[],
-): Promise<Map<number, { tag: string | null; color: string | null }>> {
+): Promise<Map<number, PlayerExtras>> {
   const players = playersByRegion[region];
   const clans = clansByRegion[region];
   const rows = await db
@@ -202,11 +212,21 @@ async function readClans(
       accountId: players.accountId,
       tag: clans.tag,
       color: clans.color,
+      // Withheld past 30 days idle, as everywhere a 30-day figure is shown.
+      wn730d: recentColumn(players.lastBattleAt, players.wn730d),
+      wn830d: recentColumn(players.lastBattleAt, players.wn830d),
+      wnx30d: recentColumn(players.lastBattleAt, players.wnx30d),
     })
     .from(players)
-    .innerJoin(clans, eq(clans.id, players.clanId))
+    .leftJoin(clans, eq(clans.id, players.clanId))
     .where(inArray(players.accountId, accountIds));
-  return new Map(
-    rows.map((r) => [Number(r.accountId), { tag: r.tag, color: r.color }]),
-  );
+  return new Map(rows.map((r) => [Number(r.accountId), r]));
 }
+
+type PlayerExtras = {
+  tag: string | null;
+  color: string | null;
+  wn730d: number | null;
+  wn830d: number | null;
+  wnx30d: number | null;
+};
