@@ -1708,7 +1708,7 @@ export interface paths {
         };
         /**
          * Tank mark holders
-         * @description The players holding Marks of Excellence on one vehicle: up to 500 per vehicle, the three-mark holders who took the fewest battles to earn it first and the two-mark and one-mark holders only where there are not enough of them to fill the list, ties broken on combined damage per battle (damage plus spotting and tracking assistance, what the marks are measured on), with their record on the vehicle. The battles are an upper bound read from the first snapshot already carrying the mark, and say whether we saw the mark land or found it already there. Ranked nightly over the players we track with at least 100 battles on it, the population the holder counts of the tank's server statistics are taken over; marks are read from the Wargaming portal, so a player nobody has looked up is absent rather than unmarked. 404 if the region's catalogue has no vehicle with this slug.
+         * @description The players holding Marks of Excellence on one vehicle. The three-mark holders running the unicum.gg mod lead, by their exact mark percentage. Then up to 500 per vehicle, the three-mark holders who took the fewest battles to earn it first and the two-mark and one-mark holders only where there are not enough of them to fill the list, ties broken on combined damage per battle (damage plus spotting and tracking assistance, what the marks are measured on), with their record on the vehicle. The battles are an upper bound read from the first snapshot already carrying the mark, and say whether we saw the mark land or found it already there. Ranked nightly over the players we track with at least 100 battles on it, the population the holder counts of the tank's server statistics are taken over; marks are read from the Wargaming portal, so a player nobody has looked up is absent rather than unmarked. 404 if the region's catalogue has no vehicle with this slug.
          */
         get: operations["get-{region}-tanks-{slug}-mark-holders"];
         put?: never;
@@ -9054,7 +9054,7 @@ export interface components {
             updatedAt: Date | null;
         };
         tankMarkHolder: {
-            /** @description Place in the vehicle's ranking, from 1, across the levels: every listed three-mark holder ranks above every two-mark one. */
+            /** @description Place in the vehicle's ranking, from 1, across the levels: every listed three-mark holder ranks above every two-mark one, and the ones running the unicum.gg mod lead them. */
             rank: number;
             /** @description Marks of Excellence on the gun: 1, 2 or 3. */
             marks: number;
@@ -9077,7 +9077,7 @@ export interface components {
             marked_by: number;
             /** @description Whether an earlier snapshot showed fewer marks. False means the mark was already there the first time the vehicle was seen, so marked_by is when tracking began rather than when the mark was earned. */
             mark_observed: boolean;
-            /** @description Progress towards the next mark, 0-100, as the player's own garage last reported it through the unicum.gg mod. Null for players not running it. */
+            /** @description The mark percentage, 0-100, as the player's own garage last reported it through the unicum.gg mod: the standing of the third mark for a three-mark holder, the way to the next mark below that. Null for players not running it. */
             mark_percent: number | null;
             is_verified: boolean;
             is_supporter: boolean;
@@ -9087,7 +9087,7 @@ export interface components {
             tournament_best_title: string | null;
         };
         TankMarkHolders: {
-            /** @description Up to 500 holders: the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list. */
+            /** @description Up to 500 holders: first the three-mark holders running the unicum.gg mod, by mark_percent descending (every one of them, even past the 500 or under the 100-battle floor; their ratings are null), then the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list. */
             holders: components["schemas"]["tankMarkHolder"][];
             /**
              * Format: date-time

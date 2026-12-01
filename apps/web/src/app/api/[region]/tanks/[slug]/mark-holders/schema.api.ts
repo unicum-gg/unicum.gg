@@ -6,7 +6,7 @@ import { z } from "zod";
 // name across files, so a shared name would point this endpoint at another's.
 const tankMarkHolder = z.object({
   rank: z.number().meta({
-    description: "Place in the vehicle's ranking, from 1, across the levels: every listed three-mark holder ranks above every two-mark one.",
+    description: "Place in the vehicle's ranking, from 1, across the levels: every listed three-mark holder ranks above every two-mark one, and the ones running the unicum.gg mod lead them.",
   }),
   marks: z.number().meta({
     description: "Marks of Excellence on the gun: 1, 2 or 3.",
@@ -34,7 +34,7 @@ const tankMarkHolder = z.object({
   }),
   mark_percent: z.number().nullable().meta({
     description:
-      "Progress towards the next mark, 0-100, as the player's own garage last reported it through the unicum.gg mod. Null for players not running it.",
+      "The mark percentage, 0-100, as the player's own garage last reported it through the unicum.gg mod: the standing of the third mark for a three-mark holder, the way to the next mark below that. Null for players not running it.",
   }),
   is_verified: z.boolean(),
   is_supporter: z.boolean(),
@@ -47,7 +47,7 @@ const tankMarkHolder = z.object({
 export const TankMarkHolders = z.object({
   holders: z.array(tankMarkHolder).meta({
     description:
-      "Up to 500 holders: the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list.",
+      "Up to 500 holders: first the three-mark holders running the unicum.gg mod, by mark_percent descending (every one of them, even past the 500 or under the 100-battle floor; their ratings are null), then the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list.",
   }),
   computedAt: z.coerce.date().nullable().meta({
     description: "When the nightly pass last ranked them. Null before it has.",

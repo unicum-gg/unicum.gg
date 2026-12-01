@@ -1,15 +1,15 @@
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 import {
   clansByRegion,
   playersByRegion,
   RegionCapability,
   regionHas,
-  tankLoadoutsByRegion,
   topMarksByTankByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { resolvePlayerBadges } from "@unicum.gg/core/players/badges";
 import type { Region } from "@unicum.gg/wargaming";
+import { readModHolderRecords, readModMarks } from "./marks-mod";
 
 export type TankMarkHolder = {
   rank: number;
@@ -31,8 +31,9 @@ export type TankMarkHolder = {
   /** Whether we saw the vehicle without the mark first. When false,
    * `marked_by` is when we started tracking it rather than when it landed. */
   mark_observed: boolean;
-  /** Progress towards the next mark, 0 to 100, as the player's own garage last
-   * reported it through the mod. Null for everyone not running it. */
+  /** The mark percentage, 0 to 100, as the player's own garage last reported
+   * it through the mod: towards the next mark below three, the standing of
+   * the third at three. Null for everyone not running it. */
   mark_percent: number | null;
   is_verified: boolean;
   is_supporter: boolean;
@@ -47,13 +48,20 @@ export type TankMarkHolders = {
   computedAt: Date | null;
 };
 
+/** The level whose mod users lead the list. */
+const FEATURED_LEVEL = 3;
+
 /**
- * The fastest holders of each mark level on one vehicle, from the nightly ranking
- * (see `*_top_marks_by_tank`), with the crests and the mod's progress attached.
+ * The fastest holders on one vehicle, from the nightly ranking (see
+ * `*_top_marks_by_tank`), with the crests and the mod's report attached.
  *
- * The progress is read live rather than stored with the ranking: it is the one
- * figure here that moves between two nights, and the garage reports it as a
- * state of today rather than as a measurement tied to a battle.
+ * The three-mark holders running the mod lead, by their exact percentage:
+ * three marks at 100% is the rarer feat, and only the mod can prove it. They
+ * are ranked here rather than in the night's list because the percentage moves
+ * with every battle, and a mod user the night left out (too slow, or under its
+ * hundred-battle floor) is added from their own snapshots, so running the mod
+ * always puts a three-mark holder on the page. The mod's own mark count also
+ * outranks the portal's, as it does everywhere else.
  */
 export async function getTankMarkHolders(
   region: Region,
@@ -64,73 +72,141 @@ export async function getTankMarkHolders(
     return { holders: [], computedAt: null };
   }
   const table = topMarksByTankByRegion[region];
-  const players = playersByRegion[region];
-  const clans = clansByRegion[region];
-  // The clan from our own rows rather than stored with the ranking (see the
-  // table): it is a few hundred lookups by key, and fresher than the night.
-  const rows = await db
-    .select({
-      row: table,
-      clanTag: clans.tag,
-      clanColor: clans.color,
-    })
-    .from(table)
-    .leftJoin(players, eq(players.accountId, table.accountId))
-    .leftJoin(clans, eq(clans.id, players.clanId))
-    .where(eq(table.tankId, tankId))
-    .orderBy(asc(table.marks), asc(table.rank));
-  if (rows.length === 0) return { holders: [], computedAt: null };
-
-  const ids = rows.map((r) => r.row.accountId);
-  const loadouts = tankLoadoutsByRegion[region];
-  const [badges, progress] = await Promise.all([
-    resolvePlayerBadges(region, ids),
+  const [stored, mod] = await Promise.all([
     db
       .select({
-        accountId: loadouts.accountId,
-        markPercent: loadouts.markPercent,
+        accountId: table.accountId,
+        nickname: table.nickname,
+        marks: table.marks,
+        rank: table.rank,
+        battles: table.battles,
+        avgDamage: table.avgDamage,
+        avgAssist: table.avgAssist,
+        winrate: table.winrate,
+        wn7: table.wn7,
+        wn8: table.wn8,
+        wnx: table.wnx,
+        markedBy: table.markedBy,
+        markObserved: table.markObserved,
+        computedAt: table.computedAt,
       })
-      .from(loadouts)
-      .where(
-        and(eq(loadouts.tankId, tankId), inArray(loadouts.accountId, ids)),
-      ),
+      .from(table)
+      .where(eq(table.tankId, tankId))
+      .orderBy(asc(table.rank)),
+    readModMarks(region, tankId),
   ]);
-  const percentOf = new Map(
-    progress.map((p) => [Number(p.accountId), p.markPercent]),
+
+  type Row = Omit<(typeof stored)[number], "computedAt" | "rank"> & {
+    percent: number | null;
+  };
+  const rows: Row[] = stored.map(({ computedAt: _, rank: __, ...r }) => {
+    const m = mod.get(r.accountId);
+    return {
+      ...r,
+      marks: m?.marks ?? r.marks,
+      percent: m?.percent ?? null,
+    };
+  });
+
+  const listed = new Set(rows.map((r) => r.accountId));
+  const missing = [...mod]
+    .filter(([id, m]) => m.marks === FEATURED_LEVEL && !listed.has(id))
+    .map(([id]) => id);
+  for (const r of await readModHolderRecords(
+    region,
+    tankId,
+    missing,
+    FEATURED_LEVEL,
+  )) {
+    rows.push({
+      ...r,
+      marks: FEATURED_LEVEL,
+      // Ratings are computed by the walk; one read here would need the whole
+      // expected-value context for a handful of rows, so the cells stay empty.
+      wn7: null,
+      wn8: null,
+      wnx: null,
+      percent: mod.get(r.accountId)?.percent ?? null,
+    });
+  }
+  if (rows.length === 0) return { holders: [], computedAt: null };
+
+  // Stable: within a group the night's order (fewest battles first) holds.
+  const featured = (r: Row) =>
+    r.marks === FEATURED_LEVEL && r.percent != null;
+  rows.sort(
+    (a, b) =>
+      b.marks - a.marks ||
+      Number(featured(b)) - Number(featured(a)) ||
+      (featured(a) ? b.percent! - a.percent! : 0) ||
+      (listed.has(a.accountId) === listed.has(b.accountId)
+        ? 0
+        : listed.has(a.accountId)
+          ? -1
+          : 1),
   );
 
+  const ids = rows.map((r) => r.accountId);
+  const [badges, clansOf] = await Promise.all([
+    resolvePlayerBadges(region, ids),
+    readClans(region, ids),
+  ]);
+
   return {
-    holders: rows
-      // Highest level first, best first within it.
-      .sort((a, b) => b.row.marks - a.row.marks || a.row.rank - b.row.rank)
-      .map(({ row: r, clanTag, clanColor }) => {
-        const b = badges.get(r.accountId);
-        return {
-          rank: r.rank,
-          marks: r.marks,
-          account_id: r.accountId,
-          nickname: r.nickname,
-          // A blanked clan answers an empty tag (see `*_clans`): no clan.
-          clan_tag: clanTag || null,
-          clan_color: clanTag ? clanColor : null,
-          battles: r.battles,
-          avg_damage: r.avgDamage,
-          avg_assist: r.avgAssist,
-          winrate: r.winrate,
-          wn7: r.wn7,
-          wn8: r.wn8,
-          wnx: r.wnx,
-          marked_by: r.markedBy,
-          mark_observed: r.markObserved,
-          mark_percent: percentOf.get(r.accountId) ?? null,
-          is_verified: b?.verified ?? false,
-          is_supporter: b?.supporter ?? false,
-          twitch_login: b?.twitchLogin ?? null,
-          tournament_wins: b?.tournamentWins ?? 0,
-          tournament_featured_wins: b?.tournamentFeaturedWins ?? 0,
-          tournament_best_title: b?.tournamentBestTitle ?? null,
-        };
-      }),
-    computedAt: rows[0]?.row.computedAt ?? null,
+    holders: rows.map((r, i) => {
+      const b = badges.get(r.accountId);
+      const clan = clansOf.get(r.accountId);
+      return {
+        rank: i + 1,
+        marks: r.marks,
+        account_id: r.accountId,
+        nickname: r.nickname,
+        // A blanked clan answers an empty tag (see `*_clans`): no clan.
+        clan_tag: clan?.tag || null,
+        clan_color: clan?.tag ? clan.color : null,
+        battles: r.battles,
+        avg_damage: r.avgDamage,
+        avg_assist: r.avgAssist,
+        winrate: r.winrate,
+        wn7: r.wn7,
+        wn8: r.wn8,
+        wnx: r.wnx,
+        marked_by: r.markedBy,
+        mark_observed: r.markObserved,
+        mark_percent: r.percent,
+        is_verified: b?.verified ?? false,
+        is_supporter: b?.supporter ?? false,
+        twitch_login: b?.twitchLogin ?? null,
+        tournament_wins: b?.tournamentWins ?? 0,
+        tournament_featured_wins: b?.tournamentFeaturedWins ?? 0,
+        tournament_best_title: b?.tournamentBestTitle ?? null,
+      };
+    }),
+    computedAt: stored[0]?.computedAt ?? null,
   };
+}
+
+/**
+ * Each listed player's clan, from our own rows rather than stored with the
+ * ranking (see the table): a few hundred lookups by key, and fresher than the
+ * night.
+ */
+async function readClans(
+  region: Region,
+  accountIds: number[],
+): Promise<Map<number, { tag: string | null; color: string | null }>> {
+  const players = playersByRegion[region];
+  const clans = clansByRegion[region];
+  const rows = await db
+    .select({
+      accountId: players.accountId,
+      tag: clans.tag,
+      color: clans.color,
+    })
+    .from(players)
+    .innerJoin(clans, eq(clans.id, players.clanId))
+    .where(inArray(players.accountId, accountIds));
+  return new Map(
+    rows.map((r) => [Number(r.accountId), { tag: r.tag, color: r.color }]),
+  );
 }

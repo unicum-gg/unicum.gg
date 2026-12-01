@@ -14,6 +14,7 @@ import {
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import type { TankMarkHolder } from "@/app/api/[region]/tanks/[slug]/mark-holders/schema.api";
+import { PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
 import { PlayerName } from "@/components/entity/player-name";
 import { identityFromRow } from "@/components/entity/player-identity";
 import { FilterSubject } from "@/components/filter-subject";
@@ -25,6 +26,9 @@ import {
   PanelSeparator,
   PanelTitle,
 } from "@/components/panel";
+import { buttonVariants } from "fumadocs-ui/components/ui/button";
+import { CtaCard } from "@/components/cta-card";
+import Link from "@/components/link";
 import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
 import { RankMedal } from "@/components/rank-medal";
 import { TablePager, usePagination } from "@/components/table-pager";
@@ -37,6 +41,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
 import { useFormat } from "@/hooks/use-format";
 import {
@@ -81,6 +86,10 @@ const searchHolder = (h: TankMarkHolder) => [h.nickname, h.clan_tag];
  * picked in the navbar), ranked on how few battles the mark took, since doing
  * it fast is the feat, ties broken on combined damage per battle. Each row
  * wears its level, since the bottom of a short list is a lower one.
+ *
+ * The three-mark holders running the mod lead the list by their exact
+ * percentage (ordered by the endpoint), which is both the one figure only
+ * the mod can prove and the reason to install it.
  */
 export function TankMarkHolders({
   region,
@@ -126,8 +135,8 @@ export function TankMarkHolders({
 
   if (holders.length === 0) return null;
 
-  // A column only the mod fills is drawn only when somebody in this level runs
-  // it, rather than as a column of dashes on nearly every vehicle.
+  // A column only the mod fills is drawn only when somebody on this vehicle
+  // runs it, rather than as a column of dashes on nearly every vehicle.
   const hasProgress = rows.some((h) => h.mark_percent != null);
   // Same for a rating: a vehicle with no expected values for one has no figure
   // to paint, and a column of blanks reads as data we lost.
@@ -163,6 +172,24 @@ export function TankMarkHolders({
                 )
               : null}
           </p>
+          {/* The offer the ordering makes: every three-mark holder running
+              the mod leads this list, so it sits right above them, telling the
+              reader how to join them. Above rather than under the table, where
+              the vehicle page's own Discord card already closes the tab. */}
+          <div className="border-t border-fd-border p-4">
+            <CtaCard
+              heading={t("mod-heading", { tank: tankName })}
+              description={t("mod-blurb", { name: APP.NAME })}
+            >
+              <Link
+                href={ROUTES.MOD}
+                className={buttonVariants({ variant: "primary" })}
+              >
+                <PuzzlePieceIcon weight="fill" className="mr-2 size-4" />
+                {t("mod-cta")}
+              </Link>
+            </CtaCard>
+          </div>
           <div className="border-y border-fd-border px-4 py-2.5">
             <LeaderboardFilterBar
               filters={filters}
@@ -184,18 +211,18 @@ export function TankMarkHolders({
                   <TableHead className="w-16 text-center!">
                     {t("marks-col")}
                   </TableHead>
-                  <TableHead className="w-28 text-right!">
-                    <GlossaryLabel tip={t("marked-tip")}>
-                      {t("marked")}
-                    </GlossaryLabel>
-                  </TableHead>
                   {hasProgress ? (
-                    <TableHead className="hidden w-24 text-right! lg:table-cell">
+                    <TableHead className="w-24 text-right!">
                       <GlossaryLabel tip={t("progress-tip")}>
                         {t("progress")}
                       </GlossaryLabel>
                     </TableHead>
                   ) : null}
+                  <TableHead className="w-28 text-right!">
+                    <GlossaryLabel tip={t("marked-tip")}>
+                      {t("marked")}
+                    </GlossaryLabel>
+                  </TableHead>
                   <TableHead
                     className={cn(styles.hiddenColumn, "w-20 text-right!")}
                   >
@@ -258,6 +285,26 @@ export function TankMarkHolders({
                         />
                       </span>
                     </TableCell>
+                    {hasProgress ? (
+                      <TableCell className="text-right tabular-nums">
+                        {/* The mod's own figure, and the reason this row may
+                            lead: the pill says where it comes from and how to
+                            get one. */}
+                        {h.mark_percent != null ? (
+                          <Link
+                            href={ROUTES.MOD}
+                            title={t("mod-pill")}
+                            className="inline-flex items-center gap-1.5 font-semibold hover:underline"
+                          >
+                            <PuzzlePieceIcon
+                              weight="fill"
+                              className="size-3.5 text-primary"
+                            />
+                            {num(PROGRESS).format(h.mark_percent)}%
+                          </Link>
+                        ) : null}
+                      </TableCell>
+                    ) : null}
                     <TableCell
                       className="text-right font-semibold tabular-nums"
                       title={
@@ -272,13 +319,6 @@ export function TankMarkHolders({
                         ? num(INT).format(h.marked_by)
                         : `≤ ${num(INT).format(h.marked_by)}`}
                     </TableCell>
-                    {hasProgress ? (
-                      <TableCell className="hidden text-right tabular-nums text-muted-foreground lg:table-cell">
-                        {h.mark_percent != null
-                          ? `${num(PROGRESS).format(h.mark_percent)}%`
-                          : null}
-                      </TableCell>
-                    ) : null}
                     <TableCell
                       className={cn(
                         styles.hiddenColumn,
