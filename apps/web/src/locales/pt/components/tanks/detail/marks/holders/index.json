@@ -17,6 +17,8 @@
   "player": "Jogador",
   "progress": "Marca %",
   "progress-tip": "A porcentagem da marca denunciada pela própria garagem do jogador pela última vez por meio do mod unicum.gg: a posição da terceira marca quando há três marcas, e o caminho até a próxima, abaixo. Jogadores que mantêm três marcas com o mod em andamento lideram a lista por ela.",
+  "recent": "{metric} 30d",
+  "recent-tip": "O {metric} do jogador nos 30 dias passados, com todos os veículos juntos, para indicar se ainda joga nesse nível. Vazio nos 30 dias passados sem uma batalha.",
   "summary-all": "Todos os {total} jogadores que detêm três marcas, depois os mais rápidos com duas marcas e com uma, para preencher a lista.",
   "summary-fastest": "Exibidos os {shown} jogadores mais rápidos entre {total} jogadores que detêm três marcas.",
   "summary-none": "Ninguém que acompanhamos detém três marcas nele ainda, portanto a lista mostra os mais rápidos com duas marcas e com uma.",

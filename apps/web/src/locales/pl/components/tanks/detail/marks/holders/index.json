@@ -17,6 +17,8 @@
   "player": "Gracz",
   "progress": "Odznaka biegłości %",
   "progress-tip": "Procent odznaki zgodnie z ostatnim zgłoszeniem gracza z jego własnego garażu za pośrednictwem moda unicum.gg: miejsce trzeciej odznaki przy trzech odznakach, a poniżej droga do następnej. Posiadacze trzech odznak biegłości korzystający z moda prowadzą listę według tego procentu.",
+  "recent": "{metric} 30 dni",
+  "recent-tip": "Wynik gracza dla {metric} z ostatnich 30 dni, ze wszystkimi pojazdami razem, aby sprawdzić, czy nadal gra na tym poziomie. Brak danych za przeszłość obejmującą 30 dni bez bitwy.",
   "summary-all": "Wszystkich {total} posiadaczy trzech odznak, a następnie najszybszych posiadaczy dwóch i jednej odznaki, aby wypełnić listę.",
   "summary-fastest": "Wyświetlono {shown} najszybszych spośród {total} posiadaczy trzech odznak.",
   "summary-none": "Nikt z graczy, których śledzimy, nie posiada jeszcze trzech odznak na tym czołgu, więc lista pokazuje najszybszych posiadaczy dwóch i jednej odznaki.",

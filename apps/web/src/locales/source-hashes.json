@@ -3528,6 +3528,8 @@
   "components/tanks/detail/marks/holders/index:player": "e53407cfe1a5",
   "components/tanks/detail/marks/holders/index:progress": "3e051ba3ce88",
   "components/tanks/detail/marks/holders/index:progress-tip": "b28316e8a576",
+  "components/tanks/detail/marks/holders/index:recent": "0c7797840bcd",
+  "components/tanks/detail/marks/holders/index:recent-tip": "72b59064ed68",
   "components/tanks/detail/marks/holders/index:summary-all": "eb380719a3f2",
   "components/tanks/detail/marks/holders/index:summary-fastest": "3ee50171af72",
   "components/tanks/detail/marks/holders/index:summary-none": "6bea71f856d5",

@@ -1002,7 +1002,8 @@
     "fill": "ملء",
     "Mark": "علامة",
     "exact": "دقيق",
-    "three-mark": "ثلاث علامات"
+    "three-mark": "ثلاث علامات",
+    "level": "المستوى"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2008,7 +2009,8 @@
     "fill": "запоўніць",
     "Mark": "Адзнака",
     "exact": "дакладны",
-    "three-mark": "тры адзнакі"
+    "three-mark": "тры адзнакі",
+    "level": "узровень"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3232,7 +3234,8 @@
     "fill": "запълване",
     "Mark": "Знак за превъзходство",
     "exact": "точен",
-    "three-mark": "три знака за превъзходство"
+    "three-mark": "три знака за превъзходство",
+    "level": "ниво"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4246,7 +4249,8 @@
     "fill": "popuni",
     "Mark": "Oznaka",
     "exact": "tačno",
-    "three-mark": "tri oznake"
+    "three-mark": "tri oznake",
+    "level": "nivo"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5482,7 +5486,8 @@
     "fill": "vyplnit",
     "Mark": "Známka excelence",
     "exact": "přesný",
-    "three-mark": "tři známky excelence"
+    "three-mark": "tři známky excelence",
+    "level": "úroveň"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6724,7 +6729,8 @@
     "fill": "udfyld",
     "Mark": "Mærke",
     "exact": "præcis",
-    "three-mark": "tre mærker"
+    "three-mark": "tre mærker",
+    "level": "niveau"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7959,7 +7965,8 @@
     "fill": "füllen",
     "Mark": "Markierung",
     "exact": "exakt",
-    "three-mark": "Dreifachmarkierung"
+    "three-mark": "Dreifachmarkierung",
+    "level": "Stufe"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9200,7 +9207,8 @@
     "fill": "συμπλήρωση",
     "Mark": "Σήμα",
     "exact": "ακριβές",
-    "three-mark": "τρία σήματα"
+    "three-mark": "τρία σήματα",
+    "level": "επίπεδο"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10422,7 +10430,8 @@
     "fill": "rellenar",
     "Mark": "Marca",
     "exact": "exacto",
-    "three-mark": "tres marcas"
+    "three-mark": "tres marcas",
+    "level": "nivel"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11668,7 +11677,8 @@
     "fill": "täytä",
     "Mark": "merkki",
     "exact": "tarkka",
-    "three-mark": "kolme merkkiä"
+    "three-mark": "kolme merkkiä",
+    "level": "taso"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12892,7 +12902,8 @@
     "fill": "remplissage",
     "Mark": "Marque",
     "exact": "exact",
-    "three-mark": "trois marques"
+    "three-mark": "trois marques",
+    "level": "niveau"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13899,7 +13910,8 @@
     "fill": "भरें",
     "Mark": "निशान",
     "exact": "सटीक",
-    "three-mark": "तीन निशान"
+    "three-mark": "तीन निशान",
+    "level": "स्तर"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15138,7 +15150,8 @@
     "fill": "popuni",
     "Mark": "Oznaka",
     "exact": "točno",
-    "three-mark": "tri oznake"
+    "three-mark": "tri oznake",
+    "level": "razina"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16379,7 +16392,8 @@
     "fill": "kitöltés",
     "Mark": "Kiválósági jel",
     "exact": "pontos",
-    "three-mark": "három kiválósági jel"
+    "three-mark": "három kiválósági jel",
+    "level": "szint"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17616,7 +17630,8 @@
     "fill": "riempi",
     "Mark": "Marchio",
     "exact": "esatto",
-    "three-mark": "tre marchi"
+    "three-mark": "tre marchi",
+    "level": "livello"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18860,7 +18875,8 @@
     "fill": "埋める",
     "Mark": "優等マーク",
     "exact": "正確",
-    "three-mark": "3優等"
+    "three-mark": "3優等",
+    "level": "レベル"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19867,7 +19883,8 @@
     "fill": "толтыру",
     "Mark": "Белгі",
     "exact": "нақты",
-    "three-mark": "үш белгі"
+    "three-mark": "үш белгі",
+    "level": "деңгей"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21115,7 +21132,8 @@
     "fill": "채우기",
     "Mark": "숙련의 증표",
     "exact": "정확히 일치",
-    "three-mark": "3줄"
+    "three-mark": "3줄",
+    "level": "레벨"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22359,7 +22377,8 @@
     "fill": "užpildymas",
     "Mark": "Ženklas",
     "exact": "tikslus",
-    "three-mark": "trijų ženklų"
+    "three-mark": "trijų ženklų",
+    "level": "lygis"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23590,7 +23609,8 @@
     "fill": "aizpildījums",
     "Mark": "Izcilības zīme",
     "exact": "precīzs",
-    "three-mark": "trīs izcilības zīmes"
+    "three-mark": "trīs izcilības zīmes",
+    "level": "līmenis"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24836,7 +24856,8 @@
     "fill": "vullen",
     "Mark": "Markering",
     "exact": "exact",
-    "three-mark": "drie markeringen"
+    "three-mark": "drie markeringen",
+    "level": "niveau"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26073,7 +26094,8 @@
     "fill": "fyll",
     "Mark": "Merke",
     "exact": "nøyaktig",
-    "three-mark": "tre merker"
+    "three-mark": "tre merker",
+    "level": "nivå"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27307,7 +27329,8 @@
     "fill": "wypełnij",
     "Mark": "Odznaka biegłości",
     "exact": "dokładny",
-    "three-mark": "trzy odznaki biegłości"
+    "three-mark": "trzy odznaki biegłości",
+    "level": "poziom"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28534,7 +28557,8 @@
     "fill": "preencher",
     "Mark": "Marca",
     "exact": "exato",
-    "three-mark": "três marcas"
+    "three-mark": "três marcas",
+    "level": "nível"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29762,7 +29786,8 @@
     "fill": "completare",
     "Mark": "Marcă",
     "exact": "exact",
-    "three-mark": "trei mărci"
+    "three-mark": "trei mărci",
+    "level": "nivel"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -30978,7 +31003,8 @@
     "fill": "заполненность",
     "Mark": "Отметка",
     "exact": "точный",
-    "three-mark": "три отметки"
+    "three-mark": "три отметки",
+    "level": "уровень"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -31988,7 +32014,8 @@
     "fill": "zapolnitev",
     "Mark": "Znak",
     "exact": "natančno",
-    "three-mark": "trije znaki"
+    "three-mark": "trije znaki",
+    "level": "raven"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -33229,7 +33256,8 @@
     "fill": "popuni",
     "Mark": "Oznaka",
     "exact": "tačno",
-    "three-mark": "tri oznake"
+    "three-mark": "tri oznake",
+    "level": "nivo"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34476,7 +34504,8 @@
     "fill": "fyll i",
     "Mark": "Märke",
     "exact": "exakt",
-    "three-mark": "tre märken"
+    "three-mark": "tre märken",
+    "level": "nivå"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35718,7 +35747,8 @@
     "fill": "เติม",
     "Mark": "เครื่องหมายความเป็นเลิศ",
     "exact": "ตรงตามจริง",
-    "three-mark": "สามเครื่องหมายความเป็นเลิศ"
+    "three-mark": "สามเครื่องหมายความเป็นเลิศ",
+    "level": "ระดับ"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36727,7 +36757,8 @@
     "fill": "punan",
     "Mark": "Marka",
     "exact": "eksakto",
-    "three-mark": "tatlong marka"
+    "three-mark": "tatlong marka",
+    "level": "antas"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -37966,7 +37997,8 @@
     "fill": "doldur",
     "Mark": "Üstünlük İşareti",
     "exact": "tam",
-    "three-mark": "üç üstünlük işareti"
+    "three-mark": "üç üstünlük işareti",
+    "level": "seviye"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -39197,7 +39229,8 @@
     "fill": "заповнення",
     "Mark": "Відзнака",
     "exact": "точний",
-    "three-mark": "три відзнаки"
+    "three-mark": "три відзнаки",
+    "level": "рівень"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40417,7 +40450,8 @@
     "fill": "điền",
     "Mark": "Dấu Ấn",
     "exact": "chính xác",
-    "three-mark": "ba dấu ấn"
+    "three-mark": "ba dấu ấn",
+    "level": "cấp độ"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41659,6 +41693,7 @@
     "fill": "填充",
     "Mark": "环",
     "exact": "精确",
-    "three-mark": "三环"
+    "three-mark": "三环",
+    "level": "等级"
   }
 }

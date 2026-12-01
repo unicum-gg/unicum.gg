@@ -17,6 +17,8 @@
   "player": "Spēlētājs",
   "progress": "Izcilības zīme %",
   "progress-tip": "Atzīmes procentuālā vērtība, kā spēlētāja paša garāža par to pēdējoreiz ziņoja, izmantojot unicum.gg mod: trešās atzīmes vieta pie trim atzīmēm, zemāk norādīts ceļš uz nākamo. Trīs izcilības zīmju turētāji, kuriem darbojas mod, vada sarakstu pēc tās.",
+  "recent": "{metric} 30 d",
+  "recent-tip": "Spēlētāja {metric} laika posmā, kas aptver pēdējās 30 dienas, visi transportlīdzekļi kopā, lai noskaidrotu, vai joprojām spēlē šajā līmenī. Tukšs, ja pagājušais periods ilgst 30 dienas bez kaujas.",
   "summary-all": "Visi {total} trīs atzīmju turētāji, pēc tam ātrākie ar divām un vienu atzīmi, lai aizpildītu sarakstu.",
   "summary-fastest": "Rāda {shown} ātrākos no {total} trīs atzīmju turētājiem.",
   "summary-none": "Neviens no mūsu izsekotajiem vēl neieņem trīs atzīmes uz tā, tāpēc sarakstā tiek rādīti ātrākie ar divām un vienu atzīmi.",

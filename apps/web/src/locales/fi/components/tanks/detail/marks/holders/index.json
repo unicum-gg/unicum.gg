@@ -17,6 +17,8 @@
   "player": "Pelaaja",
   "progress": "Merkki %",
   "progress-tip": "Merkin prosenttiosuus sellaisena kuin pelaajan oma talli ilmoitti sen viimeksi unicum.gg-modin kautta: kolmannen merkin sijoitus kolmen merkin kohdalla, seuraavan merkin saavuttaminen sen alapuolella. Modia käynnissä pitävät kolmen merkin haltijat johtavat listaa sen perusteella.",
+  "recent": "{metric} 30 päivää",
+  "recent-tip": "Pelaajan {metric} viimeisten 30 päivän ajalta kaikilla ajoneuvoilla yhdessä, jotta nähdään, pelaako hän edelleen tällä tasolla. Tyhjä, jos aiempien 30 päivän aikana ei ole ollut taistelua.",
   "summary-all": "Kaikki {total} pelaajaa, joilla on kolme merkkiä hallussaan, sitten nopeimmat kahden ja yhden merkin kohdalla listan täyttämiseksi.",
   "summary-fastest": "Näytetään kolmen merkin hallussaan pitävistä {total} pelaajasta {shown} nopeinta.",
   "summary-none": "Kukaan seuraamistamme pelaajista ei vielä pidä kolmea merkkiä hallussaan, joten listalla näytetään nopeimmat kahden ja yhden merkin kohdalla.",

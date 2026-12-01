@@ -17,6 +17,8 @@
   "player": "Spieler",
   "progress": "Markierungs-%",
   "progress-tip": "Der Prozentsatz der Marke, wie ihn die eigene Garage des Spielers zuletzt über den unicum.gg-Mod gemeldet hat: der Stand der dritten Marke bei 3 Marks, der Weg zur nächsten darunter. Spieler, die drei Marken halten und das Mod nutzen, führen die Liste danach an.",
+  "recent": "{metric} 30 T.",
+  "recent-tip": "{metric} des Spielers über die letzten 30 Tage, für alle Fahrzeuge zusammen, zeigt, ob er noch auf dieser Stufe spielt. Leer, wenn in den vergangenen 30 Tagen kein Gefecht stattfand.",
   "summary-all": "Alle {total} Spieler mit drei Marken, danach die schnellsten mit zwei Marken und mit einer, um die Liste zu füllen.",
   "summary-fastest": "Die {shown} schnellsten von insgesamt {total} Spielern mit drei Marken werden angezeigt.",
   "summary-none": "Noch niemand, den wir erfassen, hält drei Marken auf diesem Fahrzeug. Daher zeigt die Liste die schnellsten mit zwei Marken und mit einer.",

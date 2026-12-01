@@ -17,6 +17,8 @@
   "player": "Igrač",
   "progress": "Oznaka %",
   "progress-tip": "Проценат ознаке, како је последњи пут prijavljeno из играчеве гаража преко unicum.gg mod: праг треће ознаке на tri oznake, пут до следеће ниже. Играчи са tri oznake код којих је мод у току предводе lista према њему.",
+  "recent": "{metric} 30 дана",
+  "recent-tip": "Вредност {metric} код играча током његових последњих 30 дана, zajedno за сва возила, показује да ли и даље игра на том нивоу. Празно ако у прошлих 30 дана није било ниједне битке.",
   "summary-all": "Укупно {total} igrača sa tri ознаке, zatim najbrži sa dve i jednom oznakom da se popuni lista.",
   "summary-fastest": "Приказано je {shown} najbržih od укупно {total} igrača sa tri ознаке.",
   "summary-none": "Нико koga pratimo još ne држи tri ознаке na njemu, pa lista приказује najbrže sa dve i jednom oznakom.",

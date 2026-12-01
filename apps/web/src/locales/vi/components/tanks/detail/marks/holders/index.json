@@ -17,6 +17,8 @@
   "player": "Người chơi",
   "progress": "Dấu Ấn %",
   "progress-tip": "Phần trăm dấu mà nhà chứa xe của chính người chơi đã báo cáo gần nhất thông qua mod unicum.gg: mức của dấu thứ ba khi đạt ba dấu, và tiến độ đến dấu tiếp theo ở bên dưới. Những người giữ ba dấu ấn đang chạy mod dẫn đầu danh sách theo chỉ số này.",
+  "recent": "{metric} 30 ngày",
+  "recent-tip": "{metric} của người chơi trong 30 ngày gần nhất, tính trên tất cả xe tăng cùng nhau, để cho biết liệu họ vẫn chơi ở cấp độ đó hay không. Để trống nếu không có trận đấu nào trong 30 ngày qua.",
   "summary-all": "Tất cả {total} người chơi có 3 Marks, sau đó là những người nhanh nhất với 2 Marks và một dấu để điền vào danh sách.",
   "summary-fastest": "Hiển thị {shown} người chơi nhanh nhất trong số {total} người chơi có 3 Marks.",
   "summary-none": "Chưa có người chơi nào chúng tôi theo dõi giữ 3 Marks trên xe này, vì vậy danh sách hiển thị những người nhanh nhất với 2 Marks và một dấu.",

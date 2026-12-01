@@ -17,6 +17,8 @@
   "player": "Jucător",
   "progress": "Procentul semnului",
   "progress-tip": "Procentul semnului, așa cum a fost raportat ultima dată de garajul propriu al jucătorului prin modul unicum.gg: poziția celui de-al treilea semn la trei semne, progresul către următorul mai jos. Deținătorii celor trei mărci care au modul în desfășurare conduc lista în funcție de acesta.",
+  "recent": "{metric} 30 de zile",
+  "recent-tip": "Rezultatul jucătorului la {metric} în ultimele 30 de zile, pentru toate vehiculele împreună, pentru a vedea dacă încă joacă la acel nivel. Gol dacă nu a avut nicio bătălie în ultimele 30 de zile.",
   "summary-all": "Toți cei {total} deținători de trei semne, apoi cei mai rapizi cu două semne și cu unul, pentru completarea listei.",
   "summary-fastest": "Se afișează cei mai rapizi {shown} dintre cei {total} deținători cu trei semne.",
   "summary-none": "Nimeni dintre cei pe care îi urmărim nu deține încă trei semne pentru acesta, așa că lista afișează cei mai rapizi cu două semne și cu unul.",

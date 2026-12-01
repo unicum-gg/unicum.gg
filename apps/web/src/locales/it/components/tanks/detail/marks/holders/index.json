@@ -17,6 +17,8 @@
   "player": "Giocatore",
   "progress": "Marchio %",
   "progress-tip": "La percentuale del marchio segnalata l’ultima volta dall’officina personale del giocatore tramite la mod di unicum.gg: la posizione del terzo marchio per chi ha tre marchi, il percorso verso quello successivo più in basso. I possessori di tre marchi con la mod in corso sono in testa alla lista in base a essa.",
+  "recent": "{metric} 30 giorni",
+  "recent-tip": "Il valore del giocatore per {metric} negli ultimi 30 giorni, con tutti i veicoli insieme, per capire se gioca ancora a quel livello. Nessuna battaglia negli ultimi 30 giorni.",
   "summary-all": "Tutti i {total} detentori di tre marchi, poi i più veloci con due marchi e con uno per riempire la lista.",
   "summary-fastest": "Sono mostrati i {shown} detentori più veloci tra i {total} detentori di tre marchi.",
   "summary-none": "Nessuno tra quelli che monitoriamo detiene ancora tre marchi su di esso, quindi la lista mostra i più veloci con due marchi e con uno.",
