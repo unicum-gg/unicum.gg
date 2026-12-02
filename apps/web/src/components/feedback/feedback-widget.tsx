@@ -109,7 +109,16 @@ export function FeedbackWidget() {
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        if (next) reset();
+        if (!next) return;
+        reset();
+        // Opening this panel is a gesture the automation fleet never makes, so
+        // it counts a reader `components/script/pageview-gate` has not seen
+        // turn a page yet. On open rather than on submit: releasing the held
+        // pageview is what mints the session id, and the body below carries
+        // it, so the round trip has to have landed before the form is sent.
+        (window as unknown as Record<string, (() => void) | undefined>)[
+          UMAMI.QUALIFY_GLOBAL
+        ]?.();
       }}
     >
       {/* The hint wraps the trigger rather than sitting inside it: an

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import STORAGE from "@/constants/storage";
 import UMAMI from "@/constants/umami";
 import { BOT_SIGNALS_SCRIPT } from "./bot-signals";
+import { PAGEVIEW_GATE_SCRIPT } from "./pageview-gate";
 
 /**
  * Two-tier analytics loading:
@@ -59,6 +60,13 @@ export default function Script() {
           has to already be there. It cancels a payload on the signals measured
           to carry no readers and labels the rest, see `bot-signals`. */}
       <script dangerouslySetInnerHTML={{ __html: BOT_SIGNALS_SCRIPT }} />
+      {/* The session's first pageview, held back until it turns a second
+          page. It answers what the probes above cannot, since the fleet they
+          miss runs a real browser and is told apart by what it does rather
+          than by what it is, and what it does is read one page and leave. It
+          wraps the hook the probes installed, so it has to come after them,
+          see `pageview-gate`. */}
+      <script dangerouslySetInnerHTML={{ __html: PAGEVIEW_GATE_SCRIPT }} />
       <NextScript
         defer
         src="https://cloud.umami.is/script.js"

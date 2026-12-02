@@ -15,6 +15,9 @@ const UMAMI = {
    * It receives `(type, payload)` and what it returns replaces the payload, so
    * a falsy return cancels the send outright. See `components/script`. */
   BEFORE_SEND_GLOBAL: "__umamiBeforeSend",
+  /** Global the feedback widget calls to count a reader the gate has not seen
+   * turn a page yet. See `components/script/pageview-gate`. */
+  QUALIFY_GLOBAL: "__umamiQualify",
   /** Prefix of the tag put on a payload whose page showed headless signals.
    * Plain ASCII with no separator of its own, so the whole tag stays usable as
    * a filter value in the dashboard. */
