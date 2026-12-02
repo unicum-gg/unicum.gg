@@ -157,7 +157,34 @@ type WgEnvelope<T> =
   | { status: "ok"; data: T; meta?: { count: number } }
   | { status: "error"; error: { code: number; message: string; field?: string; value?: string } };
 
-const RETRIABLE_WG_CODES = new Set(["SOURCE_NOT_AVAILABLE", "REQUEST_LIMIT_EXCEEDED"]);
+/**
+ * The WG error codes worth another attempt.
+ *
+ * `REQUEST_LIMIT_EXCEEDED` is deliberately NOT one of them, which reads as the
+ * opposite of a retry policy and is the point: the code says "you are over your
+ * application id's budget", and spending five more of that budget cannot make it
+ * true that you are under it. It is worse than useless here, because
+ * `limiter.acquire()` sits INSIDE the retry closure, so every attempt reserves
+ * another token: one refused call takes six reservations from the very bucket
+ * that refused it, which deepens the queue that made the call slow in the first
+ * place.
+ *
+ * Measured on China, 2026-12-02, where the realm shares the `demo` id with
+ * everybody and the pool is 1 rps: 192 refusals in twenty minutes at six
+ * attempts each is 1,152 reservations against the 1,200 a 1 rps bucket produces
+ * in that time, so the refused calls alone consumed the whole realm's budget.
+ * Its clan drain completed ZERO ticks in that window while NA and Asia completed
+ * 1,201 each, and one snapshot chunk took 1,640,233ms against Europe's 4,410ms.
+ *
+ * Pacing is the limiter's job. A refusal that survives it is a fact about the
+ * key's budget rather than a blip, so it belongs to the caller: the pipelines
+ * log it and move on, and the queues keep their row for the next pass.
+ *
+ * The HTTP 429 in `isRetriable` below is deliberately left alone. WG answers a
+ * quota refusal inside a 200 envelope, so a real 429 comes from a CDN in front
+ * of a host rather than from the application id's budget.
+ */
+const RETRIABLE_WG_CODES = new Set(["SOURCE_NOT_AVAILABLE"]);
 const RETRIABLE_NODE_ERROR_CODES = new Set([
   "UND_ERR_CONNECT_TIMEOUT",
   "UND_ERR_SOCKET",
