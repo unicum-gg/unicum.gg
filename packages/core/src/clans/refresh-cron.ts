@@ -67,10 +67,29 @@ export async function drainClanRefreshQueueForRegion(
   let failed = 0;
 
   // 1. Batched info upsert, single WG roundtrip + publish per clan.
+  //
+  // `null` when the CALL failed, a Map when it answered, and the two must not
+  // be conflated. A clan the call did not return is a ghost and belongs out of
+  // the queue; a call that never answered says nothing about any of them, so
+  // dropping them deletes seed that only a re-seed can bring back. Measured on
+  // China, 2026-12-02, where the shared `demo` id refuses `clans/info` once our
+  // own player-side traffic saturates it: every pass discarded its five clans
+  // (`drained 5 (0 ok, 5 failed)`), 225 an hour, and about 1,480 of a
+  // 32,319-clan seed had already gone that way.
   const infos = await refreshClansByIdsBatch(region, clanIds).catch((err) => {
     console.error(`[clan-refresh-cron-${region}] batch info failed:`, err);
-    return new Map<number, unknown>();
+    return null;
   });
+  if (!infos) {
+    // Every clan stays queued for the next tick, and the roster call below is
+    // not even attempted, since there is nothing to attach it to. The WG call
+    // volume is unchanged either way (the limiter paces it); what changes is
+    // that a refusal now costs a retry instead of a row.
+    console.warn(
+      `[clan-refresh-cron-${region}] batch info failed, leaving ${clanIds.length} clans queued`,
+    );
+    return;
+  }
 
   // 1b. Rosters for the whole batch in ONE `clans/info` call, so a drain does
   // not fire one member fetch per clan on top of the info batch. On failure we
@@ -84,7 +103,9 @@ export async function drainClanRefreshQueueForRegion(
   for (const clanId of clanIds) {
     const info = infos.get(clanId);
     if (!info) {
-      // Ghost clan or batch failure, drop from queue so we don't loop.
+      // A ghost: the batch DID answer and did not carry this clan, so there is
+      // nothing to refresh and it leaves the queue. A batch that failed
+      // returned above instead, with every one of its clans kept.
       failed += 1;
       await dequeueClanRefresh(region, clanId);
       continue;
