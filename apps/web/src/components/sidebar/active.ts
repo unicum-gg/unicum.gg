@@ -10,14 +10,18 @@ function sectionPath(href: string): string {
 }
 
 /**
- * The leaderboards whose path is also the parent of every player's or clan's
- * own page (`/players/Straik`). A board lists a thousand accounts out of
+ * The section pages whose path is also the parent of every entity's own page
+ * (`/players/Straik`, `/tanks/is-3`). A board lists a thousand accounts out of
  * millions, so a profile is not one of its entries and must not light it up;
- * only its own variants do (the language boards under `lang/`).
+ * only its own variants do (the language boards under `lang/`). A vehicle's
+ * page is no more the Performances table than it is the Specifications one
+ * (it opens on its own Specifications tab), so it lights neither: every
+ * catalogue tab has a link of its own and is matched exactly.
  */
 const BOARD_PARENTS: Record<string, readonly string[]> = {
   "/players": ["lang"],
   "/clans": ["lang"],
+  "/tanks": [],
 };
 
 /**
@@ -39,8 +43,8 @@ function linkPathOf(current: string): string {
 
 /**
  * Which link the current page belongs to: the one naming it exactly, else the
- * deepest one it sits under, so a tank's own page lights up the catalogue it is
- * an entry of. A player's or clan's page lights up nothing (`BOARD_PARENTS`).
+ * deepest one it sits under. A player's, clan's or vehicle's own page lights up
+ * nothing (`BOARD_PARENTS`).
  *
  * The region is set aside on both sides, since the links are built for the
  * reader's region and the EU ones carry none (`/players` is `/eu/players`).
