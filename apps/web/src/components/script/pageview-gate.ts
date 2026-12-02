@@ -66,10 +66,22 @@ const PAGES_TO_QUALIFY = 2;
  * headless signal, so this runs after it and a cancelled payload is never
  * held, never counted and never released. The two files stay one subject each.
  *
- * `QUALIFY_GLOBAL` is the manual way in, for a reader the page count cannot
- * see: the feedback widget calls it when its panel opens, which is a gesture
- * no crawler makes, and the pageview it releases is what gives that submission
- * a session to link to.
+ * A REFERRER OPENS IT ON THE FIRST PAGE, which is what keeps the cost above
+ * from falling on the readers who matter most. Of 3,333 sessions measured over
+ * the 24 hours to 2026-12-02, eighteen carried a referrer of any kind: bing 4,
+ * api.worldoftanks.eu 3, google 3, yandex 3, cn.bing 2, sogou 1, yandex.com.tr
+ * 1, duckduckgo 1. The fleet sends none at all, on any of its hits, so the
+ * signal costs about eighteen events a day against a budget of 3,333 and buys
+ * back every arrival from search, Discord or a link, counted on the page they
+ * actually landed on. An internal referrer qualifies too: it means a full page
+ * load from one of our own pages, which is a reader who already turned one.
+ * The day the fleet starts sending a referrer this leaks, and the way to see
+ * that is the referrer table, which is small enough to read at a glance.
+ *
+ * `QUALIFY_GLOBAL` is the manual way in, for a reader neither test catches:
+ * the feedback widget calls it when its panel opens, which is a gesture no
+ * crawler makes, and the pageview it releases is what gives that submission a
+ * session to link to.
  *
  * Written as a string and inlined for the reason the two scripts beside it
  * are: the tracker is deferred but reads the global as soon as it runs.
@@ -79,6 +91,7 @@ var W=window;
 if(W.${UMAMI.QUALIFY_GLOBAL})return;
 var prev=W.${UMAMI.BEFORE_SEND_GLOBAL};
 var held=null,seen=0,open=false;
+try{if((document.referrer||"").length>0)open=true}catch(e){}
 function later(p){try{setTimeout(function(){try{if(W.umami&&W.umami.track)W.umami.track(p)}catch(e){}},0)}catch(e){}}
 function qualify(){
 if(open)return;
