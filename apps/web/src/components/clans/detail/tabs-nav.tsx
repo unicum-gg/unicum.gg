@@ -117,7 +117,17 @@ export function ClanSectionNav({
 
   return (
     <TabBar>
-      {CLAN_SECTIONS.map((id) => (
+      {CLAN_SECTIONS.filter(
+        // Most clans have never entered a tournament, and the tab of one that
+        // has not is the same empty line on every such clan. Kept when it is
+        // the section being read, so a link to it stays readable, and while
+        // the count is unknown, so nothing appears and then vanishes.
+        (id) =>
+          id !== ClanSection.Tournaments ||
+          section === id ||
+          tournamentCount === undefined ||
+          tournamentCount > 0,
+      ).map((id) => (
         <NavAnchor
           key={id}
           href={clanSectionHref(basePath, id)}
@@ -137,10 +147,13 @@ export function ClanSectionNav({
 // is active.
 export function ClanModeNav({
   basePath,
+  modes,
   mode,
   onSelect,
 }: {
   basePath: string;
+  /** The modes to offer, in row order (see `availableClanModes`). */
+  modes: ClanMode[];
   mode: ClanMode;
   onSelect: (mode: ClanMode) => void;
 }) {
@@ -148,7 +161,7 @@ export function ClanModeNav({
 
   return (
     <TabBar>
-      {CLAN_MODES.map((m) => (
+      {CLAN_MODES.filter((m) => modes.includes(m.id)).map((m) => (
         <NavAnchor
           key={m.id}
           href={clanModeHref(basePath, m.id)}

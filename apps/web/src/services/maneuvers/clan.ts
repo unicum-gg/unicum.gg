@@ -177,3 +177,21 @@ async function readClimb(
     famePoints: Number(r.famePoints),
   }));
 }
+
+/**
+ * How many editions ranked this clan, which is whether the clan page offers a
+ * Maneuvers tab at all. Read off the same entries the record is, through the
+ * clan index, so it costs the overview a millisecond rather than the record's
+ * whole read on every tab of every clan.
+ */
+export async function countClanManeuversEditions(
+  region: Region,
+  clanId: number,
+): Promise<number> {
+  const entries = maneuversClansByRegion[region];
+  const [row] = await db
+    .select({ count: sql<number>`count(distinct ${entries.eventName})::int` })
+    .from(entries)
+    .where(eq(entries.clanId, clanId));
+  return row?.count ?? 0;
+}

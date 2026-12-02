@@ -2,16 +2,23 @@ import { numberFormat } from "@/lib/format";
 import type { Metadata } from "next";
 import type { TranslateFunction } from "@onruntime/translations";
 import { cn } from "@/lib/utils";
-import { clanAddress } from "@unicum.gg/shared";
+import {
+  clanAddress,
+  type ClanGlobalMapView,
+  type ClanStrongholdView,
+} from "@unicum.gg/shared";
 import { localizePath } from "@/lib/translations";
 import { notFound, redirect } from "next/navigation";
 import { ClanProfile } from "@/components/clans/detail/view";
 import {
+  availableClanModes,
   ClanMode,
+  type ClanModeSignals,
   ClanSection,
   type ClanView,
   clanViewHref,
   DEFAULT_CLAN_VIEW,
+  hasPlayedClanMode,
 } from "@/components/clans/detail/tabs";
 import type { ClanTabsInitialData } from "@/components/clans/detail/tabs-view";
 import { JsonLd } from "@/components/json-ld";
@@ -56,6 +63,8 @@ async function loadOverview(region: Region, tag: string) {
       tournamentFeaturedWins,
       tournamentBestTitle,
       tournamentCount,
+      maneuversEditions,
+      onslaughtSeasons,
     } = await unicum.region(region).clans(tag).overview();
     // A tag colliding with a sibling route under `/api/{region}/clans/`
     // (`top`, `compare`, `search`, `languages`) answers 200 with that
@@ -74,6 +83,8 @@ async function loadOverview(region: Region, tag: string) {
       tournamentFeaturedWins: tournamentFeaturedWins ?? 0,
       tournamentBestTitle: tournamentBestTitle ?? null,
       tournamentCount: tournamentCount ?? 0,
+      maneuversEditions: maneuversEditions ?? null,
+      onslaughtSeasons: onslaughtSeasons ?? null,
     };
   } catch (error) {
     // 400 as well as 404, for the reason the player page documents: `compare`
@@ -141,6 +152,27 @@ function viewCopy(
   };
 }
 
+/** What the mode row and the index need to know about each mode. The two
+ * Overview reads are the ones the page body makes on every view, so Next
+ * dedupes them within the render. */
+async function loadModeSignals(
+  region: Region,
+  address: string,
+  overview: NonNullable<Awaited<ReturnType<typeof loadOverview>>>,
+): Promise<ClanModeSignals> {
+  const clanApi = unicum.region(region).clans(address);
+  const [stronghold, clanWars] = await Promise.all([
+    clanApi.stronghold(),
+    clanApi.clanWars(),
+  ]);
+  return {
+    stronghold: stronghold as unknown as ClanStrongholdView,
+    clanWars: clanWars as unknown as ClanGlobalMapView,
+    maneuversEditions: overview.maneuversEditions,
+    onslaughtSeasons: overview.onslaughtSeasons,
+  };
+}
+
 export async function clanMetadata(
   region: string,
   tag: string,
@@ -197,25 +229,18 @@ export async function clanMetadata(
       .catch(() => ({ videos: [] as unknown[] }));
     noIndex = videos.length === 0;
   }
-  // The Maneuvers tab of a clan the event never ranked is one empty line, the
-  // same across every such clan: out of the index until it holds a standing.
-  if (view.mode === ClanMode.Maneuvers && !noIndex) {
-    noIndex = !(await unicum
-      .region(region)
-      .clans(clan.tag)
-      .maneuvers()
-      .then((r) => r.current != null || r.editions.length > 0)
-      .catch(() => false));
-  }
-  // Same rule for Onslaught: a clan none of whose players ever ranked has a
-  // tab that says only that, identical across every such clan.
-  if (view.mode === ClanMode.Onslaught && !noIndex) {
-    noIndex = !(await unicum
-      .region(region)
-      .clans(clanAddress(clan))
-      .onslaught()
-      .then((r) => r.history.length > 0)
-      .catch(() => false));
+  // A mode the clan has never played is one empty line, the same across every
+  // such clan: out of the index, and out of the mode row too (see
+  // `availableClanModes`), which reads the same signals so the two agree.
+  if (
+    view.section === ClanSection.Overview &&
+    view.mode !== ClanMode.RandomBattles &&
+    !noIndex
+  ) {
+    noIndex = !hasPlayedClanMode(
+      await loadModeSignals(region, clanAddress(clan), overview),
+      view.mode,
+    );
   }
   const members = numberFormat(locale, INT_FORMAT).format(clan.membersCount);
   const copy = viewCopy(
@@ -381,6 +406,17 @@ async function ClanProfileServer({
     stronghold,
     clanWars,
   } as unknown as ClanTabsInitialData;
+  // The mode row offers only what the clan has played, read from the same
+  // signals the metadata keeps an empty mode out of the index with.
+  const modes = availableClanModes(
+    {
+      stronghold: stronghold as unknown as ClanStrongholdView,
+      clanWars: clanWars as unknown as ClanGlobalMapView,
+      maneuversEditions: overview.maneuversEditions,
+      onslaughtSeasons: overview.onslaughtSeasons,
+    },
+    mode,
+  );
   const initialVehicles = vehicles
     ? (vehicles.vehicles as unknown as ClanVehicleColumns)
     : null;
@@ -460,6 +496,7 @@ async function ClanProfileServer({
         initialTournamentFeaturedWins={overview.tournamentFeaturedWins}
         initialTournamentBestTitle={overview.tournamentBestTitle}
         initialTournamentCount={overview.tournamentCount}
+        modes={modes}
         initialNameHistory={
           overview.nameHistory as unknown as ClanNameHistoryEntry[]
         }

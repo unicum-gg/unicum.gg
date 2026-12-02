@@ -1,4 +1,4 @@
-import { asc, eq, inArray } from "drizzle-orm";
+import { asc, eq, inArray, sql } from "drizzle-orm";
 import {
   clansByRegion,
   onslaughtBoardRank,
@@ -242,4 +242,23 @@ async function resolveClansByTag(
     }
   }
   return out;
+}
+
+/**
+ * How many seasons put a player wearing this tag on the board, which is
+ * whether the clan page offers an Onslaught tab at all. It matches on the tag
+ * the way the fold does, so it agrees with the clan's own record without
+ * folding every season to find out: a count over a few thousand rows a season,
+ * measured at 19ms on EU.
+ */
+export async function countClanOnslaughtSeasons(
+  region: Region,
+  tag: string,
+): Promise<number> {
+  const ratings = onslaughtRatingsByRegion[region];
+  const [row] = await db
+    .select({ count: sql<number>`count(distinct ${ratings.eventId})::int` })
+    .from(ratings)
+    .where(sql`lower(trim(${ratings.clanTag})) = ${tag.trim().toLowerCase()}`);
+  return row?.count ?? 0;
 }

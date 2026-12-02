@@ -1,3 +1,5 @@
+import type { ClanGlobalMapView, ClanStrongholdView } from "@unicum.gg/shared";
+
 // Pure, framework-free clan tab definitions shared by the server page (which
 // renders the active section/mode) and the client nav. Kept out of the
 // "use client" `tabs-nav.tsx` so these stay callable from Server Components.
@@ -162,4 +164,69 @@ export function clanModeHref(basePath: string, mode: ClanMode): string {
     (v) => v.section === ClanSection.Overview && v.mode === mode,
   );
   return view ? hrefFor(basePath, view) : basePath;
+}
+
+/** What the page knows about each mode, enough to tell whether the clan has
+ * played it. A null count is one the server could not read. */
+export type ClanModeSignals = {
+  stronghold: ClanStrongholdView;
+  clanWars: ClanGlobalMapView;
+  maneuversEditions: number | null;
+  onslaughtSeasons: number | null;
+};
+
+function anyBattles(values: (number | null)[]): boolean {
+  return values.some((v) => (v ?? 0) > 0);
+}
+
+/** Whether the clan has a battle, a standing or a season in this mode. Random
+ * Battles is the overview itself and is always there. A count the server could
+ * not read counts as played, so a failed read never hides a tab it cannot
+ * judge. */
+export function hasPlayedClanMode(
+  signals: ClanModeSignals,
+  mode: ClanMode,
+): boolean {
+  switch (mode) {
+    case ClanMode.RandomBattles:
+      return true;
+    case ClanMode.Stronghold: {
+      const s = signals.stronghold.latest;
+      return (
+        s != null &&
+        anyBattles([
+          s.skirmishBattlesT6,
+          s.skirmishBattlesT8,
+          s.skirmishBattlesT10,
+          s.skirmishBattlesT11,
+          s.advancesBattlesT10,
+        ])
+      );
+    }
+    case ClanMode.ClanWars: {
+      const g = signals.clanWars.latest;
+      return (
+        g != null &&
+        anyBattles([g.gmBattlesT6, g.gmBattlesT8, g.gmBattlesT10])
+      );
+    }
+    case ClanMode.Maneuvers:
+      return (signals.maneuversEditions ?? 1) > 0;
+    case ClanMode.Onslaught:
+      return (signals.onslaughtSeasons ?? 1) > 0;
+  }
+}
+
+/** The modes the mode row offers: the ones the clan has played, plus the one
+ * being read, so a link to an empty one stays readable. The same rule as the
+ * player profile's mode row: an empty mode tab is the same line on every clan
+ * that never played it, and a row of them crowds out the ones that say
+ * something. */
+export function availableClanModes(
+  signals: ClanModeSignals,
+  current: ClanMode,
+): ClanMode[] {
+  return CLAN_MODES.map((m) => m.id).filter(
+    (mode) => mode === current || hasPlayedClanMode(signals, mode),
+  );
 }

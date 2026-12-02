@@ -74,6 +74,9 @@ export type ClanTabsViewProps = {
   // itself only loads when the reader opens the tab, so the label reads this
   // instead: a count that is right on every section.
   tournamentCount: number;
+  /** The modes the mode row offers: those the clan has played, plus the one
+   * being read. */
+  modes: ClanMode[];
   // The clan's custom color, used to tint the `[TAG]` brackets in panel titles.
   color: string;
   basePath: string;
@@ -109,6 +112,7 @@ export function ClanTabsView({
   clanId,
   vehiclesCount,
   tournamentCount,
+  modes,
   color,
   basePath,
   activeSection,
@@ -320,13 +324,17 @@ export function ClanTabsView({
 
       {/* The mode row is a sibling section under Overview, so it gets the same
           diagonal separator as the content sections below it. */}
-      {section === ClanSection.Overview && (
+      {/* Random Battles alone is the overview itself, so a clan that has
+          played nothing else gets no mode row at all: one tab is a bar with
+          nowhere to go. */}
+      {section === ClanSection.Overview && modes.length > 1 && (
         <>
           <PanelSeparator />
           <Panel>
             <PanelHeader className="px-0! py-0!" screenLines={false}>
               <ClanModeNav
                 basePath={basePath}
+                modes={modes}
                 mode={mode}
                 onSelect={selectMode}
               />

@@ -59,6 +59,7 @@ export function ClanProfile({
   initialVehiclesCount,
   initialVideos,
   initialNameHistory,
+  modes,
 }: {
   region: Region;
   /** The clan's own URL segment, which for a clan that has ended is
@@ -93,6 +94,8 @@ export function ClanProfile({
   initialTournamentFeaturedWins: number;
   initialTournamentBestTitle: string | null;
   initialTournamentCount: number;
+  /** The modes the clan has played, plus the one being read. */
+  modes: ClanMode[];
 }) {
   const overviewReq = () => unicum.region(region).clans(address).overview();
   const { data: overview, mutate: mutateOverview } = useSWR(
@@ -181,6 +184,7 @@ export function ClanProfile({
         clanId={clan.id}
         vehiclesCount={vehiclesCount}
         tournamentCount={tournamentCount}
+        modes={modes}
         color={color}
         basePath={basePath}
         activeSection={activeSection}

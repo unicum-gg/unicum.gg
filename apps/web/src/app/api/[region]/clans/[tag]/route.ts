@@ -6,6 +6,8 @@ import { getClanMembersCached } from "@unicum.gg/core/clans/repository/members";
 import { getClanNameHistory } from "@unicum.gg/core/clans/name-history";
 import { resolveClanBadges } from "@unicum.gg/core/clans/badges";
 import { countClanTournaments } from "@unicum.gg/core/tournaments/read";
+import { countClanOnslaughtSeasons } from "@unicum.gg/core/wargaming/wot/players/onslaught-clans";
+import { countClanManeuversEditions } from "@/services/maneuvers/clan";
 import { withDeadline } from "@unicum.gg/core/lib/deadline";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { measured } from "@/services/perf";
@@ -67,7 +69,15 @@ export async function GET(
     }
 
     const clans = clansByRegion[region];
-    const [cached, nameHistory, countRow, badges, tournamentCount] =
+    const [
+      cached,
+      nameHistory,
+      countRow,
+      badges,
+      tournamentCount,
+      maneuversEditions,
+      onslaughtSeasons,
+    ] =
       await traced("clan batch", () =>
         Promise.all([
           getClanMembersCached(
@@ -100,6 +110,16 @@ export async function GET(
           // on the attribution denormalised onto the team row, so it rides this
           // batch rather than making the tab's own read happen on every section.
           countClanTournaments(region, clanCached.info.id).catch(() => 0),
+          // Whether the clan ever placed in Maneuvers or Onslaught, so the page
+          // offers those tabs only to the clans with something on them. Null on
+          // a failed read, which the page takes as "played" rather than hiding
+          // a tab it cannot judge.
+          countClanManeuversEditions(region, clanCached.info.id).catch(
+            () => null,
+          ),
+          countClanOnslaughtSeasons(region, clanCached.info.tag).catch(
+            () => null,
+          ),
         ]),
       );
     const ratings = computeClanRatings(cached?.members ?? []);
@@ -113,6 +133,8 @@ export async function GET(
       tournamentFeaturedWins: countRow?.tournamentFeaturedWins ?? 0,
       tournamentBestTitle: countRow?.tournamentBestTitle ?? null,
       tournamentCount,
+      maneuversEditions,
+      onslaughtSeasons,
     });
   });
 }

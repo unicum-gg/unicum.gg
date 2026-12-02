@@ -193,4 +193,12 @@ export const ClanOverviewResponse = z.object({
     description:
       "Tournaments the clan has fielded a team in, on the same attribution as the wins above. Counted here so a caller knows how much the /tournaments endpoint holds without reading it.",
   }),
+  maneuversEditions: z.number().nullable().meta({
+    description:
+      "Maneuvers editions the clan held a place on, as the /maneuvers endpoint records them. Null when it could not be counted.",
+  }),
+  onslaughtSeasons: z.number().nullable().meta({
+    description:
+      "Onslaught seasons on which at least one player wearing the clan's tag reached the board, as the /onslaught endpoint folds them. Null when it could not be counted.",
+  }),
 });
