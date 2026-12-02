@@ -73,10 +73,24 @@ const PAGES_TO_QUALIFY = 2;
  * 1, duckduckgo 1. The fleet sends none at all, on any of its hits, so the
  * signal costs about eighteen events a day against a budget of 3,333 and buys
  * back every arrival from search, Discord or a link, counted on the page they
- * actually landed on. An internal referrer qualifies too: it means a full page
- * load from one of our own pages, which is a reader who already turned one.
- * The day the fleet starts sending a referrer this leaks, and the way to see
- * that is the referrer table, which is small enough to read at a glance.
+ * actually landed on.
+ *
+ * ONLY AN EXTERNAL ONE, and that restriction is not caution, it is a measured
+ * failure. A referrer from our own origin qualified too in the first version,
+ * on the reasoning that it means a full page load from one of our own pages
+ * and therefore a reader who already turned one. Tested against production on
+ * 2026-12-02 while the Cloudflare challenge was on, the referrer came back as
+ * `https://unicum.gg/<the same path>?__cf_chl_tk=...`: the challenge
+ * interstitial sends the visitor to the page it is protecting, so EVERY load
+ * carries a self-referrer for as long as the challenge is up, and the gate
+ * would have opened for the whole fleet during exactly the hours it runs. The
+ * origin test drops that case with the rest of the self-referrals, and what
+ * it gives up is the reader doing a full page load inside the site, who is
+ * rare here because navigation is client-side.
+ *
+ * The day the fleet starts sending an external referrer this leaks, and the
+ * way to see that is the referrer table, which is short enough to read at a
+ * glance.
  *
  * `QUALIFY_GLOBAL` is the manual way in, for a reader neither test catches:
  * the feedback widget calls it when its panel opens, which is a gesture no
@@ -91,7 +105,7 @@ var W=window;
 if(W.${UMAMI.QUALIFY_GLOBAL})return;
 var prev=W.${UMAMI.BEFORE_SEND_GLOBAL};
 var held=null,seen=0,open=false;
-try{if((document.referrer||"").length>0)open=true}catch(e){}
+try{var R=document.referrer||"";if(R&&R.indexOf(location.origin)!==0)open=true}catch(e){}
 function later(p){try{setTimeout(function(){try{if(W.umami&&W.umami.track)W.umami.track(p)}catch(e){}},0)}catch(e){}}
 function qualify(){
 if(open)return;
