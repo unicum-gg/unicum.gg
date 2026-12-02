@@ -17,8 +17,6 @@
   "player": "Játékos",
   "progress": "Kiválósági jel %",
   "progress-tip": "A játékos saját garázsának legutóbb az unicum.gg modon keresztül bejelentett jelértéke százalékban, három jelnél a harmadik jel helyezése, alatta pedig a következő jel felé vezető út. Az unicum.gg modot futtató három kiválósági jel tartói ez alapján vezetik a listát.",
-  "recent": "{metric} 30 nap",
-  "recent-tip": "A játékos {metric} értéke az utolsó 30 nap során, minden járművet együttvéve, hogy megmutassa, vajon továbbra is ezen a szinten játszik-e. Üres, ha a múltbeli 30 napban nem volt csata.",
   "summary-all": "Mind a {total} háromjeles játékos, majd a két- és az egyjelesek közül a leggyorsabbak a lista kitöltéséhez.",
   "summary-fastest": "A háromjeles játékosok közül a leggyorsabb {shown} megjelenítve, összesen {total} játékosból.",
   "summary-none": "Az általunk követett játékosok közül még senki sem rendelkezik három jellel ezen a járművön, ezért a lista a két- és az egyjelesek közül a leggyorsabbakat mutatja.",

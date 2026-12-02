@@ -17,8 +17,6 @@
   "player": "Spelare",
   "progress": "Märke %",
   "progress-tip": "Märkeprocenten som spelarens eget garage senast rapporterade den via unicum.gg-modden: placeringen för det tredje märket vid tre märken, vägen till nästa under. Hållare av tre märken som har modden pågående leder listan med den.",
-  "recent": "{metric} 30 dagar",
-  "recent-tip": "Spelarens {metric} under de senaste 30 dagarna, med alla fordon tillsammans, för att se om spelaren fortfarande spelar på den nivån. Tomt om inga strider ägt rum under de tidigare 30 dagarna.",
   "summary-all": "Alla {total} som har tre märken, sedan de snabbaste med två märken och med ett för att fylla i listan.",
   "summary-fastest": "Visar de {shown} snabbaste av {total} som har tre märken.",
   "summary-none": "Ingen vi band har tre märken på den ännu, så listan visar de snabbaste med två märken och med ett.",

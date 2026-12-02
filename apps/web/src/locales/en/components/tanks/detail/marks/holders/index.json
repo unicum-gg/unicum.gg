@@ -17,8 +17,6 @@
   "player": "Player",
   "progress": "Mark %",
   "progress-tip": "The mark percentage as the player’s own garage last reported it through the unicum.gg mod: the standing of the third mark at three marks, the way to the next one below. Three-mark holders running the mod lead the list by it.",
-  "recent": "{metric} 30d",
-  "recent-tip": "The player’s {metric} over their last 30 days, every vehicle together, to tell whether they still play at that level. Empty past 30 days without a battle.",
   "summary-all": "All {total} three-mark holders, then the fastest at two marks and at one to fill the list.",
   "summary-fastest": "Showing the {shown} fastest of {total} three-mark holders.",
   "summary-none": "Nobody we track holds three marks on it yet, so the list shows the fastest at two marks and at one.",

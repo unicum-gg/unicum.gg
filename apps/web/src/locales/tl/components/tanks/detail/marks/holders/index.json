@@ -17,8 +17,6 @@
   "player": "Manlalaro",
   "progress": "Marka %",
   "progress-tip": "Ang porsiyento ng marka ayon sa huling iniulat ng sariling garahe ng manlalaro sa pamamagitan ng mod ng unicum.gg: ang ranggo ng ikatlong marka kapag tatlong marka na, ang daan patungo sa susunod na nasa ibaba. Ang mga may hawak ng tatlong marka na tumatakbo sa mod ang nangunguna sa listahan batay rito.",
-  "recent": "{metric} 30 araw",
-  "recent-tip": "Ang {metric} ng manlalaro sa nakaraang 30 araw, sa lahat ng sasakyan nang magkasama, para malaman kung naglalaro pa rin sila sa antas na iyon. Walang datos sa nakaraang 30 araw na walang labanan.",
   "summary-all": "Lahat ng {total} may hawak ng tatlong marka, pagkatapos ay ang pinakamabilis na may dalawang marka at isang marka upang punan ang listahan.",
   "summary-fastest": "Ipinakita ang {shown} pinakamabilis sa {total} may hawak ng tatlong marka.",
   "summary-none": "Walang sinuman sa aming kadena ang may hawak ng tatlong marka rito, kaya ipinapakita ng listahan ang pinakamabilis na may dalawang marka at isang marka.",

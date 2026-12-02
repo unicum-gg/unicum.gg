@@ -17,8 +17,6 @@
   "player": "Hráč",
   "progress": "Značka %",
   "progress-tip": "Odstotek značke, kot ga je igralčeva lastna garáž nazadnje nahlásila prek mod unicum.gg: uvrstitev tretje značke pri treh znakih in pot do naslednje spodaj. Imetniki treh znakov s prebiehajočim modom vodijo seznam glede na ta odstotek.",
-  "recent": "{metric} 30 dní",
-  "recent-tip": "Hodnota {metric} hráča za posledných 30 dní pre všetky vozidlá spolu, aby bolo jasné, či stále hrá na tejto úrovni. Prázdne, ak počas minulých 30 dní neodohral žiadnu bitku.",
   "summary-all": "Vseh {total} igralcev, ki imajo tri značke, nato najhitrejši z dvema in z eno za zapolnitev seznama.",
   "summary-fastest": "Prikazanih je {shown} najhitrejših od skupno {total} igralcev s tremi značkami.",
   "summary-none": "Nihče od igralcev, ki jih spremljamo, še nima treh značk na tem vozilu, zato seznam prikazuje najhitrejše z dvema in z eno.",

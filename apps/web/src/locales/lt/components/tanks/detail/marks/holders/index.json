@@ -17,8 +17,6 @@
   "player": "Žaidėjas",
   "progress": "Ženklo %",
   "progress-tip": "Ženklo procentas pagal tai, ką paties žaidėjo garažas paskutinį kartą pranešė per unicum.gg modą: trečio ženklo vieta ties trimis ženklais, kelias iki kito ženklo žemiau. Trijų ženklų laikytojai su vykdomu modu pagal jį pirmauja sąraše.",
-  "recent": "{metric} 30 d.",
-  "recent-tip": "Žaidėjo {metric} per praėjusias 30 dienų su visomis transporto priemonėmis kartu, kad būtų galima nustatyti, ar jis vis dar žaidžia tokiu lygiu. Tuščia, jei per praėjusias 30 dienų nebuvo mūšio.",
   "summary-all": "Visi {total} turintys tris meistriškumo ženklus, tada greičiausi su dviem ir vienu ženklu, kad būtų užpildytas sąrašas.",
   "summary-fastest": "Rodoma {shown} greičiausių iš {total} turėtojų, turinčių tris meistriškumo ženklus.",
   "summary-none": "Nė vienas mūsų stebimas žaidėjas dar neturi trijų meistriškumo ženklų, todėl sąraše rodomi greičiausi su dviem ir vienu ženklu.",

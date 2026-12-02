@@ -17,8 +17,6 @@
   "player": "Igrač",
   "progress": "Postotak oznake",
   "progress-tip": "Postotak oznake kako ga je igračeva vlastita garaža posljednji put prijavila kroz mod unicum.gg: položaj treće oznake pri tri oznake, put prema sljedećoj oznaci ispod. Nositelji tri oznake kod kojih je mod u tijeku predvode popis prema tom postotku.",
-  "recent": "{metric} 30 d",
-  "recent-tip": "Vrijednost pokazatelja {metric} za igrača tijekom posljednjih 30 dana, za sva vozila zajedno, kako bi se vidjelo igra li i dalje na toj razini. Prazno ako je prošlo 30 dana bez bitke.",
   "summary-all": "Svih {total} igrača koji drže tri oznake, zatim najbrži s dvije oznake i s jednom kako bi se popunio popis.",
   "summary-fastest": "Prikazuje se {shown} najbržih od ukupno {total} igrača koji drže tri oznake.",
   "summary-none": "Nitko koga pratimo još ne drži tri oznake na njemu, pa popis prikazuje najbrže s dvije oznake i s jednom.",

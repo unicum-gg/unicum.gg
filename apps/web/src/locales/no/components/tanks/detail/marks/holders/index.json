@@ -17,8 +17,6 @@
   "player": "Spiller",
   "progress": "Merke %",
   "progress-tip": "Merkeprosenten som spillerens egen garasje sist rapporterte gjennom unicum.gg-modden: plasseringen til det tredje merket ved tre merker, veien til det neste nedenfor. Innehavere av tre merker som bruker modden, leder listen etter dette.",
-  "recent": "{metric} 30d",
-  "recent-tip": "Spillerens {metric} de siste 30 dagene, med alle kjøretøy samlet, for å se om de fortsatt spiller på dette nivået. Tomt dersom det ikke har vært noen kamp de siste 30 dagene.",
   "summary-all": "Alle {total} som har tre merker, deretter de raskeste med to merker og med ett merke for å fylle listen.",
   "summary-fastest": "Viser de {shown} raskeste av totalt {total} som har tre merker.",
   "summary-none": "Ingen vi følger med på har tre merker på den ennå, så listen viser de raskeste med to merker og med ett merke.",

@@ -60,13 +60,6 @@ const PROGRESS = {
 } as const;
 const PAGE_SIZE = 25;
 
-/** Each WN rating's 30-day account figure on a holder row. */
-const RECENT = {
-  [RatingMetric.Wn7]: "wn7_30d",
-  [RatingMetric.Wn8]: "wn8_30d",
-  [RatingMetric.Wnx]: "wnx_30d",
-} as const satisfies Record<WnRatingMetric, keyof TankMarkHolder>;
-
 const RATING_COLOR: Record<WnRatingMetric, (value: number) => string> = {
   [RatingMetric.Wn7]: (value) => RATING_COLOR_CLASS[wn7Color(value)],
   [RatingMetric.Wn8]: (value) => RATING_COLOR_CLASS[wn8Color(value)],
@@ -149,11 +142,6 @@ export function TankMarkHolders({
   // to paint, and a column of blanks reads as data we lost.
   const ratings = WN_RATING_METRICS.filter((m) =>
     rows.some((h) => h[m] != null),
-  );
-  // The account's last 30 days beside the career on this vehicle, which is
-  // what a recruiter reads a mark list for: is this player still that good.
-  const recent = WN_RATING_METRICS.filter((m) =>
-    rows.some((h) => h[RECENT[m]] != null),
   );
 
   const shown = rows.filter((h) => h.marks === 3).length;
@@ -265,21 +253,6 @@ export function TankMarkHolders({
                       </GlossaryLabel>
                     </TableHead>
                   ))}
-                  {recent.map((m) => (
-                    <TableHead
-                      key={`${m}-30d`}
-                      data-rating-wn-col={`${m}-30d`}
-                      className="hidden w-24 pr-4 text-right! sm:table-cell"
-                    >
-                      <GlossaryLabel
-                        tip={t("recent-tip", {
-                          metric: RATING_METRIC_LABEL[m],
-                        })}
-                      >
-                        {t("recent", { metric: RATING_METRIC_LABEL[m] })}
-                      </GlossaryLabel>
-                    </TableHead>
-                  ))}
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -377,21 +350,6 @@ export function TankMarkHolders({
                         <TableCell
                           key={m}
                           data-rating-wn-col={m}
-                          className={cn(
-                            "hidden pr-4 text-right font-semibold tabular-nums sm:table-cell",
-                            value != null && RATING_COLOR[m](value),
-                          )}
-                        >
-                          {value != null ? num(INT).format(value) : null}
-                        </TableCell>
-                      );
-                    })}
-                    {recent.map((m) => {
-                      const value = h[RECENT[m]];
-                      return (
-                        <TableCell
-                          key={`${m}-30d`}
-                          data-rating-wn-col={`${m}-30d`}
                           className={cn(
                             "hidden pr-4 text-right font-semibold tabular-nums sm:table-cell",
                             value != null && RATING_COLOR[m](value),

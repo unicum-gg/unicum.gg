@@ -24,18 +24,6 @@ const tankMarkHolder = z.object({
   wn7: z.number().nullable(),
   wn8: z.number().nullable(),
   wnx: z.number().nullable(),
-  wn7_30d: z.number().nullable().meta({
-    description:
-      "The account's WN7 over its last 30 days, every vehicle together. Null past 30 days without a battle.",
-  }),
-  wn8_30d: z.number().nullable().meta({
-    description:
-      "The account's WN8 over its last 30 days, every vehicle together. Null past 30 days without a battle.",
-  }),
-  wnx_30d: z.number().nullable().meta({
-    description:
-      "The account's WNX over its last 30 days, every vehicle together. Null past 30 days without a battle.",
-  }),
   marked_by: z.number().meta({
     description:
       "Battles on this vehicle at the first snapshot already carrying this many marks: an upper bound on the battles the mark took. Marks are read from Wargaming's portal now and then, so it can have landed at any point since the read before.",

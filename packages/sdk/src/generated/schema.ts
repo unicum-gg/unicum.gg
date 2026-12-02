@@ -9077,12 +9077,6 @@ export interface components {
             wn7: number | null;
             wn8: number | null;
             wnx: number | null;
-            /** @description The account's WN7 over its last 30 days, every vehicle together. Null past 30 days without a battle. */
-            wn7_30d: number | null;
-            /** @description The account's WN8 over its last 30 days, every vehicle together. Null past 30 days without a battle. */
-            wn8_30d: number | null;
-            /** @description The account's WNX over its last 30 days, every vehicle together. Null past 30 days without a battle. */
-            wnx_30d: number | null;
             /** @description Battles on this vehicle at the first snapshot already carrying this many marks: an upper bound on the battles the mark took. Marks are read from Wargaming's portal now and then, so it can have landed at any point since the read before. */
             marked_by: number;
             /** @description Whether an earlier snapshot showed fewer marks. False means the mark was already there the first time the vehicle was seen, so marked_by is when tracking began rather than when the mark was earned. */

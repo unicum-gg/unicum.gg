@@ -17,8 +17,6 @@
   "player": "Oyuncu",
   "progress": "İşaret %",
   "progress-tip": "Oyuncunun kendi garajının unicum.gg modu aracılığıyla son bildirdiği işaret yüzdesi: üç işaretteki üçüncü işaretin durumu, aşağıda bir sonrakine giden yol. Modu kullanmaya devam eden üç üstünlük işareti sahipleri, bu yüzdeye göre listenin başında yer alır.",
-  "recent": "{metric} 30 gün",
-  "recent-tip": "Oyuncunun son 30 gün içindeki {metric} değeri, tüm araçlar birlikte, hâlâ o seviyede oynayıp oynamadığını göstermek için. Son 30 gün içinde savaş yoksa boş.",
   "summary-all": "Üç işarete sahip tüm {total} oyuncu, ardından listeyi doldurmak için iki ve bir işarete sahip en hızlı oyuncular.",
   "summary-fastest": "Üç işarete sahip toplam {total} oyuncunun en hızlı {shown} tanesi gösterildi.",
   "summary-none": "Henüz takip ettiğimiz hiç kimse bu araçta üç işarete sahip değil, bu nedenle listede iki ve bir işarete sahip en hızlı oyuncular gösterilir.",
