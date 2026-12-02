@@ -1,4 +1,5 @@
 import type { Region } from "@unicum.gg/wargaming";
+import { callUnlessSourceDown } from "@unicum.gg/core/lib/source-outage";
 import { wg } from "../../client";
 
 /** The flat Global Map shape this app stores in clan snapshots. */
@@ -20,7 +21,12 @@ export const fetchClanGlobalMap = async (
   clanId: number,
 ): Promise<ClanGlobalMapData | null> => {
   try {
-    const info = await wg.region(region).api.wot.globalMap.claninfo({ clanId });
+    // Gated per realm: a realm whose Global Map is out answers
+    // `SOURCE_NOT_AVAILABLE`, which the transport retries, and this is called
+    // once per clan by both clan crons. See `callUnlessSourceDown`.
+    const info = await callUnlessSourceDown(`globalmap:${region}`, () =>
+      wg.region(region).api.wot.globalMap.claninfo({ clanId }),
+    );
     if (!info) return null;
     return {
       eloT10: info.ratings.elo_10,
