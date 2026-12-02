@@ -183,9 +183,25 @@ export class ApiClansResource {
     accessToken?: string;
     fields?: F;
     language?: WgLanguage;
+    /**
+     * Throw when every chunk failed instead of answering with an empty Map.
+     *
+     * Off by default, because most callers read a page of clans and would
+     * rather render what came back. Pass it when an empty answer would be
+     * acted upon as a fact, which `getClansFullInfoBatch` does: the clan
+     * refresh drain reads "not in the Map" as "this clan no longer exists"
+     * and deletes the row from its queue. See `#keyedBatch`.
+     */
+    strict?: boolean;
   }): Promise<Map<number, Selected<ClanInfo, F>>> {
     const query = this.#infoQuery(params);
-    return this.#keyedBatch("/wot/clans/info/", "clan_id", params.clanIds, query);
+    return this.#keyedBatch(
+      "/wot/clans/info/",
+      "clan_id",
+      params.clanIds,
+      query,
+      params.strict ?? false,
+    );
   }
 
   #infoQuery(params: {
@@ -272,12 +288,36 @@ export class ApiClansResource {
     );
   }
 
-  /** Chunk a batched id-keyed endpoint and merge the non-null entries into a Map. */
+  /**
+   * Chunk a batched id-keyed endpoint and merge the non-null entries into a Map.
+   *
+   * A failed chunk is swallowed so a caller reading a hundred clans gets the
+   * ninety that answered. With `strict`, a call where EVERY chunk failed
+   * rethrows instead, and that distinction is the whole point: an empty Map is
+   * how this endpoint says "none of these ids exist", so returning one for a
+   * call that never got an answer states a fact that was never established.
+   *
+   * Measured on China, 2026-12-02: the clan refresh drain asks for five ids,
+   * which is one chunk, and the shared `demo` id refuses `clans/info` whenever
+   * our own player-side traffic saturates it. Every refusal arrived as an empty
+   * Map, the drain read it as five ghosts, and it deleted five rows of a
+   * 32,319-clan seed per pass, about 1,480 of them before this was found. The
+   * drain's own guard could not help: it catches a rejection, and nothing here
+   * ever rejected.
+   *
+   * It is opt-in rather than the default because the other six callers enrich a
+   * listing, where an empty answer costs a column rather than a row, and a
+   * throw would turn a Wargaming outage into a failed page.
+   *
+   * The original reason is rethrown rather than wrapped, so a caller can still
+   * branch on `WargamingApiError.code`.
+   */
   async #keyedBatch<R>(
     path: string,
     idKey: string,
     ids: number[],
     query: Record<string, string>,
+    strict = false,
   ): Promise<Map<number, R>> {
     const out = new Map<number, R>();
     const unique = Array.from(new Set(ids));
@@ -290,14 +330,23 @@ export class ApiClansResource {
         }),
       ),
     );
+    let failed = 0;
+    let firstReason: unknown;
     for (const res of results) {
       if (res.status === "rejected") {
+        failed += 1;
+        if (firstReason === undefined) firstReason = res.reason;
         console.error(`[clans ${path}] chunk failed:`, res.reason);
         continue;
       }
       for (const [id, value] of Object.entries(res.value)) {
         if (value != null) out.set(Number(id), value);
       }
+    }
+    if (strict && failed > 0 && failed === results.length) {
+      throw firstReason instanceof Error
+        ? firstReason
+        : new Error(`[clans ${path}] every chunk failed`);
     }
     return out;
   }
