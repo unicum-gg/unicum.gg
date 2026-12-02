@@ -372,7 +372,14 @@ export const getClansFullInfoBatch = async (
   if (unique.length === 0) return out;
   const rawByClan = await wg
     .region(region)
-    .api.wot.clans.infoBatch({ clanIds: unique, fields: FULL_INFO_FIELDS });
+    // `strict`, because the caller of this function deletes a clan from its
+    // refresh queue when the clan is absent from the Map, so a refused call
+    // must not arrive looking like an answer.
+    .api.wot.clans.infoBatch({
+      clanIds: unique,
+      fields: FULL_INFO_FIELDS,
+      strict: true,
+    });
   // One portal call per clan, for its languages when it is alive and for its
   // whole identity when it is not: the portal is the 1 rps budget the clan
   // backfill is paced by, so this is deliberately the same single call either
