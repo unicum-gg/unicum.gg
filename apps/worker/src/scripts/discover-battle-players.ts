@@ -5,11 +5,12 @@
 // The catch-up for battles stored before ingestion discovered their
 // participants. No Wargaming call: the accounts are queued, and the snapshot
 // pipeline reads their names. Idempotent, so safe to re-run.
+import { RegionCapability } from "@unicum.gg/shared";
 import { regionArgs } from "./args";
 import { discoverStoredBattleParticipants } from "@unicum.gg/core/battles/discover";
 
 async function main(): Promise<void> {
-  for (const region of regionArgs()) {
+  for (const region of regionArgs(RegionCapability.Battles)) {
     const at = Date.now();
     const added = await discoverStoredBattleParticipants(region);
     console.log(

@@ -5,12 +5,13 @@
 //
 // Reads each stored file's own results, no Wargaming call. Safe to interrupt
 // and re-run: only replays not read yet are fetched.
+import { RegionCapability } from "@unicum.gg/shared";
 import { numberArg, regionArgs } from "./args";
 import { backfillReplayFiles } from "@unicum.gg/core/battles/replays";
 
 async function main(): Promise<void> {
   const limit = numberArg("--limit");
-  for (const region of regionArgs()) {
+  for (const region of regionArgs(RegionCapability.Battles)) {
     const at = Date.now();
     const result = await backfillReplayFiles(region, {
       limit,
