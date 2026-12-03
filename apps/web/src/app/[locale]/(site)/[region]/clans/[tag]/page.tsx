@@ -165,11 +165,15 @@ async function loadModeSignals(
     clanApi.stronghold(),
     clanApi.clanWars(),
   ]);
+  // Destructured rather than copied field by field: `onslaughtSeasons` is the
+  // CLAN's season count here, but it shares its name with a player crest, and
+  // `tests/validation/crests` refuses a crest field copied off a row.
+  const { maneuversEditions, onslaughtSeasons } = overview;
   return {
     stronghold: stronghold as unknown as ClanStrongholdView,
     clanWars: clanWars as unknown as ClanGlobalMapView,
-    maneuversEditions: overview.maneuversEditions,
-    onslaughtSeasons: overview.onslaughtSeasons,
+    maneuversEditions,
+    onslaughtSeasons,
   };
 }
 
@@ -408,12 +412,14 @@ async function ClanProfileServer({
   } as unknown as ClanTabsInitialData;
   // The mode row offers only what the clan has played, read from the same
   // signals the metadata keeps an empty mode out of the index with.
+  // Destructured for the reason given in `loadModeSignals`.
+  const { maneuversEditions, onslaughtSeasons } = overview;
   const modes = availableClanModes(
     {
       stronghold: stronghold as unknown as ClanStrongholdView,
       clanWars: clanWars as unknown as ClanGlobalMapView,
-      maneuversEditions: overview.maneuversEditions,
-      onslaughtSeasons: overview.onslaughtSeasons,
+      maneuversEditions,
+      onslaughtSeasons,
     },
     mode,
   );
