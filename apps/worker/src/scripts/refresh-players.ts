@@ -49,7 +49,9 @@ async function refreshRegion(region: Region, chunks?: number): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const regions = regionArgs(RegionCapability.Players);
+  // `PlayerSweep`, so a run with no region named does not re-flood a realm the
+  // sweep is deliberately off on. Naming it still works, this being by hand.
+  const regions = regionArgs(RegionCapability.PlayerSweep);
   const chunks = numberArg("--chunks");
   for (const region of regions) await refreshRegion(region, chunks);
 }

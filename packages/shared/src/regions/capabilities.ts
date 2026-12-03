@@ -70,6 +70,39 @@ export enum RegionCapability {
    * page and hold not one battle.
    */
   Battles = "battles",
+  /**
+   * Walking the realm's whole player base in the background, as opposed to
+   * serving the players a reader asked for.
+   *
+   * Apart from `Players` because the two cost entirely different things. A
+   * player PAGE is a read of our own tables plus, at worst, one refresh of the
+   * account somebody just looked up, and the boards, distributions, coverage
+   * trends and percentiles built on it are SQL over what we already hold. The
+   * SWEEP is the four jobs that read accounts nobody asked for: the snapshot
+   * pipeline, the weekly discovery walk, the clan-history spider that fires
+   * once per never-before-seen account, and the marks refresh past the board's
+   * own published depth. On a realm with a key of its own the distinction buys
+   * nothing, since the budget covers both, and the two lists are identical
+   * there. On a realm reading through a credential measured in one request a
+   * second it is the whole question.
+   *
+   * Measured on China over twenty minutes of worker log, 2026-12-02: 1,015
+   * quota refusals, 482 of them the spider and 459 the pipeline, against 74
+   * for every clan call put together. The clan drain was managing 42 clans an
+   * hour against a queue of 30,276 while the spider added 90 an hour to it, so
+   * the backlog was growing rather than draining and the realm would never
+   * have finished coming up. With the sweep off, a drain tick is bound by the
+   * portal rather than by a bucket it shares with the player side: five clans,
+   * ten portal calls at one a second, about 1,600 clans an hour.
+   *
+   * What it costs on such a realm is said plainly, because it is not nothing:
+   * a player row is then refreshed when somebody opens it and not before, so
+   * the 24h/7d/30d columns stay empty until a second snapshot lands, and the
+   * clan history behind a profile is read on the page view rather than warmed
+   * ahead of it. Both are visible on the page, which already says when each
+   * figure was read.
+   */
+  PlayerSweep = "player-sweep",
 }
 
 const EVERYTHING = Object.freeze(
@@ -129,6 +162,15 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       // rather than by the realm, and neither runs there. Measured 2026-12-01,
       // zero rows against EU's 1,778 and 1,814. A page of dashes is exactly
       // what the November encyclopedia lesson says not to serve.
+      //
+      // And not `PlayerSweep`, which is the one capability here withheld for
+      // budget rather than for want of an answer: the realm serves every
+      // player endpoint, and we simply cannot afford to read all of them at
+      // once. See that member for the measurement. It is meant to come back,
+      // and it is a one-line change when it does, the condition being that the
+      // clan list has finished landing: the clans are what the players are
+      // discovered FROM, so they come first or the sweep spends the realm's
+      // whole budget reading the fraction of the playerbase we happen to know.
     ],
     // Russia serves nothing: it is not in `REGIONS` either, for the two
     // blockers spelled out there.
