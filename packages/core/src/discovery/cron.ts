@@ -48,7 +48,10 @@ export function startDiscoveryCron(): void {
 }
 
 async function runDiscoveryAllRegions(): Promise<void> {
-  for (const region of regionsWith(RegionCapability.Players)) {
+  // `PlayerSweep` rather than `Players`: this walks clan rosters to find
+  // accounts nobody has asked for, which is the definition of the sweep and
+  // not of serving a profile.
+  for (const region of regionsWith(RegionCapability.PlayerSweep)) {
     try {
       await discoverTopClanPlayers(region, TOP_N);
     } catch (err) {

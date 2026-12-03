@@ -1,4 +1,5 @@
-import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { type Region } from "@unicum.gg/wargaming";
+import { RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import {
   findStaleMarkHolders,
@@ -24,7 +25,20 @@ const SCHEDULE = "4-59/15 * * * *";
 const PER_PASS = 120;
 
 export function startMarksRefreshCron(): void {
-  for (const region of REGIONS) {
+  // `PlayerSweep` rather than `REGIONS`, which is what this looped over since
+  // it was written and is the one thing the capability system exists to stop:
+  // past the board's own published depth this reads accounts whose marks have
+  // never been looked at, which is the sweep by definition, and it reads them
+  // through the portal, one request at a time.
+  //
+  // That resource is what made it worth finding rather than merely incorrect.
+  // Measured on China, 2026-12-02: a pass took between 205 and 460 seconds
+  // there, four passes an hour, so about a third of the realm's portal second
+  // went to accounts nobody had asked about, while the clan drain, which is
+  // bound by that same portal, had 30,276 clans queued and was managing 42 an
+  // hour. On a realm with a key of its own the two lists are identical and
+  // nothing changes.
+  for (const region of regionsWith(RegionCapability.PlayerSweep)) {
     const name = `marks-refresh-cron-${region}`;
     if (scheduleCron(name, SCHEDULE, () => refreshStaleMarks(region))) {
       console.log(`[${name}] scheduled (${SCHEDULE})`);

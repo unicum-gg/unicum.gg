@@ -150,7 +150,7 @@ export function startSnapshotPipeline({
   // Throughput accounting, logged once a minute instead of per chunk (chunks now
   // complete several times a second across the pool).
   setInterval(() => {
-    for (const region of regionsWith(RegionCapability.Players)) {
+    for (const region of regionsWith(RegionCapability.PlayerSweep)) {
       const s = stats[region];
       if (s && s.chunks > 0) {
         // avg per-chunk fetch vs write: the split that says fetch-bound (WG/rate
@@ -168,14 +168,14 @@ export function startSnapshotPipeline({
   // half keep active players fresh (most-recently-active first). Both run
   // concurrently so neither goal starves the other.
   const backlogWorkers = Math.floor(PIPELINE_CONCURRENCY / 2);
-  for (const region of regionsWith(RegionCapability.Players)) {
+  for (const region of regionsWith(RegionCapability.PlayerSweep)) {
     for (let i = 0; i < PIPELINE_CONCURRENCY; i++) {
       const mode = i < backlogWorkers ? ClaimMode.Backlog : ClaimMode.Active;
       void regionWorker(region, i, mode);
     }
   }
   console.log(
-    `[snapshot-pipeline] started: ${PIPELINE_CONCURRENCY} workers x ${regionsWith(RegionCapability.Players).length} regions (${backlogWorkers} backlog + ${PIPELINE_CONCURRENCY - backlogWorkers} active), ${FETCH_CHUNK}/chunk, ${leaseRequired ? "leader-gated" : "unleased (dedicated process)"}`,
+    `[snapshot-pipeline] started: ${PIPELINE_CONCURRENCY} workers x ${regionsWith(RegionCapability.PlayerSweep).length} regions (${backlogWorkers} backlog + ${PIPELINE_CONCURRENCY - backlogWorkers} active), ${FETCH_CHUNK}/chunk, ${leaseRequired ? "leader-gated" : "unleased (dedicated process)"}`,
   );
 }
 
@@ -540,7 +540,7 @@ export async function refreshDuePlayersForRegion(
  */
 export async function refreshDuePlayers(): Promise<RefreshResult> {
   const results = await Promise.all(
-    regionsWith(RegionCapability.Players).map((region) => refreshDuePlayersForRegion(region)),
+    regionsWith(RegionCapability.PlayerSweep).map((region) => refreshDuePlayersForRegion(region)),
   );
   return results.reduce(
     (acc, r) => ({
