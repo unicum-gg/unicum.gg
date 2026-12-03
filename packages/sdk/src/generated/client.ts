@@ -741,7 +741,7 @@ type ClansNamespace = ((tag: string) => ClanClient) & {
   /** Clan finder */
   finder(query?: QueryOf<"/{region}/clans/finder">): RequestHandle<Data<"/{region}/clans/finder">>;
   /** Clan languages */
-  languages(): RequestHandle<Data<"/{region}/clans/languages">>;
+  languages(period?: NonNullable<QueryOf<"/{region}/clans/languages">>["period"]): RequestHandle<Data<"/{region}/clans/languages">>;
   /** Onslaught clan leaderboard */
   onslaught(season?: NonNullable<QueryOf<"/{region}/clans/onslaught">>["season"]): RequestHandle<Data<"/{region}/clans/onslaught">>;
   /** Search clans */
@@ -974,12 +974,12 @@ class RegionClient {
             params: { path: { region: this.region as ServedRegion }, query },
           }),
       );
-    ns.languages = () =>
+    ns.languages = (period) =>
       handle(
-        buildUrl(this.baseUrl, "/{region}/clans/languages", { region: this.region as ServedRegion }),
+        buildUrl(this.baseUrl, "/{region}/clans/languages", { region: this.region as ServedRegion }, { period }),
         () =>
           this.api.GET("/{region}/clans/languages", {
-            params: { path: { region: this.region as ServedRegion } },
+            params: { path: { region: this.region as ServedRegion }, query: { period } },
           }),
       );
     ns.onslaught = (season) =>

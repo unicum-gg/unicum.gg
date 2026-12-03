@@ -3,12 +3,17 @@ import {
   type ClanRankBadge,
   type RatingMetric,
   clanMembersByRegion,
+  clanMonthRatingsByRegion,
   clanRatingsByRegion,
   playersByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { type Region } from "@unicum.gg/wargaming";
-import { VALID_METRIC_COLUMNS } from "@unicum.gg/core/wargaming/wot/clans/top";
+import {
+  CLAN_MONTH_MIN_ACTIVE,
+  TopClansPeriod,
+  VALID_METRIC_COLUMNS,
+} from "@unicum.gg/core/wargaming/wot/clans/top";
 import {
   recentBattlesSql,
   recentRatingSql,
@@ -60,6 +65,76 @@ const MIN_MEMBERS_GLOBAL = 50;
 const MIN_MEMBERS_BY_LANGUAGE = 25;
 
 /**
+ * Strict mode: clan declared ONLY this language (`languages = ['de']`), not
+ * `['de', 'en']`. Nothing when no language filter is set.
+ */
+function languageClause(language: string | null, strict: boolean) {
+  return language
+    ? strict
+      ? sql`AND languages = ARRAY[${language}]::text[]`
+      : sql`AND ${language} = ANY(languages)`
+    : sql``;
+}
+
+/**
+ * The 30-day board, read from `*_clan_month_ratings` under the same language
+ * filter and roster floors as the lifetime one, plus the active-member floor
+ * the window needs. Its figure IS the 30-day one, so no 30-day column rides
+ * beside it, and its win rate is the window's.
+ */
+async function getMonthBoard(
+  region: Region,
+  metric: string,
+  langClause: ReturnType<typeof languageClause>,
+  minMembers: number,
+  limit: number,
+): Promise<TopClansByLanguage> {
+  const table = clanMonthRatingsByRegion[region];
+  const rows = (await db.execute(sql`
+    SELECT
+      clan_id, tag, name, color, emblem, languages, members_count,
+      rated_members_count, avg_value, winrate, battles, computed_at
+    FROM ${table}
+    WHERE metric = ${metric}
+      AND members_count >= ${minMembers}
+      AND tracked_members_count >= ${minMembers}
+      AND rated_members_count >= ${CLAN_MONTH_MIN_ACTIVE}
+      ${langClause}
+    ORDER BY avg_value DESC NULLS LAST
+    LIMIT ${limit}
+  `)) as unknown as Array<{
+    clan_id: string | number;
+    tag: string;
+    name: string;
+    color: string;
+    emblem: string | null;
+    languages: string[] | null;
+    members_count: number;
+    rated_members_count: number;
+    avg_value: number | string;
+    winrate: number | null;
+    battles: number;
+    computed_at: Date | string;
+  }>;
+  return {
+    results: rows.map((r) => ({
+      clan_id: Number(r.clan_id),
+      tag: r.tag,
+      name: r.name,
+      color: r.color,
+      emblem: r.emblem,
+      languages: r.languages ?? [],
+      members_count: r.members_count,
+      rated_members_count: r.rated_members_count,
+      avg_value: Number(r.avg_value),
+      winrate: r.winrate,
+      battles_30d: r.battles,
+    })),
+    computedAt: rows[0] ? new Date(rows[0].computed_at) : null,
+  };
+}
+
+/**
  * Region-scoped top clans, optionally filtered by language code. Reads the
  * materialized `clan_ratings` table (refreshed hourly by the top-clans cron
  * from the clan_members x players battle-weighted aggregate) as a cheap indexed
@@ -75,19 +150,17 @@ export async function getTopClansByLanguage(
   language: string | null,
   limit: number,
   strict: boolean = false,
+  period: TopClansPeriod = TopClansPeriod.Overall,
 ): Promise<TopClansByLanguage> {
   if (!VALID_METRIC_COLUMNS[metric]) {
     throw new Error(`top-clans by-language: unknown metric ${metric}`);
   }
-  const table = clanRatingsByRegion[region];
-  // Strict mode: clan declared ONLY this language (`languages = ['de']`), not
-  // `['de', 'en']`. Falls back to ANY when no language filter is set.
-  const langClause = language
-    ? strict
-      ? sql`AND languages = ARRAY[${language}]::text[]`
-      : sql`AND ${language} = ANY(languages)`
-    : sql``;
+  const langClause = languageClause(language, strict);
   const minMembers = language ? MIN_MEMBERS_BY_LANGUAGE : MIN_MEMBERS_GLOBAL;
+  if (period === TopClansPeriod.Month) {
+    return getMonthBoard(region, metric, langClause, minMembers, limit);
+  }
+  const table = clanRatingsByRegion[region];
   // The 30-day figure is not materialized, so the top N are joined back to
   // their rosters: one primary-key range per clan, as the players board joins
   // its top N back to `*_players`.

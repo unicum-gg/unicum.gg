@@ -1,22 +1,16 @@
-import { numberFormat } from "@/lib/format";
 import Image from "next/image";
 import { BoardUpdated } from "@/components/board-updated";
-import { ClanLanguageSelect } from "@/components/clans/list/language-select";
-import { StrictModeToggle } from "@/components/clans/list/strict-mode-toggle";
+import { TopClansIntro } from "@/components/clans/list/intro";
 import { StrongholdTierTabs } from "@/components/clans/list/stronghold/tier-tabs";
-import { ClansBoardLive } from "@/components/clans/list/board-live";
+import { TopClansPanel } from "@/components/clans/list/top-clans-panel";
 import { LeaderboardTabs } from "@/components/leaderboard-tabs";
-import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-select";
 import {
   Panel,
   PanelContent,
-  PanelHeader,
   PanelSeparator,
-  PanelTitle,
 } from "@/components/panel";
 import {
   DEFAULT_RATING_METRIC,
-  RATING_METRICS,
   RatingMetric,
   languageToCountryCode,
 } from "@unicum.gg/shared";
@@ -32,24 +26,6 @@ import { getTranslation } from "@/lib/translations.server";
 import { languageDisplayName } from "@/lib/language-name";
 
 const LIMIT = 100;
-/**
- * Inline metric label gated by `html[data-rating-metric]` CSS. Every
- * variant ships in the HTML, only the matching one shows. Keeps the page
- * output identical regardless of the user's rating cookie so the
- * response can be cached without varying.
- */
-async function MetricInline({ locale }: { locale: string }) {
-  const { t } = await getTranslation("components/clans/list/view", locale);
-  return (
-    <>
-      {RATING_METRICS.map((metric) => (
-        <span key={metric} data-rating-col={metric}>
-          {t(metric)}
-        </span>
-      ))}
-    </>
-  );
-}
 
 /**
  * Shared body for both /clans (EU default) and /<region>/clans pages. Pass
@@ -92,12 +68,9 @@ export async function ClansLandingView({
   ]);
   const results = top.results as unknown as TopClanByLanguageResult[];
   const stats = languageStats.results;
-  const filterCounts = language ? stats.find((s) => s.code === language) : null;
   const langName = language ? languageDisplayName(language, locale) : null;
   const langCountry = language ? languageToCountryCode(language, region) : null;
-  // Every metric uses the same eligibility filter, so the row count is
-  // identical across them in practice, and the one fetched speaks for all.
-  const totalCount = results.length;
+  const variant = language ? (strict ? "strict" : "language") : "all";
 
   return (
     <div className="mx-auto w-full max-w-7xl">
@@ -140,16 +113,10 @@ export async function ClansLandingView({
             )}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-fd-muted-foreground">
-            <Interpolate
-              template={t(
-                language
-                  ? strict
-                    ? "intro.strict"
-                    : "intro.language"
-                  : "intro.all",
-                { region: REGION_LABEL[region], language: langName ?? "" },
-              )}
-              values={{ metric: <MetricInline locale={locale} /> }}
+            <TopClansIntro
+              variant={variant}
+              region={REGION_LABEL[region]}
+              language={langName ?? ""}
             />
           </p>
           <div className="mt-6 flex flex-col items-center gap-3">
@@ -175,62 +142,15 @@ export async function ClansLandingView({
       <PanelSeparator />
 
       <Panel>
-        <PanelHeader className="flex flex-wrap items-center justify-between gap-3">
-          <PanelTitle>
-            <Interpolate
-              template={t(
-                language
-                  ? strict
-                    ? "board.strict"
-                    : "board.language"
-                  : "board.all",
-                {
-                  count: numberFormat(locale).format(totalCount),
-                  language: langName ?? "",
-                },
-              )}
-              values={{
-                metric: (
-                  <RatingMetricInlineSelect className="-my-1 inline-flex! h-7! gap-1 px-1.5! py-0! align-middle text-xl! font-semibold [&_svg]:size-4" />
-                ),
-              }}
-            />
-          </PanelTitle>
-          <div className="flex flex-wrap items-center gap-2">
-            <ClanLanguageSelect
-              available={stats.map((s) => ({
-                code: s.code,
-                clansCount: s.total,
-              }))}
-              active={language}
-              region={region}
-              strict={strict}
-            />
-            {language && filterCounts && (
-              <StrictModeToggle
-                locale={locale}
-                region={region}
-                language={language}
-                strict={strict}
-                total={filterCounts.total}
-                strictCount={filterCounts.strict}
-              />
-            )}
-          </div>
-        </PanelHeader>
-        <PanelContent className="p-0">
-          {/* No `omitBoard`: the crests a clan wears here are its stronghold
-              placings, which this table is not one of. The rating board had its
-              own crest and had to be hidden on its own page; it no longer
-              exists. */}
-          <ClansBoardLive
-            region={region}
-            initial={results}
-            initialMetric={DEFAULT_RATING_METRIC}
-            language={language}
-            strict={strict}
-          />
-        </PanelContent>
+        <TopClansPanel
+          region={region}
+          initial={results}
+          initialMetric={DEFAULT_RATING_METRIC}
+          title={{ key: `board.${variant}`, language: langName ?? undefined }}
+          language={language}
+          strict={strict}
+          languageStats={stats}
+        />
       </Panel>
     </div>
   );

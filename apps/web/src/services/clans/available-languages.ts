@@ -1,7 +1,11 @@
 import { sql } from "drizzle-orm";
-import { clanRatingsByRegion } from "@unicum.gg/shared";
+import { clanMonthRatingsByRegion, clanRatingsByRegion } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { type Region } from "@unicum.gg/wargaming";
+import {
+  CLAN_MONTH_MIN_ACTIVE,
+  TopClansPeriod,
+} from "@unicum.gg/core/wargaming/wot/clans/top";
 
 // Matches `MIN_MEMBERS_BY_LANGUAGE` in
 // `wargaming/wot/clans/top/by-language.ts`. Counted on RATED members (players
@@ -26,16 +30,27 @@ export type LanguageStats = {
  */
 export async function getLanguageStats(
   region: Region,
+  period: TopClansPeriod = TopClansPeriod.Overall,
 ): Promise<LanguageStats[]> {
-  const table = clanRatingsByRegion[region];
-  const rows = (await db.execute(sql`
-    WITH eligible AS (
+  // The 30-day board's own pool, at its own floors, so the chips count what
+  // the window's board will show.
+  const eligibleSql =
+    period === TopClansPeriod.Month
+      ? sql`
       SELECT clan_id, languages
-      FROM ${table}
+      FROM ${clanMonthRatingsByRegion[region]}
+      WHERE metric = 'wnx'
+        AND rated_members_count >= ${CLAN_MONTH_MIN_ACTIVE}
+        AND tracked_members_count >= ${MIN_RATED_MEMBERS}
+        AND members_count >= ${MIN_RATED_MEMBERS}`
+      : sql`
+      SELECT clan_id, languages
+      FROM ${clanRatingsByRegion[region]}
       WHERE metric = 'wnx'
         AND rated_members_count >= ${MIN_RATED_MEMBERS}
-        AND members_count >= ${MIN_RATED_MEMBERS}
-    )
+        AND members_count >= ${MIN_RATED_MEMBERS}`;
+  const rows = (await db.execute(sql`
+    WITH eligible AS (${eligibleSql})
     SELECT
       lang,
       COUNT(*)::int AS total,

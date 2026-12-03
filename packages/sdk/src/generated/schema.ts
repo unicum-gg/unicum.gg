@@ -928,7 +928,7 @@ export interface paths {
         };
         /**
          * Clan languages
-         * @description Languages the region's clans declare, with total and strict (single-language) counts. Backs the by-language leaderboards.
+         * @description Languages the region's clans declare, with total and strict (single-language) counts, over the pool of the requested leaderboard period. Backs the by-language leaderboards.
          */
         get: operations["get-{region}-clans-languages"];
         put?: never;
@@ -11571,7 +11571,9 @@ export interface operations {
     };
     "get-{region}-clans-languages": {
         parameters: {
-            query?: never;
+            query?: {
+                period?: components["schemas"]["clanPeriodField"];
+            };
             header?: never;
             path: {
                 /** @example eu */

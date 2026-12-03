@@ -1,11 +1,12 @@
 import { and, eq } from "drizzle-orm";
-import { clanRatingsByRegion, topClansByRegion, RATING_METRICS, RegionCapability, regionsWith, strongholdRatingsByRegion } from "@unicum.gg/shared";
+import { clanMonthRatingsByRegion, clanRatingsByRegion, topClansByRegion, RATING_METRICS, RegionCapability, regionsWith, strongholdRatingsByRegion } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
 import { type Region } from "@unicum.gg/wargaming";
 import { recomputeStrongholdRatings } from "@unicum.gg/core/clans/stronghold-leaderboard";
 import { computeTopClansAllMetrics, TopClansPeriod } from ".";
 import { recomputeClanRatings } from "./ratings";
+import { recomputeClanMonthRatings } from "./month";
 import { recomputeClanRecruitment } from "@unicum.gg/core/recruitment/clan-pool";
 import { seedIfEmpty } from "@unicum.gg/core/recruitment/seed";
 
@@ -52,6 +53,22 @@ async function runInitialIfEmpty(): Promise<void> {
           console.log(`[top-clans cron] ${region}/ratings seeded: ${n} rows`);
         } catch (err) {
           console.error(`[top-clans cron] ${region}/ratings seed failed:`, err);
+        }
+      }
+      // And the 30-day table, then the 30-day top N that is read from it.
+      const month = clanMonthRatingsByRegion[region];
+      const hasMonth = await db
+        .select({ clanId: month.clanId })
+        .from(month)
+        .limit(1);
+      if (hasMonth.length === 0) {
+        console.log(`[top-clans cron] ${region} month ratings empty, seeding`);
+        try {
+          const n = await recomputeClanMonthRatings(region);
+          await recomputeTopClansPeriod(region, TopClansPeriod.Month);
+          console.log(`[top-clans cron] ${region}/month-ratings seeded: ${n} rows`);
+        } catch (err) {
+          console.error(`[top-clans cron] ${region}/month-ratings seed failed:`, err);
         }
       }
       // Likewise seed the stronghold board if it was just added.
@@ -130,6 +147,16 @@ export async function recomputeTopClansPeriod(
 }
 
 async function refreshRegion(region: Region): Promise<void> {
+  // The 30-day table first: the 30-day top N below is read from it.
+  try {
+    const start = Date.now();
+    const n = await recomputeClanMonthRatings(region);
+    console.log(
+      `[top-clans cron] ${region}/month-ratings: ${n} rows in ${Date.now() - start}ms`,
+    );
+  } catch (err) {
+    console.error(`[top-clans cron] ${region}/month-ratings failed:`, err);
+  }
   for (const period of PERIODS) {
     try {
       const start = Date.now();

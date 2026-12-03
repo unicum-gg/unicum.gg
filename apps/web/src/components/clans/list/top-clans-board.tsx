@@ -38,11 +38,14 @@ export function TopClansBoard({
   metric,
   results,
   omitBoard,
+  recent = true,
 }: {
   region: Region;
   metric: RatingMetric;
   results: TopClanByLanguageResult[];
   omitBoard?: ClanBoard;
+  /** Print the 30-day column beside the lifetime figure, see `TopClansList`. */
+  recent?: boolean;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/clans/list/view");
@@ -86,6 +89,7 @@ export function TopClansBoard({
         results={paged}
         metric={metric}
         omitBoard={omitBoard}
+        recent={recent}
         rankOffset={pager.firstShown - 1}
       />
       {pager.total > 0 && <TablePager pager={pager} />}

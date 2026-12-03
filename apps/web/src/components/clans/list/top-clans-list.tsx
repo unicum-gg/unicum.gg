@@ -32,6 +32,7 @@ export function TopClansList({
   metric,
   omitBoard,
   rankOffset = 0,
+  recent = true,
   locale,
 }: {
   region: Region;
@@ -46,6 +47,9 @@ export function TopClansList({
   // Global rank of the first row (the page offset), so paginated pages keep the
   // true leaderboard rank instead of restarting at 1.
   rankOffset?: number;
+  /** Print the 30-day figure beside the lifetime one. Off on the 30-day board,
+   * whose ranking figure already is it. */
+  recent?: boolean;
   locale: string;
 }) {
   const { t } = useTranslation("components/clans/list/top-clans-list");
@@ -84,7 +88,9 @@ export function TopClansList({
               {RATING_METRIC_LABEL[metric]}
             </GlossaryLabel>
           </TableHead>
-          <RecentRatingHead metric={metric} className="hidden sm:table-cell" />
+          {recent && (
+            <RecentRatingHead metric={metric} className="hidden sm:table-cell" />
+          )}
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -143,12 +149,14 @@ export function TopClansList({
               >
                 {numberFormat(locale, INT_FORMAT).format(r.avg_value)}
               </TableCell>
-              <RecentRatingCell
-                metric={metric}
-                value={r.wnx_30d}
-                battles={r.battles_30d}
-                className="hidden sm:table-cell"
-              />
+              {recent && (
+                <RecentRatingCell
+                  metric={metric}
+                  value={r.wnx_30d}
+                  battles={r.battles_30d}
+                  className="hidden sm:table-cell"
+                />
+              )}
             </TableRow>
           );
         })}

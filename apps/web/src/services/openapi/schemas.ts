@@ -717,6 +717,11 @@ export const playersTopQuery = z.object({
   languages: withLanguagesField.optional(),
 });
 
+/** Which clan board's pool the language counts are taken over. */
+export const clanLanguagesQuery = z.object({
+  period: clanPeriodField.optional(),
+});
+
 export const clansTopQuery = z.object({
   period: clanPeriodField.optional(),
   limit: limitField(CLANS_TOP_MAX_LIMIT).optional(),

@@ -8,6 +8,16 @@
     "language": "{region} clans that declared {language} as one of their languages, ranked by {metric} averaged across their tracked members (minimum 25 members with at least 100 battles).",
     "strict": "{region} clans that declared {language} as their only language, ranked by {metric} averaged across their tracked members (minimum 25 members with at least 100 battles)."
   },
+  "intro-period": {
+    "all": "{region} leaderboard, ranked by {metric} over the past 30 days, averaged across the members of each clan with at least 100 battles in that time (minimum 50 members, 15 of them active).",
+    "language": "{region} clans that declared {language} as one of their languages, ranked by {metric} over the past 30 days, averaged across their members with at least 100 battles in that time (minimum 25 members, 15 of them active).",
+    "strict": "{region} clans that declared {language} as their only language, ranked by {metric} over the past 30 days, averaged across their members with at least 100 battles in that time (minimum 25 members, 15 of them active)."
+  },
+  "intro-period-account": {
+    "all": "{region} leaderboard, ranked by the average current {metric} of the members of each clan with at least 100 battles over the past 30 days (minimum 50 members, 15 of them active).",
+    "language": "{region} clans that declared {language} as one of their languages, ranked by the average current {metric} of their members with at least 100 battles over the past 30 days (minimum 25 members, 15 of them active).",
+    "strict": "{region} clans that declared {language} as their only language, ranked by the average current {metric} of their members with at least 100 battles over the past 30 days (minimum 25 members, 15 of them active)."
+  },
   "board": {
     "all": "Top {count} clans by {metric}",
     "language": "Top {count} {language} clans by {metric}",

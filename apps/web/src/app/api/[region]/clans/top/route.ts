@@ -61,14 +61,15 @@ async function GET__perf(
 
   try {
     if (lang || withLanguages) {
-      // Language boards are lifetime WNX rankings scoped to clans declaring
-      // the language (`strict` = the clan declares only that one).
+      // Language boards scope either window to the clans declaring the
+      // language (`strict` = the clan declares only that one).
       const { results, computedAt } = await getTopClansByLanguage(
         region,
         metric,
         lang,
         limit,
         strict,
+        period,
       );
       return jsonResponse(TopClansResponse, {
         results: await attachClanBadges(region, results),
