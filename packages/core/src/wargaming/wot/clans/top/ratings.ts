@@ -17,6 +17,18 @@ import { type Region } from "@unicum.gg/wargaming";
 // 50) while staying lean — no point storing dormant 3-member clans.
 const MIN_RATED = 25;
 
+/**
+ * Career battles a member needs before they count towards a clan's rated
+ * members, the figure every clan board's floor (50 global, 25 per language) is
+ * applied to. A rating exists from the first battle, and a count that took
+ * every account carrying one let a clan clear the floor on a roster of alts
+ * with a handful of games each (34,000 rated EU accounts under ten battles,
+ * measured 2026-12-03). The average itself is unchanged: it is weighted by
+ * battles, so those accounts barely move it, they only stop counting as the
+ * player base the floor is meant to prove.
+ */
+export const CLAN_RATED_MIN_BATTLES = 100;
+
 // Floor the badge rank is computed over: the global board's own eligibility
 // (`MIN_MEMBERS_GLOBAL` in `top/by-language`, applied to both member counts).
 // A badge has to mean "first on the leaderboard you can go and look at", so the
@@ -77,7 +89,7 @@ export async function recomputeClanRatings(region: Region): Promise<number> {
   const perMetric = sql.join(
     RATING_METRICS.map(
       (m) =>
-        sql`COUNT(p.${sql.raw(`"${m}"`)})::int AS ${sql.raw(`${m}_rated`)}, ${avg(m)} AS ${sql.raw(`${m}_avg`)}`,
+        sql`COUNT(p.${sql.raw(`"${m}"`)}) FILTER (WHERE p.battles >= ${CLAN_RATED_MIN_BATTLES})::int AS ${sql.raw(`${m}_rated`)}, ${avg(m)} AS ${sql.raw(`${m}_avg`)}`,
     ),
     sql`, `,
   );

@@ -9,6 +9,7 @@ import {
 } from "@unicum.gg/core/wargaming/wot/players/top";
 import { type Region } from "@unicum.gg/wargaming";
 import { TopClansPeriod } from "./period";
+import { CLAN_RATED_MIN_BATTLES } from "./ratings";
 
 export { TopClansPeriod } from "./period";
 
@@ -78,7 +79,7 @@ async function computeTopClansOverall(
     const col = sql.raw(`p."${VALID_METRIC_COLUMNS[metric]}"`);
     const rated = sql.raw(`"${metric}_rated"`);
     const avg = sql.raw(`"${metric}_avg"`);
-    return sql`COUNT(${col})::int AS ${rated},
+    return sql`COUNT(${col}) FILTER (WHERE p.battles >= ${CLAN_RATED_MIN_BATTLES})::int AS ${rated},
       (
         SUM(${col}::float8 * cm.overall_battles)
           FILTER (WHERE ${col} IS NOT NULL AND cm.overall_battles > 0)

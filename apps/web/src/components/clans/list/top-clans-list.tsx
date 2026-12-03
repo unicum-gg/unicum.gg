@@ -4,6 +4,7 @@ import { ClanName } from "@/components/entity/clan-name";
 import { clanIdentityFromRow } from "@/components/entity/clan-identity";
 import { LanguageFlags } from "@/components/language-flags";
 import { RankMedal } from "@/components/rank-medal";
+import { RecentRatingCell, RecentRatingHead } from "@/components/players/list/recent-rating";
 import { ClanBoard, RatingMetric, RATING_METRIC_LABEL, RATING_COLOR_CLASS, winrateColor, ratingColorClass, LanguageSource } from "@unicum.gg/shared";
 import {
   Table,
@@ -76,11 +77,14 @@ export function TopClansList({
           <TableHead className="hidden w-24 text-right! tabular-nums sm:table-cell">
             <GlossaryLabel>{t("wr")}</GlossaryLabel>
           </TableHead>
-          <TableHead className="w-24 text-right!">
+          {/* The 30-day column is hidden on a phone, so the rating is the
+              last cell there and takes the row's edge padding itself. */}
+          <TableHead className="w-24 text-right! max-sm:pr-4!">
             <GlossaryLabel label={RATING_METRIC_LABEL[metric]}>
               {RATING_METRIC_LABEL[metric]}
             </GlossaryLabel>
           </TableHead>
+          <RecentRatingHead metric={metric} className="hidden sm:table-cell" />
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -133,12 +137,18 @@ export function TopClansList({
               </TableCell>
               <TableCell
                 className={cn(
-                  "text-right font-semibold tabular-nums",
+                  "text-right font-semibold tabular-nums max-sm:pr-4!",
                   colorFor(r.avg_value),
                 )}
               >
                 {numberFormat(locale, INT_FORMAT).format(r.avg_value)}
               </TableCell>
+              <RecentRatingCell
+                metric={metric}
+                value={r.wnx_30d}
+                battles={r.battles_30d}
+                className="hidden sm:table-cell"
+              />
             </TableRow>
           );
         })}

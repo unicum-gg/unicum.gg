@@ -1,6 +1,6 @@
 {
   "description": {
-    "overall": "Showing top {region} clans with more than 50 members with battles, ranked by average {metric}.",
+    "overall": "Showing top {region} clans with more than 50 members with at least 100 battles, ranked by average {metric}.",
     "month": "Showing top {region} clans with more than 50 members with battles, ranked by {metric} over the past 30 days (min. 15 active).",
     "month-account": "Showing top {region} clans with more than 50 members with battles, ranked by the average {metric} of the members active over the past 30 days (min. 15 active)."
   },
