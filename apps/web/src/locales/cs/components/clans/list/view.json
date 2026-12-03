@@ -8,6 +8,16 @@
     "language": "Žebříček klanů v regionu {region} s jazykem {language} mezi deklarovanými jazyky, hodnocený podle průměru {metric} napříč sledovanými členy, s minimem 25 členů s alespoň 100 bitvami.",
     "strict": "Žebříček klanů v regionu {region} s jazykem {language} jako jediným deklarovaným jazykem, hodnocený podle průměru {metric} napříč sledovanými členy, s minimem 25 členů s alespoň 100 bitvami."
   },
+  "intro-period": {
+    "all": "{region} žebříček, hodnocený podle {metric} za minulých 30 dní, s průměrem napříč členy každého klanu s alespoň 100 bitvami za tento čas (minimum 50 členů, z nichž 15 aktivních).",
+    "language": "Klany regionu {region} s jazykem {language} deklarovaným jako jeden z jejich jazyků, hodnocené podle {metric} za minulých 30 dní, s průměrem napříč jejich členy s alespoň 100 bitvami za tento čas (minimum 25 členů, z nichž 15 aktivních).",
+    "strict": "Klany regionu {region} s jazykem {language} deklarovaným jako jejich jediný jazyk, hodnocené podle {metric} za minulých 30 dní, s průměrem napříč jejich členy s alespoň 100 bitvami za tento čas (minimum 25 členů, z nichž 15 aktivních)."
+  },
+  "intro-period-account": {
+    "all": "{region} žebříček, hodnocený podle aktuálního {metric} jako průměr členů každého klanu s alespoň 100 bitvami za minulých 30 dní (minimum 50 členů, z nichž 15 aktivních).",
+    "language": "Klany regionu {region} s jazykem {language} deklarovaným jako jeden z jejich jazyků, hodnocené podle aktuálního {metric} jako průměr jejich členů s alespoň 100 bitvami za minulých 30 dní (minimum 25 členů, z nichž 15 aktivních).",
+    "strict": "Klany regionu {region} s jazykem {language} deklarovaným jako jejich jediný jazyk, hodnocené podle aktuálního {metric} jako průměr jejich členů s alespoň 100 bitvami za minulých 30 dní (minimum 25 členů, z nichž 15 aktivních)."
+  },
   "board": {
     "all": "Top {count} klanů podle {metric}",
     "language": "Top {count} klanů ({language}) podle {metric}",

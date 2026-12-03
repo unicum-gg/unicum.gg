@@ -8,6 +8,16 @@
     "language": "{region} mga klano na idineklarang isa sa kanilang mga wika ang {language}, ranked ayon sa {metric} na karaniwan sa lahat ng kanilang sinusubaybayang mga miyembro (pinakamababa na 25 mga miyembro na may hindi bababa sa 100 mga laban).",
     "strict": "{region} mga klano na may {language} bilang kanilang idineklarang tanging wika, ranked ayon sa {metric} na karaniwan sa lahat ng kanilang sinusubaybayang mga miyembro (pinakamababa na 25 mga miyembro na may hindi bababa sa 100 mga laban)."
   },
+  "intro-period": {
+    "all": "Talaan ng ranggo para sa rehiyon {region}, ranked ayon sa {metric} sa nakaraang 30 araw, na karaniwan sa lahat ng mga miyembro ng bawat klano na may hindi bababa sa 100 mga laban sa oras na iyon (pinakamababa na 50 mga miyembro, 15 sa mga ito ay aktibo).",
+    "language": "Mga clan sa rehiyon {region} na idineklarang isa sa kanilang mga wika ang {language}, ranked ayon sa {metric} sa nakaraang 30 araw, na karaniwan sa lahat ng mga miyembro na may hindi bababa sa 100 mga laban sa oras na iyon (pinakamababa na 25 mga miyembro, 15 sa mga ito ay aktibo).",
+    "strict": "Mga clan sa rehiyon {region} na idineklarang ang {language} lamang ang kanilang wika, ranked ayon sa {metric} sa nakaraang 30 araw, na karaniwan sa lahat ng mga miyembro na may hindi bababa sa 100 mga laban sa oras na iyon (pinakamababa na 25 mga miyembro, 15 sa mga ito ay aktibo)."
+  },
+  "intro-period-account": {
+    "all": "Talaan ng ranggo para sa rehiyon {region}, ranked ayon sa kasalukuyang {metric} na karaniwan sa mga miyembro ng bawat klano na may hindi bababa sa 100 mga laban sa nakaraang 30 araw (pinakamababa na 50 mga miyembro, 15 sa mga ito ay aktibo).",
+    "language": "Mga clan sa rehiyon {region} na idineklarang isa sa kanilang mga wika ang {language}, ranked ayon sa kasalukuyang {metric} na karaniwan sa kanilang mga miyembro na may hindi bababa sa 100 mga laban sa nakaraang 30 araw (pinakamababa na 25 mga miyembro, 15 sa mga ito ay aktibo).",
+    "strict": "Mga clan sa rehiyon {region} na idineklarang ang {language} lamang ang kanilang wika, ranked ayon sa kasalukuyang {metric} na karaniwan sa kanilang mga miyembro na may hindi bababa sa 100 mga laban sa nakaraang 30 araw (pinakamababa na 25 mga miyembro, 15 sa mga ito ay aktibo)."
+  },
   "board": {
     "all": "Nangungunang {count} clan ayon sa {metric}",
     "language": "Nangungunang {count} clan ({language}) ayon sa {metric}",

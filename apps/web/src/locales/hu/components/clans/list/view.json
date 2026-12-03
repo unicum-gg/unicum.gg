@@ -8,6 +8,16 @@
     "language": "{region} klánok, amelyeknél {language} a megadott nyelvek egyike, a követett tagok körében számított átlagos {metric} alapján rangsorolva (minimum 25 tag, legalább 100 csatával).",
     "strict": "{region} klánok, amelyeknél {language} az egyetlen megadott nyelv, a követett tagok körében számított átlagos {metric} alapján rangsorolva (minimum 25 tag, legalább 100 csatával)."
   },
+  "intro-period": {
+    "all": "{region} ranglista, a múltbeli 30 nap során mért {metric} szerint rangsorolva, az egyes klánok azon tagjai között átlagolva, akik ez idő alatt legalább 100 csatát vívtak (minimum 50 tag, közülük 15 aktív).",
+    "language": "{language} nyelvet egyik nyelvükként megadott {region} klánok, a múltbeli 30 nap során mért {metric} szerint rangsorolva, azon tagjaik között átlagolva, akik ez idő alatt legalább 100 csatát vívtak (minimum 25 tag, közülük 15 aktív).",
+    "strict": "{language} nyelvet egyetlen nyelvükként megadott {region} klánok, a múltbeli 30 nap során mért {metric} szerint rangsorolva, azon tagjaik között átlagolva, akik ez idő alatt legalább 100 csatát vívtak (minimum 25 tag, közülük 15 aktív)."
+  },
+  "intro-period-account": {
+    "all": "{region} ranglista, az egyes klánok azon tagjainak átlagos jelenlegi {metric} értéke alapján rangsorolva, akik a múltbeli 30 nap során legalább 100 csatát vívtak (minimum 50 tag, közülük 15 aktív).",
+    "language": "{language} nyelvet egyik nyelvükként megadott {region} klánok, tagjaik átlagos jelenlegi {metric} értéke alapján rangsorolva, azon tagok esetében, akik a múltbeli 30 nap során legalább 100 csatát vívtak (minimum 25 tag, közülük 15 aktív).",
+    "strict": "{language} nyelvet egyetlen nyelvükként megadott {region} klánok, tagjaik átlagos jelenlegi {metric} értéke alapján rangsorolva, azon tagok esetében, akik a múltbeli 30 nap során legalább 100 csatát vívtak (minimum 25 tag, közülük 15 aktív)."
+  },
   "board": {
     "all": "Top {count} klán {metric} alapján",
     "language": "Top {count} klán ({language}) {metric} alapján",

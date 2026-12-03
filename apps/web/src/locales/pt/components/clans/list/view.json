@@ -8,6 +8,16 @@
     "language": "Clãs de {region} que têm {language} declarado como um de seus idiomas, em ordem classificatória por {metric} médio em toda a parte entre seus membros rastreados, com mínimo de 25 membros com pelo menos 100 batalhas.",
     "strict": "Clãs de {region} que têm {language} declarado como seu único idioma, em ordem classificatória por {metric} médio em toda a parte entre seus membros rastreados, com mínimo de 25 membros com pelo menos 100 batalhas."
   },
+  "intro-period": {
+    "all": "Classificação de {region}, em formato classificatório por {metric} ao longo dos 30 dias passados, com valor médio calculado em toda a parte dos membros de cada clã com pelo menos 100 batalhas nesse tempo, com mínimo de 50 membros, 15 em estado ativo.",
+    "language": "Clãs de {region} que têm {language} declarado como um de seus idiomas, em formato classificatório por {metric} ao longo dos 30 dias passados, com valor médio calculado em toda a parte de seus membros com pelo menos 100 batalhas nesse tempo, com mínimo de 25 membros, 15 em estado ativo.",
+    "strict": "Clãs de {region} que têm {language} declarado como seu único idioma, em formato classificatório por {metric} ao longo dos 30 dias passados, com valor médio calculado em toda a parte de seus membros com pelo menos 100 batalhas nesse tempo, com mínimo de 25 membros, 15 em estado ativo."
+  },
+  "intro-period-account": {
+    "all": "Classificação de {region}, em formato classificatório por {metric}, com valor médio atual dos membros de cada clã com pelo menos 100 batalhas ao longo dos 30 dias passados, com mínimo de 50 membros, 15 em estado ativo.",
+    "language": "Clãs de {region} que têm {language} declarado como um de seus idiomas, em formato classificatório por {metric}, com valor médio atual de seus membros com pelo menos 100 batalhas ao longo dos 30 dias passados, com mínimo de 25 membros, 15 em estado ativo.",
+    "strict": "Clãs de {region} que têm {language} declarado como seu único idioma, em formato classificatório por {metric}, com valor médio atual de seus membros com pelo menos 100 batalhas ao longo dos 30 dias passados, com mínimo de 25 membros, 15 em estado ativo."
+  },
   "board": {
     "all": "Top {count} clãs por {metric}",
     "language": "Top {count} clãs ({language}) por {metric}",

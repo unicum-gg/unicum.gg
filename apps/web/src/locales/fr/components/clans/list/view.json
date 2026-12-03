@@ -8,6 +8,16 @@
     "language": "Clans de {region} ayant déclaré {language} parmi leurs langues, classés selon la moyenne de {metric} calculée sur leurs membres suivis (minimum de 25 membres ayant au moins 100 batailles).",
     "strict": "Clans de {region} ayant déclaré {language} comme seule langue, classés selon la moyenne de {metric} calculée sur leurs membres suivis (minimum de 25 membres ayant au moins 100 batailles)."
   },
+  "intro-period": {
+    "all": "Classement {region}, classé selon {metric} sur les 30 derniers jours, avec une moyenne calculée sur les membres de chaque clan ayant disputé au moins 100 batailles pendant ces 30 jours, avec un minimum de 50 membres, dont 15 actifs.",
+    "language": "Clans de {region} ayant déclaré {language} comme l’une de leurs langues, classés selon {metric} sur les 30 derniers jours, avec une moyenne calculée sur leurs membres ayant disputé au moins 100 batailles pendant ces 30 jours, avec un minimum de 25 membres, dont 15 actifs.",
+    "strict": "Clans de {region} ayant déclaré {language} comme leur seule langue, classés selon {metric} sur les 30 derniers jours, avec une moyenne calculée sur leurs membres ayant disputé au moins 100 batailles pendant ces 30 jours, avec un minimum de 25 membres, dont 15 actifs."
+  },
+  "intro-period-account": {
+    "all": "Classement {region}, classé selon la moyenne actuelle de {metric} chez les membres de chaque clan ayant disputé au moins 100 batailles au cours des 30 derniers jours, avec un minimum de 50 membres, dont 15 actifs.",
+    "language": "Clans de {region} ayant déclaré {language} comme l’une de leurs langues, classés selon la moyenne actuelle de {metric} chez leurs membres ayant disputé au moins 100 batailles au cours des 30 derniers jours, avec un minimum de 25 membres, dont 15 actifs.",
+    "strict": "Clans de {region} ayant déclaré {language} comme leur seule langue, classés selon la moyenne actuelle de {metric} chez leurs membres ayant disputé au moins 100 batailles au cours des 30 derniers jours, avec un minimum de 25 membres, dont 15 actifs."
+  },
   "board": {
     "all": "Top {count} des clans en {metric}",
     "language": "Top {count} des clans ({language}) en {metric}",

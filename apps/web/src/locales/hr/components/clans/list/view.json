@@ -8,6 +8,8 @@
     "language": "Klanovi regije {region} koji su {language} deklarirano naveli kao jedan od svojih jezika, rangirani prema prosjeku {metric} izračunatom diljem praćenih članova (minimum 25 članova s najmanje 100 bitaka).",
     "strict": "Klanovi regije {region} koji su {language} deklarirano naveli kao svoj jedini jezik, rangirani prema prosjeku {metric} izračunatom diljem praćenih članova (minimum 25 članova s najmanje 100 bitaka)."
   },
+  "intro-period": {},
+  "intro-period-account": {},
   "board": {
     "all": "Top {count} klanova prema {metric}",
     "language": "Top {count} klanova ({language}) prema {metric}",

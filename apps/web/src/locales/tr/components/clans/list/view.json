@@ -8,6 +8,16 @@
     "language": "Dillerinden biri olarak {language} belirtilen {region} klanları, takip edilen üyeleri genelinde ortalaması alınan {metric} değerine göre dereceli, minimum 25 üyesi bulunan ve en az 100 savaş yapmış klanlar.",
     "strict": "Tek dilleri olarak {language} belirtilen {region} klanları, takip edilen üyeleri genelinde ortalaması alınan {metric} değerine göre dereceli, minimum 25 üyesi bulunan ve en az 100 savaş yapmış klanlar."
   },
+  "intro-period": {
+    "all": "{region} liderlik tablosu, son 30 günde {metric} değerine göre dereceli, her klanın bu sürede en az 100 savaş yapmış üyeleri genelinde ortalaması alınarak, minimum 50 üye, bunların 15’i aktif.",
+    "language": "{region} klanları, {language} dilini dillerinden biri olarak belirten, son 30 günde {metric} değerine göre dereceli, bu sürede en az 100 savaş yapmış üyeleri genelinde ortalaması alınarak, minimum 25 üye, bunların 15’i aktif.",
+    "strict": "{region} klanları, {language} dilini tek dilleri olarak belirten, son 30 günde {metric} değerine göre dereceli, bu sürede en az 100 savaş yapmış üyeleri genelinde ortalaması alınarak, minimum 25 üye, bunların 15’i aktif."
+  },
+  "intro-period-account": {
+    "all": "{region} liderlik tablosu, son 30 günde en az 100 savaş yapmış her klanın üyelerinin mevcut {metric} değerinin ortalamasına göre dereceli, minimum 50 üye, bunların 15’i aktif.",
+    "language": "{region} klanları, {language} dilini dillerinden biri olarak belirten, son 30 günde en az 100 savaş yapmış üyelerinin mevcut {metric} değerinin ortalamasına göre dereceli, minimum 25 üye, bunların 15’i aktif.",
+    "strict": "{region} klanları, {language} dilini tek dilleri olarak belirten, son 30 günde en az 100 savaş yapmış üyelerinin mevcut {metric} değerinin ortalamasına göre dereceli, minimum 25 üye, bunların 15’i aktif."
+  },
   "board": {
     "all": "{metric} değerine göre en iyi {count} klan",
     "language": "{metric} değerine göre en iyi {count} klan ({language})",

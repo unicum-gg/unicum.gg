@@ -8,6 +8,16 @@
     "language": "Clan della regione {region} che hanno dichiarato {language} come una delle loro lingue, classificati in base alla media di {metric} calcolata attraverso i membri monitorati (minimo 25 membri con almeno 100 battaglie).",
     "strict": "Clan della regione {region} che hanno dichiarato {language} come loro unica lingua, classificati in base alla media di {metric} calcolata attraverso i membri monitorati (minimo 25 membri con almeno 100 battaglie)."
   },
+  "intro-period": {
+    "all": "Classifica di {region}, classificata in base a {metric} negli ultimi 30 giorni, con la media calcolata sui membri di ogni clan con almeno 100 battaglie in quel periodo (minimo 50 membri, 15 dei quali attivi).",
+    "language": "Clan di {region} che hanno dichiarato {language} come una delle loro lingue, classificati in base a {metric} negli ultimi 30 giorni, con la media calcolata sui loro membri con almeno 100 battaglie in quel periodo (minimo 25 membri, 15 dei quali attivi).",
+    "strict": "Clan di {region} che hanno dichiarato {language} come loro unica lingua, classificati in base a {metric} negli ultimi 30 giorni, con la media calcolata sui loro membri con almeno 100 battaglie in quel periodo (minimo 25 membri, 15 dei quali attivi)."
+  },
+  "intro-period-account": {
+    "all": "Classifica di {region}, classificata in base alla media attuale di {metric} dei membri di ogni clan con almeno 100 battaglie negli ultimi 30 giorni (minimo 50 membri, 15 dei quali attivi).",
+    "language": "Clan di {region} che hanno dichiarato {language} come una delle loro lingue, classificati in base alla media attuale di {metric} dei loro membri con almeno 100 battaglie negli ultimi 30 giorni (minimo 25 membri, 15 dei quali attivi).",
+    "strict": "Clan di {region} che hanno dichiarato {language} come loro unica lingua, classificati in base alla media attuale di {metric} dei loro membri con almeno 100 battaglie negli ultimi 30 giorni (minimo 25 membri, 15 dei quali attivi)."
+  },
   "board": {
     "all": "Top {count} clan per {metric}",
     "language": "Top {count} clan ({language}) per {metric}",

@@ -8,6 +8,16 @@
     "language": "{region} klanai, deklaravę {language} kaip vieną iš savo kalbų, reitinguojami pagal {metric} vidurkį, apskaičiuotą visoje jų stebimų narių grupėje (minimumas 25 narių, turinčių bent 100 mūšių).",
     "strict": "{region} klanai, deklaravę {language} kaip vienintelę savo kalbą, reitinguojami pagal {metric} vidurkį, apskaičiuotą visoje jų stebimų narių grupėje (minimumas 25 narių, turinčių bent 100 mūšių)."
   },
+  "intro-period": {
+    "all": "{region} lyderių lentelė, reitinguojama pagal {metric} per praėjusias 30 dienų, apskaičiuojant kiekvieno klano narių, per tą laiką sužaidusių bent 100 mūšių, vidurkį (minimumas: 50 narių, iš jų 15 aktyvūs).",
+    "language": "{region} klanai, deklaravę {language} kaip vieną iš savo kalbų, reitinguojami pagal {metric} per praėjusias 30 dienų, apskaičiuojant jų narių, per tą laiką sužaidusių bent 100 mūšių, vidurkį (minimumas: 25 nariai, iš jų 15 aktyvūs).",
+    "strict": "{region} klanai, deklaravę {language} kaip vienintelę savo kalbą, reitinguojami pagal {metric} per praėjusias 30 dienų, apskaičiuojant jų narių, per tą laiką sužaidusių bent 100 mūšių, vidurkį (minimumas: 25 nariai, iš jų 15 aktyvūs)."
+  },
+  "intro-period-account": {
+    "all": "{region} lyderių lentelė, reitinguojama pagal kiekvieno klano narių dabartinio {metric} vidurkį, kai nariai per praėjusias 30 dienų yra sužaidę bent 100 mūšių (minimumas: 50 narių, iš jų 15 aktyvūs).",
+    "language": "{region} klanai, deklaravę {language} kaip vieną iš savo kalbų, reitinguojami pagal jų narių dabartinio {metric} vidurkį, kai nariai per praėjusias 30 dienų yra sužaidę bent 100 mūšių (minimumas: 25 nariai, iš jų 15 aktyvūs).",
+    "strict": "{region} klanai, deklaravę {language} kaip vienintelę savo kalbą, reitinguojami pagal jų narių dabartinio {metric} vidurkį, kai nariai per praėjusias 30 dienų yra sužaidę bent 100 mūšių (minimumas: 25 nariai, iš jų 15 aktyvūs)."
+  },
   "board": {
     "all": "Top {count} klanų pagal {metric}",
     "language": "Top {count} klanų ({language}) pagal {metric}",

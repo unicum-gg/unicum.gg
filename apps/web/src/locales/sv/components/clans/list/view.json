@@ -8,6 +8,16 @@
     "language": "{region} klaner som angav {language} som ett av sina språk, rankade efter {metric}, med genomsnittet beräknat över deras spårade medlemmar, minimum 25 medlemmar med minst 100 strider.",
     "strict": "{region} klaner som angav {language} som sitt enda språk, rankade efter {metric}, med genomsnittet beräknat över deras spårade medlemmar, minimum 25 medlemmar med minst 100 strider."
   },
+  "intro-period": {
+    "all": "{region} topplista, rankad efter {metric} under tidigare 30 dagar, som genomsnitt över medlemmarna i varje klan med minst 100 strider under den tiden (minimum 50 medlemmar, 15 av dem med statusen aktiv).",
+    "language": "{region} klaner med {language} angivet som ett av sina språk, rankade efter {metric} under tidigare 30 dagar, som genomsnitt över deras medlemmar med minst 100 strider under den tiden (minimum 25 medlemmar, 15 av dem med statusen aktiv).",
+    "strict": "{region} klaner med {language} angivet som sitt enda språk, rankade efter {metric} under tidigare 30 dagar, som genomsnitt över deras medlemmar med minst 100 strider under den tiden (minimum 25 medlemmar, 15 av dem med statusen aktiv)."
+  },
+  "intro-period-account": {
+    "all": "{region} topplista, rankad efter genomsnittet av medlemmarnas aktuella {metric}, där medlemmarna har minst 100 strider under tidigare 30 dagar (minimum 50 medlemmar, 15 av dem med statusen aktiv).",
+    "language": "{region} klaner med {language} angivet som ett av sina språk, rankade efter genomsnittet av medlemmarnas aktuella {metric}, där medlemmarna har minst 100 strider under tidigare 30 dagar (minimum 25 medlemmar, 15 av dem med statusen aktiv).",
+    "strict": "{region} klaner med {language} angivet som sitt enda språk, rankade efter genomsnittet av medlemmarnas aktuella {metric}, där medlemmarna har minst 100 strider under tidigare 30 dagar (minimum 25 medlemmar, 15 av dem med statusen aktiv)."
+  },
   "board": {
     "all": "Topp {count} klaner efter {metric}",
     "language": "Topp {count} klaner ({language}) efter {metric}",

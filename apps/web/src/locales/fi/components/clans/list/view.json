@@ -8,6 +8,16 @@
     "language": "{region}-klaanit, jotka ovat ilmoittaneet {language} yhdeksi kielistään, rankattu seurattujen jäsenten {metric}-keskiarvon mukaan (vähintään 25 jäsentä, joilla on vähintään 100 taistelua).",
     "strict": "{region}-klaanit, joiden ainoaksi kieleksi on ilmoitettu {language}, rankattu seurattujen jäsenten {metric}-keskiarvon mukaan (vähintään 25 jäsentä, joilla on vähintään 100 taistelua)."
   },
+  "intro-period": {
+    "all": "Alueen {region} tulostaulukko, rankattu {metric}-mittarin perusteella aiempien 30 päivän ajalta, kunkin klaanin vähintään 100 taistelua tuona aikana pelanneiden jäsenten keskiarvon mukaan (vähimmäismäärä 50 jäsentä, joista 15 aktiivisia).",
+    "language": "Alueen {region} klaanit, jotka ovat ilmoittaneet {language} yhdeksi kielistään, rankattu {metric}-mittarin perusteella aiempien 30 päivän ajalta, vähintään 100 taistelua tuona aikana pelanneiden jäsentensä keskiarvon mukaan (vähimmäismäärä 25 jäsentä, joista 15 aktiivisia).",
+    "strict": "Alueen {region} klaanit, jotka ovat ilmoittaneet {language} ainoaksi kielekseen, rankattu {metric}-mittarin perusteella aiempien 30 päivän ajalta, vähintään 100 taistelua tuona aikana pelanneiden jäsentensä keskiarvon mukaan (vähimmäismäärä 25 jäsentä, joista 15 aktiivisia)."
+  },
+  "intro-period-account": {
+    "all": "Alueen {region} tulostaulukko, rankattu kunkin klaanin vähintään 100 taistelua aiempien 30 päivän aikana pelanneiden jäsenten nykyisen {metric}-mittarin arvon keskiarvon perusteella (vähimmäismäärä 50 jäsentä, joista 15 aktiivisia).",
+    "language": "Alueen {region} klaanit, jotka ovat ilmoittaneet {language} yhdeksi kielistään, rankattu vähintään 100 taistelua aiempien 30 päivän aikana pelanneiden jäsentensä nykyisen {metric}-mittarin arvon keskiarvon perusteella (vähimmäismäärä 25 jäsentä, joista 15 aktiivisia).",
+    "strict": "Alueen {region} klaanit, jotka ovat ilmoittaneet {language} ainoaksi kielekseen, rankattu vähintään 100 taistelua aiempien 30 päivän aikana pelanneiden jäsentensä nykyisen {metric}-mittarin arvon keskiarvon perusteella (vähimmäismäärä 25 jäsentä, joista 15 aktiivisia)."
+  },
   "board": {
     "all": "Top {count} klaania mittarilla {metric}",
     "language": "Top {count} klaania ({language}) mittarilla {metric}",

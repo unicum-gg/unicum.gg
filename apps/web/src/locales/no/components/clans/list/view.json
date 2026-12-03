@@ -8,6 +8,16 @@
     "language": "Klaner i {region} som har erklært {language} som ett av språkene sine, rangert etter gjennomsnittet for {metric} på tvers av de sporede medlemmene (minimum 25 medlemmer med minst 100 kamper).",
     "strict": "Klaner i {region} som har erklært {language} som sitt eneste språk, rangert etter gjennomsnittet for {metric} på tvers av de sporede medlemmene (minimum 25 medlemmer med minst 100 kamper)."
   },
+  "intro-period": {
+    "all": "Rangering for {region}, rangert etter {metric} i løpet av de tidligere 30 dager, beregnet som gjennomsnittet på tvers av medlemmene i hver klan med minst 100 kamper i denne tiden, minimum 50 medlemmer, hvorav 15 er aktive.",
+    "language": "Klaner i {region} som har erklært {language} som ett av språkene sine, rangert etter {metric} i løpet av de tidligere 30 dager, beregnet som gjennomsnittet på tvers av medlemmene med minst 100 kamper i denne tiden, minimum 25 medlemmer, hvorav 15 er aktive.",
+    "strict": "Klaner i {region} som har erklært {language} som sitt eneste språk, rangert etter {metric} i løpet av de tidligere 30 dager, beregnet som gjennomsnittet på tvers av medlemmene med minst 100 kamper i denne tiden, minimum 25 medlemmer, hvorav 15 er aktive."
+  },
+  "intro-period-account": {
+    "all": "Rangering for {region}, rangert etter gjennomsnittlig nåværende {metric} blant medlemmene i hver klan med minst 100 kamper i løpet av de tidligere 30 dager, minimum 50 medlemmer, hvorav 15 er aktive.",
+    "language": "Klaner i {region} som har erklært {language} som ett av språkene sine, rangert etter gjennomsnittlig nåværende {metric} blant medlemmene med minst 100 kamper i løpet av de tidligere 30 dager, minimum 25 medlemmer, hvorav 15 er aktive.",
+    "strict": "Klaner i {region} som har erklært {language} som sitt eneste språk, rangert etter gjennomsnittlig nåværende {metric} blant medlemmene med minst 100 kamper i løpet av de tidligere 30 dager, minimum 25 medlemmer, hvorav 15 er aktive."
+  },
   "board": {
     "all": "Topp {count} klaner etter {metric}",
     "language": "Topp {count} klaner ({language}) etter {metric}",

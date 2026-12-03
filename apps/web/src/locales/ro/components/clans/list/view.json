@@ -8,6 +8,16 @@
     "language": "Clanuri din {region} care au declarat {language} drept una dintre limbile lor, clasate după {metric}, cu media calculată în toate clanurile pe baza membrilor urmăriți, minim 25 de membri cu cel puțin 100 de bătălii.",
     "strict": "Clanuri din {region} care au declarat {language} drept singura lor limbă, clasate după {metric}, cu media calculată în toate clanurile pe baza membrilor urmăriți, minim 25 de membri cu cel puțin 100 de bătălii."
   },
+  "intro-period": {
+    "all": "Clasament pentru {region}, clasat după {metric} în ultimele 30 de zile, cu media calculată pentru membrii fiecărui clan cu cel puțin 100 de bătălii în acest timp (minim 50 de membri, 15 dintre ei cu statut activ).",
+    "language": "Clanuri din {region} care au declarat {language} drept una dintre limbile lor, clasate după {metric} în ultimele 30 de zile, cu media calculată pentru membrii lor cu cel puțin 100 de bătălii în acest timp (minim 25 de membri, 15 dintre ei cu statut activ).",
+    "strict": "Clanuri din {region} care au declarat {language} drept singura lor limbă, clasate după {metric} în ultimele 30 de zile, cu media calculată pentru membrii lor cu cel puțin 100 de bătălii în acest timp (minim 25 de membri, 15 dintre ei cu statut activ)."
+  },
+  "intro-period-account": {
+    "all": "Clasament pentru {region}, clasat după media valorii curente pentru {metric} a membrilor fiecărui clan cu cel puțin 100 de bătălii în ultimele 30 de zile (minim 50 de membri, 15 dintre ei cu statut activ).",
+    "language": "Clanuri din {region} care au declarat {language} drept una dintre limbile lor, clasate după media valorii curente pentru {metric} a membrilor lor cu cel puțin 100 de bătălii în ultimele 30 de zile (minim 25 de membri, 15 dintre ei cu statut activ).",
+    "strict": "Clanuri din {region} care au declarat {language} drept singura lor limbă, clasate după media valorii curente pentru {metric} a membrilor lor cu cel puțin 100 de bătălii în ultimele 30 de zile (minim 25 de membri, 15 dintre ei cu statut activ)."
+  },
   "board": {
     "all": "Top {count} clanuri după {metric}",
     "language": "Top {count} clanuri ({language}) după {metric}",

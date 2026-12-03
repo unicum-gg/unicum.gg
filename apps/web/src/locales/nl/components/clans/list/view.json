@@ -8,6 +8,16 @@
     "language": "{region}-clans die {language} als een van hun talen hebben opgegeven, gerangschikt op {metric}, gemiddeld over hun gevolgde leden (minimum 25 leden met ten minste 100 gevechten).",
     "strict": "{region}-clans die {language} als hun enige taal hebben opgegeven, gerangschikt op {metric}, gemiddeld over hun gevolgde leden (minimum 25 leden met ten minste 100 gevechten)."
   },
+  "intro-period": {
+    "all": "Klassement voor {region}, gerangschikt op {metric} over de afgelopen 30 dagen, gemiddeld over de leden van elke clan met minstens 100 gevechten in die tijd, minimum 50 leden, van wie 15 actief zijn.",
+    "language": "Clans in {region} die {language} als een van hun talen hebben opgegeven, gerangschikt op {metric} over de afgelopen 30 dagen, gemiddeld over hun leden met minstens 100 gevechten in die tijd, minimum 25 leden, van wie 15 actief zijn.",
+    "strict": "Clans in {region} die {language} als hun enige taal hebben opgegeven, gerangschikt op {metric} over de afgelopen 30 dagen, gemiddeld over hun leden met minstens 100 gevechten in die tijd, minimum 25 leden, van wie 15 actief zijn."
+  },
+  "intro-period-account": {
+    "all": "Klassement voor {region}, gerangschikt op het gemiddelde van de huidige {metric} van de leden van elke clan met minstens 100 gevechten over de afgelopen 30 dagen, minimum 50 leden, van wie 15 actief zijn.",
+    "language": "Clans in {region} die {language} als een van hun talen hebben opgegeven, gerangschikt op het gemiddelde van de huidige {metric} van hun leden met minstens 100 gevechten over de afgelopen 30 dagen, minimum 25 leden, van wie 15 actief zijn.",
+    "strict": "Clans in {region} die {language} als hun enige taal hebben opgegeven, gerangschikt op het gemiddelde van de huidige {metric} van hun leden met minstens 100 gevechten over de afgelopen 30 dagen, minimum 25 leden, van wie 15 actief zijn."
+  },
   "board": {
     "all": "Top {count} clans op basis van {metric}",
     "language": "Top {count} clans ({language}) op basis van {metric}",

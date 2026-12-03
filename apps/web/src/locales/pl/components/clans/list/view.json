@@ -8,6 +8,16 @@
     "language": "Klany z regionu {region}, które zadeklarowały {language} jako jeden ze swoich języków, rankingowe według średniej {metric} w całym gronie śledzonych członków, minimum 25 członków mających co najmniej 100 bitew.",
     "strict": "Klany z regionu {region}, które zadeklarowały {language} jako swój jedyny język, rankingowe według średniej {metric} w całym gronie śledzonych członków, minimum 25 członków mających co najmniej 100 bitew."
   },
+  "intro-period": {
+    "all": "Ranking {region} według {metric} z ostatnich 30 dni, ze średnią obliczoną w całym gronie członków każdego klanu, którzy rozegrali w tym czasie co najmniej 100 bitew (minimum 50 członków, w tym 15 aktywnych).",
+    "language": "Klany w regionie {region}, które zadeklarowały {language} jako jeden ze swoich języków, w rankingu według {metric} z ostatnich 30 dni, ze średnią obliczoną w całym gronie ich członków, którzy rozegrali w tym czasie co najmniej 100 bitew (minimum 25 członków, w tym 15 aktywnych).",
+    "strict": "Klany w regionie {region}, które zadeklarowały {language} jako swój jedyny język, w rankingu według {metric} z ostatnich 30 dni, ze średnią obliczoną w całym gronie ich członków, którzy rozegrali w tym czasie co najmniej 100 bitew (minimum 25 członków, w tym 15 aktywnych)."
+  },
+  "intro-period-account": {
+    "all": "Ranking {region} według średniej obecnej wartości {metric} członków każdego klanu, którzy rozegrali co najmniej 100 bitew w ciągu ostatnich 30 dni (minimum 50 członków, w tym 15 aktywnych).",
+    "language": "Klany w regionie {region}, które zadeklarowały {language} jako jeden ze swoich języków, w rankingu według średniej obecnej wartości {metric} ich członków, którzy rozegrali co najmniej 100 bitew w ciągu ostatnich 30 dni (minimum 25 członków, w tym 15 aktywnych).",
+    "strict": "Klany w regionie {region}, które zadeklarowały {language} jako swój jedyny język, w rankingu według średniej obecnej wartości {metric} ich członków, którzy rozegrali co najmniej 100 bitew w ciągu ostatnich 30 dni (minimum 25 członków, w tym 15 aktywnych)."
+  },
   "board": {
     "all": "Top {count} klanów według {metric}",
     "language": "Top {count} klanów ({language}) według {metric}",

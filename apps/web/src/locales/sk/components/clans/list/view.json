@@ -8,6 +8,16 @@
     "language": "Klany regiónu {region}, ktoré deklarovali {language} ako jeden zo svojich jazykov, hodnotené podľa {metric}, spriemerovaného po ich sledovaných členoch (minimum 25 členov s aspoň 100 bitkami).",
     "strict": "Klany regiónu {region}, ktoré deklarovali {language} ako svoj jediný jazyk, hodnotené podľa {metric}, spriemerovaného po ich sledovaných členoch (minimum 25 členov s aspoň 100 bitkami)."
   },
+  "intro-period": {
+    "all": "Rebríček regiónu {region}, hodnotený podľa {metric} za minulé 30 dni, vypočítaný povprečno po členoch každého klanu, ktorí za tento čas odohrali aspoň 100 bitiek (minimum 50 členov, 15 z nich je aktivno).",
+    "language": "Klany z regiónu {region}, ktoré deklarovali {language} ako jeden zo svojich jazykov, hodnotené podľa {metric} za minulé 30 dni, vypočítané povprečno po členoch, ktorí za tento čas odohrali aspoň 100 bitiek (minimum 25 členov, 15 z nich je aktivno).",
+    "strict": "Klany z regiónu {region}, ktoré deklarovali {language} ako svoj jediný jazyk, hodnotené podľa {metric} za minulé 30 dni, vypočítané povprečno po členoch, ktorí za tento čas odohrali aspoň 100 bitiek (minimum 25 členov, 15 z nich je aktivno)."
+  },
+  "intro-period-account": {
+    "all": "Rebríček regiónu {region}, hodnotený podľa {metric} aktuálne vypočítaného povprečno z hodnôt členov každého klanu, ktorí za minulé 30 dni odohrali aspoň 100 bitiek (minimum 50 členov, 15 z nich je aktivno).",
+    "language": "Klany z regiónu {region}, ktoré deklarovali {language} ako jeden zo svojich jazykov, hodnotené podľa {metric} aktuálne vypočítaného povrečno z hodnôt ich členov, ktorí za minulé 30 dni odohrali aspoň 100 bitiek (minimum 25 členov, 15 z nich je aktivno).",
+    "strict": "Klany z regiónu {region}, ktoré deklarovali {language} ako svoj jediný jazyk, hodnotené podľa {metric} aktuálne vypočítaného povrečno z hodnôt ich členov, ktorí za minulé 30 dni odohrali aspoň 100 bitiek (minimum 25 členov, 15 z nich je aktivno)."
+  },
   "board": {
     "all": "Top {count} klanov podľa {metric}",
     "language": "Top {count} klanov ({language}) podľa {metric}",

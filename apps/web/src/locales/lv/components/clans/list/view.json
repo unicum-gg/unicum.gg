@@ -8,6 +8,16 @@
     "language": "{region} klani, kas deklarējuši {language} kā vienu no savām valodām, ranžēti pēc {metric} vidējā rādītāja visā izsekoto biedru kopumā (minimums 25 biedri ar vismaz 100 kaujām).",
     "strict": "{region} klani, kas deklarējuši {language} kā savu vienīgo valodu, ranžēti pēc {metric} vidējā rādītāja visā izsekoto biedru kopumā (minimums 25 biedri ar vismaz 100 kaujām)."
   },
+  "intro-period": {
+    "all": "{region} līderu saraksts, ranžēts pēc {metric} vidējā rādītāja pēdējo 30 dienu laikā, ņemot vērā katra klana biedrus, kuri šajā laikā aizvadījuši vismaz 100 kaujas (minimums 50 biedri, no kuriem 15 ir aktīvi).",
+    "language": "{region} klani, kas deklarējuši {language} kā vienu no savām valodām, ranžēti pēc {metric} vidējā rādītāja pēdējo 30 dienu laikā, ņemot vērā biedrus, kuri šajā laikā aizvadījuši vismaz 100 kaujas (minimums 25 biedri, no kuriem 15 ir aktīvi).",
+    "strict": "{region} klani, kas deklarējuši {language} kā savu vienīgo valodu, ranžēti pēc {metric} vidējā rādītāja pēdējo 30 dienu laikā, ņemot vērā biedrus, kuri šajā laikā aizvadījuši vismaz 100 kaujas (minimums 25 biedri, no kuriem 15 ir aktīvi)."
+  },
+  "intro-period-account": {
+    "all": "{region} līderu saraksts, ranžēts pēc katra klana biedru pašreizējā {metric} vidējā rādītāja, ja biedri pēdējo 30 dienu laikā aizvadījuši vismaz 100 kaujas (minimums 50 biedri, no kuriem 15 ir aktīvi).",
+    "language": "{region} klani, kas deklarējuši {language} kā vienu no savām valodām, ranžēti pēc savu biedru pašreizējā {metric} vidējā rādītāja, ja biedri pēdējo 30 dienu laikā aizvadījuši vismaz 100 kaujas (minimums 25 biedri, no kuriem 15 ir aktīvi).",
+    "strict": "{region} klani, kas deklarējuši {language} kā savu vienīgo valodu, ranžēti pēc savu biedru pašreizējā {metric} vidējā rādītāja, ja biedri pēdējo 30 dienu laikā aizvadījuši vismaz 100 kaujas (minimums 25 biedri, no kuriem 15 ir aktīvi)."
+  },
   "board": {
     "all": "Top {count} klani pēc {metric}",
     "language": "Top {count} klani ({language}) pēc {metric}",

@@ -8,6 +8,16 @@
     "language": "Các Clan tại {region} đã khai báo {language} là một trong các ngôn ngữ của họ, được xếp hạng theo {metric} trung bình trên khắp các thành viên được theo dõi (tối thiểu 25 thành viên với ít nhất 100 trận đấu).",
     "strict": "Các Clan tại {region} đã khai báo {language} là ngôn ngữ duy nhất của họ, được xếp hạng theo {metric} trung bình trên khắp các thành viên được theo dõi (tối thiểu 25 thành viên với ít nhất 100 trận đấu)."
   },
+  "intro-period": {
+    "all": "Bảng xếp hạng khu vực {region}, được xếp hạng theo {metric} trong 30 ngày trước đây, tính trung bình trên các thành viên của mỗi Clan có ít nhất 100 trận đấu trong thời gian đó, với tối thiểu 50 các thành viên, trong đó 15 đang hoạt động.",
+    "language": "Các Clan ở khu vực {region} đã khai báo {language} là một trong các ngôn ngữ của họ, được xếp hạng theo {metric} trong 30 ngày trước đây, tính trung bình trên các thành viên có ít nhất 100 trận đấu trong thời gian đó, với tối thiểu 25 các thành viên, trong đó 15 đang hoạt động.",
+    "strict": "Các Clan ở khu vực {region} đã khai báo {language} là ngôn ngữ duy nhất của họ, được xếp hạng theo {metric} trong 30 ngày trước đây, tính trung bình trên các thành viên có ít nhất 100 trận đấu trong thời gian đó, với tối thiểu 25 các thành viên, trong đó 15 đang hoạt động."
+  },
+  "intro-period-account": {
+    "all": "Bảng xếp hạng khu vực {region}, được xếp hạng theo {metric} hiện tại trung bình của các thành viên của mỗi Clan có ít nhất 100 trận đấu trong 30 ngày trước đây, với tối thiểu 50 các thành viên, trong đó 15 đang hoạt động.",
+    "language": "Các Clan ở khu vực {region} đã khai báo {language} là một trong các ngôn ngữ của họ, được xếp hạng theo {metric} hiện tại trung bình của các thành viên có ít nhất 100 trận đấu trong 30 ngày trước đây, với tối thiểu 25 các thành viên, trong đó 15 đang hoạt động.",
+    "strict": "Các Clan ở khu vực {region} đã khai báo {language} là ngôn ngữ duy nhất của họ, được xếp hạng theo {metric} hiện tại trung bình của các thành viên có ít nhất 100 trận đấu trong 30 ngày trước đây, với tối thiểu 25 các thành viên, trong đó 15 đang hoạt động."
+  },
   "board": {
     "all": "Top {count} Clan theo {metric}",
     "language": "Top {count} Clan ({language}) theo {metric}",

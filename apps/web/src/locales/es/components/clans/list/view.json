@@ -8,6 +8,16 @@
     "language": "Clanes de {region} que declararon {language} como uno de sus idiomas, clasificados por el promedio de {metric} en todo el conjunto de sus miembros registrados, mínimo 25 miembros con al menos 100 batallas.",
     "strict": "Clanes de {region} que declararon {language} como su único idioma, clasificados por el promedio de {metric} en todo el conjunto de sus miembros registrados, mínimo 25 miembros con al menos 100 batallas."
   },
+  "intro-period": {
+    "all": "Clasificación de {region}, clasificada según {metric} durante los últimos 30 días, con el promedio calculado entre los miembros de cada clan que hayan librado al menos 100 batallas en ese tiempo (mínimo: 50 miembros, 15 de ellos en estado activo).",
+    "language": "Clanes de {region} que han declarado {language} como uno de sus idiomas, clasificados según {metric} durante los últimos 30 días, con el promedio calculado entre sus miembros que hayan librado al menos 100 batallas en ese tiempo (mínimo: 25 miembros, 15 de ellos en estado activo).",
+    "strict": "Clanes de {region} que han declarado {language} como su único idioma, clasificados según {metric} durante los últimos 30 días, con el promedio calculado entre sus miembros que hayan librado al menos 100 batallas en ese tiempo (mínimo: 25 miembros, 15 de ellos en estado activo)."
+  },
+  "intro-period-account": {
+    "all": "Clasificación de {region}, clasificada según el promedio actual de {metric} de los miembros de cada clan que hayan librado al menos 100 batallas durante los últimos 30 días (mínimo: 50 miembros, 15 de ellos en estado activo).",
+    "language": "Clanes de {region} que han declarado {language} como uno de sus idiomas, clasificados según el promedio actual de {metric} de sus miembros que hayan librado al menos 100 batallas durante los últimos 30 días (mínimo: 25 miembros, 15 de ellos en estado activo).",
+    "strict": "Clanes de {region} que han declarado {language} como su único idioma, clasificados según el promedio actual de {metric} de sus miembros que hayan librado al menos 100 batallas durante los últimos 30 días (mínimo: 25 miembros, 15 de ellos en estado activo)."
+  },
   "board": {
     "all": "Top {count} clanes por {metric}",
     "language": "Top {count} clanes ({language}) por {metric}",
