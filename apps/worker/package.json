@@ -25,6 +25,7 @@
     "refresh-vehicles": "tsx --env-file-if-exists=../web/.env.local src/scripts/refresh-vehicles.ts",
     "seed-tournaments": "tsx --env-file-if-exists=../web/.env.local src/scripts/seed-tournaments.ts",
     "seed-clans": "tsx --env-file-if-exists=../web/.env.local src/scripts/seed-clans.ts",
+    "enumerate-clans": "tsx --env-file-if-exists=../web/.env.local src/scripts/enumerate-clans.ts",
     "drain-clan-queue": "tsx --env-file-if-exists=../web/.env.local src/scripts/drain-clan-queue.ts",
     "refresh-players": "tsx --env-file-if-exists=../web/.env.local src/scripts/refresh-players.ts",
     "enumerate-tournaments": "tsx --env-file-if-exists=../web/.env.local src/scripts/enumerate-tournaments.ts",
