@@ -991,6 +991,12 @@ export const clanSummary = z
     name: z.string(),
     // Battle-weighted mean lifetime win rate (0..1) of the roster.
     winrate: z.number().nullable().optional(),
+    // The roster's rating over the last 30 days (members who played inside it,
+    // weighted by their battles there), beside the lifetime value, on the
+    // lifetime leaderboard rows. WNX on a PR or WTR board. Null when no member
+    // played inside the window.
+    wnx_30d: z.number().nullable().optional(),
+    battles_30d: z.number().nullable().optional(),
     badges: z.array(clanRankBadge).optional(),
     // Tournament honours, for the winner's crest beside the tag. Absent rather
     // than zero when the clan has never won one.

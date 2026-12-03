@@ -10,11 +10,12 @@
 // Run once, right after the deploy that ships the table. No Wargaming call: it
 // reads `*_tank_modes`. Resumable from the printed cursor, and re-running is
 // harmless, since a tier already recorded at the same total writes nothing.
+import { RegionCapability } from "@unicum.gg/shared";
 import { numberArg, regionArgs } from "./args";
 import { seedSkirmishTierHistory } from "@unicum.gg/core/players/skirmish-tier-history";
 
 async function main(): Promise<void> {
-  const regions = regionArgs();
+  const regions = regionArgs(RegionCapability.Players);
   const from = numberArg("--from");
   const limit = numberArg("--limit");
   // A cursor is a position in ONE region's `players.id` sequence.

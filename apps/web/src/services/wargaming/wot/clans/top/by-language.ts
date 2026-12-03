@@ -1,8 +1,18 @@
 import { sql } from "drizzle-orm";
-import { type ClanRankBadge, clanRatingsByRegion } from "@unicum.gg/shared";
+import {
+  type ClanRankBadge,
+  type RatingMetric,
+  clanMembersByRegion,
+  clanRatingsByRegion,
+  playersByRegion,
+} from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { type Region } from "@unicum.gg/wargaming";
 import { VALID_METRIC_COLUMNS } from "@unicum.gg/core/wargaming/wot/clans/top";
+import {
+  recentBattlesSql,
+  recentRatingSql,
+} from "@unicum.gg/core/players/recent-rating";
 
 export type TopClanByLanguageResult = {
   clan_id: number;
@@ -16,6 +26,16 @@ export type TopClanByLanguageResult = {
   avg_value: number;
   /** Battle-weighted mean lifetime win rate (0..1) of the roster. */
   winrate: number | null;
+  /**
+   * The roster's rating over the last 30 days, beside the lifetime `avg_value`
+   * the board ranks on: the members who played inside the window, weighted by
+   * the battles each fought there, so a clan's career and the form it is in
+   * today read side by side, as on the players board. WNX on a PR or WTR
+   * board, which have no 30-day figure. Null when no member played inside it.
+   */
+  wnx_30d?: number | null;
+  /** The members' battles behind `wnx_30d`. */
+  battles_30d?: number | null;
   /** Podium positions, attached by the route (see `TopClanResult`). */
   badges?: ClanRankBadge[];
   /** Tournament honours, attached at the API boundary like the badges above.
@@ -68,17 +88,40 @@ export async function getTopClansByLanguage(
       : sql`AND ${language} = ANY(languages)`
     : sql``;
   const minMembers = language ? MIN_MEMBERS_BY_LANGUAGE : MIN_MEMBERS_GLOBAL;
+  // The 30-day figure is not materialized, so the top N are joined back to
+  // their rosters: one primary-key range per clan, as the players board joins
+  // its top N back to `*_players`.
+  const members = clanMembersByRegion[region];
+  const players = playersByRegion[region];
+  const recent = recentRatingSql(metric as RatingMetric, "p");
+  const recentBattles = recentBattlesSql("p");
   const rows = (await db.execute(sql`
     SELECT
-      clan_id, tag, name, color, emblem, languages,
-      members_count, rated_members_count, avg_value, winrate, computed_at
-    FROM ${table}
-    WHERE metric = ${metric}
-      AND members_count >= ${minMembers}
-      AND rated_members_count >= ${minMembers}
-      ${langClause}
-    ORDER BY avg_value DESC NULLS LAST
-    LIMIT ${limit}
+      r.clan_id, r.tag, r.name, r.color, r.emblem, r.languages,
+      r.members_count, r.rated_members_count, r.avg_value, r.winrate, r.computed_at,
+      f.recent, f.recent_battles
+    FROM (
+      SELECT
+        clan_id, tag, name, color, emblem, languages,
+        members_count, rated_members_count, avg_value, winrate, computed_at
+      FROM ${table}
+      WHERE metric = ${metric}
+        AND members_count >= ${minMembers}
+        AND rated_members_count >= ${minMembers}
+        ${langClause}
+      ORDER BY avg_value DESC NULLS LAST
+      LIMIT ${limit}
+    ) r
+    LEFT JOIN LATERAL (
+      SELECT
+        (SUM(${recent}::float8 * ${recentBattles}) FILTER (WHERE ${recent} IS NOT NULL AND ${recentBattles} > 0)
+          / NULLIF(SUM(${recentBattles}) FILTER (WHERE ${recent} IS NOT NULL AND ${recentBattles} > 0), 0))::float8 AS recent,
+        (SUM(${recentBattles}) FILTER (WHERE ${recent} IS NOT NULL AND ${recentBattles} > 0))::int AS recent_battles
+      FROM ${members} cm
+      INNER JOIN ${players} p ON p.account_id = cm.account_id AND p.soft_deleted_at IS NULL
+      WHERE cm.clan_id = r.clan_id
+    ) f ON true
+    ORDER BY r.avg_value DESC NULLS LAST
   `)) as unknown as Array<{
     clan_id: string | number;
     tag: string;
@@ -91,6 +134,8 @@ export async function getTopClansByLanguage(
     avg_value: number | string;
     winrate: number | null;
     computed_at: Date | string;
+    recent: number | string | null;
+    recent_battles: number | null;
   }>;
   const results = rows.map((r) => ({
     clan_id: Number(r.clan_id),
@@ -103,6 +148,8 @@ export async function getTopClansByLanguage(
     rated_members_count: r.rated_members_count,
     avg_value: Number(r.avg_value),
     winrate: r.winrate,
+    wnx_30d: r.recent == null ? null : Number(r.recent),
+    battles_30d: r.recent_battles,
   }));
   // One cron pass rewrites the table in one transaction: the rows share it.
   return {
