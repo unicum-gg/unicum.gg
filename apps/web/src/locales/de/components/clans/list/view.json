@@ -4,9 +4,9 @@
     "language": "Top-Clans mit <accent>{language}</accent> als Sprache"
   },
   "intro": {
-    "all": "Rangliste für {region}, sortiert nach dem durchschnittlichen {metric}-Wert der erfassten Mitglieder jedes Clans (mindestens 50 Mitglieder mit Gefechten).",
-    "language": "Clans aus {region}, die {language} als eine ihrer Sprachen angegeben haben, sortiert nach dem durchschnittlichen {metric}-Wert ihrer erfassten Mitglieder (mindestens 25 Mitglieder mit Gefechten).",
-    "strict": "Clans aus {region}, die {language} als ihre einzige Sprache angegeben haben, sortiert nach dem durchschnittlichen {metric}-Wert ihrer erfassten Mitglieder (mindestens 25 Mitglieder mit Gefechten)."
+    "all": "Rangliste für {region}, gewertet nach dem Durchschnitt von {metric} über die verfolgten Mitglieder jedes Clans (Minimum: 50 Mitglieder mit mindestens 100 Gefechten).",
+    "language": "Clans aus {region}, die {language} als eine ihrer Sprachen angegeben haben, gewertet nach dem Durchschnitt von {metric} über ihre verfolgten Mitglieder (Minimum: 25 Mitglieder mit mindestens 100 Gefechten).",
+    "strict": "Clans aus {region}, die {language} als ihre einzige Sprache angegeben haben, gewertet nach dem Durchschnitt von {metric} über ihre verfolgten Mitglieder (Minimum: 25 Mitglieder mit mindestens 100 Gefechten)."
   },
   "board": {
     "all": "Top {count} Clans nach {metric}",

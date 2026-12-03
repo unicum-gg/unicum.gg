@@ -4,9 +4,9 @@
     "language": "Toppklaner med <accent>{language}</accent> som språk"
   },
   "intro": {
-    "all": "Topplista för {region}, rangordnad efter genomsnittet för {metric} bland de spårade medlemmarna i varje klan (minst 50 medlemmar med strider).",
-    "language": "Klaner i {region} som har angett {language} som ett av sina språk, rangordnade efter genomsnittet för {metric} bland sina spårade medlemmar (minst 25 medlemmar med strider).",
-    "strict": "Klaner i {region} som har angett {language} som sitt enda språk, rangordnade efter genomsnittet för {metric} bland sina spårade medlemmar (minst 25 medlemmar med strider)."
+    "all": "{region} topplista, rankad efter {metric}, med genomsnittet beräknat över de spårade medlemmarna i varje klan, minimum 50 medlemmar med minst 100 strider.",
+    "language": "{region} klaner som angav {language} som ett av sina språk, rankade efter {metric}, med genomsnittet beräknat över deras spårade medlemmar, minimum 25 medlemmar med minst 100 strider.",
+    "strict": "{region} klaner som angav {language} som sitt enda språk, rankade efter {metric}, med genomsnittet beräknat över deras spårade medlemmar, minimum 25 medlemmar med minst 100 strider."
   },
   "board": {
     "all": "Topp {count} klaner efter {metric}",

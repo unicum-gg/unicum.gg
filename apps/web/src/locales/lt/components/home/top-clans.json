@@ -1,6 +1,6 @@
 {
   "description": {
-    "overall": "Rodomi geriausi {region} klanai, turintys daugiau nei 50 narių su mūšiais, reitinguojami pagal vidutinį {metric}.",
+    "overall": "Rodomi geriausi {region} klanai, turintys daugiau nei 50 narių, turinčių bent 100 mūšių, reitinguojami pagal {metric} vidurkį.",
     "month": "Rodomi geriausi {region} klanai, turintys daugiau nei 50 narių su mūšiais, reitinguojami pagal {metric} per praėjusias 30 dienų, mažiausiai 15 aktyvių narių.",
     "month-account": "Rodomi geriausi regiono {region} klanai, turintys daugiau nei 50 narių, dalyvaujančių mūšiuose, reitinguojami pagal per praėjusias 30 dienų aktyvių narių {metric} vidurkį, mažiausiai 15 aktyvių."
   },

@@ -4,9 +4,9 @@
     "language": "상위 <accent>{language}</accent> 클랜"
   },
   "intro": {
-    "all": "{region} 순위표, 각 클랜의 추적된 구성원 전체의 평균 {metric} 기준 랭크, 전투가 있는 구성원 최소 50명.",
-    "language": "{language}을(를) 언어 중 하나로 선언한 {region} 클랜을 추적된 구성원의 평균 {metric} 기준으로 랭크, 전투가 있는 구성원 최소 25명.",
-    "strict": "{language}만을 언어로 선언한 {region} 클랜을 추적된 구성원의 평균 {metric} 기준으로 랭크, 전투가 있는 구성원 최소 25명."
+    "all": "각 클랜의 추적됨 상태인 구성원 전체에서 계산한 평균 {metric}을 기준으로 랭크된 {region} 순위표 (최소 100 전투를 치른 구성원 50명 이상).",
+    "language": "{language}를 언어 중 하나로 선언됨 상태인 {region} 클랜을 추적됨 상태인 구성원들의 평균 {metric}을 기준으로 랭크합니다 (최소 100 전투를 치른 구성원 25명 이상).",
+    "strict": "{language}를 유일한 언어로 선언됨 상태인 {region} 클랜을 추적됨 상태인 구성원들의 평균 {metric}을 기준으로 랭크합니다 (최소 100 전투를 치른 구성원 25명 이상)."
   },
   "board": {
     "all": "{metric} 기준 상위 {count} 클랜",

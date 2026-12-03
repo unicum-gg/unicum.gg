@@ -1,6 +1,6 @@
 {
   "description": {
-    "overall": "Visar de främsta klanerna i {region} med fler än 50 medlemmar som deltagit i strider, rankade efter genomsnittet för {metric}.",
+    "overall": "Visar de bästa klanerna i {region} med fler än 50 medlemmar som har deltagit i minst 100 strider, rankade efter genomsnittlig {metric}.",
     "month": "Visar de främsta klanerna i {region} med fler än 50 medlemmar som deltagit i strider, rankade efter {metric} under de senaste 30 dagarna (minst 15 aktiva).",
     "month-account": "Visar de bästa {region}-klanerna med fler än 50 medlemmar med strider, rankade efter medlemmarnas genomsnittliga {metric} bland de som varit aktiva under de tidigare 30 dagarna, med minst 15 aktiva."
   },

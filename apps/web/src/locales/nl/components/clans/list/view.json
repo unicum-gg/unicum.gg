@@ -4,9 +4,9 @@
     "language": "Top clans met <accent>{language}</accent> als taal"
   },
   "intro": {
-    "all": "{region}-klassement, gerangschikt op basis van {metric}, gemiddeld over de bijgehouden leden van elke clan (minimaal 50 leden die gevechten hebben gespeeld).",
-    "language": "{region}-clans die {language} als een van hun talen hebben opgegeven, gerangschikt op basis van {metric}, gemiddeld over hun bijgehouden leden (minimaal 25 leden die gevechten hebben gespeeld).",
-    "strict": "{region}-clans die {language} als hun enige taal hebben opgegeven, gerangschikt op basis van {metric}, gemiddeld over hun bijgehouden leden (minimaal 25 leden die gevechten hebben gespeeld)."
+    "all": "{region}-klassement, gerangschikt op {metric}, gemiddeld over de gevolgde leden van elke clan (minimum 50 leden met ten minste 100 gevechten).",
+    "language": "{region}-clans die {language} als een van hun talen hebben opgegeven, gerangschikt op {metric}, gemiddeld over hun gevolgde leden (minimum 25 leden met ten minste 100 gevechten).",
+    "strict": "{region}-clans die {language} als hun enige taal hebben opgegeven, gerangschikt op {metric}, gemiddeld over hun gevolgde leden (minimum 25 leden met ten minste 100 gevechten)."
   },
   "board": {
     "all": "Top {count} clans op basis van {metric}",

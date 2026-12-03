@@ -4,9 +4,9 @@
     "language": "Najlepsze klany, język: <accent>{language}</accent>"
   },
   "intro": {
-    "all": "Ranking regionu {region} według wartości wskaźnika {metric} uśrednionej dla monitorowanych członków każdego klanu (co najmniej 50 członków z rozegranymi bitwami).",
-    "language": "Klany z regionu {region}, dla których jednym z zadeklarowanych języków jest {language}, uszeregowane według wartości wskaźnika {metric} uśrednionej dla monitorowanych członków (co najmniej 25 członków z rozegranymi bitwami).",
-    "strict": "Klany z regionu {region}, dla których jedynym zadeklarowanym językiem jest {language}, uszeregowane według wartości wskaźnika {metric} uśrednionej dla monitorowanych członków (co najmniej 25 członków z rozegranymi bitwami)."
+    "all": "Ranking {region}, rankingowy według średniej {metric} w całym gronie śledzonych członków każdego klanu, minimum 50 członków mających co najmniej 100 bitew.",
+    "language": "Klany z regionu {region}, które zadeklarowały {language} jako jeden ze swoich języków, rankingowe według średniej {metric} w całym gronie śledzonych członków, minimum 25 członków mających co najmniej 100 bitew.",
+    "strict": "Klany z regionu {region}, które zadeklarowały {language} jako swój jedyny język, rankingowe według średniej {metric} w całym gronie śledzonych członków, minimum 25 członków mających co najmniej 100 bitew."
   },
   "board": {
     "all": "Top {count} klanów według {metric}",

@@ -4,9 +4,9 @@
     "language": "Các Clan <accent>{language}</accent> hàng đầu"
   },
   "intro": {
-    "all": "Bảng xếp hạng {region}, xếp hạng theo {metric} trung bình trên các thành viên được theo dõi của mỗi Clan (tối thiểu 50 thành viên có trận đấu).",
-    "language": "Các Clan {region} đã khai báo {language} là một trong những ngôn ngữ của họ, xếp hạng theo {metric} trung bình trên các thành viên được theo dõi (tối thiểu 25 thành viên có trận đấu).",
-    "strict": "Các Clan {region} chỉ khai báo {language} là ngôn ngữ duy nhất, xếp hạng theo {metric} trung bình trên các thành viên được theo dõi (tối thiểu 25 thành viên có trận đấu)."
+    "all": "Bảng xếp hạng {region}, được xếp hạng theo {metric} trung bình trên khắp các thành viên được theo dõi của mỗi Clan (tối thiểu 50 thành viên với ít nhất 100 trận đấu).",
+    "language": "Các Clan tại {region} đã khai báo {language} là một trong các ngôn ngữ của họ, được xếp hạng theo {metric} trung bình trên khắp các thành viên được theo dõi (tối thiểu 25 thành viên với ít nhất 100 trận đấu).",
+    "strict": "Các Clan tại {region} đã khai báo {language} là ngôn ngữ duy nhất của họ, được xếp hạng theo {metric} trung bình trên khắp các thành viên được theo dõi (tối thiểu 25 thành viên với ít nhất 100 trận đấu)."
   },
   "board": {
     "all": "Top {count} Clan theo {metric}",

@@ -4,9 +4,9 @@
     "language": "Legjobb <accent>{language}</accent> nyelvű klánok"
   },
   "intro": {
-    "all": "{region} régió ranglistája, az egyes klánok nyomon követett tagjai körében számított átlagos {metric} alapján rangsorolva (klánonként legalább 50 már csatázott tag).",
-    "language": "{region} régió azon klánjai, amelyek egyik megadott nyelve {language}, a nyomon követett tagjaik körében számított átlagos {metric} alapján rangsorolva (klánonként legalább 25 már csatázott tag).",
-    "strict": "{region} régió azon klánjai, amelyek egyetlen megadott nyelve {language}, a nyomon követett tagjaik körében számított átlagos {metric} alapján rangsorolva (klánonként legalább 25 már csatázott tag)."
+    "all": "{region} ranglista, az egyes klánok követett tagjai körében számított átlagos {metric} alapján rangsorolva (minimum 50 tag, legalább 100 csatával).",
+    "language": "{region} klánok, amelyeknél {language} a megadott nyelvek egyike, a követett tagok körében számított átlagos {metric} alapján rangsorolva (minimum 25 tag, legalább 100 csatával).",
+    "strict": "{region} klánok, amelyeknél {language} az egyetlen megadott nyelv, a követett tagok körében számított átlagos {metric} alapján rangsorolva (minimum 25 tag, legalább 100 csatával)."
   },
   "board": {
     "all": "Top {count} klán {metric} alapján",

@@ -4,9 +4,9 @@
     "language": "Geriausi <accent>{language}</accent> klanai"
   },
   "intro": {
-    "all": "{region} lyderių lentelė, reitinguojama pagal {metric}, apskaičiuotą kaip stebimų kiekvieno klano narių vidurkį (minimumas: 50 narių, turinčių mūšių).",
-    "language": "{region} klanai, nurodę {language} kaip vieną iš savo kalbų, reitinguojami pagal {metric}, apskaičiuotą kaip jų stebimų narių vidurkį (minimumas: 25 nariai, turintys mūšių).",
-    "strict": "{region} klanai, nurodę {language} kaip vienintelę savo kalbą, reitinguojami pagal {metric}, apskaičiuotą kaip jų stebimų narių vidurkį (minimumas: 25 nariai, turintys mūšių)."
+    "all": "{region} lyderių lentelė, reitinguojama pagal {metric} vidurkį, apskaičiuotą visoje kiekvieno klano stebimų narių grupėje (minimumas 50 narių, turinčių bent 100 mūšių).",
+    "language": "{region} klanai, deklaravę {language} kaip vieną iš savo kalbų, reitinguojami pagal {metric} vidurkį, apskaičiuotą visoje jų stebimų narių grupėje (minimumas 25 narių, turinčių bent 100 mūšių).",
+    "strict": "{region} klanai, deklaravę {language} kaip vienintelę savo kalbą, reitinguojami pagal {metric} vidurkį, apskaičiuotą visoje jų stebimų narių grupėje (minimumas 25 narių, turinčių bent 100 mūšių)."
   },
   "board": {
     "all": "Top {count} klanų pagal {metric}",

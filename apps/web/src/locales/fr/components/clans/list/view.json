@@ -4,9 +4,9 @@
     "language": "Meilleurs clans <accent>{language}</accent>"
   },
   "intro": {
-    "all": "Classement {region}, établi selon la moyenne de {metric} des membres suivis de chaque clan (au moins 50 membres ayant disputé des batailles).",
-    "language": "Clans {region} ayant déclaré {language} comme l’une de leurs langues, classés selon la moyenne de {metric} de leurs membres suivis (au moins 25 membres ayant disputé des batailles).",
-    "strict": "Clans {region} ayant déclaré {language} comme seule langue, classés selon la moyenne de {metric} de leurs membres suivis (au moins 25 membres ayant disputé des batailles)."
+    "all": "Classement des clans de {region}, classés selon la moyenne de {metric} calculée sur les membres suivis de chaque clan (minimum de 50 membres ayant au moins 100 batailles).",
+    "language": "Clans de {region} ayant déclaré {language} parmi leurs langues, classés selon la moyenne de {metric} calculée sur leurs membres suivis (minimum de 25 membres ayant au moins 100 batailles).",
+    "strict": "Clans de {region} ayant déclaré {language} comme seule langue, classés selon la moyenne de {metric} calculée sur leurs membres suivis (minimum de 25 membres ayant au moins 100 batailles)."
   },
   "board": {
     "all": "Top {count} des clans en {metric}",

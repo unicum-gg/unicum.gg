@@ -4,9 +4,9 @@
     "language": "顶级 <accent>{language}</accent> 军团"
   },
   "intro": {
-    "all": "{region} 排行榜，按各军团已追踪成员的平均 {metric} 排位（至少需要 50 名有战斗记录的成员）。",
-    "language": "{region} 中将 {language} 声明为语言之一的军团，按其已追踪成员的平均 {metric} 排位（至少需要 25 名有战斗记录的成员）。",
-    "strict": "{region} 中仅将 {language} 声明为唯一语言的军团，按其已追踪成员的平均 {metric} 排位（至少需要 25 名有战斗记录的成员）。"
+    "all": "{region} 排行榜，按每个军团已追踪成员的平均{metric}进行排位（最低 50 名拥有至少 100 场战斗的成员）。",
+    "language": "来自{region}且已将{language}声明为其语言之一的军团，按其已追踪成员的平均{metric}进行排位（最低 25 名拥有至少 100 场战斗的成员）。",
+    "strict": "来自{region}且已声明{language}为其唯一语言的军团，按其已追踪成员的平均{metric}进行排位（最低 25 名拥有至少 100 场战斗的成员）。"
   },
   "board": {
     "all": "按{metric}排名前{count}的军团",

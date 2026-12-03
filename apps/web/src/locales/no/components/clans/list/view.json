@@ -4,9 +4,9 @@
     "language": "Topp <accent>{language}</accent>-klaner"
   },
   "intro": {
-    "all": "{region}-rangering, rangert etter {metric}, beregnet som gjennomsnitt på tvers av de sporede medlemmene i hver klan (minimum 50 medlemmer med kamper).",
-    "language": "{region}-klaner som har oppgitt {language} som ett av språkene sine, rangert etter {metric}, beregnet som gjennomsnitt blant de sporede medlemmene (minimum 25 medlemmer med kamper).",
-    "strict": "{region}-klaner som har oppgitt {language} som sitt eneste språk, rangert etter {metric}, beregnet som gjennomsnitt blant de sporede medlemmene (minimum 25 medlemmer med kamper)."
+    "all": "Rangering for {region}, rangert etter gjennomsnittet for {metric} på tvers av de sporede medlemmene i hver klan (minimum 50 medlemmer med minst 100 kamper).",
+    "language": "Klaner i {region} som har erklært {language} som ett av språkene sine, rangert etter gjennomsnittet for {metric} på tvers av de sporede medlemmene (minimum 25 medlemmer med minst 100 kamper).",
+    "strict": "Klaner i {region} som har erklært {language} som sitt eneste språk, rangert etter gjennomsnittet for {metric} på tvers av de sporede medlemmene (minimum 25 medlemmer med minst 100 kamper)."
   },
   "board": {
     "all": "Topp {count} klaner etter {metric}",

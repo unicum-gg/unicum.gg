@@ -4,9 +4,9 @@
     "language": "Najbolji <accent>{language}</accent> klanovi"
   },
   "intro": {
-    "all": "Ljestvica za regiju {region}, rangirano prema prosjeku {metric} među praćenim članovima svakog klana (minimum 50 članova s bitkama).",
-    "language": "Klanovi iz regije {region} koji su naveli {language} kao jedan od svojih jezika, rangirani prema prosjeku {metric} među praćenim članovima (minimum 25 članova s bitkama).",
-    "strict": "Klanovi iz regije {region} koji su naveli {language} kao jedini jezik, rangirani prema prosjeku {metric} među praćenim članovima (minimum 25 članova s bitkama)."
+    "all": "Ljestvica regije {region}, rangirano prema prosjeku {metric} izračunatom širom praćenih članova svakog klana (minimum 50 članova s najmanje 100 bitaka).",
+    "language": "Klanovi regije {region} koji su naveli {language} kao jedan od svojih jezika, rangirano prema prosjeku {metric} izračunatom širom njihovih praćenih članova (minimum 25 članova s najmanje 100 bitaka).",
+    "strict": "Klanovi regije {region} koji su naveli {language} kao svoj jedini jezik, rangirano prema prosjeku {metric} izračunatom širom njihovih praćenih članova (minimum 25 članova s najmanje 100 bitaka)."
   },
   "board": {
     "all": "Top {count} klanova prema {metric}",

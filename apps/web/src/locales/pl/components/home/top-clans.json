@@ -1,6 +1,6 @@
 {
   "description": {
-    "overall": "Wyświetlamy najlepsze klany w regionie {region}, mające ponad 50 członków z rozegranymi bitwami, uszeregowane według średniej wartości wskaźnika {metric}.",
+    "overall": "Pokaż najlepsze klany z regionu {region}, mające więcej niż 50 członków z co najmniej 100 bitwami, w rankingu według średniej {metric}.",
     "month": "Wyświetlamy najlepsze klany w regionie {region}, mające ponad 50 członków z rozegranymi bitwami, uszeregowane według wartości wskaźnika {metric} z ostatnich 30 dni (min. 15 aktywnych graczy).",
     "month-account": "Pokazuje najlepsze klany z regionu {region}, mające ponad 50 członków z bitwami, uszeregowane według średniej {metric} aktywnych członków w okresie obejmującym ostatnie 30 dni, minimum 15 aktywnych."
   },

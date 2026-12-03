@@ -1,6 +1,6 @@
 {
   "description": {
-    "overall": "A mostrar os melhores clãs da região {region} com mais de 50 membros que participaram em batalhas, ordenados pela média de {metric}.",
+    "overall": "Mostrar os melhores clãs de {region} com mais de 50 membros com pelo menos 100 batalhas, em ordem classificatória pelo {metric} médio.",
     "month": "A mostrar os melhores clãs da região {region} com mais de 50 membros que participaram em batalhas, ordenados com base em {metric} nos últimos 30 dias (mín. 15 ativos).",
     "month-account": "Mostrando os principais clãs de {region} com mais de 50 membros com batalhas, classificados pela média de {metric} dos membros ativos nos últimos 30 dias (mín. 15 ativos)."
   },

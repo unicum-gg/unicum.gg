@@ -1,6 +1,6 @@
 {
   "description": {
-    "overall": "Zobrazují se nejlepší klany v regionu {region} s více než 50 členy, kteří odehráli bitvy, seřazené podle průměrné hodnoty {metric}.",
+    "overall": "Zobrazují se nejlepší klany v regionu {region} s více než 50 členy s alespoň 100 bitvami, hodnocené podle průměru {metric}.",
     "month": "Zobrazují se nejlepší klany v regionu {region} s více než 50 členy, kteří odehráli bitvy, seřazené podle hodnoty {metric} za posledních 30 dní (min. 15 aktivních členů).",
     "month-account": "Zobrazují se nejlepší klany z regionu {region} s více než 50 členy s bitvami, hodnocené podle průměrného {metric} aktivních členů během minulých 30 dní, minimálně 15 aktivních."
   },

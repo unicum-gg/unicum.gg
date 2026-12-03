@@ -4,9 +4,9 @@
     "language": "Top <accent>{language}</accent> klani"
   },
   "intro": {
-    "all": "{region} līderu saraksts, ranžēts pēc {metric}, kas aprēķināts kā vidējais rādītājs katra klana izsekotajiem biedriem (minimums 50 biedru ar kaujām).",
-    "language": "{region} klani, kuri par vienu no savām valodām norādījuši {language}, ranžēti pēc {metric}, kas aprēķināts kā vidējais rādītājs to izsekotajiem biedriem (minimums 25 biedru ar kaujām).",
-    "strict": "{region} klani, kuri par savu vienīgo valodu norādījuši {language}, ranžēti pēc {metric}, kas aprēķināts kā vidējais rādītājs to izsekotajiem biedriem (minimums 25 biedru ar kaujām)."
+    "all": "{region} līderu saraksts, ranžēts pēc {metric} vidējā rādītāja visā katra klana izsekoto biedru kopumā (minimums 50 biedri ar vismaz 100 kaujām).",
+    "language": "{region} klani, kas deklarējuši {language} kā vienu no savām valodām, ranžēti pēc {metric} vidējā rādītāja visā izsekoto biedru kopumā (minimums 25 biedri ar vismaz 100 kaujām).",
+    "strict": "{region} klani, kas deklarējuši {language} kā savu vienīgo valodu, ranžēti pēc {metric} vidējā rādītāja visā izsekoto biedru kopumā (minimums 25 biedri ar vismaz 100 kaujām)."
   },
   "board": {
     "all": "Top {count} klani pēc {metric}",

@@ -4,9 +4,9 @@
     "language": "Parhaat <accent>{language}</accent> klaanit"
   },
   "intro": {
-    "all": "Alueen {region} tulostaulukko, rankattu mittarin {metric} mukaan, keskiarvona kunkin klaanin seuratuista jäsenistä (vähintään 50 jäsentä, joilla on taisteluita).",
-    "language": "Alueen {region} klaanit, jotka ilmoittivat {language}:n yhdeksi kielistään, rankattuna mittarin {metric} mukaan seuratuista jäsenistä lasketun keskiarvon perusteella (vähintään 25 jäsentä, joilla on taisteluita).",
-    "strict": "Alueen {region} klaanit, jotka ilmoittivat {language}:n ainoaksi kielekseen, rankattuna mittarin {metric} mukaan seuratuista jäsenistä lasketun keskiarvon perusteella (vähintään 25 jäsentä, joilla on taisteluita)."
+    "all": "{region}-tulostaulukko, rankattu kunkin klaanin seurattujen jäsenten {metric}-keskiarvon mukaan (vähintään 50 jäsentä, joilla on vähintään 100 taistelua).",
+    "language": "{region}-klaanit, jotka ovat ilmoittaneet {language} yhdeksi kielistään, rankattu seurattujen jäsenten {metric}-keskiarvon mukaan (vähintään 25 jäsentä, joilla on vähintään 100 taistelua).",
+    "strict": "{region}-klaanit, joiden ainoaksi kieleksi on ilmoitettu {language}, rankattu seurattujen jäsenten {metric}-keskiarvon mukaan (vähintään 25 jäsentä, joilla on vähintään 100 taistelua)."
   },
   "board": {
     "all": "Top {count} klaania mittarilla {metric}",

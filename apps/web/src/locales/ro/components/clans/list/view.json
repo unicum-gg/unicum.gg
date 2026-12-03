@@ -4,9 +4,9 @@
     "language": "Clanuri de top <accent>{language}</accent>"
   },
   "intro": {
-    "all": "Clasament {region}, clasat după {metric}, cu media calculată pentru membrii urmăriți ai fiecărui clan (minim 50 de membri cu bătălii).",
-    "language": "Clanuri din {region} care au declarat {language} drept una dintre limbile lor, clasate după {metric}, cu media calculată pentru membrii urmăriți (minim 25 de membri cu bătălii).",
-    "strict": "Clanuri din {region} care au declarat {language} drept singura lor limbă, clasate după {metric}, cu media calculată pentru membrii urmăriți (minim 25 de membri cu bătălii)."
+    "all": "Clasamentul pentru {region}, clasat după {metric}, cu media calculată în toate clanurile pe baza membrilor urmăriți ai fiecărui clan, minim 50 de membri cu cel puțin 100 de bătălii.",
+    "language": "Clanuri din {region} care au declarat {language} drept una dintre limbile lor, clasate după {metric}, cu media calculată în toate clanurile pe baza membrilor urmăriți, minim 25 de membri cu cel puțin 100 de bătălii.",
+    "strict": "Clanuri din {region} care au declarat {language} drept singura lor limbă, clasate după {metric}, cu media calculată în toate clanurile pe baza membrilor urmăriți, minim 25 de membri cu cel puțin 100 de bătălii."
   },
   "board": {
     "all": "Top {count} clanuri după {metric}",

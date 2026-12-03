@@ -4,9 +4,9 @@
     "language": "Migliori clan di lingua <accent>{language}</accent>"
   },
   "intro": {
-    "all": "Classifica della regione {region}, ordinata in base al valore medio di {metric} calcolato sui membri monitorati di ciascun clan (almeno 50 membri con battaglie).",
-    "language": "Clan della regione {region} che hanno dichiarato {language} come una delle loro lingue, classificati in base al valore medio di {metric} calcolato sui membri monitorati (almeno 25 membri con battaglie).",
-    "strict": "Clan della regione {region} che hanno dichiarato {language} come unica lingua, classificati in base al valore medio di {metric} calcolato sui membri monitorati (almeno 25 membri con battaglie)."
+    "all": "Classifica per {region}, classificata in base alla media di {metric} attraverso i membri monitorati di ogni clan (minimo 50 membri con almeno 100 battaglie).",
+    "language": "Clan della regione {region} che hanno dichiarato {language} come una delle loro lingue, classificati in base alla media di {metric} calcolata attraverso i membri monitorati (minimo 25 membri con almeno 100 battaglie).",
+    "strict": "Clan della regione {region} che hanno dichiarato {language} come loro unica lingua, classificati in base alla media di {metric} calcolata attraverso i membri monitorati (minimo 25 membri con almeno 100 battaglie)."
   },
   "board": {
     "all": "Top {count} clan per {metric}",

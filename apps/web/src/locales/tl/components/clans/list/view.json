@@ -4,9 +4,9 @@
     "language": "Mga nangungunang <accent>{language}</accent> clan"
   },
   "intro": {
-    "all": "Talaan ng ranggo ng {region}, naka-rank ayon sa {metric} na naka-average sa mga sinusubaybayang miyembro ng bawat clan (pinakamababa ay 50 miyembrong may mga laban).",
-    "language": "Mga clan sa {region} na nagdeklara sa {language} bilang isa sa kanilang mga wika, naka-rank ayon sa {metric} na naka-average sa kanilang mga sinusubaybayang miyembro (pinakamababa ay 25 miyembrong may mga laban).",
-    "strict": "Mga clan sa {region} na nagdeklara sa {language} bilang tanging wika nila, naka-rank ayon sa {metric} na naka-average sa kanilang mga sinusubaybayang miyembro (pinakamababa ay 25 miyembrong may mga laban)."
+    "all": "{region} talaan ng ranggo, ranked ayon sa {metric} na karaniwan sa lahat ng sinusubaybayang mga miyembro ng bawat klano (pinakamababa na 50 mga miyembro na may hindi bababa sa 100 mga laban).",
+    "language": "{region} mga klano na idineklarang isa sa kanilang mga wika ang {language}, ranked ayon sa {metric} na karaniwan sa lahat ng kanilang sinusubaybayang mga miyembro (pinakamababa na 25 mga miyembro na may hindi bababa sa 100 mga laban).",
+    "strict": "{region} mga klano na may {language} bilang kanilang idineklarang tanging wika, ranked ayon sa {metric} na karaniwan sa lahat ng kanilang sinusubaybayang mga miyembro (pinakamababa na 25 mga miyembro na may hindi bababa sa 100 mga laban)."
   },
   "board": {
     "all": "Nangungunang {count} clan ayon sa {metric}",

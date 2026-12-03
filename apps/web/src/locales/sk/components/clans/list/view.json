@@ -4,9 +4,9 @@
     "language": "Najlepšie klany používajúce jazyk <accent>{language}</accent>"
   },
   "intro": {
-    "all": "Rebríček regiónu {region}, zoradený podľa priemeru ukazovateľa {metric} u sledovaných členov každého klanu (minimálne 50 členov s bitkami).",
-    "language": "Klany v regióne {region}, ktoré uviedli jazyk {language} ako jeden zo svojich jazykov, zoradené podľa priemeru ukazovateľa {metric} u sledovaných členov (minimálne 25 členov s bitkami).",
-    "strict": "Klany v regióne {region}, ktoré uviedli jazyk {language} ako svoj jediný jazyk, zoradené podľa priemeru ukazovateľa {metric} u sledovaných členov (minimálne 25 členov s bitkami)."
+    "all": "Rebríček regiónu {region}, hodnotený podľa {metric}, spriemerovaného po sledovaných členoch každého klanu (minimum 50 členov s aspoň 100 bitkami).",
+    "language": "Klany regiónu {region}, ktoré deklarovali {language} ako jeden zo svojich jazykov, hodnotené podľa {metric}, spriemerovaného po ich sledovaných členoch (minimum 25 členov s aspoň 100 bitkami).",
+    "strict": "Klany regiónu {region}, ktoré deklarovali {language} ako svoj jediný jazyk, hodnotené podľa {metric}, spriemerovaného po ich sledovaných členoch (minimum 25 členov s aspoň 100 bitkami)."
   },
   "board": {
     "all": "Top {count} klanov podľa {metric}",

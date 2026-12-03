@@ -4,9 +4,9 @@
     "language": "En iyi <accent>{language}</accent> klanlar"
   },
   "intro": {
-    "all": "{region} liderlik tablosu, her klanın takip edilen üyeleri genelinde hesaplanan {metric} ortalamasına göre sıralanmıştır (savaş yapan minimum 50 üye).",
-    "language": "{language} dillerinden birini beyan eden {region} klanları, takip edilen üyelerinin ortalama {metric} değerine göre sıralanmıştır (savaş yapan minimum 25 üye).",
-    "strict": "Tek dili {language} olarak beyan eden {region} klanları, takip edilen üyelerinin ortalama {metric} değerine göre sıralanmıştır (savaş yapan minimum 25 üye)."
+    "all": "Her klanın takip edilen üyeleri genelinde ortalaması alınan {metric} değerine göre dereceli {region} liderlik tablosu, minimum 50 üyesi bulunan ve en az 100 savaş yapmış klanlar.",
+    "language": "Dillerinden biri olarak {language} belirtilen {region} klanları, takip edilen üyeleri genelinde ortalaması alınan {metric} değerine göre dereceli, minimum 25 üyesi bulunan ve en az 100 savaş yapmış klanlar.",
+    "strict": "Tek dilleri olarak {language} belirtilen {region} klanları, takip edilen üyeleri genelinde ortalaması alınan {metric} değerine göre dereceli, minimum 25 üyesi bulunan ve en az 100 savaş yapmış klanlar."
   },
   "board": {
     "all": "{metric} değerine göre en iyi {count} klan",

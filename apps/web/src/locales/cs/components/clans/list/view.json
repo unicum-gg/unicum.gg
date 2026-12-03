@@ -4,9 +4,9 @@
     "language": "Nejlepší klany s jazykem <accent>{language}</accent>"
   },
   "intro": {
-    "all": "Žebříček pro region {region}, seřazený podle průměrné hodnoty {metric} u sledovaných členů každého klanu (alespoň 50 členů, kteří odehráli bitvy).",
-    "language": "Klany v regionu {region}, u nichž je mezi uvedenými jazyky {language}, seřazené podle průměrné hodnoty {metric} u sledovaných členů (alespoň 25 členů, kteří odehráli bitvy).",
-    "strict": "Klany v regionu {region}, jejichž jediným uvedeným jazykem je {language}, seřazené podle průměrné hodnoty {metric} u sledovaných členů (alespoň 25 členů, kteří odehráli bitvy)."
+    "all": "Žebříček klanů v regionu {region}, hodnocený podle průměru {metric} napříč sledovanými členy každého klanu, s minimem 50 členů s alespoň 100 bitvami.",
+    "language": "Žebříček klanů v regionu {region} s jazykem {language} mezi deklarovanými jazyky, hodnocený podle průměru {metric} napříč sledovanými členy, s minimem 25 členů s alespoň 100 bitvami.",
+    "strict": "Žebříček klanů v regionu {region} s jazykem {language} jako jediným deklarovaným jazykem, hodnocený podle průměru {metric} napříč sledovanými členy, s minimem 25 členů s alespoň 100 bitvami."
   },
   "board": {
     "all": "Top {count} klanů podle {metric}",
