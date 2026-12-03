@@ -311,9 +311,27 @@ async function catalogueFor(language: GameLanguage) {
 function termSource(catalogues: Record<string, Map<string, string>>) {
   const merged = new Map<string, string>();
   for (const [name, entries] of Object.entries(catalogues))
-    for (const [key, value] of entries) merged.set(`${name}:${key}`, value);
+    for (const [key, value] of entries) {
+      if (FRAGMENT_KEY.test(key)) continue;
+      merged.set(`${name}:${key}`, value);
+    }
   return merged;
 }
+
+/**
+ * Keys holding a piece of a sentence the client assembles, never a name.
+ *
+ * Short enough to pass `isTermLike`, so the English reads as a label, but each
+ * language translates it as it sits in ITS sentence. The bonds help in `menu`
+ * ("earn bonds in {Random Battles}") is the case that surfaced it: the only
+ * client key whose English is "Random Battles" is
+ * `crystals/info/tab/get/descriptionContent/randomBattles`, so the sheet took
+ * it as the game's name for the mode and came back with a prepositional case
+ * ("Случайных боях", "bitwach losowych", "Zufallsgefechten") or with a
+ * different mode altogether ("标准模式", "Normál csaták"), in eighteen
+ * languages, which the locale suite then held the catalogue to.
+ */
+const FRAGMENT_KEY = /\/descriptionContent\//;
 
 /**
  * The words the game itself already has for what our pages say.
