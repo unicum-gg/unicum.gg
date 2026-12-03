@@ -1,4 +1,3 @@
-import { max, min } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { clanRefreshQueueByRegion, clansByRegion } from "@unicum.gg/shared";
 import { wg } from "@unicum.gg/core/wargaming/client";
@@ -9,101 +8,175 @@ import { discoverClans } from "./clans";
 const BATCH = 100;
 
 /**
- * Consecutive empty batches that end the walk, and only past the highest id we
- * already know: below it the space demonstrably holds clans, so a run of dead
- * ids there is a gap to step over rather than the end of the realm.
+ * Consecutive empty batches that end the walk upward past the top we know.
  *
  * Five batches is 500 consecutive ids. Measured on China, 2026-12-02, in
  * contiguous centuries: 100 of 100 alive at 40,300, 40,500 and 40,700, then 0
- * of 100 at 40,900 and at every century probed above it, so the realm's top is
- * not ragged and the rule costs five requests. The gaps lower down are the
- * clans that have since disbanded, about 2% of a spread sample of the whole
- * space, which nothing near 500 in a row can come from.
+ * of 100 at 40,900 and at every century probed above it, so a realm's top is
+ * not ragged and the rule costs five requests.
  */
 const EMPTY_BATCHES_TO_STOP = 5;
 
 /**
- * `pending` is the clans found alive that we do not hold, so it is the work this
- * walk added rather than the rows it inserted. The two differ, and by most of a
- * walk: the queue bumps a row it already carries instead of inserting a second,
- * so a realm mid-drain reports thousands pending against a handful of new rows,
- * and the pending figure is the one that says how much is left to fetch.
+ * Waits before asking a refused batch again.
+ *
+ * The transport deliberately does not retry a quota refusal, because its
+ * `acquire` sits inside the retry closure so each attempt takes another
+ * reservation from the bucket that just refused. A walk run by hand is the one
+ * place where waiting IS the cure: nothing else is queued behind it, the
+ * refusal is a window closing rather than a failure, and asking again a minute
+ * later costs one request. Without this the first full run on China read 9,500
+ * of 43,600 ids and left 34,200 unread.
  */
-export type ClanIdSpaceProgress = {
-  cursor: number;
-  scanned: number;
-  live: number;
-  absent: number;
-  pending: number;
-  failed: number;
-};
-
-export type ClanIdSpaceResult = Omit<ClanIdSpaceProgress, "cursor"> & {
-  from: number;
-  through: number;
-};
+const REFUSAL_WAITS_MS = [5_000, 15_000, 30_000, 60_000];
 
 /**
- * The lowest and highest clan id we hold or have queued on this realm.
+ * Consecutive batches that may fail outright before the run gives up.
  *
- * Both tables, because they answer different halves of the same question: a
- * clan we have written is one we resolved, and a clan still queued is one the
- * seed found and the drain has not reached. Either proves the id exists.
+ * A credential that has stopped answering must not make this walk the rest of
+ * the id space one refusal at a time, and the cursor it reports is where to
+ * resume.
  */
-async function knownIdBounds(
-  region: Region,
-): Promise<{ min: number; max: number } | null> {
-  const clans = clansByRegion[region];
-  const queue = clanRefreshQueueByRegion[region];
-  const [held] = await db
-    .select({ lo: min(clans.id), hi: max(clans.id) })
-    .from(clans);
-  const [queued] = await db
-    .select({ lo: min(queue.clanId), hi: max(queue.clanId) })
-    .from(queue);
-  const los = [held?.lo, queued?.lo].filter((v): v is number => v != null);
-  const his = [held?.hi, queued?.hi].filter((v): v is number => v != null);
-  if (los.length === 0 || his.length === 0) return null;
-  return { min: Math.min(...los), max: Math.max(...his) };
+const MAX_CONSECUTIVE_FAILURES = 10;
+
+/**
+ * Pause between batches, so the walk leaves the realm's drain something.
+ *
+ * It shares one bucket with every other caller on the realm, and on a realm
+ * whose budget is a request a second a walk at full tilt is the whole budget.
+ * Measured on China: at no pause, 78% of batches were refused and the clan
+ * drain's own calls were refused alongside them, so the run was slower AND it
+ * cost the drain its second.
+ */
+const BATCH_PAUSE_MS = 1_500;
+
+export enum ClanIdSpacePhase {
+  /** The ids we have never heard of, below the highest we know. */
+  Gaps = "gaps",
+  /** Upward past the highest id we know, looking for the realm's top. */
+  Top = "top",
 }
 
 /**
- * Walk a realm's clan id space and queue every clan we do not already hold.
+ * `found` is both the clans alive and the clans new, and that is by
+ * construction rather than by luck: the walk only ever asks about ids it does
+ * not already hold or have queued, so there is no third number to confuse it
+ * with. The first version asked about every id in the space and reported
+ * "alive and not yet written", which on a realm mid-drain reads as a discovery
+ * of 8,545 clans when 1,856 were new.
+ */
+export type ClanIdSpaceProgress = {
+  phase: ClanIdSpacePhase;
+  cursor: number;
+  asked: number;
+  found: number;
+  failed: number;
+};
+
+export type ClanIdSpaceResult = {
+  from: number;
+  through: number;
+  /** Ids we did not know and therefore asked about. */
+  asked: number;
+  /** Of those, the ones that are clans. Every one is new to us. */
+  found: number;
+  /** Ids left unread because their batch kept being refused. */
+  failed: number;
+  gaveUp: boolean;
+};
+
+/**
+ * Every clan id we hold or have queued on this realm.
  *
- * The companion of `seed-clans` and the same relation `enumerate-tournaments`
+ * Both tables, because they answer different halves of one question: a clan we
+ * have written is one we resolved, and a clan still queued is one the seed
+ * found and the drain has not reached. Either proves the id exists and either
+ * means asking about it buys nothing.
+ */
+async function knownIds(region: Region): Promise<Set<number>> {
+  const clans = clansByRegion[region];
+  const queue = clanRefreshQueueByRegion[region];
+  const [held, queued] = await Promise.all([
+    db.select({ id: clans.id }).from(clans),
+    db.select({ id: queue.clanId }).from(queue),
+  ]);
+  const ids = new Set<number>();
+  for (const row of held) ids.add(Number(row.id));
+  for (const row of queued) ids.add(Number(row.id));
+  return ids;
+}
+
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * The ids of `batch` that are clans, or null when the realm would not say.
+ *
+ * `strict` is what makes null mean "would not say": without it a refused
+ * request comes back as an empty Map, indistinguishable from a hundred ids that
+ * are not clans, and the walk would record them as absent for good while
+ * reporting success.
+ */
+async function liveIds(
+  region: Region,
+  batch: number[],
+): Promise<number[] | null> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const infos = await wg.region(region).api.wot.clans.infoBatch({
+        clanIds: batch,
+        fields: ["tag"],
+        strict: true,
+      });
+      return Array.from(infos.keys());
+    } catch (err) {
+      const wait = REFUSAL_WAITS_MS[attempt];
+      if (wait === undefined) {
+        console.error(
+          `[clan-id-space-${region}] gave up on a batch of ${batch.length} ` +
+            `starting at ${batch[0]}:`,
+          err instanceof Error ? err.message : err,
+        );
+        return null;
+      }
+      await sleep(wait);
+    }
+  }
+}
+
+/**
+ * Walk a realm's clan id space and queue every clan we do not already know.
+ *
+ * The companion of `seed-clans`, and the same relation `enumerate-tournaments`
  * has to `seed-tournaments`: the seed mirrors what the listing publishes, and
- * this one asks the realm directly, because the listing publishes less than
- * exists. `clans/list` is paginated by offset over an ordering that moves while
- * it is read (`-members_count`, since a clan gains and loses members between
- * two pages), so a 324-page walk skips rows by construction, and on a realm
- * where the drain takes days the skipped rows are not caught up by anything.
+ * this asks the realm directly, because the listing publishes less than exists.
+ * `wot/clans/list` pages by offset over an ordering that moves while it is read
+ * (`-members_count`, since clans gain and lose members between two pages), so a
+ * walk of a few hundred pages drops rows by construction, and on a realm whose
+ * drain takes days nothing catches them up.
  *
  * Measured on China, 2026-12-02: the seed had found 31,041 ids of a space that
- * is 100% alive in contiguous centuries up to 40,799 and empty from 40,900, so
- * roughly 9,760 live clans were missing. All 100 of 100 sampled from the ids the
+ * is alive in contiguous centuries to 40,799 and empty from 40,900, so about
+ * 9,760 live clans were missing. All 100 of 100 sampled from the ids the
  * clan-history spider had turned up that day answered, which is what settled
- * that these are real clans the listing dropped rather than disbanded ones from
- * a player's past. The spider was finding them at about 90 an hour, four months
- * for the rest, and it cost 47% of the realm's request budget to do it.
+ * that these are clans the listing dropped rather than disbanded ones out of a
+ * player's past.
  *
- * Clan ids are sequential per realm, which is what makes this possible at all,
- * and the whole id space is one request per hundred: 409 requests covers China
- * end to end, and 3,616 covers Europe's 361,572 ids.
+ * **It asks only about the ids it does not know**, which is the whole economy of
+ * it and was learned the expensive way. Walking the space in contiguous
+ * centuries asks about every id in it, and on a seeded realm 83% of those are
+ * already held or queued, so the first full run on China spent 436 requests to
+ * learn what 70 would have told it. Asked as gaps instead, China's remainder is
+ * about 66 requests and a re-run costs only what is still missing, which is
+ * also what makes this resumable with no cursor to keep.
  *
- * It asks before it queues rather than queueing the whole range blind. Queueing
- * blind needs no request at all, since the drain already reads an id that is not
- * a clan as a ghost and drops it, but it would put every dead id in the space
- * through the drain one tick at a time, which on Europe is around a hundred
- * thousand of them. One request per hundred ids is cheaper than that everywhere.
+ * Two phases, because the two halves are different questions. Below the highest
+ * id we know, the unknown ids are gaps in a space that demonstrably holds
+ * clans, and they are asked about packed, a hundred unknown ids to a request.
+ * Above it, nothing is known at all, so it walks contiguous centuries until five
+ * in a row come back empty, which is the realm's top.
  *
- * `strict` is what makes the answer trustworthy: without it a refused request
- * comes back as an empty Map, indistinguishable from a hundred ids that are not
- * clans, and the run would skip them for good while reporting success. A failed
- * batch is counted and left alone instead, so re-running asks for it again.
- *
- * Queuing IS the progress, in batch order, so the run is interruptible and
- * resumable: a clan already held is skipped, and the cursor it prints is where
- * to resume with `--from`.
+ * Queuing IS the progress, batch by batch, so the run is interruptible.
  */
 export async function enumerateClanIdSpace(
   region: Region,
@@ -114,69 +187,95 @@ export async function enumerateClanIdSpace(
     onProgress?: (progress: ClanIdSpaceProgress) => void;
   } = {},
 ): Promise<ClanIdSpaceResult> {
-  const bounds = await knownIdBounds(region);
+  const known = await knownIds(region);
   // With no clan known at all there is no realm-shaped place to start, and
   // guessing one would walk an empty space until the stop rule fired. Seed
   // first: one page of `clans/list` is enough to anchor this.
-  const from = options.from ?? bounds?.min;
-  if (from === undefined) {
+  const anchorLo = known.size > 0 ? Math.min(...known) : undefined;
+  const anchorHi = known.size > 0 ? Math.max(...known) : undefined;
+  const from = options.from ?? anchorLo;
+  if (from === undefined || anchorHi === undefined) {
     throw new Error(
       `[clan-id-space-${region}] no clan known on this realm, so the id space ` +
         `has no anchor: run \`seed-clans ${region}\` first, or pass --from.`,
     );
   }
-  // Below the highest id we know, an empty batch is a gap rather than the end.
-  // Read off what we hold and never off `--to`, which bounds the range asked
-  // for and says nothing about where the realm stops: conflating the two made
-  // an explicit `--to` disable the stop rule, so a generous one walked hundreds
-  // of batches through an empty tail instead of ending five past the top.
-  const dense = bounds?.max ?? from;
 
-  let cursor = from;
-  let scanned = 0;
-  let live = 0;
-  let absent = 0;
-  let pending = 0;
+  let asked = 0;
+  let found = 0;
   let failed = 0;
-  let emptyRun = 0;
+  let consecutiveFailures = 0;
+  let through = from;
+  let gaveUp = false;
 
-  for (;;) {
-    if (options.to !== undefined && cursor > options.to) break;
-    if (options.limit !== undefined && scanned >= options.limit) break;
-
-    const ids = Array.from({ length: BATCH }, (_, i) => cursor + i);
-    let found: number[] | null = null;
-    try {
-      const infos = await wg.region(region).api.wot.clans.infoBatch({
-        clanIds: ids,
-        fields: ["tag"],
-        strict: true,
-      });
-      found = Array.from(infos.keys());
-    } catch (err) {
-      failed += ids.length;
-      console.error(
-        `[clan-id-space-${region}] batch at ${cursor} failed, leaving its ${ids.length} ids unread:`,
-        err instanceof Error ? err.message : err,
-      );
+  /**
+   * Ask about one batch, and answer with WHAT WAS LEARNED rather than with a
+   * verdict: the ids that are clans, or null when the realm would not say.
+   *
+   * Three outcomes, never two. A batch that came back empty and a batch that
+   * was refused are both "no clans here" and mean opposite things, so a caller
+   * deciding whether it has reached the realm's top has to be able to tell
+   * them apart. Collapsing them into one boolean is what this function did
+   * first, under a comment at the call site claiming it did not.
+   */
+  const run = async (
+    phase: ClanIdSpacePhase,
+    batch: number[],
+  ): Promise<number[] | null> => {
+    const live = await liveIds(region, batch);
+    through = Math.max(through, batch[batch.length - 1]);
+    if (live === null) {
+      failed += batch.length;
+      consecutiveFailures += 1;
+      if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) gaveUp = true;
+    } else {
+      consecutiveFailures = 0;
+      asked += batch.length;
+      found += live.length;
+      if (live.length > 0) await discoverClans(region, live);
     }
+    options.onProgress?.({ phase, cursor: batch[0], asked, found, failed });
+    await sleep(BATCH_PAUSE_MS);
+    return live;
+  };
 
-    if (found !== null) {
-      scanned += ids.length;
-      live += found.length;
-      absent += ids.length - found.length;
-      if (found.length > 0) {
-        pending += await discoverClans(region, found);
-        emptyRun = 0;
-      } else if (cursor > dense) {
-        emptyRun += 1;
-      }
-    }
+  const budgetSpent = (): boolean =>
+    options.limit !== undefined && asked + failed >= options.limit;
 
-    options.onProgress?.({ cursor, scanned, live, absent, pending, failed });
-    if (emptyRun >= EMPTY_BATCHES_TO_STOP) break;
-    cursor += BATCH;
+  const ceiling = options.to ?? Number.POSITIVE_INFINITY;
+
+  // Phase one: the holes below the top we already know.
+  const gaps: number[] = [];
+  for (let id = from; id <= Math.min(anchorHi, ceiling); id += 1) {
+    if (!known.has(id)) gaps.push(id);
+  }
+  for (let i = 0; i < gaps.length && !gaveUp && !budgetSpent(); i += BATCH) {
+    await run(ClanIdSpacePhase.Gaps, gaps.slice(i, i + BATCH));
   }
 
-  return { from, through: cursor - 1, scanned, live, absent, pending, failed };
+  // Phase two: upward, until the realm stops answering. Everything here is
+  // unknown by definition, so a contiguous century is already packed.
+  let emptyRun = 0;
+  for (
+    let cursor = Math.max(from, anchorHi + 1);
+    cursor <= ceiling &&
+    emptyRun < EMPTY_BATCHES_TO_STOP &&
+    !gaveUp &&
+    !budgetSpent();
+    cursor += BATCH
+  ) {
+    const batch = Array.from({ length: BATCH }, (_, i) => cursor + i).filter(
+      (id) => id <= ceiling && !known.has(id),
+    );
+    if (batch.length === 0) continue;
+    // Only a century the realm ANSWERED about, with nothing in it, counts
+    // towards the stop rule. A refusal resets the run, because we learned
+    // nothing and therefore cannot be at the realm's top: read as an empty
+    // century it would end the walk here and report a clean finish, which is
+    // the one failure this walk must never have.
+    const alive = await run(ClanIdSpacePhase.Top, batch);
+    emptyRun = alive === null || alive.length > 0 ? 0 : emptyRun + 1;
+  }
+
+  return { from, through, asked, found, failed, gaveUp };
 }
