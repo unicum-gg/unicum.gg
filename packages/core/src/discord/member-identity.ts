@@ -55,6 +55,7 @@ function config(): Config | null {
     DISCORD_EU_ROLE_ID,
     DISCORD_NA_ROLE_ID,
     DISCORD_ASIA_ROLE_ID,
+    DISCORD_CN_ROLE_ID,
   } = env;
   if (
     !DISCORD_BOT_TOKEN ||
@@ -71,6 +72,7 @@ function config(): Config | null {
       [Region.EU]: DISCORD_EU_ROLE_ID,
       [Region.NA]: DISCORD_NA_ROLE_ID,
       [Region.ASIA]: DISCORD_ASIA_ROLE_ID,
+      ...(DISCORD_CN_ROLE_ID ? { [Region.CN]: DISCORD_CN_ROLE_ID } : {}),
     },
   };
 }

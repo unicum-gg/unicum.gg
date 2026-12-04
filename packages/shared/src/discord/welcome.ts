@@ -137,7 +137,7 @@ export function welcomeMessage(
             },
             {
               name: "🔔 Pick your server and your pings",
-              value: `Tell us if you play on EU, Americas or Asia, and choose what to be pinged about in ${customize(server)}. Nobody gets pinged for something they did not pick.`,
+              value: `Tell us if you play on Europe, the Americas, Asia or China, and choose what to be pinged about in ${customize(server)}. Nobody gets pinged for something they did not pick.`,
             },
             linkField(member),
             {
@@ -171,7 +171,7 @@ export function welcomeMessage(
           : [
               {
                 name: "🌍 Pick your server and your pings",
-                value: `Tell us if you play on EU, Americas or Asia, and choose what to be pinged about (tank changes, map changes, site and mod updates) in ${customize(server)}.`,
+                value: `Tell us if you play on Europe, the Americas, Asia or China, and choose what to be pinged about (tank changes, map changes, site and mod updates) in ${customize(server)}.`,
               },
               linkField(member),
               BOT_FIELD,

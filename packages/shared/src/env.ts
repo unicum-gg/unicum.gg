@@ -148,6 +148,10 @@ export const env = createEnv({
     DISCORD_EU_ROLE_ID: z.string().optional(),
     DISCORD_NA_ROLE_ID: z.string().optional(),
     DISCORD_ASIA_ROLE_ID: z.string().optional(),
+    // China's, on its own: optional where the three above are required, since
+    // the realm was served before the server had a role for it. Unset, a CN
+    // member is still renamed `Nickname [CN]` and simply wears no server role.
+    DISCORD_CN_ROLE_ID: z.string().optional(),
     // Stripe (support subscriptions). Web-only. Optional so the worker/bot boot
     // without them and the feature degrades off when unset (subscribe button
     // hidden). PRODUCT_ID is the "unicum.gg Support" product the pay-what-you-want
@@ -227,6 +231,7 @@ export const env = createEnv({
     DISCORD_EU_ROLE_ID: process.env.DISCORD_EU_ROLE_ID,
     DISCORD_NA_ROLE_ID: process.env.DISCORD_NA_ROLE_ID,
     DISCORD_ASIA_ROLE_ID: process.env.DISCORD_ASIA_ROLE_ID,
+    DISCORD_CN_ROLE_ID: process.env.DISCORD_CN_ROLE_ID,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
     STRIPE_PRODUCT_ID: process.env.STRIPE_PRODUCT_ID,
