@@ -2873,6 +2873,8 @@
   "components/search/filter-bar:region": "25cdc1ce58c5",
   "components/search/filter-bar:show": "18163d49f679",
   "components/search/rows:n-members": "93eea2ce9419",
+  "components/season:turn-off": "eb7a8cb00e3f",
+  "components/season:turn-on": "9585697d1b57",
   "components/servers/activity-panel:a-band-s-share-is": "a85ca059f88f",
   "components/servers/activity-panel:band": "895f49cf2852",
   "components/servers/activity-panel:battles-each": "e8d946c102d4",
