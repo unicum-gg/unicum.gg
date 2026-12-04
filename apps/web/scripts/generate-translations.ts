@@ -1306,7 +1306,10 @@ ${JSON.stringify(Object.entries(entries).map(([key, value]) => ({ key, value }))
     // returned as a plain key-to-value object. The last one failed a whole run
     // on a single-key batch, Arabic answering
     // {"app/battles/page:title": "..."} with nothing else wrong, so it is read
-    // for the keys that were asked and nothing more.
+    // for the keys that were asked and nothing more. A fourth: the right list
+    // under a name of the model's own choosing, Croatian answering
+    // {"translations": [...]} for nine correct keys, which failed the run of
+    // 2026-12-03 on its single unparsed batch.
     const body = text.match(/```(?:json)?\s*([\s\S]*?)```/)?.[1] ?? text;
     const pair = z.object({ key: z.string(), value: z.string() });
     let parsed;
@@ -1315,6 +1318,7 @@ ${JSON.stringify(Object.entries(entries).map(([key, value]) => ({ key, value }))
         .object({ items: z.array(pair) })
         .or(z.array(pair))
         .or(z.record(z.string(), z.string()))
+        .or(z.record(z.string(), z.array(pair)))
         .safeParse(JSON.parse(body.trim()));
     } catch {
       throw error;
@@ -1324,6 +1328,12 @@ ${JSON.stringify(Object.entries(entries).map(([key, value]) => ({ key, value }))
     if (Array.isArray(data) || Array.isArray(data.items)) {
       const items = (Array.isArray(data) ? data : data.items) as z.infer<typeof pair>[];
       return Object.fromEntries(items.map((item) => [item.key, item.value]));
+    }
+    const lists = Object.values(data).filter(Array.isArray) as z.infer<typeof pair>[][];
+    if (lists.length > 0) {
+      const asked = lists.flat().filter((item) => entries[item.key] !== undefined);
+      if (asked.length === 0) throw error;
+      return Object.fromEntries(asked.map((item) => [item.key, item.value]));
     }
     const asked = Object.entries(data as Record<string, string>).filter(
       ([key]) => entries[key] !== undefined,
