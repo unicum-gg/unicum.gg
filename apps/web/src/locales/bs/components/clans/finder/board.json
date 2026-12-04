@@ -11,9 +11,11 @@
   "empty": "Nijedan klan ne odgovara ovom filteru.",
   "median-rating": "Medijana {metric}",
   "median-wr": "Medijana WR",
+  "rating-30d": "{metric} 30 dana",
   "apply": "Zahtjev za pridruživanje",
   "apply-tip": "Otvara stranicu klana na portalu Wargaming, gdje se prijava šalje.",
   "median-tip": "Medijana aktivnih članova klana, onih sa najmanje {battles} bitki u posljednjih 30 dana. Vlastita stranica klana prikazuje prosjek cijelog sastava, ponderisan prema broju bitki, pa se njegove brojke razlikuju.",
+  "median-30d-tip": "Medijana rejtinga tokom posljednjih 30 dana aktivnih članova klana, onih koji imaju najmanje {battles} bitke u tom prozoru, pokazuje kako klan igra sada, radije nego tokom karijera svojih članova.",
   "join": {
     "closed": "Zatvoreno za regrutaciju",
     "policy": {

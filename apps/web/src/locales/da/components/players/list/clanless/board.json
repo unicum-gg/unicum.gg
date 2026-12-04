@@ -6,6 +6,7 @@
   "battles": "Kampe",
   "battles-30d": "Kampe 30d",
   "wr": "WR",
+  "rating-30d": "{metric} 30d",
   "last-battle": "Seneste kamp",
   "fit": "Match",
   "empty": "Ingen spillere matcher dette filter.",

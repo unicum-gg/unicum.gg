@@ -6,6 +6,7 @@
   "battles": "Kamper",
   "battles-30d": "Kamper 30d",
   "wr": "WR",
+  "rating-30d": "{metric} 30d",
   "last-battle": "Siste kamp",
   "fit": "Egnethet",
   "empty": "Ingen spiller samsvarer med dette filteret.",

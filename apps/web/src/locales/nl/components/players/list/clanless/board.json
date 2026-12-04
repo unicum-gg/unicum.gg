@@ -6,6 +6,7 @@
   "battles": "Gevechten",
   "battles-30d": "Gevechten 30d",
   "wr": "WR",
+  "rating-30d": "{metric} 30d",
   "last-battle": "Laatste gevecht",
   "fit": "Geschiktheid",
   "empty": "Geen speler voldoet aan dit filter.",

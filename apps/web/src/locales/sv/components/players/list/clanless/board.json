@@ -6,6 +6,7 @@
   "battles": "Strider",
   "battles-30d": "Strider 30d",
   "wr": "WR",
+  "rating-30d": "{metric} 30 d",
   "last-battle": "Senaste strid",
   "fit": "Lämplighet",
   "empty": "Ingen spelare matchar detta filter.",

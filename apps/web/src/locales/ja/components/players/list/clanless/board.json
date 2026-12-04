@@ -6,6 +6,7 @@
   "battles": "戦闘数",
   "battles-30d": "30日間の戦闘数",
   "wr": "WR",
+  "rating-30d": "{metric} 30日間",
   "last-battle": "最終戦闘",
   "fit": "適合",
   "empty": "このフィルターに一致するプレイヤーはいません。",

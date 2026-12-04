@@ -6,6 +6,7 @@
   "battles": "Lupte",
   "battles-30d": "Bătălii în ultimele 30 de zile",
   "wr": "WR",
+  "rating-30d": "{metric} 30z",
   "last-battle": "Ultima bătălie",
   "fit": "Compatibilitate",
   "empty": "Niciun jucător nu corespunde acestui filtru.",

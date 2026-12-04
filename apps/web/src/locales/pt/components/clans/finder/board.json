@@ -11,9 +11,11 @@
   "empty": "Nenhum clã corresponde a este filtro.",
   "median-rating": "Mediana de {metric}",
   "median-wr": "Mediana de WR",
+  "rating-30d": "{metric} 30 dias",
   "apply": "Solicitar para entrar",
   "apply-tip": "Abre a página do clã no portal da Wargaming, onde o pedido é enviado.",
   "median-tip": "A mediana dos membros com status ativo do clã, esses com pelo menos {battles} batalhas nos últimos 30 dias. A página do próprio clã mostra um valor médio da lista inteira, ponderado pelas batalhas, por isso os valores diferem.",
+  "median-30d-tip": "A mediana da classificação dos membros ativos do clã nos últimos 30 dias, esses com pelo menos {battles} batalhas nessa janela: mostra como o clã joga agora, em vez de refletir as carreiras dos seus membros.",
   "join": {
     "closed": "Recrutamento fechado",
     "policy": {

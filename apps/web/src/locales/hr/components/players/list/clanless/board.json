@@ -6,6 +6,7 @@
   "battles": "Bitke",
   "battles-30d": "Bitke u zadnjih 30 dana",
   "wr": "WR",
+  "rating-30d": "{metric} 30 d",
   "last-battle": "Posljednja bitka",
   "fit": "Usklađenost",
   "empty": "Nijedan igrač ne odgovara ovom filtru.",

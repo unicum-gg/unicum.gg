@@ -6,6 +6,7 @@
   "battles": "Csaták",
   "battles-30d": "Csaták az elmúlt 30 napban",
   "wr": "WR",
+  "rating-30d": "{metric} 30 nap",
   "last-battle": "Utolsó csata",
   "fit": "Illeszkedés",
   "empty": "Egyetlen játékos sem felel meg ennek a szűrőnek.",

@@ -8,8 +8,16 @@
     "language": "Klanovi regije {region} koji su {language} deklarirano naveli kao jedan od svojih jezika, rangirani prema prosjeku {metric} izračunatom diljem praćenih članova (minimum 25 članova s najmanje 100 bitaka).",
     "strict": "Klanovi regije {region} koji su {language} deklarirano naveli kao svoj jedini jezik, rangirani prema prosjeku {metric} izračunatom diljem praćenih članova (minimum 25 članova s najmanje 100 bitaka)."
   },
-  "intro-period": {},
-  "intro-period-account": {},
+  "intro-period": {
+    "all": "{region} ljestvica, rangirana prema {metric} tijekom prošlih 30 dana, s prosjekom izračunatim diljem članova svakog klana s najmanje 100 bitki u tom vremenu (minimum 50 članova, od kojih je 15 aktivno).",
+    "language": "Klanovi regije {region} koji imaju deklarirano {language} kao jedan od svojih jezika, rangirani prema {metric} tijekom prošlih 30 dana, s prosjekom izračunatim diljem članova s najmanje 100 bitki u tom vremenu (minimum 25 članova, od kojih je 15 aktivno).",
+    "strict": "Klanovi regije {region} koji imaju deklarirano {language} kao svoj jedini jezik, rangirani prema {metric} tijekom prošlih 30 dana, s prosjekom izračunatim diljem članova s najmanje 100 bitki u tom vremenu (minimum 25 članova, od kojih je 15 aktivno)."
+  },
+  "intro-period-account": {
+    "all": "{region} ljestvica, rangirana prema prosjeku trenutačnog {metric} članova svakog klana s najmanje 100 bitki tijekom prošlih 30 dana (minimum 50 članova, od kojih je 15 aktivno).",
+    "language": "Klanovi regije {region} koji imaju deklarirano {language} kao jedan od svojih jezika, rangirani prema prosjeku trenutačnog {metric} svojih članova s najmanje 100 bitki tijekom prošlih 30 dana (minimum 25 članova, od kojih je 15 aktivno).",
+    "strict": "Klanovi regije {region} koji imaju deklarirano {language} kao svoj jedini jezik, rangirani prema prosjeku trenutačnog {metric} svojih članova s najmanje 100 bitki tijekom prošlih 30 dana (minimum 25 članova, od kojih je 15 aktivno)."
+  },
   "board": {
     "all": "Top {count} klanova prema {metric}",
     "language": "Top {count} klanova ({language}) prema {metric}",

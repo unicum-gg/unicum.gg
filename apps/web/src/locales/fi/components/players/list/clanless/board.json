@@ -6,6 +6,7 @@
   "battles": "Taisteluita",
   "battles-30d": "Taistelut 30 pv",
   "wr": "WR",
+  "rating-30d": "{metric} 30p",
   "last-battle": "Viimeisin taistelu",
   "fit": "Sopivuus",
   "empty": "Mikään pelaaja ei vastaa tätä suodatinta.",

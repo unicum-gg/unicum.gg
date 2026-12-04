@@ -11,9 +11,11 @@
   "empty": "Neviens klans neatbilst šim filtram.",
   "median-rating": "Mediāna {metric}",
   "median-wr": "WR mediāna",
+  "rating-30d": "{metric} 30 d",
   "apply": "Pieteikties pievienoties",
   "apply-tip": "Atver klana lapu Wargaming portālā, kur tiek nosūtīts pieteikums.",
   "median-tip": "Klana aktīvo biedru, proti, to, kuriem pēdējās 30 dienās ir vismaz {battles} kaujas, mediāna. Klana lapa rāda visa sastāva vidējo, kas svērts pēc kauju skaita, tāpēc tā rādītāji atšķiras.",
+  "median-30d-tip": "Klana aktīvo biedru vērtējuma mediāna pēdējo 30 dienu laikā, proti, to biedru vērtējuma mediāna, kuri šajā logā ir aizvadījuši vismaz {battles} kaujas: tā parāda, kā klans tagad spēlē, nevis tā biedru karjeras laikā.",
   "join": {
     "closed": "Uzņemšanas statuss: slēgts",
     "policy": {

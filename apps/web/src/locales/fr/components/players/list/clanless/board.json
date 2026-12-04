@@ -6,6 +6,7 @@
   "battles": "Batailles",
   "battles-30d": "Batailles 30 j",
   "wr": "WR",
+  "rating-30d": "{metric} 30 jours",
   "last-battle": "Dernière bataille",
   "fit": "Compatibilité",
   "empty": "Aucun joueur ne correspond à ce filtre.",

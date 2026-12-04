@@ -11,9 +11,11 @@
   "empty": "Niciun clan nu corespunde acestui filtru.",
   "median-rating": "Mediană {metric}",
   "median-wr": "WR mediană",
+  "rating-30d": "{metric} 30z",
   "apply": "Solicită alăturarea",
   "apply-tip": "Deschide pagina clanului pe portalul Wargaming, unde este trimisă cererea.",
   "median-tip": "Mediana membrilor activi ai clanului, aceia cu cel puțin {battles} bătălii în ultimele 30 de zile. Pagina clanului afișează o medie a întregii liste, ponderată în funcție de bătălii, astfel că cifrele sale diferă.",
+  "median-30d-tip": "Mediana ratingului din ultimele 30 de zile pentru membrii activi ai clanului, acelea cu cel puțin {battles} bătălii în acea fereastră: cum joacă clanul acum, mai degrabă decât de-a lungul carierelor membrilor săi.",
   "join": {
     "closed": "Recrutare închisă",
     "policy": {

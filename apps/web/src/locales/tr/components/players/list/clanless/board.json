@@ -6,6 +6,7 @@
   "battles": "Savaşlar",
   "battles-30d": "Son 30 gündeki savaşlar",
   "wr": "WR",
+  "rating-30d": "{metric} 30 gün",
   "last-battle": "Son savaş",
   "fit": "Uyum",
   "empty": "Bu filtreyle eşleşen oyuncu yok.",

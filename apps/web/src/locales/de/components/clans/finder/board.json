@@ -11,9 +11,11 @@
   "empty": "Kein Clan entspricht diesem Filter.",
   "median-rating": "Median für {metric}",
   "median-wr": "Median-Siegrate",
+  "rating-30d": "{metric} 30 T.",
   "apply": "Anfrage zum Beitreten",
   "apply-tip": "Öffnet die Seite des Clans im Wargaming-portal, auf der die Bewerbung gesendet wird.",
   "median-tip": "Der Median der aktiven Mitglieder des Clans, also dieser mit mindestens {battles} Gefechten in den letzten 30 Tagen. Die eigene Seite des Clans zeigt den Durchschnitt der ganzen Aufstellung, gewichtet nach Gefechten. Daher unterscheiden sich die Werte.",
+  "median-30d-tip": "Der Median der Wertung der aktiven Mitglieder des Clans über die letzten 30 Tage, also dieser Mitglieder mit mindestens {battles} Gefechten in diesem Fenster: wie der Clan jetzt spielt und nicht über die Karrieren seiner Mitglieder.",
   "join": {
     "closed": "Rekrutierung geschlossen",
     "policy": {

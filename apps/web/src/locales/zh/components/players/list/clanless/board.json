@@ -6,6 +6,7 @@
   "battles": "战斗场次",
   "battles-30d": "近30天战斗场次",
   "wr": "WR",
+  "rating-30d": "{metric} 30天",
   "last-battle": "最近战斗",
   "fit": "匹配度",
   "empty": "没有玩家符合此筛选条件。",

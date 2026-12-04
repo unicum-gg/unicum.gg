@@ -11,9 +11,11 @@
   "empty": "Ingen klaner matcher dette filter.",
   "median-rating": "Median for {metric}",
   "median-wr": "Median for WR",
+  "rating-30d": "{metric} 30d",
   "apply": "Anmod om at deltage",
   "apply-tip": "Åbner klanens side på Wargaming-portalen, hvor ansøgningen bliver sendt.",
   "median-tip": "Median for klanens aktive medlemmer, de med mindst {battles} kampe i de seneste 30 dage. Klanens egen side viser et gennemsnit for hele holdopstillingen, vægtet efter kampe, så dens tal er forskellige.",
+  "median-30d-tip": "Medianvurderingen for klanens medlemmer med aktiv status i de seneste 30 dage, altså dem med mindst {battles} kampe i dette vindue: hvordan klanen spiller nu snarere end gennem medlemmernes karrierer.",
   "join": {
     "closed": "Rekruttering lukket",
     "policy": {

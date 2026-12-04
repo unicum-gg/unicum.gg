@@ -6,6 +6,7 @@
   "battles": "Kaujas",
   "battles-30d": "Kaujas 30 d.",
   "wr": "WR",
+  "rating-30d": "{metric} 30 d",
   "last-battle": "Pēdējā kauja",
   "fit": "Atbilstība",
   "empty": "Neviens spēlētājs neatbilst šim filtram.",
