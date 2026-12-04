@@ -25,7 +25,12 @@
     "calibrated": "Calibrated",
     "full": "Full",
     "single-charge": "Single-Charge",
-    "turbine": "Turbine"
+    "turbine": "Turbine",
+    "combat-throttle": "Combat Throttle",
+    "pneumatic-gyro-stabilizer": "Pneumatic Gyro-Stabilizer",
+    "liquid-fuel-boosters": "Liquid Fuel Boosters",
+    "sequential-rocket-thrusters": "Sequential Rocket Thrusters",
+    "turbocharger-assist": "Turbocharger Assist"
   },
   "player-modes": {
     "overall": "Random Battles",

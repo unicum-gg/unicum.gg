@@ -34,12 +34,14 @@ function ModeTooltip({
   );
   // The mode's name is the game's own word, not ours to translate.
   const { t: tGame } = useTranslation("game/vocabulary");
+  const name = vehicleModeName(modeLabel(mechanic, mode.kind), tGame);
+  // An ability is named in full by the game ("Combat Throttle"), so it is not
+  // a "mode" of anything: it heads its own tooltip.
+  const ability = mode.kind === VehicleModeKind.Ability;
   return (
     <div className="w-56 space-y-2 text-xs">
       <div className="font-medium">
-        {t("mode-heading", {
-          mode: vehicleModeName(modeLabel(mechanic, mode.kind), tGame),
-        })}
+        {ability ? name : t("mode-heading", { mode: name })}
       </div>
       <div className="space-y-0.5 border-t border-background/20 pt-1.5 tabular-nums">
         {mode.factors.map((e, i) => (
@@ -60,15 +62,35 @@ function ModeTooltip({
             <span>{mode.elevation}&deg;</span>
           </div>
         ) : null}
-        <div className="flex justify-between gap-3">
-          <span className="text-background/60">{t("switch-on-off")}</span>
-          <span>
-            {mode.switchOnTime}s / {mode.switchOffTime}s
-          </span>
-        </div>
+        {ability ? (
+          <AbilityTimings mode={mode} />
+        ) : (
+          <div className="flex justify-between gap-3">
+            <span className="text-background/60">{t("switch-on-off")}</span>
+            <span>
+              {mode.switchOnTime}s / {mode.switchOffTime}s
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
+}
+
+/** How long a timed ability runs, how long it then waits, and how many times
+ * in a row it can be pressed, each where the client states it. */
+function AbilityTimings({ mode }: { mode: VehicleMode }) {
+  const { t } = useTranslation("components/tanks/detail/specifications/vehicle-mode/index");
+  const rows: [string, string][] = [];
+  if (mode.duration != null) rows.push([t("ability-duration"), `${mode.duration}s`]);
+  if (mode.cooldown != null) rows.push([t("ability-cooldown"), `${mode.cooldown}s`]);
+  if (mode.charges != null) rows.push([t("ability-charges"), `${mode.charges}`]);
+  return rows.map(([label, value]) => (
+    <div key={label} className="flex justify-between gap-3">
+      <span className="text-background/60">{label}</span>
+      <span>{value}</span>
+    </div>
+  ));
 }
 
 /**

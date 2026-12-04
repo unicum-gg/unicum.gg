@@ -38,8 +38,9 @@ export const TANK_COMPARE_TTL_SECONDS = 60 * 60;
  *     column that should have read as the second one would have come back
  *     unnumbered and indistinguishable from the first.
  * v6: `eventRole` on each column's vehicle meta.
+ * v7: the timed abilities as a `mechanic` and an `ability` mode.
  */
-const SHAPE_VERSION = 6;
+const SHAPE_VERSION = 7;
 
 function key(region: Region, slugs: string[]): string {
   const columns = slugs.map((s) => s.toLowerCase()).join(",");

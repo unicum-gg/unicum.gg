@@ -275,7 +275,10 @@ export const tankFieldMods = z.object({
 });
 
 export const vehicleMode = z.object({
-  kind: z.enum(["siege", "rapid"]),
+  kind: z.enum(["siege", "rapid", "ability"]).meta({
+    description:
+      "siege and rapid are stances the vehicle switches into and out of; ability is a timed ability (Combat Throttle, the tier XI boosters) shown as the characteristics while it runs.",
+  }),
   switchOnTime: z.number(),
   switchOffTime: z.number(),
   factors: z.array(
@@ -287,6 +290,15 @@ export const vehicleMode = z.object({
   ),
   depression: z.number().nullable(),
   elevation: z.number().nullable(),
+  duration: z.number().nullable().optional().meta({
+    description: "Seconds a timed ability runs once pressed. Absent on a stance.",
+  }),
+  cooldown: z.number().nullable().optional().meta({
+    description: "Seconds before a timed ability can be pressed again.",
+  }),
+  charges: z.number().nullable().optional().meta({
+    description: "How many times a timed ability can be pressed back to back, where it holds charges.",
+  }),
 });
 
 export const skillNode = z.object({

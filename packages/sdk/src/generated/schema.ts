@@ -10011,8 +10011,11 @@ export interface components {
             bigIcon: string | null;
         };
         vehicleMode: {
-            /** @enum {string} */
-            kind: "siege" | "rapid";
+            /**
+             * @description siege and rapid are stances the vehicle switches into and out of; ability is a timed ability (Combat Throttle, the tier XI boosters) shown as the characteristics while it runs.
+             * @enum {string}
+             */
+            kind: "siege" | "rapid" | "ability";
             switchOnTime: number;
             switchOffTime: number;
             factors: {
@@ -10023,6 +10026,12 @@ export interface components {
             }[];
             depression: number | null;
             elevation: number | null;
+            /** @description Seconds a timed ability runs once pressed. Absent on a stance. */
+            duration?: number | null;
+            /** @description Seconds before a timed ability can be pressed again. */
+            cooldown?: number | null;
+            /** @description How many times a timed ability can be pressed back to back, where it holds charges. */
+            charges?: number | null;
         };
         videoBattle: {
             id: number;

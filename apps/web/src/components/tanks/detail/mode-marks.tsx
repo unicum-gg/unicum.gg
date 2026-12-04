@@ -1,17 +1,26 @@
 import type { ReactNode } from "react";
 import {
   BroadcastIcon,
+  CrosshairIcon,
   CrosshairSimpleIcon,
+  EngineIcon,
   FanIcon,
+  FireIcon,
   GaugeIcon,
   type Icon,
   LightningIcon,
+  RocketLaunchIcon,
   SlidersHorizontalIcon,
   SteeringWheelIcon,
   TargetIcon,
+  WindIcon,
 } from "@phosphor-icons/react";
 import { VehicleModeKind } from "@unicum.gg/shared";
-import { MECHANIC_STATES, VehicleMechanic } from "@unicum.gg/wargaming";
+import {
+  ABILITY_MECHANICS,
+  MECHANIC_STATES,
+  VehicleMechanic,
+} from "@unicum.gg/wargaming";
 
 /**
  * Which of the two published mode kinds a mechanic is offered as.
@@ -24,6 +33,8 @@ import { MECHANIC_STATES, VehicleMechanic } from "@unicum.gg/wargaming";
  * chassis and a `siege` one for everything else that has a second state.
  */
 export function modeKindFor(mechanic: string | null): VehicleModeKind {
+  if (ABILITY_MECHANICS.has(mechanic as VehicleMechanic))
+    return VehicleModeKind.Ability;
   return mechanic === VehicleMechanic.Wheeled
     ? VehicleModeKind.Rapid
     : VehicleModeKind.Siege;
@@ -74,6 +85,9 @@ export function travelLabel(mechanic: string | null): string {
 const KIND_LABEL: Record<VehicleModeKind, string> = {
   [VehicleModeKind.Siege]: "Siege",
   [VehicleModeKind.Rapid]: "Rapid",
+  // Unreachable while a vehicle with an ability names it as its mechanic, which
+  // is the only way one is read; here so the record stays total.
+  [VehicleModeKind.Ability]: "Standard",
 };
 
 /**
@@ -123,6 +137,11 @@ const ENGAGED_ICON: Record<VehicleMechanic, Icon> = {
   [VehicleMechanic.LowCharge]: LightningIcon,
   [VehicleMechanic.DualGun]: BroadcastIcon,
   [VehicleMechanic.TwinGun]: BroadcastIcon,
+  [VehicleMechanic.CombatThrottle]: EngineIcon,
+  [VehicleMechanic.GyroStabilizer]: CrosshairIcon,
+  [VehicleMechanic.FuelBoosters]: FireIcon,
+  [VehicleMechanic.RocketThrusters]: RocketLaunchIcon,
+  [VehicleMechanic.TurbochargerAssist]: WindIcon,
 };
 
 /** Which mechanics leave a driving state, and which only change how they fire. */
@@ -130,6 +149,10 @@ const HULL_MECHANICS = new Set<VehicleMechanic>([
   VehicleMechanic.Siege,
   VehicleMechanic.Wheeled,
   VehicleMechanic.Turboshaft,
+  VehicleMechanic.CombatThrottle,
+  VehicleMechanic.FuelBoosters,
+  VehicleMechanic.RocketThrusters,
+  VehicleMechanic.TurbochargerAssist,
 ]);
 
 export function ModeIcon({

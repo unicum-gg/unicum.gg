@@ -79,8 +79,11 @@ export const TANK_DETAIL_TTL_SECONDS = 26 * 60 * 60;
  * v26: `eventRole` on the vehicle meta, the day bots and bosses gained pages.
  * v27: `twins` and `withTwins`, the vehicles that are this one under another
  *   name and the Performances figures read across them.
+ * v28: the timed abilities (the Victorious' Combat Throttle and the four tier
+ *   XI ones) as a `mechanic` and an `ability` mode. A v27 entry says these
+ *   vehicles have no mode, and would go on saying it for a day.
  */
-const SHAPE_VERSION = 27;
+const SHAPE_VERSION = 28;
 
 // The client is part of the key, not a second cache: the same tank on the test
 // build is a different payload under the same slug, and the two must never

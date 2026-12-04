@@ -23,12 +23,14 @@ import {
   type CalibratedShell,
 } from "./calibration";
 import { mechanicOf } from "./mechanic";
+import { abilityOf, type VehicleAbility } from "./ability";
 import { getShellKinds } from "./shell-kinds";
 import { resolveRef } from "../localization";
 export * from "./spec";
 
 export * from "./calibration";
 export * from "./mechanic";
+export * from "./ability";
 
 export * from "./xml";
 
@@ -371,6 +373,19 @@ export class SourceSpecsResource {
       }
     }
     return members.length > 0 ? { nation: found.nation, members } : null;
+  }
+
+  /**
+   * The ability this vehicle's driver presses for a few seconds of changed
+   * characteristics (the Victorious' Combat Throttle, the Executor's
+   * Turbocharger Assist), or null where it has none. See `abilityOf`.
+   */
+  async ability(
+    tankId: number,
+    branchOverride?: WotSrcBranch,
+  ): Promise<VehicleAbility | null> {
+    const found = await this.#vehicleFile(tankId, branchOverride);
+    return found ? abilityOf(found.root) : null;
   }
 
   /**

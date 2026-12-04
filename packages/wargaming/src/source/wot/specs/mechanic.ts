@@ -1,3 +1,4 @@
+import { abilityOf } from "./ability";
 import { isObject, type XmlNode } from "./xml";
 
 /**
@@ -29,7 +30,32 @@ export enum VehicleMechanic {
   Turboshaft = "turboshaftEngine",
   /** Two barrels on one mount, fired together. */
   TwinGun = "twinGun",
+  /**
+   * The timed abilities below are not second states: the vehicle presses them
+   * for a few seconds of changed characteristics and waits for the cooldown.
+   * Each is named after the block (or the block's `mechanicVariant`) that
+   * declares it, so a reader of the client file and of this enum agree.
+   */
+  /** The FV4602 Victorious' engine and suspension boost. */
+  CombatThrottle = "combatThrottle",
+  /** The XM69 Hacker's stabiliser, which steadies the gun on the move. */
+  GyroStabilizer = "concentrationMode",
+  /** The BZ-79's booster, a burst of engine power in a straight line. */
+  FuelBoosters = "rechargeableNitro",
+  /** The PTZ-78's thrusters, fired in sequence from a stack of charges. */
+  RocketThrusters = "stagedJetBoosters",
+  /** The Executor's turbocharger, more power and top speed on wheels. */
+  TurbochargerAssist = "wheeledDash",
 }
+
+/** The mechanics that are a timed ability rather than a second state. */
+export const ABILITY_MECHANICS: ReadonlySet<VehicleMechanic> = new Set([
+  VehicleMechanic.CombatThrottle,
+  VehicleMechanic.GyroStabilizer,
+  VehicleMechanic.FuelBoosters,
+  VehicleMechanic.RocketThrusters,
+  VehicleMechanic.TurbochargerAssist,
+]);
 
 /**
  * What the vehicle is in, before and after the switch, in the game's own words.
@@ -62,6 +88,29 @@ export const MECHANIC_STATES: Record<
   [VehicleMechanic.LowCharge]: { travel: "Full", engaged: "Single-Charge" },
   [VehicleMechanic.Turboshaft]: { travel: "Travel", engaged: "Turbine" },
   [VehicleMechanic.TwinGun]: { travel: "Single", engaged: "Salvo" },
+  // The abilities leave nothing behind but the vehicle as it stands, which the
+  // client's own shell switch already calls Standard. Their names are the ones
+  // the client gives them: `moduleInfo/combatThrottle`, and the
+  // `siegeMode/hint/<block>` line the battle interface prints ("to activate
+  // Turbocharger Assist"). The Hacker's is named only in WG's own presentation
+  // of the vehicle, the Update 2.0 tier XI article.
+  [VehicleMechanic.CombatThrottle]: { travel: "Standard", engaged: "Combat Throttle" },
+  [VehicleMechanic.GyroStabilizer]: {
+    travel: "Standard",
+    engaged: "Pneumatic Gyro-Stabilizer",
+  },
+  [VehicleMechanic.FuelBoosters]: {
+    travel: "Standard",
+    engaged: "Liquid Fuel Boosters",
+  },
+  [VehicleMechanic.RocketThrusters]: {
+    travel: "Standard",
+    engaged: "Sequential Rocket Thrusters",
+  },
+  [VehicleMechanic.TurbochargerAssist]: {
+    travel: "Standard",
+    engaged: "Turbocharger Assist",
+  },
 };
 
 /** The tag on the vehicle that names its mechanic, as the client spells it. */
@@ -139,7 +188,7 @@ export function mechanicOf(
   tags: string[],
 ): VehicleMechanic | null {
   const words = new Set(tags);
-  if (!words.has("siegeMode")) return null;
+  if (!words.has("siegeMode")) return abilityMechanicOf(root);
   if (deviceOf(root) === "gun") {
     const blocks = blocksOf(root);
     for (const [name, mechanic] of BY_BLOCK) {
@@ -151,4 +200,16 @@ export function mechanicOf(
   // Anything tagged for a second state and naming nothing more is a hull that
   // kneels, which is the mechanic the tag was originally for.
   return VehicleMechanic.Siege;
+}
+
+/**
+ * The timed ability a vehicle without a second state carries, where it is one
+ * we know how to name. An ability we do not recognise reads as none, rather than
+ * as a siege the vehicle cannot take.
+ */
+function abilityMechanicOf(root: XmlNode): VehicleMechanic | null {
+  const ability = abilityOf(root);
+  if (!ability) return null;
+  const id = (ability.variant ?? ability.block) as VehicleMechanic;
+  return ABILITY_MECHANICS.has(id) ? id : null;
 }

@@ -3,10 +3,13 @@ import { applyFieldMods, type AppliedFieldMod } from "./field-mods";
 
 /** An alternate driving state a vehicle can switch into. `Siege` is the Swedish
  * TD deploy (better handling, crippled mobility); `Rapid` is the wheeled cruise/
- * rapid switch (more speed). The values are the raw WoT client mode names. */
+ * rapid switch (more speed). The values are the raw WoT client mode names.
+ * `Ability` is not a state but a timed ability (the Victorious' Combat Throttle,
+ * the tier XI boosters), shown as the characteristics while it runs. */
 export enum VehicleModeKind {
   Siege = "siege",
   Rapid = "rapid",
+  Ability = "ability",
 }
 
 /**
@@ -35,6 +38,14 @@ export interface VehicleMode {
   /** Absolute gun elevation in the mode (positive degrees), or null when the
    * mode doesn't change the arc. */
   elevation: number | null;
+  /** Seconds a timed ability runs once pressed. Absent on a stance, which lasts
+   * until it is switched back. */
+  duration?: number | null;
+  /** Seconds before a timed ability can be pressed again. */
+  cooldown?: number | null;
+  /** How many times a timed ability can be pressed back to back, where it
+   * holds charges (the PTZ-78's thrusters). */
+  charges?: number | null;
 }
 
 /**

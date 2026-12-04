@@ -129,8 +129,9 @@ const sqDist = (a: number[], b: number[]) =>
  *     is the whole use of this list.
  * v4: what a shell becomes once a calibrating gun deploys.
  * v5: the gun's depression and elevation, which were each other's.
+ * v6: `mechanic` names the timed abilities, which read as none before.
  */
-const SHAPE_VERSION = 5;
+const SHAPE_VERSION = 6;
 
 export function getTankConfigs(
   region: Region,

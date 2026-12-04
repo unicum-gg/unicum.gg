@@ -6,6 +6,7 @@ import {
 } from "@unicum.gg/shared";
 import { wg } from "../../client";
 import { cachedInRedis } from "../../../redis";
+import { abilityMode } from "./ability-mode";
 
 // The vehicle profile (like the rest of the encyclopedia) changes only on a game
 // patch; the derived modes are cached in Redis for a day, shared across instances.
@@ -48,12 +49,13 @@ export function getTankVehicleModes(
   tankId: number,
   branch?: WotSrcBranch,
 ): Promise<VehicleMode[]> {
-  return cachedInRedis(`wg:vehicle-modes:${region}${branch ? `:${branch}` : ""}:${tankId}`, TTL_SECONDS, () =>
+  // v2: the timed abilities, read from the client file, which v1 never asked for.
+  return cachedInRedis(`wg:vehicle-modes:v2:${region}${branch ? `:${branch}` : ""}:${tankId}`, TTL_SECONDS, () =>
     computeTankVehicleModes(region, tankId, branch),
   );
 }
 
-// `branch` reaches this far to key the cache, not to change the read: WG runs no
+// For the stances `branch` keys the cache without changing the read: WG runs no
 // encyclopedia for the test server, so `vehicleprofile` only ever describes the
 // live client. A test-only vehicle therefore has no modes at all (WG has never
 // heard of it), and a rebalanced one shows its live siege/rapid ratios. Kept as
@@ -63,6 +65,35 @@ async function computeTankVehicleModes(
   tankId: number,
   branch?: WotSrcBranch,
 ): Promise<VehicleMode[]> {
+  // A vehicle with a timed ability has no stance: none of them carries the
+  // `siegeMode` tag WG's profile reports on (checked across the whole client).
+  // So the profile is not asked for at all, which also keeps the ability on a
+  // realm whose profile endpoint does not answer: China's refused, and since
+  // the caller reads any failure as "no mode", it took the ability down with it.
+  const ability = await computeAbility(region, tankId, branch);
+  return ability ? [ability] : computeStances(region, tankId);
+}
+
+/**
+ * The timed ability, read from the client file rather than from WG's profile,
+ * which knows nothing of it: none of these vehicles carries the `siegeMode` tag
+ * the profile reports on. Unlike the stances it does follow `branch`, since the
+ * test client's file is the one a test build is read from. A mirror that does
+ * not answer costs the switch, never the page.
+ */
+async function computeAbility(
+  region: Region,
+  tankId: number,
+  branch?: WotSrcBranch,
+): Promise<VehicleMode | null> {
+  const ability = await wg
+    .region(region)
+    .source.specs.ability(tankId, branch)
+    .catch(() => null);
+  return ability ? abilityMode(ability) : null;
+}
+
+async function computeStances(region: Region, tankId: number): Promise<VehicleMode[]> {
   const profile = await wg.region(region).api.wot.encyclopedia.vehicleprofile({
     tankId,
     fields: [

@@ -293,8 +293,8 @@ function decodeConfig(params: URLSearchParams): DecodedConfig {
     out.crewLevel = crewLevel / 100;
 
   const mode = params.get(K.mode);
-  if (mode === VehicleModeKind.Siege || mode === VehicleModeKind.Rapid)
-    out.mode = mode;
+  if (Object.values<string>(VehicleModeKind).includes(mode ?? ""))
+    out.mode = mode as VehicleModeKind;
 
   // The hero's half. Every field is read on its own and a malformed one is
   // simply not read, so an edited link opens on the parts of it that parse
