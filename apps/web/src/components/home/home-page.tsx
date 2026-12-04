@@ -352,8 +352,14 @@ export async function HomePage({
       <PanelSeparator />
 
       {/* The two calls to action side by side rather than stacked: the same
-          card twice in a column read as one block said twice. */}
-      <div className="grid lg:grid-cols-2 *:min-w-0">
+          card twice in a column read as one block said twice. Alone, the
+          survivor is the whole row rather than one of two columns, or the
+          other half is served as hatched ground with nothing in it. */}
+      <div
+        className={
+          showBattles ? "grid lg:grid-cols-2 *:min-w-0" : "grid *:min-w-0"
+        }
+      >
         {showBattles ? (
         <Panel className="flex flex-col lg:border-r-0">
           <PanelHeader>
@@ -381,8 +387,13 @@ export async function HomePage({
         </Panel>
         ) : null}
 
-        <Panel className="flex flex-col" screenLines={false}>
-          <PanelHeader screenLines={false}>
+        {/* The rules are the neighbour's when there is one: `screen-line-*`
+            paints 200vw from -100vw, so the Replays panel's already cross the
+            whole screen and a second copy would double them. Alone, nobody
+            else draws them, and the panel sat on the page with no top or
+            bottom rule at all. */}
+        <Panel className="flex flex-col" screenLines={!showBattles}>
+          <PanelHeader screenLines={!showBattles}>
             <PanelTitle>{t("community.title")}</PanelTitle>
           </PanelHeader>
           <PanelContent className="flex-1">
