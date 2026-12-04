@@ -1,5 +1,4 @@
 import { env, portalEventsByRegion, portalMonthlyEventsByRegion } from "@unicum.gg/shared";
-import { REGIONS } from "@unicum.gg/wargaming";
 import { and, eq, gte, isNull } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { botFetch, discordBotEnabled } from "@unicum.gg/core/discord";
@@ -16,7 +15,7 @@ import {
   eventDue,
   eventHash,
 } from "./discord";
-import { readOpenPortalEventGroups, type PortalEventGroup } from "./group";
+import { DISCORD_REGIONS, readOpenPortalEventGroups, type PortalEventGroup } from "./group";
 
 /** Discord's scheduled event status for one already running. */
 export const EVENT_ACTIVE = 2;
@@ -216,7 +215,7 @@ async function attachMonthlyLinks(groups: PortalEventGroup[], now: Date): Promis
   const waiting = groups.filter((group) => !articlePublished(group));
   if (!waiting.length) return;
   const today = now.toISOString().slice(0, 10);
-  for (const region of REGIONS) {
+  for (const region of DISCORD_REGIONS) {
     const table = portalMonthlyEventsByRegion[region];
     const monthly = await db
       .select({ link: table.link, title: table.title, startDate: table.startDate, endDate: table.endDate })

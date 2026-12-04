@@ -1,5 +1,5 @@
 import { portalEventsByRegion, type PortalEventRow } from "@unicum.gg/shared";
-import { REGIONS, Region } from "@unicum.gg/wargaming";
+import { Region } from "@unicum.gg/wargaming";
 import { and, gt, isNull } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 
@@ -18,7 +18,7 @@ import { db } from "@unicum.gg/core/db";
  */
 export type PortalEventGroup = {
   key: string;
-  /** In `REGIONS` order, so EU leads when it is there. */
+  /** In `DISCORD_REGIONS` order, so EU leads when it is there. */
   regions: Region[];
   /** The leading region's row, which the title, link and banner are read from. */
   lead: PortalEventRow;
@@ -27,6 +27,18 @@ export type PortalEventGroup = {
    * the widget's does not yet (`attachMonthlyLinks`). */
   monthlyLink?: string | null;
 };
+
+/**
+ * The regions whose calendar goes to the community server, in the order an
+ * entry names them. Wargaming's three portals, not every region we serve:
+ * China's calendar is published by its own operator, in Chinese only, under
+ * articles of its own, so none of its entries is ever the one the others
+ * carry, and its titles would reach an English-speaking server untranslated.
+ * It stays captured and on `/cn/calendar`. Judging "on every region" against
+ * `REGIONS` instead put `[EU · NA · ASIA]` in front of every event the day
+ * China was served.
+ */
+export const DISCORD_REGIONS: readonly Region[] = [Region.EU, Region.NA, Region.ASIA];
 
 const groupKey = (row: PortalEventRow) =>
   `${row.path}|${row.startAt.getTime()}|${row.endAt.getTime()}|${row.title}`;
@@ -41,7 +53,7 @@ export async function readOpenPortalEventGroups(
   now = new Date(),
 ): Promise<PortalEventGroup[]> {
   const groups = new Map<string, PortalEventGroup>();
-  for (const region of REGIONS) {
+  for (const region of DISCORD_REGIONS) {
     const table = portalEventsByRegion[region];
     const rows = await db
       .select()
@@ -90,9 +102,7 @@ function mergeOverlapping(groups: PortalEventGroup[]): PortalEventGroup[] {
  */
 function settle(group: PortalEventGroup): PortalEventGroup {
   const rows = [...group.rows].sort(
-    (a, b) =>
-      (REGIONS as readonly Region[]).indexOf(a.region) -
-      (REGIONS as readonly Region[]).indexOf(b.region),
+    (a, b) => DISCORD_REGIONS.indexOf(a.region) - DISCORD_REGIONS.indexOf(b.region),
   );
   const lead = (rows.find(({ row }) => row.banner !== null) ?? rows[0]).row;
   const start = Math.min(...rows.map(({ row }) => row.startAt.getTime()));
@@ -151,4 +161,4 @@ export const regionsLabel = (regions: Region[]) =>
 
 /** Whether an entry is on every region, so its name needs no prefix. */
 export const isEverywhere = (regions: Region[]) =>
-  regions.length === REGIONS.length;
+  DISCORD_REGIONS.every((region) => regions.includes(region));

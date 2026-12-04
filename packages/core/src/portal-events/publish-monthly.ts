@@ -8,6 +8,7 @@ import {
   type PortalMonthlyEventRow,
 } from "@unicum.gg/shared";
 import { REGIONS, type Region } from "@unicum.gg/wargaming";
+import { DISCORD_REGIONS, isEverywhere, regionsLabel } from "./group";
 import { and, eq, gte, isNull } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { botFetch } from "@unicum.gg/core/discord";
@@ -67,7 +68,7 @@ async function readMonthlyGroups(now: Date): Promise<{ groups: MonthlyGroup[]; t
   const today = now.toISOString().slice(0, 10);
   const candidates: { region: Region; row: PortalMonthlyEventRow }[] = [];
   const twins: Twin[] = [];
-  for (const region of REGIONS) {
+  for (const region of DISCORD_REGIONS) {
     const table = portalMonthlyEventsByRegion[region];
     const widget = portalEventsByRegion[region];
     const [rows, widgetRows] = await Promise.all([
@@ -121,16 +122,10 @@ async function readMonthlyGroups(now: Date): Promise<{ groups: MonthlyGroup[]; t
     if (row.period > group.lead.period) group.lead = row;
   }
   for (const group of groups) {
-    group.regions.sort(
-      (a, b) =>
-        (REGIONS as readonly Region[]).indexOf(a) -
-        (REGIONS as readonly Region[]).indexOf(b),
-    );
+    group.regions.sort((a, b) => DISCORD_REGIONS.indexOf(a) - DISCORD_REGIONS.indexOf(b));
   }
   return { groups, twins };
 }
-
-const regionsLabel = (regions: Region[]) => regions.map((r) => r.toUpperCase()).join(" · ");
 
 /** First and last day across the regions, each read from its latest article. */
 function days(group: MonthlyGroup): { first: string; last: string } {
@@ -152,7 +147,7 @@ function window(group: MonthlyGroup, now: Date): { start: Date; end: Date } {
 }
 
 function eventName(group: MonthlyGroup): string {
-  const prefix = group.regions.length === REGIONS.length ? "" : `[${regionsLabel(group.regions)}] `;
+  const prefix = isEverywhere(group.regions) ? "" : `[${regionsLabel(group.regions)}] `;
   return clamp(`${prefix}${group.lead.title}`, EVENT_LIMITS.name);
 }
 
