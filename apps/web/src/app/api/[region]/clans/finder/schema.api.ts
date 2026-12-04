@@ -21,6 +21,15 @@ export const clanFinderRow = z.object({
   wnx: n(),
   pr: n(),
   wtr: n(),
+  wn7_30d: n().meta({
+    description: "Median 30-day WN7 of the active members, counting only those whose last battle is inside the window.",
+  }),
+  wn8_30d: n().meta({
+    description: "Median 30-day WN8 of the active members, counting only those whose last battle is inside the window.",
+  }),
+  wnx_30d: n().meta({
+    description: "Median 30-day WNX of the active members, counting only those whose last battle is inside the window.",
+  }),
   winrate: n().meta({
     description: "Median lifetime win rate (0..1) of the active members.",
   }),

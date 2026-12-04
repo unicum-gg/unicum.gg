@@ -5,6 +5,7 @@ import {
   type RatingMetric,
 } from "@unicum.gg/shared";
 import type {
+  RecentRatingFigures,
   ClanlessPlayer,
   FinderClan,
   FinderPlayer,
@@ -52,6 +53,11 @@ export function readDaysWithoutClan(req: Request): DaysWithoutClan {
   };
 }
 
+/** The 30-day ratings, keyed as the wire names them. */
+function recentRatingFields(r: RecentRatingFigures) {
+  return { wn7_30d: r.wn7, wn8_30d: r.wn8, wnx_30d: r.wnx };
+}
+
 /** One clan as the wire carries it, on the general and the personal list. */
 export function clanRow(r: Fitted<FinderClan>) {
   return {
@@ -64,6 +70,7 @@ export function clanRow(r: Fitted<FinderClan>) {
     members_count: r.membersCount,
     active_members: r.activeMembers,
     ...r.ratings,
+    ...recentRatingFields(r.ratings30d),
     winrate: r.winrate,
     battles_30d: r.battles30d,
     stronghold_battles_30d: r.strongholdBattles30d,
@@ -90,6 +97,7 @@ export function clanlessRow(r: Fitted<ClanlessPlayer>) {
     battles_30d: r.battles30d,
     winrate: r.winrate,
     ...r.ratings,
+    ...recentRatingFields(r.ratings30d),
     last_battle_at: r.lastBattleAt?.toISOString() ?? null,
     languages: r.languages,
     last_clan_tag: r.lastClanTag,

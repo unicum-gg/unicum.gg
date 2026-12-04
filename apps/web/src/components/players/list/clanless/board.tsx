@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { DaysWithoutClan, RatingMetric } from "@unicum.gg/shared";
+import {
+  RATING_METRIC_LABEL,
+  wnRatingMetric,
+  type DaysWithoutClan,
+  type RatingMetric,
+} from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { ClanName } from "@/components/entity/clan-name";
 import { FilterSubject } from "@/components/filter-subject";
@@ -69,6 +74,7 @@ export function ClanlessBoard({
   const { num } = useFormat();
   const { t } = useTranslation("components/players/list/clanless/board");
   const metric = usePaintedRatingMetric(initialMetric);
+  const wnMetric = wnRatingMetric(metric);
   // The range filter's "days without a clan" bounds, sent to the server once
   // typing settles: over the loaded rows alone, which are the best by rating,
   // it would find a handful of the players it asks for. Held here because the
@@ -105,6 +111,12 @@ export function ClanlessBoard({
       ...(ranked
         ? [{ key: "fit", label: "Fit", value: (r: ClanlessRow) => r.fit?.score ?? 0 }]
         : []),
+      {
+        // The 30-day rating follows the navbar's pick, as WNX for PR or WTR.
+        key: "rating-30d",
+        label: `${RATING_METRIC_LABEL[wnMetric]} (30d)`,
+        value: (r) => r[`${wnMetric}_30d`] ?? 0,
+      },
       { key: "battles-30d", label: "Battles (30d)", value: (r) => r.battles_30d },
       { key: "clan-battles", label: "Clan battles", value: clanBattles },
       {
@@ -119,7 +131,7 @@ export function ClanlessBoard({
       },
       { key: "battles", label: "Battles", value: (r) => r.battles },
     ],
-    [ranked, now],
+    [ranked, now, wnMetric],
   );
   const { filtered, filters } = useLeaderboardFilter(rows, {
     searchFields,

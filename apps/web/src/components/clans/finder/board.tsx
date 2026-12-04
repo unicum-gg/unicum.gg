@@ -3,6 +3,8 @@
 import { useCallback, useMemo } from "react";
 import {
   LanguageSource,
+  RATING_METRIC_LABEL,
+  wnRatingMetric,
   type RatingMetric,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
@@ -55,6 +57,7 @@ export function ClanFinderBoard({
 }) {
   const { t } = useTranslation("components/clans/finder/board");
   const metric = usePaintedRatingMetric(initialMetric);
+  const wnMetric = wnRatingMetric(metric);
   const ranking = useRecruitmentRanking<FinderClanRow, FinderPlayerRow>(
     "finder",
     region,
@@ -77,6 +80,12 @@ export function ClanFinderBoard({
       ...(ranked
         ? [{ key: "fit", label: "Fit", value: (r: FinderClanRow) => r.fit?.score ?? 0 }]
         : []),
+      {
+        // The 30-day rating follows the navbar's pick, as WNX for PR or WTR.
+        key: "rating-30d",
+        label: `${RATING_METRIC_LABEL[wnMetric]} (30d)`,
+        value: (r) => r[`${wnMetric}_30d`] ?? 0,
+      },
       { key: "active", label: "Active members (30d)", value: (r) => r.active_members },
       { key: "members", label: "Members", value: (r) => r.members_count },
       { key: "battles", label: "Battles (30d)", value: (r) => r.battles_30d ?? 0 },
@@ -86,7 +95,7 @@ export function ClanFinderBoard({
         value: (r) => r.stronghold_battles_30d,
       },
     ],
-    [ranked],
+    [ranked, wnMetric],
   );
   const { filtered, filters } = useLeaderboardFilter(rows, {
     searchFields,

@@ -6,6 +6,7 @@
   "battles": "Battles",
   "battles-30d": "Battles 30d",
   "wr": "WR",
+  "rating-30d": "{metric} 30d",
   "last-battle": "Last battle",
   "fit": "Fit",
   "empty": "No player matches this filter.",

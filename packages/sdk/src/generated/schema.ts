@@ -3944,6 +3944,12 @@ export interface components {
             wnx: number | null;
             pr: number | null;
             wtr: number | null;
+            /** @description Median 30-day WN7 of the active members, counting only those whose last battle is inside the window. */
+            wn7_30d: number | null;
+            /** @description Median 30-day WN8 of the active members, counting only those whose last battle is inside the window. */
+            wn8_30d: number | null;
+            /** @description Median 30-day WNX of the active members, counting only those whose last battle is inside the window. */
+            wnx_30d: number | null;
             /** @description Median lifetime win rate (0..1) of the active members. */
             winrate: number | null;
             /** @description Median 30-day battle count of the active members. */
@@ -4014,6 +4020,9 @@ export interface components {
             wnx: number | null;
             pr: number | null;
             wtr: number | null;
+            wn7_30d: number | null;
+            wn8_30d: number | null;
+            wnx_30d: number | null;
             winrate: number | null;
             battles_30d: number | null;
             stronghold_battles_30d: number;
@@ -4049,6 +4058,12 @@ export interface components {
             wnx: number | null;
             pr: number | null;
             wtr: number | null;
+            /** @description The player's WN7 over the last 30 days, null when their last battle is older than that. */
+            wn7_30d: number | null;
+            /** @description The player's WN8 over the last 30 days, null when their last battle is older than that. */
+            wn8_30d: number | null;
+            /** @description The player's WNX over the last 30 days, null when their last battle is older than that. */
+            wnx_30d: number | null;
             last_battle_at: string | null;
             /** @description Languages inferred from the clans the player was in before; empty for a player never in one. */
             languages: string[];

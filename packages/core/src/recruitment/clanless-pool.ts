@@ -3,6 +3,7 @@ import {
   CLANLESS_MIN_BATTLES,
   CLANLESS_MIN_BATTLES_30D,
   CLANLESS_RECENT_LEFT_DAYS,
+  RECRUITMENT_ACTIVE_BATTLES_30D,
   clanlessPlayersByRegion,
   playerClanHistoryByRegion,
   playerSnapshotsByRegion,
@@ -29,6 +30,9 @@ type PlayerRow = {
   wnx: number | null;
   pr: number | null;
   wtr: number | null;
+  wn7_30d: number | null;
+  wn8_30d: number | null;
+  wnx_30d: number | null;
   last_battle_at: Date | string | null;
   last_clan_tag: string | null;
   last_clan_color: string | null;
@@ -96,6 +100,19 @@ export async function recomputeClanlessPlayers(region: Region): Promise<number> 
       )
   `;
 
+  // An account idle past the window keeps the figure of the window it last
+  // played in, which is withheld rather than shown as current. So is one
+  // resting on a handful of battles (one battle read 904 against a 5,584
+  // career): the floor is the one the finder counts a clan's members from.
+  const recentColumns = sql.raw(
+    ["wn7", "wn8", "wnx"]
+      .map(
+        (m) =>
+          `CASE WHEN p.last_battle_at >= now() - interval '30 days' AND p.battles_30d >= ${RECRUITMENT_ACTIVE_BATTLES_30D} THEN p.${m}_30d END AS ${m}_30d`,
+      )
+      .join(", "),
+  );
+
   // The last clan left is the past stint with the latest `leftAt`, picked in
   // the same statement so the row lands whole.
   const rows = (await db.execute(sql`
@@ -103,6 +120,7 @@ export async function recomputeClanlessPlayers(region: Region): Promise<number> 
     SELECT
       p.account_id, p.nickname, p.battles, p.battles_30d, p.winrate,
       p.wn7, p.wn8, p.wnx, p.pr, p.wtr, p.last_battle_at,
+      ${recentColumns},
       last.tag AS last_clan_tag,
       last.color AS last_clan_color,
       last.left_at AS last_clan_left_at,
@@ -174,6 +192,9 @@ export async function recomputeClanlessPlayers(region: Region): Promise<number> 
       wnx: r.wnx,
       pr: r.pr,
       wtr: r.wtr,
+      wn730d: r.wn7_30d,
+      wn830d: r.wn8_30d,
+      wnx30d: r.wnx_30d,
       lastBattleAt: toDate(r.last_battle_at),
       languages: withSpokenLanguages(
         history ? scoreLanguageStints(history) : [],

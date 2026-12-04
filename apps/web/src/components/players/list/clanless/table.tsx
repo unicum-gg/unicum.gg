@@ -13,7 +13,13 @@ import { PlayerName } from "@/components/entity/player-name";
 import { LanguageFlags } from "@/components/language-flags";
 import { Hint } from "@/components/hint";
 import { FitCell } from "@/components/recruitment/fit-cell";
-import { RatingCells, RatingHeads } from "@/components/recruitment/rating-cells";
+import {
+  RatingCells,
+  RatingHeads,
+  RecentRatingCells,
+  RecentRatingHeads,
+  type RecentRatingRow,
+} from "@/components/recruitment/rating-cells";
 import { RelativeTime } from "@/components/relative-time";
 import {
   Table,
@@ -32,7 +38,7 @@ const INT = { maximumFractionDigits: 0 } as const;
 const PCT = { style: "percent", maximumFractionDigits: 1 } as const;
 
 /** One player as `/players/clanless` answers it. */
-export type ClanlessRow = {
+export type ClanlessRow = RecentRatingRow & {
   account_id: number;
   nickname: string;
   battles: number;
@@ -114,6 +120,10 @@ export function ClanlessTable({
             {t("clan-battles")}
           </TableHead>
           <RatingHeads />
+          <RecentRatingHeads
+            className="hidden sm:table-cell"
+            label={(metric) => t("rating-30d", { metric })}
+          />
           <TableHead className="hidden w-20 text-right! sm:table-cell">
             {t("wr")}
           </TableHead>
@@ -209,6 +219,7 @@ export function ClanlessTable({
               )}
             </TableCell>
             <RatingCells ratings={r} />
+            <RecentRatingCells row={r} className="hidden sm:table-cell" />
             <TableCell
               className={cn(
                 "hidden text-right font-semibold tabular-nums sm:table-cell",

@@ -11,9 +11,11 @@
   "empty": "No clan matches this filter.",
   "median-rating": "Median {metric}",
   "median-wr": "Median WR",
+  "rating-30d": "{metric} 30d",
   "apply": "Request to join",
   "apply-tip": "Opens the clan’s page on the Wargaming portal, where the application is sent.",
   "median-tip": "The median of the clan’s active members, those with at least {battles} battles in the last 30 days. The clan’s own page shows an average of the whole roster weighted by battles, so its figures differ.",
+  "median-30d-tip": "The median rating over the last 30 days of the clan’s active members, those with at least {battles} battles in that window: how the clan plays now rather than over its members’ careers.",
   "join": {
     "closed": "Recruitment closed",
     "policy": {

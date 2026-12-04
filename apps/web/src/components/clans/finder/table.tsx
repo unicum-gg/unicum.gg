@@ -14,7 +14,13 @@ import { clanIdentityFromRow } from "@/components/entity/clan-identity";
 import { HeadLabel } from "@/components/head-label";
 import { LanguageFlags } from "@/components/language-flags";
 import { FitCell } from "@/components/recruitment/fit-cell";
-import { RatingCells, RatingHeads } from "@/components/recruitment/rating-cells";
+import {
+  RatingCells,
+  RatingHeads,
+  RecentRatingCells,
+  RecentRatingHeads,
+  type RecentRatingRow,
+} from "@/components/recruitment/rating-cells";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import {
   JoinLink,
@@ -37,7 +43,7 @@ const INT = { maximumFractionDigits: 0 } as const;
 const PCT = { style: "percent", maximumFractionDigits: 1 } as const;
 
 /** One clan as `/clans/finder` answers it. */
-export type FinderClanRow = JoinLinkClan & {
+export type FinderClanRow = JoinLinkClan & RecentRatingRow & {
   clan_id: number;
   tag: string;
   name: string;
@@ -87,6 +93,9 @@ export function FinderTable({
   const medianTip = t("median-tip", {
     battles: num(INT).format(RECRUITMENT_ACTIVE_BATTLES_30D),
   });
+  const recentTip = t("median-30d-tip", {
+    battles: num(INT).format(RECRUITMENT_ACTIVE_BATTLES_30D),
+  });
   return (
     <TooltipProvider>
     <Table
@@ -115,6 +124,11 @@ export function FinderTable({
             className="w-32"
             label={(metric) => t("median-rating", { metric })}
             tip={medianTip}
+          />
+          <RecentRatingHeads
+            className="hidden w-32 sm:table-cell"
+            label={(metric) => t("rating-30d", { metric })}
+            tip={recentTip}
           />
           <TableHead className="hidden w-28 text-right! sm:table-cell">
             <HeadLabel label={t("median-wr")} tip={medianTip} />
@@ -169,6 +183,7 @@ export function FinderTable({
               {num(INT).format(r.active_members)}
             </TableCell>
             <RatingCells ratings={r} />
+            <RecentRatingCells row={r} className="hidden sm:table-cell" />
             <TableCell
               className={cn(
                 "hidden text-right font-semibold tabular-nums sm:table-cell",

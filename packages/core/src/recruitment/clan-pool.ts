@@ -31,6 +31,9 @@ export type ClanProfileRow = {
   wtr: number | null;
   winrate: number | null;
   battles_30d: number | null;
+  wn7_30d: number | null;
+  wn8_30d: number | null;
+  wnx_30d: number | null;
   stronghold_battles_30d: number | string | null;
   recruiting_policy: string | null;
   recruiting_min_winrate: number | null;
@@ -58,6 +61,13 @@ export async function readClanProfiles(
       `percentile_cont(0.5) WITHIN GROUP (ORDER BY p."${column}")::float8`,
     );
 
+  // A member whose last battle left the window keeps the figure of the window
+  // they last played in, so it is left out rather than read as current.
+  const recentMedian = (metric: string) =>
+    sql.raw(
+      `percentile_cont(0.5) WITHIN GROUP (ORDER BY CASE WHEN p.last_battle_at >= now() - interval '30 days' THEN p."${metric}_30d" END)::float8`,
+    );
+
   return (await db.execute(sql`
     WITH active AS (
       SELECT
@@ -69,7 +79,10 @@ export async function readClanProfiles(
         ${median("pr")} AS pr,
         ${median("wtr")} AS wtr,
         ${median("winrate")} AS winrate,
-        ${median("battles_30d")} AS battles_30d
+        ${median("battles_30d")} AS battles_30d,
+        ${recentMedian("wn7")} AS wn7_30d,
+        ${recentMedian("wn8")} AS wn8_30d,
+        ${recentMedian("wnx")} AS wnx_30d
       FROM ${members} cm
       INNER JOIN ${players} p ON p.account_id = cm.account_id
       WHERE p.battles_30d >= ${RECRUITMENT_ACTIVE_BATTLES_30D}
@@ -133,6 +146,9 @@ export async function recomputeClanRecruitment(region: Region): Promise<number> 
     wtr: r.wtr,
     winrate: r.winrate,
     battles30d: r.battles_30d,
+    wn730d: r.wn7_30d,
+    wn830d: r.wn8_30d,
+    wnx30d: r.wnx_30d,
     strongholdBattles30d: Number(r.stronghold_battles_30d ?? 0),
     recruitingPolicy: r.recruiting_policy,
     recruitingMinWinrate: r.recruiting_min_winrate,

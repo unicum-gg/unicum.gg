@@ -15,6 +15,15 @@ export const clanlessRow = z.object({
   wnx: n(),
   pr: n(),
   wtr: n(),
+  wn7_30d: n().meta({
+    description: "The player's WN7 over the last 30 days, null when their last battle is older than that.",
+  }),
+  wn8_30d: n().meta({
+    description: "The player's WN8 over the last 30 days, null when their last battle is older than that.",
+  }),
+  wnx_30d: n().meta({
+    description: "The player's WNX over the last 30 days, null when their last battle is older than that.",
+  }),
   last_battle_at: z.string().nullable(),
   languages: z.array(z.string()).meta({
     description:
@@ -55,6 +64,9 @@ export const clanlessClan = z.object({
   wnx: n(),
   pr: n(),
   wtr: n(),
+  wn7_30d: n(),
+  wn8_30d: n(),
+  wnx_30d: n(),
   winrate: n(),
   battles_30d: n(),
   stronghold_battles_30d: z.number(),

@@ -3,6 +3,8 @@ import {
   CLAN_FINDER_LISTED_MIN_ACTIVE,
   CLAN_FINDER_MIN_ACTIVE,
   RatingMetric,
+  WN_RATING_METRICS,
+  type WnRatingMetric,
   clanRecruitmentByRegion,
   type DaysWithoutClan,
   parseRecruitingPolicy,
@@ -20,6 +22,9 @@ import { fitColumns, readFit, textArray, type FitColumnsRow } from "./fit";
 /** Every rating figure, keyed by metric, as both pools and both subjects carry
  * them. */
 export type RatingFigures = Record<RatingMetric, number | null>;
+
+/** The 30-day figures, WN ratings only: PR and WTR do not exist over a window. */
+export type RecentRatingFigures = Record<WnRatingMetric, number | null>;
 
 /** The side the reader named, described the way the score reads it. */
 type Subject = {
@@ -46,6 +51,8 @@ export type FinderClan = Subject & {
   activeMembers: number;
   winrate: number | null;
   strongholdBattles30d: number;
+  /** Medians of the active members' 30-day ratings. */
+  ratings30d: RecentRatingFigures;
   /** Null for a clan not refreshed since we started reading it. */
   recruiting: ClanRecruiting | null;
 };
@@ -57,6 +64,8 @@ export type ClanlessPlayer = {
   battles30d: number | null;
   winrate: number | null;
   ratings: RatingFigures;
+  /** Null where the player's last battle is older than the window. */
+  ratings30d: RecentRatingFigures;
   lastBattleAt: Date | null;
   languages: string[];
   lastClanTag: string | null;
@@ -82,6 +91,15 @@ function ratingsOf(row: Record<string, unknown>): RatingFigures {
   const out = {} as RatingFigures;
   for (const m of METRICS) {
     const v = row[m];
+    out[m] = v == null ? null : Number(v);
+  }
+  return out;
+}
+
+function recentRatingsOf(row: Record<string, unknown>): RecentRatingFigures {
+  const out = {} as RecentRatingFigures;
+  for (const m of WN_RATING_METRICS) {
+    const v = row[`${m}_30d`];
     out[m] = v == null ? null : Number(v);
   }
   return out;
@@ -164,6 +182,7 @@ export async function readFinderClan(
     strongholdBattles30d: Number(row.stronghold_battles_30d ?? 0),
     recruiting: recruitingOf(row as unknown as Record<string, unknown>),
     ratings: ratingsOf(row as unknown as Record<string, unknown>),
+    ratings30d: recentRatingsOf(row as unknown as Record<string, unknown>),
     battles30d: row.battles_30d,
     languages: row.languages ?? [],
   };
@@ -245,6 +264,7 @@ export async function findClans(
     strongholdBattles30d: Number(r.stronghold_battles_30d),
     recruiting: recruitingOf(r),
     ratings: ratingsOf(r),
+    ratings30d: recentRatingsOf(r),
     battles30d: r.battles_30d == null ? null : Number(r.battles_30d),
     languages: (r.languages as string[] | null) ?? [],
     fit: readFit(r),
@@ -329,6 +349,7 @@ export async function findClanless(
     battles30d: r.battles_30d == null ? null : Number(r.battles_30d),
     winrate: r.winrate == null ? null : Number(r.winrate),
     ratings: ratingsOf(r),
+    ratings30d: recentRatingsOf(r),
     lastBattleAt: toDate(r.last_battle_at),
     languages: (r.languages as string[] | null) ?? [],
     lastClanTag: (r.last_clan_tag as string | null) ?? null,

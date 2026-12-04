@@ -47,6 +47,12 @@ export function makeClanRecruitmentTable(region: string) {
       wtr: real("wtr"),
       winrate: real("winrate"),
       battles30d: real("battles_30d"),
+      // Medians of the active members' 30-day WN ratings, the clan as it plays
+      // now rather than over its members' careers. No PR or WTR: neither exists
+      // over a window.
+      wn730d: real("wn7_30d"),
+      wn830d: real("wn8_30d"),
+      wnx30d: real("wnx_30d"),
       // Stronghold battles over the last thirty days, every tier and Advances
       // summed, read off the materialized stronghold board. Zero is an answer
       // (the clan does not play it), not a gap.
@@ -106,6 +112,12 @@ export function makeClanlessPlayersTable(region: string) {
       wnx: real("wnx"),
       pr: real("pr"),
       wtr: real("wtr"),
+      // The player's own 30-day WN ratings, null once their last battle is
+      // older than the window (the stored value is then a past window's) and
+      // under `RECRUITMENT_ACTIVE_BATTLES_30D` battles in it (too few to read).
+      wn730d: real("wn7_30d"),
+      wn830d: real("wn8_30d"),
+      wnx30d: real("wnx_30d"),
       lastBattleAt: timestamp("last_battle_at", { withTimezone: true }),
       languages: text("languages").array().notNull().default([]),
       // The clan the player last left, for the "previously in" line: a recruit
