@@ -1004,7 +1004,9 @@
     "exact": "دقيق",
     "three-mark": "ثلاث علامات",
     "level": "المستوى",
-    "often": "غالبًا"
+    "often": "غالبًا",
+    "career": "المسيرة",
+    "short": "مختصر"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2012,7 +2014,9 @@
     "exact": "дакладны",
     "three-mark": "тры адзнакі",
     "level": "узровень",
-    "often": "часта"
+    "often": "часта",
+    "career": "кар'ера",
+    "short": "кароткі"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3238,7 +3242,9 @@
     "exact": "точен",
     "three-mark": "три знака за превъзходство",
     "level": "ниво",
-    "often": "често"
+    "often": "често",
+    "career": "кариера",
+    "short": "кратък"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4254,7 +4260,9 @@
     "exact": "tačno",
     "three-mark": "tri oznake",
     "level": "nivo",
-    "often": "često"
+    "often": "često",
+    "career": "karijera",
+    "short": "kratko"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5492,7 +5500,9 @@
     "exact": "přesný",
     "three-mark": "tři známky excelence",
     "level": "úroveň",
-    "often": "často"
+    "often": "často",
+    "career": "kariéra",
+    "short": "krátké"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6736,7 +6746,9 @@
     "exact": "præcis",
     "three-mark": "tre mærker",
     "level": "niveau",
-    "often": "ofte"
+    "often": "ofte",
+    "career": "karriere",
+    "short": "kort"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7973,7 +7985,9 @@
     "exact": "exakt",
     "three-mark": "Dreifachmarkierung",
     "level": "Stufe",
-    "often": "häufig"
+    "often": "häufig",
+    "career": "Karriere",
+    "short": "kurz"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9216,7 +9230,9 @@
     "exact": "ακριβές",
     "three-mark": "τρία σήματα",
     "level": "επίπεδο",
-    "often": "συχνά"
+    "often": "συχνά",
+    "career": "καριέρα",
+    "short": "σύντομο"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10440,7 +10456,9 @@
     "exact": "exacto",
     "three-mark": "tres marcas",
     "level": "nivel",
-    "often": "a menudo"
+    "often": "a menudo",
+    "career": "carrera",
+    "short": "corto"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11688,7 +11706,9 @@
     "exact": "tarkka",
     "three-mark": "kolme merkkiä",
     "level": "taso",
-    "often": "usein"
+    "often": "usein",
+    "career": "ura",
+    "short": "lyhyt"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12914,7 +12934,9 @@
     "exact": "exact",
     "three-mark": "trois marques",
     "level": "niveau",
-    "often": "souvent"
+    "often": "souvent",
+    "career": "carrière",
+    "short": "court"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13923,7 +13945,9 @@
     "exact": "सटीक",
     "three-mark": "तीन निशान",
     "level": "स्तर",
-    "often": "अक्सर"
+    "often": "अक्सर",
+    "career": "करियर",
+    "short": "संक्षिप्त"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15164,7 +15188,9 @@
     "exact": "točno",
     "three-mark": "tri oznake",
     "level": "razina",
-    "often": "često"
+    "often": "često",
+    "career": "karijera",
+    "short": "kratkoročno"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16407,7 +16433,9 @@
     "exact": "pontos",
     "three-mark": "három kiválósági jel",
     "level": "szint",
-    "often": "gyakran"
+    "often": "gyakran",
+    "career": "karrier",
+    "short": "rövid"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17646,7 +17674,9 @@
     "exact": "esatto",
     "three-mark": "tre marchi",
     "level": "livello",
-    "often": "spesso"
+    "often": "spesso",
+    "career": "carriera",
+    "short": "breve"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18892,7 +18922,9 @@
     "exact": "正確",
     "three-mark": "3優等",
     "level": "レベル",
-    "often": "よく"
+    "often": "よく",
+    "career": "通算",
+    "short": "直近"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19901,7 +19933,9 @@
     "exact": "нақты",
     "three-mark": "үш белгі",
     "level": "деңгей",
-    "often": "жиі"
+    "often": "жиі",
+    "career": "мансап",
+    "short": "қысқа"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21151,7 +21185,9 @@
     "exact": "정확히 일치",
     "three-mark": "3줄",
     "level": "레벨",
-    "often": "자주"
+    "often": "자주",
+    "career": "전적",
+    "short": "단기"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22397,7 +22433,9 @@
     "exact": "tikslus",
     "three-mark": "trijų ženklų",
     "level": "lygis",
-    "often": "dažnai"
+    "often": "dažnai",
+    "career": "karjera",
+    "short": "trumpas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23630,7 +23668,9 @@
     "exact": "precīzs",
     "three-mark": "trīs izcilības zīmes",
     "level": "līmenis",
-    "often": "bieži"
+    "often": "bieži",
+    "career": "karjera",
+    "short": "īss"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24878,7 +24918,9 @@
     "exact": "exact",
     "three-mark": "drie markeringen",
     "level": "niveau",
-    "often": "vaak"
+    "often": "vaak",
+    "career": "carrière",
+    "short": "kort"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26117,7 +26159,9 @@
     "exact": "nøyaktig",
     "three-mark": "tre merker",
     "level": "nivå",
-    "often": "ofte"
+    "often": "ofte",
+    "career": "karriere",
+    "short": "kort"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27353,7 +27397,9 @@
     "exact": "dokładny",
     "three-mark": "trzy odznaki biegłości",
     "level": "poziom",
-    "often": "często"
+    "often": "często",
+    "career": "kariera",
+    "short": "krótkoterminowe"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28582,7 +28628,9 @@
     "exact": "exato",
     "three-mark": "três marcas",
     "level": "nível",
-    "often": "frequentemente"
+    "often": "frequentemente",
+    "career": "carreira",
+    "short": "curto"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29812,7 +29860,9 @@
     "exact": "exact",
     "three-mark": "trei mărci",
     "level": "nivel",
-    "often": "adesea"
+    "often": "adesea",
+    "career": "carieră",
+    "short": "scurt"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -31030,7 +31080,9 @@
     "exact": "точный",
     "three-mark": "три отметки",
     "level": "уровень",
-    "often": "часто"
+    "often": "часто",
+    "career": "карьера",
+    "short": "краткий"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -32042,7 +32094,9 @@
     "exact": "natančno",
     "three-mark": "trije znaki",
     "level": "raven",
-    "often": "pogosto"
+    "often": "pogosto",
+    "career": "kariera",
+    "short": "kratko"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -33285,7 +33339,9 @@
     "exact": "tačno",
     "three-mark": "tri oznake",
     "level": "nivo",
-    "often": "често"
+    "often": "често",
+    "career": "karijera",
+    "short": "kratko"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34534,7 +34590,9 @@
     "exact": "exakt",
     "three-mark": "tre märken",
     "level": "nivå",
-    "often": "ofta"
+    "often": "ofta",
+    "career": "karriär",
+    "short": "kort"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35778,7 +35836,9 @@
     "exact": "ตรงตามจริง",
     "three-mark": "สามเครื่องหมายความเป็นเลิศ",
     "level": "ระดับ",
-    "often": "บ่อย"
+    "often": "บ่อย",
+    "career": "ตลอดการเล่น",
+    "short": "ช่วงสั้น"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36789,7 +36849,9 @@
     "exact": "eksakto",
     "three-mark": "tatlong marka",
     "level": "antas",
-    "often": "madalas"
+    "often": "madalas",
+    "career": "karera",
+    "short": "maikli"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -38030,7 +38092,9 @@
     "exact": "tam",
     "three-mark": "üç üstünlük işareti",
     "level": "seviye",
-    "often": "sıklıkla"
+    "often": "sıklıkla",
+    "career": "kariyer",
+    "short": "kısa"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -39263,7 +39327,9 @@
     "exact": "точний",
     "three-mark": "три відзнаки",
     "level": "рівень",
-    "often": "часто"
+    "often": "часто",
+    "career": "кар’єра",
+    "short": "короткий"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40485,7 +40551,9 @@
     "exact": "chính xác",
     "three-mark": "ba dấu ấn",
     "level": "cấp độ",
-    "often": "thường"
+    "often": "thường",
+    "career": "sự nghiệp",
+    "short": "ngắn hạn"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41729,6 +41797,8 @@
     "exact": "精确",
     "three-mark": "三环",
     "level": "等级",
-    "often": "经常"
+    "often": "经常",
+    "career": "生涯",
+    "short": "短期"
   }
 }
