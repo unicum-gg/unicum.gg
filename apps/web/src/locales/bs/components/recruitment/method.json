@@ -1,7 +1,7 @@
 {
   "title": "Kako se mjeri uklapanje",
   "active": "Klan se opisuje samo svojim aktivnim članovima, onima koji imaju najmanje {battles} bitki u posljednjih 30 dana, a nikad cijelim sastavom. Nalozi koji su prestali igrati prije više godina nisu igrači s kojima bi regrut igrao. Svaka figura predstavlja medijanu tih članova.",
-  "level": "Rejting ({weight}): koliko je rejting igrača blizu medijani klana, prema rejtingu koji si odabrao u meniju. Isti rejting daje najveći skor, razlika od 20% i dalje daje dobar skor, a dvostruko veći ili upola manji rejting daje skor blizu nule, u bilo kojem smjeru.",
+  "level": "Rejting ({weight}): koliko je rejting igrača zatvori medijani klana, prema rejtingu koji ste odabrali u meniju. Obje strane su pročitano za posljednjih 30 dana kada obje imaju figuru od 30 dana, a inače kroz njihove karijere, jer je karijera igrača duga godinama i igrač se često pomjerao. Isti rejting ima najviši skor, razlika od 20% i dalje ima dobro skor, dvostruko jači ili upola slabiji ima skorove blizu ništa, u bilo koji smjer.",
   "activity": "Ritam ({weight}): koliko je broj bitki igrača u posljednjih 30 dana blizu broju bitki klana. Mnogo je blaže od rejtinga, jer igranje upola manje od klana i dalje znači igranje s njim.",
   "language": "Jezik ({weight}): da li dijele jezik. Jezici klana su oni koje klan navede, jezici igrača zaključuju se iz klanova u kojima su ranije bili, a igrač koji nikad nije bio u klanu ne računa se ni kao bitka ni kao nepodudaranje.",
   "freshness": "Liste se obnavljaju svakog sata iz računa i sastava koje ova stranica prati. Rangiranje prema uklapanju uvijek važi za račun kojim si prijavljen, nikad za bilo koga drugog.",

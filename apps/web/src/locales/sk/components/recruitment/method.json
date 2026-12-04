@@ -1,7 +1,7 @@
 {
   "title": "Kako se meri ujemanje",
   "active": "Klan je opisan samo s svojimi aktivno člani, torej s tistimi, ki imajo v zadnjih 30 dneh vsaj {battles} bitk, nikoli s celotno sestavo. Računi, ki so pred leti nehali igrati, niso tisti, s katerimi bi igral nov član. Vsaka slika je mediana teh članov.",
-  "level": "Ocena ({weight}): kako zapri je ocena igralca mediani klana glede na oceno, ki ste jo izbrali v meniju. Enaka ocena doseže najvišje skóre, razlika 20 % še vedno pomeni dobro skóre, dvakrat višja ali dvakrat nižja ocena pa skoraj nič, v katero koli smer.",
+  "level": "Ocena ({weight}): ako blízko je hráčovo hodnotenie k mediane klanu pri hodnotení, ktoré ste vybrali v ponuke. Obe strany sa posudzujú za posledných 30 dni, ak obe majú 30-dňovú sliku, a inak za svoje kariéry, pretože kariéra hráča, ktorý sa odvtedy často presunul, trvá roky. Rovnaké hodnotenie má najvyššie skóre, pri rozdiele 20 % je skóre stále dobré, pri dvojnásobne vyššom alebo polovičnom hodnotení sa skóre blíži k nič, v ktoromkoľvek smere.",
   "activity": "Ritem ({weight}): kako zapri je število bitk igralca v zadnjih 30 dneh številu bitk klana. Veliko bolj prizanesljivo kot ocena, saj tudi igranje polovico manj od klana še vedno pomeni igranje z njim.",
   "language": "Jezik ({weight}): ali imata oba skupen jezik. Jeziki klana so tisti, ki jih klan navede, jeziki igralca pa so odvodené iz klanov, v katerih je bil prej. Igralec, ki nikoli ni bil v klanu, se ne šteje niti kot ujemanje niti kot neujemanje.",
   "freshness": "Seznami se vsako uro znova ustvarijo iz računov in sestav, ki jim sledi ta stránka. Uvrstitev po ujemanju je vedno namenjena računu, s katerim ste prijavljeni, nikoli komu inému.",

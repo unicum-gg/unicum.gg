@@ -1003,7 +1003,8 @@
     "Mark": "علامة",
     "exact": "دقيق",
     "three-mark": "ثلاث علامات",
-    "level": "المستوى"
+    "level": "المستوى",
+    "often": "غالبًا"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2010,7 +2011,8 @@
     "Mark": "Адзнака",
     "exact": "дакладны",
     "three-mark": "тры адзнакі",
-    "level": "узровень"
+    "level": "узровень",
+    "often": "часта"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3235,7 +3237,8 @@
     "Mark": "Знак за превъзходство",
     "exact": "точен",
     "three-mark": "три знака за превъзходство",
-    "level": "ниво"
+    "level": "ниво",
+    "often": "често"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4250,7 +4253,8 @@
     "Mark": "Oznaka",
     "exact": "tačno",
     "three-mark": "tri oznake",
-    "level": "nivo"
+    "level": "nivo",
+    "often": "često"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5487,7 +5491,8 @@
     "Mark": "Známka excelence",
     "exact": "přesný",
     "three-mark": "tři známky excelence",
-    "level": "úroveň"
+    "level": "úroveň",
+    "often": "často"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6730,7 +6735,8 @@
     "Mark": "Mærke",
     "exact": "præcis",
     "three-mark": "tre mærker",
-    "level": "niveau"
+    "level": "niveau",
+    "often": "ofte"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7966,7 +7972,8 @@
     "Mark": "Markierung",
     "exact": "exakt",
     "three-mark": "Dreifachmarkierung",
-    "level": "Stufe"
+    "level": "Stufe",
+    "often": "häufig"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9208,7 +9215,8 @@
     "Mark": "Σήμα",
     "exact": "ακριβές",
     "three-mark": "τρία σήματα",
-    "level": "επίπεδο"
+    "level": "επίπεδο",
+    "often": "συχνά"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10431,7 +10439,8 @@
     "Mark": "Marca",
     "exact": "exacto",
     "three-mark": "tres marcas",
-    "level": "nivel"
+    "level": "nivel",
+    "often": "a menudo"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11678,7 +11687,8 @@
     "Mark": "merkki",
     "exact": "tarkka",
     "three-mark": "kolme merkkiä",
-    "level": "taso"
+    "level": "taso",
+    "often": "usein"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12903,7 +12913,8 @@
     "Mark": "Marque",
     "exact": "exact",
     "three-mark": "trois marques",
-    "level": "niveau"
+    "level": "niveau",
+    "often": "souvent"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13911,7 +13922,8 @@
     "Mark": "निशान",
     "exact": "सटीक",
     "three-mark": "तीन निशान",
-    "level": "स्तर"
+    "level": "स्तर",
+    "often": "अक्सर"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15151,7 +15163,8 @@
     "Mark": "Oznaka",
     "exact": "točno",
     "three-mark": "tri oznake",
-    "level": "razina"
+    "level": "razina",
+    "often": "često"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16393,7 +16406,8 @@
     "Mark": "Kiválósági jel",
     "exact": "pontos",
     "three-mark": "három kiválósági jel",
-    "level": "szint"
+    "level": "szint",
+    "often": "gyakran"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17631,7 +17645,8 @@
     "Mark": "Marchio",
     "exact": "esatto",
     "three-mark": "tre marchi",
-    "level": "livello"
+    "level": "livello",
+    "often": "spesso"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18876,7 +18891,8 @@
     "Mark": "優等マーク",
     "exact": "正確",
     "three-mark": "3優等",
-    "level": "レベル"
+    "level": "レベル",
+    "often": "よく"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19884,7 +19900,8 @@
     "Mark": "Белгі",
     "exact": "нақты",
     "three-mark": "үш белгі",
-    "level": "деңгей"
+    "level": "деңгей",
+    "often": "жиі"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21133,7 +21150,8 @@
     "Mark": "숙련의 증표",
     "exact": "정확히 일치",
     "three-mark": "3줄",
-    "level": "레벨"
+    "level": "레벨",
+    "often": "자주"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22378,7 +22396,8 @@
     "Mark": "Ženklas",
     "exact": "tikslus",
     "three-mark": "trijų ženklų",
-    "level": "lygis"
+    "level": "lygis",
+    "often": "dažnai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23610,7 +23629,8 @@
     "Mark": "Izcilības zīme",
     "exact": "precīzs",
     "three-mark": "trīs izcilības zīmes",
-    "level": "līmenis"
+    "level": "līmenis",
+    "often": "bieži"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24857,7 +24877,8 @@
     "Mark": "Markering",
     "exact": "exact",
     "three-mark": "drie markeringen",
-    "level": "niveau"
+    "level": "niveau",
+    "often": "vaak"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26095,7 +26116,8 @@
     "Mark": "Merke",
     "exact": "nøyaktig",
     "three-mark": "tre merker",
-    "level": "nivå"
+    "level": "nivå",
+    "often": "ofte"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27330,7 +27352,8 @@
     "Mark": "Odznaka biegłości",
     "exact": "dokładny",
     "three-mark": "trzy odznaki biegłości",
-    "level": "poziom"
+    "level": "poziom",
+    "often": "często"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28558,7 +28581,8 @@
     "Mark": "Marca",
     "exact": "exato",
     "three-mark": "três marcas",
-    "level": "nível"
+    "level": "nível",
+    "often": "frequentemente"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29787,7 +29811,8 @@
     "Mark": "Marcă",
     "exact": "exact",
     "three-mark": "trei mărci",
-    "level": "nivel"
+    "level": "nivel",
+    "often": "adesea"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -31004,7 +31029,8 @@
     "Mark": "Отметка",
     "exact": "точный",
     "three-mark": "три отметки",
-    "level": "уровень"
+    "level": "уровень",
+    "often": "часто"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -32015,7 +32041,8 @@
     "Mark": "Znak",
     "exact": "natančno",
     "three-mark": "trije znaki",
-    "level": "raven"
+    "level": "raven",
+    "often": "pogosto"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -33257,7 +33284,8 @@
     "Mark": "Oznaka",
     "exact": "tačno",
     "three-mark": "tri oznake",
-    "level": "nivo"
+    "level": "nivo",
+    "often": "често"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34505,7 +34533,8 @@
     "Mark": "Märke",
     "exact": "exakt",
     "three-mark": "tre märken",
-    "level": "nivå"
+    "level": "nivå",
+    "often": "ofta"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35748,7 +35777,8 @@
     "Mark": "เครื่องหมายความเป็นเลิศ",
     "exact": "ตรงตามจริง",
     "three-mark": "สามเครื่องหมายความเป็นเลิศ",
-    "level": "ระดับ"
+    "level": "ระดับ",
+    "often": "บ่อย"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36758,7 +36788,8 @@
     "Mark": "Marka",
     "exact": "eksakto",
     "three-mark": "tatlong marka",
-    "level": "antas"
+    "level": "antas",
+    "often": "madalas"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -37998,7 +38029,8 @@
     "Mark": "Üstünlük İşareti",
     "exact": "tam",
     "three-mark": "üç üstünlük işareti",
-    "level": "seviye"
+    "level": "seviye",
+    "often": "sıklıkla"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -39230,7 +39262,8 @@
     "Mark": "Відзнака",
     "exact": "точний",
     "three-mark": "три відзнаки",
-    "level": "рівень"
+    "level": "рівень",
+    "often": "часто"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40451,7 +40484,8 @@
     "Mark": "Dấu Ấn",
     "exact": "chính xác",
     "three-mark": "ba dấu ấn",
-    "level": "cấp độ"
+    "level": "cấp độ",
+    "often": "thường"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41694,6 +41728,7 @@
     "Mark": "环",
     "exact": "精确",
     "three-mark": "三环",
-    "level": "等级"
+    "level": "等级",
+    "often": "经常"
   }
 }
