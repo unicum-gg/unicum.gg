@@ -56,6 +56,8 @@ export const tournamentPlayerRatingsByRegion: Record<Region, TournamentPlayerRat
   [Region.EU]: makeTournamentPlayerRatingsTable(Region.EU),
   [Region.NA]: makeTournamentPlayerRatingsTable(Region.NA),
   [Region.ASIA]: makeTournamentPlayerRatingsTable(Region.ASIA),
+  [Region.CN]: makeTournamentPlayerRatingsTable(Region.CN),
+  [Region.RU]: makeTournamentPlayerRatingsTable(Region.RU),
 };
 
 /** One player of a clan's ranked lineup, as stored on the clan row. */
@@ -98,6 +100,8 @@ export const tournamentClanRatingsByRegion: Record<Region, TournamentClanRatings
   [Region.EU]: makeTournamentClanRatingsTable(Region.EU),
   [Region.NA]: makeTournamentClanRatingsTable(Region.NA),
   [Region.ASIA]: makeTournamentClanRatingsTable(Region.ASIA),
+  [Region.CN]: makeTournamentClanRatingsTable(Region.CN),
+  [Region.RU]: makeTournamentClanRatingsTable(Region.RU),
 };
 
 /**
@@ -130,4 +134,6 @@ export const tournamentPlayerSkillsByRegion: Record<Region, TournamentPlayerSkil
   [Region.EU]: makeTournamentPlayerSkillsTable(Region.EU),
   [Region.NA]: makeTournamentPlayerSkillsTable(Region.NA),
   [Region.ASIA]: makeTournamentPlayerSkillsTable(Region.ASIA),
+  [Region.CN]: makeTournamentPlayerSkillsTable(Region.CN),
+  [Region.RU]: makeTournamentPlayerSkillsTable(Region.RU),
 };

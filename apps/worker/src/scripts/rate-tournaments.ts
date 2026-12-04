@@ -6,11 +6,11 @@
 // Local work only, no Wargaming call. Idempotent: the boards are recomputed
 // from the whole history and replaced in one transaction.
 import { regionArgs } from "./args";
-import { hasCompetitiveRating } from "@unicum.gg/shared";
+import { hasCompetitiveRating, RegionCapability } from "@unicum.gg/shared";
 import { runCompetitiveRating } from "@unicum.gg/core/tournaments/rating/cron";
 
 async function main(): Promise<void> {
-  for (const region of regionArgs()) {
+  for (const region of regionArgs(RegionCapability.Tournaments)) {
     if (!hasCompetitiveRating(region)) {
       console.log(`[competitive-rating-${region}] not published for this server, skipped`);
       continue;

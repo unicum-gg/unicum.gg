@@ -1,4 +1,6 @@
 {
   "title": "World of Tanks {mode} tournament clan rating ({region})",
-  "description": "{name} {region} clan standings from 7v7 {mode} tournaments: every clan ranked on the tournament rating of its seven best players."
+  "description": "{name} {region} clan standings from 7v7 {mode} tournaments: every clan ranked on the tournament rating of its seven best players.",
+  "og-title": "{mode} tournament clan rating",
+  "og-subtitle": "{region} clans ranked on their best seven"
 }
