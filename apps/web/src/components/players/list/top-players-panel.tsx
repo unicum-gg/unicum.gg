@@ -179,7 +179,9 @@ export function TopPlayersPanel({
   // picked PR therefore reads the default board faded for as long as theirs is
   // in flight, which is the same compromise the period switch already makes and
   // the honest one: the alternative is an empty table under a filled heading.
-  const rows = data?.rows ?? initial;
+  // `keepPreviousData` hands back the last fetched rows once the key goes null,
+  // so going back to the board the server rendered must read its own rows.
+  const rows = served ? initial : (data?.rows ?? initial);
   const stats = overall ? languageStats : (periodStats ?? languageStats);
   const loading = !served && (isLoading || data === undefined);
   const filterCounts = language ? stats.find((s) => s.code === language) : null;
