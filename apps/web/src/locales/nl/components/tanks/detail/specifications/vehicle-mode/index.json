@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Aantal keer achter elkaar",
+  "ability-cooldown": "Cooldown",
+  "ability-duration": "Duur",
   "gun-depression": "Gun depressie",
   "gun-elevation": "Gun elevatie",
   "mode-heading": "Speltype {mode}",

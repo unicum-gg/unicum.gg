@@ -25,7 +25,12 @@
     "calibrated": "Kalibrovaný",
     "full": "Celotno",
     "single-charge": "Jednotlivý náboj",
-    "turbine": "Turbína"
+    "turbine": "Turbína",
+    "combat-throttle": "Bojni plin",
+    "pneumatic-gyro-stabilizer": "Pnevmatski žiroskopski stabilizator",
+    "liquid-fuel-boosters": "Ojačevalniki na tekoče gorivo",
+    "sequential-rocket-thrusters": "Zaporedni raketni potisniki",
+    "turbocharger-assist": "Asistenca turbopolnilnika"
   },
   "player-modes": {
     "overall": "Náhodné bitky",

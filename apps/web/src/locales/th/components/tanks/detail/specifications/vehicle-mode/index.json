@@ -1,4 +1,7 @@
 {
+  "ability-charges": "จำนวนครั้งที่ใช้ติดต่อกัน",
+  "ability-cooldown": "ช่วงพัก",
+  "ability-duration": "ระยะเวลา",
   "gun-depression": "มุมต่ำของปืน",
   "gun-elevation": "มุมสูงของปืน",
   "mode-heading": "โหมด {mode}",

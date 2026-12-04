@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Διαδοχικές χρήσεις",
+  "ability-cooldown": "Επαναφορά",
+  "ability-duration": "Διάρκεια",
   "gun-depression": "Κατεύθυνση πυροβόλου",
   "gun-elevation": "Υψόμετρο πυροβόλου",
   "mode-heading": "Λειτουργία {mode}",

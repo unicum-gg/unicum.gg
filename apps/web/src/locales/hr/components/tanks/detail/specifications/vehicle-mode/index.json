@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Uzastopne upotrebe",
+  "ability-cooldown": "Hlađenje",
+  "ability-duration": "Trajanje",
   "gun-depression": "Položaj cijevi dolje",
   "gun-elevation": "Položaj cijevi gore",
   "mode-heading": "Način {mode}",

@@ -25,7 +25,12 @@
     "calibrated": "調整済み",
     "full": "完全",
     "single-charge": "1戦チャージ",
-    "turbine": "タービン"
+    "turbine": "タービン",
+    "combat-throttle": "交戦用スロットル",
+    "pneumatic-gyro-stabilizer": "空気圧式ジャイロ・スタビライザー",
+    "liquid-fuel-boosters": "液体燃料ブースター",
+    "sequential-rocket-thrusters": "逐次式ロケットスラスター",
+    "turbocharger-assist": "ターボチャージャー・アシスト"
   },
   "player-modes": {
     "overall": "ランダムバトル",

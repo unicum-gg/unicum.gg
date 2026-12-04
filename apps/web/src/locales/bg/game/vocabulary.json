@@ -25,7 +25,12 @@
     "calibrated": "Калибриран",
     "full": "Пълен",
     "single-charge": "Единичен заряд",
-    "turbine": "Турбина"
+    "turbine": "Турбина",
+    "combat-throttle": "Бойно ускорение",
+    "pneumatic-gyro-stabilizer": "Пневматичен жиростабилизатор",
+    "liquid-fuel-boosters": "Течногоривни ускорители",
+    "sequential-rocket-thrusters": "Последователни ракетни ускорители",
+    "turbocharger-assist": "Помощ от турбокомпресор"
   },
   "player-modes": {
     "overall": "Случайни битки",

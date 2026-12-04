@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Использований подряд",
+  "ability-cooldown": "Время перезарядки",
+  "ability-duration": "Время действия",
   "gun-depression": "Угол склонения орудия",
   "gun-elevation": "Угол возвышения орудия",
   "mode-heading": "Режим {mode}",

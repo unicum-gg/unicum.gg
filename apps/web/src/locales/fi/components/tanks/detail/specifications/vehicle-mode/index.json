@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Käyttökerrat peräkkäin",
+  "ability-cooldown": "Jäähtymisaika",
+  "ability-duration": "Kesto",
   "gun-depression": "Ase alaslaskeuma",
   "gun-elevation": "Ase ylöslaskeuma",
   "mode-heading": "Pelimuoto: {mode}",

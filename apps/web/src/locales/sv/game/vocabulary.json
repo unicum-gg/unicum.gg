@@ -25,7 +25,12 @@
     "calibrated": "Kalibrerad",
     "full": "Full",
     "single-charge": "Enskild laddning",
-    "turbine": "Turbin"
+    "turbine": "Turbin",
+    "combat-throttle": "Stridsgasrelgage",
+    "pneumatic-gyro-stabilizer": "Pneumatisk gyro-stabilisator",
+    "liquid-fuel-boosters": "Flytande bränsleboostrar",
+    "sequential-rocket-thrusters": "Sekventiella raketmotorer",
+    "turbocharger-assist": "Turboladdarassistans"
   },
   "player-modes": {
     "overall": "Slumptävlingar",

@@ -1,4 +1,7 @@
 {
+  "ability-charges": "लगातार उपयोग",
+  "ability-cooldown": "कूलडाउन",
+  "ability-duration": "अवधि",
   "gun-depression": "गन अवनति",
   "gun-elevation": "गन ऊंचाई",
   "mode-heading": "{mode} मोड",

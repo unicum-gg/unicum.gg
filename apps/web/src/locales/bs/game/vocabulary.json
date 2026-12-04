@@ -25,7 +25,12 @@
     "calibrated": "Kalibrisano",
     "full": "Potpuno",
     "single-charge": "Pojedinačno punjenje",
-    "turbine": "Turbina"
+    "turbine": "Turbina",
+    "combat-throttle": "Borbeni gas",
+    "pneumatic-gyro-stabilizer": "Pneumatski žiroskopski stabilizator",
+    "liquid-fuel-boosters": "Pojačivači na tečno gorivo",
+    "sequential-rocket-thrusters": "Sekvencijalni raketni potisnici",
+    "turbocharger-assist": "Asistencija turbopunjača"
   },
   "player-modes": {
     "overall": "Nasumične bitke",

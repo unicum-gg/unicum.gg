@@ -1,4 +1,7 @@
 {
+  "ability-charges": "連続使用回数",
+  "ability-cooldown": "クールダウン",
+  "ability-duration": "持続時間",
   "gun-depression": "俯角",
   "gun-elevation": "仰角",
   "mode-heading": "{mode}モード",

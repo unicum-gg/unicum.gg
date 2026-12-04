@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Izmantošanas reizes pēc kārtas",
+  "ability-cooldown": "Atjaunošanās laiks",
+  "ability-duration": "Darbības ilgums",
   "gun-depression": "Pakalpes leņķis",
   "gun-elevation": "Pakalpes elevācija",
   "mode-heading": "Režīms: {mode}",

@@ -25,7 +25,12 @@
     "calibrated": "Kalibroitu",
     "full": "Täysi",
     "single-charge": "Yksittäinen lataus",
-    "turbine": "Turbiini"
+    "turbine": "Turbiini",
+    "combat-throttle": "Taistelukaasu",
+    "pneumatic-gyro-stabilizer": "Pneumaattinen hyrrävakain",
+    "liquid-fuel-boosters": "Nestemäisen polttoaineen tehostimet",
+    "sequential-rocket-thrusters": "Jaksottaiset rakettityöntimet",
+    "turbocharger-assist": "Turboahtimen Avustus"
   },
   "player-modes": {
     "overall": "Satunnaista taistelua",

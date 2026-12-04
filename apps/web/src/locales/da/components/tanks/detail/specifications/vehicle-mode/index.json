@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Anvendelser i træk",
+  "ability-cooldown": "Cooldown",
+  "ability-duration": "Varighed",
   "gun-depression": "Kanonsænkning",
   "gun-elevation": "Kanonelevation",
   "mode-heading": "Spiltilstand: {mode}",

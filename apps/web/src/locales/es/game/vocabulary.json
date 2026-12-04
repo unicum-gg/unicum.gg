@@ -25,7 +25,12 @@
     "calibrated": "Calibrado",
     "full": "Completo",
     "single-charge": "Carga individual",
-    "turbine": "Turbina"
+    "turbine": "Turbina",
+    "combat-throttle": "Acelerador de combate",
+    "pneumatic-gyro-stabilizer": "Estabilizador giroscópico neumático",
+    "liquid-fuel-boosters": "Propulsores de combustible líquido",
+    "sequential-rocket-thrusters": "Propulsores de cohete secuenciales",
+    "turbocharger-assist": "Asistencia del turbocompresor"
   },
   "player-modes": {
     "overall": "Batallas Aleatorias",

@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Arka arkaya kullanımlar",
+  "ability-cooldown": "Soğuma",
+  "ability-duration": "Süre",
   "gun-depression": "Namlu alçalması",
   "gun-elevation": "Namlu yükselmesi",
   "mode-heading": "{mode} modu",

@@ -25,7 +25,12 @@
     "calibrated": "Skalibrowany",
     "full": "Pełne",
     "single-charge": "Pojedynczy ładunek",
-    "turbine": "Turbina"
+    "turbine": "Turbina",
+    "combat-throttle": "Bojowa przepustnica",
+    "pneumatic-gyro-stabilizer": "Pneumatyczny stabilizator żyroskopowy",
+    "liquid-fuel-boosters": "Dopalacze na paliwo ciekłe",
+    "sequential-rocket-thrusters": "Sekwencyjne silniki rakietowe",
+    "turbocharger-assist": "Asysta turbosprężarki"
   },
   "player-modes": {
     "overall": "Bitwy losowe",

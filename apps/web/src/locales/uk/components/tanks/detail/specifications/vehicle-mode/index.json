@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Використань поспіль",
+  "ability-cooldown": "Час перезаряджання",
+  "ability-duration": "Час дії",
   "gun-depression": "Кут схилення гармати",
   "gun-elevation": "Кут піднесення гармати",
   "mode-heading": "Режим {mode}",

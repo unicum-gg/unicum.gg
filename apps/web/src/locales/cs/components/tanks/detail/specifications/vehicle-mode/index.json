@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Použití za sebou",
+  "ability-cooldown": "Obnovení",
+  "ability-duration": "Trvání",
   "gun-depression": "Deprese děla",
   "gun-elevation": "Náměr děla",
   "mode-heading": "Režim: {mode}",

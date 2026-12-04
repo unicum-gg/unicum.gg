@@ -25,7 +25,12 @@
     "calibrated": "Βαθμονομημένο",
     "full": "Πλήρης",
     "single-charge": "Μονής φόρτισης",
-    "turbine": "Τουρμπίνα"
+    "turbine": "Τουρμπίνα",
+    "combat-throttle": "Βαλβίδα Ροής",
+    "pneumatic-gyro-stabilizer": "Πνευματικός γυροσκοπικός σταθεροποιητής",
+    "liquid-fuel-boosters": "Ενισχυτές υγρού καυσίμου",
+    "sequential-rocket-thrusters": "Διαδοχικοί πυραυλικοί προωθητήρες",
+    "turbocharger-assist": "Βοήθεια υπερσυμπιεστή"
   },
   "player-modes": {
     "overall": "Τυχαίες Μάχες",

@@ -25,7 +25,12 @@
     "calibrated": "Đã hiệu chỉnh",
     "full": "Đầy đủ",
     "single-charge": "Nạp một lần",
-    "turbine": "Tuabin"
+    "turbine": "Tuabin",
+    "combat-throttle": "Combat Throttle",
+    "pneumatic-gyro-stabilizer": "Bộ ổn định con quay hồi chuyển khí nén",
+    "liquid-fuel-boosters": "Bộ tăng tốc nhiên liệu lỏng",
+    "sequential-rocket-thrusters": "Bộ đẩy tên lửa tuần tự",
+    "turbocharger-assist": "Hỗ trợ bộ tăng áp"
   },
   "player-modes": {
     "overall": "Trận đấu ngẫu nhiên",

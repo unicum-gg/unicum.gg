@@ -1,4 +1,7 @@
 {
+  "ability-charges": "连续使用次数",
+  "ability-cooldown": "冷却时间",
+  "ability-duration": "持续时间",
   "gun-depression": "炮口俯角",
   "gun-elevation": "炮口仰角",
   "mode-heading": "{mode}模式",

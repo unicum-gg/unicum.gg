@@ -1006,7 +1006,8 @@
     "level": "المستوى",
     "often": "غالبًا",
     "career": "المسيرة",
-    "short": "مختصر"
+    "short": "مختصر",
+    "Duration": "المدة"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2016,7 +2017,8 @@
     "level": "узровень",
     "often": "часта",
     "career": "кар'ера",
-    "short": "кароткі"
+    "short": "кароткі",
+    "Duration": "Працягласць"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3244,7 +3246,9 @@
     "level": "ниво",
     "often": "често",
     "career": "кариера",
-    "short": "кратък"
+    "short": "кратък",
+    "Combat Throttle": "Бойно ускорение",
+    "Cooldown": "Подготовка"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4262,7 +4266,8 @@
     "level": "nivo",
     "often": "često",
     "career": "karijera",
-    "short": "kratko"
+    "short": "kratko",
+    "Duration": "Trajanje"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5502,7 +5507,9 @@
     "level": "úroveň",
     "often": "často",
     "career": "kariéra",
-    "short": "krátké"
+    "short": "krátké",
+    "Combat Throttle": "Bojová škrtící klapka",
+    "Cooldown": "Obnovení"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6748,7 +6755,9 @@
     "level": "niveau",
     "often": "ofte",
     "career": "karriere",
-    "short": "kort"
+    "short": "kort",
+    "Combat Throttle": "Kampspeeder",
+    "Cooldown": "Cooldown"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7987,7 +7996,9 @@
     "level": "Stufe",
     "often": "häufig",
     "career": "Karriere",
-    "short": "kurz"
+    "short": "kurz",
+    "Combat Throttle": "Gefechtsbeschleunigung",
+    "Cooldown": "Abklingzeit"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9232,7 +9243,9 @@
     "level": "επίπεδο",
     "often": "συχνά",
     "career": "καριέρα",
-    "short": "σύντομο"
+    "short": "σύντομο",
+    "Combat Throttle": "Βαλβίδα Ροής",
+    "Cooldown": "Επαναφορά"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10458,7 +10471,9 @@
     "level": "nivel",
     "often": "a menudo",
     "career": "carrera",
-    "short": "corto"
+    "short": "corto",
+    "Combat Throttle": "Acelerador de combate",
+    "Cooldown": "Enfriamiento"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11708,7 +11723,9 @@
     "level": "taso",
     "often": "usein",
     "career": "ura",
-    "short": "lyhyt"
+    "short": "lyhyt",
+    "Combat Throttle": "Taistelukaasu",
+    "Cooldown": "Jäähtymisaika"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12936,7 +12953,9 @@
     "level": "niveau",
     "often": "souvent",
     "career": "carrière",
-    "short": "court"
+    "short": "court",
+    "Combat Throttle": "Accélérateur de combat",
+    "Cooldown": "Temps de rechargement"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13947,7 +13966,8 @@
     "level": "स्तर",
     "often": "अक्सर",
     "career": "करियर",
-    "short": "संक्षिप्त"
+    "short": "संक्षिप्त",
+    "Duration": "अवधि"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15190,7 +15210,9 @@
     "level": "razina",
     "often": "često",
     "career": "karijera",
-    "short": "kratkoročno"
+    "short": "kratkoročno",
+    "Combat Throttle": "Borbeni gas",
+    "Cooldown": "Hlađenje"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16435,7 +16457,9 @@
     "level": "szint",
     "often": "gyakran",
     "career": "karrier",
-    "short": "rövid"
+    "short": "rövid",
+    "Combat Throttle": "Harci gázadás",
+    "Cooldown": "Visszatöltés"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17676,7 +17700,9 @@
     "level": "livello",
     "often": "spesso",
     "career": "carriera",
-    "short": "breve"
+    "short": "breve",
+    "Combat Throttle": "Potenza di combattimento",
+    "Cooldown": "Ricarica"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18924,7 +18950,9 @@
     "level": "レベル",
     "often": "よく",
     "career": "通算",
-    "short": "直近"
+    "short": "直近",
+    "Combat Throttle": "交戦用スロットル",
+    "Cooldown": "クールダウン"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19935,7 +19963,8 @@
     "level": "деңгей",
     "often": "жиі",
     "career": "мансап",
-    "short": "қысқа"
+    "short": "қысқа",
+    "Duration": "Ұзақтығы"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21187,7 +21216,9 @@
     "level": "레벨",
     "often": "자주",
     "career": "전적",
-    "short": "단기"
+    "short": "단기",
+    "Combat Throttle": "전투 출력 증폭기",
+    "Cooldown": "재사용 시간"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22435,7 +22466,9 @@
     "level": "lygis",
     "often": "dažnai",
     "career": "karjera",
-    "short": "trumpas"
+    "short": "trumpas",
+    "Combat Throttle": "Koviniai pajėgumai",
+    "Cooldown": "Atsistatymo laikas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23670,7 +23703,9 @@
     "level": "līmenis",
     "often": "bieži",
     "career": "karjera",
-    "short": "īss"
+    "short": "īss",
+    "Combat Throttle": "Kaujas droselis",
+    "Cooldown": "Atjaunošanās laiks"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24920,7 +24955,9 @@
     "level": "niveau",
     "often": "vaak",
     "career": "carrière",
-    "short": "kort"
+    "short": "kort",
+    "Combat Throttle": "Gevechtsgashendel",
+    "Cooldown": "Cooldown"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26161,7 +26198,9 @@
     "level": "nivå",
     "often": "ofte",
     "career": "karriere",
-    "short": "kort"
+    "short": "kort",
+    "Combat Throttle": "Gasspådrag",
+    "Cooldown": "Nedkjøling"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27399,7 +27438,9 @@
     "level": "poziom",
     "often": "często",
     "career": "kariera",
-    "short": "krótkoterminowe"
+    "short": "krótkoterminowe",
+    "Combat Throttle": "Bojowa przepustnica",
+    "Cooldown": "Przygotowanie"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28630,7 +28671,9 @@
     "level": "nível",
     "often": "frequentemente",
     "career": "carreira",
-    "short": "curto"
+    "short": "curto",
+    "Combat Throttle": "Acelerador de Combate",
+    "Cooldown": "Cooldown"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29862,7 +29905,9 @@
     "level": "nivel",
     "often": "adesea",
     "career": "carieră",
-    "short": "scurt"
+    "short": "scurt",
+    "Combat Throttle": "Accelerația de luptă",
+    "Cooldown": "Timp de pregătire"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -31082,7 +31127,9 @@
     "level": "уровень",
     "often": "часто",
     "career": "карьера",
-    "short": "краткий"
+    "short": "краткий",
+    "Combat Throttle": "Боевой форсаж",
+    "Cooldown": "Время перезарядки"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -32096,7 +32143,8 @@
     "level": "raven",
     "often": "pogosto",
     "career": "kariera",
-    "short": "kratko"
+    "short": "kratko",
+    "Duration": "Trajanje"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -33341,7 +33389,9 @@
     "level": "nivo",
     "often": "често",
     "career": "karijera",
-    "short": "kratko"
+    "short": "kratko",
+    "Combat Throttle": "Borbeni gas",
+    "Cooldown": "Hlađenje"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34592,7 +34642,9 @@
     "level": "nivå",
     "often": "ofta",
     "career": "karriär",
-    "short": "kort"
+    "short": "kort",
+    "Combat Throttle": "Stridsgasrelgage",
+    "Cooldown": "Nedkylning"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35838,7 +35890,9 @@
     "level": "ระดับ",
     "often": "บ่อย",
     "career": "ตลอดการเล่น",
-    "short": "ช่วงสั้น"
+    "short": "ช่วงสั้น",
+    "Combat Throttle": "คันเร่งรบ",
+    "Cooldown": "ช่วงพัก"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36851,7 +36905,8 @@
     "level": "antas",
     "often": "madalas",
     "career": "karera",
-    "short": "maikli"
+    "short": "maikli",
+    "Duration": "Tagal"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -38094,7 +38149,9 @@
     "level": "seviye",
     "often": "sıklıkla",
     "career": "kariyer",
-    "short": "kısa"
+    "short": "kısa",
+    "Combat Throttle": "Savaş Gaz Pedalı",
+    "Cooldown": "Soğuma"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -39329,7 +39386,9 @@
     "level": "рівень",
     "often": "часто",
     "career": "кар’єра",
-    "short": "короткий"
+    "short": "короткий",
+    "Combat Throttle": "Бойовий форсаж",
+    "Cooldown": "Час перезаряджання"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40553,7 +40612,9 @@
     "level": "cấp độ",
     "often": "thường",
     "career": "sự nghiệp",
-    "short": "ngắn hạn"
+    "short": "ngắn hạn",
+    "Combat Throttle": "Combat Throttle",
+    "Cooldown": "Cooldown"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41799,6 +41860,8 @@
     "level": "等级",
     "often": "经常",
     "career": "生涯",
-    "short": "短期"
+    "short": "短期",
+    "Combat Throttle": "战斗挡位",
+    "Cooldown": "冷却时间"
   }
 }

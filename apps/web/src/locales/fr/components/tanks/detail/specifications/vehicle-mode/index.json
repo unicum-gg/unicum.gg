@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Utilisations consécutives",
+  "ability-cooldown": "Temps de rechargement",
+  "ability-duration": "Durée",
   "gun-depression": "Dépression du canon",
   "gun-elevation": "Élévation du canon",
   "mode-heading": "Mode {mode}",

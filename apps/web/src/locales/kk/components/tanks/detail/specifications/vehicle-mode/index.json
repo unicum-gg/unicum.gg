@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Қатарынан қолдану саны",
+  "ability-cooldown": "Қайта зарядталу уақыты",
+  "ability-duration": "Ұзақтығы",
   "gun-depression": "Зеңбірек төмендеу бұрышы",
   "gun-elevation": "Зеңбірек көтеру бұрышы",
   "mode-heading": "{mode} режимі",

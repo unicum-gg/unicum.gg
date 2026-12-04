@@ -25,7 +25,12 @@
     "calibrated": "Gekalibreerd",
     "full": "Volledig",
     "single-charge": "Enkele lading",
-    "turbine": "Turbine"
+    "turbine": "Turbine",
+    "combat-throttle": "Gevechtsgashendel",
+    "pneumatic-gyro-stabilizer": "Pneumatische gyrostabilisator",
+    "liquid-fuel-boosters": "Boosters op vloeibare brandstof",
+    "sequential-rocket-thrusters": "Sequentiële raketmotoren",
+    "turbocharger-assist": "Turbocharger-assistentie"
   },
   "player-modes": {
     "overall": "Willekeurige Gevechten",

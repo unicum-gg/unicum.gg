@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Mga paggamit nang magkakasunod",
+  "ability-cooldown": "Cooldown",
+  "ability-duration": "Tagal",
   "gun-depression": "Depresyon ng Kanyon",
   "gun-elevation": "Pagtaas ng Kanyon",
   "mode-heading": "Mode na {mode}",

@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Användningar i följd",
+  "ability-cooldown": "Nedkylning",
+  "ability-duration": "Varaktighet",
   "gun-depression": "Kanonelevation",
   "gun-elevation": "Kanondepression",
   "mode-heading": "{mode}-läge",

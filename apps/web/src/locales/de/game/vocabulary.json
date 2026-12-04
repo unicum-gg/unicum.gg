@@ -25,7 +25,12 @@
     "calibrated": "Kalibriert",
     "full": "Vollständig",
     "single-charge": "Einzelaufladung",
-    "turbine": "Turbine"
+    "turbine": "Turbine",
+    "combat-throttle": "Gefechtsbeschleunigung",
+    "pneumatic-gyro-stabilizer": "Pneumatischer Kreiselstabilisator",
+    "liquid-fuel-boosters": "Flüssigtreibstoff-Booster",
+    "sequential-rocket-thrusters": "Sequenzielle Raketentriebwerke",
+    "turbocharger-assist": "Turboladerunterstützung"
   },
   "player-modes": {
     "overall": "Zufallsgefechte",

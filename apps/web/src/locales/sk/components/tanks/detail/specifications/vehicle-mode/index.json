@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Použitia za sebou",
+  "ability-cooldown": "Čas obnovenia",
+  "ability-duration": "Trajanje",
   "gun-depression": "Depresia kanóna",
   "gun-elevation": "Elevácia kanóna",
   "mode-heading": "Režim {mode}",

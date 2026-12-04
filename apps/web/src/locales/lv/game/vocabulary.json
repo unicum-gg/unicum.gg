@@ -25,7 +25,12 @@
     "calibrated": "Kalibrēts",
     "full": "Pilns",
     "single-charge": "atsevišķs lādiņš",
-    "turbine": "Turbīna"
+    "turbine": "Turbīna",
+    "combat-throttle": "Kaujas droselis",
+    "pneumatic-gyro-stabilizer": "Pneimatiskais žirostabilizators",
+    "liquid-fuel-boosters": "Šķidrās degvielas paātrinātāji",
+    "sequential-rocket-thrusters": "Secīgie raķešu dzinēji",
+    "turbocharger-assist": "Turbokompresora atbalsts"
   },
   "player-modes": {
     "overall": "Nejaušas kaujas",

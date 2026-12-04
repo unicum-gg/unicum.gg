@@ -25,7 +25,12 @@
     "calibrated": "Калибрленген",
     "full": "Толық",
     "single-charge": "Бір зарядты",
-    "turbine": "Турбиналық"
+    "turbine": "Турбиналық",
+    "combat-throttle": "Жауынгерлік дроссель",
+    "pneumatic-gyro-stabilizer": "Пневматикалық гиротұрақтандырғыш",
+    "liquid-fuel-boosters": "Сұйық отын күшейткіштері",
+    "sequential-rocket-thrusters": "Ретті зымырандық тартқыштар",
+    "turbocharger-assist": "Турбокомпрессор көмегі"
   },
   "player-modes": {
     "overall": "кездейсоқ шайқастар",

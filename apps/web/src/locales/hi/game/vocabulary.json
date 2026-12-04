@@ -25,7 +25,12 @@
     "calibrated": "कैलिब्रेटेड",
     "full": "पूर्ण",
     "single-charge": "एकल-चार्ज",
-    "turbine": "टर्बाइन"
+    "turbine": "टर्बाइन",
+    "combat-throttle": "युद्ध थ्रॉटल",
+    "pneumatic-gyro-stabilizer": "वायवीय जाइरो-स्टेबलाइज़र",
+    "liquid-fuel-boosters": "तरल ईंधन बूस्टर",
+    "sequential-rocket-thrusters": "क्रमिक रॉकेट थ्रस्टर",
+    "turbocharger-assist": "टर्बोचार्जर सहायता"
   },
   "player-modes": {
     "overall": "यादृच्छिक लड़ाई",

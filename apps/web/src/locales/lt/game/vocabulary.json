@@ -25,7 +25,12 @@
     "calibrated": "Kalibruotas",
     "full": "Pilnas",
     "single-charge": "Vieno įkrovimo",
-    "turbine": "Turbina"
+    "turbine": "Turbina",
+    "combat-throttle": "Koviniai pajėgumai",
+    "pneumatic-gyro-stabilizer": "Pneumatinis giroskopinis stabilizatorius",
+    "liquid-fuel-boosters": "Skystojo kuro stiprintuvai",
+    "sequential-rocket-thrusters": "Nuoseklieji raketiniai varikliai",
+    "turbocharger-assist": "Turbokompresoriaus pagalba"
   },
   "player-modes": {
     "overall": "Atsitiktinės kovos",

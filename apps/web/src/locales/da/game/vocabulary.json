@@ -25,7 +25,12 @@
     "calibrated": "Kalibreret",
     "full": "Fuld",
     "single-charge": "Enkeltladning",
-    "turbine": "Turbine"
+    "turbine": "Turbine",
+    "combat-throttle": "Kampspeeder",
+    "pneumatic-gyro-stabilizer": "Pneumatisk gyrostabilisator",
+    "liquid-fuel-boosters": "Boostere med flydende brændstof",
+    "sequential-rocket-thrusters": "Sekventielle raketmotorer",
+    "turbocharger-assist": "Turboladerassistance"
   },
   "player-modes": {
     "overall": "Tilfældige Kampe",

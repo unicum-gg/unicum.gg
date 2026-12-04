@@ -25,7 +25,12 @@
     "calibrated": "ปรับเทียบแล้ว",
     "full": "เต็ม",
     "single-charge": "ชาร์จหนึ่งครั้ง",
-    "turbine": "กังหัน"
+    "turbine": "กังหัน",
+    "combat-throttle": "คันเร่งรบ",
+    "pneumatic-gyro-stabilizer": "ระบบรักษาเสถียรภาพไจโรแบบนิวแมติก",
+    "liquid-fuel-boosters": "เครื่องเร่งเชื้อเพลิงเหลว",
+    "sequential-rocket-thrusters": "เครื่องขับดันจรวดแบบทำงานตามลำดับ",
+    "turbocharger-assist": "ระบบช่วยเหลือเทอร์โบชาร์จเจอร์"
   },
   "player-modes": {
     "overall": "การต่อสู้แบบสุ่ม",

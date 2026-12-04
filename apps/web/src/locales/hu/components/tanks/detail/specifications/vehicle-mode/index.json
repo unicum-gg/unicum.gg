@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Egymás utáni használatok",
+  "ability-cooldown": "Visszatöltés",
+  "ability-duration": "Időtartam",
   "gun-depression": "Fegyver lejtése",
   "gun-elevation": "Fegyver emelése",
   "mode-heading": "{mode} játékmód",

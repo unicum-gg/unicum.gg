@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Utilizzi consecutivi",
+  "ability-cooldown": "Ricarica",
+  "ability-duration": "Durata",
   "gun-depression": "Depressione del cannone",
   "gun-elevation": "Elevazione del cannone",
   "mode-heading": "Modalità {mode}",

@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Użycia z rzędu",
+  "ability-cooldown": "Przygotowanie",
+  "ability-duration": "Czas trwania",
   "gun-depression": "Kąt opuszczenia działa",
   "gun-elevation": "Kąt podniesienia działa",
   "mode-heading": "Tryb: {mode}",

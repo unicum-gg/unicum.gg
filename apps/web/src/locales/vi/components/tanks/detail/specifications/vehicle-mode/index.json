@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Số lần sử dụng liên tiếp",
+  "ability-cooldown": "Cooldown",
+  "ability-duration": "Thời lượng",
   "gun-depression": "Hạ nòng",
   "gun-elevation": "Nâng nòng",
   "mode-heading": "Chế độ {mode}",

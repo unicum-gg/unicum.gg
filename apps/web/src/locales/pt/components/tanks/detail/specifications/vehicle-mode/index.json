@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Usos consecutivos",
+  "ability-cooldown": "Cooldown",
+  "ability-duration": "Duração",
   "gun-depression": "Depressão da arma",
   "gun-elevation": "Elevação da arma",
   "mode-heading": "Modo {mode}",

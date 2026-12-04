@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Последователни използвания",
+  "ability-cooldown": "Подготовка",
+  "ability-duration": "Продължителност",
   "gun-depression": "Спад на оръжието",
   "gun-elevation": "Издигане на оръжието",
   "mode-heading": "Режим {mode}",

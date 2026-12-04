@@ -25,7 +25,12 @@
     "calibrated": "Калібрований",
     "full": "Повний",
     "single-charge": "Однозарядний",
-    "turbine": "Турбіна"
+    "turbine": "Турбіна",
+    "combat-throttle": "Бойовий форсаж",
+    "pneumatic-gyro-stabilizer": "Пневматичний гіростабілізатор",
+    "liquid-fuel-boosters": "Бустери на рідкому паливі",
+    "sequential-rocket-thrusters": "Послідовні ракетні рушії",
+    "turbocharger-assist": "Допомога турбонагнітача"
   },
   "player-modes": {
     "overall": "Випадкові бої",

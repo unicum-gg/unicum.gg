@@ -25,7 +25,12 @@
     "calibrated": "مُعاير",
     "full": "كامل",
     "single-charge": "شحنة فردية",
-    "turbine": "توربين"
+    "turbine": "توربين",
+    "combat-throttle": "خانق القتال",
+    "pneumatic-gyro-stabilizer": "المثبّت الجيروسكوبي الهوائي",
+    "liquid-fuel-boosters": "معزّزات الوقود السائل",
+    "sequential-rocket-thrusters": "دافعات صاروخية متتابعة",
+    "turbocharger-assist": "المساعدة بالشاحن التوربيني"
   },
   "player-modes": {
     "overall": "المعارك العشوائية",

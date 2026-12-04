@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Utilizări consecutive",
+  "ability-cooldown": "Timp de pregătire",
+  "ability-duration": "Durata",
   "gun-depression": "Depresie a tunului",
   "gun-elevation": "Elevare a tunului",
   "mode-heading": "Mod {mode}",

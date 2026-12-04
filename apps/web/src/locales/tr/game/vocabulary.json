@@ -25,7 +25,12 @@
     "calibrated": "Kalibre edilmiş",
     "full": "Tam",
     "single-charge": "Tek Şarjlı",
-    "turbine": "Türbin"
+    "turbine": "Türbin",
+    "combat-throttle": "Savaş Gaz Pedalı",
+    "pneumatic-gyro-stabilizer": "Pnömatik Jiroskop Dengeleyici",
+    "liquid-fuel-boosters": "Sıvı Yakıt Güçlendiricileri",
+    "sequential-rocket-thrusters": "Ardışık Roket İtici Motorları",
+    "turbocharger-assist": "Turboşarj Desteği"
   },
   "player-modes": {
     "overall": "Rastgele Savaşlar",

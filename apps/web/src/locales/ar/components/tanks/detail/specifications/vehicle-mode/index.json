@@ -1,4 +1,7 @@
 {
+  "ability-charges": "الاستخدامات المتتالية",
+  "ability-cooldown": "وقت إعادة الاستخدام",
+  "ability-duration": "المدة",
   "gun-depression": "انخفاض المدفع",
   "gun-elevation": "ارتفاع المدفع",
   "mode-heading": "نمط {mode}",

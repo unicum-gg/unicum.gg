@@ -25,7 +25,12 @@
     "calibrated": "已校准",
     "full": "完整",
     "single-charge": "单场装填",
-    "turbine": "涡轮"
+    "turbine": "涡轮",
+    "combat-throttle": "战斗挡位",
+    "pneumatic-gyro-stabilizer": "气动陀螺稳定器",
+    "liquid-fuel-boosters": "液体燃料助推器",
+    "sequential-rocket-thrusters": "序列式火箭推进器",
+    "turbocharger-assist": "涡轮增压器协助"
   },
   "player-modes": {
     "overall": "随机战斗",

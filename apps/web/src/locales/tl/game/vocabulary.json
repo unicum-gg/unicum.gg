@@ -25,7 +25,12 @@
     "calibrated": "Na-calibrate",
     "full": "Buo",
     "single-charge": "Isang-karga",
-    "turbine": "Turbina"
+    "turbine": "Turbina",
+    "combat-throttle": "Throttle sa labanan",
+    "pneumatic-gyro-stabilizer": "Pneumatic na gyro-stabilizer",
+    "liquid-fuel-boosters": "Mga booster na likidong gasolina",
+    "sequential-rocket-thrusters": "Mga sunod-sunod na rocket thruster",
+    "turbocharger-assist": "Tulong sa turbocharger"
   },
   "player-modes": {
     "overall": "Randong Labanan",

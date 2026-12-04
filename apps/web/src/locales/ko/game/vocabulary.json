@@ -25,7 +25,12 @@
     "calibrated": "보정됨",
     "full": "전체",
     "single-charge": "단일 충전",
-    "turbine": "터빈"
+    "turbine": "터빈",
+    "combat-throttle": "전투 출력 증폭기",
+    "pneumatic-gyro-stabilizer": "공압 자이로 안정기",
+    "liquid-fuel-boosters": "액체 연료 부스터",
+    "sequential-rocket-thrusters": "순차 로켓 추진기",
+    "turbocharger-assist": "터보차저 도움"
   },
   "player-modes": {
     "overall": "무작위 전투",

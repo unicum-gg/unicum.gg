@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Bruk på rad",
+  "ability-cooldown": "Nedkjøling",
+  "ability-duration": "Varighet",
   "gun-depression": "Løft vinkel",
   "gun-elevation": "Senk vinkel",
   "mode-heading": "Modus: {mode}",

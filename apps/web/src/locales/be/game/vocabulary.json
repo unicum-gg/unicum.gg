@@ -25,7 +25,12 @@
     "calibrated": "Адкалібраваны",
     "full": "Поўны",
     "single-charge": "Адзінкавы зарад",
-    "turbine": "Турбіна"
+    "turbine": "Турбіна",
+    "combat-throttle": "Баявы газ",
+    "pneumatic-gyro-stabilizer": "Пнеўматычны гіраскапічны стабілізатар",
+    "liquid-fuel-boosters": "Паскаральнікі на вадкім паліве",
+    "sequential-rocket-thrusters": "Паслядоўныя ракетныя рухавікі",
+    "turbocharger-assist": "Дапамога турбакампрэсара"
   },
   "player-modes": {
     "overall": "Слухмяшаныя баі",

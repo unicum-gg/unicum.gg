@@ -1,4 +1,7 @@
 {
+  "ability-charges": "연속 사용 횟수",
+  "ability-cooldown": "재사용 시간",
+  "ability-duration": "지속 시간",
   "gun-depression": "포 사격각 하강",
   "gun-elevation": "포 사격각 상승",
   "mode-heading": "{mode} 모드",

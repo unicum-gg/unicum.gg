@@ -25,7 +25,12 @@
     "calibrated": "Calibrat",
     "full": "Complet",
     "single-charge": "Încărcare unică",
-    "turbine": "Turbină"
+    "turbine": "Turbină",
+    "combat-throttle": "Accelerația de luptă",
+    "pneumatic-gyro-stabilizer": "Stabilizator giroscopic pneumatic",
+    "liquid-fuel-boosters": "Boostere cu combustibil lichid",
+    "sequential-rocket-thrusters": "Propulsoare rachetă secvențiale",
+    "turbocharger-assist": "Asistență pentru turbocompresor"
   },
   "player-modes": {
     "overall": "Bătălii aleatorii",

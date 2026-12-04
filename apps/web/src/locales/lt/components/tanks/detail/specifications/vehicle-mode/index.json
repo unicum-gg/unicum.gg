@@ -1,4 +1,7 @@
 {
+  "ability-charges": "Panaudojimai iš eilės",
+  "ability-cooldown": "Atsistatymo laikas",
+  "ability-duration": "Trukmė",
   "gun-depression": "Ginklo nuolydis",
   "gun-elevation": "Ginklo pakėlimas",
   "mode-heading": "{mode} režimas",
