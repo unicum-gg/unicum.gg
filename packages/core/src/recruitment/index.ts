@@ -4,6 +4,7 @@ import {
   CLAN_FINDER_MIN_ACTIVE,
   RatingMetric,
   WN_RATING_METRICS,
+  isWnRatingMetric,
   type WnRatingMetric,
   clanRecruitmentByRegion,
   type DaysWithoutClan,
@@ -17,6 +18,7 @@ import { db } from "@unicum.gg/core/db";
 import { resolveLanguages } from "@unicum.gg/core/languages";
 import type { Region } from "@unicum.gg/wargaming";
 import { readClanProfiles } from "./clan-pool";
+import { recentRatingColumns } from "./clanless-pool";
 import { fitColumns, readFit, textArray, type FitColumnsRow } from "./fit";
 
 /** Every rating figure, keyed by metric, as both pools and both subjects carry
@@ -29,6 +31,8 @@ export type RecentRatingFigures = Record<WnRatingMetric, number | null>;
 /** The side the reader named, described the way the score reads it. */
 type Subject = {
   ratings: RatingFigures;
+  /** Read before `ratings` by the score where both sides have one. */
+  ratings30d: RecentRatingFigures;
   battles30d: number | null;
   languages: string[];
 };
@@ -51,8 +55,6 @@ export type FinderClan = Subject & {
   activeMembers: number;
   winrate: number | null;
   strongholdBattles30d: number;
-  /** Medians of the active members' 30-day ratings. */
-  ratings30d: RecentRatingFigures;
   /** Null for a clan not refreshed since we started reading it. */
   recruiting: ClanRecruiting | null;
 };
@@ -134,8 +136,8 @@ export async function readFinderPlayer(
   const players = playersByRegion[region];
   const rows = (await db.execute(sql`
     SELECT account_id, nickname, clan_id, battles, battles_30d, winrate,
-      wn7, wn8, wnx, pr, wtr
-    FROM ${players}
+      wn7, wn8, wnx, pr, wtr, ${recentRatingColumns}
+    FROM ${players} p
     WHERE account_id = ${accountId}
       AND soft_deleted_at IS NULL
     LIMIT 1
@@ -154,6 +156,7 @@ export async function readFinderPlayer(
     battles30d: row.battles_30d == null ? null : Number(row.battles_30d),
     winrate: row.winrate == null ? null : Number(row.winrate),
     ratings: ratingsOf(row),
+    ratings30d: recentRatingsOf(row),
     languages: languages.players[accountId]?.languages ?? [],
   };
 }
@@ -188,8 +191,34 @@ export async function readFinderClan(
   };
 }
 
+/**
+ * The two levels the score compares: the 30-day ratings where both sides have
+ * one, the career ones otherwise. A career figure is years of a player who has
+ * often moved since, which is what made a clan whose active members play 3,650
+ * WNX this month (2,650 career) read players of 2,650 career as perfect fits
+ * while they played 3,000 to 3,900 this month. Over the pools the 30-day figure
+ * runs a median 1.13 times the career one for players and 1.16 for clans, so
+ * comparing one side's recent figure to the other's career would be skewed:
+ * the pair is switched together or not at all. PR and WTR have no window.
+ */
+function levelPair(
+  subject: Subject,
+  metric: RatingMetric,
+  table: SQL,
+): [SQL, SQL] {
+  const career = sql`${subject.ratings[metric] ?? 0}::float8`;
+  const careerSide = sql`${table}.${metricColumn(metric)}`;
+  const recent = isWnRatingMetric(metric) ? subject.ratings30d[metric] : null;
+  if (recent == null) return [career, careerSide];
+  const recentSide = sql`${table}.${sql.raw(`"${metric}_30d"`)}`;
+  return [
+    sql`(CASE WHEN ${recentSide} IS NOT NULL THEN ${recent}::float8 ELSE ${career} END)`,
+    sql`COALESCE(${recentSide}, ${careerSide})`,
+  ];
+}
+
 function fitFor(subject: Subject | null, metric: RatingMetric, side: {
-  level: SQL;
+  table: SQL;
   rhythm: SQL;
   languages: SQL;
 }): SQL {
@@ -198,7 +227,7 @@ function fitFor(subject: Subject | null, metric: RatingMetric, side: {
       NULL::float8 AS fit_language, NULL::int AS fit_score`;
   }
   return fitColumns({
-    level: [sql`${subject.ratings[metric] ?? 0}::float8`, side.level],
+    level: levelPair(subject, metric, side.table),
     rhythm: [sql`${subject.battles30d}::float8`, side.rhythm],
     languages: [textArray(subject.languages), side.languages],
   });
@@ -232,7 +261,7 @@ export async function findClans(
   const table = clanRecruitmentByRegion[region];
   const column = metricColumn(metric);
   const fit = fitFor(player, metric, {
-    level: sql`t.${column}`,
+    table: sql`t`,
     rhythm: sql`t.battles_30d`,
     languages: sql`t.languages`,
   });
@@ -324,7 +353,7 @@ export async function findClanless(
   const table = clanlessPlayersByRegion[region];
   const column = metricColumn(metric);
   const fit = fitFor(clan, metric, {
-    level: sql`t.${column}`,
+    table: sql`t`,
     rhythm: sql`t.battles_30d`,
     languages: sql`t.languages`,
   });
