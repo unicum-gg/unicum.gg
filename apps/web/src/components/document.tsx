@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { NavigationProgress } from "@/components/navigation-progress";
 import { Provider } from "@/components/provider";
 import { WebMcp } from "@/components/script/webmcp";
+import { Snowfall } from "@/components/season/snowfall";
 import { Toaster } from "@/components/ui/sonner";
 import STORAGE from "@/constants/storage";
 import { organizationSchema, websiteSchema } from "@/lib/schema-org";
@@ -17,6 +18,7 @@ import { getChromeDictionaries } from "@/lib/translations.server";
 import {
   DEFAULT_RATING_METRIC,
   RATING_METRICS,
+  SEASON_WINDOWS,
   WN_FALLBACK_METRIC,
   WN_RATING_METRICS,
   wnRatingMetric,
@@ -63,6 +65,13 @@ const HIDE_STREAMS_SCRIPT = `(function(){try{if(localStorage.getItem(${JSON.stri
 // which the layout is keyed on, and kept in step afterwards by `useSidebarHidden`
 // and `useCollapsedGroups`.
 const SIDEBAR_SCRIPT = `(function(){try{var c=document.cookie,d=document.documentElement.dataset;if(/(?:^|;\\s*)${STORAGE.COOKIES.SIDEBAR.replace(/\./g, "\\.")}=hidden(?:;|$)/.test(c)){d.sidebar='hidden';}var g=c.match(/(?:^|;\\s*)${STORAGE.COOKIES.SIDEBAR_COLLAPSED.replace(/[.-]/g, "\\$&")}=([^;]+)/);if(g){d.sidebarCollapsed=decodeURIComponent(g[1]);}}catch(e){}})();`;
+
+// Ran before paint so the seasonal decorations (`html[data-season]`) are there
+// on the first frame, and so a reader who turned them off never sees them
+// flash in (`html[data-season-off]`). The date is the reader's own clock, since
+// a static page cannot know what day it is read on (see `@unicum.gg/shared`
+// `lib/season`, whose window this is generated from).
+const SEASON_SCRIPT = `(function(){var w=${JSON.stringify(SEASON_WINDOWS)},n=new Date(),t=(n.getMonth()+1)*100+n.getDate(),d=document.documentElement.dataset;for(var i=0;i<w.length;i++){var a=w[i].from[0]*100+w[i].from[1],b=w[i].to[0]*100+w[i].to[1];if(a<=b?t>=a&&t<=b:t>=a||t<=b){d.season=w[i].season;break;}}try{if(localStorage.getItem(${JSON.stringify(STORAGE.LOCAL_STORAGE.SEASON_OFF)})==='1'){d.seasonOff='1';}}catch(e){}})();`;
 
 // Ran before the app boots, which is the whole point of it being here.
 //
@@ -122,6 +131,7 @@ export async function Document({
         <script dangerouslySetInnerHTML={{ __html: INITIAL_METRIC_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: HIDE_STREAMS_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: SIDEBAR_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SEASON_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{ __html: SILENCE_PLAYER_TEARDOWN_SCRIPT }}
         />
@@ -132,6 +142,7 @@ export async function Document({
         <JsonLd data={organizationSchema()} />
         <Provider locale={locale} dictionaries={dictionaries}>
           <WebMcp />
+          <Snowfall />
           {children}
           <Toaster />
         </Provider>

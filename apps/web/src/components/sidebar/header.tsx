@@ -15,6 +15,7 @@ import { AccountPlacement } from "@/components/account/account-menu";
 import { LoginWidget } from "@/components/login-widget";
 import { NavLogo } from "@/components/nav-logo";
 import { NavSelectors } from "@/components/nav-selectors";
+import { SeasonToggle } from "@/components/season/season-toggle";
 import { SidebarSupportRow } from "./support-row";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -67,6 +68,7 @@ export function SiteHeader() {
       <FullSearchTrigger className="hidden max-w-xl flex-1 rounded-full sm:flex" />
       <div className="ml-auto flex items-center gap-2">
         <SearchTrigger className="sm:hidden" />
+        <SeasonToggle />
         <ThemeSwitch className="hidden md:flex" />
         <div className="hidden md:block">
           <NavSelectors />
@@ -89,6 +91,13 @@ export function SiteHeader() {
         >
           <GithubLogoIcon weight="fill" className="size-5" />
         </a>
+      </div>
+      {/* The holiday garland, drawn entirely by `globals.css` and shown only
+          while `html[data-season]` is set. */}
+      <div data-garland aria-hidden>
+        <span />
+        <span />
+        <span />
       </div>
       <Sheet open={drawer} onOpenChange={setDrawer}>
         <SheetContent side="left" className="w-72 gap-0 p-0">

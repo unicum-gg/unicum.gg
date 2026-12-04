@@ -30,6 +30,7 @@ export function NavLogo(props: ComponentProps<"a">) {
         width="24"
         height="24"
         viewBox="0 0 1104.586 1511.305"
+        overflow="visible"
         xmlns="http://www.w3.org/2000/svg"
         aria-label={t("logo", { app: APP.NAME })}
       >
@@ -51,6 +52,20 @@ export function NavLogo(props: ComponentProps<"a">) {
           <path d="M 470 1140 L 500 1185 L 470 1230 L 440 1185 Z" />
           <path d="M 634 1140 L 604 1185 L 634 1230 L 664 1185 Z" />
         </g>
+        {/* A snow cap on the shield's crown, shown only while the winter
+            decorations are on (`globals.css`, `[data-season-snow]`). Stepped
+            rather than rounded, like everything else on the site, and heavy
+            enough to still read at the logo's 24px: it steps down both
+            shoulders and drips unevenly over the face. */}
+        <path
+          data-season-snow
+          d="M300 -120 H804 V-60 H880 V10 H950 V80 H1020 V210 H960 V150 H900 V215 H850 V150 H720 V250 H670 V150 H590 V195 H540 V150 H420 V235 H370 V150 H250 V205 H200 V150 H145 V210 H85 V80 H155 V10 H225 V-60 H300 Z"
+          fill="#ffffff"
+          stroke="#94a3b8"
+          strokeWidth="26"
+          strokeLinejoin="miter"
+          paintOrder="stroke"
+        />
       </svg>
       {APP.NAME}
     </Link>

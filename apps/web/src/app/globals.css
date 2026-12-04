@@ -363,6 +363,113 @@ html[data-hide-streams="1"] [data-streams-slot] {
   display: block;
 }
 
+/* Seasonal decorations (components/season). `html[data-season]` is painted
+   by the document's pre-paint script from the reader's own date, and
+   `html[data-season-off]` by the same script once the reader turned them off,
+   so neither the garland nor the logo's snow cap ever flashes in or out. */
+[data-season-snow],
+[data-garland] {
+  display: none;
+}
+html[data-season="winter"]:not([data-season-off]) [data-season-snow] {
+  display: inline;
+}
+
+/* Square bulbs hanging off the header's bottom border by a socket on a wire,
+   one layer per colour so each colour blinks on its own beat. A bulb sits
+   every 18px: red, green, gold, repeating every 54px. */
+html[data-season="winter"]:not([data-season-off]) [data-garland] {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  bottom: -14px;
+  height: 13px;
+  pointer-events: none;
+}
+[data-garland]::before,
+[data-garland]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+}
+/* The wire. */
+[data-garland]::after {
+  top: 0;
+  height: 1px;
+  background: #3f4a3c;
+}
+/* The sockets, one above each bulb. */
+[data-garland]::before {
+  top: 1px;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0 11px,
+    #52525b 11px 15px,
+    transparent 15px 18px
+  );
+}
+[data-garland] > span {
+  position: absolute;
+  inset-inline: 0;
+  top: 4px;
+  height: 9px;
+  --bulb: #e0402f;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--bulb) 0 8px,
+    transparent 8px 54px
+  );
+  background-position-x: 9px;
+  filter: drop-shadow(0 0 4px var(--bulb));
+  animation: garland-blink 2.4s ease-in-out infinite alternate;
+}
+[data-garland] > span:nth-child(2) {
+  --bulb: #34b35f;
+  background-position-x: 27px;
+  animation-delay: -0.8s;
+}
+[data-garland] > span:nth-child(3) {
+  --bulb: #f2bb22;
+  background-position-x: 45px;
+  animation-delay: -1.6s;
+}
+/* On a white page a glow only washes the bulb out, and a bulb dimmed to a
+   third of its colour reads as a pastel dot: light mode drops the glow,
+   blinks shallower, deepens the gold (the one colour a white background
+   swallows) and lightens the wire. */
+html:not(.dark) [data-garland] > span {
+  filter: none;
+  animation-name: garland-blink-light;
+}
+html:not(.dark) [data-garland] > span:nth-child(3) {
+  --bulb: #d19200;
+}
+html:not(.dark) [data-garland]::after {
+  background: #94a3b8;
+}
+@keyframes garland-blink-light {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes garland-blink {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-garland] > span {
+    animation: none;
+  }
+}
+
 /* A supporter's nickname effects (components/entity/name-style), drawn the
    way Discord draws its display name styles: the shades arrive as custom
    properties opened out from one picked colour, and each effect is the same

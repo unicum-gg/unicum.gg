@@ -16,6 +16,9 @@ const STORAGE = {
     // When the owner last answered "not now" to the support ask on their own
     // profile, as epoch milliseconds.
     SUPPORT_NUDGE_DISMISSED: "unicum.support-nudge-dismissed",
+    // "off" once the reader turned the seasonal decorations off. Mirrored onto
+    // `html[data-season-off]` before paint by `components/document`.
+    SEASON_OFF: "unicum.season-off",
   },
   // BroadcastChannel names. Same `unicum.*` namespace as the rest: a channel
   // name is shared with every other script on the origin exactly like a storage
