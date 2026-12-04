@@ -2,24 +2,29 @@ import { sql, type SQL } from "drizzle-orm";
 import {
   FIT_ACTIVITY_SPREAD,
   FIT_UNKNOWN,
-  FIT_LEVEL_SPREAD,
+  FIT_LEVEL_SPREAD_ABOVE,
+  FIT_LEVEL_SPREAD_BELOW,
+  FIT_LEVEL_TARGET,
   FIT_WEIGHT_ACTIVITY,
   FIT_WEIGHT_LANGUAGE,
   FIT_WEIGHT_LEVEL,
 } from "@unicum.gg/shared";
 
+/** A player's rating and a clan's, as SQL, either of which may be null. */
+export type LevelPair = { player: SQL; clan: SQL };
+
 /** The two sides of one pairing, each as SQL: a bind for the side the reader
- * named, a column for the side being ranked. */
+ * named, a column for the side being ranked. The level is keyed by side rather
+ * than by position because it is not symmetric. */
 export type FitInputs = {
-  level: [SQL, SQL];
+  level: { career: LevelPair; recent: LevelPair | null };
   rhythm: [SQL, SQL];
   languages: [SQL, SQL];
 };
 
 /**
  * Closeness of two positive figures on a log scale, 1 when equal, falling as a
- * Gaussian of the log ratio. Symmetric on purpose: a player far above a clan is
- * as poor a fit as one far below it, since neither enjoys the other's battles.
+ * Gaussian of the log ratio, the same in either direction. The rhythm's.
  */
 function closeness(a: SQL, b: SQL, spread: number): SQL {
   const denominator = 2 * spread * spread;
@@ -30,6 +35,41 @@ function closeness(a: SQL, b: SQL, spread: number): SQL {
     THEN exp(GREATEST(-50::float8,
       -power(ln((${a})::float8 / (${b})::float8), 2) / ${denominator}::float8))
     ELSE 0 END)`;
+}
+
+/**
+ * How close a player's rating is to what a clan recruits for: a target
+ * `FIT_LEVEL_TARGET` above the clan's median, falling as a Gaussian of the log
+ * ratio, twice as fast below it as above. Not symmetric on purpose, unlike the
+ * rhythm: a recruiter wants players a little stronger than the members they
+ * have, and one well above them still lifts the clan where one below does not.
+ * It is the one function of (player, clan) both boards read, so from the
+ * finder's side a player's best clans sit a little below them, which is the
+ * same pairing seen from the clan that would take them.
+ */
+function levelCloseness({ player, clan }: LevelPair): SQL {
+  const target = sql`((${clan})::float8 * ${FIT_LEVEL_TARGET}::float8)`;
+  const spread = sql`(CASE WHEN (${player})::float8 < ${target}
+    THEN ${FIT_LEVEL_SPREAD_BELOW}::float8 ELSE ${FIT_LEVEL_SPREAD_ABOVE}::float8 END)`;
+  return sql`(CASE WHEN ${player} > 0 AND ${clan} > 0
+    THEN exp(GREATEST(-50::float8,
+      -power(ln((${player})::float8 / ${target}), 2) / (2 * power(${spread}, 2))))
+    ELSE 0 END)`;
+}
+
+/**
+ * The level of a pairing: the career closeness alone, or with both 30-day
+ * figures known its geometric mean with the 30-day one. The career is the
+ * player a clan gets over time, the month is the player they get now, and a
+ * mean that multiplies means neither can carry the other: one good month on a
+ * 2,000 career (3,690 against a 3,650 clan) scored 98 on the month alone.
+ */
+function levelFit({ career, recent }: FitInputs["level"]): SQL {
+  const careerFit = levelCloseness(career);
+  if (!recent) return careerFit;
+  return sql`(CASE WHEN ${recent.player} IS NOT NULL AND ${recent.clan} IS NOT NULL
+    THEN sqrt(${careerFit} * ${levelCloseness(recent)})
+    ELSE ${careerFit} END)`;
 }
 
 /**
@@ -45,7 +85,7 @@ function closeness(a: SQL, b: SQL, spread: number): SQL {
  * clan reads 87 on the clan's side too.
  */
 export function fitColumns({ level, rhythm, languages }: FitInputs): SQL {
-  const levelFit = closeness(level[0], level[1], FIT_LEVEL_SPREAD);
+  const levelScore = levelFit(level);
   // A subject whose thirty days we never measured (an account not snapshotted
   // inside the window) is neither in rhythm nor out of it, like an unknown
   // language. A measured zero is still a zero: that player does not play.
@@ -58,10 +98,10 @@ export function fitColumns({ level, rhythm, languages }: FitInputs): SQL {
     WHEN ${languages[0]} && ${languages[1]} THEN 1::float8
     ELSE 0::float8 END)`;
   return sql`
-    ${levelFit} AS fit_level,
+    ${levelScore} AS fit_level,
     ${activityFit} AS fit_activity,
     ${languageFit} AS fit_language,
-    round(100 * ${levelFit} * (
+    round(100 * ${levelScore} * (
       ${FIT_WEIGHT_LEVEL}::float8
       + ${FIT_WEIGHT_ACTIVITY}::float8 * ${activityFit}
       + ${FIT_WEIGHT_LANGUAGE}::float8 * ${languageFit}

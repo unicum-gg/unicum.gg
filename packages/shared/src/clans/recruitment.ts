@@ -50,12 +50,16 @@ export const CLANLESS_RECENT_LEFT_DAYS = 30;
 /**
  * Spread of each axis, in natural-log units of the ratio between the two sides.
  *
- * A rating 20% apart is ln(1.2) = 0.18, one spread, and scores 0.61 on that
- * axis; 50% apart is 2.25 spreads and scores 0.08. The rhythm is far looser,
- * because a player who plays half as much as a clan still plays with it, where
- * a player half as good does not.
+ * The level is read against a target above the clan rather than at it, because
+ * a recruiter wants players a little stronger than the members they have, and
+ * it falls twice as fast below that target as above it: a player 10% short of
+ * it (ln 1.1 = 0.095) scores 0.82, one 10% past it 0.95, one 30% short 0.06.
+ * The rhythm is far looser and symmetric, because a player who plays half as
+ * much as a clan still plays with it, where a player half as good does not.
  */
-export const FIT_LEVEL_SPREAD = 0.18;
+export const FIT_LEVEL_TARGET = 1.1;
+export const FIT_LEVEL_SPREAD_BELOW = 0.15;
+export const FIT_LEVEL_SPREAD_ABOVE = 0.3;
 export const FIT_ACTIVITY_SPREAD = 0.7;
 
 /**
