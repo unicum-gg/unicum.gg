@@ -6,14 +6,25 @@ import {
   ComponentType,
   type EmbedBuilder,
 } from "discord.js";
+import { APP_IDENTITY } from "@unicum.gg/shared";
 
 /** Button that promotes the private (ephemeral) reply to a public message. */
 const SHARE_ID = "share:public";
 
 /**
+ * The site's one-click install: adds the bot to a server the reader picks and
+ * puts them on our community server in the same consent screen. A shared card
+ * is read by everyone in a channel, most of whom have never heard of the bot,
+ * so it is the one place the bot can be discovered from inside Discord.
+ */
+const INSTALL_URL = `${APP_IDENTITY.URL}/api/discord/install`;
+
+/**
  * Edits an already-deferred ephemeral command reply with the embed plus an
  * "Open" link button and a Share button that reposts it publicly in the
- * channel. Shared by /player and /clan so both behave identically.
+ * channel. Shared by every stats command so they all behave identically. The
+ * public copy also carries the install button, since its readers are the people
+ * who do not have the bot yet.
  *
  * The reply is private by default; only the caller sees the Share button, and a
  * collector (living for the interaction token's 15-minute lifetime) handles the
@@ -33,6 +44,10 @@ export async function editReplyWithShare(
     .setCustomId(SHARE_ID)
     .setStyle(ButtonStyle.Primary)
     .setLabel("Share to channel");
+  const installButton = new ButtonBuilder()
+    .setStyle(ButtonStyle.Link)
+    .setLabel("Add unicum.gg to your server")
+    .setURL(INSTALL_URL);
   const rowOf = (...buttons: ButtonBuilder[]) =>
     new ActionRowBuilder<ButtonBuilder>().addComponents(...buttons);
 
@@ -47,7 +62,10 @@ export async function editReplyWithShare(
   });
   collector.on("collect", async (i) => {
     if (i.customId !== SHARE_ID) return;
-    await i.reply({ embeds: [embed], components: [rowOf(linkButton)] });
+    await i.reply({
+      embeds: [embed],
+      components: [rowOf(linkButton, installButton)],
+    });
     await interaction
       .editReply({
         components: [
