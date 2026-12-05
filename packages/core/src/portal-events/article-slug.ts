@@ -1,7 +1,8 @@
-/** A Wargaming portal of any region: links elsewhere (TikTok, Twitch) are not
- * articles, and the editors link across regions (Asia entries to `.eu`). */
+/** A Wargaming portal of any region, China's `wotgame.cn` included: links
+ * elsewhere (TikTok, Twitch) are not articles, and the editors link across
+ * regions (Asia entries to `.eu`). */
 export const isPortalLink = (url: URL) =>
-  /(^|\.)worldoftanks\.(eu|com|asia)$/.test(url.hostname);
+  /(^|\.)(worldoftanks\.(eu|com|asia)|wotgame\.cn)$/.test(url.hostname);
 
 /**
  * The article a calendar entry points at, by the last segment of its path

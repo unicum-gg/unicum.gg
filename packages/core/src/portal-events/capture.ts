@@ -3,7 +3,7 @@ import type { PortalCalendarEvent, Region } from "@unicum.gg/wargaming";
 import { and, eq, gt, inArray, isNull, lt, ne, sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { wg } from "@unicum.gg/core/wargaming/client";
-import { PORTAL_EVENTS_LANGUAGE, PORTAL_EVENTS_LANGUAGES } from "./languages";
+import { PORTAL_EVENTS_LANGUAGES, portalEventsLanguage } from "./languages";
 import { paced, readPastChallenge } from "./paced";
 import { isPortalLink } from "./article-slug";
 import { supersedeRelinked } from "./relink";
@@ -30,8 +30,8 @@ const entryKey = (path: string, start: Date) => `${path}@${start.getTime()}`;
 
 /**
  * The widget's titles in every other language the region publishes, keyed like
- * the English entries. A language that fails is skipped for this tick rather
- * than failing the capture: the English entry is what the calendar needs, the
+ * the region's own entries. A language that fails is skipped for this tick
+ * rather than failing the capture: the main entry is what the calendar needs, the
  * translations fill in on the next hour. Read one at a time, a few seconds
  * apart, which makes the capture take about a minute a region.
  */
@@ -40,7 +40,7 @@ async function readTranslations(
 ): Promise<Map<string, Record<string, string>>> {
   const titles = new Map<string, Record<string, string>>();
   const languages = PORTAL_EVENTS_LANGUAGES[region].filter(
-    (language) => language !== PORTAL_EVENTS_LANGUAGE,
+    (language) => language !== portalEventsLanguage(region),
   );
   // One at a time, spaced: a burst of every language at once is what the
   // portal's bot shield answers with its interstitial (see `./paced`).
@@ -92,21 +92,23 @@ async function fillBanners(region: Region, paths: string[]): Promise<void> {
 /**
  * Record one region's widget. Returns how many entries it held.
  *
- * Throws when the English page cannot be read or carries no widget, so the
+ * Throws when the region's main page (English, or the one language China
+ * publishes) cannot be read or carries no widget, so the
  * caller can tell "Wargaming changed the page" from "a quiet week": an empty
  * widget is an answer, a missing one is not.
  */
 export async function capturePortalEvents(region: Region): Promise<number> {
   const table = portalEventsByRegion[region];
   const seenAt = new Date();
+  const language = portalEventsLanguage(region);
   const entries = await readPastChallenge(() =>
-    wg.region(region).portal.events.calendar({ language: PORTAL_EVENTS_LANGUAGE }),
+    wg.region(region).portal.events.calendar({ language }),
   );
   if (entries.length === 0) return 0;
   const translations = await readTranslations(region);
 
   const rows = entries.map((entry) => {
-    const path = articlePath(entry.link, PORTAL_EVENTS_LANGUAGE);
+    const path = articlePath(entry.link, language);
     return {
       path,
       startAt: entry.start,
@@ -114,7 +116,7 @@ export async function capturePortalEvents(region: Region): Promise<number> {
       title: entry.title,
       titles: {
         ...translations.get(entryKey(path, entry.start)),
-        [PORTAL_EVENTS_LANGUAGE]: entry.title,
+        [language]: entry.title,
       },
       category: entry.category,
       color: entry.color,

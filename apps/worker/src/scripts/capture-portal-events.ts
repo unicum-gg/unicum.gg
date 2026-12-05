@@ -3,16 +3,19 @@
 //   pnpm --filter @unicum.gg/worker capture-portal-events
 //   pnpm --filter @unicum.gg/worker capture-portal-events --dry
 //
-// One pass over the three regions. `--dry` prints what each widget holds in
-// English and writes nothing. The widget keeps the current week only, so this
+// One pass over the regions. `--dry` prints what each widget holds in the
+// region's own language (English, or Chinese for China) and writes nothing. The widget keeps the current week only, so this
 // is what to run when the worker carrying the cron is not deployed yet.
 import { REGIONS } from "@unicum.gg/wargaming";
 import { wg } from "@unicum.gg/core/wargaming/client";
 import { captureAllPortalEvents } from "@unicum.gg/core/portal-events/cron";
+import { portalEventsLanguage } from "@unicum.gg/core/portal-events/languages";
 
 async function dry(): Promise<void> {
   for (const region of REGIONS) {
-    const entries = await wg.region(region).portal.events.calendar();
+    const entries = await wg.region(region).portal.events.calendar({
+      language: portalEventsLanguage(region),
+    });
     console.log(`\n${region.toUpperCase()} (${entries.length})`);
     for (const entry of entries) {
       console.log(

@@ -1,7 +1,5 @@
 import { Region } from "@unicum.gg/wargaming";
 
-/** The language every entry is keyed and announced in. */
-export const PORTAL_EVENTS_LANGUAGE = "en";
 
 /**
  * The languages each portal publishes its events widget in, by the portal's own
@@ -25,3 +23,12 @@ export const PORTAL_EVENTS_LANGUAGES: Record<Region, readonly string[]> = {
   // at all, so there is nothing here to read rather than a language missing.
   [Region.RU]: [],
 };
+
+/**
+ * The language a region's entries are keyed and titled in: the first it
+ * publishes, so English wherever there is English. China has none, and asking
+ * its portal for `/en/` answered 404 on every tick from the day it was served
+ * (2026-12-01 to 12-05) while its calendar sat empty.
+ */
+export const portalEventsLanguage = (region: Region): string =>
+  PORTAL_EVENTS_LANGUAGES[region][0] ?? "en";

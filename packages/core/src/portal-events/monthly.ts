@@ -3,7 +3,7 @@ import type { PortalMonthlyEvent, Region } from "@unicum.gg/wargaming";
 import { and, eq, isNull, lt, sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { wg } from "@unicum.gg/core/wargaming/client";
-import { PORTAL_EVENTS_LANGUAGE, PORTAL_EVENTS_LANGUAGES } from "./languages";
+import { PORTAL_EVENTS_LANGUAGES, portalEventsLanguage } from "./languages";
 import { paced, readPastChallenge } from "./paced";
 
 /** The first month published with the calendar widget. */
@@ -45,7 +45,7 @@ async function readMonthlyTranslations(
     descriptions: {} as Record<string, string>,
   }));
   const languages = PORTAL_EVENTS_LANGUAGES[region].filter(
-    (language) => language !== PORTAL_EVENTS_LANGUAGE,
+    (language) => language !== portalEventsLanguage(region),
   );
   // One at a time, spaced, for the reason `./paced` gives.
   for (const language of languages) {
@@ -80,8 +80,9 @@ export async function captureMonthlyEvents(
 ): Promise<number | null> {
   const table = portalMonthlyEventsByRegion[region];
   const seenAt = new Date();
+  const language = portalEventsLanguage(region);
   const english = await readPastChallenge(() =>
-    wg.region(region).portal.events.monthly({ year, month, language: PORTAL_EVENTS_LANGUAGE }),
+    wg.region(region).portal.events.monthly({ year, month, language }),
   );
   if (english === null) return null;
   if (english.length === 0) return 0;
@@ -104,9 +105,9 @@ export async function captureMonthlyEvents(
         startDate,
         endDate,
         title: entry.title,
-        titles: { ...translations[i]!.titles, [PORTAL_EVENTS_LANGUAGE]: entry.title },
+        titles: { ...translations[i]!.titles, [language]: entry.title },
         descriptions: entry.description
-          ? { ...translations[i]!.descriptions, [PORTAL_EVENTS_LANGUAGE]: entry.description }
+          ? { ...translations[i]!.descriptions, [language]: entry.description }
           : translations[i]!.descriptions,
         position: entry.position,
         category: entry.category,
