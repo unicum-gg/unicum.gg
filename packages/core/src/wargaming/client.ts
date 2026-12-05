@@ -204,6 +204,35 @@ export function catalogueApiRegion(region: Region): Region {
   return OWN_BUDGET_REALMS.has(region) ? region : Region.EU;
 }
 
+/**
+ * Whether a PAGE VIEW may assemble a player from Wargaming on `region`, which
+ * is to say fetch their whole record while a reader waits for the response.
+ *
+ * It is the same set as above and a different question, so it is named for the
+ * question it answers: a realm with no key of its own reads the CATALOGUE
+ * through Europe because the answer is identical, and it cannot borrow anything
+ * for a player, who belongs to that realm alone.
+ *
+ * China is what this is for. It shares the public `demo` id with everybody at
+ * 1 rps, and a cold assembly spends four calls on it (`account/info`, the tank
+ * stats, the WTR, and the clan history through the 1 rps portal), each one
+ * waiting on `limiter.acquire()` while the render it belongs to stays alive in
+ * the heap. Measured on 2026-12-05: 451 of the web's 493 refusals in ten
+ * minutes carried `/cn/`, 668,191 Chinese accounts are discovered against
+ * 54,940 snapshotted, and the pipeline was landing 128 an hour, so the page
+ * views were taking the budget from the very pass that would have made them
+ * unnecessary. The web then ran its workers at the heap ceiling, where V8's
+ * helper threads burned as much CPU as the main thread, which is what put the
+ * Cloudflare challenge up 93% of that day.
+ *
+ * So the realm keeps serving what the pipeline has stored, and a reader asking
+ * for an account it has not reached yet is answered "not yet" rather than made
+ * to wait for a call that will be refused. See `loadPlayerDetailLive`.
+ */
+export function allowsColdAssembly(region: Region): boolean {
+  return OWN_BUDGET_REALMS.has(region);
+}
+
 export const wg = new WargamingClient({
   applicationId: APPLICATION_IDS,
   headers: botHeaders,

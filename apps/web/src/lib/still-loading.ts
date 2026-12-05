@@ -32,6 +32,20 @@ export const STILL_LOADING_DIGEST = "unicum:still-loading";
 export const STILL_LOADING_RETRY_SECONDS = 5;
 
 /**
+ * What a realm that will not assemble on a page view sends instead.
+ *
+ * The body stays `still_loading`, so a reader's boundary behaves as it always
+ * has, and only the number a machine reads changes. Five seconds is right for
+ * an assembly already running and wrong here by three orders of magnitude:
+ * nothing was started, the snapshot pipeline owns the account, and on China it
+ * was landing 128 an hour against 668,191 discovered on 2026-12-05. An hour is
+ * still far short of that and is the longest wait a crawler will honour
+ * without treating the URL as dead, which is the half of the trade that keeps
+ * these pages indexed rather than dropped. See `allowsColdAssembly`.
+ */
+export const NOT_ASSEMBLED_RETRY_SECONDS = 3600;
+
+/**
  * How many times the boundary asks again before giving up and showing the
  * error it would have shown immediately.
  *

@@ -1,4 +1,6 @@
 import { readSpokenLanguages } from "@unicum.gg/core/languages/spoken";
+import { discoverPlayersBackground } from "@unicum.gg/core/discovery/players";
+import { allowsColdAssembly } from "@unicum.gg/core/wargaming/client";
 import {
   RatingMetric,
   buildPlayerDerivedStats,
@@ -434,6 +436,14 @@ export enum PlayerDetailLiveStatus {
   Locked = "locked",
   /** WG doesn't know the nickname on this region. */
   Unknown = "unknown",
+  /**
+   * The account exists and we have not fetched it yet, on a realm that will
+   * not fetch it while a reader waits (`allowsColdAssembly`). Distinct from
+   * `Unknown`, which says nobody carries this name: here somebody does, the
+   * pipeline holds the row, and the answer is "ask again later" rather than a
+   * 404 a client would cache against a player who is real.
+   */
+  Pending = "pending",
 }
 
 export type PlayerDetailLiveResult =
@@ -443,7 +453,8 @@ export type PlayerDetailLiveResult =
       accountId: number;
       nickname: string;
     }
-  | { status: PlayerDetailLiveStatus.Unknown };
+  | { status: PlayerDetailLiveStatus.Unknown }
+  | { status: PlayerDetailLiveStatus.Pending };
 
 /**
  * Stale-while-revalidate loader for the player detail endpoint (the flow the
@@ -494,6 +505,17 @@ export async function loadPlayerDetailLive(
         initial,
       }),
     };
+  }
+
+  // A realm with no Wargaming budget of its own never assembles while a reader
+  // waits: the call would queue on a 1 rps bucket shared with everybody and be
+  // refused at the end of it, having taken the token from the pipeline pass
+  // that fills these tables. The account goes to discovery, which is a plain
+  // insert and a no-op for one already tracked, and the page says "not yet".
+  // See `allowsColdAssembly` for what this cost when it was not here.
+  if (!allowsColdAssembly(region)) {
+    discoverPlayersBackground(region, [{ accountId }]);
+    return { status: PlayerDetailLiveStatus.Pending };
   }
 
   // Cold DB: fetch everything live from WG and record a snapshot (which also

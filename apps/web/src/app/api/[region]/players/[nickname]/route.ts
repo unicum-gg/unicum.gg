@@ -14,7 +14,10 @@ import { traced, tracedSync } from "@unicum.gg/core/lib/perf-trace";
 import { withDeadline } from "@unicum.gg/core/lib/deadline";
 import { isRegion } from "@unicum.gg/wargaming";
 import { PlayerDetailResponse } from "./schema.api";
-import { STILL_LOADING_RETRY_SECONDS } from "@/lib/still-loading";
+import {
+  NOT_ASSEMBLED_RETRY_SECONDS,
+  STILL_LOADING_RETRY_SECONDS,
+} from "@/lib/still-loading";
 
 const JSON_HEADERS = { "content-type": "application/json" } as const;
 
@@ -119,6 +122,19 @@ export async function GET(
         );
       }
       const { result, json } = assembled;
+      // Known account, not fetched yet, on a realm that will not fetch it
+      // while the reader waits. The same answer as a refused slot above and
+      // for the same reason: the row is real, so a 404 would be a lie the
+      // client could cache. See `allowsColdAssembly`.
+      if (result.status === PlayerDetailLiveStatus.Pending) {
+        return Response.json(
+          { error: "still_loading" },
+          {
+            status: 503,
+            headers: { "retry-after": String(NOT_ASSEMBLED_RETRY_SECONDS) },
+          },
+        );
+      }
       if (result.status === PlayerDetailLiveStatus.Unknown) {
         return Response.json({ error: "not_found" }, { status: 404 });
       }
