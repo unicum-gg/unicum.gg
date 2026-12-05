@@ -1,6 +1,6 @@
 import { encoding_for_model as encodingForModel } from "tiktoken";
 // Aliased: `HTMLElement` is also a DOM global, and the two are unrelated types.
-import { parse, type HTMLElement as ParsedNode } from "node-html-parser";
+import { parse, HTMLElement as ParsedNode } from "node-html-parser";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 import { AGENT_DISCOVERY_LINK } from "@/constants/agent-discovery";
@@ -114,22 +114,67 @@ function indexesSection(): string {
 
 /**
  * The site navigation, appended so a Markdown reader can move around the site
- * the way a visitor does. Read from the rendered navbar, the same way the page
+ * the way a visitor does. Read from the rendered sidebar, the same way the page
  * body is read from `#page-content`, so it is whatever the page actually serves.
+ * Its groups (Players, Tanks, Maps...) become sub-headings, since the list
+ * holds several entries under the same name ("Changes" for the tanks and for
+ * the maps) that only their group tells apart.
  */
 function navigationSection(document: ParsedNode): string {
-  // `#nd-nav` is the site chrome's navbar, `#nd-subnav` the one `/docs` brings
-  // with its own layout. Both are fumadocs' header for their section.
-  const nav =
-    document.querySelector("#nd-nav") ?? document.querySelector("#nd-subnav");
+  const sidebar = document.querySelector("[data-site-sidebar]");
+  if (!sidebar) return docsNavigationSection(document);
+
+  const seen = new Set<string>();
+  const lines: string[] = [];
+  const home = sidebar.querySelector("a[data-nav-home][href]");
+  const homeHref = home?.getAttribute("href");
+  if (homeHref) {
+    seen.add(homeHref);
+    lines.push(`- [${APP.NAME}](${toMarkdownHref(homeHref)})`);
+  }
+
+  // Walked in document order rather than queried twice, so each link lands
+  // under the group heading that precedes it.
+  const walk = (node: ParsedNode) => {
+    for (const child of node.childNodes) {
+      if (!(child instanceof ParsedNode)) continue;
+      const group = child.getAttribute("data-nav-group");
+      if (group) {
+        lines.push("", `### ${group}`, "");
+        continue;
+      }
+      const label = child.querySelector("[data-nav-label]");
+      const href = child.tagName === "A" ? child.getAttribute("href") : null;
+      if (href && label) {
+        const text = label.text.trim();
+        if (text && !seen.has(href)) {
+          seen.add(href);
+          lines.push(`- [${text}](${toMarkdownHref(href)})`);
+        }
+        continue;
+      }
+      walk(child);
+    }
+  };
+  const nav = sidebar.querySelector("nav");
+  if (nav) walk(nav);
+
+  return lines.length ? ["## Navigation", "", ...lines].join("\n") : "";
+}
+
+/**
+ * `/docs` brings its own layout and navbar (fumadocs' `#nd-subnav`), with no
+ * sidebar of ours.
+ */
+function docsNavigationSection(document: ParsedNode): string {
+  const nav = document.querySelector("#nd-subnav");
 
   const seen = new Set<string>();
   const links: string[] = [];
   for (const anchor of nav?.querySelectorAll("a[href]") ?? []) {
     const href = anchor.getAttribute("href");
     // The link's accessible name, which is its label rather than everything it
-    // renders: icon-only links (Discord, GitHub) have no text at all, and the
-    // dropdown's cards render a description under their title.
+    // renders: icon-only links (GitHub) have no text at all.
     const text = anchor.getAttribute("aria-label")?.trim() || anchor.text.trim();
     if (!href || !text || seen.has(href)) continue;
     seen.add(href);

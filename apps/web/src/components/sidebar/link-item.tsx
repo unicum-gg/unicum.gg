@@ -67,9 +67,14 @@ export function SidebarLinkItem({
           {link.icon}
         </span>
       ) : null}
+      {/* `data-nav-label` marks the label alone, without the description or
+          the "New" badge, for the Markdown twin's navigation (`api/md`). */}
       {featured ? (
         <span className="min-w-0">
-          <span className="block truncate font-semibold text-fd-foreground">
+          <span
+            data-nav-label
+            className="block truncate font-semibold text-fd-foreground"
+          >
             {link.label}
           </span>
           <span className="block truncate text-xs font-normal text-fd-muted-foreground">
@@ -79,7 +84,9 @@ export function SidebarLinkItem({
       ) : (
         // Growing, so a label that brings a trailing part of its own (the API
         // reference's method) can push it to the end of the row.
-        <span className="min-w-0 flex-1 truncate">{link.label}</span>
+        <span data-nav-label className="min-w-0 flex-1 truncate">
+          {link.label}
+        </span>
       )}
       {fresh && (
         <span className="ml-auto shrink-0 rounded-sm bg-brand/15 px-1.5 py-0.5 text-[10px] leading-none font-semibold tracking-wide text-brand uppercase">

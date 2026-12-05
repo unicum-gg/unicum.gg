@@ -44,7 +44,7 @@ export function SiteSidebar() {
           rather than squeezing every label onto two lines on the way. */}
       <div className="flex h-full w-72 flex-col">
         <div className="flex h-14 shrink-0 items-center gap-2 border-b border-fd-border pr-2 pl-4">
-          <NavLogo className="inline-flex items-center gap-2.5 text-[15px] font-semibold" />
+          <NavLogo data-nav-home className="inline-flex items-center gap-2.5 text-[15px] font-semibold" />
           <button
             type="button"
             onClick={() => setHidden(true)}

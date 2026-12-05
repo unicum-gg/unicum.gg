@@ -128,6 +128,8 @@ export function SidebarNavList({ onNavigate }: { onNavigate?: () => void }) {
             <div>
               <button
                 type="button"
+                // Read by the Markdown twin, which heads each group with it.
+                data-nav-group={group.label}
                 onClick={() => toggleGroup(group.id)}
                 aria-expanded={!folded}
                 className={cn(
