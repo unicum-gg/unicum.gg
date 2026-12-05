@@ -1,4 +1,9 @@
-import { PortalCalendarMissingError, PortalChallengeError, REGIONS } from "@unicum.gg/wargaming";
+import {
+  PortalCalendarMissingError,
+  PortalChallengeError,
+  REGIONS,
+  type Region,
+} from "@unicum.gg/wargaming";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { createStallAlert } from "@unicum.gg/core/cron/stall-alert";
 import { capturePortalEvents } from "./capture";
@@ -14,6 +19,9 @@ import { publishMonthlyEvents } from "./publish-monthly";
  */
 const SCHEDULE = "12 * * * *";
 
+/** Where a region the shield turned away at :12 is asked again. */
+const CATCHUP_SCHEDULE = "27,42 * * * *";
+
 /**
  * A portal page that answers without the widget is Wargaming redesigning its
  * home page, and from then on every week goes unrecorded with nothing in the
@@ -24,12 +32,25 @@ const missingWidget = createStallAlert({
   keyPrefix: "portal-events",
 });
 
-export async function captureAllPortalEvents(): Promise<Record<string, number>> {
+/**
+ * The regions whose last capture was handed the bot shield, which the catch-up
+ * ticks ask again. Since December 2026 the shield answers Asia's portal on most
+ * ticks from our addresses (and EU's on some), whatever the pace, while it lets
+ * the same page through at other moments of the hour, so a lost tick is worth
+ * two more tries rather than an hour's wait. In memory: a redeploy forgets it,
+ * which costs at most the rest of one hour.
+ */
+const shielded = new Set<Region>();
+
+export async function captureAllPortalEvents(
+  regions: readonly Region[] = REGIONS,
+): Promise<Record<string, number>> {
   const counts: Record<string, number> = {};
   await Promise.all(
-    REGIONS.map(async (region) => {
+    regions.map(async (region) => {
       try {
         counts[region] = await capturePortalEvents(region);
+        shielded.delete(region);
         await missingWidget.recover(
           region,
           `✅ The ${region.toUpperCase()} portal's events widget is readable again.`,
@@ -37,11 +58,14 @@ export async function captureAllPortalEvents(): Promise<Record<string, number>> 
       } catch (err) {
         counts[region] = 0;
         // The bot shield twice in a row: a tick lost, not a page changed, so
-        // it is logged and never announced as the widget going away.
+        // it is logged, asked again later in the hour, and never announced as
+        // the widget going away.
         if (err instanceof PortalChallengeError) {
-          console.warn(`[portal-events-cron] ${err.message}, skipped this tick`);
+          shielded.add(region);
+          console.warn(`[portal-events-cron] ${err.message}, retried later this hour`);
           return;
         }
+        shielded.delete(region);
         if (err instanceof PortalCalendarMissingError) {
           // The alert is said once; the log says what the page was every time.
           console.warn(`[portal-events-cron] ${err.message}`);
@@ -59,6 +83,29 @@ export async function captureAllPortalEvents(): Promise<Record<string, number>> 
 }
 
 /**
+ * The tick and its catch-ups share one lock: two publishes at once would both
+ * read an entry as not yet announced and post its card twice.
+ */
+let busy = false;
+async function exclusive(fn: () => Promise<void>): Promise<void> {
+  if (busy) return;
+  busy = true;
+  try {
+    await fn();
+  } finally {
+    busy = false;
+  }
+}
+
+async function publish(): Promise<void> {
+  // The widget first: an entry both sources carry is the widget's, and the
+  // monthly pass skips whatever the widget already published.
+  for (const line of [...(await publishPortalEvents()), ...(await publishMonthlyEvents())]) {
+    console.log(`[portal-events-cron] ${line}`);
+  }
+}
+
+/**
  * The capture runs everywhere, since it is an idempotent write of what the
  * portal shows. Publishing is production only, for the reason the changelog
  * crons give: `scheduleCron` skips the leader election in development, and a
@@ -69,29 +116,34 @@ export function startPortalEventsCron(): void {
   const publishing =
     process.env.NODE_ENV === "production" && portalEventsPublishingEnabled();
   if (
-    scheduleCron("portal-events-cron", SCHEDULE, async () => {
-      const counts = await captureAllPortalEvents();
-      console.log("[portal-events-cron] captured", counts);
-      // Before publishing, which links an article only once it answers.
-      await Promise.all(
-        REGIONS.map((region) =>
-          checkMonthlyArticles(region).catch((err) =>
-            console.error(`[portal-events-cron] ${region} article check failed:`, err),
+    scheduleCron("portal-events-cron", SCHEDULE, () =>
+      exclusive(async () => {
+        const counts = await captureAllPortalEvents();
+        console.log("[portal-events-cron] captured", counts);
+        // Before publishing, which links an article only once it answers.
+        await Promise.all(
+          REGIONS.map((region) =>
+            checkMonthlyArticles(region).catch((err) =>
+              console.error(`[portal-events-cron] ${region} article check failed:`, err),
+            ),
           ),
-        ),
-      );
-      if (!publishing) return;
-      // The widget first: an entry both sources carry is the widget's, and
-      // the monthly pass skips whatever the widget already published.
-      for (const line of [...(await publishPortalEvents()), ...(await publishMonthlyEvents())]) {
-        console.log(`[portal-events-cron] ${line}`);
-      }
-    })
+        );
+        if (publishing) await publish();
+      }),
+    )
   ) {
     console.log(
       `[portal-events-cron] scheduled (${SCHEDULE}), ${publishing ? "publishing to Discord" : "capture only"}`,
     );
   }
+  scheduleCron("portal-events-catchup", CATCHUP_SCHEDULE, () =>
+    exclusive(async () => {
+      if (!shielded.size) return;
+      const counts = await captureAllPortalEvents([...shielded]);
+      console.log("[portal-events-catchup] captured", counts);
+      if (publishing && Object.values(counts).some((count) => count > 0)) await publish();
+    }),
+  );
 }
 
 /**
