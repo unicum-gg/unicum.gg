@@ -120,9 +120,8 @@ function indexesSection(): string {
  * holds several entries under the same name ("Changes" for the tanks and for
  * the maps) that only their group tells apart.
  */
-function navigationSection(document: ParsedNode): string {
-  const sidebar = document.querySelector("[data-site-sidebar]");
-  if (!sidebar) return docsNavigationSection(document);
+function navigationSection(sidebar: ParsedNode | null): string {
+  if (!sidebar) return "";
 
   const seen = new Set<string>();
   const lines: string[] = [];
@@ -163,25 +162,25 @@ function navigationSection(document: ParsedNode): string {
 }
 
 /**
- * `/docs` brings its own layout and navbar (fumadocs' `#nd-subnav`), with no
- * sidebar of ours.
+ * The sidebar to read the navigation from: the page's own, or, for a page with
+ * a layout of its own that carries none (`/docs`), the home page's. Fetched
+ * over the same loopback as the page (the home is ISR, so this is a cache
+ * read), and English, which is the only language `/docs` exists in. A failure
+ * costs the section and never the page.
  */
-function docsNavigationSection(document: ParsedNode): string {
-  const nav = document.querySelector("#nd-subnav");
-
-  const seen = new Set<string>();
-  const links: string[] = [];
-  for (const anchor of nav?.querySelectorAll("a[href]") ?? []) {
-    const href = anchor.getAttribute("href");
-    // The link's accessible name, which is its label rather than everything it
-    // renders: icon-only links (GitHub) have no text at all.
-    const text = anchor.getAttribute("aria-label")?.trim() || anchor.text.trim();
-    if (!href || !text || seen.has(href)) continue;
-    seen.add(href);
-    links.push(`- [${text}](${toMarkdownHref(href)})`);
+async function sidebarOf(
+  document: ParsedNode,
+  origin: string,
+): Promise<ParsedNode | null> {
+  const own = document.querySelector("[data-site-sidebar]");
+  if (own) return own;
+  try {
+    const response = await fetchFollowing(`${origin}/`, "text/html");
+    if (!response.ok) return null;
+    return parse(await response.text()).querySelector("[data-site-sidebar]");
+  } catch {
+    return null;
   }
-
-  return links.length ? ["## Navigation", "", ...links].join("\n") : "";
 }
 
 /**
@@ -367,7 +366,7 @@ export async function GET(
 
   const markdown = [
     turndown.turndown(content.innerHTML),
-    navigationSection(document),
+    navigationSection(await sidebarOf(document, origin)),
     indexesSection(),
   ]
     .filter(Boolean)
