@@ -1,7 +1,7 @@
 import { env, portalEventsByRegion, portalMonthlyEventsByRegion } from "@unicum.gg/shared";
 import { and, eq, gte, isNull } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { botFetch, discordBotEnabled } from "@unicum.gg/core/discord";
+import { botCall, botFetch, discordBotEnabled } from "@unicum.gg/core/discord";
 import {
   describeAnnouncement,
   editAnnouncement,
@@ -128,13 +128,19 @@ async function syncEvent(
     log.push(`update event ${existing}: ${eventBody(group, now).name}`);
     return unchanged;
   }
-  const current = await botFetch<{ status: number }>(
+  const { status, data: current } = await botCall<{ status: number }>(
     `/guilds/${guild}/scheduled-events/${existing}`,
   );
+  if (status === 404) {
+    // Deleted by a moderator. Recreating it would undo a deliberate removal,
+    // so the entry is left as it is.
+    log.push(`event ${existing} deleted on Discord, left alone`);
+    return unchanged;
+  }
   if (!current) {
-    // Deleted by a moderator, or Discord did not answer. Recreating it would
-    // undo a deliberate removal, so the entry is left as it is.
-    log.push(`event ${existing} unreachable, left alone`);
+    // Any other failure is Discord not answering now: the hash stays as it
+    // was, so the next tick tries again.
+    log.push(`event ${existing} not read (${status ?? "no answer"}), retried next tick`);
     return unchanged;
   }
   const updated = await botFetch(`/guilds/${guild}/scheduled-events/${existing}`, {

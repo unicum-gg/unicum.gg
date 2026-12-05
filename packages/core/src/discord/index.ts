@@ -37,29 +37,72 @@ export function discordLinkEnabled(): boolean {
   return Boolean(env.DISCORD_APP_ID && env.DISCORD_CLIENT_SECRET);
 }
 
-/** One bot-token REST call, null on any failure. Exported for `./announce`,
- * which builds the channel announcements on top of it. */
+/** How many times a call Discord rate-limits is sent again before giving up. */
+const RATE_LIMIT_ATTEMPTS = 4;
+/** The longest wait a 429 is honoured for: past it the caller is better off
+ * failing now and trying on its next run than holding a cron tick. */
+const RATE_LIMIT_MAX_WAIT_MS = 30_000;
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** What Discord asked us to wait, from the 429's body or its header. */
+async function retryAfterMs(res: Response): Promise<number> {
+  const body = (await res.json().catch(() => null)) as { retry_after?: number } | null;
+  const seconds = body?.retry_after ?? Number(res.headers.get("retry-after"));
+  return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds * 1000) + 100 : 1_000;
+}
+
+/**
+ * One bot-token REST call with its status: `status` is null when Discord could
+ * not be reached at all, `data` is null on any failure.
+ *
+ * A 429 is waited out and sent again rather than returned, because it says
+ * "not now" rather than "no": the scheduled-event routes allow five calls in a
+ * few seconds, so a pass rewriting twenty events used to get one through and
+ * read every other refusal as a failure. The calendar took the failed GET for
+ * a moderator's deletion and left nineteen events with their old names.
+ */
+export async function botCall<T>(
+  path: string,
+  init?: RequestInit,
+): Promise<{ status: number | null; data: T | null }> {
+  if (!env.DISCORD_BOT_TOKEN) return { status: null, data: null };
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(`${API}${path}`, {
+      ...init,
+      // Every call here is a small JSON round trip and nothing above bounds one,
+      // so a half-open connection would hold its caller for undici's five-minute
+      // default. The changelog's publish lock is held for exactly as long as a
+      // post takes, which makes that default long enough to disable the catch-up
+      // meant to cover for it. Callers with their own deadline keep it.
+      signal: init?.signal ?? AbortSignal.timeout(15_000),
+      headers: {
+        authorization: `Bot ${env.DISCORD_BOT_TOKEN}`,
+        "content-type": "application/json",
+        ...init?.headers,
+      },
+    }).catch(() => null);
+    if (!res) return { status: null, data: null };
+    if (res.status === 429 && attempt < RATE_LIMIT_ATTEMPTS) {
+      const wait = await retryAfterMs(res);
+      if (wait <= RATE_LIMIT_MAX_WAIT_MS) {
+        await sleep(wait);
+        continue;
+      }
+    }
+    if (!res.ok) return { status: res.status, data: null };
+    return { status: res.status, data: (await res.json().catch(() => null)) as T | null };
+  }
+}
+
+/** One bot-token REST call, null on any failure (a 429 is waited out first,
+ * see `botCall`). Exported for `./announce`, which builds the channel
+ * announcements on top of it. */
 export async function botFetch<T>(
   path: string,
   init?: RequestInit,
 ): Promise<T | null> {
-  if (!env.DISCORD_BOT_TOKEN) return null;
-  const res = await fetch(`${API}${path}`, {
-    ...init,
-    // Every call here is a small JSON round trip and nothing above bounds one,
-    // so a half-open connection would hold its caller for undici's five-minute
-    // default. The changelog's publish lock is held for exactly as long as a
-    // post takes, which makes that default long enough to disable the catch-up
-    // meant to cover for it. Callers with their own deadline keep it.
-    signal: init?.signal ?? AbortSignal.timeout(15_000),
-    headers: {
-      authorization: `Bot ${env.DISCORD_BOT_TOKEN}`,
-      "content-type": "application/json",
-      ...init?.headers,
-    },
-  }).catch(() => null);
-  if (!res || !res.ok) return null;
-  return (await res.json().catch(() => null)) as T | null;
+  return (await botCall<T>(path, init)).data;
 }
 
 export type DiscordGuild = { id: string; name: string; icon: string | null };

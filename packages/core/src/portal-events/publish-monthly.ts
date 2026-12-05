@@ -11,7 +11,7 @@ import { REGIONS, type Region } from "@unicum.gg/wargaming";
 import { DISCORD_REGIONS, isEverywhere, regionsLabel } from "./group";
 import { and, eq, gte, isNull } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { botFetch } from "@unicum.gg/core/discord";
+import { botCall, botFetch } from "@unicum.gg/core/discord";
 import { clamp } from "@unicum.gg/core/discord/announce";
 import {
   calendarUrlForRegions,
@@ -281,10 +281,20 @@ export async function publishMonthlyEvents({ dry = false }: { dry?: boolean } = 
         log.push(`created monthly event ${created.id}: ${body.name}`);
         continue;
       }
-      const current = await botFetch<{ status: number }>(`/guilds/${guild}/scheduled-events/${existing}`);
-      // Deleted by a moderator, or Discord did not answer: left alone, since
-      // recreating it would undo a deliberate removal.
-      if (!current) continue;
+      const { status, data: current } = await botCall<{ status: number }>(
+        `/guilds/${guild}/scheduled-events/${existing}`,
+      );
+      // A 404 is a moderator's deletion, left alone since recreating it would
+      // undo it. Anything else is Discord not answering now, and the unchanged
+      // hash has the next tick try again.
+      if (!current) {
+        log.push(
+          status === 404
+            ? `monthly event ${existing} deleted on Discord, left alone`
+            : `monthly event ${existing} not read (${status ?? "no answer"}), retried next tick`,
+        );
+        continue;
+      }
       const updated = await botFetch(`/guilds/${guild}/scheduled-events/${existing}`, {
         method: "PATCH",
         body: JSON.stringify(eventBody(group, now, { started: current.status === EVENT_ACTIVE })),
