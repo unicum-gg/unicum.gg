@@ -97,6 +97,42 @@ turndown.addRule("inlineLinkOneLine", {
   },
 });
 
+// A definition list (a vehicle's characteristics: a label, a dotted leader, a
+// value) has no Markdown form and Turndown no rule for it, so every label and
+// every value came out as a paragraph of its own, two hundred lines for one
+// panel. Each pair becomes one list item, "label: value", whether the pair sits
+// straight in the `<dl>` or in the `<div>` HTML allows around it. A `<div>` in
+// the list holding no term is a heading over the rows below it.
+function inDefinitionList(node: Node): boolean {
+  return node.parentNode?.nodeName === "DL";
+}
+
+turndown.addRule("definitionList", {
+  filter: "dl",
+  replacement: (content) => `\n\n${content.trim()}\n\n`,
+});
+
+turndown.addRule("definitionGroup", {
+  filter: (node) => node.nodeName === "DIV" && inDefinitionList(node),
+  replacement(content, node) {
+    const line = oneLine(content).replace(/\s+/g, " ");
+    if (!line) return "";
+    const pair = Boolean((node as HTMLElement).querySelector("dt"));
+    return pair ? `\n- ${line}` : `\n- **${line}**`;
+  },
+});
+
+turndown.addRule("definitionTerm", {
+  filter: "dt",
+  replacement: (content, node) =>
+    `${inDefinitionList(node) ? "\n- " : ""}${oneLine(content)}: `,
+});
+
+turndown.addRule("definitionDescription", {
+  filter: "dd",
+  replacement: (content) => oneLine(content),
+});
+
 export default turndown;
 
 // Containers whose children are structure rather than content: a text node
@@ -144,24 +180,43 @@ export function prepareForMarkdown(root: ParsedNode): void {
   }
 
   const walk = (node: ParsedNode) => {
-    const children = node.childNodes;
     if (!STRUCTURAL.has(node.tagName)) {
-      for (let i = children.length - 1; i > 0; i--) {
-        const next = children[i];
-        const prev = children[i - 1];
-        if (
-          next instanceof ParsedNode &&
-          prev instanceof ParsedNode &&
-          hasContent(next) &&
-          hasContent(prev) &&
-          !/^[\s.,;:!?)\]…%]/.test(next.text) &&
-          !/[\s([]$/.test(prev.text)
-        ) {
-          children.splice(i, 0, new TextNode(" ", node));
+      const spaced: typeof node.childNodes = [];
+      // The last element with content, as long as nothing but empty elements
+      // (a dotted leader, an icon) stands between it and the next one.
+      let prev: ParsedNode | null = null;
+      for (const child of node.childNodes) {
+        if (!(child instanceof ParsedNode)) {
+          if (child.rawText) prev = null;
+          spaced.push(child);
+          continue;
         }
+        // A control right after a label's text ("Free experience" then the
+        // select reading "T1") is its own piece of the line, never a suffix.
+        const before = spaced[spaced.length - 1];
+        if (
+          child.tagName === "BUTTON" &&
+          hasContent(child) &&
+          before instanceof TextNode &&
+          /\S$/.test(before.rawText)
+        ) {
+          spaced.push(new TextNode(" ", node));
+        }
+        if (hasContent(child)) {
+          if (
+            prev &&
+            !/^[\s.,;:!?)\]…%]/.test(child.text) &&
+            !/[\s([]$/.test(prev.text)
+          ) {
+            spaced.push(new TextNode(" ", node));
+          }
+          prev = child;
+        }
+        spaced.push(child);
       }
+      node.childNodes = spaced;
     }
-    for (const child of children) {
+    for (const child of node.childNodes) {
       if (child instanceof ParsedNode) walk(child);
     }
   };
