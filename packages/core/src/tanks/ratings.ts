@@ -211,19 +211,29 @@ export async function submitTankRating(
     // Stamped rather than asked for: a tank is buffed and nerfed, and an
     // opinion of it is an opinion of the version it was played in.
     gameVersion: await currentRegionGameVersion(submission.region),
-    review: storedReview,
-    reviewStatus,
     updatedAt: now,
   };
+
+  // The written half, kept apart from the rest for the update below.
+  const text = { review: storedReview, reviewStatus };
 
   const values: NewTankRatingRow = {
     tankId: submission.tankId,
     userId: submission.userId,
     ...columns,
+    ...text,
     // A fresh row has nothing published yet, whatever the update branch does.
     reviewedAt: null,
     reviewedBy: null,
   };
+
+  // An edit that said nothing about the text leaves those columns out of the
+  // UPDATE rather than writing back what the SELECT above read. The two look
+  // equivalent and are not: this row now has two independent editors, the
+  // website's form and the game, so a stars-only edit that read the text
+  // before the other one withdrew it would put the withdrawn text, and its
+  // verdict, back. A key that is absent is a key the database keeps.
+  const revision = leaveTextAlone ? columns : { ...columns, ...text };
 
   const [row] = await db
     .insert(tankRatings)
@@ -232,12 +242,24 @@ export async function submitTankRating(
       target: [tankRatings.tankId, tankRatings.userId],
       // Everything but `createdAt`: the row is the same opinion, revised. The
       // moderation columns are left out entirely when the stamp survives, since
-      // a key that is present is a key that gets written.
-      set: keepStamp
-        ? columns
-        : { ...columns, reviewedAt: null, reviewedBy: null },
+      // a key that is present is a key that gets written -- and when the text
+      // itself is left out, because the stamp is a verdict ON that text: an
+      // edit of the stars that nulled it would leave a review this request
+      // never read, approved by nobody.
+      set:
+        keepStamp || leaveTextAlone
+          ? revision
+          : { ...revision, reviewedAt: null, reviewedBy: null },
     })
-    .returning({ id: tankRatings.id });
+    .returning({
+      id: tankRatings.id,
+      // Read back rather than assumed, for the same reason the text is left
+      // out of the UPDATE: on a stars-only edit these columns are the ones the
+      // row already had, which the other editor may have changed since the
+      // SELECT. What the caller is told is what the row holds.
+      review: tankRatings.review,
+      reviewStatus: tankRatings.reviewStatus,
+    });
 
   if (queueing && row && storedReview) {
     // Best-effort, like the video card: the vote is saved either way, and
@@ -271,11 +293,19 @@ export async function submitTankRating(
   return {
     outcome: SubmitRatingOutcome.Saved,
     review: reviewOutcomeOf({
-      storedReview,
+      // The row's own columns, not the ones this request worked out: on a
+      // stars-only edit it writes neither, so saying "published" from what it
+      // read before the write can describe a review the other editor withdrew
+      // in between. Falling back to them for the insert, which has no row to
+      // disagree with.
+      storedReview: row ? row.review : storedReview,
       queueing,
       textChanged,
       reviewsOpen,
-      status: reviewStatus,
+      status: row
+        ? ((row.reviewStatus as TankReviewStatus | undefined) ??
+          TankReviewStatus.None)
+        : reviewStatus,
     }),
   };
 }
