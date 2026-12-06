@@ -29,13 +29,13 @@ export type TankRateFields = z.infer<typeof TankRateBody>;
  * Save an opinion and answer it, for whichever door it arrived through.
  *
  * There are two: the site's form posts to `/{region}/tanks/{slug}/rate` with a
- * browser session, and the game mod posts to `/api/game/tanks/rating` with its
- * account link. What they must agree on is everything after the caller has been
- * established -- which axes exist, which pages a saved vote drops from the
+ * browser session, and the game mod to `/api/game/tanks/{tankId}/rating` with
+ * its account link. What they must agree on is everything after the caller has
+ * been established -- which axes exist, which pages a saved vote drops from the
  * cache, and what each refusal is called -- because a player who rates a tank
- * in the garage and then opens the same tank on the site has to be told the same
- * story about it. Two copies of this switch would have drifted at the first new
- * outcome.
+ * in the garage and then opens the same tank on the site has to be told the
+ * same story about it. Two copies of this switch would have drifted at the
+ * first new outcome.
  *
  * What stays with each route is only what is genuinely theirs: how the caller is
  * proven, and where the vehicle came from.
