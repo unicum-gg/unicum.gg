@@ -1,28 +1,12 @@
 import { encoding_for_model as encodingForModel } from "tiktoken";
 // Aliased: `HTMLElement` is also a DOM global, and the two are unrelated types.
 import { parse, HTMLElement as ParsedNode } from "node-html-parser";
-import TurndownService from "turndown";
-import { gfm } from "turndown-plugin-gfm";
 import { AGENT_DISCOVERY_LINK } from "@/constants/agent-discovery";
 import APP from "@/constants/app";
 import { markdownPath } from "@/lib/markdown-url";
 import { selfOrigin } from "@/lib/self-origin";
 import { isSitemapPath, sitemapToMarkdown } from "@/services/markdown/sitemap";
-
-const turndown = new TurndownService({
-  headingStyle: "atx",
-  codeBlockStyle: "fenced",
-  bulletListMarker: "-",
-});
-
-// The site is table-heavy (leaderboards, per-tank stats). The GFM plugin
-// teaches Turndown to emit Markdown tables, strikethrough and task lists
-// instead of dropping the `<table>` markup.
-turndown.use(gfm);
-
-// Pages embed JSON-LD and inline styles inside the content container; drop
-// them so their raw payloads don't leak into the Markdown.
-turndown.remove(["script", "style", "noscript"]);
+import turndown, { prepareForMarkdown } from "@/services/markdown/turndown";
 
 // Build the tiktoken encoder once and reuse it: the BPE table lives inside the
 // WASM binary, so a second instance loads all 5.6 MB of it again. The instance
@@ -363,6 +347,8 @@ export async function GET(
     const src = image.getAttribute("src");
     if (src) image.setAttribute("src", toAbsoluteSrc(src));
   }
+
+  prepareForMarkdown(content);
 
   const markdown = [
     turndown.turndown(content.innerHTML),
