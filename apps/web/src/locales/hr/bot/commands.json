@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Statistika igrača igre World of Tanks iz {app}",
+    "nickname": "Nadimak igrača"
+  },
+  "clan": {
+    "description": "Statistika klana igre World of Tanks iz {app}",
+    "tag": "Oznaka klana"
+  },
+  "tank": {
+    "description": "Statistika tenka igre World of Tanks iz {app}",
+    "tank": "Ime tenka"
+  },
+  "maps": {
+    "description": "Borbene mape igre World of Tanks iz {app}",
+    "map": "Ime mape"
+  },
+  "feedback": {
+    "description": "Pošalji povratne informacije timu aplikacije {app}",
+    "topic": "O čemu je riječ (zadano Ostalo)",
+    "sentiment": "Kako se osjećate u vezi s tim (opcionalno)",
+    "topics": {
+      "bug": "Prijava greške",
+      "idea": "Ideja za značajku",
+      "data": "Točnost podataka",
+      "translation": "Prijevod",
+      "other": "Ostalo"
+    },
+    "sentiments": {
+      "awful": "Užasno",
+      "bad": "Loše",
+      "good": "Dobro",
+      "great": "Sjajno"
+    }
+  },
+  "region": {
+    "description": "Regija (zadano EU)",
+    "default": "{region} (zadano)"
+  }
+}

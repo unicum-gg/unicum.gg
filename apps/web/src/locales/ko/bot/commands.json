@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "{app}에서 제공하는 World of Tanks 플레이어 통계",
+    "nickname": "플레이어 닉네임"
+  },
+  "clan": {
+    "description": "{app}에서 제공하는 World of Tanks 클랜 통계",
+    "tag": "클랜 태그"
+  },
+  "tank": {
+    "description": "{app}에서 제공하는 World of Tanks 탱크 통계",
+    "tank": "탱크 이름"
+  },
+  "maps": {
+    "description": "{app}에서 제공하는 World of Tanks 전투 지도",
+    "map": "지도 이름"
+  },
+  "feedback": {
+    "description": "{app} 팀에 피드백 보내기",
+    "topic": "무엇에 관한 내용인지 (기본값 기타)",
+    "sentiment": "이에 대한 의견 (선택 사항)",
+    "topics": {
+      "bug": "버그 신고",
+      "idea": "기능 아이디어",
+      "data": "데이터 정확도",
+      "translation": "번역",
+      "other": "기타"
+    },
+    "sentiments": {
+      "awful": "최악",
+      "bad": "나쁜",
+      "good": "좋은",
+      "great": "훌륭함"
+    }
+  },
+  "region": {
+    "description": "지역 (기본값 EU)",
+    "default": "{region} (기본값)"
+  }
+}

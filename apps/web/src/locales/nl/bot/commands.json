@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Spelerstatistieken van World of Tanks van {app}",
+    "nickname": "Bijnaam van de speler"
+  },
+  "clan": {
+    "description": "Clanstatis­tieken van World of Tanks van {app}",
+    "tag": "Clantag"
+  },
+  "tank": {
+    "description": "Tankstatistieken van World of Tanks van {app}",
+    "tank": "Tanknaam"
+  },
+  "maps": {
+    "description": "Gevechtskaarten van World of Tanks van {app}",
+    "map": "Kaartnaam"
+  },
+  "feedback": {
+    "description": "Stuur feedback naar het team van {app}",
+    "topic": "Waar gaat het over (standaard Overig)",
+    "sentiment": "Hoe je je voelt (optioneel)",
+    "topics": {
+      "bug": "Bugmelding",
+      "idea": "Functie-idee",
+      "data": "Nauwkeurigheid van gegevens",
+      "translation": "Vertaling",
+      "other": "Overig"
+    },
+    "sentiments": {
+      "awful": "Verschrikkelijk",
+      "bad": "Slecht",
+      "good": "Goed",
+      "great": "Geweldig"
+    }
+  },
+  "region": {
+    "description": "Regio (standaard EU)",
+    "default": "{region} (standaard)"
+  }
+}

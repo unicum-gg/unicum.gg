@@ -8,7 +8,7 @@
   "failed": "피드백을 보낼 수 없습니다. 다시 시도하세요.",
   "topics": {
     "bug": "버그 신고",
-    "idea": "기능 제안",
+    "idea": "기능 아이디어",
     "data": "데이터 정확도",
     "translation": "번역",
     "other": "기타"
@@ -17,7 +17,7 @@
     "awful": "최악",
     "bad": "나쁜",
     "good": "좋은",
-    "great": "매우 좋음"
+    "great": "훌륭함"
   },
   "send-another": "다른 항목 보내기"
 }

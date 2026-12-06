@@ -7,17 +7,17 @@
   "sent": "Ďakujeme za vašu spätnú väzbu!",
   "failed": "Spätnú väzbu sa nepodarilo odoslať. Skúste to znova.",
   "topics": {
-    "bug": "Nahlásenie chyby",
-    "idea": "Návrh funkcie",
-    "data": "Presnosť dát",
+    "bug": "Prijava napake",
+    "idea": "Predlog funkcije",
+    "data": "Točnost podatkov",
     "translation": "Prevod",
     "other": "Iné"
   },
   "sentiments": {
-    "awful": "Hrozné",
+    "awful": "Grozno",
     "bad": "Zlé",
     "good": "Dobrý",
-    "great": "Skvelé"
+    "great": "Odlično"
   },
   "send-another": "Poslať drug"
 }

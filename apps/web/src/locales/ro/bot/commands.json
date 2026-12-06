@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Statistici despre jucători World of Tanks de la {app}",
+    "nickname": "Porecla jucătorului"
+  },
+  "clan": {
+    "description": "Statistici despre clanuri World of Tanks de la {app}",
+    "tag": "Eticheta clanului"
+  },
+  "tank": {
+    "description": "Statistici despre tancuri World of Tanks de la {app}",
+    "tank": "Numele tancului"
+  },
+  "maps": {
+    "description": "Hărți de bătălie World of Tanks de la {app}",
+    "map": "Numele hărții"
+  },
+  "feedback": {
+    "description": "Trimite feedback echipei {app}",
+    "topic": "Despre ce este vorba (implicit Altele)",
+    "sentiment": "Cum te simți în legătură cu aceasta (opțional)",
+    "topics": {
+      "bug": "Raport de bug",
+      "idea": "Idee de funcționalitate",
+      "data": "Acuratețea datelor",
+      "translation": "Traducere",
+      "other": "Altele"
+    },
+    "sentiments": {
+      "awful": "Groaznic",
+      "bad": "Rău",
+      "good": "Bine",
+      "great": "Grozav"
+    }
+  },
+  "region": {
+    "description": "Regiune (implicit UE)",
+    "default": "{region} (implicit)"
+  }
+}

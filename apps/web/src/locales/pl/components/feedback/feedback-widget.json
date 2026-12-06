@@ -9,12 +9,12 @@
   "topics": {
     "bug": "Zgłoszenie błędu",
     "idea": "Pomysł na funkcję",
-    "data": "Celność danych",
+    "data": "Dokładność danych",
     "translation": "Tłumaczenie",
     "other": "Inne"
   },
   "sentiments": {
-    "awful": "Okropnie",
+    "awful": "Okropne",
     "bad": "Zły",
     "good": "Dobry",
     "great": "Świetnie"

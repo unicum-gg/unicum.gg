@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanksプレイヤーの戦績（{app}より）",
+    "nickname": "プレイヤーのニックネーム"
+  },
+  "clan": {
+    "description": "World of Tanksクランの戦績（{app}より）",
+    "tag": "クランタグ"
+  },
+  "tank": {
+    "description": "World of Tanks戦車の戦績（{app}より）",
+    "tank": "戦車の名前"
+  },
+  "maps": {
+    "description": "World of Tanksの戦闘マップ（{app}より）",
+    "map": "マップの名前"
+  },
+  "feedback": {
+    "description": "{app}チームにフィードバックを送信",
+    "topic": "内容（デフォルト: その他）",
+    "sentiment": "感想（オプショナル）",
+    "topics": {
+      "bug": "バグ報告",
+      "idea": "機能のアイデア",
+      "data": "データの正確性",
+      "translation": "翻訳",
+      "other": "その他"
+    },
+    "sentiments": {
+      "awful": "ひどい",
+      "bad": "悪い",
+      "good": "良い",
+      "great": "最高"
+    }
+  },
+  "region": {
+    "description": "地域（デフォルト: EU）",
+    "default": "{region}（デフォルト）"
+  }
+}

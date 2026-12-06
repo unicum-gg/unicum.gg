@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanks žaidėjo statistika iš {app}",
+    "nickname": "Žaidėjo slapyvardis"
+  },
+  "clan": {
+    "description": "World of Tanks klano statistika iš {app}",
+    "tag": "Klano žymė"
+  },
+  "tank": {
+    "description": "World of Tanks tanko statistika iš {app}",
+    "tank": "Tanko pavadinimas"
+  },
+  "maps": {
+    "description": "World of Tanks mūšio žemėlapiai iš {app}",
+    "map": "Žemėlapio pavadinimas"
+  },
+  "feedback": {
+    "description": "Siųsti atsiliepimą {app} komandai",
+    "topic": "Tema (numatytasis: Kitas)",
+    "sentiment": "Kaip tai vertinate (neprivaloma)",
+    "topics": {
+      "bug": "Pranešimas apie klaidą",
+      "idea": "Funkcijos idėja",
+      "data": "Duomenų tikslumas",
+      "translation": "Vertimas",
+      "other": "Kitas"
+    },
+    "sentiments": {
+      "awful": "Siaubinga",
+      "bad": "Blogas",
+      "good": "Gerai",
+      "great": "Puiku"
+    }
+  },
+  "region": {
+    "description": "Regionas (numatytasis EU)",
+    "default": "{region} (numatytasis)"
+  }
+}

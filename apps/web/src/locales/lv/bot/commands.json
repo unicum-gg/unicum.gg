@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanks spēlētāja statistika no {app}",
+    "nickname": "Spēlētāja segvārds"
+  },
+  "clan": {
+    "description": "World of Tanks klana statistika no {app}",
+    "tag": "Klana tags"
+  },
+  "tank": {
+    "description": "World of Tanks tanka statistika no {app}",
+    "tank": "Tanka nosaukums"
+  },
+  "maps": {
+    "description": "World of Tanks kauju kartes no {app}",
+    "map": "Kartes nosaukums"
+  },
+  "feedback": {
+    "description": "Nosūtīt atsauksmes {app} komandai",
+    "topic": "Par ko tas ir (noklusējums: Cits)",
+    "sentiment": "Kā jūs par to jūtaties (pēc izvēles)",
+    "topics": {
+      "bug": "Ziņojums par kļūdu",
+      "idea": "Ideja funkcijai",
+      "data": "Datu precizitāte",
+      "translation": "Tulkojums",
+      "other": "Cits"
+    },
+    "sentiments": {
+      "awful": "Briesmīgi",
+      "bad": "Slikts",
+      "good": "Labi",
+      "great": "Lieliski"
+    }
+  },
+  "region": {
+    "description": "Reģions (noklusējums: EU)",
+    "default": "{region} (noklusējums)"
+  }
+}

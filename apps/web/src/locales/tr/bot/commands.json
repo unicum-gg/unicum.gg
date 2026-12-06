@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "{app} üzerinden World of Tanks oyuncu istatistikleri",
+    "nickname": "Oyuncu takma adı"
+  },
+  "clan": {
+    "description": "{app} üzerinden World of Tanks klan istatistikleri",
+    "tag": "Klan etiketi"
+  },
+  "tank": {
+    "description": "{app} üzerinden World of Tanks tank istatistikleri",
+    "tank": "Tank adı"
+  },
+  "maps": {
+    "description": "World of Tanks savaş haritaları, {app} üzerinden",
+    "map": "Harita adı"
+  },
+  "feedback": {
+    "description": "Geri bildirimi {app} ekibine gönder",
+    "topic": "Konusu (varsayılan Diğer)",
+    "sentiment": "Bunun hakkında ne hissediyorsunuz (isteğe bağlı)",
+    "topics": {
+      "bug": "Hata bildirimi",
+      "idea": "Özellik fikri",
+      "data": "Veri doğruluğu",
+      "translation": "Çeviri",
+      "other": "Diğer"
+    },
+    "sentiments": {
+      "awful": "Berbat",
+      "bad": "Kötü",
+      "good": "İyi",
+      "great": "Harika"
+    }
+  },
+  "region": {
+    "description": "Bölge (varsayılan EU)",
+    "default": "{region} (varsayılan)"
+  }
+}

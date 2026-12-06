@@ -7,17 +7,17 @@
   "sent": "Merci pour votre avis !",
   "failed": "Impossible d’envoyer votre avis. Veuillez réessayer.",
   "topics": {
-    "bug": "Signaler un bug",
-    "idea": "Suggestion de fonctionnalité",
+    "bug": "Rapport de bug",
+    "idea": "Idée de fonctionnalité",
     "data": "Précision des données",
     "translation": "Traduction",
     "other": "Autre"
   },
   "sentiments": {
-    "awful": "Très mauvais",
+    "awful": "Horrible",
     "bad": "Mauvais",
     "good": "Bon",
-    "great": "Excellent"
+    "great": "Génial"
   },
   "send-another": "Envoyer un autre"
 }

@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanks -pelaajan tilastot sovelluksesta {app}",
+    "nickname": "Pelaajan nimimerkki"
+  },
+  "clan": {
+    "description": "World of Tanks -klaanin tilastot sovelluksesta {app}",
+    "tag": "Klaanin tunnus"
+  },
+  "tank": {
+    "description": "World of Tanks -panssarivaunun tilastot sovelluksesta {app}",
+    "tank": "Panssarihyökkäyksen nimi"
+  },
+  "maps": {
+    "description": "World of Tanksin taistelukartat sovelluksesta {app}",
+    "map": "Kartan nimi"
+  },
+  "feedback": {
+    "description": "Lähetä palautetta {app}-sovelluksen joukkueelle",
+    "topic": "Aihe (oletus: Muut)",
+    "sentiment": "Miltä sinusta tuntuu (valinnainen)",
+    "topics": {
+      "bug": "Vikailmoitus",
+      "idea": "Ominaisuusidea",
+      "data": "Tietojen tarkkuus",
+      "translation": "Käännös",
+      "other": "Muut"
+    },
+    "sentiments": {
+      "awful": "Surkea",
+      "bad": "Huono",
+      "good": "Hyvä",
+      "great": "Loistava"
+    }
+  },
+  "region": {
+    "description": "Alue (oletus EU)",
+    "default": "{region} (oletus)"
+  }
+}

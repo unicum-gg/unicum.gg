@@ -8,8 +8,8 @@
   "failed": "Kunne ikke sende tilbakemeldingen. Prøv igjen.",
   "topics": {
     "bug": "Feilrapport",
-    "idea": "Forslag til ny funksjon",
-    "data": "Nøyaktighet av data",
+    "idea": "Funksjonsidé",
+    "data": "Datanøyaktighet",
     "translation": "Oversettelse",
     "other": "Annet"
   },
@@ -17,7 +17,7 @@
     "awful": "Forferdelig",
     "bad": "Dårlig",
     "good": "Bra",
-    "great": "Fantastisk"
+    "great": "Flott"
   },
   "send-another": "Send en annen"
 }

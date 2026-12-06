@@ -7,8 +7,8 @@
   "sent": "Obrigado pelo seu feedback!",
   "failed": "Não foi possível enviar o feedback. Tente novamente.",
   "topics": {
-    "bug": "Relatório de erro",
-    "idea": "Sugestão de funcionalidade",
+    "bug": "Relatório de bug",
+    "idea": "Ideia de funcionalidade",
     "data": "Precisão dos dados",
     "translation": "Tradução",
     "other": "Outro"
@@ -17,7 +17,7 @@
     "awful": "Péssimo",
     "bad": "Ruim",
     "good": "Bom",
-    "great": "Excelente"
+    "great": "Ótimo"
   },
   "send-another": "Enviar outro"
 }

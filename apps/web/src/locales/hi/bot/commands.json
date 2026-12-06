@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "{app} से World of Tanks खिलाड़ी के आँकड़े",
+    "nickname": "खिलाड़ी का उपनाम"
+  },
+  "clan": {
+    "description": "{app} से World of Tanks क्लान के आँकड़े",
+    "tag": "क्लान टैग"
+  },
+  "tank": {
+    "description": "{app} से World of Tanks टैंक के आँकड़े",
+    "tank": "टैंक का नाम"
+  },
+  "maps": {
+    "description": "{app} से World of Tanks के युद्ध मानचित्र",
+    "map": "नक्शे का नाम"
+  },
+  "feedback": {
+    "description": "{app} टीम को प्रतिक्रिया भेजें",
+    "topic": "यह किस बारे में है (डिफ़ॉल्ट अन्य)",
+    "sentiment": "आप इसके बारे में कैसा महसूस करते हैं (optional)",
+    "topics": {
+      "bug": "बग रिपोर्ट",
+      "idea": "फ़ीचर का सुझाव",
+      "data": "डेटा की सटीकता",
+      "translation": "अनुवाद",
+      "other": "अन्य"
+    },
+    "sentiments": {
+      "awful": "बहुत खराब",
+      "bad": "खराब",
+      "good": "अच्छा",
+      "great": "बढ़िया"
+    }
+  },
+  "region": {
+    "description": "क्षेत्र (डिफ़ॉल्ट EU)",
+    "default": "{region} (डिफ़ॉल्ट)"
+  }
+}

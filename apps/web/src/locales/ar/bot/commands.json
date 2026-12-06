@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "الإحصائيات الخاصة بلاعب World of Tanks من {app}",
+    "nickname": "اسم اللاعب المستعار"
+  },
+  "clan": {
+    "description": "الإحصائيات الخاصة بالقبيلة في World of Tanks من {app}",
+    "tag": "علامة القبيلة"
+  },
+  "tank": {
+    "description": "الإحصائيات الخاصة بالدبابة في World of Tanks من {app}",
+    "tank": "اسم الدبابة"
+  },
+  "maps": {
+    "description": "خرائط معارك World of Tanks من {app}",
+    "map": "اسم الخريطة"
+  },
+  "feedback": {
+    "description": "إرسال الملاحظات إلى الفريق الخاص بـ {app}",
+    "topic": "ما الموضوع (الافتراضي: آخر)",
+    "sentiment": "ما شعورك تجاهه (اختياري)",
+    "topics": {
+      "bug": "الإبلاغ عن خطأ",
+      "idea": "اقتراح ميزة",
+      "data": "دقة البيانات",
+      "translation": "الترجمة",
+      "other": "آخر"
+    },
+    "sentiments": {
+      "awful": "سيئ جدًا",
+      "bad": "سيء",
+      "good": "جيد",
+      "great": "رائع"
+    }
+  },
+  "region": {
+    "description": "المنطقة (الافتراضي: EU)",
+    "default": "{region} (الافتراضي)"
+  }
+}

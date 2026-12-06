@@ -9,12 +9,12 @@
   "topics": {
     "bug": "バグ報告",
     "idea": "機能のアイデア",
-    "data": "データの精度",
+    "data": "データの正確性",
     "translation": "翻訳",
     "other": "その他"
   },
   "sentiments": {
-    "awful": "最悪",
+    "awful": "ひどい",
     "bad": "悪い",
     "good": "良い",
     "great": "最高"

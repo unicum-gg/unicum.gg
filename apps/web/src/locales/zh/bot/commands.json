@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanks 玩家数据，来自 {app}",
+    "nickname": "玩家昵称"
+  },
+  "clan": {
+    "description": "World of Tanks 军团数据，来自 {app}",
+    "tag": "军团标签"
+  },
+  "tank": {
+    "description": "World of Tanks 坦克数据，来自 {app}",
+    "tank": "坦克名称"
+  },
+  "maps": {
+    "description": "World of Tanks 战斗地图，来自 {app}",
+    "map": "地图名称"
+  },
+  "feedback": {
+    "description": "向 {app} 队伍发送反馈",
+    "topic": "主题（默认其他）",
+    "sentiment": "感受（可选）",
+    "topics": {
+      "bug": "错误报告",
+      "idea": "功能建议",
+      "data": "数据准确性",
+      "translation": "翻译",
+      "other": "其他"
+    },
+    "sentiments": {
+      "awful": "糟糕",
+      "bad": "差",
+      "good": "好",
+      "great": "很棒"
+    }
+  },
+  "region": {
+    "description": "地区（默认 EU）",
+    "default": "{region}（默认）"
+  }
+}

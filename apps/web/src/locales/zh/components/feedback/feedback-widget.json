@@ -7,17 +7,17 @@
   "sent": "感谢你的反馈！",
   "failed": "无法发送反馈。请重试。",
   "topics": {
-    "bug": "问题报告",
+    "bug": "错误报告",
     "idea": "功能建议",
     "data": "数据准确性",
     "translation": "翻译",
     "other": "其他"
   },
   "sentiments": {
-    "awful": "非常差",
+    "awful": "糟糕",
     "bad": "差",
     "good": "好",
-    "great": "非常好"
+    "great": "很棒"
   },
   "send-another": "发送另一个"
 }

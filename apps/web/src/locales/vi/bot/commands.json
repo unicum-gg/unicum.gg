@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Thống kê người chơi World of Tanks từ {app}",
+    "nickname": "Biệt danh người chơi"
+  },
+  "clan": {
+    "description": "Thống kê Clan World of Tanks từ {app}",
+    "tag": "Thẻ Clan"
+  },
+  "tank": {
+    "description": "Thống kê xe tăng World of Tanks từ {app}",
+    "tank": "Tên xe tăng"
+  },
+  "maps": {
+    "description": "Bản đồ trận đấu World of Tanks từ {app}",
+    "map": "Tên bản đồ"
+  },
+  "feedback": {
+    "description": "Gửi phản hồi đến đội ngũ {app}",
+    "topic": "Nội dung phản hồi (mặc định Khác)",
+    "sentiment": "Cảm nhận của bạn về nội dung này (tùy chọn)",
+    "topics": {
+      "bug": "Báo lỗi",
+      "idea": "Ý tưởng tính năng",
+      "data": "Độ chính xác dữ liệu",
+      "translation": "Bản dịch",
+      "other": "Khác"
+    },
+    "sentiments": {
+      "awful": "Tệ",
+      "bad": "Kém",
+      "good": "Tốt",
+      "great": "Tuyệt vời"
+    }
+  },
+  "region": {
+    "description": "Khu vực (mặc định EU)",
+    "default": "{region} (mặc định)"
+  }
+}

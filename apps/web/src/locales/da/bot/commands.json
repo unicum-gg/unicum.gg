@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanks-spillerstatistik fra {app}",
+    "nickname": "Spillerens kaldenavn"
+  },
+  "clan": {
+    "description": "World of Tanks-klanstatistik fra {app}",
+    "tag": "Klan-tag"
+  },
+  "tank": {
+    "description": "World of Tanks-tankstatistik fra {app}",
+    "tank": "Tanknavn"
+  },
+  "maps": {
+    "description": "World of Tanks-kort over kampe fra {app}",
+    "map": "Kortnavn"
+  },
+  "feedback": {
+    "description": "Send feedback til {app}-holdet",
+    "topic": "Hvad det handler om (standard Andet)",
+    "sentiment": "Hvordan du har det med det (valgfrit)",
+    "topics": {
+      "bug": "Fejlrapport",
+      "idea": "Funktionsidé",
+      "data": "Datas nøjagtighed",
+      "translation": "Oversættelse",
+      "other": "Andet"
+    },
+    "sentiments": {
+      "awful": "Forfærdeligt",
+      "bad": "Dårlig",
+      "good": "God",
+      "great": "Fantastisk"
+    }
+  },
+  "region": {
+    "description": "Region (standard EU)",
+    "default": "{region} (standard)"
+  }
+}

@@ -7,17 +7,17 @@
   "sent": "Cảm ơn phản hồi của bạn!",
   "failed": "Không thể gửi phản hồi. Vui lòng thử lại.",
   "topics": {
-    "bug": "Báo cáo lỗi",
+    "bug": "Báo lỗi",
     "idea": "Ý tưởng tính năng",
-    "data": "Độ chính xác của dữ liệu",
+    "data": "Độ chính xác dữ liệu",
     "translation": "Bản dịch",
     "other": "Khác"
   },
   "sentiments": {
-    "awful": "Rất tệ",
+    "awful": "Tệ",
     "bad": "Kém",
     "good": "Tốt",
-    "great": "Rất tốt"
+    "great": "Tuyệt vời"
   },
   "send-another": "Gửi phản hồi khác"
 }

@@ -8,16 +8,16 @@
   "failed": "Det gick inte att skicka feedback. Försök igen.",
   "topics": {
     "bug": "Felrapport",
-    "idea": "Förslag på ny funktion",
-    "data": "Precision av data",
+    "idea": "Funktionsförslag",
+    "data": "Datas noggrannhet",
     "translation": "Översättning",
     "other": "Övrigt"
   },
   "sentiments": {
-    "awful": "Uselt",
+    "awful": "Fruktansvärt",
     "bad": "Dålig",
     "good": "Bra",
-    "great": "Mycket bra"
+    "great": "Fantastiskt"
   },
   "send-another": "Skicka en annan"
 }

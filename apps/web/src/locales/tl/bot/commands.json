@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Istatistika ng manlalaro sa World of Tanks mula sa {app}",
+    "nickname": "Palayaw ng manlalaro"
+  },
+  "clan": {
+    "description": "Istatistika ng klano sa World of Tanks mula sa {app}",
+    "tag": "Tag ng klano"
+  },
+  "tank": {
+    "description": "Istatistika ng tangke sa World of Tanks mula sa {app}",
+    "tank": "Pangalan ng tangke"
+  },
+  "maps": {
+    "description": "Mga mapa ng labanan sa World of Tanks mula sa {app}",
+    "map": "Pangalan ng mapa"
+  },
+  "feedback": {
+    "description": "Magpadala ng puna sa koponan ng {app}",
+    "topic": "Tungkol saan ito (paunang itinakda: Iba pa)",
+    "sentiment": "Ano ang pakiramdam mo tungkol dito (optional)",
+    "topics": {
+      "bug": "Ulat ng bug",
+      "idea": "Ideya ng feature",
+      "data": "Katumpakan ng datos",
+      "translation": "Pagsasalin",
+      "other": "Iba pa"
+    },
+    "sentiments": {
+      "awful": "Napakasama",
+      "bad": "Masama",
+      "good": "Mabuti",
+      "great": "Mahusay"
+    }
+  },
+  "region": {
+    "description": "Rehiyon (paunang itinakda: EU)",
+    "default": "{region} (paunang itinakda)"
+  }
+}

@@ -7,14 +7,14 @@
   "sent": "Bedankt voor je feedback!",
   "failed": "Je feedback kon niet worden verzonden. Probeer het opnieuw.",
   "topics": {
-    "bug": "Bug melden",
-    "idea": "Idee voor een functie",
+    "bug": "Bugmelding",
+    "idea": "Functie-idee",
     "data": "Nauwkeurigheid van gegevens",
     "translation": "Vertaling",
     "other": "Overig"
   },
   "sentiments": {
-    "awful": "Vreselijk",
+    "awful": "Verschrikkelijk",
     "bad": "Slecht",
     "good": "Goed",
     "great": "Geweldig"

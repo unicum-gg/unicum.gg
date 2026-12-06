@@ -8,8 +8,8 @@
   "failed": "Feedback konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
   "topics": {
     "bug": "Fehlerbericht",
-    "idea": "Funktionsvorschlag",
-    "data": "Genauigkeit der Daten",
+    "idea": "Feature-Idee",
+    "data": "Datengenauigkeit",
     "translation": "Übersetzung",
     "other": "Sonstiges"
   },

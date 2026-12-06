@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Статистики за играч в World of Tanks от {app}",
+    "nickname": "Псевдоним на играч"
+  },
+  "clan": {
+    "description": "Статистики за клан в World of Tanks от {app}",
+    "tag": "Етикет на клан"
+  },
+  "tank": {
+    "description": "Статистики за танк в World of Tanks от {app}",
+    "tank": "Име на танк"
+  },
+  "maps": {
+    "description": "Карти на битките в World of Tanks от {app}",
+    "map": "Име на карта"
+  },
+  "feedback": {
+    "description": "Изпрати отзив до отбора на {app}",
+    "topic": "За какво се отнася (по подразбиране Други)",
+    "sentiment": "Как се чувствате относно това (по желание)",
+    "topics": {
+      "bug": "Докладване на грешка",
+      "idea": "Идея за функция",
+      "data": "Точност на данните",
+      "translation": "Превод",
+      "other": "Други"
+    },
+    "sentiments": {
+      "awful": "Ужасно",
+      "bad": "Лош",
+      "good": "Добър",
+      "great": "Страхотно"
+    }
+  },
+  "region": {
+    "description": "Регион (по подразбиране EU)",
+    "default": "{region} (по подразбиране)"
+  }
+}

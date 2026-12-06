@@ -7,9 +7,9 @@
   "sent": "¡Gracias por tus comentarios!",
   "failed": "No se pudieron enviar tus comentarios. Inténtalo de nuevo.",
   "topics": {
-    "bug": "Informar de un error",
-    "idea": "Idea para una función",
-    "data": "Precisión de datos",
+    "bug": "Informe de errores",
+    "idea": "Idea de funcionalidad",
+    "data": "Precisión de los datos",
     "translation": "Traducción",
     "other": "Otro"
   },

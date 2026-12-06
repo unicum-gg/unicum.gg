@@ -7,9 +7,9 @@
   "sent": "Îți mulțumim pentru feedback!",
   "failed": "Feedbackul nu a putut fi trimis. Încearcă din nou.",
   "topics": {
-    "bug": "Raportare eroare",
+    "bug": "Raport de bug",
     "idea": "Idee de funcționalitate",
-    "data": "Precizia datelor",
+    "data": "Acuratețea datelor",
     "translation": "Traducere",
     "other": "Altele"
   },
@@ -17,7 +17,7 @@
     "awful": "Groaznic",
     "bad": "Rău",
     "good": "Bine",
-    "great": "Excelent"
+    "great": "Grozav"
   },
   "send-another": "Trimite altul"
 }

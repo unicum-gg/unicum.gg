@@ -8,7 +8,7 @@
   "failed": "Slanje povratnih informacija nije uspjelo. Pokušajte ponovno.",
   "topics": {
     "bug": "Prijava greške",
-    "idea": "Prijedlog nove značajke",
+    "idea": "Ideja za značajku",
     "data": "Točnost podataka",
     "translation": "Prijevod",
     "other": "Ostalo"
@@ -17,7 +17,7 @@
     "awful": "Užasno",
     "bad": "Loše",
     "good": "Dobro",
-    "great": "Odlično"
+    "great": "Sjajno"
   },
   "send-another": "Pošalji drugi"
 }

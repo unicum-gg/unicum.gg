@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Статистика гравця World of Tanks із {app}",
+    "nickname": "Нікнейм гравця"
+  },
+  "clan": {
+    "description": "Статистика клану World of Tanks із {app}",
+    "tag": "Тег клану"
+  },
+  "tank": {
+    "description": "Статистика танка World of Tanks із {app}",
+    "tank": "Назва танка"
+  },
+  "maps": {
+    "description": "Бойові карти World of Tanks із {app}",
+    "map": "Назва мапи"
+  },
+  "feedback": {
+    "description": "Надіслати відгук команді {app}",
+    "topic": "Про що це (за замовчуванням Інше)",
+    "sentiment": "Що ви про це думаєте (додатково)",
+    "topics": {
+      "bug": "Звіт про помилку",
+      "idea": "Ідея функції",
+      "data": "Точність даних",
+      "translation": "Переклад",
+      "other": "Інше"
+    },
+    "sentiments": {
+      "awful": "Жахливо",
+      "bad": "Поганий",
+      "good": "Добрий",
+      "great": "Чудово"
+    }
+  },
+  "region": {
+    "description": "Регіон (за замовчуванням EU)",
+    "default": "{region} (за замовчуванням)"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Статистика игроков World of Tanks из {app}",
+    "nickname": "Никнейм игрока"
+  },
+  "clan": {
+    "description": "Статистика клана World of Tanks из {app}",
+    "tag": "Тег клана"
+  },
+  "tank": {
+    "description": "Статистика танка World of Tanks из {app}",
+    "tank": "Название танка"
+  },
+  "maps": {
+    "description": "Карты боёв World of Tanks из {app}",
+    "map": "Название карты"
+  },
+  "feedback": {
+    "description": "Отправить отзыв команде {app}",
+    "topic": "О чём это (по умолчанию Другие)",
+    "sentiment": "Что вы об этом думаете (опционально)",
+    "topics": {
+      "bug": "Сообщение об ошибке",
+      "idea": "Идея функции",
+      "data": "Точность данных",
+      "translation": "Перевод",
+      "other": "Другие"
+    },
+    "sentiments": {
+      "awful": "Ужасно",
+      "bad": "Плохо",
+      "good": "Хорошо",
+      "great": "Отлично"
+    }
+  },
+  "region": {
+    "description": "Регион (по умолчанию EU)",
+    "default": "{region} (по умолчанию)"
+  }
+}

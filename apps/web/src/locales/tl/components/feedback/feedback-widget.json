@@ -8,8 +8,8 @@
   "failed": "Hindi maipadala ang feedback. Pakisubukang muli.",
   "topics": {
     "bug": "Ulat ng bug",
-    "idea": "Ideya para sa feature",
-    "data": "Katumpakan ng data",
+    "idea": "Ideya ng feature",
+    "data": "Katumpakan ng datos",
     "translation": "Pagsasalin",
     "other": "Iba pa"
   },
@@ -17,7 +17,7 @@
     "awful": "Napakasama",
     "bad": "Masama",
     "good": "Mabuti",
-    "great": "Napakaganda"
+    "great": "Mahusay"
   },
   "send-another": "Magpadala ng isa pa"
 }

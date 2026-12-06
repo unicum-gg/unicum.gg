@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Статыстыка гульца World of Tanks з {app}",
+    "nickname": "Нік гульца"
+  },
+  "clan": {
+    "description": "Статыстыка клана World of Tanks з {app}",
+    "tag": "Тэг клана"
+  },
+  "tank": {
+    "description": "Статыстыка танка World of Tanks з {app}",
+    "tank": "Назва танка"
+  },
+  "maps": {
+    "description": "Карты баёў World of Tanks з {app}",
+    "map": "Назва карты"
+  },
+  "feedback": {
+    "description": "Дашліце водгук камандзе {app}",
+    "topic": "Пра што гэта (па змаўчанні Іншае)",
+    "sentiment": "Што вы пра гэта думаеце (па-жаданні)",
+    "topics": {
+      "bug": "Справаздача пра памылку",
+      "idea": "Ідэя функцыі",
+      "data": "Дакладнасць даных",
+      "translation": "Пераклад",
+      "other": "Іншае"
+    },
+    "sentiments": {
+      "awful": "Жахліва",
+      "bad": "Дрэнна",
+      "good": "Добра",
+      "great": "Выдатна"
+    }
+  },
+  "region": {
+    "description": "Рэгіён (па змаўчанні ЕС)",
+    "default": "{region} (па змаўчанні)"
+  }
+}

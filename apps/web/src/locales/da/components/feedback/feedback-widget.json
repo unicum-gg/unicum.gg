@@ -8,8 +8,8 @@
   "failed": "Kunne ikke sende feedback. Prøv igen.",
   "topics": {
     "bug": "Fejlrapport",
-    "idea": "Idé til ny funktion",
-    "data": "Data nøjagtighed",
+    "idea": "Funktionsidé",
+    "data": "Datas nøjagtighed",
     "translation": "Oversættelse",
     "other": "Andet"
   },
@@ -17,7 +17,7 @@
     "awful": "Forfærdeligt",
     "bad": "Dårlig",
     "good": "God",
-    "great": "Fremragende"
+    "great": "Fantastisk"
   },
   "send-another": "Send en anden"
 }

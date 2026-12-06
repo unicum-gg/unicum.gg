@@ -1007,7 +1007,15 @@
     "often": "غالبًا",
     "career": "المسيرة",
     "short": "مختصر",
-    "Duration": "المدة"
+    "Duration": "المدة",
+    "Awful": "سيئ جدًا",
+    "Bug report": "الإبلاغ عن خطأ",
+    "Data": "البيانات",
+    "Data accuracy": "دقة البيانات",
+    "Feature idea": "اقتراح ميزة",
+    "Great": "رائع",
+    "Translation": "الترجمة",
+    "default": "الافتراضي"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2018,7 +2026,15 @@
     "often": "часта",
     "career": "кар'ера",
     "short": "кароткі",
-    "Duration": "Працягласць"
+    "Duration": "Працягласць",
+    "Awful": "Жахліва",
+    "Bug report": "Справаздача пра памылку",
+    "Data": "Даныя",
+    "Data accuracy": "Дакладнасць даных",
+    "Feature idea": "Ідэя функцыі",
+    "Great": "Выдатна",
+    "Translation": "Пераклад",
+    "default": "па змаўчанні"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3248,7 +3264,15 @@
     "career": "кариера",
     "short": "кратък",
     "Combat Throttle": "Бойно ускорение",
-    "Cooldown": "Подготовка"
+    "Cooldown": "Подготовка",
+    "Awful": "Ужасно",
+    "Bug report": "Докладване на грешка",
+    "Data": "Данни",
+    "Data accuracy": "Точност на данните",
+    "Feature idea": "Идея за функция",
+    "Great": "Страхотно",
+    "Translation": "Превод",
+    "default": "по подразбиране"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4267,7 +4291,15 @@
     "often": "često",
     "career": "karijera",
     "short": "kratko",
-    "Duration": "Trajanje"
+    "Duration": "Trajanje",
+    "Awful": "Užasno",
+    "Bug report": "Prijava greške",
+    "Data": "Podaci",
+    "Data accuracy": "Tačnost podataka",
+    "Feature idea": "Ideja za funkciju",
+    "Great": "Odlično",
+    "Translation": "Prevod",
+    "default": "zadano"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5509,7 +5541,15 @@
     "career": "kariéra",
     "short": "krátké",
     "Combat Throttle": "Bojová škrtící klapka",
-    "Cooldown": "Obnovení"
+    "Cooldown": "Obnovení",
+    "Awful": "Hrozné",
+    "Bug report": "Hlášení chyby",
+    "Data": "Data",
+    "Data accuracy": "Přesnost dat",
+    "Feature idea": "Návrh funkce",
+    "Great": "Skvělé",
+    "Translation": "Překlad",
+    "default": "výchozí"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6757,7 +6797,15 @@
     "career": "karriere",
     "short": "kort",
     "Combat Throttle": "Kampspeeder",
-    "Cooldown": "Cooldown"
+    "Cooldown": "Cooldown",
+    "Awful": "Forfærdeligt",
+    "Bug report": "Fejlrapport",
+    "Data": "Data",
+    "Data accuracy": "Datas nøjagtighed",
+    "Feature idea": "Funktionsidé",
+    "Great": "Fantastisk",
+    "Translation": "Oversættelse",
+    "default": "standard"
   },
   "de": {
     "(optional)": "(optional)",
@@ -7998,7 +8046,15 @@
     "career": "Karriere",
     "short": "kurz",
     "Combat Throttle": "Gefechtsbeschleunigung",
-    "Cooldown": "Abklingzeit"
+    "Cooldown": "Abklingzeit",
+    "Awful": "Schrecklich",
+    "Bug report": "Fehlerbericht",
+    "Data": "Daten",
+    "Data accuracy": "Datengenauigkeit",
+    "Feature idea": "Feature-Idee",
+    "Great": "Großartig",
+    "Translation": "Übersetzung",
+    "default": "standard"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9245,7 +9301,15 @@
     "career": "καριέρα",
     "short": "σύντομο",
     "Combat Throttle": "Βαλβίδα Ροής",
-    "Cooldown": "Επαναφορά"
+    "Cooldown": "Επαναφορά",
+    "Awful": "Απαίσιο",
+    "Bug report": "Αναφορά σφάλματος",
+    "Data": "Δεδομένα",
+    "Data accuracy": "Ακρίβεια δεδομένων",
+    "Feature idea": "Ιδέα για νέα δυνατότητα",
+    "Great": "Εξαιρετικό",
+    "Translation": "Μετάφραση",
+    "default": "προεπιλογή"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10473,7 +10537,15 @@
     "career": "carrera",
     "short": "corto",
     "Combat Throttle": "Acelerador de combate",
-    "Cooldown": "Enfriamiento"
+    "Cooldown": "Enfriamiento",
+    "Awful": "Horrible",
+    "Bug report": "Informe de errores",
+    "Data": "Datos",
+    "Data accuracy": "Precisión de los datos",
+    "Feature idea": "Idea de funcionalidad",
+    "Great": "Genial",
+    "Translation": "Traducción",
+    "default": "predeterminado"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -11725,7 +11797,15 @@
     "career": "ura",
     "short": "lyhyt",
     "Combat Throttle": "Taistelukaasu",
-    "Cooldown": "Jäähtymisaika"
+    "Cooldown": "Jäähtymisaika",
+    "Awful": "Surkea",
+    "Bug report": "Vikailmoitus",
+    "Data": "Tiedot",
+    "Data accuracy": "Tietojen tarkkuus",
+    "Feature idea": "Ominaisuusidea",
+    "Great": "Loistava",
+    "Translation": "Käännös",
+    "default": "oletus"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -12955,7 +13035,15 @@
     "career": "carrière",
     "short": "court",
     "Combat Throttle": "Accélérateur de combat",
-    "Cooldown": "Temps de rechargement"
+    "Cooldown": "Temps de rechargement",
+    "Awful": "Horrible",
+    "Bug report": "Rapport de bug",
+    "Data": "Données",
+    "Data accuracy": "Précision des données",
+    "Feature idea": "Idée de fonctionnalité",
+    "Great": "Génial",
+    "Translation": "Traduction",
+    "default": "par défaut"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -13967,7 +14055,15 @@
     "often": "अक्सर",
     "career": "करियर",
     "short": "संक्षिप्त",
-    "Duration": "अवधि"
+    "Duration": "अवधि",
+    "Awful": "बहुत खराब",
+    "Bug report": "बग रिपोर्ट",
+    "Data": "डेटा",
+    "Data accuracy": "डेटा की सटीकता",
+    "Feature idea": "फ़ीचर का सुझाव",
+    "Great": "बढ़िया",
+    "Translation": "अनुवाद",
+    "default": "डिफ़ॉल्ट"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15212,7 +15308,15 @@
     "career": "karijera",
     "short": "kratkoročno",
     "Combat Throttle": "Borbeni gas",
-    "Cooldown": "Hlađenje"
+    "Cooldown": "Hlađenje",
+    "Awful": "Užasno",
+    "Bug report": "Prijava greške",
+    "Data": "Podaci",
+    "Data accuracy": "Točnost podataka",
+    "Feature idea": "Ideja za značajku",
+    "Great": "Sjajno",
+    "Translation": "Prijevod",
+    "default": "zadano"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16459,7 +16563,15 @@
     "career": "karrier",
     "short": "rövid",
     "Combat Throttle": "Harci gázadás",
-    "Cooldown": "Visszatöltés"
+    "Cooldown": "Visszatöltés",
+    "Awful": "Szörnyű",
+    "Bug report": "Hibajelentés",
+    "Data": "Adatok",
+    "Data accuracy": "Adatok pontossága",
+    "Feature idea": "Funkcióötlet",
+    "Great": "Nagyszerű",
+    "Translation": "Fordítás",
+    "default": "alapértelmezett"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -17702,7 +17814,15 @@
     "career": "carriera",
     "short": "breve",
     "Combat Throttle": "Potenza di combattimento",
-    "Cooldown": "Ricarica"
+    "Cooldown": "Ricarica",
+    "Awful": "Pessimo",
+    "Bug report": "Segnalazione di bug",
+    "Data": "Dati",
+    "Data accuracy": "Accuratezza dei dati",
+    "Feature idea": "Idea per una funzionalità",
+    "Great": "Ottimo",
+    "Translation": "Traduzione",
+    "default": "predefinito"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -18952,7 +19072,15 @@
     "career": "通算",
     "short": "直近",
     "Combat Throttle": "交戦用スロットル",
-    "Cooldown": "クールダウン"
+    "Cooldown": "クールダウン",
+    "Awful": "ひどい",
+    "Bug report": "バグ報告",
+    "Data": "データ",
+    "Data accuracy": "データの正確性",
+    "Feature idea": "機能のアイデア",
+    "Great": "最高",
+    "Translation": "翻訳",
+    "default": "デフォルト"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -19964,7 +20092,15 @@
     "often": "жиі",
     "career": "мансап",
     "short": "қысқа",
-    "Duration": "Ұзақтығы"
+    "Duration": "Ұзақтығы",
+    "Awful": "Сұмдық",
+    "Bug report": "Қате туралы хабарлау",
+    "Data": "Деректер",
+    "Data accuracy": "Деректердің дәлдігі",
+    "Feature idea": "Жаңа функция идеясы",
+    "Great": "Керемет",
+    "Translation": "Аударма",
+    "default": "әдепкі"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21218,7 +21354,15 @@
     "career": "전적",
     "short": "단기",
     "Combat Throttle": "전투 출력 증폭기",
-    "Cooldown": "재사용 시간"
+    "Cooldown": "재사용 시간",
+    "Awful": "최악",
+    "Bug report": "버그 신고",
+    "Data": "데이터",
+    "Data accuracy": "데이터 정확도",
+    "Feature idea": "기능 아이디어",
+    "Great": "훌륭함",
+    "Translation": "번역",
+    "default": "기본값"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -22468,7 +22612,15 @@
     "career": "karjera",
     "short": "trumpas",
     "Combat Throttle": "Koviniai pajėgumai",
-    "Cooldown": "Atsistatymo laikas"
+    "Cooldown": "Atsistatymo laikas",
+    "Awful": "Siaubinga",
+    "Bug report": "Pranešimas apie klaidą",
+    "Data": "Duomenys",
+    "Data accuracy": "Duomenų tikslumas",
+    "Feature idea": "Funkcijos idėja",
+    "Great": "Puiku",
+    "Translation": "Vertimas",
+    "default": "numatytasis"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -23705,7 +23857,15 @@
     "career": "karjera",
     "short": "īss",
     "Combat Throttle": "Kaujas droselis",
-    "Cooldown": "Atjaunošanās laiks"
+    "Cooldown": "Atjaunošanās laiks",
+    "Awful": "Briesmīgi",
+    "Bug report": "Ziņojums par kļūdu",
+    "Data": "Dati",
+    "Data accuracy": "Datu precizitāte",
+    "Feature idea": "Ideja funkcijai",
+    "Great": "Lieliski",
+    "Translation": "Tulkojums",
+    "default": "noklusējums"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -24957,7 +25117,15 @@
     "career": "carrière",
     "short": "kort",
     "Combat Throttle": "Gevechtsgashendel",
-    "Cooldown": "Cooldown"
+    "Cooldown": "Cooldown",
+    "Awful": "Verschrikkelijk",
+    "Bug report": "Bugmelding",
+    "Data": "Gegevens",
+    "Data accuracy": "Nauwkeurigheid van gegevens",
+    "Feature idea": "Functie-idee",
+    "Great": "Geweldig",
+    "Translation": "Vertaling",
+    "default": "standaard"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26200,7 +26368,15 @@
     "career": "karriere",
     "short": "kort",
     "Combat Throttle": "Gasspådrag",
-    "Cooldown": "Nedkjøling"
+    "Cooldown": "Nedkjøling",
+    "Awful": "Forferdelig",
+    "Bug report": "Feilrapport",
+    "Data": "Data",
+    "Data accuracy": "Datanøyaktighet",
+    "Feature idea": "Funksjonsidé",
+    "Great": "Flott",
+    "Translation": "Oversettelse",
+    "default": "standard"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -27440,7 +27616,15 @@
     "career": "kariera",
     "short": "krótkoterminowe",
     "Combat Throttle": "Bojowa przepustnica",
-    "Cooldown": "Przygotowanie"
+    "Cooldown": "Przygotowanie",
+    "Awful": "Okropne",
+    "Bug report": "Zgłoszenie błędu",
+    "Data": "Dane",
+    "Data accuracy": "Dokładność danych",
+    "Feature idea": "Pomysł na funkcję",
+    "Great": "Świetnie",
+    "Translation": "Tłumaczenie",
+    "default": "domyślny"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -28673,7 +28857,15 @@
     "career": "carreira",
     "short": "curto",
     "Combat Throttle": "Acelerador de Combate",
-    "Cooldown": "Cooldown"
+    "Cooldown": "Cooldown",
+    "Awful": "Péssimo",
+    "Bug report": "Relatório de bug",
+    "Data": "Dados",
+    "Data accuracy": "Precisão dos dados",
+    "Feature idea": "Ideia de funcionalidade",
+    "Great": "Ótimo",
+    "Translation": "Tradução",
+    "default": "padrão"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -29907,7 +30099,15 @@
     "career": "carieră",
     "short": "scurt",
     "Combat Throttle": "Accelerația de luptă",
-    "Cooldown": "Timp de pregătire"
+    "Cooldown": "Timp de pregătire",
+    "Awful": "Groaznic",
+    "Bug report": "Raport de bug",
+    "Data": "Date",
+    "Data accuracy": "Acuratețea datelor",
+    "Feature idea": "Idee de funcționalitate",
+    "Great": "Grozav",
+    "Translation": "Traducere",
+    "default": "implicit"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -31129,7 +31329,15 @@
     "career": "карьера",
     "short": "краткий",
     "Combat Throttle": "Боевой форсаж",
-    "Cooldown": "Время перезарядки"
+    "Cooldown": "Время перезарядки",
+    "Awful": "Ужасно",
+    "Bug report": "Сообщение об ошибке",
+    "Data": "Данные",
+    "Data accuracy": "Точность данных",
+    "Feature idea": "Идея функции",
+    "Great": "Отлично",
+    "Translation": "Перевод",
+    "default": "по умолчанию"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -32144,7 +32352,15 @@
     "often": "pogosto",
     "career": "kariera",
     "short": "kratko",
-    "Duration": "Trajanje"
+    "Duration": "Trajanje",
+    "Awful": "Grozno",
+    "Bug report": "Prijava napake",
+    "Data": "Podatki",
+    "Data accuracy": "Točnost podatkov",
+    "Feature idea": "Predlog funkcije",
+    "Great": "Odlično",
+    "Translation": "Prevod",
+    "default": "privzeto"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -33391,7 +33607,15 @@
     "career": "karijera",
     "short": "kratko",
     "Combat Throttle": "Borbeni gas",
-    "Cooldown": "Hlađenje"
+    "Cooldown": "Hlađenje",
+    "Awful": "Ужасно",
+    "Bug report": "Пријава грешке",
+    "Data": "Подаци",
+    "Data accuracy": "Тачност података",
+    "Feature idea": "Идеја за функцију",
+    "Great": "Одлично",
+    "Translation": "Превод",
+    "default": "подразумевано"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -34644,7 +34868,15 @@
     "career": "karriär",
     "short": "kort",
     "Combat Throttle": "Stridsgasrelgage",
-    "Cooldown": "Nedkylning"
+    "Cooldown": "Nedkylning",
+    "Awful": "Fruktansvärt",
+    "Bug report": "Felrapport",
+    "Data": "Data",
+    "Data accuracy": "Datas noggrannhet",
+    "Feature idea": "Funktionsförslag",
+    "Great": "Fantastiskt",
+    "Translation": "Översättning",
+    "default": "standard"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -35892,7 +36124,15 @@
     "career": "ตลอดการเล่น",
     "short": "ช่วงสั้น",
     "Combat Throttle": "คันเร่งรบ",
-    "Cooldown": "ช่วงพัก"
+    "Cooldown": "ช่วงพัก",
+    "Awful": "แย่มาก",
+    "Bug report": "รายงานบั๊ก",
+    "Data": "ข้อมูล",
+    "Data accuracy": "ความถูกต้องของข้อมูล",
+    "Feature idea": "ไอเดียฟีเจอร์",
+    "Great": "ยอดเยี่ยม",
+    "Translation": "การแปล",
+    "default": "ค่าเริ่มต้น"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -36906,7 +37146,15 @@
     "often": "madalas",
     "career": "karera",
     "short": "maikli",
-    "Duration": "Tagal"
+    "Duration": "Tagal",
+    "Awful": "Napakasama",
+    "Bug report": "Ulat ng bug",
+    "Data": "Datos",
+    "Data accuracy": "Katumpakan ng datos",
+    "Feature idea": "Ideya ng feature",
+    "Great": "Mahusay",
+    "Translation": "Pagsasalin",
+    "default": "paunang itinakda"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -38151,7 +38399,15 @@
     "career": "kariyer",
     "short": "kısa",
     "Combat Throttle": "Savaş Gaz Pedalı",
-    "Cooldown": "Soğuma"
+    "Cooldown": "Soğuma",
+    "Awful": "Berbat",
+    "Bug report": "Hata bildirimi",
+    "Data": "Veri",
+    "Data accuracy": "Veri doğruluğu",
+    "Feature idea": "Özellik fikri",
+    "Great": "Harika",
+    "Translation": "Çeviri",
+    "default": "varsayılan"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -39388,7 +39644,15 @@
     "career": "кар’єра",
     "short": "короткий",
     "Combat Throttle": "Бойовий форсаж",
-    "Cooldown": "Час перезаряджання"
+    "Cooldown": "Час перезаряджання",
+    "Awful": "Жахливо",
+    "Bug report": "Звіт про помилку",
+    "Data": "Дані",
+    "Data accuracy": "Точність даних",
+    "Feature idea": "Ідея функції",
+    "Great": "Чудово",
+    "Translation": "Переклад",
+    "default": "за замовчуванням"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -40614,7 +40878,15 @@
     "career": "sự nghiệp",
     "short": "ngắn hạn",
     "Combat Throttle": "Combat Throttle",
-    "Cooldown": "Cooldown"
+    "Cooldown": "Cooldown",
+    "Awful": "Tệ",
+    "Bug report": "Báo lỗi",
+    "Data": "Dữ liệu",
+    "Data accuracy": "Độ chính xác dữ liệu",
+    "Feature idea": "Ý tưởng tính năng",
+    "Great": "Tuyệt vời",
+    "Translation": "Bản dịch",
+    "default": "mặc định"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -41862,6 +42134,14 @@
     "career": "生涯",
     "short": "短期",
     "Combat Throttle": "战斗挡位",
-    "Cooldown": "冷却时间"
+    "Cooldown": "冷却时间",
+    "Awful": "糟糕",
+    "Bug report": "错误报告",
+    "Data": "数据",
+    "Data accuracy": "数据准确性",
+    "Feature idea": "功能建议",
+    "Great": "很棒",
+    "Translation": "翻译",
+    "default": "默认"
   }
 }

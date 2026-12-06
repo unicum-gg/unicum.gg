@@ -9,12 +9,12 @@
   "topics": {
     "bug": "Hibajelentés",
     "idea": "Funkcióötlet",
-    "data": "Adat pontosság",
+    "data": "Adatok pontossága",
     "translation": "Fordítás",
     "other": "Egyéb"
   },
   "sentiments": {
-    "awful": "Borzalmas",
+    "awful": "Szörnyű",
     "bad": "Rossz",
     "good": "Jó",
     "great": "Nagyszerű"

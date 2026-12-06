@@ -8,16 +8,16 @@
   "failed": "Nepavyko išsiųsti atsiliepimo. Bandykite dar kartą.",
   "topics": {
     "bug": "Pranešimas apie klaidą",
-    "idea": "Naujos funkcijos idėja",
+    "idea": "Funkcijos idėja",
     "data": "Duomenų tikslumas",
     "translation": "Vertimas",
     "other": "Kitas"
   },
   "sentiments": {
-    "awful": "Siaubingai",
+    "awful": "Siaubinga",
     "bad": "Blogas",
     "good": "Gerai",
-    "great": "Puikiai"
+    "great": "Puiku"
   },
   "send-another": "Siųsti kitą"
 }

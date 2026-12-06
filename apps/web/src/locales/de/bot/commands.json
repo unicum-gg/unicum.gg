@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanks-Spielerstatistiken von {app}",
+    "nickname": "Spieler-Spitzname"
+  },
+  "clan": {
+    "description": "World of Tanks-Clanstatistiken von {app}",
+    "tag": "Clan-Tag"
+  },
+  "tank": {
+    "description": "World of Tanks-Panzerstatistiken von {app}",
+    "tank": "Name des Panzers"
+  },
+  "maps": {
+    "description": "World of Tanks-Gefechtskarten von {app}",
+    "map": "Name der Karte"
+  },
+  "feedback": {
+    "description": "Feedback an das Team von {app} senden",
+    "topic": "Worum es geht (standard Sonstiges)",
+    "sentiment": "Wie du darüber denkst (optional)",
+    "topics": {
+      "bug": "Fehlerbericht",
+      "idea": "Feature-Idee",
+      "data": "Datengenauigkeit",
+      "translation": "Übersetzung",
+      "other": "Sonstiges"
+    },
+    "sentiments": {
+      "awful": "Schrecklich",
+      "bad": "Schlecht",
+      "good": "Gut",
+      "great": "Großartig"
+    }
+  },
+  "region": {
+    "description": "Region (standard EU)",
+    "default": "{region} (standard)"
+  }
+}

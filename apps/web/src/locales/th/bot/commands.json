@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "สถิติผู้เล่น World of Tanks จาก {app}",
+    "nickname": "ชื่อเล่นของผู้เล่น"
+  },
+  "clan": {
+    "description": "สถิติแคลน World of Tanks จาก {app}",
+    "tag": "แท็กแคลน"
+  },
+  "tank": {
+    "description": "สถิติรถถัง World of Tanks จาก {app}",
+    "tank": "ชื่อรถถัง"
+  },
+  "maps": {
+    "description": "แผนที่การรบของ World of Tanks จาก {app}",
+    "map": "ชื่อแผนที่"
+  },
+  "feedback": {
+    "description": "ส่งข้อเสนอแนะให้ทีมของ {app}",
+    "topic": "เกี่ยวกับอะไร (ค่าเริ่มต้นคือ อื่นๆ)",
+    "sentiment": "คุณรู้สึกอย่างไรกับเรื่องนี้ (ไม่จำเป็น)",
+    "topics": {
+      "bug": "รายงานบั๊ก",
+      "idea": "ไอเดียฟีเจอร์",
+      "data": "ความถูกต้องของข้อมูล",
+      "translation": "การแปล",
+      "other": "อื่นๆ"
+    },
+    "sentiments": {
+      "awful": "แย่มาก",
+      "bad": "แย่",
+      "good": "ดี",
+      "great": "ยอดเยี่ยม"
+    }
+  },
+  "region": {
+    "description": "ภูมิภาค (ค่าเริ่มต้น EU)",
+    "default": "{region} (ค่าเริ่มต้น)"
+  }
+}

@@ -8,8 +8,8 @@
   "failed": "Impossibile inviare il feedback. Riprova.",
   "topics": {
     "bug": "Segnalazione di bug",
-    "idea": "Proposta di funzionalità",
-    "data": "Precisione dei dati",
+    "idea": "Idea per una funzionalità",
+    "data": "Accuratezza dei dati",
     "translation": "Traduzione",
     "other": "Altro"
   },

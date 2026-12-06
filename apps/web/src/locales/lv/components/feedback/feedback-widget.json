@@ -7,8 +7,8 @@
   "sent": "Paldies par jūsu atsauksmēm!",
   "failed": "Neizdevās nosūtīt atsauksmes. Lūdzu, mēģiniet vēlreiz.",
   "topics": {
-    "bug": "Ziņot par kļūdu",
-    "idea": "Jaunas iespējas ideja",
+    "bug": "Ziņojums par kļūdu",
+    "idea": "Ideja funkcijai",
     "data": "Datu precizitāte",
     "translation": "Tulkojums",
     "other": "Cits"

@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "Statistiky hráče ve World of Tanks z {app}",
+    "nickname": "Přezdívka hráče"
+  },
+  "clan": {
+    "description": "Statistiky klanu ve World of Tanks z {app}",
+    "tag": "Tag klanu"
+  },
+  "tank": {
+    "description": "Statistiky tanku ve World of Tanks z {app}",
+    "tank": "Název tanku"
+  },
+  "maps": {
+    "description": "Mapy bitev ve World of Tanks z {app}",
+    "map": "Název mapy"
+  },
+  "feedback": {
+    "description": "Odeslat zpětnou vazbu týmu {app}",
+    "topic": "Čeho se to týká (výchozí Jiný)",
+    "sentiment": "Jaký z toho máte pocit (volitelné)",
+    "topics": {
+      "bug": "Hlášení chyby",
+      "idea": "Návrh funkce",
+      "data": "Přesnost dat",
+      "translation": "Překlad",
+      "other": "Jiný"
+    },
+    "sentiments": {
+      "awful": "Hrozné",
+      "bad": "Špatný",
+      "good": "Dobrý",
+      "great": "Skvělé"
+    }
+  },
+  "region": {
+    "description": "Region (výchozí EU)",
+    "default": "{region} (výchozí)"
+  }
+}

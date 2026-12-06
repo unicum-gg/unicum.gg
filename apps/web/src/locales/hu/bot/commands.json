@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanks játékos statisztikái {app} adatai alapján",
+    "nickname": "Játékos beceneve"
+  },
+  "clan": {
+    "description": "World of Tanks klán statisztikái {app} adatai alapján",
+    "tag": "Klán címkéje"
+  },
+  "tank": {
+    "description": "World of Tanks tank statisztikái {app} adatai alapján",
+    "tank": "Tank neve"
+  },
+  "maps": {
+    "description": "World of Tanks csatapályái {app} adatai alapján",
+    "map": "Pálya neve"
+  },
+  "feedback": {
+    "description": "Visszajelzés küldése {app} csapatának",
+    "topic": "Miről szól (alapértelmezett: Egyéb)",
+    "sentiment": "Hogyan érzel ezzel kapcsolatban (opcionális)",
+    "topics": {
+      "bug": "Hibajelentés",
+      "idea": "Funkcióötlet",
+      "data": "Adatok pontossága",
+      "translation": "Fordítás",
+      "other": "Egyéb"
+    },
+    "sentiments": {
+      "awful": "Szörnyű",
+      "bad": "Rossz",
+      "good": "Jó",
+      "great": "Nagyszerű"
+    }
+  },
+  "region": {
+    "description": "Régió (alapértelmezett: EU)",
+    "default": "{region} (alapértelmezett)"
+  }
+}
