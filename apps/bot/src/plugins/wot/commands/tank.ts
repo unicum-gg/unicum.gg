@@ -9,9 +9,9 @@ import {
 import {
   isRegion,
   Region,
-  REGION_LABEL,
-  REGIONS,
 } from "@unicum.gg/wargaming";
+import { en, localized } from "../lib/localizations.js";
+import { regionOption } from "../lib/region-option.js";
 import { editReplyWithShare } from "../lib/ephemeral-share.js";
 import { tankUrl, wnxColorInt } from "../lib/format.js";
 import { unicum, unicumPublic } from "../lib/sdk.js";
@@ -44,26 +44,17 @@ const romanTier = (tier: number): string =>
 export const tankCommand: DixtSlashCommandBuilder = {
   data: new SlashCommandBuilder()
     .setName("tank")
-    .setDescription(`World of Tanks tank stats from ${APP_IDENTITY.NAME}`)
+    .setDescription(en("tank.description"))
+    .setDescriptionLocalizations(localized("tank.description"))
     .addStringOption((o) =>
       o
         .setName("tank")
-        .setDescription("Tank name")
+        .setDescription(en("tank.tank"))
+        .setDescriptionLocalizations(localized("tank.tank"))
         .setRequired(true)
         .setAutocomplete(true),
     )
-    .addStringOption((o) =>
-      o
-        .setName("region")
-        .setDescription("Region (default EU)")
-        .addChoices(
-          ...REGIONS.map((r) => ({
-            name:
-              r === Region.EU ? `${REGION_LABEL[r]} (default)` : REGION_LABEL[r],
-            value: r,
-          })),
-        ),
-    ),
+    .addStringOption(regionOption),
   autocomplete: async (interaction) => {
     const focused = interaction.options.getFocused(true);
     if (focused.name !== "tank") return;

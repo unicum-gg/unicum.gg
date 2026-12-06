@@ -1,0 +1,40 @@
+{
+  "player": {
+    "description": "World of Tanks player stats from {app}",
+    "nickname": "Player nickname"
+  },
+  "clan": {
+    "description": "World of Tanks clan stats from {app}",
+    "tag": "Clan tag"
+  },
+  "tank": {
+    "description": "World of Tanks tank stats from {app}",
+    "tank": "Tank name"
+  },
+  "maps": {
+    "description": "World of Tanks battle maps from {app}",
+    "map": "Map name"
+  },
+  "feedback": {
+    "description": "Send feedback to the {app} team",
+    "topic": "What it is about (default Other)",
+    "sentiment": "How you feel about it (optional)",
+    "topics": {
+      "bug": "Bug report",
+      "idea": "Feature idea",
+      "data": "Data accuracy",
+      "translation": "Translation",
+      "other": "Other"
+    },
+    "sentiments": {
+      "awful": "Awful",
+      "bad": "Bad",
+      "good": "Good",
+      "great": "Great"
+    }
+  },
+  "region": {
+    "description": "Region (default EU)",
+    "default": "{region} (default)"
+  }
+}

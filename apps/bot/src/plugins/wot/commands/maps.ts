@@ -15,9 +15,9 @@ import {
 import {
   isRegion,
   Region,
-  REGION_LABEL,
-  REGIONS,
 } from "@unicum.gg/wargaming";
+import { en, localized } from "../lib/localizations.js";
+import { regionOption } from "../lib/region-option.js";
 import { editReplyWithShare } from "../lib/ephemeral-share.js";
 import { mapUrl } from "../lib/format.js";
 import { unicum, unicumPublic } from "../lib/sdk.js";
@@ -50,26 +50,17 @@ const blurb = (text: string): string | null => {
 export const mapsCommand: DixtSlashCommandBuilder = {
   data: new SlashCommandBuilder()
     .setName("maps")
-    .setDescription(`World of Tanks battle maps from ${APP_IDENTITY.NAME}`)
+    .setDescription(en("maps.description"))
+    .setDescriptionLocalizations(localized("maps.description"))
     .addStringOption((o) =>
       o
         .setName("map")
-        .setDescription("Map name")
+        .setDescription(en("maps.map"))
+        .setDescriptionLocalizations(localized("maps.map"))
         .setRequired(true)
         .setAutocomplete(true),
     )
-    .addStringOption((o) =>
-      o
-        .setName("region")
-        .setDescription("Region (default EU)")
-        .addChoices(
-          ...REGIONS.map((r) => ({
-            name:
-              r === Region.EU ? `${REGION_LABEL[r]} (default)` : REGION_LABEL[r],
-            value: r,
-          })),
-        ),
-    ),
+    .addStringOption(regionOption),
   autocomplete: async (interaction) => {
     const focused = interaction.options.getFocused(true);
     if (focused.name !== "map") return;

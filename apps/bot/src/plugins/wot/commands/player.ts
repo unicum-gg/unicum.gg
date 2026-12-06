@@ -5,9 +5,9 @@ import { APP_IDENTITY, SearchSource } from "@unicum.gg/shared";
 import {
   isRegion,
   Region,
-  REGION_LABEL,
-  REGIONS,
 } from "@unicum.gg/wargaming";
+import { en, localized } from "../lib/localizations.js";
+import { regionOption } from "../lib/region-option.js";
 import { editReplyWithShare } from "../lib/ephemeral-share.js";
 import { playerUrl, wnxColorInt } from "../lib/format.js";
 import { unicum, unicumPublic } from "../lib/sdk.js";
@@ -24,26 +24,17 @@ import { buildStatsBlock } from "../lib/stats-lines.js";
 export const playerCommand: DixtSlashCommandBuilder = {
   data: new SlashCommandBuilder()
     .setName("player")
-    .setDescription(`World of Tanks player stats from ${APP_IDENTITY.NAME}`)
+    .setDescription(en("player.description"))
+    .setDescriptionLocalizations(localized("player.description"))
     .addStringOption((o) =>
       o
         .setName("nickname")
-        .setDescription("Player nickname")
+        .setDescription(en("player.nickname"))
+        .setDescriptionLocalizations(localized("player.nickname"))
         .setRequired(true)
         .setAutocomplete(true),
     )
-    .addStringOption((o) =>
-      o
-        .setName("region")
-        .setDescription("Region (default EU)")
-        .addChoices(
-          ...REGIONS.map((r) => ({
-            name:
-              r === Region.EU ? `${REGION_LABEL[r]} (default)` : REGION_LABEL[r],
-            value: r,
-          })),
-        ),
-    ),
+    .addStringOption(regionOption),
   autocomplete: async (interaction) => {
     const focused = interaction.options.getFocused(true);
     if (focused.name !== "nickname") return;

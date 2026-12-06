@@ -4,13 +4,13 @@ import { APP_IDENTITY, SearchSource } from "@unicum.gg/shared";
 import {
   isRegion,
   Region,
-  REGION_LABEL,
-  REGIONS,
 } from "@unicum.gg/wargaming";
 import {
   buildClanWarsBlock,
   buildStrongholdBlock,
 } from "../lib/clan-lines.js";
+import { en, localized } from "../lib/localizations.js";
+import { regionOption } from "../lib/region-option.js";
 import { editReplyWithShare } from "../lib/ephemeral-share.js";
 import { clanUrl, wnxColorInt } from "../lib/format.js";
 import { unicum, unicumPublic } from "../lib/sdk.js";
@@ -40,26 +40,17 @@ function clanColorInt(hex: string): number | null {
 export const clanCommand: DixtSlashCommandBuilder = {
   data: new SlashCommandBuilder()
     .setName("clan")
-    .setDescription(`World of Tanks clan stats from ${APP_IDENTITY.NAME}`)
+    .setDescription(en("clan.description"))
+    .setDescriptionLocalizations(localized("clan.description"))
     .addStringOption((o) =>
       o
         .setName("tag")
-        .setDescription("Clan tag")
+        .setDescription(en("clan.tag"))
+        .setDescriptionLocalizations(localized("clan.tag"))
         .setRequired(true)
         .setAutocomplete(true),
     )
-    .addStringOption((o) =>
-      o
-        .setName("region")
-        .setDescription("Region (default EU)")
-        .addChoices(
-          ...REGIONS.map((r) => ({
-            name:
-              r === Region.EU ? `${REGION_LABEL[r]} (default)` : REGION_LABEL[r],
-            value: r,
-          })),
-        ),
-    ),
+    .addStringOption(regionOption),
   autocomplete: async (interaction) => {
     const focused = interaction.options.getFocused(true);
     if (focused.name !== "tag") return;

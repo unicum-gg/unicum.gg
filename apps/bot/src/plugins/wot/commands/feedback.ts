@@ -9,15 +9,13 @@ import {
 } from "discord.js";
 import type { DixtSlashCommandBuilder } from "dixt";
 import {
-  APP_IDENTITY,
   FeedbackSentiment,
   FeedbackTopic,
   MESSAGE_MAX_LENGTH,
   SENTIMENT_EMOJI,
-  SENTIMENT_LABELS,
   SENTIMENT_ORDER,
-  TOPIC_LABELS,
 } from "@unicum.gg/shared";
+import { en, localized } from "../lib/localizations.js";
 import { unicum } from "../lib/sdk.js";
 
 // The command carries topic + sentiment as real Discord choice options because
@@ -40,14 +38,17 @@ const isSentiment = (v: string): v is FeedbackSentiment =>
 export const feedbackCommand: DixtSlashCommandBuilder = {
   data: new SlashCommandBuilder()
     .setName("feedback")
-    .setDescription(`Send feedback to the ${APP_IDENTITY.NAME} team`)
+    .setDescription(en("feedback.description"))
+    .setDescriptionLocalizations(localized("feedback.description"))
     .addStringOption((o) =>
       o
         .setName("topic")
-        .setDescription("What it is about (default Other)")
+        .setDescription(en("feedback.topic"))
+        .setDescriptionLocalizations(localized("feedback.topic"))
         .addChoices(
           ...Object.values(FeedbackTopic).map((t) => ({
-            name: TOPIC_LABELS[t],
+            name: en(`feedback.topics.${t}`),
+            name_localizations: localized(`feedback.topics.${t}`),
             value: t,
           })),
         ),
@@ -55,10 +56,16 @@ export const feedbackCommand: DixtSlashCommandBuilder = {
     .addStringOption((o) =>
       o
         .setName("sentiment")
-        .setDescription("How you feel about it (optional)")
+        .setDescription(en("feedback.sentiment"))
+        .setDescriptionLocalizations(localized("feedback.sentiment"))
         .addChoices(
           ...SENTIMENT_ORDER.map((s) => ({
-            name: `${SENTIMENT_EMOJI[s]} ${SENTIMENT_LABELS[s]}`,
+            name: `${SENTIMENT_EMOJI[s]} ${en(`feedback.sentiments.${s}`)}`,
+            name_localizations: Object.fromEntries(
+              Object.entries(localized(`feedback.sentiments.${s}`)).map(
+                ([locale, label]) => [locale, `${SENTIMENT_EMOJI[s]} ${label}`],
+              ),
+            ),
             value: s,
           })),
         ),
