@@ -5,6 +5,7 @@ import { clansByRegion, RegionCapability, regionsWith } from "@unicum.gg/shared"
 import { type Region } from "@unicum.gg/wargaming";
 import { recordClanGlobalMapSnapshot } from "./snapshots";
 import { refreshClansByIdsBatch } from "./repository";
+import { getClanMembersBatch } from "@unicum.gg/core/clans/members";
 import { refreshClanEvents } from "./repository/events";
 import { refreshClanMembers } from "./repository/members";
 import { fetchClanGlobalMap } from "@unicum.gg/core/wargaming/wot/clans/globalmap";
@@ -83,9 +84,39 @@ export async function refreshDueClansForRegion(
   );
 
   const clans = clansByRegion[region];
+  // `null` when the CALL failed, a Map when it answered, and the two must not
+  // be conflated, which is the distinction `clan-refresh-cron` beside this one
+  // already draws. A clan the call did not return is a ghost and belongs at the
+  // back of the rotation; a call that never answered says nothing about any of
+  // them, and stamping them spends their one slot of the day on a refusal that
+  // had nothing to do with them. Measured on China, 2026-12-05: the shared
+  // `demo` id refuses this batch once the realm's own traffic saturates it,
+  // every tick reported `done: 0 ok, 20 failed`, and the stale pool fell
+  // 82 -> 62 -> 42 as the cron ate its own work twenty clans at a time.
   const infos = await refreshClansByIdsBatch(region, clanIds).catch((err) => {
     console.error(`[clan-backfill-cron-${region}] batch info failed:`, err);
-    return new Map<number, unknown>();
+    return null;
+  });
+  if (!infos) {
+    console.warn(
+      `[clan-backfill-cron-${region}] batch info failed, leaving ${clanIds.length} clans due`,
+    );
+    return { processed: 0, succeeded: 0, failed: 0 };
+  }
+
+  // Rosters for the whole batch in ONE `clans/info` call, which is what
+  // `getClanMembersBatch` was written for and what `clan-refresh-cron` already
+  // does. Without it this loop fired one `clans/info` per clan ON TOP of the
+  // info batch, twenty refusable calls a tick against that batch's one.
+  // Measured on China, 2026-12-06: the batch answered (`done: 20 ok, 0 failed`)
+  // while `members <id> failed: REQUEST_LIMIT_EXCEEDED` fired for most of its
+  // clans, so each one was recorded as a success, stamped as refreshed, and
+  // kept no roster at all. 5,953 of 40,849 clans sat in that state, read every
+  // day and closing at eight an hour. On failure this stays null and each clan
+  // falls back to its own single fetch, as the on-demand path does.
+  const rosters = await getClanMembersBatch(region, clanIds).catch((err) => {
+    console.error(`[clan-backfill-cron-${region}] batch members failed:`, err);
+    return null;
   });
 
   let succeeded = 0;
@@ -95,10 +126,11 @@ export async function refreshDueClansForRegion(
     const info = infos.get(clanId);
     if (!info) {
       failed += 1;
-      // Either the batch failed or the clan has ended. A disbanded one was
-      // already marked by `refreshClansByIdsBatch` and the `where` above will
-      // not pick it again, so this is only the back-of-the-line bump for a clan
-      // whose fetch failed.
+      // A ghost: the batch DID answer and did not carry this clan, so there is
+      // nothing to refresh and it goes to the back of the rotation. A disbanded
+      // one was already marked by `refreshClansByIdsBatch` and the `where`
+      // above will not pick it again. A batch that FAILED returned above
+      // instead, with every one of its clans left due.
       await db
         .update(clans)
         .set({ lastRefreshedAt: sql`NOW()` })
@@ -107,7 +139,7 @@ export async function refreshDueClansForRegion(
     }
     try {
       await Promise.all([
-        refreshClanMembers(region, clanId).catch((err) =>
+        refreshClanMembers(region, clanId, rosters?.get(clanId)).catch((err) =>
           console.error(
             `[clan-backfill-cron-${region}] members ${clanId} failed:`,
             err,
