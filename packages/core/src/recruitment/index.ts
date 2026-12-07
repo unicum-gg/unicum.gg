@@ -16,6 +16,7 @@ import {
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { resolveLanguages } from "@unicum.gg/core/languages";
+import { recentBattlesSql } from "@unicum.gg/core/players/recent-rating";
 import type { Region } from "@unicum.gg/wargaming";
 import { readClanProfiles } from "./clan-pool";
 import { recentRatingColumns } from "./clanless-pool";
@@ -142,7 +143,8 @@ export async function readFinderPlayer(
 ): Promise<FinderPlayer | null> {
   const players = playersByRegion[region];
   const rows = (await db.execute(sql`
-    SELECT account_id, nickname, clan_id, battles, battles_30d, winrate,
+    SELECT account_id, nickname, clan_id, battles,
+      ${recentBattlesSql("p")} AS battles_30d, winrate,
       wn7, wn8, wnx, pr, wtr, ${recentRatingColumns}
     FROM ${players} p
     WHERE account_id = ${accountId}

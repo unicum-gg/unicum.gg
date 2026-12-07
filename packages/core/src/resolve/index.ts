@@ -14,7 +14,7 @@ import {
   type VehicleRecord,
 } from "../players/vehicle-records";
 import { discoverClansBackground } from "../discovery/clans";
-import { recentColumn } from "../players/recent-rating";
+import { recentBattlesSql, recentColumn } from "../players/recent-rating";
 import { discoverPlayersBackground } from "../discovery/players";
 import {
   MAX_IDS_PER_KIND,
@@ -427,11 +427,13 @@ async function loadClans(
         ` / NULLIF(SUM(cm."${weight}") FILTER (WHERE p."${value}" IS NOT NULL AND cm."${weight}" > 0), 0))::float8`,
     );
   // The recent window weighs by what the member played in it, which lives on the
-  // player row rather than on the membership row.
+  // player row rather than on the membership row. A member idle past the window
+  // keeps the count of the last one they played in until the hourly refresh
+  // empties it, so they weigh nothing here (`recent` is their battles or null).
   const weightedRecent = (value: string) =>
     sql.raw(
-      `(SUM(p."${value}" * p.battles_30d) FILTER (WHERE p."${value}" IS NOT NULL AND p.battles_30d > 0)` +
-        ` / NULLIF(SUM(p.battles_30d) FILTER (WHERE p."${value}" IS NOT NULL AND p.battles_30d > 0), 0))::float8`,
+      `(SUM(p."${value}" * p.recent) FILTER (WHERE p."${value}" IS NOT NULL AND p.recent > 0)` +
+        ` / NULLIF(SUM(p.recent) FILTER (WHERE p."${value}" IS NOT NULL AND p.recent > 0), 0))::float8`,
     );
 
   const rows = await db.execute<ClanRow>(sql`
@@ -448,16 +450,20 @@ async function loadClans(
         ${weightedRecent("wn7_30d")} AS wn7_30d,
         ${weightedRecent("wn8_30d")} AS wn8_30d,
         ${weightedRecent("wnx_30d")} AS wnx_30d,
-        SUM(p.battles_30d)::bigint AS battles_30d,
+        SUM(p.recent)::bigint AS battles_30d,
         -- Both sums FILTERed on the same population, which is not pedantry
         -- here: wins_30d is nullable with no backfill (migration 0106), so a
         -- clan whose members are half re-snapshotted would otherwise divide the
         -- wins of a few by the battles of everyone. Measured before the filter:
         -- a clan really winning 50 percent published 0.1 percent.
-        SUM(p.wins_30d) FILTER (WHERE p.wins_30d IS NOT NULL)::bigint AS wins_30d,
-        SUM(p.battles_30d) FILTER (WHERE p.wins_30d IS NOT NULL)::bigint AS wins_battles_30d
+        SUM(p.wins_30d) FILTER (WHERE p.wins_30d IS NOT NULL AND p.recent IS NOT NULL)::bigint AS wins_30d,
+        SUM(p.recent) FILTER (WHERE p.wins_30d IS NOT NULL)::bigint AS wins_battles_30d
       FROM ${members} cm
-      INNER JOIN ${players} p ON p.account_id = cm.account_id AND p.soft_deleted_at IS NULL
+      INNER JOIN LATERAL (
+        SELECT p.*, ${recentBattlesSql("p")} AS recent
+        FROM ${players} p
+        WHERE p.account_id = cm.account_id AND p.soft_deleted_at IS NULL
+      ) p ON true
       WHERE cm.clan_id IN (${idList})
       GROUP BY cm.clan_id
     )

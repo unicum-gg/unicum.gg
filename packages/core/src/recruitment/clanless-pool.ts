@@ -15,6 +15,7 @@ import {
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { readSpokenLanguages } from "@unicum.gg/core/languages/spoken";
+import { recentBattlesSql } from "@unicum.gg/core/players/recent-rating";
 import type { Region } from "@unicum.gg/wargaming";
 
 const INSERT_CHUNK = 2000;
@@ -101,7 +102,10 @@ export async function recomputeClanlessPlayers(region: Region): Promise<number> 
       AND p.soft_deleted_at IS NULL
       AND p.battles >= ${CLANLESS_MIN_BATTLES}
       AND (
-        p.battles_30d >= ${CLANLESS_MIN_BATTLES_30D}
+        (
+          p.battles_30d >= ${CLANLESS_MIN_BATTLES_30D}
+          AND p.last_battle_at >= now() - interval '30 days'
+        )
         OR (
           p.last_battle_at > now() - make_interval(days => ${CLANLESS_RECENT_LEFT_DAYS})
           AND EXISTS (
@@ -122,7 +126,7 @@ export async function recomputeClanlessPlayers(region: Region): Promise<number> 
   const rows = (await db.execute(sql`
     WITH pool AS (${pool})
     SELECT
-      p.account_id, p.nickname, p.battles, p.battles_30d, p.winrate,
+      p.account_id, p.nickname, p.battles, ${recentBattlesSql("p")} AS battles_30d, p.winrate,
       p.wn7, p.wn8, p.wnx, p.pr, p.wtr, p.last_battle_at,
       ${recentRatingColumns},
       last.tag AS last_clan_tag,
