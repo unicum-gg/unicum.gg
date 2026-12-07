@@ -108,7 +108,12 @@ export type TierWindowBackfillResult = {
  * are instead every account that played in the last 30 days but not since that
  * instant: the ones still carrying figures a change to the window computation
  * has made wrong, which the snapshot path will not rewrite until they play
- * again. Resumable on the players id, like the other backfills.
+ * again. With `idle`, they are the accounts idle past 30 days that still carry
+ * a window: the hourly refresh only catches a snapshot at the instant it turns
+ * 30 days old, from its first run on, so an account already idle by then kept
+ * the window of its last battle (BIizzard_ on EU, idle since 2026-09-10, read
+ * 294 battles over the last 30 days in December). Recomputed, those windows
+ * come out empty. Resumable on the players id, like the other backfills.
  */
 export async function backfillTierWindowRatings(
   region: Region,
@@ -116,11 +121,13 @@ export async function backfillTierWindowRatings(
     from = 0,
     limit,
     staleBefore,
+    idle = false,
     onProgress,
   }: {
     from?: number;
     limit?: number;
     staleBefore?: Date;
+    idle?: boolean;
     onProgress?: (r: TierWindowBackfillResult) => void;
   } = {},
 ): Promise<TierWindowBackfillResult> {
@@ -142,13 +149,20 @@ export async function backfillTierWindowRatings(
         and(
           gt(players.id, result.cursor),
           isNull(players.softDeletedAt),
-          gte(players.lastBattleAt, sql`now() - interval '30 days'`),
-          staleBefore
-            ? lt(players.lastBattleAt, staleBefore)
-            : or(
-                gte(players.battles30d, TOP_PLAYERS_MIN_BATTLES[TopPlayersPeriod.Month]),
-                gte(players.battles7d, TOP_PLAYERS_MIN_BATTLES[TopPlayersPeriod.Week]),
-                gte(players.battles24h, TOP_PLAYERS_MIN_BATTLES[TopPlayersPeriod.Day]),
+          idle
+            ? and(
+                lt(players.lastBattleAt, sql`now() - interval '30 days'`),
+                or(gt(players.battles30d, 0), gt(players.battles7d, 0), gt(players.battles24h, 0)),
+              )
+            : and(
+                gte(players.lastBattleAt, sql`now() - interval '30 days'`),
+                staleBefore
+                  ? lt(players.lastBattleAt, staleBefore)
+                  : or(
+                      gte(players.battles30d, TOP_PLAYERS_MIN_BATTLES[TopPlayersPeriod.Month]),
+                      gte(players.battles7d, TOP_PLAYERS_MIN_BATTLES[TopPlayersPeriod.Week]),
+                      gte(players.battles24h, TOP_PLAYERS_MIN_BATTLES[TopPlayersPeriod.Day]),
+                    ),
               ),
         ),
       )

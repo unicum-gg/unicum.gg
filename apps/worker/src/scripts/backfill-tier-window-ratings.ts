@@ -1,7 +1,7 @@
 // Seed the per-tier-floor ratings the recent player boards rank by.
 //
 //   pnpm --filter @unicum.gg/worker backfill-tier-window-ratings [eu|na|asia] \
-//     [--from PLAYER_ID] [--limit N] [--stale-before ISO_DATE]
+//     [--from PLAYER_ID] [--limit N] [--stale-before ISO_DATE | --idle]
 //
 // The snapshot path writes `*_player_tier_window_ratings` on each account's
 // next battle, so without this pass the 30-day boards would miss everybody who
@@ -14,6 +14,11 @@
 // computed: it rewrites every account that played in the last 30 days but not
 // since that instant, the board rows and the player row's window columns
 // alike, since nothing else would until each of them plays again.
+//
+// `--idle` empties the window of every account idle past 30 days that still
+// carries one: the hourly window refresh only catches a snapshot at the
+// instant it turns 30 days old, so the accounts already idle when it first ran
+// (2026-11-18) kept the window of their last battle. Run once per region.
 import { numberArg, regionArgs } from "./args";
 import { RegionCapability } from "@unicum.gg/shared";
 import { backfillTierWindowRatings } from "@unicum.gg/core/players/window-ratings-backfill";
@@ -22,6 +27,7 @@ async function main(): Promise<void> {
   const regions = regionArgs(RegionCapability.Players);
   const from = numberArg("--from");
   const limit = numberArg("--limit");
+  const idle = process.argv.includes("--idle");
   const staleAt = process.argv.indexOf("--stale-before");
   const staleBefore =
     staleAt < 0 ? undefined : new Date(process.argv[staleAt + 1] ?? "");
@@ -29,6 +35,10 @@ async function main(): Promise<void> {
     console.error(
       "--stale-before takes an ISO date, e.g. 2026-11-09T04:37:08Z.",
     );
+    process.exit(1);
+  }
+  if (idle && staleAt >= 0) {
+    console.error("--idle and --stale-before select different accounts: pass one.");
     process.exit(1);
   }
   // A cursor is a position in ONE region's `players.id` sequence.
@@ -46,6 +56,7 @@ async function main(): Promise<void> {
       from,
       limit,
       staleBefore,
+      idle,
       onProgress: ({ cursor, examined, written }) => {
         process.stdout.write(
           `[backfill-tier-window-ratings-${region}] at ${cursor}: ${examined} examined, ${written} written\n`,
