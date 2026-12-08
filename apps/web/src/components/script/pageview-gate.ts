@@ -7,6 +7,21 @@ import UMAMI from "@/constants/umami";
 const PAGES_TO_QUALIFY = 2;
 
 /**
+ * The one prefix no pageview is ever reported for.
+ *
+ * Wargaming redirects a player onto `/connect/start` with their access token
+ * in the query, so the address of that page IS a credential for as long as
+ * the token lives. Reporting it would copy that token to an analytics vendor
+ * for nothing: these pages are read once, inside a game client, by someone
+ * who is in the middle of a sign-in rather than reading the site.
+ *
+ * Cancelled rather than scrubbed. A rule that strips a parameter has to know
+ * every parameter worth stripping, and the next one added to these pages
+ * would be reported until somebody noticed.
+ */
+const ANALYTICS_BLIND = "/connect/";
+
+/**
  * Holds a session's first pageview until it turns a second page, so the plan's
  * event budget is spent on readers rather than on the automation fleet.
  *
@@ -118,6 +133,7 @@ W.${UMAMI.BEFORE_SEND_GLOBAL}=function(type,payload){
 var p=payload;
 try{if(prev)p=prev(type,payload)}catch(e){}
 if(!p)return null;
+try{if(String(p.url||"").indexOf("${ANALYTICS_BLIND}")===0)return null}catch(e){}
 if(open)return p;
 try{
 if(type!=="event")return p;
