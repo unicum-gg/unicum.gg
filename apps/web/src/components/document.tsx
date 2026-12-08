@@ -108,6 +108,7 @@ export async function Document({
   locale,
   children,
   askCookieConsent = true,
+  seasonal = true,
 }: {
   locale: Locale;
   children: ReactNode;
@@ -123,6 +124,16 @@ export async function Document({
    * consent and it has nothing to measure there.
    */
   askCookieConsent?: boolean;
+  /**
+   * Whether the season draws on this surface.
+   *
+   * On everywhere but the account link. Snow falling over a page that
+   * asks a player to hand over their Wargaming account is the site being
+   * playful at the one moment it has to look like it is taking the
+   * question seriously, and in the game client's window the flakes read
+   * as dust on the screen rather than as weather.
+   */
+  seasonal?: boolean;
 }) {
   // Only what every page shares. Each route layers its own strings over this
   // through `Dictionaries` (see `getChromeDictionaries`).
@@ -159,7 +170,7 @@ export async function Document({
           askCookieConsent={askCookieConsent}
         >
           <WebMcp />
-          <Snowfall />
+          {seasonal ? <Snowfall /> : null}
           {children}
           <Toaster />
         </Provider>
