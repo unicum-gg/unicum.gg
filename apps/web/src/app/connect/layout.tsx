@@ -26,5 +26,9 @@ export const metadata: Metadata = {
  * `/docs` sits here for its own reasons and set the shape.
  */
 export default function ConnectLayout({ children }: { children: ReactNode }) {
-  return <Document locale={DEFAULT_LOCALE}>{children}</Document>;
+  return (
+    <Document locale={DEFAULT_LOCALE} askCookieConsent={false}>
+      {children}
+    </Document>
+  );
 }

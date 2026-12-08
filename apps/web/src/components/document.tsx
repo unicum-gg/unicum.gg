@@ -107,9 +107,22 @@ const SILENCE_PLAYER_TEARDOWN_SCRIPT = `addEventListener('unhandledrejection',fu
 export async function Document({
   locale,
   children,
+  askCookieConsent = true,
 }: {
   locale: Locale;
   children: ReactNode;
+  /**
+   * Whether to draw the cookie banner over this surface.
+   *
+   * On by default, and turned off for the one page that is read inside
+   * the game client rather than in a browser. A player finishing a sign-in
+   * in their garage has no browsing to consent to and nothing to carry a
+   * preference into: the banner would be a dialog about a different
+   * program, sitting over the only sentence they are there to read.
+   * Nothing is lost by its absence either, since GA4 is what waits on
+   * consent and it has nothing to measure there.
+   */
+  askCookieConsent?: boolean;
 }) {
   // Only what every page shares. Each route layers its own strings over this
   // through `Dictionaries` (see `getChromeDictionaries`).
@@ -140,7 +153,11 @@ export async function Document({
         <NavigationProgress />
         <JsonLd data={websiteSchema()} />
         <JsonLd data={organizationSchema()} />
-        <Provider locale={locale} dictionaries={dictionaries}>
+        <Provider
+          locale={locale}
+          dictionaries={dictionaries}
+          askCookieConsent={askCookieConsent}
+        >
           <WebMcp />
           <Snowfall />
           {children}

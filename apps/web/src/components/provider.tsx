@@ -28,9 +28,12 @@ export function Provider({
   children,
   locale,
   dictionaries,
+  askCookieConsent = true,
 }: {
   children: ReactNode;
   locale: Locale;
+  /** Whether this surface draws the cookie banner. See `Document`. */
+  askCookieConsent?: boolean;
   /** The active locale's strings, English merged underneath by the server (see
    * `lib/translations.server`), so the browser holds one dictionary set rather
    * than the locale's plus a fallback copy of every string. */
@@ -136,7 +139,7 @@ export function Provider({
           >
             <CookieConsentProvider>
               {children}
-              <CookieConsent />
+              {askCookieConsent && <CookieConsent />}
               <Script />
             </CookieConsentProvider>
           </RootProvider>
