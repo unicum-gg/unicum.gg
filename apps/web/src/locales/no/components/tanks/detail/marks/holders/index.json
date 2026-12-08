@@ -3,7 +3,7 @@
   "battles": "Kamper",
   "combined": "Kombinert",
   "damage": "Gj.sn. skade",
-  "intro": "Spillerne som har opptjent tre merker på {tank} i færrest kamper, blant alle vi har på beltet med minst 100 kamper med den. Merker er lest fra Wargamings portal, så en spiller ingen har sett på mangler, i stedet for å være uten merker.",
+  "intro": "Spillerne som har opptjent tre Merker på {tank} i færrest kamper, uansett hvor få de tok. Merker leses fra portalen til Wargaming, så en spiller hvis merker vi ennå ikke har lest, mangler heller enn å være uten merker.",
   "marked": "Merket ved",
   "marked-tip": "Kamper med kjøretøyet første gang vi så merket på det, så merket tok høyst så mange. Merket med «≤» da det allerede var der første gang vi så kjøretøyet, tallet er da da vi startet å følge med på det.",
   "marked-unobserved": "Kjøretøyet var allerede merket første gang vi så det, ved {battles} kamper, det tok høyst så mange kamper.",

@@ -3,7 +3,7 @@
   "battles": "Batallas",
   "combined": "Combinado",
   "damage": "Daño medio",
-  "intro": "Los jugadores que obtuvieron tres marcas en {tank} en el menor número de batallas, de entre todos los jugadores con tres marcas que seguimos y que tienen al menos 100 batallas en {tank}. Las marcas se leen en el portal de Wargaming, por lo que un jugador que nadie ha visto aparece como ausente, no como alguien sin marca.",
+  "intro": "Los jugadores que obtuvieron tres marcas con {tank} en el menor número de batallas, por pocas que fueran. Las marcas se leen desde el portal de Wargaming, por lo que un jugador cuyas marcas aún no hemos leído aparece como ausente, más bien que sin marcas.",
   "marked": "Marcado en",
   "marked-tip": "Batallas en el vehículo cuando vimos la marca por primera vez, por lo que la marca tardó como máximo ese número. Se marca con «≤» cuando ya estaba allí la primera vez que vimos el vehículo, por lo que la cifra indica cuándo empezamos a seguirlo.",
   "marked-unobserved": "Ya tenía la marca la primera vez que vimos este vehículo, con {battles} batallas: tardó como máximo ese número.",

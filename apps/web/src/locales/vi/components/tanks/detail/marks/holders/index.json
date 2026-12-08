@@ -3,7 +3,7 @@
   "battles": "Số trận",
   "combined": "Kết hợp",
   "damage": "ST trung bình",
-  "intro": "Những người chơi đã kiếm được ba dấu trên xe tăng {tank} trong ít trận đấu nhất, xét trong tất cả những người giữ mà chúng tôi theo dõi có ít nhất 100 trận đấu trên xe đó. Các dấu được đọc từ cổng thông tin của Wargaming, vì vậy người chơi mà chưa ai tra cứu sẽ bị thiếu thay vì bị xem là không có dấu.",
+  "intro": "Những người chơi đã kiếm được 3 Marks trên {tank} với số trận đấu ít nhất, dù số trận đấu đó ít đến đâu. Các Dấu hiệu được đọc từ cổng thông tin của Wargaming, vì vậy người chơi mà chúng tôi chưa đọc Dấu hiệu sẽ bị thiếu dữ liệu thay vì được xem là không có Dấu hiệu.",
   "marked": "Có dấu sau",
   "marked-tip": "Số trận đấu trên xe tăng vào lần đầu chúng tôi thấy dấu trên xe đó, vì vậy dấu mất nhiều nhất là số trận đấu đó. Được đánh dấu “≤” khi dấu đã có ngay lần đầu chúng tôi thấy xe tăng đó, khi đó con số là thời điểm chúng tôi bắt đầu theo dõi xe.",
   "marked-unobserved": "Đã có dấu ngay lần đầu chúng tôi thấy xe tăng này, ở {battles} trận đấu, vì vậy dấu mất nhiều nhất là số trận đấu đó.",

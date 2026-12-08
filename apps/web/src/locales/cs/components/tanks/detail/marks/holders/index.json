@@ -3,7 +3,7 @@
   "battles": "Bitvy",
   "combined": "Kombinované",
   "damage": "Průměrné poškození",
-  "intro": "Hráči, kteří získali tři známky na tanku {tank} v nejmenším počtu bitev, mezi všemi držiteli, které sledujeme a kteří na něm mají alespoň 100 bitev. Známky lze přečíst na portálu Wargaming, takže hráč, kterého nikdo nevyhledal, chybí, nikoli že by neměl známku.",
+  "intro": "Hráči, kteří získali tři známky na tanku {tank} v nejmenším počtu bitev, ať jich zabralo jakkoli málo. Známky se čtou z portálu Wargamingu, takže hráč, čí známky jsme dosud nepřečetli, spíše chybí, než že by neměl známky.",
   "marked": "Získáno v",
   "marked-tip": "Bitvy na vozidle při prvním zaznamenání známky, takže její získání zabralo nejvýše tento počet bitev. Označeno „≤“, pokud tam známka již byla při prvním spatření vozidla, údaj pak označuje, kdy jsme ho začali sledovat.",
   "marked-unobserved": "Známka již byla na vozidle při prvním spatření, počet bitev: {battles}. Získání zabralo nejvýše tolik.",

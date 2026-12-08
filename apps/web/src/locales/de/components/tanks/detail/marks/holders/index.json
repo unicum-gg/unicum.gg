@@ -3,7 +3,7 @@
   "battles": "Gefechte",
   "combined": "Kombiniert",
   "damage": "Durchschnittsschaden",
-  "intro": "Die Spieler, die auf dem {tank} in den wenigsten Gefechten drei Marken verdient haben, unter allen von uns erfassten Spielern mit mindestens 100 Gefechten darauf. Die Marken werden aus dem portal von Wargaming gelesen, daher fehlt ein Spieler, den niemand angesehen hat, statt als ohne Marken zu gelten.",
+  "intro": "Die Spieler, die mit {tank} drei Zeichen in den wenigsten Gefechten verdient haben, so wenige sie auch benötigten. Die Zeichen werden aus dem Wargaming-Portal abgerufen, daher fehlt ein Spieler, dessen Zeichen wir noch nicht gelesen haben, statt als Spieler ohne Zeichen zu gelten.",
   "marked": "Markiert in",
   "marked-tip": "Gefechte auf dem Fahrzeug, als wir die Marke zum ersten Mal darauf gesehen haben, die Marke benötigte also höchstens so viele. Mit „≤“ markiert, wenn sie beim ersten Sehen des Fahrzeugs bereits vorhanden war: Die Zahl gibt dann an, wann wir mit der Erfassung begonnen haben.",
   "marked-unobserved": "Beim ersten Sehen dieses Fahrzeugs bereits markiert, bei {battles} Gefechten: Es benötigte höchstens so viele.",

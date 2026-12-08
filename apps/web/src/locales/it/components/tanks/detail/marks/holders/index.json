@@ -3,7 +3,7 @@
   "battles": "Battaglie",
   "combined": "Combinato",
   "damage": "Danno medio",
-  "intro": "I giocatori che hanno guadagnato tre marchi sul {tank} nel minor numero di battaglie, tra tutti i detentori che monitoriamo con almeno 100 battaglie su di esso. I marchi vengono letti dal portale di Wargaming, quindi un giocatore che nessuno ha visualizzato risulta assente, non privo di marchi.",
+  "intro": "I giocatori che hanno guadagnato tre marchi giocando con {tank} nel minor numero di battaglie possibile, per quanto poche ne abbiano richieste. I Marchi d’eccellenza vengono letti dal portale di Wargaming, quindi un giocatore i cui marchi non abbiamo ancora letto risulta assente, non privo di marchi.",
   "marked": "Segnato in",
   "marked-tip": "Battaglie sul veicolo quando abbiamo visto per la prima volta il marchio su di esso, quindi il marchio ha richiesto al massimo quel numero di battaglie. Contrassegnato con «≤» quando il marchio era già presente la prima volta che abbiamo visto il veicolo, il dato indica quindi quando abbiamo iniziato a monitorarlo.",
   "marked-unobserved": "Il veicolo aveva già il marchio la prima volta che lo abbiamo visto, a {battles} battaglie, quindi il marchio ha richiesto al massimo quel numero di battaglie.",

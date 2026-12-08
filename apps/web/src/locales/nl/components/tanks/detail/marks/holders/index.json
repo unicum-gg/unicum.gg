@@ -3,7 +3,7 @@
   "battles": "Gevechten",
   "combined": "Gecombineerd",
   "damage": "Gem. schade",
-  "intro": "De spelers die drie markeringen op {tank} in de minste gevechten hebben verdiend, van alle spelers die we bijhouden met minstens 100 gevechten ermee. Markeringen worden gelezen uit het portaal van Wargaming, dus een speler die niemand heeft bekeken ontbreekt in plaats van ongemarkeerd te zijn.",
+  "intro": "De spelers die drie Markeringen op {tank} in de minste gevechten hebben verdiend, hoe weinig gevechten het er ook waren. Markeringen worden uit het portaal van Wargaming gelezen, dus een speler wiens Markeringen we nog niet hebben gelezen, ontbreekt en is niet als speler zonder Markeringen aangeduid.",
   "marked": "Gemarkeerd in",
   "marked-tip": "Gevechten met het voertuig toen we de markering er voor het eerst op zagen, dus de markering duurde maximaal zo lang. Gemarkeerd met “≤” toen de markering er al was toen we het voertuig voor het eerst zagen. De figuur geeft dan aan wanneer we het zijn gaan bijhouden.",
   "marked-unobserved": "Al gemarkeerd toen we dit voertuig voor het eerst zagen, na {battles} gevechten. Het duurde maximaal zo lang.",

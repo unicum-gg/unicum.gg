@@ -3,7 +3,7 @@
   "battles": "Batailles",
   "combined": "Combiné",
   "damage": "Dégâts moyens",
-  "intro": "Les joueurs qui ont obtenu trois marques du {tank} en participant au moins de batailles, parmi tous les détenteurs que nous suivons et qui totalisent au moins 100 batailles avec ce char. Les marques proviennent du portail de Wargaming. Un joueur que personne n’a recherché est donc absent, plutôt que considéré comme sans marque.",
+  "intro": "Les joueurs qui ont gagné trois marques du {tank} en participant au plus petit nombre de batailles, quel que soit le faible nombre de batailles auxquelles ils ont participé. Les marques sont lues depuis le portail de Wargaming, donc un joueur dont nous n’avons pas encore lu les marques est absent, et non dépourvu de marques.",
   "marked": "Marqué en",
   "marked-tip": "Nombre de batailles avec le véhicule lorsque nous avons vu la marque pour la première fois, la marque a donc nécessité au plus ce nombre de batailles. La mention « ≤ » indique que la marque était déjà présente lors de notre première observation du véhicule. Le chiffre correspond alors au moment où nous avons commencé à le suivre.",
   "marked-unobserved": "Déjà marqué lors de notre première observation de ce véhicule, après {battles} batailles. Il en a fallu au plus autant.",

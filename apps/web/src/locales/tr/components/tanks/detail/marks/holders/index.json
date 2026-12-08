@@ -3,7 +3,7 @@
   "battles": "Savaşlar",
   "combined": "Birleşik",
   "damage": "Ort. hasar",
-  "intro": "Wargaming portalından okunan işaretlere göre, takip ettiğimiz ve üzerinde en az 100 savaş bulunan tüm araçlar arasında {tank} üzerinde üç işareti en az savaşta kazanan oyuncular. Kimsenin incelemediği bir oyuncu işaretsiz değil, listede eksik görünür.",
+  "intro": "{tank} üzerinde üç işaret kazanan oyuncular arasında, kaç savaşta kazanmış olurlarsa olsunlar, bunu en az savaşta yapanlar. İşaretler Wargaming’in portalından okunur, bu nedenle işaretlerini henüz okumadığımız oyuncu işaretsiz değil, eksik olarak kabul edilir.",
   "marked": "İşaretlendiği savaşlar",
   "marked-tip": "İşareti araç üzerinde ilk gördüğümüz zamandaki savaş sayısı, yani işaret en fazla bu kadar savaş aldı. Araçta işaret ilk gördüğümüzde zaten varsa “≤” olarak işaretlenir. Bu durumda sayı, aracı takip etmeye başladığımız zamanı gösterir.",
   "marked-unobserved": "Bu aracı ilk gördüğümüzde zaten işaretliydi, {battles} savaşta. En fazla bu kadar savaş aldı.",

@@ -3,7 +3,7 @@
   "battles": "Bitwy",
   "combined": "Łącznie",
   "damage": "Średnie uszkodzenia",
-  "intro": "Gracze, którzy zdobyli trzy odznaki na czołgu {tank} w najmniejszej liczbie bitew, spośród wszystkich posiadaczy, których śledzimy i którzy rozegrali nim co najmniej 100 bitew. Odznaki pochodzą z portalu Wargaming, więc gracz, którego nikt nie wyszukał, jest pomijany, a nie oznaczany jako nieposiadający odznaki.",
+  "intro": "Gracze, którzy zdobyli trzy odznaki podczas gry czołgiem {tank} w najmniejszej liczbie bitew, bez względu na to, ile bitew im to zajęło. Odznaki są odczytywane z portalu Wargaming, więc jeśli nie odczytaliśmy jeszcze odznak gracza, brakuje go na liście, a nie oznacza to, że nie ma odznak.",
   "marked": "Zdobyto w",
   "marked-tip": "Bitwy na pojeździe w chwili, gdy po raz pierwszy zobaczyliśmy na nim odznakę, więc jej zdobycie zajęło co najwyżej tyle bitew. Oznaczono „≤”, gdy odznaka była już na pojeździe, gdy zobaczyliśmy go po raz pierwszy. Liczba oznacza wtedy moment rozpoczęcia śledzenia pojazdu.",
   "marked-unobserved": "Odznaka była już zdobyta, gdy po raz pierwszy zobaczyliśmy ten pojazd, po {battles} bitwach. Jej zdobycie zajęło co najwyżej tyle.",

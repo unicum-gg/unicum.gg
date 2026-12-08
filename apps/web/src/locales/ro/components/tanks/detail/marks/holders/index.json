@@ -3,7 +3,7 @@
   "battles": "Lupte",
   "combined": "Combinat",
   "damage": "Daune medii",
-  "intro": "Jucătorii care au câștigat trei semne pentru {tank} în cele mai puține bătălii, dintre toți deținătorii pe care îi urmărim cu cel puțin 100 de bătălii pe acesta. Semnele sunt citite din portalul Wargaming, așa că un jucător pe care nimeni nu l-a vizualizat lipsește, nu este considerat fără semne.",
+  "intro": "Jucătorii care au câștigat 3 Marks cu {tank} în cele mai puține bătălii, indiferent cât de puține au necesitat. Semnele de excelență sunt citite din portalul Wargaming, așa că un jucător ale cărui semne de excelență nu le-am citit încă este considerat lipsă, nu fără semne.",
   "marked": "Marcat în",
   "marked-tip": "Bătăliile pe vehicul la prima dată când am văzut semnul pe acesta, deci semnul a necesitat cel mult atâtea. Marcat cu „≤” când semnul era deja acolo la prima dată când am văzut vehiculul, cifra reprezintă momentul în care am început să îl urmărim.",
   "marked-unobserved": "Deja marcat când am văzut prima dată acest vehicul, după {battles} bătălii, a necesitat cel mult atâtea.",

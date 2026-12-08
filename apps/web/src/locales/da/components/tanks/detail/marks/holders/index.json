@@ -3,7 +3,7 @@
   "battles": "Kampe",
   "combined": "Kombineret",
   "damage": "Gns. skade",
-  "intro": "De spillere, der optjente tre mærker på {tank} i færrest kampe, blandt alle spillere, vi følger, med mindst 100 kampe på køretøjet. Mærkerne læses fra Wargamings portal, så en spiller, som ingen har set, mangler i stedet for at være uden mærker.",
+  "intro": "De spillere, der optjente tre mærker på {tank} i færrest kampe, uanset hvor få de tog. Mærker læses fra Wargamings portal, så en spiller, hvis mærker vi endnu ikke har læst, mangler snarere end at være uden mærker.",
   "marked": "Mærket efter",
   "marked-tip": "Kampe på køretøjet første gang, vi så mærket på det, så mærket tog højst så mange. Markeret med “≤”, når det allerede var der første gang, vi så køretøjet, tallet er så, da vi begyndte at følge det.",
   "marked-unobserved": "Allerede mærket første gang, vi så dette køretøj, efter {battles} kampe: det tog højst så mange.",

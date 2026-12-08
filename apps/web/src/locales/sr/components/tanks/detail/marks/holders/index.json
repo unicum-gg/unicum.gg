@@ -3,7 +3,7 @@
   "battles": "Borbi",
   "combined": "Kombinovano",
   "damage": "Prosečna šteta",
-  "intro": "Igrači koji su zaradili tri ознаке na {tank} za najmanji broj bitke, među svim igračima koje pratimo sa najmanje 100 bitke na njemu. Ознаке se preuzimaju sa portala kompanije Wargaming, pa igrač koga niko nije pregledao nedostaje, umesto da bude prikazan bez oznake.",
+  "intro": "Igrači kojima su зарађене три ознаке на {tank} у najmanjem broju bitaka, bez obzira na to koliko ih je trebalo. Ознаке се preuzimaju sa Wargaming portala, pa igrač чији подаци о ознакама još nisu u statusu „прочитано“ nedostaje, radije nego da se vodi kao igrač bez oznaka.",
   "marked": "Označeno u",
   "marked-tip": "Bitke na vozilu kada smo prvi put videli ознаку na njemu, pa je za nju trebalo najviše toliko. Oznaka je prikazana kao „≤” kada je već postojala pri prvom viđenju vozila, a broj predstavlja trenutak kada smo počeli da je pratimo.",
   "marked-unobserved": "Već je imalo ознаку kada smo prvi put videli ovo vozilo, pri {battles} bitke, trebalo je najviše toliko.",

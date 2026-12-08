@@ -3,7 +3,7 @@
   "battles": "Mūšiai",
   "combined": "Kombinuotas",
   "damage": "Vid. žala",
-  "intro": "Žaidėjai, kurie uždirbo tris meistriškumo ženklus su {tank} per mažiausią mūšių skaičių, tarp visų mūsų stebimų turėtojų, turinčių su juo bent 100 mūšių. Ženklai nuskaitomi iš Wargaming portalo, todėl žaidėjas, kurio niekas neperžiūrėjo, nerodomas, o ne laikomas neturinčiu ženklo.",
+  "intro": "Žaidėjai, uždirbę tris Meistriškumo ženklus su {tank} per mažiausiai mūšių, kad ir kiek jų užėmė. Ženklai skaitomi iš Wargaming portalo, todėl žaidėjas, kieno ženklų dar nesame perskaitę, laikomas trūkstamu, veikiau nei nepažymėtu.",
   "marked": "Pažymėta per",
   "marked-tip": "Mūšiai su transporto priemone, kai pirmą kartą joje pamatėme ženklą, todėl ženklui pasiekti prireikė ne daugiau tiek mūšių. „≤“ rodoma, kai pirmą kartą pamatę transporto priemonę ženklą joje jau matėme, tokiu atveju šis skaičius nurodo, kada pradėjome ją sekti.",
   "marked-unobserved": "Pirmą kartą pamatę šią transporto priemonę, ženklą joje jau matėme po {battles} mūšių, todėl jam pasiekti prireikė ne daugiau tiek.",

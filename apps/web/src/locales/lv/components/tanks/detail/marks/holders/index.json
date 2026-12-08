@@ -3,7 +3,7 @@
   "battles": "Kaujas",
   "combined": "Kombinēts",
   "damage": "Vidējais bojājums",
-  "intro": "Spēlētāji, kuri nopelnīja trīs atzīmes uz {tank} vismazākajā kauju skaitā, starp visiem mūsu izsekotajiem trīs atzīmju turētājiem, kuriem ar to ir vismaz 100 kaujas. Atzīmes tiek lasītas no Wargaming portāla, tāpēc spēlētājs, kura profils nav skatīts, tiek izlaists, nevis uzskatīts par tādu, kuram atzīmju nav.",
+  "intro": "Spēlētāji, kuri nopelnīja trīs atzīmes par {tank} vismazākajā kauju skaitā, neatkarīgi no tā, cik maz kauju viņi saņēma. Atzīmes tiek nolasītas no Wargaming portāla, tāpēc spēlētājs, kura atzīmes vēl neesam nolasījuši, ir drīzāk iztrūkstošs nekā neatzīmēts.",
   "marked": "Iegūts pēc",
   "marked-tip": "Kauju skaits ar transportlīdzekli, kad pirmo reizi redzējām uz tā atzīmi, tātad atzīme tika saņemta ne vairāk kā tik kaujās. Atzīmēts ar “≤”, ja pirmajā reizē, kad redzējām transportlīdzekli, atzīme uz tā jau bija. Šis skaitlis tad norāda, kad sākām to izsekot.",
   "marked-unobserved": "Pirmajā reizē, kad redzējām šo transportlīdzekli, atzīme jau bija iegūta pēc {battles} kaujām, tāpēc tās iegūšanai bija nepieciešamas ne vairāk kā tik kaujas.",

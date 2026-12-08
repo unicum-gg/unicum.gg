@@ -3,7 +3,7 @@
   "battles": "Mga labanan",
   "combined": "Pinagsama",
   "damage": "Avg. pinsala",
-  "intro": "Ang mga manlalarong kumita ng tatlong marka sa {tank} sa pinakamakaunting mga laban, sa lahat ng may hawak na nasa aming kadena na may hindi bababa sa 100 mga laban dito. Binabasa ang mga marka mula sa portal ng Wargaming, kaya nawawala ang manlalarong hindi tiningnan ng sinuman sa halip na walang marka.",
+  "intro": "Ang mga manlalaro na kumita ng tatlong marka sa {tank} sa pinakakaunting mga laban, gaano man kakaunti ang kinuha nila. Binabasa ang mga marka mula sa portal ng Wargaming, kaya ang manlalaro na ang mga marka ay hindi pa namin nababasa ay nawawala sa halip na walang marka.",
   "marked": "Minarkahan sa",
   "marked-tip": "Mga laban sa sasakyan noong unang beses naming nakita ang marka rito, kaya hanggang ganoon lamang karami ang kinuha ng marka. Minarkahan ng “≤” kapag naroon na ito noong unang beses naming nakita ang sasakyan, ang bilang ay kung kailan namin sinimulang ilagay ito sa kadena.",
   "marked-unobserved": "May marka na noong unang beses naming nakita ang sasakyang ito, sa {battles} mga laban, hanggang ganoon lamang karami ang kinuha.",

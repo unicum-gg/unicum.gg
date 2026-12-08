@@ -3,7 +3,7 @@
   "battles": "Taisteluita",
   "combined": "Yhdistetty",
   "damage": "Keskim. vahinko",
-  "intro": "Pelaajat, jotka ansaitsivat kolme merkkiä vähimmillä taisteluilla panssarivaunulla nimeltä {tank}, kaikista seuraamistamme pelaajista, joilla on se hallussaan ja joilla on sillä vähintään 100 taistelua. Merkit luetaan Wargamingin portaalista, joten pelaaja, jota kukaan ei ole katsonut, puuttuu listalta eikä ole merkitsemätön.",
+  "intro": "Pelaajat, jotka ansaitsivat panssarivaunulla {tank} kolme merkkiä vähimmillä taisteluilla, vaikka taisteluita olisi ollut kuinka vähän tahansa. Merkit luetaan Wargamingin portaalista, joten pelaaja, jonka merkkejä ei ole vielä luettu, käsitellään pikemminkin puuttuvana kuin merkitsemättömänä.",
   "marked": "Merkitty taisteluissa",
   "marked-tip": "Taistelut ajoneuvolla ensimmäisellä kerralla, kun näimme merkin siinä, joten merkin saamiseen vei enintään tuo määrä. Merkintä on ”≤”, kun merkki oli jo siinä ensimmäisellä kerralla, kun näimme ajoneuvon. Luku kertoo silloin, milloin aloitimme sen seuraamisen.",
   "marked-unobserved": "Merkki oli jo tässä ajoneuvossa, kun näimme sen ensimmäisen kerran, taistelumäärän ollessa {battles}. Sen saamiseen vei enintään tuo määrä.",
