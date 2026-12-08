@@ -51,9 +51,23 @@ export async function GET(
   req: Request,
   { params }: { params: Promise<{ hash: string }> },
 ): Promise<Response> {
-  const home = new URL("/", env.NEXT_PUBLIC_APP_URL);
+  // Every ending lands on the same page, and the page says which ending it
+  // was. Until now they all redirected to the home page, so a player could
+  // not tell a link that worked from one that was refused.
+  //
+  // `/connect/done` exactly, with no language prefix: the game's built-in
+  // browser refuses our domain unless Cloudflare lets the path through, and
+  // the rule that does matches `/connect/` by prefix. `/fr/connect/done`
+  // would be challenged, and the sign-in would end on "Just a moment..."
+  // inside the player's garage.
+  function done(state: string, name?: string | null): Response {
+    const url = new URL("/connect/done", env.NEXT_PUBLIC_APP_URL);
+    url.searchParams.set("state", state);
+    if (name) url.searchParams.set("name", name);
+    return NextResponse.redirect(url);
+  }
   const { hash } = await params;
-  if (!GAME_TOKEN_HASH.test(hash)) return NextResponse.redirect(home);
+  if (!GAME_TOKEN_HASH.test(hash)) return done("error");
   const query = new URL(req.url).searchParams;
   const withTwitch = query.get("twitch") !== "0";
   const asked = query.get("region") ?? "";
@@ -81,7 +95,9 @@ export async function GET(
     session?.user && gameAccount
       ? (await wargamingAccountOf(session.user.id)) !== gameAccount
       : false;
-  if (wrongAccount && again) return NextResponse.redirect(home);
+  if (wrongAccount && again) {
+    return done("wrong-account", session?.user?.name);
+  }
   if (!session?.user || !fresh || wrongAccount) {
     const callbackURL = resume(wrongAccount || again);
     return (
@@ -93,13 +109,13 @@ export async function GET(
   }
 
   const linked = await linkGameClient(hash, session.user.id);
-  if (linked !== GameLinkResult.Linked) return NextResponse.redirect(home);
+  if (linked !== GameLinkResult.Linked) return done("taken");
 
   if (
     !withTwitch ||
     (await twitchChatAccess(session.user.id)) === TwitchChatAccess.Ready
   ) {
-    return NextResponse.redirect(home);
+    return done("linked", session.user.name);
   }
 
   // Link Twitch, or link it again to grant the chat scope: Better Auth updates
@@ -113,12 +129,12 @@ export async function GET(
       asResponse: true,
     });
   } catch {
-    return NextResponse.redirect(home);
+    return done("twitch", session.user.name);
   }
   const { url } = (await linkResponse.json().catch(() => ({}))) as {
     url?: string;
   };
-  if (!url) return NextResponse.redirect(home);
+  if (!url) return done("twitch", session.user.name);
   const res = NextResponse.redirect(url);
   const setCookies = (
     linkResponse.headers as Headers & { getSetCookie?: () => string[] }
