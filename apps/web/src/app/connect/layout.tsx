@@ -27,7 +27,11 @@ export const metadata: Metadata = {
  */
 export default function ConnectLayout({ children }: { children: ReactNode }) {
   return (
-    <Document locale={DEFAULT_LOCALE} askCookieConsent={false}>
+    <Document
+      locale={DEFAULT_LOCALE}
+      askCookieConsent={false}
+      seasonal={false}
+    >
       {children}
     </Document>
   );

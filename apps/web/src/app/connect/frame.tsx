@@ -29,7 +29,7 @@ export function ConnectFrame({ children }: { children: ReactNode }) {
         </span>
       </header>
 
-      <main className="flex flex-1 items-center px-7 py-10">
+      <main className="flex flex-1 items-center justify-center px-7 py-10">
         <div className="w-full max-w-[40rem]">{children}</div>
       </main>
 
