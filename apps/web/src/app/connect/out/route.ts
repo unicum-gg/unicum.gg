@@ -22,6 +22,15 @@ import { env } from "@unicum.gg/shared";
 const DESTINATIONS: Record<string, string> = {
   discord: "https://discord.gg/Hqbfb8YPbU",
   support: "https://unicum.gg/support",
+  // The door. Inside the game this is never followed: the mod sees the same
+  // prefix, takes the window away and the player is back in their garage.
+  // The window has no close button of its own any more, because the link is
+  // not optional, so this is the only way out of it and it has to be a link
+  // like the others rather than something the page can do by itself.
+  //
+  // Read in an ordinary browser -- the Twitch half of the link ends there --
+  // there is no window to close, so it goes where a finished sign-in should.
+  close: "https://unicum.gg/",
 };
 
 export const dynamic = "force-dynamic";
