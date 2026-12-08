@@ -8,7 +8,7 @@ import { RatingMetricRoot } from "@/components/rating-metric-root";
 import { SiteHeader } from "@/components/sidebar/header";
 import { SiteSidebar } from "@/components/sidebar";
 import { isFeedbackEnabled } from "@/services/discord/feedback";
-import { unicum } from "@/services/sdk";
+import { getGlossaryAnchorPayload } from "@/services/glossary";
 import { DEFAULT_LOCALE } from "@/lib/translations";
 
 const NO_ANCHORS: GlossaryAnchorPayload = {
@@ -32,25 +32,37 @@ export async function SiteChrome({
   /** The route's own segment, so the tooltips read the reader's glossary. */
   locale?: string;
 }>) {
-  // Loaded for the whole group rather than per section. It is ~15 KB of JSON
-  // (4 KB on the wire) on every page, including the ones that name no term
-  // today, and that is the deliberate trade: the anchors are transverse by
-  // design, so a table gets its tooltips by someone writing a definition, not
-  // by remembering to add a provider above it. `glossary-coverage.ts` prints
-  // the payload size so the trade stays visible if it grows.
+  // Loaded for the whole group rather than per section, including on the pages
+  // that name no term today, and that is the deliberate trade: the anchors are
+  // transverse by design, so a table gets its tooltips by someone writing a
+  // definition, not by remembering to add a provider above it.
+  // `glossary-coverage.ts` prints the payload size so the trade stays visible
+  // if it grows.
+  //
+  // **Read in process rather than over the API, which is the one exception the
+  // SDK rule has to make here.** Every page of the site renders this layout, so
+  // the loopback fetch the rest of the front is built on was being paid 24.7
+  // times a second against production (37,040 calls over 25 minutes, measured
+  // 2026-12-08), each one a real HTTP round trip onto our own listener plus a
+  // `JSON.parse` of 21 KB, on a web process that was 15% idle at the time. What
+  // it bought was nothing: `getGlossaryAnchorPayload` is pure, is already
+  // memoized per locale in that same process, and reads the generated glossary
+  // modules and the locale dictionaries, so it touches neither the database nor
+  // Wargaming, which is what the rule exists to keep out of a page. The
+  // endpoint stays, since the browser and the public API both read it; what
+  // goes is the site asking itself for a function it is holding.
   //
   // Caught here rather than left to `buildSafe`, which only swallows during
   // `next build` and propagates at runtime by design. This is the layout of
-  // every page in the group, so an endpoint hiccup would take the whole site
-  // down for a decorative payload: the tooltips are what a failure may cost,
-  // and nothing else.
-  const anchors = await unicum.glossary
-    .anchors(locale ?? DEFAULT_LOCALE)
-    .then((payload) => payload as GlossaryAnchorPayload)
-    .catch((error: unknown) => {
-      console.warn("[glossary] anchors unavailable, tooltips disabled:", error);
-      return NO_ANCHORS;
-    });
+  // every page in the group, so a glossary that fails to load would take the
+  // whole site down for a decorative payload: the tooltips are what a failure
+  // may cost, and nothing else.
+  const anchors = await getGlossaryAnchorPayload(
+    locale ?? DEFAULT_LOCALE,
+  ).catch((error: unknown) => {
+    console.warn("[glossary] anchors unavailable, tooltips disabled:", error);
+    return NO_ANCHORS;
+  });
   // The page column runs the whole width the sidebar leaves. Its frame was drawn
   // for a centred column, with a rule down each side, and at full width the left
   // one doubled the sidebar's border and the right one boxed the page in. So the
