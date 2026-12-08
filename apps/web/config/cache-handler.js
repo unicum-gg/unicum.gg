@@ -134,6 +134,15 @@ const SECTION_BYTES =
   Number(process.env.NEXT_ISR_SECTION_BYTES) || 1_610_612_736; // 1.5 GiB
 const TAIL_BYTES = Number(process.env.NEXT_ISR_TAIL_BYTES) || 2_147_483_648; // 2 GiB
 const TIMEOUT_MS = 1_000;
+// How recently an entity page must have been asked for before its render is
+// written to the store, rather than only served (see `admitsTailWrite`). The
+// mark is one small key per candidate address with this as its TTL, so the
+// window sets both how generous the gate is and what the marks cost: fifteen
+// minutes is about 12,000 of them on the measured write rate, a few megabytes
+// against the 2 GiB the pages themselves were taking.
+const DOORKEEPER_PREFIX = `isr:${DEPLOY}:seen:`;
+const DOORKEEPER_SECONDS =
+  Number(process.env.NEXT_ISR_DOORKEEPER_SECONDS) || 900;
 
 // Prefer a DEDICATED Redis for the ISR cache, falling back to the shared one.
 //
@@ -155,6 +164,7 @@ const {
   ASSUMED_ENTRY_BYTES,
   lruSet,
   lruGet,
+  lruRefresh,
   lruDropTagged,
 } = require("./isr-hot-tier");
 
@@ -213,6 +223,8 @@ function withTimeout(promise) {
 
 const {
   isSectionKey,
+  isEntityPageKey,
+  admitsTailWrite,
   tierBytesKey,
   trimWrittenTier,
   sweepStaleNamespaces,
@@ -226,6 +238,8 @@ const TIER_CONTEXT = {
   sizes: SIZES,
   maxKeys: MAX_REDIS_KEYS,
   ttl: TTL_SECONDS,
+  doorkeeper: DOORKEEPER_PREFIX,
+  doorkeeperSeconds: DOORKEEPER_SECONDS,
   budgets: new Map([
     [SECTION_INDEX, SECTION_BYTES],
     [TAIL_INDEX, TAIL_BYTES],
@@ -294,6 +308,23 @@ module.exports = class CacheHandler {
   async set(key, data, ctx) {
     const tags = (ctx && ctx.tags) || [];
     const entry = { value: data, lastModified: Date.now(), tags };
+    const index = indexFor(key);
+
+    // Asked BEFORE the serialisation, which is the cost the gate exists to
+    // avoid: 1.16 MB of `v8.serialize` inside the render process, measured
+    // 13.9 times a second. A refused page is still SERVED, from the render that
+    // just produced it, and still refreshes the hot tier where that tier
+    // already holds it: what is declined is only the place in the store.
+    if (
+      redis &&
+      ready &&
+      index === TAIL_INDEX &&
+      isEntityPageKey(key) &&
+      !(await admitsTailWrite(redis, TIER_CONTEXT, key))
+    ) {
+      lruRefresh(key, entry);
+      return;
+    }
 
     // Serialised BEFORE the hot tier sees it, because the buffer Redis needs is
     // also the only exact measure of what the entry costs, and the hot tier is
@@ -311,7 +342,6 @@ module.exports = class CacheHandler {
     lruSet(key, entry, buf ? buf.length : ASSUMED_ENTRY_BYTES);
     if (!buf) return; // no Redis, or unserialisable: the hot tier has it
     try {
-      const index = indexFor(key);
       const pipe = redis.pipeline();
       pipe.set(CACHE_PREFIX + key, buf, "EX", TTL_SECONDS);
       pipe.zadd(index, Date.now(), key);

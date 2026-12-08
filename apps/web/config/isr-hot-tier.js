@@ -81,6 +81,26 @@ function lruSet(key, entry, bytes) {
   }
 }
 
+/**
+ * Replace a held entry in place, and only if it is already held.
+ *
+ * What the admission gate needs so refusing a write cannot leave a stale page
+ * being served: a key the store declined may still be in THIS worker's heap
+ * from when it was admitted, and leaving the old copy there would have Next
+ * serve it and re-render behind it for the rest of the process's life. It
+ * never INSERTS, which is the other half of what the gate buys: an address
+ * walked once stops taking a share of a hot tier bounded at a tenth of the
+ * heap, where its hit rate is the tail's own.
+ *
+ * The held size is kept rather than re-measured: two renders of one page differ
+ * by bytes, and knowing the new size exactly would mean serialising the entry,
+ * which is what was just declined.
+ */
+function lruRefresh(key, entry) {
+  const held = lru.get(key);
+  if (held) held.entry = entry;
+}
+
 /** The hot-tier entry for a key, or null. */
 function lruGet(key) {
   const held = lru.get(key);
@@ -109,5 +129,6 @@ module.exports = {
   ASSUMED_ENTRY_BYTES,
   lruSet,
   lruGet,
+  lruRefresh,
   lruDropTagged,
 };

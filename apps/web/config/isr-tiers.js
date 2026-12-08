@@ -24,7 +24,7 @@ try {
 const REGIONS = new Set(["eu", "na", "asia"]);
 
 /**
- * Whether a cache key is one of the pages a reader NAVIGATES BETWEEN.
+ * The page address a cache key names, or null when the key is not a page.
  *
  * The key is Next's own, `/route-cache/APP_PAGE/<hash>/$/<locale>/<path>`, so
  * the page's address is what follows `/$/` once the locale and an optional
@@ -34,21 +34,42 @@ const REGIONS = new Set(["eu", "na", "asia"]);
  * about the SHAPE of an address rather than about how many copies of it exist.
  *
  * Anything with no `/$/` at all is not a page (Next caches fetches and route
- * handlers under the same prefix), so it takes its chances with the long tail.
+ * handlers under the same prefix). Read once here so the two questions asked of
+ * a key below cannot come to disagree about how one is parsed.
  */
-function isSectionKey(key) {
+function pagePath(key) {
   const at = key.lastIndexOf("/$/");
-  if (at < 0) return false;
+  if (at < 0) return null;
   const segments = key.slice(at + 3).split("/");
   // The locale, which every PAGE carries. A root-level file route carries none
   // (`/$/icon.svg`), and dropping its only segment would leave the empty path,
   // which is the home page: a locale has no dot in it, so that is what tells
   // the two apart.
-  if (segments[0].includes(".")) return false;
+  if (segments[0].includes(".")) return null;
   segments.shift();
   if (REGIONS.has(segments[0])) segments.shift();
-  const path = segments.length ? `/${segments.join("/")}` : "/";
-  return SECTION_PATTERNS.has(path);
+  return segments.length ? `/${segments.join("/")}` : "/";
+}
+
+/** Whether a cache key is one of the pages a reader NAVIGATES BETWEEN. */
+function isSectionKey(key) {
+  const path = pagePath(key);
+  return path !== null && SECTION_PATTERNS.has(path);
+}
+
+/**
+ * Whether a cache key is a page of the unbounded population: a player, a clan,
+ * a vehicle, a tournament team, in one of 36 languages.
+ *
+ * Narrower than "not a section" on purpose, because the long tail holds two
+ * kinds of thing and only one of them is walked once. The other is Next's own
+ * fetch and route-handler cache (a key with no `/$/`), which is written once
+ * and read many times, the exact opposite profile, and `admitsTailWrite` must
+ * never gate it.
+ */
+function isEntityPageKey(key) {
+  const path = pagePath(key);
+  return path !== null && !SECTION_PATTERNS.has(path);
 }
 
 /** Where a tier's running byte total lives, beside the index it describes. */
@@ -203,6 +224,68 @@ async function anchorTierBytes(redis, index, total, held, ttl) {
 }
 
 /**
+ * Whether an entity page's render may be WRITTEN to the store, or only served.
+ *
+ * **The long tail was a write-only store, and that is measured rather than
+ * reasoned.** On 2026-12-08, with the fleet walking entity pages, its index
+ * held 1,500 entries for 1.70 GB, taking 13.9 writes a second at 1.16 MB each,
+ * so 16.1 MB/s. Read as last-access times, the WHOLE tier was 82 seconds old at
+ * its oldest and 45 on average: an entry written there survives about a minute
+ * and a half, against the 48 hours its own TTL gives it and the 24 hours the
+ * page tells the edge it is good for. For one of those writes ever to be served
+ * the same URL has to be asked twice inside that minute and a half, and the
+ * population is millions of addresses walked once each, so nearly none of them
+ * is. What the tier was buying was 16.1 MB/s of `v8.serialize` inside the render
+ * process, the same bytes again into each worker's in-heap hot tier, and 21
+ * deletions a second to make room, for pages nobody read.
+ *
+ * So a page earns its place on the SECOND ask rather than the first, which is
+ * the one signal that separates the two populations without naming either: a
+ * crawler's walk is distinct addresses, where a page somebody linked, or a
+ * profile a clan is reading, comes back. The section tier is untouched, since
+ * its whole point is that a reader clicking `/fr/clans` must not wait for a
+ * render.
+ *
+ * One round trip, and it answers two things at once because both have to hold.
+ * `SET NX` on a mark of its own is the doorkeeper: it reports whether this key
+ * had been asked for inside the window, and sets the mark if it had not, so
+ * nothing has to be released and a mark Redis evicts costs one more ask rather
+ * than a wrong answer. `EXISTS` on the entry is the other half, and it is not an
+ * optimisation: without it a key we ALREADY hold could have its background
+ * revalidation refused once its mark expired, which would leave the stale entry
+ * in the store to be served and re-rendered for the rest of its TTL. Holding a
+ * page is itself proof that it earned the place.
+ *
+ * Fails OPEN, like every other Redis op in this handler: a store that cannot be
+ * asked writes as it did before, so the gate can never cost a page.
+ */
+async function admitsTailWrite(redis, context, key) {
+  const { prefix, doorkeeper, doorkeeperSeconds } = context;
+  try {
+    const read = await redis
+      .pipeline()
+      .set(doorkeeper + key, 1, "EX", doorkeeperSeconds, "NX")
+      .exists(prefix + key)
+      .exec();
+    if (!read) return true;
+    const [[markError, marked], [, held]] = read;
+    // Refused on exactly ONE answer, the mark this call CREATED, which is the
+    // only proof that nobody had asked for this address inside the window.
+    // Everything else admits: a mark that was already there, a command that
+    // errored, a shape this does not recognise. Written as the positive test
+    // rather than as `marked === null` because that reads an unreachable store
+    // as a first ask, which is backwards: ioredis answers a failed pipeline
+    // command with `[error, undefined]`, so the narrow test refused every write
+    // for as long as Redis was down. Caught by the gate's own test, and it is
+    // the whole reason the branch is written this way round.
+    if (markError || marked !== "OK") return true;
+    return Number(held) === 1;
+  } catch {
+    return true;
+  }
+}
+
+/**
  * Drop every namespace that is not this build's.
  *
  * A namespace is a build fingerprint, so each deploy starts an empty keyspace
@@ -264,6 +347,8 @@ async function trimWrittenTier(redis, context, index) {
 
 module.exports = {
   isSectionKey,
+  isEntityPageKey,
+  admitsTailWrite,
   tierBytesKey,
   tierNeedsTrim,
   trimTier,
