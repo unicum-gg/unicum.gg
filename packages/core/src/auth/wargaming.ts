@@ -2,11 +2,18 @@ import * as z from "zod";
 import type { BetterAuthPlugin } from "better-auth";
 import { createAuthEndpoint } from "better-auth/api";
 import { setSessionCookie } from "better-auth/cookies";
-import { handleOAuthUserInfo } from "better-auth/oauth2";
-import { syncPlayerGarage } from "@unicum.gg/core/players/garage";
+import {
+  syncGarageInBackground,
+  upsertWargamingUser,
+  verifyWargamingLogin,
+} from "@unicum.gg/core/auth/wargaming-login";
+import {
+  GAME_TOKEN_HASH,
+  GameLinkResult,
+  linkGameClient,
+} from "@unicum.gg/core/game-link";
 import { isRegion } from "@unicum.gg/wargaming";
 import { wg } from "@unicum.gg/core/wargaming/client";
-import { resolveVerifiedNickname } from "@unicum.gg/core/auth/wargaming-nickname";
 import {
   AUTH_REGION_COOKIE,
   AUTH_REGION_COOKIE_MAX_AGE,
@@ -14,26 +21,29 @@ import {
   safePath,
 } from "@unicum.gg/shared";
 
-const PROVIDER_ID = "wargaming";
-
-// WG OpenID rejects any `redirect_uri` that carries a query string ("Bad
-// redirect_uri"), so the region and the post-login destination cannot ride
-// along in the callback URL. They travel in a short-lived signed cookie set at
-// sign-in instead, which doubles as the CSRF guard: the callback only proceeds
-// when it can read back a cookie that we signed. WG appends its own params
-// (status/access_token/account_id/nickname/expires_at) to the bare redirect_uri.
+// The sign-in keeps the region and the post-login destination out of the
+// `redirect_uri` and in a short-lived signed cookie instead, which doubles as
+// the CSRF guard: the callback only proceeds when it can read back a cookie
+// that we signed. WG appends its own params
+// (status/access_token/account_id/nickname/expires_at) to the redirect_uri.
 const STATE_COOKIE = "wargaming_state";
-
-// WG accounts are per-region and account_id only collides across regions, so we
-// key both the Better Auth user id and the linked account on `<region>-<id>`.
-// WG never returns an email, so we synthesise a stable, non-routable one and
-// mark it verified (the identity is asserted by WG's own login).
-function synthEmail(region: string, accountId: string): string {
-  return `${accountId}@${region}.wargaming.local`;
-}
 
 function appUrl(path: string): string {
   return path.startsWith("http") ? path : `${env.NEXT_PUBLIC_APP_URL}${path}`;
+}
+
+/**
+ * The page the mod's in-garage link ends on, whatever happened to it.
+ *
+ * It is the only screen the player reads inside their garage, so every
+ * ending names itself there rather than dropping them on the home page,
+ * which the game's browser would meet a challenge on anyway.
+ */
+function gameLinkDone(state: string, name?: string | null): string {
+  const url = new URL("/connect/done", env.NEXT_PUBLIC_APP_URL);
+  url.searchParams.set("state", state);
+  if (name) url.searchParams.set("name", name);
+  return url.toString();
 }
 
 /**
@@ -151,70 +161,14 @@ export function wargaming(): BetterAuthPlugin {
           if (!isRegion(region) || status !== "ok" || !access_token) {
             throw ctx.redirect(appUrl("/?auth=error"));
           }
-          // WG hands back `access_token`/`account_id` as PLAIN, unsigned query
-          // params (it isn't OIDC — nothing is signed), so a forged callback
-          // with someone else's account_id would otherwise mint their session.
-          // Verify the token with WG: `prolongate` only succeeds for a genuine
-          // token and echoes back the account_id it is actually bound to (plus
-          // a fresh token + expiry). Identity comes from THIS response, and a
-          // rejected token drops the login.
-          // Skip the shared rate limiter: this token check is interactive (the
-          // user is waiting on the callback to finish logging them in), so it
-          // must not queue behind background WG traffic like the crons do.
-          const verified = await wg
-            .region(region)
-            .api.wot.auth.prolongate(
-              { accessToken: access_token },
-              { skipRateLimit: true },
-            )
-            .catch(() => null);
+          const verified = await verifyWargamingLogin(region, access_token);
           if (!verified) throw ctx.redirect(appUrl("/?auth=error"));
-          const accountId = String(verified.account_id);
-          const uid = `${region}-${accountId}`;
-          // The display name, from the account id WG just confirmed the token
-          // is bound to. Null when neither WG nor our own table could name it,
-          // and the URL's own `nickname` is never the fallback for that.
-          const name = await resolveVerifiedNickname(region, verified.account_id);
-          const result = await handleOAuthUserInfo(ctx, {
-            userInfo: {
-              id: uid,
-              email: synthEmail(region, accountId),
-              name: name ?? `Player ${accountId}`,
-              emailVerified: true,
-            },
-            // Better Auth writes `name` only at signup unless told otherwise,
-            // so without this a player who renames in the game keeps the name
-            // they signed up under for good, which the top bar then links to:
-            // a nickname they no longer hold, and one a stranger may since
-            // have reclaimed. Gated on a resolved name so a WG blip refreshes
-            // nothing rather than overwriting a good stored name with the
-            // `Player <id>` placeholder below.
-            overrideUserInfo: name !== null,
-            account: {
-              providerId: PROVIDER_ID,
-              accountId: uid,
-              accessToken: verified.access_token,
-              accessTokenExpiresAt: new Date(verified.expires_at * 1000),
-            },
-            disableSignUp: false,
-          });
+          const result = await upsertWargamingUser(ctx, region, verified);
           if (result.error || !result.data) {
             throw ctx.redirect(appUrl("/?auth=error"));
           }
           await setSessionCookie(ctx, result.data);
-          // Read the garage with the token WG just confirmed, which is the one
-          // moment we are certain to hold a live one. Deliberately not awaited:
-          // this is a per-vehicle WG call whose retry budget runs to minutes,
-          // and the player is sitting on a redirect. A failure costs nothing
-          // (the profile keeps saying the garage is unverified) and the nightly
-          // pass picks the account up anyway.
-          void syncPlayerGarage({
-            region,
-            accountId: verified.account_id,
-            accessToken: verified.access_token,
-          }).catch((err) => {
-            console.error("[auth.wargaming] garage sync failed:", err);
-          });
+          syncGarageInBackground(region, verified);
           // Remember the region for the next login, now that WG has actually
           // authenticated it. Writing it when the player clicked a region in
           // the picker would record an attempt instead: someone who picks the
@@ -228,6 +182,82 @@ export function wargaming(): BetterAuthPlugin {
             sameSite: "lax",
           });
           throw ctx.redirect(appUrl(callbackURL));
+        },
+      ),
+
+      /**
+       * The same login, for the mod's in-garage account link.
+       *
+       * The game's own browser opens the domains Wargaming lists and
+       * refuses every other, ours included, so the mod cannot start the
+       * chain on our sign-in. It starts on Wargaming's, and
+       * `wot/auth/login/` hands the browser back to us already holding a
+       * token the player has just confirmed. Sending it through the sign-in
+       * above instead asked Wargaming a second time, and their SSO cookie is
+       * one-shot: the second trip could not be silent, so the player was
+       * made to confirm twice for one click. This reads the token it was
+       * handed.
+       *
+       * It mints NO session, on purpose. The cookie nonce that guards the
+       * callback above from login-CSRF has nowhere to live here, because
+       * the browser's first visit to our domain IS this callback. With no
+       * session there is nothing for a forged call to plant: it would link
+       * the caller's own client to the caller's own account, using a token
+       * only that account could have produced. The window is a one-shot
+       * surface that is read and closed, so it loses nothing by staying
+       * signed out.
+       */
+      wargamingGameLink: createAuthEndpoint(
+        "/callback/wargaming-game/:hash",
+        {
+          method: "GET",
+          // `account_id` and `nickname` ride along from WG unsigned and are
+          // deliberately not declared: identity comes from the verified
+          // token (see `auth/wargaming-login`). `account` below is OUR own
+          // parameter, the account the game client is logged in with.
+          query: z.object({
+            status: z.string().optional(),
+            access_token: z.string().optional(),
+            region: z.string().optional(),
+            account: z.string().optional(),
+          }),
+        },
+        async (ctx) => {
+          const hash = ctx.params.hash ?? "";
+          const region = ctx.query.region ?? "";
+          const { status, access_token, account } = ctx.query;
+          if (!GAME_TOKEN_HASH.test(hash) || !isRegion(region)) {
+            throw ctx.redirect(gameLinkDone("error"));
+          }
+          if (status !== "ok" || !access_token) {
+            throw ctx.redirect(gameLinkDone("error"));
+          }
+          const verified = await verifyWargamingLogin(region, access_token);
+          if (!verified) throw ctx.redirect(gameLinkDone("error"));
+          // The mod names the account the game is logged in with. A
+          // mismatch means Wargaming answered for a different one, and
+          // linking would tie this client to an account nobody is playing
+          // on it.
+          if (account && account !== String(verified.accountId)) {
+            throw ctx.redirect(gameLinkDone("wrong-account", verified.name));
+          }
+          const result = await upsertWargamingUser(ctx, region, verified);
+          if (result.error || !result.data) {
+            throw ctx.redirect(gameLinkDone("error"));
+          }
+          // Finding the account mints a session on the way, which is what
+          // the callback above hands to the browser. Nothing hands this
+          // one to anybody, so it is dropped rather than left in the table
+          // until it expires on its own.
+          await ctx.context.internalAdapter.deleteSession(
+            result.data.session.token,
+          );
+          const linked = await linkGameClient(hash, result.data.user.id);
+          if (linked !== GameLinkResult.Linked) {
+            throw ctx.redirect(gameLinkDone("taken"));
+          }
+          syncGarageInBackground(region, verified);
+          throw ctx.redirect(gameLinkDone("linked", verified.name));
         },
       ),
     },
