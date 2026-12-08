@@ -32,7 +32,7 @@ async function TankMarksPage({
 }) {
   const { locale, region, slug } = await params;
   if (!isRegion(region)) notFound();
-  const [detail, holders] = await Promise.all([
+  const [detail, marked] = await Promise.all([
     loadTankTab(region, slug, TankDetailTab.Marks, locale),
     loadTankMarkHolders(region, slug),
   ]);
@@ -50,8 +50,8 @@ async function TankMarksPage({
       region={region}
       slug={detail.slug}
       tankName={detail.meta.name}
-      holders={holders}
-      threeMarkHolders={detail.serverStats?.moe3 ?? null}
+      holders={marked.holders}
+      threeMarkHolders={marked.threeMarkHolders}
     />
     </>
   );

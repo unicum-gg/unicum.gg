@@ -103,9 +103,8 @@ export function TankMarkHolders({
   slug: string;
   tankName: string;
   holders: TankMarkHolder[];
-  /** Every three-mark holder the nightly pass found, the count the
-   * thresholds above print; the table holds the fastest of them. */
-  threeMarkHolders: number | null;
+  /** Every three-mark holder we know of; the table holds the fastest. */
+  threeMarkHolders: number;
 }) {
   const { t } = useTranslation("components/tanks/detail/marks/holders/index");
   const { num } = useFormat();
@@ -156,21 +155,17 @@ export function TankMarkHolders({
         <PanelContent className="p-0">
           <p className="px-4 py-3 text-sm text-fd-muted-foreground">
             {t("intro", { tank: tankName })}{" "}
-            {/* Never fewer than the table shows: the count is the night's, a
-                holder read since then can already be listed. */}
-            {threeMarkHolders != null
-              ? t(
-                  shown === 0
-                    ? "summary-none"
-                    : shown < rows.length
-                      ? "summary-all"
-                      : "summary-fastest",
-                  {
-                    shown: num(INT).format(shown),
-                    total: num(INT).format(Math.max(threeMarkHolders, shown)),
-                  },
-                )
-              : null}
+            {t(
+              shown === 0
+                ? "summary-none"
+                : shown < rows.length
+                  ? "summary-all"
+                  : "summary-fastest",
+              {
+                shown: num(INT).format(shown),
+                total: num(INT).format(Math.max(threeMarkHolders, shown)),
+              },
+            )}
           </p>
           {/* The offer the ordering makes: every three-mark holder running
               the mod leads this list, so it sits right above them, telling the

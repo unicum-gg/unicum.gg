@@ -40,18 +40,22 @@ export async function loadTankDetail(region: Region, slug: string) {
 export async function loadTankMarkHolders(
   region: Region,
   slug: string,
-): Promise<TankMarkHolder[]> {
+): Promise<{ holders: TankMarkHolder[]; threeMarkHolders: number }> {
+  const none = { holders: [], threeMarkHolders: 0 };
   return buildSafe(async () => {
     try {
       const r = await unicum.region(region).tanks(slug).markHolders();
-      return r.holders as TankMarkHolder[];
+      return {
+        holders: r.holders as TankMarkHolder[],
+        threeMarkHolders: r.threeMarkHolders,
+      };
     } catch (error) {
       // The tab resolves the vehicle itself and 404s there; see the ratings
       // loader for why a 404 must not escape from here.
-      if (error instanceof UnicumError && error.status === 404) return [];
+      if (error instanceof UnicumError && error.status === 404) return none;
       throw error;
     }
-  }, []);
+  }, none);
 }
 
 export type TankDetail = NonNullable<

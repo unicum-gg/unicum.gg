@@ -18,6 +18,7 @@ import {
 import type { TankStats, TankStatsWithModes } from "@unicum.gg/core/wargaming/wot/tanks";
 import { writePlayerMarkCounts } from "./mark-counts";
 import { fetchPlayerMarksOnGun } from "./marks";
+import { storeMarkHolders } from "./mark-holders";
 import { bulkInsertTankSnapshots } from "./tanks";
 import { bulkUpsertTankModes } from "./tank-modes";
 import { upsertPlayerArchivedModes } from "./archived-modes";
@@ -633,6 +634,7 @@ export async function recordCurrentSnapshot(
     .returning();
 
   if (tanks.length > 0) {
+    let portalMarks: Map<number, number> | null = null;
     if (fetchMarks) {
       // A fresh snapshot means the player has played, so Marks of Excellence may
       // have moved — enrich from the portal (the public API doesn't expose them)
@@ -640,6 +642,7 @@ export async function recordCurrentSnapshot(
       // can't change without battles. Fail-open: no marks this cycle on a blip.
       const marks = await fetchPlayerMarksOnGun(region, info.account_id);
       if (marks.size > 0) {
+        portalMarks = marks;
         for (const t of tanks) {
           const m = marks.get(t.tank_id);
           if (m != null) t.marks_on_gun = m;
@@ -677,10 +680,16 @@ export async function recordCurrentSnapshot(
     // portal gives a count and gives it slowly, a page at a time and only when
     // somebody visits; the garage sweep gives the whole fleet at once, with
     // the percent the portal has never carried. Applied last so it wins.
-    await applyGarageMarks(region, info.account_id, tanks);
+    const fromGarage = await applyGarageMarks(region, info.account_id, tanks);
     await bulkInsertTankSnapshots(region, player.id, tanks);
     await bulkUpsertTankModes(region, player.id, tanks);
     await updatePlayerRatings(region, player.id, info, tanks);
+    await storeMarkHolders(
+      region,
+      { accountId: info.account_id, playerId: player.id },
+      portalMarks,
+      fromGarage,
+    );
   }
   // Off the same `account/info` this snapshot was built from, so it costs no
   // call: the five blocks come back whether or not anything asked for them.
@@ -775,7 +784,7 @@ export async function applyGarageMarks(
   region: Region,
   accountId: number,
   tanks: TankStats[],
-): Promise<void> {
+): Promise<number[]> {
   const loadouts = tankLoadoutsByRegion[region];
   const rows = await db
     .select({
@@ -785,16 +794,21 @@ export async function applyGarageMarks(
     })
     .from(loadouts)
     .where(eq(loadouts.accountId, accountId));
-  if (rows.length === 0) return;
+  if (rows.length === 0) return [];
   const byTank = new Map(rows.map((r) => [r.tankId, r]));
+  const marked: number[] = [];
   for (const tank of tanks) {
     const found = byTank.get(tank.tank_id);
     if (!found) continue;
     // Each value on its own: a client old enough to send a loadout without
     // marks must not blank a count the portal did manage to read.
-    if (found.marks != null) tank.marks_on_gun = found.marks;
+    if (found.marks != null) {
+      tank.marks_on_gun = found.marks;
+      if (found.marks > 0) marked.push(tank.tank_id);
+    }
     if (found.markPercent != null) tank.mark_percent = found.markPercent;
   }
+  return marked;
 }
 
 /**

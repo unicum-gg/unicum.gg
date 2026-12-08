@@ -1,15 +1,18 @@
-import { and, eq, isNotNull, sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import {
   MARKS_MIN_BATTLES,
   playerMarksByRegion,
   playersByRegion,
-  tankLoadoutsByRegion,
-  tankSnapshotsByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import type { Region } from "@unicum.gg/wargaming";
 import { bustPlayerDetailCache } from "./detail-cache";
 import { writePlayerMarkCounts } from "./mark-counts";
+import {
+  markedTanks,
+  patchLatestSnapshotMarks,
+  recordMarkHolders,
+} from "./mark-holders";
 import { fetchPlayerMarksOnGun } from "./marks";
 
 /**
@@ -227,54 +230,6 @@ export async function refreshPlayerMarks(
 
   const patched = await patchLatestSnapshotMarks(region, holder, marks);
   if (patched > 0) bustPlayerDetailCache(region, holder.nickname);
+  await recordMarkHolders(region, holder, markedTanks(marks));
   return true;
-}
-
-/**
- * Overwrite the marks on each vehicle's newest snapshot with what the portal
- * just said, where they differ.
- *
- * The newest row's value was usually carried forward by the bulk pipeline
- * (`carryForwardMarks`) rather than read, so replacing it with a reading is a
- * correction, not a rewrite of history. Newest is the highest battle count, the
- * same tie-break `carryForwardMarks` uses, and the lookup rides the table's
- * primary key `(player_id, tank_id, battles)`.
- *
- * Vehicles the mod reported from the garage are skipped: `applyGarageMarks`
- * ranks that reading above the portal's on every snapshot write, and this must
- * not undo it between two of them.
- */
-async function patchLatestSnapshotMarks(
-  region: Region,
-  holder: StaleMarkHolder,
-  marks: Map<number, number>,
-): Promise<number> {
-  const loadouts = tankLoadoutsByRegion[region];
-  const fromGarage = await db
-    .select({ tankId: loadouts.tankId })
-    .from(loadouts)
-    .where(
-      and(eq(loadouts.accountId, holder.accountId), isNotNull(loadouts.marks)),
-    );
-  const skip = new Set(fromGarage.map((r) => Number(r.tankId)));
-  const values = [...marks]
-    .filter(([tankId]) => !skip.has(tankId))
-    .map(([tankId, level]) => sql`(${tankId}::int, ${level}::int)`);
-  if (values.length === 0) return 0;
-
-  const snapshots = tankSnapshotsByRegion[region];
-  const updated = (await db.execute(sql`
-    UPDATE ${snapshots} AS s
-    SET marks_on_gun = v.marks
-    FROM (VALUES ${sql.join(values, sql`, `)}) AS v(tank_id, marks)
-    WHERE s.player_id = ${holder.playerId}
-      AND s.tank_id = v.tank_id
-      AND s.battles = (
-        SELECT MAX(x.battles) FROM ${snapshots} x
-        WHERE x.player_id = ${holder.playerId} AND x.tank_id = v.tank_id
-      )
-      AND s.marks_on_gun IS DISTINCT FROM v.marks
-    RETURNING s.tank_id
-  `)) as unknown as unknown[];
-  return updated.length;
 }

@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * Tank mark holders
- * @description The players holding Marks of Excellence on one vehicle. The three-mark holders running the unicum.gg mod lead, by their exact mark percentage. Then up to 500 per vehicle, the three-mark holders who took the fewest battles to earn it first and the two-mark and one-mark holders only where there are not enough of them to fill the list, ties broken on combined damage per battle (damage plus spotting and tracking assistance, what the marks are measured on), with their record on the vehicle. The battles are an upper bound read from the first snapshot already carrying the mark, and say whether we saw the mark land or found it already there. Ranked nightly over the players we track with at least 100 battles on it, the population the holder counts of the tank's server statistics are taken over; marks are read from the Wargaming portal, so a player nobody has looked up is absent rather than unmarked. 404 if the region's catalogue has no vehicle with this slug.
+ * @description The players holding Marks of Excellence on one vehicle. The three-mark holders running the unicum.gg mod lead, by their exact mark percentage. Then up to 500 per vehicle, the three-mark holders who took the fewest battles to earn it first and the two-mark and one-mark holders only where there are not enough of them to fill the list, ties broken on combined damage per battle (damage plus spotting and tracking assistance, what the marks are measured on), with their record on the vehicle. The battles are an upper bound read from the first snapshot already carrying the mark, and say whether we saw the mark land or found it already there. Every holder counts whatever their number of battles, and a mark is listed as soon as it is read; marks are read from the Wargaming portal, so a player whose marks we have not read yet is absent rather than unmarked. 404 if the region's catalogue has no vehicle with this slug.
  * @pathParams tankParams
  * @response TankMarkHolders
  * @tag Tanks
@@ -32,8 +32,8 @@ async function GET__perf(
   }
   const data = await getTankMarkHolders(region, row.identity.tankId);
   return jsonResponse(TankMarkHolders, data, {
-    // The ranking moves nightly; the mod's progress beside it moves with each
-    // garage upload, which ten minutes keeps close enough.
+    // A mark is listed the moment it is read, and the mod's progress moves
+    // with each garage upload: ten minutes keeps both close enough.
     headers: { "cache-control": "public, max-age=600" },
   });
 }

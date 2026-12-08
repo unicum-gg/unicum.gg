@@ -3,7 +3,7 @@
   "battles": "Battles",
   "combined": "Combined",
   "damage": "Avg dmg",
-  "intro": "The players who earned three marks on the {tank} in the fewest battles, over every holder we track with at least 100 battles on it. Marks are read from Wargaming’s portal, so a player nobody has looked up is missing rather than unmarked.",
+  "intro": "The players who earned three marks on the {tank} in the fewest battles, however few they took. Marks are read from Wargaming’s portal, so a player whose marks we have not read yet is missing rather than unmarked.",
   "marked": "Marked in",
   "marked-tip": "Battles on the vehicle the first time we saw the mark on it, so the mark took at most that many. Marked “≤” when it was already there the first time we saw the vehicle: the figure is then when we started tracking it.",
   "marked-unobserved": "Already marked the first time we saw this vehicle, at {battles} battles: it took at most that many.",

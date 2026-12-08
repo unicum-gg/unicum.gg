@@ -1708,7 +1708,7 @@ export interface paths {
         };
         /**
          * Tank mark holders
-         * @description The players holding Marks of Excellence on one vehicle. The three-mark holders running the unicum.gg mod lead, by their exact mark percentage. Then up to 500 per vehicle, the three-mark holders who took the fewest battles to earn it first and the two-mark and one-mark holders only where there are not enough of them to fill the list, ties broken on combined damage per battle (damage plus spotting and tracking assistance, what the marks are measured on), with their record on the vehicle. The battles are an upper bound read from the first snapshot already carrying the mark, and say whether we saw the mark land or found it already there. Ranked nightly over the players we track with at least 100 battles on it, the population the holder counts of the tank's server statistics are taken over; marks are read from the Wargaming portal, so a player nobody has looked up is absent rather than unmarked. 404 if the region's catalogue has no vehicle with this slug.
+         * @description The players holding Marks of Excellence on one vehicle. The three-mark holders running the unicum.gg mod lead, by their exact mark percentage. Then up to 500 per vehicle, the three-mark holders who took the fewest battles to earn it first and the two-mark and one-mark holders only where there are not enough of them to fill the list, ties broken on combined damage per battle (damage plus spotting and tracking assistance, what the marks are measured on), with their record on the vehicle. The battles are an upper bound read from the first snapshot already carrying the mark, and say whether we saw the mark land or found it already there. Every holder counts whatever their number of battles, and a mark is listed as soon as it is read; marks are read from the Wargaming portal, so a player whose marks we have not read yet is absent rather than unmarked. 404 if the region's catalogue has no vehicle with this slug.
          */
         get: operations["get-{region}-tanks-{slug}-mark-holders"];
         put?: never;
@@ -4403,6 +4403,8 @@ export interface components {
             tag: string;
             name: string;
             winrate?: number | null;
+            wnx_30d?: number | null;
+            battles_30d?: number | null;
             badges?: components["schemas"]["ClanRankBadge"][];
             tournament_wins?: number;
             tournament_featured_wins?: number;
@@ -9106,13 +9108,10 @@ export interface components {
             tournament_best_title: string | null;
         };
         TankMarkHolders: {
-            /** @description Up to 500 holders: first the three-mark holders running the unicum.gg mod, by mark_percent descending (every one of them, even past the 500 or under the 100-battle floor; their ratings are null), then the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list. */
+            /** @description Up to 500 holders, with no minimum number of battles: first the three-mark holders running the unicum.gg mod, by mark_percent descending (every one of them, even past the 500), then the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list. */
             holders: components["schemas"]["tankMarkHolder"][];
-            /**
-             * Format: date-time
-             * @description When the nightly pass last ranked them. Null before it has.
-             */
-            computedAt: Date | null;
+            /** @description Every player we know to hold three marks on the vehicle, listed or not. */
+            threeMarkHolders: number;
         };
         /** @description Where the account's own combined damage sits against the region's three Marks of Excellence bars on each vehicle: `combined` over `markN` is how much of that mark's bar the player's average covers, and 1 or more means it already clears it. A vehicle's entry is absent (null in every column) where no honest reading exists: below tier 5 (the game awards no marks there), under 25 battles on the vehicle, or when the region has no usable bars for it. This is an average against a published bar, never the game's own rolling-window progress, which is `moePercent`. The whole object is null when no vehicle in the garage has a comparison. */
         TankMarkReachColumns: {

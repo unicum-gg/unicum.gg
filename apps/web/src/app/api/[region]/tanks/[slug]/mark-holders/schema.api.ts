@@ -47,10 +47,11 @@ const tankMarkHolder = z.object({
 export const TankMarkHolders = z.object({
   holders: z.array(tankMarkHolder).meta({
     description:
-      "Up to 500 holders: first the three-mark holders running the unicum.gg mod, by mark_percent descending (every one of them, even past the 500 or under the 100-battle floor; their ratings are null), then the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list.",
+      "Up to 500 holders, with no minimum number of battles: first the three-mark holders running the unicum.gg mod, by mark_percent descending (every one of them, even past the 500), then the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list.",
   }),
-  computedAt: z.coerce.date().nullable().meta({
-    description: "When the nightly pass last ranked them. Null before it has.",
+  threeMarkHolders: z.number().int().meta({
+    description:
+      "Every player we know to hold three marks on the vehicle, listed or not.",
   }),
 });
 

@@ -1,15 +1,15 @@
-import { asc, eq, inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import {
   clansByRegion,
   playersByRegion,
   RegionCapability,
   regionHas,
-  topMarksByTankByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { resolvePlayerBadges } from "@unicum.gg/core/players/badges";
 import type { Region } from "@unicum.gg/wargaming";
 import { readModHolderRecords, readModMarks } from "./marks-mod";
+import { readRankedMarkHolders } from "./marks-ranked";
 
 export type TankMarkHolder = {
   rank: number;
@@ -45,61 +45,40 @@ export type TankMarkHolder = {
 
 export type TankMarkHolders = {
   holders: TankMarkHolder[];
-  computedAt: Date | null;
+  /** Every three-mark holder we know of on the vehicle, listed or not. */
+  threeMarkHolders: number;
 };
 
 /** The level whose mod users lead the list. */
 const FEATURED_LEVEL = 3;
 
 /**
- * The fastest holders on one vehicle, from the nightly ranking (see
- * `*_top_marks_by_tank`), with the crests and the mod's report attached.
+ * The fastest holders on one vehicle (see `*_tank_mark_holders`), with the
+ * crests and the mod's report attached.
  *
  * The three-mark holders running the mod lead, by their exact percentage:
- * three marks at 100% is the rarer feat, and only the mod can prove it. They
- * are ranked here rather than in the night's list because the percentage moves
- * with every battle, and a mod user the night left out (too slow, or under its
- * hundred-battle floor) is added from their own snapshots, so running the mod
- * always puts a three-mark holder on the page. The mod's own mark count also
- * outranks the portal's, as it does everywhere else.
+ * three marks at 100% is the rarer feat, and only the mod can prove it. A mod
+ * user whose mark has not reached the holders table yet (the garage upload
+ * lands before the next snapshot write) is added from their own snapshots, so
+ * running the mod always puts a three-mark holder on the page. The mod's own
+ * mark count also outranks the portal's, as it does everywhere else.
  */
 export async function getTankMarkHolders(
   region: Region,
   tankId: number,
 ): Promise<TankMarkHolders> {
-  // No players served means no nightly walk, so no relation to read.
+  // No players served means no marks read, so nobody to list.
   if (!regionHas(region, RegionCapability.Players)) {
-    return { holders: [], computedAt: null };
+    return { holders: [], threeMarkHolders: 0 };
   }
-  const table = topMarksByTankByRegion[region];
-  const [stored, mod] = await Promise.all([
-    db
-      .select({
-        accountId: table.accountId,
-        nickname: table.nickname,
-        marks: table.marks,
-        rank: table.rank,
-        battles: table.battles,
-        avgDamage: table.avgDamage,
-        avgAssist: table.avgAssist,
-        winrate: table.winrate,
-        wn7: table.wn7,
-        wn8: table.wn8,
-        wnx: table.wnx,
-        markedBy: table.markedBy,
-        markObserved: table.markObserved,
-        computedAt: table.computedAt,
-      })
-      .from(table)
-      .where(eq(table.tankId, tankId))
-      .orderBy(asc(table.rank)),
+  const [ranked, mod] = await Promise.all([
+    readRankedMarkHolders(region, tankId),
     readModMarks(region, tankId),
   ]);
+  const stored = ranked.holders;
 
-  type Row = Omit<(typeof stored)[number], "computedAt" | "rank"> & {
-    percent: number | null;
-  };
-  const rows: Row[] = stored.map(({ computedAt: _, rank: __, ...r }) => {
+  type Row = (typeof stored)[number] & { percent: number | null };
+  const rows: Row[] = stored.map((r) => {
     const m = mod.get(r.accountId);
     return {
       ...r,
@@ -121,17 +100,16 @@ export async function getTankMarkHolders(
     rows.push({
       ...r,
       marks: FEATURED_LEVEL,
-      // Ratings are computed by the walk; one read here would need the whole
-      // expected-value context for a handful of rows, so the cells stay empty.
+      // A handful of rows at most, read outside the ranking, so unrated.
       wn7: null,
       wn8: null,
       wnx: null,
       percent: mod.get(r.accountId)?.percent ?? null,
     });
   }
-  if (rows.length === 0) return { holders: [], computedAt: null };
+  if (rows.length === 0) return { holders: [], threeMarkHolders: 0 };
 
-  // Stable: within a group the night's order (fewest battles first) holds.
+  // Stable: within a group the ranking's order (fewest battles first) holds.
   const featured = (r: Row) =>
     r.marks === FEATURED_LEVEL && r.percent != null;
   rows.sort(
@@ -182,7 +160,11 @@ export async function getTankMarkHolders(
         tournament_best_title: b?.tournamentBestTitle ?? null,
       };
     }),
-    computedAt: stored[0]?.computedAt ?? null,
+    // Never fewer than the list shows: a mod user added above is a holder too.
+    threeMarkHolders: Math.max(
+      ranked.threeMarkHolders,
+      rows.filter((r) => r.marks === FEATURED_LEVEL).length,
+    ),
   };
 }
 
