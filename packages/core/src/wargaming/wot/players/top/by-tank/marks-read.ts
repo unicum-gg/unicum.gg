@@ -9,7 +9,7 @@ import { db } from "@unicum.gg/core/db";
 import { resolvePlayerBadges } from "@unicum.gg/core/players/badges";
 import type { Region } from "@unicum.gg/wargaming";
 import { readModHolderRecords, readModMarks } from "./marks-mod";
-import { readRankedMarkHolders } from "./marks-ranked";
+import { type MarkHolderCounts, readRankedMarkHolders } from "./marks-ranked";
 
 export type TankMarkHolder = {
   rank: number;
@@ -45,9 +45,11 @@ export type TankMarkHolder = {
 
 export type TankMarkHolders = {
   holders: TankMarkHolder[];
-  /** Every three-mark holder we know of on the vehicle, listed or not. */
-  threeMarkHolders: number;
+  /** How many players we know to hold at least each level, listed or not. */
+  counts: MarkHolderCounts;
 };
+
+const NO_COUNTS: MarkHolderCounts = { mark1: 0, mark2: 0, mark3: 0 };
 
 /** The level whose mod users lead the list. */
 const FEATURED_LEVEL = 3;
@@ -69,7 +71,7 @@ export async function getTankMarkHolders(
 ): Promise<TankMarkHolders> {
   // No players served means no marks read, so nobody to list.
   if (!regionHas(region, RegionCapability.Players)) {
-    return { holders: [], threeMarkHolders: 0 };
+    return { holders: [], counts: NO_COUNTS };
   }
   const [ranked, mod] = await Promise.all([
     readRankedMarkHolders(region, tankId),
@@ -107,7 +109,7 @@ export async function getTankMarkHolders(
       percent: mod.get(r.accountId)?.percent ?? null,
     });
   }
-  if (rows.length === 0) return { holders: [], threeMarkHolders: 0 };
+  if (rows.length === 0) return { holders: [], counts: ranked.counts };
 
   // Stable: within a group the ranking's order (fewest battles first) holds.
   const featured = (r: Row) =>
@@ -161,10 +163,13 @@ export async function getTankMarkHolders(
       };
     }),
     // Never fewer than the list shows: a mod user added above is a holder too.
-    threeMarkHolders: Math.max(
-      ranked.threeMarkHolders,
-      rows.filter((r) => r.marks === FEATURED_LEVEL).length,
-    ),
+    counts: {
+      ...ranked.counts,
+      mark3: Math.max(
+        ranked.counts.mark3,
+        rows.filter((r) => r.marks === FEATURED_LEVEL).length,
+      ),
+    },
   };
 }
 

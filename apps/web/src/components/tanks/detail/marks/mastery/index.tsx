@@ -43,11 +43,10 @@ const MOE_ROWS: {
   key: keyof MoeValues;
   label: string;
   bars: 1 | 2 | 3;
-  holdersKey: keyof TankServerStats;
 }[] = [
-  { key: "mark3", label: "3 Marks", bars: 3, holdersKey: "moe3" },
-  { key: "mark2", label: "2 Marks", bars: 2, holdersKey: "moe2" },
-  { key: "mark1", label: "1 Mark", bars: 1, holdersKey: "moe1" },
+  { key: "mark3", label: "3 Marks", bars: 3 },
+  { key: "mark2", label: "2 Marks", bars: 2 },
+  { key: "mark1", label: "1 Mark", bars: 1 },
 ];
 
 // Chart line colours share the icon palettes: MoE the marks prestige ramp
@@ -152,6 +151,7 @@ export async function TankMarksMastery({
   moeHistory,
   momHistory,
   serverStats,
+  moeHolders,
   tankName, locale,
 }: {
   moe: MoeValues | null;
@@ -159,6 +159,10 @@ export async function TankMarksMastery({
   moeHistory: MoeHistoryPoint[];
   momHistory: MomHistoryPoint[];
   serverStats: TankServerStats | null;
+  /** Who holds each mark, from the same table as the holders list under this
+   * panel, so the two cannot disagree. The by-tank walk's counts in
+   * `serverStats` only see players with a hundred battles on the vehicle. */
+  moeHolders: Record<keyof MoeValues, number> | null;
   tankName: string;
   locale: string;
 }) {
@@ -196,7 +200,7 @@ export async function TankMarksMastery({
                 </span>
                 <HolderLine
                   locale={locale}
-                  count={serverStats ? serverStats[row.holdersKey] : null}
+                  count={moeHolders ? moeHolders[row.key] : null}
                 />
               </dd>
             </div>

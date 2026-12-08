@@ -9107,11 +9107,16 @@ export interface components {
             tournament_featured_wins: number;
             tournament_best_title: string | null;
         };
+        /** @description How many players we know to hold at least one, two and three marks on the vehicle, listed or not, whatever their number of battles. */
+        tankMarkHolderCounts: {
+            mark1: number;
+            mark2: number;
+            mark3: number;
+        };
         TankMarkHolders: {
             /** @description Up to 500 holders, with no minimum number of battles: first the three-mark holders running the unicum.gg mod, by mark_percent descending (every one of them, even past the 500), then the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list. */
             holders: components["schemas"]["tankMarkHolder"][];
-            /** @description Every player we know to hold three marks on the vehicle, listed or not. */
-            threeMarkHolders: number;
+            counts: components["schemas"]["tankMarkHolderCounts"];
         };
         /** @description Where the account's own combined damage sits against the region's three Marks of Excellence bars on each vehicle: `combined` over `markN` is how much of that mark's bar the player's average covers, and 1 or more means it already clears it. A vehicle's entry is absent (null in every column) where no honest reading exists: below tier 5 (the game awards no marks there), under 25 battles on the vehicle, or when the region has no usable bars for it. This is an average against a published bar, never the game's own rolling-window progress, which is `moePercent`. The whole object is null when no vehicle in the garage has a comparison. */
         TankMarkReachColumns: {

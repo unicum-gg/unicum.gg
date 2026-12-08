@@ -44,6 +44,7 @@ async function TankMarksPage({
       moeHistory={detail.moeHistory}
       momHistory={detail.momHistory}
       serverStats={detail.serverStats}
+      moeHolders={marked.counts}
       tankName={detail.meta.name}
     />
     <TankMarkHolders
@@ -51,7 +52,7 @@ async function TankMarksPage({
       slug={detail.slug}
       tankName={detail.meta.name}
       holders={marked.holders}
-      threeMarkHolders={marked.threeMarkHolders}
+      threeMarkHolders={marked.counts.mark3}
     />
     </>
   );

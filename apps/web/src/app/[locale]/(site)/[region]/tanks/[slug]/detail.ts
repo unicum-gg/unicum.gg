@@ -12,7 +12,10 @@ import type {
 } from "@/components/tanks/detail/loadouts/view";
 import type { SimilarTankRow } from "@/app/api/[region]/tanks/[slug]/similar/schema.api";
 import type { TankVideoCardData } from "@/components/tanks/detail/videos/card";
-import type { TankMarkHolder } from "@/app/api/[region]/tanks/[slug]/mark-holders/schema.api";
+import type {
+  TankMarkHolder,
+  TankMarkHolderCounts,
+} from "@/app/api/[region]/tanks/[slug]/mark-holders/schema.api";
 import { buildSafe, unicum } from "@/services/sdk";
 
 // The page consumes its own public API through the SDK: one composite
@@ -40,14 +43,14 @@ export async function loadTankDetail(region: Region, slug: string) {
 export async function loadTankMarkHolders(
   region: Region,
   slug: string,
-): Promise<{ holders: TankMarkHolder[]; threeMarkHolders: number }> {
-  const none = { holders: [], threeMarkHolders: 0 };
+): Promise<{ holders: TankMarkHolder[]; counts: TankMarkHolderCounts }> {
+  const none = { holders: [], counts: { mark1: 0, mark2: 0, mark3: 0 } };
   return buildSafe(async () => {
     try {
       const r = await unicum.region(region).tanks(slug).markHolders();
       return {
         holders: r.holders as TankMarkHolder[],
-        threeMarkHolders: r.threeMarkHolders,
+        counts: r.counts,
       };
     } catch (error) {
       // The tab resolves the vehicle itself and 404s there; see the ratings

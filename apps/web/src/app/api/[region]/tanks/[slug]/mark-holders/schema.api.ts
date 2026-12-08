@@ -44,15 +44,24 @@ const tankMarkHolder = z.object({
   tournament_best_title: z.string().nullable(),
 });
 
+const tankMarkHolderCounts = z
+  .object({
+    mark1: z.number().int(),
+    mark2: z.number().int(),
+    mark3: z.number().int(),
+  })
+  .meta({
+    description:
+      "How many players we know to hold at least one, two and three marks on the vehicle, listed or not, whatever their number of battles.",
+  });
+
 export const TankMarkHolders = z.object({
   holders: z.array(tankMarkHolder).meta({
     description:
       "Up to 500 holders, with no minimum number of battles: first the three-mark holders running the unicum.gg mod, by mark_percent descending (every one of them, even past the 500), then the three-mark holders who took the fewest battles to earn it (marked_by, ascending, ties broken on combined damage per battle), then the two-mark and one-mark holders the same way where there are not enough three-mark ones to fill the list.",
   }),
-  threeMarkHolders: z.number().int().meta({
-    description:
-      "Every player we know to hold three marks on the vehicle, listed or not.",
-  }),
+  counts: tankMarkHolderCounts,
 });
 
 export type TankMarkHolder = z.infer<typeof TankMarkHolders>["holders"][number];
+export type TankMarkHolderCounts = z.infer<typeof TankMarkHolders>["counts"];

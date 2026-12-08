@@ -28,10 +28,14 @@ export type RankedMarkHolder = {
   markObserved: boolean;
 };
 
+/** How many players we know to hold at least each level on a vehicle. */
+export type MarkHolderCounts = { mark1: number; mark2: number; mark3: number };
+
 export type RankedMarkHolders = {
   holders: RankedMarkHolder[];
-  /** Every three-mark holder we know of on the vehicle, listed or not. */
-  threeMarkHolders: number;
+  /** Every holder we know of on the vehicle, listed or not. A row exists for
+   * each level a player reached, so these are "at least" counts. */
+  counts: MarkHolderCounts;
 };
 
 type Row = {
@@ -97,9 +101,10 @@ export async function readRankedMarkHolders(
       WHERE s.battles > 0
     `) as unknown as Promise<Row[]>,
     db.execute(sql`
-      SELECT count(*)::int AS n FROM ${holders}
-      WHERE tank_id = ${tankId} AND marks = 3
-    `) as unknown as Promise<Array<{ n: number }>>,
+      SELECT marks, count(*)::int AS n FROM ${holders}
+      WHERE tank_id = ${tankId}
+      GROUP BY marks
+    `) as unknown as Promise<Array<{ marks: number; n: number }>>,
     ratingContext(region, tankId),
   ]);
 
@@ -140,7 +145,12 @@ export async function readRankedMarkHolders(
       a.markedBy - b.markedBy ||
       b.avgDamage + b.avgAssist - (a.avgDamage + a.avgAssist),
   );
-  return { holders: out, threeMarkHolders: Number(counted[0]?.n ?? 0) };
+  const at = (level: number) =>
+    Number(counted.find((c) => Number(c.marks) === level)?.n ?? 0);
+  return {
+    holders: out,
+    counts: { mark1: at(1), mark2: at(2), mark3: at(3) },
+  };
 }
 
 function finite(value: number | null | undefined): number | null {
