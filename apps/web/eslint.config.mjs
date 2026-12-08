@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     // `require`/`module.exports`.
     "config/cache-handler.js",
     "config/isr-tiers.js",
+    "config/isr-hot-tier.js",
     "ecosystem.config.cjs",
   ]),
   // The OG image pipeline. These files are not rendered by a browser: satori
