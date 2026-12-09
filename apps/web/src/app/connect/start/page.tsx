@@ -127,7 +127,7 @@ export default async function ConnectStartPage({
         )}
         <p className="mt-3 text-[0.8125rem] text-fd-muted-foreground/70">
           {ready
-            ? "The mod stays off until this is done."
+            ? "Ratings and flags already work without this."
             : "Wargaming did not finish the sign-in, so there is nothing to link yet."}
         </p>
       </div>
