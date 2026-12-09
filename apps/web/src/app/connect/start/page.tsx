@@ -35,6 +35,15 @@ const CLOSE = "/connect/out?to=close";
  * So this is read after their confirmation screen rather than before it, and
  * it is written for that position: not "here is what will happen" but "here
  * is what you are about to agree to, and nothing has happened yet".
+ *
+ * It is short for that reason too. The screen a player reads FIRST is the
+ * mod's own window, drawn in the garage before any of this (see
+ * `src/unicum/core/game_link/entry_window.py` in the mod), and it carries
+ * the long answer about what the token reads and what can be turned off. A
+ * page that repeated it word for word thirty seconds later would read as a
+ * second asking rather than a confirmation, so what is left here is the two
+ * lines that are only true once Wargaming has answered, and the one that is
+ * worth reading twice.
  */
 export default async function ConnectStartPage({
   searchParams,
@@ -85,15 +94,6 @@ export default async function ConnectStartPage({
           </span>
           , not here. Your password is never typed on {APP.NAME} and never
           reaches us.
-        </p>
-        <p>
-          What Wargaming handed back is a token that reads your own account
-          data: your battle results, the tanks in your garage, your nickname
-          and clan. It is stored encrypted and renewed while this client stays
-          linked.{" "}
-          <span className="font-medium text-fd-foreground/90">
-            Each of those can be turned off in the mod&rsquo;s settings.
-          </span>
         </p>
         <p>
           Their confirmation screen listed a phone number. All it tells us is
