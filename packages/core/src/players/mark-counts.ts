@@ -12,7 +12,7 @@ import type { Region } from "@unicum.gg/wargaming";
  * Store how many Marks of Excellence an account holds, from the map the portal
  * just answered with.
  *
- * Called from the refresh path, right after `fetchPlayerMarksOnGun`, because
+ * Called from the refresh path, right after `fetchPlayerMarkReadings`, because
  * that is the only moment a mark can move in our data and the only reading of a
  * garage with no battle floor on it (see `*_player_marks` for why the nightly
  * snapshot walk cannot be the source). The tiers come from the per-region
@@ -30,7 +30,7 @@ export async function writePlayerMarkCounts(
   /** The account's lifetime battles, which the board filters on locally. */
   battles: number,
 ): Promise<PlayerMarkCounts | null> {
-  // An empty map is the portal failing open (`fetchPlayerMarksOnGun` swallows a
+  // An empty map is the portal failing open (`fetchPlayerMarkReadings` swallows a
   // blip and answers nothing), not a player with an empty garage. Writing it
   // would zero a good row on every portal hiccup, so it is left alone and the
   // stored counts keep saying when they were last measured.

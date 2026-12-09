@@ -8,12 +8,8 @@ import { db } from "@unicum.gg/core/db";
 import type { Region } from "@unicum.gg/wargaming";
 import { bustPlayerDetailCache } from "./detail-cache";
 import { writePlayerMarkCounts } from "./mark-counts";
-import {
-  markedTanks,
-  patchLatestSnapshotMarks,
-  recordMarkHolders,
-} from "./mark-holders";
-import { fetchPlayerMarksOnGun } from "./marks";
+import { patchLatestSnapshotMarks, recordMarkHolders } from "./mark-holders";
+import { fetchPlayerMarkReadings, marksOf } from "./marks";
 
 /**
  * How deep into each of the board's rankings the counts are kept current.
@@ -29,7 +25,7 @@ import { fetchPlayerMarksOnGun } from "./marks";
 const BOARD_DEPTH = 1000;
 
 /** How long an account whose read came back empty is left alone. The portal
- * answers nothing on a blip (`fetchPlayerMarksOnGun` fails open), and an
+ * answers nothing on a blip (`fetchPlayerMarkReadings` fails open), and an
  * account it keeps refusing would otherwise sit at the front of every pass. */
 const RETRY_AFTER_MS = 6 * 60 * 60 * 1000;
 
@@ -215,11 +211,11 @@ export async function refreshPlayerMarks(
   region: Region,
   holder: StaleMarkHolder,
 ): Promise<boolean> {
-  const marks = await fetchPlayerMarksOnGun(region, holder.accountId);
+  const readings = await fetchPlayerMarkReadings(region, holder.accountId);
   const counts = await writePlayerMarkCounts(
     region,
     holder.accountId,
-    marks,
+    marksOf(readings),
     holder.battles,
   );
   if (!counts) {
@@ -228,8 +224,8 @@ export async function refreshPlayerMarks(
   }
   failedUntil.delete(`${region}:${holder.accountId}`);
 
-  const patched = await patchLatestSnapshotMarks(region, holder, marks);
+  const patched = await patchLatestSnapshotMarks(region, holder, readings);
   if (patched > 0) bustPlayerDetailCache(region, holder.nickname);
-  await recordMarkHolders(region, holder, markedTanks(marks));
+  await recordMarkHolders(region, holder, readings);
   return true;
 }

@@ -24,7 +24,7 @@ import { Region } from "@unicum.gg/wargaming";
  * tier V). A board whose whole subject is the per-tier split cannot be built on
  * a per-tier bias.
  *
- * So the writer is the portal refresh instead. `fetchPlayerMarksOnGun` already
+ * So the writer is the portal refresh instead. `fetchPlayerMarkReadings` already
  * returns every vehicle the player has fought a battle in, with no floor of any
  * kind, and it is the only moment a mark can move in our data, so counting
  * there is both free and exact: the board agrees with the profile page by

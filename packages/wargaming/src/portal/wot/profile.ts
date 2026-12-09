@@ -8,6 +8,9 @@ export type PortalVehicleMarks = {
   marksOnGun: number;
   /** Mark of Mastery badge (0-4). */
   markOfMastery: number;
+  /** Random battles on the vehicle when the portal answered: the state the
+   * marks above describe. Null when the response carries no such column. */
+  battles: number | null;
 };
 
 // The profile vehicles endpoint returns each vehicle as a positional array (no
@@ -18,6 +21,7 @@ const COL = {
   tankId: "vehicle_cd",
   marksOnGun: "marksOnGun",
   markOfMastery: "markOfMastery",
+  battles: "battles_count",
 } as const;
 
 type RawVehicleList = {
@@ -68,6 +72,7 @@ export class PortalProfileResource {
     const idTankId = params.indexOf(COL.tankId);
     const idMarks = params.indexOf(COL.marksOnGun);
     const idMastery = params.indexOf(COL.markOfMastery);
+    const idBattles = params.indexOf(COL.battles);
     // Without the column map we can't trust any position — bail rather than
     // read garbage (an unexpected schema returns no marks this cycle).
     if (idTankId < 0 || idMarks < 0) return [];
@@ -79,6 +84,10 @@ export class PortalProfileResource {
         tankId,
         marksOnGun: Number(r[idMarks]) || 0,
         markOfMastery: idMastery >= 0 ? Number(r[idMastery]) || 0 : 0,
+        battles:
+          idBattles >= 0 && Number.isInteger(Number(r[idBattles]))
+            ? Number(r[idBattles])
+            : null,
       });
     }
     return out;

@@ -17,7 +17,7 @@ import {
 } from "@unicum.gg/core/wargaming/wot/wn-expected";
 import type { TankStats, TankStatsWithModes } from "@unicum.gg/core/wargaming/wot/tanks";
 import { writePlayerMarkCounts } from "./mark-counts";
-import { fetchPlayerMarksOnGun } from "./marks";
+import { fetchPlayerMarkReadings, type MarkReading, marksOf } from "./marks";
 import { storeMarkHolders } from "./mark-holders";
 import { bulkInsertTankSnapshots } from "./tanks";
 import { bulkUpsertTankModes } from "./tank-modes";
@@ -634,18 +634,24 @@ export async function recordCurrentSnapshot(
     .returning();
 
   if (tanks.length > 0) {
-    let portalMarks: Map<number, number> | null = null;
+    let portalMarks: Map<number, MarkReading> | null = null;
     if (fetchMarks) {
       // A fresh snapshot means the player has played, so Marks of Excellence may
       // have moved — enrich from the portal (the public API doesn't expose them)
       // before writing. Only here (not the no-new-battles fast path) since marks
       // can't change without battles. Fail-open: no marks this cycle on a blip.
-      const marks = await fetchPlayerMarksOnGun(region, info.account_id);
-      if (marks.size > 0) {
-        portalMarks = marks;
+      const readings = await fetchPlayerMarkReadings(region, info.account_id);
+      if (readings.size > 0) {
+        portalMarks = readings;
         for (const t of tanks) {
-          const m = marks.get(t.tank_id);
-          if (m != null) t.marks_on_gun = m;
+          const r = readings.get(t.tank_id);
+          // Only onto the snapshot the portal actually read. The two sources
+          // can disagree by a battle or two, and a mark written onto a row with
+          // fewer battles than the reading claims it was earned sooner than it
+          // was (see `MarkReading`): the row stays unread rather than wrong.
+          if (r != null && (r.battles == null || r.battles === t.all.battles)) {
+            t.marks_on_gun = r.marks;
+          }
         }
         // The portal answers with the player's whole garage and no battle floor
         // on it, which is the only floor-free reading of their marks we ever
@@ -658,7 +664,7 @@ export async function recordCurrentSnapshot(
           await writePlayerMarkCounts(
             region,
             info.account_id,
-            marks,
+            marksOf(readings),
             info.statistics.all.battles,
           );
         } catch (err) {
@@ -784,7 +790,7 @@ export async function applyGarageMarks(
   region: Region,
   accountId: number,
   tanks: TankStats[],
-): Promise<number[]> {
+): Promise<Map<number, MarkReading>> {
   const loadouts = tankLoadoutsByRegion[region];
   const rows = await db
     .select({
@@ -794,9 +800,9 @@ export async function applyGarageMarks(
     })
     .from(loadouts)
     .where(eq(loadouts.accountId, accountId));
-  if (rows.length === 0) return [];
+  const marked = new Map<number, MarkReading>();
+  if (rows.length === 0) return marked;
   const byTank = new Map(rows.map((r) => [r.tankId, r]));
-  const marked: number[] = [];
   for (const tank of tanks) {
     const found = byTank.get(tank.tank_id);
     if (!found) continue;
@@ -804,7 +810,10 @@ export async function applyGarageMarks(
     // marks must not blank a count the portal did manage to read.
     if (found.marks != null) {
       tank.marks_on_gun = found.marks;
-      if (found.marks > 0) marked.push(tank.tank_id);
+      marked.set(tank.tank_id, {
+        marks: found.marks,
+        battles: tank.all.battles,
+      });
     }
     if (found.markPercent != null) tank.mark_percent = found.markPercent;
   }

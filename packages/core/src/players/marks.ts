@@ -4,16 +4,29 @@ import { getVehicleEncyclopedia } from "@unicum.gg/core/wargaming/wot/tanks/ency
 import { wg } from "../wargaming/client";
 
 /**
- * A player's Marks of Excellence per tank (tankId -> marks 0-3), from the WoT
+ * One vehicle's Marks of Excellence as the portal read them, and the battles
+ * the vehicle had at that moment, which is the state the marks describe.
+ *
+ * The battles are what dates a mark. Our own snapshots of a vehicle trail the
+ * portal (the pipeline writes them when it gets round to the account), so a
+ * reading is not a fact about the newest snapshot we hold: on 2026-12-08 a
+ * player read at 93 battles with three marks was stored as three marks at 84,
+ * the battles of a snapshot taken hours earlier, and listed nine battles faster
+ * than he was. Null when the portal did not say.
+ */
+export type MarkReading = { marks: number; battles: number | null };
+
+/**
+ * A player's Marks of Excellence per tank (tankId -> reading), from the WoT
  * portal. The public API doesn't expose marks, so this is our only source.
  *
  * Fail-open: portal blips are part of normal operation, so a failure returns an
  * empty map (marks stay null this cycle) rather than throwing into the refresh.
  */
-export async function fetchPlayerMarksOnGun(
+export async function fetchPlayerMarkReadings(
   region: Region,
   accountId: number,
-): Promise<Map<number, number>> {
+): Promise<Map<number, MarkReading>> {
   try {
     const [rows, encyclopedia] = await Promise.all([
       wg.region(region).portal.profile.vehicleMarks({ accountId }),
@@ -21,7 +34,7 @@ export async function fetchPlayerMarksOnGun(
       // call nothing it was not already paying.
       getVehicleEncyclopedia(region),
     ]);
-    const map = new Map<number, number>();
+    const map = new Map<number, MarkReading>();
     for (const r of rows) {
       // Marks are 0-3 by definition. Anything else means the portal handed us a
       // different column than we think (its rows are positional and the order
@@ -39,10 +52,15 @@ export async function fetchPlayerMarksOnGun(
       // tier V had 3,335 of its 3,360 over ten.
       const tier = encyclopedia[String(r.tankId)]?.tier;
       if (tier == null || tier < MIN_MARKS_TIER) continue;
-      map.set(r.tankId, r.marksOnGun);
+      map.set(r.tankId, { marks: r.marksOnGun, battles: r.battles });
     }
     return map;
   } catch {
     return new Map();
   }
+}
+
+/** The marks alone, for the counts that do not care when they were read. */
+export function marksOf(readings: Map<number, MarkReading>): Map<number, number> {
+  return new Map([...readings].map(([tankId, r]) => [tankId, r.marks]));
 }

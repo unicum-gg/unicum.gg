@@ -83,7 +83,7 @@ export function markCountOverTiers(byTier: number[], tiers: number[]): number {
  * picks up.
  *
  * A level outside 0 to 3 is dropped rather than clamped, matching
- * `fetchPlayerMarksOnGun`: the portal's rows are positional and its column
+ * `fetchPlayerMarkReadings`: the portal's rows are positional and its column
  * order moves between responses, so a value off the scale means we are reading
  * a different column than we think, not that the gun has four marks.
  *
