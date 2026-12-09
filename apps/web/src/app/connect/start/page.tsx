@@ -75,18 +75,31 @@ export default async function ConnectStartPage({
   return (
     <ConnectFrame>
       <h1 className="font-heading text-3xl font-bold tracking-tight">
-        Link{" "}
-        <span className="text-brand">{nickname ?? "this account"}</span> to
-        unicum.gg
+        {ready ? (
+          <>
+            Link{" "}
+            <span className="text-brand">{nickname ?? "this account"}</span> to
+            unicum.gg
+          </>
+        ) : (
+          "That did not go through"
+        )}
       </h1>
       <p className="mt-3 max-w-[54ch] text-fd-muted-foreground">
-        Wargaming has confirmed this account is yours. Nothing is linked yet:
-        that happens when you press the button below.
+        {ready
+          ? "Wargaming has confirmed this account is yours. Nothing is linked yet: that happens when you press the button below."
+          : "Wargaming did not finish the sign-in, so there is nothing to link yet. Nothing was sent and nothing was changed."}
       </p>
 
       <hr className="my-6 border-fd-border" />
 
-      <div className="space-y-2.5 rounded-[10px] border border-fd-border bg-fd-card p-4 text-[0.8125rem] leading-relaxed text-fd-muted-foreground">
+      {/* Every line of this is written in the past tense about a sign-in
+          that happened. With no token there was none, so it would be
+          describing something that did not take place. */}
+      <div
+        hidden={!ready}
+        className="space-y-2.5 rounded-[10px] border border-fd-border bg-fd-card p-4 text-[0.8125rem] leading-relaxed text-fd-muted-foreground"
+      >
         <p>
           You signed in on{" "}
           <span className="font-medium text-fd-foreground">
@@ -125,11 +138,11 @@ export default async function ConnectStartPage({
             Close and try again
           </a>
         )}
-        <p className="mt-3 text-[0.8125rem] text-fd-muted-foreground/70">
-          {ready
-            ? "Ratings and flags already work without this."
-            : "Wargaming did not finish the sign-in, so there is nothing to link yet."}
-        </p>
+        {ready ? (
+          <p className="mt-3 text-[0.8125rem] text-fd-muted-foreground/70">
+            Ratings and flags already work without this.
+          </p>
+        ) : null}
       </div>
     </ConnectFrame>
   );
