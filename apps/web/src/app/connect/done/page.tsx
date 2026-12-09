@@ -1,3 +1,4 @@
+import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import type { Metadata } from "next";
 import { ConnectFrame } from "@/app/connect/frame";
 import { VerifiedCrest } from "@/app/connect/done/verified";
@@ -73,7 +74,7 @@ export default async function ConnectDonePage({
         </p>
       ) : null}
 
-      <h1 className="text-3xl/9 font-bold tracking-[-0.75px] text-fd-foreground">
+      <h1 className="font-heading text-3xl font-bold tracking-tight">
         {HEADLINE[state]}
         {ok ? <span className="text-brand"> {name ?? "yours"}</span> : null}
       </h1>
@@ -137,10 +138,7 @@ export default async function ConnectDonePage({
       ) : null}
 
       <div className="mt-7">
-        <a
-          href={CLOSE}
-          className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand/90"
-        >
+        <a href={CLOSE} className={buttonVariants({ variant: "primary" })}>
           {ok ? "Back to the garage" : "Close and try again"}
         </a>
         {ok ? (

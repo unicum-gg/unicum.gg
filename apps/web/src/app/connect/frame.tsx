@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/brand-mark";
+import { styles } from "@/lib/styles";
 import APP from "@/constants/app";
 
 /**
@@ -18,7 +19,7 @@ import APP from "@/constants/app";
  */
 export function ConnectFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-8 flex flex-1 flex-col border-x border-fd-border">
+    <div className={`mx-8 flex flex-1 flex-col ${styles.borderX}`}>
       <header className="screen-line-after flex h-14 flex-none items-center gap-2.5 px-7">
         <BrandMark />
         <span className="font-bold tracking-tight text-fd-foreground">

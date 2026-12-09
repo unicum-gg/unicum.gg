@@ -1,3 +1,4 @@
+import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import type { Metadata } from "next";
 import { ConnectFrame } from "@/app/connect/frame";
 import { GAME_TOKEN_HASH } from "@unicum.gg/core/game-link";
@@ -64,7 +65,7 @@ export default async function ConnectStartPage({
 
   return (
     <ConnectFrame>
-      <h1 className="text-3xl/9 font-bold tracking-[-0.75px] text-fd-foreground">
+      <h1 className="font-heading text-3xl font-bold tracking-tight">
         Link{" "}
         <span className="text-brand">{nickname ?? "this account"}</span> to
         unicum.gg
@@ -115,15 +116,12 @@ export default async function ConnectStartPage({
         {ready ? (
           <a
             href={`/api/auth/callback/wargaming-game/${hash}?${link.toString()}`}
-            className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand/90"
+            className={buttonVariants({ variant: "primary" })}
           >
             Link my account
           </a>
         ) : (
-          <a
-            href={CLOSE}
-            className="inline-flex items-center justify-center rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand/90"
-          >
+          <a href={CLOSE} className={buttonVariants({ variant: "primary" })}>
             Close and try again
           </a>
         )}
