@@ -111,9 +111,13 @@ export async function refreshDueClansForRegion(
   // Measured on China, 2026-12-06: the batch answered (`done: 20 ok, 0 failed`)
   // while `members <id> failed: REQUEST_LIMIT_EXCEEDED` fired for most of its
   // clans, so each one was recorded as a success, stamped as refreshed, and
-  // kept no roster at all. 5,953 of 40,849 clans sat in that state, read every
-  // day and closing at eight an hour. On failure this stays null and each clan
-  // falls back to its own single fetch, as the on-demand path does.
+  // kept no roster at all. 5,953 of the 32,316 clans that can hold a roster sat
+  // in that state, read every day and closing at eight an hour. The realm's
+  // 40,849 rows are NOT that denominator, which is the reading to resist: 8,533
+  // of them are disbanded and keep whatever roster they had, so they can never
+  // be in it, and counting them understates the share as 14.6% where it was
+  // 18.4%. On failure this stays null and each clan falls back to its own single
+  // fetch, as the on-demand path does.
   const rosters = await getClanMembersBatch(region, clanIds).catch((err) => {
     console.error(`[clan-backfill-cron-${region}] batch members failed:`, err);
     return null;
