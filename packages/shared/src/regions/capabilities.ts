@@ -101,6 +101,11 @@ export enum RegionCapability {
    * clan history behind a profile is read on the page view rather than warmed
    * ahead of it. Both are visible on the page, which already says when each
    * figure was read.
+   *
+   * That measurement is history rather than China's state: the realm was held
+   * without the sweep from 2026-12-02 until its clan list had landed, and has
+   * had it since 2026-12-10. `REGION_CAPABILITIES` is what says so, and the
+   * CN entry carries what the return rests on.
    */
   PlayerSweep = "player-sweep",
 }
@@ -158,19 +163,31 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       RegionCapability.Stronghold,
       RegionCapability.Tournaments,
       RegionCapability.Login,
+      // `PlayerSweep` came back on 2026-12-10, on the condition this comment
+      // used to state: the clan list has finished landing. Measured that day,
+      // the roster gap is 0 of 32,302 tracked clans, against 9,198 on
+      // 2026-12-05, and the rotation closes its 24h cycle with a minute to
+      // spare, so the clan drain that the 2026-12-02 measurement found starved
+      // no longer needs the budget it was starved of.
+      //
+      // What the sweep itself needs is the DOCUMENTED api, and that is where
+      // the room is: the clan side now spends about 323 calls a cycle there
+      // (32,302 clans read a hundred at a time by `getClanMembersBatch`)
+      // against the 86,400 a day 1 rps allows, so a full `account/info`
+      // change-check pass over 746,537 accounts at 7,465 calls, plus one
+      // `tanks/stats` per mover, which does not batch, comes to about nine
+      // hours of the twenty-four at 3% daily actives.
+      //
+      // The budget to watch is therefore NOT that one but the portal's, which
+      // this also puts `marks-refresh-cron` back onto: the clan backfill is
+      // already portal-bound (twenty clans a 44s tick, two calls each, against
+      // 1 rps) and holds its cycle with little slack. If the oldest
+      // `last_refreshed_at` drifts past 24h, this line is what to take out.
+      RegionCapability.PlayerSweep,
       // Not `Maneuvers` and not `Battles`: both are fed by something we run
       // rather than by the realm, and neither runs there. Measured 2026-12-01,
       // zero rows against EU's 1,778 and 1,814. A page of dashes is exactly
       // what the November encyclopedia lesson says not to serve.
-      //
-      // And not `PlayerSweep`, which is the one capability here withheld for
-      // budget rather than for want of an answer: the realm serves every
-      // player endpoint, and we simply cannot afford to read all of them at
-      // once. See that member for the measurement. It is meant to come back,
-      // and it is a one-line change when it does, the condition being that the
-      // clan list has finished landing: the clans are what the players are
-      // discovered FROM, so they come first or the sweep spends the realm's
-      // whole budget reading the fraction of the playerbase we happen to know.
     ],
     // Russia serves nothing: it is not in `REGIONS` either, for the two
     // blockers spelled out there.
