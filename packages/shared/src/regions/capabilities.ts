@@ -196,6 +196,22 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       // proxy already pins one lane per IP, and a second lane is what makes
       // the sweep and the rotation stop being each other's cost.
       //
+      // What the interruption COST is the last measured piece, and the first
+      // estimate of it was wrong by a factor of eight. Twenty-five minutes of
+      // stopped drain became fifty minutes of drift, and eight hours later the
+      // rotation was repaying it at 1.4 minutes an hour: 24h50 against 24h57,
+      // 1,359 clans overdue against 1,460, so days rather than the eleven
+      // hours predicted. The arithmetic that said hours took the surplus as
+      // 1,503 clans an hour (measured over six hours, steady) less the 1,346
+      // the cycle needs. But the clans do NOT fall due at that average, they
+      // fall due at the rate they were refreshed twenty-four hours earlier,
+      // which here is about 1,482 an hour, so the real surplus is twenty
+      // clans and the debt echoes rather than draining. Nor is there room to
+      // repay it faster, 1,503 being 94% of the roughly 1,600 an hour the
+      // portal second allows. So an interruption here is paid for twice over
+      // and slowly, which is the figure to weigh before stopping this drain
+      // for anything again.
+      //
       // Not `Maneuvers` and not `Battles`: both are fed by something we run
       // rather than by the realm, and neither runs there. Measured 2026-12-01,
       // zero rows against EU's 1,778 and 1,814. A page of dashes is exactly
