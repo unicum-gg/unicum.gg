@@ -74,10 +74,11 @@ COPY --from=deps /app/packages/wargaming/node_modules ./packages/wargaming/node_
 COPY --from=deps /app/packages/sdk/node_modules ./packages/sdk/node_modules
 COPY . .
 
-# The flag sprites are gitignored and produced by react-flagpack's postinstall,
-# which `--ignore-scripts` skipped. They have to exist before `postbuild` copies
-# public/ into the standalone tree, or the site ships without its flags.
-RUN pnpm --filter @unicum.gg/web exec react-flagpack
+# The flag sprites are gitignored and produced on postinstall (react-flagpack's
+# SVGs, then the PNGs the game mod falls back on), which `--ignore-scripts`
+# skipped. They have to exist before `postbuild` copies public/ into the
+# standalone tree, or the site ships without its flags.
+RUN pnpm --filter @unicum.gg/web run flags
 
 # `build` runs prebuild (glossary, OpenAPI spec, generated routes, SDK client)
 # and postbuild (copies .next/static and public/ next to the traced server.js)
