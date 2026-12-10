@@ -102,10 +102,13 @@ export enum RegionCapability {
    * ahead of it. Both are visible on the page, which already says when each
    * figure was read.
    *
-   * That measurement is history rather than China's state: the realm was held
-   * without the sweep from 2026-12-02 until its clan list had landed, and has
-   * had it since 2026-12-10. `REGION_CAPABILITIES` is what says so, and the
-   * CN entry carries what the return rests on.
+   * China was held without it from 2026-12-02 on that measurement, switched on
+   * for ninety minutes on 2026-12-10 once its clan list had landed, and held
+   * again: the landing turned out to be necessary and not sufficient, since the
+   * list needs maintaining at about 1,346 clans an hour and one request a
+   * second does not cover that and a sweep at the same time. The CN entry in
+   * `REGION_CAPABILITIES` carries what the attempt measured and what the way
+   * out is, which is budget rather than a threshold.
    */
   PlayerSweep = "player-sweep",
 }
@@ -163,27 +166,36 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       RegionCapability.Stronghold,
       RegionCapability.Tournaments,
       RegionCapability.Login,
-      // `PlayerSweep` came back on 2026-12-10, on the condition this comment
-      // used to state: the clan list has finished landing. Measured that day,
-      // the roster gap is 0 of 32,302 tracked clans, against 9,198 on
-      // 2026-12-05, and the rotation closes its 24h cycle with a minute to
-      // spare, so the clan drain that the 2026-12-02 measurement found starved
-      // no longer needs the budget it was starved of.
+      // And still not `PlayerSweep`. It was switched on here on 2026-12-10,
+      // the clan list having landed (roster gap 0 of 32,302 against 9,198 five
+      // days earlier, the rotation closing its 24h cycle with a minute to
+      // spare), and taken back out ninety minutes later. That condition is
+      // necessary and NOT sufficient, which is the thing this comment exists
+      // to carry: the list does not merely have to land once, it has to be
+      // MAINTAINED at about 1,346 clans an hour to hold the cycle, and at one
+      // request a second the sweep and that maintenance cannot both run.
       //
-      // What the sweep itself needs is the DOCUMENTED api, and that is where
-      // the room is: the clan side now spends about 323 calls a cycle there
-      // (32,302 clans read a hundred at a time by `getClanMembersBatch`)
-      // against the 86,400 a day 1 rps allows, so a full `account/info`
-      // change-check pass over 746,537 accounts at 7,465 calls, plus one
-      // `tanks/stats` per mover, which does not batch, comes to about nine
-      // hours of the twenty-four at 3% daily actives.
+      // Measured on the attempt rather than argued. The clan drain held 80 to
+      // 140 clans per five minutes until the sweep's first snapshots landed at
+      // 14:30 UTC, then went 40, 20, and nothing at all for the next
+      // twenty-five minutes while snapshots came in at 100 to 200 a slot. The
+      // arithmetic that said there was room was wrong in a way worth naming:
+      // it compared DAILY volumes (about 323 clan calls a cycle against the
+      // 86,400 a day 1 rps allows) when the limiter is a token bucket two
+      // greedy consumers do not split fairly. The pipeline runs in its own
+      // process against the same Redis bucket and holds it continuously, so
+      // the crons never acquire a token, which is why `api:cn` vanished from
+      // the crons' own rate line and the backfill logged nothing while it sat
+      // blocked. That is the 2026-12-02 measurement again, one layer down.
       //
-      // The budget to watch is therefore NOT that one but the portal's, which
-      // this also puts `marks-refresh-cron` back onto: the clan backfill is
-      // already portal-bound (twenty clans a 44s tick, two calls each, against
-      // 1 rps) and holds its cycle with little slack. If the oldest
-      // `last_refreshed_at` drifts past 24h, this line is what to take out.
-      RegionCapability.PlayerSweep,
+      // The sweep could not have paid for it either way: it managed about
+      // 1,200 snapshots an hour, so one pass over the 725,857 due accounts is
+      // twenty-five days, against EU's 48,000 an hour. So this is not a realm
+      // waiting on a threshold, it is a realm waiting on BUDGET, and the way
+      // in is `WG_EGRESS_CN`: the ceiling is roughly 1 rps per source IP, the
+      // proxy already pins one lane per IP, and a second lane is what makes
+      // the sweep and the rotation stop being each other's cost.
+      //
       // Not `Maneuvers` and not `Battles`: both are fed by something we run
       // rather than by the realm, and neither runs there. Measured 2026-12-01,
       // zero rows against EU's 1,778 and 1,814. A page of dashes is exactly
