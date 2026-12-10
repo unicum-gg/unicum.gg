@@ -74,3 +74,30 @@ export const MIN_MARKS_TIER = 5;
  * since those rank a career average and this ranks a count of achievements.
  */
 export const MARKS_MIN_BATTLES = 1000;
+
+/**
+ * The first instant a stored Marks of Excellence reading can be believed.
+ *
+ * Marks tracking shipped on 2026-07-11 at 00:55 UTC reading the portal's
+ * vehicle rows by POSITION, and their column order moves between responses,
+ * so a vehicle's battle count was often stored as its marks. `ca2804e2b`
+ * resolved the columns by name at 13:17 UTC the same day; this leaves the rest
+ * of the day as margin for the deploy. The 2026-08-03 cleanup only nulled
+ * values outside 0 to 3, so the ones a vehicle with one, two or three battles
+ * produced survived, and `carryForwardMarks` copied them onto every later
+ * snapshot until a real reading replaced them. That is how a BZ-72-1 player
+ * with no three-mark gun at all topped the vehicle's list at three battles.
+ *
+ * The same window also holds real marks dated wrongly: the pass that wrote
+ * them patched old snapshots, so a mark read in July sat on a June row with
+ * fewer battles. Measured on 20,000 EU three-mark holders: 203 of the 14,817
+ * dated by a snapshot from before this instant had it at thirty battles or
+ * fewer, against 1 of the 4,548 first read after August. So a snapshot taken
+ * before it never DATES a mark, rather than anything being filtered by a
+ * battle count, nor vouches for one: about 70% of the three-mark guns those
+ * rows carry belong to vehicles unplayed since July, mostly real, but the
+ * portal answered 0 for four of the five fastest BZ-72-1 "holders" among them.
+ * Whether a mark is held is therefore asked of the public API instead
+ * (`backfillMarkHolders`), and these rows only bound when it landed.
+ */
+export const MARKS_RELIABLE_SINCE = "2026-07-12T00:00:00Z";

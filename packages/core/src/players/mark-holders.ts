@@ -6,6 +6,7 @@ import {
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import type { Region } from "@unicum.gg/wargaming";
+import { markLandingSql } from "./mark-landing";
 import type { MarkReading } from "./marks";
 
 /** The levels a holder row exists for. */
@@ -15,15 +16,22 @@ type Holder = { accountId: number; playerId: number };
 
 /**
  * Record every mark level this player now holds on these vehicles and that
- * `*_tank_mark_holders` does not know yet.
+ * `*_tank_mark_holders` does not know yet, and drop the levels a reading
+ * proves they never held.
  *
  * The battles a level took is the smaller of two upper bounds: the first of
- * the player's own snapshots carrying it, and the battles the reading itself
- * was taken at. The second is what makes a fresh reading honest: our snapshots
- * of a vehicle trail the portal, so the newest one can predate the battles the
- * mark was read at, and dating the mark by it published a player as nine
- * battles faster than he was (see `MarkReading`). Whether a reading below the
- * level came first is read from the snapshots.
+ * the player's own snapshots carrying it (`markLandingSql`, which ignores the
+ * readings from before the portal parser was fixed and those a later drop
+ * disproves), and the battles the reading itself was taken at. The second is
+ * what makes a fresh reading honest: our snapshots of a vehicle trail the
+ * portal, so the newest one can predate the battles the mark was read at, and
+ * dating the mark by it published a player as nine battles faster than he was
+ * (see `MarkReading`). Whether a reading below the level came first is read
+ * from the snapshots.
+ *
+ * A mark never comes off a gun, so a reading of fewer marks than a stored row,
+ * taken at or after the battles that row claims the mark by, proves the row
+ * false: that is a value the portal once handed over in the wrong column.
  *
  * Rows already there are skipped before anything is read, so a garage the
  * table already knows costs one primary-key probe per (vehicle, level). Fails
@@ -35,21 +43,45 @@ export async function recordMarkHolders(
   holder: Holder,
   readings: Map<number, MarkReading>,
 ): Promise<void> {
+  const holders = tankMarkHoldersByRegion[region];
+  const disproving = [...readings]
+    .filter(([, r]) => r.battles != null && r.marks < MARK_LEVELS.length)
+    .map(
+      ([tankId, r]) =>
+        sql`(${tankId}::int, ${r.marks}::int, ${r.battles}::int)`,
+    );
+  if (disproving.length > 0) {
+    try {
+      await db.execute(sql`
+        DELETE FROM ${holders} h
+        USING (VALUES ${sql.join(disproving, sql`, `)})
+          AS r(tank_id, marks, battles)
+        WHERE h.account_id = ${holder.accountId}
+          AND h.tank_id = r.tank_id
+          AND h.marks > r.marks
+          AND h.marked_by <= r.battles
+      `);
+    } catch (err) {
+      console.error(
+        `[mark-holders] ${region}/${holder.accountId} disproved rows failed:`,
+        err,
+      );
+    }
+  }
+
   const levels = [...readings].flatMap(([tankId, r]) =>
     MARK_LEVELS.filter((lvl) => lvl <= r.marks).map(
       (lvl) => sql`(${tankId}::int, ${lvl}::int, ${r.battles}::int)`,
     ),
   );
   if (levels.length === 0) return;
-  const holders = tankMarkHoldersByRegion[region];
-  const snapshots = tankSnapshotsByRegion[region];
   try {
     await db.execute(sql`
       INSERT INTO ${holders}
         (tank_id, account_id, marks, marked_by, mark_observed)
       SELECT v.tank_id, ${holder.accountId}, v.lvl,
              LEAST(f.first_at, v.read_at),
-             COALESCE(f.seen_below, false)
+             COALESCE(f.first_below < LEAST(f.first_at, v.read_at), false)
       FROM (
         SELECT t.tank_id, t.lvl, t.read_at
         FROM (VALUES ${sql.join(levels, sql`, `)}) AS t(tank_id, lvl, read_at)
@@ -60,16 +92,12 @@ export async function recordMarkHolders(
             AND h.marks = t.lvl
         )
       ) v
-      CROSS JOIN LATERAL (
-        SELECT min(s.battles) FILTER (WHERE s.marks_on_gun >= v.lvl) AS first_at,
-               -- Marks never come off a gun, so any reading below the level
-               -- came before it: we saw this one land.
-               bool_or(s.marks_on_gun < v.lvl) AS seen_below
-        FROM ${snapshots} s
-        WHERE s.player_id = ${holder.playerId}
-          AND s.tank_id = v.tank_id
-          AND s.marks_on_gun IS NOT NULL
-      ) f
+      CROSS JOIN LATERAL ${markLandingSql(
+        region,
+        holder.playerId,
+        sql`v.tank_id`,
+        sql`v.lvl`,
+      )} f
       -- LEAST ignores a null, so either bound alone is enough.
       WHERE COALESCE(f.first_at, v.read_at) IS NOT NULL
       ON CONFLICT DO NOTHING

@@ -57,6 +57,8 @@ export function makeTankMarkHoldersTable(region: string) {
         t.marks,
         t.markedBy,
       ),
+      // What a rebuild of one account's rows reads by (migration 0170).
+      index(`${region}_tank_mark_holders_account_idx`).on(t.accountId),
     ],
   );
 }

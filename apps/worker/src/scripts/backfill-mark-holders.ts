@@ -1,14 +1,15 @@
-// Seed each vehicle's mark holders from the marks already stored in the tank
-// snapshots.
+// Rebuild each vehicle's mark holders: whether a mark is held from the public
+// API's tanks/achievements, when it landed from the tank snapshots.
 //
 //   pnpm --filter @unicum.gg/worker backfill-mark-holders [eu|na|asia|cn] \
 //     [--from PLAYER_ID] [--limit N]
 //
 // `*_tank_mark_holders` is written from the moment it ships whenever a mark is
-// read, so this only brings in what was read before: run it once per region
-// right after the migration and the deploy. Resumable like the marks board's
-// own backfill, it prints the cursor to pass back as `--from`, and re-running
-// from the start is safe (it writes the same rows).
+// read, so this brings in what was read before, and rewrites what an earlier
+// definition got wrong (see `MARKS_RELIABLE_SINCE`): run it once per region
+// after the deploy that changes the definition. Resumable like the marks
+// board's own backfill, it prints the cursor to pass back as `--from`, and
+// re-running from the start is safe (it converges on the same rows).
 import { numberArg, regionArgs } from "./args";
 import { RegionCapability } from "@unicum.gg/shared";
 import { backfillMarkHolders } from "@unicum.gg/core/players/mark-holders-backfill";
@@ -32,17 +33,20 @@ async function main(): Promise<void> {
     const result = await backfillMarkHolders(region, {
       from,
       limit,
-      onProgress: ({ cursor, examined, written }) => {
+      onProgress: ({ cursor, examined, written, removed, skipped }) => {
         process.stdout.write(
           `[backfill-mark-holders-${region}] at ${cursor}: ${examined} examined, ` +
-            `${written} holder rows written\n`,
+            `${written} holder rows written, ${removed} removed, ` +
+            `${skipped} skipped\n`,
         );
       },
     });
     console.log(
       `[backfill-mark-holders-${region}] done in ` +
         `${Math.round((Date.now() - at) / 1000)}s: ${result.examined} examined, ` +
-        `${result.written} holder rows written, resume with --from ${result.cursor}`,
+        `${result.written} holder rows written, ${result.removed} removed, ` +
+        `${result.skipped} skipped (the API failed, rerun to cover them), ` +
+        `resume with --from ${result.cursor}`,
     );
   }
   console.log(

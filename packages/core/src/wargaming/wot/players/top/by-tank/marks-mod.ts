@@ -6,6 +6,7 @@ import {
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import type { Region } from "@unicum.gg/wargaming";
+import { markLandingSql } from "@unicum.gg/core/players/mark-landing";
 
 /** What the mod last reported for one player on one vehicle. */
 export type ModMark = { marks: number | null; percent: number };
@@ -74,7 +75,7 @@ export async function readModHolderRecords(
   const rows = (await db.execute(sql`
     SELECT p.account_id, p.nickname, s.battles, s.wins, s.damage_dealt,
            s.radio_assisted_damage, s.track_assisted_damage,
-           f.first_at, f.seen_below
+           f.first_at, f.first_below
     FROM ${players} p
     CROSS JOIN LATERAL (
       SELECT battles, wins, damage_dealt, radio_assisted_damage,
@@ -83,13 +84,7 @@ export async function readModHolderRecords(
       WHERE player_id = p.id AND tank_id = ${tankId}
       ORDER BY battles DESC LIMIT 1
     ) s
-    CROSS JOIN LATERAL (
-      SELECT min(battles) FILTER (WHERE marks_on_gun >= ${level}) AS first_at,
-             bool_or(marks_on_gun < ${level}) AS seen_below
-      FROM ${snapshots}
-      WHERE player_id = p.id AND tank_id = ${tankId}
-        AND marks_on_gun IS NOT NULL
-    ) f
+    CROSS JOIN LATERAL ${markLandingSql(region, sql`p.id`, tankId, level)} f
     WHERE p.account_id IN (${ids})
       AND s.battles > 0
   `)) as unknown as Record<string, unknown>[];
@@ -109,9 +104,11 @@ export async function readModHolderRecords(
       winrate: (Number(r.wins) / battles) * 100,
       markedBy: firstAt,
       // Only true when a row showed fewer marks BEFORE the first one with
-      // them; `bool_or` over every row says no more than "ever below", which
-      // for a mark that never comes off a gun is the same thing.
-      markObserved: r.first_at != null && r.seen_below === true,
+      // them (`markLandingSql` counts the ones after a drop only).
+      markObserved:
+        r.first_at != null &&
+        r.first_below != null &&
+        Number(r.first_below) < firstAt,
     };
   });
 }
