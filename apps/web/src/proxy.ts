@@ -75,6 +75,25 @@ function regionlessKind(pathname: string): "served" | "needs-region" | "other" {
 }
 
 /**
+ * The region-less address of an EU page that has one (`/eu/clans/onslaught`
+ * is `/clans/onslaught`), or null.
+ *
+ * The page itself sends the reader there, through a `redirect()` made while
+ * rendering, and that redirect never reaches the Markdown converter in a form
+ * it can follow: every such `.md` answered 404 (`/eu/players.md`,
+ * `/eu/clans/onslaught.md`) while its region-less twin answered 200. So the
+ * Markdown twin is resolved onto the canonical page here, before the page is
+ * ever rendered. The home page is left out: its region-less address is `/`,
+ * whose twin is `/index.md`, which a locale prefix cannot be put in front of.
+ */
+function euCanonicalPath(path: string): string | null {
+  if (regionFromPathname(path) !== Region.EU) return null;
+  const sub = path.slice(`/${Region.EU}`.length);
+  if (!sub || sub === "/") return null;
+  return matchesAnyRoute(sub, REGIONLESS_PAGES) ? sub : null;
+}
+
+/**
  * A sitemap's public address is file-like, so its pages read `sitemap-3.xml`
  * while App Router can only name a dynamic segment as a whole folder
  * (`…/sitemap.xml/[id]`). The mapping used to be a `next.config` rewrite, which
@@ -327,6 +346,13 @@ export function proxy(req: NextRequest) {
   const isFile = /\.[^/.]+$/.test(pathname) && !isMdSuffix;
   const wantsMarkdown =
     !isApiRoute && !isFile && (isMdSuffix || accept.includes("text/markdown"));
+  // The page a `.md` is the twin of. Every routing decision below is about
+  // that page, so it is made on the path without the suffix: with it,
+  // `/clans/onslaught.md` matched `/clans/[tag]` and not the region-less
+  // `/clans/onslaught`, so it was read as a clan named "onslaught.md" that needs
+  // a region and sent to `/eu/clans/onslaught.md`. `/clans.md` escaped only
+  // because no pattern matched it at all.
+  const pageRest = isMdSuffix ? rest.slice(0, -".md".length) || "/" : rest;
 
   // A page that lives outside `app/[locale]` has one address in one language,
   // because there is nothing on it to translate: `/docs` is generated from the
@@ -365,7 +391,7 @@ export function proxy(req: NextRequest) {
   // path built out of one is ever a 404. English escaped it only because
   // `localizePath` drops the prefix in the default language, which left `cn`
   // to be read as the locale segment and matched nothing by accident.
-  if (!servesSection(rest)) {
+  if (!servesSection(pageRest)) {
     const url = req.nextUrl.clone();
     // Always prefixed, like the page rewrite below, and for the same reason:
     // this is the route's internal address under `app/[locale]`. Unprefixed,
@@ -374,7 +400,7 @@ export function proxy(req: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
-  const kind = regionlessKind(rest);
+  const kind = regionlessKind(pageRest);
   // Send a region-less URL to its regional page when it has no page of its own
   // (an item: `/tanks/is-7`, `/players/Straik`, guessed constantly and a 404
   // until now), or when the visitor is not on EU and a regional twin exists (a
@@ -394,7 +420,23 @@ export function proxy(req: NextRequest) {
 
   // Runs after the region redirect so a `.md` request is region-normalized
   // first, and the page the converter fetches back is the regional one.
-  if (wantsMarkdown) return markdownRewrite(req, pathname, isMdSuffix);
+  if (wantsMarkdown) {
+    const canonical = euCanonicalPath(pageRest);
+    if (canonical) {
+      const target = prefixed ? localizePath(canonical, pathLocale) : canonical;
+      // The `.md` is an address, so it is sent to the canonical one, permanent
+      // like the `/en/` redirect above: this is a property of the URL. Asked
+      // for through `Accept`, the address is not the reader's concern, so the
+      // canonical page is converted in place.
+      if (isMdSuffix) {
+        const url = req.nextUrl.clone();
+        url.pathname = `${target}.md`;
+        return NextResponse.redirect(url, 308);
+      }
+      return markdownRewrite(req, target, false);
+    }
+    return markdownRewrite(req, pathname, isMdSuffix);
+  }
 
   // A reader whose language is not the default asked for a bare URL. Move them
   // to the address that names it, so what they share, bookmark and get indexed
