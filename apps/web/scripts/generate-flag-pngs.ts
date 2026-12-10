@@ -1,4 +1,4 @@
-// Rasterises the small flags to PNG, beside the SVGs react-flagpack copied in.
+// Rasterises every flag to PNG, beside the SVGs react-flagpack copied in.
 //
 // The site draws its flags as SVG and needs nothing here. The PNGs are for the
 // game mod: its Scaleform UI cannot draw SVG, so the mod ships its flags as
@@ -7,11 +7,14 @@
 // from the client. That URL used to answer 404, since `public/flags` held SVGs
 // alone.
 //
-// The output matches the mod's own build exactly, so a fallback flag cannot be
-// told apart from a shipped one: the same package, the same codes (alpha-2 plus
-// subdivisions like GB-UKM, never the alpha-3 and numeric copies of the same
-// images), 16x12, and the rating badge's 2px corner radius. Change one side and
-// change the other.
+// Every SVG gets a PNG twin, in every size and under every name Flagpack ships
+// (alpha-2, alpha-3, numeric, subdivisions), so the two formats are the same
+// set of URLs and nobody has to know which codes have one. Each size is drawn
+// at Flagpack's own dimensions, with the corner radius scaled from the small
+// one. The small size is what the mod fetches and must match its own build
+// exactly (same package, 16x12, the rating badge's 2px radius), so a fetched
+// flag cannot be told apart from a shipped one: change one side and change the
+// other.
 //
 // Gitignored like the SVGs, and run after react-flagpack (`pnpm run flags`, on
 // postinstall and in the Dockerfile), so it has to exist before `postbuild`
@@ -24,39 +27,53 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const webRoot = join(fileURLToPath(new URL(".", import.meta.url)), "..");
-const FLAGS_DIR = join(webRoot, "public", "flags", "s");
+const FLAGS_DIR = join(webRoot, "public", "flags");
 
-const NAME = /^([A-Z]{2}(?:-[A-Z]{3})?)\.svg$/;
-const WIDTH = 16;
-const HEIGHT = 12;
-const RADIUS = 2;
+/** Flagpack's own dimensions per size; the radius is the mod's 2px at `s`, scaled. */
+const SIZES = [
+  { dir: "s", width: 16, height: 12, radius: 2 },
+  { dir: "m", width: 20, height: 15, radius: 2.5 },
+  { dir: "l", width: 32, height: 24, radius: 4 },
+] as const;
 
-const CORNERS = Buffer.from(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}">` +
-    `<rect width="${WIDTH}" height="${HEIGHT}" rx="${RADIUS}" fill="#fff"/></svg>`,
-);
+/** How many flags are rasterised at once: sharp works off the main thread. */
+const CONCURRENCY = 16;
+
+async function rasterise(size: (typeof SIZES)[number], dir: string, file: string) {
+  const { width, height, radius } = size;
+  const corners = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+      `<rect width="${width}" height="${height}" rx="${radius}" fill="#fff"/></svg>`,
+  );
+  const flag = await sharp(join(dir, file), { density: 384 })
+    .resize(width, height, { fit: "fill" })
+    .ensureAlpha()
+    .toBuffer();
+  await sharp(flag)
+    .composite([{ input: corners, blend: "dest-in" }])
+    .png({ compressionLevel: 9 })
+    .toFile(join(dir, file.replace(/\.svg$/, ".png")));
+}
 
 async function main() {
-  const codes = readdirSync(FLAGS_DIR)
-    .map((file) => NAME.exec(file)?.[1])
-    .filter((code): code is string => code !== undefined);
+  for (const size of SIZES) {
+    const dir = join(FLAGS_DIR, size.dir);
+    const files = readdirSync(dir).filter((file) => file.endsWith(".svg"));
+    if (files.length === 0) {
+      throw new Error(`[flags] no SVG flags under ${dir}, run react-flagpack first`);
+    }
 
-  if (codes.length === 0) {
-    throw new Error(`[flags] no SVG flags under ${FLAGS_DIR}, run react-flagpack first`);
+    const queue = [...files];
+    await Promise.all(
+      Array.from({ length: CONCURRENCY }, async () => {
+        for (let file = queue.shift(); file; file = queue.shift()) {
+          await rasterise(size, dir, file);
+        }
+      }),
+    );
+
+    console.log(`[flags] ${files.length} PNG flags -> ${dir}`);
   }
-
-  for (const code of codes) {
-    const flag = await sharp(join(FLAGS_DIR, `${code}.svg`), { density: 384 })
-      .resize(WIDTH, HEIGHT, { fit: "fill" })
-      .ensureAlpha()
-      .toBuffer();
-    await sharp(flag)
-      .composite([{ input: CORNERS, blend: "dest-in" }])
-      .png({ compressionLevel: 9 })
-      .toFile(join(FLAGS_DIR, `${code}.png`));
-  }
-
-  console.log(`[flags] ${codes.length} PNG flags -> ${FLAGS_DIR}`);
 }
 
 main().catch((error) => {
