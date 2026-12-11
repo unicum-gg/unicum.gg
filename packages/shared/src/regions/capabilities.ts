@@ -201,10 +201,25 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       // July, billed yearly and already carrying EU and Asia, while CN was
       // absent from `egressTargets` in the wargaming client, so the variable
       // was declared in env, validated at boot, and read nowhere. The realm
-      // left on the container's default IP alone for that whole time. What the
-      // doubled portal second buys is measured before the sweep comes back,
-      // since the rotation only needs 1,346 clans an hour of it and the sweep
-      // is what the rest is for.
+      // left on the container's default IP alone for that whole time.
+      //
+      // The portal second really does double, measured the same night: the
+      // drain went from 127 clans per five minutes to 240 across both slots
+      // where a backlog still remained, about 2,880 an hour against 1,524,
+      // with no refusal or timeout on any CN pool. It then fell to 132 and 40
+      // as the last overdue clan cleared, which is the drain going
+      // ARRIVAL-bound rather than capacity-bound: `pickStaleForRegion` can
+      // only pick what is past 24h, so a second lane reads as headroom instead
+      // of throughput the moment the rotation is level.
+      //
+      // That the sweep can come back does NOT follow, for two reasons this
+      // measurement cannot reach. The sweep is the documented-API half, which
+      // never came near its own ceiling during the drain (two batches a tick is
+      // 0.32 rps even at the doubled rate), so whether THAT ceiling is per-IP
+      // or a property of the shared key is still unmeasured. And the 12-10
+      // failure was a shape rather than a scale: a continuous greedy consumer
+      // holding a bucket a bursty one needs starves it at any size, so what
+      // settles it is a lane the crons do not share, not a second one they do.
       //
       // What the interruption COST took three tries to get right, and the two
       // wrong answers failed the same way: both read ONE hour's surplus as a
