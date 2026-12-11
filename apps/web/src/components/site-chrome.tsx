@@ -71,11 +71,17 @@ export async function SiteChrome({
         {/* `overflow-x-clip` because a page's full-width rules
             (`screen-line-*`) reach 100vw either side and would otherwise run
             under the sidebar. */}
-        {/* At least the window's height, so the sidebar never sets the
-            page's: its height follows the scroll (`custom.css`), and on a page
-            shorter than it, growing it lengthened the page, which moved the
-            scroll, which grew it again, and the page shook. */}
-        <div className="flex min-h-dvh min-w-0 flex-1 flex-col overflow-x-clip">
+        {/* At least the window's height less the top strip (37px, the same
+            figure `custom.css` reads), so the sidebar never sets the page's:
+            its height follows the scroll, and on a page shorter than it,
+            growing it lengthened the page, which moved the scroll, which grew
+            it again, and the page shook. Less the strip, not the whole
+            window: a full `100dvh` under a 37px strip made every short page
+            scroll by exactly 37px, the footer never resting on the bottom
+            edge. At this height the column and the sidebar start equal
+            (`100dvh - 37px` at scroll 0), and a page between the two heights
+            scrolls by d while the sidebar grows by d, so they stay equal. */}
+        <div className="flex min-h-[calc(100dvh_-_37px)] min-w-0 flex-1 flex-col overflow-x-clip">
           <SiteHeader />
           <GlossaryAnchorProvider payload={anchors}>
             {/* Pulled up a pixel so a page opening on a full-width rule
