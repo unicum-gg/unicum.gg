@@ -192,25 +192,44 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       // 1,200 snapshots an hour, so one pass over the 725,857 due accounts is
       // twenty-five days, against EU's 48,000 an hour. So this is not a realm
       // waiting on a threshold, it is a realm waiting on BUDGET, and the way
-      // in is `WG_EGRESS_CN`: the ceiling is roughly 1 rps per source IP, the
-      // proxy already pins one lane per IP, and a second lane is what makes
+      // in was `WG_EGRESS_CN`: the ceiling is roughly 1 rps per source IP and
+      // the proxy already pins one lane per IP, so a second lane is what makes
       // the sweep and the rotation stop being each other's cost.
       //
-      // What the interruption COST is the last measured piece, and the first
-      // estimate of it was wrong by a factor of eight. Twenty-five minutes of
-      // stopped drain became fifty minutes of drift, and eight hours later the
-      // rotation was repaying it at 1.4 minutes an hour: 24h50 against 24h57,
-      // 1,359 clans overdue against 1,460, so days rather than the eleven
-      // hours predicted. The arithmetic that said hours took the surplus as
-      // 1,503 clans an hour (measured over six hours, steady) less the 1,346
-      // the cycle needs. But the clans do NOT fall due at that average, they
-      // fall due at the rate they were refreshed twenty-four hours earlier,
-      // which here is about 1,482 an hour, so the real surplus is twenty
-      // clans and the debt echoes rather than draining. Nor is there room to
-      // repay it faster, 1,503 being 94% of the roughly 1,600 an hour the
-      // portal second allows. So an interruption here is paid for twice over
-      // and slowly, which is the figure to weigh before stopping this drain
-      // for anything again.
+      // That lane was WIRED on 2026-12-11, and the reason it had not been is
+      // worth keeping: the second whitelisted address had been running since
+      // July, billed yearly and already carrying EU and Asia, while CN was
+      // absent from `egressTargets` in the wargaming client, so the variable
+      // was declared in env, validated at boot, and read nowhere. The realm
+      // left on the container's default IP alone for that whole time. What the
+      // doubled portal second buys is measured before the sweep comes back,
+      // since the rotation only needs 1,346 clans an hour of it and the sweep
+      // is what the rest is for.
+      //
+      // What the interruption COST took three tries to get right, and the two
+      // wrong answers failed the same way: both read ONE hour's surplus as a
+      // rate. Twenty-five minutes of stopped drain became fifty minutes of
+      // drift. Against a flat 1,346 clans an hour the repayment looked like
+      // eleven hours; against the rate the clans had actually been refreshed
+      // at twenty-four hours earlier it looked like days, 1.4 minutes an hour
+      // of oldest and twenty clans an hour of backlog measured over five.
+      //
+      // The mechanism behind the second answer is the real one and the
+      // conclusion drawn from it was still wrong. Clans fall due at the rate
+      // they were refreshed a day earlier, so the surplus is not a number but
+      // yesterday's own hourly SHAPE read back: it swings hour by hour and
+      // integrates to the deficit over one cycle, and the debt is repaid in
+      // the window where the slow hours echo, about twenty-four hours after
+      // the incident, rather than evenly. Measured at 01:09 UTC on 12-11, the
+      // echo of the incident arriving: 410 clans overdue against 1,359 three
+      // hours earlier, oldest 24h28 against 24h50, with the next six hours
+      // due 922, 1,526, 1,156, 1,510, 1,312 and 1,263 against a drain holding
+      // 1,524. So it cleared overnight, on its own, in about the eleven hours
+      // first guessed and for none of the reasons that guess gave.
+      //
+      // The figure to weigh before stopping this drain again is therefore
+      // neither of the two rates but the shape: an interruption is repaid a
+      // day later, in the hour it happened, and it is invisible until then.
       //
       // Not `Maneuvers` and not `Battles`: both are fed by something we run
       // rather than by the realm, and neither runs there. Measured 2026-12-01,

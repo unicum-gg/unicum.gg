@@ -119,6 +119,26 @@ const egressTargets: Partial<Record<Region, string[]>> = {
   [Region.EU]: parseTargets(env.WG_EGRESS_EU),
   [Region.NA]: parseTargets(env.WG_EGRESS_NA),
   [Region.ASIA]: parseTargets(env.WG_EGRESS_ASIA),
+  // China was absent from this map until 2026-12-11, which is the whole reason
+  // its clan rotation ran at 94% of a single lane while a second whitelisted
+  // address sat right here carrying EU and Asia: `WG_EGRESS_CN` was declared in
+  // env and validated at boot, read nowhere, so the realm left on the
+  // container's default IP alone. It earns a lane for the reason the others do
+  // and more so, 1 rps being the lowest ceiling of the five.
+  //
+  // What doubles is the half that BINDS the drain. A tick spends ten portal
+  // calls on five clans against two documented-API batches, the portal is
+  // reached with no `application_id` at all, and `RateLimit.Portal` is not in
+  // HOST_WIDE_POOLS, so its bucket is replicated per lane rather than divided.
+  // The documented-API half may well not follow, its ceiling being a property
+  // of the shared key rather than of the address, which is the one thing here
+  // that is argued rather than measured.
+  //
+  // Nothing per-IP is raised by this. Each lane keeps the 1 rps proved clean on
+  // 2026-10-13 (15/15 at 0.5, 6 of 30 refused at a sustained 3), so this buys
+  // throughput the way the WAF's own per-IP counter allows and never by asking
+  // one address for more than it answered.
+  [Region.CN]: parseTargets(env.WG_EGRESS_CN),
 };
 const dispatchers = new Map<string, Dispatcher>();
 const egress: EgressConfig | undefined = Object.values(egressTargets).some((v) => v?.length)
