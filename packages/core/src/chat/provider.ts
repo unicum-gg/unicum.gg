@@ -180,6 +180,10 @@ export function chatAnthropicProvider(opts: { userId: string; meter: BillingMete
         const body = JSON.parse(init.body) as Record<string, unknown>;
         body.zdr = true;
         body.metadata = { ...(body.metadata as object | undefined), user_id: safetyId };
+        // Thinking off on every call, whatever the SDK passed: it counts
+        // against the output cap, and an answer that spent it all thinking
+        // ended with its data read and not one word written.
+        body.thinking = { type: "disabled" };
         nextInit = { ...init, body: JSON.stringify(body) };
       }
       return metered(await fetch(input, nextInit), opts.meter);

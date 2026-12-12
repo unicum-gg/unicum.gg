@@ -25,6 +25,49 @@ const DROP_BY_PATH: Record<string, readonly string[]> = {
   "/{region}/server/stats": ["points", "rhythm"],
 };
 
+/** Most rows one columnar answer keeps, and the room it may take. */
+const MAX_TABLE_ROWS = 400;
+const MAX_TABLE_CHARS = 26_000;
+
+/** Columns a columnar answer drops: ids, prices, labels for the page. Every
+ * other column is a figure a question can be about. */
+const TABLE_DROP = /^(tankId|slug|shortName|tag|role|isPremium|isReward|owned|moePercent|buyGold|buyCredits|researchXp|avgXp|accountId|clanId)$/;
+
+/**
+ * A columnar answer (one array per field, the same index being one row, as the
+ * garage endpoints send) as a small CSV table: every row, the useful columns,
+ * the rows never played dropped and the rest by battles, most first.
+ *
+ * Shortening each column to the first thirty items, as `compact` does any
+ * other array, handed the model thirty vehicles of a garage of 281: asked for
+ * the worst win rates it could only say it was missing the rest, and argued
+ * with itself in the answer trying. One header line and one line per row cost
+ * a fraction of the JSON for the same figures.
+ */
+function columnarTable(value: Record<string, unknown>): { table: string; rest: Record<string, unknown> } | null {
+  const columns = Object.entries(value).filter(
+    (entry): entry is [string, unknown[]] => Array.isArray(entry[1]),
+  );
+  const length = columns[0]?.[1].length ?? 0;
+  if (columns.length < 3 || length <= MAX_ARRAY || columns.some(([, v]) => v.length !== length)) return null;
+  const kept = columns.filter(([key]) => !TABLE_DROP.test(key));
+  const battles = kept.find(([key]) => key === "battles")?.[1] as number[] | undefined;
+  let rows = Array.from({ length }, (_, i) => i);
+  if (battles) rows = rows.filter((i) => (battles[i] ?? 0) > 0).sort((a, b) => (battles[b] ?? 0) - (battles[a] ?? 0));
+  const cell = (v: unknown) => {
+    if (v === null || v === undefined) return "";
+    if (typeof v === "number") return String(Math.round(v * 1000) / 1000);
+    const s = String(v);
+    return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  };
+  const lines = [kept.map(([key]) => key).join(",")];
+  for (const i of rows.slice(0, MAX_TABLE_ROWS)) lines.push(kept.map(([, v]) => cell(v[i])).join(","));
+  if (rows.length > MAX_TABLE_ROWS) lines.push(`[${rows.length - MAX_TABLE_ROWS} more rows omitted]`);
+  const rest: Record<string, unknown> = {};
+  for (const [key, v] of Object.entries(value)) if (!Array.isArray(v)) rest[key] = v;
+  return { table: lines.join("\n"), rest };
+}
+
 function compact(value: unknown, depth = 0): unknown {
   if (Array.isArray(value)) {
     const head = value.slice(0, MAX_ARRAY).map((v) => compact(v, depth + 1));
@@ -33,6 +76,13 @@ function compact(value: unknown, depth = 0): unknown {
       : head;
   }
   if (value && typeof value === "object") {
+    const table = columnarTable(value as Record<string, unknown>);
+    if (table) {
+      return {
+        table: table.table,
+        ...(compact(table.rest, depth + 1) as Record<string, unknown>),
+      };
+    }
     const out: Record<string, unknown> = {};
     for (const [key, v] of Object.entries(value)) {
       if (DECORATIVE.test(key)) continue;
@@ -85,7 +135,9 @@ export async function shapeToolOutput(path: string, text: string, locale: Locale
     json = await nameLoadoutItems(json, locale);
   }
   const out = JSON.stringify(compact(json));
-  return out.length > MAX_CHARS
-    ? `${out.slice(0, MAX_CHARS)}…[answer cut at ${MAX_CHARS} of ${out.length} characters: ask a narrower question or a more specific endpoint]`
+  // A table is already reduced to what a question needs, so it gets more room.
+  const max = out.includes('"table":') ? MAX_TABLE_CHARS : MAX_CHARS;
+  return out.length > max
+    ? `${out.slice(0, max)}…[answer cut at ${max} of ${out.length} characters: ask a narrower question or a more specific endpoint]`
     : out;
 }
