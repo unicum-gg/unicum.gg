@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ChatStage } from "./shell";
 
@@ -37,7 +38,15 @@ function TurnSkeleton({ lines, assistant }: { lines: string[]; assistant: boolea
  * a question, an answer under its sources, and the input on the bottom edge,
  * so nothing moves when the real text replaces it.
  */
-export function ChatConversationSkeleton() {
+export function ChatConversationSkeleton({
+  composer,
+  below,
+}: {
+  /** The real input, drawn while the thread loads rather than a block in its
+   * place: it is the one part of the page whose shape is already known. */
+  composer: ReactNode;
+  below?: ReactNode;
+}) {
   return (
     <ChatStage
       empty={false}
@@ -49,7 +58,8 @@ export function ChatConversationSkeleton() {
           <TurnSkeleton assistant lines={["88%", "64%"]} />
         </>
       }
-      composer={<div className="h-[88px] rounded-lg border border-fd-border bg-fd-card" />}
+      composer={composer}
+      below={below}
     />
   );
 }

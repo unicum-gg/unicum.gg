@@ -27,6 +27,7 @@ export function ChatConversationList({
     <nav aria-label={t("label")} className="flex min-h-0 flex-col gap-2">
       <button
         type="button"
+        data-closes-aside
         onClick={onNew}
         className="flex items-center gap-2 rounded-md border border-fd-border px-3 py-2 text-sm font-medium transition-colors hover:bg-fd-muted"
       >

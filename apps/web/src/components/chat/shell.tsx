@@ -1,10 +1,11 @@
 "use client";
 
 import { ShieldCheckIcon, SidebarSimpleIcon } from "@phosphor-icons/react";
-import { type ReactNode, useState } from "react";
+import { type MouseEvent, type ReactNode, useState } from "react";
 import { Interpolate } from "@/components/interpolate";
 import Link from "@/components/link";
 import { ScrollRail } from "@/components/scroll-rail";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import APP from "@/constants/app";
 import LEGAL from "@/constants/legal";
 import ROUTES from "@/constants/routes";
@@ -13,23 +14,32 @@ import { useTranslation } from "@/hooks/use-translation";
 
 /**
  * The page around a conversation: the conversation, centred in the page, and
- * the reader's conversations in a panel that lays over its left edge rather
- * than pushing it aside, so the chat sits in the same place whether the list
- * is open or not. Open by default where there is room beside the column for it
- * (from 1600px, the site's own sidebar included), behind a button elsewhere.
+ * the reader's conversations beside it. Where there is room beside the column
+ * (from 1600px, the site's own sidebar included) the list is a column of its
+ * own, open by default. Below that it would have to lie over the thread, so it
+ * is a drawer instead: full height, its own ground, the thread dimmed behind
+ * it, and closed as soon as a conversation is picked or a new one started.
  */
 export function ChatShell({ aside, children }: { aside?: ReactNode; children: ReactNode }) {
   const { t } = useTranslation("components/chat/shell");
   const roomy = useMediaQuery("3xl");
   const [picked, setPicked] = useState<boolean | null>(null);
-  const open = picked ?? roomy;
+  const [drawer, setDrawer] = useState(false);
+  const docked = roomy && (picked ?? true);
+  const open = roomy ? docked : drawer;
+  const toggle = () => (roomy ? setPicked(!docked) : setDrawer(!drawer));
+  // A link in the list (a conversation) or its "new" button leaves the list's
+  // job done: the drawer gets out of the way. Deleting one keeps it open.
+  const closeOnPick = (e: MouseEvent<HTMLDivElement>) => {
+    if ((e.target as Element).closest("a, [data-closes-aside]")) setDrawer(false);
+  };
   return (
     <div className="relative flex flex-1 flex-col">
       {aside && (
         <>
           <button
             type="button"
-            onClick={() => setPicked(!open)}
+            onClick={toggle}
             aria-expanded={open}
             aria-label={t(open ? "hide-conversations" : "show-conversations")}
             title={t(open ? "hide-conversations" : "show-conversations")}
@@ -37,13 +47,25 @@ export function ChatShell({ aside, children }: { aside?: ReactNode; children: Re
           >
             <SidebarSimpleIcon className="size-[18px]" />
           </button>
-          {open && (
+          {docked && (
             <aside className="absolute inset-y-0 left-0 z-20 w-60">
               {/* Held in view while the thread scrolls the page. */}
               <div className="sticky top-0 flex max-h-[calc(100dvh-7rem)] flex-col gap-3 bg-background p-3 pt-14">
                 {aside}
               </div>
             </aside>
+          )}
+          {!roomy && (
+            <Sheet open={drawer} onOpenChange={setDrawer}>
+              <SheetContent side="left" className="w-72 gap-0 p-0">
+                <SheetTitle className="flex h-14 shrink-0 items-center border-b border-fd-border px-4 text-sm">
+                  {t("conversations")}
+                </SheetTitle>
+                <div className="flex min-h-0 flex-1 flex-col gap-3 p-3" onClick={closeOnPick}>
+                  {aside}
+                </div>
+              </SheetContent>
+            </Sheet>
           )}
         </>
       )}
@@ -92,7 +114,7 @@ export function ChatStage({
           on the page's own ground (the body's `background`, which is not
           `fd-background`), so it hides the text under it without showing as
           a block of its own. The next questions sit right above it. */}
-      <div className="sticky bottom-0 flex flex-col gap-2 bg-background pb-3 pt-2">
+      <div className="sticky bottom-0 z-10 flex flex-col gap-2 bg-background pb-3 pt-2">
         {suggestions}
         {composer}
         {below}

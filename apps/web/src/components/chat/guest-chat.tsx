@@ -1,7 +1,7 @@
 "use client";
 
 import { SignInIcon } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LoginModal } from "@/components/login-modal";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -9,6 +9,7 @@ import STORAGE from "@/constants/storage";
 import { useTranslation } from "@/hooks/use-translation";
 import { ChatComposer, FREE_CHOICE } from "./composer";
 import { useChatExamples } from "./conversation";
+import { forgetChatChoice } from "./pending";
 import { ChatMessage, ChatTurn } from "./message";
 import { ChatDisclaimer, ChatShell, ChatStage, ChatSuggestions } from "./shell";
 
@@ -29,11 +30,18 @@ function rememberQuestion(text: string) {
  */
 export function GuestChat({
   waiting,
+  signedOut,
 }: {
   /** The session is still being read: draw everything, send nothing yet, or a
    * signed-in reader would be asked to sign in. */
   waiting?: boolean;
+  /** The session says signed out: the signed-in layout is no longer the one to
+   * draw while the next visit loads. */
+  signedOut?: boolean;
 } = {}) {
+  useEffect(() => {
+    if (signedOut) forgetChatChoice();
+  }, [signedOut]);
   const { t } = useTranslation("components/chat/chat-view");
   const examples = useChatExamples();
   const [question, setQuestion] = useState<string | null>(null);
@@ -76,7 +84,8 @@ export function GuestChat({
             freeAvailable
             paidAvailable={false}
             busy={false}
-            disabled={Boolean(waiting)}
+            disabled={false}
+            pending={Boolean(waiting)}
             large={question === null}
             value={draft}
             onValueChange={setDraft}

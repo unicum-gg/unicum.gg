@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpIcon, GlobeIcon, StopIcon } from "@phosphor-icons/react";
-import type { KeyboardEvent, Ref } from "react";
+import { type KeyboardEvent, type RefObject, useEffect, useRef } from "react";
 import {
   CHAT_MAX_INPUT_CHARS,
   CHAT_MODEL_NAMES,
@@ -52,6 +52,7 @@ export function ChatComposer({
   inputRef,
   onSend,
   onStop,
+  pending = false,
 }: {
   choice: ChatChoice;
   onChoice: (choice: ChatChoice) => void;
@@ -68,13 +69,25 @@ export function ChatComposer({
   /** The draft, held by the conversation so a suggestion can fill it. */
   value: string;
   onValueChange: (value: string) => void;
-  inputRef?: Ref<HTMLTextAreaElement>;
+  inputRef?: RefObject<HTMLTextAreaElement | null>;
   onSend: (text: string) => void;
   onStop: () => void;
+  /** Drawn as it will be while what it needs is still loading: in place and
+   * full strength, but nothing can be typed or sent yet. */
+  pending?: boolean;
 }) {
   const { t } = useTranslation("components/chat/composer");
+  // The input takes the focus as the page opens, so a reader can type at once,
+  // except on a touch screen, where focusing would throw the keyboard up over
+  // the page before they asked for it.
+  const own = useRef<HTMLTextAreaElement | null>(null);
+  const ref = inputRef ?? own;
+  useEffect(() => {
+    if (disabled || pending || !window.matchMedia("(pointer: fine)").matches) return;
+    ref.current?.focus({ preventScroll: true });
+  }, [disabled, pending, ref]);
   const trimmed = value.trim();
-  const canSend = !busy && !disabled && trimmed.length > 0 && trimmed.length <= CHAT_MAX_INPUT_CHARS;
+  const canSend = !busy && !disabled && !pending && trimmed.length > 0 && trimmed.length <= CHAT_MAX_INPUT_CHARS;
 
   const send = () => {
     if (!canSend) return;
@@ -109,8 +122,9 @@ export function ChatComposer({
   return (
     <div className="rounded-lg border border-fd-border bg-fd-card transition-colors focus-within:border-brand/60">
       <textarea
-        ref={inputRef}
+        ref={ref}
         value={value}
+        readOnly={pending}
         onChange={(e) => onValueChange(e.target.value)}
         onKeyDown={onKeyDown}
         rows={large ? 3 : 1}

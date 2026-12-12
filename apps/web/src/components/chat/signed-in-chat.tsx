@@ -1,7 +1,7 @@
 "use client";
 
 import { WarningIcon } from "@phosphor-icons/react";
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import useSWR from "swr";
 import { ChatModelChoice } from "@unicum.gg/shared";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ import { useRegion } from "@/hooks/use-region";
 import { useTranslation } from "@/hooks/use-translation";
 import { splitLocale } from "@/lib/translations";
 import type { ChatUIMessage } from "@/services/chat/answer";
-import { FREE_CHOICE, FreeLock, type ChatChoice } from "./composer";
+import { ChatComposer, FREE_CHOICE, FreeLock, type ChatChoice } from "./composer";
 import { ChatConversation } from "./conversation";
 import { ChatConversationList } from "./conversation-list";
 import { ChatDisclaimer, ChatShell } from "./shell";
@@ -158,6 +158,28 @@ export function SignedInChat({ locale }: { locale: string }) {
   };
 
   const loading = requested !== null && requested !== draftId && !stored.data && !stored.error;
+
+  // Remembered for the next visit: see `ChatPending`.
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE.LOCAL_STORAGE.CHAT_SIGNED_IN, choice);
+    } catch {
+      // Storage blocked: the next visit shows the signed-out layout a moment.
+    }
+  }, [choice]);
+
+  const below = (
+    <>
+      {choice === FREE_CHOICE && usage.data?.free.logsPrompts && (
+        <p className="flex items-center gap-2 rounded-lg bg-amber-500/10 px-3 py-1.5 text-xs">
+          <WarningIcon className="size-4 shrink-0 text-amber-500" />
+          {t("free-logged")}
+        </p>
+      )}
+      <ChatUsageBar usage={usage.data} choice={choice} />
+      <ChatDisclaimer />
+    </>
+  );
   // The question kept across sign-in waits for the quota to be known, so it is
   // sent with the right model rather than the default before usage loads.
   const autoSend = !requested && usage.data ? pending : null;
@@ -182,7 +204,25 @@ export function SignedInChat({ locale }: { locale: string }) {
           </Button>
         </div>
       ) : loading || (pending && !usage.data) ? (
-        <ChatConversationSkeleton />
+        <ChatConversationSkeleton
+          composer={
+            <ChatComposer
+              pending
+              choice={choice}
+              onChoice={setChoice}
+              freeAvailable={freeAvailable}
+              freeLock={freeLock ?? undefined}
+              paidAvailable={paidAvailable}
+              busy={false}
+              disabled={false}
+              value=""
+              onValueChange={() => undefined}
+              onSend={() => undefined}
+              onStop={() => undefined}
+            />
+          }
+          below={below}
+        />
       ) : (
         <ChatConversation
           key={activeId}
@@ -213,18 +253,7 @@ export function SignedInChat({ locale }: { locale: string }) {
           }}
           onSettled={refresh}
           autoSend={autoSend}
-          below={
-            <>
-              {choice === FREE_CHOICE && usage.data?.free.logsPrompts && (
-                <p className="flex items-center gap-2 rounded-lg bg-amber-500/10 px-3 py-1.5 text-xs">
-                  <WarningIcon className="size-4 shrink-0 text-amber-500" />
-                  {t("free-logged")}
-                </p>
-              )}
-              <ChatUsageBar usage={usage.data} choice={choice} />
-              <ChatDisclaimer />
-            </>
-          }
+          below={below}
         />
       )}
     </ChatShell>

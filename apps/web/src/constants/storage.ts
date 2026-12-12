@@ -23,6 +23,10 @@ const STORAGE = {
     // asked to sign in, sent once they come back signed in. Session storage:
     // the sign-in round trip stays in the tab, and nothing should outlive it.
     CHAT_PENDING_QUESTION: "unicum.chat-pending-question",
+    // Set while a signed-in reader uses the chat, holding the model they last
+    // had: lets the page draw the signed-in layout while the session is still
+    // being read, instead of flashing the signed-out one.
+    CHAT_SIGNED_IN: "unicum.chat-signed-in",
   },
   // BroadcastChannel names. Same `unicum.*` namespace as the rest: a channel
   // name is shared with every other script on the origin exactly like a storage
