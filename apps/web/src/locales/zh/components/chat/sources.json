@@ -11,5 +11,7 @@
   "kind-other": "网站数据",
   "kind-page": "页面",
   "kind-web-search": "网页搜索",
-  "kind-web": "网页"
+  "kind-web": "网页",
+  "more": "+{count}",
+  "web-title": "来自网页的来源"
 }

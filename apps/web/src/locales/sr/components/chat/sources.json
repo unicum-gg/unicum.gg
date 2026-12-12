@@ -11,5 +11,7 @@
   "kind-other": "Подаци са сајта",
   "kind-page": "Stranica",
   "kind-web-search": "Претрага веба",
-  "kind-web": "Веб"
+  "kind-web": "Веб",
+  "more": "+{count}",
+  "web-title": "Веб izvori"
 }

@@ -7,5 +7,9 @@
   "regenerate": "Další odpověď",
   "cancel": "Storno",
   "send": "Odeslat",
-  "edit-hint": "Odpovědi po této otázce budou nahrazeny."
+  "edit-hint": "Odpovědi po této otázce budou nahrazeny.",
+  "read-aloud": "Přečíst nahlas",
+  "stop-reading": "Zastavit čtení",
+  "good-answer": "Dobrá odpověď",
+  "bad-answer": "Špatná odpověď"
 }

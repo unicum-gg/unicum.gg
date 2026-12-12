@@ -11,5 +11,7 @@
   "kind-other": "Podaci s web-mjesta",
   "kind-page": "Stranica",
   "kind-web-search": "Pretraživanje Weba",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Izvori s Weba"
 }

@@ -11,5 +11,7 @@
   "kind-other": "Daten der Website",
   "kind-page": "Seite",
   "kind-web-search": "Websuche",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Quellen aus dem Web"
 }

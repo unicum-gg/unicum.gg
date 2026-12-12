@@ -11,5 +11,7 @@
   "kind-other": "بيانات الموقع",
   "kind-page": "صفحة",
   "kind-web-search": "بحث على الويب",
-  "kind-web": "الويب"
+  "kind-web": "الويب",
+  "more": "+{count}",
+  "web-title": "مصادر من الويب"
 }

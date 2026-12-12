@@ -11,5 +11,7 @@
   "kind-other": "Dane witryny",
   "kind-page": "Strona",
   "kind-web-search": "Wyszukiwanie w sieci",
-  "kind-web": "Sieć"
+  "kind-web": "Sieć",
+  "more": "+{count}",
+  "web-title": "Źródła z sieci"
 }

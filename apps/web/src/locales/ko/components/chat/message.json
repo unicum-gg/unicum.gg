@@ -7,5 +7,9 @@
   "regenerate": "다른 답변",
   "cancel": "취소",
   "send": "보내기",
-  "edit-hint": "이 질문 이후의 답변이 대체됩니다."
+  "edit-hint": "이 질문 이후의 답변이 대체됩니다.",
+  "read-aloud": "소리 내어 읽기",
+  "stop-reading": "읽기 중지",
+  "good-answer": "좋은 답변",
+  "bad-answer": "나쁜 답변"
 }

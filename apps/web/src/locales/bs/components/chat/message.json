@@ -7,5 +7,9 @@
   "regenerate": "Drugi odgovor",
   "cancel": "Otkaži",
   "send": "Pošalji",
-  "edit-hint": "Odgovori nakon ovog pitanja se zamjenjuju."
+  "edit-hint": "Odgovori nakon ovog pitanja se zamjenjuju.",
+  "read-aloud": "Pročitaj naglas",
+  "stop-reading": "Zaustavi čitanje",
+  "good-answer": "Dobar odgovor",
+  "bad-answer": "Loš odgovor"
 }

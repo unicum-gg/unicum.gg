@@ -7,5 +7,9 @@
   "regenerate": "Alt răspuns",
   "cancel": "Anulare",
   "send": "Trimite",
-  "edit-hint": "Răspunsurile de după această întrebare sunt înlocuite."
+  "edit-hint": "Răspunsurile de după această întrebare sunt înlocuite.",
+  "read-aloud": "Citește cu voce tare",
+  "stop-reading": "Oprește citirea",
+  "good-answer": "Răspuns bun",
+  "bad-answer": "Răspuns rău"
 }

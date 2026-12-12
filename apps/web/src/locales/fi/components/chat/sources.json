@@ -11,5 +11,7 @@
   "kind-other": "Sivuston tiedot",
   "kind-page": "Sivu",
   "kind-web-search": "Verkkohaku",
-  "kind-web": "Verkko"
+  "kind-web": "Verkko",
+  "more": "+{count}",
+  "web-title": "Lähteet verkosta"
 }

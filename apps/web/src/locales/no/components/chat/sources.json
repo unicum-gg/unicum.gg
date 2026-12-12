@@ -11,5 +11,7 @@
   "kind-other": "Nettstedets data",
   "kind-page": "Side",
   "kind-web-search": "Nettsøk",
-  "kind-web": "Nett"
+  "kind-web": "Nett",
+  "more": "+{count}",
+  "web-title": "Kilder fra nettet"
 }

@@ -7,5 +7,9 @@
   "regenerate": "Isa pang sagot",
   "cancel": "Kanselahin",
   "send": "Ipadala",
-  "edit-hint": "Papalitan ang mga sagot pagkatapos ng tanong na ito."
+  "edit-hint": "Papalitan ang mga sagot pagkatapos ng tanong na ito.",
+  "read-aloud": "Basahin nang malakas",
+  "stop-reading": "Itigil ang pagbasa",
+  "good-answer": "Mabuting sagot",
+  "bad-answer": "Masamang sagot"
 }

@@ -11,5 +11,7 @@
   "kind-other": "Данни от сайта",
   "kind-page": "Страница",
   "kind-web-search": "Търсене в Уеб",
-  "kind-web": "Уеб"
+  "kind-web": "Уеб",
+  "more": "+{count}",
+  "web-title": "Източници от Уеб"
 }

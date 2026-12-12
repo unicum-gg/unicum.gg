@@ -7,5 +7,9 @@
   "regenerate": "Et annet svar",
   "cancel": "Avbryt",
   "send": "Send",
-  "edit-hint": "Svarene etter dette spørsmålet blir erstattet."
+  "edit-hint": "Svarene etter dette spørsmålet blir erstattet.",
+  "read-aloud": "Les høyt",
+  "stop-reading": "Stopp opplesing",
+  "good-answer": "Bra svar",
+  "bad-answer": "Dårlig svar"
 }

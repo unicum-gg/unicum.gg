@@ -11,5 +11,7 @@
   "kind-other": "Data fra webstedet",
   "kind-page": "Side",
   "kind-web-search": "Websøgning",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Kilder fra Web"
 }

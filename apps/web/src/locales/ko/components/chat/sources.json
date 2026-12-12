@@ -11,5 +11,7 @@
   "kind-other": "사이트 데이터",
   "kind-page": "페이지",
   "kind-web-search": "웹 검색",
-  "kind-web": "웹"
+  "kind-web": "웹",
+  "more": "+{count}",
+  "web-title": "웹에서 가져온 출처"
 }

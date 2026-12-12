@@ -7,5 +7,9 @@
   "regenerate": "Toinen vastaus",
   "cancel": "Peruuta",
   "send": "Lähetä",
-  "edit-hint": "Tämän kysymyksen jälkeiset vastaukset korvataan."
+  "edit-hint": "Tämän kysymyksen jälkeiset vastaukset korvataan.",
+  "read-aloud": "Lue ääneen",
+  "stop-reading": "Lopeta lukeminen",
+  "good-answer": "Hyvä vastaus",
+  "bad-answer": "Huono vastaus"
 }

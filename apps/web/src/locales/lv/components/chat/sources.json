@@ -11,5 +11,7 @@
   "kind-other": "Vietnes dati",
   "kind-page": "Lapa",
   "kind-web-search": "Meklēšana tīmeklī",
-  "kind-web": "Tīmeklis"
+  "kind-web": "Tīmeklis",
+  "more": "+{count}",
+  "web-title": "Avoti no tīmekļa"
 }

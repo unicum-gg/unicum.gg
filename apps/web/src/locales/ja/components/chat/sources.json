@@ -11,5 +11,7 @@
   "kind-other": "サイトデータ",
   "kind-page": "ページ",
   "kind-web-search": "ウェブ検索",
-  "kind-web": "ウェブ"
+  "kind-web": "ウェブ",
+  "more": "+{count}",
+  "web-title": "ウェブからの情報源"
 }

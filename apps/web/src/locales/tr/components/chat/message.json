@@ -7,5 +7,9 @@
   "regenerate": "Başka bir cevap",
   "cancel": "İptal",
   "send": "Gönder",
-  "edit-hint": "Bu sorudan sonraki yanıtlar değiştirilir."
+  "edit-hint": "Bu sorudan sonraki yanıtlar değiştirilir.",
+  "read-aloud": "Sesli oku",
+  "stop-reading": "Okumayı durdur",
+  "good-answer": "İyi cevap",
+  "bad-answer": "Kötü cevap"
 }

@@ -11,5 +11,7 @@
   "kind-other": "Sitegegevens",
   "kind-page": "Pagina",
   "kind-web-search": "Zoeken op het Web",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Bronnen van het Web"
 }

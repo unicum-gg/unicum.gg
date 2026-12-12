@@ -11,5 +11,7 @@
   "kind-other": "साइट का डेटा",
   "kind-page": "पृष्ठ",
   "kind-web-search": "वेब खोज",
-  "kind-web": "वेब"
+  "kind-web": "वेब",
+  "more": "+{count}",
+  "web-title": "वेब से स्रोत"
 }

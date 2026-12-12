@@ -11,5 +11,7 @@
   "kind-other": "Сайт деректері",
   "kind-page": "Бет",
   "kind-web-search": "Вебтен іздеу",
-  "kind-web": "Веб"
+  "kind-web": "Веб",
+  "more": "+{count}",
+  "web-title": "Вебтен алынған дереккөздер"
 }

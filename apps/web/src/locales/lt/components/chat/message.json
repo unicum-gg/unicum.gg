@@ -7,5 +7,9 @@
   "regenerate": "Kitas atsakymas",
   "cancel": "Atšaukti",
   "send": "Siųsti",
-  "edit-hint": "Atsakymai po šio klausimo bus pakeisti."
+  "edit-hint": "Atsakymai po šio klausimo bus pakeisti.",
+  "read-aloud": "Skaityti balsu",
+  "stop-reading": "Baigti skaityti",
+  "good-answer": "Geras atsakymas",
+  "bad-answer": "Blogas atsakymas"
 }

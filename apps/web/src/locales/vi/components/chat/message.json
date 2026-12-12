@@ -7,5 +7,9 @@
   "regenerate": "Câu trả lời khác",
   "cancel": "Hủy bỏ",
   "send": "Gửi",
-  "edit-hint": "Các câu trả lời sau câu hỏi này sẽ được thay thế."
+  "edit-hint": "Các câu trả lời sau câu hỏi này sẽ được thay thế.",
+  "read-aloud": "Đọc thành tiếng",
+  "stop-reading": "Dừng đọc",
+  "good-answer": "Câu trả lời Tốt",
+  "bad-answer": "Câu trả lời Kém"
 }

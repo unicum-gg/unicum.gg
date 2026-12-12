@@ -11,5 +11,7 @@
   "kind-other": "Site verileri",
   "kind-page": "Sayfa",
   "kind-web-search": "Web araması",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Web kaynakları"
 }

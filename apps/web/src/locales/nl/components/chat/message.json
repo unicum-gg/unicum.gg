@@ -7,5 +7,9 @@
   "regenerate": "Ander antwoord",
   "cancel": "Annuleren",
   "send": "Verzenden",
-  "edit-hint": "De antwoorden na deze vraag worden vervangen."
+  "edit-hint": "De antwoorden na deze vraag worden vervangen.",
+  "read-aloud": "Hardop lezen",
+  "stop-reading": "Stop met lezen",
+  "good-answer": "Goed antwoord",
+  "bad-answer": "Slecht antwoord"
 }

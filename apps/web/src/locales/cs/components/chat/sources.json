@@ -11,5 +11,7 @@
   "kind-other": "Data webu",
   "kind-page": "Stránka",
   "kind-web-search": "Hledání na webu",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Zdroje z webu"
 }

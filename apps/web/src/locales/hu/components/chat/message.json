@@ -7,5 +7,9 @@
   "regenerate": "Másik válasz",
   "cancel": "Mégse",
   "send": "Küldés",
-  "edit-hint": "A kérdés utáni válaszok lecserélődnek."
+  "edit-hint": "A kérdés utáni válaszok lecserélődnek.",
+  "read-aloud": "Olvasd el hangosan",
+  "stop-reading": "Olvasás leállítása",
+  "good-answer": "Jó válasz",
+  "bad-answer": "Rossz válasz"
 }

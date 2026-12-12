@@ -11,5 +11,7 @@
   "kind-other": "Dữ liệu trang web",
   "kind-page": "Trang",
   "kind-web-search": "Tìm kiếm trên Web",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Nguồn từ Web"
 }

@@ -7,5 +7,9 @@
   "regenerate": "別の回答",
   "cancel": "キャンセル",
   "send": "送信",
-  "edit-hint": "この質問より後の回答は置き換えられます。"
+  "edit-hint": "この質問より後の回答は置き換えられます。",
+  "read-aloud": "声に出して読む",
+  "stop-reading": "読むのを停止",
+  "good-answer": "良い回答",
+  "bad-answer": "悪い回答"
 }

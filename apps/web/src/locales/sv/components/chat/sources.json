@@ -11,5 +11,7 @@
   "kind-other": "Webbplatsdata",
   "kind-page": "Sida",
   "kind-web-search": "Webbsökning",
-  "kind-web": "Webb"
+  "kind-web": "Webb",
+  "more": "+{count}",
+  "web-title": "Källor från webben"
 }

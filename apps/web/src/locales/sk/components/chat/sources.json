@@ -11,5 +11,7 @@
   "kind-other": "Údaje stránky",
   "kind-page": "Stran",
   "kind-web-search": "Vyhľadávanie na webe",
-  "kind-web": "Splet"
+  "kind-web": "Splet",
+  "more": "+{count}",
+  "web-title": "Zdroje zo Splet"
 }

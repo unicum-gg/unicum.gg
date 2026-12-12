@@ -11,5 +11,7 @@
   "kind-other": "Svetainės duomenys",
   "kind-page": "Puslapis",
   "kind-web-search": "Paieška žiniatinklyje",
-  "kind-web": "Žiniatinklis"
+  "kind-web": "Žiniatinklis",
+  "more": "+{count}",
+  "web-title": "Šaltiniai iš žiniatinklio"
 }

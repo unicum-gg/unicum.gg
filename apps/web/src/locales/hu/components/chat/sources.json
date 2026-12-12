@@ -11,5 +11,7 @@
   "kind-other": "Webhelyadatok",
   "kind-page": "Oldal",
   "kind-web-search": "Webes keresés",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Webről származó források"
 }

@@ -7,5 +7,9 @@
   "regenerate": "Cita atbilde",
   "cancel": "Atcelt",
   "send": "Sūtīt",
-  "edit-hint": "Atbildes pēc šī jautājuma tiek aizstātas."
+  "edit-hint": "Atbildes pēc šī jautājuma tiek aizstātas.",
+  "read-aloud": "Lasīt skaļi",
+  "stop-reading": "Pārtraukt lasīt",
+  "good-answer": "Laba atbilde",
+  "bad-answer": "Slikta atbilde"
 }

@@ -7,5 +7,9 @@
   "regenerate": "另一个回答",
   "cancel": "取消",
   "send": "发送",
-  "edit-hint": "此问题之后的回答将被替换。"
+  "edit-hint": "此问题之后的回答将被替换。",
+  "read-aloud": "阅读朗读",
+  "stop-reading": "停止阅读",
+  "good-answer": "好回答",
+  "bad-answer": "差回答"
 }

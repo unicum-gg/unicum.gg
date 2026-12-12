@@ -11,5 +11,7 @@
   "kind-other": "Mga datos ng website",
   "kind-page": "Pahina",
   "kind-web-search": "Paghahanap sa Web",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Mga mapagkukunan mula sa Web"
 }

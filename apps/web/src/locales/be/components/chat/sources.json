@@ -11,5 +11,7 @@
   "kind-other": "Даныя сайта",
   "kind-page": "Старонка",
   "kind-web-search": "Пошук у Вэб",
-  "kind-web": "Вэб"
+  "kind-web": "Вэб",
+  "more": "+{count}",
+  "web-title": "Крыніцы з Вэб"
 }

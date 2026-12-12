@@ -11,5 +11,7 @@
   "kind-other": "Дані сайту",
   "kind-page": "Сторінка",
   "kind-web-search": "Вебпошук",
-  "kind-web": "Веб"
+  "kind-web": "Веб",
+  "more": "+{count}",
+  "web-title": "Джерела з Вебу"
 }

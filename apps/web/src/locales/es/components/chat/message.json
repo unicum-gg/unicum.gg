@@ -7,5 +7,9 @@
   "regenerate": "Otra respuesta",
   "cancel": "Cancelar",
   "send": "Enviar",
-  "edit-hint": "Las respuestas posteriores a esta pregunta se reemplazarán."
+  "edit-hint": "Las respuestas posteriores a esta pregunta se reemplazarán.",
+  "read-aloud": "Leer en voz alta",
+  "stop-reading": "Dejar de leer",
+  "good-answer": "Buena respuesta",
+  "bad-answer": "Mala respuesta"
 }

@@ -11,5 +11,7 @@
   "kind-other": "Données du site",
   "kind-page": "Page",
   "kind-web-search": "Recherche sur le Web",
-  "kind-web": "Web"
+  "kind-web": "Web",
+  "more": "+{count}",
+  "web-title": "Sources du Web"
 }
