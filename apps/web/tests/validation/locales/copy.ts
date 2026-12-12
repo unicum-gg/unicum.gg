@@ -13,11 +13,15 @@ import ts from "typescript";
  * amount of translating the tree will ever reach. That is what 294 of them were
  * doing when this was written, across 105 files, and nothing failed.
  *
- * Two areas are English on purpose and excluded by path: the API reference
- * under `app/docs`, and the OpenGraph images under `app/api/og`, which are
- * pictures rendered per share rather than pages a reader browses.
+ * Three areas are English on purpose and excluded by path: the API reference
+ * under `app/docs`, the OpenGraph images under `app/api/og`, which are
+ * pictures rendered per share rather than pages a reader browses, and the
+ * game mod's account-link screens under `app/connect`, which must keep one
+ * unprefixed address (the Cloudflare rule letting the game's browser through
+ * matches `/connect/` exactly, so `/fr/connect/...` would be challenged) and
+ * speak English like the mod they belong to (see `app/connect/layout.tsx`).
  */
-export const EXCLUDED = ["/app/api/og/", "/app/docs/"];
+export const EXCLUDED = ["/app/api/og/", "/app/docs/", "/app/connect/"];
 
 /**
  * Props whose value a reader sees.
