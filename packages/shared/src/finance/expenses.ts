@@ -181,11 +181,10 @@ const EGRESS_IP_HISTORY: readonly Expense[] = [
   }),
 ];
 
-// Deliberately absent: the OpenAI usage behind the daily changelog digest. It
-// is paid personally rather than out of the project, so putting it here would
-// ask supporters to cover something they are not being asked to cover. Noted
-// because the omission otherwise reads as an oversight to anyone auditing this
-// against what the site actually runs.
+// The weekly changelog digest was written on a personal OpenAI account until
+// 2026-12-12 and is absent for that stretch; it now runs on the CheaperInference
+// wallet below, like the translations and the AI assistant, so its cost is in
+// the "AI inference" lines from then on.
 
 /** Every one-off already paid for out of pocket. Append-only: a line removed
  * here silently rewrites how much the site is said to have cost. */
@@ -196,6 +195,17 @@ const ONE_OFF_EXPENSES: readonly OneOffExpense[] = [
     incurredAt: "2026-08-16",
     note: "Getting the site in front of World of Tanks players",
   },
+  // The AI inference wallet (CheaperInference), prepaid in dollars and
+  // recorded here in euros at the ECB rate of the day it was charged, since
+  // the invoices are in dollars. What it pays for: the workflow that writes the
+  // other 35 languages of the site, and, from 2026-12, the AI assistant (whose
+  // paid usage is itself drawn from supporters' own credit).
+  {
+    label: "AI inference",
+    eur: 4.29,
+    incurredAt: "2026-09-09",
+    note: "The AI that writes the site in 35 languages, and the AI assistant: $5 top-up, invoice CI-20260909-100422",
+  },
   {
     label: "Egress IPs",
     // Charged once, when the address was added, and not again on renewal, so
@@ -205,6 +215,12 @@ const ONE_OFF_EXPENSES: readonly OneOffExpense[] = [
     eur: 5.04,
     incurredAt: "2026-09-18",
     note: "netcup set-up fee for the additional IPv4",
+  },
+  {
+    label: "AI inference",
+    eur: 4.4,
+    incurredAt: "2026-09-24",
+    note: "The AI that writes the site in 35 languages, and the AI assistant: $5 top-up, invoice CI-20260924-180359",
   },
   // The two lines below are recorded as what the money bought rather than as
   // who received it, like the one above them. A supporter is asked to cover a
@@ -231,6 +247,12 @@ const ONE_OFF_EXPENSES: readonly OneOffExpense[] = [
     eur: 346.46,
     incurredAt: "2026-11-29",
     note: "Getting the site in front of World of Tanks players",
+  },
+  {
+    label: "AI inference",
+    eur: 22.95,
+    incurredAt: "2026-11-30",
+    note: "The AI that writes the site in 35 languages, and the AI assistant: $25 top-up, invoice CI-20261130-275056",
   },
 ];
 

@@ -1,4 +1,4 @@
-import { openai } from "@ai-sdk/openai";
+import { createOpenAI } from "@ai-sdk/openai";
 import { generateText, Output } from "ai";
 import * as z from "zod";
 import { APP_IDENTITY } from "@unicum.gg/shared";
@@ -16,10 +16,24 @@ import type { Commit } from "./commits";
  */
 
 // Sol, the flagship. The run is one call a week, over a week of commit subjects,
-// so the cost of the best model is noise, and this text is public.
-// `gpt-5.6-terra`/`-luna` are the cheaper siblings if that ever stops being
-// true.
-const MODEL = "gpt-5.6";
+// so the cost of the best model is noise (about $0.02 a run), and this text is
+// public. `gpt-5.6-terra`/`-luna` are the cheaper siblings if that ever stops
+// being true.
+const MODEL = "gpt-5.6-sol";
+
+/**
+ * Through CheaperInference, like the translations and the AI assistant, so
+ * every AI cost of the project comes out of the one wallet the expense ledger
+ * records, on a key of its own (`unicum.gg:changelog`) so its spend reads
+ * apart. It used to call OpenAI directly on a personal account, which is what
+ * kept it out of the ledger. Chat Completions, the endpoint the provider
+ * serves this model on.
+ */
+const BASE_URL = "https://api.cheaperinference.com/v1";
+
+function writerKey(): string | undefined {
+  return process.env.CHEAPER_INFERENCE_API_KEY_CHANGELOG;
+}
 
 /** A run holds the publish lock in `./cron` for as long as this call lasts, and
  * the catch-up that covers a missed slot is skipped while it does, so this must
@@ -70,7 +84,7 @@ function promptFrom(commits: Commit[]): string {
 }
 
 export function changelogWriterEnabled(): boolean {
-  return Boolean(process.env.OPENAI_API_KEY);
+  return Boolean(writerKey());
 }
 
 /** Null when the model could not be reached, which the caller treats as "try
@@ -84,7 +98,7 @@ export async function writeChangelog(
 ): Promise<ChangelogDraft | null> {
   try {
     const { output } = await generateText({
-      model: openai(model),
+      model: createOpenAI({ baseURL: BASE_URL, apiKey: writerKey() }).chat(model),
       instructions: INSTRUCTIONS,
       prompt: promptFrom(commits),
       output: Output.object({ schema: draftSchema }),
