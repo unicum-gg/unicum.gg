@@ -173,6 +173,11 @@ export function streamAnswer(opts: AnswerOptions): Response {
     messages: opts.modelMessages,
     tools: opts.tools,
     maxOutputTokens: CHAT_MAX_OUTPUT_TOKENS,
+    // Claude thinks by default on this route, and its thinking counts against
+    // the output cap: answers were cut off mid-word once a long one had spent
+    // the budget thinking. The answers here are lookups and summaries, so it
+    // is switched off, which also halves what an answer costs.
+    providerOptions: { anthropic: { thinking: { type: "disabled" } } },
     stopWhen: [stepCountIs(CHAT_MAX_STEPS), withinCredit],
     onFinish: ({ totalUsage, steps }) =>
       settle(
