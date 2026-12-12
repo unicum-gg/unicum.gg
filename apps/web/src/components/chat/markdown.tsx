@@ -1,15 +1,17 @@
 "use client";
 
-import { memo } from "react";
-import ReactMarkdown, { type Components } from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { memo, useEffect, useState } from "react";
+import { type Components, Streamdown } from "streamdown";
+import type { DiagramPlugin } from "@streamdown/mermaid";
 import Link from "@/components/link";
 import APP from "@/constants/app";
 import { splitLocale } from "@/lib/translations";
 
 /**
- * An answer's markdown. Raw HTML is never rendered (react-markdown's default),
- * so a model quoting a clan description cannot inject markup.
+ * An answer's markdown, through Streamdown: the renderer built for text that
+ * is still arriving, so a table or a bold run half written does not show as
+ * broken until its line ends. Raw HTML is never rendered and links are
+ * hardened, so a model quoting a clan description cannot inject markup.
  *
  * Links to the site become in-app links, path only, so following one keeps the
  * conversation's tab a client navigation; anything else opens in a new tab.
@@ -65,16 +67,6 @@ const components: Components = {
   h1: ({ children }) => <h3 className="mb-2 mt-4 text-base font-semibold first:mt-0">{children}</h3>,
   h2: ({ children }) => <h3 className="mb-2 mt-4 text-base font-semibold first:mt-0">{children}</h3>,
   h3: ({ children }) => <h4 className="mb-1.5 mt-3 text-sm font-semibold first:mt-0">{children}</h4>,
-  code: ({ children }) => (
-    <code className="rounded bg-fd-muted/60 px-1 py-0.5 font-mono text-[0.85em]">
-      {children}
-    </code>
-  ),
-  pre: ({ children }) => (
-    <pre className="my-3 overflow-x-auto rounded-lg bg-fd-muted/40 p-3 text-xs">
-      {children}
-    </pre>
-  ),
   blockquote: ({ children }) => (
     <blockquote className="my-2 border-l-2 border-fd-border pl-3 text-fd-muted-foreground">
       {children}
@@ -83,12 +75,60 @@ const components: Components = {
   hr: () => <hr className="my-4 border-fd-border" />,
 };
 
-export const ChatMarkdown = memo(function ChatMarkdown({ text }: { text: string }) {
+/**
+ * Diagrams (Mermaid) load only when an answer holds one: the library is the
+ * heaviest thing the chat could ship, and most answers draw nothing. Drawn in
+ * the site's own theme, light or dark, as the page is when it loads.
+ */
+function useDiagrams(text: string): DiagramPlugin | null {
+  const wanted = text.includes("```mermaid");
+  const [plugin, setPlugin] = useState<DiagramPlugin | null>(null);
+  useEffect(() => {
+    if (!wanted || plugin) return;
+    let cancelled = false;
+    void import("@streamdown/mermaid").then(({ createMermaidPlugin }) => {
+      if (cancelled) return;
+      const dark = document.documentElement.classList.contains("dark");
+      setPlugin(
+        createMermaidPlugin({
+          // The page's own type rather than the plugin's monospace default.
+          config: {
+            theme: dark ? "dark" : "neutral",
+            fontFamily: getComputedStyle(document.body).fontFamily,
+          },
+        }),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [wanted, plugin]);
+  return plugin;
+}
+
+export const ChatMarkdown = memo(function ChatMarkdown({
+  text,
+  live = false,
+}: {
+  text: string;
+  /** Still being written: incomplete markdown is completed as it arrives. */
+  live?: boolean;
+}) {
+  const mermaid = useDiagrams(text);
   return (
     <div className="text-[15px] leading-relaxed text-fd-foreground">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      <Streamdown
+        mode={live ? "streaming" : "static"}
+        isAnimating={live}
+        components={components}
+        plugins={mermaid ? { mermaid } : undefined}
+        // Our own link component decides where a link goes; no interstitial.
+        linkSafety={{ enabled: false }}
+        controls={{ table: false, code: false, mermaid: { fullscreen: true, copy: false, download: false } }}
+        lineNumbers={false}
+      >
         {text}
-      </ReactMarkdown>
+      </Streamdown>
     </div>
   );
 });

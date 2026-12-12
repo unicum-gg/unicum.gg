@@ -60,6 +60,7 @@ export function ChatMessage({
   live = false,
   actions,
   editor,
+  extra,
 }: {
   message: ChatUIMessage;
   /** This is the answer being written right now. */
@@ -68,6 +69,9 @@ export function ChatMessage({
   actions?: ReactNode;
   /** A question being edited: drawn in place of its text. */
   editor?: ReactNode;
+  /** Drawn under an answer's text, above its actions (an offer the page
+   * makes, like asking a model with the web). */
+  extra?: ReactNode;
 }) {
   if (message.role === "user") {
     return (
@@ -98,8 +102,9 @@ export function ChatMessage({
         cited={message.parts.filter((p): p is SourceUrlUIPart => p.type === "source-url")}
         live={live}
       />
-      {body && <ChatMarkdown text={body} />}
+      {body && <ChatMarkdown text={body} live={live} />}
       {live && !reading && !body && <ThinkingLine />}
+      {!live && extra}
       {!live && body && actions}
       {live && body && (
         <span

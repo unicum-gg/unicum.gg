@@ -3,13 +3,14 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { type ReactNode, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { chatAnswerText, splitChatSuggestions } from "@unicum.gg/shared";
+import { ChatModelChoice, chatAnswerText, splitChatSuggestions } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
 import type { ChatUIMessage } from "@/services/chat/answer";
 import { ChatComposer, type ChatChoice, type FreeLock } from "./composer";
 import { ChatMessage, ChatThinking, questionOf } from "./message";
 import { AnswerActions, QuestionActions, QuestionEditor } from "./message-actions";
+import { NeedsWebCard } from "./needs-web";
 import { ChatStage, ChatSuggestions } from "./shell";
 
 /** The server's refusal codes (see `app/api/chat/route.ts`), each with its
@@ -120,13 +121,13 @@ export function ChatConversation({
   // edited question, or the same one for another answer. The page drops what
   // followed it at once and the server does the same in the stored copy.
   const [editing, setEditing] = useState<number | null>(null);
-  const resend = (index: number, text: string) => {
+  const resend = (index: number, text: string, model: ChatChoice = choice) => {
     const from = messages[index];
     if (!from || busy) return;
     clearError();
     setEditing(null);
     setMessages(messages.slice(0, index));
-    void sendMessage({ text }, { body: { model: choice, region, locale, replaceFrom: from.id } });
+    void sendMessage({ text }, { body: { model, region, locale, replaceFrom: from.id } });
   };
   const lastQuestion = messages.findLastIndex((m) => m.role === "user");
 
@@ -183,6 +184,21 @@ export function ChatConversation({
                     initial={questionOf(m)}
                     onCancel={() => setEditing(null)}
                     onSubmit={(text) => resend(i, text)}
+                  />
+                ) : undefined
+              }
+              extra={
+                !busy &&
+                i === messages.length - 1 &&
+                m.role === "assistant" &&
+                lastQuestion >= 0 &&
+                splitChatSuggestions(chatAnswerText(m.parts)).needsWeb ? (
+                  <NeedsWebCard
+                    canUsePaid={paidAvailable}
+                    onAskWithWeb={() => {
+                      onChoice(ChatModelChoice.Standard);
+                      resend(lastQuestion, questionOf(messages[lastQuestion]), ChatModelChoice.Standard);
+                    }}
                   />
                 ) : undefined
               }

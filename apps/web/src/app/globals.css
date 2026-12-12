@@ -11,6 +11,8 @@
    auto-detection skips. (Moved from core to shared with the client-safe
    extraction; core no longer contains any class strings.) */
 @source "../../../../packages/shared/src";
+/* The chat's markdown renderer ships its own utility classes. */
+@source "../../node_modules/streamdown/dist/*.js";
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant data-open (&[data-state="open"]);

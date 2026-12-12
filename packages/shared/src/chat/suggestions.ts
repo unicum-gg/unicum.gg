@@ -9,6 +9,13 @@ export const CHAT_SUGGESTIONS_TAG = "suggestions";
 /** How many the page shows, at most. */
 export const CHAT_SUGGESTIONS_MAX = 6;
 
+/**
+ * The marker a model without the web ends an answer with when the question
+ * needed it: the page draws an offer to ask a model that can search instead,
+ * so the model never has to write a sales line itself.
+ */
+export const CHAT_NEEDS_WEB_MARKER = "<needs-web/>";
+
 const OPEN = `<${CHAT_SUGGESTIONS_TAG}>`;
 const CLOSE = `</${CHAT_SUGGESTIONS_TAG}>`;
 
@@ -16,9 +23,16 @@ const CLOSE = `</${CHAT_SUGGESTIONS_TAG}>`;
  * An answer's text and its suggestions. The block is cut from the opening tag
  * on, closed or not, so a streaming answer never shows half a block.
  */
-export function splitChatSuggestions(text: string): { body: string; suggestions: string[] } {
+export function splitChatSuggestions(text: string): {
+  body: string;
+  suggestions: string[];
+  /** The answer asked for the web it did not have. */
+  needsWeb: boolean;
+} {
+  const needsWeb = text.includes(CHAT_NEEDS_WEB_MARKER);
+  if (needsWeb) text = text.replaceAll(CHAT_NEEDS_WEB_MARKER, "");
   const start = text.indexOf(OPEN);
-  if (start === -1) return { body: text, suggestions: [] };
+  if (start === -1) return { body: text.trimEnd(), suggestions: [], needsWeb };
   const end = text.indexOf(CLOSE, start);
   const block = text.slice(start + OPEN.length, end === -1 ? undefined : end);
   const suggestions =
@@ -29,7 +43,7 @@ export function splitChatSuggestions(text: string): { body: string; suggestions:
           .map((line) => line.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").trim())
           .filter((line) => line.length > 0 && line.length <= 200)
           .slice(0, CHAT_SUGGESTIONS_MAX);
-  return { body: text.slice(0, start).trimEnd(), suggestions };
+  return { body: text.slice(0, start).trimEnd(), suggestions, needsWeb };
 }
 
 /**
