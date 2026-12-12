@@ -1,0 +1,7 @@
+{
+  "label": "About the models",
+  "intro": "Each name stands for a model we picked after testing it on real World of Tanks questions. The model behind a name can change when a better one comes out.",
+  "free": "Free for every signed-in account, reading the whole site and its data but not the web. Currently {model}, with {fallback} as a fallback when it is unavailable.",
+  "standard": "For supporters. Currently {model}. Can also search the web.",
+  "deep": "For supporters, on harder questions. Currently {model}. Can also search the web. Uses your allowance about {factor} times faster."
+}

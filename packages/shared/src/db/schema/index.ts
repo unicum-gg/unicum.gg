@@ -71,3 +71,4 @@ export * from "./battle-comments";
 export * from "./battle-replays";
 export * from "./notifications";
 export * from "./recruitment";
+export * from "./chat";

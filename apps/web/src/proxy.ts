@@ -37,6 +37,14 @@ const UNSERVED_PATH = "/__unserved";
 const NUMERIC_TANK = /^\/(?:eu|na|asia)\/tanks\/\d+(?:\/[a-z-]+)?$/;
 
 /**
+ * A chat conversation's address, `/chat/<id>`. It is served by the `/chat`
+ * page, which reads the id from the address bar: the page is static, and a
+ * route per conversation would hold one ISR entry for each of them, private
+ * ones included, where this holds one for all.
+ */
+const CHAT_CONVERSATION = /^\/chat\/[A-Za-z0-9_-]{8,64}$/;
+
+/**
  * Whether `path` names a section of a region that does not serve it.
  *
  * A region is not all-or-nothing any more: it declares what it serves, so
@@ -504,7 +512,7 @@ export function proxy(req: NextRequest) {
   // page still lives under a locale segment. A `?page=` the section has a route
   // for rides into that address as a segment, for the reason above.
   const page = paginatedRoute(rest, req.nextUrl.searchParams);
-  const target = page ?? rest;
+  const target = page ?? (CHAT_CONVERSATION.test(rest) ? "/chat" : rest);
   url.pathname = target === "/" ? `/${locale}` : `/${locale}${target}`;
   const response = NextResponse.rewrite(url, {
     request: { headers: requestHeaders },

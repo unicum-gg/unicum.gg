@@ -29,12 +29,51 @@ const LINK_CLASS =
  * could get wrong. A link whose target is a token (`[legal notice]({company-page})`)
  * works the same way.
  */
-export function LegalSections({ source }: { source: string }) {
+/** A heading's text as an anchor: `The AI assistant` -> `the-ai-assistant`. */
+function slug(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function headingText(node: Nodes): string {
+  if ("value" in node && typeof node.value === "string") return node.value;
+  return "children" in node ? node.children.map(headingText).join("") : "";
+}
+
+/**
+ * The anchor of each `##` section, from a document's English source.
+ *
+ * Every language takes its anchors from the English headings, section by
+ * section, so `/privacy#the-ai-assistant` lands on the same section in all
+ * thirty-six: an anchor read from the translated heading would differ per
+ * language, and a link from the rest of the site (the chat's disclaimer) could
+ * only ever point at one of them. The translations keep the English structure,
+ * which is what makes the position a reliable key.
+ */
+export function legalAnchors(englishSource: string): string[] {
+  return fromMarkdown(englishSource)
+    .children.filter((node) => node.type === "heading" && node.depth <= 2)
+    .map((node) => slug(headingText(node)));
+}
+
+export function LegalSections({ source, anchors = [] }: { source: string; anchors?: string[] }) {
   const root = fromMarkdown(fillLegal(dropEmptyLines(source)));
-  const sections: { title: RootContent[]; body: RootContent[] }[] = [];
+  // Anchors are matched by position, which only holds while this language has
+  // the English structure: a translation that has not caught up with a new
+  // section yet would hand every later section its neighbour's anchor, so it
+  // gets none until it does.
+  const titled = root.children.filter((n) => n.type === "heading" && n.depth <= 2).length;
+  const usable = titled === anchors.length ? anchors : [];
+  const sections: { title: RootContent[]; body: RootContent[]; anchor?: string }[] = [];
+  let headings = 0;
   for (const node of root.children) {
     if (node.type === "heading" && node.depth <= 2) {
-      sections.push({ title: node.children, body: [] });
+      sections.push({ title: node.children, body: [], anchor: usable[headings] });
+      headings += 1;
     } else if (sections.length) {
       sections.at(-1)!.body.push(node);
     } else {
@@ -45,7 +84,7 @@ export function LegalSections({ source }: { source: string }) {
   return sections.map((section, index) => (
     <Fragment key={index}>
       <PanelSeparator />
-      <Panel>
+      <Panel id={section.anchor} className={section.anchor ? "scroll-mt-20" : undefined}>
         {section.title.length ? (
           <PanelHeader>
             <PanelTitle>{section.title.map((n, i) => render(n, i))}</PanelTitle>

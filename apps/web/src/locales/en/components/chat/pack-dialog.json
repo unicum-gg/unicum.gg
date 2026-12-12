@@ -1,0 +1,9 @@
+{
+  "title": "Buy usage",
+  "description": "A one-off payment, no subscription. {share}% of what it nets after fees becomes credit for the paid models, and the rest keeps the site running.",
+  "tokens-at-least": "at least {tokens} tokens",
+  "validity": "Usage from a pack stays available for 90 days and is only spent once your monthly usage runs out. {deep} uses it about {factor} times faster than {standard}.",
+  "buy": "Pay {amount}",
+  "error": "The payment page could not be opened. Try again.",
+  "secured": "Secure payment with Stripe"
+}

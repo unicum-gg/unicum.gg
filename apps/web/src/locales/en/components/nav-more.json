@@ -1,6 +1,10 @@
 {
   "label": "More",
   "items": {
+    "chat": {
+      "label": "AI assistant",
+      "description": "Ask anything, answered from the site’s live data"
+    },
     "tournaments": {
       "label": "Tournaments",
       "description": "Brackets, rosters and results, region by region"

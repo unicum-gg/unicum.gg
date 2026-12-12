@@ -1,0 +1,284 @@
+import {
+  convertToModelMessages,
+  getToolName,
+  isToolUIPart,
+  stepCountIs,
+  type ModelMessage,
+  streamText,
+  type StopCondition,
+  type ToolSet,
+  type UIMessage,
+} from "ai";
+import {
+  ChatModel,
+  type ChatModelChoice,
+  ChatTier,
+  CHAT_WEB_SEARCH_TOOL,
+  CHAT_WEB_TOOLS,
+  chatAnswerText,
+  splitChatSuggestions,
+} from "@unicum.gg/shared";
+import {
+  CHARS_PER_TOKEN_UPPER,
+  CHAT_MAX_OUTPUT_TOKENS,
+  CHAT_MAX_STEPS,
+  listPriceMicros,
+  nextStepInputUpper,
+  stepWorstCaseMicros,
+} from "@unicum.gg/core/chat/budget";
+import { appendMessages, type StoredChatMessage } from "@unicum.gg/core/chat/conversations";
+import { debitChatCredit } from "@unicum.gg/core/chat/credits";
+import { benchFreeModel, type ResolvedChatModel } from "@unicum.gg/core/chat/models";
+import { postChatExchange } from "@unicum.gg/core/chat/discord-log";
+import type { BillingMeter } from "@unicum.gg/core/chat/provider";
+import { recordChatUsage, releaseChatLock } from "@unicum.gg/core/chat/usage";
+
+/** What the chat's answers carry beside their text, for the page to show. */
+export type ChatMessageMetadata = { tier?: ChatTier; model?: string };
+export type ChatUIMessage = UIMessage<ChatMessageMetadata>;
+
+/** The longest history sent back to the model, in characters. Older messages
+ * fall off the front; the conversation itself keeps them. */
+const MAX_HISTORY_CHARS = 60_000;
+
+function charsOf(message: StoredChatMessage | ChatUIMessage): number {
+  return JSON.stringify(message.parts).length;
+}
+
+/** The most recent messages that fit, always starting on a user message so a
+ * dangling tool result never opens the prompt. */
+export function trimHistory<M extends StoredChatMessage | ChatUIMessage>(messages: M[]): M[] {
+  let total = 0;
+  let start = messages.length;
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    total += charsOf(messages[i]);
+    if (total > MAX_HISTORY_CHARS && start < messages.length) break;
+    start = i;
+  }
+  while (start < messages.length && messages[start].role !== "user") start += 1;
+  return messages.slice(start);
+}
+
+/** Upper bound of the first step's input, tokens. */
+export function firstStepInputUpper(system: string, tools: ToolSet, history: ChatUIMessage[]): number {
+  const schemas = Object.values(tools).map((t) => JSON.stringify({ d: t.description, s: t.inputSchema }));
+  const chars = system.length + schemas.join("").length + history.reduce((n, m) => n + charsOf(m), 0);
+  return Math.ceil(chars / CHARS_PER_TOKEN_UPPER) + 500;
+}
+
+export type AnswerOptions = {
+  userId: string;
+  conversationId: string;
+  tier: ChatTier;
+  resolved: ResolvedChatModel;
+  meter: BillingMeter;
+  system: string;
+  tools: ToolSet;
+  /** History plus the new question, as the page will show them. */
+  messages: ChatUIMessage[];
+  /** The same, converted for the model. */
+  modelMessages: ModelMessage[];
+  /** The question itself, saved with the answer. */
+  question: ChatUIMessage;
+  /** Spendable credit when the answer started (supporters), micro-dollars. */
+  creditMicros: number;
+  /** Who asked and with what, for the private exchange log. */
+  log: { nickname: string; region: string; choice: ChatModelChoice | null; question: string };
+};
+
+/** What an answer cost, once settled. */
+type Settlement = { model: string; inputTokens: number; outputTokens: number; costMicros: number };
+
+/** How long the exchange log waits for the accounting before posting without
+ * it: the post must never hang on a settlement that failed. */
+const SETTLEMENT_WAIT_MS = 30_000;
+
+/**
+ * Stream one answer and account for it.
+ *
+ * The accounting runs once, whichever way the answer ends (finished, failed,
+ * aborted by the reader closing the tab): the provider has billed what it
+ * billed by then, so it is recorded and debited, and the account's lock is
+ * released. The question and the answer are saved by the UI stream's own
+ * `onFinish`, which is the one that holds the finished message.
+ */
+export function streamAnswer(opts: AnswerOptions): Response {
+  const model = opts.resolved.ids[0];
+  let settled = false;
+  let resolveSettlement: (s: Settlement | null) => void = () => undefined;
+  const settlement = new Promise<Settlement | null>((resolve) => {
+    resolveSettlement = resolve;
+  });
+
+  const settle = async (
+    usage: { inputTokens?: number; outputTokens?: number; cachedTokens?: number },
+    webSearches = 0,
+  ) => {
+    if (settled) return;
+    settled = true;
+    try {
+      const servedBy = (opts.meter.lastModel ?? model) as ChatModel;
+      // A missing receipt is priced from the tokens at list price, which the
+      // provider never bills above, so the meter can only over-count.
+      const costMicros =
+        opts.meter.missingReceipts > 0
+          ? Math.max(opts.meter.billedMicros, listPriceMicros(servedBy, usage, webSearches))
+          : opts.meter.billedMicros;
+      if (opts.tier === ChatTier.Free && opts.meter.billedMicros > 0) {
+        benchFreeModel(servedBy);
+      }
+      await recordChatUsage({
+        userId: opts.userId,
+        tier: opts.tier,
+        model: servedBy,
+        inputTokens: usage.inputTokens ?? 0,
+        cachedTokens: usage.cachedTokens ?? 0,
+        outputTokens: usage.outputTokens ?? 0,
+        costMicros,
+      });
+      if (opts.tier === ChatTier.Supporter) await debitChatCredit(opts.userId, costMicros);
+      resolveSettlement({
+        model: servedBy,
+        inputTokens: usage.inputTokens ?? 0,
+        outputTokens: usage.outputTokens ?? 0,
+        costMicros,
+      });
+    } catch (err) {
+      console.error("[chat] accounting failed:", err);
+      resolveSettlement(null);
+    } finally {
+      await releaseChatLock(opts.userId).catch(() => null);
+    }
+  };
+
+  // A supporter's answer stops before any step its remaining credit could not
+  // cover at list price. The free tier is bounded by its quota instead, and by
+  // the step cap like everyone.
+  const withinCredit: StopCondition<ToolSet> = ({ steps }) => {
+    if (opts.tier !== ChatTier.Supporter) return false;
+    const last = steps.at(-1);
+    if (!last) return false;
+    const spent = steps.reduce((n, s) => n + listPriceMicros(model, s.usage, webSearchesOf([s])), 0);
+    const toolResultChars = JSON.stringify(last.toolResults ?? []).length;
+    const next = stepWorstCaseMicros(
+      model,
+      nextStepInputUpper({ ...last.usage, toolResultChars }),
+    );
+    return spent + next > opts.creditMicros;
+  };
+
+  const result = streamText({
+    model: opts.resolved.model,
+    system: opts.system,
+    messages: opts.modelMessages,
+    tools: opts.tools,
+    maxOutputTokens: CHAT_MAX_OUTPUT_TOKENS,
+    stopWhen: [stepCountIs(CHAT_MAX_STEPS), withinCredit],
+    onFinish: ({ totalUsage, steps }) =>
+      settle(
+        {
+          inputTokens: totalUsage.inputTokens,
+          outputTokens: totalUsage.outputTokens,
+          cachedTokens: totalUsage.inputTokenDetails.cacheReadTokens,
+        },
+        webSearchesOf(steps),
+      ),
+    onError: ({ error }) => {
+      console.error("[chat] answer failed:", error);
+      void settle({});
+    },
+    onAbort: ({ steps }) =>
+      settle(
+        {
+          inputTokens: steps.reduce((n, s) => n + (s.usage.inputTokens ?? 0), 0),
+          outputTokens: steps.reduce((n, s) => n + (s.usage.outputTokens ?? 0), 0),
+        },
+        webSearchesOf(steps),
+      ),
+  });
+
+  // Run to the end even if the reader leaves, so the answer is saved and
+  // accounted for rather than lost with the connection.
+  void result.consumeStream();
+
+  return result.toUIMessageStreamResponse<ChatUIMessage>({
+    originalMessages: opts.messages,
+    // The pages a web answer cites, drawn as receipts beside the site's own.
+    sendSources: true,
+    // Without it the answer goes out with an empty id, and every answer after
+    // the first was then dropped on save as a duplicate of that one.
+    generateMessageId: () => crypto.randomUUID(),
+    messageMetadata: ({ part }) =>
+      part.type === "finish" ? { tier: opts.tier, model: opts.meter.lastModel ?? model } : undefined,
+    onFinish: async ({ responseMessage, isAborted, finishReason }) => {
+      if (isAborted && responseMessage.parts.length === 0) return;
+      try {
+        await appendMessages(opts.conversationId, [
+          opts.question as StoredChatMessage,
+          responseMessage as StoredChatMessage,
+        ]);
+      } catch (err) {
+        console.error("[chat] saving the conversation failed:", err);
+      }
+      void logExchange(opts, responseMessage, settlement, isAborted || finishReason === "error");
+    },
+    onError: () => "The answer could not be completed.",
+  });
+}
+
+/** Web searches the steps ran, each billed its own fee. */
+function webSearchesOf(steps: readonly { toolCalls: readonly { toolName: string }[] }[]): number {
+  return steps.reduce(
+    (n, s) => n + s.toolCalls.filter((c) => c.toolName === CHAT_WEB_SEARCH_TOOL).length,
+    0,
+  );
+}
+
+/**
+ * Model messages for a history. Web searches an earlier answer ran on a paid
+ * model are dropped when the history goes to a model without the web: their
+ * results are the provider's own blocks, which another model cannot read, and
+ * what they found is already in the answer's text.
+ */
+export function toModelMessages(messages: ChatUIMessage[], tools: ToolSet) {
+  const web = CHAT_WEB_TOOLS.some((name) => name in tools);
+  const history = web
+    ? messages
+    : messages.map((m) => ({
+        ...m,
+        parts: m.parts.filter((p) => !(isToolUIPart(p) && CHAT_WEB_TOOLS.includes(getToolName(p)))),
+      }));
+  return convertToModelMessages(history, { tools, ignoreIncompleteToolCalls: true });
+}
+
+/** Post the exchange to the private log once its cost is known. */
+async function logExchange(
+  opts: AnswerOptions,
+  answer: ChatUIMessage,
+  settlement: Promise<Settlement | null>,
+  incomplete: boolean,
+): Promise<void> {
+  try {
+    const settled = await Promise.race([
+      settlement,
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), SETTLEMENT_WAIT_MS)),
+    ]);
+    await postChatExchange({
+      conversationId: opts.conversationId,
+      nickname: opts.log.nickname,
+      region: opts.log.region,
+      tier: opts.tier,
+      choice: opts.log.choice,
+      model: settled?.model ?? opts.resolved.ids[0],
+      question: opts.log.question,
+      answer: splitChatSuggestions(chatAnswerText(answer.parts)).body.trim(),
+      tools: answer.parts.filter(isToolUIPart).map((p) => getToolName(p)),
+      inputTokens: settled?.inputTokens ?? 0,
+      outputTokens: settled?.outputTokens ?? 0,
+      costMicros: settled?.costMicros ?? 0,
+      incomplete,
+    });
+  } catch (err) {
+    console.error("[chat] logging the exchange failed:", err);
+  }
+}

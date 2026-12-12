@@ -1,0 +1,12 @@
+{
+  "placeholder": "Ask about a player, a clan, a vehicle…",
+  "send": "Send",
+  "stop": "Stop",
+  "web": "Web",
+  "web-hint": "This model can search the web for what the site does not hold: patch notes, announcements, events.",
+  "free-locked": "Free usage is paused for now. It comes back on its own.",
+  "paid-locked": "For supporters: become one, or buy a usage pack below.",
+  "web-locked": "Web search comes with Gunner and Commander, the supporters’ models.",
+  "free-locked-day": "Today’s free usage is spent. It comes back at midnight UTC.",
+  "free-locked-month": "This month’s free usage is spent. It comes back on the 1st."
+}

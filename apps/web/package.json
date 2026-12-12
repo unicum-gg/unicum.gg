@@ -31,6 +31,7 @@
     "locale-scopes": "tsx scripts/generate-locale-scopes.ts"
   },
   "dependencies": {
+    "@ai-sdk/react": "4.0.58",
     "@discordjs/rest": "^2.6.1",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@onruntime/next-sitemap": "^0.9.5",
@@ -69,7 +70,9 @@
     "react-day-picker": "^10.0.1",
     "react-dom": "19.2.4",
     "react-flagpack": "^2.0.6",
+    "react-markdown": "^10.1.0",
     "recharts": "^3.8.1",
+    "remark-gfm": "^4.0.1",
     "roman-numerals": "^0.3.2",
     "sanitize-html": "^2.17.4",
     "sharp": "^0.34.5",

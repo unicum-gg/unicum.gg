@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { clampSupportAmount, env, SupportMode } from "@unicum.gg/shared";
+import { ChatCreditSource, clampSupportAmount, env, SupportMode } from "@unicum.gg/shared";
 import {
   getSubscription,
   getSubscriptionByCustomer,
@@ -12,6 +12,14 @@ import {
   userExists,
 } from "@unicum.gg/core/subscription";
 import { reconcileSupporterRole } from "@unicum.gg/core/discord/supporter-role";
+import {
+  adjustChatCreditForRefund,
+  grantChatCreditForCharge,
+} from "@unicum.gg/core/chat/credits";
+
+/** Set on a chat pack's payment intent, which is how the webhook tells a pack
+ * from a plain one-off donation: both are single payments on the same product. */
+const CHAT_PACK_PURPOSE = "chat_pack";
 
 /**
  * Stripe client + support-subscription helpers. Web-only in practice (the secret
@@ -119,7 +127,8 @@ export async function createSupportCheckout(opts: {
   if (!env.STRIPE_PRODUCT_ID) throw new Error("STRIPE_PRODUCT_ID missing");
   const amount = clampSupportAmount(opts.amountCents);
   const customer = await supportCustomerId(s, opts.userId, opts.name);
-  const oneOff = opts.mode === SupportMode.OneOff;
+  const pack = opts.mode === SupportMode.ChatPack;
+  const oneOff = opts.mode === SupportMode.OneOff || pack;
 
   const session = await s.checkout.sessions.create({
     mode: oneOff ? "payment" : "subscription",
@@ -139,7 +148,11 @@ export async function createSupportCheckout(opts: {
     // A one-off has no subscription, so the same id rides the payment intent,
     // which is what the Stripe dashboard shows beside the charge.
     ...(oneOff
-      ? { payment_intent_data: { metadata: { userId: opts.userId } } }
+      ? {
+          payment_intent_data: {
+            metadata: { userId: opts.userId, ...(pack ? { purpose: CHAT_PACK_PURPOSE } : {}) },
+          },
+        }
       : { subscription_data: { metadata: { userId: opts.userId } } }),
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
@@ -244,6 +257,39 @@ export async function recordChargePayment(charge: Stripe.Charge): Promise<void> 
     amountCents,
     currency: charge.currency,
   });
+  // Every support payment also credits the payer's AI chat balance, with a
+  // larger share for a pack. Best-effort: the payment is recorded either way,
+  // and a credit that failed here is one the webhook's retry can still grant,
+  // since the grant is idempotent on the charge.
+  try {
+    await grantChatCreditForCharge({
+      chargeId: charge.id,
+      userId,
+      amountCents,
+      source: await chatCreditSource(charge),
+      chargedAt: charge.created ? new Date(charge.created * 1000) : undefined,
+    });
+  } catch (err) {
+    console.error(`[stripe] chat credit for ${charge.id} failed:`, err);
+  }
+}
+
+/**
+ * What a charge paid for, as the chat credit sees it: a pack, a one-off
+ * donation, or a monthly pledge's renewal. Read from the payment intent's
+ * metadata, which our own checkout sets on every single payment (the user id,
+ * plus the purpose on a pack) and which a subscription's invoices never carry.
+ * Stripe does not copy a payment intent's metadata onto its charges, so the
+ * charge itself cannot say.
+ */
+async function chatCreditSource(charge: Stripe.Charge): Promise<ChatCreditSource> {
+  if (charge.metadata?.purpose === CHAT_PACK_PURPOSE) return ChatCreditSource.Pack;
+  const intentId =
+    typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
+  if (!intentId) return ChatCreditSource.Subscription;
+  const intent = await requireStripe().paymentIntents.retrieve(intentId);
+  if (intent.metadata?.purpose === CHAT_PACK_PURPOSE) return ChatCreditSource.Pack;
+  return intent.metadata?.userId ? ChatCreditSource.Support : ChatCreditSource.Subscription;
 }
 
 /**
@@ -254,6 +300,11 @@ export async function recordChargePayment(charge: Stripe.Charge): Promise<void> 
 export async function recordChargeRefund(charge: Stripe.Charge): Promise<void> {
   if (!charge.id) return;
   await recordRefund(charge.id, charge.amount_refunded ?? 0);
+  await adjustChatCreditForRefund({
+    chargeId: charge.id,
+    amountCents: charge.amount ?? 0,
+    refundedCents: charge.amount_refunded ?? 0,
+  });
 }
 
 /** Mirror a Stripe subscription into our DB (called from the webhook). */

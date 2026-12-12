@@ -22,5 +22,6 @@ export * from "./glossary";
 export * from "./wot";
 export * from "./finance";
 export * from "./support";
+export * from "./chat";
 export * from "./auth";
 export * from "./discord";

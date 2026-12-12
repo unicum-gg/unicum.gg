@@ -1,0 +1,100 @@
+"use client";
+
+import { SignInIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import { LoginModal } from "@/components/login-modal";
+import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+import STORAGE from "@/constants/storage";
+import { useTranslation } from "@/hooks/use-translation";
+import { ChatComposer, FREE_CHOICE } from "./composer";
+import { useChatExamples } from "./conversation";
+import { ChatMessage, ChatTurn } from "./message";
+import { ChatDisclaimer, ChatShell, ChatStage, ChatSuggestions } from "./shell";
+
+/** Keep the question across the sign-in round trip (same tab, so session
+ * storage), for the signed-in chat to send on arrival. Best effort: storage can
+ * be refused, and then the reader types it again. */
+function rememberQuestion(text: string) {
+  try {
+    sessionStorage.setItem(STORAGE.LOCAL_STORAGE.CHAT_PENDING_QUESTION, text);
+  } catch {
+    // Storage blocked: nothing to keep it in.
+  }
+}
+
+/**
+ * The chat for a reader who is not signed in: everything works up to sending,
+ * which shows their question and asks them to sign in to get the answer.
+ */
+export function GuestChat({
+  waiting,
+}: {
+  /** The session is still being read: draw everything, send nothing yet, or a
+   * signed-in reader would be asked to sign in. */
+  waiting?: boolean;
+} = {}) {
+  const { t } = useTranslation("components/chat/chat-view");
+  const examples = useChatExamples();
+  const [question, setQuestion] = useState<string | null>(null);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [draft, setDraft] = useState("");
+
+  const ask = (text: string) => {
+    rememberQuestion(text);
+    setQuestion(text);
+    setLoginOpen(true);
+  };
+
+  return (
+    <ChatShell>
+      <ChatStage
+        empty={question === null}
+        thread={
+          question !== null && (
+            <>
+              <ChatMessage
+                message={{ id: "guest", role: "user", parts: [{ type: "text", text: question }] }}
+              />
+              <ChatTurn assistant>
+                <div className="flex flex-col items-start gap-3 rounded-lg border border-fd-border p-4">
+                  <p className="text-[15px] font-medium">{t("guest-sign-in-title")}</p>
+                  <p className="text-sm text-fd-muted-foreground">{t("guest-sign-in-body")}</p>
+                  <Button onClick={() => setLoginOpen(true)}>
+                    <SignInIcon />
+                    {t("sign-in")}
+                  </Button>
+                </div>
+              </ChatTurn>
+            </>
+          )
+        }
+        composer={
+          <ChatComposer
+            choice={FREE_CHOICE}
+            onChoice={() => undefined}
+            freeAvailable
+            paidAvailable={false}
+            busy={false}
+            disabled={Boolean(waiting)}
+            large={question === null}
+            value={draft}
+            onValueChange={setDraft}
+            onSend={ask}
+            onStop={() => undefined}
+          />
+        }
+        suggestions={
+          question === null && (
+            <ChatSuggestions examples={examples} onPick={ask} disabled={waiting} />
+          )
+        }
+        below={<ChatDisclaimer />}
+      />
+      <Dialog open={loginOpen} onOpenChange={setLoginOpen}>
+        {/* Mounted from the first send and kept, so closing it animates. */}
+        {question !== null && <LoginModal />}
+      </Dialog>
+    </ChatShell>
+  );
+}

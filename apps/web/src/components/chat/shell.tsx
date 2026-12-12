@@ -1,0 +1,169 @@
+"use client";
+
+import { ShieldCheckIcon, SidebarSimpleIcon } from "@phosphor-icons/react";
+import { type ReactNode, useState } from "react";
+import { Interpolate } from "@/components/interpolate";
+import Link from "@/components/link";
+import { ScrollRail } from "@/components/scroll-rail";
+import APP from "@/constants/app";
+import LEGAL from "@/constants/legal";
+import ROUTES from "@/constants/routes";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { useTranslation } from "@/hooks/use-translation";
+
+/**
+ * The page around a conversation: the conversation, centred in the page, and
+ * the reader's conversations in a panel that lays over its left edge rather
+ * than pushing it aside, so the chat sits in the same place whether the list
+ * is open or not. Open by default where there is room beside the column for it
+ * (from 1600px, the site's own sidebar included), behind a button elsewhere.
+ */
+export function ChatShell({ aside, children }: { aside?: ReactNode; children: ReactNode }) {
+  const { t } = useTranslation("components/chat/shell");
+  const roomy = useMediaQuery("3xl");
+  const [picked, setPicked] = useState<boolean | null>(null);
+  const open = picked ?? roomy;
+  return (
+    <div className="relative flex flex-1 flex-col">
+      {aside && (
+        <>
+          <button
+            type="button"
+            onClick={() => setPicked(!open)}
+            aria-expanded={open}
+            aria-label={t(open ? "hide-conversations" : "show-conversations")}
+            title={t(open ? "hide-conversations" : "show-conversations")}
+            className="absolute left-3 top-3 z-30 flex size-8 items-center justify-center rounded-md text-fd-muted-foreground transition-colors hover:bg-fd-muted/50 hover:text-fd-foreground"
+          >
+            <SidebarSimpleIcon className="size-[18px]" />
+          </button>
+          {open && (
+            <aside className="absolute inset-y-0 left-0 z-20 w-60">
+              {/* Held in view while the thread scrolls the page. */}
+              <div className="sticky top-0 flex max-h-[calc(100dvh-7rem)] flex-col gap-3 bg-background p-3 pt-14">
+                {aside}
+              </div>
+            </aside>
+          )}
+        </>
+      )}
+      <section className="flex min-w-0 flex-1 flex-col px-4">{children}</section>
+    </div>
+  );
+}
+
+/**
+ * One conversation laid out in its two states. Empty, the input is the page:
+ * centred, the welcome above it and the example questions below, so the first
+ * thing a reader meets is the place to type. Started, the thread runs down the
+ * page in one reading column and the input rests on the bottom edge.
+ */
+export function ChatStage({
+  empty,
+  thread,
+  composer,
+  suggestions,
+  below,
+}: {
+  empty: boolean;
+  thread: ReactNode;
+  composer: ReactNode;
+  suggestions?: ReactNode;
+  /** Under the input: the allowance and the disclaimer. */
+  below?: ReactNode;
+}) {
+  if (empty) {
+    return (
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-6 py-12">
+        <ChatWelcome />
+        <div className="flex flex-col gap-3">
+          {composer}
+          {suggestions}
+        </div>
+        {thread}
+        {below}
+      </div>
+    );
+  }
+  return (
+    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
+      <div className="flex flex-1 flex-col gap-8 py-8">{thread}</div>
+      {/* The page scrolls, the input stays on the bottom edge of the window,
+          on the page's own ground (the body's `background`, which is not
+          `fd-background`), so it hides the text under it without showing as
+          a block of its own. The next questions sit right above it. */}
+      <div className="sticky bottom-0 flex flex-col gap-2 bg-background pb-3 pt-2">
+        {suggestions}
+        {composer}
+        {below}
+      </div>
+    </div>
+  );
+}
+
+function ChatWelcome() {
+  const { t } = useTranslation("components/chat/shell");
+  return (
+    <div className="flex flex-col items-center gap-3 text-center">
+      {/* The site's own mark, an SVG served as is: nothing to optimise. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/icon.svg" alt="" className="size-10" />
+      <h2 className="font-heading text-2xl font-semibold tracking-tight text-balance">
+        {t("welcome-title", { name: APP.NAME })}
+      </h2>
+      <p className="max-w-lg text-sm text-fd-muted-foreground text-balance">{t("welcome-body", { name: APP.NAME })}</p>
+    </div>
+  );
+}
+
+/** Example questions, one row inside the column, with the site's own scroll
+ * arrows when it is wider than the column. */
+export function ChatSuggestions({
+  examples,
+  onPick,
+  disabled,
+}: {
+  examples: string[];
+  onPick: (text: string) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <ScrollRail fade>
+      <div className="flex w-max gap-2">
+        {examples.map((example) => (
+          <button
+            key={example}
+            type="button"
+            disabled={disabled}
+            onClick={() => onPick(example)}
+            className="shrink-0 rounded-md border border-fd-border px-3 py-1.5 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-muted/50 hover:text-fd-foreground disabled:opacity-50"
+          >
+            {example}
+          </button>
+        ))}
+      </div>
+    </ScrollRail>
+  );
+}
+
+export function ChatDisclaimer() {
+  const { t } = useTranslation("components/chat/shell");
+  return (
+    <p className="text-center text-[11px] text-fd-muted-foreground text-balance">
+      <ShieldCheckIcon className="mr-1 inline size-3.5 align-[-3px]" />
+      <Interpolate
+        template={t("disclaimer")}
+        values={{
+          privacy: (
+            <Link
+              href={`${ROUTES.PRIVACY}#${LEGAL.ANCHORS.PRIVACY_AI_ASSISTANT}`}
+              className="underline underline-offset-2 hover:text-fd-foreground"
+            >
+              {t("privacy")}
+            </Link>
+          ),
+        }}
+      />
+    </p>
+  );
+}

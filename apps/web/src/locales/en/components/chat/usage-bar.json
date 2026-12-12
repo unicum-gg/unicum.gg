@@ -1,0 +1,9 @@
+{
+  "free-left": "{left} of {limit} free tokens left this month",
+  "paid-left": "{left} tokens left this month",
+  "buy-usage": "Buy usage",
+  "raise-pledge": "Raise your pledge",
+  "become-supporter": "Become a supporter",
+  "paid-left-with-packs": "{left} tokens left this month, plus {packs} in packs",
+  "free-day-spent": "Today’s free usage is spent, back at midnight UTC"
+}

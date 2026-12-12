@@ -1,0 +1,8 @@
+{
+  "welcome-title": "What do you want to know about World of Tanks?",
+  "welcome-body": "Ask about any player, clan, vehicle or map. Every figure is read from {name}’s live statistics, with a link to where it came from.",
+  "disclaimer": "Answers are written by AI from the site’s data and can be wrong, so check the figures on the pages they link to. See {privacy}.",
+  "privacy": "how your conversations are handled",
+  "show-conversations": "Show conversations",
+  "hide-conversations": "Hide conversations"
+}

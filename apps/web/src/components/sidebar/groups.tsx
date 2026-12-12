@@ -35,7 +35,7 @@ export type SidebarLink = {
  * pages cannot be searched by player. Listed once, here, and left out of the
  * groups below so no entry reads twice.
  */
-const FEATURED = ["battles", "mod", "tournaments"] as const;
+const FEATURED = ["chat", "battles", "mod", "tournaments"] as const;
 
 export type SidebarGroup = {
   id: string;
@@ -126,6 +126,7 @@ export function useSidebarGroups(): {
       icon: NAV_LINK_ICON.battles,
       description: battles.description,
     },
+    fromMore("chat"),
     fromMore("mod"),
     fromMore("tournaments"),
   ].filter((link): link is SidebarLink => Boolean(link));

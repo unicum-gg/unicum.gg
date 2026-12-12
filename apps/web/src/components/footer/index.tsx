@@ -3,9 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { styles } from "@/lib/styles";
+import ROUTES from "@/constants/routes";
+import { usePathname } from "@/hooks/use-pathname";
 import { FooterBottomBar } from "./bottom-bar";
 
+/** Pages that fill the window themselves and have no use for a footer under
+ * them: the chat's input sits on the bottom edge, like any chat's. */
+const WITHOUT_FOOTER: readonly string[] = [ROUTES.CHAT];
+
 export function Footer() {
+  const pathname = usePathname();
+  const bare = WITHOUT_FOOTER.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  return bare ? null : <FooterContent />;
+}
+
+function FooterContent() {
   const spacerRef = useRef<HTMLDivElement>(null);
   // The `screen-line-after` on the spacer renders a 1px line at the bottom
   // of the spacer. When the spacer is collapsed (page tall enough that the

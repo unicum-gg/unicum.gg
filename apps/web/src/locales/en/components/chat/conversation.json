@@ -1,0 +1,13 @@
+{
+  "example-me": "How have I been playing over the last 30 days?",
+  "example-compare": "Compare the IS-7 and the Object 260",
+  "example-top": "Who are the best players this month?",
+  "example-wn8": "What is WN8 and how is it calculated?",
+  "error-busy": "An answer is already being written in another tab. Wait for it to finish.",
+  "error-quota-exhausted": "You have used your free allowance. It resets at the start of next month, or you can buy usage now.",
+  "error-insufficient-credit": "Your credit is too low for this question. Buy usage or switch to the free model.",
+  "error-unavailable": "The assistant is unavailable right now. Try again in a few minutes.",
+  "error-not-logged-in": "Your session has ended. Sign in again.",
+  "error-generic": "Something went wrong. Try again.",
+  "error-quota-daily": "You have used today’s free allowance. It comes back at midnight UTC. Gunner and Commander, the supporters’ models, are not affected."
+}

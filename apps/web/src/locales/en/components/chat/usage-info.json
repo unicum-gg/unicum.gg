@@ -1,0 +1,9 @@
+{
+  "label": "How usage works",
+  "free": "{model} is free for every signed-in account: {limit} tokens a month, renewed on {date}, and at most {daily} a day.",
+  "monthly": "A monthly pledge gives {share}% of what it nets after fees as usage for {models}, which can also search the web. It is renewed with each payment, and what is left at renewal does not carry over.",
+  "donation": "A one-off donation gives the same share as usage for {days} days.",
+  "pack": "A usage pack gives {share}% of what it nets as usage, kept {days} days and spent only once the month’s usage runs out.",
+  "mine-monthly": "Your month: {tokens} tokens left, until {date}.",
+  "mine-pack": "Your packs: {tokens} tokens, the first expiring {date}."
+}

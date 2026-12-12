@@ -41,13 +41,24 @@ The game mod is installed at your own risk. It only reads what the game client s
 
 {name} is funded by its players. On the [support page]({support-page}) you can pay what you want, either **once** or **every month**, from the minimum shown there. Prices are in euros and are final: no VAT is added.
 
-A monthly pledge gives you a supporter badge on your profile, the supporter role on our Discord server, a place on the supporters board, and the supporters-only settings. Nothing else on the site is ever locked behind it. A one-off payment counts towards the supporters board.
+A monthly pledge gives you a supporter badge on your profile, the supporter role on our Discord server, a place on the supporters board, the supporters-only settings, and usage of the AI assistant’s paid models (see below). Every page and every statistic stays free for everyone. A one-off payment counts towards the supporters board and gives a month of assistant usage.
 
 Payments are processed by Stripe. A monthly pledge renews automatically each month until you cancel it, which you can do at any time from your account settings with “Manage subscription”. It then stays active until the end of the month already paid, and is not charged again.
 
 **Right of withdrawal.** You have 14 days from your first payment to change your mind, without giving a reason. Write to [{email}](mailto:{email}) within that period and the payment is refunded in full, by the same means, within 14 days of your request.
 
 **Disputes.** If something goes wrong with a payment, write to us first. If we cannot settle it together, you may refer it free of charge to a consumer mediator, as set out in the [legal notice]({company-page}).
+
+## The AI assistant’s usage
+
+The [assistant]({chat-page}) is available to every signed-in account. Its usage is counted in tokens, and every allowance below is shown on the assistant’s page, with the date it renews or expires.
+
+- **Scout**, the free model, comes with a free allowance each calendar month, renewed on the first day of the month (UTC), and a smaller daily limit renewed at midnight (UTC).
+- **A monthly pledge** gives, each month, usage of the paid models (Gunner and Commander, which can also search the web) worth a quarter of what the pledge nets once payment fees are taken. A web search uses part of that usage like the rest of an answer. It is renewed with each monthly payment, and **what is left at renewal does not carry over** to the next month. Commander uses it about twenty times faster than Gunner.
+- **A one-off donation** gives the same share as usage for one month.
+- **A usage pack** is a one-off payment made from the assistant’s page. Half of what it nets once fees are taken becomes usage of the paid models, kept for 90 days and spent only once the month’s usage has run out.
+
+Usage has no cash value, cannot be transferred or exchanged, and ends when it expires or when the payment that granted it is refunded. The model behind each name can change as better ones come out.
 
 ## Intellectual property
 

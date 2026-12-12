@@ -261,6 +261,42 @@ export async function postChannelEmbed(
 }
 
 /**
+ * Open a post in a forum channel, its first message being one embed. Answers
+ * with the post's id (a forum post is a thread, so later messages go to that
+ * id through `postChannelEmbed`), null when the bot could not post.
+ */
+export async function createForumPost(
+  forumId: string,
+  name: string,
+  embed: APIEmbed,
+  tagIds: string[] = [],
+): Promise<string | null> {
+  const res = await botFetch<{ id: string }>(`/channels/${forumId}/threads`, {
+    method: "POST",
+    body: JSON.stringify({ name, message: { embeds: [embed] }, applied_tags: tagIds }),
+  });
+  return res?.id ?? null;
+}
+
+/** A forum's tags by name, for a caller that tags posts by what they are
+ * rather than by ids that change if a tag is recreated. */
+export async function forumTagIds(forumId: string): Promise<Map<string, string>> {
+  const channel = await botFetch<{ available_tags?: { id: string; name: string }[] }>(
+    `/channels/${forumId}`,
+  );
+  return new Map((channel?.available_tags ?? []).map((t) => [t.name, t.id]));
+}
+
+/** Replace the tags on a forum post. Best-effort boolean. */
+export async function setForumPostTags(threadId: string, tagIds: string[]): Promise<boolean> {
+  const res = await botFetch(`/channels/${threadId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ applied_tags: tagIds }),
+  });
+  return res !== null;
+}
+
+/**
  * Post an embed carrying interactive components (the video moderation card and
  * its Approve / Reject buttons).
  *

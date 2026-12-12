@@ -73,6 +73,13 @@ const ROUTES = {
   // - Support (region-less)
   SUPPORT: "/support",
 
+  // - AI chat (region-less: the server is a setting of the question, not of
+  //   the page; a conversation is `?c=<id>` so one static page serves them all)
+  CHAT: "/chat",
+  /** One conversation. Served by the `/chat` page itself (see `proxy.ts`),
+   * so a conversation never becomes a page of its own in the ISR cache. */
+  CHAT_CONVERSATION: (id: string) => `/chat/${encodeURIComponent(id)}`,
+
   // - Legal (region-less: one publisher, one set of rules for every server)
   COMPANY: "/company",
   PRIVACY: "/privacy",

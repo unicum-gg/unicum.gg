@@ -41,6 +41,7 @@ export function ScrollRail({
   backButtonClassName,
   dataSlot,
   stickyButtons,
+  fade,
 }: {
   children: ReactNode;
   /** Classes for the scrolling box itself (padding, alignment, height). */
@@ -70,6 +71,12 @@ export function ScrollRail({
    * part of the draw is on screen.
    */
   stickyButtons?: boolean;
+  /**
+   * Fade the content out under each arrow, on the sides that can still
+   * scroll only, so a row reads as continuing rather than cut off, and the
+   * arrow sits on a calm ground instead of over a word. Horizontal rails.
+   */
+  fade?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [canBack, setCanBack] = useState(false);
@@ -129,6 +136,7 @@ export function ScrollRail({
           vertical ? "min-h-0 overflow-y-auto" : "min-w-0 overflow-x-auto",
           className,
         )}
+        style={fade && !vertical ? { maskImage: fadeMask(canBack, canForward) } : undefined}
       >
         {children}
       </div>
@@ -151,6 +159,13 @@ export function ScrollRail({
       )}
     </div>
   );
+}
+
+/** A horizontal mask that fades out only the edges that hide content. */
+function fadeMask(left: boolean, right: boolean): string {
+  const from = left ? "transparent, black 3rem" : "black, black";
+  const to = right ? "black calc(100% - 3rem), transparent" : "black, black";
+  return `linear-gradient(to right, ${from}, ${to})`;
 }
 
 const ICONS = {

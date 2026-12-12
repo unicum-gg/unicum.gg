@@ -11,6 +11,10 @@
 export enum SupportMode {
   Monthly = "monthly",
   OneOff = "one-off",
+  /** A single payment bought for AI chat usage: it counts as support like a
+   * one-off, and also credits the buyer's chat balance with a larger share of
+   * what it nets (see `CHAT_PACK_SHARE`). */
+  ChatPack = "chat-pack",
 }
 
 /** Whether an untrusted value (a request body) names a support mode. */

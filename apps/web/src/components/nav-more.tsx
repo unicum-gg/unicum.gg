@@ -11,6 +11,7 @@ import {
   RankingIcon,
   RobotIcon,
   SealCheckIcon,
+  SparkleIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { RegionCapability, regionHas } from "@unicum.gg/shared";
 import { NavMoreMenu, type MoreMenuItem } from "@/components/nav-more-menu";
@@ -78,6 +79,7 @@ export function useMoreFamilies(): {
     // What takes unicum.gg out of the site: into the game, Discord, an AI
     // assistant or someone's code. First, since the mod is here.
     tools: [
+      item("chat", ROUTES.CHAT, <SparkleIcon />),
       item("mod", ROUTES.MOD, <PuzzlePieceIcon />),
       item("bot", ROUTES.BOT, <RobotIcon />),
       item("mcp", ROUTES.MCP, <PlugsConnectedIcon />),

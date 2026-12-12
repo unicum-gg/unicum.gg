@@ -16,7 +16,7 @@ import { getTranslation } from "@/lib/translations.server";
 import { loadLegalDocument } from "@/services/legal/generated";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
-import { LegalSections } from "./markdown";
+import { LegalSections, legalAnchors } from "./markdown";
 import { fillLegal } from "./values";
 
 export enum LegalDocumentId {
@@ -44,7 +44,7 @@ export async function LegalPage({
   locale: string;
   current: LegalDocumentId;
 }) {
-  const [{ t }, documents] = await Promise.all([
+  const [{ t }, documents, english] = await Promise.all([
     getTranslation("components/legal/page", locale),
     Promise.all(
       Object.values(LegalDocumentId).map(async (id) => ({
@@ -52,6 +52,9 @@ export async function LegalPage({
         content: (await loadLegalDocument(locale, id)).content,
       })),
     ),
+    // The anchors come from the English headings in every language, see
+    // `legalAnchors`.
+    loadLegalDocument("en", current),
   ]);
   const content = documents.find((d) => d.id === current)!.content;
   const others = documents.filter((d) => d.id !== current);
@@ -79,7 +82,7 @@ export async function LegalPage({
         </PanelContent>
       </Panel>
 
-      <LegalSections source={content.body} />
+      <LegalSections source={content.body} anchors={legalAnchors(english.content.body)} />
 
       <PanelSeparator />
       <Panel>

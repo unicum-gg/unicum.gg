@@ -121,6 +121,21 @@ export const env = createEnv({
     // in a burst from CI. Falls back to OPENAI_API_KEY when unset, which is what
     // a checkout with one key does. Never read at runtime, only by the script.
     OPENAI_API_KEY_TRANSLATIONS: z.string().optional(),
+    // CheaperInference keys for the AI chat, one per tier so each carries its
+    // own model allowlist and monthly budget on the provider's side: that
+    // budget is the ceiling no bug of ours can cross. FREE is restricted to the
+    // zero-priced models, SUPPORTERS to the paid ones. Web-only. Optional:
+    // unset closes the matching tier rather than failing the boot.
+    CHEAPER_INFERENCE_API_KEY_FREE: z.string().optional(),
+    CHEAPER_INFERENCE_API_KEY_SUPPORTERS: z.string().optional(),
+    /** The weekly changelog writer's own key (worker). */
+    CHEAPER_INFERENCE_API_KEY_CHANGELOG: z.string().optional(),
+    // Private channel every AI chat exchange is posted to (question, answer,
+    // model, cost), so the people running the site can read what is asked and
+    // improve the assistant. Web-only. Optional: unset posts nothing. The
+    // privacy policy says the conversations are read, which is what makes
+    // posting them honest.
+    DISCORD_CHAT_LOG_CHANNEL_ID: z.string().optional(),
     // Cron expression for the changelog digest, so the cadence can move (daily
     // now, Thursdays later) without a deploy. Unset = the daily default.
     CHANGELOG_CRON: z.string().optional(),
@@ -222,6 +237,11 @@ export const env = createEnv({
     DISCORD_REVIEW_CHANNEL_ID: process.env.DISCORD_REVIEW_CHANNEL_ID,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
     OPENAI_API_KEY_TRANSLATIONS: process.env.OPENAI_API_KEY_TRANSLATIONS,
+    CHEAPER_INFERENCE_API_KEY_FREE: process.env.CHEAPER_INFERENCE_API_KEY_FREE,
+    CHEAPER_INFERENCE_API_KEY_SUPPORTERS:
+      process.env.CHEAPER_INFERENCE_API_KEY_SUPPORTERS,
+    CHEAPER_INFERENCE_API_KEY_CHANGELOG: process.env.CHEAPER_INFERENCE_API_KEY_CHANGELOG,
+    DISCORD_CHAT_LOG_CHANNEL_ID: process.env.DISCORD_CHAT_LOG_CHANNEL_ID,
     CHANGELOG_CRON: process.env.CHANGELOG_CRON,
     MOD_CHANGELOG_CRON: process.env.MOD_CHANGELOG_CRON,
     DISCORD_SUPPORTER_ROLE_ID: process.env.DISCORD_SUPPORTER_ROLE_ID,

@@ -62,6 +62,9 @@ export type ToolInputSchema = {
 export type ToolDef = {
   name: string;
   description: string;
+  /** The operation's long description, when it has one. The MCP server lists
+   * the summary alone; the site's AI chat gives its model both. */
+  details?: string;
   inputSchema: ToolInputSchema;
   path: string;
 };
@@ -77,6 +80,7 @@ export const TOOL_DEFS: ToolDef[] = Object.entries(
     return {
       name: deriveToolName(op.operationId),
       description: op.summary ?? op.description ?? `GET /api${path}`,
+      details: op.summary ? op.description : undefined,
       inputSchema: buildJsonSchema(op.parameters ?? []),
       path,
     };

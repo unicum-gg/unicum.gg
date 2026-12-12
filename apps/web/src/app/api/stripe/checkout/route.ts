@@ -58,13 +58,16 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const base = env.NEXT_PUBLIC_APP_URL;
+  // A chat pack is bought from the chat and returns there; everything else is
+  // bought from /support.
+  const back = mode === SupportMode.ChatPack ? "chat" : "support";
   const url = await createSupportCheckout({
     userId: session.user.id,
     name: session.user.name,
     amountCents,
     mode,
-    successUrl: `${base}/support?status=success&support=${mode}`,
-    cancelUrl: `${base}/support?status=canceled`,
+    successUrl: `${base}/${back}?status=success&support=${mode}`,
+    cancelUrl: `${base}/${back}?status=canceled`,
   });
 
   return NextResponse.json({ url });

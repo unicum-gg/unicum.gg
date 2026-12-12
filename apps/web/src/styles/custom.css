@@ -156,9 +156,20 @@
    (the account row) 37px below the window until the strip had scrolled away.
    Its height follows that first 37px of scroll instead: the window minus the
    strip at the top of the page, the whole window once the strip is gone.
-   Browsers without scroll-driven animations keep 100dvh. */
+   Browsers without scroll-driven animations keep 100dvh.
+
+   The resting height is the window minus the strip, not the whole window. A
+   page that cannot scroll has no scroll timeline, and an animation on an
+   inactive timeline applies nothing, so the sidebar fell back to 100dvh, ran
+   37px past the window, and made the page scrollable by exactly that much,
+   which activated the timeline, which shortened the sidebar, which made the
+   page unscrollable again. On a short page (the chat with nothing in it yet)
+   the account row sat under the bottom edge whenever that loop settled on the
+   wrong side. Resting at the height that fits, a page that cannot scroll
+   simply keeps it. */
 @supports (animation-timeline: scroll()) {
   [data-site-sidebar] {
+    height: calc(100dvh - 37px);
     animation: site-sidebar-fill linear both;
     animation-timeline: scroll(root);
     animation-range: 0 37px;

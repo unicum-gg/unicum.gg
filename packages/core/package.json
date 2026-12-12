@@ -67,6 +67,7 @@
     "./*": "./src/*.ts"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "4.0.34",
     "@ai-sdk/openai": "^4.0.32",
     "@t3-oss/env-core": "^0.13.11",
     "@unicum.gg/shared": "workspace:*",

@@ -52,6 +52,12 @@ export type Segment<T extends string> = {
   tooltip?: ReactNode;
   /** Shown but not pressable, while what it would show is still loading. */
   disabled?: boolean;
+  /**
+   * Shown but not available to this reader (a choice reserved to supporters).
+   * Unlike `disabled` it still answers the pointer, so its `tooltip` can say
+   * how to get it.
+   */
+  locked?: boolean;
 };
 
 /**
@@ -200,10 +206,12 @@ export function SegmentedControl<T extends string>({
               )
             : segmentClass(on, compact),
           segment.disabled && "cursor-progress opacity-60",
+          segment.locked && "cursor-not-allowed opacity-45 hover:bg-transparent hover:text-fd-muted-foreground",
         );
         const hover = {
           "data-segment": segment.id,
           onMouseEnter: (event: React.MouseEvent<HTMLElement>) =>
+            !segment.locked &&
             setHovered({
               left: event.currentTarget.offsetLeft,
               width: event.currentTarget.offsetWidth,
@@ -229,9 +237,10 @@ export function SegmentedControl<T extends string>({
             key={segment.id}
             type="button"
             aria-pressed={on}
+            aria-disabled={segment.locked || undefined}
             disabled={segment.disabled}
-            onClick={() => onSelect?.(segment.id)}
-            className={cn(classes, "cursor-pointer")}
+            onClick={() => !segment.locked && onSelect?.(segment.id)}
+            className={cn("cursor-pointer", classes)}
             {...named}
             {...hover}
           >

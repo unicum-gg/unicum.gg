@@ -38,6 +38,11 @@ const LEGAL = {
     URL: "",
   },
   CNIL_URL: "https://www.cnil.fr/en/complaints",
+  /** Section anchors other pages link to, from the English headings (see
+   * `legalAnchors`), so they hold in every language. */
+  ANCHORS: {
+    PRIVACY_AI_ASSISTANT: "the-ai-assistant",
+  },
   POLICIES: {
     WARGAMING: "https://legal.eu.wargaming.net/en/privacy-policy/",
     STRIPE: "https://stripe.com/privacy",
@@ -46,6 +51,7 @@ const LEGAL = {
     CLOUDFLARE: "https://www.cloudflare.com/privacypolicy/",
     DISCORD: "https://discord.com/privacy",
     TWITCH: "https://www.twitch.tv/p/legal/privacy-notice/",
+    CHEAPERINFERENCE: "https://www.cheaperinference.com/legal/privacy",
   },
 };
 

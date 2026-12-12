@@ -29,6 +29,8 @@ export const LEGAL_VALUES: Record<string, string> = {
   "terms-page": ROUTES.TERMS,
   "support-page": ROUTES.SUPPORT,
   "mod-page": ROUTES.MOD,
+  "chat-page": ROUTES.CHAT,
+  "mcp-page": ROUTES.MCP,
   "wargaming-policy": LEGAL.POLICIES.WARGAMING,
   "stripe-policy": LEGAL.POLICIES.STRIPE,
   "google-policy": LEGAL.POLICIES.GOOGLE,
@@ -36,6 +38,7 @@ export const LEGAL_VALUES: Record<string, string> = {
   "cloudflare-policy": LEGAL.POLICIES.CLOUDFLARE,
   "discord-policy": LEGAL.POLICIES.DISCORD,
   "twitch-policy": LEGAL.POLICIES.TWITCH,
+  "cheaperinference-policy": LEGAL.POLICIES.CHEAPERINFERENCE,
 };
 
 /** Fills the tokens of a frontmatter line (the title, the description). */

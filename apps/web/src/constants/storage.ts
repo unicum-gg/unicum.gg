@@ -19,6 +19,10 @@ const STORAGE = {
     // "off" once the reader turned the seasonal decorations off. Mirrored onto
     // `html[data-season-off]` before paint by `components/document`.
     SEASON_OFF: "unicum.season-off",
+    // The question a signed-out reader typed into the AI chat before being
+    // asked to sign in, sent once they come back signed in. Session storage:
+    // the sign-in round trip stays in the tab, and nothing should outlive it.
+    CHAT_PENDING_QUESTION: "unicum.chat-pending-question",
   },
   // BroadcastChannel names. Same `unicum.*` namespace as the rest: a channel
   // name is shared with every other script on the origin exactly like a storage
