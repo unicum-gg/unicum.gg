@@ -1,0 +1,9 @@
+{
+  "title": "Mua lượt sử dụng",
+  "description": "Một khoản thanh toán một lần, không đăng ký định kỳ. {share}% số tiền thu được sau phí trở thành tín dụng cho các mô hình trả phí, phần còn lại giúp trang web tiếp tục hoạt động.",
+  "tokens-at-least": "ít nhất {tokens} token",
+  "validity": "Lượt sử dụng từ một gói vẫn có sẵn trong 90 ngày và chỉ được sử dụng khi lượt sử dụng hàng tháng của bạn đã hết. {deep} sử dụng lượt này nhanh hơn khoảng {factor} lần so với {standard}.",
+  "buy": "Thanh toán {amount}",
+  "error": "Không thể mở trang thanh toán. Hãy thử lại.",
+  "secured": "Thanh toán an toàn với Stripe"
+}

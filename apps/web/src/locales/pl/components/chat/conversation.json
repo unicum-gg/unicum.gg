@@ -1,0 +1,13 @@
+{
+  "example-me": "Jak grałem przez ostatnie 30 dni?",
+  "example-compare": "Porównaj IS-7 i Object 260",
+  "example-top": "Kim są najlepsi gracze w tym miesiącu?",
+  "example-wn8": "Czym jest WN8 i jak się go oblicza?",
+  "error-busy": "Odpowiedź jest już tworzona w innej karcie. Poczekaj, aż proces się zakończy.",
+  "error-quota-exhausted": "Wykorzystałeś bezpłatny limit. Zostanie on zresetowany na początku przyszłego miesiąca. Możesz też kupić pakiet wykorzystania już teraz.",
+  "error-insufficient-credit": "Masz zbyt mało środków na to pytanie. Kup pakiet wykorzystania lub przełącz się na bezpłatny model.",
+  "error-unavailable": "Asystent jest teraz niedostępny. Spróbuj ponownie za kilka minut.",
+  "error-not-logged-in": "Twoja sesja się zakończyła. Zaloguj się ponownie.",
+  "error-generic": "Coś poszło nie tak. Spróbuj ponownie.",
+  "error-quota-daily": "Wykorzystałeś dzisiejszy bezpłatny limit. Zostanie on przywrócony o północy UTC. Modele Celowniczy i Dowódca, przeznaczone dla wspierających, nie są objęte tym ograniczeniem."
+}

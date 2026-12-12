@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Pasirinkti sumą arba įvesti savo, nuo €{min}. Vienas mokėjimas, nieko nereikia atšaukti.",
   "secured-by-stripe-monthly": "Apsaugota Stripe. Atšaukti galite bet kada.",
   "secured-by-stripe-once": "Apsaugota Stripe. Mokestis imamas vieną kartą ir daugiau niekada.",
-  "support-with-monthly": "Remti skiriant {amount}/mėnesio"
+  "support-with-monthly": "Remti skiriant {amount}/mėnesio",
+  "assistant-usage-monthly": "Apima bent {tokens} žetonų per mėnesį, skirtų {standard} ir {deep}, stipresniems DI asistento modeliams, papildomai prie nemokamo {free}.",
+  "assistant-usage-once": "Apima bent {tokens} žetonų, skirtų {standard} ir {deep}, stipresniems DI asistento modeliams, vienam mėnesiui, papildomai prie nemokamo {free}."
 }

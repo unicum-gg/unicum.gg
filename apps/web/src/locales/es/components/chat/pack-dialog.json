@@ -1,0 +1,9 @@
+{
+  "title": "Comprar uso",
+  "description": "Un pago único, sin suscripción. El {share}% de lo que genera después de las comisiones se convierte en crédito para los modelos de pago, y el resto mantiene el sitio en funcionamiento.",
+  "tokens-at-least": "al menos {tokens} tokens",
+  "validity": "El uso de un paquete permanece disponible durante 90 días y solo se gasta cuando se agota tu uso mensual. {deep} lo consume unas {factor} veces más rápido que {standard}.",
+  "buy": "Pagar {amount}",
+  "error": "No se pudo abrir la página de pago. Inténtalo de nuevo.",
+  "secured": "Pago seguro con Stripe"
+}

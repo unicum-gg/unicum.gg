@@ -1,6 +1,10 @@
 {
   "label": "更多",
   "items": {
+    "chat": {
+      "label": "AI 助手",
+      "description": "可以询问任何内容，回答来自网站的直播数据"
+    },
     "tournaments": {
       "label": "赛事",
       "description": "按地区查看赛程、参赛名单和结果"

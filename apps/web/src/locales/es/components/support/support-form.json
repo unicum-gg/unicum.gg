@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Elegir un importe o escribir el tuyo, desde {min} €. Un único pago, nada que cancelar.",
   "secured-by-stripe-monthly": "Protegido por Stripe. Cancelar en cualquier momento.",
   "secured-by-stripe-once": "Protegido por Stripe. Se cobra una vez, nunca más.",
-  "support-with-monthly": "Apoyar con {amount}/mes"
+  "support-with-monthly": "Apoyar con {amount}/mes",
+  "assistant-usage-monthly": "Incluye al menos {tokens} tokens al mes en los modelos {standard} y {deep}, los modelos más potentes del asistente de IA, además de {free}, que es gratuito.",
+  "assistant-usage-once": "Incluye al menos {tokens} tokens en los modelos {standard} y {deep}, los modelos más potentes del asistente de IA, durante un mes, además de {free}, que es gratuito."
 }

@@ -1,0 +1,9 @@
+{
+  "free-left": "{left} sa {limit} na libreng mga token ang natitira ngayong buwan",
+  "paid-left": "{left} na mga token ang natitira ngayong buwan",
+  "buy-usage": "Bumili ng paggamit",
+  "raise-pledge": "Itaas ang iyong pangako",
+  "become-supporter": "Maging tagasuporta",
+  "paid-left-with-packs": "{left} na mga token ang natitira ngayong buwan, dagdag ang {packs} sa mga pack",
+  "free-day-spent": "Nagastos na ang libreng paggamit ngayong araw, babalik sa hatinggabi UTC"
+}

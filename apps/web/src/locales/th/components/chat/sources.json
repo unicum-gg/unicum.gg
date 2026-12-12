@@ -1,0 +1,15 @@
+{
+  "label": "ข้อมูลที่อ่านสำหรับคำตอบนี้",
+  "kind-player": "ผู้เล่น",
+  "kind-clan": "กองทัพ",
+  "kind-tank": "ยานพาหนะ",
+  "kind-map": "แผนที่",
+  "kind-glossary": "พจนานุกรม",
+  "kind-leaderboard": "กระดานผู้นำ",
+  "kind-servers": "เซิร์ฟเวอร์",
+  "kind-search": "ค้นหา",
+  "kind-other": "ข้อมูลเว็บไซต์",
+  "kind-page": "หน้า",
+  "kind-web-search": "ค้นหาเว็บ",
+  "kind-web": "เว็บ"
+}

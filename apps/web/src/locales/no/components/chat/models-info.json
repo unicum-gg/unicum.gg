@@ -1,0 +1,7 @@
+{
+  "label": "Om modellene",
+  "intro": "Hvert navn står for en modell vi valgte etter å ha testet den på ekte World of Tanks-spørsmål. Modellen bak et navn kan endres når en bedre modell kommer ut.",
+  "free": "Gratis for alle kontoer som er logget inn, og leser hele nettstedet og dataene der, men ikke nettet. For øyeblikket {model}, med {fallback} som reserve når den ikke er tilgjengelig.",
+  "standard": "For støttespillere. Nåværende {model}. Kan også søke på nettet.",
+  "deep": "For støttespillere ved vanskeligere spørsmål. Nåværende {model}. Kan også søke på nettet. Bruker kvoten din omtrent {factor} ganger raskere."
+}

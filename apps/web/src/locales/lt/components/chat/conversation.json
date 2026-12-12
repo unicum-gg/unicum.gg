@@ -1,0 +1,13 @@
+{
+  "example-me": "Kaip aš žaidžiau per pastarąsias 30 dienų?",
+  "example-compare": "Palyginti IS-7 ir Object 260",
+  "example-top": "Kas yra geriausi šio mėnesio žaidėjai?",
+  "example-wn8": "Kas yra WN8 ir kaip jis apskaičiuojamas?",
+  "error-busy": "Kitame skirtuke jau rašomas atsakymas. Palaukite, kol jis bus baigtas.",
+  "error-quota-exhausted": "Išnaudojote nemokamą limitą. Jis bus atkurtas kito mėnesio pradžioje arba galite pirkti naudojimą dabar.",
+  "error-insufficient-credit": "Jūsų kredito nepakanka šiam klausimui. Pirkite naudojimą arba pereikite prie nemokamo modelio.",
+  "error-unavailable": "Asistentas šiuo metu neprieinamas. Bandykite dar kartą po kelių minučių.",
+  "error-not-logged-in": "Jūsų seansas baigėsi. Prisijunkite dar kartą.",
+  "error-generic": "Kažkas nutiko. Bandykite dar kartą.",
+  "error-quota-daily": "Išnaudojote šiandienos nemokamą limitą. Jis grįš vidurnaktį UTC. Taikytojui ir Vadui, rėmėjų modeliams, tai netaikoma."
+}

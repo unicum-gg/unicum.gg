@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Odaberi iznos ili upiši vlastiti, od €{min}. Jednokratno plaćanje, nema otkazivanja.",
   "secured-by-stripe-monthly": "Zaštićeno Stripeom. Odustani bilo kada.",
   "secured-by-stripe-once": "Naplaćuje se jednom, nikad više.",
-  "support-with-monthly": "Podrži s {amount}/mjesec"
+  "support-with-monthly": "Podrži s {amount}/mjesec",
+  "assistant-usage-monthly": "Uključuje najmanje {tokens} tokena mjesečno za {standard} i {deep}, snažnije modele AI asistenta, povrh besplatnog {free}.",
+  "assistant-usage-once": "Uključuje najmanje {tokens} tokena za {standard} i {deep}, snažnije modele AI asistenta, na mjesec, povrh besplatnog {free}."
 }

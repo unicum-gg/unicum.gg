@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Избери сума или въведи своя, от €{min}. Еднократно плащане, нищо за отменяне.",
   "secured-by-stripe-monthly": "Защитено от Stripe. Можете да отмените по всяко време.",
   "secured-by-stripe-once": "Защитено от Stripe. Таксува се веднъж, никога повече.",
-  "support-with-monthly": "Подкрепете с {amount}/месец"
+  "support-with-monthly": "Подкрепете с {amount}/месец",
+  "assistant-usage-monthly": "Включва поне {tokens} токени месечно в моделите {standard} и {deep}, по-мощните модели на AI асистента, в допълнение към безплатния модел {free}.",
+  "assistant-usage-once": "Включва поне {tokens} токени в моделите {standard} и {deep}, по-мощните модели на AI асистента, за месец, в допълнение към безплатния модел {free}."
 }

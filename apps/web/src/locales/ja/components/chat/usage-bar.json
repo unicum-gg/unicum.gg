@@ -1,0 +1,9 @@
+{
+  "free-left": "今月の無料トークンは{limit}中{left}が退出中",
+  "paid-left": "今月の{left}トークンが退出中",
+  "buy-usage": "利用分を購入",
+  "raise-pledge": "支援額を増やす",
+  "become-supporter": "サポーターになる",
+  "paid-left-with-packs": "今月の{left}トークンが退出中、さらにパックに{packs}あります",
+  "free-day-spent": "本日の無料利用量は消費済みです。UTCの午前0時に利用可能に戻ります"
+}

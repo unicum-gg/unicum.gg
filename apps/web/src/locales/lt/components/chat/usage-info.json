@@ -1,0 +1,9 @@
+{
+  "label": "Kaip veikia naudojimas",
+  "free": "{model} nemokamas kiekvienai prisijungusiai paskyrai: {limit} žetonų per mėnesį, atnaujinama {date}, ne daugiau kaip {daily} per dieną.",
+  "monthly": "Mėnesio įsipareigojimas suteikia {share}% po mokesčių gautos sumos kaip naudojimą modeliams {models}, kurie taip pat gali atlikti paiešką žiniatinklyje. Jis atnaujinamas su kiekvienu mokėjimu, o atnaujinus likutis neperkeliamas.",
+  "donation": "Vienkartinė auka suteikia tokią pačią dalį kaip naudojimą {days} dienų.",
+  "pack": "Naudojimo paketas suteikia {share}% po mokesčių gautos sumos kaip naudojimą, kuris išlaikomas {days} dienų ir išleidžiamas tik pasibaigus mėnesio naudojimui.",
+  "mine-monthly": "Jūsų mėnuo: liko {tokens} žetonų iki {date}.",
+  "mine-pack": "Jūsų paketai: {tokens} žetonų, pirmieji baigs galioti {date}."
+}

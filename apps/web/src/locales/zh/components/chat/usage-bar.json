@@ -1,0 +1,9 @@
+{
+  "free-left": "本月还剩{left}个免费令牌，共{limit}个",
+  "paid-left": "本月还剩{left}个令牌",
+  "buy-usage": "购买用量",
+  "raise-pledge": "提高你的承诺",
+  "become-supporter": "成为支持者",
+  "paid-left-with-packs": "本月还剩{left}个令牌，另有用量包中的{packs}个",
+  "free-day-spent": "今天的免费用量已用完，将于 UTC 午夜返回"
+}

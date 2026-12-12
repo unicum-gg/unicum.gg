@@ -1,0 +1,9 @@
+{
+  "label": "Kullanım nasıl çalışır",
+  "free": "{model}, oturum açmış her hesap için ücretsizdir: ayda {limit} token, {date} tarihinde yenilenir ve günde en fazla {daily} token kullanılabilir.",
+  "monthly": "Aylık taahhüt, ücretler sonrası net tutarın %{share}’ini Web’de de arama yapabilen {models} için kullanım olarak verir. Her ödemeyle yenilenir ve yenileme sırasında kalan kullanım devretmez.",
+  "donation": "Tek seferlik bağış, {days} gün boyunca aynı payı kullanım olarak verir.",
+  "pack": "Bir kullanım paketi, ücretler sonrası net tutarın %{share}’ini kullanım olarak verir, {days} gün saklanır ve ayın kullanımı bitene kadar harcanmaz.",
+  "mine-monthly": "Ayınız: {tokens} token kaldı, {date} tarihine kadar.",
+  "mine-pack": "Paketleriniz: {tokens} token, ilk sona erme tarihi {date}."
+}

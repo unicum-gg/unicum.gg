@@ -1,0 +1,9 @@
+{
+  "label": "Miten käyttö toimii",
+  "free": "{model} on ilmainen kaikilla kirjautuneilla tileillä: {limit} tokenia kuukaudessa, uusitaan {date}, enintään {daily} päivässä.",
+  "monthly": "Kuukausittain tehty lupaus antaa {share} % siitä, mitä maksuista jää kulujen jälkeen, käyttöön malleille {models}, jotka voivat myös tehdä verkkohaun. Se uusitaan jokaisen maksun yhteydessä, eikä uusimishetkellä jäljellä oleva siirry eteenpäin.",
+  "donation": "Kertaluonteinen lahjoitus antaa saman osuuden käyttöön {days} päiväksi.",
+  "pack": "Käyttöpaketti antaa {share} % siitä, mitä maksusta jää kulujen jälkeen, käyttöön. Käyttö säilytetään {days} päivää, ja sitä käytetään vasta, kun kuukauden käyttö on loppunut.",
+  "mine-monthly": "Kuukautesi: jäljellä {tokens} tokenia päivään {date} asti.",
+  "mine-pack": "Pakettisi: {tokens} tokenia, joista ensimmäinen vanhenee {date}."
+}

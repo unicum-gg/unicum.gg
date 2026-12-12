@@ -1,0 +1,12 @@
+{
+  "placeholder": "Fråga om en spelare, en klan eller ett fordon…",
+  "send": "Skicka",
+  "stop": "Stoppa",
+  "web": "Webb",
+  "web-hint": "Den här modellen kan söka på webben efter sådant som webbplatsen inte innehåller: versionsanteckningar, tillkännagivanden och evenemang.",
+  "free-locked": "Gratis användning är pausad just nu. Den kommer tillbaka av sig själv.",
+  "paid-locked": "För supporters: bli supporter eller köp ett användningspaket nedan.",
+  "web-locked": "Webbsökning ingår med Skytt och Befälhavare, supporters modeller.",
+  "free-locked-day": "Dagens gratis användning är förbrukad. Den kommer tillbaka vid midnatt UTC.",
+  "free-locked-month": "Den här månadens gratis användning är förbrukad. Den kommer tillbaka den 1:a."
+}

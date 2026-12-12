@@ -1,0 +1,13 @@
+{
+  "example-me": "Kako sam igrao tijekom posljednjih 30 dana?",
+  "example-compare": "Usporedi IS-7 i Object 260",
+  "example-top": "Tko su najbolji igrači ovog mjeseca?",
+  "example-wn8": "Što je WN8 i kako se izračunava?",
+  "error-busy": "Odgovor se već piše u drugoj kartici. Pričekajte da završi.",
+  "error-quota-exhausted": "Iskoristili ste svoju besplatnu kvotu. Ponovno se postavlja početkom sljedećeg mjeseca ili sada možete kupiti korištenje.",
+  "error-insufficient-credit": "Vaš kredit nije dovoljan za ovo pitanje. Kupite korištenje ili prijeđite na besplatni model.",
+  "error-unavailable": "Asistent trenutačno nije dostupan. Pokušajte ponovno za nekoliko minuta.",
+  "error-not-logged-in": "Vaša je sesija završila. Ponovno se prijavite.",
+  "error-generic": "Nešto nije u redu. Pokušajte ponovno.",
+  "error-quota-daily": "Iskoristili ste današnju besplatnu kvotu. Vraća se u ponoć po UTC-u. Nišandžija i Zapovjednik, modeli podržavatelja, nisu pogođeni."
+}

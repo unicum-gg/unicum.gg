@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Bạn muốn biết điều gì về World of Tanks?",
+  "welcome-body": "Hỏi về bất kỳ người chơi, Clan, xe hoặc bản đồ nào. Mọi số liệu đều được đọc từ số liệu trực tiếp của {name}, kèm liên kết đến nơi cung cấp số liệu đó.",
+  "disclaimer": "Câu trả lời được AI viết từ dữ liệu của trang web và có thể không chính xác, vì vậy hãy kiểm tra số liệu trên các trang được liên kết. Xem {privacy}.",
+  "privacy": "cách các cuộc trò chuyện của bạn được xử lý",
+  "show-conversations": "Hiện các cuộc trò chuyện",
+  "hide-conversations": "Ẩn các cuộc trò chuyện"
+}

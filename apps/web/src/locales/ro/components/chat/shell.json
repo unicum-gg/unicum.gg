@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Ce vrei să afli despre World of Tanks?",
+  "welcome-body": "Întreabă despre orice jucător, clan, vehicul sau hartă. Fiecare cifră este citită din statisticile live ale {name}, cu un link către sursa datelor.",
+  "disclaimer": "Răspunsurile sunt scrise de AI pe baza datelor site-ului și pot fi greșite, așa că verifică cifrele pe paginile către care duc linkurile. Vezi {privacy}.",
+  "privacy": "cum sunt gestionate conversațiile tale",
+  "show-conversations": "Afișează conversațiile",
+  "hide-conversations": "Ascunde conversațiile"
+}

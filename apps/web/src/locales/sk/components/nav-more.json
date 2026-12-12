@@ -1,6 +1,10 @@
 {
   "label": "Viac",
   "items": {
+    "chat": {
+      "label": "AI-pomočnik",
+      "description": "Pýtajte sa na karkoli, odpoveď získate z aktuálnych údajov stránky"
+    },
     "tournaments": {
       "label": "Turnaje",
       "description": "Turnajové pavúky, súpisky a výsledky podľa jednotlivých regiónov"

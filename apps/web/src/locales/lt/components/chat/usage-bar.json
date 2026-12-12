@@ -1,0 +1,9 @@
+{
+  "free-left": "Šį mėnesį liko {left} iš {limit} nemokamų žetonų",
+  "paid-left": "Šį mėnesį liko {left} žetonų",
+  "buy-usage": "Pirkti naudojimą",
+  "raise-pledge": "Padidinti savo įsipareigojimą",
+  "become-supporter": "Tapti rėmėju",
+  "paid-left-with-packs": "Šį mėnesį liko {left} žetonų, taip pat paketuose yra {packs} žetonų",
+  "free-day-spent": "Šiandienos nemokamas naudojimas išleistas, vėl bus prieinamas vidurnaktį pagal UTC"
+}

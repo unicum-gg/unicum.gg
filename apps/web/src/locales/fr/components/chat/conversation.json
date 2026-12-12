@@ -1,0 +1,13 @@
+{
+  "example-me": "Comment ai-je joué au cours des 30 derniers jours ?",
+  "example-compare": "Comparer l’IS-7 et l’Object 260",
+  "example-top": "Qui sont les meilleurs joueurs ce mois-ci ?",
+  "example-wn8": "Qu’est-ce que le WN8 et comment est-il calculé ?",
+  "error-busy": "Une réponse est déjà en cours d’écriture dans un autre onglet. Attendez qu’elle soit terminée.",
+  "error-quota-exhausted": "Vous avez utilisé votre quota gratuit. Il est réinitialisé au début du mois prochain, ou vous pouvez acheter de l’utilisation dès maintenant.",
+  "error-insufficient-credit": "Votre crédit est insuffisant pour cette question. Achetez de l’utilisation ou passez au modèle gratuit.",
+  "error-unavailable": "L’assistant n’est pas disponible pour le moment. Réessayez dans quelques minutes.",
+  "error-not-logged-in": "Votre session est terminée. Connectez-vous à nouveau.",
+  "error-generic": "Une erreur s’est produite. Réessayez.",
+  "error-quota-daily": "Vous avez utilisé votre quota gratuit d’aujourd’hui. Il revient à minuit UTC. Tireur et Commandant, les modèles des supporters, ne sont pas concernés."
+}

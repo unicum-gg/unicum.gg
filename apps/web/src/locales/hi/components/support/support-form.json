@@ -10,5 +10,7 @@
   "pick-an-amount-once": "राशि चुनें या अपनी राशि लिखें, €{min} से शुरू। एक बार का भुगतान, रद्द करने के लिए कुछ नहीं।",
   "secured-by-stripe-monthly": "Stripe द्वारा सुरक्षित। कभी भी रद्द करें।",
   "secured-by-stripe-once": "Stripe द्वारा सुरक्षित। एक बार शुल्क लिया जाएगा, फिर कभी नहीं।",
-  "support-with-monthly": "{amount}/महीना देकर सहायता करें"
+  "support-with-monthly": "{amount}/महीना देकर सहायता करें",
+  "assistant-usage-monthly": "इसमें मुफ़्त {free} के अतिरिक्त {standard} और {deep}, AI सहायक के अधिक शक्तिशाली मॉडल, के लिए महीने में कम से कम {tokens} टोकन शामिल हैं।",
+  "assistant-usage-once": "इसमें मुफ़्त {free} के अतिरिक्त {standard} और {deep}, AI सहायक के अधिक शक्तिशाली मॉडल, के लिए एक महीने तक कम से कम {tokens} टोकन शामिल हैं।"
 }

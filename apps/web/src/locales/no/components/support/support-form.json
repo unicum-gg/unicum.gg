@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Velg et beløp eller skriv inn ditt eget, fra €{min}. Én enkeltbetaling, ingenting å avbryte.",
   "secured-by-stripe-monthly": "Sikret av Stripe. Avbryt når som helst.",
   "secured-by-stripe-once": "Sikret av Stripe. Belastes én gang, aldri igjen.",
-  "support-with-monthly": "Støtt med {amount}/måned"
+  "support-with-monthly": "Støtt med {amount}/måned",
+  "assistant-usage-monthly": "Inneholder minst {tokens} tokens i måneden på {standard} og {deep}, AI-assistentens sterkere modeller, i tillegg til gratis {free}.",
+  "assistant-usage-once": "Inneholder minst {tokens} tokens på {standard} og {deep}, AI-assistentens sterkere modeller, i én måned, i tillegg til gratis {free}."
 }

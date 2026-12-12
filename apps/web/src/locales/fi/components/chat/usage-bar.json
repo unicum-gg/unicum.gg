@@ -1,0 +1,9 @@
+{
+  "free-left": "{left} / {limit} ilmaista tokenia jäljellä tässä kuussa",
+  "paid-left": "{left} tokenia jäljellä tässä kuussa",
+  "buy-usage": "Osta käyttöä",
+  "raise-pledge": "Korota lupaustasi",
+  "become-supporter": "Ryhdy tukijaksi",
+  "paid-left-with-packs": "{left} tokenia jäljellä tässä kuussa, lisäksi paketeissa {packs}",
+  "free-day-spent": "Tämän päivän ilmainen käyttö on käytetty, käyttö palautuu keskiyöllä UTC-aikaa"
+}

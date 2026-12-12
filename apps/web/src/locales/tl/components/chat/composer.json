@@ -1,0 +1,12 @@
+{
+  "placeholder": "Magtanong tungkol sa isang manlalaro, klano o sasakyan…",
+  "send": "Ipadala",
+  "stop": "Ihinto",
+  "web": "Web",
+  "web-hint": "Maaaring hanapin ng modelong ito sa Web ang wala sa hawak ng website: mga tala ng patch, mga anunsyo at mga kaganapan.",
+  "free-locked": "Pansamantalang naka-pause ang paggamit na libre. Bumabalik ito nang kusa.",
+  "paid-locked": "Para sa mga tagasuporta: maging tagasuporta o bumili ng usage pack sa ibaba.",
+  "web-locked": "Kasama ang paghahanap sa Web sa Gunner at Komandante, mga modelo ng mga tagasuporta.",
+  "free-locked-day": "Nagastos na ang paggamit na libre para sa araw na ito. Bumabalik ito sa hatinggabi ng UTC.",
+  "free-locked-month": "Nagastos na ang paggamit na libre para sa buwang ito. Bumabalik ito sa ika-1."
+}

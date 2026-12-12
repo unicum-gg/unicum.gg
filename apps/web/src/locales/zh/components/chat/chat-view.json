@@ -1,0 +1,9 @@
+{
+  "sign-in": "使用默认登录",
+  "delete-confirm": "删除此对话？",
+  "not-found": "此对话不存在或已被删除。",
+  "start-new": "开始新对话",
+  "free-logged": "当前回答问题的免费模型来自 NVIDIA，会记录提示词。请勿填写任何个人信息。",
+  "guest-sign-in-title": "登录以获取回答",
+  "guest-sign-in-body": "使用默认账号即可免费使用助手。你的问题会被保留，并在你返回后立即发送。"
+}

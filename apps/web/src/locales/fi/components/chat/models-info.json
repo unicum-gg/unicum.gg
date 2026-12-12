@@ -1,0 +1,7 @@
+{
+  "label": "Tietoa malleista",
+  "intro": "Jokainen nimi tarkoittaa mallia, jonka valitsimme testattuamme sitä oikeilla World of Tanks -kysymyksillä. Nimen takana oleva malli voi vaihtua, kun parempi malli julkaistaan.",
+  "free": "Ilmainen jokaisella sisäänkirjautuneella tilillä. Se lukee koko sivuston ja sen tiedot, mutta ei verkkoa. Tällä hetkellä käytössä on {model}, ja {fallback} toimii varamallina, kun se ei ole saatavilla.",
+  "standard": "Tukijoille. Nykyinen {model}. Voi myös tehdä verkkohaun.",
+  "deep": "Tukijoille vaikeampiin kysymyksiin. Nykyinen {model}. Voi myös tehdä verkkohaun. Kuluttaa käyttövaraasi noin {factor} kertaa nopeammin."
+}

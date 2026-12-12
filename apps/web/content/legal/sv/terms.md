@@ -1,25 +1,25 @@
 ---
 title: "Användnings- och försäljningsvillkor"
-description: "Reglerna för användning av {name}, dess API och spelmod, samt villkoren för betalningar från supporters."
+description: "Reglerna för användning av {name}, dess API och spelmod, samt villkoren för supporterbetalningar."
 ---
 
 ## Om dessa villkor
 
-Dessa villkor reglerar din användning av {name}, som publiceras av {publisher} (se [rättslig information]({company-page})). Genom att använda webbplatsen, dess API, Discord-bot eller spelmod accepterar du dem. Om du inte gör det ska du inte använda tjänsten.
+Dessa villkor reglerar din användning av {name}, som publiceras av {publisher} (se [det juridiska meddelandet]({company-page})). Genom att använda webbplatsen, dess API, Discord-bot eller spelmod godkänner du dem. Om du inte gör det ska du inte använda tjänsten.
 
 ## Tjänsten
 
-{name} publicerar kostnadsfri statistik om World of Tanks-spelare, klaner, fordon, kartor och servrar, baserad på data som Wargaming offentliggör genom sitt officiella API och på de strider som spelare väljer att dela med [spelmodden]({mod-page}).
+{name} publicerar kostnadsfri statistik om World of Tanks-spelare, klaner, fordon, kartor och servrar, sammanställd från de uppgifter som Wargaming offentliggör genom sitt officiella API och från de strider som spelare väljer att dela med [spelmodden]({mod-page}).
 
-{name} är ett oberoende projekt. Det är **inte anslutet till, godkänt eller sponsrat av Wargaming**, och World of Tanks och dess innehåll tillhör Wargaming.net.
+{name} är ett oberoende projekt. Det är **inte anslutet till, godkänt av eller sponsrat av Wargaming**, och World of Tanks och dess innehåll tillhör Wargaming.net.
 
 Tjänsten tillhandahålls kostnadsfritt i befintligt skick och kan ändras, pausas eller upphöra när som helst. Vi gör vårt bästa för att hålla den korrekt och tillgänglig, men vi kan inte garantera något av detta.
 
-## Data från Wargaming och dess spelare
+## Uppgifter från Wargaming och dess spelare
 
-Den statistik som visas beräknas utifrån data från Wargaming och kan vara ofullständig, försenad eller felaktig. Betyg och härledda uppgifter är uppskattningar, inte officiella resultat.
+Den statistik som visas beräknas utifrån uppgifter från Wargaming och kan vara ofullständig, försenad eller felaktig. Betyg och härledda siffror är uppskattningar, inte officiella resultat.
 
-Spelarnamn, klannamn, taggar, klanbeskrivningar och eventuella länkar i dem skrivs av Wargamings spelare och återpubliceras så som Wargaming tillhandahåller dem. {name} skriver, kontrollerar eller godkänner dem inte och ansvarar inte för vad de säger. Om du vill rapportera något använder du Wargamings egna rapporteringsverktyg: det som Wargaming ändrar eller tar bort uppdateras här nästa gång vi läser in det.
+Smeknamn, klannamn, taggar, klanbeskrivningar och eventuella länkar som de innehåller skrivs av Wargamings spelare och återpubliceras så som Wargaming tillhandahåller dem. {name} skriver, kontrollerar eller stödjer dem inte och ansvarar inte för vad de säger. Om du vill rapportera något använder du Wargamings egna rapporteringsverktyg: det som Wargaming ändrar eller tar bort uppdateras här nästa gång vi läser in det.
 
 ## Ditt konto
 
@@ -27,38 +27,49 @@ Du loggar in med ditt Wargaming.net ID och ansvarar för vad som görs med ditt 
 
 ## Det du publicerar
 
-När du betygsätter ett fordon eller en karta, skriver en recension eller skickar in en video förblir du dess upphovsperson och beviljar {name} en kostnadsfri, världsomfattande licens att visa den på webbplatsen och i dess integrationer så länge den är publicerad.
+När du betygsätter ett fordon eller en karta, skriver en recension eller skickar in en video förblir du dess upphovsperson och ger {name} en kostnadsfri, världsomfattande licens att visa den på webbplatsen och i dess integrationer så länge den är publicerad.
 
 Du samtycker till att inte publicera något olagligt, förolämpande, hatiskt, vilseledande eller något som gör intrång i någon annans rättigheter. Bidrag modereras: vi kan neka, redigera eller ta bort dem, och du kan när som helst återkalla ditt bidrag.
 
 ## API, bot och spelmod
 
-Det offentliga API:t, Discord-boten och spelmodden får användas kostnadsfritt inom rimliga gränser. Överbelasta inte tjänsten, kringgå inte dess hastighetsbegränsningar och skrapa den inte på ett sätt som försämrar den för andra. Vi kan blockera alla klienter som gör det.
+Det offentliga API:t, Discord-boten och spelmodden får användas kostnadsfritt inom rimliga gränser. Du får inte överbelasta tjänsten, kringgå dess hastighetsbegränsningar eller skrapa den på ett sätt som försämrar den för andra. Vi kan blockera klienter som gör det.
 
-Spelmodden installeras på egen risk. Den läser endast det som spelklienten visar för dig och skickar det till {name}, och varje version granskas av Wargaming innan den visas i deras mod-hubb.
+Spelmodden installeras på egen risk. Den läser endast det som spelklienten visar dig och skickar det till {name}, och varje version granskas av Wargaming innan den visas i deras mod-hubb.
 
-## Betalningar från supporters
+## Supporterbetalningar
 
-{name} finansieras av sina spelare. På [supportsidan]({support-page}) kan du betala valfritt belopp, antingen **en gång** eller **varje månad**, från det minimibelopp som anges där. Priserna anges i euro och är slutgiltiga: ingen moms läggs till.
+{name} finansieras av sina spelare. På [supportsidan]({support-page}) kan du betala valfritt belopp, antingen **en gång** eller **varje månad**, från det minimibelopp som anges där. Priserna anges i euro och är slutliga: ingen moms läggs till.
 
-En månatlig betalning ger dig ett supporteremblem på din profil, supporterrollen på vår Discord-server, en plats på supporterlistan och de supporterexklusiva inställningarna. Inget annat på webbplatsen låses någonsin bakom den. En engångsbetalning räknas med på supporterlistan.
+En månatlig betalning ger dig ett supporteremblem på din profil, supporterrollen på vår Discord-server, en plats på supporterlistan, inställningarna för supportrar samt användning av AI-assistentens betalmodeller (se nedan). Alla sidor och all statistik förblir kostnadsfria för alla. En engångsbetalning räknas mot supporterlistan och ger en månads användning av assistenten.
 
-Betalningar behandlas av Stripe. En månatlig betalning förnyas automatiskt varje månad tills du avslutar den, vilket du när som helst kan göra i dina kontoinställningar med ”Manage subscription”. Den förblir då aktiv till slutet av den redan betalda månaden och debiteras inte igen.
+Betalningar behandlas av Stripe. En månatlig betalning förnyas automatiskt varje månad tills du avslutar den, vilket du när som helst kan göra från dina kontoinställningar med ”Manage subscription”. Den förblir då aktiv till slutet av den redan betalda månaden och debiteras inte igen.
 
-**Ångerrätt.** Du har 14 dagar från din första betalning på dig att ändra dig utan att ange något skäl. Skriv till [{email}](mailto:{email}) inom denna period, så återbetalas betalningen i sin helhet på samma sätt inom 14 dagar från din begäran.
+**Ångerrätt.** Du har 14 dagar från din första betalning på dig att ändra dig utan att ange något skäl. Skriv till [{email}](mailto:{email}) inom denna period, så återbetalas betalningen i sin helhet med samma betalningsmedel inom 14 dagar från din begäran.
 
-**Tvister.** Om något går fel med en betalning ska du först skriva till oss. Om vi inte kan lösa det tillsammans kan du kostnadsfritt hänskjuta ärendet till en konsumentmedlare, enligt vad som anges i den [rättsliga informationen]({company-page}).
+**Tvister.** Om något går fel med en betalning ska du först skriva till oss. Om vi inte kan lösa det tillsammans kan du kostnadsfritt hänskjuta ärendet till en konsumentmedlare, enligt vad som anges i [det juridiska meddelandet]({company-page}).
+
+## AI-assistentens användning
+
+[Assistenten]({chat-page}) är tillgänglig för alla inloggade konton. Användningen räknas i tokens, och varje tilldelning nedan visas på assistentens sida tillsammans med datumet då den förnyas eller löper ut.
+
+- **Scout**, den kostnadsfria modellen, omfattar en kostnadsfri tilldelning varje kalendermånad som förnyas den första dagen i månaden (UTC), samt en mindre daglig gräns som förnyas vid midnatt (UTC).
+- **En månatlig betalning** ger varje månad användning av betalmodellerna (Gunner och Commander, som även kan söka på webben) till ett värde motsvarande en fjärdedel av det som återstår av betalningen efter att betalningsavgifterna dragits av. En webbsökning använder en del av denna användning på samma sätt som resten av ett svar. Den förnyas med varje månadsbetalning, och **det som återstår vid förnyelsen förs inte över** till nästa månad. Commander använder den ungefär tjugo gånger snabbare än Gunner.
+- **En engångsdonation** ger samma andel som användning under en månad.
+- **Ett användningspaket** är en engångsbetalning som görs från assistentens sida. Hälften av det som återstår efter att avgifterna dragits av blir användning av betalmodellerna, sparas i 90 dagar och används först när månadens användning har tagit slut.
+
+Användning har inget kontantvärde, kan inte överlåtas eller bytas och upphör när den löper ut eller när den betalning som gav upphov till den återbetalas. Modellen bakom varje namn kan ändras när bättre modeller blir tillgängliga.
 
 ## Immateriella rättigheter
 
-Designen, texterna och koden för {name} tillhör oss. Koden är öppen källkod enligt GNU Affero General Public License v3, och dess villkor gäller för alla som återanvänder den. World of Tanks-innehåll tillhör Wargaming.net.
+Designen, texterna och koden för {name} tillhör oss. Koden är öppen källkod enligt GNU Affero General Public License v3, och dess villkor gäller för alla som återanvänder den. Innehållet i World of Tanks tillhör Wargaming.net.
 
 ## Ansvar
 
-{name} ansvarar inte för indirekta skador, beslut som fattas på grundval av dess statistik eller avbrott i tjänsten. Ingenting i dessa villkor begränsar de rättigheter som fransk konsumenträtt ger dig.
+{name} ansvarar inte för indirekta skador, för beslut som fattas på grundval av dess statistik eller för avbrott i tjänsten. Inget i dessa villkor begränsar de rättigheter som fransk konsumentlagstiftning ger dig.
 
 ## Ändringar och tillämplig lag
 
-Dessa villkor kan ändras. Datumet högst upp på sidan anger när de senast ändrades, och genom att fortsätta använda tjänsten accepterar du den aktuella versionen.
+Dessa villkor kan ändras. Datumet högst upp på sidan anger när de senast ändrades, och genom att fortsätta använda tjänsten godkänner du den aktuella versionen.
 
-Dessa villkor regleras av fransk lag. Alla tvister som inte kan lösas i godo ska väckas vid behöriga franska domstolar, utan att det påverkar konsumenters rätt att väcka talan vid domstolarna i det egna landet.
+Dessa villkor regleras av fransk rätt. Varje tvist som inte kan lösas i godo ska hänskjutas till behöriga franska domstolar, utan att det påverkar konsumenters rätt att väcka talan vid domstolarna i det egna landet.

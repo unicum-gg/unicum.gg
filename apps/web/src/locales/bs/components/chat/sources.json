@@ -1,0 +1,15 @@
+{
+  "label": "Podaci pročitani za ovaj odgovor",
+  "kind-player": "Igrač",
+  "kind-clan": "Klana",
+  "kind-tank": "Vozilo",
+  "kind-map": "Mapa",
+  "kind-glossary": "Rječnik",
+  "kind-leaderboard": "Rang-lista",
+  "kind-servers": "Serveri",
+  "kind-search": "Pretraži",
+  "kind-other": "Podaci sa stranice",
+  "kind-page": "Stranica",
+  "kind-web-search": "Pretraga Weba",
+  "kind-web": "Web"
+}

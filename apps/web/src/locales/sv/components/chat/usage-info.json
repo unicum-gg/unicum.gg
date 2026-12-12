@@ -1,0 +1,9 @@
+{
+  "label": "Så fungerar användningen",
+  "free": "{model} är gratis för alla inloggade konton: {limit} token i månaden, förnyas {date}, och högst {daily} per dag.",
+  "monthly": "Ett månadsvis löfte ger {share}% av det som blir kvar efter avgifter som användning för {models}, som även kan söka på webben. Det förnyas vid varje betalning, och det som finns kvar vid förnyelsen följer inte med.",
+  "donation": "En engångsdonation ger samma andel som användning i {days} dagar.",
+  "pack": "Ett användningspaket ger {share}% av det som blir kvar efter avgifter som användning, behöll i {days} dagar och förbrukas först när månadens användning är slut.",
+  "mine-monthly": "Din månad: {tokens} token borta, till och med {date}.",
+  "mine-pack": "Dina paket: {tokens} token, det första löper ut {date}."
+}

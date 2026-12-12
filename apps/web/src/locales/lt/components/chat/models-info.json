@@ -1,0 +1,7 @@
+{
+  "label": "Apie modelius",
+  "intro": "Kiekvienas vardas reiškia modelį, kurį pasirinkome išbandę jį su tikrais World of Tanks klausimais. Modelis, slypintis už vardo, gali pasikeisti, kai pasirodo geresnis.",
+  "free": "Nemokama kiekvienai prisijungusiai paskyrai, skaitanti visą svetainę ir jos duomenis, bet ne žiniatinklį. Dabartinis modelis: {model}, o jam nepasiekiamam naudojamas {fallback}.",
+  "standard": "Rėmėjams. Dabartinis modelis: {model}. Taip pat gali atlikti paiešką žiniatinklyje.",
+  "deep": "Rėmėjams, kai klausimai sudėtingesni. Dabartinis modelis: {model}. Taip pat gali atlikti paiešką žiniatinklyje. Jūsų limitą naudoja maždaug {factor} kartus greičiau."
+}

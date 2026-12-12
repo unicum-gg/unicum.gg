@@ -1,0 +1,15 @@
+{
+  "label": "Šai atbildei nolasītie dati",
+  "kind-player": "Spēlētājs",
+  "kind-clan": "Klans",
+  "kind-tank": "Transportlīdzeklis",
+  "kind-map": "Karte",
+  "kind-glossary": "Vārdu krājums",
+  "kind-leaderboard": "Līderu Saraksts",
+  "kind-servers": "Serveri",
+  "kind-search": "Meklēšana",
+  "kind-other": "Vietnes dati",
+  "kind-page": "Lapa",
+  "kind-web-search": "Meklēšana tīmeklī",
+  "kind-web": "Tīmeklis"
+}

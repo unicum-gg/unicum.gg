@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Kies een bedrag of typ je eigen bedrag, vanaf €{min}. Eén betaling, niets om te annuleren.",
   "secured-by-stripe-monthly": "Beveiligd door Stripe. Annuleer wanneer je wilt.",
   "secured-by-stripe-once": "Beveiligd door Stripe. Eenmalig in rekening gebracht, nooit meer.",
-  "support-with-monthly": "Ondersteun met {amount}/maand"
+  "support-with-monthly": "Ondersteun met {amount}/maand",
+  "assistant-usage-monthly": "Bevat minstens {tokens} tokens per maand op {standard} en {deep}, de sterkere modellen van de AI-assistent, boven op de gratis {free}.",
+  "assistant-usage-once": "Bevat minstens {tokens} tokens op {standard} en {deep}, de sterkere modellen van de AI-assistent, gedurende een maand, boven op de gratis {free}."
 }

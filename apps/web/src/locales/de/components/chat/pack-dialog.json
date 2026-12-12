@@ -1,0 +1,9 @@
+{
+  "title": "Nutzung kaufen",
+  "description": "Einmalige Zahlung, kein Abonnement. {share}% dessen, was nach Gebühren netto übrig bleibt, wird als Guthaben für die kostenpflichtigen Modelle gutgeschrieben, der Rest hält den Betrieb der Website aufrecht.",
+  "tokens-at-least": "mindestens {tokens} Token",
+  "validity": "Nutzung aus einem Paket bleibt 90 Tage verfügbar und wird erst ausgegeben, wenn Ihre monatliche Nutzung aufgebraucht ist. {deep} nutzt sie etwa {factor}-mal schneller als {standard}.",
+  "buy": "{amount} bezahlen",
+  "error": "Die Zahlungsseite konnte nicht geöffnet werden. Versuchen Sie es erneut.",
+  "secured": "Sichere Zahlung mit Stripe"
+}

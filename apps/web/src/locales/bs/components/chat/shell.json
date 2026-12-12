@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Šta želite saznati o igri World of Tanks?",
+  "welcome-body": "Pitajte o bilo kojem igraču, klanu, vozilu ili mapi. Svaka brojka pročitana je iz statistike uživo za {name}, uz vezu do izvora.",
+  "disclaimer": "Odgovore piše AI na osnovu podataka sa stranice i mogu biti netačni, zato provjerite brojke na stranicama do kojih vode veze. Pogledajte {privacy}.",
+  "privacy": "kako se postupa s vašim razgovorima",
+  "show-conversations": "Prikaži razgovore",
+  "hide-conversations": "Sakrij razgovore"
+}

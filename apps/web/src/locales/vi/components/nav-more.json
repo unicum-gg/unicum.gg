@@ -1,6 +1,10 @@
 {
   "label": "Thêm",
   "items": {
+    "chat": {
+      "label": "Trợ lý AI",
+      "description": "Hỏi bất kỳ điều gì, với câu trả lời từ dữ liệu trực tiếp của trang web"
+    },
     "tournaments": {
       "label": "Tour đấu",
       "description": "Bảng đấu, danh sách đội và kết quả theo từng khu vực"

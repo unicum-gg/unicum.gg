@@ -1,0 +1,7 @@
+{
+  "label": "Modeller hakkında",
+  "intro": "Her ad, gerçek World of Tanks soruları üzerinde test ettikten sonra seçtiğimiz bir modeli temsil eder. Bir adın arkasındaki model, daha iyisi çıktığında değişebilir.",
+  "free": "Oturum açmış her hesap için ücretsizdir, tüm siteyi ve verilerini okur ancak Web’i kullanamaz. Şu anda {model}, kullanılamadığında yedek olarak {fallback} kullanılır.",
+  "standard": "Destekçiler için. Güncel model: {model}. Web’de arama da yapabilir.",
+  "deep": "Daha zor sorular için destekçilere. Güncel model: {model}. Web’de arama da yapabilir. Kullanım hakkınızı yaklaşık {factor} kat daha hızlı kullanır."
+}

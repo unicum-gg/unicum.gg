@@ -1,0 +1,8 @@
+{
+  "welcome-title": "World of Tanks에 대해 무엇을 알고 싶으신가요?",
+  "welcome-body": "플레이어, 클랜, 차량 또는 지도에 대해 무엇이든 질문하세요. 모든 수치는 {name}의 실시간 통계에서 읽어 오며, 출처 링크도 함께 제공됩니다.",
+  "disclaimer": "답변은 사이트 데이터에서 AI가 작성하며 틀릴 수 있으므로, 링크된 페이지에서 수치를 확인하세요. {privacy}을 확인하세요.",
+  "privacy": "대화가 처리되는 방식",
+  "show-conversations": "대화 표시",
+  "hide-conversations": "대화 숨기기"
+}

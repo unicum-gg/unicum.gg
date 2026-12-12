@@ -10,5 +10,7 @@
   "pick-an-amount-once": "اختر مبلغًا أو اكتب المبلغ بنفسك، بدءًا من €{min}. دفعة واحدة، ولا شيء لإلغائه.",
   "secured-by-stripe-monthly": "مؤمّن بواسطة Stripe. ألغِ في أي وقت.",
   "secured-by-stripe-once": "مؤمّن بواسطة Stripe. يُخصم مرة واحدة، ولن يُخصم مطلقًا مرة أخرى.",
-  "support-with-monthly": "قدّم الدعم مقابل {amount}/شهر"
+  "support-with-monthly": "قدّم الدعم مقابل {amount}/شهر",
+  "assistant-usage-monthly": "يشمل ما لا يقل عن {tokens} من الرموز شهريًا على {standard} و{deep}، وهما نموذجا مساعد الذكاء الاصطناعي الأقوى، بالإضافة إلى {free} المجاني.",
+  "assistant-usage-once": "يشمل ما لا يقل عن {tokens} من الرموز على {standard} و{deep}، وهما نموذجا مساعد الذكاء الاصطناعي الأقوى، لشهر واحد، بالإضافة إلى {free} المجاني."
 }

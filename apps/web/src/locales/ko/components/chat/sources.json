@@ -1,0 +1,15 @@
+{
+  "label": "이 답변에 사용된 데이터",
+  "kind-player": "플레이어",
+  "kind-clan": "클랜",
+  "kind-tank": "차량",
+  "kind-map": "지도",
+  "kind-glossary": "용어집",
+  "kind-leaderboard": "순위표",
+  "kind-servers": "서버",
+  "kind-search": "검색",
+  "kind-other": "사이트 데이터",
+  "kind-page": "페이지",
+  "kind-web-search": "웹 검색",
+  "kind-web": "웹"
+}

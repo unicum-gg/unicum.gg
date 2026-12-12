@@ -1,0 +1,9 @@
+{
+  "label": "Fonctionnement de l’utilisation",
+  "free": "{model} est gratuit pour chaque compte connecté : {limit} tokens par mois, renouvelés le {date}, et au maximum {daily} par jour.",
+  "monthly": "Un engagement mensuel donne {share} % de ce que cela rapporte net de frais sous forme d’utilisation pour {models}, qui peuvent également effectuer des recherches sur le Web. Il est renouvelé à chaque paiement, et ce qu’il reste au moment du renouvellement n’est pas reporté.",
+  "donation": "Un don à l’unité donne la même part sous forme d’utilisation pendant {days} jours.",
+  "pack": "Un pack d’utilisation donne {share} % de ce que cela rapporte net de frais sous forme d’utilisation, conservée pendant {days} jours et dépensée uniquement lorsque l’utilisation du mois est épuisée.",
+  "mine-monthly": "Votre mois : il vous reste {tokens} tokens jusqu’au {date}.",
+  "mine-pack": "Vos packs : {tokens} tokens, le premier expirant le {date}."
+}

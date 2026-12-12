@@ -1,0 +1,9 @@
+{
+  "free-left": "Bu ay {limit} ücretsiz tokendan {left} kaldı",
+  "paid-left": "Bu ay {left} token kaldı",
+  "buy-usage": "Kullanım satın al",
+  "raise-pledge": "Taahhüdünüzü artırın",
+  "become-supporter": "Destekçi olun",
+  "paid-left-with-packs": "Bu ay {left} token kaldı, ayrıca paketlerde {packs} token var",
+  "free-day-spent": "Bugünün ücretsiz kullanımı harcandı, UTC ile gece yarısında geri gelir"
+}

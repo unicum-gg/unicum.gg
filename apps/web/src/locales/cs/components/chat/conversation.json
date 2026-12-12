@@ -1,0 +1,13 @@
+{
+  "example-me": "Jak jsem hrál za posledních 30 dní?",
+  "example-compare": "Porovnat IS-7 a Object 260",
+  "example-top": "Kdo jsou nejlepší hráči tohoto měsíce?",
+  "example-wn8": "Co je WN8 a jak se počítá?",
+  "error-busy": "V jiné kartě již probíhá psaní odpovědi. Počkejte, až bude dokončena.",
+  "error-quota-exhausted": "Využili jste svůj bezplatný limit. Obnoví se na začátku příštího měsíce, nebo si můžete využití koupit hned.",
+  "error-insufficient-credit": "Na tuto otázku máte příliš málo kreditů. Kupte si využití nebo přepněte na bezplatný model.",
+  "error-unavailable": "Asistent nyní není dostupný. Zkuste to znovu za několik minut.",
+  "error-not-logged-in": "Vaše relace skončila. Přihlaste se znovu.",
+  "error-generic": "Něco se pokazilo. Zkuste to znovu.",
+  "error-quota-daily": "Dnešní bezplatný limit jste již využili. Vrátí se o půlnoci UTC. Modely Střelec a Velitel pro podporovatele nejsou ovlivněny."
+}

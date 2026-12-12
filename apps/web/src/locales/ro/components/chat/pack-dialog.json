@@ -1,0 +1,9 @@
+{
+  "title": "Cumpără utilizare",
+  "description": "O plată făcută o singură dată, fără abonament. Din ceea ce rămâne după taxe, {share}% se distribuie ca credit pentru modelele plătite, iar restul menține site-ul în funcțiune.",
+  "tokens-at-least": "cel puțin {tokens} tokenuri",
+  "validity": "Utilizarea dintr-un pachet rămâne disponibilă timp de 90 de zile și este cheltuită doar după ce se epuizează utilizarea ta lunară. {deep} o folosește de aproximativ {factor} ori mai repede decât {standard}.",
+  "buy": "Plătește {amount}",
+  "error": "Pagina de plată nu a putut fi deschisă. Încearcă din nou.",
+  "secured": "Plată securizată cu Stripe"
+}

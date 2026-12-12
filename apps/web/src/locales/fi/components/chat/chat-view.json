@@ -1,0 +1,9 @@
+{
+  "sign-in": "Kirjaudu sisään Wargamingilla",
+  "delete-confirm": "Poistetaanko tämä keskustelu?",
+  "not-found": "Tätä keskustelua ei ole olemassa tai se on poistettu.",
+  "start-new": "Aloita uusi keskustelu",
+  "free-logged": "Nyt vastaava ilmainen malli on NVIDIAn, joka kirjaa kehotteet. Älä kirjoita mitään henkilökohtaista.",
+  "guest-sign-in-title": "Kirjaudu sisään saadaksesi vastauksen",
+  "guest-sign-in-body": "Avustaja on ilmainen Wargaming-tilillä. Kysymyksesi säilytetään ja lähetetään heti, kun olet taas paikalla."
+}

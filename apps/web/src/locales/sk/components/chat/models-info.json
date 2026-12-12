@@ -1,0 +1,7 @@
+{
+  "label": "O modeloch",
+  "intro": "Každé meno predstavuje model, ktorý sme vybrali po jeho testovaní na skutočných otázkach o World of Tanks. Model za menom sa môže zmeniť, keď príde lepší.",
+  "free": "Bezplatné pre každý prihlásený účet, čítať celú stránku a jej údaje, ale nie web. Aktuálne {model}, pričom {fallback} slúži ako záloha, keď nie je na voljo.",
+  "standard": "Pre podporovateľov. Aktuálne {model}. Dokáže tiež vyhľadávať na webe.",
+  "deep": "Pre podporovateľov pri náročnejších otázkach. Aktuálne {model}. Dokáže tiež vyhľadávať na webe. Vašu porabu využíva približne {factor}-krát rýchlejšie."
+}

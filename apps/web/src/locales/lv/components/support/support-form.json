@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Izvēlēties summu vai ievadīt savu, sākot no €{min}. Viens maksājums, nekas nav jāatceļ.",
   "secured-by-stripe-monthly": "Nodrošina Stripe. Atcelt jebkurā laikā.",
   "secured-by-stripe-once": "Nodrošina Stripe. Maksa tiek iekasēta vienu reizi, nekad vairs.",
-  "support-with-monthly": "Atbalstīt ar {amount}/mēnesī"
+  "support-with-monthly": "Atbalstīt ar {amount}/mēnesī",
+  "assistant-usage-monthly": "Ietver vismaz {tokens} tokeni mēnesī {standard} un {deep}, MI asistenta spēcīgākos modeļus, papildus bezmaksas {free}.",
+  "assistant-usage-once": "Ietver vismaz {tokens} tokeni {standard} un {deep}, MI asistenta spēcīgākos modeļus, uz mēnesi, papildus bezmaksas {free}."
 }

@@ -1,0 +1,9 @@
+{
+  "free-left": "{left} од {limit} бесплатних токена преостало је овог месеца",
+  "paid-left": "Преостало је {left} токена овог месеца",
+  "buy-usage": "Купи коришћење",
+  "raise-pledge": "Повећај донацију",
+  "become-supporter": "Postani podržavalac",
+  "paid-left-with-packs": "Преостало је {left} токена овог месеца, плус {packs} у пакетима",
+  "free-day-spent": "Бесплатно коришћење за данас је потрошено, враћа се у поноћ по UTC-у"
+}

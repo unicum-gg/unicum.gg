@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Valitse summa tai kirjoita oma summasi, alkaen {min} €. Yksi maksu, ei mitään peruttavaa.",
   "secured-by-stripe-monthly": "Stripen suojaama. Peruuta milloin tahansa.",
   "secured-by-stripe-once": "Stripen suojaama. Veloitetaan kerran, ei koskaan uudelleen.",
-  "support-with-monthly": "Tue summalla {amount}/kuukausi"
+  "support-with-monthly": "Tue summalla {amount}/kuukausi",
+  "assistant-usage-monthly": "Sisältää vähintään {tokens} tokenia kuukaudessa AI-avustajan vahvemmissa {standard}- ja {deep}-malleissa, ilmaisen {free} lisäksi.",
+  "assistant-usage-once": "Sisältää vähintään {tokens} tokenia kuukaudeksi AI-avustajan vahvemmissa {standard}- ja {deep}-malleissa, ilmaisen {free} lisäksi."
 }

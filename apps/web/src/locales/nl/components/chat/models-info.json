@@ -1,0 +1,7 @@
+{
+  "label": "Over de modellen",
+  "intro": "Elke naam staat voor een model dat we hebben gekozen nadat we het met echte World of Tanks-vragen hadden getest. Het model achter een naam kan veranderen wanneer er een beter model beschikbaar komt.",
+  "free": "Gratis voor elk aangemeld account. Het leest de hele site en de gegevens ervan, maar niet het web. Momenteel {model}, met {fallback} als terugvaloptie wanneer het niet beschikbaar is.",
+  "standard": "Voor supporters. Momenteel {model}. Kan ook op het web zoeken.",
+  "deep": "Voor supporters, bij moeilijkere vragen. Huidig {model}. Kan ook op het Web zoeken. Gebruikt je gebruik ongeveer {factor} keer sneller."
+}

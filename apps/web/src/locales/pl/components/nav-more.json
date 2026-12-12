@@ -1,6 +1,10 @@
 {
   "label": "Więcej",
   "items": {
+    "chat": {
+      "label": "Asystent AI",
+      "description": "Zapytaj o cokolwiek, odpowiedź pochodzi z aktualnych danych witryny"
+    },
     "tournaments": {
       "label": "Turnieje",
       "description": "Drabinki, składy i wyniki według regionów"

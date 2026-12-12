@@ -1,0 +1,9 @@
+{
+  "title": "Osta käyttöä",
+  "description": "Kertaluonteinen maksu, ei tilausta. {share} % siitä, mitä maksuista jää kulujen jälkeen, muuttuu maksullisten mallien käyttöhyvitykseksi, ja loput pitävät sivuston toiminnassa.",
+  "tokens-at-least": "vähintään {tokens} tokenia",
+  "validity": "Käyttöpaketin käyttö pysyy saatavilla 90 päivää, ja sitä käytetään vasta, kun kuukausittainen käyttösi on loppunut. {deep} käyttää sitä noin {factor} kertaa nopeammin kuin {standard}.",
+  "buy": "Maksa {amount}",
+  "error": "Maksusivua ei voitu avata. Yritä uudelleen.",
+  "secured": "Turvallinen maksu Stripen kautta"
+}

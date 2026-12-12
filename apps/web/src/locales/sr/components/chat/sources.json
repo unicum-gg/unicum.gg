@@ -1,0 +1,15 @@
+{
+  "label": "Подаци прочитани за овај одговор",
+  "kind-player": "Играч",
+  "kind-clan": "Клан",
+  "kind-tank": "Возило",
+  "kind-map": "Мапа",
+  "kind-glossary": "Речник",
+  "kind-leaderboard": "Табела",
+  "kind-servers": "Сервери",
+  "kind-search": "Претрага",
+  "kind-other": "Подаци са сајта",
+  "kind-page": "Страница",
+  "kind-web-search": "Претрага веба",
+  "kind-web": "Веб"
+}

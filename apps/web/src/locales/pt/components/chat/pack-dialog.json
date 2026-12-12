@@ -1,0 +1,9 @@
+{
+  "title": "Comprar uso",
+  "description": "Um pagamento avulso, sem assinatura. O sistema compartilhará {share}% do que rende após as taxas como crédito para os modelos pagos, e o restante mantém o site funcionando.",
+  "tokens-at-least": "pelo menos {tokens} tokens",
+  "validity": "O uso de um pacote permanece disponível por 90 dias e só é gasto depois que seu uso mensal acabar. {deep} usa o pacote cerca de {factor} vezes mais rápido que {standard}.",
+  "buy": "Pagar {amount}",
+  "error": "Não foi possível abrir a página de pagamento. Tente novamente.",
+  "secured": "Pagamento seguro com Stripe"
+}

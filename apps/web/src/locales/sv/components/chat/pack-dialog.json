@@ -1,0 +1,9 @@
+{
+  "title": "Köp användning",
+  "description": "En engångsbetalning, ingen prenumeration. {share}% av det som blir kvar efter avgifter blir kredit för de betalda modellerna, och resten håller webbplatsen igång.",
+  "tokens-at-least": "minst {tokens} token",
+  "validity": "Användning från ett paket är tillgänglig i 90 dagar och förbrukas först när din månatliga användning är slut. {deep} använder den ungefär {factor} gånger snabbare än {standard}.",
+  "buy": "Betala {amount}",
+  "error": "Betalningssidan kunde inte öppnas. Försök igen.",
+  "secured": "Säker betalning med Stripe"
+}

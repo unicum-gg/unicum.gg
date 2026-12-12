@@ -1,0 +1,9 @@
+{
+  "sign-in": "Iniciar sesión con Wargaming",
+  "delete-confirm": "¿Eliminar esta conversación?",
+  "not-found": "Esta conversación no existe o se ha eliminado.",
+  "start-new": "Iniciar una nueva conversación",
+  "free-logged": "El modelo gratuito que responde ahora es de NVIDIA y registra las preguntas. No escribas nada personal.",
+  "guest-sign-in-title": "Inicia sesión para obtener la respuesta",
+  "guest-sign-in-body": "El asistente es gratuito con una cuenta de Wargaming. Tu pregunta se conserva y se envía en cuanto vuelvas."
+}

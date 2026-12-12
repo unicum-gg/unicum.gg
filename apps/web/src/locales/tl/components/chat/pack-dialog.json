@@ -1,0 +1,9 @@
+{
+  "title": "Bumili ng paggamit",
+  "description": "Isang beses lang na pagbabayad, walang subscription. Ang {share}% ng netong halaga nito matapos ang mga bayarin ay nagiging credit para sa mga bayad na modelo, at ang natitira ay nagpapatakbo sa website.",
+  "tokens-at-least": "hindi bababa sa {tokens} na mga token",
+  "validity": "Mananatiling magagamit sa loob ng 90 araw ang paggamit mula sa isang pack at gagamitin lamang kapag naubos na ang iyong buwanang paggamit. Mga {factor} beses na mas mabilis itong ginagamit ng {deep} kaysa sa {standard}.",
+  "buy": "Magbayad ng {amount}",
+  "error": "Hindi mabuksan ang pahina ng pagbabayad. Subukan muli.",
+  "secured": "Secure na pagbabayad gamit ang Stripe"
+}

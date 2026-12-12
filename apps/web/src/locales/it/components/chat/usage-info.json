@@ -1,0 +1,9 @@
+{
+  "label": "Come funziona l’utilizzo",
+  "free": "{model} è gratuito per ogni account con accesso effettuato: {limit} token al mese, rinnovati il {date}, e al massimo {daily} al giorno.",
+  "monthly": "Un contributo mensile destina il {share}% di ciò che rimane dopo le commissioni come utilizzo per {models}, che possono anche cercare sul Web. Si rinnova con ogni pagamento e ciò che rimane al momento del rinnovo non viene trasferito.",
+  "donation": "Una donazione una tantum fornisce la stessa quota come utilizzo per {days} giorni.",
+  "pack": "Un pacchetto di utilizzo fornisce il {share}% di ciò che rimane come utilizzo, mantenuto per {days} giorni e speso solo dopo che l’utilizzo del mese è esaurito.",
+  "mine-monthly": "Il tuo mese: restano {tokens} token fino al {date}.",
+  "mine-pack": "I tuoi pacchetti: {tokens} token, il primo in scadenza il {date}."
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Gebruik kopen",
+  "description": "Een eenmalige betaling, geen abonnement. {share}% van de netto-opbrengst na kosten wordt tegoed voor de betaalde modellen, en de rest houdt de site draaiende.",
+  "tokens-at-least": "minstens {tokens} tokens",
+  "validity": "Gebruik uit een pakket blijft 90 dagen beschikbaar en wordt pas besteed wanneer je maandelijkse gebruik op is. {deep} gebruikt het ongeveer {factor} keer sneller dan {standard}.",
+  "buy": "Betaal {amount}",
+  "error": "De betalingspagina kon niet worden geopend. Probeer het opnieuw.",
+  "secured": "Veilige betaling met Stripe"
+}

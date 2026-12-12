@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Επιλογή ποσού ή πληκτρολογήστε το δικό σας, από €{min}. Μία μόνο πληρωμή, τίποτα για ακύρωση.",
   "secured-by-stripe-monthly": "Ασφαλείς πληρωμές μέσω Stripe. Ακυρώστε οποτεδήποτε.",
   "secured-by-stripe-once": "Ασφαλείς πληρωμές μέσω Stripe. Χρέωση μία φορά, ποτέ ξανά.",
-  "support-with-monthly": "Υποστήριξη με {amount}/μήνα"
+  "support-with-monthly": "Υποστήριξη με {amount}/μήνα",
+  "assistant-usage-monthly": "Περιλαμβάνει τουλάχιστον {tokens} tokens τον μήνα στα {standard} και {deep}, τα ισχυρότερα μοντέλα του Βοηθού AI, επιπλέον του δωρεάν πακέτου {free}.",
+  "assistant-usage-once": "Περιλαμβάνει τουλάχιστον {tokens} tokens στα {standard} και {deep}, τα ισχυρότερα μοντέλα του Βοηθού AI, για έναν μήνα, επιπλέον του δωρεάν πακέτου {free}."
 }

@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Izberi sumu alebo zadajte vlastnú, od €{min}. Jedna platba, nič na zrušenie.",
   "secured-by-stripe-monthly": "Zabezpečené službou Stripe. Zrušte kedykoľvek.",
   "secured-by-stripe-once": "Zabezpečené službou Stripe. Strhne sa raz a už nikdy znova.",
-  "support-with-monthly": "Podporte sumou {amount}/mesiac"
+  "support-with-monthly": "Podporte sumou {amount}/mesiac",
+  "assistant-usage-monthly": "Zahŕňa najmenej {tokens} žetonov mesačne pre {standard} a {deep}, výkonnejšie modeli AI-pomočnika, navyše k bezplatnému modelu {free}.",
+  "assistant-usage-once": "Zahŕňa najmenej {tokens} žetonov na {standard} a {deep}, výkonnejšie modeli AI-pomočnika, na mesiac, navyše k bezplatnému modelu {free}."
 }

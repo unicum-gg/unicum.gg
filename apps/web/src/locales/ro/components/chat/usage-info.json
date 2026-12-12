@@ -1,0 +1,9 @@
+{
+  "label": "Cum funcționează utilizarea",
+  "free": "{model} este gratuit pentru orice cont conectat: {limit} tokenuri pe lună, reînnoite la {date}, și cel mult {daily} pe zi.",
+  "monthly": "Un angajament lunar oferă, ca utilizare pentru {models}, {share}% din ceea ce rămâne după taxe. Aceste modele pot efectua și căutări pe Web. Angajamentul se reînnoiește la fiecare plată, iar ce rămâne la reînnoire nu se reportează.",
+  "donation": "O donație făcută o singură dată oferă aceeași cotă de utilizare timp de {days} zile.",
+  "pack": "Un pachet de utilizare oferă, ca utilizare, {share}% din ceea ce rămâne după taxe, păstrat timp de {days} zile și cheltuit doar după ce se epuizează utilizarea lunii.",
+  "mine-monthly": "Luna ta: mai ai {tokens} tokenuri până la {date}.",
+  "mine-pack": "Pachetele tale: {tokens} tokenuri, primul expiră la {date}."
+}

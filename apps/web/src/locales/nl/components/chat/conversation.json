@@ -1,0 +1,13 @@
+{
+  "example-me": "Hoe heb ik de afgelopen 30 dagen gespeeld?",
+  "example-compare": "Vergelijk de IS-7 en de Object 260",
+  "example-top": "Wie zijn deze maand de beste spelers?",
+  "example-wn8": "Wat is WN8 en hoe wordt het berekend?",
+  "error-busy": "Er wordt al een antwoord geschreven in een ander tabblad. Wacht tot het klaar is.",
+  "error-quota-exhausted": "Je hebt je gratis tegoed gebruikt. Het wordt aan het begin van volgende maand teruggezet, of je kunt nu gebruik kopen.",
+  "error-insufficient-credit": "Je tegoed is te laag voor deze vraag. Koop gebruik of schakel over naar het gratis model.",
+  "error-unavailable": "De assistent is momenteel niet beschikbaar. Probeer het over een paar minuten opnieuw.",
+  "error-not-logged-in": "Je sessie is beëindigd. Meld je opnieuw aan.",
+  "error-generic": "Er is iets misgegaan. Probeer het opnieuw.",
+  "error-quota-daily": "Je hebt je gratis tegoed voor vandaag gebruikt. Het komt om middernacht UTC terug. Schutter en Commandant, de modellen voor supporters, worden niet beïnvloed."
+}

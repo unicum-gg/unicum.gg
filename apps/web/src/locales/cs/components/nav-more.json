@@ -1,6 +1,10 @@
 {
   "label": "Více",
   "items": {
+    "chat": {
+      "label": "AI asistent",
+      "description": "Ptejte se na cokoli, odpovědi vycházejí z živých dat webu"
+    },
     "tournaments": {
       "label": "Turnaje",
       "description": "Pavouk, soupisky a výsledky podle regionů"

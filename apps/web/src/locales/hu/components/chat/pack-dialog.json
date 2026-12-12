@@ -1,0 +1,9 @@
+{
+  "title": "Használat vásárlása",
+  "description": "Egyszeri fizetés, nincs előfizetés. A díjak levonása után fennmaradó összeg {share}%-a a fizetős modellek kreditjévé válik, a fennmaradó rész pedig a webhely működését biztosítja.",
+  "tokens-at-least": "legalább {tokens} token",
+  "validity": "A csomagból származó felhasználás 90 napig marad elérhető, és csak a havi felhasználásod elfogyása után kerül felhasználásra. A {deep} körülbelül {factor} alkalommal gyorsabban használja fel, mint a {standard}.",
+  "buy": "{amount} fizetése",
+  "error": "A fizetési oldal nem nyitható meg. Próbáld újra.",
+  "secured": "Biztonságos fizetés a Stripe segítségével"
+}

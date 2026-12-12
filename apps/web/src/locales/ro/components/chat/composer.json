@@ -1,0 +1,12 @@
+{
+  "placeholder": "Întreabă despre un jucător, un clan, un vehicul…",
+  "send": "Trimite",
+  "stop": "Oprește",
+  "web": "Web",
+  "web-hint": "Acest model poate căuta pe Web informații pe care site-ul nu le deține: note de patch, anunțuri, evenimente.",
+  "free-locked": "Utilizarea gratuită este întreruptă momentan. Revine singură.",
+  "paid-locked": "Pentru susținători: devino susținător sau cumpără mai jos un pachet de utilizare.",
+  "web-locked": "Căutarea pe Web este disponibilă cu Țintaș și Comandant, modelele susținătorilor.",
+  "free-locked-day": "Utilizarea gratuită de astăzi a fost cheltuită. Revine la miezul nopții UTC.",
+  "free-locked-month": "Utilizarea gratuită din această lună a fost cheltuită. Revine în data de 1."
+}

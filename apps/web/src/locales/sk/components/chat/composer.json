@@ -1,0 +1,12 @@
+{
+  "placeholder": "Opýtajte sa na hráča, klan alebo vozidlo…",
+  "send": "Pošlite",
+  "stop": "Zastaviť",
+  "web": "Splet",
+  "web-hint": "Tento model môže vyhľadávať na webe to, čo stránka neobsahuje: poznámky k aktualizáciám, oznámenia a udalosti.",
+  "free-locked": "Bezplatná poraba je momentálne pozastavená. Sama sa obnoví.",
+  "paid-locked": "Pre podporovateľov: staňte sa ním alebo si nižšie kúpte balík poraby.",
+  "web-locked": "Vyhľadávanie na webe je súčasťou modelov Strelec a Veliteľ, modelov podporovateľov.",
+  "free-locked-day": "Dnešná bezplatná poraba je vyčerpaná. Obnoví sa o polnoci UTC.",
+  "free-locked-month": "Bezplatná poraba za tento mesiac je vyčerpaná. Obnoví sa prvého."
+}

@@ -1,0 +1,12 @@
+{
+  "placeholder": "Chiedi di un giocatore, un clan o un veicolo…",
+  "send": "Invia",
+  "stop": "Ferma",
+  "web": "Web",
+  "web-hint": "Questo modello può cercare sul Web ciò che il sito non contiene: note delle patch, annunci, eventi.",
+  "free-locked": "L’utilizzo gratuito è sospeso per ora. Torna indietro automaticamente.",
+  "paid-locked": "Per i sostenitori: diventa sostenitore oppure acquista un pacchetto di utilizzo qui sotto.",
+  "web-locked": "La ricerca sul Web è inclusa con Cannoniere e Comandante, i modelli dei sostenitori.",
+  "free-locked-day": "L’utilizzo gratuito di oggi è esaurito. Torna indietro a mezzanotte UTC.",
+  "free-locked-month": "L’utilizzo gratuito di questo mese è esaurito. Torna indietro il giorno 1."
+}

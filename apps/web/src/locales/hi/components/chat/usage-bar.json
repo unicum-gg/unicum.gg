@@ -1,0 +1,9 @@
+{
+  "free-left": "इस महीने के {limit} मुफ़्त टोकन में से {left} शेष",
+  "paid-left": "इस महीने {left} टोकन शेष",
+  "buy-usage": "उपयोग खरीदें",
+  "raise-pledge": "अपना योगदान बढ़ाएँ",
+  "become-supporter": "समर्थक बनें",
+  "paid-left-with-packs": "इस महीने {left} टोकन शेष, साथ ही पैकों में {packs}",
+  "free-day-spent": "आज का मुफ़्त उपयोग खर्च हो गया है, UTC मध्यरात्रि पर वापस आएगा"
+}

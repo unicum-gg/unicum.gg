@@ -1,6 +1,10 @@
 {
   "label": "더 보기",
   "items": {
+    "chat": {
+      "label": "AI 어시스턴트",
+      "description": "무엇이든 질문하면 사이트의 실시간 데이터로 답변합니다"
+    },
     "tournaments": {
       "label": "토너먼트",
       "description": "지역별 대진표, 로스터 및 결과"

@@ -1,0 +1,15 @@
+{
+  "label": "البيانات المقروءة لهذه الإجابة",
+  "kind-player": "لاعب",
+  "kind-clan": "عشيرة",
+  "kind-tank": "مركبة",
+  "kind-map": "خريطة",
+  "kind-glossary": "مسرد المصطلحات",
+  "kind-leaderboard": "لوحة المتصدرين",
+  "kind-servers": "الخوادم",
+  "kind-search": "بحث",
+  "kind-other": "بيانات الموقع",
+  "kind-page": "صفحة",
+  "kind-web-search": "بحث على الويب",
+  "kind-web": "الويب"
+}

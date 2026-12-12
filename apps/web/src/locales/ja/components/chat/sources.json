@@ -1,0 +1,15 @@
+{
+  "label": "この回答のために読み取ったデータ",
+  "kind-player": "プレイヤー",
+  "kind-clan": "クラン",
+  "kind-tank": "車両",
+  "kind-map": "マップ",
+  "kind-glossary": "用語集",
+  "kind-leaderboard": "ランキング",
+  "kind-servers": "サーバー",
+  "kind-search": "検索",
+  "kind-other": "サイトデータ",
+  "kind-page": "ページ",
+  "kind-web-search": "ウェブ検索",
+  "kind-web": "ウェブ"
+}

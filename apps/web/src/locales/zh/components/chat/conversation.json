@@ -1,0 +1,13 @@
+{
+  "example-me": "过去30天我对战得怎么样？",
+  "example-compare": "对比 IS-7 和 Object 260",
+  "example-top": "本月哪些玩家表现最佳？",
+  "example-wn8": "WN8 是什么，它是如何计算的？",
+  "error-busy": "另一个标签页已经在撰写回答。请等待其完成。",
+  "error-quota-exhausted": "你已使用免费额度。额度会在下个月开始时重置，或者你可以立即购买用量。",
+  "error-insufficient-credit": "你的额度不足以回答这个问题。请购买用量或切换到免费模型。",
+  "error-unavailable": "助手目前不可用。请几分钟后重试。",
+  "error-not-logged-in": "你的会话已结束。请重新登录。",
+  "error-generic": "出现错误。请重试。",
+  "error-quota-daily": "你已使用今天的免费额度。额度会在 UTC 午夜返回。炮手和指挥官这两款支持者模型不受影响。"
+}

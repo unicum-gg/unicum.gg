@@ -1,6 +1,10 @@
 {
   "label": "Mer",
   "items": {
+    "chat": {
+      "label": "AI-assistent",
+      "description": "Fråga vad som helst och få svar från webbplatsens live-data"
+    },
     "tournaments": {
       "label": "Turneringar",
       "description": "Turneringsträd, laguppställningar och resultat, region för region"

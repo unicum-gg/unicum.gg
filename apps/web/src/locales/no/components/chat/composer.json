@@ -1,0 +1,12 @@
+{
+  "placeholder": "Spør om en spiller, en klan eller et kjøretøy …",
+  "send": "Send",
+  "stop": "Stopp",
+  "web": "Nett",
+  "web-hint": "Denne modellen kan søke på nettet etter det nettstedet ikke har: oppdateringsnotater, kunngjøringer og hendelser.",
+  "free-locked": "Gratis bruk er satt på pause akkurat nå. Den kommer tilbake av seg selv.",
+  "paid-locked": "For støttespillere: bli en støttespiller eller kjøp en brukspakke nedenfor.",
+  "web-locked": "Nettsøk følger med Skytter og Kommandør, støttespillernes modeller.",
+  "free-locked-day": "Dagens gratis bruk er brukt opp. Den kommer tilbake ved midnatt UTC.",
+  "free-locked-month": "Denne månedens gratis bruk er brukt opp. Den kommer tilbake den 1."
+}

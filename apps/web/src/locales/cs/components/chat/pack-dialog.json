@@ -1,0 +1,9 @@
+{
+  "title": "Koupit kredity",
+  "description": "Jednorázová platba, bez předplatného. {share}% z toho, co po odečtení poplatků vydělá, se stává kreditem pro placené modely a zbytek udržuje web v provozu.",
+  "tokens-at-least": "alespoň {tokens} tokenů",
+  "validity": "Využití z balíčku zůstává dostupné po dobu 90 dnů a utratí se až po vyčerpání vašeho měsíčního využití. {deep} ho využívá přibližně {factor}krát rychleji než {standard}.",
+  "buy": "Zaplatit {amount}",
+  "error": "Platební stránku se nepodařilo otevřít. Zkuste to znovu.",
+  "secured": "Bezpečná platba přes Stripe"
+}

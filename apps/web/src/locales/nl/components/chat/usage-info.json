@@ -1,0 +1,9 @@
+{
+  "label": "Hoe gebruik werkt",
+  "free": "{model} is gratis voor elk ingelogd account: {limit} tokens per maand, vernieuwd op {date}, en maximaal {daily} per dag.",
+  "monthly": "Een maandelijkse toezegging geeft {share}% van de netto-opbrengst na kosten als gebruik voor {models}, die ook op het Web kunnen zoeken. De toezegging wordt bij elke betaling vernieuwd, en niet-besteed gebruik wordt bij vernieuwing niet meegenomen.",
+  "donation": "Een eenmalige donatie geeft hetzelfde aandeel als gebruik gedurende {days} dagen.",
+  "pack": "Een gebruikspakket geeft {share}% van de netto-opbrengst als gebruik, dat {days} dagen behouden blijft en pas wordt besteed wanneer het gebruik van de maand op is.",
+  "mine-monthly": "Je maand: {tokens} tokens beschikbaar tot {date}.",
+  "mine-pack": "Je pakketten: {tokens} tokens, waarvan het eerste vervalt op {date}."
+}

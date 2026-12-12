@@ -1,0 +1,9 @@
+{
+  "sign-in": "Log ind med Wargaming",
+  "delete-confirm": "Slet denne samtale?",
+  "not-found": "Denne samtale findes ikke eller er blevet slettet.",
+  "start-new": "Start en ny samtale",
+  "free-logged": "Den gratis model, der svarer lige nu, er fra NVIDIA og logger prompter. Skriv ikke noget personligt.",
+  "guest-sign-in-title": "Log ind for at få svaret",
+  "guest-sign-in-body": "Assistenten er gratis med en Wargaming-konto. Dit spørgsmål bliver gemt og sendt, så snart du er tilbage."
+}

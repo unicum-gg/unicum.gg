@@ -1,0 +1,9 @@
+{
+  "label": "Hogyan működik a felhasználás",
+  "free": "A {model} minden bejelentkezett fiók számára ingyenes: havonta {limit} token, megújítva {date} napján, és legfeljebb {daily} naponta.",
+  "monthly": "A havi felajánlás a díjak után fennmaradó összeg {share}%-át biztosítja felhasználásként a {models} számára, amelyek a Weben is tudnak keresni. Minden fizetéssel megújul, és a megújításkor megmaradó rész nem vihető át.",
+  "donation": "Az egyszeri adomány a díjak után fennmaradó összeg ugyanekkora részét biztosítja felhasználásként {days} napig.",
+  "pack": "A felhasználási csomag a díjak után fennmaradó összeg {share}%-át biztosítja felhasználásként, amely {days} napig marad megtartva, és csak a havi felhasználás elfogyása után kerül felhasználásra.",
+  "mine-monthly": "A hónapod: {tokens} token távozott, eddig: {date}.",
+  "mine-pack": "A csomagjaid: {tokens} token, az első lejárata: {date}."
+}

@@ -1,0 +1,15 @@
+{
+  "label": "Data přečtená pro tuto odpověď",
+  "kind-player": "Hráč",
+  "kind-clan": "Klan",
+  "kind-tank": "Vozidlo",
+  "kind-map": "Mapa",
+  "kind-glossary": "Slovník",
+  "kind-leaderboard": "Žebříček",
+  "kind-servers": "Servery",
+  "kind-search": "Hledat",
+  "kind-other": "Data webu",
+  "kind-page": "Stránka",
+  "kind-web-search": "Hledání na webu",
+  "kind-web": "Web"
+}

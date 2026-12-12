@@ -1,0 +1,9 @@
+{
+  "label": "Kako korištenje funkcioniše",
+  "free": "{model} je besplatan za svaki prijavljeni račun: {limit} tokena mjesečno, obnavlja se {date}, najviše {daily} dnevno.",
+  "monthly": "Mjesečno obećanje daje {share}% neto prihoda nakon naknada za korištenje modela {models}, koji mogu pretraživati i Web. Obnavlja se svakim plaćanjem, a ono što preostane pri obnovi ne prenosi se dalje.",
+  "donation": "Jednokratna donacija daje isti udio za korištenje tokom {days} dana.",
+  "pack": "Paket korištenja daje {share}% neto prihoda za korištenje, sačuvano {days} dana i troši se tek kada potrošite korištenje za ovaj mjesec.",
+  "mine-monthly": "Vaš mjesec: preostalo je {tokens} tokena do {date}.",
+  "mine-pack": "Vaši paketi: {tokens} tokena, prvi ističe {date}."
+}

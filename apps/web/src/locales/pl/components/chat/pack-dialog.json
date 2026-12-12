@@ -1,0 +1,9 @@
+{
+  "title": "Kup pakiet",
+  "description": "Jednorazowa płatność, bez subskrypcji. {share}% wpływów po odliczeniu opłat staje się środkami na płatne modele, a reszta pozwala utrzymać witrynę.",
+  "tokens-at-least": "co najmniej {tokens} tokenów",
+  "validity": "Wykorzystanie z pakietu pozostaje dostępne przez 90 dni i jest zużywane dopiero po wyczerpaniu miesięcznego limitu. {deep} wykorzystuje je około {factor} razy szybciej niż {standard}.",
+  "buy": "Zapłać {amount}",
+  "error": "Nie można otworzyć strony płatności. Spróbuj ponownie.",
+  "secured": "Bezpieczna płatność przez Stripe"
+}

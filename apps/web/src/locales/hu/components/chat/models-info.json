@@ -1,0 +1,7 @@
+{
+  "label": "A modellekről",
+  "intro": "Minden név egy olyan modellt jelöl, amelyet valódi World of Tanks-kérdéseken tesztelve választottunk ki. A név mögötti modell változhat, amikor egy jobb érkezik.",
+  "free": "Ingyen minden bejelentkezett fiók számára, az egész webhelyet és annak adatait olvassa, de a Webet nem. Jelenleg {model}, elérhetetlensége esetén pedig {fallback}.",
+  "standard": "Támogatóknak. Jelenleg {model}. A Weben is tud keresni.",
+  "deep": "Támogatóknak, nehezebb kérdésekhez. Jelenleg {model}. A Weben is tud keresni. A felhasználási keretedet körülbelül {factor} alkalommal gyorsabban használja fel."
+}

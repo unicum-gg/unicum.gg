@@ -1,6 +1,10 @@
 {
   "label": "Altro",
   "items": {
+    "chat": {
+      "label": "Assistente IA",
+      "description": "Chiedi qualsiasi cosa, con risposte basate sui dati in diretta del sito"
+    },
     "tournaments": {
       "label": "Tornei",
       "description": "Tabelloni, rose e risultati, regione per regione"

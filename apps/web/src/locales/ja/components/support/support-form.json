@@ -10,5 +10,7 @@
   "pick-an-amount-once": "金額を選択するか、希望額を入力してください。€{min}から利用できます。一度だけの支払いで、キャンセルするものはありません。",
   "secured-by-stripe-monthly": "Stripeによって安全に保護されています。いつでもキャンセルできます。",
   "secured-by-stripe-once": "Stripeによって安全に保護されています。一度だけ請求され、以後は請求されません。",
-  "support-with-monthly": "{amount}/月で支援"
+  "support-with-monthly": "{amount}/月で支援",
+  "assistant-usage-monthly": "毎月少なくとも{tokens}トークンを、AIアシスタントの高性能なモデルである{standard}と{deep}で利用できます。無料の{free}に加えて提供されます。",
+  "assistant-usage-once": "1か月間、少なくとも{tokens}トークンを、AIアシスタントの高性能なモデルである{standard}と{deep}で利用できます。無料の{free}に加えて提供されます。"
 }

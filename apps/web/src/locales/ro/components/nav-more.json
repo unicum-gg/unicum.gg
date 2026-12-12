@@ -1,6 +1,10 @@
 {
   "label": "Mai multe",
   "items": {
+    "chat": {
+      "label": "Asistent AI",
+      "description": "Întreabă orice, cu răspunsuri bazate pe datele live ale site-ului"
+    },
     "tournaments": {
       "label": "Turneele",
       "description": "Grile, loturi și rezultate, pentru fiecare regiune"

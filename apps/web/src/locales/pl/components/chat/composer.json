@@ -1,0 +1,12 @@
+{
+  "placeholder": "Zapytaj o gracza, klan lub pojazd…",
+  "send": "Wyślij",
+  "stop": "Zatrzymaj",
+  "web": "Sieć",
+  "web-hint": "Ten model może przeszukiwać sieć w poszukiwaniu informacji, których witryna nie zawiera, takich jak informacje o aktualizacjach, ogłoszenia i wydarzenia.",
+  "free-locked": "Bezpłatne wykorzystanie jest teraz wstrzymane. Zostanie automatycznie przywrócone.",
+  "paid-locked": "Dla wspierających. Zostań jednym z nich lub kup poniżej pakiet wykorzystania.",
+  "web-locked": "Wyszukiwanie w sieci jest dostępne w modelach Celowniczy i Dowódca, przeznaczonych dla wspierających.",
+  "free-locked-day": "Dzisiejsze bezpłatne wykorzystanie zostało wydano. Zostanie przywrócone o północy UTC.",
+  "free-locked-month": "Bezpłatne wykorzystanie w tym miesiącu zostało wydano. Zostanie przywrócone pierwszego dnia miesiąca."
+}

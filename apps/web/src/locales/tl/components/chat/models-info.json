@@ -1,0 +1,7 @@
+{
+  "label": "Tungkol sa mga modelo",
+  "intro": "Ang bawat pangalan ay tumutukoy sa isang modelo na pinili namin matapos itong subukan sa mga totoong tanong tungkol sa World of Tanks. Maaaring magbago ang modelong nasa likod ng isang pangalan kapag may dumating na mas mahusay.",
+  "free": "Libre para sa bawat account na nakalagda, binabasa ang buong website at mga datos nito pero hindi ang Web. Kasalukuyang {model}, at {fallback} ang gagamiting fallback kapag hindi ito magagamit.",
+  "standard": "Para sa mga tagasuporta. Kasalukuyang {model}. Maaari ring maghanap sa Web.",
+  "deep": "Para sa mga tagasuporta at mas mahihirap na tanong. Kasalukuyang {model}. Maaari ring maghanap sa Web. Mga {factor} beses na mas mabilis nitong nauubos ang iyong allowance."
+}

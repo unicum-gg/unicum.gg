@@ -1,0 +1,9 @@
+{
+  "title": "Kullanım satın al",
+  "description": "Tek seferlik ödeme, abonelik yok. Ücretler sonrası net tutarın %{share}’i ücretli modeller için kredi olur, kalanı siteyi çalışır durumda tutar.",
+  "tokens-at-least": "en az {tokens} token",
+  "validity": "Bir paketteki kullanım 90 gün boyunca mevcut kalır ve aylık kullanımınız bitene kadar harcanmaz. {deep}, {standard}’dan yaklaşık {factor} kat daha hızlı kullanır.",
+  "buy": "{amount} öde",
+  "error": "Ödeme sayfası açılamadı. Tekrar deneyin.",
+  "secured": "Stripe ile güvenli ödeme"
+}

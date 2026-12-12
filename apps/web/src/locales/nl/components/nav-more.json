@@ -1,6 +1,10 @@
 {
   "label": "Meer",
   "items": {
+    "chat": {
+      "label": "AI-assistent",
+      "description": "Vraag iets, beantwoord op basis van de live gegevens van de site"
+    },
     "tournaments": {
       "label": "Toernooien",
       "description": "Toernooischema’s, deelnemerslijsten en resultaten, per regio"

@@ -1,0 +1,13 @@
+{
+  "example-me": "Hvordan har jeg spillet de sidste 30 dage?",
+  "example-compare": "Sammenlign IS-7 og Object 260",
+  "example-top": "Hvem er de bedste spillere denne måned?",
+  "example-wn8": "Hvad er WN8, og hvordan beregnes det?",
+  "error-busy": "Et svar bliver allerede skrevet i en anden fane. Vent, til det er færdigt.",
+  "error-quota-exhausted": "Du har brugt dit gratis forbrug. Det nulstilles ved begyndelsen af næste måned, eller du kan købe forbrug nu.",
+  "error-insufficient-credit": "Dit kreditbeløb er for lavt til dette spørgsmål. Køb forbrug, eller skift til den gratis model.",
+  "error-unavailable": "Assistenten er ikke tilgængelig lige nu. Prøv igen om et par minutter.",
+  "error-not-logged-in": "Din session er afsluttet. Log ind igen.",
+  "error-generic": "Noget gik galt. Prøv igen.",
+  "error-quota-daily": "Du har brugt dagens gratis forbrug. Det kommer tilbage ved midnat UTC. Skytte og Kommandør, modellerne til bidragydere, er ikke berørt."
+}

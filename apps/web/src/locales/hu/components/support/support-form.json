@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Válassz összeget vagy írd be a sajátodat, legalább €{min} összegben. Egyszeri fizetés, nincs mit lemondani.",
   "secured-by-stripe-monthly": "A Stripe biztonságossá teszi. Bármikor lemondható.",
   "secured-by-stripe-once": "A Stripe biztonságossá teszi. Egyszer kerül felszámításra, soha többé.",
-  "support-with-monthly": "Támogasd {amount}/hónap összeggel"
+  "support-with-monthly": "Támogasd {amount}/hónap összeggel",
+  "assistant-usage-monthly": "Legalább {tokens} tokeneket tartalmaz havonta {standard} és {deep} használatához, az AI-asszisztens erősebb modelljeihez, az ingyenes {free} mellett.",
+  "assistant-usage-once": "Legalább {tokens} tokeneket tartalmaz {standard} és {deep} használatához, az AI-asszisztens erősebb modelljeihez egy hónapra, az ingyenes {free} mellett."
 }

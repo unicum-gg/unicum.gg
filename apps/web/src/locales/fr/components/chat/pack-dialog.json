@@ -1,0 +1,9 @@
+{
+  "title": "Acheter du quota",
+  "description": "Paiement à l’unité, sans abonnement. {share} % de ce que cela rapporte net de frais devient du crédit pour les modèles payants, et le reste contribue au fonctionnement du site.",
+  "tokens-at-least": "au moins {tokens} tokens",
+  "validity": "L’utilisation d’un pack reste disponible pendant 90 jours et n’est dépensée qu’une fois votre utilisation mensuelle épuisée. {deep} l’utilise environ {factor} fois plus vite que {standard}.",
+  "buy": "Payer {amount}",
+  "error": "La page de paiement n’a pas pu être ouverte. Réessayez.",
+  "secured": "Paiement sécurisé avec Stripe"
+}

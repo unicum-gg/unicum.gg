@@ -1,0 +1,7 @@
+{
+  "label": "Par modeļiem",
+  "intro": "Katrs nosaukums apzīmē modeli, ko izvēlējāmies pēc tā pārbaudes ar reāliem World of Tanks jautājumiem. Modelis aiz nosaukuma var mainīties, kad tiek izlaists labāks modelis.",
+  "free": "Bezmaksas ikvienam kontam, kurā ir veikta pieteikšanās, tas lasa visu vietni un tās datus, bet ne tīmekli. Pašlaik {model}, ar {fallback} kā rezerves variantu, kad tas nav pieejams.",
+  "standard": "Atbalstītājiem. Pašreizējais {model}. Var arī meklēt tīmeklī.",
+  "deep": "Atbalstītājiem, sarežģītākiem jautājumiem. Pašreizējais {model}. Var arī meklēt tīmeklī. Izmanto jūsu lietojumu aptuveni {factor} reizes ātrāk."
+}

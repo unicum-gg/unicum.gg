@@ -1,0 +1,9 @@
+{
+  "label": "Paano gumagana ang paggamit",
+  "free": "Libre ang {model} para sa bawat account na nakalagda: {limit} na mga token bawat buwan, nire-renew sa {date}, at hanggang {daily} bawat araw.",
+  "monthly": "Ang buwan-buwang pangako ay nagbibigay ng {share}% ng netong halaga nito matapos ang mga bayarin bilang paggamit para sa {models}, na maaari ring maghanap sa Web. Nire-renew ito sa bawat pagbabayad, at ang natitira sa oras ng renewal ay hindi na carry over.",
+  "donation": "Ang isang beses lang na donasyon ay nagbibigay ng parehong bahagi bilang paggamit sa loob ng {days} mga araw.",
+  "pack": "Ang isang usage pack ay nagbibigay ng {share}% ng netong halaga nito bilang paggamit, pinananatili sa loob ng {days} mga araw at ginagamit lamang kapag naubos na ang paggamit para sa buwan.",
+  "mine-monthly": "Ang iyong buwan: {tokens} na mga token ang natitira hanggang {date}.",
+  "mine-pack": "Ang iyong mga pack: {tokens} na mga token, at ang unang mag-e-expire ay sa {date}."
+}

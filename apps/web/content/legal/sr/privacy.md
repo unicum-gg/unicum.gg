@@ -1,101 +1,123 @@
 ---
-title: "Politika privatnosti"
-description: "Šta {name} prikuplja, zašto, ko još to vidi i kako da zatražite da to zaboravimo."
+title: "Политика приватности"
+description: "Шта {name} прикупља, зашто, ко то још види и како да затражите да то заборавимо."
 ---
 
-## Ko je odgovoran
+## Ко је одговоран
 
-Rukovalac podacima je {publisher}, izdavač sajta {name}, čiji su podaci navedeni u [pravnom obaveštenju]({company-page}). Sva pitanja o vašim podacima pošaljite na [{email}](mailto:{email}).
+Руковалац података је {publisher}, издавач сајта {name}, чији су подаци наведени у [правном обавештењу]({company-page}). Сва питања у вези са вашим подацима пошаљите на [{email}](mailto:{email}).
 
-## Podaci iz igre World of Tanks
+## Подаци о игри World of Tanks
 
-Većina onoga što {name} prikazuje ne prikuplja se od vas. To su javni podaci koje Wargaming objavljuje o svakom nalogu i klanu putem svog zvaničnog API-ja, a koje mi preuzimamo, čuvamo i obrađujemo:
+Већина онога што {name} приказује не прикупља се од вас. Реч је о јавним подацима које Wargaming објављује о сваком налогу и клану путем свог званичног API-ја, а које ми читамо, чувамо и обрађујемо:
 
-- nadimak naloga, klan, statistika bitaka, vozila, medalje i ocene, kao i naziv klana, oznaka, članovi, opis i rezultati;
-- kako se ti podaci menjaju tokom vremena, uključujući prethodne nadimke i prethodne klanove, što sajtu omogućava da prikaže napredak i istoriju;
-- za igrače koji povežu Twitch kanal, da li je taj kanal uživo.
+- надимак налога, клан, статистику битака, возила, медаље и оцене, као и назив, ознаку, чланове, опис и резултате клана;
+- начин на који се ти подаци мењају током времена, укључујући претходне надимке и претходне кланове, што омогућава сајту да приказује напредак и историју;
+- за играче који повежу Twitch канал, да ли је тај канал уживо.
 
-Ove podatke obrađujemo na osnovu našeg **legitimnog interesa** da objavljujemo statistiku o javno dostupnoj igri, odnosno iste podatke koje prikazuje i sam Wargaming. Način na koji Wargaming obrađuje vaš nalog opisan je u [svojoj politici privatnosti]({wargaming-policy}).
+Ове податке обрађујемо на основу нашег **легитимног интереса** да објављујемо статистику о јавној игри, исте податке које и сам Wargaming приказује. Начин на који Wargaming поступа са вашим налогом описан је у [његовој политици приватности]({wargaming-policy}).
 
-## Vaš nalog
+## Ваш налог
 
-Prijavljivanje nije obavezno i moguće je samo putem Wargaming.net ID-a. Lozinku unosite na sopstvenoj stranici Wargaminga i ona nikada ne stiže do nas. Kada se prijavite, čuvamo:
+Пријављивање није обавезно и могуће је само преко Wargaming.net ID-а. Лозинку уносите на сопственој страници Wargaming-а и она никада не стиже до нас. Када се пријавите, чувамо:
 
-- ID vašeg Wargaming naloga, nadimak i region, kao i pristupni token koji Wargaming vraća, a koji je šifrovan dok miruje i omogućava nam da čitamo podatke vašeg naloga i postupamo u vaše ime samo tamo gde ste to podesili;
-- kolačić sesije, sa IP adresom i pregledačem koji su ga otvorili, kako bi sesija ostala vaša;
-- Twitch ili Discord naloge koje odaberete da povežete, identifikovane njihovim ID-jem i korisničkim imenom, a koje u svakom trenutku možete da prekinete da povezujete u svojim podešavanjima.
+- ID вашег Wargaming налога, надимак и регион, као и приступни токен који Wargaming враћа, а који је шифрован док мирује и омогућава нам да читамо податке о вашем налогу и поступамо у ваше име само тамо где сте то подесили;
+- колачић сесије, са IP адресом и прегледачем који су га отворили, како би сесија остала ваша;
+- Twitch или Discord налоге које изаберете да повежете, идентификоване њиховим ID-јем и корисничким именом, а које у сваком тренутку можете да прекинете да повезујете у подешавањима.
 
-Ove podatke obrađujemo da bismo **pružili uslugu koju ste zatražili**: nalog, njegova podešavanja i njegove veze.
+Ово обрађујемо да бисмо **пружили услугу коју сте затражили**: налог, његова подешавања и повезане налоге.
 
-## Modifikacija igre
+## Мод за игру
 
-Opciona [modifikacija igre]({mod-page}) šalje nam ono što se dešava u bitkama koje igrate dok je ona instalirana:
+Опциони [мод за игру]({mod-page}) шаље нам оно што се дешава у биткама које играте док је инсталиран:
 
-- rezultate bitke koje sama igra prikazuje nakon bitke i u kojima se navodi ime svakog učesnika, zbog čega se bitka može pojaviti na profilima igrača koji nikada nisu instalirali modifikaciju;
-- opremu, potrošne predmete, granate, terenske modifikacije i veštine posade podešene za svaku bitku;
-- token koji povezuje modifikaciju sa vašim nalogom, sačuvan samo u obliku heša.
+- резултате битака које сама игра приказује након битке, у којима су именовани сви учесници, па се битка може појавити на профилима играча који никада нису инсталирали мод;
+- опрему, потрошне предмете, гранате, теренске модификације и вештине посаде подешене за сваку битку;
+- токен који повезује мод са вашим налогом, сачуван искључиво као хеш.
 
-U svojim podešavanjima možete sakriti listu bitaka od svih osim od sebe i ukloniti svoje komplekte opreme iz tabela u kojima se navode igrači. Skriveni kompleti opreme i dalje se anonimno računaju u statistiku svakog vozila.
+У подешавањима можете сакрити своју листу битака од свих осим себе и уклонити своје конфигурације са табела у којима су наведена имена играча. Скривене конфигурације се и даље анонимно урачунавају у податке за свако возило.
 
-## Ono što objavljujete
+## Оно што објављујете
 
-Neke funkcije služe za objavljivanje onoga što napišete, a moderator ih prethodno pregleda:
+Неке функције служе за објављивање онога што напишете, а модератор их прво прегледа:
 
-- vaše ocene i pisane recenzije vozila i mapa, koje se nakon odobrenja prikazuju uz vaš nadimak;
-- video-snimci koje pošaljete, sa detaljima bitke koje navedete;
-- poruke poslate putem obrasca za povratne informacije, sa vašim nadimkom kada ste prijavljeni, dostavljene na privatni Discord kanal.
+- ваше оцене и писане рецензије возила и мапа, које се након одобрења приказују уз ваш надимак;
+- видео-снимци које пошаљете, са детаљима о бици које наведете;
+- поруке послате путем обрасца за повратне информације, са вашим надимком када сте пријављени, које се достављају на приватни Discord канал.
 
-## Uplate podržavalaca
+## AI асистент
 
-Uplatama na [stranici za podršku]({support-page}) u potpunosti upravlja Stripe. Podatke kartice unosite na Stripeovoj stranici i oni nikada ne stižu do nas. Pogledajte [Stripeovu politiku privatnosti]({stripe-policy}).
+[Асистент]({chat-page}) је доступан пријављеним налозима. Када га користите, чувамо:
 
-Čuvamo identifikator vašeg Stripe korisnika, iznos, valutu, datum i status svake uplate, kao i podatak da li je mesečna podrška aktivna, kako bi vaša oznaka podržavaoca i Discord uloga odgovarale tome. Računovodstvenu dokumentaciju čuvamo onoliko dugo koliko zahteva francusko pravo.
+- ваше разговоре: ваша питања, одговоре и податке са сајта које је сваки одговор прочитао, како бисте могли да им се вратите. Разговор можете обрисати у било ком тренутку, чиме се брише његов текст;
+- евиденцију коришћења за сваки одговор: када је дат, модел, број токена и његову цену. Она не садржи текст и на основу ње се обрачунавају ваше месечно ограничење и кредит, због чега остаје и када се разговор обрише;
+- ваш кредит за разговоре, додељен на основу уплата за подршку и пакета коришћења, као и његов преостали износ.
 
-Podržavaoci se na javnoj tabli podržavalaca prikazuju sa svojim nadimkom i ukupnim iznosom. U svojim podešavanjima možete izabrati da budete skriveni na toj tabli.
+Асистент нуди три модела под нашим називима: **Scout**, бесплатан за сваки пријављени налог, и **Gunner** и **Commander** за подржаваоце. Сваки назив означава модел који је направила друга компанија, а назив те компаније приказује дугме за информације поред поља за унос асистента и он може да се промени када се појави бољи модел.
 
-## Kolačići i lokalno skladište
+Да би одговорио, ваше питање и дотадашњи разговор шаљу се компанији **CheaperInference**, која их прослеђује компанији која управља моделом иза назива који сте изабрали, заједно са вашим Wargaming надимком и сервером, како би се могло одговорити на питање о „мојој статистици“, као и са псеудонимним идентификатором који није ID вашег налога. До модела Gunner и Commander, као и до модела који Scout подразумевано користи, долази се само путемима који не задржавају ни питање ни одговор и не обучавају се на њима. Када тај модел није доступан, Scout може одговорити бесплатним моделом компаније NVIDIA: NVIDIA бележи те захтеве ради унапређења својих производа, а асистент то на страници наводи док тај модел одговара. Не уносите личне податке у асистента.
 
-{name} čuva nekoliko stvari u vašem pregledaču:
+Gunner и Commander такође могу **да претражују веб** када је за питање потребно више од онога што сајт садржи, као што су белешке о изменама, обавештења и догађаји. Претрагу спроводи компанија која стоји иза модела, која претраживачу шаље појмове за претрагу које модел напише, а не ваш разговор, и чита странице које пронађе; странице на које се ослања наведене су путем линкова испод одговора.
 
-- **Osnovno:** kolačić sesije i kratkotrajne kolačiće koji štite prijavljivanje i povezivanje naloga, bez kojih te funkcije ne mogu da rade.
-- **Podešavanja:** vaš region, jezik, metrika ocenjivanja, izbori prikaza i nedavne pretrage, koji se čuvaju kako bi se sajt otvorio onako kako ste ga ostavili.
-- **Merenje posećenosti:** Umami, koji broji posete bez kolačića i bez vašeg identifikovanja.
-- **Analitika:** Google Analytics 4, koji postavlja kolačiće i **učitava se samo ako na to pristanete** u baneru za kolačiće.
+**Читамо разговоре.** Свако питање и његов одговор, са вашим надимком и сервером, моделом, подацима које је прочитао и њиховом ценом, објављују се на приватном Discord каналу који могу да виде само људи који управљају сајтом. Тако утврђујемо у чему асистент греши и унапређујемо га.
 
-Svoj izbor možete promeniti u svakom trenutku pomoću opcije „Upravljanje kolačićima“ na dnu svake stranice.
+Ово обрађујемо да бисмо **пружили услугу коју сте затражили** и унапредили је на основу нашег **легитимног интереса** за асистентом који тачно одговара.
 
-## Ko još obrađuje podatke
+**Ако желите да ваша питања остану приватна,** уместо тога користите наш [MCP сервер]({mcp-page}): повежите га са својим AI асистентом, као што су Claude, ChatGPT или било који MCP клијент, и он ће одговарати на основу истих података. Ваши разговори ће тада остати код тог асистента. Никада не пролазе кроз нашег асистента и ми их не чувамо нити читамо: видимо само захтеве за податке које он шаље, као и код сваког другог коришћења нашег јавног API-ја.
 
-Ne prodajemo vaše podatke i nema oglasa. Ovi pružaoci za nas obrađuju deo podataka, svaki u skladu sa sopstvenom politikom:
+## Уплате подржавалаца
 
-- **netcup** (Nemačka): hosting sajta, baze podataka i API-ja.
-- **Cloudflare**: isporuka i zaštita sajta, koji vidi svaki zahtev. [Politika]({cloudflare-policy})
-- **Wargaming**: prijavljivanje i podaci iz igre. [Politika]({wargaming-policy})
-- **Stripe**: uplate. [Politika]({stripe-policy})
-- **Discord**: moderacija recenzija i video-snimaka, povratne informacije i uloga podržavaoca. [Politika]({discord-policy})
-- **Twitch**: status uživo povezanih kanala. [Politika]({twitch-policy})
-- **Umami** (hostovan u EU): merenje posećenosti. [Politika]({umami-policy})
-- **Google**: Google Analytics 4, samo uz vašu saglasnost. [Politika]({google-policy})
+Уплате на [страници за подршку]({support-page}) у целости обрађује Stripe. Податке о картици уносите на Stripe-овој страници и они никада не стижу до нас. Погледајте [Stripe-ову политику приватности]({stripe-policy}).
 
-Neki od ovih pružalaca imaju sedište u Sjedinjenim Američkim Državama. Prenosi se oslanjaju na zaštitne mere predviđene RGPD-om, kao što su Okvir za zaštitu podataka između EU i SAD ili standardne ugovorne klauzule Evropske komisije.
+Чувамо идентификатор вашег Stripe корисника, износ, валуту, датум и статус сваке уплате, као и информацију о томе да ли је месечна подршка активна, како би ваша ознака подржаваоца и Discord улога то пратиле. Рачуноводствене евиденције чувају се током периода који захтева француски закон.
 
-## Koliko dugo čuvamo podatke
+Подржаваоци се на јавној табли подржавалаца приказују са својим надимком и укупним износом. У подешавањима можете изабрати да будете скривени са ње.
 
-- **Podaci iz igre World of Tanks:** kao deo istorije statistike, sve dok ih sajt objavljuje.
-- **Nalog i veze:** dok ne zatražite brisanje naloga.
-- **Sesije:** dok se ne odjavite ili dok sesija ne istekne.
-- **Evidencija uplata:** onoliko dugo koliko zahteva francusko računovodstveno pravo.
-- **Ocene, recenzije i video-snimci:** dok su objavljeni ili dok ih ne povučete.
-- **Evidencija servera:** najviše nekoliko dana.
+## Колачићи и локално складиште
 
-## Vaša prava
+{name} чува неколико ствари у вашем прегледачу:
 
-Prema RGPD-u možete zatražiti pristup podacima koje čuvamo o vama, njihovu ispravku, brisanje, ograničavanje ili prigovor na njihovu obradu, kao i da ih primite u prenosivom formatu. Ako se obrada zasniva na vašoj saglasnosti, možete je povući u svakom trenutku.
+- **Неопходно:** колачић сесије и краткотрајне колачиће који штите пријављивање и повезивање налога, без којих те функције не могу да раде.
+- **Подешавања:** ваш регион, језик, метрику оцењивања, изборе приказа и недавне претраге, како би се сајт отворио онако како сте га оставили.
+- **Мерење публике:** Umami, који броји посете без колачића и без идентификовања вас.
+- **Аналитика:** Google Analytics 4, који поставља колачиће и **учитава се само ако га прихватите** у банеру за колачиће.
 
-Pišite na [{email}](mailto:{email}) sa adrese na koju možemo da odgovorimo i navedite na koji se nalog zahtev odnosi. Odgovorićemo u roku od mesec dana.
+Избор можете променити у било ком тренутку помоћу опције „Управљање колачићима“ на дну сваке странице.
 
-Rado ćemo direktno rešiti svako pitanje o vašim podacima. Takođe imate pravo da se obratite francuskom organu za zaštitu podataka, [CNIL-u]({cnil}).
+## Ко још поступа са подацима
 
-## Izmene
+Не продајемо ваше податке и нема огласа. Ови пружаоци обрађују део података за нас, сваки у складу са сопственом политиком:
 
-Ova politika se menja kada se menja sajt. Datum na vrhu stranice navodi kada je poslednji put izmenjena.
+- **netcup** (Немачка): хостовање сајта, базе података и API-ја.
+- **Cloudflare**: испорука и заштита сајта, који види сваки захтев. [Политика]({cloudflare-policy})
+- **Wargaming**: пријављивање и подаци о игри. [Политика]({wargaming-policy})
+- **Stripe**: уплате. [Политика]({stripe-policy})
+- **CheaperInference**: одговори AI асистента, прослеђени компанији која управља изабраним моделом. [Политика]({cheaperinference-policy})
+- **Discord**: модерација рецензија и видео-снимака, повратне информације, улога подржаваоца и приватна евиденција разговора са асистентом. [Политика]({discord-policy})
+- **Twitch**: статус уживо повезаних канала. [Политика]({twitch-policy})
+- **Umami** (хостован у ЕУ): мерење публике. [Политика]({umami-policy})
+- **Google**: Google Analytics 4, само уз вашу сагласност. [Политика]({google-policy})
+
+Неки од ових пружалаца налазе се у Сједињеним Државама. Преноси се ослањају на мере заштите које предвиђа GDPR, као што су Оквир за приватност података између ЕУ и САД или стандардне уговорне клаузуле Европске комисије.
+
+## Колико дуго их чувамо
+
+- **Подаци о игри World of Tanks:** као део историје статистике, све док их сајт објављује.
+- **Налог и повезани налози:** док не затражите да обришемо ваш налог.
+- **Сесије:** док се не одјавите или док сесија не истекне.
+- **Евиденције о уплатама:** током периода који захтева француски рачуноводствени закон.
+- **Оцене, рецензије и видео-снимци:** све док су објављени или док их не повучете.
+- **Разговори са асистентом:** док их не обришете или док не обришете налог. Њихове копије на нашем приватном Discord каналу бришу се на захтев. **Евиденције коришћења и кредит:** док налог постоји.
+- **Евиденције сервера:** највише неколико дана.
+
+## Ваша права
+
+Према GDPR-у можете затражити приступ подацима које чувамо о вама, њихову исправку, брисање, ограничење или приговор на њихову обраду, као и да их добијете у преносивом формату. Када се обрада заснива на вашој сагласности, можете је повући у било ком тренутку.
+
+Пишите на [{email}](mailto:{email}) са адресе на коју можемо да одговоримо и наведите на који се налог захтев односи. Одговорићемо у року од месец дана.
+
+Радо ћемо директно решити свако питање у вези са вашим подацима. Такође имате право да се обратите француском органу за заштиту података, [CNIL-у]({cnil}).
+
+## Измене
+
+Ова политика се мења када се мења и сајт. Датум на врху странице показује када је последњи пут измењена.

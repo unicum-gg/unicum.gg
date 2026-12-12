@@ -1,0 +1,15 @@
+{
+  "label": "Gegevens gelezen voor dit antwoord",
+  "kind-player": "Speler",
+  "kind-clan": "Clan",
+  "kind-tank": "Voertuig",
+  "kind-map": "Kaart",
+  "kind-glossary": "Glossarium",
+  "kind-leaderboard": "Klassement",
+  "kind-servers": "Servers",
+  "kind-search": "Zoeken",
+  "kind-other": "Sitegegevens",
+  "kind-page": "Pagina",
+  "kind-web-search": "Zoeken op het Web",
+  "kind-web": "Web"
+}

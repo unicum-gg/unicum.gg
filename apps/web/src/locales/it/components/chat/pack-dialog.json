@@ -1,0 +1,9 @@
+{
+  "title": "Acquista utilizzo",
+  "description": "Un pagamento una tantum, senza abbonamento. Il {share}% di ciò che rimane dopo le commissioni diventa credito per i modelli a pagamento, mentre il resto mantiene il sito in funzione.",
+  "tokens-at-least": "almeno {tokens} token",
+  "validity": "L’utilizzo di un pacchetto resta disponibile per 90 giorni e viene speso solo dopo che hai esaurito l’utilizzo mensile. {deep} lo consuma circa {factor} volte più velocemente di {standard}.",
+  "buy": "Paga {amount}",
+  "error": "Non è stato possibile aprire la pagina di pagamento. Riprova.",
+  "secured": "Pagamento sicuro con Stripe"
+}

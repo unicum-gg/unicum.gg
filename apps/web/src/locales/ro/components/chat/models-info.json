@@ -1,0 +1,7 @@
+{
+  "label": "Despre modele",
+  "intro": "Fiecare nume reprezintă un model ales după testarea sa pe întrebări reale despre World of Tanks. Modelul din spatele unui nume se poate schimba când apare unul mai bun.",
+  "free": "Gratuit pentru orice cont conectat, citește întregul site și datele sale, dar nu și Web-ul. În prezent, {model}, cu {fallback} ca variantă de rezervă când nu este disponibil.",
+  "standard": "Pentru susținători. În prezent, {model}. Poate efectua și căutări pe Web.",
+  "deep": "Pentru susținători, la întrebări mai dificile. În prezent, {model}. Poate efectua și căutări pe Web. Îți consumă limita de utilizare de aproximativ {factor} ori mai repede."
+}

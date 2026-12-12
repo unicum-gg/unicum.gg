@@ -1,0 +1,13 @@
+{
+  "example-me": "Kā es esmu spēlējis pēdējo 30 dienu laikā?",
+  "example-compare": "Salīdzināt IS-7 un Object 260",
+  "example-top": "Kuri ir labākie spēlētāji šomēnes?",
+  "example-wn8": "Kas ir WN8 un kā to aprēķina?",
+  "error-busy": "Citā cilnē jau tiek rakstīta atbilde. Uzgaidiet, līdz tā ir pabeigta.",
+  "error-quota-exhausted": "Jūs esat izmantojis savu bezmaksas limitu. Tas tiek atiestatīts nākamā mēneša sākumā, vai arī varat iegādāties lietojumu tagad.",
+  "error-insufficient-credit": "Jūsu kredīts ir pārāk mazs šim jautājumam. Iegādājieties lietojumu vai pārslēdzieties uz bezmaksas modeli.",
+  "error-unavailable": "Asistents pašlaik nav pieejams. Mēģiniet vēlreiz pēc dažām minūtēm.",
+  "error-not-logged-in": "Jūsu sesija ir beigusies. Piesakieties vēlreiz.",
+  "error-generic": "Radās kļūda. Mēģiniet vēlreiz.",
+  "error-quota-daily": "Jūs esat izmantojis šodienas bezmaksas limitu. Tas nāk atpakaļ pusnaktī pēc UTC. Tēmētājs un Komandieris, atbalstītāju modeļi, netiek ietekmēti."
+}

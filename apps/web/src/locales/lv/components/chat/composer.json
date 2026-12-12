@@ -1,0 +1,12 @@
+{
+  "placeholder": "Uzdodiet jautājumu par spēlētāju, klanu vai transportlīdzekli…",
+  "send": "Nosūtīt",
+  "stop": "Apturēt",
+  "web": "Tīmeklis",
+  "web-hint": "Šis modelis var meklēt tīmeklī to, ko vietne neglabā: ielāpu piezīmes, paziņojumus un notikumus.",
+  "free-locked": "Bezmaksas lietojums pašlaik ir apturēts. Tas pats no sevis nāk atpakaļ.",
+  "paid-locked": "Atbalstītājiem: kļūstiet par atbalstītāju vai iegādājieties lietojuma pakotni zemāk.",
+  "web-locked": "Meklēšana tīmeklī ir pieejama ar Tēmētāju un Komandieri, atbalstītāju modeļiem.",
+  "free-locked-day": "Šodienas bezmaksas lietojums ir iztērēts. Tas nāk atpakaļ pusnaktī pēc UTC.",
+  "free-locked-month": "Šī mēneša bezmaksas lietojums ir iztērēts. Tas nāk atpakaļ 1. datumā."
+}

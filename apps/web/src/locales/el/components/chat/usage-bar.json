@@ -1,0 +1,9 @@
+{
+  "free-left": "Απομένουν {left} από τα {limit} δωρεάν tokens αυτού του μήνα",
+  "paid-left": "Απομένουν {left} tokens αυτόν τον μήνα",
+  "buy-usage": "Αγορά χρήσης",
+  "raise-pledge": "Αύξηση της δέσμευσής σας",
+  "become-supporter": "Γίνε υποστηρικτής",
+  "paid-left-with-packs": "Απομένουν {left} tokens αυτόν τον μήνα, συν {packs} σε πακέτα",
+  "free-day-spent": "Η δωρεάν χρήση για σήμερα καταναλώθηκε, επιστρέφει τα μεσάνυχτα UTC"
+}

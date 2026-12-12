@@ -1,0 +1,9 @@
+{
+  "sign-in": "Wargamingでログイン",
+  "delete-confirm": "この会話を削除しますか？",
+  "not-found": "この会話は存在しないか、削除されています。",
+  "start-new": "新しい会話を開始",
+  "free-logged": "現在回答している無料モデルはNVIDIAのモデルで、プロンプトを記録します。個人的なことは何も書かないでください。",
+  "guest-sign-in-title": "ログインして回答を取得",
+  "guest-sign-in-body": "アシスタントはWargamingアカウントで無料で利用できます。質問は保持され、戻ってくるとすぐに送信されます。"
+}

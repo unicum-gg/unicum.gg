@@ -1,0 +1,15 @@
+{
+  "label": "A válaszhoz olvasott adatok",
+  "kind-player": "Játékos",
+  "kind-clan": "Klán",
+  "kind-tank": "Jármű",
+  "kind-map": "Pálya",
+  "kind-glossary": "Szótár",
+  "kind-leaderboard": "Ranglista",
+  "kind-servers": "Szerverek",
+  "kind-search": "Keresés",
+  "kind-other": "Webhelyadatok",
+  "kind-page": "Oldal",
+  "kind-web-search": "Webes keresés",
+  "kind-web": "Web"
+}

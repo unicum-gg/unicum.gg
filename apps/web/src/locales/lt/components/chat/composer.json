@@ -1,0 +1,12 @@
+{
+  "placeholder": "Klauskite apie žaidėją, klaną ar transporto priemonę…",
+  "send": "Siųsti",
+  "stop": "Sustabdyti",
+  "web": "Žiniatinklis",
+  "web-hint": "Šis modelis gali ieškoti žiniatinklyje to, ko svetainėje nėra: atnaujinimų pastabų, pranešimų, įvykių.",
+  "free-locked": "Nemokamas naudojimas kol kas pristabdytas. Jis savaime grįš.",
+  "paid-locked": "Rėmėjams: tapkite rėmėju arba įsigykite naudojimo paketą toliau.",
+  "web-locked": "Paieška žiniatinklyje suteikiama su Taikytoju ir Vadu, rėmėjų modeliais.",
+  "free-locked-day": "Šiandienos nemokamas naudojimas išleistas. Jis grįš vidurnaktį UTC.",
+  "free-locked-month": "Šio mėnesio nemokamas naudojimas išleistas. Jis grįš 1-ąją dieną."
+}

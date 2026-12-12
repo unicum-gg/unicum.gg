@@ -1,0 +1,9 @@
+{
+  "free-left": "Mai ai {left} din {limit} tokenuri gratuite în această lună",
+  "paid-left": "Mai ai {left} tokenuri în această lună",
+  "buy-usage": "Cumpără utilizare",
+  "raise-pledge": "Mărește-ți angajamentul",
+  "become-supporter": "Devino susținător",
+  "paid-left-with-packs": "Mai ai {left} tokenuri în această lună, plus {packs} în pachete",
+  "free-day-spent": "Utilizarea gratuită de azi a fost cheltuită, disponibilă din nou la miezul nopții UTC"
+}

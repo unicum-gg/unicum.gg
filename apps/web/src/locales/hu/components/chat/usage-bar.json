@@ -1,0 +1,9 @@
+{
+  "free-left": "Ebben a hónapban {limit} ingyenes tokenből {left} távozott",
+  "paid-left": "Ebben a hónapban {left} token távozott",
+  "buy-usage": "Használat vásárlása",
+  "raise-pledge": "Felajánlás növelése",
+  "become-supporter": "Legyél támogató",
+  "paid-left-with-packs": "Ebben a hónapban {left} token távozott, a csomagokban pedig még {packs} van",
+  "free-day-spent": "A mai ingyenes felhasználás felhasználva, éjfélkor UTC szerint vissza"
+}

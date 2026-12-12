@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Čo chcete vedieť o World of Tanks?",
+  "welcome-body": "Pýtajte sa na ľubovoľného hráča, klan, vozidlo alebo mapu. Každý údaj sa načíta z aktuálnych štatistík stránky {name}, s odkazom na jeho zdroj.",
+  "disclaimer": "Odpovede vytvára AI z údajov stránky a môžu byť nesprávne, preto si údaje overte na stránkach, na ktoré odkazujú. Pozrite si {privacy}.",
+  "privacy": "ako sa spracúvajú vaše rozhovory",
+  "show-conversations": "Zobraziť rozhovory",
+  "hide-conversations": "Skryť rozhovory"
+}

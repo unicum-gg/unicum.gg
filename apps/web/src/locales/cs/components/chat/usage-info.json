@@ -1,0 +1,9 @@
+{
+  "label": "Jak funguje využití",
+  "free": "{model} je zdarma pro každý přihlášený účet: {limit} tokenů měsíčně, obnovuje se {date} a maximálně {daily} denně.",
+  "monthly": "Měsíční příspěvek poskytuje {share}% z toho, co po odečtení poplatků vydělá, jako využití pro {models}, které mohou také hledat na webu. Obnovuje se s každou platbou a to, co při obnovení zbývá, se nepřenáší.",
+  "donation": "Jednorázový dar poskytuje stejný podíl jako využití po dobu {days} dnů.",
+  "pack": "Balíček využití poskytuje {share}% z toho, co po odečtení poplatků vydělá, jako využití, které zůstává zachováno po dobu {days} dnů a utratí se až po vyčerpání využití za daný měsíc.",
+  "mine-monthly": "Váš měsíc: zbývá {tokens} tokenů do {date}.",
+  "mine-pack": "Vaše balíčky: {tokens} tokenů, první expiruje {date}."
+}

@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Bir miktar seçin veya kendiniz yazın, €{min} tutarından başlayarak. Tek ödeme, iptal edilecek hiçbir şey yok.",
   "secured-by-stripe-monthly": "Stripe tarafından güvence altında. İstediğiniz zaman iptal edebilirsiniz.",
   "secured-by-stripe-once": "Stripe tarafından güvence altında. Bir kez ücretlendirilir, bir daha asla.",
-  "support-with-monthly": "Aylık {amount} ile destek ol"
+  "support-with-monthly": "Aylık {amount} ile destek ol",
+  "assistant-usage-monthly": "Ücretsiz {free} üzerine, Yapay zekâ asistanının daha güçlü modelleri {standard} ve {deep} üzerinde ayda en az {tokens} tokenlar dahildir.",
+  "assistant-usage-once": "Ücretsiz {free} üzerine, Yapay zekâ asistanının daha güçlü modelleri {standard} ve {deep} üzerinde bir ay boyunca en az {tokens} tokenlar dahildir."
 }

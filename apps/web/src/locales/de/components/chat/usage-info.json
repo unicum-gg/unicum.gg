@@ -1,0 +1,9 @@
+{
+  "label": "So funktioniert die Nutzung",
+  "free": "{model} ist für jedes angemeldete Konto kostenlos: {limit} Token pro Monat, erneuert am {date}, und höchstens {daily} pro Tag.",
+  "monthly": "Eine monatliche Zusage gibt {share}% dessen, was nach Gebühren netto übrig bleibt, als Nutzung für {models}, die auch das Web durchsuchen können. Sie wird mit jeder Zahlung erneuert, und was bei der Erneuerung übrig bleibt, wird nicht übertragen.",
+  "donation": "Eine einmalige Spende gibt denselben Anteil als Nutzung für {days} Tage.",
+  "pack": "Ein Nutzungspaket gibt {share}% dessen, was nach Gebühren netto übrig bleibt, als Nutzung, die {days} Tage beibehalten und erst ausgegeben wird, wenn die Nutzung des Monats aufgebraucht ist.",
+  "mine-monthly": "Ihr Monat: {tokens} Token desertiert bis {date}.",
+  "mine-pack": "Ihre Pakete: {tokens} Token, das erste läuft am {date} ab."
+}

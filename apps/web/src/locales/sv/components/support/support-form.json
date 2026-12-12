@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Välj ett belopp eller skriv in ditt eget, från €{min}. En enda betalning, inget att avbryta.",
   "secured-by-stripe-monthly": "Säkras av Stripe. Avbryt när som helst.",
   "secured-by-stripe-once": "Säkras av Stripe. Debiteras en gång, aldrig igen.",
-  "support-with-monthly": "Stöd med {amount}/månad"
+  "support-with-monthly": "Stöd med {amount}/månad",
+  "assistant-usage-monthly": "Inkluderar minst {tokens} token i månaden på {standard} och {deep}, AI-assistentens kraftfullare modeller, utöver gratis {free}.",
+  "assistant-usage-once": "Inkluderar minst {tokens} token på {standard} och {deep}, AI-assistentens kraftfullare modeller, i en månad, utöver gratis {free}."
 }

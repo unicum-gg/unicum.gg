@@ -1,0 +1,15 @@
+{
+  "label": "Data läst för detta svar",
+  "kind-player": "Spelare",
+  "kind-clan": "Klan",
+  "kind-tank": "Fordon",
+  "kind-map": "Karta",
+  "kind-glossary": "Ordlista",
+  "kind-leaderboard": "Topplista",
+  "kind-servers": "Servrar",
+  "kind-search": "Sökning",
+  "kind-other": "Webbplatsdata",
+  "kind-page": "Sida",
+  "kind-web-search": "Webbsökning",
+  "kind-web": "Webb"
+}

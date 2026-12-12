@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Choisissez un montant ou saisissez le vôtre, à partir de {min} €. Un paiement unique, rien à annuler.",
   "secured-by-stripe-monthly": "Sécurisé par Stripe. Annulez quand vous voulez.",
   "secured-by-stripe-once": "Sécurisé par Stripe. Débité une seule fois, jamais plus.",
-  "support-with-monthly": "Soutenir avec {amount}/mois"
+  "support-with-monthly": "Soutenir avec {amount}/mois",
+  "assistant-usage-monthly": "Comprend au moins {tokens} tokens par mois sur {standard} et {deep}, les modèles les plus puissants de l’Assistant IA, en plus du modèle gratuit {free}.",
+  "assistant-usage-once": "Comprend au moins {tokens} tokens sur {standard} et {deep}, les modèles les plus puissants de l’Assistant IA, pendant un mois, en plus du modèle gratuit {free}."
 }

@@ -1,0 +1,15 @@
+{
+  "label": "Datos leídos para esta respuesta",
+  "kind-player": "Jugador",
+  "kind-clan": "Clan",
+  "kind-tank": "Vehículo",
+  "kind-map": "Mapa",
+  "kind-glossary": "Glosario",
+  "kind-leaderboard": "Tabla clasificatoria",
+  "kind-servers": "Servidores",
+  "kind-search": "Buscar",
+  "kind-other": "Datos del sitio",
+  "kind-page": "Página",
+  "kind-web-search": "Búsqueda en la Web",
+  "kind-web": "Web"
+}

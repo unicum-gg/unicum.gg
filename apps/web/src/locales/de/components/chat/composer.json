@@ -1,0 +1,12 @@
+{
+  "placeholder": "Frage nach einem Spieler, einem Clan oder einem Fahrzeug …",
+  "send": "Senden",
+  "stop": "Stopp",
+  "web": "Web",
+  "web-hint": "Dieses Modell kann im Web nach Informationen suchen, die die Website nicht enthält: Patchnotes, Ankündigungen und Ereignisse.",
+  "free-locked": "Die kostenlose Nutzung ist derzeit pausiert. Sie kommt von selbst zurück.",
+  "paid-locked": "Für Unterstützer: Werde Unterstützer oder kaufe unten ein Nutzungspaket.",
+  "web-locked": "Die Websuche ist mit Richtschütze und Kommandant verfügbar, den Modellen der Unterstützer.",
+  "free-locked-day": "Die kostenlose Nutzung für heute ist ausgegeben. Sie kommt um Mitternacht UTC zurück.",
+  "free-locked-month": "Die kostenlose Nutzung für diesen Monat ist ausgegeben. Sie kommt am 1. zurück."
+}

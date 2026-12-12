@@ -1,0 +1,15 @@
+{
+  "label": "Für diese Antwort gelesene Daten",
+  "kind-player": "Spieler",
+  "kind-clan": "Clan",
+  "kind-tank": "Fahrzeug",
+  "kind-map": "Karte",
+  "kind-glossary": "Glossar",
+  "kind-leaderboard": "Bestenliste",
+  "kind-servers": "Server",
+  "kind-search": "Suche",
+  "kind-other": "Daten der Website",
+  "kind-page": "Seite",
+  "kind-web-search": "Websuche",
+  "kind-web": "Web"
+}

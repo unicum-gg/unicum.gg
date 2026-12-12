@@ -1,6 +1,10 @@
 {
   "label": "その他",
   "items": {
+    "chat": {
+      "label": "AIアシスタント",
+      "description": "何でも質問でき、サイトのライブデータをもとに回答します"
+    },
     "tournaments": {
       "label": "トーナメント",
       "description": "地域ごとのトーナメント表、登録名簿、結果"

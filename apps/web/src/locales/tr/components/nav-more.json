@@ -1,6 +1,10 @@
 {
   "label": "Daha fazla",
   "items": {
+    "chat": {
+      "label": "Yapay zekâ asistanı",
+      "description": "Herhangi bir şey sorun, site verilerinden canlı olarak cevaplayalım"
+    },
     "tournaments": {
       "label": "Turnuvalar",
       "description": "Bölge bölge fikstürler, kadrolar ve sonuçlar"

@@ -1,0 +1,15 @@
+{
+  "label": "Údaje načítané pre túto odpoveď",
+  "kind-player": "Hráč",
+  "kind-clan": "Clan",
+  "kind-tank": "Vozidlo",
+  "kind-map": "Mapa",
+  "kind-glossary": "Prehľad pojmov",
+  "kind-leaderboard": "Lestvica",
+  "kind-servers": "Servery",
+  "kind-search": "Iskanje",
+  "kind-other": "Údaje stránky",
+  "kind-page": "Stránka",
+  "kind-web-search": "Vyhľadávanie na webe",
+  "kind-web": "Splet"
+}

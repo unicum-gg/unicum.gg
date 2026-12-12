@@ -1,6 +1,10 @@
 {
   "label": "Vairāk",
   "items": {
+    "chat": {
+      "label": "MI asistents",
+      "description": "Jautājiet jebko, atbildes tiek sniegtas no vietnes tiešraides datiem"
+    },
     "tournaments": {
       "label": "Turnīri",
       "description": "Režģi, sastāvi un rezultāti katram reģionam"

@@ -1,0 +1,9 @@
+{
+  "title": "Pirkti naudojimą",
+  "description": "Vienkartinis mokėjimas, be prenumeratos. {share}% po mokesčių gautos sumos tampa mokamų modelių kreditu, o likusi dalis padeda išlaikyti svetainę veikiančią.",
+  "tokens-at-least": "mažiausiai {tokens} žetonų",
+  "validity": "Iš paketo gaunamas naudojimas išlieka prieinamas 90 dienų ir išleidžiamas tik pasibaigus mėnesio naudojimui. {deep} naudoja jį maždaug {factor} kartus greičiau nei {standard}.",
+  "buy": "Mokėti {amount}",
+  "error": "Mokėjimo puslapio nepavyko atidaryti. Bandykite dar kartą.",
+  "secured": "Saugus mokėjimas naudojant Stripe"
+}

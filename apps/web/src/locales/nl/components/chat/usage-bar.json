@@ -1,0 +1,9 @@
+{
+  "free-left": "{left} van {limit} gratis tokens is weg deze maand",
+  "paid-left": "{left} tokens is weg deze maand",
+  "buy-usage": "Gebruik kopen",
+  "raise-pledge": "Je toezegging verhogen",
+  "become-supporter": "Word supporter",
+  "paid-left-with-packs": "{left} tokens is weg deze maand, plus {packs} in pakketten",
+  "free-day-spent": "Het gratis gebruik van vandaag is besteed, terug om middernacht UTC"
+}

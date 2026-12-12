@@ -1,0 +1,15 @@
+{
+  "label": "Даныя, прачытаныя для гэтага адказу",
+  "kind-player": "Игрок",
+  "kind-clan": "Клан",
+  "kind-tank": "Танк",
+  "kind-map": "Карта",
+  "kind-glossary": "Глоссарый",
+  "kind-leaderboard": "Табліца лідэраў",
+  "kind-servers": "Серверы",
+  "kind-search": "Пошук",
+  "kind-other": "Даныя сайта",
+  "kind-page": "Старонка",
+  "kind-web-search": "Пошук у Вэб",
+  "kind-web": "Вэб"
+}

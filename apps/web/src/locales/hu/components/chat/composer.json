@@ -1,0 +1,12 @@
+{
+  "placeholder": "Kérdezz egy játékosról, klánról vagy járműről…",
+  "send": "Küldés",
+  "stop": "Leállítás",
+  "web": "Web",
+  "web-hint": "Ez a modell rákereshet a weben arra, amit az oldal nem tartalmaz: javítási jegyzetekre, bejelentésekre és eseményekre.",
+  "free-locked": "Az ingyenes felhasználás most szünetel. Magától visszatér.",
+  "paid-locked": "Támogatóknak: válj támogatóvá, vagy vásárolj felhasználási csomagot alább.",
+  "web-locked": "A webes keresés a Lövész és a Parancsnok, a támogatók modelljei mellett érhető el.",
+  "free-locked-day": "A mai ingyenes felhasználásodat elhasználtad. UTC szerint éjfélkor visszatér.",
+  "free-locked-month": "E havi ingyenes felhasználásodat elhasználtad. A hónap 1. napján visszatér."
+}

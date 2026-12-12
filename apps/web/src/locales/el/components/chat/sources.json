@@ -1,0 +1,15 @@
+{
+  "label": "Δεδομένα που διαβάστηκαν για αυτή την απάντηση",
+  "kind-player": "Παίκτης",
+  "kind-clan": "Clan",
+  "kind-tank": "Όχημα",
+  "kind-map": "Χάρτης",
+  "kind-glossary": "Γλωσσάριο",
+  "kind-leaderboard": "Πίνακας Κατάταξης",
+  "kind-servers": "Διακομιστές",
+  "kind-search": "Αναζήτηση",
+  "kind-other": "Δεδομένα ιστότοπου",
+  "kind-page": "Σελίδα",
+  "kind-web-search": "Αναζήτηση στο Διαδίκτυο",
+  "kind-web": "Διαδίκτυο"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "购买用量",
+  "description": "一次性支付，无需订阅。扣除费用后净收入的{share}%将成为付费模型的额度，其余用于维持网站运行。",
+  "tokens-at-least": "至少{tokens}令牌",
+  "validity": "用量包中的用量可保留90天，只有当你每月的用量用完后才会消耗。{deep}的消耗速度约为{standard}的{factor}倍。",
+  "buy": "支付{amount}",
+  "error": "无法打开支付页面。请重试。",
+  "secured": "使用 Stripe 安全支付"
+}

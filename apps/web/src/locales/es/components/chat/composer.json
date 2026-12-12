@@ -1,0 +1,12 @@
+{
+  "placeholder": "Pregunta sobre un jugador, un clan o un vehículo…",
+  "send": "Enviar",
+  "stop": "Detener",
+  "web": "Web",
+  "web-hint": "Este modelo puede buscar en la Web lo que el sitio no contiene: notas de parche, anuncios y eventos.",
+  "free-locked": "El uso gratuito está en pausa por ahora. Volverá por sí solo.",
+  "paid-locked": "Para colaboradores: conviértete en colaborador o compra un paquete de uso abajo.",
+  "web-locked": "La búsqueda en la Web está incluida con Artillero y Comandante, los modelos de los colaboradores.",
+  "free-locked-day": "Ya has gastado el uso gratuito de hoy. Volverá a medianoche UTC.",
+  "free-locked-month": "Ya has gastado el uso gratuito de este mes. Volverá el día 1."
+}

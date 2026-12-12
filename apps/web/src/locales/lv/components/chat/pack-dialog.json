@@ -1,0 +1,9 @@
+{
+  "title": "Iegādāties lietojumu",
+  "description": "Vienreizējs maksājums, bez abonementa. {share}% no summas, kas paliek pēc komisijām, kļūst par kredītu maksas modeļiem, bet pārējais palīdz vietnei darboties.",
+  "tokens-at-least": "vismaz {tokens} tokeni",
+  "validity": "Lietojums no pakas paliek pieejams 90 dienas un tiek iztērēts tikai pēc tam, kad beidzas jūsu ikmēneša lietojums. {deep} to izmanto aptuveni {factor} reizes ātrāk nekā {standard}.",
+  "buy": "Maksāt {amount}",
+  "error": "Maksājuma lapu nevarēja atvērt. Mēģiniet vēlreiz.",
+  "secured": "Drošs maksājums ar Stripe"
+}

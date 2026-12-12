@@ -1,0 +1,13 @@
+{
+  "example-me": "Son 30 günde nasıl oynadım?",
+  "example-compare": "IS-7 ile Object 260’ı karşılaştır",
+  "example-top": "Bu ayın en iyi oyuncuları kimler?",
+  "example-wn8": "WN8 nedir ve nasıl hesaplanır?",
+  "error-busy": "Başka bir sekmede zaten bir cevap yazılıyor. Tamamlanmasını bekleyin.",
+  "error-quota-exhausted": "Ücretsiz kotanızı kullandınız. Kota gelecek ayın başında sıfırlanır veya şimdi kullanım satın alabilirsiniz.",
+  "error-insufficient-credit": "Bu soru için krediniz çok düşük. Kullanım satın alın veya ücretsiz modele geçin.",
+  "error-unavailable": "Asistan şu anda mevcut değil. Birkaç dakika sonra tekrar deneyin.",
+  "error-not-logged-in": "Oturumunuz sona erdi. Tekrar giriş yapın.",
+  "error-generic": "Bir şeyler ters gitti. Tekrar deneyin.",
+  "error-quota-daily": "Bugünkü ücretsiz kotanızı kullandınız. Gece yarısı UTC’de geri gelir. Destekçilerin modelleri olan Nişancı ve Komutan etkilenmez."
+}

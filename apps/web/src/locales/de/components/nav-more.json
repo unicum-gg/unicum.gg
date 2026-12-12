@@ -1,6 +1,10 @@
 {
   "label": "Mehr",
   "items": {
+    "chat": {
+      "label": "KI-Assistent",
+      "description": "Fragen Sie etwas, beantwortet anhand der live-Daten der Website"
+    },
     "tournaments": {
       "label": "Turniere",
       "description": "Turnierbäume, Teamaufstellungen und Ergebnisse nach Region"

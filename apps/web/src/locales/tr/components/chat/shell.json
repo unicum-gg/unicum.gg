@@ -1,0 +1,8 @@
+{
+  "welcome-title": "World of Tanks hakkında ne öğrenmek istiyorsunuz?",
+  "welcome-body": "Herhangi bir oyuncu, klan, araç veya harita hakkında soru sorun. Her sayı, {name}’in canlı istatistiklerinden okunur ve kaynağına bir bağlantı verilir.",
+  "disclaimer": "Cevaplar, sitenin verilerinden yapay zekâ tarafından yazılır ve yanlış olabilir, bu nedenle bağlantı verilen sayfalardaki değerleri kontrol edin. {privacy} bölümüne bakın.",
+  "privacy": "konuşmalarınızın nasıl ele alındığı",
+  "show-conversations": "Konuşmaları göster",
+  "hide-conversations": "Konuşmaları gizle"
+}

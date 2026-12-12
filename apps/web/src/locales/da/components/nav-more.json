@@ -1,6 +1,10 @@
 {
   "label": "Mere",
   "items": {
+    "chat": {
+      "label": "AI-assistent",
+      "description": "Spørg om noget, besvaret ud fra webstedets live-data"
+    },
     "tournaments": {
       "label": "Turneringer",
       "description": "Turneringstræer, deltagerlister og resultater, region for region"

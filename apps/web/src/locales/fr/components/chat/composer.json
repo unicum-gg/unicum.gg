@@ -1,0 +1,12 @@
+{
+  "placeholder": "Poser une question sur un joueur, un clan ou un véhicule…",
+  "send": "Envoyer",
+  "stop": "Arrêter",
+  "web": "Web",
+  "web-hint": "Ce modèle peut effectuer des recherches sur le Web pour trouver ce que le site ne contient pas, comme les notes de mise à jour, les annonces et les événements.",
+  "free-locked": "L’utilisation gratuite est suspendue pour le moment. Elle revient automatiquement.",
+  "paid-locked": "Pour les supporters : devenez supporter ou achetez un pack d’utilisation ci-dessous.",
+  "web-locked": "La recherche Web est disponible avec Tireur et Commandant, les modèles des supporters.",
+  "free-locked-day": "Votre utilisation gratuite d’aujourd’hui est épuisée. Elle revient à minuit UTC.",
+  "free-locked-month": "Votre utilisation gratuite de ce mois est épuisée. Elle revient le 1er."
+}

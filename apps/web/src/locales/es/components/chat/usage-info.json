@@ -1,0 +1,9 @@
+{
+  "label": "Cómo funciona el uso",
+  "free": "{model} es gratuito para todas las cuentas con sesión iniciada: {limit} tokens al mes, renovados el {date}, y como máximo {daily} al día.",
+  "monthly": "Un compromiso mensual da como uso para {models} el {share}% de lo que genera después de las comisiones. También pueden buscar en la Web. Se renueva con cada pago, y lo que queda al renovarse no se puede llevar.",
+  "donation": "Una donación única da la misma parte como uso durante {days} días.",
+  "pack": "Un paquete de uso da como uso el {share}% de lo que genera, conservado durante {days} días y gastado solo cuando se agota el uso del mes.",
+  "mine-monthly": "Tu mes: {tokens} tokens ausentes, hasta {date}.",
+  "mine-pack": "Tus paquetes: {tokens} tokens, el primero caduca el {date}."
+}

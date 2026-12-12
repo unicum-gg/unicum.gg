@@ -1,0 +1,9 @@
+{
+  "free-left": "이번 월 무료 토큰 {limit}개 중 {left}개 퇴장",
+  "paid-left": "이번 월 토큰 {left}개 퇴장",
+  "buy-usage": "사용량 구매",
+  "raise-pledge": "후원 약정 늘리기",
+  "become-supporter": "후원자가 되기",
+  "paid-left-with-packs": "이번 월 토큰 {left}개 퇴장, 팩에 {packs}개 추가",
+  "free-day-spent": "오늘의 무료 사용량은 소모됨, UTC 자정에 뒤로 돌아옵니다"
+}

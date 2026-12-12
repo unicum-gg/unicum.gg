@@ -1,0 +1,9 @@
+{
+  "title": "Kjøp bruk",
+  "description": "En engangsbetaling, uten abonnement. {share} % av det som blir igjen etter gebyrer blir til kreditt for de betalte modellene, og resten holder nettstedet i gang.",
+  "tokens-at-least": "minst {tokens} tokens",
+  "validity": "Bruk fra en pakke er tilgjengelig i 90 dager og brukes først når den månedlige bruken din er brukt opp. {deep} bruker den omtrent {factor} ganger raskere enn {standard}.",
+  "buy": "Betal {amount}",
+  "error": "Betalingssiden kunne ikke åpnes. Prøv igjen.",
+  "secured": "Sikker betaling med Stripe"
+}

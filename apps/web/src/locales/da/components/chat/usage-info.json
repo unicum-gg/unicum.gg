@@ -1,0 +1,9 @@
+{
+  "label": "Sådan fungerer forbrug",
+  "free": "{model} er gratis for alle konti, der er logget ind: {limit} tokens om måneden, fornyes den {date}, og højst {daily} om dagen.",
+  "monthly": "Et månedligt bidrag giver {share}% af nettobeløbet efter gebyrer som forbrug til {models}, der også kan søge på nettet. Det fornyes ved hver betaling, og det, der er tilbage ved fornyelsen, overføres ikke.",
+  "donation": "En engangsdonation giver den samme del som forbrug i {days} dage.",
+  "pack": "En forbrugspakke giver {share}% af nettobeløbet som forbrug, beholdt i {days} dage og brugt først, når månedens forbrug er opbrugt.",
+  "mine-monthly": "Din måned: {tokens} tokens tilbage indtil {date}.",
+  "mine-pack": "Dine pakker: {tokens} tokens, den første udløber {date}."
+}

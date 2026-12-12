@@ -10,5 +10,7 @@
   "pick-an-amount-once": "选择金额或输入自定义金额，最低 €{min}。一次性付款，无需取消。",
   "secured-by-stripe-monthly": "由 Stripe 提供保障。随时取消。",
   "secured-by-stripe-once": "由 Stripe 提供保障。仅扣款一次，不会再次扣款。",
-  "support-with-monthly": "每月支援 {amount}"
+  "support-with-monthly": "每月支援 {amount}",
+  "assistant-usage-monthly": "每月在 {standard} 和 {deep} 上至少包含 {tokens} 个令牌，这些是 AI 助手的更强模型，此外还有免费的 {free}。",
+  "assistant-usage-once": "一个月内在 {standard} 和 {deep} 上至少包含 {tokens} 个令牌，这些是 AI 助手的更强模型，此外还有免费的 {free}。"
 }

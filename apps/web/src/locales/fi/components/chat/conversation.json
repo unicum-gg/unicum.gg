@@ -1,0 +1,13 @@
+{
+  "example-me": "Miten olen pelannut viimeisten 30 päivän aikana?",
+  "example-compare": "Vertaile ajoneuvoja IS-7 ja Object 260",
+  "example-top": "Ketkä ovat tämän kuukauden parhaat pelaajat?",
+  "example-wn8": "Mikä WN8 on ja miten se lasketaan?",
+  "error-busy": "Toisella välilehdellä kirjoitetaan jo vastausta. Odota sen valmistumista.",
+  "error-quota-exhausted": "Olet käyttänyt ilmaisen käyttösi. Se nollautuu ensi kuukauden alussa, tai voit ostaa käyttöä nyt.",
+  "error-insufficient-credit": "Krediittisi eivät riitä tähän kysymykseen. Osta käyttöä tai vaihda ilmaiseen malliin.",
+  "error-unavailable": "Avustaja ei ole juuri nyt saatavilla. Yritä uudelleen muutaman minuutin kuluttua.",
+  "error-not-logged-in": "Istuntosi päättyi. Kirjaudu uudelleen sisään.",
+  "error-generic": "Jokin meni pieleen. Yritä uudelleen.",
+  "error-quota-daily": "Olet käyttänyt tämän päivän ilmaisen käyttösi. Se tulee takaisin UTC-keskiyöllä. Ampuja ja Johtaja, tukijoiden mallit, eivät vaikutu tästä."
+}

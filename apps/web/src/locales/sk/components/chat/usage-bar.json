@@ -1,0 +1,9 @@
+{
+  "free-left": "Tento mesiac zostáva {left} z {limit} bezplatných žetonov",
+  "paid-left": "Tento mesiac zostáva {left} žetonov",
+  "buy-usage": "Kupi uporabo",
+  "raise-pledge": "Zvýšte svoju obljubu",
+  "become-supporter": "Postanite podpornik",
+  "paid-left-with-packs": "Tento mesiac zostáva {left} žetonov a ďalších {packs} v balíčkoch",
+  "free-day-spent": "Dnešná bezplatná poraba je vyčerpaná, obnoví sa o polnoci UTC"
+}

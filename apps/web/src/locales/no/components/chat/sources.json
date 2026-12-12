@@ -1,0 +1,15 @@
+{
+  "label": "Data lest for dette svaret",
+  "kind-player": "Spiller",
+  "kind-clan": "Klan",
+  "kind-tank": "Kampvogn",
+  "kind-map": "Kart",
+  "kind-glossary": "Ordlista",
+  "kind-leaderboard": "Resultatliste",
+  "kind-servers": "Servere",
+  "kind-search": "Søk",
+  "kind-other": "Nettstedets data",
+  "kind-page": "Side",
+  "kind-web-search": "Nettsøk",
+  "kind-web": "Nett"
+}

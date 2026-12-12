@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Ką norite sužinoti apie World of Tanks?",
+  "welcome-body": "Klauskite apie bet kurį žaidėją, klaną, tanką ar žemėlapį. Kiekvienas skaičius nuskaitomas iš tiesioginių {name} statistikos duomenų, pateikiant nuorodą į šaltinį.",
+  "disclaimer": "Atsakymus DI parengia iš svetainės duomenų, todėl juose gali būti klaidų. Patikrinkite rodiklius puslapiuose, į kuriuos pateiktos nuorodos. Žr. {privacy}.",
+  "privacy": "kaip tvarkomi jūsų pokalbiai",
+  "show-conversations": "Rodyti pokalbius",
+  "hide-conversations": "Slėpti pokalbius"
+}

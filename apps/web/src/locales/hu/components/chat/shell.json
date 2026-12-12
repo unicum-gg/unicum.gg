@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Mit szeretnél tudni a World of Tanksról?",
+  "welcome-body": "Kérdezz bármely játékosról, klánról, járműről vagy pályáról. Minden adatot {name} élő statisztikáiból olvas, egy hivatkozással arra, ahonnan származik.",
+  "disclaimer": "A válaszokat az AI a webhely adataiból írja, ezért tévesek lehetnek. Ellenőrizd az adatokat az általuk hivatkozott oldalakon. Lásd: {privacy}.",
+  "privacy": "hogyan kezeljük a beszélgetéseidet",
+  "show-conversations": "Beszélgetések megjelenítése",
+  "hide-conversations": "Beszélgetések elrejtése"
+}

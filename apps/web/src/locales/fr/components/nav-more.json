@@ -1,6 +1,10 @@
 {
   "label": "Plus",
   "items": {
+    "chat": {
+      "label": "Assistant IA",
+      "description": "Demandez quoi que ce soit, avec une réponse basée sur les données en direct du site"
+    },
     "tournaments": {
       "label": "Tournois",
       "description": "Tableaux, équipes et résultats, région par région"

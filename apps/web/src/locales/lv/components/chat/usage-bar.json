@@ -1,0 +1,9 @@
+{
+  "free-left": "Šomēnes atlikuši {left} no {limit} bezmaksas tokeniem",
+  "paid-left": "Šomēnes atlikuši {left} tokeni",
+  "buy-usage": "Iegādāties lietojumu",
+  "raise-pledge": "Palielināt savu ziedojuma solījumu",
+  "become-supporter": "Kļūt par atbalstītāju",
+  "paid-left-with-packs": "Šomēnes atlikuši {left} tokeni, kā arī pakās ir {packs}",
+  "free-day-spent": "Šodienas bezmaksas lietojums ir iztērēts, atpakaļ pusnaktī UTC"
+}

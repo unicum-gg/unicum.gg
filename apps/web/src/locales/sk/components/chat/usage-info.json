@@ -1,0 +1,9 @@
+{
+  "label": "Ako funguje poraba",
+  "free": "{model} je bezplatný pre každý prihlásený účet: {limit} žetonov mesačne, obnovených dňa {date}, a najviac {daily} za deň.",
+  "monthly": "Mesačná obljuba poskytuje {share}% z toho, čo po odpočítaní poplatkov prinesie, ako porabu pre {models}, ktoré dokážu aj vyhľadávať na webe. Obnovuje sa pri každom plačile a to, čo zostane pri obnovení, sa neprenáša.",
+  "donation": "Enkratna donacija poskytuje rovnaký podiel ako porabu na {days} dní.",
+  "pack": "Balíček poraby poskytuje {share}% z toho, čo po odpočítaní poplatkov prinesie, ako porabu uchovávanú {days} dní, ktorá sa začne míňať až po vyčerpaní mesačnej poraby.",
+  "mine-monthly": "Váš mesiac: zostáva {tokens} žetonov do {date}.",
+  "mine-pack": "Vaše balíčky: {tokens} žetonov, prvý vyprší {date}."
+}

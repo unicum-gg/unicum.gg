@@ -1,6 +1,10 @@
 {
   "label": "Daugiau",
   "items": {
+    "chat": {
+      "label": "DI asistentas",
+      "description": "Klauskite bet ko, atsakymai pateikiami iš tiesioginių svetainės duomenų"
+    },
     "tournaments": {
       "label": "Turnyrai",
       "description": "Lentelės, sudėtys ir rezultatai pagal regionus"

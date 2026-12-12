@@ -1,0 +1,15 @@
+{
+  "label": "Bu cevap için okunan veri",
+  "kind-player": "Oyuncu",
+  "kind-clan": "Klan",
+  "kind-tank": "Araç",
+  "kind-map": "Harita",
+  "kind-glossary": "Sözlük",
+  "kind-leaderboard": "Skor Tahtası",
+  "kind-servers": "Sunucular",
+  "kind-search": "Arama",
+  "kind-other": "Site verileri",
+  "kind-page": "Sayfa",
+  "kind-web-search": "Web araması",
+  "kind-web": "Web"
+}

@@ -1,0 +1,13 @@
+{
+  "example-me": "Paano ako naglalaro sa nakalipas na 30 araw?",
+  "example-compare": "Ihambing ang IS-7 at ang Object 260",
+  "example-top": "Sino ang pinakamahusay na mga manlalaro ngayong buwan?",
+  "example-wn8": "Ano ang WN8 at paano ito kinakalkula?",
+  "error-busy": "May sagot nang isinusulat sa isa pang tab. Hintaying matapos ito.",
+  "error-quota-exhausted": "Nagamit mo na ang iyong libreng allowance. Nire-reset ito sa simula ng susunod na buwan, o maaari kang bumili ng paggamit ngayon.",
+  "error-insufficient-credit": "Masyadong mababa ang iyong credit para sa tanong na ito. Bumili ng paggamit o lumipat sa modelong libre.",
+  "error-unavailable": "Hindi magagamit ang katulong ngayon. Subukan muli pagkalipas ng ilang minuto.",
+  "error-not-logged-in": "Natapos na ang iyong sesyon. Mag-sign in muli.",
+  "error-generic": "May nangyaring mali. Subukan muli.",
+  "error-quota-daily": "Nagamit mo na ang iyong libreng allowance ngayong araw. Bumabalik ito sa hatinggabi ng UTC. Hindi apektado ang Gunner at Komandante, mga modelo ng mga tagasuporta."
+}

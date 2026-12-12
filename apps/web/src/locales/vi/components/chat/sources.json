@@ -1,0 +1,15 @@
+{
+  "label": "Dữ liệu được đọc cho câu trả lời này",
+  "kind-player": "Người chơi",
+  "kind-clan": "Clan",
+  "kind-tank": "Xe",
+  "kind-map": "Bản đồ",
+  "kind-glossary": "Thuật ngữ",
+  "kind-leaderboard": "Bảng Xếp Hạng",
+  "kind-servers": "Máy chủ",
+  "kind-search": "Tìm kiếm",
+  "kind-other": "Dữ liệu trang web",
+  "kind-page": "Trang",
+  "kind-web-search": "Tìm kiếm trên Web",
+  "kind-web": "Web"
+}

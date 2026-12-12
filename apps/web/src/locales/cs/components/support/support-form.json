@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Vyberte částku nebo zadejte vlastní, od {min} €. Jednorázová platba, nic není třeba rušit.",
   "secured-by-stripe-monthly": "Platby zabezpečuje Stripe. Storno kdykoli.",
   "secured-by-stripe-once": "Platby zabezpečuje Stripe. Stržena bude pouze jednou.",
-  "support-with-monthly": "Podpořit částkou {amount}/měsíc"
+  "support-with-monthly": "Podpořit částkou {amount}/měsíc",
+  "assistant-usage-monthly": "Zahrnuje nejméně {tokens} tokenů měsíčně pro {standard} a {deep}, výkonnější modely AI asistenta, navíc k {free} zdarma.",
+  "assistant-usage-once": "Zahrnuje nejméně {tokens} tokenů pro {standard} a {deep}, výkonnější modely AI asistenta, na měsíc, navíc k {free} zdarma."
 }

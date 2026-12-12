@@ -1,0 +1,13 @@
+{
+  "example-me": "Tôi đã chơi như thế nào trong 30 ngày qua?",
+  "example-compare": "So sánh IS-7 và Object 260",
+  "example-top": "Ai là những người chơi tốt nhất trong tháng này?",
+  "example-wn8": "WN8 là gì và được tính như thế nào?",
+  "error-busy": "Một câu trả lời đã được viết ở tab khác. Hãy chờ câu trả lời đó hoàn tất.",
+  "error-quota-exhausted": "Bạn đã sử dụng hết hạn mức miễn phí. Hạn mức sẽ được đặt lại vào đầu tháng sau, hoặc bạn có thể mua lượt sử dụng ngay bây giờ.",
+  "error-insufficient-credit": "Tín dụng của bạn quá thấp cho câu hỏi này. Hãy mua lượt sử dụng hoặc chuyển sang mô hình miễn phí.",
+  "error-unavailable": "Trợ lý hiện không có sẵn. Hãy thử lại sau vài phút.",
+  "error-not-logged-in": "Phiên của bạn đã kết thúc. Hãy đăng nhập lại.",
+  "error-generic": "Đã xảy ra lỗi. Hãy thử lại.",
+  "error-quota-daily": "Bạn đã sử dụng hết hạn mức miễn phí hôm nay. Hạn mức sẽ quay lại vào nửa đêm UTC. Gunner và Commander, các mô hình dành cho người ủng hộ, không bị ảnh hưởng."
+}

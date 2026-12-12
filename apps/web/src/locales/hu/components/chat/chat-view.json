@@ -1,0 +1,9 @@
+{
+  "sign-in": "Jelentkezz be Wargaming-fiókkal",
+  "delete-confirm": "Törlöd ezt a beszélgetést?",
+  "not-found": "Ez a beszélgetés nem létezik, vagy törölték.",
+  "start-new": "Új beszélgetés indítása",
+  "free-logged": "A most válaszoló ingyenes modell a NVIDIA modellje, amely naplózza a promptokat. Ne írj személyes adatot.",
+  "guest-sign-in-title": "Jelentkezz be a válaszért",
+  "guest-sign-in-body": "Az asszisztens Wargaming-fiókkal ingyenes. A kérdésedet megőrizzük, és elküldjük, amint visszatérsz."
+}

@@ -1,0 +1,9 @@
+{
+  "label": "Cách thức hoạt động của lượt sử dụng",
+  "free": "{model} miễn phí cho mọi tài khoản đã đăng nhập: {limit} token mỗi tháng, được gia hạn vào {date}, và tối đa {daily} token mỗi ngày.",
+  "monthly": "Cam kết hàng tháng cung cấp {share}% số tiền thu được sau phí làm lượt sử dụng cho {models}, các mô hình này cũng có thể tìm kiếm trên Web. Cam kết được gia hạn sau mỗi lần thanh toán, và số lượt còn lại khi gia hạn không được chuyển sang kỳ sau.",
+  "donation": "Khoản quyên góp một lần cung cấp cùng tỷ lệ làm lượt sử dụng trong {days} ngày.",
+  "pack": "Gói lượt sử dụng cung cấp {share}% số tiền thu được sau phí làm lượt sử dụng, được giữ trong {days} ngày và chỉ được sử dụng khi lượt sử dụng trong tháng đã hết.",
+  "mine-monthly": "Tháng của bạn: còn {tokens} token, đến {date}.",
+  "mine-pack": "Các gói của bạn: {tokens} token, gói đầu tiên hết hạn vào {date}."
+}

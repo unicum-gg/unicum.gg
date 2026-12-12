@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Czego chcesz dowiedzieć się o World of Tanks?",
+  "welcome-body": "Zapytaj o dowolnego gracza, klan, pojazd lub mapę. Każda liczba jest odczytywana z aktualnych statystyk {name}, a odpowiedź zawiera link do źródła.",
+  "disclaimer": "Odpowiedzi są tworzone przez AI na podstawie danych witryny i mogą zawierać błędy, dlatego sprawdzaj statystyki na stronach, do których prowadzą linki. Zobacz {privacy}.",
+  "privacy": "jak przetwarzane są Twoje rozmowy",
+  "show-conversations": "Pokaż rozmowy",
+  "hide-conversations": "Ukryj rozmowy"
+}

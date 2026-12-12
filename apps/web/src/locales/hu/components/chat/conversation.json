@@ -1,0 +1,13 @@
+{
+  "example-me": "Hogyan játszottam az elmúlt 30 napban?",
+  "example-compare": "Hasonlítsd össze az IS-7-et és az Object 260-at",
+  "example-top": "Kik a legjobb játékosok ebben a hónapban?",
+  "example-wn8": "Mi az a WN8, és hogyan számítják ki?",
+  "error-busy": "Egy válasz már íródik egy másik lapon. Várd meg, amíg elkészül.",
+  "error-quota-exhausted": "Felhasználtad az ingyenes keretedet. A következő hónap elején visszaáll, vagy most is vásárolhatsz felhasználást.",
+  "error-insufficient-credit": "A kredited túl alacsony ehhez a kérdéshez. Vásárolj felhasználást, vagy válts az ingyenes modellre.",
+  "error-unavailable": "Az asszisztens jelenleg nem érhető el. Próbáld újra néhány perc múlva.",
+  "error-not-logged-in": "A munkameneted véget ért. Jelentkezz be újra.",
+  "error-generic": "Valami hiba történt. Próbáld újra.",
+  "error-quota-daily": "Felhasználtad a mai ingyenes keretedet. UTC szerint éjfélkor visszatér. A Lövész és a Parancsnok, a támogatók modelljei, nem érintettek."
+}

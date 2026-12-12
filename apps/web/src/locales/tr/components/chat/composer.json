@@ -1,0 +1,12 @@
+{
+  "placeholder": "Bir oyuncu, klan veya araç hakkında sorun…",
+  "send": "Gönder",
+  "stop": "Durdur",
+  "web": "Web",
+  "web-hint": "Bu model, sitenin tutmadığı bilgileri aramak için Web’de arama yapabilir: yama notları, duyurular, etkinlikler.",
+  "free-locked": "Ücretsiz kullanım şimdilik duraklatıldı. Kendiliğinden geri gelir.",
+  "paid-locked": "Destekçiler için: destekçi olun veya aşağıdan bir kullanım paketi satın alın.",
+  "web-locked": "Web araması, destekçilerin modelleri olan Nişancı ve Komutan ile birlikte gelir.",
+  "free-locked-day": "Bugünkü ücretsiz kullanım harcandı. UTC gece yarısında geri gelir.",
+  "free-locked-month": "Bu ayın ücretsiz kullanımı harcandı. Ayın 1’inde geri gelir."
+}

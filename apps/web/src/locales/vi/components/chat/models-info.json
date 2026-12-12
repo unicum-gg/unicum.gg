@@ -1,0 +1,7 @@
+{
+  "label": "Thông tin về các mô hình",
+  "intro": "Mỗi tên đại diện cho một mô hình mà chúng tôi đã chọn sau khi thử nghiệm mô hình đó với các câu hỏi thực tế về World of Tanks. Mô hình phía sau một tên có thể thay đổi khi có một mô hình tốt hơn.",
+  "free": "Miễn phí cho mọi tài khoản đã đăng nhập, có thể đọc toàn bộ trang web và dữ liệu của trang web nhưng không thể tìm kiếm trên Web. Hiện tại là {model}, với {fallback} làm phương án dự phòng khi mô hình này không có sẵn.",
+  "standard": "Dành cho người ủng hộ. Hiện tại là {model}. Cũng có thể tìm kiếm trên Web.",
+  "deep": "Dành cho người ủng hộ, với các câu hỏi khó hơn. Hiện tại là {model}. Cũng có thể tìm kiếm trên Web. Sử dụng hạn mức của bạn nhanh hơn khoảng {factor} lần."
+}

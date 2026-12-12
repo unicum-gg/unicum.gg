@@ -1,0 +1,9 @@
+{
+  "free-left": "{left} trong số {limit} token miễn phí của tháng này",
+  "paid-left": "{left} token còn lại trong tháng này",
+  "buy-usage": "Mua lượt sử dụng",
+  "raise-pledge": "Tăng mức cam kết",
+  "become-supporter": "Trở thành người ủng hộ",
+  "paid-left-with-packs": "{left} token còn lại trong tháng này, cộng thêm {packs} token trong các gói",
+  "free-day-spent": "Lượt sử dụng miễn phí hôm nay đã hết, quay lại lúc nửa đêm UTC"
+}

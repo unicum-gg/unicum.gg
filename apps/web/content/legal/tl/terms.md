@@ -1,64 +1,75 @@
 ---
 title: "Mga tuntunin ng paggamit at pagbabayad"
-description: "Mga tuntunin sa paggamit ng {name}, ng API nito at ng mod nito para sa laro, pati na rin ang mga kondisyon ng pagbabayad ng mga tagasuporta."
+description: "Ang mga patakaran sa paggamit ng {name}, ng API nito at ng game mod nito, pati ang mga tuntunin para sa mga bayad ng supporter."
 ---
 
 ## Tungkol sa mga tuntuning ito
 
-Pinamamahalaan ng mga tuntuning ito ang paggamit mo sa {name}, na inilathala ng {publisher} (tingnan ang [legal na abiso]({company-page})). Sa paggamit ng site, ng API nito, ng Discord bot nito o ng mod nito para sa laro, tinatanggap mo ang mga ito. Kung hindi, mangyaring huwag gamitin ang serbisyo.
+Pinamamahalaan ng mga tuntuning ito ang paggamit mo sa {name}, na inilalathala ng {publisher} (tingnan ang [legal na abiso]({company-page})). Sa paggamit ng site, ng API nito, ng Discord bot nito o ng game mod nito, tinatanggap mo ang mga ito. Kung hindi mo tinatanggap ang mga ito, huwag mong gamitin ang serbisyo.
 
 ## Ang serbisyo
 
-Naglalathala ang {name} ng mga libreng estadistika tungkol sa mga manlalaro, clan, sasakyan, mapa at server ng World of Tanks, na binuo mula sa datos na ginagawang pampubliko ng Wargaming sa pamamagitan ng opisyal nitong API, at mula sa mga laban na pinipiling ibahagi ng mga manlalaro sa [mod ng laro]({mod-page}).
+Naglalathala ang {name} ng mga libreng estadistika tungkol sa mga manlalaro, clan, sasakyan, mapa at server ng World of Tanks, na binuo mula sa datos na ginagawang pampubliko ng Wargaming sa pamamagitan ng opisyal nitong API, at mula sa mga laban na pinipiling ibahagi ng mga manlalaro gamit ang [game mod]({mod-page}).
 
-Ang {name} ay isang independiyenteng proyekto. **Hindi ito kaanib, inendorso o itinataguyod ng Wargaming**, at pagmamay-ari ng Wargaming.net ang World of Tanks at ang nilalaman nito.
+Ang {name} ay isang malayang proyekto. **Hindi ito kaanib, inendorso o itinataguyod ng Wargaming**, at pagmamay-ari ng Wargaming.net ang World of Tanks at ang nilalaman nito.
 
-Ibinibigay ang serbisyo nang libre, ayon sa kasalukuyang kalagayan nito, at maaari itong baguhin, pansamantalang ihinto o tuluyang itigil anumang oras. Ginagawa namin ang aming makakaya upang mapanatili itong tumpak at magagamit, ngunit hindi namin magagarantiya ang alinman sa mga ito.
+Ibinibigay ang serbisyo nang walang bayad, sa kasalukuyang anyo nito, at maaaring baguhin, pansamantalang ihinto o tuluyang itigil anumang oras. Ginagawa namin ang aming makakaya upang mapanatili itong tumpak at available, ngunit hindi namin magagarantiya ang alinman sa mga ito.
 
-## Datos mula sa Wargaming at mga manlalaro nito
+## Datos mula sa Wargaming at sa mga manlalaro nito
 
-Kinukuwenta ang mga ipinapakitang estadistika mula sa datos na ibinibigay ng Wargaming at maaaring hindi kumpleto, huli o mali. Ang mga rating at hinangong bilang ay mga pagtatantiya, hindi opisyal na resulta.
+Ang mga ipinapakitang estadistika ay kinakalkula mula sa datos na ibinibigay ng Wargaming at maaaring hindi kumpleto, huli o mali. Ang mga rating at hinangong bilang ay mga pagtatantiya, hindi mga opisyal na resulta.
 
-Ang mga palayaw, pangalan ng clan, tag, paglalarawan ng clan at anumang link na nilalaman ng mga ito ay isinulat ng mga manlalaro ng Wargaming at muling inilalathala ayon sa ibinibigay ng Wargaming. Hindi isinusulat, sinusuri o ineendorso ng {name} ang mga ito, at hindi ito mananagot sa sinasabi ng mga ito. Upang mag-ulat ng alinman sa mga ito, gamitin ang sariling mga tool sa pag-uulat ng Wargaming: anumang baguhin o alisin ng Wargaming ay ia-update rito sa susunod na pagbasa namin nito.
+Ang mga palayaw, pangalan ng clan, tag, paglalarawan ng clan at anumang link na naglalaman ang mga ito ay isinulat ng mga manlalaro ng Wargaming at muling inilalathala ayon sa ibinibigay ng Wargaming. Hindi isinusulat, sinusuri o ineendorso ng {name} ang mga ito, at hindi ito responsable sa nilalaman ng mga ito. Upang mag-ulat ng anuman sa mga ito, gamitin ang sariling mga tool sa pag-uulat ng Wargaming: anumang binago o inalis ng Wargaming ay ia-update rito sa susunod na pagbasa namin nito.
 
 ## Ang iyong account
 
-Nag-sign in ka gamit ang iyong Wargaming.net ID at ikaw ang responsable sa anumang ginagawa gamit ang iyong account. Maaari naming suspindihin o isara ang account na ginagamit upang abusuhin ang serbisyo, ang mga gumagamit nito o ang imprastraktura nito.
+Nagsa-sign in ka gamit ang iyong Wargaming.net ID at responsable ka sa anumang ginagawa gamit ang iyong account. Maaari naming suspindihin o isara ang account na ginagamit upang abusuhin ang serbisyo, ang mga gumagamit nito o ang imprastraktura nito.
 
-## Ang iyong inilalathala
+## Ang inilalathala mo
 
-Kapag nag-rate ka ng sasakyan o mapa, sumulat ng review o nagsumite ng video, ikaw pa rin ang may-akda nito at binibigyan mo ang {name} ng libre at pandaigdigang lisensiya upang ipakita ito sa site at sa mga integration nito habang inilalathala ito.
+Kapag nag-rate ka ng sasakyan o mapa, nagsulat ng review o nagsumite ng video, mananatili kang may-akda nito at binibigyan mo ang {name} ng libreng lisensyang pandaigdig upang ipakita ito sa site at sa mga integration nito habang inilalathala ito.
 
-Sumasang-ayon kang huwag maglathala ng anumang labag sa batas, mapanlait, mapoot, mapanlinlang o lumalabag sa mga karapatan ng iba. Minomoderate ang mga ambag: maaari naming tanggihan, i-edit o alisin ang alinman sa mga ito, at maaari mong bawiin ang iyo anumang oras.
+Sumasang-ayon kang huwag maglathala ng anumang labag sa batas, mapanlait, mapoot, mapanlinlang o lumalabag sa mga karapatan ng iba. Sinusuri ang mga kontribusyon: maaari naming tanggihan, i-edit o alisin ang alinman sa mga ito, at maaari mong bawiin ang iyo anumang oras.
 
-## API, bot at mod ng laro
+## API, bot at game mod
 
-Libreng gamitin ang pampublikong API, ang Discord bot at ang mod ng laro sa loob ng makatwirang mga limitasyon. Huwag mag-overload sa serbisyo, umiwas sa mga limitasyon nito sa rate o mag-scrape sa paraang nagpapahina sa serbisyo para sa iba. Maaari naming i-block ang anumang client na gumagawa nito.
+Libreng gamitin ang pampublikong API, ang Discord bot at ang game mod sa loob ng mga makatwirang limitasyon. Huwag mong i-overload ang serbisyo, lampasan ang mga limitasyon nito sa rate o i-scrape ito sa paraang nagpapahina sa serbisyo para sa iba. Maaari naming i-block ang anumang client na gumagawa nito.
 
-Ini-install ang mod ng laro sa sarili mong panganib. Binabasa lamang nito ang ipinapakita sa iyo ng game client at ipinapadala ito sa {name}, at sinusuri ang bawat bersiyon ng Wargaming bago ito lumitaw sa mod hub nito.
+Ini-install ang game mod sa sarili mong panganib. Binabasa lamang nito ang ipinapakita sa iyo ng game client at ipinapadala ito sa {name}, at sinusuri ng Wargaming ang bawat bersyon bago ito lumitaw sa mod hub nito.
 
-## Mga pagbabayad ng mga tagasuporta
+## Mga bayad ng supporter
 
-Pinopondohan ang {name} ng mga manlalaro nito. Sa [pahina ng suporta]({support-page}), maaari kang magbayad ng anumang halagang nais mo, alinman sa **isang beses** o **bawat buwan**, mula sa minimum na nakasaad doon. Ang mga presyo ay nasa euro at pinal na: walang idaragdag na VAT.
+Pinopondohan ng mga manlalaro nito ang {name}. Sa [pahina ng suporta]({support-page}), maaari kang magbayad ng anumang halagang gusto mo, alinman sa **isang beses** o **bawat buwan**, mula sa minimum na nakasaad doon. Ang mga presyo ay nasa euro at pinal na: walang idinadagdag na VAT.
 
-Ang buwanang ambag ay nagbibigay sa iyo ng badge ng tagasuporta sa iyong profile, papel na tagasuporta sa aming Discord server, puwesto sa talaan ng mga tagasuporta, at mga setting na para lamang sa mga tagasuporta. Wala nang iba pang bahagi ng site ang kailanman ikukulong sa likod nito. Ang isang beses na bayad ay ibinibilang sa talaan ng mga tagasuporta.
+Ang buwanang pangako ng bayad ay nagbibigay sa iyo ng badge ng supporter sa iyong profile, role ng supporter sa aming Discord server, puwesto sa board ng mga supporter, mga setting na para lamang sa mga supporter, at paggamit ng mga bayad na modelo ng AI assistant (tingnan sa ibaba). Nananatiling libre para sa lahat ang bawat pahina at bawat estadistika. Ang isang beses na bayad ay binibilang para sa board ng mga supporter at nagbibigay ng isang buwang paggamit ng assistant.
 
-Pinoproseso ng Stripe ang mga pagbabayad. Awtomatikong nire-renew bawat buwan ang buwanang ambag hanggang kanselahin mo ito, na maaari mong gawin anumang oras mula sa mga setting ng iyong account gamit ang “Manage subscription”. Mananatili itong aktibo hanggang sa katapusan ng buwang nabayaran na, at hindi na muling sisingilin.
+Pinoproseso ng Stripe ang mga bayad. Awtomatikong nire-renew bawat buwan ang buwanang pangako ng bayad hanggang sa kanselahin mo ito, na maaari mong gawin anumang oras mula sa mga setting ng iyong account gamit ang “Manage subscription”. Mananatili itong aktibo hanggang sa katapusan ng buwang nabayaran na, at hindi na muling sisingilin.
 
-**Karapatang umatras.** Mayroon kang 14 na araw mula sa iyong unang pagbabayad upang magbago ng isip, nang hindi kailangang magbigay ng dahilan. Sumulat sa amin sa [{email}](mailto:{email}) sa loob ng panahong iyon at ibabalik nang buo ang bayad, gamit ang parehong paraan, sa loob ng 14 na araw mula sa iyong kahilingan.
+**Karapatang umatras.** Mayroon kang 14 na araw mula sa una mong bayad upang magbago ng isip, nang hindi kailangang magbigay ng dahilan. Sumulat sa [{email}](mailto:{email}) sa loob ng panahong iyon at ibabalik nang buo ang bayad, sa parehong paraan, sa loob ng 14 na araw mula sa iyong kahilingan.
 
-**Mga alitan.** Kung may mangyaring problema sa isang pagbabayad, sumulat muna sa amin. Kung hindi namin ito maresolba nang magkasama, maaari mo itong isangguni nang libre sa isang tagapamagitan para sa mga mamimili, gaya ng nakasaad sa [legal na abiso]({company-page}).
+**Mga hindi pagkakaunawaan.** Kung may maging problema sa isang bayad, sumulat muna sa amin. Kung hindi namin ito maresolba nang magkasama, maaari mong isangguni ito nang walang bayad sa isang tagapamagitan para sa mga consumer, ayon sa nakasaad sa [legal na abiso]({company-page}).
 
-## Intelektuwal na ari-arian
+## Paggamit sa AI assistant
 
-Sa amin ang disenyo, mga teksto at code ng {name}. Ang code ay open source sa ilalim ng GNU Affero General Public License v3, at nalalapat ang mga tuntunin nito sa sinumang muling gagamit nito. Pagmamay-ari ng Wargaming.net ang nilalaman ng World of Tanks.
+Ang [assistant]({chat-page}) ay available sa bawat account na naka-sign in. Binibilang ang paggamit nito sa mga token, at ipinapakita sa pahina ng assistant ang bawat allowance sa ibaba, kasama ang petsa kung kailan ito nire-renew o nag-e-expire.
+
+- **Scout**, ang libreng modelo, ay may libreng allowance bawat buwan sa kalendaryo, na nire-renew sa unang araw ng buwan (UTC), at mas maliit na pang-araw-araw na limitasyon na nire-renew sa hatinggabi (UTC).
+- **Ang buwanang pangako ng bayad** ay nagbibigay bawat buwan ng paggamit ng mga bayad na modelo (Gunner at Commander, na maaari ring maghanap sa web) na nagkakahalaga ng isang-kapat ng netong halaga ng pangako matapos ibawas ang mga bayad sa pagproseso. Gumagamit ang paghahanap sa web ng bahagi ng paggamit na iyon, tulad ng iba pang bahagi ng isang sagot. Nire-renew ito sa bawat buwanang bayad, at **ang natitira sa panahon ng renewal ay hindi naililipat** sa susunod na buwan. Humigit-kumulang dalawampung beses na mas mabilis itong gamitin ng Commander kaysa sa Gunner.
+- **Ang isang beses na donasyon** ay nagbibigay ng kaparehong bahagi para sa paggamit na katumbas ng isang buwan.
+- **Ang usage pack** ay isang isang-beses na bayad na ginagawa mula sa pahina ng assistant. Kalahati ng netong halaga nito matapos ibawas ang mga bayad sa pagproseso ay nagiging paggamit ng mga bayad na modelo, pinananatili sa loob ng 90 araw at ginagastos lamang kapag naubos na ang paggamit para sa buwan.
+
+Walang halagang cash ang paggamit, hindi ito maaaring ilipat o ipagpalit, at nagtatapos ito kapag nag-expire o kapag na-refund ang bayad na nagkaloob nito. Maaaring magbago ang modelong nasa likod ng bawat pangalan kapag may lumabas na mas mahusay na mga modelo.
+
+## Intelektuwal na pag-aari
+
+Pag-aari namin ang disenyo, mga teksto at code ng {name}. Open source ang code sa ilalim ng GNU Affero General Public License v3, at nalalapat ang mga tuntunin nito sa sinumang muling gagamit nito. Pag-aari ng Wargaming.net ang nilalaman ng World of Tanks.
 
 ## Pananagutan
 
-Hindi mananagot ang {name} para sa hindi tuwirang pinsala, sa mga desisyong ginawa batay sa mga estadistika nito, o sa mga pagkaantala o paghinto ng serbisyo. Walang anuman sa mga tuntuning ito ang naglilimita sa mga karapatang ibinibigay sa iyo ng batas sa proteksiyon ng mamimili ng France.
+Hindi mananagot ang {name} para sa hindi tuwirang pinsala, para sa mga desisyong ginawa batay sa mga estadistika nito, o para sa mga pagkaantala ng serbisyo. Walang anuman sa mga tuntuning ito ang naglilimita sa mga karapatang ibinibigay sa iyo ng batas sa consumer ng France.
 
 ## Mga pagbabago at naaangkop na batas
 
-Maaaring magbago ang mga tuntuning ito. Ipinapakita ng petsa sa itaas ng pahina kung kailan huling binago ang mga ito, at nangangahulugan ang patuloy na paggamit sa serbisyo na tinatanggap mo ang kasalukuyang bersiyon.
+Maaaring magbago ang mga tuntuning ito. Nakasaad sa itaas ng pahina ang petsa kung kailan huling binago ang mga ito, at nangangahulugan ang patuloy na paggamit ng serbisyo na tinatanggap mo ang kasalukuyang bersyon.
 
-Pinamamahalaan ng batas ng France ang mga tuntuning ito. Ang anumang alitang hindi maresolba nang maayos ay ihaharap sa mga karampatang hukuman ng France, nang hindi naaapektuhan ang mga karapatan ng mga mamimili na magsampa ng kaso sa mga hukuman ng sarili nilang bansa.
+Ang mga tuntuning ito ay pinamamahalaan ng batas ng France. Anumang hindi pagkakaunawaan na hindi maresolba nang maayos ay ihaharap sa mga karampatang hukuman ng France, nang hindi naaapektuhan ang mga karapatang mayroon ang mga consumer na magsampa ng kaso sa mga hukuman ng sarili nilang bansa.

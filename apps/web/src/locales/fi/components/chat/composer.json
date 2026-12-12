@@ -1,0 +1,12 @@
+{
+  "placeholder": "Kysy pelaajasta, klaanista tai ajoneuvosta…",
+  "send": "Lähetä",
+  "stop": "Pysäytä",
+  "web": "Verkko",
+  "web-hint": "Tämä malli voi hakea verkosta tietoja, joita sivustolla ei ole, kuten päivitystiedotteita, ilmoituksia ja tapahtumia.",
+  "free-locked": "Ilmainen käyttö on tällä hetkellä keskeytetty. Se tulee takaisin itsestään.",
+  "paid-locked": "Tukijoille, ryhdy tukijaksi tai osta käyttöpaketti alta.",
+  "web-locked": "Verkkohaku kuuluu Ampuja- ja Johtaja-malleihin, jotka ovat tukijoiden malleja.",
+  "free-locked-day": "Tämän päivän ilmainen käyttö on käytetty. Se tulee takaisin UTC-keskiyöllä.",
+  "free-locked-month": "Tämän kuukauden ilmainen käyttö on käytetty. Se tulee takaisin kuukauden 1. päivänä."
+}

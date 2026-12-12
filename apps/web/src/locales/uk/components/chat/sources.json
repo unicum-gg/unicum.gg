@@ -1,0 +1,15 @@
+{
+  "label": "Дані, прочитані для цієї відповіді",
+  "kind-player": "Гравець",
+  "kind-clan": "Клан",
+  "kind-tank": "Техніка",
+  "kind-map": "Мапа",
+  "kind-glossary": "Глосарій",
+  "kind-leaderboard": "Таблиця лідерів",
+  "kind-servers": "Сервери",
+  "kind-search": "Пошук",
+  "kind-other": "Дані сайту",
+  "kind-page": "Сторінка",
+  "kind-web-search": "Вебпошук",
+  "kind-web": "Веб"
+}

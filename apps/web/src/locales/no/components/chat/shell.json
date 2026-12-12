@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Hva vil du vite om World of Tanks?",
+  "welcome-body": "Spør om en spiller, klan, kampvogn eller kart. Alle tallene er lest fra den direkte statistikken til {name}, med en lenke til hvor dataene kommer fra.",
+  "disclaimer": "Svarene er skrevet av AI fra dataene på nettstedet og kan være feil, så sjekk tallene på sidene de lenker til. Se {privacy}.",
+  "privacy": "hvordan samtalene dine behandles",
+  "show-conversations": "Vis samtaler",
+  "hide-conversations": "Skjul samtaler"
+}

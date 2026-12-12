@@ -1,6 +1,10 @@
 {
   "label": "Higit pa",
   "items": {
+    "chat": {
+      "label": "Katulong na AI",
+      "description": "Magtanong ng kahit ano, sasagutin mula sa live na mga datos ng website"
+    },
     "tournaments": {
       "label": "Mga torneo",
       "description": "Mga bracket, roster at resulta, bawat rehiyon"

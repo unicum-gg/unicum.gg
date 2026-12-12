@@ -1,0 +1,13 @@
+{
+  "example-me": "Cum am jucat în ultimele 30 de zile?",
+  "example-compare": "Compară IS-7 și Object 260",
+  "example-top": "Cine sunt cei mai buni jucători din această lună?",
+  "example-wn8": "Ce este WN8 și cum se calculează?",
+  "error-busy": "Un răspuns este deja scris într-o altă filă. Așteaptă să se termine.",
+  "error-quota-exhausted": "Ai folosit limita de utilizare gratuită. Se resetează la începutul lunii viitoare sau poți cumpăra utilizare acum.",
+  "error-insufficient-credit": "Creditul tău este prea mic pentru această întrebare. Cumpără utilizare sau schimbă la modelul gratuit.",
+  "error-unavailable": "Asistentul nu este disponibil momentan. Încearcă din nou peste câteva minute.",
+  "error-not-logged-in": "Sesiunea ta s-a încheiat. Conectează-te din nou.",
+  "error-generic": "Ceva nu a mers bine. Încearcă din nou.",
+  "error-quota-daily": "Ai folosit limita de utilizare gratuită de astăzi. Revine la miezul nopții UTC. Țintaș și Comandant, modelele susținătorilor, nu sunt afectate."
+}

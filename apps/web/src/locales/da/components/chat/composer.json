@@ -1,0 +1,12 @@
+{
+  "placeholder": "Spørg om en spiller, en klan eller et køretøj…",
+  "send": "Send",
+  "stop": "Stop",
+  "web": "Web",
+  "web-hint": "Denne model kan søge på nettet efter det, webstedet ikke indeholder: patchnoter, meddelelser og begivenheder.",
+  "free-locked": "Det gratis forbrug er sat på pause lige nu. Det kommer tilbage af sig selv.",
+  "paid-locked": "For bidragydere: bliv bidragyder, eller køb en forbrugspakke nedenfor.",
+  "web-locked": "Websøgning følger med Skytte og Kommandør, modellerne til bidragydere.",
+  "free-locked-day": "Dagens gratis forbrug er brugt. Det kommer tilbage ved midnat UTC.",
+  "free-locked-month": "Denne måneds gratis forbrug er brugt. Det kommer tilbage den 1."
+}

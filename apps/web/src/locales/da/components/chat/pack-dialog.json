@@ -1,0 +1,9 @@
+{
+  "title": "Køb forbrug",
+  "description": "En engangsbetaling, intet abonnement. {share}% af det, den indbringer efter gebyrer, bliver til kredit til de betalte modeller, og resten holder webstedet kørende.",
+  "tokens-at-least": "mindst {tokens} tokens",
+  "validity": "Forbrug fra en pakke forbliver tilgængeligt i 90 dage og bruges først, når dit månedlige forbrug er opbrugt. {deep} bruger det omkring {factor} gange hurtigere end {standard}.",
+  "buy": "Betal {amount}",
+  "error": "Betalingssiden kunne ikke åbnes. Prøv igen.",
+  "secured": "Sikker betaling med Stripe"
+}

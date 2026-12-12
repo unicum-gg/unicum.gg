@@ -1,0 +1,7 @@
+{
+  "label": "O modelima",
+  "intro": "Svako ime označava model koji smo odabrali nakon testiranja na stvarnim pitanjima o igri World of Tanks. Model iza imena može se promijeniti kada se pojavi bolji.",
+  "free": "Besplatno za svaki prijavljeni račun, čita cijelo web-mjesto i njegove podatke, ali ne i Web. Trenutačno je to {model}, a {fallback} služi kao zamjena kada nije dostupan.",
+  "standard": "Za podržavatelje. Trenutačno je to {model}. Može pretraživati i Web.",
+  "deep": "Za podržavatelje i zahtjevnija pitanja. Trenutni model je {model}. Može i pretraživati Web. Tvoju potrošnju koristi oko {factor} puta brže."
+}

@@ -1,0 +1,7 @@
+{
+  "label": "Acerca de los modelos",
+  "intro": "Cada nombre representa un modelo que elegimos después de probarlo con preguntas reales de World of Tanks. El modelo que hay detrás de un nombre puede cambiar cuando aparece uno mejor.",
+  "free": "Gratis para toda cuenta con la sesión iniciada, con un modelo que ha leído todo el sitio y sus datos, pero no la Web. Actualmente {model}, con {fallback} como alternativa cuando no está disponible.",
+  "standard": "Para colaboradores. Actualmente {model}. También puede buscar en la Web.",
+  "deep": "Para colaboradores, para preguntas más difíciles. Actualmente {model}. También puede buscar en la Web. Consume tu asignación unas {factor} veces más rápido."
+}

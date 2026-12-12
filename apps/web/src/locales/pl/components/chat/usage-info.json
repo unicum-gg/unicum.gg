@@ -1,0 +1,9 @@
+{
+  "label": "Jak działa wykorzystanie",
+  "free": "{model} jest bezpłatny dla każdego zalogowanego konta: {limit} tokenów miesięcznie, odnawianych {date}, maksymalnie {daily} dziennie.",
+  "monthly": "Miesięczne zobowiązanie przekazuje {share}% wpływów po odliczeniu opłat jako wykorzystanie dla {models}, które mogą również korzystać z wyszukiwania w sieci. Jest odnawiane przy każdej płatności, a niewykorzystana część nie przechodzi na kolejny okres.",
+  "donation": "Jednorazowa darowizna zapewnia taki sam udział w wykorzystaniu przez {days} dni.",
+  "pack": "Pakiet wykorzystania zapewnia {share}% wpływów po odliczeniu opłat jako wykorzystanie, zachowane przez {days} dni i zużywane dopiero po wyczerpaniu miesięcznego limitu.",
+  "mine-monthly": "Twój miesiąc: pozostało {tokens} tokenów do {date}.",
+  "mine-pack": "Twoje pakiety: {tokens} tokenów, pierwszy wygasa {date}."
+}

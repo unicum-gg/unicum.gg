@@ -1,0 +1,12 @@
+{
+  "placeholder": "Zeptejte se na hráče, klan, vozidlo…",
+  "send": "Odeslat",
+  "stop": "Zastavit",
+  "web": "Web",
+  "web-hint": "Tento model může hledat na webu to, co web neobsahuje: poznámky k aktualizacím, oznámení a události.",
+  "free-locked": "Bezplatné využití je nyní pozastaveno. Samo se vrátí.",
+  "paid-locked": "Pro podporovatele: staňte se jím nebo si níže kupte balíček využití.",
+  "web-locked": "Vyhledávání na webu je součástí modelů Střelec a Velitel pro podporovatele.",
+  "free-locked-day": "Dnešní bezplatné využití je utraceno. Vrátí se o půlnoci UTC.",
+  "free-locked-month": "Bezplatné využití pro tento měsíc je utraceno. Vrátí se 1."
+}

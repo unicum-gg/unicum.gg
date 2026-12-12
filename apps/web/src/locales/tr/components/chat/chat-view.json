@@ -1,0 +1,9 @@
+{
+  "sign-in": "Wargaming ile giriş yap",
+  "delete-confirm": "Bu konuşma silinsin mi?",
+  "not-found": "Bu konuşma mevcut değil veya silindi.",
+  "start-new": "Yeni bir konuşma başlat",
+  "free-logged": "Şu anda yanıt veren ücretsiz model NVIDIA’ya ait ve soruları kaydediyor. Kişisel hiçbir şey yazmayın.",
+  "guest-sign-in-title": "Yanıtı almak için giriş yapın",
+  "guest-sign-in-body": "Asistan, Wargaming hesabıyla ücretsizdir. Sorunuz korunur ve geri döndüğünüzde gönderilir."
+}

@@ -1,0 +1,9 @@
+{
+  "free-left": "Questo mese restano {left} token gratuiti su {limit}",
+  "paid-left": "Questo mese restano {left} token",
+  "buy-usage": "Acquista utilizzo",
+  "raise-pledge": "Aumenta il tuo contributo",
+  "become-supporter": "Diventa un sostenitore",
+  "paid-left-with-packs": "Questo mese restano {left} token, più {packs} nei pacchetti",
+  "free-day-spent": "L’utilizzo gratuito di oggi è esaurito, torna disponibile a mezzanotte UTC"
+}

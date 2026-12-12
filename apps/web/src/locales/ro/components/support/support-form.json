@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Alege o sumă sau introdu propria sumă, începând de la {min} €. O singură plată, nimic de anulat.",
   "secured-by-stripe-monthly": "Protejat de Stripe. Poți anula oricând.",
   "secured-by-stripe-once": "Protejat de Stripe. Se debitează o singură dată, niciodată din nou.",
-  "support-with-monthly": "Susține cu {amount}/lună"
+  "support-with-monthly": "Susține cu {amount}/lună",
+  "assistant-usage-monthly": "Include cel puțin {tokens} tokenuri pe lună pentru {standard} și {deep}, modelele mai puternice ale Asistentului AI, pe lângă {free}, modelul gratuit.",
+  "assistant-usage-once": "Include cel puțin {tokens} tokenuri pentru {standard} și {deep}, modelele mai puternice ale Asistentului AI, timp de o lună, pe lângă {free}, modelul gratuit."
 }

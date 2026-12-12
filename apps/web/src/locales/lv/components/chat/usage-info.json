@@ -1,0 +1,9 @@
+{
+  "label": "Kā darbojas lietojums",
+  "free": "{model} ir bezmaksas katram kontam, kurā lietotājs ir pieteicies: {limit} tokeni mēnesī, atjaunoti {date}, un ne vairāk kā {daily} dienā.",
+  "monthly": "Ikmēneša ziedojuma solījums sniedz {share}% no summas, kas paliek pēc komisijām, kā lietojumu {models}, kuri var arī meklēt tīmeklī. Tas tiek atjaunots ar katru maksājumu, un atjaunošanas brīdī atlikušais lietojums netiek pārnests.",
+  "donation": "Vienreizējs ziedojums sniedz tādu pašu daļu kā lietojumu {days} dienām.",
+  "pack": "Lietojuma paka sniedz {share}% no summas, kas paliek pēc komisijām, kā lietojumu, kas saglabāts {days} dienas un tiek iztērēts tikai pēc mēneša lietojuma beigām.",
+  "mine-monthly": "Jūsu mēnesis: atlikuši {tokens} tokeni līdz {date}.",
+  "mine-pack": "Jūsu pakas: {tokens} tokeni, pirmajai derīguma termiņš beidzas {date}."
+}

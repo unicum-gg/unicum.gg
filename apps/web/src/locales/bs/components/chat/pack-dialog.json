@@ -1,0 +1,9 @@
+{
+  "title": "Kupi korištenje",
+  "description": "Jednokratno plaćanje, bez pretplate. Udio od {share}% neto prihoda nakon naknada postaje kredit za plaćene modele, a ostatak održava stranicu u toku.",
+  "tokens-at-least": "najmanje {tokens} tokena",
+  "validity": "Korištenje iz paketa ostaje dostupno 90 dana i troši se tek kada potrošite mjesečno korištenje. {deep} ga koristi oko {factor} puta brže od modela {standard}.",
+  "buy": "Plati {amount}",
+  "error": "Stranica za plaćanje nije mogla biti otvorena. Pokušajte ponovo.",
+  "secured": "Sigurno plaćanje putem Stripea"
+}

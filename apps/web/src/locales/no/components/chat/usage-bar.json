@@ -1,0 +1,9 @@
+{
+  "free-left": "{left} av {limit} gratis tokens forlatt denne måneden",
+  "paid-left": "{left} tokens forlatt denne måneden",
+  "buy-usage": "Kjøp bruk",
+  "raise-pledge": "Øk løftet ditt",
+  "become-supporter": "Bli støttespiller",
+  "paid-left-with-packs": "{left} tokens forlatt denne måneden, pluss {packs} i pakker",
+  "free-day-spent": "Dagens gratis bruk er brukt opp, tilbake ved midnatt UTC"
+}

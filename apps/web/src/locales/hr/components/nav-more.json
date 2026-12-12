@@ -1,6 +1,10 @@
 {
   "label": "Više",
   "items": {
+    "chat": {
+      "label": "AI asistent",
+      "description": "Pitaj bilo što, odgovor se temelji na podacima web-mjesta uživo"
+    },
     "tournaments": {
       "label": "Turniri",
       "description": "Ždrijebovi, sastavi i rezultati po regijama"

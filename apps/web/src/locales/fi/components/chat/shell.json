@@ -1,0 +1,8 @@
+{
+  "welcome-title": "Mitä haluat tietää World of Tanksista?",
+  "welcome-body": "Kysy mistä tahansa pelaajasta, klaanista, ajoneuvosta tai kartasta. Jokainen luku on luettu {name}:n live-tilastoista, ja mukana on linkki lähteeseen.",
+  "disclaimer": "Vastaukset kirjoittaa tekoäly sivuston tietojen perusteella, ja ne voivat olla väärin, joten tarkista luvut linkitetyiltä sivuilta. Katso {privacy}.",
+  "privacy": "miten keskustelujasi käsitellään",
+  "show-conversations": "Näytä keskustelut",
+  "hide-conversations": "Piilota keskustelut"
+}

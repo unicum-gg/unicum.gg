@@ -1,6 +1,10 @@
 {
   "label": "Továbbiak",
   "items": {
+    "chat": {
+      "label": "AI-asszisztens",
+      "description": "Kérdezz bármit, a válasz a webhely élő adataiból érkezik"
+    },
     "tournaments": {
       "label": "Tornák",
       "description": "Ágak, keretek és eredmények régiónként"

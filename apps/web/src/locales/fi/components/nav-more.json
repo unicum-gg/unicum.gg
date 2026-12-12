@@ -1,6 +1,10 @@
 {
   "label": "Lisää",
   "items": {
+    "chat": {
+      "label": "AI-avustaja",
+      "description": "Kysy mitä tahansa, vastaukset sivuston live-tietojen perusteella"
+    },
     "tournaments": {
       "label": "Turnaukset",
       "description": "Kaaviot, kokoonpanot ja tulokset alueittain"

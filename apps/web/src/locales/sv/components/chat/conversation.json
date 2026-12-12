@@ -1,0 +1,13 @@
+{
+  "example-me": "Hur har jag spelat under de senaste 30 dagarna?",
+  "example-compare": "Jämför IS-7 och Object 260",
+  "example-top": "Vilka är de bästa spelarna den här månaden?",
+  "example-wn8": "Vad är WN8 och hur beräknas det?",
+  "error-busy": "Ett svar skrivs redan i en annan flik. Vänta tills det är klart.",
+  "error-quota-exhausted": "Du har använt din gratis tilldelning. Den återställs i början av nästa månad, eller så kan du köpa användning nu.",
+  "error-insufficient-credit": "Ditt saldo är för lågt för den här frågan. Köp användning eller byt till den gratis modellen.",
+  "error-unavailable": "Assistenten är inte tillgänglig just nu. Försök igen om några minuter.",
+  "error-not-logged-in": "Din session har avslutats. Logga in igen.",
+  "error-generic": "Något gick fel. Försök igen.",
+  "error-quota-daily": "Du har använt dagens gratis tilldelning. Den kommer tillbaka vid midnatt UTC. Skytt och Befälhavare, supporters modeller, påverkas inte."
+}

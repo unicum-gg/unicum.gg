@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Chọn số tiền hoặc nhập số tiền của riêng bạn, từ €{min}. Thanh toán một lần, không có gì cần hủy bỏ.",
   "secured-by-stripe-monthly": "Được Stripe bảo mật. Hủy bỏ bất cứ lúc nào.",
   "secured-by-stripe-once": "Được Stripe bảo mật. Chỉ tính phí một lần, không bao giờ tính lại.",
-  "support-with-monthly": "Hỗ trợ với {amount}/tháng"
+  "support-with-monthly": "Hỗ trợ với {amount}/tháng",
+  "assistant-usage-monthly": "Bao gồm ít nhất {tokens} token mỗi tháng trên {standard} và {deep}, các mô hình mạnh hơn của Trợ lý AI, bổ sung cho {free} miễn phí.",
+  "assistant-usage-once": "Bao gồm ít nhất {tokens} token trên {standard} và {deep}, các mô hình mạnh hơn của Trợ lý AI, trong một tháng, bổ sung cho {free} miễn phí."
 }

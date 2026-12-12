@@ -1,0 +1,8 @@
+{
+  "welcome-title": "你想了解 World of Tanks 的什么内容？",
+  "welcome-body": "可以询问任何玩家、军团、车辆或地图。每个数值都读取自{name}的直播统计数据，并附有指向数据来源的链接。",
+  "disclaimer": "回答由 AI 根据网站数据生成，可能存在错误，请在链接指向的页面上核对数值。查看{privacy}。",
+  "privacy": "你的对话如何处理",
+  "show-conversations": "显示对话",
+  "hide-conversations": "隐藏对话"
+}

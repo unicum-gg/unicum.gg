@@ -1,0 +1,12 @@
+{
+  "placeholder": "Pitaj o igraču, klanu ili vozilu…",
+  "send": "Pošalji",
+  "stop": "Zaustavi",
+  "web": "Web",
+  "web-hint": "Ovaj model može pretraživati Web za ono što stranica ne sadrži: bilješke o zakrpama, objave i događaje.",
+  "free-locked": "Besplatno korištenje je trenutno pauzirano. Samo dolazi nazad.",
+  "paid-locked": "Za podržavaoce: postani podržavalac ili kupi paket korištenja ispod.",
+  "web-locked": "Pretraga Weba dolazi uz Komandanta i Nišandžiju, modele podržavalaca.",
+  "free-locked-day": "Današnje besplatno korištenje je potrošeno. Dolazi nazad u ponoć po UTC-u.",
+  "free-locked-month": "Besplatno korištenje za ovaj mjesec je potrošeno. Dolazi nazad 1. u mjesecu."
+}

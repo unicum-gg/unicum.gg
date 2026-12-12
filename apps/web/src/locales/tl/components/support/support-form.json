@@ -10,5 +10,7 @@
   "pick-an-amount-once": "Pumili ng halaga o ilagay ang sarili mong halaga, mula €{min}. Isang bayad lang, walang kailangang kanselahin.",
   "secured-by-stripe-monthly": "Pinoprotektahan ng Stripe. Kanselahin anumang oras.",
   "secured-by-stripe-once": "Pinoprotektahan ng Stripe. Isang beses lang sisingilin, hindi kailanman muli.",
-  "support-with-monthly": "Suporta na {amount}/buwan"
+  "support-with-monthly": "Suporta na {amount}/buwan",
+  "assistant-usage-monthly": "Kasama ang hindi bababa sa {tokens} mga token bawat buwan sa {standard} at {deep}, ang mas mahuhusay na modelo ng Katulong na AI, bukod pa sa libreng {free}.",
+  "assistant-usage-once": "Kasama ang hindi bababa sa {tokens} mga token sa {standard} at {deep}, ang mas mahuhusay na modelo ng Katulong na AI, para sa isang buwan, bukod pa sa libreng {free}."
 }
