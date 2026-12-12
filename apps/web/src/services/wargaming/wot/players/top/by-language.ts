@@ -23,6 +23,11 @@ export type TopPlayerByLanguageResult = {
    * Present on the lifetime boards only.
    */
   wnx_30d?: number | null;
+  /** The ranked metric and its value, as `GET /{region}/players/top` names
+   * them on the wire (core carries the value as `wnx` whatever the metric).
+   * Absent until the route adds them. */
+  metric?: RatingMetric;
+  rating?: number | null;
   /** The battles behind `wnx_30d`. */
   battles_30d?: number | null;
   languages: string[];

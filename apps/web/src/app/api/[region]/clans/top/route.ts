@@ -1,5 +1,6 @@
 import { ratingMetricFromCookie } from "@unicum.gg/shared";
 import { jsonResponse } from "@/services/openapi/json-response";
+import { withRating } from "@/services/openapi/rating-fields";
 import * as S from "@/services/openapi/schemas";
 import {
   getTopClansByMetric,
@@ -72,7 +73,7 @@ async function GET__perf(
         period,
       );
       return jsonResponse(TopClansResponse, {
-        results: await attachClanBadges(region, results),
+        results: withRating(await attachClanBadges(region, results), metric, "avg_wnx"),
         computed_at: computedAt?.toISOString() ?? null,
       });
     }
@@ -83,7 +84,7 @@ async function GET__perf(
       limit,
     );
     return jsonResponse(TopClansResponse, {
-      results: await attachClanBadges(region, results),
+      results: withRating(await attachClanBadges(region, results), metric, "avg_wnx"),
       computed_at: computedAt?.toISOString() ?? null,
     });
   } catch (err) {

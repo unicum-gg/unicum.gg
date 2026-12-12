@@ -12,6 +12,7 @@ import { attachPlayerBadges } from "@/services/players/attach-badges";
 import { isRegion } from "@unicum.gg/wargaming";
 import { TopPlayersResponse } from "./schema.api";
 import { measured } from "@/services/perf";
+import { withRating } from "@/services/openapi/rating-fields";
 
 /**
  * Top players
@@ -91,7 +92,7 @@ async function GET__perf(
       return jsonResponse(
         TopPlayersResponse,
         {
-          results: await attachPlayerBadges(region, results),
+          results: withRating(await attachPlayerBadges(region, results), metric, "wnx"),
           computed_at: computedAt?.toISOString() ?? null,
         },
         { headers: CACHE },
@@ -112,7 +113,7 @@ async function GET__perf(
       return jsonResponse(
         TopPlayersResponse,
         {
-          results: await attachPlayerBadges(region, results),
+          results: withRating(await attachPlayerBadges(region, results), metric, "wnx"),
           computed_at: computedAt?.toISOString() ?? null,
           total,
         },
@@ -128,7 +129,7 @@ async function GET__perf(
     return jsonResponse(
       TopPlayersResponse,
       {
-        results: await attachPlayerBadges(region, results),
+        results: withRating(await attachPlayerBadges(region, results), metric, "wnx"),
         computed_at: computedAt?.toISOString() ?? null,
       },
       { headers: CACHE },

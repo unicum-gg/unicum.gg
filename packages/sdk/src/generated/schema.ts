@@ -9679,13 +9679,83 @@ export interface components {
             computedAt: Date | null;
         };
         TopClansResponse: {
-            results: components["schemas"]["ClanSummary"][];
+            results: components["schemas"]["topClansRow"][];
             computed_at: string | null;
         };
+        /** @description Clan row (additional fields may be present). */
+        topClansRow: {
+            clan_id: number;
+            tag: string;
+            name: string;
+            winrate?: number | null;
+            /**
+             * @deprecated
+             * @description Deprecated: holds `rating_30d` whatever the metric. Read `rating_30d`.
+             */
+            wnx_30d?: number | null;
+            battles_30d?: number | null;
+            badges?: components["schemas"]["ClanRankBadge"][];
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+            /**
+             * @description Rating metric the leaderboard is ranked by. `pr` (Personal Rating) and `wtr` (World of Tanks Rating) are Wargaming's account figures and exist on lifetime boards only: a recent period or a per-vehicle board asked for either answers with its `wnx` ranking.
+             * @enum {string}
+             */
+            metric: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+            /** @description The value of `metric` this row is ranked on. */
+            rating: number | null;
+            /** @description Metric of `rating_30d`: `metric` itself, or WNX on a PR or WTR board, which have no 30-day figure. Present on lifetime boards. */
+            metric_30d?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+            /** @description The value of `metric_30d` over the last 30 days. Present on lifetime boards. */
+            rating_30d?: number | null;
+            /**
+             * @deprecated
+             * @description Deprecated: holds `rating` whatever the metric, not the WNX. Read `rating`.
+             */
+            avg_wnx?: number | null;
+        };
         TopPlayersResponse: {
-            results: components["schemas"]["PlayerSummary"][];
+            results: components["schemas"]["topPlayersRow"][];
             computed_at: string | null;
             total?: number;
+        };
+        /** @description Player row (additional fields may be present). */
+        topPlayersRow: {
+            account_id: number;
+            nickname: string;
+            winrate?: number | null;
+            /**
+             * @deprecated
+             * @description Deprecated: holds `rating_30d` whatever the metric. Read `rating_30d`.
+             */
+            wnx_30d?: number | null;
+            battles_30d?: number | null;
+            is_verified?: boolean;
+            is_supporter?: boolean;
+            twitch_login?: string | null;
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+            onslaught_best_tier?: string | null;
+            onslaught_best_rank?: number | null;
+            onslaught_seasons?: number;
+            /**
+             * @description Rating metric the leaderboard is ranked by. `pr` (Personal Rating) and `wtr` (World of Tanks Rating) are Wargaming's account figures and exist on lifetime boards only: a recent period or a per-vehicle board asked for either answers with its `wnx` ranking.
+             * @enum {string}
+             */
+            metric: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+            /** @description The value of `metric` this row is ranked on. */
+            rating: number | null;
+            /** @description Metric of `rating_30d`: `metric` itself, or WNX on a PR or WTR board, which have no 30-day figure. Present on lifetime boards. */
+            metric_30d?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+            /** @description The value of `metric_30d` over the last 30 days. Present on lifetime boards. */
+            rating_30d?: number | null;
+            /**
+             * @deprecated
+             * @description Deprecated: holds `rating` whatever the metric, not the WNX. Read `rating`.
+             */
+            wnx?: number | null;
         };
         topTankPlayer: {
             account_id: number;
