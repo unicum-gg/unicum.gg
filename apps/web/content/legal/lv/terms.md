@@ -5,71 +5,71 @@ description: "Noteikumi par {name}, tā API un spēles moda lietošanu, kā arī
 
 ## Par šiem noteikumiem
 
-Šie noteikumi reglamentē jūsu {name} lietošanu. To publicē {publisher} (skatiet [juridisko paziņojumu]({company-page})). Izmantojot vietni, tās API, Discord robotu vai spēles modu, jūs piekrītat šiem noteikumiem. Ja nepiekrītat, lūdzu, neizmantojiet pakalpojumu.
+Šie noteikumi reglamentē jūsu {name} lietošanu. To publicē {publisher} (skatiet [juridisko paziņojumu]({company-page})). Izmantojot vietni, tās API, Discord robotu vai spēles modu, jūs pieņemat šos noteikumus. Ja nepiekrītat, lūdzu, neizmantojiet pakalpojumu.
 
 ## Pakalpojums
 
-{name} publicē bezmaksas statistiku par World of Tanks spēlētājiem, klaniem, transportlīdzekļiem, kartēm un serveriem, kas izveidota, izmantojot datus, kurus Wargaming publisko savā oficiālajā API, kā arī datus no kaujām, kuras spēlētāji izvēlas kopīgot, izmantojot [spēles modu]({mod-page}).
+{name} publicē bezmaksas statistiku par World of Tanks spēlētājiem, klaniem, transportlīdzekļiem, kartēm un serveriem, kas izveidota, izmantojot datus, kurus Wargaming publisko, izmantojot savu oficiālo API, kā arī kauju datus, ko spēlētāji izvēlas kopīgot ar [spēles modu]({mod-page}).
 
-{name} ir neatkarīgs projekts. Tas **nav saistīts ar Wargaming, to neatbalsta un nesponsorē Wargaming**, un World of Tanks un tā saturs pieder Wargaming.net.
+{name} ir neatkarīgs projekts. Tas **nav saistīts ar Wargaming, to neatbalsta Wargaming un to nesponsorē Wargaming**, un World of Tanks un tā saturs pieder Wargaming.net.
 
-Pakalpojums tiek nodrošināts bez maksas tā pašreizējā veidā, un tas jebkurā laikā var tikt mainīts, apturēts vai pārtraukts. Mēs darām visu iespējamo, lai tas būtu precīzs un pieejams, taču nevaram garantēt ne vienu, ne otru.
+Pakalpojums tiek nodrošināts bez maksas, tāds, kāds tas ir, un jebkurā laikā var tikt mainīts, apturēts vai pārtraukts. Mēs darām visu iespējamo, lai tas būtu precīzs un pieejams, taču nevaram garantēt ne vienu, ne otru.
 
 ## Wargaming un tā spēlētāju dati
 
-Parādītā statistika tiek aprēķināta, izmantojot Wargaming sniegtos datus, un tā var būt nepilnīga, novēlota vai kļūdaina. Reitingi un atvasinātie rādītāji ir aplēses, nevis oficiāli rezultāti.
+Parādītā statistika tiek aprēķināta, izmantojot Wargaming sniegtos datus, un tā var būt nepilnīga, novēlota vai nepareiza. Reitingi un atvasinātie rādītāji ir aplēses, nevis oficiāli rezultāti.
 
-Spēlētāju segvārdi, klanu nosaukumi, tagi, klanu apraksti un visas tajos ietvertās saites ir Wargaming spēlētāju rakstīti, un tie tiek pārpublicēti tādā veidā, kādā tos sniedz Wargaming. {name} tos neraksta, nepārbauda un neapstiprina, kā arī neatbild par to saturu. Lai par kādu no tiem ziņotu, izmantojiet Wargaming paša ziņošanas rīkus: Wargaming veiktās izmaiņas vai dzēstais saturs šeit tiek atjaunināts nākamajā reizē, kad mēs to nolasām.
+Segvārdi, klanu nosaukumi, birkas, klanu apraksti un tajos ietvertās saites ir Wargaming spēlētāju veidoti, un tie tiek pārpublicēti tādi, kādus tos sniedz Wargaming. {name} tos neraksta, nepārbauda un neapstiprina, kā arī nav atbildīgs par to saturu. Lai ziņotu par kādu no tiem, izmantojiet Wargaming paša ziņošanas rīkus: Wargaming veiktās izmaiņas vai noņemtais saturs šeit tiks atjaunināts nākamajā reizē, kad mēs to nolasīsim.
 
 ## Jūsu konts
 
 Jūs piesakāties, izmantojot savu Wargaming.net ID, un esat atbildīgs par darbībām, kas tiek veiktas ar jūsu kontu. Mēs varam apturēt vai slēgt kontu, kas tiek izmantots pakalpojuma, tā lietotāju vai infrastruktūras ļaunprātīgai izmantošanai.
 
-## Ko jūs publicējat
+## Jūsu publicētais saturs
 
-Kad jūs vērtējat transportlīdzekli vai karti, rakstāt atsauksmi vai iesniedzat videoklipu, jūs paliekat tā autors un piešķirat {name} bezmaksas licenci to attēlot vietnē un tās integrācijās tik ilgi, kamēr tas ir publicēts.
+Kad jūs novērtējat transportlīdzekli vai karti, rakstāt apskatu vai iesniedzat videoklipu, jūs paliekat tā autors un piešķirat {name} bezmaksas, visā pasaulē spēkā esošu licenci to attēlot vietnē un tās integrācijās tik ilgi, kamēr tas ir publicēts.
 
-Jūs piekrītat nepublicēt neko nelikumīgu, aizvainojošu, naidīgu, maldinošu vai tādu, kas pārkāpj citas personas tiesības. Iesniegtais saturs tiek moderēts: mēs varam atteikties to publicēt, to rediģēt vai noņemt, un jūs jebkurā laikā varat atsaukt savu iesniegto saturu.
+Jūs piekrītat nepublicēt neko nelikumīgu, aizvainojošu, naidpilnu, maldinošu vai tādu, kas pārkāpj citas personas tiesības. Iesniegtais saturs tiek moderēts: mēs varam atteikties to publicēt, to rediģēt vai noņemt, un jūs jebkurā laikā varat atsaukt savu iesniegumu.
 
 ## API, robots un spēles mods
 
-Publiskais API, Discord robots un spēles mods ir pieejami bez maksas saprātīgās robežās. Nepārslogojiet pakalpojumu, neapiet tā pieprasījumu ierobežojumus un neiegūstiet no tā datus tādā veidā, kas pasliktina tā darbību citiem. Mēs varam bloķēt jebkuru klientu, kas to dara.
+Publiskais API, Discord robots un spēles mods ir lietojami bez maksas saprātīgās robežās. Nepārslogojiet pakalpojumu, neapiejiet tā pieprasījumu ierobežojumus un neiegūstiet no tā datus tādā veidā, kas pasliktina tā darbību citiem. Mēs varam bloķēt jebkuru klientu, kas to dara.
 
-Spēles mods tiek instalēts uz jūsu paša atbildību. Tas tikai nolasa to, ko jums parāda spēles klients, un nosūta to {name}; pirms parādīšanās tā modifikāciju centrālē katru tā versiju pārbauda Wargaming.
+Spēles mods tiek instalēts uz jūsu paša riska. Tas tikai nolasa to, ko jums parāda spēles klients, un nosūta to {name}, turklāt katru versiju pirms tās parādīšanās tā modifikāciju centrmezglā pārskata Wargaming.
 
 ## Atbalstītāju maksājumi
 
-{name} tiek finansēts no tā spēlētāju līdzekļiem. [Atbalsta lapā]({support-page}) jūs varat samaksāt jebkuru vēlamo summu, **vienu reizi** vai **katru mēnesi**, sākot no tur norādītās minimālās summas. Cenas ir norādītas eiro un ir galīgas: PVN netiek pieskaitīts.
+{name} finansē tā spēlētāji. [Atbalsta lapā]({support-page}) jūs varat samaksāt jūsu izvēlētu summu, vai nu **vienu reizi**, vai **katru mēnesi**, sākot no tur norādītā minimuma. Cenas ir norādītas eiro un ir galīgas: PVN netiek pieskaitīts.
 
-Ikmēneša iemaksa jūsu profilā piešķir atbalstītāja emblēmu, mūsu Discord serverī piešķir atbalstītāja lomu, vietu atbalstītāju sarakstā, atbalstītājiem paredzētos iestatījumus un iespēju izmantot MI asistenta maksas modeļus (skatiet tālāk). Katra lapa un katra statistika paliek bez maksas ikvienam. Vienreizējs maksājums tiek ieskaitīts atbalstītāju sarakstā un dod iespēju izmantot asistentu vienu mēnesi.
+Ikmēneša maksājums piešķir jūsu profilam atbalstītāja nozīmīti, atbalstītāja lomu mūsu Discord serverī, vietu atbalstītāju sarakstā, atbalstītājiem paredzētos iestatījumus un piekļuvi MI asistenta maksas modeļiem (skatīt tālāk). Visas lapas un visa statistika paliek bez maksas ikvienam. Vienreizējs maksājums tiek ieskaitīts atbalstītāju sarakstā un nodrošina asistenta lietošanu vienu mēnesi.
 
-Maksājumus apstrādā Stripe. Ikmēneša iemaksa tiek automātiski atjaunota katru mēnesi, līdz jūs to atceļat. To varat izdarīt jebkurā laikā sava konta iestatījumos, izvēloties “Manage subscription”. Pēc tam tā paliek aktīva līdz jau apmaksātā mēneša beigām un vairs netiek iekasēta.
+Maksājumus apstrādā Stripe. Ikmēneša maksājums tiek automātiski atjaunots katru mēnesi, līdz to atceļat. To varat izdarīt jebkurā laikā sava konta iestatījumos, izmantojot “Manage subscription”. Pēc tam tas paliek aktīvs līdz jau apmaksātā mēneša beigām un vairs netiek iekasēts.
 
-**Atteikuma tiesības.** Jums ir 14 dienas no pirmā maksājuma veikšanas dienas, lai pārdomātu, nenorādot iemeslu. Šajā termiņā rakstiet uz [{email}](mailto:{email}), un maksājums tiks pilnībā atmaksāts ar to pašu līdzekli 14 dienu laikā no jūsu pieprasījuma saņemšanas.
+**Atteikuma tiesības.** Jums ir 14 dienas no pirmā maksājuma veikšanas brīža, lai pārdomātu, nenorādot iemeslu. Šajā termiņā rakstiet uz [{email}](mailto:{email}), un maksājums 14 dienu laikā no jūsu pieprasījuma saņemšanas tiks pilnībā atmaksāts ar to pašu maksāšanas līdzekli.
 
-**Strīdi.** Ja ar maksājumu rodas problēma, vispirms rakstiet mums. Ja nevaram to atrisināt kopīgi, varat bez maksas vērsties pie patērētāju mediatora, kā noteikts [juridiskajā paziņojumā]({company-page}).
+**Strīdi.** Ja ar maksājumu rodas problēma, vispirms rakstiet mums. Ja mēs nevaram to atrisināt kopīgi, jūs varat bez maksas vērsties pie patērētāju mediatora, kā noteikts [juridiskajā paziņojumā]({company-page}).
 
 ## MI asistenta lietošana
 
-[Asistents]({chat-page}) ir pieejams katram kontam, kurā lietotājs ir pieteicies. Tā lietojums tiek uzskaitīts žetonos, un katrs turpmāk minētais limits ir norādīts asistenta lapā kopā ar datumu, kad tas tiek atjaunots vai beidzas.
+[Asistents]({chat-page}) ir pieejams ikvienam kontam, kurā lietotājs ir pieteicies. Tā lietošana tiek uzskaitīta tokenos, un katrs no tālāk norādītajiem apjomiem ir parādīts asistenta lapā kopā ar datumu, kurā tas tiek atjaunots vai beidzas.
 
-- **Scout**, bezmaksas modelim, katrā kalendārajā mēnesī ir bezmaksas limits, kas tiek atjaunots mēneša pirmajā dienā (UTC), kā arī mazāks dienas limits, kas tiek atjaunots pusnaktī (UTC).
-- **Ikmēneša iemaksa** katru mēnesi nodrošina maksas modeļu lietojumu (Gunner un Commander, kas var arī meklēt tīmeklī) ceturtdaļas apmērā no iemaksas neto ieņēmumiem pēc maksājumu komisiju atskaitīšanas. Tīmekļa meklēšana izmanto daļu no šī lietojuma tāpat kā pārējā atbildes daļa. Tas tiek atjaunots ar katru ikmēneša maksājumu, un **atlikušais lietojums atjaunošanas brīdī netiek pārnests** uz nākamo mēnesi. Commander to izmanto aptuveni divdesmit reizes ātrāk nekā Gunner.
-- **Vienreizējs ziedojums** nodrošina tādu pašu lietojuma daļu kā viena mēneša lietojums.
-- **Lietojuma pakete** ir vienreizējs maksājums, kas veikts asistenta lapā. Puse no tās neto ieņēmumiem pēc komisiju atskaitīšanas kļūst par maksas modeļu lietojumu, kas tiek saglabāts 90 dienas un iztērēts tikai pēc tam, kad mēneša lietojums ir izsmelts.
+- **Scout**, bezmaksas modelis, katrā kalendārajā mēnesī nodrošina bezmaksas lietošanas apjomu, kas tiek atjaunots mēneša pirmajā dienā (UTC), kā arī mazāku dienas limitu, kas tiek atjaunots pusnaktī (UTC).
+- **Ikmēneša maksājums** katru mēnesi nodrošina maksas modeļu lietošanu (Gunner un Commander, ar kuriem var arī meklēt tīmeklī) ceturtdaļas apmērā no maksājuma neto summas pēc maksājumu komisiju atskaitīšanas. Tīmekļa meklēšana izmanto daļu no šī apjoma tāpat kā pārējā atbildes daļa. Tas tiek atjaunots līdz ar katru ikmēneša maksājumu, un **atjaunošanas brīdī atlikušais apjoms netiek pārnests** uz nākamo mēnesi. Commander to izmanto aptuveni divdesmit reižu ātrāk nekā Gunner.
+- **Vienreizējs ziedojums** nodrošina tādu pašu apjomu kā viena mēneša lietošana.
+- **Lietošanas pakete** ir vienreizējs maksājums, kas veikts asistenta lapā. Puse no tās neto summas pēc komisiju atskaitīšanas kļūst par maksas modeļu lietošanas apjomu, kas tiek saglabāts 90 dienas un izmantots tikai pēc tam, kad mēneša lietošanas apjoms ir iztērēts.
 
-Lietojumam nav naudas vērtības, to nevar nodot citai personai vai apmainīt, un tas beidzas, kad beidzas tā derīguma termiņš vai tiek atmaksāts maksājums, ar kuru tas piešķirts. Katra nosaukuma pamatā esošais modelis var mainīties, tiklīdz kļūst pieejami labāki modeļi.
+Lietošanas apjomam nav naudas vērtības, to nevar nodot citai personai vai apmainīt, un tas beidzas, kad beidzas tā derīguma termiņš vai kad tiek atmaksāts maksājums, ar kuru tas piešķirts. Aiz katra nosaukuma esošais modelis var mainīties, parādoties labākiem modeļiem.
 
 ## Intelektuālais īpašums
 
-{name} dizains, teksti un kods ir mūsu īpašums. Kods ir atklātā pirmkoda programmatūra, uz kuru attiecas GNU Affero General Public License v3, un tās noteikumi attiecas uz ikvienu, kas to atkārtoti izmanto. World of Tanks saturs pieder Wargaming.net.
+{name} dizains, teksti un kods pieder mums. Kods ir atvērtā pirmkoda programmatūra, kas licencēta saskaņā ar GNU Affero General Public License v3, un tās noteikumi attiecas uz ikvienu, kas to atkārtoti izmanto. World of Tanks saturs pieder Wargaming.net.
 
 ## Atbildība
 
-{name} neatbild par netiešiem zaudējumiem, lēmumiem, kas pieņemti, pamatojoties uz tā statistiku, vai pakalpojuma pārtraukumiem. Nekas šajos noteikumos neierobežo tiesības, ko jums piešķir Francijas patērētāju tiesības.
+{name} nav atbildīgs par netiešiem zaudējumiem, par lēmumiem, kas pieņemti, pamatojoties uz tā statistiku, vai par pakalpojuma pārtraukumiem. Nekas šajos noteikumos neierobežo tiesības, ko jums piešķir Francijas patērētāju tiesību akti.
 
-## Grozījumi un piemērojamie tiesību akti
+## Izmaiņas un piemērojamās tiesības
 
-Šie noteikumi var tikt mainīti. Datums lapas augšdaļā norāda, kad tie pēdējo reizi tika mainīti, un pakalpojuma turpmāka lietošana nozīmē, ka jūs piekrītat pašreizējai versijai.
+Šie noteikumi var mainīties. Datums lapas augšdaļā norāda, kad tie pēdējo reizi tika mainīti, un pakalpojuma turpmāka lietošana nozīmē, ka jūs pieņemat pašreizējo versiju.
 
-Šiem noteikumiem piemēro Francijas tiesību aktus. Jebkurš strīds, ko nevar atrisināt mierizlīguma kārtībā, tiek nodots izskatīšanai kompetentajās Francijas tiesās, neskarot patērētāju tiesības celt prasību savas valsts tiesās.
+Šiem noteikumiem piemēro Francijas tiesības. Jebkurš strīds, ko nevar atrisināt mierizlīguma ceļā, tiek nodots izskatīšanai kompetentajās Francijas tiesās, neskarot patērētāju tiesības celt prasību savas valsts tiesās.

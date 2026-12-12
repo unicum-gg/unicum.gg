@@ -1,75 +1,75 @@
 ---
-title: "Felhasználási és értékesítési feltételek"
-description: "A {name}, az API és a játékmód használatának szabályai, valamint a támogatói befizetések feltételei."
+title: "Használati és értékesítési feltételek"
+description: "A(z) {name}, annak API-ja és játékmódosítása használatának szabályai, valamint a támogatói befizetések feltételei."
 ---
 
-## Ezekről a feltételekről
+## A feltételekről
 
-Ezek a feltételek szabályozzák a {name} használatát, amelyet a {publisher} tesz közzé. Lásd a [jogi tájékoztatót]({company-page}). A webhely, az API, a Discord-bot vagy a játékmód használatával elfogadod ezeket. Ha nem fogadod el őket, kérjük, ne használd a szolgáltatást.
+Ezek a feltételek szabályozzák a(z) {name} használatát, amelyet a(z) {publisher} tesz közzé (lásd a [jogi tájékoztatót]({company-page})). A webhely, az API, a Discord-bot vagy a játékmódosítás használatával elfogadja ezeket. Ha nem fogadja el őket, kérjük, ne használja a szolgáltatást.
 
 ## A szolgáltatás
 
-A {name} ingyenes statisztikákat tesz közzé a World of Tanks játékosairól, klánjairól, járműveiről, pályáiról és szervereiről. Ezek a Wargaming által a hivatalos API-n keresztül nyilvánosságra hozott adatokból, valamint a játékosok által a [játékmóddal]({mod-page}) megosztani választott csatákból készülnek.
+A(z) {name} ingyenes statisztikákat tesz közzé a World of Tanks játékosairól, klánjairól, járműveiről, pályáiról és szervereiről. Ezek a Wargaming által a hivatalos API-n keresztül nyilvánosságra hozott adatokból, valamint a játékosok által a [játékmódosítással]({mod-page}) megosztani választott csatákból készülnek.
 
-A {name} független projekt. **Nem áll kapcsolatban a Wargaminggel, nem támogatja és nem szponzorálja a Wargaming**, a World of Tanks és annak tartalmai pedig a Wargaming.net tulajdonát képezik.
+A(z) {name} független projekt. **Nem áll kapcsolatban a Wargaminggel, nem támogatja és nem szponzorálja a Wargaming**, továbbá a World of Tanks és annak tartalmai a Wargaming.net tulajdonát képezik.
 
-A szolgáltatás ingyenesen, jelenlegi állapotában kerül biztosításra, és bármikor változhat, szünetelhet vagy megszűnhet. Mindent megteszünk annak érdekében, hogy pontos és elérhető legyen, de egyikre sem tudunk garanciát vállalni.
+A szolgáltatás ingyenesen, jelenlegi állapotában áll rendelkezésre, és bármikor megváltozhat, szünetelhet vagy megszűnhet. Minden tőlünk telhetőt megteszünk annak érdekében, hogy pontos és elérhető maradjon, de egyikre sem tudunk garanciát vállalni.
 
 ## A Wargamingtől és játékosaitól származó adatok
 
-A megjelenített statisztikák a Wargaming által szolgáltatott adatok alapján készülnek, ezért hiányosak, késedelmesek vagy hibásak lehetnek. A minősítések és a számított adatok becslések, nem hivatalos eredmények.
+A megjelenített statisztikákat a Wargaming által szolgáltatott adatokból számítjuk ki, ezért azok hiányosak, késedelmesek vagy hibásak lehetnek. A minősítések és a származtatott adatok becslések, nem hivatalos eredmények.
 
-A beceneveket, klánneveket, címkéket, klánleírásokat és az azokban szereplő hivatkozásokat a Wargaming játékosai írják, és a Wargaming által biztosított formában kerülnek újraközlésre. A {name} ezeket nem írja, nem ellenőrzi és nem támogatja, és nem felelős a tartalmukért. Bejelentésükhöz használd a Wargaming saját bejelentési eszközeit: amit a Wargaming módosít vagy eltávolít, az itt a következő adatlekéréskor frissül.
+A beceneveket, klánneveket, címkéket, klánleírásokat és a bennük szereplő hivatkozásokat a Wargaming játékosai írják, és a Wargaming által szolgáltatott formában tesszük közzé őket. A(z) {name} ezeket nem írja, nem ellenőrzi és nem támogatja, továbbá nem felelős a tartalmukért. Ha be szeretné jelenteni valamelyiket, használja a Wargaming saját bejelentőeszközeit: amit a Wargaming megváltoztat vagy eltávolít, az itt a következő alkalommal frissül, amikor beolvassuk az adatokat.
 
-## A fiókod
+## Az Ön fiókja
 
-A Wargaming.net ID használatával jelentkezel be, és te felelsz a fiókoddal végzett műveletekért. Felfüggeszthetünk vagy lezárhatunk minden olyan fiókot, amelyet a szolgáltatás, annak felhasználói vagy infrastruktúrája rendeltetésellenes használatára használnak.
+A Wargaming.net ID azonosítójával jelentkezik be, és Ön felelős azért, ami a fiókjával történik. Felfüggeszthetjük vagy megszüntethetjük azt a fiókot, amelyet a szolgáltatás, annak felhasználói vagy infrastruktúrája visszaélésszerű használatára használnak.
 
-## Amit közzéteszel
+## Amit közzétesz
 
-Amikor értékelsz egy járművet vagy pályát, véleményt írsz vagy videót küldesz be, továbbra is te maradsz annak szerzője, és ingyenes, világszerte érvényes engedélyt adsz a {name} számára annak megjelenítésére a webhelyen és annak integrációiban mindaddig, amíg az közzé van téve.
+Amikor egy járművet vagy pályát értékel, értékelést ír vagy videót küld be, annak szerzője továbbra is Ön marad, és ingyenes, világszerte érvényes licencet ad a(z) {name} számára annak megjelenítésére a webhelyen és annak integrációiban mindaddig, amíg az közzé van téve.
 
-Vállalod, hogy nem teszel közzé jogellenes, sértő, gyűlöletkeltő, megtévesztő vagy más jogait sértő tartalmat. A hozzájárulásokat moderáljuk: bármelyiket elutasíthatjuk, szerkeszthetjük vagy eltávolíthatjuk, te pedig bármikor visszavonhatod a saját hozzájárulásodat.
+Ön vállalja, hogy nem tesz közzé jogellenes, sértő, gyűlöletkeltő, félrevezető vagy más személy jogait sértő tartalmat. A hozzájárulásokat moderáljuk: bármelyiket elutasíthatjuk, szerkeszthetjük vagy eltávolíthatjuk, Ön pedig bármikor visszavonhatja a sajátját.
 
-## API, bot és játékmód
+## API, bot és játékmódosítás
 
-A nyilvános API, a Discord-bot és a játékmód észszerű korlátok között ingyenesen használható. Ne terheld túl a szolgáltatást, ne kerüld meg a sebességkorlátait, és ne gyűjtsd le olyan módon, amely mások számára rontja a szolgáltatás működését. Az ezt megtevő klienseket blokkolhatjuk.
+A nyilvános API, a Discord-bot és a játékmódosítás ésszerű korlátok között ingyenesen használható. Ne terhelje túl a szolgáltatást, ne kerülje meg a sebességkorlátait, és ne gyűjtse le olyan módon az adatait, amely mások számára rontja a szolgáltatás működését. Az ilyen tevékenységet végző klienseket letilthatjuk.
 
-A játékmódot saját kockázatodra telepíted. Csak azt olvassa, amit a játék kliensprogramja megjelenít számodra, és ezt elküldi a {name} részére, továbbá minden verzióját a Wargaming felülvizsgálja, mielőtt megjelenik a modközpontjában.
+A játékmódosítást saját kockázatára telepíti. Az csak azt olvassa, amit a játékkliense megjelenít, és ezt elküldi a(z) {name} számára, továbbá minden verziót a Wargaming felülvizsgál, mielőtt megjelenik a modközpontjában.
 
 ## Támogatói befizetések
 
-A {name} finanszírozását a játékosai biztosítják. A [támogatói oldalon]({support-page}) tetszőleges összeget fizethetsz, **egyszeri alkalommal** vagy **minden hónapban**, az ott feltüntetett minimumösszegtől kezdve. Az árak euróban értendők és véglegesek: áfa nem kerül felszámításra.
+A(z) {name} finanszírozását a játékosai biztosítják. A [támogatási oldalon]({support-page}) tetszőleges összeget fizethet, **egyszeri alkalommal** vagy **minden hónapban**, az ott feltüntetett minimális összegtől kezdődően. Az árak euróban értendők és véglegesek: áfa nem kerül felszámításra.
 
-A havi felajánlás támogatói jelvényt ad a profilodon, támogatói szerepkört a Discord-szerverünkön, helyet a támogatói táblán, a támogatók számára fenntartott beállításokat, valamint az AI-asszisztens fizetős modelljeinek használatát (lásd alább). Minden oldal és minden statisztika mindenki számára ingyenes marad. Az egyszeri befizetés beleszámít a támogatói táblába, és egy hónapnyi asszisztenshasználatot biztosít.
+A havi felajánlás támogatói jelvényt ad a profilján, támogatói szerepkört a Discord-szerverünkön, helyet a támogatói névsorban, a csak támogatók számára elérhető beállításokat, valamint hozzáférést az AI-asszisztens fizetős modelljeihez (lásd alább). Minden oldal és minden statisztika továbbra is mindenki számára ingyenes marad. Az egyszeri befizetés beleszámít a támogatói névsorba, és egy hónapnyi asszisztenshasználatot biztosít.
 
-A befizetéseket a Stripe dolgozza fel. A havi felajánlás minden hónapban automatikusan megújul mindaddig, amíg le nem mondod. Ezt bármikor megteheted a fiókbeállításaidban a „Manage subscription” lehetőséggel. Ezt követően a már kifizetett hónap végéig marad aktív, és nem kerül újra megterhelésre.
+A befizetéseket a Stripe dolgozza fel. A havi felajánlás minden hónapban automatikusan megújul, amíg le nem mondja. Ezt bármikor megteheti a fiókbeállításaiban a „Manage subscription” lehetőséggel. Ezt követően a már kifizetett hónap végéig aktív marad, és újabb díj nem kerül felszámításra.
 
-**Elállási jog.** Az első befizetésedtől számított 14 napon belül indokolás nélkül meggondolhatod magad. Ebben az időszakban írj a [{email}] címre (mailto:{email}), és a befizetést teljes egészében, ugyanazon a fizetési módon, a kérelmedtől számított 14 napon belül visszatérítjük.
+**Elállási jog.** Az első befizetéstől számított 14 napon belül indokolás nélkül meggondolhatja magát. Ebben az időszakban írjon a(z) [{email}](mailto:{email}) címre, és a befizetést teljes egészében, ugyanazon a módon, kérelmétől számított 14 napon belül visszatérítjük.
 
-**Jogviták.** Ha valami probléma merül fel egy befizetéssel kapcsolatban, először írj nekünk. Ha nem tudjuk közösen rendezni, díjmentesen fogyasztói közvetítőhöz fordulhatsz a [jogi tájékoztatóban]({company-page}) foglaltak szerint.
+**Jogviták.** Ha valami probléma merül fel egy befizetéssel kapcsolatban, először írjon nekünk. Ha nem tudjuk közösen rendezni, díjmentesen fogyasztói közvetítőhöz fordulhat a [jogi tájékoztatóban]({company-page}) foglaltak szerint.
 
 ## Az AI-asszisztens használata
 
-Az [asszisztens]({chat-page}) minden bejelentkezett fiók számára elérhető. Használata tokenekben kerül elszámolásra, és az alábbi keretek mindegyike megjelenik az asszisztens oldalán, a megújulás vagy lejárat dátumával együtt.
+Az [asszisztens]({chat-page}) minden bejelentkezett fiók számára elérhető. Használatát tokenekben számoljuk, és az alábbi keretek mindegyike megjelenik az asszisztens oldalán, a megújulásának vagy lejáratának dátumával együtt.
 
-- **Scout**, az ingyenes modell, minden naptári hónapban ingyenes keretet biztosít, amely a hónap első napján (UTC) újul meg, továbbá egy kisebb napi limitet, amely éjfélkor (UTC) újul meg.
-- **A havi felajánlás** minden hónapban biztosítja a fizetős modellek használatát (a Gunner és a Commander modellét, amelyek a weben is tudnak keresni), olyan értékben, amely a felajánlásból a fizetési díjak levonása után fennmaradó összeg negyedének felel meg. A webes keresés ugyanúgy ennek a keretnek egy részét használja fel, mint a válasz többi része. A keret minden havi befizetéssel megújul, és **a megújuláskor fennmaradó rész nem vihető át** a következő hónapra. A Commander körülbelül hússzor gyorsabban használja fel, mint a Gunner.
-- **Az egyszeri adomány** egyhavi használattal azonos mértékű keretet biztosít.
-- **A használati csomag** egyszeri befizetés, amelyet az asszisztens oldaláról lehet teljesíteni. A díjak levonása után fennmaradó összeg feléből a fizetős modellek használati kerete lesz, amely 90 napig áll rendelkezésre, és csak akkor kerül felhasználásra, ha az adott hónap használati kerete elfogyott.
+- **Scout**, az ingyenes modell, minden naptári hónapban ingyenes keretet biztosít, amely a hónap első napján (UTC) megújul, valamint egy kisebb napi korlátot, amely éjfélkor (UTC) újul meg.
+- **A havi felajánlás** minden hónapban hozzáférést biztosít a fizetős modellekhez, vagyis a Gunner és Commander modellekhez, amelyek a weben is tudnak keresni, és amelyek értéke a befizetés díjak levonása utáni nettó összegének negyede. A webes keresés ugyanúgy felhasznál ennek a keretnek egy részét, mint a válasz többi része. A keret minden havi befizetéssel megújul, és **a megújuláskor megmaradt rész nem vihető át** a következő hónapra. A Commander körülbelül hússzor gyorsabban használja fel, mint a Gunner.
+- **Az egyszeri adomány** egy havi használattal azonos mértékű keretet biztosít.
+- **A használati csomag** egyszeri befizetés, amelyet az asszisztens oldaláról lehet teljesíteni. A díjak levonása utáni nettó összeg felét a fizetős modellek használatára fordítjuk. Ez 90 napig marad meg, és csak akkor használható fel, amikor az adott hónap használati kerete már elfogyott.
 
-A használatnak nincs pénzbeli értéke, nem ruházható át és nem váltható át, továbbá lejáratkor vagy az azt biztosító befizetés visszatérítésekor megszűnik. Az egyes nevek mögött álló modell változhat, amikor jobb modellek válnak elérhetővé.
+A használatnak nincs pénzben kifejezhető értéke, nem ruházható át és nem váltható át, továbbá lejáratakor vagy az azt biztosító befizetés visszatérítésekor megszűnik. Az egyes neveket használó modellek változhatnak, ahogy jobb modellek jelennek meg.
 
 ## Szellemi tulajdon
 
-A {name} kialakítása, szövegei és kódja a mi tulajdonunk. A kód a GNU Affero General Public License v3 alapján nyílt forráskódú, és a feltételei mindenkire vonatkoznak, aki újra felhasználja. A World of Tanks tartalmai a Wargaming.net tulajdonát képezik.
+A(z) {name} kialakítása, szövegei és kódja a mi tulajdonunk. A kód a GNU Affero General Public License v3 alapján nyílt forráskódú, és annak feltételei vonatkoznak mindenkire, aki újra felhasználja. A World of Tanks tartalmai a Wargaming.net tulajdonát képezik.
 
 ## Felelősség
 
-A {name} nem felel közvetett károkért, a statisztikái alapján hozott döntésekért, illetve a szolgáltatás megszakadásáért. A jelen feltételek egyetlen rendelkezése sem korlátozza a francia fogyasztóvédelmi jog által biztosított jogaidat.
+A(z) {name} nem felelős a közvetett károkért, a statisztikái alapján hozott döntésekért vagy a szolgáltatás megszakadásáért. Ezek a feltételek nem korlátozzák a francia fogyasztóvédelmi jog által Önnek biztosított jogokat.
 
 ## Módosítások és alkalmazandó jog
 
-Ezek a feltételek módosulhatnak. Az oldal tetején feltüntetett dátum jelzi, mikor történtek a legutóbbi módosítások, a szolgáltatás további használata pedig azt jelenti, hogy elfogadod az aktuális változatot.
+Ezek a feltételek változhatnak. Az oldal tetején feltüntetett dátum jelzi, mikor módosultak utoljára, a szolgáltatás további használata pedig azt jelenti, hogy elfogadja az aktuális verziót.
 
-Ezekre a feltételekre a francia jog irányadó. Minden olyan jogvitát, amelyet nem lehet békés úton rendezni, az illetékes francia bíróságok elé kell terjeszteni, a fogyasztókat megillető azon jogok sérelme nélkül, amelyek alapján saját országuk bíróságai előtt indíthatnak pert.
+Ezekre a feltételekre a francia jog irányadó. Minden olyan jogvitát, amelyet nem lehet békés úton rendezni, az illetékes francia bíróságok elé kell terjeszteni, anélkül, hogy ez érintené a fogyasztók azon jogait, hogy saját országuk bíróságai előtt indítsanak pert.

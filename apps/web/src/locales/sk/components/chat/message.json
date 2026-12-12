@@ -1,11 +1,11 @@
 {
   "thinking": "Premýšľanie…",
   "you": "Vy",
-  "copy": "Kopírovať",
-  "copied": "Kopírované",
+  "copy": "Kopiraj",
+  "copied": "Kopirano",
   "edit": "Upraviť",
   "regenerate": "Ďalšia odpoveď",
-  "cancel": "Zrušiť",
-  "send": "Odoslať",
+  "cancel": "Prekliči",
+  "send": "Pošlji",
   "edit-hint": "Odpovede po tejto otázke sa nahradia."
 }

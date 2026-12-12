@@ -1,0 +1,7 @@
+{
+  "paid": "To wymaga dostępu do sieci, której nie można przeszukiwać przy użyciu bezpłatnego modelu. {standard} może to zrobić, wykorzystując niewielką część Twojego limitu wykorzystania.",
+  "free": "To wymaga dostępu do sieci, której nie można przeszukiwać przy użyciu bezpłatnego modelu. {standard} i {deep}, modele wspierających, mogą to zrobić.",
+  "ask": "Zapytaj {standard}",
+  "buy-usage": "Kup pakiet",
+  "support": "Zostań patronem"
+}

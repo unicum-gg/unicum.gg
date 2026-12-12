@@ -4,5 +4,6 @@
   "disclaimer": "Odpovědi píše AI z dat webu a mohou být nesprávné, proto si údaje ověřte na stránkách, na které odkazují. Viz {privacy}.",
   "privacy": "jak se nakládá s vašimi konverzacemi",
   "show-conversations": "Zobrazit konverzace",
-  "hide-conversations": "Skrýt konverzace"
+  "hide-conversations": "Skrýt konverzace",
+  "conversations": "Konverzace"
 }

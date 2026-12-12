@@ -2,7 +2,7 @@
   "label": "Más",
   "items": {
     "chat": {
-      "label": "Asistente de IA",
+      "label": "asistente de IA",
       "description": "Pregunta cualquier cosa, con respuestas basadas en los datos en directo del sitio"
     },
     "tournaments": {

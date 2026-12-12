@@ -1,75 +1,75 @@
 ---
-title: "Uslovi korišćenja i prodaje"
-description: "Pravila za korišćenje usluge {name}, njenog API-ja i njenog moda za igru, kao i uslovi plaćanja za podršku."
+title: "Услови коришћења и продаје"
+description: "Правила за коришћење услуге {name}, њеног API-ја и мода за игру, као и услови плаћања подршке."
 ---
 
-## O ovim uslovima
+## О овим условима
 
-Ovi uslovi uređuju vaše korišćenje usluge {name}, koju objavljuje {publisher} (pogledajte [pravno obaveštenje]({company-page})). Korišćenjem sajta, njegovog API-ja, Discord bota ili njegovog moda za igru prihvatate ove uslove. Ako ih ne prihvatate, nemojte koristiti uslugu.
+Ови услови уређују ваше коришћење услуге {name}, коју објављује {publisher} (погледајте [правно обавештење]({company-page})). Коришћењем сајта, његовог API-ја, Discord бота или мода за игру, прихватате ове услове. Ако их не прихватате, немојте користити услугу.
 
-## Usluga
+## Услуга
 
-{name} objavljuje besplatnu statistiku o igračima, klanovima, vozilima, mapama i serverima u igri World of Tanks, zasnovanu na podacima koje Wargaming čini javno dostupnim putem svog zvaničnog API-ja i na podacima iz bitaka koje igrači odluče da podele pomoću [moda za igru]({mod-page}).
+{name} објављује бесплатне статистичке податке о играчима, клановима, возилима, мапама и серверима игре World of Tanks, засноване на подацима које Wargaming објављује путем свог званичног API-ја, као и на подацима из битака које играчи одлуче да поделе путем [мода за игру]({mod-page}).
 
-{name} je nezavisan projekat. **Nije povezan sa kompanijom Wargaming, niti ga ona podržava ili sponzoriše**, a World of Tanks i njegov sadržaj pripadaju kompaniji Wargaming.net.
+{name} је независни пројекат. **Није повезан са компанијом Wargaming, нити га она подржава или спонзорише**, а World of Tanks и његов садржај припадају компанији Wargaming.net.
 
-Usluga se pruža bez naknade, u postojećem obliku, i može se u svakom trenutku promeniti, privremeno obustaviti ili prestati da postoji. Trudimo se da bude tačna i dostupna, ali ne možemo da garantujemo ni jedno ni drugo.
+Услуга се пружа бесплатно, у постојећем облику, и може се у било ком тренутку изменити, паузирати или обуставити. Улажемо напоре да буде тачна и доступна, али то не можемо гарантовати.
 
-## Podaci kompanije Wargaming i njenih igrača
+## Подаци компаније Wargaming и њених играча
 
-Prikazana statistika izračunava se na osnovu podataka koje dostavlja Wargaming i može biti nepotpuna, zakasnela ili netačna. Ocene i izvedene vrednosti predstavljaju procene, a ne zvanične rezultate.
+Приказане статистике се израчунавају на основу података које доставља компанија Wargaming и могу бити непотпуне, застареле или нетачне. Оцене и изведени показатељи су процене, а не званични резултати.
 
-Nadimke, nazive klanova, oznake, opise klanova i sve linkove koje oni sadrže unose igrači kompanije Wargaming, a ponovo se objavljuju onako kako ih Wargaming dostavlja. {name} ih ne piše, ne proverava niti podržava i nije odgovoran za njihov sadržaj. Da biste prijavili neki od njih, koristite Wargamingove sopstvene alate za prijavljivanje: ono što Wargaming promeni ili ukloni biće ažurirano ovde pri sledećem preuzimanju podataka.
+Надимке, називе кланова, ознаке, описе кланова и све линкове које они садрже пишу играчи компаније Wargaming, а ми их поново објављујемо онако како их Wargaming достави. {name} их не пише, не проверава нити подржава и није одговоран за њихов садржај. Да бисте пријавили неки од њих, користите алатке за пријављивање које обезбеђује Wargaming: све што Wargaming измени или уклони биће ажурирано овде приликом нашег следећег преузимања података.
 
-## Vaš nalog
+## Ваш налог
 
-Prijavljujete se pomoću svog Wargaming.net ID-a i odgovorni ste za sve što se obavlja putem vašeg naloga. Možemo suspendovati ili zatvoriti nalog koji se koristi za zloupotrebu usluge, njenih korisnika ili njene infrastrukture.
+Пријављујете се помоћу свог Wargaming.net ID-а и одговорни сте за радње које се обављају са вашим налогом. Можемо суспендовати или затворити налог који се користи за злоупотребу услуге, њених корисника или њене инфраструктуре.
 
-## Ono što objavljujete
+## Шта објављујете
 
-Kada ocenite vozilo ili mapu, napišete recenziju ili pošaljete video, ostajete njegov autor i dajete usluzi {name} besplatnu, globalnu licencu da ga prikazuje na sajtu i u svojim integracijama sve dok je objavljen.
+Када оцените возило или мапу, напишете рецензију или пошаљете видео, остајете њихов аутор и дајете услузи {name} бесплатну, светску лиценцу да их приказује на сајту и у својим интеграцијама све док су објављени.
 
-Saglasni ste da nećete objavljivati ništa nezakonito, uvredljivo, puno mržnje, obmanjujuće ili takvo da krši prava drugih. Doprinosi se moderiraju: možemo odbiti, izmeniti ili ukloniti bilo koji od njih, a svoj doprinos možete povući u svakom trenutku.
+Сагласни сте да нећете објављивати ништа незаконито, увредљиво, мржњом мотивисано, обмањујуће или такво да повређује туђа права. Прилози се модерирају: можемо одбити, изменити или уклонити било који од њих, а ви свој прилог можете повући у било ком тренутку.
 
-## API, bot i mod za igru
+## API, бот и мод за игру
 
-Javni API, Discord bot i mod za igru mogu se besplatno koristiti u razumnim granicama. Nemojte preopteretiti uslugu, zaobilaziti njena ograničenja učestalosti zahteva niti je preuzimati na način koji narušava njeno funkcionisanje za druge korisnike. Možemo blokirati svakog klijenta koji to čini.
+Јавни API, Discord бот и мод за игру могу се бесплатно користити у разумним границама. Немојте преоптерећивати услугу, заобилазити ограничења учесталости захтева нити је прикупљати на начин који умањује њен квалитет за друге кориснике. Можемо блокирати сваки клијент који то чини.
 
-Mod za igru instalirate na sopstveni rizik. On samo čita ono što vam klijent igre prikazuje i šalje to usluzi {name}, a svaku verziju Wargaming pregleda pre nego što se pojavi na njegovom centru za modove.
+Мод за игру инсталирате на сопствени ризик. Он само чита оно што вам клијент игре приказује и шаље то услузи {name}, а сваку верзију Wargaming прегледа пре него што се појави у његовом центру за модове.
 
-## Plaćanja za podršku
+## Плаћања подршке
 
-{name} finansiraju njegovi igrači. Na [stranici za podršku]({support-page}) možete platiti iznos po želji, **jednom** ili **svakog meseca**, počev od tamo prikazanog minimuma. Cene su izražene u evrima i konačne su: PDV se ne dodaje.
+{name} финансирају његови играчи. На [страници за подршку]({support-page}) можете платити износ по свом избору, **једнократно** или **сваког месеца**, почев од минималног износа приказаног на тој страници. Цене су у еврима и коначне су: PDV се не додаје.
 
-Mesečna podrška vam daje oznaku podržavaoca na profilu, ulogu podržavaoca na našem Discord serveru, mesto na tabli podržavalaca, podešavanja dostupna samo podržavaocima i korišćenje plaćenih modela AI asistenta (pogledajte u nastavku). Svaka stranica i svaka statistika ostaju besplatne za sve. Jednokratna uplata računa se za tablu podržavalaca i daje jedan mesec korišćenja asistenta.
+Месечна уплата подршке даје вам беџ подржаваоца на профилу, улогу подржаваоца на нашем Discord серверу, место на табли подржавалаца, подешавања доступна само подржаваоцима и коришћење плаћених модела AI асистента, како је описано у наставку. Свака страница и свака статистика и даље су бесплатне за све. Једнократна уплата се урачунава у таблу подржавалаца и даје месец дана коришћења асистента.
 
-Plaćanja obrađuje Stripe. Mesečna podrška se automatski obnavlja svakog meseca dok je ne otkažete, što možete učiniti u bilo kom trenutku u podešavanjima svog naloga, pomoću opcije „Manage subscription“. Nakon toga ostaje aktivna do kraja već plaćenog meseca i više se ne naplaćuje.
+Плаћања обрађује Stripe. Месечна уплата подршке аутоматски се обнавља сваког месеца све док је не откажете, што можете учинити у било ком тренутку у подешавањима налога помоћу опције „Manage subscription“. Након тога остаје активна до краја већ плаћеног месеца и више се не наплаћује.
 
-**Pravo na odustajanje.** Imate 14 dana od prvog plaćanja da se predomislite, bez navođenja razloga. Pišite na [{email}](mailto:{email}) u tom roku, a uplata će biti u celosti vraćena, istim načinom plaćanja, u roku od 14 dana od vašeg zahteva.
+**Право на одустанак.** Имате 14 дана од прве уплате да се предомислите, без навођења разлога. У том року пошаљите поруку на [{email}](mailto:{email}) и уплата ће вам у целости бити враћена истим средством плаћања, у року од 14 дана од вашег захтева.
 
-**Sporovi.** Ako nešto pođe po zlu sa plaćanjem, najpre nam pišite. Ako ne možemo da rešimo problem zajedno, možete se besplatno obratiti posredniku za potrošačke sporove, kako je navedeno u [pravnom obaveštenju]({company-page}).
+**Спорови.** Ако нешто пође наопако са плаћањем, најпре нам се обратите. Ако не можемо заједнички да решимо проблем, можете га бесплатно упутити посреднику за спорове потрошача, како је наведено у [правном обавештењу]({company-page}).
 
-## Korišćenje AI asistenta
+## Коришћење AI асистента
 
-[Asistent]({chat-page}) je dostupan svakom prijavljenom nalogu. Njegovo korišćenje obračunava se u tokenima, a svaka od dole navedenih količina prikazana je na stranici asistenta, zajedno sa datumom njenog obnavljanja ili isteka.
+[Асистент]({chat-page}) је доступан сваком пријављеном налогу. Његово коришћење се обрачунава у токенима, а сваки од доленаведених лимита приказан је на страници асистента, заједно са датумом обнављања или истека.
 
-- **Scout**, besplatni model, svakog kalendarskog meseca uključuje besplatnu količinu koja se obnavlja prvog dana u mesecu (UTC), kao i manji dnevni limit koji se obnavlja u ponoć (UTC).
-- **Mesečna podrška** svakog meseca daje korišćenje plaćenih modela, Gunner i Commander, koji mogu i da pretražuju veb, u vrednosti od četvrtine iznosa koji ostane od podrške nakon odbitka naknada za plaćanje. Veb pretraga troši deo te količine, kao i ostatak odgovora. Količina se obnavlja svakom mesečnom uplatom, a **ono što preostane prilikom obnavljanja ne prenosi se** u naredni mesec. Commander je troši približno dvadeset puta brže od modela Gunner.
-- **Jednokratna donacija** daje isti udeo kao korišćenje za jedan mesec.
-- **Paket korišćenja** je jednokratna uplata izvršena sa stranice asistenta. Polovina iznosa koji ostane nakon odbitka naknada postaje korišćenje plaćenih modela, čuva se 90 dana i troši tek kada se potroši korišćenje za tekući mesec.
+- **Scout**, бесплатни модел, долази са бесплатним лимитом за сваки календарски месец, који се обнавља првог дана у месецу по UTC-у, као и са мањим дневним лимитом који се обнавља у поноћ по UTC-у.
+- **Месечна уплата подршке** сваког месеца даје коришћење плаћених модела, Gunner и Commander, који могу и да претражују веб, у вредности од четвртине износа који остаје од уплате након одбитка накнада за плаћање. Веб претрага користи део тог лимита, као и остатак одговора. Лимит се обнавља са сваком месечном уплатом, а **оно што остане приликом обнављања не преноси се** у наредни месец. Commander га троши приближно двадесет пута брже од модела Gunner.
+- **Једнократна донација** даје исти удео коришћења као коришћење током једног месеца.
+- **Пакет коришћења** је једнократна уплата извршена са странице асистента. Половина износа који остаје након одбитка накнада постаје коришћење плаћених модела, чува се 90 дана и троши тек када се потроши коришћење за текући месец.
 
-Korišćenje nema novčanu vrednost, ne može se preneti niti zameniti i prestaje kada istekne ili kada se refundira uplata kojom je odobreno. Model iza svakog naziva može se promeniti kada budu dostupni bolji modeli.
+Коришћење нема новчану вредност, не може се пренети или заменити и престаје када истекне или када се врати уплата којом је додељено. Модел који стоји иза сваког назива може се променити када постану доступни бољи модели.
 
-## Intelektualna svojina
+## Интелектуална својина
 
-Dizajn, tekstovi i kôd usluge {name} naši su. Kôd je otvorenog koda pod GNU Affero General Public License v3, a njeni uslovi primenjuju se na svakoga ko ga ponovo koristi. Sadržaj igre World of Tanks pripada kompaniji Wargaming.net.
+Дизајн, текстови и код услуге {name} су наши. Код је отвореног кода под лиценцом GNU Affero General Public License v3, а њени услови важе за свакога ко га поново користи. Садржај игре World of Tanks припада компанији Wargaming.net.
 
-## Odgovornost
+## Одговорност
 
-{name} nije odgovoran za posrednu štetu, za odluke donete na osnovu njegove statistike niti za prekide u radu usluge. Ništa u ovim uslovima ne ograničava prava koja vam daje francusko potrošačko pravo.
+{name} није одговоран за посредну штету, одлуке донете на основу његових статистика нити за прекиде услуге. Ништа у овим условима не ограничава права која вам даје француско потрошачко право.
 
-## Izmene i merodavno pravo
+## Измене и меродавно право
 
-Ovi uslovi mogu biti izmenjeni. Datum na vrhu stranice pokazuje kada su poslednji put izmenjeni, a nastavak korišćenja usluge znači da prihvatate važeću verziju.
+Ови услови могу бити измењени. Датум на врху странице наводи када су последњи пут измењени, а наставак коришћења услуге значи да прихватате важећу верзију.
 
-Na ove uslove primenjuje se francusko pravo. Svaki spor koji se ne može rešiti mirnim putem iznosi se pred nadležne francuske sudove, bez prejudiciranja prava potrošača da tuže pred sudovima u svojoj zemlji.
+На ове услове примењује се француско право. Сваки спор који се не може решити споразумно износи се пред надлежне француске судове, без утицаја на право потрошача да тужбу поднесе пред судовима своје земље.

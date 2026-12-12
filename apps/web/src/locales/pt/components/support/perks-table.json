@@ -15,7 +15,7 @@
   "row-tools": "A API pública, o Servidor MCP, o mod do jogo e o Bot do Discord",
   "row-no-ads": "Sem anúncios, nunca",
   "row-hide-battles": "Ocultar minhas batalhas",
-  "group-assistant": "Assistente de IA",
+  "group-assistant": "assistente de IA",
   "row-scout": "{model}, o modelo gratuito",
   "row-paid-models": "{models}, os modelos mais avançados",
   "row-paid-models-hint": "Uma cota separada além da gratuita, equivalente a {share}% do que você dá após as taxas de pagamento: pelo menos {small} tokens por mês por €3, e {large} por €10.",

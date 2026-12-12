@@ -4,5 +4,6 @@
   "disclaimer": "La IA redacta las respuestas a partir de los datos del sitio y puede equivocarse, así que comprueba las cifras en las páginas enlazadas. Consulta {privacy}.",
   "privacy": "cómo se gestionan tus conversaciones",
   "show-conversations": "Mostrar conversaciones",
-  "hide-conversations": "Ocultar conversaciones"
+  "hide-conversations": "Ocultar conversaciones",
+  "conversations": "Conversaciones"
 }

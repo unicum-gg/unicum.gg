@@ -5,21 +5,21 @@ description: "{name}, API’si ve oyun modu için kullanım kuralları ile deste
 
 ## Bu koşullar hakkında
 
-Bu koşullar, [yasal bildirimde]({company-page}) belirtilen {publisher} tarafından yayımlanan {name} kullanımınızı düzenler. Siteyi, API’sini, Discord botunu veya oyun modunu kullanarak bunları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen hizmeti kullanmayın.
+Bu koşullar, [yasal bildirimde]({company-page}) belirtildiği üzere {publisher} tarafından yayımlanan {name} kullanımınızı düzenler. Siteyi, API’sini, Discord botunu veya oyun modunu kullanarak bunları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen hizmeti kullanmayın.
 
 ## Hizmet
 
-{name}, Wargaming’in resmî API aracılığıyla kamuya açık hâle getirdiği verilerden ve oyuncuların [oyun moduyla]({mod-page}) paylaşmayı seçtiği savaşlardan oluşturulan World of Tanks oyuncuları, klanları, araçları, haritaları ve sunucuları hakkında ücretsiz istatistikler yayımlar.
+{name}, Wargaming’in resmî API’si aracılığıyla kamuya açık hâle getirdiği verilerden ve oyuncuların [oyun moduyla]({mod-page}) paylaşmayı seçtiği savaşlardan derlenen World of Tanks oyuncuları, klanları, araçları, haritaları ve sunucuları hakkında ücretsiz istatistikler yayımlar.
 
-{name} bağımsız bir projedir. **Wargaming ile bağlantılı değildir, Wargaming tarafından desteklenmemekte veya finanse edilmemektedir** ve World of Tanks ile içeriği Wargaming.net’e aittir.
+{name} bağımsız bir projedir. **Wargaming ile bağlantılı değildir, Wargaming tarafından desteklenmemekte veya sponsor edilmemektedir** ve World of Tanks ile içeriği Wargaming.net’e aittir.
 
-Hizmet olduğu hâliyle ve ücretsiz sunulur; herhangi bir zamanda değiştirilebilir, duraklatılabilir veya sonlandırılabilir. Doğru ve erişilebilir tutmak için elimizden geleni yaparız, ancak bunların hiçbirini garanti edemeyiz.
+Hizmet, olduğu hâliyle ve ücretsiz sunulur; herhangi bir zamanda değiştirilebilir, duraklatılabilir veya sona erdirilebilir. Doğru ve erişilebilir tutmak için elimizden geleni yaparız, ancak bunların hiçbirini garanti edemeyiz.
 
-## Wargaming’den ve oyuncularından gelen veriler
+## Wargaming’den ve oyuncularından alınan veriler
 
-Gösterilen istatistikler Wargaming tarafından sağlanan verilerden hesaplanır ve eksik, gecikmiş veya hatalı olabilir. Derecelendirmeler ve türetilmiş rakamlar tahmindir, resmî sonuçlar değildir.
+Gösterilen istatistikler Wargaming tarafından sağlanan verilerden hesaplanır ve eksik, gecikmeli veya hatalı olabilir. Derecelendirmeler ve türetilmiş rakamlar tahmindir, resmî sonuç değildir.
 
-Takma adlar, klan adları, etiketler, klan açıklamaları ve bunların içerdiği bağlantılar Wargaming oyuncuları tarafından yazılır ve Wargaming’in sağladığı şekilde yeniden yayımlanır. {name} bunları yazmaz, denetlemez veya onaylamaz ve içerdikleri şeylerden sorumlu değildir. Birini bildirmek için Wargaming’in kendi bildirim araçlarını kullanın: Wargaming’in değiştirdiği veya kaldırdığı içerik, bir sonraki okumamızda burada güncellenir.
+Takma adlar, klan adları, etiketler, klan açıklamaları ve bunların içerdiği bağlantılar Wargaming oyuncuları tarafından yazılır ve Wargaming’in sağladığı şekliyle yeniden yayımlanır. {name} bunları yazmaz, kontrol etmez veya onaylamaz ve söylediklerinden sorumlu değildir. Birini bildirmek için Wargaming’in kendi bildirim araçlarını kullanın: Wargaming’in değiştirdiği veya kaldırdığı içerik, bir sonraki okumamızda burada güncellenir.
 
 ## Hesabınız
 
@@ -27,49 +27,49 @@ Wargaming.net ID’nizle giriş yaparsınız ve hesabınızla yapılanlardan sor
 
 ## Yayımladıklarınız
 
-Bir aracı veya haritayı değerlendirdiğinizde, inceleme yazdığınızda ya da video gönderdiğinizde yazarı olarak kalırsınız ve {name}’e, yayımlandığı sürece bunu sitede ve entegrasyonlarında gösterme hakkı veren ücretsiz, dünya çapında geçerli bir lisans tanırsınız.
+Bir aracı veya haritayı puanladığınızda, inceleme yazdığınızda ya da video gönderdiğinizde yazar olarak kalırsınız ve {name}’e, yayımlandığı süre boyunca bunu sitede ve entegrasyonlarında görüntülemesi için ücretsiz, dünya çapında geçerli bir lisans verirsiniz.
 
-Yasa dışı, hakaret içeren, nefret söylemi barındıran, yanıltıcı veya başkasının haklarını ihlal eden hiçbir şeyi yayımlamamayı kabul edersiniz. Katkılar denetlenir: herhangi birini reddedebilir, düzenleyebilir veya kaldırabiliriz ve katkınızı istediğiniz zaman geri çekebilirsiniz.
+Yasa dışı, hakaret içeren, nefret söylemi barındıran, yanıltıcı veya başka birinin haklarını ihlal eden hiçbir şeyi yayımlamamayı kabul edersiniz. Katkılar denetlenir: bunlardan herhangi birini reddedebilir, düzenleyebilir veya kaldırabiliriz ve kendi katkınızı istediğiniz zaman geri çekebilirsiniz.
 
 ## API, bot ve oyun modu
 
-Genel API, Discord botu ve oyun modu makul sınırlar dâhilinde ücretsiz kullanılabilir. Hizmeti aşırı yüklemeyin, hız sınırlarını aşmaya çalışmayın veya başkaları için hizmeti kötüleştirecek şekilde verileri kazımayın. Bunu yapan herhangi bir istemciyi engelleyebiliriz.
+Herkese açık API, Discord botu ve oyun modu makul sınırlar dâhilinde ücretsiz kullanılabilir. Hizmeti aşırı yüklemeyin, hız sınırlarını aşmaya çalışmayın veya başkaları için hizmeti kötüleştirecek şekilde verileri kazımayın. Bunu yapan herhangi bir istemciyi engelleyebiliriz.
 
-Oyun modunu kendi riskinizle yüklersiniz. Oyun istemcisinin size gösterdiklerini okur ve yalnızca bunları {name}’e gönderir; her sürüm, mod merkezinde yayımlanmadan önce Wargaming tarafından incelenir.
+Oyun modunu kendi riskinizle yüklersiniz. Mod yalnızca oyun istemcisinin size gösterdiklerini okur ve {name}’e gönderir; her sürüm, mod merkezinde yayımlanmadan önce Wargaming tarafından incelenir.
 
 ## Destekçi ödemeleri
 
-{name} oyuncuları tarafından finanse edilir. [Destek sayfasından]({support-page}) istediğiniz tutarı, orada gösterilen asgari miktardan başlayarak **tek seferde** veya **her ay** ödeyebilirsiniz. Fiyatlar avro cinsindendir ve nihaidir: KDV eklenmez.
+{name}, oyuncuları tarafından finanse edilir. [Destek sayfasından]({support-page}) gösterilen asgari tutardan başlayarak, istediğiniz kadar, **bir kez** veya **her ay** ödeme yapabilirsiniz. Fiyatlar avro cinsindendir ve nihaidir: KDV eklenmez.
 
-Aylık bir taahhüt, profilinizde destekçi rozeti, Discord sunucumuzda destekçi rolü, destekçiler panosunda bir yer, yalnızca destekçilere sunulan ayarlar ve yapay zekâ asistanının ücretli modellerini kullanma hakkı verir (aşağıya bakın). Her sayfa ve her istatistik herkes için ücretsiz olmaya devam eder. Tek seferlik bir ödeme destekçiler panosuna sayılır ve bir aylık asistan kullanımı sağlar.
+Aylık destek ödemesi profilinizde bir destekçi rozeti, Discord sunucumuzda destekçi rolü, destekçiler panosunda bir yer, yalnızca destekçilere sunulan ayarlar ve AI asistanının ücretli modellerini kullanma hakkı verir (aşağıya bakın). Her sayfa ve her istatistik herkes için ücretsiz kalır. Tek seferlik ödeme destekçiler panosuna dâhil edilir ve bir aylık asistan kullanım hakkı verir.
 
-Ödemeler Stripe tarafından işlenir. Aylık taahhüt, siz iptal edene kadar her ay otomatik olarak yenilenir. Bunu istediğiniz zaman hesap ayarlarınızdan “Aboneliği yönet” seçeneğiyle yapabilirsiniz. Taahhüt, hâlihazırda ödenmiş ayın sonuna kadar etkin kalır ve yeniden ücretlendirilmez.
+Ödemeler Stripe tarafından işlenir. Aylık destek ödemesi, siz iptal edene kadar her ay otomatik olarak yenilenir. İptali, hesabınızın ayarlarından “Manage subscription” seçeneğini kullanarak istediğiniz zaman yapabilirsiniz. Ödeme daha sonra, hâlihazırda ödenmiş ayın sonuna kadar etkin kalır ve tekrar tahsil edilmez.
 
-**Cayma hakkı.** İlk ödemenizden itibaren 14 gün içinde, gerekçe göstermeden fikrinizi değiştirebilirsiniz. Bu süre içinde [{email}](mailto:{email}) adresine yazarsanız ödeme, talebinizden itibaren 14 gün içinde aynı ödeme yöntemiyle tamamen iade edilir.
+**Cayma hakkı.** İlk ödemenizden itibaren fikrinizi değiştirmek için 14 gününüz vardır ve gerekçe göstermeniz gerekmez. Bu süre içinde [{email}](mailto:{email}) adresine yazarsanız ödeme, talebinizden itibaren 14 gün içinde aynı yöntemle tamamen iade edilir.
 
-**Uyuşmazlıklar.** Bir ödemeyle ilgili bir sorun çıkarsa önce bize yazın. Sorunu birlikte çözemediğimiz takdirde, [yasal bildirimde]({company-page}) belirtildiği üzere ücretsiz olarak bir tüketici arabulucusuna başvurabilirsiniz.
+**Uyuşmazlıklar.** Bir ödemeyle ilgili bir sorun çıkarsa önce bize yazın. Sorunu birlikte çözemiyorsak, [yasal bildirimde]({company-page}) belirtildiği üzere ücretsiz olarak bir tüketici arabulucusuna başvurabilirsiniz.
 
-## Yapay zekâ asistanının kullanımı
+## AI asistanının kullanım hakkı
 
-[Asistan]({chat-page}) giriş yapmış her hesap tarafından kullanılabilir. Kullanımı token cinsinden hesaplanır ve aşağıdaki her kota, yenileneceği veya sona ereceği tarihle birlikte asistanın sayfasında gösterilir.
+[Asistan]({chat-page}) her giriş yapmış hesaba açıktır. Kullanım token cinsinden hesaplanır ve aşağıdaki her kullanım hakkı, yenilendiği veya sona erdiği tarihle birlikte asistan sayfasında gösterilir.
 
-- **Scout**, ücretsiz modeldir ve her takvim ayında, ayın ilk gününde (UTC) yenilenen ücretsiz bir kota ile ayın her gününde gece yarısında (UTC) yenilenen daha düşük bir günlük sınırla sunulur.
-- **Aylık taahhüt**, her ay ücretli modellerde (web’de de arama yapabilen Gunner ve Commander) ödeme ücretleri kesildikten sonra taahhüdün net gelirinin dörtte biri değerinde kullanım sağlar. Web araması da bir yanıtın geri kalanı gibi bu kullanımın bir bölümünü harcar. Kullanım her aylık ödemeyle yenilenir ve **yenileme sırasında kalan kullanım bir sonraki aya devretmez**. Commander, bu kullanımı Gunner’dan yaklaşık yirmi kat daha hızlı harcar.
-- **Tek seferlik bağış**, bir aylık kullanım ile aynı payı sağlar.
-- **Kullanım paketi**, asistanın sayfasından yapılan tek seferlik bir ödemedir. Ücretler kesildikten sonra net gelirin yarısı, 90 gün boyunca saklanan ve yalnızca o ayın kullanımı tükendikten sonra harcanan ücretli model kullanımına dönüşür.
+- **Scout**, ücretsiz modeldir; her takvim ayında bir kez, ayın ilk gününde (UTC) yenilenen ücretsiz bir kullanım hakkı ve gece yarısında (UTC) yenilenen daha düşük bir günlük limit sunar.
+- **Aylık destek ödemesi**, her ay ücretli modellerde (web’de de arama yapabilen Gunner ve Commander) ödeme ücretleri kesildikten sonra destek ödemesinden net kalan tutarın dörtte biri değerinde kullanım hakkı verir. Bir web araması, diğer yanıtlar gibi bu kullanım hakkının bir bölümünü kullanır. Kullanım hakkı her aylık ödemeyle yenilenir ve **yenileme sırasında kalan miktar** sonraki aya devretmez. Commander, bunu Gunner’dan yaklaşık yirmi kat daha hızlı kullanır.
+- **Tek seferlik bağış**, bir aylık kullanım hakkıyla aynı payı verir.
+- **Kullanım paketi**, asistan sayfasından yapılan tek seferlik bir ödemedir. Ücretler kesildikten sonra net kalan tutarın yarısı, ücretli modellerde kullanım hakkına dönüşür; bu hak 90 gün boyunca saklanır ve yalnızca o ayın kullanım hakkı tükendikten sonra harcanır.
 
-Kullanımın nakit değeri yoktur, devredilemez veya değiş tokuş edilemez ve süresi dolduğunda ya da onu sağlayan ödeme iade edildiğinde sona erer. Her adın arkasındaki model, daha iyi modeller çıktıkça değişebilir.
+Kullanım hakkının nakit değeri yoktur, devredilemez veya takas edilemez ve süresi dolduğunda ya da bu hakkı sağlayan ödeme iade edildiğinde sona erer. Her adın arkasındaki model, daha iyi modeller çıktıkça değişebilir.
 
-## Fikri mülkiyet
+## Fikrî mülkiyet
 
-{name} tasarımı, metinleri ve kodu bize aittir. Kod, GNU Affero Genel Kamu Lisansı v3 kapsamında açık kaynaklıdır ve koşulları, kodu yeniden kullanan herkes için geçerlidir. World of Tanks içeriği Wargaming.net’e aittir.
+{name} tasarımı, metinleri ve kodu bize aittir. Kod, GNU Affero General Public License v3 kapsamında açık kaynaklıdır ve koşulları, kodu yeniden kullanan herkes için geçerlidir. World of Tanks içeriği Wargaming.net’e aittir.
 
 ## Sorumluluk
 
-{name}, dolaylı zararlardan, istatistiklerine dayanılarak alınan kararlardan veya hizmetteki kesintilerden sorumlu değildir. Bu koşullardaki hiçbir hüküm, Fransız tüketici hukukunun size tanıdığı hakları sınırlamaz.
+{name}; dolaylı zararlardan, istatistiklerine dayanılarak alınan kararlardan veya hizmetteki kesintilerden sorumlu değildir. Bu koşullardaki hiçbir hüküm, Fransız tüketici hukukunun size tanıdığı hakları sınırlamaz.
 
 ## Değişiklikler ve uygulanacak hukuk
 
-Bu koşullar değişebilir. Sayfanın üst kısmındaki tarih, koşulların en son ne zaman değiştiğini gösterir ve hizmeti kullanmaya devam etmeniz güncel sürümü kabul ettiğiniz anlamına gelir.
+Bu koşullar değişebilir. Sayfanın üst kısmındaki tarih, en son ne zaman değiştirildiklerini gösterir ve hizmeti kullanmaya devam etmeniz güncel sürümü kabul ettiğiniz anlamına gelir.
 
-Bu koşullar Fransız hukukuna tabidir. Dostane yollarla çözülemeyen herhangi bir uyuşmazlık, tüketicilerin kendi ülkelerindeki mahkemelerde dava açma hakları saklı kalmak üzere, yetkili Fransız mahkemelerine götürülür.
+Bu koşullar Fransız hukukuna tabidir. Dostane yollarla çözülemeyen herhangi bir uyuşmazlık, tüketicilerin kendi ülkelerindeki mahkemelerde dava açma haklarına halel gelmeksizin, yetkili Fransız mahkemelerine taşınır.

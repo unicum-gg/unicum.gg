@@ -4,5 +4,6 @@
   "disclaimer": "A válaszokat az AI a webhely adataiból írja, ezért tévesek lehetnek. Ellenőrizd az adatokat az általuk hivatkozott oldalakon. Lásd: {privacy}.",
   "privacy": "hogyan kezeljük a beszélgetéseidet",
   "show-conversations": "Beszélgetések megjelenítése",
-  "hide-conversations": "Beszélgetések elrejtése"
+  "hide-conversations": "Beszélgetések elrejtése",
+  "conversations": "Beszélgetések"
 }

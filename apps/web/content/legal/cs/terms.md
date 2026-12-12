@@ -1,75 +1,75 @@
 ---
 title: "Podmínky používání a prodeje"
-description: "Pravidla používání služby {name}, jejího API a herní modifikace a podmínky plateb podporovatelů."
+description: "Pravidla používání služby {name}, jejího API a herního modu a podmínky plateb podporovatelů."
 ---
 
 ## O těchto podmínkách
 
-Tyto podmínky upravují vaše používání služby {name}, kterou zveřejňuje {publisher} (viz [právní informace]({company-page})). Používáním webu, jeho API, bota v Discordu nebo herní modifikace s nimi souhlasíte. Pokud s nimi nesouhlasíte, službu nepoužívejte.
+Tyto podmínky upravují vaše používání služby {name}, kterou zveřejňuje {publisher} (viz [právní informace]({company-page})). Používáním webu, jeho API, bota na Discordu nebo herního modu s nimi souhlasíte. Pokud s nimi nesouhlasíte, službu nepoužívejte.
 
 ## Služba
 
-{name} zveřejňuje bezplatné statistiky hráčů, klanů, vozidel, map a serverů ve hře World of Tanks, vytvořené z údajů, které Wargaming zveřejňuje prostřednictvím svého oficiálního API, a z bitev, o jejichž sdílení hráči rozhodnou prostřednictvím [herní modifikace]({mod-page}).
+{name} zveřejňuje bezplatné statistiky hráčů, klanů, vozidel, map a serverů ve hře World of Tanks, vytvořené z údajů, které Wargaming zpřístupňuje prostřednictvím svého oficiálního API, a z bitev, které se hráči rozhodnou sdílet pomocí [herního modu]({mod-page}).
 
-{name} je nezávislý projekt. **Není spojen se společností Wargaming, není jí podporován ani sponzorován** a hra World of Tanks i její obsah patří společnosti Wargaming.net.
+{name} je nezávislý projekt. **Není spojen se společností Wargaming, nemá její podporu ani není společností Wargaming sponzorován** a World of Tanks i jeho obsah patří společnosti Wargaming.net.
 
-Služba je poskytována bezplatně a v aktuálním stavu a může být kdykoli změněna, pozastavena nebo ukončena. Snažíme se udržovat ji přesnou a dostupnou, nemůžeme však zaručit ani jedno z toho.
+Služba je poskytována bezplatně a v daném stavu a může se kdykoli změnit, být pozastavena nebo ukončena. Děláme vše pro to, aby byla přesná a dostupná, nemůžeme však zaručit ani jedno z toho.
 
 ## Údaje od společnosti Wargaming a jejích hráčů
 
-Zobrazené statistiky se vypočítávají z údajů poskytnutých společností Wargaming a mohou být neúplné, opožděné nebo nesprávné. Hodnocení a odvozené údaje jsou odhady, nikoli oficiální výsledky.
+Zobrazené statistiky jsou vypočítávány z údajů poskytovaných společností Wargaming a mohou být neúplné, opožděné nebo nesprávné. Hodnocení a odvozené údaje jsou odhady, nikoli oficiální výsledky.
 
-Přezdívky, názvy klanů, tagy, popisy klanů a veškeré odkazy, které obsahují, zadávají hráči Wargamingu a znovu je zveřejňujeme v podobě, v jaké je poskytuje Wargaming. {name} je nevytváří, nekontroluje ani neschvaluje a nenese odpovědnost za jejich obsah. Chcete-li některý z nich nahlásit, použijte vlastní nástroje Wargamingu pro nahlašování: vše, co Wargaming změní nebo odstraní, se zde aktualizuje při našem příštím načtení údajů.
+Přezdívky, názvy klanů, značky, popisy klanů a všechny odkazy, které obsahují, píší hráči společnosti Wargaming a znovu je zveřejňujeme tak, jak je poskytuje Wargaming. {name} je nepíše, nekontroluje ani neschvaluje a neodpovídá za jejich obsah. Chcete-li některý z nich nahlásit, použijte vlastní nástroje společnosti Wargaming pro nahlašování: to, co Wargaming změní nebo odstraní, se zde aktualizuje při našem příštím načtení údajů.
 
 ## Váš účet
 
-Přihlašujete se pomocí svého účtu Wargaming.net ID a odpovídáte za to, co se s vaším účtem děje. Účet použitý ke zneužívání služby, jejích uživatelů nebo její infrastruktury můžeme pozastavit nebo zrušit.
+Přihlašujete se pomocí svého Wargaming.net ID a odpovídáte za to, co se s vaším účtem děje. Účet použitý ke zneužívání služby, jejích uživatelů nebo infrastruktury můžeme pozastavit nebo uzavřít.
 
 ## Co zveřejňujete
 
-Když hodnotíte vozidlo nebo mapu, píšete recenzi nebo odesíláte video, zůstáváte jeho autorem a udělujete službě {name} bezplatnou celosvětovou licenci k jeho zobrazování na webu a v jeho integracích po dobu, po kterou je zveřejněno.
+Když ohodnotíte vozidlo nebo mapu, napíšete recenzi nebo odešlete video, zůstáváte jeho autorem a udělujete službě {name} bezplatnou celosvětovou licenci k jeho zobrazování na webu a v jeho integracích po dobu, po kterou je zveřejněno.
 
-Souhlasíte s tím, že nebudete zveřejňovat nic protiprávního, urážlivého, nenávistného, zavádějícího ani porušujícího práva někoho jiného. Příspěvky podléhají moderování: kterýkoli z nich můžeme odmítnout, upravit nebo odstranit a vy můžete svůj příspěvek kdykoli stáhnout.
+Souhlasíte, že nebudete zveřejňovat nic protiprávního, urážlivého, nenávistného, zavádějícího nebo porušujícího práva jiné osoby. Příspěvky jsou moderovány: můžeme kterýkoli z nich odmítnout, upravit nebo odstranit a svůj příspěvek můžete kdykoli stáhnout.
 
-## API, bot a herní modifikace
+## API, bot a herní mod
 
-Veřejné API, bot v Discordu a herní modifikace lze používat bezplatně v přiměřeném rozsahu. Nepřetěžujte službu, neobcházejte její limity požadavků ani ji nescrapujte způsobem, který zhoršuje její fungování pro ostatní. Každého klienta, který tak činí, můžeme zablokovat.
+Veřejné API, bot na Discordu a herní mod lze používat bezplatně v přiměřeném rozsahu. Nepřetěžujte službu, neobcházejte její limity rychlosti ani z ní neextrahujte data způsobem, který zhoršuje její fungování pro ostatní. Každého klienta, který tak činí, můžeme zablokovat.
 
-Herní modifikaci instalujete na vlastní riziko. Čte pouze to, co vám zobrazuje herní klient, a odesílá to službě {name}; každou verzi před jejím zveřejněním v modifikačním centru kontroluje Wargaming.
+Herní mod instalujete na vlastní nebezpečí. Čte pouze to, co vám herní klient zobrazuje, a odesílá to službě {name}; každou jeho verzi před zveřejněním v jeho mod hubu kontroluje Wargaming.
 
 ## Platby podporovatelů
 
-{name} je financován svými hráči. Na [stránce podpory]({support-page}) můžete zaplatit libovolnou částku, buď **jednorázově**, nebo **každý měsíc**, od minimální částky uvedené na této stránce. Ceny jsou uvedeny v eurech a jsou konečné: DPH se nepřipočítává.
+{name} je financována svými hráči. Na [stránce podpory]({support-page}) můžete zaplatit libovolnou částku, buď **jednorázově**, nebo **každý měsíc**, od tam uvedeného minima. Ceny jsou uvedeny v eurech a jsou konečné: DPH se nepřipočítává.
 
-Měsíční příspěvek vám poskytne odznak podporovatele na profilu, roli podporovatele na našem serveru Discord, místo v přehledu podporovatelů, nastavení vyhrazená podporovatelům a používání placených modelů asistenta s umělou inteligencí (viz níže). Každá stránka i každá statistika zůstává pro všechny bezplatná. Jednorázová platba se započítává do přehledu podporovatelů a poskytuje jeden měsíc používání asistenta.
+Měsíční příspěvek vám poskytne odznak podporovatele na profilu, roli podporovatele na našem serveru Discord, místo na nástěnce podporovatelů, nastavení dostupná pouze podporovatelům a používání placených modelů asistenta AI (viz níže). Každá stránka a každá statistika zůstává pro všechny bezplatná. Jednorázová platba se započítává na nástěnku podporovatelů a poskytuje jeden měsíc používání asistenta.
 
-Platby zpracovává Stripe. Měsíční příspěvek se automaticky obnovuje každý měsíc, dokud jej nezrušíte. To můžete kdykoli provést v nastavení svého účtu pomocí možnosti „Spravovat předplatné“. Poté zůstane aktivní až do konce již zaplaceného měsíce a nebude znovu účtován.
+Platby zpracovává Stripe. Měsíční příspěvek se automaticky obnovuje každý měsíc, dokud jej nezrušíte. To můžete kdykoli provést v nastavení svého účtu pomocí možnosti „Manage subscription“. Poté zůstane aktivní do konce již zaplaceného měsíce a nebude znovu účtován.
 
-**Právo na odstoupení.** Od první platby máte 14 dní na změnu rozhodnutí bez uvedení důvodu. V této lhůtě napište na [{email}](mailto:{email}) a platba vám bude v plné výši vrácena stejným způsobem do 14 dnů od vaší žádosti.
+**Právo odstoupit od smlouvy.** Od své první platby máte 14 dní na změnu rozhodnutí bez uvedení důvodu. V této lhůtě napište na adresu [{email}](mailto:{email}) a platba vám bude v plné výši vrácena stejným způsobem do 14 dnů od vaší žádosti.
 
-**Spory.** Pokud se s platbou něco pokazí, napište nám nejprve. Pokud se nám nepodaří věc společně vyřešit, můžete ji bezplatně předložit subjektu mimosoudního řešení spotřebitelských sporů, jak je uvedeno v [právních informacích]({company-page}).
+**Spory.** Pokud se s platbou něco pokazí, napište nám nejprve. Pokud se nám nepodaří věc společně vyřešit, můžete ji bezplatně předložit spotřebitelskému mediátorovi, jak je uvedeno v [právních informacích]({company-page}).
 
-## Používání asistenta s umělou inteligencí
+## Používání asistenta AI
 
-[Asistent]({chat-page}) je dostupný každému přihlášenému účtu. Jeho používání se započítává v tokenech a každý níže uvedený limit je zobrazen na stránce asistenta spolu s datem jeho obnovení nebo vypršení.
+[Asistent]({chat-page}) je dostupný každému přihlášenému účtu. Jeho používání se počítá v tokenech a každý níže uvedený limit je zobrazen na stránce asistenta spolu s datem, kdy se obnoví nebo vyprší.
 
-- **Scout**, bezplatný model, zahrnuje bezplatný limit na každý kalendářní měsíc, který se obnovuje první den měsíce (UTC), a menší denní limit, který se obnovuje o půlnoci (UTC).
-- **Měsíční příspěvek** každý měsíc poskytuje používání placených modelů (Gunner a Commander, které mohou také vyhledávat na webu) v hodnotě čtvrtiny čistého výnosu z příspěvku po odečtení poplatků za platbu. Vyhledávání na webu využívá část tohoto limitu stejně jako zbytek odpovědi. Limit se obnovuje s každou měsíční platbou a **nevyužitá část se při obnovení nepřevádí** do dalšího měsíce. Commander jej využívá přibližně dvacetkrát rychleji než Gunner.
-- **Jednorázový příspěvek** poskytuje stejný podíl používání jako příspěvek na jeden měsíc.
-- **Balíček používání** je jednorázová platba provedená ze stránky asistenta. Polovina čistého výnosu po odečtení poplatků se převede na používání placených modelů, které je uchováno po dobu 90 dnů a čerpá se až po vyčerpání používání za daný měsíc.
+- **Scout**, bezplatný model, je každý kalendářní měsíc poskytován s bezplatným limitem, který se obnovuje první den měsíce (UTC), a s menším denním limitem, který se obnovuje o půlnoci (UTC).
+- **Měsíční příspěvek** každý měsíc poskytuje používání placených modelů (Gunner a Commander, které také mohou vyhledávat na webu) v hodnotě odpovídající čtvrtině čistého výnosu z příspěvku po odečtení poplatků za platbu. Vyhledávání na webu spotřebuje část tohoto limitu stejně jako zbytek odpovědi. Limit se obnovuje s každou měsíční platbou a **to, co při obnovení zbývá, se do dalšího měsíce nepřevádí**. Commander jej spotřebovává přibližně dvacetkrát rychleji než Gunner.
+- **Jednorázový příspěvek** poskytuje stejný podíl jako používání na jeden měsíc.
+- **Balíček používání** je jednorázová platba provedená ze stránky asistenta. Polovina čistého výnosu po odečtení poplatků se převede na používání placených modelů, které je uchováno po dobu 90 dnů a začne se čerpat teprve po vyčerpání měsíčního limitu.
 
 Používání nemá peněžní hodnotu, nelze je převést ani směnit a končí jeho vypršením nebo vrácením platby, na jejímž základě bylo poskytnuto. Model stojící za jednotlivými názvy se může změnit, jakmile budou k dispozici lepší modely.
 
 ## Duševní vlastnictví
 
-Návrh, texty a kód služby {name} jsou naše. Kód je otevřený a poskytuje se podle GNU Affero General Public License v3; její podmínky se vztahují na každého, kdo jej znovu použije. Obsah hry World of Tanks patří společnosti Wargaming.net.
+Design, texty a kód služby {name} jsou naše. Kód je open source pod licencí GNU Affero General Public License v3 a její podmínky se vztahují na každého, kdo jej znovu použije. Obsah hry World of Tanks patří společnosti Wargaming.net.
 
 ## Odpovědnost
 
-{name} nenese odpovědnost za nepřímou škodu, za rozhodnutí přijatá na základě jejích statistik ani za přerušení služby. Nic v těchto podmínkách neomezuje práva, která vám přiznává francouzské spotřebitelské právo.
+{name} neodpovídá za nepřímé škody, za rozhodnutí přijatá na základě jejích statistik ani za přerušení služby. Nic v těchto podmínkách neomezuje práva, která vám přiznává francouzské spotřebitelské právo.
 
 ## Změny a rozhodné právo
 
-Tyto podmínky se mohou změnit. Datum v horní části stránky uvádí, kdy k jejich poslední změně došlo, a dalším používáním služby přijímáte aktuální verzi.
+Tyto podmínky se mohou změnit. Datum v horní části stránky uvádí, kdy byly naposledy změněny, a dalším používáním služby přijímáte aktuální verzi.
 
-Tyto podmínky se řídí francouzským právem. Jakýkoli spor, který nelze vyřešit smírně, bude předložen příslušným francouzským soudům, aniž jsou dotčena práva spotřebitelů podat žalobu u soudů ve vlastní zemi.
+Tyto podmínky se řídí francouzským právem. Každý spor, který nelze vyřešit smírně, bude předložen příslušným francouzským soudům, aniž jsou dotčena práva spotřebitelů podat žalobu u soudů ve své vlastní zemi.

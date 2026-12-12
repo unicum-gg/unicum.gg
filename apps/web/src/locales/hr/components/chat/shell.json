@@ -4,5 +4,6 @@
   "disclaimer": "Odgovore piše AI na temelju podataka s web-mjesta i mogu biti netočni, zato provjeri brojke na stranicama na koje vode poveznice. Pogledaj {privacy}.",
   "privacy": "kako se postupa s tvojim razgovorima",
   "show-conversations": "Prikaži razgovore",
-  "hide-conversations": "Sakrij razgovore"
+  "hide-conversations": "Sakrij razgovore",
+  "conversations": "Razgovori"
 }

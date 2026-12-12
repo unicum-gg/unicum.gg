@@ -4,5 +4,6 @@
   "disclaimer": "답변은 사이트 데이터에서 AI가 작성하며 틀릴 수 있으므로, 링크된 페이지에서 수치를 확인하세요. {privacy}을 확인하세요.",
   "privacy": "대화가 처리되는 방식",
   "show-conversations": "대화 표시",
-  "hide-conversations": "대화 숨기기"
+  "hide-conversations": "대화 숨기기",
+  "conversations": "대화"
 }

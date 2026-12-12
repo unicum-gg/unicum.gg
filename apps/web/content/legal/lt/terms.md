@@ -1,17 +1,17 @@
 ---
-title: "Naudojimosi ir pardavimo sąlygos"
-description: "Taisyklės, taikomos naudojantis {name}, jo API ir žaidimo modifikacija, bei rėmėjų mokėjimų sąlygos."
+title: "Naudojimo ir pardavimo sąlygos"
+description: "Naudojimosi {name}, jo API ir žaidimo modifikacija taisyklės bei rėmėjų mokėjimų sąlygos."
 ---
 
 ## Apie šias sąlygas
 
-Šios sąlygos reglamentuoja jūsų naudojimąsi {name}, kurį skelbia {publisher} (žr. [teisinį pranešimą]({company-page})). Naudodamiesi svetaine, jos API, Discord robotu ar žaidimo modifikacija, sutinkate su šiomis sąlygomis. Jei su jomis nesutinkate, prašome nesinaudoti paslauga.
+Šios sąlygos reglamentuoja jūsų naudojimąsi {name}, kurį skelbia {publisher} (žr. [teisinę informaciją]({company-page})). Naudodamiesi svetaine, jos API, Discord botu ar žaidimo modifikacija, sutinkate su šiomis sąlygomis. Jei nesutinkate, prašome nesinaudoti paslauga.
 
 ## Paslauga
 
-{name} skelbia nemokamą informaciją apie World of Tanks žaidėjus, klanus, transporto priemones, žemėlapius ir serverius. Ji sudaroma remiantis duomenimis, kuriuos Wargaming viešina per savo oficialią API, taip pat mūšiais, kuriais žaidėjai pasirenka pasidalyti naudodamiesi [žaidimo modifikacija]({mod-page}).
+{name} skelbia nemokamą statistiką apie World of Tanks žaidėjus, klanus, transporto priemones, žemėlapius ir serverius. Ji sudaroma remiantis duomenimis, kuriuos Wargaming viešai skelbia per savo oficialią API, taip pat mūšių duomenimis, kuriuos žaidėjai pasirenka bendrinti naudodami [žaidimo modifikaciją]({mod-page}).
 
-{name} yra nepriklausomas projektas. Jis **nėra susijęs su Wargaming, Wargaming jo neremia ir nepatvirtina**, o World of Tanks ir jo turinys priklauso Wargaming.net.
+{name} yra nepriklausomas projektas. Jis **nėra susijęs su Wargaming, Wargaming neremiamas ir Wargaming nėra jo rėmėjas**, o World of Tanks ir jo turinys priklauso Wargaming.net.
 
 Paslauga teikiama nemokamai, tokia, kokia yra, ir bet kuriuo metu gali būti pakeista, laikinai sustabdyta ar nutraukta. Stengiamės užtikrinti jos tikslumą ir prieinamumą, tačiau negalime to garantuoti.
 
@@ -19,46 +19,46 @@ Paslauga teikiama nemokamai, tokia, kokia yra, ir bet kuriuo metu gali būti pak
 
 Rodoma statistika apskaičiuojama remiantis Wargaming pateiktais duomenimis, todėl ji gali būti neišsami, pateikta pavėluotai arba klaidinga. Reitingai ir išvestiniai rodikliai yra įverčiai, o ne oficialūs rezultatai.
 
-Slapyvardžius, klanų pavadinimus, žymas, klanų aprašymus ir juose esančias nuorodas sukuria Wargaming žaidėjai, o mes juos skelbiame taip, kaip juos pateikia Wargaming. {name} jų nekuria, netikrina ir nepatvirtina bei neatsako už jų turinį. Norėdami apie kurį nors iš jų pranešti, naudokitės Wargaming teikiamomis pranešimo priemonėmis: tai, ką Wargaming pakeičia ar pašalina, čia atnaujinama kitą kartą, kai tai perskaitome.
+Slapyvardžius, klanų pavadinimus, žymas, klanų aprašymus ir juose esančias nuorodas sukuria Wargaming žaidėjai, o mes juos skelbiame taip, kaip juos pateikia Wargaming. {name} jų nekuria, netikrina ir nepatvirtina, taip pat neatsako už jų turinį. Norėdami apie tokį turinį pranešti, naudokite Wargaming pranešimo priemones: tai, ką Wargaming pakeičia ar pašalina, čia atnaujinama kitą kartą, kai tai perskaitome.
 
 ## Jūsų paskyra
 
-Prisijungiate naudodami savo Wargaming.net ID ir esate atsakingi už veiksmus, atliekamus naudojantis jūsų paskyra. Galime sustabdyti arba uždaryti paskyrą, naudojamą piktnaudžiauti paslauga, jos naudotojais ar infrastruktūra.
+Prisijungiate naudodami savo Wargaming.net ID ir esate atsakingi už veiksmus, atliekamus naudojant jūsų paskyrą. Galime sustabdyti arba uždaryti paskyrą, naudojamą piktnaudžiauti paslauga, jos naudotojais ar infrastruktūra.
 
-## Tai, ką skelbiate
+## Ką skelbiate jūs
 
-Įvertinę transporto priemonę ar žemėlapį, parašę apžvalgą arba pateikę vaizdo įrašą, liekate jo autoriumi ir suteikiate {name} nemokamą visame pasaulyje galiojančią licenciją rodyti jį svetainėje ir jos integracijose tol, kol jis yra skelbiamas.
+Vertindami transporto priemonę ar žemėlapį, rašydami apžvalgą arba pateikdami vaizdo įrašą, liekate jo autoriumi ir suteikiate {name} nemokamą, visame pasaulyje galiojančią licenciją jį rodyti svetainėje ir jos integracijose tol, kol jis skelbiamas.
 
-Sutinkate neskelbti nieko neteisėto, įžeidžiančio, neapykantą kurstančio, klaidinančio ar pažeidžiančio kito asmens teises. Pateiktas turinys yra moderuojamas: galime atsisakyti jį skelbti, jį redaguoti arba pašalinti, o savo pateiktą turinį galite bet kuriuo metu atšaukti.
+Sutinkate neskelbti nieko neteisėto, įžeidžiančio, neapykantą kurstančio, klaidinančio ar pažeidžiančio kitų asmenų teises. Pateiktas turinys yra moderuojamas: galime atsisakyti jį skelbti, jį redaguoti arba pašalinti, o savo turinį galite atšaukti bet kuriuo metu.
 
-## API, robotas ir žaidimo modifikacija
+## API, botas ir žaidimo modifikacija
 
-Viešąja API, Discord robotu ir žaidimo modifikacija galima nemokamai naudotis neviršijant pagrįstų ribų. Neperkraukite paslaugos, neapeikite jos užklausų dažnio ribojimų ir negrandykite jos taip, kad dėl to suprastėtų paslaugos veikimas kitiems. Galime užblokuoti bet kurį klientą, kuris taip elgiasi.
+Viešąja API, Discord botu ir žaidimo modifikacija galima nemokamai naudotis laikantis pagrįstų apribojimų. Neperkraukite paslaugos, neapeikite jos dažnio apribojimų ir neimkite iš jos duomenų tokiu būdu, kuris pablogintų jos veikimą kitiems. Galime užblokuoti bet kurį klientą, kuris taip elgiasi.
 
-Žaidimo modifikaciją įdiegiate savo rizika. Ji tik nuskaito tai, ką jums rodo žaidimo klientas, ir siunčia tai {name}, o kiekvieną versiją Wargaming peržiūri prieš jai pasirodant savo modifikacijų centre.
+Žaidimo modifikaciją įdiegiate savo rizika. Ji tik nuskaito tai, ką jums rodo žaidimo klientas, ir siunčia tai {name}, o kiekvieną versiją prieš jai pasirodant modifikacijų centre peržiūri Wargaming.
 
 ## Rėmėjų mokėjimai
 
-{name} finansuoja jo žaidėjai. [Rėmimo puslapyje]({support-page}) galite sumokėti norimą sumą, **vieną kartą** arba **kiekvieną mėnesį**, pradedant nuo jame nurodyto minimalaus mokėjimo. Kainos nurodytos eurais ir yra galutinės: PVM nepridedamas.
+{name} finansuoja jo žaidėjai. [Rėmimo puslapyje]({support-page}) galite sumokėti norimą sumą, **vieną kartą** arba **kiekvieną mėnesį**, pradedant nuo jame nurodytos minimalios sumos. Kainos nurodytos eurais ir yra galutinės: PVM papildomai netaikomas.
 
-Mėnesinis mokėjimas suteikia rėmėjo ženklelį jūsų profilyje, rėmėjo vaidmenį mūsų Discord serveryje, vietą rėmėjų lentoje, tik rėmėjams skirtus nustatymus ir galimybę naudotis mokamais AI asistento modeliais (žr. toliau). Visi puslapiai ir visa statistika lieka nemokami visiems. Vienkartinis mokėjimas įskaitomas į rėmėjų lentą ir suteikia galimybę vieną mėnesį naudotis asistentu.
+Mėnesinis įnašas suteikia jums rėmėjo ženklelį jūsų profilyje, rėmėjo vaidmenį mūsų Discord serveryje, vietą rėmėjų lentoje, tik rėmėjams prieinamus nustatymus ir galimybę naudotis mokamaisiais AI asistento modeliais (žr. toliau). Visi puslapiai ir visa statistika išlieka nemokami visiems. Vienkartinis mokėjimas įskaičiuojamas į rėmėjų lentą ir suteikia vieną asistento naudojimo mėnesį.
 
-Mokėjimus apdoroja Stripe. Mėnesinis mokėjimas kiekvieną mėnesį automatiškai pratęsiamas, kol jį atšaukiate. Tai galite padaryti bet kuriuo metu savo paskyros nustatymuose pasirinkę „Manage subscription“. Po atšaukimo jis lieka galioti iki jau apmokėto mėnesio pabaigos ir daugiau neapmokestinamas.
+Mokėjimus apdoroja Stripe. Mėnesinis įnašas automatiškai atnaujinamas kiekvieną mėnesį, kol jį atšaukiate. Tai galite padaryti bet kuriuo metu savo paskyros nustatymuose pasirinkę „Manage subscription“. Po to jis lieka aktyvus iki jau apmokėto mėnesio pabaigos ir daugiau neapmokestinamas.
 
-**Teisė atsisakyti sutarties.** Nuo pirmojo mokėjimo turite 14 dienų persigalvoti, nenurodydami priežasties. Per šį laikotarpį parašykite adresu [{email}](mailto:{email}), ir mokėjimas per 14 dienų nuo jūsų prašymo bus visiškai grąžintas tuo pačiu būdu.
+**Atsiėmimo teisė.** Per 14 dienų nuo pirmojo mokėjimo galite persigalvoti nenurodydami priežasties. Per šį laikotarpį parašykite adresu [{email}](mailto:{email}), ir mokėjimas per 14 dienų nuo jūsų prašymo bus visiškai grąžintas tuo pačiu būdu.
 
-**Ginčai.** Jei dėl mokėjimo kyla problemų, pirmiausia parašykite mums. Jei negalime jų išspręsti kartu, galite nemokamai kreiptis į vartotojų ginčų tarpininką, kaip nurodyta [teisiniame pranešime]({company-page}).
+**Ginčai.** Jei dėl mokėjimo kyla problemų, pirmiausia parašykite mums. Jei negalime jų išspręsti kartu, galite nemokamai kreiptis į vartotojų ginčų tarpininką, kaip nurodyta [teisinėje informacijoje]({company-page}).
 
-## Naudojimasis AI asistentu
+## AI asistento naudojimas
 
-[Asistentu]({chat-page}) gali naudotis kiekviena prisijungusi paskyra. Jo naudojimas skaičiuojamas žetonais, o kiekvienas toliau nurodytas limitas rodomas asistento puslapyje kartu su jo atnaujinimo arba galiojimo pabaigos data.
+[Asistentas]({chat-page}) prieinamas kiekvienai prisijungusiai paskyrai. Jo naudojimas skaičiuojamas žetonais, o kiekvienas toliau nurodytas limitas rodomas asistento puslapyje kartu su jo atnaujinimo arba galiojimo pabaigos data.
 
 - **Scout**, nemokamas modelis, kiekvieną kalendorinį mėnesį suteikia nemokamą limitą, atnaujinamą pirmąją mėnesio dieną (UTC), ir mažesnį dienos limitą, atnaujinamą vidurnaktį (UTC).
-- **Mėnesinis mokėjimas** kiekvieną mėnesį suteikia galimybę naudotis mokamais modeliais (Gunner ir Commander, kurie taip pat gali ieškoti internete), kurios vertė lygi ketvirtadaliui mokėjimo sumos, likusios išskaičiavus mokėjimo mokesčius. Paieškai internete naudojama dalis šio limito, kaip ir bet kuriam kitam atsakymui. Limitas atnaujinamas su kiekvienu mėnesiniu mokėjimu, o **atnaujinimo metu likusi dalis neperkeliama** į kitą mėnesį. Commander ją naudoja maždaug dvidešimt kartų greičiau nei Gunner.
-- **Vienkartinė auka** suteikia tokią pačią naudojimo dalį kaip vieno mėnesio naudojimas.
-- **Naudojimo paketas** yra vienkartinis mokėjimas, atliekamas asistento puslapyje. Pusė sumos, likusios išskaičiavus mokesčius, tampa mokamų modelių naudojimo limitu, kuris saugomas 90 dienų ir naudojamas tik pasibaigus to mėnesio naudojimo limitui.
+- **Mėnesinis įnašas** kiekvieną mėnesį suteikia galimybę naudotis mokamaisiais modeliais (Gunner ir Commander, kurie taip pat gali ieškoti internete), kurių vertė sudaro ketvirtį įnašo sumos, likusios atskaičius mokėjimo mokesčius. Paieška internete sunaudoja dalį šio limito, kaip ir likusi atsakymo dalis. Limitas atnaujinamas su kiekvienu mėnesiniu mokėjimu, o **atnaujinimo metu likusi dalis neperkeliama** į kitą mėnesį. Commander ją naudoja maždaug dvidešimt kartų greičiau nei Gunner.
+- **Vienkartinė auka** suteikia tokią pačią dalį, kaip vieno mėnesio naudojimo limitas.
+- **Naudojimo paketas** yra vienkartinis mokėjimas, atliekamas asistento puslapyje. Pusė sumos, likusios atskaičius mokesčius, tampa mokamųjų modelių naudojimo limitu, kuris galioja 90 dienų ir naudojamas tik tada, kai išnaudotas to mėnesio limitas.
 
-Naudojimo limitas neturi piniginės vertės, negali būti perduodamas ar keičiamas ir baigiasi pasibaigus jo galiojimui arba grąžinus mokėjimą, kuriuo jis buvo suteiktas. Kiekvieną pavadinimą atitinkantis modelis gali būti pakeistas, kai pasirodo geresni modeliai.
+Naudojimo limitas neturi piniginės vertės, negali būti perleidžiamas ar keičiamas ir baigia galioti pasibaigus jo galiojimui arba grąžinus mokėjimą, kuriuo jis buvo suteiktas. Už kiekvieno pavadinimo esantis modelis gali pasikeisti, kai pasirodo geresni modeliai.
 
 ## Intelektinė nuosavybė
 
@@ -66,10 +66,10 @@ Naudojimo limitas neturi piniginės vertės, negali būti perduodamas ar keičia
 
 ## Atsakomybė
 
-{name} neatsako už netiesioginę žalą, sprendimus, priimtus remiantis jo statistika, ar paslaugos veikimo sutrikimus. Nė viena šių sąlygų nuostata neriboja Prancūzijos vartotojų teisės jums suteikiamų teisių.
+{name} neatsako už netiesioginę žalą, sprendimus, priimtus remiantis jo statistika, ar paslaugos veikimo sutrikimus. Nė viena šių sąlygų nuostata neriboja teisių, kurias jums suteikia Prancūzijos vartotojų teisė.
 
 ## Pakeitimai ir taikytina teisė
 
-Šios sąlygos gali būti keičiamos. Puslapio viršuje nurodyta data, kada jos paskutinį kartą buvo pakeistos, o tolesnis naudojimasis paslauga reiškia, kad sutinkate su galiojančia jų versija.
+Šios sąlygos gali būti keičiamos. Puslapio viršuje nurodyta data rodo, kada jos paskutinį kartą buvo pakeistos, o tolesnis naudojimasis paslauga reiškia, kad sutinkate su dabartine jų versija.
 
-Šioms sąlygoms taikoma Prancūzijos teisė. Bet koks ginčas, kurio nepavyksta išspręsti taikiai, nagrinėjamas kompetentinguose Prancūzijos teismuose, nepažeidžiant vartotojų teisių pareikšti ieškinį savo šalies teismuose.
+Šioms sąlygoms taikoma Prancūzijos teisė. Bet koks ginčas, kurio nepavyksta išspręsti taikiai, perduodamas kompetentingiems Prancūzijos teismams, nepažeidžiant vartotojų teisės pareikšti ieškinį savo šalies teismuose.

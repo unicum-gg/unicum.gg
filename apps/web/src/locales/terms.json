@@ -1037,7 +1037,8 @@
     "spent": "المستهلكة",
     "tokens": "الرموز",
     "usage": "الاستخدام",
-    "want": "تريد"
+    "want": "تريد",
+    "Conversations": "المحادثات"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2078,7 +2079,8 @@
     "spent": "выдаткавана",
     "tokens": "токены",
     "usage": "выкарыстанне",
-    "want": "жадаць"
+    "want": "жадаць",
+    "Conversations": "Размовы"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3338,7 +3340,8 @@
     "spent": "изразходвани",
     "tokens": "токени",
     "usage": "използване",
-    "want": "искам"
+    "want": "искам",
+    "Conversations": "Разговори"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4387,7 +4390,8 @@
     "spent": "potrošeno",
     "tokens": "tokeni",
     "usage": "korištenje",
-    "want": "želiš"
+    "want": "želiš",
+    "Conversations": "Razgovori"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5659,7 +5663,8 @@
     "spent": "utraceno",
     "tokens": "tokeny",
     "usage": "využití",
-    "want": "chtít"
+    "want": "chtít",
+    "Conversations": "Konverzace"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6937,7 +6942,8 @@
     "spent": "brugt",
     "tokens": "tokens",
     "usage": "forbrug",
-    "want": "vil"
+    "want": "vil",
+    "Conversations": "Samtaler"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8208,7 +8214,8 @@
     "spent": "ausgegeben",
     "tokens": "Token",
     "usage": "Nutzung",
-    "want": "möchten"
+    "want": "möchten",
+    "Conversations": "Unterhaltungen"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9485,7 +9492,8 @@
     "spent": "καταναλώθηκαν",
     "tokens": "tokens",
     "usage": "χρήση",
-    "want": "θέλω"
+    "want": "θέλω",
+    "Conversations": "Συνομιλίες"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10743,7 +10751,8 @@
     "spent": "gastado",
     "tokens": "tokens",
     "usage": "uso",
-    "want": "querer"
+    "want": "querer",
+    "Conversations": "Conversaciones"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12025,7 +12034,8 @@
     "spent": "käytetty",
     "tokens": "tokenit",
     "usage": "käyttö",
-    "want": "haluta"
+    "want": "haluta",
+    "Conversations": "Keskustelut"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13285,7 +13295,8 @@
     "spent": "dépensé",
     "tokens": "tokens",
     "usage": "utilisation",
-    "want": "vouloir"
+    "want": "vouloir",
+    "Conversations": "Conversations"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14327,7 +14338,8 @@
     "spent": "खर्च किए गए",
     "tokens": "टोकन",
     "usage": "उपयोग",
-    "want": "चाहते हैं"
+    "want": "चाहते हैं",
+    "Conversations": "बातचीत"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15602,7 +15614,8 @@
     "spent": "potrošeno",
     "tokens": "tokeni",
     "usage": "potrošnja",
-    "want": "želite"
+    "want": "želite",
+    "Conversations": "Razgovori"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16879,7 +16892,8 @@
     "spent": "felhasználva",
     "tokens": "tokenek",
     "usage": "felhasználás",
-    "want": "szeretne"
+    "want": "szeretne",
+    "Conversations": "Beszélgetések"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18152,7 +18166,8 @@
     "spent": "spesi",
     "tokens": "token",
     "usage": "utilizzo",
-    "want": "vuoi"
+    "want": "vuoi",
+    "Conversations": "Conversazioni"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19432,7 +19447,8 @@
     "spent": "消費済み",
     "tokens": "トークン",
     "usage": "利用量",
-    "want": "望む"
+    "want": "望む",
+    "Conversations": "会話"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -20474,7 +20490,8 @@
     "spent": "жұмсалды",
     "tokens": "токендер",
     "usage": "пайдалану",
-    "want": "қалау"
+    "want": "қалау",
+    "Conversations": "Сөйлесулер"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21758,7 +21775,8 @@
     "spent": "소모됨",
     "tokens": "토큰",
     "usage": "사용량",
-    "want": "원하다"
+    "want": "원하다",
+    "Conversations": "대화"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23038,7 +23056,8 @@
     "spent": "išleista",
     "tokens": "žetonai",
     "usage": "naudojimas",
-    "want": "nori"
+    "want": "nori",
+    "Conversations": "Pokalbiai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24305,7 +24324,8 @@
     "spent": "iztērēts",
     "tokens": "tokeni",
     "usage": "lietojums",
-    "want": "vēlēties"
+    "want": "vēlēties",
+    "Conversations": "Sarunas"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -25587,7 +25607,8 @@
     "spent": "besteed",
     "tokens": "tokens",
     "usage": "gebruik",
-    "want": "willen"
+    "want": "willen",
+    "Conversations": "Gesprekken"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26860,7 +26881,8 @@
     "spent": "brukt",
     "tokens": "tokens",
     "usage": "bruk",
-    "want": "vil"
+    "want": "vil",
+    "Conversations": "Samtaler"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28130,7 +28152,8 @@
     "spent": "wydano",
     "tokens": "tokeny",
     "usage": "wykorzystanie",
-    "want": "chcieć"
+    "want": "chcieć",
+    "Conversations": "Rozmowy"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -29393,7 +29416,8 @@
     "spent": "gasto",
     "tokens": "tokens",
     "usage": "uso",
-    "want": "quer"
+    "want": "quer",
+    "Conversations": "Conversas"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -30657,7 +30681,8 @@
     "spent": "cheltuit",
     "tokens": "tokenuri",
     "usage": "utilizare",
-    "want": "doriți"
+    "want": "doriți",
+    "Conversations": "Conversații"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -31909,7 +31934,8 @@
     "spent": "потрачено",
     "tokens": "токены",
     "usage": "использование",
-    "want": "хотите"
+    "want": "хотите",
+    "Conversations": "Беседы"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -32954,7 +32980,8 @@
     "spent": "porabljeno",
     "tokens": "žetoni",
     "usage": "poraba",
-    "want": "želite"
+    "want": "želite",
+    "Conversations": "Pogovori"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -34231,7 +34258,8 @@
     "spent": "потрошено",
     "tokens": "токени",
     "usage": "коришћење",
-    "want": "желети"
+    "want": "желети",
+    "Conversations": "Razgovori"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -35514,7 +35542,8 @@
     "spent": "förbrukat",
     "tokens": "token",
     "usage": "användning",
-    "want": "vill"
+    "want": "vill",
+    "Conversations": "Konversationer"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -36792,7 +36821,8 @@
     "spent": "ใช้ไปแล้ว",
     "tokens": "โทเค็น",
     "usage": "การใช้งาน",
-    "want": "ต้องการ"
+    "want": "ต้องการ",
+    "Conversations": "การสนทนา"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -37835,7 +37865,8 @@
     "spent": "nagastos",
     "tokens": "mga token",
     "usage": "paggamit",
-    "want": "gusto"
+    "want": "gusto",
+    "Conversations": "Mga pag-uusap"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -39110,7 +39141,8 @@
     "spent": "harcanan",
     "tokens": "tokenlar",
     "usage": "kullanım",
-    "want": "istiyor"
+    "want": "istiyor",
+    "Conversations": "Konuşmalar"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -40377,7 +40409,8 @@
     "spent": "витрачено",
     "tokens": "токени",
     "usage": "використання",
-    "want": "хочете"
+    "want": "хочете",
+    "Conversations": "Розмови"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -41633,7 +41666,8 @@
     "spent": "đã sử dụng",
     "tokens": "token",
     "usage": "lượt sử dụng",
-    "want": "muốn"
+    "want": "muốn",
+    "Conversations": "Trò chuyện"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -42911,6 +42945,7 @@
     "spent": "已用",
     "tokens": "令牌",
     "usage": "用量",
-    "want": "想要"
+    "want": "想要",
+    "Conversations": "对话"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "paid": "Tämä tarvitsee verkkohakua, jota ilmainen malli ei voi tehdä. {standard} voi tehdä sen käyttämällä hieman käyttöäsi.",
+  "free": "Tämä tarvitsee verkkohakua, jota ilmainen malli ei voi tehdä. {standard} ja {deep}, tukijoiden mallit, voivat tehdä sen.",
+  "ask": "Kysy mallilta {standard}",
+  "buy-usage": "Osta käyttöä",
+  "support": "Ryhdy tukijaksi"
+}

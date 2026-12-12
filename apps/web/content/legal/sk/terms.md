@@ -1,75 +1,75 @@
 ---
-title: "Pogoji uporabe in prodaje"
-description: "Pravila za uporabo storitve {name}, njenega API-ja in njenega modula za igro ter pogoji plačil podpornikov."
+title: "Podmienky používania a predaja"
+description: "Pravidlá používania služby {name}, jej API a herného modu, ako aj podmienky platieb podporovateľov."
 ---
 
-## O teh pogojih
+## O týchto podmienkach
 
-Ti pogoji urejajo vašo uporabo storitve {name}, ki jo objavlja {publisher} (glejte [pravno obvestilo]({company-page})). Z uporabo spletnega mesta, njegovega API-ja, njegovega bota Discord ali njegovega modula za igro jih sprejemate. Če jih ne sprejemate, storitve ne uporabljajte.
+Tieto podmienky upravujú vaše používanie služby {name}, ktorú prevádzkuje {publisher} (pozri [právne informácie]({company-page})). Používaním webu, jeho API, bota v službe Discord alebo herného modu s nimi súhlasíte. Ak s nimi nesúhlasíte, službu nepoužívajte.
 
-## Storitev
+## Služba
 
-{name} objavlja brezplačne statistične podatke o igralcih, klanih, vozilih, zemljevidih in strežnikih v igri World of Tanks, ki temeljijo na podatkih, ki jih Wargaming javno objavlja prek svojega uradnega API-ja, ter na podatkih iz bitk, ki jih igralci izberejo deliti z [modulom za igro]({mod-page}).
+{name} zverejňuje bezplatné štatistiky o hráčoch, klanoch, vozidlách, mapách a serveroch v hre World of Tanks. Štatistiky sú vytvorené z údajov, ktoré Wargaming zverejňuje prostredníctvom svojho oficiálneho API, a zo súbojov, ktoré sa hráči rozhodnú zdieľať prostredníctvom [herného modu]({mod-page}).
 
-{name} je neodvisen projekt. **Ni povezan z Wargamingom, Wargaming ga ne podpira ali sponzorira**, World of Tanks in njegova vsebina pa pripadata družbi Wargaming.net.
+{name} je nezávislý projekt. **Nie je prepojený so spoločnosťou Wargaming, nemá jej podporu ani nie je sponzorovaný spoločnosťou Wargaming** a World of Tanks a jeho obsah patria spoločnosti Wargaming.net.
 
-Storitev se zagotavlja brezplačno in v obstoječem stanju ter se lahko kadar koli spremeni, začasno prekine ali preneha. Po svojih najboljših močeh si prizadevamo, da bi bila točna in dostopna, vendar ne moremo jamčiti za eno ali drugo.
+Služba sa poskytuje bezplatne a v stave, v akom je, pričom sa môže kedykoľvek zmeniť, pozastaviť alebo ukončiť. Robíme všetko, čo je v našich silách, aby bola presná a dostupná, nemôžeme to však zaručiť.
 
-## Podatki družbe Wargaming in njenih igralcev
+## Údaje od spoločnosti Wargaming a jej hráčov
 
-Prikazane statistike se izračunajo iz podatkov, ki jih zagotavlja Wargaming, in so lahko nepopolne, pozne ali napačne. Ocene in izpeljani podatki so približni in niso uradni rezultati.
+Zobrazené štatistiky sa vypočítavajú z údajov poskytnutých spoločnosťou Wargaming a môžu byť neúplné, oneskorené alebo nesprávne. Hodnotenia a odvodené údaje sú odhady, nie oficiálne výsledky.
 
-Vzdevke, imena klanov, oznake, opise klanov in vse povezave v njih napišejo igralci družbe Wargaming, mi pa jih ponovno objavimo v obliki, v kateri jih zagotovi Wargaming. {name} jih ne piše, preverja ali podpira in ni odgovoren za njihovo vsebino. Če želite katerega prijaviti, uporabite lastna orodja družbe Wargaming za prijavo: kar Wargaming spremeni ali odstrani, bo tukaj posodobljeno ob naslednjem branju podatkov.
+Prezývky, názvy klanov, značky, opisy klanov a všetky odkazy, ktoré obsahujú, vytvorili hráči spoločnosti Wargaming a sú opätovne zverejnené tak, ako ich poskytuje Wargaming. {name} ich nevytvára, nekontroluje ani neschvaľuje a nezodpovedá za ich obsah. Ak chcete niektorý z nich nahlásiť, použite vlastné nástroje spoločnosti Wargaming na nahlasovanie. To, čo Wargaming zmení alebo odstráni, sa tu aktualizuje pri najbližšom načítaní údajov.
 
-## Vaš račun
+## Váš účet
 
-Prijavite se z računom Wargaming.net ID in odgovorni ste za vse, kar se z vašim računom počne. Račun, ki se uporablja za zlorabo storitve, njenih uporabnikov ali njene infrastrukture, lahko začasno onemogočimo ali zapremo.
+Prihlasujete sa pomocou svojho účtu Wargaming.net ID a zodpovedáte za to, čo sa s vaším účtom vykonáva. Účet použitý na zneužívanie služby, jej používateľov alebo infraštruktúry môžeme pozastaviť alebo zrušiť.
 
-## Kar objavite
+## Čo zverejňujete
 
-Ko ocenite vozilo ali zemljevid, napišete oceno ali predložite videoposnetek, ostanete njegov avtor in storitvi {name} podelite brezplačno, svetovno licenco za prikaz na spletnem mestu in v njegovih integracijah, dokler je objavljen.
+Keď hodnotíte vozidlo alebo mapu, napíšete recenziu alebo odošlete video, zostávate jeho autorom a udeľujete službe {name} bezplatnú celosvetovú licenciu na jeho zobrazovanie na webe a v jeho integráciách počas celého obdobia jeho zverejnenia.
 
-Strinjate se, da ne boste objavili ničesar nezakonitega, žaljivega, sovražnega, zavajajočega ali takega, kar krši pravice druge osebe. Prispevki se moderirajo: katerega koli od njih lahko zavrnemo, uredimo ali odstranimo, svojega pa lahko kadar koli umaknete.
+Súhlasíte s tým, že nebudete zverejňovať nič nezákonné, urážlivé, nenávistné, zavádzajúce ani nič, čím by ste porušili práva inej osoby. Príspevky podliehajú moderovaniu: môžeme ktorýkoľvek z nich odmietnuť, upraviť alebo odstrániť a vy môžete svoj príspevok kedykoľvek stiahnuť.
 
-## API, bot in modul za igro
+## API, bot a herný mod
 
-Javni API, bot Discord in modul za igro so brezplačni za uporabo v razumnih omejitvah. Storitve ne preobremenjujte, ne zaobidite njenih omejitev hitrosti in je ne zajemajte na način, ki bi poslabšal njeno delovanje za druge. Vsakega odjemalca, ki to počne, lahko blokiramo.
+Verejné API, bot v službe Discord a herný mod možno používať bezplatne v primeraných medziach. Službu nepreťažujte, neobchádzajte jej limity požiadaviek ani z nej nezískavajte údaje spôsobom, ktorý zhoršuje jej fungovanie pre ostatných. Každého klienta, ktorý tak koná, môžeme zablokovať.
 
-Modul za igro namestite na lastno odgovornost. Bere samo to, kar vam prikaže odjemalec igre, in pošlje družbi {name}, vsako različico pa Wargaming pregleda, preden se pojavi v njegovem središču za mode.
+Herný mod inštalujete na vlastné riziko. Číta iba to, čo vám zobrazuje herný klient, a odosiela to službe {name}; každú jeho verziu pred zverejnením v jeho modovom centre kontroluje Wargaming.
 
-## Plačila podpornikov
+## Platby podporovateľov
 
-{name} financirajo njegovi igralci. Na [strani za podporo]({support-page}) lahko plačate poljuben znesek, bodisi **enkrat** bodisi **vsak mesec**, od tam navedenega najnižjega zneska naprej. Cene so v evrih in dokončne: DDV se ne prišteje.
+{name} financujú jeho hráči. Na [stránke podpory]({support-page}) môžete zaplatiť ľubovoľnú sumu, buď **raz**, alebo **každý mesiac**, od minimálnej sumy uvedenej na tejto stránke. Ceny sú uvedené v eurách a sú konečné: DPH sa nepripočítava.
 
-Mesečno plačilo vam zagotovi značko podpornika v vašem profilu, vlogo podpornika na našem strežniku Discord, mesto na seznamu podpornikov, nastavitve, namenjene podpornikom, in uporabo plačljivih modelov pomočnika z umetno inteligenco (glejte spodaj). Vsaka stran in vsaka statistika ostaneta brezplačni za vse. Enkratno plačilo se upošteva pri seznamu podpornikov in zagotovi en mesec uporabe pomočnika.
+Mesačný príspevok vám poskytne odznak podporovateľa vo vašom profile, rolu podporovateľa na našom serveri Discord, miesto na nástenke podporovateľov, nastavenia určené iba pre podporovateľov a používanie platených modelov asistenta s umelou inteligenciou (pozri nižšie). Každá stránka a každá štatistika zostávajú bezplatné pre všetkých. Jednorazová platba sa započíta do nástenky podporovateľov a poskytne jeden mesiac používania asistenta.
 
-Plačila obdeluje Stripe. Mesečno plačilo se samodejno obnovi vsak mesec, dokler ga ne prekličete. To lahko kadar koli storite v nastavitvah svojega računa z možnostjo »Manage subscription«. Nato ostane aktivno do konca že plačanega meseca in se ne zaračuna znova.
+Platby spracúva Stripe. Mesačný príspevok sa automaticky obnovuje každý mesiac, až kým ho nezrušíte. Zrušiť ho môžete kedykoľvek v nastaveniach svojho účtu pomocou možnosti „Manage subscription“. Potom zostane aktívny do konca už zaplateného mesiaca a ďalšia platba sa už neúčtuje.
 
-**Pravica do odstopa.** Od prvega plačila imate 14 dni časa, da si premislite, ne da bi morali navesti razlog. V tem roku pišite na [{email}](mailto:{email}) in plačilo bo v celoti povrnjeno z istim plačilnim sredstvom v 14 dneh od vaše zahteve.
+**Právo na odstúpenie od zmluvy.** Od prvej platby máte 14 dní na zmenu rozhodnutia bez uvedenia dôvodu. V tejto lehote napíšte na [{email}](mailto:{email}) a platba vám bude v plnej výške vrátená rovnakým spôsobom do 14 dní od vašej žiadosti.
 
-**Spori.** Če gre pri plačilu kaj narobe, nam najprej pišite. Če zadeve ne moremo rešiti skupaj, jo lahko brezplačno predložite mediatorju za potrošniške spore, kot je določeno v [pravnem obvestilu]({company-page}).
+**Spory.** Ak sa v súvislosti s platbou vyskytne problém, najprv nám napíšte. Ak ho nedokážeme vyriešiť spoločne, môžete bezplatne využiť spotrebiteľské mediačné konanie, ako je uvedené v [právnych informáciách]({company-page}).
 
-## Uporaba pomočnika z umetno inteligenco
+## Používanie asistenta s umelou inteligenciou
 
-[Pomočnik]({chat-page}) je na voljo vsakemu prijavljenemu računu. Njegova uporaba se šteje v žetonih, vsak spodnji obseg pa je prikazan na strani pomočnika skupaj z datumom njegove obnovitve ali poteka.
+[Asistent]({chat-page}) je dostupný každému prihlásenému účtu. Jeho používanie sa počíta v tokenoch a každý limit uvedený nižšie sa zobrazuje na stránke asistenta spolu s dátumom jeho obnovenia alebo uplynutia.
 
-- **Scout**, brezplačni model, vsak koledarski mesec vključuje brezplačen obseg, ki se obnovi prvi dan meseca (UTC), in manjšo dnevno omejitev, ki se obnovi ob polnoči (UTC).
-- **Mesečno plačilo** vsak mesec zagotovi uporabo plačljivih modelov (Gunner in Commander, ki lahko tudi iščeta po spletu) v vrednosti četrtine neto zneska plačila po odštetju stroškov plačila. Spletno iskanje porabi del te uporabe enako kot preostanek odgovora. Obnovi se z vsakim mesečnim plačilom, **preostanek ob obnovitvi pa se ne prenese** v naslednji mesec. Commander jo porablja približno dvajsetkrat hitreje kot Gunner.
-- **Enkratna donacija** zagotovi enak delež uporabe kot za en mesec.
-- **Paket uporabe** je enkratno plačilo, izvedeno na strani pomočnika. Polovica neto zneska po odštetju stroškov postane uporaba plačljivih modelov, ki se hrani 90 dni in porabi šele, ko je mesečna uporaba izčrpana.
+- **Scout**, bezplatný model, poskytuje bezplatný limit na každý kalendárny mesiac, ktorý sa obnovuje v prvý deň mesiaca (UTC), a menší denný limit, ktorý sa obnovuje o polnoci (UTC).
+- **Mesačný príspevok** poskytuje každý mesiac používanie platených modelov (Gunner a Commander, ktoré dokážu aj vyhľadávať na webe) v hodnote jednej štvrtiny čistého výnosu z príspevku po odpočítaní poplatkov za platbu. Vyhľadávanie na webe využíva časť tohto limitu rovnako ako zvyšok odpovede. Limit sa obnovuje pri každej mesačnej platbe a **zostatok pri obnovení sa neprenáša** do ďalšieho mesiaca. Commander ho využíva približne dvadsaťkrát rýchlejšie než Gunner.
+- **Jednorazový príspevok** poskytuje rovnaký podiel používania ako používanie na jeden mesiac.
+- **Balík používania** je jednorazová platba uskutočnená zo stránky asistenta. Polovica čistého výnosu po odpočítaní poplatkov sa premení na používanie platených modelov, ktoré sa uchováva 90 dní a čerpá sa až po vyčerpaní používania prideleného na daný mesiac.
 
-Uporaba nima denarne vrednosti, je ni mogoče prenesti ali zamenjati in preneha, ko poteče ali ko je plačilo, na podlagi katerega je bila dodeljena, povrnjeno. Model za posameznim imenom se lahko spremeni, ko so na voljo boljši modeli.
+Používanie nemá peňažnú hodnotu, nemožno ho previesť ani vymeniť a končí po uplynutí jeho platnosti alebo po vrátení platby, na základe ktorej bolo poskytnuté. Model používaný pod jednotlivými názvami sa môže meniť podľa toho, ako budú dostupné lepšie modely.
 
-## Intelektualna lastnina
+## Duševné vlastníctvo
 
-Oblikovanje, besedila in koda storitve {name} so naši. Koda je odprtokodna v skladu z licenco GNU Affero General Public License v3, njeni pogoji pa veljajo za vsakogar, ki jo ponovno uporabi. Vsebina igre World of Tanks pripada družbi Wargaming.net.
+Dizajn, texty a kód služby {name} sú naše. Kód je otvorený a poskytuje sa podľa licencie GNU Affero General Public License v3, pričom jej podmienky sa vzťahujú na každého, kto ho opätovne použije. Obsah World of Tanks patrí spoločnosti Wargaming.net.
 
-## Odgovornost
+## Zodpovednosť
 
-{name} ne odgovarja za posredno škodo, za odločitve, sprejete na podlagi njegovih statistik, ali za prekinitve storitve. Nič v teh pogojih ne omejuje pravic, ki vam jih zagotavlja francosko potrošniško pravo.
+{name} nezodpovedá za nepriame škody, za rozhodnutia prijaté na základe jeho štatistík ani za prerušenia služby. Nič v týchto podmienkach neobmedzuje práva, ktoré vám priznáva francúzske spotrebiteľské právo.
 
-## Spremembe in veljavno pravo
+## Zmeny a rozhodné právo
 
-Ti pogoji se lahko spremenijo. Datum na vrhu strani pove, kdaj so bili nazadnje spremenjeni, z nadaljnjo uporabo storitve pa sprejemate trenutno različico.
+Tieto podmienky sa môžu meniť. Dátum v hornej časti stránky uvádza, kedy boli naposledy zmenené, a ďalším používaním služby prijímate ich aktuálne znenie.
 
-Za te pogoje velja francosko pravo. Vsak spor, ki ga ni mogoče rešiti sporazumno, se predloži pristojnim francoskim sodiščem, brez poseganja v pravice potrošnikov, da tožbo vložijo pred sodišči v svoji državi.
+Tieto podmienky sa riadia francúzskym právom. Každý spor, ktorý nemožno vyriešiť zmierom, sa predkladá príslušným francúzskym súdom bez toho, aby boli dotknuté práva spotrebiteľov podať žalobu na súdoch v krajine ich vlastného bydliska.

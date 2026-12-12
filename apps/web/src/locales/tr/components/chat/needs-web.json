@@ -1,0 +1,7 @@
+{
+  "paid": "Bu işlem için web gerekiyor, ücretsiz model web’de arama yapamaz. {standard} bunu kullanımınızın küçük bir kısmını kullanarak yapabilir.",
+  "free": "Bu işlem için web gerekiyor, ücretsiz model web’de arama yapamaz. Destekçilerin modelleri olan {standard} ve {deep} bunu yapabilir.",
+  "ask": "Sor: {standard}",
+  "buy-usage": "Kullanım satın al",
+  "support": "Destekçi olun"
+}

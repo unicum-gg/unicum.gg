@@ -1,0 +1,7 @@
+{
+  "paid": "Toto vyžaduje web, k jehož hledání nelze použít bezplatný model. {standard} to dokáže s využitím malé části vašeho využití.",
+  "free": "Toto vyžaduje web, k jehož hledání nelze použít bezplatný model. {standard} a {deep}, modely podporovatelů, to dokážou.",
+  "ask": "Zeptat se {standard}",
+  "buy-usage": "Koupit kredity",
+  "support": "Staňte se podporovatelem"
+}

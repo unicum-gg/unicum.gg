@@ -1,5 +1,5 @@
 {
-  "title": "Kúpte si porabu",
+  "title": "Kupi uporabo",
   "description": "Enkratno plačilo, bez predplatného. {share}% z toho, čo po odpočítaní poplatkov prinesie, sa zmení na kredit pre platené modely a zvyšok udrží stránku v chode.",
   "tokens-at-least": "aspoň {tokens} žetonov",
   "validity": "Poraba z balíčka zostáva na voljo 90 dni a začne sa míňať až po vyčerpaní mesačnej poraby. {deep} ju využíva približne {factor}-krát rýchlejšie než {standard}.",

@@ -4,5 +4,6 @@
   "disclaimer": "Vastaukset kirjoittaa tekoäly sivuston tietojen perusteella, ja ne voivat olla väärin, joten tarkista luvut linkitetyiltä sivuilta. Katso {privacy}.",
   "privacy": "miten keskustelujasi käsitellään",
   "show-conversations": "Näytä keskustelut",
-  "hide-conversations": "Piilota keskustelut"
+  "hide-conversations": "Piilota keskustelut",
+  "conversations": "Keskustelut"
 }

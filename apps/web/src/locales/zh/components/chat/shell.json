@@ -4,5 +4,6 @@
   "disclaimer": "回答由 AI 根据网站数据生成，可能存在错误，请在链接指向的页面上核对数值。查看{privacy}。",
   "privacy": "你的对话如何处理",
   "show-conversations": "显示对话",
-  "hide-conversations": "隐藏对话"
+  "hide-conversations": "隐藏对话",
+  "conversations": "对话"
 }
