@@ -1,7 +1,7 @@
 import { Interpolate } from "@/components/interpolate";
 import { getTranslation } from "@/lib/translations.server";
 import { CostBreakdown } from "@/components/coverage/cost-breakdown";
-import { Panel, PanelContent, PanelSeparator } from "@/components/panel";
+import { Panel, PanelContent, PanelHeader, PanelSeparator, PanelTitle } from "@/components/panel";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
 import { unicum } from "@/services/sdk";
@@ -10,6 +10,7 @@ import { FundingBar } from "./funding-bar";
 import { ClansBoard } from "./clans-board";
 import { SupportersPodium } from "./podium";
 import { SupportBox } from "./support-box";
+import { SupportPerksTable } from "./perks-table";
 import { SupporterTiersLegend } from "./tiers-legend";
 
 /**
@@ -25,6 +26,7 @@ import { SupporterTiersLegend } from "./tiers-legend";
  */
 export async function SupportView({ locale }: { locale: string }) {
   const { t } = await getTranslation("components/support/support-view", locale);
+  const { t: tPerks } = await getTranslation("components/support/perks-table", locale);
   const [coverage, podium] = await Promise.all([
     unicum.region(Region.EU).coverage(),
     unicum.support.podium(),
@@ -90,6 +92,16 @@ export async function SupportView({ locale }: { locale: string }) {
             <SupportBox />
           </section>
         </PanelContent>
+      </Panel>
+
+      <PanelSeparator />
+
+      <Panel>
+        <PanelHeader className="space-y-1">
+          <PanelTitle>{tPerks("title")}</PanelTitle>
+          <p className="text-sm text-fd-muted-foreground">{tPerks("intro")}</p>
+        </PanelHeader>
+        <SupportPerksTable locale={locale} />
       </Panel>
 
       <PanelSeparator />

@@ -1,17 +1,22 @@
 "use client";
 
-import { LockIcon } from "@phosphor-icons/react/dist/ssr";
+import { LockIcon, SparkleIcon } from "@phosphor-icons/react/dist/ssr";
 import { PaymentMarks } from "./payment-marks";
 import { useState } from "react";
 import {
+  CHAT_MODEL_NAMES,
+  CHAT_SUPPORT_SHARE,
+  ChatModelChoice,
   SUPPORT_MIN_CENTS,
   SUPPORT_PRESETS_EUR,
   SupportMode,
+  chatTokensAtLeast,
 } from "@unicum.gg/shared";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +47,7 @@ export function SupportForm({
   onCheckout: (mode: SupportMode, amountCents: number) => void;
 }) {
   const { t } = useTranslation("components/support/support-form");
+  const { num } = useFormat();
   const [mode, setMode] = useState(modes[0] ?? SupportMode.Monthly);
   const [amount, setAmount] = useState("5");
 
@@ -121,6 +127,24 @@ export function SupportForm({
           />
         </div>
       </div>
+
+      {valid && (
+        // What this amount adds in the assistant, said where the amount is
+        // chosen: the support page's one concrete answer to "what do I get".
+        <p className="flex items-start gap-2 text-xs text-fd-muted-foreground">
+          <SparkleIcon className="mt-0.5 size-3.5 shrink-0 text-brand" />
+          <span>
+            {t(once ? "assistant-usage-once" : "assistant-usage-monthly", {
+              tokens: num({ notation: "compact", maximumFractionDigits: 1 }).format(
+                chatTokensAtLeast(Math.round(eur * 100), CHAT_SUPPORT_SHARE),
+              ),
+              standard: CHAT_MODEL_NAMES[ChatModelChoice.Standard],
+              deep: CHAT_MODEL_NAMES[ChatModelChoice.Deep],
+              free: CHAT_MODEL_NAMES.free,
+            })}
+          </span>
+        </p>
+      )}
 
       <Button
         className="w-full"
