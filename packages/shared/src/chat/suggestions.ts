@@ -67,3 +67,14 @@ export function chatAnswerText(parts: readonly { type: string; text?: string }[]
   }
   return out.replace(/\n{3,}/g, "\n\n").trim();
 }
+
+/** The tag a figure is wrapped in for the page to colour it by its band. */
+export const CHAT_RATING_TAG = "rating";
+
+/**
+ * An answer's text without the markup only the page reads (rating tags keep
+ * their number): what is copied, read aloud and logged.
+ */
+export function stripChatMarkup(text: string): string {
+  return text.replace(/<rating\b[^>]*>([\s\S]*?)<\/rating>/g, "$1").replace(/<\/?rating\b[^>]*>/g, "");
+}

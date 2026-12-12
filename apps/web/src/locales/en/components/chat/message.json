@@ -7,5 +7,9 @@
   "regenerate": "Another answer",
   "cancel": "Cancel",
   "send": "Send",
-  "edit-hint": "The answers after this question are replaced."
+  "edit-hint": "The answers after this question are replaced.",
+  "read-aloud": "Read aloud",
+  "stop-reading": "Stop reading",
+  "good-answer": "Good answer",
+  "bad-answer": "Bad answer"
 }

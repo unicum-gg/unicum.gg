@@ -4,9 +4,11 @@ import {
   BRAND_COLOR_INT,
   CHAT_MODEL_NAMES,
   ChatModelChoice,
+  ChatFeedback,
   ChatTier,
   USD_MICROS,
   chatConversation,
+  chatMessage,
   env,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
@@ -15,8 +17,45 @@ import {
   createForumPost,
   forumTagIds,
   postChannelEmbed,
+  postChannelEmbedId,
   setForumPostTags,
+  setOwnReaction,
 } from "@unicum.gg/core/discord";
+
+/** The reaction each verdict puts on the logged answer. */
+const FEEDBACK_EMOJI: Record<ChatFeedback, string> = {
+  [ChatFeedback.Up]: "👍",
+  [ChatFeedback.Down]: "👎",
+};
+
+/**
+ * Show a reader's verdict on the answer's Discord message: the matching
+ * reaction on, the other off (none for a verdict withdrawn). Best-effort, like
+ * the rest of the log.
+ */
+export async function reactToChatFeedback(
+  threadId: string,
+  messageId: string,
+  feedback: ChatFeedback | null,
+): Promise<void> {
+  for (const [value, emoji] of Object.entries(FEEDBACK_EMOJI)) {
+    await setOwnReaction(threadId, messageId, emoji, value === feedback);
+  }
+}
+
+/** Remember which Discord message an answer was logged as, and show a verdict
+ * the reader gave before the log was posted. */
+async function linkAnswer(answerId: string, threadId: string, messageId: string | null): Promise<void> {
+  if (!messageId) return;
+  const [row] = await db
+    .update(chatMessage)
+    .set({ discordMessageId: messageId })
+    .where(eq(chatMessage.id, answerId))
+    .returning({ feedback: chatMessage.feedback });
+  if (row?.feedback === ChatFeedback.Up || row?.feedback === ChatFeedback.Down) {
+    await reactToChatFeedback(threadId, messageId, row.feedback);
+  }
+}
 
 /**
  * Every chat exchange, posted to a private Discord forum so the people running
@@ -58,6 +97,8 @@ function clip(text: string, max: number): string {
 
 export type ChatExchangeLog = {
   conversationId: string;
+  /** The stored answer's id, which its verdict is recorded on. */
+  answerId: string;
   nickname: string;
   region: string;
   tier: ChatTier;
@@ -122,7 +163,7 @@ export async function postChatExchange(log: ChatExchangeLog): Promise<void> {
   // If that post is gone (deleted by hand), a new one is opened below rather
   // than losing the log.
   if (row?.threadId && (await postChannelEmbed(row.threadId, question))) {
-    await postChannelEmbed(row.threadId, answer);
+    await linkAnswer(log.answerId, row.threadId, await postChannelEmbedId(row.threadId, answer));
     if (log.incomplete) {
       const tagIds = await tags(forumId);
       const incomplete = tagIds.get(INCOMPLETE_TAG);
@@ -149,7 +190,7 @@ export async function postChatExchange(log: ChatExchangeLog): Promise<void> {
     console.warn("[chat] posting the exchange to Discord failed");
     return;
   }
-  await postChannelEmbed(threadId, answer);
+  await linkAnswer(log.answerId, threadId, await postChannelEmbedId(threadId, answer));
   await db
     .update(chatConversation)
     .set({ discordThreadId: threadId })

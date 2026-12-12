@@ -41,10 +41,23 @@ function Sender({ assistant }: { assistant: boolean }) {
   );
 }
 
-export function ChatTurn({ assistant, children }: { assistant: boolean; children: ReactNode }) {
+export function ChatTurn({
+  assistant,
+  aside,
+  children,
+}: {
+  assistant: boolean;
+  /** Drawn at the right end of the sender's line, taking no height of its own
+   * (a question's copy and edit buttons). */
+  aside?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <div className="group/turn flex flex-col gap-2">
-      <Sender assistant={assistant} />
+      <div className="flex h-7 items-center justify-between gap-2">
+        <Sender assistant={assistant} />
+        {aside}
+      </div>
       <div className="flex flex-col gap-3 pl-7">{children}</div>
     </div>
   );
@@ -75,13 +88,8 @@ export function ChatMessage({
 }) {
   if (message.role === "user") {
     return (
-      <ChatTurn assistant={false}>
-        {editor ?? (
-          <>
-            <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{questionOf(message)}</p>
-            {actions}
-          </>
-        )}
+      <ChatTurn assistant={false} aside={editor ? undefined : actions}>
+        {editor ?? <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{questionOf(message)}</p>}
       </ChatTurn>
     );
   }
@@ -106,12 +114,6 @@ export function ChatMessage({
       {live && !reading && !body && <ThinkingLine />}
       {!live && extra}
       {!live && body && actions}
-      {live && body && (
-        <span
-          aria-hidden="true"
-          className="-mt-2 inline-block h-4 w-1.5 rounded-sm bg-fd-muted-foreground/70 motion-safe:animate-pulse"
-        />
-      )}
     </ChatTurn>
   );
 }

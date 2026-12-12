@@ -8,7 +8,7 @@ import { ChatStage } from "./shell";
 function TurnSkeleton({ lines, assistant }: { lines: string[]; assistant: boolean }) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
+      <div className="flex h-7 items-center gap-2">
         {assistant ? (
           // The site's own mark stays itself: only what is still unknown pulses.
           // eslint-disable-next-line @next/next/no-img-element

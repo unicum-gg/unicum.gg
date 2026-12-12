@@ -260,6 +260,28 @@ export async function postChannelEmbed(
   return res !== null;
 }
 
+/** Post one embed and answer with the message's id, null when it failed. */
+export async function postChannelEmbedId(channelId: string, embed: APIEmbed): Promise<string | null> {
+  const res = await botFetch<{ id: string }>(`/channels/${channelId}/messages`, {
+    method: "POST",
+    body: JSON.stringify({ embeds: [embed] }),
+  });
+  return res?.id ?? null;
+}
+
+/** Add or remove the bot's own reaction on a message. Best-effort. */
+export async function setOwnReaction(
+  channelId: string,
+  messageId: string,
+  emoji: string,
+  on: boolean,
+): Promise<boolean> {
+  return botRequestOk(
+    `/channels/${channelId}/messages/${messageId}/reactions/${encodeURIComponent(emoji)}/@me`,
+    { method: on ? "PUT" : "DELETE" },
+  );
+}
+
 /**
  * Open a post in a forum channel, its first message being one embed. Answers
  * with the post's id (a forum post is a thread, so later messages go to that

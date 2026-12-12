@@ -2,8 +2,11 @@
 
 import { memo, useEffect, useState } from "react";
 import { type Components, Streamdown } from "streamdown";
+// The word-by-word animation's keyframes (1 KB).
+import "streamdown/styles.css";
 import type { DiagramPlugin } from "@streamdown/mermaid";
 import Link from "@/components/link";
+import { RatingChip } from "./rating-chip";
 import APP from "@/constants/app";
 import { splitLocale } from "@/lib/translations";
 
@@ -75,6 +78,20 @@ const components: Components = {
   hr: () => <hr className="my-4 border-fd-border" />,
 };
 
+function pendingRatingAsText(text: string): string {
+  const open = text.lastIndexOf("<rating");
+  if (open !== -1 && text.indexOf("</rating>", open) === -1) {
+    const inner = text
+      .slice(open)
+      .replace(/^<rating\b[^>]*>?/, "")
+      .replace(/<\/?[a-z]*$/, "");
+    // A tag whose opening part is not even complete shows nothing yet.
+    return text.slice(0, open) + (text.slice(open).includes(">") ? inner : "");
+  }
+  // A closing tag or an opening one cut before its name: hold it back.
+  return text.replace(/<\/?r?a?t?i?n?g?$/, "");
+}
+
 /**
  * Diagrams (Mermaid) load only when an answer holds one: the library is the
  * heaviest thing the chat could ship, and most answers draw nothing. Drawn in
@@ -115,19 +132,34 @@ export const ChatMarkdown = memo(function ChatMarkdown({
   live?: boolean;
 }) {
   const mermaid = useDiagrams(text);
+  // While it is written, a rating tag still arriving (`<rating metric="wn8">2 4`
+  // or a bare `<rat`) is shown as its number alone, and becomes a chip the
+  // moment its closing tag lands, rather than flashing as raw markup.
+  const shown = live ? pendingRatingAsText(text) : text;
   return (
     <div className="text-[15px] leading-relaxed text-fd-foreground">
       <Streamdown
         mode={live ? "streaming" : "static"}
         isAnimating={live}
-        components={components}
+        // The cursor at the end of the last line while the answer is written,
+        // rather than on a line of its own under the text, and each new word
+        // arriving in a short blur rather than snapping in (a plain fade for a
+        // reader who asks for reduced motion). Only the answer being written
+        // moves: a stored one renders still.
+        caret="circle"
+        animated={live ? { animation: "blurIn", duration: 280, sep: "word" } : false}
+        components={{ ...components, rating: RatingChip } as Components}
         plugins={mermaid ? { mermaid } : undefined}
         // Our own link component decides where a link goes; no interstitial.
         linkSafety={{ enabled: false }}
+        // `<rating metric="wn8">2 450</rating>`: a figure the page colours by
+        // its band. Its content is the number, never markdown.
+        allowedTags={{ rating: ["metric"] }}
+        literalTagContent={["rating"]}
         controls={{ table: false, code: false, mermaid: { fullscreen: true, copy: false, download: false } }}
         lineNumbers={false}
       >
-        {text}
+        {shown}
       </Streamdown>
     </div>
   );

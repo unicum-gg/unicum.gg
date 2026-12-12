@@ -33,24 +33,29 @@ export function ChatShell({ aside, children }: { aside?: ReactNode; children: Re
   const closeOnPick = (e: MouseEvent<HTMLDivElement>) => {
     if ((e.target as Element).closest("a, [data-closes-aside]")) setDrawer(false);
   };
+  const toggleButton = (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-expanded={open}
+      aria-label={t(open ? "hide-conversations" : "show-conversations")}
+      title={t(open ? "hide-conversations" : "show-conversations")}
+      className="flex size-8 shrink-0 items-center justify-center rounded-md text-fd-muted-foreground transition-colors hover:bg-fd-muted/50 hover:text-fd-foreground"
+    >
+      <SidebarSimpleIcon className="size-[18px]" />
+    </button>
+  );
   return (
     <div className="relative flex flex-1 flex-col">
       {aside && (
         <>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-expanded={open}
-            aria-label={t(open ? "hide-conversations" : "show-conversations")}
-            title={t(open ? "hide-conversations" : "show-conversations")}
-            className="absolute left-3 top-3 z-30 flex size-8 items-center justify-center rounded-md text-fd-muted-foreground transition-colors hover:bg-fd-muted/50 hover:text-fd-foreground"
-          >
-            <SidebarSimpleIcon className="size-[18px]" />
-          </button>
+          {!docked && <div className="absolute left-3 top-3 z-30">{toggleButton}</div>}
           {docked && (
             <aside className="absolute inset-y-0 left-0 z-20 w-60">
-              {/* Held in view while the thread scrolls the page. */}
-              <div className="sticky top-0 flex max-h-[calc(100dvh-7rem)] flex-col gap-3 bg-background p-3 pt-14">
+              {/* Held in view under the site's sticky top bar (h-14) while the
+                  thread scrolls the page, its toggle with it. */}
+              <div className="sticky top-14 flex max-h-[calc(100dvh-3.5rem)] flex-col gap-3 bg-background p-3">
+                {toggleButton}
                 {aside}
               </div>
             </aside>
@@ -109,12 +114,15 @@ export function ChatStage({
   }
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
-      <div className="flex flex-1 flex-col gap-8 py-8">{thread}</div>
+      <div className="flex flex-1 flex-col gap-6 py-8">{thread}</div>
       {/* The page scrolls, the input stays on the bottom edge of the window,
           on the page's own ground (the body's `background`, which is not
           `fd-background`), so it hides the text under it without showing as
           a block of its own. The next questions sit right above it. */}
-      <div className="sticky bottom-0 z-10 flex flex-col gap-2 bg-background pb-3 pt-2">
+      {/* Its ground is a fade rather than a block: transparent at the top, so
+          the thread melts away behind the next questions as it scrolls under
+          them, and solid by the time it reaches the input. */}
+      <div className="sticky bottom-0 z-10 flex flex-col gap-2 pb-3 pt-2 before:pointer-events-none before:absolute before:inset-x-0 before:-top-8 before:bottom-0 before:-z-10 before:bg-[linear-gradient(to_bottom,transparent,var(--background)_5.5rem)] before:content-['']">
         {suggestions}
         {composer}
         {below}
@@ -158,7 +166,7 @@ export function ChatSuggestions({
             type="button"
             disabled={disabled}
             onClick={() => onPick(example)}
-            className="shrink-0 rounded-md border border-fd-border px-3 py-1.5 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-muted/50 hover:text-fd-foreground disabled:opacity-50"
+            className="shrink-0 rounded-md border border-fd-border bg-background px-3 py-1.5 text-sm text-fd-muted-foreground transition-colors hover:bg-fd-muted hover:text-fd-foreground disabled:opacity-50"
           >
             {example}
           </button>

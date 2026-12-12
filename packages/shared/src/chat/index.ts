@@ -13,6 +13,16 @@ export * from "./models";
 export * from "./suggestions";
 export * from "./web";
 
+/** A reader's verdict on an answer. */
+export enum ChatFeedback {
+  Up = "up",
+  Down = "down",
+}
+
+export function isChatFeedback(value: unknown): value is ChatFeedback {
+  return value === ChatFeedback.Up || value === ChatFeedback.Down;
+}
+
 /** Which budget a request is drawn from, which also decides the models. */
 export enum ChatTier {
   /** Any signed-in account, on zero-priced models, under a token quota. */

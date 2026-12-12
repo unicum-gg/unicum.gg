@@ -57,6 +57,10 @@ export const chatMessage = pgTable(
       .references(() => chatConversation.id, { onDelete: "cascade" }),
     role: text("role").notNull(),
     parts: jsonb("parts").notNull(),
+    /** The reader's verdict on an answer: `ChatFeedback`, null for none. */
+    feedback: text("feedback"),
+    /** The Discord message this answer was logged as, the verdict's target. */
+    discordMessageId: text("discord_message_id"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("chat_message_conversation_idx").on(t.conversationId, t.createdAt)],

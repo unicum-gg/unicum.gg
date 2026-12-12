@@ -3,7 +3,14 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { type ReactNode, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { ChatModelChoice, chatAnswerText, splitChatSuggestions } from "@unicum.gg/shared";
+import {
+  type ChatFeedback,
+  ChatModelChoice,
+  chatAnswerText,
+  isChatFeedback,
+  splitChatSuggestions,
+  stripChatMarkup,
+} from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
 import type { ChatUIMessage } from "@/services/chat/answer";
@@ -131,6 +138,20 @@ export function ChatConversation({
   };
   const lastQuestion = messages.findLastIndex((m) => m.role === "user");
 
+  // A verdict on an answer, kept on the message so it survives a rerender.
+  const sendFeedback = async (messageId: string, value: ChatFeedback | null) => {
+    const res = await fetch(`/api/chat/conversations/${encodeURIComponent(id)}/feedback`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messageId, feedback: value }),
+    }).catch(() => null);
+    if (!res?.ok) return false;
+    setMessages((all) =>
+      all.map((m) => (m.id === messageId ? { ...m, metadata: { ...m.metadata, feedback: value ?? undefined } } : m)),
+    );
+    return true;
+  };
+
   // Once, on mount: an effect event so the send it fires reads this render's
   // model and server without re-running when they change.
   const sendPending = useEffectEvent((text: string) => send(text));
@@ -207,7 +228,9 @@ export function ChatConversation({
                   <QuestionActions text={questionOf(m)} onEdit={() => setEditing(i)} />
                 ) : (
                   <AnswerActions
-                    text={splitChatSuggestions(chatAnswerText(m.parts)).body}
+                    text={stripChatMarkup(splitChatSuggestions(chatAnswerText(m.parts)).body)}
+                    feedback={isChatFeedback(m.metadata?.feedback) ? m.metadata.feedback : null}
+                    onFeedback={(value) => sendFeedback(m.id, value)}
                     onRegenerate={
                       i === messages.length - 1 && lastQuestion >= 0
                         ? () => resend(lastQuestion, questionOf(messages[lastQuestion]))

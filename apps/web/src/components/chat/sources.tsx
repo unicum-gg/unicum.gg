@@ -22,6 +22,7 @@ import { Spinner } from "@/components/ui/spinner";
 import ROUTES from "@/constants/routes";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
+import { hostOf, WebSourcesChip, type WebSource } from "./web-sources";
 
 type AnyToolPart = ToolUIPart | DynamicToolUIPart;
 
@@ -102,27 +103,6 @@ type Receipt = {
   external?: boolean;
 };
 
-/** A web address's host, without `www.`. */
-function hostOf(url: string): string | null {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return null;
-  }
-}
-
-/** A page the answer cites, from the model's own citations. */
-function citedReceipt(part: SourceUrlUIPart): Receipt {
-  return {
-    key: part.sourceId,
-    kind: SourceKind.Web,
-    subject: hostOf(part.url),
-    href: part.url,
-    state: "output-available",
-    external: true,
-  };
-}
-
 function receiptOf(part: AnyToolPart): Receipt {
   const tool = getToolName(part);
   const kind = kindOf(tool);
@@ -165,22 +145,35 @@ export function ChatSources({
   live,
 }: {
   parts: AnyToolPart[];
-  /** Web pages the answer cites, one receipt per site. */
+  /** Web pages the answer cites. */
   cited?: SourceUrlUIPart[];
   live: boolean;
 }) {
   const { t } = useTranslation("components/chat/sources");
   if (parts.length === 0 && cited.length === 0) return null;
-  // One receipt per distinct source: a model that reads the same page twice
-  // read one source, and several pages of one site are one site.
+  const all = parts.map(receiptOf);
+  // The site's own sources, one receipt per distinct source: a model that
+  // reads the same page twice read one source.
   const receipts = [
     ...new Map(
-      [...parts.map(receiptOf), ...cited.map(citedReceipt)].map((r) => [
-        `${r.kind}:${r.subject ?? r.key}`,
-        r,
-      ]),
+      all
+        .filter((r) => r.kind !== SourceKind.Web)
+        .map((r) => [`${r.kind}:${r.subject ?? r.key}`, r]),
     ).values(),
   ];
+  // The pages the web gave, gathered into one chip, once each; the searches
+  // that found them keep receipts of their own above.
+  const pages = new Map<string, WebSource>();
+  for (const part of cited) {
+    const host = hostOf(part.url);
+    if (host && !pages.has(part.url)) pages.set(part.url, { url: part.url, host, title: part.title ?? null });
+  }
+  for (const r of all) {
+    if (r.kind === SourceKind.Web && r.href && r.subject && !pages.has(r.href)) {
+      pages.set(r.href, { url: r.href, host: r.subject, title: null });
+    }
+  }
+
   return (
     <ul aria-label={t("label")} className="flex flex-wrap gap-1.5">
       {receipts.map((r) => {
@@ -209,16 +202,7 @@ export function ChatSources({
         );
         return (
           <li key={r.key}>
-            {r.href && !pending && r.external ? (
-              <a
-                href={r.href}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className={cn(className, "transition-colors hover:bg-fd-muted hover:text-fd-foreground")}
-              >
-                {body}
-              </a>
-            ) : r.href && !pending ? (
+            {r.href && !pending ? (
               <Link href={r.href} className={cn(className, "transition-colors hover:bg-fd-muted hover:text-fd-foreground")}>
                 {body}
               </Link>
@@ -228,6 +212,7 @@ export function ChatSources({
           </li>
         );
       })}
+      {pages.size > 0 && <WebSourcesChip sources={[...pages.values()]} />}
     </ul>
   );
 }

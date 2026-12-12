@@ -17,6 +17,7 @@ import {
   CHAT_WEB_TOOLS,
   chatAnswerText,
   splitChatSuggestions,
+  stripChatMarkup,
 } from "@unicum.gg/shared";
 import {
   CHARS_PER_TOKEN_UPPER,
@@ -34,7 +35,7 @@ import type { BillingMeter } from "@unicum.gg/core/chat/provider";
 import { recordChatUsage, releaseChatLock } from "@unicum.gg/core/chat/usage";
 
 /** What the chat's answers carry beside their text, for the page to show. */
-export type ChatMessageMetadata = { tier?: ChatTier; model?: string };
+export type ChatMessageMetadata = { tier?: ChatTier; model?: string; feedback?: string };
 export type ChatUIMessage = UIMessage<ChatMessageMetadata>;
 
 /** The longest history sent back to the model, in characters. Older messages
@@ -247,12 +248,17 @@ function webSearchesOf(steps: readonly { toolCalls: readonly { toolName: string 
  */
 export function toModelMessages(messages: ChatUIMessage[], tools: ToolSet) {
   const web = CHAT_WEB_TOOLS.some((name) => name in tools);
-  const history = web
-    ? messages
-    : messages.map((m) => ({
-        ...m,
-        parts: m.parts.filter((p) => !(isToolUIPart(p) && CHAT_WEB_TOOLS.includes(getToolName(p)))),
-      }));
+  // Earlier answers' reasoning is never sent back: it carries nothing the
+  // answer's text does not, costs its tokens again on every question, and a
+  // thinking block in the history invites the model to think again.
+  const history = messages.map((m) => ({
+    ...m,
+    parts: m.parts.filter(
+      (p) =>
+        p.type !== "reasoning" &&
+        (web || !(isToolUIPart(p) && CHAT_WEB_TOOLS.includes(getToolName(p)))),
+    ),
+  }));
   return convertToModelMessages(history, { tools, ignoreIncompleteToolCalls: true });
 }
 
@@ -270,13 +276,14 @@ async function logExchange(
     ]);
     await postChatExchange({
       conversationId: opts.conversationId,
+      answerId: answer.id,
       nickname: opts.log.nickname,
       region: opts.log.region,
       tier: opts.tier,
       choice: opts.log.choice,
       model: settled?.model ?? opts.resolved.ids[0],
       question: opts.log.question,
-      answer: splitChatSuggestions(chatAnswerText(answer.parts)).body.trim(),
+      answer: stripChatMarkup(splitChatSuggestions(chatAnswerText(answer.parts)).body).trim(),
       tools: answer.parts.filter(isToolUIPart).map((p) => getToolName(p)),
       inputTokens: settled?.inputTokens ?? 0,
       outputTokens: settled?.outputTokens ?? 0,

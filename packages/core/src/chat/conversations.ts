@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import {
   CHAT_CONVERSATIONS_LIMIT,
+  type ChatFeedback,
   chatConversation,
   chatMessage,
   type ChatConversationRow,
@@ -19,6 +20,8 @@ export type StoredChatMessage = {
   id: string;
   role: "user" | "assistant" | "system";
   parts: unknown[];
+  /** What the page shows beside the parts (the reader's verdict). */
+  metadata?: Record<string, unknown>;
 };
 
 export type ChatConversationSummary = Pick<
@@ -57,7 +60,12 @@ export async function getConversation(
     .where(and(eq(chatConversation.id, id), eq(chatConversation.userId, userId)));
   if (!conversation) return null;
   const messages = await db
-    .select({ id: chatMessage.id, role: chatMessage.role, parts: chatMessage.parts })
+    .select({
+      id: chatMessage.id,
+      role: chatMessage.role,
+      parts: chatMessage.parts,
+      feedback: chatMessage.feedback,
+    })
     .from(chatMessage)
     .where(eq(chatMessage.conversationId, id))
     .orderBy(asc(chatMessage.createdAt), asc(chatMessage.id));
@@ -67,6 +75,7 @@ export async function getConversation(
       id: m.id,
       role: m.role as StoredChatMessage["role"],
       parts: m.parts as unknown[],
+      ...(m.feedback ? { metadata: { feedback: m.feedback } } : {}),
     })),
   };
 }
@@ -170,4 +179,35 @@ export async function truncateConversation(
   await db
     .delete(chatMessage)
     .where(and(eq(chatMessage.conversationId, conversationId), gte(chatMessage.createdAt, from.createdAt)));
+}
+
+/**
+ * Record a reader's verdict on one of their conversation's answers, and answer
+ * with where the answer was logged on Discord so the caller can react there.
+ * Null when the answer is not theirs or not an answer.
+ */
+export async function setAnswerFeedback(
+  userId: string,
+  conversationId: string,
+  messageId: string,
+  feedback: ChatFeedback | null,
+): Promise<{ threadId: string | null; discordMessageId: string | null } | null> {
+  const [conversation] = await db
+    .select({ threadId: chatConversation.discordThreadId })
+    .from(chatConversation)
+    .where(and(eq(chatConversation.id, conversationId), eq(chatConversation.userId, userId)));
+  if (!conversation) return null;
+  const [row] = await db
+    .update(chatMessage)
+    .set({ feedback })
+    .where(
+      and(
+        eq(chatMessage.id, messageId),
+        eq(chatMessage.conversationId, conversationId),
+        eq(chatMessage.role, "assistant"),
+      ),
+    )
+    .returning({ discordMessageId: chatMessage.discordMessageId });
+  if (!row) return null;
+  return { threadId: conversation.threadId, discordMessageId: row.discordMessageId };
 }
