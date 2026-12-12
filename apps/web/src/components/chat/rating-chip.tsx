@@ -6,6 +6,8 @@ import {
   type RatingColor,
   mrColor,
   prColor,
+  strongholdRatingBattlesColor,
+  strongholdRatingColor,
   winrateColor,
   wn7Color,
   wn8Color,
@@ -24,6 +26,8 @@ const BANDS: Record<string, (value: number) => RatingColor> = {
   pr: prColor,
   wtr: wtrColor,
   mr: mrColor,
+  sr: strongholdRatingColor,
+  srb: strongholdRatingBattlesColor,
   // Written as a percentage ("56.3 %") or a fraction (0.563).
   winrate: (value) => winrateColor(value > 1 ? value / 100 : value),
 };
