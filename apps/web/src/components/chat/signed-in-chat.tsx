@@ -8,6 +8,11 @@ import { Button } from "@/components/ui/button";
 import ROUTES from "@/constants/routes";
 import STORAGE from "@/constants/storage";
 import {
+  type ChatLinkQuestion,
+  forgetChatQuestion,
+  readChatQuestion,
+} from "@/lib/chat-link";
+import {
   CHAT_CONVERSATIONS_KEY,
   deleteChatConversation,
   useChatConversations,
@@ -72,34 +77,22 @@ function showConversation(id: string | null, mode: "push" | "replace" = "replace
   window.dispatchEvent(new Event(NAVIGATE_EVENT));
 }
 
-const PENDING_KEY = STORAGE.LOCAL_STORAGE.CHAT_PENDING_QUESTION;
-
-/** The question typed before signing in. Read without clearing it (React may
- * run a state initializer twice); it is cleared once it is actually sent, so a
- * reload does not ask it twice. */
-function readPendingQuestion(): string | null {
-  try {
-    return sessionStorage.getItem(PENDING_KEY)?.trim() || null;
-  } catch {
-    return null;
-  }
-}
-
-function clearPendingQuestion() {
-  try {
-    sessionStorage.removeItem(PENDING_KEY);
-  } catch {
-    // Nothing stored, or storage blocked.
-  }
-}
-
-export function SignedInChat({ locale }: { locale: string }) {
+export function SignedInChat({
+  locale,
+  link,
+}: {
+  locale: string;
+  /** The question the address carried. Followed from a page of this site it is
+   * also the pending one and is sent; otherwise it fills the input. */
+  link?: ChatLinkQuestion | null;
+}) {
   const { t } = useTranslation("components/chat/chat-view");
   const requested = useConversationId();
   const { region } = useRegion();
   const usage = useChatUsage(true);
   const list = useChatConversations(true);
-  const [pending] = useState(readPendingQuestion);
+  const [pending] = useState(readChatQuestion);
+  const [prefill, setPrefill] = useState(link && !link.send ? link.question : "");
 
   // A fresh id for a new conversation, replaced whenever the reader starts
   // another one. The URL only names it once its first question is sent.
@@ -145,6 +138,7 @@ export function SignedInChat({ locale }: { locale: string }) {
   }, [usage, list]);
 
   const startNew = () => {
+    setPrefill("");
     setDraftId(newConversationId());
     showConversation(null, "push");
   };
@@ -236,7 +230,8 @@ export function SignedInChat({ locale }: { locale: string }) {
           region={region}
           locale={locale}
           onFirstMessage={(question) => {
-            clearPendingQuestion();
+            forgetChatQuestion();
+            setPrefill("");
             if (!requested) showConversation(activeId);
             // In the list at once, titled as the server will title it, rather
             // than when the answer ends and the list is read again.
@@ -253,6 +248,7 @@ export function SignedInChat({ locale }: { locale: string }) {
           }}
           onSettled={refresh}
           autoSend={autoSend}
+          initialDraft={requested ? undefined : prefill}
           below={below}
         />
       )}

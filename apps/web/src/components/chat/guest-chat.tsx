@@ -5,24 +5,13 @@ import { useEffect, useState } from "react";
 import { LoginModal } from "@/components/login-modal";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import STORAGE from "@/constants/storage";
+import { type ChatLinkQuestion, rememberChatQuestion } from "@/lib/chat-link";
 import { useTranslation } from "@/hooks/use-translation";
 import { ChatComposer, FREE_CHOICE } from "./composer";
-import { useChatExamples } from "./conversation";
+import { useChatExamples } from "./examples";
 import { forgetChatChoice } from "./pending";
 import { ChatMessage, ChatTurn } from "./message";
 import { ChatDisclaimer, ChatShell, ChatStage, ChatSuggestions } from "./shell";
-
-/** Keep the question across the sign-in round trip (same tab, so session
- * storage), for the signed-in chat to send on arrival. Best effort: storage can
- * be refused, and then the reader types it again. */
-function rememberQuestion(text: string) {
-  try {
-    sessionStorage.setItem(STORAGE.LOCAL_STORAGE.CHAT_PENDING_QUESTION, text);
-  } catch {
-    // Storage blocked: nothing to keep it in.
-  }
-}
 
 /**
  * The chat for a reader who is not signed in: everything works up to sending,
@@ -31,6 +20,7 @@ function rememberQuestion(text: string) {
 export function GuestChat({
   waiting,
   signedOut,
+  link,
 }: {
   /** The session is still being read: draw everything, send nothing yet, or a
    * signed-in reader would be asked to sign in. */
@@ -38,6 +28,9 @@ export function GuestChat({
   /** The session says signed out: the signed-in layout is no longer the one to
    * draw while the next visit loads. */
   signedOut?: boolean;
+  /** The question the address carried: shown as asked when it was followed
+   * from a page of this site, put in the input otherwise. */
+  link?: ChatLinkQuestion | null;
 } = {}) {
   useEffect(() => {
     if (signedOut) forgetChatChoice();
@@ -47,9 +40,17 @@ export function GuestChat({
   const [question, setQuestion] = useState<string | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
   const [draft, setDraft] = useState("");
+  // Applied when it arrives rather than as the initial state: the welcome is
+  // already on screen while the session is read, and it is kept, not remounted.
+  const [seenLink, setSeenLink] = useState<ChatLinkQuestion | null | undefined>(null);
+  if (link !== seenLink) {
+    setSeenLink(link);
+    if (link?.send) setQuestion(link.question);
+    else if (link) setDraft(link.question);
+  }
 
   const ask = (text: string) => {
-    rememberQuestion(text);
+    rememberChatQuestion(text);
     setQuestion(text);
     setLoginOpen(true);
   };

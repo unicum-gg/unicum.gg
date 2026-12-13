@@ -14,6 +14,7 @@ import type { ReactNode } from "react";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import Link from "@/components/link";
 import { CtaCard } from "@/components/cta-card";
+import { HomeAskBar } from "@/components/home/ask-bar";
 import { FeatureBlock } from "@/components/home/feature-block";
 import { FeaturedOn } from "@/components/home/featured-on";
 import {
@@ -287,6 +288,11 @@ export async function HomePage({
           regionOverride={regionOverride}
         />
       </div>
+
+      <PanelSeparator />
+
+      {/* Under the player boards: the assistant answers what they only list. */}
+      <HomeAskBar />
 
       <PanelSeparator />
 

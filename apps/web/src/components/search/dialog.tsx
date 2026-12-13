@@ -13,7 +13,10 @@ import {
 import { usePathname } from "@/hooks/use-pathname";
 import { useRouter } from "@/hooks/use-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SearchAskRow, looksLikeQuestion } from "@/components/search/ask-row";
 import { FilterBar } from "@/components/search/filter-bar";
+import { enterChat } from "@/components/chat/ask-link";
+import { ChatEntry, chatHref } from "@/lib/chat-link";
 import { regionAnswers, SearchType } from "@/components/search/sources";
 import { ResultsArea } from "@/components/search/results-area";
 import {
@@ -203,11 +206,25 @@ export default function SearchDialog(props: SharedProps) {
     router.push(hrefForRow(row));
   }
 
+  // The assistant is offered for anything typed long enough to search, first
+  // when it reads as a question, which no result row answers.
+  const canAsk = trimmedQuery.length >= MIN_QUERY_LENGTH;
+  const askFirst = canAsk && looksLikeQuestion(trimmedQuery);
+
+  function ask() {
+    const question = trimmedQuery;
+    close();
+    enterChat(question, ChatEntry.Search);
+    startNavigationProgress();
+    router.push(chatHref(question, ChatEntry.Search));
+  }
+
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (selectable.length === 0) {
       if (e.key === "Enter") {
         e.preventDefault();
-        if (trimmedQuery.length >= MIN_QUERY_LENGTH) {
+        if (askFirst) ask();
+        else if (trimmedQuery.length >= MIN_QUERY_LENGTH) {
           close();
           router.push(ROUTES.PLAYER(region, trimmedQuery));
         }
@@ -251,6 +268,8 @@ export default function SearchDialog(props: SharedProps) {
           onSearchTypeChange={setSearchType}
         />
 
+        {props.open && askFirst && <SearchAskRow query={trimmedQuery} onAsk={ask} lead />}
+
         <AnimatedHeight open={showArea}>
           <ResultsArea
             status={renderStatus}
@@ -263,6 +282,10 @@ export default function SearchDialog(props: SharedProps) {
             onRemoveRecent={(row) => removeRecent(rowToItem(row))}
           />
         </AnimatedHeight>
+
+        {props.open && canAsk && !askFirst && (
+          <SearchAskRow query={trimmedQuery} onAsk={ask} lead={false} />
+        )}
       </SearchDialogContent>
     </FumaSearchDialog>
   );

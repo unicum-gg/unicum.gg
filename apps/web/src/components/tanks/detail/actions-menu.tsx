@@ -10,6 +10,7 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { PageAiActions } from "@/components/page-ai-actions";
+import { AskAssistantMenu, AskSubject } from "@/components/chat/ask-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -68,6 +69,7 @@ export function TankActionsMenu({
 
   return (
     <>
+      <AskAssistantMenu subject={AskSubject.Tank} name={name} region={region} />
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label={tView("more-actions")}

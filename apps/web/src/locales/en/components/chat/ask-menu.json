@@ -1,0 +1,22 @@
+{
+  "clan-compare": "How does the clan {name} ({region}) compare to the top clans?",
+  "clan-members": "Who are the best and most active players in {name} ({region})?",
+  "clan-stronghold": "How is {name} ({region}) doing in Stronghold?",
+  "heading": "Ask the assistant",
+  "label": "Ask AI",
+  "map-changes": "What has changed on {name} in recent updates?",
+  "map-tactics": "Give me tactics for {name}: where should each vehicle class go?",
+  "other": "Ask something else",
+  "own-label": "Analyse my stats",
+  "own-progress": "How have I progressed over the last 30 days?",
+  "own-strengths": "Analyse my stats: where am I strong and where can I improve?",
+  "own-tanks": "Which of my tanks should I play more, and which should I drop?",
+  "player-progress": "How has {name} ({region}) progressed over the last 30 days?",
+  "player-strengths": "Analyse the stats of {name} ({region}): what are their strengths and weaknesses?",
+  "player-tanks": "Which tanks does {name} ({region}) do best and worst on?",
+  "tank-loadout": "What equipment, consumables and crew skills should I run on the {name}?",
+  "tank-similar": "Which tanks are similar to the {name}, and how do they compare?",
+  "tank-worth": "Is the {name} worth playing? What are its strengths and weaknesses?",
+  "tournament-summary": "Summarise the tournament {name} ({region}): who won and how did it go?",
+  "tournament-teams": "Which teams and clans did best in {name} ({region})?"
+}

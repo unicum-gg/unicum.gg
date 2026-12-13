@@ -17,12 +17,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { PageAiActions } from "@/components/page-ai-actions";
+import { AskAssistantMenu, AskSubject } from "@/components/chat/ask-menu";
 import { ShareModal } from "@/components/share-modal";
 import { useSearchHistory } from "@/hooks/use-search-history";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
 import { REGION_WOT_HOST, type Region } from "@unicum.gg/wargaming";
 import { unicumPublic } from "@/services/sdk";
+import { useSession } from "@/lib/auth-client";
+import { wgIdentityFromEmail } from "@/lib/wg-session";
 
 /**
  * Overflow menu for the player header, folding the per-player actions
@@ -33,8 +36,9 @@ import { unicumPublic } from "@/services/sdk";
  * open a "⋯".
  *
  * Connecting Twitch and its orange-dot nudge used to live here and moved there
- * with it, which also took this component's session read and its
- * `listAccounts` call off every own-profile view.
+ * with it, which also took this component's `listAccounts` call off every
+ * own-profile view. The session is still read, from the shared store, to offer
+ * the assistant in the first person on the reader's own profile.
  */
 export function PlayerActionsMenu({
   region,
@@ -56,10 +60,19 @@ export function PlayerActionsMenu({
     player: { account_id: accountId, nickname, clan: null },
   };
   const fav = isFavorite(favoriteItem);
+  // On the reader's own profile the assistant is offered in the first person.
+  const { data: session } = useSession();
+  const wg = wgIdentityFromEmail(session?.user?.email);
+  const own = wg?.region === region && wg.accountId === accountId;
   const url = `${APP.URL}${ROUTES.PLAYER(region, nickname)}`;
 
   return (
     <>
+      <AskAssistantMenu
+        subject={own ? AskSubject.OwnProfile : AskSubject.Player}
+        name={nickname}
+        region={region}
+      />
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label={t("more-actions")}

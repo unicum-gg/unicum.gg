@@ -1,13 +1,16 @@
 "use client";
 
-import { ArrowSquareOutIcon } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, SparkleIcon } from "@phosphor-icons/react";
 import { usePathname } from "@/hooks/use-pathname";
 import {
   AnthropicIcon,
   OpenAiIcon,
   SciraIcon,
 } from "@/components/brand-icons";
+import { AskAssistantLink } from "@/components/chat/ask-link";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { trackEvent } from "@/lib/analytics";
+import { ChatEntry } from "@/lib/chat-link";
 import { useTranslation } from "@/hooks/use-translation";
 import APP from "@/constants/app";
 
@@ -16,6 +19,11 @@ import APP from "@/constants/app";
  * Markdown twin (`<path>.md`, rendered by `/api/md`), so we deep-link
  * ChatGPT/Claude/Scira with a prompt pointing at that `.md` URL for the model to
  * read. Returns bare `<DropdownMenuItem>`s so a parent menu places them inline.
+ *
+ * Our own assistant leads the list: it reads the same page through its own
+ * tools, answers from the live data rather than a copy, and is the one of the
+ * four that keeps the reader here. The other three stay for whoever prefers
+ * theirs, and each opening is counted (`ai-export`) to know whether they do.
  *
  * Perplexity was dropped: it disabled reading a URL a user hands it, and it is
  * absent from Cloudflare's verified-bot directory, so our page challenge catches
@@ -47,9 +55,20 @@ export function PageAiActions() {
 
   return (
     <>
+      <DropdownMenuItem asChild>
+        <AskAssistantLink question={t("ask-page", { path: pathname })} source={ChatEntry.ActionsMenu}>
+          <SparkleIcon />
+          {t("ask-assistant")}
+        </AskAssistantLink>
+      </DropdownMenuItem>
       {targets.map((target) => (
         <DropdownMenuItem key={target.href} asChild>
-          <a href={target.href} target="_blank" rel="nofollow noopener noreferrer">
+          <a
+            href={target.href}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            onClick={() => trackEvent("ai-export", { target: target.name })}
+          >
             {target.icon}
             {/* One sentence with the product as a hole, not three labels: the
                 three differ only by a name that is never translated. */}

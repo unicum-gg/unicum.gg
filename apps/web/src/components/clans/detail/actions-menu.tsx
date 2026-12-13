@@ -10,6 +10,7 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { PageAiActions } from "@/components/page-ai-actions";
+import { AskAssistantMenu, AskSubject } from "@/components/chat/ask-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -72,6 +73,7 @@ export function ClanActionsMenu({
 
   return (
     <>
+      <AskAssistantMenu subject={AskSubject.Clan} name={clan.tag} region={region} />
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label={t("more-actions")}

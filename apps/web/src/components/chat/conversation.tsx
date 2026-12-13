@@ -17,6 +17,7 @@ import type { ChatUIMessage } from "@/services/chat/answer";
 import { ChatComposer, type ChatChoice, type FreeLock } from "./composer";
 import { ChatMessage, ChatThinking, questionOf } from "./message";
 import { AnswerActions, QuestionActions, QuestionEditor } from "./message-actions";
+import { useChatExamples } from "./examples";
 import { NeedsWebCard } from "./needs-web";
 import { ChatStage, ChatSuggestions } from "./shell";
 
@@ -66,6 +67,7 @@ export function ChatConversation({
   onFirstMessage,
   onSettled,
   autoSend,
+  initialDraft,
   below,
 }: {
   id: string;
@@ -84,6 +86,8 @@ export function ChatConversation({
   /** A question to send as soon as the conversation mounts: the one a reader
    * typed before being asked to sign in. */
   autoSend?: string | null;
+  /** What the input starts with: a question a link to the chat carried. */
+  initialDraft?: string;
   /** Under the input: the allowance and the disclaimer. */
   below?: ReactNode;
 }) {
@@ -167,7 +171,7 @@ export function ChatConversation({
     status === "submitted" || (status === "streaming" && messages.at(-1)?.role === "user");
   const examples = useChatExamples();
   const empty = messages.length === 0;
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState(initialDraft ?? "");
   const input = useRef<HTMLTextAreaElement>(null);
   // A suggestion fills the input rather than sending, so it can be edited, and
   // puts the caret at its end so Enter sends it as is.
@@ -276,8 +280,3 @@ export function ChatConversation({
   );
 }
 
-/** The example questions an empty conversation offers. */
-export function useChatExamples(): string[] {
-  const { t } = useTranslation("components/chat/conversation");
-  return [t("example-me"), t("example-compare"), t("example-top"), t("example-wn8")];
-}

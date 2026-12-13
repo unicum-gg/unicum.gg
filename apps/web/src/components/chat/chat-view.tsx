@@ -1,8 +1,11 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { useTranslation } from "@/hooks/use-translation";
 import { useSession } from "@/lib/auth-client";
+import { clearChatLink, readChatLink } from "@/lib/chat-link";
 import { GuestChat } from "./guest-chat";
 import { ChatPending, rememberedChatChoice } from "./pending";
 import { SignedInChat } from "./signed-in-chat";
@@ -17,6 +20,13 @@ export function ChatView() {
   const { locale } = useTranslation("components/chat/chat-view");
   const hydrated = useHydrated();
   const { data: session, isPending } = useSession();
+  // Read through the router, never off `window.location`: after a navigation
+  // inside the site the address bar is only updated once this has rendered,
+  // so the question would be read off the page the reader came from. Kept in
+  // state, so taking it off the address below does not take it off the page.
+  const params = useSearchParams();
+  const [link] = useState(() => readChatLink(params));
+  useEffect(clearChatLink, []);
 
   // Until the session is known: the signed-in frame for a reader this browser
   // has seen signed in, so it does not jump; otherwise the welcome as a guest
@@ -32,5 +42,9 @@ export function ChatView() {
       <GuestChat waiting />
     );
   }
-  return session?.user ? <SignedInChat locale={locale} /> : <GuestChat signedOut />;
+  return session?.user ? (
+    <SignedInChat locale={locale} link={link} />
+  ) : (
+    <GuestChat signedOut link={link} />
+  );
 }

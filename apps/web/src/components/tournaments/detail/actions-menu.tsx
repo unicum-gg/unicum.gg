@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { PageAiActions } from "@/components/page-ai-actions";
+import { AskAssistantMenu, AskSubject } from "@/components/chat/ask-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -58,6 +59,10 @@ export function TournamentActionsMenu({
 
   return (
     <>
+      {/* A team page is about one team: the questions are about the tournament. */}
+      {teamId === undefined && (
+        <AskAssistantMenu subject={AskSubject.Tournament} name={title} region={region} />
+      )}
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label={t("more-actions")}

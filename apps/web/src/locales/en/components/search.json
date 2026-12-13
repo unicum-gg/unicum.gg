@@ -23,5 +23,6 @@
   "empty": "No results found",
   "remove-recent": "Remove from recent",
   "add-favorite": "Add to favorites",
-  "remove-favorite": "Remove from favorites"
+  "remove-favorite": "Remove from favorites",
+  "ask-assistant": "Ask the assistant"
 }
