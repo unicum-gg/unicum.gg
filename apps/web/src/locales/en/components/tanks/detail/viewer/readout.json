@@ -1,5 +1,21 @@
 {
   "effective": "effective",
   "impact": "Impact",
-  "screen": "screen"
+  "screen": "screen",
+  "line": {
+    "at": "{thickness} mm at {angle}°",
+    "glances-off": "glances off",
+    "opening": "an opening, no armour",
+    "optic": "an observation device",
+    "overmatched": "overmatched"
+  },
+  "outcome": {
+    "module": "a module, not armour",
+    "overmatch": "overmatched, cannot be turned away",
+    "ricochet": "glances off, whatever the shell",
+    "screen": "a screen or track, nothing behind",
+    "unknown": "no thickness published"
+  },
+  "verdict": "{percent}% of shots get through",
+  "verdict-with-outcome": "{outcome} · {percent}% get through"
 }

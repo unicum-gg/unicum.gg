@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: this gun has none, so set the angles yourself",
   "own-round": "{mark}: this gun’s own round, figures and all",
   "treat-it-as": "Treat it as",
-  "treat-it-as-mark": "Treat it as {mark}"
+  "treat-it-as-mark": "Treat it as {mark}",
+  "says": {
+    "calibre": "Caliber in millimetres",
+    "norm": "Normalisation in degrees",
+    "pen": "Penetration in millimetres",
+    "ricochet": "Ricochet angle in degrees"
+  }
 }

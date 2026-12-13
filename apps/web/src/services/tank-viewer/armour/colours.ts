@@ -30,13 +30,16 @@ export const NOT_ARMOUR = 0xa6a6a6;
  */
 export const OPTICS = 0xe14dff;
 
-/** The answers that sit outside the odds, each with what it means. */
+/**
+ * The answers that sit outside the odds. What each one means is said in the
+ * reader's language, under `outcome.<key>` of the readout's catalogue.
+ */
 export const OUTCOME = {
-  ricochet: { colour: 0xff66ff, label: "glances off, whatever the shell" },
-  overmatch: { colour: 0x00ffff, label: "overmatched, cannot be turned away" },
-  screen: { colour: NOT_ARMOUR, label: "a screen or track, nothing behind" },
-  module: { colour: NOT_ARMOUR, label: "a module, not armour" },
-  unknown: { colour: NOT_ARMOUR, label: "no thickness published" },
+  ricochet: { colour: 0xff66ff },
+  overmatch: { colour: 0x00ffff },
+  screen: { colour: NOT_ARMOUR },
+  module: { colour: NOT_ARMOUR },
+  unknown: { colour: NOT_ARMOUR },
 } as const;
 
 /**

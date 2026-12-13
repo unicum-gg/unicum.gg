@@ -211,28 +211,28 @@ export function ShotPicker({
                     key: "pen",
                     label: "Penetration",
                     value: pen,
-                    says: "Penetration in millimetres",
+                    says: "says.pen",
                     unit: "mm",
                   },
                   {
                     key: "calibre",
                     label: "Caliber",
                     value: calibre,
-                    says: "Caliber in millimetres",
+                    says: "says.calibre",
                     unit: "mm",
                   },
                   {
                     key: "norm",
                     label: "Normalisation",
                     value: norm,
-                    says: "Normalisation in degrees",
+                    says: "says.norm",
                     unit: "°",
                   },
                   {
                     key: "ricochet",
                     label: "Ricochet",
                     value: ricochet,
-                    says: "Ricochet angle in degrees",
+                    says: "says.ricochet",
                     unit: "°",
                   },
                 ] as const
@@ -247,7 +247,7 @@ export function ShotPicker({
                       inputMode="numeric"
                       value={figure.value}
                       onChange={(e) => onTune({ [figure.key]: e.target.value })}
-                      aria-label={figure.says}
+                      aria-label={t(figure.says)}
                       className={FIGURE}
                     />
                     <span className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-[10px] text-fd-muted-foreground">

@@ -35,15 +35,21 @@ const readableOn = (colour: number) => {
 };
 
 /** How one layer reads, given what the shot made of it. */
-function line({ layer }: { layer: Impact["layers"][number] }) {
-  if (layer.optic) return "an observation device";
-  if (layer.module) return "a module, not armour";
-  if (layer.thickness === null) return "no thickness published";
-  const at = `${layer.thickness} mm at ${layer.angle.toFixed(0)}°`;
+function line(
+  layer: Impact["layers"][number],
+  t: ReturnType<typeof useTranslation>["t"],
+) {
+  if (layer.optic) return t("line.optic");
+  if (layer.module) return t("outcome.module");
+  if (layer.thickness === null) return t("outcome.unknown");
+  const at = t("line.at", {
+    thickness: layer.thickness,
+    angle: layer.angle.toFixed(0),
+  });
   if (!layer.step) return at;
-  if (layer.step.opening) return "an opening, no armour";
-  if (layer.step.ricochet) return `${at} · glances off`;
-  const extra = layer.step.overmatch ? " · overmatched" : "";
+  if (layer.step.opening) return t("line.opening");
+  if (layer.step.ricochet) return `${at} · ${t("line.glances-off")}`;
+  const extra = layer.step.overmatch ? ` · ${t("line.overmatched")}` : "";
   return `${at}${extra} → ${Math.round(layer.step.effective)} mm`;
 }
 
@@ -88,15 +94,18 @@ export function ArmourReadout({ reading }: { reading: Reading | null }) {
   const { t } = useTranslation("components/tanks/detail/viewer/readout");
   if (!reading) return null;
   const { impact, at, size } = reading;
-  const { odds, effective, layers, colour, label } = impact;
+  const { odds, effective, layers, colour, outcome } = impact;
   const flipX = at.x + NEEDS.width > size.width;
   const flipY = at.y + NEEDS.height > size.height;
+  const label =
+    outcome && outcome !== "through" ? t(`outcome.${outcome}`) : "";
+  const percent = odds === null ? null : Math.round(odds * 100);
   const verdict =
-    odds === null
+    percent === null
       ? label
       : label
-        ? `${label} · ${Math.round(odds * 100)}% get through`
-        : `${Math.round(odds * 100)}% of shots get through`;
+        ? t("verdict-with-outcome", { outcome: label, percent })
+        : t("verdict", { percent });
   return (
     <div
       // Above everything else laid on the band. It is not furniture but an
@@ -127,7 +136,7 @@ export function ArmourReadout({ reading }: { reading: Reading | null }) {
               ) : null}
             </span>
             <span className="shrink-0 text-fd-muted-foreground">
-              {line({ layer })}
+              {line(layer, t)}
             </span>
           </li>
         ))}

@@ -82,6 +82,7 @@ export function ArmourLegend({
 
 function Key({ view, range }: { view: View; range: [number, number] }) {
   const { t } = useTranslation("components/tanks/detail/viewer/legend");
+  const { t: tReadout } = useTranslation("components/tanks/detail/viewer/readout");
   const reading = view === View.Collision;
   return (
     <>
@@ -112,10 +113,10 @@ function Key({ view, range }: { view: View; range: [number, number] }) {
         {!reading ? (
           <>
             <Swatch colour={OUTCOME.ricochet.colour}>
-              {OUTCOME.ricochet.label}
+              {tReadout("outcome.ricochet")}
             </Swatch>
             <Swatch colour={OUTCOME.overmatch.colour}>
-              {OUTCOME.overmatch.label}
+              {tReadout("outcome.overmatch")}
             </Swatch>
           </>
         ) : null}

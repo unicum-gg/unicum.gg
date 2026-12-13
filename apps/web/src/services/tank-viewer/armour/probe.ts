@@ -27,8 +27,11 @@ export type Impact = {
   effective: number | null;
   /** Share of rolls that get through, null where the question does not apply. */
   odds: number | null;
-  outcome: keyof typeof OUTCOME | "through";
-  label: string;
+  /**
+   * What the shot comes to, or null when no shell was asked about (the plate is
+   * being read for its thickness), so there is no verdict to give.
+   */
+  outcome: keyof typeof OUTCOME | "through" | null;
   colour: number;
 };
 
@@ -84,8 +87,7 @@ export function probe(
       layers,
       effective: null,
       odds: null,
-      outcome: "module",
-      label: "",
+      outcome: null,
       colour: NOT_ARMOUR,
     };
   }
@@ -125,7 +127,6 @@ export function probe(
     effective: armour ? total : null,
     odds: chance,
     outcome,
-    label: outcome === "through" ? "" : OUTCOME[outcome].label,
     colour: outcome === "through" ? onRamp(chance ?? 0) : OUTCOME[outcome].colour,
   };
 }
