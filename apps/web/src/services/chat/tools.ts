@@ -117,15 +117,24 @@ function siteBase(): string {
   return `http://localhost:${process.env.PORT ?? 3000}`;
 }
 
-/** A path the reader-facing site serves, or null. Only paths: no host, no
- * scheme, nothing that climbs, and none of the API or build internals, so the
- * model can read pages and nothing else through this. */
-function sitePath(raw: unknown): string | null {
+/** A page the reader-facing site serves, as its path and its query, or null.
+ * Only paths: no host, no scheme, nothing that climbs, and none of the API or
+ * build internals, so the model can read pages and nothing else through this.
+ *
+ * The query is kept because the Markdown twin renders the page at the query
+ * it is asked at: `?page=2` is page two of a board. Dropping it in silence
+ * served page one under the address of another one, and a model that asked
+ * for the catalogue `?mode=skirmish` read the whole catalogue as if it were
+ * filtered to skirmishes. */
+function sitePage(raw: unknown): { path: string; search: string } | null {
   if (typeof raw !== "string") return null;
-  const path = raw.trim().replace(/^https?:\/\/[^/]+/i, "").split(/[?#]/)[0];
+  const address = raw.trim().replace(/^https?:\/\/[^/]+/i, "").split("#")[0];
+  const at = address.indexOf("?");
+  const path = at === -1 ? address : address.slice(0, at);
+  const search = at === -1 ? "" : new URLSearchParams(address.slice(at + 1)).toString();
   if (!path.startsWith("/") || path.startsWith("//") || path.includes("..")) return null;
   if (/^\/(api|_next)(\/|$)/.test(path)) return null;
-  return path.replace(/\.md$/, "");
+  return { path: path.replace(/\.md$/, ""), search: search ? `?${search}` : "" };
 }
 
 /**
@@ -149,20 +158,24 @@ function siteTools(): ToolSet {
     }),
     read_page: tool({
       description:
-        "Read any page of unicum.gg as Markdown, by its path (\"/eu/tanks/is-7\", \"/glossary/wn8\", \"/eu/players/Straik\"). Use it for what the API tools do not return: explanations, guides, page content. Long pages come in chunks: call again with the given offset to read on.",
+        "Read any page of unicum.gg as Markdown, by its path (\"/eu/tanks/is-7\", \"/glossary/wn8\", \"/eu/players/Straik\"). Use it for what the API tools do not return: explanations, guides, page content. A query string is passed on and the page is read as the server renders it there (\"/eu/players?page=3\" is page three of the board); a filter the page applies in the browser does not change what is read, so judge a page by its content, never by the query you sent. Long pages come in chunks: call again with the given offset to read on.",
       inputSchema: jsonSchema<{ path: string; offset?: number }>({
         type: "object",
         properties: {
-          path: { type: "string", description: "Site path, starting with /." },
+          path: { type: "string", description: "Site path, starting with /, with its query string if any." },
           offset: { type: "number", description: "Character offset to read from, for the next chunk." },
         },
         required: ["path"],
       }),
       execute: async ({ path: raw, offset }, { abortSignal }) => {
-        const path = sitePath(raw);
-        if (!path) throw new Error("Only paths of unicum.gg pages can be read, starting with /.");
-        const res = await fetchOrThrow(`${siteBase()}${markdownPath(path)}`, abortSignal, "The page could not be read");
-        if (!res.ok) throw new Error(`HTTP ${res.status}: no page at ${path}.`);
+        const page = sitePage(raw);
+        if (!page) throw new Error("Only paths of unicum.gg pages can be read, starting with /.");
+        const res = await fetchOrThrow(
+          `${siteBase()}${markdownPath(page.path)}${page.search}`,
+          abortSignal,
+          "The page could not be read",
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}: no page at ${page.path}${page.search}.`);
         const text = await res.text();
         const from = Math.max(0, Math.floor(offset ?? 0));
         const chunk = text.slice(from, from + PAGE_CHUNK);
