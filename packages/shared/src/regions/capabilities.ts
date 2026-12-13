@@ -199,10 +199,37 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       RegionCapability.Stronghold,
       RegionCapability.Tournaments,
       RegionCapability.Login,
-      RegionCapability.PlayerSweep,
-      // `PlayerSweep` as of 2026-12-13, and still NOT `PlayerPortalSweep`,
-      // which is the whole point of those two being apart: what follows is the
-      // record of the attempt that conflated them.
+      // And NEITHER sweep. `PlayerSweep` was switched on here on 2026-12-13 on
+      // the bucket measurement below and taken back out the same hour, which is
+      // the third reversal on this realm and the one that finally says why.
+      //
+      // The refusal names the thing: `REQUEST_LIMIT_EXCEEDED` with
+      // `field: application_id`, on `account/info`, on the achievements batch
+      // and on `tanks/stats` alike, within minutes of the pipeline starting.
+      // So the documented-API ceiling here is a property of the CREDENTIAL and
+      // not of the source address, and that is the question the entry below
+      // called unmeasured. It is measured now, and it closes the whole family
+      // of fixes that were being reached for: a second egress lane cannot help,
+      // separating the buckets cannot help, and a lane the crons do not share
+      // cannot help, because none of them changes how many requests one
+      // `application_id` may make. China's only credential is a shared demo key
+      // and it does not carry a player sweep at any arrangement of lanes.
+      //
+      // It also cost the clan rotation immediately rather than over hours,
+      // which the 12-10 reading had not separated either: the same minutes
+      // carried `[clan-backfill-cron-cn] members 33061 failed:
+      // REQUEST_LIMIT_EXCEEDED (application_id)`. The rotation's own calls were
+      // being refused on the key, not queued behind a bucket, so no cadence or
+      // pacing on our side would have protected it.
+      //
+      // What WOULD change it is a credential of our own for this realm, which
+      // is an application request to the operator rather than anything in this
+      // repository. Until then the realm serves what a page view fills in, and
+      // the split between `PlayerSweep` and `PlayerPortalSweep` stays: it is
+      // still the right axis, the measurement below still holds, and it is what
+      // let this attempt test one variable instead of four.
+      //
+      // The record of the attempt that conflated them follows.
       //
       // The realm holds 748,631 accounts, more than North America's 367,352 and
       // Asia's 269,630 together, because its clan catalogue is the only
