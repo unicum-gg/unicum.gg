@@ -267,7 +267,7 @@ export function PlayerBattlesTable({
 
   return (
     <TooltipProvider delayDuration={150}>
-    <ul className="divide-border/40 divide-y">
+    <ul className="divide-border divide-y">
       {battles.map((battle) => {
         const assisted = battle.own.radio + battle.own.track + battle.own.stun;
         const survived = battle.own.deathReason === SURVIVED;

@@ -1,3 +1,10 @@
+/* The full-width rules are drawn as a BORDER on an empty box rather than as a
+   1px background: the browser snaps a border to the device pixel grid, as it
+   does every panel edge, while a 1px background box is positioned like any
+   other box and, at a browser zoom or a layout offset that is not a whole
+   device pixel, is smeared over two rows at part strength. That made the same
+   colour read lighter or softer on the horizontal rules than on the vertical
+   edges meeting them. */
 .screen-line-before {
   position: relative;
 }
@@ -8,13 +15,8 @@
   top: 0;
   left: -100vw;
   z-index: -1;
-  height: 1px;
   width: 200vw;
-  background-color: rgb(0 0 0 / 0.1);
-}
-
-.dark .screen-line-before::before {
-  background-color: rgb(255 255 255 / 0.1);
+  border-top: 1px solid var(--rule);
 }
 
 .screen-line-after {
@@ -27,13 +29,8 @@
   bottom: 0;
   left: -100vw;
   z-index: -1;
-  height: 1px;
   width: 200vw;
-  background-color: rgb(0 0 0 / 0.1);
-}
-
-.dark .screen-line-after::after {
-  background-color: rgb(255 255 255 / 0.1);
+  border-bottom: 1px solid var(--rule);
 }
 
 /* `screen-line-after` paints its rule at z-index -1, behind the content, so any
@@ -43,11 +40,11 @@
    table and the last row's own first cell draws that line instead, in the same
    colour. */
 .screen-line-after-cell > tbody:last-of-type > tr:last-child > :first-child {
-  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.1);
+  box-shadow: inset 0 -1px 0 var(--rule);
 }
 
 .dark .screen-line-after-cell > tbody:last-of-type > tr:last-child > :first-child {
-  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 -1px 0 var(--rule);
 }
 
 /* Pattern utilities */
@@ -183,4 +180,38 @@
   to {
     height: 100dvh;
   }
+}
+
+/* One colour for every rule on the site, opaque.
+
+   Five tokens used to draw them (fumadocs' `--color-fd-border`, the UI kit's
+   `--border` and `--input`, the sidebar's, and the white or black at 10% the
+   full-width rules above paint), all translucent and all different, so a
+   panel's vertical edge never matched the horizontal rule meeting it. Being
+   translucent also made one token two colours: two rules stacked doubled up,
+   and a rule over a coloured table cell took the cell's hue. An opaque colour
+   is the only way a rule reads the same on every background. The values are
+   what `--color-fd-border` composited to over the page, which is what most of
+   the site was already drawn with.
+
+   The selectors are doubled because globals.css declares `--border`, `--input`
+   and `--sidebar-border` after this file is imported, and would otherwise win
+   on order. `--rule` itself is only ever set on the root: an element can carry
+   `.dark` to force a dark card onto a light page, fumadocs' own `.dark` block
+   hands it the translucent token back, and the aliases are restored there from
+   the inherited `--rule`, so that card's edge is the page's rule like any other. */
+:root:root {
+  --rule: #e0e0e0;
+}
+
+:root.dark {
+  --rule: #262626;
+}
+
+:root:root,
+:root .dark {
+  --color-fd-border: var(--rule);
+  --border: var(--rule);
+  --input: var(--rule);
+  --sidebar-border: var(--rule);
 }
