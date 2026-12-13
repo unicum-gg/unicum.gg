@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: denne kanonen har ingen, så still inn vinklene selv",
   "own-round": "{mark}: denne kanonens egen granat, med alle tall inkludert",
   "treat-it-as": "Behandle den som",
-  "treat-it-as-mark": "Behandle den som {mark}"
+  "treat-it-as-mark": "Behandle den som {mark}",
+  "says": {
+    "calibre": "Kaliber i millimeter",
+    "norm": "Normalisering i grader",
+    "pen": "Penetrasjon i millimeter",
+    "ricochet": "Rikosjettvinkel i grader"
+  }
 }

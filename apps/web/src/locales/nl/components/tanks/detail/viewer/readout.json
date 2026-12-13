@@ -1,5 +1,21 @@
 {
   "effective": "effectief",
   "impact": "Impact",
-  "screen": "scherm"
+  "screen": "scherm",
+  "line": {
+    "at": "{thickness} mm bij {angle}°",
+    "glances-off": "ketst af",
+    "opening": "een opening, geen pantser",
+    "optic": "een observatieapparaat",
+    "overmatched": "overmatcht"
+  },
+  "outcome": {
+    "module": "een module, geen pantser",
+    "overmatch": "overmatcht, kan niet worden afgeketst",
+    "ricochet": "ketst af, wat voor granaat dan ook",
+    "screen": "een scherm of rupsband, niets erachter",
+    "unknown": "pantserdikte niet gepubliceerd"
+  },
+  "verdict": "{percent}% van de schoten dringt door",
+  "verdict-with-outcome": "{outcome} · {percent}% dringt door"
 }

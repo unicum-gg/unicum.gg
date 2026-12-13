@@ -1,5 +1,21 @@
 {
   "effective": "فعّال",
   "impact": "تأثير",
-  "screen": "شاشة"
+  "screen": "شاشة",
+  "line": {
+    "at": "{thickness} مم عند زاوية {angle}°",
+    "glances-off": "ينحرف بعيدًا",
+    "opening": "افتتاحية، الدرع غير موجود",
+    "optic": "جهاز مراقبة",
+    "overmatched": "تجاوز السماكة"
+  },
+  "outcome": {
+    "module": "وحدة، ليست هي الدرع",
+    "overmatch": "تجاوز السماكة، لا يمكن إبعاده بعيدًا",
+    "ricochet": "ينحرف بعيدًا، أيًا كانت القذيفة",
+    "screen": "شاشة أو جنزير، لا شيء خلفهما",
+    "unknown": "لم تُنشر السماكة"
+  },
+  "verdict": "تمرّ نسبة {percent}% من الطلقات",
+  "verdict-with-outcome": "{outcome} · تمرّ نسبة {percent}%"
 }

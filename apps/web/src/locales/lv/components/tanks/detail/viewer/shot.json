@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: šim lielgabalam tāda nav, tāpēc iestatiet leņķus paši",
   "own-round": "{mark}: šī lielgabala lādiņš ar visiem parametriem",
   "treat-it-as": "Uztvert kā",
-  "treat-it-as-mark": "Uztvert kā {mark}"
+  "treat-it-as-mark": "Uztvert kā {mark}",
+  "says": {
+    "calibre": "Kalibrs milimetros",
+    "norm": "Normalizācija grādos",
+    "pen": "Cauršaušana milimetros",
+    "ricochet": "Rikošeta Leņķis grādos"
+  }
 }

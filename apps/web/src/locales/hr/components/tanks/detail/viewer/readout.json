@@ -1,5 +1,21 @@
 {
   "effective": "učinkovito",
   "impact": "Utjecaj",
-  "screen": "zaslon"
+  "screen": "zaslon",
+  "line": {
+    "at": "{thickness} mm pri {angle}°",
+    "glances-off": "odbija se",
+    "opening": "otvaranje, bez oklopa",
+    "optic": "uređaj za motrenje",
+    "overmatched": "nadjačano"
+  },
+  "outcome": {
+    "module": "modul, ne oklop",
+    "overmatch": "nadjačano, ne može se odbiti",
+    "ricochet": "odbija se, što god da je granata",
+    "screen": "zaslon ili gusjenica, ništa iza",
+    "unknown": "debljina nije objavljena"
+  },
+  "verdict": "{percent}% hitaca prolazi",
+  "verdict-with-outcome": "{outcome} · {percent}% prolazi"
 }

@@ -1,5 +1,21 @@
 {
   "effective": "effektiv",
   "impact": "Påverkan",
-  "screen": "skärm"
+  "screen": "skärm",
+  "line": {
+    "at": "{thickness} mm vid {angle}°",
+    "glances-off": "rikoschetterar",
+    "opening": "en öppning, inget pansar",
+    "optic": "en observationsenhet",
+    "overmatched": "övermatchad"
+  },
+  "outcome": {
+    "module": "en modul, inte pansar",
+    "overmatch": "övermatchad, kan inte avvärjas",
+    "ricochet": "rikoschetterar, vilken granat som helst",
+    "screen": "en skärm eller ett band, inget bakom",
+    "unknown": "ingen tjocklek angiven"
+  },
+  "verdict": "{percent} % av skotten går igenom",
+  "verdict-with-outcome": "{outcome} · {percent} % går igenom"
 }

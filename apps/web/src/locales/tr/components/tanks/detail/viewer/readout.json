@@ -1,5 +1,21 @@
 {
   "effective": "etkili",
   "impact": "Etkileme",
-  "screen": "ekran"
+  "screen": "ekran",
+  "line": {
+    "at": "{thickness} mm, {angle}° açıyla",
+    "glances-off": "sekiyor",
+    "opening": "bir açılış, zırh yok",
+    "optic": "bir gözlem cihazı",
+    "overmatched": "aşırı delme"
+  },
+  "outcome": {
+    "module": "bir modül, zırh değil",
+    "overmatch": "aşırı delme, sektirilme olamaz",
+    "ricochet": "sekiyor, mermi ne olursa olsun",
+    "screen": "bir ekran veya palet, geride hiçbir şey yok",
+    "unknown": "kalınlık bilgisi yok"
+  },
+  "verdict": "Atışların {percent}%’si geçer",
+  "verdict-with-outcome": "{outcome} · {percent}% geçer"
 }

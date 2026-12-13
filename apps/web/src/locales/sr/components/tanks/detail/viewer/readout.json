@@ -1,5 +1,21 @@
 {
   "effective": "ефективно",
   "impact": "Uticaj",
-  "screen": "екран"
+  "screen": "екран",
+  "line": {
+    "at": "{thickness} mm na {angle}°",
+    "glances-off": "odbija se",
+    "opening": "отварање, оклоп ne postoji",
+    "optic": "osmatrački uređaj",
+    "overmatched": "nadjačan kalibrom"
+  },
+  "outcome": {
+    "module": "modul, ne оклоп",
+    "overmatch": "nadjačan kalibrom, ne može se odbiti",
+    "ricochet": "odbija se, bilo šta da je граната",
+    "screen": "екран ili gusenica, ништа иза",
+    "unknown": "debljina nije navedena"
+  },
+  "verdict": "{percent}% hitaca prolazi",
+  "verdict-with-outcome": "{outcome} · {percent}% prolazi"
 }

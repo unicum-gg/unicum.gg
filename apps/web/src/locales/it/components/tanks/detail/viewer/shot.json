@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: questo cannone non ne ha, quindi imposta tu gli angoli",
   "own-round": "{mark}: il proiettile proprio di questo cannone, statistiche incluse",
   "treat-it-as": "Consideralo come",
-  "treat-it-as-mark": "Consideralo {mark}"
+  "treat-it-as-mark": "Consideralo {mark}",
+  "says": {
+    "calibre": "Calibro in millimetri",
+    "norm": "Normalizzazione in gradi",
+    "pen": "Perforazione in millimetri",
+    "ricochet": "Angolo di rimbalzo in gradi"
+  }
 }

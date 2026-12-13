@@ -1038,7 +1038,11 @@
     "tokens": "الرموز",
     "usage": "الاستخدام",
     "want": "تريد",
-    "Conversations": "المحادثات"
+    "Conversations": "المحادثات",
+    "an observation device": "جهاز مراقبة",
+    "away": "بعيدًا",
+    "no thickness published": "لم تُنشر السماكة",
+    "shots": "الطلقات"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2080,7 +2084,11 @@
     "tokens": "токены",
     "usage": "выкарыстанне",
     "want": "жадаць",
-    "Conversations": "Размовы"
+    "Conversations": "Размовы",
+    "an observation device": "назіральны прыбор",
+    "away": "удалечыні",
+    "no thickness published": "таўшчыня не пазначана",
+    "shots": "стрэлы"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3341,7 +3349,12 @@
     "tokens": "токени",
     "usage": "използване",
     "want": "искам",
-    "Conversations": "Разговори"
+    "Conversations": "Разговори",
+    "Ricochet Angle": "Ъгъл на рикошет",
+    "an observation device": "наблюдателен прибор",
+    "away": "далеч",
+    "no thickness published": "няма публикувана дебелина",
+    "shots": "изстрели"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4391,7 +4404,11 @@
     "tokens": "tokeni",
     "usage": "korištenje",
     "want": "želiš",
-    "Conversations": "Razgovori"
+    "Conversations": "Razgovori",
+    "an observation device": "uređaj za osmatranje",
+    "away": "odsutan",
+    "no thickness published": "debljina nije objavljena",
+    "shots": "pucnji"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5664,7 +5681,12 @@
     "tokens": "tokeny",
     "usage": "využití",
     "want": "chtít",
-    "Conversations": "Konverzace"
+    "Conversations": "Konverzace",
+    "Ricochet Angle": "Úhel odražení",
+    "an observation device": "pozorovací zařízení",
+    "away": "mimo",
+    "no thickness published": "tloušťka není uvedena",
+    "shots": "výstřely"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6943,7 +6965,12 @@
     "tokens": "tokens",
     "usage": "forbrug",
     "want": "vil",
-    "Conversations": "Samtaler"
+    "Conversations": "Samtaler",
+    "Ricochet Angle": "Vinkel med rikochet",
+    "an observation device": "en observationsenhed",
+    "away": "væk",
+    "no thickness published": "ingen tykkelse angivet",
+    "shots": "skud"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8215,7 +8242,12 @@
     "tokens": "Token",
     "usage": "Nutzung",
     "want": "möchten",
-    "Conversations": "Unterhaltungen"
+    "Conversations": "Unterhaltungen",
+    "Ricochet Angle": "Abprallwinkel",
+    "an observation device": "ein Beobachtungsgerät",
+    "away": "entfernt",
+    "no thickness published": "keine Dicke veröffentlicht",
+    "shots": "Schüsse"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9493,7 +9525,12 @@
     "tokens": "tokens",
     "usage": "χρήση",
     "want": "θέλω",
-    "Conversations": "Συνομιλίες"
+    "Conversations": "Συνομιλίες",
+    "Ricochet Angle": "Γωνία Εξοστρακισμού",
+    "an observation device": "όργανο παρατήρησης",
+    "away": "μακριά",
+    "no thickness published": "δεν έχει δημοσιευτεί πάχος",
+    "shots": "βολές"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10752,7 +10789,12 @@
     "tokens": "tokens",
     "usage": "uso",
     "want": "querer",
-    "Conversations": "Conversaciones"
+    "Conversations": "Conversaciones",
+    "Ricochet Angle": "Ángulo de rebote",
+    "an observation device": "un dispositivo de observación",
+    "away": "fuera",
+    "no thickness published": "espesor no publicado",
+    "shots": "disparos"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12035,7 +12077,12 @@
     "tokens": "tokenit",
     "usage": "käyttö",
     "want": "haluta",
-    "Conversations": "Keskustelut"
+    "Conversations": "Keskustelut",
+    "Ricochet Angle": "Kimmottava kulma",
+    "an observation device": "tähystyslaite",
+    "away": "vieras",
+    "no thickness published": "panssaripaksuutta ei ole ilmoitettu",
+    "shots": "laukaukset"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13296,7 +13343,12 @@
     "tokens": "tokens",
     "usage": "utilisation",
     "want": "vouloir",
-    "Conversations": "Conversations"
+    "Conversations": "Conversations",
+    "Ricochet Angle": "Angle de ricochet",
+    "an observation device": "un appareil d'observation",
+    "away": "à distance",
+    "no thickness published": "épaisseur non renseignée",
+    "shots": "tirs"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14339,7 +14391,11 @@
     "tokens": "टोकन",
     "usage": "उपयोग",
     "want": "चाहते हैं",
-    "Conversations": "बातचीत"
+    "Conversations": "बातचीत",
+    "an observation device": "अवलोकन उपकरण",
+    "away": "दूर",
+    "no thickness published": "मोटाई उपलब्ध नहीं है",
+    "shots": "शॉट्स"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15615,7 +15671,12 @@
     "tokens": "tokeni",
     "usage": "potrošnja",
     "want": "želite",
-    "Conversations": "Razgovori"
+    "Conversations": "Razgovori",
+    "Ricochet Angle": "Kut odbijanja",
+    "an observation device": "uređaj za motrenje",
+    "away": "udaljeno",
+    "no thickness published": "debljina nije objavljena",
+    "shots": "hici"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16893,7 +16954,12 @@
     "tokens": "tokenek",
     "usage": "felhasználás",
     "want": "szeretne",
-    "Conversations": "Beszélgetések"
+    "Conversations": "Beszélgetések",
+    "Ricochet Angle": "Lepattanási szög",
+    "an observation device": "megfigyelőeszköz",
+    "away": "távol",
+    "no thickness published": "nincs közzétett vastagság",
+    "shots": "lövések"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18167,7 +18233,12 @@
     "tokens": "token",
     "usage": "utilizzo",
     "want": "vuoi",
-    "Conversations": "Conversazioni"
+    "Conversations": "Conversazioni",
+    "Ricochet Angle": "Angolo di rimbalzo",
+    "an observation device": "un dispositivo di osservazione",
+    "away": "assente",
+    "no thickness published": "spessore non pubblicato",
+    "shots": "colpi"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19448,7 +19519,12 @@
     "tokens": "トークン",
     "usage": "利用量",
     "want": "望む",
-    "Conversations": "会話"
+    "Conversations": "会話",
+    "Ricochet Angle": "跳弾角度",
+    "an observation device": "観測装置",
+    "away": "離れている",
+    "no thickness published": "厚さ未公開",
+    "shots": "発砲数"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -20491,7 +20567,11 @@
     "tokens": "токендер",
     "usage": "пайдалану",
     "want": "қалау",
-    "Conversations": "Сөйлесулер"
+    "Conversations": "Сөйлесулер",
+    "an observation device": "бақылау құрылғысы",
+    "away": "алыста",
+    "no thickness published": "қалыңдығы көрсетілмеген",
+    "shots": "атылған оқтар"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21776,7 +21856,12 @@
     "tokens": "토큰",
     "usage": "사용량",
     "want": "원하다",
-    "Conversations": "대화"
+    "Conversations": "대화",
+    "Ricochet Angle": "도탄 각도",
+    "an observation device": "관측 장치",
+    "away": "원정",
+    "no thickness published": "두께 미공개",
+    "shots": "발사 횟수"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23057,7 +23142,12 @@
     "tokens": "žetonai",
     "usage": "naudojimas",
     "want": "nori",
-    "Conversations": "Pokalbiai"
+    "Conversations": "Pokalbiai",
+    "Ricochet Angle": "Rikošeto kampas",
+    "an observation device": "stebėjimo prietaisas",
+    "away": "nuotolis",
+    "no thickness published": "šarvų storis neskelbiamas",
+    "shots": "šūviai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24325,7 +24415,12 @@
     "tokens": "tokeni",
     "usage": "lietojums",
     "want": "vēlēties",
-    "Conversations": "Sarunas"
+    "Conversations": "Sarunas",
+    "Ricochet Angle": "Rikošeta Leņķis",
+    "an observation device": "novērošanas ierīce",
+    "away": "prom",
+    "no thickness published": "biezums nav norādīts",
+    "shots": "šāvieni"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -25608,7 +25703,12 @@
     "tokens": "tokens",
     "usage": "gebruik",
     "want": "willen",
-    "Conversations": "Gesprekken"
+    "Conversations": "Gesprekken",
+    "Ricochet Angle": "Afketshoek",
+    "an observation device": "een observatieapparaat",
+    "away": "afwezig",
+    "no thickness published": "pantserdikte niet gepubliceerd",
+    "shots": "schoten"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26882,7 +26982,12 @@
     "tokens": "tokens",
     "usage": "bruk",
     "want": "vil",
-    "Conversations": "Samtaler"
+    "Conversations": "Samtaler",
+    "Ricochet Angle": "Rikosjettvinkel",
+    "an observation device": "en observasjonsenhet",
+    "away": "borte",
+    "no thickness published": "tykkelse ikke oppgitt",
+    "shots": "skudd"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28153,7 +28258,12 @@
     "tokens": "tokeny",
     "usage": "wykorzystanie",
     "want": "chcieć",
-    "Conversations": "Rozmowy"
+    "Conversations": "Rozmowy",
+    "Ricochet Angle": "Kąt rykoszetu",
+    "an observation device": "przyrząd obserwacyjny",
+    "away": "nieobecny",
+    "no thickness published": "brak podanej grubości",
+    "shots": "strzały"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -29417,7 +29527,12 @@
     "tokens": "tokens",
     "usage": "uso",
     "want": "quer",
-    "Conversations": "Conversas"
+    "Conversations": "Conversas",
+    "Ricochet Angle": "Ângulo de Ricochete",
+    "an observation device": "um dispositivo de observação",
+    "away": "ausente",
+    "no thickness published": "espessura não publicada",
+    "shots": "disparos"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -30682,7 +30797,12 @@
     "tokens": "tokenuri",
     "usage": "utilizare",
     "want": "doriți",
-    "Conversations": "Conversații"
+    "Conversations": "Conversații",
+    "Ricochet Angle": "Unghiul de ricoșeu",
+    "an observation device": "un dispozitiv de observare",
+    "away": "la distanță",
+    "no thickness published": "grosime nepublicată",
+    "shots": "lovituri"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -31935,7 +32055,12 @@
     "tokens": "токены",
     "usage": "использование",
     "want": "хотите",
-    "Conversations": "Беседы"
+    "Conversations": "Беседы",
+    "Ricochet Angle": "Угол рикошета",
+    "an observation device": "прибор наблюдения",
+    "away": "вдали",
+    "no thickness published": "толщина не указана",
+    "shots": "выстрелы"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -32981,7 +33106,11 @@
     "tokens": "žetoni",
     "usage": "poraba",
     "want": "želite",
-    "Conversations": "Pogovori"
+    "Conversations": "Pogovori",
+    "an observation device": "opazovalna naprava",
+    "away": "stran",
+    "no thickness published": "debelina ni objavljena",
+    "shots": "streli"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -34259,7 +34388,12 @@
     "tokens": "токени",
     "usage": "коришћење",
     "want": "желети",
-    "Conversations": "Razgovori"
+    "Conversations": "Razgovori",
+    "Ricochet Angle": "Ugao odbitka",
+    "an observation device": "osmatrački uređaj",
+    "away": "odsutan",
+    "no thickness published": "debljina nije navedena",
+    "shots": "hici"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -35543,7 +35677,12 @@
     "tokens": "token",
     "usage": "användning",
     "want": "vill",
-    "Conversations": "Konversationer"
+    "Conversations": "Konversationer",
+    "Ricochet Angle": "Rikoschettvinkel",
+    "an observation device": "en observationsenhet",
+    "away": "borta",
+    "no thickness published": "ingen tjocklek angiven",
+    "shots": "skott"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -36822,7 +36961,12 @@
     "tokens": "โทเค็น",
     "usage": "การใช้งาน",
     "want": "ต้องการ",
-    "Conversations": "การสนทนา"
+    "Conversations": "การสนทนา",
+    "Ricochet Angle": "มุมสะท้อน",
+    "an observation device": "อุปกรณ์สังเกตการณ์",
+    "away": "ห่าง",
+    "no thickness published": "ไม่มีการเผยแพร่ความหนา",
+    "shots": "นัดที่ยิง"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -37866,7 +38010,11 @@
     "tokens": "mga token",
     "usage": "paggamit",
     "want": "gusto",
-    "Conversations": "Mga pag-uusap"
+    "Conversations": "Mga pag-uusap",
+    "an observation device": "kagamitang pangmasid",
+    "away": "malayo",
+    "no thickness published": "walang nailathalang kapal",
+    "shots": "mga putok"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -39142,7 +39290,12 @@
     "tokens": "tokenlar",
     "usage": "kullanım",
     "want": "istiyor",
-    "Conversations": "Konuşmalar"
+    "Conversations": "Konuşmalar",
+    "Ricochet Angle": "Sekme Açısı",
+    "an observation device": "bir gözlem cihazı",
+    "away": "uzakta",
+    "no thickness published": "kalınlık bilgisi yok",
+    "shots": "atışlar"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -40410,7 +40563,12 @@
     "tokens": "токени",
     "usage": "використання",
     "want": "хочете",
-    "Conversations": "Розмови"
+    "Conversations": "Розмови",
+    "Ricochet Angle": "Кут рикошету",
+    "an observation device": "прилад спостереження",
+    "away": "відсутній",
+    "no thickness published": "товщину не опубліковано",
+    "shots": "постріли"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -41667,7 +41825,12 @@
     "tokens": "token",
     "usage": "lượt sử dụng",
     "want": "muốn",
-    "Conversations": "Trò chuyện"
+    "Conversations": "Trò chuyện",
+    "Ricochet Angle": "Góc nảy",
+    "an observation device": "thiết bị quan sát",
+    "away": "xa",
+    "no thickness published": "không công bố độ dày",
+    "shots": "phát bắn"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -42946,6 +43109,11 @@
     "tokens": "令牌",
     "usage": "用量",
     "want": "想要",
-    "Conversations": "对话"
+    "Conversations": "对话",
+    "Ricochet Angle": "跳弹角度",
+    "an observation device": "观察设备",
+    "away": "远离",
+    "no thickness published": "厚度未公布",
+    "shots": "射击次数"
   }
 }

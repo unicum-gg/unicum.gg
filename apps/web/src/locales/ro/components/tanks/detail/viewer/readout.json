@@ -1,5 +1,21 @@
 {
   "effective": "efectiv",
   "impact": "Impact",
-  "screen": "ecran"
+  "screen": "ecran",
+  "line": {
+    "at": "{thickness} mm la {angle}°",
+    "glances-off": "ricoșează",
+    "opening": "o deschidere, fără blindaj",
+    "optic": "un dispozitiv de observare",
+    "overmatched": "supracalibrat"
+  },
+  "outcome": {
+    "module": "un modul, nu blindaj",
+    "overmatch": "supracalibrat, nu poate fi deviat",
+    "ricochet": "ricoșează, indiferent de obuz",
+    "screen": "un ecran sau o șenilă, nimic în urma lor",
+    "unknown": "grosime nepublicată"
+  },
+  "verdict": "{percent}% dintre lovituri trec",
+  "verdict-with-outcome": "{outcome} · {percent}% trec"
 }

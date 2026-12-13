@@ -1,5 +1,21 @@
 {
   "effective": "тиімді",
   "impact": "Әсер",
-  "screen": "экран"
+  "screen": "экран",
+  "line": {
+    "at": "{angle}° бұрышында {thickness} мм",
+    "glances-off": "тайып кетеді",
+    "opening": "ашылу, бронь жоқ",
+    "optic": "бақылау құрылғысы",
+    "overmatched": "калибрі басым"
+  },
+  "outcome": {
+    "module": "модуль, бронь емес",
+    "overmatch": "калибрі басым, бұру мүмкін емес",
+    "ricochet": "рикошет, снаряд не болса да",
+    "screen": "экран немесе шынжыр табан, артында ештеңе жоқ",
+    "unknown": "қалыңдығы көрсетілмеген"
+  },
+  "verdict": "{percent}% атылған оқтар өтеді",
+  "verdict-with-outcome": "{outcome} · {percent}% өтеді"
 }

@@ -1,5 +1,21 @@
 {
   "effective": "skuteczna",
   "impact": "Wpływ",
-  "screen": "ekran"
+  "screen": "ekran",
+  "line": {
+    "at": "{thickness} mm przy {angle}°",
+    "glances-off": "rykoszetuje",
+    "opening": "otwarcie, brak pancerza",
+    "optic": "przyrząd obserwacyjny",
+    "overmatched": "nadkalibrowe"
+  },
+  "outcome": {
+    "module": "moduł, nie pancerz",
+    "overmatch": "nadkalibrowe, nie można odchylić",
+    "ricochet": "rykoszetuje, cokolwiek wystrzeli pocisk",
+    "screen": "ekran lub gąsienica, nic za nim",
+    "unknown": "brak podanej grubości"
+  },
+  "verdict": "{percent}% Strzałów przebija",
+  "verdict-with-outcome": "{outcome} · {percent}% przebija"
 }

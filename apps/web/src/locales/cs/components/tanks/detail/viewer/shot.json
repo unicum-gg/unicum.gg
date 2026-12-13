@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: toto dělo ji nemá, úhly tedy nastavte sami",
   "own-round": "{mark}: vlastní munice tohoto děla, včetně všech údajů",
   "treat-it-as": "Považovat za",
-  "treat-it-as-mark": "Považovat za {mark}"
+  "treat-it-as-mark": "Považovat za {mark}",
+  "says": {
+    "calibre": "Ráže v milimetrech",
+    "norm": "Normalizace ve stupních",
+    "pen": "Průbojnost v milimetrech",
+    "ricochet": "Úhel odražení ve stupních"
+  }
 }

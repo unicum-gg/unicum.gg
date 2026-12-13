@@ -1,5 +1,21 @@
 {
   "effective": "efektīvs",
   "impact": "Ietekme",
-  "screen": "ekrāns"
+  "screen": "ekrāns",
+  "line": {
+    "at": "{thickness} mm pie {angle}°",
+    "glances-off": "rikošetē",
+    "opening": "atvēršana, nē bruņas",
+    "optic": "novērošanas ierīce",
+    "overmatched": "pārspēts"
+  },
+  "outcome": {
+    "module": "modulis, nevis bruņas",
+    "overmatch": "pārspēts, nevar tikt novirzīts prom",
+    "ricochet": "rikošetē neatkarīgi no lādiņa",
+    "screen": "ekrāns vai kāpurķēde, aiz tā nekas nav",
+    "unknown": "biezums nav norādīts"
+  },
+  "verdict": "{percent}% šāvienu izkļūst cauri",
+  "verdict-with-outcome": "{outcome} · {percent}% izkļūst cauri"
 }

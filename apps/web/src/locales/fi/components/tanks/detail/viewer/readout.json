@@ -1,5 +1,21 @@
 {
   "effective": "tehokas",
   "impact": "Vaikutus",
-  "screen": "näyttö"
+  "screen": "näyttö",
+  "line": {
+    "at": "{thickness} mm kulmassa {angle}°",
+    "glances-off": "kimpoaa",
+    "opening": "avaaminen, ei panssaria",
+    "optic": "tähystyslaite",
+    "overmatched": "yliläpäisy"
+  },
+  "outcome": {
+    "module": "moduuli, ei panssaria",
+    "overmatch": "yliläpäisy, ei voi kääntää vieraaksi",
+    "ricochet": "kimpoaa, mikä tahansa ammus",
+    "screen": "näyttö tai tela, jonka jäljessä ei ole mitään",
+    "unknown": "panssaripaksuutta ei ole ilmoitettu"
+  },
+  "verdict": "{percent}% laukauksista läpäisee",
+  "verdict-with-outcome": "{outcome} · {percent}% menee läpi"
 }

@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: bu topun böyle bir mermisi yok, açıları kendin ayarla",
   "own-round": "{mark}: bu topun kendi mermisi, tüm değerleriyle",
   "treat-it-as": "Şöyle değerlendir",
-  "treat-it-as-mark": "{mark} olarak değerlendir"
+  "treat-it-as-mark": "{mark} olarak değerlendir",
+  "says": {
+    "calibre": "Milimetre cinsinden kalibre",
+    "norm": "Derece cinsinden normalleştirme",
+    "pen": "Milimetre cinsinden delme gücü",
+    "ricochet": "Derece cinsinden sekme açısı"
+  }
 }

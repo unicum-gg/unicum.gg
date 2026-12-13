@@ -1,5 +1,21 @@
 {
   "effective": "effettivo",
   "impact": "Impatto",
-  "screen": "schermata"
+  "screen": "schermata",
+  "line": {
+    "at": "{thickness} mm a {angle}°",
+    "glances-off": "rimbalza",
+    "opening": "un’apertura, nessuna corazza",
+    "optic": "un dispositivo di osservazione",
+    "overmatched": "sovracalibrato"
+  },
+  "outcome": {
+    "module": "un modulo, non corazza",
+    "overmatch": "sovracalibrato, non può essere deviato",
+    "ricochet": "rimbalza, qualunque sia il proiettile",
+    "screen": "una schermata o un cingolo, nulla dietro",
+    "unknown": "spessore non pubblicato"
+  },
+  "verdict": "Passa il {percent}% dei colpi",
+  "verdict-with-outcome": "{outcome} · passa il {percent}% dei colpi"
 }

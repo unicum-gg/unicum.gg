@@ -1,5 +1,21 @@
 {
   "effective": "hatékony",
   "impact": "Hatás",
-  "screen": "képernyő"
+  "screen": "képernyő",
+  "line": {
+    "at": "{thickness} mm {angle}°-os szögben",
+    "glances-off": "lepattan",
+    "opening": "megnyitás, nincs páncélzat",
+    "optic": "megfigyelőeszköz",
+    "overmatched": "túlütött"
+  },
+  "outcome": {
+    "module": "egy modul, nem páncélzat",
+    "overmatch": "túlütött, nem lehet távol tartani",
+    "ricochet": "lepattan, bármi legyen is a lövedék",
+    "screen": "egy képernyő vagy lánctalp, semmi mögött",
+    "unknown": "nincs közzétett vastagság"
+  },
+  "verdict": "A lövések {percent}%-a átüt",
+  "verdict-with-outcome": "{outcome} · A lövések {percent}%-a átüt"
 }

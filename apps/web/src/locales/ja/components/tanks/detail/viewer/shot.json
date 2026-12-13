@@ -3,5 +3,11 @@
   "no-such-round": "{mark}：この主砲にはないため、角度を自分で設定してください",
   "own-round": "{mark}：この主砲固有の砲弾、性能を含む",
   "treat-it-as": "次として扱う",
-  "treat-it-as-mark": "{mark}として扱う"
+  "treat-it-as-mark": "{mark}として扱う",
+  "says": {
+    "calibre": "口径（mm）",
+    "norm": "正規化角度（度）",
+    "pen": "貫通力（mm）",
+    "ricochet": "跳弾角度（度）"
+  }
 }

@@ -1,5 +1,21 @@
 {
   "effective": "実効値",
   "impact": "インパクト",
-  "screen": "画面"
+  "screen": "画面",
+  "line": {
+    "at": "{thickness} mm、{angle}°で",
+    "glances-off": "弾かれる",
+    "opening": "開始、装甲なし",
+    "optic": "観測装置",
+    "overmatched": "口径差で貫通"
+  },
+  "outcome": {
+    "module": "モジュール、装甲ではない",
+    "overmatch": "口径差で貫通、跳弾不可",
+    "ricochet": "跳弾、砲弾が何でも弾かれる",
+    "screen": "画面または履帯、後方にはなし",
+    "unknown": "厚さ未公開"
+  },
+  "verdict": "発砲数のうち{percent}%が貫通する",
+  "verdict-with-outcome": "{outcome} · {percent}%が貫通する"
 }

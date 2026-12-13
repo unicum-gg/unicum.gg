@@ -1,5 +1,21 @@
 {
   "effective": "efektivní",
   "impact": "Dopad",
-  "screen": "obrazovka"
+  "screen": "obrazovka",
+  "line": {
+    "at": "{thickness} mm při úhlu {angle}°",
+    "glances-off": "odrazí se",
+    "opening": "otevření, bez pancéřování",
+    "optic": "pozorovací zařízení",
+    "overmatched": "překalibrováno"
+  },
+  "outcome": {
+    "module": "modul, ne pancéřování",
+    "overmatch": "překalibrováno, nelze odklonit",
+    "ricochet": "odrazí se, ať už je granát jakýkoli",
+    "screen": "obrazovka nebo pás, nic za nimi",
+    "unknown": "tloušťka není uvedena"
+  },
+  "verdict": "{percent}% výstřelů projde",
+  "verdict-with-outcome": "{outcome} · {percent}% projde"
 }

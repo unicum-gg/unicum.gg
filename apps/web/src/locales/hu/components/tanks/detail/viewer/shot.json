@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: ez a löveg nem használ ilyet, ezért állítsd be magad a szögeket",
   "own-round": "{mark}: a löveg saját lövedéke, minden adatával együtt",
   "treat-it-as": "Kezeld így",
-  "treat-it-as-mark": "Kezeld így: {mark}"
+  "treat-it-as-mark": "Kezeld így: {mark}",
+  "says": {
+    "calibre": "Kaliber milliméterben",
+    "norm": "Normalizáció fokban",
+    "pen": "Páncélátütés milliméterben",
+    "ricochet": "Lepattanási szög fokban"
+  }
 }

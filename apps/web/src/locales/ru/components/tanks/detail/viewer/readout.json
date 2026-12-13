@@ -1,5 +1,21 @@
 {
   "effective": "эффективная",
   "impact": "Влияние",
-  "screen": "экран"
+  "screen": "экран",
+  "line": {
+    "at": "{thickness} мм при угле {angle}°",
+    "glances-off": "рикошетит",
+    "opening": "открытие, нет брони",
+    "optic": "прибор наблюдения",
+    "overmatched": "сверхпробитие"
+  },
+  "outcome": {
+    "module": "модуль, а не броня",
+    "overmatch": "сверхпробитие, нельзя отклонить",
+    "ricochet": "рикошетит, снаряд может быть любым",
+    "screen": "экран или гусеница, позади ничего нет",
+    "unknown": "толщина не указана"
+  },
+  "verdict": "{percent}% выстрелов проходят",
+  "verdict-with-outcome": "{outcome} · проходят {percent}%"
 }

@@ -1,5 +1,21 @@
 {
   "effective": "effectif",
   "impact": "Impact",
-  "screen": "écran"
+  "screen": "écran",
+  "line": {
+    "at": "{thickness} mm à {angle}°",
+    "glances-off": "ricoche",
+    "opening": "une ouverture, pas de blindage",
+    "optic": "un appareil d’observation",
+    "overmatched": "blindage surclassé"
+  },
+  "outcome": {
+    "module": "un module, pas de blindage",
+    "overmatch": "blindage surclassé, impossible à dévier",
+    "ricochet": "ricoche, peu importe l’obus",
+    "screen": "un écran ou une chenille, rien derrière",
+    "unknown": "épaisseur non renseignée"
+  },
+  "verdict": "{percent}% des tirs passent",
+  "verdict-with-outcome": "{outcome} · {percent}% passent"
 }

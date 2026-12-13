@@ -1,5 +1,21 @@
 {
   "effective": "efektivno",
   "impact": "Uticaj",
-  "screen": "ekran"
+  "screen": "ekran",
+  "line": {
+    "at": "{thickness} mm pri {angle}°",
+    "glances-off": "odbija se",
+    "opening": "otvaranje, bez oklopa",
+    "optic": "uređaj za osmatranje",
+    "overmatched": "prekomjerno probijen"
+  },
+  "outcome": {
+    "module": "modul, ne oklop",
+    "overmatch": "prekomjerno probijen, ne može se odbiti",
+    "ricochet": "odbija se, šta god da je granata",
+    "screen": "ekran ili gusjenica, ništa iza",
+    "unknown": "debljina nije objavljena"
+  },
+  "verdict": "{percent}% pucnjeva prolazi",
+  "verdict-with-outcome": "{outcome} · {percent}% prolazi"
 }

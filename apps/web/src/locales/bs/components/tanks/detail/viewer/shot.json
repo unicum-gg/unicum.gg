@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: ovaj top nema tu granatu, pa sami podesite uglove",
   "own-round": "{mark}: vlastita granata ovog topa, sa svim podacima",
   "treat-it-as": "Tretiraj kao",
-  "treat-it-as-mark": "Tretiraj kao {mark}"
+  "treat-it-as-mark": "Tretiraj kao {mark}",
+  "says": {
+    "calibre": "Kalibar u milimetrima",
+    "norm": "Normalizacija u stepenima",
+    "pen": "Proboj u milimetrima",
+    "ricochet": "Ugao rikošeta u stepenima"
+  }
 }

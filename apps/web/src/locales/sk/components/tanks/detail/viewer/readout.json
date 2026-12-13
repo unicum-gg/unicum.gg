@@ -1,5 +1,21 @@
 {
   "effective": "účinné",
   "impact": "Vpliv",
-  "screen": "obrazovka"
+  "screen": "obrazovka",
+  "line": {
+    "at": "{thickness} mm pri uhle {angle}°",
+    "glances-off": "odrazí sa",
+    "opening": "otvorenie, bez panciera",
+    "optic": "opazovalna naprava",
+    "overmatched": "prebitý vďaka príliš veľkému kalibru"
+  },
+  "outcome": {
+    "module": "modul, nie pancier",
+    "overmatch": "prebitie, nie je možné ho odraziť stranou",
+    "ricochet": "odrazí sa, nech je granát akýkoľvek",
+    "screen": "obrazovka alebo pás, za nimi nič",
+    "unknown": "debelina ni objavljena"
+  },
+  "verdict": "Cez pancier prejde {percent}% streli",
+  "verdict-with-outcome": "{outcome} · prejde {percent}% streli"
 }

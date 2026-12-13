@@ -1,5 +1,21 @@
 {
   "effective": "effektiv",
   "impact": "Auswirkung",
-  "screen": "Bildschirm"
+  "screen": "Bildschirm",
+  "line": {
+    "at": "{thickness} mm bei {angle}°",
+    "glances-off": "prallt ab",
+    "opening": "eine Öffnung, keine panzerung",
+    "optic": "ein Beobachtungsgerät",
+    "overmatched": "überkalibriert"
+  },
+  "outcome": {
+    "module": "ein Modul, keine panzerung",
+    "overmatch": "überkalibriert, kann nicht abgelenkt werden",
+    "ricochet": "prallt ab, was auch immer die Granate ist",
+    "screen": "ein Bildschirm oder eine Kette, nichts dahinter",
+    "unknown": "keine Dicke veröffentlicht"
+  },
+  "verdict": "{percent}% der Schüsse kommen durch",
+  "verdict-with-outcome": "{outcome} · {percent}% kommen durch"
 }

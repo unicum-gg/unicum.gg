@@ -1,5 +1,21 @@
 {
   "effective": "efektyvus",
   "impact": "Poveikis",
-  "screen": "ekranas"
+  "screen": "ekranas",
+  "line": {
+    "at": "{thickness} mm esant {angle}° kampui",
+    "glances-off": "atšoka",
+    "opening": "atidarymas, ne šarvai",
+    "optic": "stebėjimo prietaisas",
+    "overmatched": "persvertas"
+  },
+  "outcome": {
+    "module": "modulis, ne šarvai",
+    "overmatch": "persvertas, negali būti nukreiptas nuotoliu",
+    "ricochet": "atšoka, nesvarbu, koks sviedinys",
+    "screen": "ekranas arba vikšras, nieko neatsilieka",
+    "unknown": "šarvų storis neskelbiamas"
+  },
+  "verdict": "{percent}% šūvių prasiskverbia",
+  "verdict-with-outcome": "{outcome} · prasiskverbia {percent}%"
 }

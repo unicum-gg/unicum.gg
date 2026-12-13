@@ -3,5 +3,11 @@
   "no-such-round": "{mark}: wala nito ang baril na ito, kaya ikaw mismo ang magtakda ng mga anggulo",
   "own-round": "{mark}: sariling bala ng baril na ito, kasama ang lahat ng numero",
   "treat-it-as": "Ituring ito bilang",
-  "treat-it-as-mark": "Ituring ito bilang {mark}"
+  "treat-it-as-mark": "Ituring ito bilang {mark}",
+  "says": {
+    "calibre": "Kalibre sa milimetro",
+    "norm": "Normalisasyon sa digri",
+    "pen": "Pagsira sa milimetro",
+    "ricochet": "Anggulo ng ricochet sa digri"
+  }
 }

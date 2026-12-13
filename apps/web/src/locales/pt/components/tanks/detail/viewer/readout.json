@@ -1,5 +1,21 @@
 {
   "effective": "eficaz",
   "impact": "Impacto",
-  "screen": "tela"
+  "screen": "tela",
+  "line": {
+    "at": "{thickness} mm a {angle}°",
+    "glances-off": "ricocheteia",
+    "opening": "uma abertura, sem blindagem",
+    "optic": "um dispositivo de observação",
+    "overmatched": "sobrepujado"
+  },
+  "outcome": {
+    "module": "um módulo, não blindagem",
+    "overmatch": "sobrepujado, não pode ser desviado",
+    "ricochet": "ricocheteia, qualquer que seja o projétil",
+    "screen": "uma tela ou esteira, nada atrás",
+    "unknown": "espessura não publicada"
+  },
+  "verdict": "{percent}% dos disparos passam",
+  "verdict-with-outcome": "{outcome} · {percent}% passam"
 }

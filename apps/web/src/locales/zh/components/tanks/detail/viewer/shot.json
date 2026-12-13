@@ -3,5 +3,11 @@
   "no-such-round": "{mark}：该火炮没有此炮弹，请自行设置角度",
   "own-round": "{mark}：该火炮自带的炮弹，数据完整",
   "treat-it-as": "将其视为",
-  "treat-it-as-mark": "将其视为{mark}"
+  "treat-it-as-mark": "将其视为{mark}",
+  "says": {
+    "calibre": "以毫米为单位的口径",
+    "norm": "以度为单位的标准化",
+    "pen": "以毫米为单位的穿透力",
+    "ricochet": "以度为单位的跳弹角度"
+  }
 }

@@ -1,5 +1,21 @@
 {
   "effective": "hiệu quả",
   "impact": "Tác động",
-  "screen": "màn hình"
+  "screen": "màn hình",
+  "line": {
+    "at": "{thickness} mm ở góc {angle}°",
+    "glances-off": "bật ra",
+    "opening": "một chỗ mở, không có giáp",
+    "optic": "thiết bị quan sát",
+    "overmatched": "quá giáp"
+  },
+  "outcome": {
+    "module": "một mô-đun, không phải giáp",
+    "overmatch": "quá giáp, không thể làm chệch hướng",
+    "ricochet": "bật ra, bất kỳ loại đạn nào",
+    "screen": "màn hình hoặc xích, không có gì phía sau",
+    "unknown": "không công bố độ dày"
+  },
+  "verdict": "{percent}% số phát bắn xuyên qua",
+  "verdict-with-outcome": "{outcome} · {percent}% xuyên qua"
 }
