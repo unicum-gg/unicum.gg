@@ -1,0 +1,22 @@
+{
+  "clan-compare": "클랜 {name} ({region})은 최고 클랜들과 비교해 어떤가요?",
+  "clan-members": "클랜 {name} ({region})에서 최고이며 가장 활성인 플레이어들은 누구인가요?",
+  "clan-stronghold": "클랜 {name} ({region})은 요새에서 어떻게 하고 있나요?",
+  "heading": "어시스턴트에게 물어보기",
+  "label": "AI에게 물어보기",
+  "map-changes": "최근 업데이트에서 {name}에 어떤 변경된 사항이 있었나요?",
+  "map-tactics": "{name}에 대한 전술을 제공해 주세요. 각 차량 병과는 어디로 가야 하나요?",
+  "other": "기타 질문하기",
+  "own-label": "내 통계 분석하기",
+  "own-progress": "지난 30일 동안 저는 어떻게 발전했나요?",
+  "own-strengths": "내 통계를 분석해 주세요. 어디가 강하고 어디를 개선할 수 있나요?",
+  "own-tanks": "어떤 전차를 더 플레이해야 하고, 어떤 전차를 드롭해야 하나요?",
+  "player-progress": "{name} ({region})은 지난 30일 동안 어떻게 발전했나요?",
+  "player-strengths": "{name} ({region})의 통계를 분석해 주세요. 강점과 약점은 무엇인가요?",
+  "player-tanks": "{name} ({region})은 어떤 전차에서 최고이고 가장 못하나요?",
+  "tank-loadout": "전차 {name}에 어떤 장비, 소모품 및 승무원 기술을 사용해야 하나요?",
+  "tank-similar": "전차 {name}의 유사 전차는 무엇이며, 비교 결과는 어떤가요?",
+  "tank-worth": "전차 {name}의 플레이 가치는 어떤가요? 강점과 약점은 무엇인가요?",
+  "tournament-summary": "토너먼트 {name} ({region})의 요약: 누가 우승했고 어떻게 진행됐나요?",
+  "tournament-teams": "{name} ({region})에서 어떤 팀과 클랜이 최고였나요?"
+}

@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Pridėti prie mėgstamiausių",
+  "ask-assistant": "Klausti asistento apie šį puslapį",
+  "ask-page": "Skaityti puslapį {path} ir paaiškinti, ką jis rodo.",
   "open-in": "Atidaryti naudojant {target}",
   "remove-from-favorites": "Pašalinti iš mėgstamiausių",
   "share": "Dalintis",

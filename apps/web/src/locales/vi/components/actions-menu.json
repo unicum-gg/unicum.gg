@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Thêm vào yêu thích",
+  "ask-assistant": "Hỏi trợ lý về trang này",
+  "ask-page": "Đọc trang {path} và hướng dẫn tôi về những gì trang hiển thị.",
   "open-in": "Mở trong {target}",
   "remove-from-favorites": "Xóa khỏi yêu thích",
   "share": "Chia sẻ",

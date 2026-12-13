@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Favorilere ekle",
+  "ask-assistant": "Bu sayfa hakkında asistana sor",
+  "ask-page": "{path} sayfasını oku ve gösterdiklerini anlat.",
   "open-in": "{target} içinde aç",
   "remove-from-favorites": "Favorilerden çıkar",
   "share": "Paylaş",

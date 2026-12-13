@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Wie schneidet der Clan {name} ({region}) im Vergleich zu den besten Clans ab?",
+  "clan-members": "Wer sind die besten und aktivsten Spieler in {name} ({region})?",
+  "clan-stronghold": "Wie schlägt sich {name} ({region}) in der Festung?",
+  "heading": "Assistenten fragen",
+  "label": "KI fragen",
+  "map-changes": "Was hat sich auf {name} in den letzten Aktualisierungen geändert?",
+  "map-tactics": "Gib mir Taktiken für {name}: Wohin sollte jede Fahrzeugklasse fahren?",
+  "other": "Sonstiges fragen",
+  "own-label": "Meine Statistiken analysieren",
+  "own-progress": "Wie habe ich mich in den letzten 30 Tagen entwickelt?",
+  "own-strengths": "Analysiere meine Statistiken: Wo bin ich stark und wo kann ich mich verbessern?",
+  "own-tanks": "Welche meiner Panzer sollte ich häufiger spielen und welche sollte ich entfernen?",
+  "player-progress": "Wie hat sich {name} ({region}) in den letzten 30 Tagen entwickelt?",
+  "player-strengths": "Analysiere die Statistiken von {name} ({region}): Was sind die Stärken und Schwächen?",
+  "player-tanks": "Mit welchen Panzern ist {name} ({region}) am besten und am schlechtesten?",
+  "tank-loadout": "Welche Ausrüstung, welches Verbrauchsmaterial und welche Besatzungsfertigkeiten sollte ich für Panzer {name} verwenden?",
+  "tank-similar": "Welche Panzer sind Panzer {name} ähnlich und wie schneiden sie im Vergleich ab?",
+  "tank-worth": "Lohnt es sich, Panzer {name} zu spielen? Was sind seine Stärken und Schwächen?",
+  "tournament-summary": "Fasse das Turnier {name} ({region}) zusammen: Wer hat gewonnen und wie ist es gelaufen?",
+  "tournament-teams": "Welche Teams und Clans waren in {name} ({region}) am besten?"
+}

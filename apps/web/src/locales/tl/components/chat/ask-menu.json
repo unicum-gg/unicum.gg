@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Paano ihambing ang klano na {name} ({region}) sa pinakamahusay na mga clan?",
+  "clan-members": "Sino ang pinakamahusay at pinakaaktibong mga manlalaro sa klano na {name} ({region})?",
+  "clan-stronghold": "Kumusta ang klano na {name} ({region}) sa Stronghold?",
+  "heading": "Magtanong sa assistant",
+  "label": "Magtanong sa AI",
+  "map-changes": "Ano ang mga binago sa mapa na {name} sa mga kamakailang update?",
+  "map-tactics": "Magbigay sa akin ng mga taktika para sa mapa na {name}: saan dapat pumunta ang bawat klase ng sasakyan?",
+  "other": "Magtanong ng iba pa",
+  "own-label": "Suriin ang aking istatistika",
+  "own-progress": "Paano ako umunlad sa nakalipas na 30 araw?",
+  "own-strengths": "Suriin ang aking istatistika: saan ako malakas at saan ako maaaring umunlad?",
+  "own-tanks": "Alin sa mga tangke ko ang dapat kong mas paglaruan, at alin ang dapat kong ibagsak?",
+  "player-progress": "Paano umunlad ang manlalaro na {name} ({region}) sa nakalipas na 30 araw?",
+  "player-strengths": "Suriin ang istatistika ng manlalaro na {name} ({region}): ano ang kanilang mga kalakasan at kahinaan?",
+  "player-tanks": "Sa aling mga tangke pinakamahusay at pinakamasama ang pagganap ng manlalaro na {name} ({region})?",
+  "tank-loadout": "Anong kagamitan, mga consumable at mga kasanayan ng crew ang dapat kong gamitin sa tangke na {name}?",
+  "tank-similar": "Aling mga tangke ang katulad ng tangke na {name}, at paano sila ihambing?",
+  "tank-worth": "Sulit bang laruin ang tangke na {name}? Ano ang mga kalakasan at kahinaan nito?",
+  "tournament-summary": "Ibuod ang torneo na {name} ({region}): sino ang nanalo at kumusta ang naging takbo nito?",
+  "tournament-teams": "Aling mga koponan at mga clan ang pinakamahusay sa torneo na {name} ({region})?"
+}

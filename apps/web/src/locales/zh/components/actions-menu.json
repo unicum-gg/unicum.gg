@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "添加到收藏夹",
+  "ask-assistant": "询问助手关于此页面的内容",
+  "ask-page": "阅读页面 {path}，带我了解其中显示的内容。",
   "open-in": "在{target}中打开",
   "remove-from-favorites": "从收藏夹中移除",
   "share": "分享",

@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Hvordan kan klanen {name} ({region}) måle seg med de beste klanene?",
+  "clan-members": "Hvem er de beste og mest aktive spillerne i {name} ({region})?",
+  "clan-stronghold": "Hvordan gjør {name} ({region}) det i Festning?",
+  "heading": "Spør assistenten",
+  "label": "Spør AI",
+  "map-changes": "Hva har endret seg på {name} i nylige oppdateringer?",
+  "map-tactics": "Gi meg taktikk for {name}: Hvor bør hver kjøretøyklasse dra?",
+  "other": "Spør om noe annet",
+  "own-label": "Analyser min statistikk",
+  "own-progress": "Hvordan har jeg utviklet meg de siste 30 dagene?",
+  "own-strengths": "Analyser min statistikk: Hvor er jeg sterk, og hvor kan jeg bli bedre?",
+  "own-tanks": "Hvilke av stridsvognene mine bør jeg spille mer med, og hvilke bør jeg slippe?",
+  "player-progress": "Hvordan har {name} ({region}) utviklet seg de siste 30 dagene?",
+  "player-strengths": "Analyser statistikken til {name} ({region}): Hva er styrkene og svakhetene deres?",
+  "player-tanks": "Hvilke stridsvogner gjør {name} ({region}) det best og dårligst med?",
+  "tank-loadout": "Hvilket utstyr, hvilke forbruksvarer og hvilke mannskapsferdigheter bør jeg bruke på {name}?",
+  "tank-similar": "Hvilke stridsvogner ligner på {name}, og hvordan sammenlignes de?",
+  "tank-worth": "Er {name} verdt å spille? Hvilke styrker og svakheter har den?",
+  "tournament-summary": "Oppsummer turneringen med navnet {name} ({region}): Hvem vant, og hvordan gikk det?",
+  "tournament-teams": "Hvilke lag og klaner gjorde det best i turneringen med navnet {name} ({region})?"
+}

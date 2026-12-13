@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Kaip klanas {name} ({region}) atrodo, palyginti su geriausiais klanais?",
+  "clan-members": "Kas yra geriausi ir aktyviausi klano {name} ({region}) žaidėjai?",
+  "clan-stronghold": "Kaip klanui {name} ({region}) sekasi Tvirtovėje?",
+  "heading": "Klausti asistento",
+  "label": "Klausti DI",
+  "map-changes": "Kas pasikeitė žemėlapyje {name} per pastaruosius atnaujinimus?",
+  "map-tactics": "Duokite taktiką žemėlapiui {name}: kur turėtų vykti kiekviena transporto priemonių klasė?",
+  "other": "Klausti kažko kito",
+  "own-label": "Analizuoti mano statistiką",
+  "own-progress": "Kaip progresavau per pastarąsias 30 dienų?",
+  "own-strengths": "Analizuoti mano statistiką: kur esu stiprus ir kur galiu tobulėti?",
+  "own-tanks": "Kuriuos savo tankus turėčiau žaisti dažniau, o kurių atsisakyti?",
+  "player-progress": "Kaip {name} ({region}) progresavo per pastarąsias 30 dienų?",
+  "player-strengths": "Analizuoti {name} ({region}) statistiką: kokios jų stipriosios ir silpnosios pusės?",
+  "player-tanks": "Su kuriais tankais {name} ({region}) sekasi geriausiai ir blogiausiai?",
+  "tank-loadout": "Kokią įrangą, eksploatacines medžiagas ir įgulos įgūdžius turėčiau naudoti su {name}?",
+  "tank-similar": "Kurie tankai panašūs į {name} ir kaip jie atrodo palyginti?",
+  "tank-worth": "Ar verta žaisti su {name}? Kokios jo stipriosios ir silpnosios pusės?",
+  "tournament-summary": "Apibendrinkite turnyrą {name} ({region}): kas laimėjo ir kaip viskas vyko?",
+  "tournament-teams": "Kurioms komandoms ir klanams geriausiai sekėsi turnyre {name} ({region})?"
+}

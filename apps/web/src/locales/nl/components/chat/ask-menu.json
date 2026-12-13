@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Hoe verhoudt clan {name} ({region}) zich tot de beste clans?",
+  "clan-members": "Wie zijn de beste en actiefste spelers in {name} ({region})?",
+  "clan-stronghold": "Hoe doet {name} ({region}) het in Bolwerk?",
+  "heading": "Vraag de assistent",
+  "label": "Vraag AI",
+  "map-changes": "Wat is er in recente updates gewijzigd op {name}?",
+  "map-tactics": "Geef me tactieken voor {name}: waar moet elke voertuigklasse naartoe?",
+  "other": "Vraag iets anders",
+  "own-label": "Analyseer mijn statistieken",
+  "own-progress": "Hoe ben ik de afgelopen 30 dagen vooruitgegaan?",
+  "own-strengths": "Analyseer mijn statistieken: waar ben ik sterk in en waar kan ik verbeteren?",
+  "own-tanks": "Welke van mijn tanks moet ik vaker spelen en welke moet ik droppen?",
+  "player-progress": "Hoe is {name} ({region}) de afgelopen 30 dagen vooruitgegaan?",
+  "player-strengths": "Analyseer de statistieken van {name} ({region}): wat zijn hun sterke en zwakke punten?",
+  "player-tanks": "Op welke tanks presteert {name} ({region}) het best en het slechtst?",
+  "tank-loadout": "Welke uitrusting, verbruiksartikelen en bemanningsvaardigheden moet ik voor tank {name} gebruiken?",
+  "tank-similar": "Welke tanks lijken op tank {name}, en hoe verhouden ze zich tot elkaar?",
+  "tank-worth": "Is tank {name} het spelen waard? Wat zijn de sterke en zwakke punten?",
+  "tournament-summary": "Vat toernooi {name} ({region}) samen: wie won en hoe verliep het?",
+  "tournament-teams": "Welke teams en clans deden het best in {name} ({region})?"
+}

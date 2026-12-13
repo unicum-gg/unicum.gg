@@ -23,5 +23,6 @@
   "empty": "ไม่พบผลลัพธ์",
   "remove-recent": "นำออกจากรายการล่าสุด",
   "add-favorite": "เพิ่มในรายการโปรด",
-  "remove-favorite": "ลบออกจากรายการโปรด"
+  "remove-favorite": "ลบออกจากรายการโปรด",
+  "ask-assistant": "ถามผู้ช่วย"
 }

@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Come si confronta il clan {name} ({region}) con i clan migliori?",
+  "clan-members": "Chi sono i giocatori migliori e più attivi del clan {name} ({region})?",
+  "clan-stronghold": "Come se la cava il clan {name} ({region}) nella Roccaforte?",
+  "heading": "Chiedi all’assistente",
+  "label": "Chiedi all’IA",
+  "map-changes": "Cosa è cambiato sulla mappa {name} negli aggiornamenti recenti?",
+  "map-tactics": "Fornisci tattiche per la mappa {name}: dove dovrebbe andare ogni classe di veicolo?",
+  "other": "Chiedi qualcos’altro",
+  "own-label": "Analizza le mie statistiche",
+  "own-progress": "Come sono progredito negli ultimi 30 giorni?",
+  "own-strengths": "Analizza le mie statistiche: quali sono i miei punti di forza e dove posso migliorare?",
+  "own-tanks": "Con quali dei miei carri armati dovrei giocare di più e quali dovrei abbandonare?",
+  "player-progress": "Come ha fatto progressi {name} ({region}) negli ultimi 30 giorni?",
+  "player-strengths": "Analizza le statistiche di {name} ({region}): quali sono i suoi punti di forza e di debolezza?",
+  "player-tanks": "Con quali carri armati {name} ({region}) ottiene il risultato migliore e quello peggiore?",
+  "tank-loadout": "Quale equipaggiamento, quali consumabili e quali abilità dell’equipaggio dovrei usare sul carro armato {name}?",
+  "tank-similar": "Quali carri armati sono simili al carro armato {name} e come si confrontano?",
+  "tank-worth": "Vale la pena giocare con il carro armato {name}? Quali sono i suoi punti di forza e di debolezza?",
+  "tournament-summary": "Riassumi il torneo {name} ({region}): chi ha vinto e come è andato?",
+  "tournament-teams": "Quali squadre e clan hanno ottenuto i risultati migliori in {name} ({region})?"
+}

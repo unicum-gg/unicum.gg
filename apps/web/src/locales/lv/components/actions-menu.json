@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Pievienot izlasei",
+  "ask-assistant": "Jautāt asistentam par šo lapu",
+  "ask-page": "Lasīt lapu {path} un izskaidrot, ko tā rāda.",
   "open-in": "Atvērt {target}",
   "remove-from-favorites": "Noņemt no izlases",
   "share": "Kopīgot",

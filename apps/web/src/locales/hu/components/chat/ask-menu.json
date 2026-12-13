@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Hogyan viszonyul a(z) {name} ({region}) klán a legjobb klánokhoz?",
+  "clan-members": "Kik a legjobb és legaktívabb játékosok a(z) {name} ({region}) klánban?",
+  "clan-stronghold": "Hogyan teljesít a(z) {name} ({region}) klán az Erődítményben?",
+  "heading": "Kérdezd meg az asszisztenst",
+  "label": "Kérdezd meg az AI-t",
+  "map-changes": "Mi módosult a(z) {name} pályán a legutóbbi frissítésekben?",
+  "map-tactics": "Adj taktikát a(z) {name} pályára: hová kellene mennie az egyes járműosztályoknak?",
+  "other": "Kérdezz valami egyebet",
+  "own-label": "Elemezd a statisztikáimat",
+  "own-progress": "Hogyan fejlődtem az elmúlt 30 nap során?",
+  "own-strengths": "Elemezd a statisztikáimat: miben vagyok erős, és min javíthatnék?",
+  "own-tanks": "Melyik tankjaimmal kellene többet játszanom, és melyiket kellene ledobnom?",
+  "player-progress": "Hogyan fejlődött {name} ({region}) az elmúlt 30 nap során?",
+  "player-strengths": "Elemezd {name} ({region}) statisztikáit: mik az erősségei és a gyengeségei?",
+  "player-tanks": "Mely tankokon teljesít {name} ({region}) a legjobban és a legrosszabbul?",
+  "tank-loadout": "Milyen felszerelés, fogyócikkek és legénységi képességek kellenének {name} tankhoz?",
+  "tank-similar": "Mely tankok hasonlítanak {name} tankhoz, és hogyan viszonyulnak hozzá?",
+  "tank-worth": "Érdemes {name} tankkal játszani? Mik az erősségei és a gyengeségei?",
+  "tournament-summary": "Foglalld össze a(z) {name} ({region}) versenyt: ki nyert, és hogyan zajlott?",
+  "tournament-teams": "Mely csapatok és klánok teljesítettek a legjobban a(z) {name} ({region}) versenyen?"
+}

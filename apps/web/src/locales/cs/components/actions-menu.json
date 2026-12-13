@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Přidat k oblíbeným",
+  "ask-assistant": "Zeptejte se asistenta na tuto stránku",
+  "ask-page": "Přečtěte si stránku {path} a proveďte mě tím, co zobrazuje.",
   "open-in": "Otevřít v {target}",
   "remove-from-favorites": "Odstranit z oblíbených",
   "share": "Sdílet",

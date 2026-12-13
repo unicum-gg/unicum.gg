@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Adăugare la favorite",
+  "ask-assistant": "Întreabă asistentul despre această pagină",
+  "ask-page": "Citește pagina {path} și explică-mi ce afișează.",
   "open-in": "Deschide în {target}",
   "remove-from-favorites": "Îndepărtare din favorite",
   "share": "Împărtășește",

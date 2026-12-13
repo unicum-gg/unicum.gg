@@ -1,0 +1,22 @@
+{
+  "clan-compare": "军团 {name}（{region}）与最佳军团相比如何？",
+  "clan-members": "{name}（{region}）中哪些玩家最佳且最活跃？",
+  "clan-stronghold": "{name}（{region}）在要塞中的表现如何？",
+  "heading": "询问助手",
+  "label": "询问 AI",
+  "map-changes": "{name}在最近的更新中有哪些变更？",
+  "map-tactics": "给予我关于{name}的战术建议：每种车辆类型应该去哪里？",
+  "other": "询问其他内容",
+  "own-label": "分析我的数据",
+  "own-progress": "我在过去30天的进展如何？",
+  "own-strengths": "分析我的数据：我在哪些方面较强，哪些方面可以改进？",
+  "own-tanks": "我应该更多对战哪些坦克，哪些应该掉落？",
+  "player-progress": "{name}（{region}）在过去30天的进展如何？",
+  "player-strengths": "分析{name}（{region}）的数据：其优势和劣势是什么？",
+  "player-tanks": "{name}（{region}）使用哪些坦克时表现最好和最差？",
+  "tank-loadout": "在{name}上应该使用哪些配件、消耗品和乘员技能？",
+  "tank-similar": "哪些坦克与{name}相似？它们之间有何对比？",
+  "tank-worth": "{name}值得对战吗？它的优势和劣势是什么？",
+  "tournament-summary": "总结锦标赛 {name}（{region}）：谁赢了，比赛进行得如何？",
+  "tournament-teams": "哪些队伍和军团在{name}（{region}）中表现最佳？"
+}

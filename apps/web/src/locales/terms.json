@@ -1042,7 +1042,10 @@
     "an observation device": "جهاز مراقبة",
     "away": "بعيدًا",
     "no thickness published": "لم تُنشر السماكة",
-    "shots": "الطلقات"
+    "shots": "الطلقات",
+    "Ask the assistant": "اسأل المساعد",
+    "Give": "أعطِ",
+    "should": "ينبغي"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2088,7 +2091,10 @@
     "an observation device": "назіральны прыбор",
     "away": "удалечыні",
     "no thickness published": "таўшчыня не пазначана",
-    "shots": "стрэлы"
+    "shots": "стрэлы",
+    "Ask the assistant": "Спытаць памочніка",
+    "Give": "Дайце",
+    "should": "павінен"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3354,7 +3360,10 @@
     "an observation device": "наблюдателен прибор",
     "away": "далеч",
     "no thickness published": "няма публикувана дебелина",
-    "shots": "изстрели"
+    "shots": "изстрели",
+    "Ask the assistant": "Попитай асистента",
+    "Give": "Дай",
+    "should": "трябва"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4408,7 +4417,10 @@
     "an observation device": "uređaj za osmatranje",
     "away": "odsutan",
     "no thickness published": "debljina nije objavljena",
-    "shots": "pucnji"
+    "shots": "pucnji",
+    "Ask the assistant": "Pitaj asistenta",
+    "Give": "Daj",
+    "should": "treba"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5686,7 +5698,10 @@
     "an observation device": "pozorovací zařízení",
     "away": "mimo",
     "no thickness published": "tloušťka není uvedena",
-    "shots": "výstřely"
+    "shots": "výstřely",
+    "Ask the assistant": "Zeptejte se asistenta",
+    "Give": "Dejte",
+    "should": "měl by"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6970,7 +6985,10 @@
     "an observation device": "en observationsenhed",
     "away": "væk",
     "no thickness published": "ingen tykkelse angivet",
-    "shots": "skud"
+    "shots": "skud",
+    "Ask the assistant": "Spørg assistenten",
+    "Give": "Giv",
+    "should": "bør"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8247,7 +8265,10 @@
     "an observation device": "ein Beobachtungsgerät",
     "away": "entfernt",
     "no thickness published": "keine Dicke veröffentlicht",
-    "shots": "Schüsse"
+    "shots": "Schüsse",
+    "Ask the assistant": "Assistenten fragen",
+    "Give": "Geben",
+    "should": "sollte"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9530,7 +9551,10 @@
     "an observation device": "όργανο παρατήρησης",
     "away": "μακριά",
     "no thickness published": "δεν έχει δημοσιευτεί πάχος",
-    "shots": "βολές"
+    "shots": "βολές",
+    "Ask the assistant": "Ρώτα τον βοηθό",
+    "Give": "Δώσε",
+    "should": "θα πρέπει"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10794,7 +10818,10 @@
     "an observation device": "un dispositivo de observación",
     "away": "fuera",
     "no thickness published": "espesor no publicado",
-    "shots": "disparos"
+    "shots": "disparos",
+    "Ask the assistant": "Preguntar al asistente",
+    "Give": "Dar",
+    "should": "debería"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12082,7 +12109,10 @@
     "an observation device": "tähystyslaite",
     "away": "vieras",
     "no thickness published": "panssaripaksuutta ei ole ilmoitettu",
-    "shots": "laukaukset"
+    "shots": "laukaukset",
+    "Ask the assistant": "Kysy avustajalta",
+    "Give": "Anna",
+    "should": "pitäisi"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13348,7 +13378,10 @@
     "an observation device": "un appareil d'observation",
     "away": "à distance",
     "no thickness published": "épaisseur non renseignée",
-    "shots": "tirs"
+    "shots": "tirs",
+    "Ask the assistant": "Demander à l’assistant",
+    "Give": "Donner",
+    "should": "devrait"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14395,7 +14428,10 @@
     "an observation device": "अवलोकन उपकरण",
     "away": "दूर",
     "no thickness published": "मोटाई उपलब्ध नहीं है",
-    "shots": "शॉट्स"
+    "shots": "शॉट्स",
+    "Ask the assistant": "सहायक से पूछें",
+    "Give": "दें",
+    "should": "चाहिए"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15676,7 +15712,10 @@
     "an observation device": "uređaj za motrenje",
     "away": "udaljeno",
     "no thickness published": "debljina nije objavljena",
-    "shots": "hici"
+    "shots": "hici",
+    "Ask the assistant": "Pitaj asistenta",
+    "Give": "Daj",
+    "should": "trebao bi"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -16959,7 +16998,10 @@
     "an observation device": "megfigyelőeszköz",
     "away": "távol",
     "no thickness published": "nincs közzétett vastagság",
-    "shots": "lövések"
+    "shots": "lövések",
+    "Ask the assistant": "Kérdezd meg az asszisztenst",
+    "Give": "Adj",
+    "should": "kellene"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18238,7 +18280,10 @@
     "an observation device": "un dispositivo di osservazione",
     "away": "assente",
     "no thickness published": "spessore non pubblicato",
-    "shots": "colpi"
+    "shots": "colpi",
+    "Ask the assistant": "Chiedi all'assistente",
+    "Give": "Fornisci",
+    "should": "dovrebbe"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19524,7 +19569,10 @@
     "an observation device": "観測装置",
     "away": "離れている",
     "no thickness published": "厚さ未公開",
-    "shots": "発砲数"
+    "shots": "発砲数",
+    "Ask the assistant": "アシスタントに質問する",
+    "Give": "提供する",
+    "should": "すべき"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -20571,7 +20619,10 @@
     "an observation device": "бақылау құрылғысы",
     "away": "алыста",
     "no thickness published": "қалыңдығы көрсетілмеген",
-    "shots": "атылған оқтар"
+    "shots": "атылған оқтар",
+    "Ask the assistant": "Көмекшіден сұрау",
+    "Give": "Беріңіз",
+    "should": "керек"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21861,7 +21912,10 @@
     "an observation device": "관측 장치",
     "away": "원정",
     "no thickness published": "두께 미공개",
-    "shots": "발사 횟수"
+    "shots": "발사 횟수",
+    "Ask the assistant": "어시스턴트에게 물어보기",
+    "Give": "제공",
+    "should": "해야"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23147,7 +23201,10 @@
     "an observation device": "stebėjimo prietaisas",
     "away": "nuotolis",
     "no thickness published": "šarvų storis neskelbiamas",
-    "shots": "šūviai"
+    "shots": "šūviai",
+    "Ask the assistant": "Klausti asistento",
+    "Give": "Duoti",
+    "should": "turėtų"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24420,7 +24477,10 @@
     "an observation device": "novērošanas ierīce",
     "away": "prom",
     "no thickness published": "biezums nav norādīts",
-    "shots": "šāvieni"
+    "shots": "šāvieni",
+    "Ask the assistant": "Jautāt asistentam",
+    "Give": "Dot",
+    "should": "vajadzētu"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -25708,7 +25768,10 @@
     "an observation device": "een observatieapparaat",
     "away": "afwezig",
     "no thickness published": "pantserdikte niet gepubliceerd",
-    "shots": "schoten"
+    "shots": "schoten",
+    "Ask the assistant": "Vraag de assistent",
+    "Give": "Geef",
+    "should": "moet"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -26987,7 +27050,10 @@
     "an observation device": "en observasjonsenhet",
     "away": "borte",
     "no thickness published": "tykkelse ikke oppgitt",
-    "shots": "skudd"
+    "shots": "skudd",
+    "Ask the assistant": "Spør assistenten",
+    "Give": "Gi",
+    "should": "bør"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28263,7 +28329,10 @@
     "an observation device": "przyrząd obserwacyjny",
     "away": "nieobecny",
     "no thickness published": "brak podanej grubości",
-    "shots": "strzały"
+    "shots": "strzały",
+    "Ask the assistant": "Zapytaj asystenta",
+    "Give": "Podaj",
+    "should": "powinien"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -29532,7 +29601,10 @@
     "an observation device": "um dispositivo de observação",
     "away": "ausente",
     "no thickness published": "espessura não publicada",
-    "shots": "disparos"
+    "shots": "disparos",
+    "Ask the assistant": "Perguntar ao assistente",
+    "Give": "Dar",
+    "should": "deve"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -30802,7 +30874,10 @@
     "an observation device": "un dispozitiv de observare",
     "away": "la distanță",
     "no thickness published": "grosime nepublicată",
-    "shots": "lovituri"
+    "shots": "lovituri",
+    "Ask the assistant": "Întreabă asistentul",
+    "Give": "Oferă",
+    "should": "ar trebui"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32060,7 +32135,10 @@
     "an observation device": "прибор наблюдения",
     "away": "вдали",
     "no thickness published": "толщина не указана",
-    "shots": "выстрелы"
+    "shots": "выстрелы",
+    "Ask the assistant": "Спросить помощника",
+    "Give": "Дать",
+    "should": "должен"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33110,7 +33188,10 @@
     "an observation device": "opazovalna naprava",
     "away": "stran",
     "no thickness published": "debelina ni objavljena",
-    "shots": "streli"
+    "shots": "streli",
+    "Ask the assistant": "Vprašaj pomočnika",
+    "Give": "Daj",
+    "should": "naj"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -34393,7 +34474,10 @@
     "an observation device": "osmatrački uređaj",
     "away": "odsutan",
     "no thickness published": "debljina nije navedena",
-    "shots": "hici"
+    "shots": "hici",
+    "Ask the assistant": "Питај асистента",
+    "Give": "Дај",
+    "should": "треба"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -35682,7 +35766,10 @@
     "an observation device": "en observationsenhet",
     "away": "borta",
     "no thickness published": "ingen tjocklek angiven",
-    "shots": "skott"
+    "shots": "skott",
+    "Ask the assistant": "Fråga assistenten",
+    "Give": "Ge",
+    "should": "bör"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -36966,7 +37053,10 @@
     "an observation device": "อุปกรณ์สังเกตการณ์",
     "away": "ห่าง",
     "no thickness published": "ไม่มีการเผยแพร่ความหนา",
-    "shots": "นัดที่ยิง"
+    "shots": "นัดที่ยิง",
+    "Ask the assistant": "ถามผู้ช่วย",
+    "Give": "ให้",
+    "should": "ควร"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38014,7 +38104,10 @@
     "an observation device": "kagamitang pangmasid",
     "away": "malayo",
     "no thickness published": "walang nailathalang kapal",
-    "shots": "mga putok"
+    "shots": "mga putok",
+    "Ask the assistant": "Magtanong sa assistant",
+    "Give": "Magbigay",
+    "should": "dapat"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -39295,7 +39388,10 @@
     "an observation device": "bir gözlem cihazı",
     "away": "uzakta",
     "no thickness published": "kalınlık bilgisi yok",
-    "shots": "atışlar"
+    "shots": "atışlar",
+    "Ask the assistant": "Asistana sor",
+    "Give": "Ver",
+    "should": "olmalı"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -40568,7 +40664,10 @@
     "an observation device": "прилад спостереження",
     "away": "відсутній",
     "no thickness published": "товщину не опубліковано",
-    "shots": "постріли"
+    "shots": "постріли",
+    "Ask the assistant": "Запитати асистента",
+    "Give": "Дати",
+    "should": "має"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -41830,7 +41929,10 @@
     "an observation device": "thiết bị quan sát",
     "away": "xa",
     "no thickness published": "không công bố độ dày",
-    "shots": "phát bắn"
+    "shots": "phát bắn",
+    "Ask the assistant": "Hỏi trợ lý",
+    "Give": "Cho",
+    "should": "nên"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -43114,6 +43216,9 @@
     "an observation device": "观察设备",
     "away": "远离",
     "no thickness published": "厚度未公布",
-    "shots": "射击次数"
+    "shots": "射击次数",
+    "Ask the assistant": "询问助手",
+    "Give": "给予",
+    "should": "应该"
   }
 }

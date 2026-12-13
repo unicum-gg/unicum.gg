@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Adicionar aos favoritos",
+  "ask-assistant": "Perguntar ao assistente sobre esta página",
+  "ask-page": "Ler a página {path} e explicar-me o que ela mostra.",
   "open-in": "Abrir em {target}",
   "remove-from-favorites": "Remover dos favoritos",
   "share": "Compartilhar",

@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Aan favorieten toevoegen",
+  "ask-assistant": "Vraag de assistent over deze pagina",
+  "ask-page": "Lees de pagina {path} en leg uit wat deze toont.",
   "open-in": "Openen in {target}",
   "remove-from-favorites": "Van favorieten verwijderen",
   "share": "Delen",

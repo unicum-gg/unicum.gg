@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Hozzáadás a kedvencekhez",
+  "ask-assistant": "Kérdezd meg az asszisztenst erről az oldalról",
+  "ask-page": "Olvasd el a(z) {path} oldalt, és vezesd végig, mit jelenít meg.",
   "open-in": "Megnyitás itt: {target}",
   "remove-from-favorites": "Eltávolítás a kedvencekből",
   "share": "Megosztás",

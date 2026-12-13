@@ -1,0 +1,22 @@
+{
+  "clan-compare": "{name} ({region}) klanı, en iyi klanlarla karşılaştırıldığında nasıl?",
+  "clan-members": "{name} ({region}) klanındaki en iyi ve en aktif oyuncular kimler?",
+  "clan-stronghold": "{name} ({region}) Tahkimat’ta nasıl gidiyor?",
+  "heading": "Asistana sor",
+  "label": "Yapay zekâya sor",
+  "map-changes": "Son güncellemelerde {name} haritasında neler değiştirildi?",
+  "map-tactics": "{name} için taktikler ver: her araç sınıfı için gidilecek yer neresi olmalı?",
+  "other": "Başka bir şey sor",
+  "own-label": "İstatistiklerimi analiz et",
+  "own-progress": "Son 30 günde nasıl ilerledim?",
+  "own-strengths": "İstatistiklerimi analiz et: nerede güçlüyüm ve nerede gelişebilirim?",
+  "own-tanks": "Tanklarımdan hangileriyle daha çok oynamalıyım, hangilerini bırakmalıyım?",
+  "player-progress": "{name} ({region}) son 30 günde nasıl ilerledi?",
+  "player-strengths": "{name} ({region}) oyuncusunun istatistiklerini analiz et: güçlü ve zayıf yönleri neler?",
+  "player-tanks": "{name} ({region}) hangi tanklarla en iyi ve en kötü performansı gösteriyor?",
+  "tank-loadout": "{name} tankında hangi donanım, sarf malzemeleri ve mürettebat becerileri kullanılmalı?",
+  "tank-similar": "{name} tankına benzer tanklar hangileri ve karşılaştırıldıklarında nasıllar?",
+  "tank-worth": "{name} tankıyla oynamaya değer mi? Güçlü ve zayıf yönleri neler?",
+  "tournament-summary": "{name} ({region}) turnuvasını özetle: kim kazandı ve nasıl geçti?",
+  "tournament-teams": "{name} ({region}) turnuvasında hangi takımlar ve klanlar en iyi performansı gösterdi?"
+}

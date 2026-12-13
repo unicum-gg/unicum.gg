@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Legg til i favoritter",
+  "ask-assistant": "Spør assistenten om denne siden",
+  "ask-page": "Les siden {path} og forklar meg hva den viser.",
   "open-in": "Åpne i {target}",
   "remove-from-favorites": "Fjern fra favoritter",
   "share": "Del",

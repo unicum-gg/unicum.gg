@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Porównaj klan {name} ({region}) z najlepszymi klanami.",
+  "clan-members": "Kim są najlepsi i najbardziej aktywni gracze w klanie {name} ({region})?",
+  "clan-stronghold": "Jak klan {name} ({region}) radzi sobie w Twierdzy?",
+  "heading": "Zapytaj asystenta",
+  "label": "Zapytaj AI",
+  "map-changes": "Co zmieniono na mapie {name} w ostatnich aktualizacjach?",
+  "map-tactics": "Podaj mi taktykę dla mapy {name}: dokąd powinna jechać każda klasa pojazdów?",
+  "other": "Zapytaj o coś innego",
+  "own-label": "Przeanalizuj moje statystyki",
+  "own-progress": "Jak rozwijały się moje wyniki w ciągu ostatnich 30 dni?",
+  "own-strengths": "Przeanalizuj moje statystyki: w czym jestem mocny i co mogę poprawić?",
+  "own-tanks": "Którymi z moich czołgów powinienem grać częściej, a które powinienem odstawić?",
+  "player-progress": "Jakie postępy robił {name} ({region}) w ciągu ostatnich 30 dni?",
+  "player-strengths": "Przeanalizuj statystyki gracza {name} ({region}): jakie są jego mocne i słabe strony?",
+  "player-tanks": "Na których czołgach {name} ({region}) radzi sobie najlepiej, a na których najgorzej?",
+  "tank-loadout": "Jakiego wyposażenia, jakich materiałów eksploatacyjnych i jakich umiejętności załogi powinienem używać na czołgu {name}?",
+  "tank-similar": "Które czołgi są podobne do czołgu {name} i jak wypadają w porównaniu z nim?",
+  "tank-worth": "Czy warto grać czołgiem {name}? Jakie są jego mocne i słabe strony?",
+  "tournament-summary": "Podsumuj turniej {name} ({region}): kto wygrał i jak przebiegał?",
+  "tournament-teams": "Które drużyny i klany najlepiej poradziły sobie w turnieju {name} ({region})?"
+}

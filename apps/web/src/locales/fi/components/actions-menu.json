@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Lisää suosikkeihin",
+  "ask-assistant": "Kysy avustajalta tästä sivusta",
+  "ask-page": "Lue sivu {path} ja käy läpi, mitä se näyttää.",
   "open-in": "Avaa kohteessa {target}",
   "remove-from-favorites": "Poista suosikeista",
   "share": "Jaa",

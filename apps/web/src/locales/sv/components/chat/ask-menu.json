@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Hur står sig {name} ({region}) jämfört med de bästa klanerna?",
+  "clan-members": "Vilka är de bästa och mest aktiva spelarna i {name} ({region})?",
+  "clan-stronghold": "Hur går det för {name} ({region}) i Befästning?",
+  "heading": "Fråga assistenten",
+  "label": "Fråga AI",
+  "map-changes": "Vad har ändrats på {name} i de senaste uppdateringarna?",
+  "map-tactics": "Ge mig taktik för {name}: vart bör varje fordonsklass gå?",
+  "other": "Fråga något annat",
+  "own-label": "Analysera min statistik",
+  "own-progress": "Hur har jag utvecklats under de senaste 30 dagarna?",
+  "own-strengths": "Analysera min statistik: var är jag stark och var kan jag förbättra mig?",
+  "own-tanks": "Vilka av mina vagnar bör jag spela mer, och vilka bör jag släppa?",
+  "player-progress": "Hur har {name} ({region}) utvecklats under de senaste 30 dagarna?",
+  "player-strengths": "Analysera statistiken för {name} ({region}): vilka är deras styrkor och svagheter?",
+  "player-tanks": "På vilka vagnar har {name} ({region}) sina bästa och sämsta resultat?",
+  "tank-loadout": "Vilken utrustning, vilka förbrukningsartiklar och vilka färdigheter för besättningen bör jag använda på {name}?",
+  "tank-similar": "Vilka vagnar liknar {name}, och hur står de sig jämfört med varandra?",
+  "tank-worth": "Är {name} värd att spela? Vilka är dess styrkor och svagheter?",
+  "tournament-summary": "Sammanfatta turneringen med namnet {name} ({region}): vem vann och hur gick det?",
+  "tournament-teams": "Vilka lag och klaner presterade bäst i turneringen {name} ({region})?"
+}

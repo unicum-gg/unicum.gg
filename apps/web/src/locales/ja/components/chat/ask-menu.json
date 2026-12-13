@@ -1,0 +1,22 @@
+{
+  "clan-compare": "「{name}」クラン（{region}）を最高のクランと比較すると、どの程度ですか？",
+  "clan-members": "「{name}」クラン（{region}）で、最高で最も有効なプレイヤーは誰ですか？",
+  "clan-stronghold": "「{name}」クラン（{region}）の拠点での成績はどうですか？",
+  "heading": "アシスタントに質問する",
+  "label": "AIに質問する",
+  "map-changes": "最近の更新で「{name}」にどのような変更がありましたか？",
+  "map-tactics": "「{name}」の戦術を教えてください。各車両クラスはどこへ行くべきですか？",
+  "other": "その他の質問をする",
+  "own-label": "自分の戦績を分析する",
+  "own-progress": "過去30日間で自分はどのように成長しましたか？",
+  "own-strengths": "自分の戦績を分析する。どこが強く、どこを改善できますか？",
+  "own-tanks": "自分のどの戦車をもっとプレイすべきで、どの戦車をドロップすべきですか？",
+  "player-progress": "「{name}」さん（{region}）は過去30日間でどのように成長しましたか？",
+  "player-strengths": "「{name}」さん（{region}）の戦績を分析する。長所と短所は何ですか？",
+  "player-tanks": "「{name}」さん（{region}）が最も得意、または最も苦手としている戦車はどれですか？",
+  "tank-loadout": "「{name}」戦車では、どの拡張パーツ、消耗品、搭乗員スキルを使うべきですか？",
+  "tank-similar": "「{name}」に似ている戦車はどれですか？ また、それらを比較するとどうですか？",
+  "tank-worth": "「{name}」はプレイする価値がありますか？ 長所と短所は何ですか？",
+  "tournament-summary": "トーナメント「{name}」（{region}）を要約してください。誰が勝ち、どのような展開でしたか？",
+  "tournament-teams": "「{name}」（{region}）で最も良い成績を収めたチームとクランはどれですか？"
+}

@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Cum se compară clanul {name} ({region}) cu clanurile de top?",
+  "clan-members": "Cine sunt cei mai buni și mai activi jucători din clanul {name} ({region})?",
+  "clan-stronghold": "Cum se descurcă clanul {name} ({region}) în Fortăreață?",
+  "heading": "Întreabă asistentul",
+  "label": "Întreabă AI-ul",
+  "map-changes": "Ce s-a modificat pe {name} în actualizările recente?",
+  "map-tactics": "Oferă-mi tactici pentru {name}: unde ar trebui să meargă fiecare clasă de vehicul?",
+  "other": "Întreabă despre altceva",
+  "own-label": "Analizează-mi statisticile",
+  "own-progress": "Cum am progresat în ultimele 30 de zile?",
+  "own-strengths": "Analizează-mi statisticile: unde sunt puternic și unde mă pot îmbunătăți?",
+  "own-tanks": "Cu care dintre tancurile mele ar trebui să joc mai mult și la care ar trebui să renunț?",
+  "player-progress": "Cum a progresat {name} ({region}) în ultimele 30 de zile?",
+  "player-strengths": "Analizează statisticile lui {name} ({region}): care sunt punctele sale forte și slabe?",
+  "player-tanks": "Pe ce tancuri se descurcă cel mai bine și cel mai slab jucătorul {name} ({region})?",
+  "tank-loadout": "Ce echipament, consumabile și aptitudini ale echipajului ar trebui să folosesc pentru {name}?",
+  "tank-similar": "Ce tancuri sunt similare cu {name} și cum se compară?",
+  "tank-worth": "Merită să joc cu {name}? Care sunt punctele sale forte și slabe?",
+  "tournament-summary": "Rezumă turneul {name} ({region}): cine a câștigat și cum s-a desfășurat?",
+  "tournament-teams": "Ce echipe și clanuri s-au descurcat cel mai bine în {name} ({region})?"
+}

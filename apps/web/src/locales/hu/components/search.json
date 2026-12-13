@@ -23,5 +23,6 @@
   "empty": "Nincs találat",
   "remove-recent": "Eltávolítás a legutóbbiak közül",
   "add-favorite": "Hozzáadás a kedvencekhez",
-  "remove-favorite": "Eltávolítás a kedvencekből"
+  "remove-favorite": "Eltávolítás a kedvencekből",
+  "ask-assistant": "Kérdezd meg az asszisztenst"
 }

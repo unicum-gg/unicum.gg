@@ -23,5 +23,6 @@
   "empty": "Inga resultat funna",
   "remove-recent": "Ta bort från senaste",
   "add-favorite": "Lägg till favoriter",
-  "remove-favorite": "Ta bort från favoriter"
+  "remove-favorite": "Ta bort från favoriter",
+  "ask-assistant": "Fråga assistenten"
 }

@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Hvordan klarer klanen {name} ({region}) sig sammenlignet med de bedste klaner?",
+  "clan-members": "Hvem er de bedste og mest aktive spillere i {name} ({region})?",
+  "clan-stronghold": "Hvordan klarer {name} ({region}) sig i Højborg?",
+  "heading": "Spørg assistenten",
+  "label": "Spørg AI",
+  "map-changes": "Hvad er ændret på {name} i de seneste opdateringer?",
+  "map-tactics": "Giv mig taktik til {name}: hvor bør hver køretøjsklasse tage hen?",
+  "other": "Spørg om noget andet",
+  "own-label": "Analysér min statistik",
+  "own-progress": "Hvordan har jeg udviklet mig de seneste 30 dage?",
+  "own-strengths": "Analysér min statistik: hvor er jeg stærk, og hvor kan jeg forbedre mig?",
+  "own-tanks": "Hvilke af mine kampvogne bør jeg spille mere med, og hvilke bør jeg droppe?",
+  "player-progress": "Hvordan har {name} ({region}) udviklet sig de seneste 30 dage?",
+  "player-strengths": "Analysér statistikken for {name} ({region}): hvad er spillerens styrker og svagheder?",
+  "player-tanks": "Hvilke kampvogne klarer {name} ({region}) sig bedst og dårligst med?",
+  "tank-loadout": "Hvilket udstyr, hvilke forbrugsstoffer og hvilke besætningsfærdigheder bør jeg bruge til {name}?",
+  "tank-similar": "Hvilke kampvogne minder om {name}, og hvordan klarer de sig sammenlignet med den?",
+  "tank-worth": "Er {name} værd at spille? Hvad er dens styrker og svagheder?",
+  "tournament-summary": "Opsummér turneringen med navnet {name} ({region}): hvem vandt, og hvordan gik det?",
+  "tournament-teams": "Hvilke hold og klaner klarede sig bedst i {name} ({region})?"
+}

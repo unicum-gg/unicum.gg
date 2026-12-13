@@ -1,5 +1,7 @@
 {
   "add-to-favorites": "Dodaj u omiljene",
+  "ask-assistant": "Питај асистента о овој страници",
+  "ask-page": "Pročitaj страницу {path} и објасни ми шта приказује.",
   "open-in": "Отвори у {target}",
   "remove-from-favorites": "Ukloni iz omiljenih",
   "share": "Podeli",

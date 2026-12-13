@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Comment se situe {name} ({region}) par rapport aux meilleurs clans ?",
+  "clan-members": "Quels sont les meilleurs joueurs et les plus actifs de {name} ({region}) ?",
+  "clan-stronghold": "Comment se débrouille {name} ({region}) au Bastion ?",
+  "heading": "Demander à l’assistant",
+  "label": "Demander à l’assistant",
+  "map-changes": "Qu’est-ce qui a changé sur {name} lors des récentes mises à jour ?",
+  "map-tactics": "Donnez-moi des tactiques pour {name} : où chaque classe de véhicule devrait-elle aller ?",
+  "other": "Demander autre chose",
+  "own-label": "Analyser mes stats",
+  "own-progress": "Comment ai-je progressé au cours des 30 jours ?",
+  "own-strengths": "Analysez mes stats : quels sont mes points forts et où puis-je m’améliorer ?",
+  "own-tanks": "Quels chars devrais-je davantage jouer et lesquels devrais-je retirer ?",
+  "player-progress": "Quelle a été la progression de {name} ({region}) au cours des 30 jours ?",
+  "player-strengths": "Analysez les stats de {name} ({region}) : quels sont ses points forts et ses faiblesses ?",
+  "player-tanks": "Sur quels chars les résultats de {name} ({region}) sont-ils les meilleurs et les moins bons ?",
+  "tank-loadout": "Quel équipement, quels consommables et quelles compétences d’équipage utiliser pour {name} ?",
+  "tank-similar": "Quels chars sont similaires à {name} et comment se comparent-ils ?",
+  "tank-worth": "Jouer {name} en vaut-il la peine ? Quelles sont ses forces et ses faiblesses ?",
+  "tournament-summary": "Résumez {name} ({region}) : qui a gagné et comment le tournoi s’est-il déroulé ?",
+  "tournament-teams": "Quelles équipes et quels clans ont le mieux réussi dans {name} ({region}) ?"
+}

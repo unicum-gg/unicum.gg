@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Miten klaani {name} ({region}) pärjää parhaisiin klaaneihin verrattuna?",
+  "clan-members": "Ketkä ovat klaanin {name} ({region}) parhaat ja aktiivisimmat pelaajat?",
+  "clan-stronghold": "Miten klaanilla {name} ({region}) menee Linnoituksessa?",
+  "heading": "Kysy avustajalta",
+  "label": "Kysy tekoälyltä",
+  "map-changes": "Mitä muutoksia kartalla {name} on tehty viimeaikaisissa päivityksissä?",
+  "map-tactics": "Anna taktiikoita kartalle {name}: mihin kunkin ajoneuvoluokan pitäisi mennä?",
+  "other": "Kysy jotain muuta",
+  "own-label": "Analysoi tilastoni",
+  "own-progress": "Miten olen edistynyt viimeisten 30 päivän aikana?",
+  "own-strengths": "Analysoi tilastoni: missä olen vahva ja missä voisin kehittyä?",
+  "own-tanks": "Millä panssarivaunuillani minun pitäisi pelata enemmän ja mitkä pitäisi jättää pois?",
+  "player-progress": "Miten pelaaja {name} ({region}) on edistynyt viimeisten 30 päivän aikana?",
+  "player-strengths": "Analysoi pelaajan {name} ({region}) tilastot: mitkä ovat pelaajan vahvuudet ja heikkoudet?",
+  "player-tanks": "Millä panssarivaunuilla {name} ({region}) pelaa parhaiten ja huonoiten?",
+  "tank-loadout": "Mitä varusteita, kulutustarvikkeita ja miehistön taitoja pitäisi käyttää panssarivaunussa {name}?",
+  "tank-similar": "Mitkä panssarivaunut ovat samanlaisia kuin panssarivaunu {name}, ja miten ne vertautuvat toisiinsa?",
+  "tank-worth": "Kannattaako panssarivaunulla {name} pelata? Mitkä ovat sen vahvuudet ja heikkoudet?",
+  "tournament-summary": "Tee turnauksesta {name} ({region}) yhteenveto: kuka voitti ja miten se sujui?",
+  "tournament-teams": "Mitkä joukkueet ja klaanit menestyivät parhaiten turnauksessa {name} ({region})?"
+}

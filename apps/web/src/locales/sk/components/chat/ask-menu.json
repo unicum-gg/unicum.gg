@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Ako sa klan {name} ({region}) porovnáva s najlepšími klanmi?",
+  "clan-members": "Ktorí sú najlepší a najaktívnejší hráči v klane {name} ({region})?",
+  "clan-stronghold": "Ako sa klanu {name} ({region}) darí v režime Pevnosť?",
+  "heading": "Vprašaj pomočnika",
+  "label": "Opýtať sa AI",
+  "map-changes": "Čo je spremenjeno na mape {name} v nedávnych aktualizáciách?",
+  "map-tactics": "Daj mi taktiky pre mapu {name}: kam by mala ísť každá trieda vozidiel?",
+  "other": "Opýtať sa na niečo iné",
+  "own-label": "Analyzovať moje štatistiky",
+  "own-progress": "Ako som sa zlepšil za posledných 30 dni?",
+  "own-strengths": "Analyzovať moje štatistiky: v čom som silný a v čom sa môžem zlepšiť?",
+  "own-tanks": "Ktoré zo svojich tankov by som mal hrať viac a ktoré by som mal vyradiť?",
+  "player-progress": "Ako sa {name} ({region}) zlepšil za posledných 30 dni?",
+  "player-strengths": "Analyzovať štatistiky hráča {name} ({region}): aké sú jeho silné a slabé stránky?",
+  "player-tanks": "S ktorými tankami dosahuje {name} ({region}) najlepšie a najhoršie výsledky?",
+  "tank-loadout": "Akú výbavu, potrošnji material a zručnosti posádky by som mal používať na tanku {name}?",
+  "tank-similar": "Ktoré tanky sú podobné tanku {name} a ako sa porovnávajú?",
+  "tank-worth": "Oplatí sa hrať tanko {name}? Aké sú jeho silné a slabé stránky?",
+  "tournament-summary": "Zhrň turnaj {name} ({region}): kto vyhral a ako prebiehal?",
+  "tournament-teams": "Ktoré tímy a klany si počínali najlepšie v turnaji {name} ({region})?"
+}

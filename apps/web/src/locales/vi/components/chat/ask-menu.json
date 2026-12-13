@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Clan {name} ({region}) so sánh với các Clan hàng đầu như thế nào?",
+  "clan-members": "Ai là những người chơi tốt nhất và đang hoạt động tích cực nhất trong {name} ({region})?",
+  "clan-stronghold": "{name} ({region}) đang thể hiện như thế nào trong Pháo đài?",
+  "heading": "Hỏi trợ lý",
+  "label": "Hỏi AI",
+  "map-changes": "Điều gì đã thay đổi trên {name} trong các bản cập nhật gần đây?",
+  "map-tactics": "Cho tôi chiến thuật cho {name}: mỗi hạng xe tăng nên đi đâu?",
+  "other": "Hỏi điều gì đó khác",
+  "own-label": "Phân tích thống kê của tôi",
+  "own-progress": "Tôi đã tiến bộ như thế nào trong 30 ngày qua?",
+  "own-strengths": "Phân tích thống kê của tôi: tôi mạnh ở đâu và có thể cải thiện ở đâu?",
+  "own-tanks": "Tôi nên chơi xe tăng nào của mình nhiều hơn và nên bỏ xe tăng nào?",
+  "player-progress": "{name} ({region}) đã tiến bộ như thế nào trong 30 ngày qua?",
+  "player-strengths": "Phân tích thống kê của {name} ({region}): điểm mạnh và điểm yếu của họ là gì?",
+  "player-tanks": "{name} ({region}) thể hiện tốt nhất và kém nhất với những xe tăng nào?",
+  "tank-loadout": "Tôi nên sử dụng trang bị, vật tư tiêu hao và kỹ năng kíp lái nào cho xe tăng {name}?",
+  "tank-similar": "Những xe tăng nào tương tự xe tăng {name} và chúng so sánh với nhau như thế nào?",
+  "tank-worth": "Xe tăng {name} có đáng chơi không? Điểm mạnh và điểm yếu của nó là gì?",
+  "tournament-summary": "Tóm tắt giải đấu {name} ({region}): ai đã thắng và diễn biến ra sao?",
+  "tournament-teams": "Những đội và Clan nào đã thể hiện tốt nhất trong {name} ({region})?"
+}

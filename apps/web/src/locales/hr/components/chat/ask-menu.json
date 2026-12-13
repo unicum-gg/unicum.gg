@@ -1,0 +1,22 @@
+{
+  "clan-compare": "Kako se klan {name} ({region}) uspoređuje s najboljim klanovima?",
+  "clan-members": "Tko su najbolji i najaktivniji igrači u klanu {name} ({region})?",
+  "clan-stronghold": "Kako klan {name} ({region}) napreduje u Utvrdi?",
+  "heading": "Pitaj asistenta",
+  "label": "Pitaj AI",
+  "map-changes": "Što je promijenjeno na mapi {name} u nedavnim ažuriranjima?",
+  "map-tactics": "Daj mi taktike za {name}: kamo bi trebala ići svaka klasa vozila?",
+  "other": "Pitaj nešto drugo",
+  "own-label": "Analiziraj moju statistiku",
+  "own-progress": "Kako sam napredovao tijekom posljednjih 30 dana?",
+  "own-strengths": "Analiziraj moju statistiku: gdje sam jak i gdje se mogu poboljšati?",
+  "own-tanks": "Koje svoje tenkove trebam češće igrati, a koje izbaciti?",
+  "player-progress": "Kako je igrač {name} ({region}) napredovao tijekom posljednjih 30 dana?",
+  "player-strengths": "Analiziraj statistiku igrača {name} ({region}): koje su njegove prednosti i slabosti?",
+  "player-tanks": "Na kojim tenkovima {name} ({region}) igra najbolje i najlošije?",
+  "tank-loadout": "Koju opremu, potrošne materijale i vještine posade trebam koristiti na tenku {name}?",
+  "tank-similar": "Koji su tenkovi slični tenku {name} i kako se uspoređuju?",
+  "tank-worth": "Vrijedi li igrati tenk {name}? Koje su njegove prednosti i slabosti?",
+  "tournament-summary": "Sažmi turnir {name} ({region}): tko je pobijedio i kako je prošao?",
+  "tournament-teams": "Koji su timovi i klanovi bili najbolji u turniru {name} ({region})?"
+}
