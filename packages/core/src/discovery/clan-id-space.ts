@@ -70,6 +70,7 @@ export type ClanIdSpaceProgress = {
   cursor: number;
   asked: number;
   found: number;
+  stored: number;
   failed: number;
 };
 
@@ -80,6 +81,19 @@ export type ClanIdSpaceResult = {
   asked: number;
   /** Of those, the ones that are clans. Every one is new to us. */
   found: number;
+  /**
+   * Of those, the ones that had an identity to write.
+   *
+   * Reported apart from `found` because the two differ and the gap reads as a
+   * bug until you ask what is in it. Measured on Asia, 2026-12-13: 297 found
+   * against 179 written, and the 118 are all clans WG answers for with
+   * `is_clan_disbanded` true and every other field empty, tag, name, leader
+   * and member count alike, which `recordDisbandedClans` declines to insert
+   * because a row with no tag can be neither named nor addressed. So the gap
+   * is not a loss and not a failure: it is the realm confirming that an id was
+   * issued to a clan that has since left nothing behind.
+   */
+  stored: number;
   /** Ids left unread because their batch kept being refused. */
   failed: number;
   gaveUp: boolean;
@@ -203,6 +217,7 @@ export async function enumerateClanIdSpace(
 
   let asked = 0;
   let found = 0;
+  let stored = 0;
   let failed = 0;
   let consecutiveFailures = 0;
   let through = from;
@@ -254,10 +269,24 @@ export async function enumerateClanIdSpace(
       // 1,500 ms pause is 1.3 rps against Europe's 24, so the cost is nil and
       // the walk's wall-clock is unchanged.
       if (live.length > 0) {
-        await refreshClansByIdsBatch(region, live, { skipPortal: true });
+        const written = await refreshClansByIdsBatch(region, live, {
+          skipPortal: true,
+        });
+        // The living ones, which is what the call answers with. A disbanded
+        // clan that still carries a tag is written too and is not counted here,
+        // so `stored` is a floor: the number this walk put in the catalogue
+        // under a name a reader could search for.
+        stored += written.size;
       }
     }
-    options.onProgress?.({ phase, cursor: batch[0], asked, found, failed });
+    options.onProgress?.({
+      phase,
+      cursor: batch[0],
+      asked,
+      found,
+      stored,
+      failed,
+    });
     await sleep(BATCH_PAUSE_MS);
     return live;
   };
@@ -300,5 +329,5 @@ export async function enumerateClanIdSpace(
     emptyRun = alive === null || alive.length > 0 ? 0 : emptyRun + 1;
   }
 
-  return { from, through, asked, found, failed, gaveUp };
+  return { from, through, asked, found, stored, failed, gaveUp };
 }

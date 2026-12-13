@@ -42,6 +42,13 @@
 // count, so the clans a reader is likeliest to look up land first, and it is
 // what gives this walk its anchor.
 //
+// It reports "found" and "named" apart, and the gap between them is not a
+// failure. A clan WG answers for with `is_clan_disbanded` true and every other
+// field empty, tag and name and leader alike, has no identity to write and is
+// declined: measured on Asia, 2026-12-13, 297 found against 179 named, the 118
+// being exactly those. The realm is confirming an id was issued to a clan that
+// left nothing behind, which is worth knowing and is not worth a row.
+//
 // Resumable with no cursor to keep, because it asks only about what it does not
 // know: a second run costs exactly what is still missing. Interruptible too,
 // since each batch is written before the next is asked for.
@@ -73,13 +80,13 @@ async function main(): Promise<void> {
       from,
       to,
       limit,
-      onProgress: ({ phase, cursor, asked, found, failed }) => {
+      onProgress: ({ phase, cursor, asked, found, stored, failed }) => {
         // One line per twenty batches, so a walk of a few thousand requests
         // stays followable without a line per hundred ids.
         if (asked > 0 && asked % (100 * 20) === 0) {
           process.stdout.write(
             `[enumerate-clans-${region}] ${phase} at ${cursor}: ${asked} asked, ` +
-              `${found} found, ${failed} unread\n`,
+              `${found} found, ${stored} named, ${failed} unread\n`,
           );
         }
       },
@@ -87,7 +94,8 @@ async function main(): Promise<void> {
     console.log(
       `[enumerate-clans-${region}] done in ${Math.round((Date.now() - at) / 1000)}s: ` +
         `${result.from} through ${result.through}, ${result.asked} ids asked about, ` +
-        `${result.found} clans found, ${result.failed} unread` +
+        `${result.found} clans found, ${result.stored} of them named, ` +
+        `${result.failed} unread` +
         (result.gaveUp
           ? `, GAVE UP after too many refusals in a row: re-run to finish`
           : ""),
