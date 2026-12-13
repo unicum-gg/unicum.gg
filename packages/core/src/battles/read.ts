@@ -36,6 +36,7 @@ import {
 } from "@unicum.gg/core/battles/filters";
 import { getVehicleEncyclopedia } from "@unicum.gg/core/wargaming/wot/tanks/encyclopedia";
 import { getTankSlug } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
+import { getTankOrigins } from "@unicum.gg/core/wargaming/wot/tanks/based-on";
 import {
   minimapsByArena,
   type ArenaDrawing,
@@ -153,8 +154,10 @@ export type PlayerBattle = {
    * new formula. It is also the one number that says whether a row was any
    * good, which is most of the reason to read the list at all.
    *
-   * Null per metric when the vehicle has no expected values, which is what a
-   * brand new or withdrawn vehicle looks like.
+   * A vehicle with no expected values of its own is rated against those of
+   * the vehicle the client declares it was made from (a 7x7 copy against its
+   * original). Null per metric when neither has any, which is what a brand
+   * new or withdrawn vehicle looks like.
    */
   rating: Partial<Record<RatingMetric, number | null>>;
   /**
@@ -450,12 +453,14 @@ async function assembleBattles(
   // in any process that has drawn a vehicle. The expected values are global,
   // not per region, and cached the same way.
   if (rows.length === 0) return [];
-  const [book, wn8Expected, wnxExpected, minimaps] = await Promise.all([
+  const [book, wn8Expected, wnxExpected, minimaps, origins] = await Promise.all([
     getVehicleEncyclopedia(region),
     getWN8ExpectedValues(),
     getWNXExpectedValues(),
     minimapsByArena(region),
+    getTankOrigins(),
   ]);
+  const donors = ratingDonors(book, origins);
   const slugs = new Map<number, string | null>();
   for (const id of new Set(
     rows.flatMap((row) => (row.own ? vehicleTankIds(row.own) : [])),
@@ -487,7 +492,7 @@ async function assembleBattles(
       tank: namedTank(book[String(row.own.tank)], row.own.tank, slugs),
       ...lineupOf(row.own, book, slugs),
       own: withoutTanks(row.own),
-      rating: rateOne(row.own, row.winnerTeam, book, wn8Expected, wnxExpected),
+      rating: rateOne(row.own, row.winnerTeam, book, wn8Expected, wnxExpected, donors),
       ...(row.loadout
         ? {
             ...(row.loadout.opt_devices?.length
@@ -533,8 +538,17 @@ function rateOne(
   book: Record<string, VehicleMeta>,
   wn8Expected: Map<number, WN8Expected>,
   wnxExpected: Map<number, WNXExpected>,
+  donors: Map<number, number>,
 ): Partial<Record<RatingMetric, number | null>> {
-  const careers = battleCareers(own, winnerTeam === own.team);
+  // A vehicle the expected tables never list but the client declares as made
+  // from another (the 7x7 copies the tier XI Skirmishes field above all) is
+  // rated as that other one rather than left blank. Only where it has no
+  // expectations of its own: a vehicle that has them is judged by them.
+  const careers = battleCareers(own, winnerTeam === own.team).map((one) => {
+    if (wn8Expected.has(one.tank_id) || wnxExpected.has(one.tank_id)) return one;
+    const donor = donors.get(one.tank_id);
+    return donor === undefined ? one : { ...one, tank_id: donor };
+  });
   // No (tier, type) fallback: on a career it rescues a vehicle the expected
   // tables have not caught up with, and on a single battle it would quietly
   // rate one vehicle against another's expectations. A missing rating is the
@@ -555,6 +569,27 @@ function rateOne(
     [RatingMetric.Wn8]: wn8Finalize(wn8),
     [RatingMetric.Wnx]: wnxFinalize(wnx),
   };
+}
+
+/**
+ * Each vehicle's tank id mapped to the one the client declares it was made
+ * from (`based-on.json`, see `getTankOrigins`), for the donors the catalogue
+ * holds. Read from the client rather than guessed from the tag, for the
+ * reasons `getTankBasedOn` gives.
+ */
+function ratingDonors(
+  book: Record<string, VehicleMeta>,
+  origins: Record<string, string>,
+): Map<number, number> {
+  const byTag = new Map<string, number>();
+  for (const [id, meta] of Object.entries(book)) byTag.set(meta.tag, Number(id));
+  const donors = new Map<number, number>();
+  for (const [tag, from] of Object.entries(origins)) {
+    const id = byTag.get(tag);
+    const donor = byTag.get(from);
+    if (id !== undefined && donor !== undefined) donors.set(id, donor);
+  }
+  return donors;
 }
 
 /** The lineup field of a row, present only for a vehicle that had one. */
@@ -800,7 +835,7 @@ export async function battleDetail(
         .filter((id): id is number => Boolean(id)),
     ),
   ];
-  const [book, wn8Expected, wnxExpected, names, badges, minimaps] =
+  const [book, wn8Expected, wnxExpected, names, badges, minimaps, origins] =
     await Promise.all([
       getVehicleEncyclopedia(region),
       getWN8ExpectedValues(),
@@ -808,7 +843,9 @@ export async function battleDetail(
       nicknamesOf(region, accounts),
       resolvePlayerBadges(region, accounts),
       minimapsByArena(region),
+      getTankOrigins(),
     ]);
+  const donors = ratingDonors(book, origins);
   // Read whatever a recording of this battle was able to say about what was
   // fitted. Decoded once when the file arrived, not here: this is a plain
   // lookup on the same partition key the battle itself was found by.
@@ -851,7 +888,7 @@ export async function battleDetail(
       // reader handle a type it has no use for.
       own: withoutMedals(vehicle),
       ...(vehicle.medals?.length ? { medals: vehicle.medals } : {}),
-      rating: rateOne(vehicle, battle.winnerTeam, book, wn8Expected, wnxExpected),
+      rating: rateOne(vehicle, battle.winnerTeam, book, wn8Expected, wnxExpected, donors),
       ...(fitted.get(vehicle.id)?.length
         ? { loadouts: fitted.get(vehicle.id) }
         : {}),
