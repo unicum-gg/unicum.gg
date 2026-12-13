@@ -23,7 +23,7 @@ function collectClanIds(data: PlayerClanHistoryFull): number[] {
  * and enqueue every clan they have ever been in. Fire-and-forget.
  * Skips if a cached history already exists (player page visit covered it).
  *
- * Gated on `PlayerSweep` rather than on `Players`, and the gate lives here
+ * Gated on `PlayerPortalSweep` rather than on `Players`, and the gate lives here
  * rather than at the call site so no later caller can forget it: this fires
  * once per account the snapshot path has never seen, which during a realm's
  * bring-up is every account it touches, and it is one unpaced Wargaming call
@@ -36,12 +36,19 @@ function collectClanIds(data: PlayerClanHistoryFull): number[] {
  * load path reads the same history from Wargaming when it finds none stored,
  * so a page view fills it in. What this adds is the warming, which is worth
  * having wherever the budget is not the binding constraint.
+ *
+ * The PORTAL half of the sweep, which is why it is no longer the same flag as
+ * the snapshot pipeline that calls it: `accountClanHistory` goes through
+ * `portal/wot/clans`, so each of these fires into the bucket the clan rotation
+ * drains from, while the pipeline above it spends the documented-API one. The
+ * early return here is therefore exactly what lets a realm fill its accounts
+ * without touching its rotation's second.
  */
 export function discoverFromClanHistoryBackground(
   region: Region,
   accountId: number,
 ): void {
-  if (!regionHas(region, RegionCapability.PlayerSweep)) return;
+  if (!regionHas(region, RegionCapability.PlayerPortalSweep)) return;
   void (async () => {
     try {
       const cached = await getStoredPlayerClanHistory(region, accountId);

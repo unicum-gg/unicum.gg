@@ -78,13 +78,19 @@ export enum RegionCapability {
    * player PAGE is a read of our own tables plus, at worst, one refresh of the
    * account somebody just looked up, and the boards, distributions, coverage
    * trends and percentiles built on it are SQL over what we already hold. The
-   * SWEEP is the four jobs that read accounts nobody asked for: the snapshot
-   * pipeline, the weekly discovery walk, the clan-history spider that fires
-   * once per never-before-seen account, and the marks refresh past the board's
-   * own published depth. On a realm with a key of its own the distinction buys
-   * nothing, since the budget covers both, and the two lists are identical
-   * there. On a realm reading through a credential measured in one request a
-   * second it is the whole question.
+   * SWEEP is the jobs that read accounts nobody asked for. On a realm with a
+   * key of its own the distinction buys nothing, since the budget covers both,
+   * and the two lists are identical there. On a realm reading through a
+   * credential measured in one request a second it is the whole question.
+   *
+   * This member is the DOCUMENTED-API half of that sweep: the snapshot
+   * pipeline, which reads `account/info`, `tanks/stats`, `account/wtr` and the
+   * medal cabinet. `PlayerPortalSweep` below is the other half, and the two are
+   * apart because they are charged to different buckets. Keeping them under one
+   * flag is what made the 2026-12-10 attempt unreadable: it turned on a
+   * consumer of a bucket that was empty and three consumers of the bucket the
+   * clan rotation lives on, at the same instant, and the failure was then
+   * attributed to the pipeline.
    *
    * Measured on China over twenty minutes of worker log, 2026-12-02: 1,015
    * quota refusals, 482 of them the spider and 459 the pipeline, against 74
@@ -111,6 +117,33 @@ export enum RegionCapability {
    * out is, which is budget rather than a threshold.
    */
   PlayerSweep = "player-sweep",
+  /**
+   * The half of the sweep that reads the player base through the CLAN PORTAL:
+   * the marks refresh past the board's published depth, the clan-history spider
+   * that fires once per never-before-seen account, and the weekly discovery
+   * walk over clan rosters.
+   *
+   * Apart from `PlayerSweep` because of which bucket each one spends, which was
+   * traced call by call on 2026-12-13 rather than assumed. The transport keys a
+   * limiter pool per host family (`RateLimit` in the SDK): `wgFetch` takes the
+   * documented-API bucket and `portalFetch` the portal one, and nothing in
+   * between. So the snapshot pipeline is entirely on the documented API, while
+   * these three go through `portal/wot/{profile,clans}` and therefore share
+   * their second with `clans.members` and `clans.events`, which ARE the clan
+   * rotation.
+   *
+   * That is the whole reason the 12-10 reversal was misread. Measured on China
+   * that night across both of its egress lanes: the portal bucket was carrying
+   * 0.7 of its 2 rps and the documented-API bucket 0.0 of 2. The pipeline, the
+   * one job that would fill a realm's empty accounts, was never the thing
+   * competing with the drain; the marks refresh and the spider were, one bucket
+   * over, and they are gated here.
+   *
+   * On a realm whose budget covers everything this is identical to
+   * `PlayerSweep` and costs nothing to carry, which is why `EVERYTHING` picks
+   * it up with no entry of its own.
+   */
+  PlayerPortalSweep = "player-portal-sweep",
 }
 
 const EVERYTHING = Object.freeze(
@@ -166,7 +199,28 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       RegionCapability.Stronghold,
       RegionCapability.Tournaments,
       RegionCapability.Login,
-      // And still not `PlayerSweep`. It was switched on here on 2026-12-10,
+      RegionCapability.PlayerSweep,
+      // `PlayerSweep` as of 2026-12-13, and still NOT `PlayerPortalSweep`,
+      // which is the whole point of those two being apart: what follows is the
+      // record of the attempt that conflated them.
+      //
+      // The realm holds 748,631 accounts, more than North America's 367,352 and
+      // Asia's 269,630 together, because its clan catalogue is the only
+      // enumerated one and its rosters are complete. It holds a battle count for
+      // 13,389 of them, 1.8%, against 92 to 96% on the other three. Nothing had
+      // landed since the ninety minutes below: 1,555 snapshots on 12-10, then 0,
+      // 0 and 2 a day, those two being page views.
+      //
+      // What unblocked it was tracing which bucket each job spends rather than
+      // reasoning about it (see `PlayerPortalSweep`). The pipeline is on the
+      // documented API, measured at 0.0 of this realm's 2 rps; the marks refresh
+      // and the clan-history spider are on the portal, which carries 0.7 of 2
+      // and which `clans.members` and `clans.events` need. The pipeline was
+      // never the drain's competitor. The two it shares with the rotation at
+      // all are `clans/info` and the global map, about 0.4 rps of the
+      // documented-API bucket.
+      //
+      // The first sweep was switched on here on 2026-12-10,
       // the clan list having landed (roster gap 0 of 32,302 against 9,198 five
       // days earlier, the rotation closing its 24h cycle with a minute to
       // spare), and taken back out ninety minutes later. That condition is
@@ -212,14 +266,16 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       // only pick what is past 24h, so a second lane reads as headroom instead
       // of throughput the moment the rotation is level.
       //
-      // That the sweep can come back does NOT follow, for two reasons this
-      // measurement cannot reach. The sweep is the documented-API half, which
-      // never came near its own ceiling during the drain (two batches a tick is
-      // 0.32 rps even at the doubled rate), so whether THAT ceiling is per-IP
-      // or a property of the shared key is still unmeasured. And the 12-10
-      // failure was a shape rather than a scale: a continuous greedy consumer
-      // holding a bucket a bursty one needs starves it at any size, so what
-      // settles it is a lane the crons do not share, not a second one they do.
+      // That the sweep could come back did not follow from that lane, and the
+      // two reasons given then were half right. Whether the documented-API
+      // ceiling is per-IP or a property of the shared key is STILL unmeasured,
+      // and that is the risk this carries knowingly. But the other reason was
+      // wrong in a way worth keeping: it said the 12-10 failure was a shape
+      // rather than a scale, a continuous greedy consumer starving a bursty one
+      // at any size, so only a lane the crons do not share would settle it.
+      // That is true of two consumers of ONE bucket and the three jobs were
+      // never in one bucket. Separating them by bucket is what a second lane
+      // could not do and what `PlayerPortalSweep` does.
       //
       // What the interruption COST took three tries to get right, and the two
       // wrong answers failed the same way: both read ONE hour's surplus as a

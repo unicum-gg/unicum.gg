@@ -48,10 +48,12 @@ export function startDiscoveryCron(): void {
 }
 
 async function runDiscoveryAllRegions(): Promise<void> {
-  // `PlayerSweep` rather than `Players`: this walks clan rosters to find
+  // `PlayerPortalSweep` rather than `Players`: this walks clan rosters to find
   // accounts nobody has asked for, which is the definition of the sweep and
-  // not of serving a profile.
-  for (const region of regionsWith(RegionCapability.PlayerSweep)) {
+  // not of serving a profile. The portal half of it, since a roster is read
+  // through `portal/wot/clans` and so off the same second the clan rotation
+  // drains from, where the snapshot pipeline spends the documented-API bucket.
+  for (const region of regionsWith(RegionCapability.PlayerPortalSweep)) {
     try {
       await discoverTopClanPlayers(region, TOP_N);
     } catch (err) {

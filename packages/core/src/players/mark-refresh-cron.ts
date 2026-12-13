@@ -25,7 +25,7 @@ const SCHEDULE = "4-59/15 * * * *";
 const PER_PASS = 120;
 
 export function startMarksRefreshCron(): void {
-  // `PlayerSweep` rather than `REGIONS`, which is what this looped over since
+  // `PlayerPortalSweep` rather than `REGIONS`, which is what this looped over since
   // it was written and is the one thing the capability system exists to stop:
   // past the board's own published depth this reads accounts whose marks have
   // never been looked at, which is the sweep by definition, and it reads them
@@ -38,7 +38,14 @@ export function startMarksRefreshCron(): void {
   // bound by that same portal, had 30,276 clans queued and was managing 42 an
   // hour. On a realm with a key of its own the two lists are identical and
   // nothing changes.
-  for (const region of regionsWith(RegionCapability.PlayerSweep)) {
+  //
+  // The PORTAL half of the sweep specifically, which is the distinction that
+  // took until 2026-12-13 to draw: this reads `portal/wot/profile`, so its
+  // second is the one `clans.members` and `clans.events` need, where the
+  // snapshot pipeline spends a different bucket entirely. Gated under one flag
+  // with the pipeline, a realm could not run the job that fills its accounts
+  // without also running the three that starve its clan rotation.
+  for (const region of regionsWith(RegionCapability.PlayerPortalSweep)) {
     const name = `marks-refresh-cron-${region}`;
     if (scheduleCron(name, SCHEDULE, () => refreshStaleMarks(region))) {
       console.log(`[${name}] scheduled (${SCHEDULE})`);
