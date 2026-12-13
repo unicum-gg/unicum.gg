@@ -67,10 +67,18 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
       continue;
     }
     const description = [def.description, def.details].filter(Boolean).join(". ").slice(0, 900);
+    const known = Object.keys((def.inputSchema as JSONSchema7).properties ?? {});
     tools[def.name] = tool({
       description,
       inputSchema: jsonSchema<Record<string, unknown>>(def.inputSchema as JSONSchema7),
       execute: async (args) => {
+        // An argument the endpoint does not take would be dropped from the
+        // URL in silence, and the model would read an unfiltered answer as a
+        // filtered one (a `languages` it invented returned the whole board).
+        const unknown = Object.keys(args ?? {}).filter((key) => !known.includes(key));
+        if (unknown.length) {
+          return `Unknown parameter(s): ${unknown.join(", ")}. Nothing was read. This tool takes: ${known.join(", ")}.`;
+        }
         const apiPath = buildApiPath(path, args ?? {});
         try {
           const res = await fetch(`${apiBase()}${apiPath}`, {

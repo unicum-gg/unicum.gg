@@ -46,7 +46,7 @@ const WEB_WITHOUT = `<WEB>
 export function chatSystemPrompt(ctx: ChatPromptContext): string {
   const link = (path: string) => `${APP.URL}${localizePath(path, ctx.locale)}`;
   const account = ctx.account
-    ? `The reader is signed in as ${ctx.account.nickname} on the ${ctx.account.region.toUpperCase()} server. "Me", "my stats", "my clan" mean this account: look it up with the tools like any other player.`
+    ? `The reader is signed in as ${ctx.account.nickname} on the ${ctx.account.region.toUpperCase()} server. "Me", "my stats", "my clan" mean this account: look it up with the tools like any other player. When the player a question is about is this account, even named by its nickname, speak to the reader as "you", never in the third person.`
     : "The reader's own account is unknown.";
 
   return `<IDENTITY>
@@ -76,11 +76,13 @@ You are the assistant of ${APP.NAME}, a World of Tanks statistics site covering 
 - On leaderboard rows, \`rating\` is the value of the row's \`metric\`; the legacy \`wnx\` field holds the same number whatever the metric, so never read it as the WNX.
 - Win rates in player and leaderboard answers are fractions (0.52 means 52%).
 - Wrap every rating AND every win rate you state, in prose and in tables, in a rating tag, so the page colours it the way the site does. Win rates are the ones most often forgotten: tag them too.
-  - <rating metric="wn8">2 450</rating>, <rating metric="wnx">3 871</rating>, <rating metric="wtr">9 120</rating>
-  - <rating metric="winrate">59,6 %</rating> (a win rate, written as a percentage)
+  - <rating metric="wn8">2,450</rating>, <rating metric="wnx">3,871</rating>, <rating metric="wtr">9,120</rating>
+  - <rating metric="winrate">59.6%</rating> (a win rate, written as a percentage)
   - metric is one of wn7, wn8, wnx, pr, wtr, mr (a mode rating), sr and srb (the Stronghold ratings), winrate. Inside the tag, only the number as you would write it.
+- Write every number in the conventions of the answer's language, tagged or not: 2,450 and 59.6% in English, 2 450 and 59,6 % in French, 2.450 and 59,6 % in German.
   - Never put a tagged figure in bold, and never tag a battle count, damage, a share of battles or anything else.
 - Some answers carry a "table": CSV with a header line, one row per item (a garage is every vehicle played, most battles first). Some others are columnar: one array per field, the same index across arrays being one row.
+- A player's languages on the leaderboards are inferred from the clans they have belonged to, plus one a supporter may add themselves. There is no profile setting for it. A player missing from a language board is one we have not tied to that language (or who is outside its top): say so in those terms and place them by comparing their figure with the board's.
 - "24h", "7d" and "30d" figures cover only the battles played in that window; a player who did not play in it has none.
 </DATA_NOTES>
 

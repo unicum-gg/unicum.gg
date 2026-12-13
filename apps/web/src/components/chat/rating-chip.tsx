@@ -33,13 +33,14 @@ const BANDS: Record<string, (value: number) => RatingColor> = {
 };
 
 /** The number in a figure as the model wrote it, in any locale's way:
- * "2 450", "2,450", "56,3 %". */
+ * "2 450", "2,450", "2.450", "56,3 %". */
 function parse(text: string): number | null {
   const cleaned = text.replace(/[\s\u00a0\u202f%]/g, "");
-  // A comma followed by exactly three digits and no dot is a thousands
-  // separator; any other comma is a decimal one.
-  const normal = /^\d{1,3}(,\d{3})+$/.test(cleaned)
-    ? cleaned.replaceAll(",", "")
+  // Groups of exactly three digits behind a single kind of separator are
+  // thousands ("2,450" in English, "2.450" in German): no rating or win rate
+  // is written to three decimals. Otherwise a comma is a decimal one.
+  const normal = /^[1-9]\d{0,2}([,.])\d{3}(\1\d{3})*$/.test(cleaned)
+    ? cleaned.replace(/[,.]/g, "")
     : cleaned.replace(/,/g, ".").replace(/\.(?=.*\.)/g, "");
   const value = Number.parseFloat(normal);
   return Number.isFinite(value) ? value : null;
