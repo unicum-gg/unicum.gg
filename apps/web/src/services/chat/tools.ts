@@ -1,9 +1,10 @@
-import { jsonSchema, tool, type JSONSchema7, type ToolSet } from "ai";
+import { jsonSchema, tool, type ToolSet } from "ai";
 import type { Locale } from "@/lib/translations";
 import { chatWebTools } from "@unicum.gg/core/chat/web";
 import { markdownPath } from "@/lib/markdown-url";
 import { TOOL_DEFS, buildApiPath } from "@/services/mcp/tools";
 import { shapeToolOutput } from "./shape";
+import { apiToolInputSchema } from "./tool-input";
 
 /**
  * The public API endpoints the chat's model may call, by OpenAPI path.
@@ -53,6 +54,20 @@ function apiBase(): string {
 const TOOL_TIMEOUT_MS = 20_000;
 
 /**
+ * A request bounded by the timeout and by the answer's own abort signal, so a
+ * tool stops with the answer it serves. A request that never answered is
+ * thrown with `failure` leading the reason, for the model to read as an error.
+ */
+async function fetchOrThrow(url: string, signal: AbortSignal | undefined, failure: string): Promise<Response> {
+  const timeout = AbortSignal.timeout(TOOL_TIMEOUT_MS);
+  try {
+    return await fetch(url, { cache: "no-store", signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
+  } catch (err) {
+    throw new Error(`${failure} (${err instanceof Error ? err.message : String(err)}).`);
+  }
+}
+
+/**
  * The chat's tools, bound to the reader's language (some answers carry game
  * keys the catalogue names in it, see `shapeToolOutput`).
  */
@@ -67,34 +82,23 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
       continue;
     }
     const description = [def.description, def.details].filter(Boolean).join(". ").slice(0, 900);
-    const known = Object.keys((def.inputSchema as JSONSchema7).properties ?? {});
+    // A board is ranked, so its rows are numbered from the offset asked for.
+    const ranked = path.endsWith("/top");
     tools[def.name] = tool({
       description,
-      inputSchema: jsonSchema<Record<string, unknown>>(def.inputSchema as JSONSchema7),
-      execute: async (args) => {
-        // An argument the endpoint does not take, or a value it does not
-        // accept, is ignored by the API in silence, and the model then reads
-        // an unfiltered answer as a filtered one (`languages: ["fi"]`, a
-        // "true"/"false" flag handed a list of codes, returned the whole
-        // board). So nothing is read until every argument fits the schema.
-        const unknown = Object.keys(args ?? {}).filter((key) => !known.includes(key));
-        if (unknown.length) {
-          return `Unknown parameter(s): ${unknown.join(", ")}. Nothing was read. This tool takes: ${known.join(", ")}.`;
-        }
-        const invalid = invalidArguments(def.inputSchema.properties, args ?? {});
-        if (invalid.length) return `${invalid.join(" ")} Nothing was read.`;
-        const apiPath = buildApiPath(path, args ?? {});
-        try {
-          const res = await fetch(`${apiBase()}${apiPath}`, {
-            cache: "no-store",
-            signal: AbortSignal.timeout(TOOL_TIMEOUT_MS),
-          });
-          const text = await res.text();
-          if (!res.ok) return `HTTP ${res.status}: ${text.slice(0, 300)}`;
-          return await shapeToolOutput(path, text, locale);
-        } catch (err) {
-          return `The call failed (${err instanceof Error ? err.message : String(err)}). Say the data could not be read rather than guessing.`;
-        }
+      inputSchema: apiToolInputSchema(def.inputSchema),
+      // A failure is thrown rather than returned: the SDK hands it to the
+      // model as an error, not as a result to read figures from, and the page
+      // marks the call as failed.
+      execute: async (args, { abortSignal }) => {
+        const res = await fetchOrThrow(
+          `${apiBase()}${buildApiPath(path, args)}`,
+          abortSignal,
+          "The call failed. Say the data could not be read rather than guessing",
+        );
+        const text = await res.text();
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
+        return shapeToolOutput(path, text, locale, ranked ? { rankFrom: Number(args.offset ?? 0) + 1 } : {});
       },
     });
   }
@@ -103,34 +107,6 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
   // whose usage pays for each search.
   if (opts.web) Object.assign(tools, chatWebTools());
   return tools;
-}
-
-type ParamSchema = { type?: string; enum?: unknown[]; minimum?: number };
-
-/** One sentence per argument whose value the parameter's schema refuses. */
-function invalidArguments(properties: Record<string, unknown>, args: Record<string, unknown>): string[] {
-  const problems: string[] = [];
-  for (const [key, value] of Object.entries(args)) {
-    if (value == null) continue;
-    const schema = (properties[key] ?? {}) as ParamSchema;
-    const text = String(value);
-    if (schema.enum && !schema.enum.map(String).includes(text)) {
-      problems.push(`\`${key}\` takes one of ${schema.enum.map((v) => JSON.stringify(String(v))).join(", ")}, not ${JSON.stringify(value)}.`);
-      continue;
-    }
-    if (schema.type === "integer" || schema.type === "number") {
-      const n = Number(text);
-      const integer = schema.type === "integer";
-      if (!Number.isFinite(n) || (integer && !Number.isInteger(n))) {
-        problems.push(`\`${key}\` takes ${integer ? "an integer" : "a number"}, not ${JSON.stringify(value)}.`);
-      } else if (schema.minimum != null && n < schema.minimum) {
-        problems.push(`\`${key}\` is at least ${schema.minimum}.`);
-      }
-    } else if (typeof value === "object") {
-      problems.push(`\`${key}\` takes a single value, not ${JSON.stringify(value)}.`);
-    }
-  }
-  return problems;
 }
 
 /** Longest Markdown chunk one `read_page` call returns. */
@@ -165,16 +141,10 @@ function siteTools(): ToolSet {
       description:
         "The site's index (llms.txt): every section of unicum.gg and what it covers, with page paths. Read it to find which page holds something the API tools do not answer.",
       inputSchema: jsonSchema<Record<string, never>>({ type: "object", properties: {} }),
-      execute: async () => {
-        try {
-          const res = await fetch(`${siteBase()}/llms.txt`, {
-            cache: "no-store",
-            signal: AbortSignal.timeout(TOOL_TIMEOUT_MS),
-          });
-          return res.ok ? await res.text() : `HTTP ${res.status}`;
-        } catch (err) {
-          return `The index could not be read (${err instanceof Error ? err.message : String(err)}).`;
-        }
+      execute: async (_input, { abortSignal }) => {
+        const res = await fetchOrThrow(`${siteBase()}/llms.txt`, abortSignal, "The index could not be read");
+        if (!res.ok) throw new Error(`HTTP ${res.status}: the index could not be read.`);
+        return res.text();
       },
     }),
     read_page: tool({
@@ -188,25 +158,18 @@ function siteTools(): ToolSet {
         },
         required: ["path"],
       }),
-      execute: async ({ path: raw, offset }) => {
+      execute: async ({ path: raw, offset }, { abortSignal }) => {
         const path = sitePath(raw);
-        if (!path) return "Only paths of unicum.gg pages can be read, starting with /.";
-        try {
-          const res = await fetch(`${siteBase()}${markdownPath(path)}`, {
-            cache: "no-store",
-            signal: AbortSignal.timeout(TOOL_TIMEOUT_MS),
-          });
-          if (!res.ok) return `HTTP ${res.status}: no page at ${path}.`;
-          const text = await res.text();
-          const from = Math.max(0, Math.floor(offset ?? 0));
-          const chunk = text.slice(from, from + PAGE_CHUNK);
-          const more = from + PAGE_CHUNK < text.length;
-          return more
-            ? `${chunk}\n\n[page continues: ${text.length - from - PAGE_CHUNK} more characters, call read_page with offset ${from + PAGE_CHUNK}]`
-            : chunk;
-        } catch (err) {
-          return `The page could not be read (${err instanceof Error ? err.message : String(err)}).`;
-        }
+        if (!path) throw new Error("Only paths of unicum.gg pages can be read, starting with /.");
+        const res = await fetchOrThrow(`${siteBase()}${markdownPath(path)}`, abortSignal, "The page could not be read");
+        if (!res.ok) throw new Error(`HTTP ${res.status}: no page at ${path}.`);
+        const text = await res.text();
+        const from = Math.max(0, Math.floor(offset ?? 0));
+        const chunk = text.slice(from, from + PAGE_CHUNK);
+        const more = from + PAGE_CHUNK < text.length;
+        return more
+          ? `${chunk}\n\n[page continues: ${text.length - from - PAGE_CHUNK} more characters, call read_page with offset ${from + PAGE_CHUNK}]`
+          : chunk;
       },
     }),
   };

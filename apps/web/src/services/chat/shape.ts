@@ -31,7 +31,81 @@ const MAX_TABLE_CHARS = 26_000;
 
 /** Columns a columnar answer drops: ids, prices, labels for the page. Every
  * other column is a figure a question can be about. */
-const TABLE_DROP = /^(tankId|slug|shortName|tag|role|isPremium|isReward|owned|moePercent|buyGold|buyCredits|researchXp|avgXp|accountId|clanId)$/;
+const TABLE_DROP = /^(tankId|slug|shortName|tag|role|isPremium|isReward|owned|moePercent|buyGold|buyCredits|researchXp|avgXp|accountId|clanId|account_id|clan_id)$/;
+
+/** A table cell: numbers rounded to what a reader would quote (a rating to
+ * the unit, a rate to three decimals), lists joined, text quoted when it
+ * holds the separator. */
+function cell(v: unknown): string {
+  if (v === null || v === undefined) return "";
+  if (typeof v === "number") return String(Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 1000) / 1000);
+  if (Array.isArray(v)) return v.map(cell).join("|");
+  const s = typeof v === "object" ? JSON.stringify(v) : String(v);
+  return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+}
+
+/** The lines of a CSV table, cut at the row where it would pass the room it
+ * may take, with the count of rows left out. */
+function csv(columns: [string, unknown[]][], rows: number[], omittedHint: string): string {
+  const lines = [columns.map(([key]) => key).join(",")];
+  let size = lines[0].length;
+  let shown = 0;
+  for (const i of rows.slice(0, MAX_TABLE_ROWS)) {
+    const line = columns.map(([, v]) => cell(v[i])).join(",");
+    if (size + line.length + 1 > MAX_TABLE_CHARS) break;
+    lines.push(line);
+    size += line.length + 1;
+    shown += 1;
+  }
+  if (rows.length > shown) lines.push(`[${rows.length - shown} more rows omitted${omittedHint}]`);
+  return lines.join("\n");
+}
+
+/** Where a table's rows are numbered from, for the boards: the rank of the
+ * first row is the offset it was asked from, plus one. */
+export type TableContext = { rankFrom?: number };
+
+/**
+ * A list of records (one object per row, as the leaderboards and searches
+ * send) as a CSV table, every row it has room for, in the order given.
+ *
+ * Shortening it to thirty records, as `compact` does any other array, handed
+ * the model the top thirty of a 316-player language board: to place one
+ * player it had to page through the rest with `offset`, four calls where one
+ * had already read the whole board. Columns that say nothing per row are
+ * taken out: a value every row shares is said once beside the table, and a
+ * column repeating another one (the boards send `rating` beside the metric's
+ * own column) is dropped.
+ */
+function recordTable(
+  value: unknown[],
+  context: TableContext,
+): { table: string; shared: Record<string, unknown> } | null {
+  if (value.length <= MAX_ARRAY) return null;
+  if (!value.every((v) => v && typeof v === "object" && !Array.isArray(v))) return null;
+  const records = value as Record<string, unknown>[];
+  const keys = [...new Set(records.flatMap((r) => Object.keys(r)))].filter(
+    (key) => !DECORATIVE.test(key) && !TABLE_DROP.test(key),
+  );
+  const shared: Record<string, unknown> = {};
+  const columns: [string, unknown[]][] = [];
+  for (const key of keys) {
+    const values = records.map((r) => r[key]);
+    const first = JSON.stringify(values[0]);
+    if (values.every((v) => JSON.stringify(v) === first)) {
+      if (values[0] !== undefined && values[0] !== null) shared[key] = values[0];
+      continue;
+    }
+    if (columns.some(([, other]) => other.every((v, i) => v === values[i]))) continue;
+    columns.push([key, values]);
+  }
+  const rows = records.map((_, i) => i);
+  if (context.rankFrom !== undefined) {
+    columns.unshift(["rank", rows.map((i) => (context.rankFrom ?? 1) + i)]);
+  }
+  const next = context.rankFrom !== undefined ? ": call again with a larger offset to read on" : "";
+  return { table: csv(columns, rows, next), shared };
+}
 
 /**
  * A columnar answer (one array per field, the same index being one row, as the
@@ -54,23 +128,20 @@ function columnarTable(value: Record<string, unknown>): { table: string; rest: R
   const battles = kept.find(([key]) => key === "battles")?.[1] as number[] | undefined;
   let rows = Array.from({ length }, (_, i) => i);
   if (battles) rows = rows.filter((i) => (battles[i] ?? 0) > 0).sort((a, b) => (battles[b] ?? 0) - (battles[a] ?? 0));
-  const cell = (v: unknown) => {
-    if (v === null || v === undefined) return "";
-    if (typeof v === "number") return String(Math.round(v * 1000) / 1000);
-    const s = String(v);
-    return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
-  };
-  const lines = [kept.map(([key]) => key).join(",")];
-  for (const i of rows.slice(0, MAX_TABLE_ROWS)) lines.push(kept.map(([, v]) => cell(v[i])).join(","));
-  if (rows.length > MAX_TABLE_ROWS) lines.push(`[${rows.length - MAX_TABLE_ROWS} more rows omitted]`);
   const rest: Record<string, unknown> = {};
   for (const [key, v] of Object.entries(value)) if (!Array.isArray(v)) rest[key] = v;
-  return { table: lines.join("\n"), rest };
+  return { table: csv(kept, rows, ""), rest };
 }
 
-function compact(value: unknown, depth = 0): unknown {
+function compact(value: unknown, context: TableContext, depth = 0): unknown {
   if (Array.isArray(value)) {
-    const head = value.slice(0, MAX_ARRAY).map((v) => compact(v, depth + 1));
+    const records = recordTable(value, context);
+    if (records) {
+      return Object.keys(records.shared).length
+        ? { table: records.table, every_row: compact(records.shared, context, depth + 1) }
+        : { table: records.table };
+    }
+    const head = value.slice(0, MAX_ARRAY).map((v) => compact(v, context, depth + 1));
     return value.length > MAX_ARRAY
       ? [...head, `[${value.length - MAX_ARRAY} more items omitted]`]
       : head;
@@ -80,14 +151,14 @@ function compact(value: unknown, depth = 0): unknown {
     if (table) {
       return {
         table: table.table,
-        ...(compact(table.rest, depth + 1) as Record<string, unknown>),
+        ...(compact(table.rest, context, depth + 1) as Record<string, unknown>),
       };
     }
     const out: Record<string, unknown> = {};
     for (const [key, v] of Object.entries(value)) {
       if (DECORATIVE.test(key)) continue;
       if (v === null || v === undefined) continue;
-      out[key] = compact(v, depth + 1);
+      out[key] = compact(v, context, depth + 1);
     }
     return out;
   }
@@ -119,7 +190,12 @@ async function nameLoadoutItems(json: unknown, locale: Locale): Promise<unknown>
   return walk(json);
 }
 
-export async function shapeToolOutput(path: string, text: string, locale: Locale): Promise<string> {
+export async function shapeToolOutput(
+  path: string,
+  text: string,
+  locale: Locale,
+  context: TableContext = {},
+): Promise<string> {
   let json: unknown;
   try {
     json = JSON.parse(text);
@@ -134,9 +210,9 @@ export async function shapeToolOutput(path: string, text: string, locale: Locale
   if (path === "/{region}/tanks/{slug}/loadouts") {
     json = await nameLoadoutItems(json, locale);
   }
-  const out = JSON.stringify(compact(json));
+  const out = JSON.stringify(compact(json, context));
   // A table is already reduced to what a question needs, so it gets more room.
-  const max = out.includes('"table":') ? MAX_TABLE_CHARS : MAX_CHARS;
+  const max = out.includes('"table":') ? MAX_TABLE_CHARS + MAX_CHARS : MAX_CHARS;
   return out.length > max
     ? `${out.slice(0, max)}…[answer cut at ${max} of ${out.length} characters: ask a narrower question or a more specific endpoint]`
     : out;
