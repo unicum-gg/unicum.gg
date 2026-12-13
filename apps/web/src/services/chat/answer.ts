@@ -5,6 +5,7 @@ import {
   stepCountIs,
   type ModelMessage,
   streamText,
+  type StepResult,
   type StopCondition,
   type ToolSet,
   type UIMessage,
@@ -33,6 +34,13 @@ import { benchFreeModel, type ResolvedChatModel } from "@unicum.gg/core/chat/mod
 import { postChatExchange } from "@unicum.gg/core/chat/discord-log";
 import type { BillingMeter } from "@unicum.gg/core/chat/provider";
 import { recordChatUsage, releaseChatLock } from "@unicum.gg/core/chat/usage";
+
+/** Added to the system prompt on an answer's last step, which runs without
+ * tools: the model is told why, so it writes with what it has rather than
+ * apologising for a call it cannot make. */
+const FINAL_STEP_NOTE = `<LAST_STEP>
+No more tool calls are possible for this answer. Write the final answer now from the tool results above. If they do not settle the question, give what they do show and say plainly what is missing, in one sentence.
+</LAST_STEP>`;
 
 /** What the chat's answers carry beside their text, for the page to show. */
 export type ChatMessageMetadata = { tier?: ChatTier; model?: string; feedback?: string };
@@ -152,21 +160,30 @@ export function streamAnswer(opts: AnswerOptions): Response {
     }
   };
 
-  // A supporter's answer stops before any step its remaining credit could not
-  // cover at list price. The free tier is bounded by its quota instead, and by
-  // the step cap like everyone.
-  const withinCredit: StopCondition<ToolSet> = ({ steps }) => {
-    if (opts.tier !== ChatTier.Supporter) return false;
+  // Whether the credit left covers `count` more steps after `steps`, each at
+  // the next step's worst case (an upper bound for the later ones too, since
+  // a step's input only grows by what the step before added). The free tier
+  // is bounded by its quota instead, and by the step cap.
+  const creditCovers = (steps: readonly StepResult<ToolSet>[], count: number): boolean => {
+    if (opts.tier !== ChatTier.Supporter) return true;
     const last = steps.at(-1);
-    if (!last) return false;
+    if (!last) return true;
     const spent = steps.reduce((n, s) => n + listPriceMicros(model, s.usage, webSearchesOf([s])), 0);
     const toolResultChars = JSON.stringify(last.toolResults ?? []).length;
     const next = stepWorstCaseMicros(
       model,
       nextStepInputUpper({ ...last.usage, toolResultChars }),
     );
-    return spent + next > opts.creditMicros;
+    return spent + next * count <= opts.creditMicros;
   };
+  const withinCredit: StopCondition<ToolSet> = ({ steps }) => !creditCovers(steps, 1);
+
+  // The step that will be the answer's last (the cap, or the credit running
+  // out after it) may not call a tool, or it ends on a call nobody reads and
+  // the reader gets nothing: a free model hunting a player through a
+  // leaderboard spent all six steps on calls and wrote no text at all.
+  const isFinalStep = (stepNumber: number, steps: readonly StepResult<ToolSet>[]): boolean =>
+    stepNumber >= CHAT_MAX_STEPS - 1 || !creditCovers(steps, 2);
 
   const result = streamText({
     model: opts.resolved.model,
@@ -180,6 +197,19 @@ export function streamAnswer(opts: AnswerOptions): Response {
     // is switched off, which also halves what an answer costs.
     providerOptions: { anthropic: { thinking: { type: "disabled" } } },
     stopWhen: [stepCountIs(CHAT_MAX_STEPS), withinCredit],
+    // How the tools are taken away differs by route. Claude refuses a history
+    // holding tool calls once no tool is declared, and honours `none`; the
+    // free models answer `none` with a 400 ("only auto is supported") and are
+    // fine with no tools at all.
+    prepareStep: ({ stepNumber, steps }) =>
+      isFinalStep(stepNumber, steps)
+        ? {
+            ...(opts.tier === ChatTier.Supporter
+              ? { toolChoice: "none" as const }
+              : { activeTools: [] }),
+            system: `${opts.system}\n\n${FINAL_STEP_NOTE}`,
+          }
+        : {},
     onFinish: ({ totalUsage, steps }) =>
       settle(
         {
