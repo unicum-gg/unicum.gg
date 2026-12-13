@@ -176,7 +176,7 @@ export function BattlesCatalog({
         />
       </PanelHeader>
       {facets ? (
-        <PanelContent className="border-fd-border border-t">
+        <PanelContent>
           <BattleFilters
             facets={facets}
             filter={filter}
