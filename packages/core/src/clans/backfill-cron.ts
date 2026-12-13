@@ -1,7 +1,13 @@
-import { and, asc, count, eq, isNull, lt, or, sql } from "drizzle-orm";
+import { and, asc, count, eq, sql } from "drizzle-orm";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
-import { clansByRegion, RegionCapability, regionsWith } from "@unicum.gg/shared";
+import {
+  CLAN_BUCKETS_BY_SIZE,
+  CLAN_CADENCE_MS,
+  clansByRegion,
+  RegionCapability,
+  regionsWith,
+} from "@unicum.gg/shared";
 import { type Region } from "@unicum.gg/wargaming";
 import { recordClanGlobalMapSnapshot } from "./snapshots";
 import { refreshClansByIdsBatch } from "./repository";
@@ -12,7 +18,6 @@ import { fetchClanGlobalMap } from "@unicum.gg/core/wargaming/wot/clans/globalma
 
 const SCHEDULE = "* * * * * *";
 const BATCH_SIZE_PER_REGION = 20;
-const MIN_REFRESH_AGE_MS = 24 * 60 * 60 * 1000;
 const REQUEST_DELAY_MS = 250;
 
 /**
@@ -40,25 +45,67 @@ export type ClanBackfillResult = {
   failed: number;
 };
 
+/**
+ * The instant each clan is next due, as SQL.
+ *
+ * GENERATED from `CLAN_BUCKETS_BY_SIZE` and `CLAN_CADENCE_MS` rather than
+ * written out beside them, so the thresholds have one definition. The branches
+ * are emitted in the policy's own descending order, which is what makes the
+ * first matching `when` the right bucket.
+ *
+ * `coalesce(..., 'epoch')` is what carries the "never read" state the policy
+ * deliberately has no bucket for: a clan reaches this table with a null
+ * `last_refreshed_at` whenever something queued it without reading it, and the
+ * epoch plus any cadence is still long past, so it sorts to the head of the
+ * claim and is read once at full priority. Left as null it would sort LAST
+ * under `ASC` (Postgres defaults to NULLS LAST) and a clan nobody had read yet
+ * would be the final thing the realm ever read.
+ *
+ * The id-space walk no longer arrives that way, which is the point of it
+ * writing rather than queueing: it stamps the clan as read, so the member count
+ * it just learned schedules the first PORTAL read instead of the walk's output
+ * landing at the head of the queue 116,426 clans deep.
+ *
+ * The member counts are bound as parameters and the cadences go through
+ * `make_interval`, so nothing here is string-built SQL.
+ */
+function clanDueAtSql(clans: (typeof clansByRegion)[Region]) {
+  const branches = CLAN_BUCKETS_BY_SIZE.map(
+    ({ bucket, minMembers }) =>
+      sql`when ${clans.membersCount} >= ${minMembers} then make_interval(secs => ${
+        CLAN_CADENCE_MS[bucket] / 1000
+      })`,
+  );
+  return sql`coalesce(${clans.lastRefreshedAt}, 'epoch') + (case ${sql.join(
+    branches,
+    sql` `,
+  )} end)`;
+}
+
 async function pickStaleForRegion(
   region: Region,
-  cutoff: Date,
   limit: number,
 ): Promise<{ clanIds: number[]; staleCount: number }> {
   const clans = clansByRegion[region];
+  const dueAt = clanDueAtSql(clans);
   // Disbanded clans are out: a WG clan id that has ended never comes back, so
   // re-asking changes nothing, and they are 770 of the 160,380 clans we hold
   // (584 EU, 137 NA, 49 Asia), each of which cost a slot of every sweep.
-  const where = and(
-    eq(clans.isDisbanded, false),
-    or(isNull(clans.lastRefreshedAt), lt(clans.lastRefreshedAt, cutoff)),
-  );
+  //
+  // What used to be a flat `last_refreshed_at < now() - 24h` is now the clan's
+  // OWN due date, so the cutoff and the ordering come from one expression. They
+  // have to: ordered by `last_refreshed_at` alone, a tiered rotation hands the
+  // head of the queue to the one-member clans for ever, since the longest
+  // cadence makes them the stalest rows by construction. Ordered by how overdue
+  // each clan is against its own cadence, a 30+ clan that has waited 25 hours
+  // outranks a solo clan that has waited thirteen days.
+  const where = and(eq(clans.isDisbanded, false), sql`${dueAt} <= NOW()`);
   const [rows, [{ staleCount }]] = await Promise.all([
     db
       .select({ id: clans.id })
       .from(clans)
       .where(where)
-      .orderBy(asc(clans.lastRefreshedAt))
+      .orderBy(asc(dueAt))
       .limit(limit),
     db.select({ staleCount: count() }).from(clans).where(where),
   ]);
@@ -71,10 +118,8 @@ async function pickStaleForRegion(
 export async function refreshDueClansForRegion(
   region: Region,
 ): Promise<ClanBackfillResult> {
-  const cutoff = new Date(Date.now() - MIN_REFRESH_AGE_MS);
   const { clanIds, staleCount } = await pickStaleForRegion(
     region,
-    cutoff,
     BATCH_SIZE_PER_REGION,
   );
   if (clanIds.length === 0) return { processed: 0, succeeded: 0, failed: 0 };

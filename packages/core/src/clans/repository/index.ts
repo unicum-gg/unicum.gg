@@ -6,6 +6,7 @@ import type { Region } from "@unicum.gg/wargaming";
 import {
   type ClanFullInfo,
   getClanFullInfo,
+  getClansApiInfoBatch,
   getClansFullInfoBatch,
   sanitizeClanDescription,
 } from "@unicum.gg/core/wargaming/wot/clans/info";
@@ -314,9 +315,17 @@ export async function refreshClanById(
 export async function refreshClansByIdsBatch(
   region: Region,
   clanIds: number[],
+  options: { skipPortal?: boolean } = {},
 ): Promise<Map<number, ClanFullInfo>> {
   const clans = clansByRegion[region];
-  const fetched = await getClansFullInfoBatch(region, clanIds);
+  // `skipPortal` reads the documented API alone, which is what makes a walk of
+  // a realm's unheld ids affordable (see `getClansApiInfoBatch`). It costs the
+  // two columns only the portal can fill, so neither is written: `languages`
+  // keeps whatever is stored, and the recruiting columns already keep theirs
+  // through `keepRecruitingOnMiss`, since a portal-free read carries no policy.
+  const fetched = options.skipPortal
+    ? await getClansApiInfoBatch(region, clanIds)
+    : await getClansFullInfoBatch(region, clanIds);
   // Split before writing anything: the two states take different statements,
   // and a disbanded clan in the values list would carry an empty `tag_lower`
   // that every other one of them collides with.
@@ -376,7 +385,9 @@ export async function refreshClansByIdsBatch(
         // would abort this whole multi-row insert and lose every clan in the
         // batch. Only the disband path writes that column; a clan that has
         // ended never comes back, so the one-way door costs nothing real.
-        languages: sql`excluded.languages`,
+        languages: options.skipPortal
+          ? sql`${clans.languages}`
+          : sql`excluded.languages`,
         ...keepRecruitingOnMiss(clans),
         lastRefreshedAt: sql`excluded.last_refreshed_at`,
       },

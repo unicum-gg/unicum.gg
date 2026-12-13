@@ -407,6 +407,44 @@ export const getClansFullInfoBatch = async (
   return out;
 };
 
+/**
+ * The same clans as `getClansFullInfoBatch`, read from the documented API
+ * alone: every field of `FULL_INFO_FIELDS`, and no portal hop.
+ *
+ * `findDisbandedClans` below already makes this trade and says why; this is the
+ * same trade for the whole row rather than for one flag. The portal lookup that
+ * the full batch makes is ONE REQUEST PER CLAN, on the 1 rps-per-lane pool the
+ * clan rotation is itself paced by, so reading a realm's unheld ids through it
+ * would cost Europe about 116,000 portal requests, roughly sixteen hours during
+ * which the rotation gets nothing. That is the 2026-12-10 starvation again, one
+ * consumer over.
+ *
+ * What it gives up is `languages` and the recruiting record, which exist on the
+ * portal and nowhere else. Both are therefore absent rather than empty, and the
+ * caller must not write them over a clan it already holds: `refreshClansByIdsBatch`
+ * takes `skipPortal` for exactly that, leaving both columns untouched.
+ *
+ * `strict` for `getClansFullInfoBatch`'s reason: a refused call must not arrive
+ * looking like a hundred ids that are not clans.
+ */
+export const getClansApiInfoBatch = async (
+  region: Region,
+  clanIds: number[],
+): Promise<Map<number, ClanFullInfo>> => {
+  const out = new Map<number, ClanFullInfo>();
+  const unique = Array.from(new Set(clanIds));
+  if (unique.length === 0) return out;
+  const rawByClan = await wg.region(region).api.wot.clans.infoBatch({
+    clanIds: unique,
+    fields: FULL_INFO_FIELDS,
+    strict: true,
+  });
+  for (const [id, raw] of rawByClan) {
+    out.set(id, clanFullInfoFromRaw(region, raw, NO_PORTAL));
+  }
+  return out;
+};
+
 const DISBANDED_CHECK_FIELDS = ["clan_id", "tag", "is_clan_disbanded"] as const;
 
 /**

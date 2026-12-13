@@ -11,10 +11,32 @@
 //
 // `seed-clans` queues everything `wot/clans/list` publishes, and that is less
 // than exists: the endpoint pages by offset over an ordering that moves while it
-// is read, so a walk of a few hundred pages drops rows by construction. On the
-// realms fed identically the discovery crons sweep the gap up within the day; on
-// a realm whose drain takes days it is permanent. On China the seed had found
-// 31,041 ids of roughly 40,800.
+// is read, so a walk of a few hundred pages drops rows by construction.
+//
+// The gap is PERMANENT on every realm, which took measuring and is the opposite
+// of what this comment used to claim. It said the discovery crons sweep it up
+// within the day wherever the drain keeps pace, which was reasoning rather than
+// a reading: nothing in those crons walks the id space, so they can only find a
+// clan some roster or page view mentions. Measured 2026-12-13 as the share of
+// each realm's id space we hold, per 10,000-wide window, median: China 9,999 of
+// 10,000 against Europe 5,011, Asia 4,454 and North America 2,759. China is the
+// enumerated one precisely because this script has only ever run there.
+//
+// What the unheld ids ARE was then settled by asking WG about 4,700 of them
+// across 47 windows, rather than assumed. Two answers, both real: Europe's ids
+// 500,080,000 to 500,129,999 and North America's 1,000,030,000 to 1,000,039,999
+// answered 0 of 100, so fifty thousand and ten thousand ids were never issued
+// and are not clans at all; everywhere else 96 to 100% of them answered. That is
+// about 116,426 clans missing on Europe, 19,563 on North America and 7,252 on
+// Asia. On China the seed had found 31,041 ids of roughly 40,800.
+//
+// Most of them are small, which is what the seed's ordering guarantees: it walks
+// by descending member count, so what it drops is the tail by construction. Of
+// 874 sampled, 73% are alive with a MEDIAN of one member, and only 6 hold 10 to
+// 29 and 2 hold 30 or more. They are enumerated anyway, and `CLAN_CADENCE_MS` is
+// what makes that affordable: a clan's first full read is scheduled off the
+// member count this walk already learns, so a one-man clan waits a fortnight for
+// a portal second a thirty-man clan gets within the day.
 //
 // Run it after `seed-clans` rather than instead of it: the seed walks by member
 // count, so the clans a reader is likeliest to look up land first, and it is
@@ -22,7 +44,7 @@
 //
 // Resumable with no cursor to keep, because it asks only about what it does not
 // know: a second run costs exactly what is still missing. Interruptible too,
-// since each batch queues before the next is asked for.
+// since each batch is written before the next is asked for.
 import { numberArg, regionArgs } from "./args";
 import { enumerateClanIdSpace } from "@unicum.gg/core/discovery/clan-id-space";
 import { RegionCapability } from "@unicum.gg/shared";

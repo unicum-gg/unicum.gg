@@ -2,7 +2,7 @@ import { db } from "@unicum.gg/core/db";
 import { clanRefreshQueueByRegion, clansByRegion } from "@unicum.gg/shared";
 import { wg } from "@unicum.gg/core/wargaming/client";
 import type { Region } from "@unicum.gg/wargaming";
-import { discoverClans } from "./clans";
+import { refreshClansByIdsBatch } from "@unicum.gg/core/clans/repository";
 
 /** WG's own ceiling on a `clans/info` request, so one batch is one request. */
 const BATCH = 100;
@@ -176,7 +176,7 @@ async function liveIds(
  * Above it, nothing is known at all, so it walks contiguous centuries until five
  * in a row come back empty, which is the realm's top.
  *
- * Queuing IS the progress, batch by batch, so the run is interruptible.
+ * Writing IS the progress, batch by batch, so the run is interruptible.
  */
 export async function enumerateClanIdSpace(
   region: Region,
@@ -232,7 +232,30 @@ export async function enumerateClanIdSpace(
       consecutiveFailures = 0;
       asked += batch.length;
       found += live.length;
-      if (live.length > 0) await discoverClans(region, live);
+      // WRITES the clans rather than queueing them, and that is the whole
+      // economy of enumerating a realm the size of Europe.
+      //
+      // Queued instead, these ids go to `clan-refresh-cron`, which drains five
+      // a tick and pays the portal three times per clan (languages, members,
+      // events). Europe's 116,426 unheld ids are then about 2,400 clans an
+      // hour of pure portal, which IS the whole portal, so the backfill gets
+      // nothing for the two days it takes to drain: a continuous consumer
+      // starving a bursty one, the 2026-12-10 failure exactly.
+      //
+      // `skipPortal` writes what the documented API already answered, so the
+      // clan is in the catalogue at once and its FIRST full read is scheduled
+      // by `CLAN_CADENCE_MS` off the member count this very response carries.
+      // A thirty-member clan is read within the day, a one-member clan inside
+      // a fortnight, and the rotation is never interrupted.
+      //
+      // The second request per batch is deliberate: this one asks for `tag`
+      // alone and that one for the whole row, where folding them would mean
+      // splitting the repository's single write path. Two requests inside a
+      // 1,500 ms pause is 1.3 rps against Europe's 24, so the cost is nil and
+      // the walk's wall-clock is unchanged.
+      if (live.length > 0) {
+        await refreshClansByIdsBatch(region, live, { skipPortal: true });
+      }
     }
     options.onProgress?.({ phase, cursor: batch[0], asked, found, failed });
     await sleep(BATCH_PAUSE_MS);
