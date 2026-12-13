@@ -4,6 +4,8 @@ type OpenApiSchema = Record<string, unknown> & {
   allOf?: OpenApiSchema[];
   enum?: unknown[];
   description?: string;
+  deprecated?: boolean;
+  $ref?: string;
 };
 type OpenApiParam = {
   name: string;
@@ -17,7 +19,12 @@ type OpenApiOperation = {
   description?: string;
   parameters?: OpenApiParam[];
 };
-type OpenApiSpec = { paths?: Record<string, { get?: OpenApiOperation }> };
+type OpenApiSpec = {
+  paths?: Record<string, { get?: OpenApiOperation }>;
+  components?: { schemas?: Record<string, OpenApiSchema> };
+};
+
+const COMPONENT_PREFIX = "#/components/schemas/";
 
 function deriveToolName(operationId: string): string {
   return operationId
@@ -30,6 +37,29 @@ function deriveToolName(operationId: string): string {
     .replace(/\{([^}]+)\}/g, "by-$1")
     .replace(/-+/g, "_")
     .replace(/^_+|_+$/g, "");
+}
+
+/**
+ * A parameter's schema with every `$ref` replaced by the component it names.
+ * A tool's input schema travels alone, with no `components` beside it, so a
+ * reference left in it points at nothing: the agent then sees a parameter
+ * with no description and no enum and guesses what it means (the chat read
+ * `languages`, a "true"/"false" flag, as the filter `lang` is, and passed it a
+ * list of codes).
+ */
+function resolveRefs(schema: OpenApiSchema, depth = 0): OpenApiSchema {
+  if (depth > 8) return schema;
+  const ref = schema.$ref;
+  if (typeof ref === "string" && ref.startsWith(COMPONENT_PREFIX)) {
+    const target = (spec as OpenApiSpec).components?.schemas?.[ref.slice(COMPONENT_PREFIX.length)];
+    const rest = { ...schema };
+    delete rest.$ref;
+    return target ? { ...resolveRefs(target, depth + 1), ...rest } : rest;
+  }
+  if (Array.isArray(schema.allOf)) {
+    return { ...schema, allOf: schema.allOf.map((branch) => resolveRefs(branch, depth + 1)) };
+  }
+  return schema;
 }
 
 function flattenAllOf(schema: OpenApiSchema): OpenApiSchema {
@@ -46,7 +76,10 @@ function buildJsonSchema(params: OpenApiParam[]): ToolInputSchema {
   const properties: Record<string, unknown> = {};
   const required: string[] = [];
   for (const p of params) {
-    const s = p.schema ? flattenAllOf(p.schema) : {};
+    const s = p.schema ? flattenAllOf(resolveRefs(p.schema)) : {};
+    // A deprecated alias is left out: offered beside the name that replaced
+    // it, it is one more look-alike for an agent to pick wrongly.
+    if (s.deprecated) continue;
     properties[p.name] = { ...s, ...(p.description ? { description: p.description } : {}) };
     if (p.required) required.push(p.name);
   }

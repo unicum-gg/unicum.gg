@@ -72,13 +72,17 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
       description,
       inputSchema: jsonSchema<Record<string, unknown>>(def.inputSchema as JSONSchema7),
       execute: async (args) => {
-        // An argument the endpoint does not take would be dropped from the
-        // URL in silence, and the model would read an unfiltered answer as a
-        // filtered one (a `languages` it invented returned the whole board).
+        // An argument the endpoint does not take, or a value it does not
+        // accept, is ignored by the API in silence, and the model then reads
+        // an unfiltered answer as a filtered one (`languages: ["fi"]`, a
+        // "true"/"false" flag handed a list of codes, returned the whole
+        // board). So nothing is read until every argument fits the schema.
         const unknown = Object.keys(args ?? {}).filter((key) => !known.includes(key));
         if (unknown.length) {
           return `Unknown parameter(s): ${unknown.join(", ")}. Nothing was read. This tool takes: ${known.join(", ")}.`;
         }
+        const invalid = invalidArguments(def.inputSchema.properties, args ?? {});
+        if (invalid.length) return `${invalid.join(" ")} Nothing was read.`;
         const apiPath = buildApiPath(path, args ?? {});
         try {
           const res = await fetch(`${apiBase()}${apiPath}`, {
@@ -99,6 +103,34 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
   // whose usage pays for each search.
   if (opts.web) Object.assign(tools, chatWebTools());
   return tools;
+}
+
+type ParamSchema = { type?: string; enum?: unknown[]; minimum?: number };
+
+/** One sentence per argument whose value the parameter's schema refuses. */
+function invalidArguments(properties: Record<string, unknown>, args: Record<string, unknown>): string[] {
+  const problems: string[] = [];
+  for (const [key, value] of Object.entries(args)) {
+    if (value == null) continue;
+    const schema = (properties[key] ?? {}) as ParamSchema;
+    const text = String(value);
+    if (schema.enum && !schema.enum.map(String).includes(text)) {
+      problems.push(`\`${key}\` takes one of ${schema.enum.map((v) => JSON.stringify(String(v))).join(", ")}, not ${JSON.stringify(value)}.`);
+      continue;
+    }
+    if (schema.type === "integer" || schema.type === "number") {
+      const n = Number(text);
+      const integer = schema.type === "integer";
+      if (!Number.isFinite(n) || (integer && !Number.isInteger(n))) {
+        problems.push(`\`${key}\` takes ${integer ? "an integer" : "a number"}, not ${JSON.stringify(value)}.`);
+      } else if (schema.minimum != null && n < schema.minimum) {
+        problems.push(`\`${key}\` is at least ${schema.minimum}.`);
+      }
+    } else if (typeof value === "object") {
+      problems.push(`\`${key}\` takes a single value, not ${JSON.stringify(value)}.`);
+    }
+  }
+  return problems;
 }
 
 /** Longest Markdown chunk one `read_page` call returns. */
