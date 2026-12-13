@@ -277,12 +277,16 @@ export const playerBattle = z
             description: "AP, APCR, HEAT or HE, in the reader's language.",
           }),
           image: z.string().nullable(),
+          count: z.number().int().meta({
+            description: "Rounds of this kind loaded. A kind carried at zero is listed with 0.",
+          }),
+          premium: z.boolean().meta({ description: "Bought with gold." }),
         }),
       )
       .optional()
       .meta({
         description:
-          "The rounds loaded, as pictures, in the client's own order and WITHOUT their counts: a row is a glance, and a figure under every box would cost it twice the height. The battle's own panel carries the counts.",
+          "The rounds loaded, as pictures, in the client's own order, each with its count.",
       }),
     fieldMods: z
       .array(loadoutSlot)

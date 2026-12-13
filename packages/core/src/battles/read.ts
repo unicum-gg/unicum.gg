@@ -178,13 +178,14 @@ export type PlayerBattle = {
   /** Consumables carried, by slot. */
   consumables?: (string | null)[];
   /**
-   * The KINDS of round loaded, in order, without the counts.
+   * The rounds loaded, in order: kind, count, and whether gold bought them.
    *
-   * A row is a glance: the kinds say what the gun was fed, and the counts
-   * would need a figure under every box and twice the height to say it. The
-   * battle's own panel has them.
+   * With their counts, as everywhere a loadout is drawn: the kinds alone say
+   * what the gun could fire and not what it was fed, and a rack of forty
+   * standard rounds and two gold ones read the same as the reverse. A round
+   * carried at zero is kept, so the row shows the slot faded with its 0.
    */
-  shells?: string[];
+  shells?: { type: string; count: number; premium: boolean }[];
   /**
    * The field modifications, still packed. See `fieldModSlots` to draw them.
    *
@@ -425,7 +426,7 @@ function battleRows(region: Region, accountId: number) {
         opt_devices: (string | null)[] | null;
         boosters: (string | null)[] | null;
         consumables: (string | null)[] | null;
-        shells: { id: number; type: string }[] | null;
+        shells: { id: number; type: string; count: number; premium: boolean }[] | null;
         field_mods_packed: number[] | null;
       } | null>`(
         SELECT to_jsonb(l) FROM ${loadouts} l
@@ -514,9 +515,11 @@ async function assembleBattles(
               : {}),
             ...(row.loadout.shells?.length
               ? {
-                  shells: row.loadout.shells.map(
-                    (shell) => resolveStoredShell(shell).type,
-                  ),
+                  shells: row.loadout.shells.map((shell) => ({
+                    type: resolveStoredShell(shell).type,
+                    count: shell.count,
+                    premium: shell.premium,
+                  })),
                 }
               : {}),
             ...(row.loadout.field_mods_packed?.length

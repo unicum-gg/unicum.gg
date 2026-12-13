@@ -42,9 +42,9 @@ const LOADOUT = {
     slot(`${ARTEFACT}/cocacola.png`),
   ],
   shells: [
-    { name: "", image: `${AMMO}/ARMOR_PIERCING.png` },
-    { name: "", image: `${AMMO}/HOLLOW_CHARGE.png` },
-    { name: "", image: `${AMMO}/HIGH_EXPLOSIVE.png` },
+    { name: "", image: `${AMMO}/ARMOR_PIERCING.png`, count: 32, premium: false },
+    { name: "", image: `${AMMO}/HOLLOW_CHARGE.png`, count: 12, premium: true },
+    { name: "", image: `${AMMO}/HIGH_EXPLOSIVE.png`, count: 6, premium: false },
   ],
   fieldMods: [
     slot(`${FIELD_MODS}/betterFriction.png`),

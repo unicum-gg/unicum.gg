@@ -132,14 +132,16 @@ export async function pictureBattleRows(
         // is called the same thing everywhere.
         ...(shells?.length
           ? {
-              shells: shells.map((kind) =>
+              shells: shells.map(({ type: kind, count, premium }) =>
                 // A round no catalogue holds has no kind to name or picture.
                 // The slot stays, because it is still a round in the rack.
                 kind === UNKNOWN_SHELL
-                  ? { name: unknownItem, image: null }
+                  ? { name: unknownItem, image: null, count, premium }
                   : {
                       name: tGame(`shells.${kind}`) || kind,
                       image: `${AMMO_ICONS}/${kind}.png`,
+                      count,
+                      premium,
                     },
               ),
             }

@@ -26,6 +26,7 @@ import type { Region } from "@unicum.gg/wargaming";
 import Link from "@/components/link";
 import { mapName } from "@/components/game-name";
 import {
+  LoadoutShellBox,
   LoadoutSlotBox,
   LoadoutTooltips,
   type LoadoutSlotView,
@@ -104,8 +105,13 @@ export type PlayerBattleRow = {
   boosters?: LoadoutSlotView[];
   /** Consumables carried, by slot. */
   consumables?: LoadoutSlotView[];
-  /** The rounds loaded, named and pictured, without their counts. */
-  shells?: { name: string; image: string | null }[];
+  /** The rounds loaded, named and pictured, with how many of each. */
+  shells?: {
+    name: string;
+    image: string | null;
+    count: number;
+    premium: boolean;
+  }[];
   /** The field modifications carried, in the tree's own order. */
   fieldMods?: LoadoutSlotView[];
   own: {
@@ -502,13 +508,17 @@ export function PlayerBattlesTable({
                   </span>
                   <span className="flex items-center gap-3">
                     <SlotRow slots={battle.consumables} />
-                    <SlotRow
-                      slots={battle.shells?.map((shell) => ({
-                        filled: true,
-                        name: shell.name,
-                        image: shell.image,
-                      }))}
-                    />
+                    {battle.shells?.length ? (
+                      <span className="flex items-center gap-1">
+                        {battle.shells.map((shell, at) => (
+                          <LoadoutShellBox
+                            key={at}
+                            shell={{ ...shell, kind: shell.name }}
+                            size={PREVIEW}
+                          />
+                        ))}
+                      </span>
+                    ) : null}
                   </span>
                 </span>
               </LoadoutTooltips>
