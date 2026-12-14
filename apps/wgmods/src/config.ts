@@ -24,21 +24,27 @@ const optional = (name: string) => process.env[name]?.trim() || undefined;
  *
  * Override with `WGMODS_PAGES`, a JSON object, which is also how a page is
  * taken out of the run without a deploy.
+ *
+ * `core` comes from `pack` and not from a second literal: `WGMODS_MOD_ID`
+ * already names the pack, and the two written apart would let a deploy log in
+ * against one page and publish to another.
  */
-function pages(): Record<string, number> {
+function pages(pack: number): Record<string, number> {
   const given = optional("WGMODS_PAGES");
   if (!given) {
-    return { core: 7928, statistics: 8265, twitch: 8266, reload: 8264, skirmish: 8267, minimap: 8311 };
+    return { core: pack, statistics: 8265, twitch: 8266, reload: 8264, skirmish: 8267, minimap: 8311 };
   }
   const parsed = JSON.parse(given) as Record<string, unknown>;
   return Object.fromEntries(Object.entries(parsed).map(([key, id]) => [key, Number(id)]));
 }
 
+const pack = Number(optional("WGMODS_MOD_ID") ?? 7928);
+
 export const config = {
   /** The pack on wgmods.net, which is also `pages.core`. */
-  modId: Number(optional("WGMODS_MOD_ID") ?? 7928),
+  modId: pack,
   /** Every page this publishes to, by mod key. */
-  pages: pages(),
+  pages: pages(pack),
   /** The Wargaming realm the account logs in on, as wgmods spells it. */
   realm: optional("WGMODS_REALM") ?? "eu",
   /** The repository whose releases are published. */

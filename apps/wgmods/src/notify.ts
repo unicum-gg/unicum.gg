@@ -3,18 +3,32 @@
 import { config } from "./config.js";
 import { readState, updateState } from "./state.js";
 
-export async function notify(message: string): Promise<void> {
+/**
+ * What Discord takes in a webhook's `content`. A longer post is refused whole,
+ * with a 400 this swallows, so it is cut here instead: six pages each failing
+ * with a 400-character body from the hub is already past it, and the page
+ * names at the start of each line are the half worth keeping.
+ */
+const LIMIT = 2000;
+
+const fits = (message: string) =>
+  message.length <= LIMIT ? message : `${message.slice(0, LIMIT - 24)}\n[...cut, see the log]`;
+
+/** Whether Discord took it. The log keeps the whole message either way. */
+export async function notify(message: string): Promise<boolean> {
   console.log(`[wgmods] notify: ${message}`);
-  if (!config.discordWebhook) return;
+  if (!config.discordWebhook) return true;
   try {
     const response = await fetch(config.discordWebhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: message, allowed_mentions: { parse: [] } }),
+      body: JSON.stringify({ content: fits(message), allowed_mentions: { parse: [] } }),
     });
     if (!response.ok) console.error(`[wgmods] discord answered ${response.status}`);
+    return response.ok;
   } catch (error) {
     console.error("[wgmods] discord unreachable", error);
+    return false;
   }
 }
 
@@ -28,16 +42,26 @@ export const loginLink = () => `${config.publicUrl}/login?token=${config.loginTo
  * It lives here rather than beside its callers because every one of them wants
  * the same thing: a page held behind a review, a page refusing its change log
  * and a dead session are all conditions that hold for days.
+ *
+ * A message is written down only once Discord has taken it. Written first, a
+ * webhook that was down for one pass would have turned "say this once" into
+ * "never say this", for as long as the condition held.
  */
 export async function said(key: string, message: string | undefined): Promise<void> {
   const before = readState().saidOnce?.[key] ?? "";
   const now = message ?? "";
   if (now === before) return;
+  // Clearing is not a delivery and never waits on one.
+  if (!now) {
+    updateState((state) => {
+      const kept = { ...state.saidOnce };
+      delete kept[key];
+      state.saidOnce = kept;
+    });
+    return;
+  }
+  if (!(await notify(now))) return;
   updateState((state) => {
-    const kept = { ...state.saidOnce };
-    if (now) kept[key] = now;
-    else delete kept[key];
-    state.saidOnce = kept;
+    state.saidOnce = { ...state.saidOnce, [key]: now };
   });
-  if (now) await notify(now);
 }

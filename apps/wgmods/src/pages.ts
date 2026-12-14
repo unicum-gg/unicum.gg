@@ -12,7 +12,7 @@
 // on the hub, not of this service, and each page has its own count.
 import type { BrowserContext } from "playwright-core";
 import { config } from "./config.js";
-import { addVersion, cancelReview, hasVersion, hideVersion, mayReplace, reviewState } from "./hub.js";
+import { addVersion, cancelReview, hideVersion, mayReplace, reviewState, setNotes } from "./hub.js";
 import type { Release } from "./hub.js";
 
 /** MOD_STATUS_TYPES: a page this does not touch is one not in 2, published. */
@@ -33,7 +33,8 @@ export type PageOutcome = {
     | "held"
     | "failed";
   id?: number;
-  /** The version in review, for `held`; the error, for `failed`. */
+  /** The version in review, for `held`; the error, for `failed`; what was
+   *  repaired, for `already`. */
   detail?: string;
 };
 
@@ -56,9 +57,23 @@ async function publishOne(
   release: Release | undefined,
 ): Promise<PageOutcome> {
   if (!release) return { key, page, state: "no-archive" };
-  if (await hasVersion(context, page, release.version)) return { key, page, state: "already" };
 
   const review = await reviewState(context, page);
+  // Read once: this used to ask `hasVersion` and then the review state, which
+  // is the same owner view twice and left no way to see the version's notes.
+  const already = review.slots.find((slot) => slot.version === release.version);
+  if (already) {
+    // Creating the version and attaching its notes are two calls, and the
+    // second can fail on its own. The retry that follows would otherwise see
+    // the version, call the page done, and leave a moderator reading nothing:
+    // the mod's change log is a different field and cannot repair this one.
+    if (release.notes && !already.notes) {
+      await setNotes(context, already.id, release.notes);
+      return { key, page, state: "already", id: already.id, detail: "notes repaired" };
+    }
+    return { key, page, state: "already", id: already.id };
+  }
+
   // A draft is a page being written, and a refused one is a page waiting on its
   // owner. Adding a version to either reaches no player and spends a slot.
   if (review.status !== PUBLISHED) return { key, page, state: "not-published", detail: `status ${review.status}` };
@@ -83,9 +98,17 @@ async function publishOne(
 export async function publishPages(
   context: BrowserContext,
   releases: Map<string, Release>,
+  unreadable: Map<string, string> = new Map(),
 ): Promise<PageOutcome[]> {
   const out: PageOutcome[] = [];
   for (const { key, page } of pagesOf()) {
+    // An archive GitHub would not serve is a failure and not an absent one:
+    // `no-archive` finishes the page, this keeps the tag pending for it.
+    const unread = unreadable.get(key);
+    if (unread) {
+      out.push({ key, page, state: "failed", detail: `the archive could not be downloaded, ${unread}` });
+      continue;
+    }
     try {
       out.push(await publishOne(context, key, page, releases.get(key)));
     } catch (error) {
@@ -102,7 +125,7 @@ export function outcomeLine(outcome: PageOutcome): string {
     case "sent":
       return `${where}: version ${outcome.id} created`;
     case "already":
-      return `${where}: already on the hub`;
+      return `${where}: already on the hub${outcome.detail ? `, ${outcome.detail}` : ""}`;
     case "no-archive":
       return `${where}: the release carries no archive for it`;
     case "not-published":
