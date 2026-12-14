@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
+import { ModGallery } from "@/components/mods/gallery";
 import { withDictionaries } from "@/components/dictionaries";
 import { ModUsagePanel } from "@/components/usage/mod-usage-panel";
 import {
@@ -262,21 +263,11 @@ async function ModPage({
         <PanelHeader>
           <PanelTitle>{t("see-it-in-action")}</PanelTitle>
         </PanelHeader>
-        <PanelContent className="grid gap-6 md:grid-cols-2">
-          {SCREENSHOTS.map(({ src, caption }, index) => (
-            <figure key={src} className={cn("space-y-2", index === 0 && "md:col-span-2")}>
-              <Image
-                src={src}
-                alt={t(caption)}
-                width={1920}
-                height={1080}
-                sizes={index === 0 ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
-                priority={index === 0}
-                className="aspect-video w-full rounded-md border border-fd-border object-cover"
-              />
-              <figcaption className={styles.mutedDescription}>{t(caption)}</figcaption>
-            </figure>
-          ))}
+        <PanelContent>
+          <ModGallery
+            shots={SCREENSHOTS.map(({ src, caption }) => ({ src, width: 1920, height: 1080, caption: t(caption) }))}
+            labels={{ previous: t("previous"), next: t("next"), enlarge: t("enlarge") }}
+          />
         </PanelContent>
       </Panel>
 
