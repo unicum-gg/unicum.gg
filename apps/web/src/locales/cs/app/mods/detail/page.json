@@ -47,6 +47,8 @@
     "magazines": "S klipem nebo automatem pouze po výstřelu, který vyprázdní zásobník.",
     "never-spams": "Nikdy neoznamuje nabíjení kratší než pětisekundový limit chatu.",
     "own-message": "Text, počet zbývajících sekund i granáty jsou vlastní prvky hry. Mod pouze zvolí, kdy zprávu odeslat.",
+    "shot-chat": "Hláška „Nabíjení!“ ze hry v týmovém chatu pro každé dělo.",
+    "shot-settings": "Nastavení Nabíjení: která děla a jaké nejkratší nabíjení oznamovat.",
     "sends": "Pouze vlastní příkaz hry „Nabíjení!“ prostřednictvím vlastního chatu hry vašemu týmu, a to po jeho zapnutí. Nic pro {name}."
   },
   "skirmish": {

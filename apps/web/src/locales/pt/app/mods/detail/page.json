@@ -47,6 +47,8 @@
     "magazines": "Com um carregador ou um carregador automático, somente após o tiro que esvazia o carregador.",
     "never-spams": "Nunca anuncia uma recarga mais curta que o limite de cinco segundos do chat.",
     "own-message": "O texto, os segundos restantes e os projéteis são do próprio jogo: ele só escolhe quando enviar.",
+    "shot-chat": "O “Recarregamento!” do próprio jogo no chat da equipe, em todos os canhões.",
+    "shot-settings": "As configurações de Recarregamento: quais canhões ele anuncia e qual é a recarga mais curta que ele anuncia.",
     "sends": "Somente o comando “Recarregando!” do próprio jogo, pelo chat do próprio jogo, para a sua própria equipe, uma vez que você o tenha ativado. Nada para {name}."
   },
   "skirmish": {

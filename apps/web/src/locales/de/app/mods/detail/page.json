@@ -47,6 +47,8 @@
     "magazines": "Bei einem Magazin oder einem Selbstlader nur nach dem Schuss, der das Magazin leert.",
     "never-spams": "Kündigt niemals ein Nachladen an, das kürzer als das Fünf-Sekunden-Limit des Chats ist.",
     "own-message": "Text, verbleibende Sekunden und Granaten stammen vom Spiel selbst. Der Mod entscheidet nur, wann gesendet wird.",
+    "shot-chat": "Die spielinterne Meldung „Nachladen!“ im Team-Chat für jedes Geschütz.",
+    "shot-settings": "Die Nachladen-Einstellungen: für welche Geschütze es dies ankündigt und welches kürzeste Nachladen es ankündigt.",
     "sends": "Nur den eigenen Spielbefehl „Nachladen!“, über den eigenen Chat des Spiels an dein eigenes Team, sobald du ihn aktiviert hast. Nichts an {name}."
   },
   "skirmish": {

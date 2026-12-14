@@ -47,6 +47,8 @@
     "magazines": "Với băng đạn hoặc bộ nạp đạn tự động, chỉ gửi sau phát bắn làm hết băng đạn.",
     "never-spams": "Không bao giờ thông báo việc nạp đạn ngắn hơn giới hạn năm giây của trò chuyện.",
     "own-message": "Văn bản, số giây còn lại và đạn đều do trò chơi cung cấp, mod chỉ chọn thời điểm gửi.",
+    "shot-chat": "Thông báo “Tái nạp!” của trò chơi trong trò chuyện của đội, trên mọi khẩu pháo.",
+    "shot-settings": "Cài đặt Tái nạp: những khẩu pháo nào sẽ được thông báo và thời gian nạp đạn ngắn nhất được thông báo.",
     "sends": "Chỉ gửi lệnh riêng “Đang nạp đạn!” của trò chơi qua trò chuyện riêng của trò chơi đến đội của bạn, sau khi bạn bật mod. Không có gì được gửi đến {name}."
   },
   "skirmish": {

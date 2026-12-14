@@ -47,6 +47,8 @@
     "magazines": "Kod klipa ili automatskog punjača, samo nakon hica koji prazni spremnik.",
     "never-spams": "Nikad ne najavljuje ponovno punjenje kraće od ograničenja chata od pet sekundi.",
     "own-message": "Tekst, preostale sekunde i granate pripadaju samoj igri, mod samo bira kada će poslati poruku.",
+    "shot-chat": "Vlastita poruka igre „Ponovno punjenje!“ u timskom chatu, za svaki top.",
+    "shot-settings": "Postavke za Ponovno punjenje: za koje topove se objavljuje i koje se najkraće ponovno punjenje objavljuje.",
     "sends": "Samo vlastitu komandu igre „Ponovno punjenje!”, kroz vlastiti chat igre, vašem timu, nakon što je uključite. Ništa za {name}."
   },
   "skirmish": {

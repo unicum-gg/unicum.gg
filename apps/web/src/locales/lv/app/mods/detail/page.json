@@ -47,6 +47,8 @@
     "magazines": "Ar magazīnu vai automātisko lādētāju tikai pēc šāviena, kas iztukšo magazīnu.",
     "never-spams": "Nekad nepaziņo par pārlādi, kas ir īsāka par tērzēšanas piecu sekunžu ierobežojumu.",
     "own-message": "Teksts, atlikušās sekundes un lādiņi ir spēles paša elementi, mods tikai izvēlas, kad tos nosūtīt.",
+    "shot-chat": "Spēles pašas “Pārlāde!” komandas tērzēšanā katram lielgabalam.",
+    "shot-settings": "Pārlādes iestatījumi: kuriem lielgabaliem tā paziņo par pārlādi un par kuru īsāko pārlādi tā paziņo.",
     "sends": "Tikai spēles paša komandu “Pārlādējos!”, kas tiek nosūtīta, izmantojot spēles paša tērzēšanu, jūsu komandai, kad esat to ieslēdzis. Nekas netiek sūtīts uz {name}."
   },
   "skirmish": {

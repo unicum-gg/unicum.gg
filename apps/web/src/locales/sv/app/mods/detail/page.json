@@ -47,6 +47,8 @@
     "magazines": "Med ett magasin eller en automatladdare, bara efter skottet som tömmer magasinet.",
     "never-spams": "Meddelar aldrig en omladdning som är kortare än chattens gräns på fem sekunder.",
     "own-message": "Texten, sekunderna som återstår och granaterna kommer från spelet. Modden väljer bara när den ska skicka.",
+    "shot-chat": "Spelets eget ”Omladdning!” i lagets chatt, för varje kanon.",
+    "shot-settings": "Inställningarna för Omladdning: vilka kanoner som meddelar det och den kortaste omladdning som meddelas.",
     "sends": "Endast spelets eget kommando ”Laddar om!”, via spelets egen chatt, till ditt eget lag, efter att du har aktiverat det. Inget till {name}."
   },
   "skirmish": {

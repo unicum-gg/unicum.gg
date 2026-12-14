@@ -47,6 +47,8 @@
     "magazines": "Pri nabojniku ali avtomatskem polnilniku šele po strelu, ki izprazni nabojnik.",
     "never-spams": "Nikoli ne napove polnjenja, krajšega od petsekundne omejitve chata.",
     "own-message": "Besedilo, preostale sekunde in granate so lastni igri, mod samo izbere, kdaj jih pošlje.",
+    "shot-chat": "Lastno sporočilo igre »Prebitie!« v ekipnem chatu za vsak top.",
+    "shot-settings": "Nastavitve za Prebitie: katere topove napoveduje in najkrajše polnjenje, ki ga napoveduje.",
     "sends": "Samo lastni ukaz igre »Polnim!«, prek lastnega chata igre, tvojemu timu, ko ga vklopiš. Nič za {name}."
   },
   "skirmish": {

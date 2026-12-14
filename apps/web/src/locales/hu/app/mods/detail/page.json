@@ -47,6 +47,8 @@
     "magazines": "Tárral vagy automata töltővel csak a tárat kiürítő lövés után.",
     "never-spams": "Soha nem jelent be a chat öt másodperces korlátjánál rövidebb újratöltést.",
     "own-message": "A szöveg, a hátralévő másodpercek és a lövedékek a játék sajátjai. A mod csak azt választja ki, mikor küldje el őket.",
+    "shot-chat": "A játék saját „Újratöltés!” üzenete a csapat chatjében, minden ágyúnál.",
+    "shot-settings": "Az Újratöltés beállításai: mely ágyúknál jelezzen, és mi legyen a legrövidebb újratöltés, amit jelezzen.",
     "sends": "Csak a játék saját „Újratöltés!” parancsát, a játék saját chatjén keresztül, a saját csapatodnak, miután bekapcsoltad. Semmit a(z) {name} számára."
   },
   "skirmish": {

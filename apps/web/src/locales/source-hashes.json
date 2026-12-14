@@ -251,6 +251,8 @@
   "app/mods/detail/page:reload.magazines": "172bb2bf64a4",
   "app/mods/detail/page:reload.never-spams": "c8700ed9b8f5",
   "app/mods/detail/page:reload.own-message": "69ade626cf7d",
+  "app/mods/detail/page:reload.shot-chat": "c054fb367cbf",
+  "app/mods/detail/page:reload.shot-settings": "9f28dfecb4a2",
   "app/mods/detail/page:reload.sends": "62eb03ecc267",
   "app/mods/detail/page:skirmish.tagline": "64859c036249",
   "app/mods/detail/page:skirmish.description": "0a8975bd23a7",

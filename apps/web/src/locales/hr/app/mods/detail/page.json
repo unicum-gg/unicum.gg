@@ -47,6 +47,8 @@
     "magazines": "S klipom ili automatskim punjačem, samo nakon hica koji prazni spremnik.",
     "never-spams": "Nikad ne najavljuje punjenje kraće od pet sekundi, ograničenja chata.",
     "own-message": "Tekst, preostale sekunde i granate vlastiti su igri, mod samo odabire kada će poslati poruku.",
+    "shot-chat": "Ugrađena poruka igre „Punjenje!” u timskom chatu za svaki top.",
+    "shot-settings": "Postavke punjenja: za koje topove objavljuje poruku i najkraće punjenje koje objavljuje.",
     "sends": "Samo vlastitu naredbu igre „Punjenje!”, kroz vlastiti chat igre, vašem timu, nakon što je uključite. Ništa za {name}."
   },
   "skirmish": {

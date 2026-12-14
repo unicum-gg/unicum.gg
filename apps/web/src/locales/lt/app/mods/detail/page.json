@@ -47,6 +47,8 @@
     "magazines": "Naudojant dėtuvę arba automatinį užtaisytuvą, tik po šūvio, kuris ištuština dėtuvę.",
     "never-spams": "Niekada nepraneša apie pertaisymą, trumpesnį nei pokalbio penkių sekundžių riba.",
     "own-message": "Tekstas, likusios sekundės ir sviediniai priklauso pačiam žaidimui, jis tik pasirenka, kada siųsti.",
+    "shot-chat": "Paties žaidimo „Užsitaisymas!“ komandos pokalbyje, prie kiekvieno pabūklo.",
+    "shot-settings": "Užsitaisymo nustatymai: kurių pabūklų užtaisymas skelbiamas ir koks trumpiausias pertaisymas skelbiamas.",
     "sends": "Tik paties žaidimo komanda „Užsitaisymas!“, siunčiama per paties žaidimo pokalbį jūsų komandai, kai ją įjungiate. Nieko į {name}."
   },
   "skirmish": {

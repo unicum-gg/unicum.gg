@@ -47,6 +47,8 @@
     "magazines": "Cu un încărcător cu tambur sau un autoloader, doar după lovitura care golește încărcătorul.",
     "never-spams": "Nu anunță niciodată o reîncărcare mai scurtă decât limita de cinci secunde a chatului.",
     "own-message": "Textul, secundele rămase și obuzele aparțin jocului, modul doar alege când să trimită mesajul.",
+    "shot-chat": "Mesajul „Reîncarcare!” al jocului în chatul echipei, pentru fiecare tun.",
+    "shot-settings": "Setările Reîncarcare: ce tunuri anunță și cea mai scurtă reîncărcare anunțată.",
     "sends": "Doar comanda proprie a jocului „Reîncarcare!”, prin chatul propriu al jocului, către propria echipă, după ce ai activat-o. Nimic către {name}."
   },
   "skirmish": {

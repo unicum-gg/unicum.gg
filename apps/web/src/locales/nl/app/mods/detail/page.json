@@ -47,6 +47,8 @@
     "magazines": "Met een magazijn of automatische lader, alleen na het schot dat het magazijn leegmaakt.",
     "never-spams": "Kondigt nooit een herlaadbeurt aan die korter is dan de chatlimiet van vijf seconden.",
     "own-message": "De tekst, de resterende seconden en de granaten komen uit het spel zelf: de mod kiest alleen wanneer hij het bericht verstuurt.",
+    "shot-chat": "De eigen “Herladen!” van het spel in de teamchat, bij elk kanon.",
+    "shot-settings": "De instellingen voor Herladen: welke kanonnen het aankondigt en de kortste herlaadtijd die het aankondigt.",
     "sends": "Alleen het eigen commando „Reloading!” van het spel, via de eigen chat van het spel, naar je eigen team, nadat je het hebt ingeschakeld. Niets naar {name}."
   },
   "skirmish": {

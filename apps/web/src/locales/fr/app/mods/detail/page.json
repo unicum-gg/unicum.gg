@@ -47,6 +47,8 @@
     "magazines": "Avec un barillet ou un chargeur automatique, uniquement après le tir qui vide le chargeur.",
     "never-spams": "N’annonce jamais un rechargement de moins de cinq secondes, la limite du chat.",
     "own-message": "Le texte, les secondes restantes et les obus viennent du jeu. Le mod choisit uniquement le moment de l’envoi.",
+    "shot-chat": "Le « Rechargement ! » du jeu dans le chat d’équipe, pour chaque canon.",
+    "shot-settings": "Les paramètres de Rechargement : les canons concernés et le rechargement le plus court annoncé.",
     "sends": "Uniquement la propre commande « Rechargement ! » du jeu, via le chat du jeu, à votre équipe, après activation. Rien à {name}."
   },
   "skirmish": {

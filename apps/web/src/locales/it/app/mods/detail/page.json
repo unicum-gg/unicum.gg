@@ -47,6 +47,8 @@
     "magazines": "Con un caricatore o un caricatore automatico, solo dopo il colpo che svuota il caricatore.",
     "never-spams": "Non annuncia mai una ricarica più breve del limite di cinque secondi della chat.",
     "own-message": "Il testo, i secondi rimanenti e i proiettili sono quelli del gioco: sceglie solo quando inviare.",
+    "shot-chat": "Il «Ricarica!» del gioco nella chat della squadra, per ogni cannone.",
+    "shot-settings": "Le impostazioni di Ricarica: quali cannoni lo annunciano e la ricarica più breve che annuncia.",
     "sends": "Solo il comando «Ricarica!» del gioco, attraverso la chat del gioco, alla tua squadra, dopo che lo hai attivato. Niente a {name}."
   },
   "skirmish": {

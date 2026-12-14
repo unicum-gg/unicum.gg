@@ -47,6 +47,8 @@
     "magazines": "Şarjörlü veya otomatik dolduruculu araçlarda yalnızca şarjörü boşaltan atıştan sonra.",
     "never-spams": "Sohbetin beş saniyelik sınırından kısa yeniden yüklemeleri asla duyurmaz.",
     "own-message": "Metin, kalan saniyeler ve mermiler oyunun kendisine aittir, mod yalnızca ne zaman gönderileceğini seçer.",
+    "shot-chat": "Her top için takım sohbetinde oyunun kendi “Yükleniyor!” mesajı.",
+    "shot-settings": "Yükleme ayarları: hangi topların duyurulacağı ve duyurulacak en kısa yeniden yükleme süresi.",
     "sends": "Yalnızca siz etkinleştirdikten sonra, oyunun kendi sohbeti üzerinden kendi takımınıza oyunun kendi “Yükleniyor!” komutunu gönderir. {name} için hiçbir şey göndermez."
   },
   "skirmish": {

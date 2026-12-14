@@ -47,6 +47,8 @@
     "magazines": "Med et magasin eller en automatlader, kun efter det skud, der tømmer magasinet.",
     "never-spams": "Annoncerer aldrig genindlæsninger under chatten fem sekunders grænse.",
     "own-message": "Teksten, antallet af sekunder og granaterne kommer fra spillet. Moddet vælger kun, hvornår det skal sende.",
+    "shot-chat": "Spillets eget “Lader!” i holdchatten for hver kanon.",
+    "shot-settings": "Indstillinger for Lad: hvilke kanoner den annoncerer, og den korteste genindlæsning, den annoncerer.",
     "sends": "Kun spillets egen kommando “Reloading!” gennem spillets egen chat til dit eget hold, når du har slået den til. Intet til {name}."
   },
   "skirmish": {

@@ -47,6 +47,8 @@
     "magazines": "W przypadku magazynka lub automatu ładującego dopiero po strzale, który opróżnia magazynek.",
     "never-spams": "Nigdy nie ogłasza przeładowania krótszego niż pięciosekundowy limit czatu.",
     "own-message": "Tekst, liczba pozostałych sekund i pociski pochodzą z samej gry. Mod wybiera tylko moment wysłania.",
+    "shot-chat": "Komunikat gry „Przeładowanie!” na czacie drużyny dla każdego działa.",
+    "shot-settings": "Ustawienia przeładowania: dla których dział wysyłany jest komunikat oraz jakie jest najkrótsze przeładowanie, przy którym jest wysyłany.",
     "sends": "Tylko własne polecenie gry „Przeładowanie!”, przez własny czat gry, do Twojej drużyny, po jego włączeniu. Nic do {name}."
   },
   "skirmish": {

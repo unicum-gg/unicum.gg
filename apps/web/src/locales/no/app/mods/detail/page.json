@@ -47,6 +47,8 @@
     "magazines": "Med et magasin eller en automatisk lademekanisme, bare etter skuddet som tømmer magasinet.",
     "never-spams": "Kunngjør aldri en omlading som er kortere enn chatens grense på fem sekunder.",
     "own-message": "Teksten, sekundene som gjenstår og granatene er spillets egne. Den velger bare når meldingen skal sendes.",
+    "shot-chat": "Spillets eget «Lad om!» i lagchatten, for hver kanon.",
+    "shot-settings": "Innstillingene for Lad om: hvilke kanoner den annonserer, og den korteste omladingen den annonserer.",
     "sends": "Bare spillets egen «Lader om!»-kommando, gjennom spillets egen chat, til ditt eget lag, etter at du har slått den på. Ingenting til {name}."
   },
   "skirmish": {

@@ -47,6 +47,8 @@
     "magazines": "Lippaalla tai automaattilataajalla vasta sen jälkeen, kun laukaus tyhjentää lippaan.",
     "never-spams": "Ei koskaan ilmoita chatin viittä sekuntia lyhyemmästä uudelleenlatauksesta.",
     "own-message": "Teksti, jäljellä olevat sekunnit ja ammukset ovat pelin omia. Modi valitsee vain lähetysajankohdan.",
+    "shot-chat": "Pelin oma ”Lataus!” joukkueen chatissa jokaisella tykillä.",
+    "shot-settings": "Latausasetukset: millä tykeillä ilmoitus näytetään ja mikä on lyhin ilmoitettava uudelleenlataus.",
     "sends": "Vain pelin oma “Ladataan!”-komento pelin omassa chatissa omalle joukkueellesi, kun olet ottanut sen käyttöön. Ei mitään palvelulle {name}."
   },
   "skirmish": {

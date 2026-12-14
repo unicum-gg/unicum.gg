@@ -47,6 +47,8 @@
     "magazines": "Kod šaržera ili automatskog punjača, samo nakon hica koji prazni šaržer.",
     "never-spams": "Nikada ne objavljuje punjenje kraće od ograničenja četa od pet sekundi.",
     "own-message": "Tekst, preostale sekunde i granate pripadaju samoj igri, mod samo bira kada da pošalje poruku.",
+    "shot-chat": "Poruka „Punjenje!“ iz игре u чету тима, za svaki top.",
+    "shot-settings": "Podešavanja za Punjenje: koje topovi najavljuje i najkraće punjenje koje najavljuje.",
     "sends": "Samo sopstvenu komandu igre „Punjenje!“ kroz sopstveni čet igre, tvom timu, nakon što je uključiš. Ništa za {name}."
   },
   "skirmish": {

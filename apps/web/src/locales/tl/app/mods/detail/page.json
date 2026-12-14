@@ -47,6 +47,8 @@
     "magazines": "Kapag may clip o autoloader, pagkatapos lamang ng tirong umuubos sa magazine.",
     "never-spams": "Hindi kailanman nag-aanunsyo ng pag-reload na mas maikli sa limang segundong limitasyon ng chat.",
     "own-message": "Sariling teksto, mga natitirang segundo at mga shell ng laro ang ginagamit. Pinipili lamang nito kung kailan magpapadala.",
+    "shot-chat": "Ang sariling “Naglo-load!” ng laro sa chat ng koponan, para sa bawat baril.",
+    "shot-settings": "Mga setting ng Pag-reload: kung aling mga baril ang iaanunsyo nito, at ang pinakamaikling pag-reload na iaanunsyo nito.",
     "sends": "Sariling command lamang ng laro na “Nagre-re-reload!”, sa sariling chat ng laro, para sa sarili mong koponan, kapag na-on mo na ito. Wala sa {name}."
   },
   "skirmish": {
