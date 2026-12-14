@@ -35,6 +35,12 @@ export async function notify(message: string): Promise<boolean> {
 export const loginLink = () => `${config.publicUrl}/login?token=${config.loginToken}`;
 
 /**
+ * The last turn taken on each key, in memory only: it guards two calls racing
+ * inside one process and has nothing to say across a restart.
+ */
+const turns = new Map<string, number>();
+
+/**
  * Say something only when it is not what was last said under this key, which
  * is what keeps a standing condition off Discord every six hours. `undefined`
  * clears the key instead, so the next occurrence is announced again.
@@ -48,6 +54,8 @@ export const loginLink = () => `${config.publicUrl}/login?token=${config.loginTo
  * "never say this", for as long as the condition held.
  */
 export async function said(key: string, message: string | undefined): Promise<void> {
+  const turn = (turns.get(key) ?? 0) + 1;
+  turns.set(key, turn);
   const before = readState().saidOnce?.[key] ?? "";
   const now = message ?? "";
   if (now === before) return;
@@ -61,6 +69,11 @@ export async function said(key: string, message: string | undefined): Promise<vo
     return;
   }
   if (!(await notify(now))) return;
+  // Something else spoke for this key while Discord was answering, and a
+  // publish and a keep-alive pass do overlap: both call `updateChangeLog`, and
+  // the publish is started without being awaited. Writing anyway would leave a
+  // resolved condition's message in place and silence its next occurrence.
+  if (turns.get(key) !== turn) return;
   updateState((state) => {
     state.saidOnce = { ...state.saidOnce, [key]: now };
   });

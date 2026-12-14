@@ -67,7 +67,9 @@ async function publishOne(
     // second can fail on its own. The retry that follows would otherwise see
     // the version, call the page done, and leave a moderator reading nothing:
     // the mod's change log is a different field and cannot repair this one.
-    if (release.notes && !already.notes) {
+    // Published pages only: a draft is left alone ENTIRELY, and a version it
+    // holds with empty notes is a version no reviewer will ever open.
+    if (review.status === PUBLISHED && release.notes && !already.notes) {
       await setNotes(context, already.id, release.notes);
       return { key, page, state: "already", id: already.id, detail: "notes repaired" };
     }
