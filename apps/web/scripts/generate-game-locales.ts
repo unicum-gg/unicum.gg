@@ -173,7 +173,7 @@ async function read(
  * The packs read when the mirror cannot be listed: the ones known when the
  * listing replaced this list. A failed listing must not empty the event names.
  */
-const KNOWN_EVENT_PACKS = ["halloween", "last_stand", "story_mode", "fort_rush"];
+const KNOWN_EVENT_PACKS = ["grinch", "halloween", "last_stand", "story_mode", "fort_rush"];
 
 /**
  * The names the event modes add, in English.

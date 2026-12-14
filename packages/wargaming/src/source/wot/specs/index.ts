@@ -5,7 +5,7 @@ import { Region } from "../../../region";
 import type { Transport } from "../../../client/transport";
 import { RateLimit } from "../../../client/rate-limiter";
 import { fetchNations } from "../nations";
-import { EVENT_PACKS } from "../vehicles";
+import { fetchEventPacks } from "../event-packs";
 import { WargamingHttpError } from "../../../client/transport";
 import {
   branchFor,
@@ -98,7 +98,10 @@ export class SourceSpecsResource {
    */
   async eventCatalog(): Promise<WotSrcSpec[]> {
     const branch = branchFor(this.region);
-    const nations = await fetchNations(this.t, branch);
+    const [nations, packs] = await Promise.all([
+      fetchNations(this.t, branch),
+      fetchEventPacks(this.t, branch),
+    ]);
     const parser = new XMLParser({
       ignoreAttributes: true,
       parseTagValue: false,
@@ -106,7 +109,7 @@ export class SourceSpecsResource {
       ignoreDeclaration: true,
     });
     const results = await Promise.all(
-      EVENT_PACKS.flatMap((pack) =>
+      packs.flatMap((pack) =>
         nations.map((nation, idx) =>
           this.#nation(branch, nation, idx, parser, packBase(pack, nation)).catch((err) => {
             if (!isMissing(err)) {
@@ -131,7 +134,8 @@ export class SourceSpecsResource {
     parser: XMLParser,
   ): Promise<string> {
     const main = mainBase(nation);
-    for (const base of [main, ...EVENT_PACKS.map((pack) => packBase(pack, nation))]) {
+    const packs = await fetchEventPacks(this.t, branch);
+    for (const base of [main, ...packs.map((pack) => packBase(pack, nation))]) {
       const xml = await this.#text(rawUrl(branch, `${base}/list.xml`)).catch((err) => {
         if (isMissing(err)) return null;
         throw err;

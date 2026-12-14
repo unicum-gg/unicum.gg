@@ -4,6 +4,7 @@ import { WargamingHttpError, type Transport } from "../../client/transport";
 import { RateLimit } from "../../client/rate-limiter";
 import { loadPo } from "./localization";
 import { fetchNations } from "./nations";
+import { fetchEventPacks, type EventPack } from "./event-packs";
 import {
   branchFor,
   computeTankId,
@@ -110,13 +111,6 @@ function extractRole(tags: string | undefined): string | null {
 }
 
 /**
- * The client's event modes, each shipping its own `item_defs` under
- * `res/<pack>/` beside the main one. What they declare is in no other list.
- */
-export const EVENT_PACKS = ["halloween", "last_stand", "story_mode"] as const;
-export type EventPack = (typeof EVENT_PACKS)[number];
-
-/**
  * Vehicle catalogue from the IzeBerg/wot-src GitHub mirror (the actual game
  * client scripts). Includes tanks WG removed from sale but that still appear
  * in player stats. ~22 raw fetches in parallel.
@@ -154,14 +148,18 @@ export class SourceVehiclesResource {
   }
 
   /**
-   * The vehicles only an event mode fields: its own tanks and its bots.
+   * The vehicles only an event mode fields: its own tanks and its bots, from
+   * every pack the mirror lists (`fetchEventPacks`).
    *
    * A nation a pack has no vehicle of has no file there, so a 404 is an answer
    * rather than a failure.
    */
   async eventCatalog(): Promise<WotSrcVehicle[]> {
     const branch = branchFor(this.region);
-    const nations = await fetchNations(this.t, branch);
+    const [nations, packs] = await Promise.all([
+      fetchNations(this.t, branch),
+      fetchEventPacks(this.t, branch),
+    ]);
     const parser = new XMLParser({
       ignoreAttributes: true,
       parseTagValue: false,
@@ -169,7 +167,7 @@ export class SourceVehiclesResource {
       commentPropName: false,
     });
     const results = await Promise.all(
-      EVENT_PACKS.flatMap((pack) =>
+      packs.flatMap((pack) =>
         nations.map((nation, idx) =>
           this.#nation(
             branch,
