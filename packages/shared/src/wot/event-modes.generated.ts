@@ -8,6 +8,7 @@ export const EVENT_MODE_LABEL: Record<number, string> = {
   101: "Halloween", // halloween
   102: "Halloween (Medium)", // halloween
   103: "Halloween (Hard)", // halloween
+  106: "Winter Raid", // grinch
   107: "Last Stand", // last_stand
   108: "Last Stand (Medium)", // last_stand
   109: "Last Stand (Hard)", // last_stand

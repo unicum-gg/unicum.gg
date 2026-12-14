@@ -596,7 +596,7 @@ export const BATTLE_MEDALS: Readonly<Record<number, string>> = {
   2101: "LunarNY2026CN",
   2102: "BattlePassCommonPr_21",
   2103: "BattlePassCommonPr_21extra_1",
-  2104: "BPReserveAchievement_3",
+  2104: "BattlePassCommonPr_21extra_2",
   2105: "BPReserveAchievement_4",
   2106: "BPReserveAchievement_5",
   2107: "BPReserveAchievement_6",
@@ -618,4 +618,8 @@ export const BATTLE_MEDALS: Readonly<Record<number, string>> = {
   2174: "hw2026Medal_2",
   2175: "hw2026Medal_3",
   2176: "FortRushMedal_2026",
+  2177: "HO27_AtmsphrLevel",
+  2178: "HO27_CelebChallenge",
+  2179: "16YearsOfService",
+  2180: "grinch_medal_2027",
 };

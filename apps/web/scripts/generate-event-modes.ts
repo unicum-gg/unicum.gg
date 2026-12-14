@@ -21,6 +21,15 @@
 // of each pack's common scripts to find its constants: about fifteen GitHub API
 // calls a run, the files themselves are raw reads.
 //
+// It ACCUMULATES: what the committed files already hold is read back and kept,
+// and what the mirror says today is laid over it. An event leaves the client a
+// few weeks after it ends while its battles stay in our tables for good, so a
+// run reading only the live packs dropped Halloween and Black Signal the day
+// their packs were pulled, and with them the names of every battle recorded in
+// them and the `?view=black_signal` map views. A stale entry costs nothing: a
+// bonusType or an arena id is never reused for something else without the
+// mirror saying so, and then the fresh reading wins.
+//
 // Runs on `predev`/`prebuild`/`postinstall`. Any failure keeps the committed
 // file, like the other generators reading the mirror: the table is a fallback
 // behind the hand-kept one, and a stale copy only misses the newest event.
@@ -168,6 +177,59 @@ ${arenas
 `;
 }
 
+/**
+ * A mode's name in the case the site writes names in. The client styles some
+ * of them in capitals for its banners ("WINTER RAID"), which the interface
+ * would then print shouting beside every other mode. Only a name with no
+ * lowercase letter at all is touched, so "Last Stand (Hard)" is left alone.
+ */
+function unshouted(name: string): string {
+  if (/\p{Ll}/u.test(name)) return name;
+  return name.toLowerCase().replace(/(^|[\s(-])(\p{L})/gu, (_, gap, letter) => gap + letter.toUpperCase());
+}
+
+/** The modes and arenas a previous run committed, read back from its output. */
+function committedData(): { modes: EventMode[]; arenas: EventArena[] } {
+  let text = "";
+  try {
+    text = readFileSync(OUT, "utf-8");
+  } catch {
+    return { modes: [], arenas: [] };
+  }
+  const modes = [...text.matchAll(/^ {2}(\d+): ("(?:[^"\\]|\\.)*"), \/\/ (\S+)$/gm)].map(
+    ([, bonusType, name, pack]) =>
+      ({ bonusType: Number(bonusType), name: JSON.parse(name) as string, pack }) as EventMode,
+  );
+  const arenas = [...text.matchAll(/^ {2}("(?:[^"\\]|\\.)*"): (\{.*\}),$/gm)].map(
+    ([, id, rest]) => ({ id: JSON.parse(id) as string, ...(JSON.parse(rest) as Omit<EventArena, "id">) }),
+  );
+  return { modes, arenas };
+}
+
+/** The event battle types a previous run wrote between the markers. */
+function committedTypes(text: string): EventBattleType[] {
+  const block = (tag: string) => {
+    const start = text.indexOf(`// generated:${tag}\n`);
+    const end = text.indexOf(`// end:${tag}`);
+    return start < 0 || end < start ? "" : text.slice(start, end);
+  };
+  const labels = new Map(
+    [...block("event-battle-type-labels").matchAll(/\[BattleType\.(\w+)\]: ("(?:[^"\\]|\\.)*"),/g)].map(
+      ([, member, label]) => [member, JSON.parse(label) as string],
+    ),
+  );
+  return [...block("event-battle-types").matchAll(/(\w+) = ("(?:[^"\\]|\\.)*"),/g)].map(
+    ([, member, value]) => ({ member, value: JSON.parse(value) as string, label: labels.get(member) ?? member }),
+  );
+}
+
+/** `kept` with `fresh` laid over it by key, the fresh entry winning. */
+function laidOver<T>(kept: T[], fresh: T[], key: (item: T) => string | number): T[] {
+  const out = new Map(kept.map((item) => [key(item), item]));
+  for (const item of fresh) out.set(key(item), item);
+  return [...out.values()];
+}
+
 /** `text` with the lines between `// generated:<tag>` and `// end:<tag>` replaced. */
 function between(text: string, tag: string, lines: string[]): string {
   const open = `// generated:${tag}\n`;
@@ -199,26 +261,32 @@ async function main() {
     Promise.all(packs.map(async (pack) => ({ pack, modes: await modesOf(pack) }))),
     raw(`${TEXT_DIR}/arenas.po`).then(namedArenas),
   ]);
-  const modes = byPack.flatMap(({ modes }) => modes);
-  if (modes.length === 0) throw new Error("no pack declared a mode");
+  const live = byPack.flatMap(({ modes }) => modes).map((mode) => ({ ...mode, name: unshouted(mode.name) }));
+  if (live.length === 0) throw new Error("no pack declared a mode");
   if (known.size === 0) throw new Error("arenas.po named no arena");
 
-  const types: EventBattleType[] = [];
-  const arenas: EventArena[] = [];
+  const freshTypes: EventBattleType[] = [];
+  const freshArenas: EventArena[] = [];
   for (const { pack, modes: own } of byPack) {
     const type = battleTypeOf(own);
     const named = arenasOf(pack, await raw(`${TEXT_DIR}/${pack}.arenas.extend.po`), known, type);
-    arenas.push(...named);
+    freshArenas.push(...named);
     // A type only for an event with a map to show it on.
-    if (type && named.some((arena) => arena.battleType === type.value)) types.push(type);
+    if (type && named.some((arena) => arena.battleType === type.value)) freshTypes.push(type);
   }
-  arenas.sort((a, b) => a.id.localeCompare(b.id));
+
+  const committed = committedData();
+  let battleTypes = readFileSync(BATTLE_TYPES, "utf-8");
+  const modes = laidOver(committed.modes, live, (mode) => mode.bonusType);
+  const arenas = laidOver(committed.arenas, freshArenas, (arena) => arena.id).sort((a, b) =>
+    a.id.localeCompare(b.id),
+  );
+  const types = laidOver(committedTypes(battleTypes), freshTypes, (type) => type.value);
 
   const wroteData = write(
     OUT,
     render(modes.sort((a, b) => a.bonusType - b.bonusType), arenas),
   );
-  let battleTypes = readFileSync(BATTLE_TYPES, "utf-8");
   battleTypes = between(
     battleTypes,
     "event-battle-types",
