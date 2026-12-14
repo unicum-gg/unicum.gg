@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { GAME_TOKEN_HASH } from "@unicum.gg/core/game-link";
 import { consumeQuota } from "@unicum.gg/core/lib/request-quota";
-import { wg } from "@unicum.gg/core/wargaming/client";
+import { isApiCallable, wg } from "@unicum.gg/core/wargaming/client";
 import { env } from "@unicum.gg/shared";
 import { isRegion } from "@unicum.gg/wargaming";
 
@@ -45,6 +45,16 @@ const QUOTA = { limit: 20, windowSeconds: 3600 };
  *
  * Not part of the public API: its only caller is the mod, and the answer
  * names nothing but Wargaming's own address.
+ *
+ * The realms, measured on 2026-12-14. EU, NA and ASIA answer with an
+ * `<realm>.wargaming.net/id/openid/` address. RU is refused by `isRegion`
+ * before anything is spent on it, being no realm of ours. CN answers, and
+ * answers with `wgn.wggames.cn`, which is Wargaming's portal there but not a
+ * `wargaming.net` domain: the mod refuses an address that is not on
+ * `wargaming.net` (`proof.read_sign_in`) and its own hop 1 is built on that
+ * domain too, so the game's window is an EU/NA/ASIA affair and a Chinese
+ * client would take the player's own browser. It never asks for this realm
+ * anyway: the mod reads an unknown realm as EU (`config.region_of`).
  */
 export async function GET(req: Request): Promise<Response> {
   const query = new URL(req.url).searchParams;
@@ -56,6 +66,11 @@ export async function GET(req: Request): Promise<Response> {
   }
   if (account && !/^\d+$/.test(account)) {
     return Response.json({ error: "bad_request" }, { status: 400 });
+  }
+  // A realm we hold no application for cannot be asked at all, and asking
+  // anyway would spend a quota slot and a Wargaming request to be told so.
+  if (!isApiCallable(region)) {
+    return Response.json({ error: "realm_unavailable" }, { status: 503 });
   }
 
   const hdrs = await headers();
