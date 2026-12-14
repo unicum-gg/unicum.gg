@@ -3,6 +3,8 @@ import { db } from "@unicum.gg/core/db";
 import {
   account,
   battlesByRegion,
+  RegionCapability,
+  regionsWith,
   subscription,
   tankLoadoutsByRegion,
   usageDaily,
@@ -10,7 +12,7 @@ import {
   userActivityDay,
   UsageMetric,
 } from "@unicum.gg/shared";
-import { REGIONS, type ServedRegion } from "@unicum.gg/wargaming";
+import type { ServedRegion } from "@unicum.gg/wargaming";
 import { utcDay } from "./record";
 
 /** How many days every usage series spans, today included. */
@@ -149,11 +151,13 @@ async function readRegionModUsage(region: ServedRegion) {
 }
 
 /**
- * The mod across the three servers. An account id belongs to one region, so
- * summing the regions' distinct counts counts nobody twice.
+ * The mod across the servers it feeds. An account id belongs to one region,
+ * so summing the regions' distinct counts counts nobody twice. Only the
+ * regions holding mod battles are read: China is served without them (its
+ * players cannot link the mod), and a row of zeros there said nothing true.
  */
 export async function readModUsage() {
-  const regions = await Promise.all(REGIONS.map(readRegionModUsage));
+  const regions = await Promise.all(regionsWith(RegionCapability.Battles).map(readRegionModUsage));
   const sumByDay = (pick: "battles" | "reporters") => {
     const byDay = new Map<string, number>();
     for (const d of regions.flatMap((r) => r.daily)) {
