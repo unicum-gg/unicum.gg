@@ -1,17 +1,22 @@
 // Publishes unicum.gg-mod's releases to wgmods.net with nobody at a keyboard.
 //
 // release.yml calls POST /publish once a GitHub release exists; this reads the
-// release back from GitHub and adds it to the hub as the mod's owner, from a
-// browser profile that stays logged in (browser.ts says how long that holds and
-// why). When the session is gone the release is kept, a link to the remote
-// browser is sent, and the release goes out as soon as somebody has logged in.
+// release back from GitHub and adds it to EVERY hub page it belongs on, as
+// their owner, from a browser profile that stays logged in (browser.ts says how
+// long that holds and why). When the session is gone the release is kept, a
+// link to the remote browser is sent, and it goes out once somebody has logged
+// in. `pages.ts` holds the per-page rules, `changelog.ts` the list each page
+// shows its readers.
 import http from "node:http";
 import fs from "node:fs";
 import { config } from "./config.js";
 import { ensureLoggedIn, loggedIn, securityTokenExpiry, showLogin, withBrowser } from "./browser.js";
-import { readAllNotes, readRelease, verifySignature } from "./github.js";
-import { addVersion, cancelReview, hasVersion, hideVersion, mayReplace, missingNotes, reviewLines, reviewState, syncChangeLog } from "./hub.js";
-import { loginLink, notify } from "./notify.js";
+import { updateChangeLog } from "./changelog.js";
+import { readReleases, verifySignature } from "./github.js";
+import { reviewLines, reviewState } from "./hub.js";
+import { log } from "./log.js";
+import { loginLink, notify, said } from "./notify.js";
+import { outcomeLine, publishPages } from "./pages.js";
 import { serveRemote, tokenMatches, upgradeRemote } from "./remote.js";
 import { readState, updateState } from "./state.js";
 
@@ -23,133 +28,52 @@ const KEEPALIVE_MS = 6 * 60 * 60 * 1000;
 const EXPIRY_WARNING_S = 48 * 60 * 60;
 // How long a just-opened remote browser is watched for the login to land.
 const LOGIN_WATCH_MS = 20 * 60 * 1000;
-// How old a save must be before its loss is judged. A check five minutes
-// after saving reported 0.10.1 and 0.11.0 kept (2026-12-01) while every pass
-// found them gone again, so the hub is asked on the next pass instead. The
-// floor keeps the publish that follows a pass from judging a seconds-old save.
-const JUDGED_AFTER_MS = 60 * 60 * 1000;
-
-const log = (message: string) => console.log(`[wgmods] ${message}`);
 
 async function publish(tag: string): Promise<void> {
-  const outcome = await withBrowser(async (context) => {
+  const outcomes = await withBrowser(async (context) => {
     if (!(await ensureLoggedIn(context))) return "logged-out" as const;
-    const release = await readRelease(tag);
-    if (await hasVersion(context, release.version)) return "already" as const;
-    // A newer release replaces the one in review rather than waiting behind
-    // it, but only while the mod has no approved version left to show: once it
-    // has one, replacing spends a slot that the page itself lives on. The
-    // whole measurement is on `mayReplace`.
-    const review = await reviewState(context);
-    const inReview = review.waiting[0];
-    if (inReview && !mayReplace(review)) {
-      return { held: review.waiting.map((slot) => slot.version).join(", ") };
-    }
-    if (inReview) {
-      if (await cancelReview(context, inReview.id)) {
-        log(`${tag}: review of ${inReview.version} cancelled to send ${release.version} in its place`);
-      } else {
-        await hideVersion(context, inReview.id);
-        log(`${tag}: ${inReview.version} hidden, the hub refuses to cancel its review`);
-      }
-    }
-    const id = await addVersion(context, release);
-    log(`${tag}: version ${id} created for client ${release.client}`);
-    return "sent" as const;
+    return await publishPages(context, await readReleases(tag));
   });
-  if (outcome === "logged-out") {
+  if (outcomes === "logged-out") {
     updateState((state) => {
       state.pending = tag;
     });
     await alertLoggedOut(`${tag} is waiting for it.`);
     return;
   }
-  if (typeof outcome === "object") {
-    // Kept as pending, so every keep-alive pass tries again once the review is
-    // settled; a newer release replaces it and only the newest is sent.
-    const announced = readState().held === tag;
-    updateState((state) => {
-      state.pending = tag;
-      state.held = tag;
-    });
-    log(`${tag}: held, ${outcome.held} still waiting for a reviewer`);
-    if (!announced) {
-      await notify(
-        `${tag} is held: ${outcome.held} is still waiting for a reviewer on wgmods, and the mod ` +
-          `has an approved version the page is serving. Sending this one anyway would strand that ` +
-          `version for good and spend one of the mod's six slots, so it goes out on the first ` +
-          `pass after the review is settled.`,
-      );
-    }
-    return;
-  }
+  for (const outcome of outcomes) log(`${tag}: ${outcomeLine(outcome)}`);
+
+  // Kept as pending while any page is held or failed, so every keep-alive pass
+  // tries that page again once its review is settled. A newer release replaces
+  // the pending tag and only the newest is ever sent.
+  const unfinished = outcomes.filter((entry) => entry.state === "held" || entry.state === "failed");
   updateState((state) => {
-    state.published = tag;
-    if (state.pending === tag) delete state.pending;
+    if (unfinished.length) state.pending = tag;
+    else if (state.pending === tag) delete state.pending;
+    if (!unfinished.length) state.published = tag;
     if (state.held === tag) delete state.held;
   });
+
   await updateChangeLog();
-  if (outcome === "sent") {
-    await notify(`${tag} sent to wgmods; Wargaming reviews it before it shows on the hub.`);
-  } else {
-    log(`${tag} is already on the hub`);
-  }
-}
 
-/** The mod's change log, brought up to the releases, and said out loud.
- *
- * It used to swallow everything: it logged only when it added something and
- * wrote its failures to the console alone. So a release whose notes never
- * reached the hub said nothing anywhere, and the only way to find out was to
- * look at the page. That is what this is for; the publishing itself was never
- * the part that failed quietly.
- */
-async function updateChangeLog(): Promise<void> {
-  try {
-    const last = readState().notesAdded;
-    if (last && Date.now() - last.at >= JUDGED_AFTER_MS) await keptChangeLog(last.versions);
-    const notes = await readAllNotes();
-    const { added, moved } = await withBrowser((context) => syncChangeLog(context, notes));
-    if (moved) await notify(`Saving the wgmods change log (${added.join(", ")}) also changed something else on the mod. The previous state is kept in the data volume.`);
-    if (!added.length) {
-      log(`change log: nothing to add, ${notes.length} release(s) read`);
-      return;
-    }
-    log(`change log: added ${added.join(", ")}`);
-    // Asked again on a later pass rather than trusted: see `JUDGED_AFTER_MS`.
-    updateState((state) => {
-      state.notesAdded = { versions: added, at: Date.now() };
-    });
-  } catch (error) {
-    console.error("[wgmods] updating the change log failed", error);
-    await notify(`The wgmods change log could not be updated: ${reason(error)}`);
-  }
-}
-
-/** Whether the hub kept what the previous save added, asked on a later pass. */
-async function keptChangeLog(versions: string[]): Promise<void> {
-  try {
-    const lost = await withBrowser((context) =>
-      missingNotes(context, versions.map((version) => ({ version, body: "" }))),
+  const sent = outcomes.filter((entry) => entry.state === "sent").map((entry) => entry.key);
+  if (sent.length) {
+    await notify(
+      `${tag} sent to wgmods for ${sent.join(", ")}; Wargaming reviews each before it shows on the hub.`,
     );
-    const said = lost.join(", ");
-    const before = readState().notesLost ?? "";
-    if (said === before) return;
-    updateState((state) => {
-      if (said) state.notesLost = said;
-      else delete state.notesLost;
-    });
-    if (lost.length) {
-      await notify(
-        `wgmods accepted the change log for ${said} and dropped it again before the next pass. ` +
-          `The hub does that while a version is in review; every pass puts it back, and this says so once rather than every six hours.`,
-      );
-    } else if (before) {
-      await notify(`The wgmods change log kept ${versions.join(", ")} until the next pass this time.`);
-    }
-  } catch (error) {
-    console.error("[wgmods] checking the change log failed", error);
   }
+  // Said under the tag, so a condition that holds across six-hour passes is
+  // announced once and a different one is still announced.
+  await said(
+    `publish:${tag}`,
+    unfinished.length
+      ? `${tag} is not fully out on wgmods yet:\n` +
+        unfinished.map((entry) => `- ${outcomeLine(entry)}`).join("\n") +
+        `\nA page is held while one of its versions waits for a reviewer AND it still serves an approved one: ` +
+        `sending anyway would strand that version for good and spend one of the page's six slots. Every pass ` +
+        `tries again.`
+      : undefined,
+  );
 }
 
 const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -195,10 +119,13 @@ async function keepAlive(): Promise<void> {
     if (state.alerted.loggedOut) await notify("wgmods is logged in again.");
   }
   // Said on every pass because nothing else does: the hub sends no notice when
-  // a version is refused. A failed read must not cost the pass its publish.
-  await withBrowser(reviewState)
-    .then((review) => reviewLines(review).forEach((line) => log(`hub: ${line}`)))
-    .catch((error) => console.error("[wgmods] reading the review state failed", error));
+  // a version is refused. A failed read must not cost the pass its publish,
+  // and one page refusing to be read must not cost the others their lines.
+  for (const [key, page] of Object.entries(config.pages)) {
+    await withBrowser((context) => reviewState(context, page))
+      .then((review) => reviewLines(review).forEach((line) => log(`hub ${key}: ${line}`)))
+      .catch((error) => console.error(`[wgmods] reading the review state of ${key} failed`, error));
+  }
   await updateChangeLog();
   if (state.pending) await publish(state.pending);
 }
@@ -264,15 +191,24 @@ const server = http.createServer(async (request, response) => {
       return;
     }
 
-    // Where the mod's page actually stands, which used to live in a container
-    // log for six hours and nowhere else. Read with the login token: the mod's
+    // Where every page actually stands, which used to live in a container log
+    // for six hours and nowhere else. Read with the login token: a page's
     // review state is what the remote browser shows the same holder anyway.
+    // `?page=<key>` reads one instead of all, since reading all is six round
+    // trips to the hub.
     if (request.method === "GET" && url.pathname === "/review") {
       if (!tokenMatches(url.searchParams.get("token"))) {
         response.writeHead(403).end("forbidden");
         return;
       }
-      const hub = await withBrowser(reviewState);
+      const only = url.searchParams.get("page");
+      const wanted = Object.entries(config.pages).filter(([key]) => !only || key === only);
+      const hub: Record<string, unknown> = {};
+      for (const [key, page] of wanted) {
+        hub[key] = await withBrowser((context) => reviewState(context, page)).catch((error) => ({
+          error: reason(error),
+        }));
+      }
       response
         .writeHead(200, { "Content-Type": "application/json" })
         .end(JSON.stringify({ hub, service: readState() }, null, 2));

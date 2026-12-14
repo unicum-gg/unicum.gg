@@ -21,10 +21,18 @@ export type State = {
    */
   notesLost?: string;
   /**
-   * What the last save added to the change log and when, judged on a later
-   * pass: the hub drops a save hours after accepting it, not minutes.
+   * What the last save added to each page's change log and when, judged on a
+   * later pass: the hub drops a save hours after accepting it, not minutes.
+   * Keyed by mod key, since 0.15.1 publishes every page and not the pack
+   * alone; a file written before that holds one unkeyed entry, which
+   * `readState` moves under `core`.
    */
-  notesAdded?: { versions: string[]; at: number };
+  notesAdded?: Record<string, { versions: string[]; at: number }>;
+  /**
+   * The last thing said on Discord under each key, so a standing condition is
+   * announced once rather than on every pass. `changelog.ts` holds the keys.
+   */
+  saidOnce?: Record<string, string>;
   /**
    * The tag last announced as held behind a version in review. Releases are
    * no longer held (a version in review is hidden instead), so this is only
@@ -42,11 +50,19 @@ export type State = {
 const file = () => path.join(config.dataDir, "state.json");
 
 export function readState(): State {
+  let stored: Record<string, unknown>;
   try {
-    return { alerted: {}, ...JSON.parse(fs.readFileSync(file(), "utf8")) };
+    stored = JSON.parse(fs.readFileSync(file(), "utf8"));
   } catch {
     return { alerted: {} };
   }
+  // `notesAdded` was one entry for the pack before every page was published.
+  const added = stored.notesAdded as State["notesAdded"] | { versions: string[]; at: number } | undefined;
+  if (added && Array.isArray((added as { versions?: unknown }).versions)) {
+    stored.notesAdded = { core: added as { versions: string[]; at: number } };
+  }
+  const state = stored as State;
+  return { ...state, alerted: state.alerted ?? {} };
 }
 
 export function writeState(state: State): void {

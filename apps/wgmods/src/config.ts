@@ -12,9 +12,33 @@ function required(name: string): string {
 
 const optional = (name: string) => process.env[name]?.trim() || undefined;
 
+/**
+ * Every hub page a release can reach, keyed by the name the mod repo gives the
+ * archive built for it: `gg.unicum.<key>_<version>_wot_<client>.zip`, and
+ * `core` for the pack, whose archive is `unicum.gg_<version>_wot_<client>.zip`.
+ *
+ * The mod repo holds the same table in `tools/mods.py` and is where a page is
+ * born; this one exists because the release names its archives by mod and not
+ * by page number. A key with no archive in the release is skipped, so adding a
+ * mod here before it ships costs nothing.
+ *
+ * Override with `WGMODS_PAGES`, a JSON object, which is also how a page is
+ * taken out of the run without a deploy.
+ */
+function pages(): Record<string, number> {
+  const given = optional("WGMODS_PAGES");
+  if (!given) {
+    return { core: 7928, statistics: 8265, twitch: 8266, reload: 8264, skirmish: 8267, minimap: 8311 };
+  }
+  const parsed = JSON.parse(given) as Record<string, unknown>;
+  return Object.fromEntries(Object.entries(parsed).map(([key, id]) => [key, Number(id)]));
+}
+
 export const config = {
-  /** The mod on wgmods.net. */
+  /** The pack on wgmods.net, which is also `pages.core`. */
   modId: Number(optional("WGMODS_MOD_ID") ?? 7928),
+  /** Every page this publishes to, by mod key. */
+  pages: pages(),
   /** The Wargaming realm the account logs in on, as wgmods spells it. */
   realm: optional("WGMODS_REALM") ?? "eu",
   /** The repository whose releases are published. */

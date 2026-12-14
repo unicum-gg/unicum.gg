@@ -7,13 +7,13 @@ import type { BrowserContext } from "playwright-core";
 import { config } from "./config.js";
 import { HUB, hubHeaders } from "./browser.js";
 
-const OWNER = () => `${HUB}/api/mods/${config.modId}/owner/`;
-const EDIT = () => `${HUB}/${config.modId}/edit/`;
+const OWNER = (mod: number) => `${HUB}/api/mods/${mod}/owner/`;
+const EDIT = (mod: number) => `${HUB}/${mod}/edit/`;
 const UPLOAD = `${HUB}/api/mods/mod_file_upload`;
 // Not a nested route and not a write on the mod: a PATCH carrying `versions`
 // answers 200 and adds nothing.
 const VERSIONS = `${HUB}/api/mods/versions/`;
-const COMMENTS = () => `${HUB}/api/mods/comments/?mod_id=${config.modId}`;
+const COMMENTS = (mod: number) => `${HUB}/api/mods/comments/?mod_id=${mod}`;
 // How the hub numbers a version's review (MOD_VERSION_STATUS in its own bundle:
 // PENDING_REVIEW, PUBLISHED, REJECTED).
 const VERSION_STATUS = ["in review", "published", "rejected"];
@@ -50,11 +50,11 @@ async function json(context: BrowserContext, url: string): Promise<any> {
 }
 
 /** The hub's own id for a client version, read off the edit page. */
-async function gameVersionId(context: BrowserContext, client: string): Promise<number> {
-  const response = await context.request.get(EDIT(), { failOnStatusCode: false });
-  if (response.status() !== 200) throw new Error(`${EDIT()}: HTTP ${response.status()}`);
+async function gameVersionId(context: BrowserContext, mod: number, client: string): Promise<number> {
+  const response = await context.request.get(EDIT(mod), { failOnStatusCode: false });
+  if (response.status() !== 200) throw new Error(`${EDIT(mod)}: HTTP ${response.status()}`);
   const found = GAME_VERSIONS.exec(await response.text());
-  if (!found) throw new Error(`no gameVersions on ${EDIT()}`);
+  if (!found) throw new Error(`no gameVersions on ${EDIT(mod)}`);
   const versions: { id: number; version: string }[] = JSON.parse(found[1].replaceAll("\\u0022", '"'));
   const match = versions.find((entry) => entry.version === client);
   if (!match) {
@@ -65,8 +65,8 @@ async function gameVersionId(context: BrowserContext, client: string): Promise<n
 }
 
 /** True when the hub already carries this version, published or in review. */
-export async function hasVersion(context: BrowserContext, version: string): Promise<boolean> {
-  const mod = await json(context, OWNER());
+export async function hasVersion(context: BrowserContext, page: number, version: string): Promise<boolean> {
+  const mod = await json(context, OWNER(page));
   return (mod.versions ?? []).some((entry: { version?: unknown }) => String(entry.version) === version);
 }
 
@@ -107,9 +107,9 @@ export type ReviewState = {
  * else, which is how the page could go dark unnoticed. `/review` serves this,
  * and `reviewLines` is the same thing said out loud.
  */
-export async function reviewState(context: BrowserContext): Promise<ReviewState> {
-  const mod = await json(context, OWNER());
-  const comments = await json(context, COMMENTS()).catch(() => null);
+export async function reviewState(context: BrowserContext, page: number): Promise<ReviewState> {
+  const mod = await json(context, OWNER(page));
+  const comments = await json(context, COMMENTS(page)).catch(() => null);
   const slots: Slot[] = (mod.versions ?? []).map((entry: any) => ({
     id: Number(entry.id),
     version: String(entry.version),
@@ -171,9 +171,10 @@ function untouched(mod: any): string {
  */
 export async function missingNotes(
   context: BrowserContext,
+  page: number,
   releases: ReleaseNotes[],
 ): Promise<string[]> {
-  const mod = await json(context, OWNER());
+  const mod = await json(context, OWNER(page));
   const listed = new Set((mod.change_log ?? []).map((entry: { version: string }) => entry.version));
   return releases.filter((release) => !listed.has(release.version)).map((release) => release.version);
 }
@@ -187,17 +188,22 @@ export async function missingNotes(
  */
 export async function syncChangeLog(
   context: BrowserContext,
+  page: number,
   releases: ReleaseNotes[],
-): Promise<{ added: string[]; moved: boolean }> {
-  const before = await json(context, OWNER());
-  // A draft or a refused mod saves its version along with it, which this does not.
-  if ([0, 2].includes(before.state)) throw new Error(`the mod is in state ${before.state}, not saved from here`);
+): Promise<{ added: string[]; moved: boolean; skipped?: string }> {
+  const before = await json(context, OWNER(page));
+  // A draft or a refused mod saves its version along with it, which this does
+  // not. Reported rather than thrown: several of our own pages are drafts
+  // being written, and a normal state must not read as a failure every pass.
+  if ([0, 2].includes(before.state)) {
+    return { added: [], moved: false, skipped: `mod state ${before.state}, saved only from the form` };
+  }
   const listed = new Set((before.change_log ?? []).map((entry: { version: string }) => entry.version));
   const missing = releases.filter((release) => !listed.has(release.version));
   if (!missing.length) return { added: [], moved: false };
 
-  fs.writeFileSync(path.join(config.dataDir, `mod-before-${Date.now()}.json`), JSON.stringify(before));
-  const saved = await context.request.put(`${HUB}/api/mods/${config.modId}/`, {
+  fs.writeFileSync(path.join(config.dataDir, `mod-${page}-before-${Date.now()}.json`), JSON.stringify(before));
+  const saved = await context.request.put(`${HUB}/api/mods/${page}/`, {
     headers: { ...(await hubHeaders(context)), "Content-Type": "application/json", "X-API-Version": "2" },
     data: {
       status: before.status,
@@ -221,7 +227,7 @@ export async function syncChangeLog(
   });
   if (saved.status() !== 200) throw new Error(`saving the mod: HTTP ${saved.status()} ${(await saved.text()).slice(0, 600)}`);
 
-  const after = await json(context, OWNER());
+  const after = await json(context, OWNER(page));
   const now = new Set((after.change_log ?? []).map((entry: { version: string }) => entry.version));
   const lost = missing.filter((release) => !now.has(release.version)).map((release) => release.version);
   if (lost.length) throw new Error(`saved, but the change log still lacks ${lost.join(", ")}`);
@@ -300,8 +306,8 @@ export async function hideVersion(context: BrowserContext, id: number): Promise<
 }
 
 /** Upload the archive and create the version. Wargaming reviews it before it shows. */
-export async function addVersion(context: BrowserContext, release: Release): Promise<number> {
-  const clientId = await gameVersionId(context, release.client);
+export async function addVersion(context: BrowserContext, page: number, release: Release): Promise<number> {
+  const clientId = await gameVersionId(context, page, release.client);
   const headers = await hubHeaders(context);
 
   const uploaded = await context.request.post(UPLOAD, {
@@ -320,7 +326,7 @@ export async function addVersion(context: BrowserContext, release: Release): Pro
   const created = await context.request.post(VERSIONS, {
     headers: { ...headers, "Content-Type": "application/json" },
     data: {
-      mod: config.modId,
+      mod: page,
       game_version: clientId,
       version: release.version,
       is_visible: true,
