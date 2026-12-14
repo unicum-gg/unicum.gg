@@ -9,6 +9,8 @@ import { plainNotes } from "./notes.js";
 
 const API = "https://api.github.com";
 const ZIP = /^unicum\.gg_\d+\.\d+\.\d+(_wot_\d+(\.\d+){3})?\.zip$/;
+/** One hub page's own download: the mod, the core and openwg, nothing else. */
+const PAGE_ZIP = /^gg\.unicum\.([a-z]+)_\d+\.\d+\.\d+(_wot_\d+(\.\d+){3})?\.zip$/;
 
 /** release.yml signs the body as `sha256=<hex hmac>`, like GitHub's own webhooks. */
 export function verifySignature(body: Buffer, header: string | undefined): boolean {
@@ -35,6 +37,27 @@ function clientOf(zip: Buffer): string {
 }
 
 export async function readRelease(tag: string): Promise<Release> {
+  const found = (await readReleases(tag)).get("core");
+  if (!found) throw new Error(`${tag} carries no unicum.gg_<version>_wot_<client>.zip`);
+  return found;
+}
+
+/**
+ * Every archive the release carries, by the mod key its page is keyed under.
+ *
+ * `release.yml` attaches the pack AND one zip per hub page, since 0.15.1: the
+ * per-page zips were built on the live client's files and thrown away with the
+ * runner, so the only download this service could ever find was the pack's and
+ * every other page was filled in by hand from a developer's build. Which is
+ * the one thing the release's client-files step exists to prevent, because
+ * `statistics` ships `battleVehicleMarkersApp.swf` and that file REPLACES the
+ * client's own.
+ *
+ * A release from before that change still yields `core` alone, and the pages
+ * with no archive are skipped rather than failed: the service has to go on
+ * publishing the pack across the version that introduces this.
+ */
+export async function readReleases(tag: string): Promise<Map<string, Release>> {
   if (!/^v\d+\.\d+\.\d+$/.test(tag)) throw new Error(`not a release tag: ${tag}`);
   const release = (await (await get(`${API}/repos/${config.repository}/releases/tags/${tag}`)).json()) as {
     draft: boolean;
@@ -42,15 +65,30 @@ export async function readRelease(tag: string): Promise<Release> {
     assets: { name: string; browser_download_url: string }[];
   };
   if (release.draft) throw new Error(`${tag} is a draft`);
-  const asset = release.assets.find((entry) => ZIP.test(entry.name));
-  if (!asset) throw new Error(`${tag} carries no unicum.gg_<version>_wot_<client>.zip`);
-  const bytes = Buffer.from(await (await get(asset.browser_download_url)).arrayBuffer());
-  return {
-    version: tag.slice(1),
-    client: clientOf(bytes),
-    notes: plainNotes(String(release.body ?? "")),
-    archive: { name: asset.name, bytes },
-  };
+
+  const wanted = new Map<string, { name: string; url: string }>();
+  for (const asset of release.assets) {
+    if (ZIP.test(asset.name)) {
+      wanted.set("core", { name: asset.name, url: asset.browser_download_url });
+      continue;
+    }
+    const page = PAGE_ZIP.exec(asset.name);
+    if (page) wanted.set(page[1], { name: asset.name, url: asset.browser_download_url });
+  }
+  if (!wanted.has("core")) throw new Error(`${tag} carries no unicum.gg_<version>_wot_<client>.zip`);
+
+  const notes = plainNotes(String(release.body ?? ""));
+  const out = new Map<string, Release>();
+  // The pack first, because its index names the client folder and every other
+  // archive of the release unpacks into the same one.
+  let client: string | undefined;
+  for (const key of ["core", ...[...wanted.keys()].filter((entry) => entry !== "core")]) {
+    const asset = wanted.get(key)!;
+    const bytes = Buffer.from(await (await get(asset.url)).arrayBuffer());
+    client ??= clientOf(bytes);
+    out.set(key, { version: tag.slice(1), client, notes, archive: { name: asset.name, bytes } });
+  }
+  return out;
 }
 
 /** Every published release's notes, which is what the hub's change log should list. */
