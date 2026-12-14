@@ -26,7 +26,7 @@
       "description": "Statistiche di giocatori, clan e carri tramite comandi slash"
     },
     "mod": {
-      "label": "Mod",
+      "label": "Mod del gioco",
       "description": "Valutazioni e lingue direttamente in World of Tanks"
     },
     "mcp": {

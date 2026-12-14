@@ -1045,7 +1045,18 @@
     "shots": "الطلقات",
     "Ask the assistant": "اسأل المساعد",
     "Give": "أعطِ",
-    "should": "ينبغي"
+    "should": "ينبغي",
+    "averages": "المتوسطات",
+    "install": "تثبيت",
+    "loading": "جارٍ التحميل",
+    "mods": "المودات",
+    "order": "الترتيب",
+    "pack": "حزمة",
+    "panel": "لوحة",
+    "reload": "إعادة التحميل",
+    "sends": "الإرسالات",
+    "shot": "طلقة",
+    "write": "كتابة"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2094,7 +2105,18 @@
     "shots": "стрэлы",
     "Ask the assistant": "Спытаць памочніка",
     "Give": "Дайце",
-    "should": "павінен"
+    "should": "павінен",
+    "averages": "сярэднія значэнні",
+    "install": "усталяваць",
+    "loading": "загрузка",
+    "mods": "моды",
+    "order": "парадак",
+    "pack": "пакет",
+    "panel": "панэль",
+    "reload": "перазарадка",
+    "sends": "адпраўкі",
+    "shot": "стрэл",
+    "write": "напісаць"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3363,7 +3385,18 @@
     "shots": "изстрели",
     "Ask the assistant": "Попитай асистента",
     "Give": "Дай",
-    "should": "трябва"
+    "should": "трябва",
+    "averages": "средни стойности",
+    "install": "инсталиране",
+    "loading": "зареждане",
+    "mods": "модове",
+    "order": "ред",
+    "pack": "пакет",
+    "panel": "панел",
+    "reload": "презареждане",
+    "sends": "изпращания",
+    "shot": "изстрел",
+    "write": "писане"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4420,7 +4453,18 @@
     "shots": "pucnji",
     "Ask the assistant": "Pitaj asistenta",
     "Give": "Daj",
-    "should": "treba"
+    "should": "treba",
+    "averages": "prosjeci",
+    "install": "instaliraj",
+    "loading": "učitavanje",
+    "mods": "modovi",
+    "order": "redoslijed",
+    "pack": "paket",
+    "panel": "panel",
+    "reload": "ponovno punjenje",
+    "sends": "slanja",
+    "shot": "hitac",
+    "write": "piši"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5701,7 +5745,18 @@
     "shots": "výstřely",
     "Ask the assistant": "Zeptejte se asistenta",
     "Give": "Dejte",
-    "should": "měl by"
+    "should": "měl by",
+    "averages": "průměry",
+    "install": "instalovat",
+    "loading": "načítání",
+    "mods": "mody",
+    "order": "pořadí",
+    "pack": "balíček",
+    "panel": "panel",
+    "reload": "nabíjení",
+    "sends": "odeslání",
+    "shot": "výstřel",
+    "write": "psát"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -6988,7 +7043,18 @@
     "shots": "skud",
     "Ask the assistant": "Spørg assistenten",
     "Give": "Giv",
-    "should": "bør"
+    "should": "bør",
+    "averages": "gennemsnit",
+    "install": "installér",
+    "loading": "indlæser",
+    "mods": "mods",
+    "order": "rækkefølge",
+    "pack": "pakke",
+    "panel": "panel",
+    "reload": "genindlæsning",
+    "sends": "sender",
+    "shot": "skud",
+    "write": "skriv"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8268,7 +8334,18 @@
     "shots": "Schüsse",
     "Ask the assistant": "Assistenten fragen",
     "Give": "Geben",
-    "should": "sollte"
+    "should": "sollte",
+    "averages": "Durchschnittswerte",
+    "install": "Installieren",
+    "loading": "Laden",
+    "mods": "Mods",
+    "order": "Reihenfolge",
+    "pack": "Paket",
+    "panel": "Panel",
+    "reload": "Nachladen",
+    "sends": "Sendet",
+    "shot": "Schuss",
+    "write": "Schreiben"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9554,7 +9631,18 @@
     "shots": "βολές",
     "Ask the assistant": "Ρώτα τον βοηθό",
     "Give": "Δώσε",
-    "should": "θα πρέπει"
+    "should": "θα πρέπει",
+    "averages": "μέσοι όροι",
+    "install": "εγκατάσταση",
+    "loading": "φόρτωση",
+    "mods": "mods",
+    "order": "σειρά",
+    "pack": "πακέτο",
+    "panel": "πάνελ",
+    "reload": "επαναγέμιση",
+    "sends": "αποστολές",
+    "shot": "βολή",
+    "write": "γράψιμο"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10821,7 +10909,18 @@
     "shots": "disparos",
     "Ask the assistant": "Preguntar al asistente",
     "Give": "Dar",
-    "should": "debería"
+    "should": "debería",
+    "averages": "promedios",
+    "install": "instalar",
+    "loading": "cargando",
+    "mods": "mods",
+    "order": "orden",
+    "pack": "paquete",
+    "panel": "panel",
+    "reload": "recarga",
+    "sends": "envíos",
+    "shot": "disparo",
+    "write": "escribir"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12112,7 +12211,18 @@
     "shots": "laukaukset",
     "Ask the assistant": "Kysy avustajalta",
     "Give": "Anna",
-    "should": "pitäisi"
+    "should": "pitäisi",
+    "averages": "keskiarvot",
+    "install": "asenna",
+    "loading": "ladataan",
+    "mods": "modit",
+    "order": "järjestys",
+    "pack": "paketti",
+    "panel": "paneeli",
+    "reload": "uudelleenlataus",
+    "sends": "lähetykset",
+    "shot": "laukaus",
+    "write": "kirjoita"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13381,7 +13491,18 @@
     "shots": "tirs",
     "Ask the assistant": "Demander à l’assistant",
     "Give": "Donner",
-    "should": "devrait"
+    "should": "devrait",
+    "averages": "moyennes",
+    "install": "installer",
+    "loading": "chargement",
+    "mods": "mods",
+    "order": "ordre",
+    "pack": "pack",
+    "panel": "panneau",
+    "reload": "rechargement",
+    "sends": "envois",
+    "shot": "tir",
+    "write": "écrire"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14431,7 +14552,18 @@
     "shots": "शॉट्स",
     "Ask the assistant": "सहायक से पूछें",
     "Give": "दें",
-    "should": "चाहिए"
+    "should": "चाहिए",
+    "averages": "औसत",
+    "install": "इंस्टॉल",
+    "loading": "लोडिंग",
+    "mods": "मॉड्स",
+    "order": "क्रम",
+    "pack": "पैक",
+    "panel": "पैनल",
+    "reload": "रीलोड",
+    "sends": "भेजे गए",
+    "shot": "शॉट",
+    "write": "लिखें"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15715,7 +15847,18 @@
     "shots": "hici",
     "Ask the assistant": "Pitaj asistenta",
     "Give": "Daj",
-    "should": "trebao bi"
+    "should": "trebao bi",
+    "averages": "prosjeci",
+    "install": "instalacija",
+    "loading": "učitavanje",
+    "mods": "modovi",
+    "order": "redoslijed",
+    "pack": "paket",
+    "panel": "panel",
+    "reload": "punjenje",
+    "sends": "slanja",
+    "shot": "hitac",
+    "write": "pisanje"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17001,7 +17144,18 @@
     "shots": "lövések",
     "Ask the assistant": "Kérdezd meg az asszisztenst",
     "Give": "Adj",
-    "should": "kellene"
+    "should": "kellene",
+    "averages": "átlagok",
+    "install": "telepítés",
+    "loading": "betöltés",
+    "mods": "modok",
+    "order": "sorrend",
+    "pack": "csomag",
+    "panel": "panel",
+    "reload": "újratöltés",
+    "sends": "küldések",
+    "shot": "lövés",
+    "write": "írás"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18283,7 +18437,18 @@
     "shots": "colpi",
     "Ask the assistant": "Chiedi all'assistente",
     "Give": "Fornisci",
-    "should": "dovrebbe"
+    "should": "dovrebbe",
+    "averages": "medie",
+    "install": "installa",
+    "loading": "caricamento",
+    "mods": "mod",
+    "order": "ordine",
+    "pack": "pacchetto",
+    "panel": "pannello",
+    "reload": "ricarica",
+    "sends": "invii",
+    "shot": "colpo",
+    "write": "scrivi"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19572,7 +19737,18 @@
     "shots": "発砲数",
     "Ask the assistant": "アシスタントに質問する",
     "Give": "提供する",
-    "should": "すべき"
+    "should": "すべき",
+    "averages": "平均",
+    "install": "インストール",
+    "loading": "読み込み中",
+    "mods": "MOD",
+    "order": "順番",
+    "pack": "パック",
+    "panel": "パネル",
+    "reload": "装填",
+    "sends": "送信",
+    "shot": "射撃",
+    "write": "書き込み"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -20622,7 +20798,18 @@
     "shots": "атылған оқтар",
     "Ask the assistant": "Көмекшіден сұрау",
     "Give": "Беріңіз",
-    "should": "керек"
+    "should": "керек",
+    "averages": "орташа мәндер",
+    "install": "орнату",
+    "loading": "жүктеу",
+    "mods": "модтар",
+    "order": "рет",
+    "pack": "пакет",
+    "panel": "панель",
+    "reload": "қайта оқтау",
+    "sends": "жіберілімдер",
+    "shot": "атыс",
+    "write": "жазу"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -21915,7 +22102,18 @@
     "shots": "발사 횟수",
     "Ask the assistant": "어시스턴트에게 물어보기",
     "Give": "제공",
-    "should": "해야"
+    "should": "해야",
+    "averages": "평균",
+    "install": "설치",
+    "loading": "로딩",
+    "mods": "모드",
+    "order": "순서",
+    "pack": "팩",
+    "panel": "패널",
+    "reload": "재장전",
+    "sends": "전송",
+    "shot": "사격",
+    "write": "작성"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23204,7 +23402,18 @@
     "shots": "šūviai",
     "Ask the assistant": "Klausti asistento",
     "Give": "Duoti",
-    "should": "turėtų"
+    "should": "turėtų",
+    "averages": "vidurkiai",
+    "install": "įdiegti",
+    "loading": "įkeliama",
+    "mods": "modifikacijos",
+    "order": "tvarka",
+    "pack": "paketas",
+    "panel": "skydelis",
+    "reload": "pertaisymas",
+    "sends": "siuntimai",
+    "shot": "šūvis",
+    "write": "rašyti"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24480,7 +24689,18 @@
     "shots": "šāvieni",
     "Ask the assistant": "Jautāt asistentam",
     "Give": "Dot",
-    "should": "vajadzētu"
+    "should": "vajadzētu",
+    "averages": "vidējie rādītāji",
+    "install": "instalēt",
+    "loading": "ielāde",
+    "mods": "modi",
+    "order": "secība",
+    "pack": "pakotne",
+    "panel": "panelis",
+    "reload": "pārlāde",
+    "sends": "sūtījumi",
+    "shot": "šāviens",
+    "write": "rakstīt"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -25771,7 +25991,18 @@
     "shots": "schoten",
     "Ask the assistant": "Vraag de assistent",
     "Give": "Geef",
-    "should": "moet"
+    "should": "moet",
+    "averages": "gemiddelden",
+    "install": "installeren",
+    "loading": "laden",
+    "mods": "mods",
+    "order": "volgorde",
+    "pack": "pakket",
+    "panel": "paneel",
+    "reload": "herladen",
+    "sends": "verzendingen",
+    "shot": "schot",
+    "write": "schrijven"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27053,7 +27284,18 @@
     "shots": "skudd",
     "Ask the assistant": "Spør assistenten",
     "Give": "Gi",
-    "should": "bør"
+    "should": "bør",
+    "averages": "gjennomsnitt",
+    "install": "installer",
+    "loading": "laster inn",
+    "mods": "mods",
+    "order": "rekkefølge",
+    "pack": "pakke",
+    "panel": "panel",
+    "reload": "omlading",
+    "sends": "sendinger",
+    "shot": "skudd",
+    "write": "skriv"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28332,7 +28574,18 @@
     "shots": "strzały",
     "Ask the assistant": "Zapytaj asystenta",
     "Give": "Podaj",
-    "should": "powinien"
+    "should": "powinien",
+    "averages": "średnie",
+    "install": "instalacja",
+    "loading": "ładowanie",
+    "mods": "mody",
+    "order": "kolejność",
+    "pack": "paczka",
+    "panel": "panel",
+    "reload": "przeładowanie",
+    "sends": "wysłania",
+    "shot": "strzał",
+    "write": "pisanie"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -29604,7 +29857,18 @@
     "shots": "disparos",
     "Ask the assistant": "Perguntar ao assistente",
     "Give": "Dar",
-    "should": "deve"
+    "should": "deve",
+    "averages": "médias",
+    "install": "instalar",
+    "loading": "carregando",
+    "mods": "mods",
+    "order": "ordem",
+    "pack": "pacote",
+    "panel": "painel",
+    "reload": "recarga",
+    "sends": "envios",
+    "shot": "tiro",
+    "write": "escrever"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -30877,7 +31141,18 @@
     "shots": "lovituri",
     "Ask the assistant": "Întreabă asistentul",
     "Give": "Oferă",
-    "should": "ar trebui"
+    "should": "ar trebui",
+    "averages": "medii",
+    "install": "instalare",
+    "loading": "încărcare",
+    "mods": "moduri",
+    "order": "ordine",
+    "pack": "pachet",
+    "panel": "panou",
+    "reload": "reîncărcare",
+    "sends": "trimiteri",
+    "shot": "lovitură",
+    "write": "scrie"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32138,7 +32413,18 @@
     "shots": "выстрелы",
     "Ask the assistant": "Спросить помощника",
     "Give": "Дать",
-    "should": "должен"
+    "should": "должен",
+    "averages": "средние",
+    "install": "установить",
+    "loading": "загрузка",
+    "mods": "моды",
+    "order": "порядок",
+    "pack": "пакет",
+    "panel": "панель",
+    "reload": "перезарядка",
+    "sends": "отправки",
+    "shot": "выстрел",
+    "write": "написать"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33191,7 +33477,18 @@
     "shots": "streli",
     "Ask the assistant": "Vprašaj pomočnika",
     "Give": "Daj",
-    "should": "naj"
+    "should": "naj",
+    "averages": "povprečja",
+    "install": "namestitev",
+    "loading": "nalaganje",
+    "mods": "modi",
+    "order": "vrstni red",
+    "pack": "paket",
+    "panel": "plošča",
+    "reload": "polnjenje",
+    "sends": "pošiljanja",
+    "shot": "strel",
+    "write": "pisanje"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -34477,7 +34774,18 @@
     "shots": "hici",
     "Ask the assistant": "Питај асистента",
     "Give": "Дај",
-    "should": "треба"
+    "should": "треба",
+    "averages": "proseci",
+    "install": "instalacija",
+    "loading": "učitavanje",
+    "mods": "modovi",
+    "order": "poredak",
+    "pack": "paket",
+    "panel": "panel",
+    "reload": "punjenje",
+    "sends": "slanja",
+    "shot": "hitac",
+    "write": "piši"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -35769,7 +36077,18 @@
     "shots": "skott",
     "Ask the assistant": "Fråga assistenten",
     "Give": "Ge",
-    "should": "bör"
+    "should": "bör",
+    "averages": "genomsnitt",
+    "install": "installera",
+    "loading": "laddar",
+    "mods": "moddar",
+    "order": "ordning",
+    "pack": "paket",
+    "panel": "panel",
+    "reload": "omladdning",
+    "sends": "skickar",
+    "shot": "skott",
+    "write": "skriv"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -37056,7 +37375,18 @@
     "shots": "นัดที่ยิง",
     "Ask the assistant": "ถามผู้ช่วย",
     "Give": "ให้",
-    "should": "ควร"
+    "should": "ควร",
+    "averages": "ค่าเฉลี่ย",
+    "install": "ติดตั้ง",
+    "loading": "กำลังโหลด",
+    "mods": "ม็อด",
+    "order": "ลำดับ",
+    "pack": "แพ็ก",
+    "panel": "แผง",
+    "reload": "รีโหลด",
+    "sends": "ส่ง",
+    "shot": "นัด",
+    "write": "เขียน"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38107,7 +38437,18 @@
     "shots": "mga putok",
     "Ask the assistant": "Magtanong sa assistant",
     "Give": "Magbigay",
-    "should": "dapat"
+    "should": "dapat",
+    "averages": "mga average",
+    "install": "i-install",
+    "loading": "naglo-load",
+    "mods": "mga mod",
+    "order": "pagkakasunod-sunod",
+    "pack": "pakete",
+    "panel": "panel",
+    "reload": "pag-reload",
+    "sends": "mga pagpapadala",
+    "shot": "tiro",
+    "write": "magsulat"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -39391,7 +39732,18 @@
     "shots": "atışlar",
     "Ask the assistant": "Asistana sor",
     "Give": "Ver",
-    "should": "olmalı"
+    "should": "olmalı",
+    "averages": "ortalamalar",
+    "install": "yükle",
+    "loading": "yükleniyor",
+    "mods": "modlar",
+    "order": "sıralama",
+    "pack": "paket",
+    "panel": "panel",
+    "reload": "yeniden yükleme",
+    "sends": "gönderir",
+    "shot": "atış",
+    "write": "yaz"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -40667,7 +41019,18 @@
     "shots": "постріли",
     "Ask the assistant": "Запитати асистента",
     "Give": "Дати",
-    "should": "має"
+    "should": "має",
+    "averages": "середні значення",
+    "install": "встановити",
+    "loading": "завантаження",
+    "mods": "моди",
+    "order": "порядок",
+    "pack": "пакет",
+    "panel": "панель",
+    "reload": "перезаряджання",
+    "sends": "надсилання",
+    "shot": "постріл",
+    "write": "написати"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -41932,7 +42295,18 @@
     "shots": "phát bắn",
     "Ask the assistant": "Hỏi trợ lý",
     "Give": "Cho",
-    "should": "nên"
+    "should": "nên",
+    "averages": "trung bình",
+    "install": "cài đặt",
+    "loading": "đang tải",
+    "mods": "mod",
+    "order": "thứ tự",
+    "pack": "gói",
+    "panel": "bảng điều khiển",
+    "reload": "nạp đạn",
+    "sends": "gửi",
+    "shot": "phát bắn",
+    "write": "viết"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -43219,6 +43593,17 @@
     "shots": "射击次数",
     "Ask the assistant": "询问助手",
     "Give": "给予",
-    "should": "应该"
+    "should": "应该",
+    "averages": "平均值",
+    "install": "安装",
+    "loading": "加载中",
+    "mods": "MOD",
+    "order": "排序",
+    "pack": "整合包",
+    "panel": "面板",
+    "reload": "装填",
+    "sends": "发送",
+    "shot": "射击",
+    "write": "撰写"
   }
 }

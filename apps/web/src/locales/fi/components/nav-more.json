@@ -26,7 +26,7 @@
       "description": "Pelaaja-, klaani- ja panssarivaunutilastot slash-komentoina"
     },
     "mod": {
-      "label": "Modi",
+      "label": "Pelimodit",
       "description": "Arvosanat ja kielet suoraan World of Tanksissa"
     },
     "mcp": {

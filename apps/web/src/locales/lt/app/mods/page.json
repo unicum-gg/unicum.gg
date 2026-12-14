@@ -6,12 +6,12 @@
   "data-ratings": "Skirta {name}: jūsų ekrane rodomų žaidėjų paskyrų ID ir klanų žymos, kad būtų galima gauti jų reitingus ir kalbas. Nieko daugiau apie juos, išskyrus tai, kas jau yra vieša.",
   "data-twitch": "Jūsų Twitch pokalbis anonimiškai skaitomas iš Twitch. Jūsų parašytos žinutės siunčiamos per {name}, naudojant jūsų suteiktą Twitch leidimą, kurį galite atšaukti Twitch nustatymuose.",
   "description": "{name} modas, skirtas World of Tanks, rodo kiekvieno žaidėjo WN8 arba WNX ir jo klano kalbas mūšyje, Tab ir įkėlimo ekranuose, mūšio rezultatuose ir visame garaže, plius jūsų Twitch pokalbį žaidime. Nemokamai, atidaryti šaltinis.",
-  "download": "Atsisiųsti modifikaciją",
+  "download": "Atsisiųsti paketą",
   "download-version": "Atsisiųsti versiją {version}",
   "download-hub": "Taip pat svetainėje wgmods.net, oficialiame Wargaming modifikacijų centre",
   "download-hub-behind": "kuriame šiuo metu siūloma {version}, kol vyksta naujesnės sąrankos apžvalga",
   "download-note": "Nemokamai ir atidaryti šaltinis. Gaunate naujausią sąranką tiesiai iš leidimo.",
-  "eyebrow": "World of Tanks modas",
+  "eyebrow": "World of Tanks modifikacijos",
   "faq": "Dažniausiai užduodami klausimai",
   "faq-allowed-answer": "Jis rodo tik viešąją statistiką: reitingus, kurių gali ieškoti bet kas, ir kalbas, kurias nurodo klanai. Jis neatskleidžia nieko, ką žaidimas slepia, pavyzdžiui, priešų pozicijų ar perkrovimo laikmačių, mūšyje nieko neautomatizuoja ir platinamas per wgmods.net, oficialų Wargaming modų centrą.",
   "faq-allowed-question": "Ar {name} modas leidžiamas?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Ką modas siunčia ir kam",
   "install-included": "Daugiau nieko diegti nereikia: openwg_gameface, kurio reikia garažo funkcijoms, yra archyve ir pats patenka į reikiamą vietą.",
   "install-optional": "Pasirinktinai",
-  "install-optional-settings": "prideda žaidimo nustatymų langą. Be jo, nustatymai yra mods/configs/unicum/settings.json."
+  "install-optional-settings": "prideda žaidimo nustatymų langą. Be jo, nustatymai yra mods/configs/unicum/settings.json.",
+  "mods": "Modifikacijos",
+  "mods-intro": "Paketas visas jas įdiegia iš karto. Kiekviena iš jų taip pat egzistuoja atskirai, jos viduje yra reikalingas {name} branduolys.",
+  "mod-version": "Versija {version}"
 }

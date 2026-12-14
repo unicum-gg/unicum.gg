@@ -6,12 +6,12 @@
   "data-ratings": "전송 대상: {name}. 화면에 표시된 플레이어들의 계정 ID와 클랜 태그를 전송해 평점과 언어를 가져옵니다. 이미 공개된 정보 외에는 아무것도 전송하지 않습니다.",
   "data-twitch": "Twitch에서 Twitch 채팅을 익명으로 읽습니다. 작성한 메시지는 귀하가 허용한 Twitch 권한을 통해 {name}을 거쳐 전송되며, Twitch 설정에서 언제든지 취소할 수 있습니다.",
   "description": "World of Tanks용 {name} 모드: 전투 중, Tab 및 로딩 화면, 전투 결과와 차고 전체에서 모든 플레이어의 WN8 또는 WNX와 해당 클랜의 언어를 표시하고, 게임에 Twitch 채팅을 추가합니다. 무료 오픈 소스입니다.",
-  "download": "모드 다운로드",
+  "download": "팩 다운로드",
   "download-version": "{version} 다운로드",
   "download-hub": "wgmods.net에서도 이용 가능한 워게이밍 공식 모드 허브",
   "download-hub-behind": "현재 {version} 버전을 제공하고 있으며, 더 최신 빌드는 리뷰 진행 중입니다",
   "download-note": "무료이며 출처 열기가 가능한 프로그램입니다. 릴리스에서 직선 경로로 최신 빌드를 받을 수 있습니다.",
-  "eyebrow": "World of Tanks MOD",
+  "eyebrow": "World of Tanks 모드",
   "faq": "자주 묻는 질문",
   "faq-allowed-answer": "공개된 평점만 표시합니다. 누구나 조회할 수 있는 평점과 클랜이 선언한 언어입니다. 적 위치나 재장전 시간처럼 게임이 숨기는 정보는 아무것도 드러내지 않으며, 전투 중 어떤 것도 자동화하지 않고, 워게이밍 공식 모드 허브인 wgmods.net을 통해 배포됩니다.",
   "faq-allowed-question": "{name} 모드는 허용되나요?",
@@ -48,5 +48,8 @@
   "what-it-sends": "모드가 보내는 정보와 전송 대상",
   "install-included": "추가로 설치할 것이 없습니다. 차고 기능에 필요한 openwg_gameface가 압축 파일에 포함되어 있으며 자동으로 올바른 위치에 설치됩니다.",
   "install-optional": "선택 사항",
-  "install-optional-settings": "게임 내 설정 창을 추가합니다. 이 창이 없으면 설정은 mods/configs/unicum/settings.json에 있습니다."
+  "install-optional-settings": "게임 내 설정 창을 추가합니다. 이 창이 없으면 설정은 mods/configs/unicum/settings.json에 있습니다.",
+  "mods": "모드",
+  "mods-intro": "팩은 모든 모드를 한 번에 설치합니다. 각 모드는 필요한 {name} 코어가 내부에 포함된 독립 모드로도 존재합니다.",
+  "mod-version": "버전 {version}"
 }

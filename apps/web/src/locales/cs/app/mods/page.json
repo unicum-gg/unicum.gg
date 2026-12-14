@@ -6,12 +6,12 @@
   "data-ratings": "Pro {name}: ID účtů a klanové značky hráčů na obrazovce, aby bylo možné získat jejich hodnocení a jazyky. Nic dalšího o nich než to, co je již veřejné.",
   "data-twitch": "Váš chat Twitch se z Twitch čte anonymně. Zprávy, které napíšete, procházejí přes {name} s oprávněním Twitch, které jste udělili. To můžete odvolat v nastavení Twitch.",
   "description": "Mod {name} pro World of Tanks: WN8 nebo WNX každého hráče a jazyky jeho klanu v bitvě, na obrazovce Tab a načítací obrazovce, ve výsledcích bitvy i napříč garáží, plus váš Twitch chat ve hře. Zdarma a s otevřeným zdrojovým kódem.",
-  "download": "Stáhnout mod",
+  "download": "Stáhnout balíček",
   "download-version": "Stáhnout {version}",
   "download-hub": "Také na wgmods.net, oficiálním centru modů Wargaming",
   "download-hub-behind": "které aktuálně poskytuje {version}, zatímco probíhá recenze novějšího sestavení",
   "download-note": "Zdarma a s otevřeným zdrojovým kódem. Nejnovější sestavení získáte přímo z vydání.",
-  "eyebrow": "Mod pro World of Tanks",
+  "eyebrow": "Mody pro World of Tanks",
   "faq": "Často kladené otázky",
   "faq-allowed-answer": "Zobrazuje pouze veřejné statistiky: hodnocení, která může kdokoli vyhledat, a jazyky, které klany uvádějí. Nezobrazuje nic, co hra skrývá, například pozice nepřátel nebo čas nabíjení, v bitvě nic neautomatizuje a je distribuován prostřednictvím wgmods.net, oficiálního centra modů Wargamingu.",
   "faq-allowed-question": "Je mod {name} povolený?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Co mod odesílá a komu",
   "install-included": "Nic dalšího není potřeba instalovat: openwg_gameface, který funkce garáže potřebují, je v archivu a sám se přesune na správné místo.",
   "install-optional": "Volitelné",
-  "install-optional-settings": "Přidává okno nastavení ve hře. Bez něj jsou nastavení v mods/configs/unicum/settings.json."
+  "install-optional-settings": "Přidává okno nastavení ve hře. Bez něj jsou nastavení v mods/configs/unicum/settings.json.",
+  "mods": "Mody",
+  "mods-intro": "Balíček je nainstaluje všechny najednou. Každý z nich existuje také samostatně a uvnitř obsahuje potřebné jádro {name}.",
+  "mod-version": "Verze {version}"
 }

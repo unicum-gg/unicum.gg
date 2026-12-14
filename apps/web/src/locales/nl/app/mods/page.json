@@ -6,12 +6,12 @@
   "data-ratings": "Aan {name}: de account-id’s en clantags van de spelers op je scherm, om hun beoordelingen en talen op te halen. Niets anders dan wat al openbaar is.",
   "data-twitch": "Je Twitch-chat wordt anoniem gelezen via Twitch. Berichten die je schrijft, gaan via {name} met de Twitch-machtiging die je hebt gegeven. Je kunt die intrekken in je Twitch-instellingen.",
   "description": "De {name}-mod voor World of Tanks: de WN8 of WNX van elke speler en de talen van hun clan in het gevecht, op de Tab- en laadschermen, in de gevechtsresultaten en over de hele garage, plus je Twitch-chat in het spel. Beschikbaar en open source.",
-  "download": "Download de mod",
+  "download": "Download het pakket",
   "download-version": "Download {version}",
   "download-hub": "Ook op wgmods.net, de officiële modhub van Wargaming",
   "download-hub-behind": "die momenteel {version} aanbiedt terwijl een nieuwere configuratie wordt beoordeeld",
   "download-note": "Beschikbaar en met open bron. Je krijgt de nieuwste configuratie, rechtstreeks uit de release.",
-  "eyebrow": "World of Tanks-mod",
+  "eyebrow": "World of Tanks-mods",
   "faq": "Veelgestelde vragen",
   "faq-allowed-answer": "De mod toont alleen openbare beoordelingen: beoordelingen die iedereen kan opzoeken en de talen die clans opgeven. De mod onthult niets wat het spel verbergt, zoals vijandelijke posities of herlaadtimers, automatiseert niets in gevechten en wordt verspreid via wgmods.net, de officiële modhub van Wargaming.",
   "faq-allowed-question": "Is de {name}-mod toegestaan?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Wat de mod verstuurt en naar wie",
   "install-included": "Niets anders hoeft te worden geïnstalleerd: openwg_gameface, dat nodig is voor de garagefuncties, zit in het archief en gaat vanzelf naar de juiste plek.",
   "install-optional": "Optioneel",
-  "install-optional-settings": "voegt het instellingenvenster in het spel toe. Zonder dit venster staan de instellingen in mods/configs/unicum/settings.json."
+  "install-optional-settings": "voegt het instellingenvenster in het spel toe. Zonder dit venster staan de instellingen in mods/configs/unicum/settings.json.",
+  "mods": "De mods",
+  "mods-intro": "Het pakket installeert ze allemaal tegelijk. Elke mod bestaat ook afzonderlijk, met {name} als benodigde core erin.",
+  "mod-version": "Versie {version}"
 }

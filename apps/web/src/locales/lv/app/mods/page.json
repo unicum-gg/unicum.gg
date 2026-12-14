@@ -6,12 +6,12 @@
   "data-ratings": "Kam: {name}: ekrānā redzamo spēlētāju kontu ID un klanu tagi, lai iegūtu viņu vērtējumus un valodas. Nekas par viņiem, izņemot to, kas jau ir publisks.",
   "data-twitch": "Jūsu Twitch tērzēšana tiek anonīmi nolasīta no Twitch. Jūsu rakstītie ziņojumi nonāk pie {name}, izmantojot jūsu piešķirto Twitch atļauju, ko varat atsaukt Twitch iestatījumos.",
   "description": "World of Tanks {name} mods: katra spēlētāja WN8 vai WNX un viņa klana valodas kaujā, Tab un ielādes ekrānos, kaujas rezultātos un visā garāžā, plus tava Twitch tērzēšana spēlē. Bezmaksas un atvērtā avota.",
-  "download": "Lejupielādēt modifikāciju",
+  "download": "Lejupielādēt pakotni",
   "download-version": "Lejupielādēt versiju {version}",
   "download-hub": "Arī vietnē wgmods.net, Wargaming oficiālajā modifikāciju centrā",
   "download-hub-behind": "kur pašreizējā versija ir {version}, kamēr tiek veikts jaunākas konfigurācijas apskats",
   "download-note": "Bezmaksas un ar atvērtu avotu. Jūs saņemat jaunāko konfigurāciju taisni no izlaiduma.",
-  "eyebrow": "World of Tanks modifikācija",
+  "eyebrow": "World of Tanks modi",
   "faq": "Biežāk uzdotie jautājumi",
   "faq-allowed-answer": "Tas rāda tikai publiskus vērtējumus: vērtējumus, kurus ikviens var uzmeklēt, un valodas, ko klani deklarē. Tas neatklāj neko, ko spēle slēpj, piemēram, ienaidnieku pozīcijas vai pārlādes taimerus, kaujā neko neautomatizē un tiek izplatīts vietnē wgmods.net, Wargaming oficiālajā modu centrā.",
   "faq-allowed-question": "Vai {name} mods ir atļauts?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Ko nosūta mods un kam",
   "install-included": "Nekas cits nav jāinstalē: openwg_gameface, kas nepieciešams garāžas funkcijām, atrodas arhīvā un pats nonāk pareizajā vietā.",
   "install-optional": "Pēc izvēles",
-  "install-optional-settings": "pievieno spēles iestatījumu logu. Bez tā iestatījumi atrodas mods/configs/unicum/settings.json."
+  "install-optional-settings": "pievieno spēles iestatījumu logu. Bez tā iestatījumi atrodas mods/configs/unicum/settings.json.",
+  "mods": "Modi",
+  "mods-intro": "Pakotne instalē tos visus uzreiz. Katrs no tiem pastāv arī atsevišķi ar nepieciešamo {name} kodolu iekšpusē.",
+  "mod-version": "Versija {version}"
 }

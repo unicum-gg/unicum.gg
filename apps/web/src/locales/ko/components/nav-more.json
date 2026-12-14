@@ -26,7 +26,7 @@
       "description": "슬래시 명령으로 확인하는 플레이어, 클랜 및 전차 통계"
     },
     "mod": {
-      "label": "MOD",
+      "label": "게임 MOD",
       "description": "World of Tanks에서 바로 확인하는 평점과 언어"
     },
     "mcp": {

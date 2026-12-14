@@ -6,12 +6,12 @@
   "data-ratings": "Către {name} sunt trimise ID-urile conturilor și etichetele clanurilor jucătorilor de pe ecran, pentru a le obține ratingurile și limbile. Nimic despre ei în afară de ceea ce este deja public.",
   "data-twitch": "Chatul tău Twitch este citit anonim de pe Twitch. Mesajele pe care le scrii trec prin {name}, folosind permisiunea Twitch pe care ai acordat-o și pe care o poți revoca din setările Twitch.",
   "description": "Modul numit {name} pentru World of Tanks: WN8 sau WNX pentru fiecare jucător și limbile clanului său în bătălie, pe ecranele Tab și de încărcare, în rezultatele bătăliei și în toate zonele garajului, plus chatul Twitch în joc. Gratuit și cu sursă deschisă.",
-  "download": "Descarcă mod-ul",
+  "download": "Descarcă pachetul",
   "download-version": "Descarcă {version}",
   "download-hub": "Disponibil și pe wgmods.net, hubul oficial de moduri al Wargaming",
   "download-hub-behind": "care oferă în prezent {version}, în timp ce o configurație mai nouă este în curs de recenzie",
   "download-note": "Gratuit și cu sursă deschisă. Primești cea mai nouă configurație, direct de la lansare.",
-  "eyebrow": "Mod World of Tanks",
+  "eyebrow": "Moduri World of Tanks",
   "faq": "Întrebări frecvente",
   "faq-allowed-answer": "Afișează doar ratinguri publice: ratinguri pe care oricine le poate căuta și limbile declarate de clanuri. Nu dezvăluie nimic ascuns de joc, cum ar fi pozițiile inamicilor sau timpii de reîncărcare, nu automatizează nimic în bătălie și este distribuit prin wgmods.net, hubul oficial de moduri al Wargaming.",
   "faq-allowed-question": "Este permisă utilizarea modului {name}?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Ce trimite modul și cui",
   "install-included": "Nu este nevoie să instalezi altele: openwg_gameface, de care au nevoie funcțiile garajului, se află în arhivă și merge singur în locul potrivit.",
   "install-optional": "Opțional",
-  "install-optional-settings": "adaugă fereastra de setări din joc. Fără aceasta, setările se află în mods/configs/unicum/settings.json."
+  "install-optional-settings": "adaugă fereastra de setări din joc. Fără aceasta, setările se află în mods/configs/unicum/settings.json.",
+  "mods": "Modurile",
+  "mods-intro": "Pachetul le instalează pe toate deodată. Fiecare există și separat, cu nucleul {name} de care are nevoie inclus.",
+  "mod-version": "Versiunea {version}"
 }

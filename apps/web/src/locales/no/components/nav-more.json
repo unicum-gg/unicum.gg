@@ -26,7 +26,7 @@
       "description": "Statistikk for spiller, klan og stridsvogn som slash-kommandoer"
     },
     "mod": {
-      "label": "Mod",
+      "label": "Spillmods",
       "description": "Vurderinger og språk direkte i World of Tanks"
     },
     "mcp": {

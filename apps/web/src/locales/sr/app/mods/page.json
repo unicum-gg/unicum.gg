@@ -6,12 +6,12 @@
   "data-ratings": "За {name}: ID-ови nalog-а и ознаке кланова играча који су на вашем екрану, да бисмо добили њихове рејтинге и језике. Ništa о њима осим онога што је већ javno.",
   "data-twitch": "Ваш Twitch чет се анонимно чита са Twitch-а. Поруке које напишете пролазе кроз {name}, уз Twitch дозволу коју сте дали. Можете је опозвати у Twitch подешавањима.",
   "description": "Мод {name} за World of Tanks: WN8 или WNX сваког играча и језици његовог клана у битци, на екранима Tab и учитавања, у резултатима битке и широм гараже, плус ваш Twitch чет у игри. Besplatno и отвореног изворног кода.",
-  "download": "Преузмите мод",
+  "download": "Preuzmi paket",
   "download-version": "Преузмите {version}",
   "download-hub": "Такође на wgmods.net, званичном Wargaming чворишту за модове",
   "download-hub-behind": "који нуди тренутни {version}, док је новија konfiguracija на рецензији",
   "download-note": "Besplatno и отвори извор. Добијате најновију konfiguracija, директно из издања.",
-  "eyebrow": "Мод за World of Tanks",
+  "eyebrow": "modovi World of Tanks",
   "faq": "Често постављана питања",
   "faq-allowed-answer": "Приказује само јавне статистике: рејтинге које свако може да провери и језике које кланови наводе. Не открива ништа што игра скрива, као што су положаји непријатеља или времена поновног пуњења, не аутоматизује ништа у битци и дистрибуира се преко wgmods.net, званичног Wargaming чворишта за модове.",
   "faq-allowed-question": "Да ли је мод {name} дозвољен?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Шта мод шаље и коме",
   "install-included": "Ништа друго није потребно инсталирати: openwg_gameface, који је потребан функцијама гараже, налази се у архиви и сам иде на право место.",
   "install-optional": "Опционо",
-  "install-optional-settings": "додаје прозор за подешавања у игри. Без њега, подешавања се налазе у mods/configs/unicum/settings.json."
+  "install-optional-settings": "додаје прозор за подешавања у игри. Без њега, подешавања се налазе у mods/configs/unicum/settings.json.",
+  "mods": "Modovi",
+  "mods-intro": "Paket ih instalira sve odjednom. Svaki od njih postoji i zasebno i koristi potrebno jezgro {name}.",
+  "mod-version": "Verzija {version}"
 }

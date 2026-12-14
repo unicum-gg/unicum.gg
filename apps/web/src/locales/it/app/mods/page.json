@@ -6,7 +6,7 @@
   "data-ratings": "A {name}: gli ID degli account e i tag dei clan dei giocatori nella tua schermata, per ottenere le loro valutazioni e lingue. Niente che li riguardi oltre a ciò che è già pubblico.",
   "data-twitch": "La tua chat Twitch viene letta in modo anonimo da Twitch. I messaggi che scrivi passano attraverso {name} con il permesso Twitch che hai concesso, revocabile nelle impostazioni di Twitch.",
   "description": "La mod {name} per World of Tanks: il WN8 o WNX di ogni giocatore e le lingue del suo clan in battaglia, nelle schermate Tab e di caricamento, nei risultati della battaglia e attraverso l’officina, più la tua chat di Twitch nel gioco. Libero e aperto, con codice sorgente disponibile.",
-  "download": "Scarica il mod",
+  "download": "Scarica il pacchetto",
   "download-version": "Scarica la versione {version}",
   "download-hub": "Disponibile anche su wgmods.net, l’hub ufficiale dei mod di Wargaming",
   "download-hub-behind": "che attualmente offre {version}, mentre una configurazione più recente è in fase di recensione",
@@ -48,5 +48,8 @@
   "what-it-sends": "Cosa invia la mod e a chi",
   "install-included": "Nient’altro da installare: openwg_gameface, necessario per le funzionalità dell’officina, si trova nell’archivio e va da solo al posto giusto.",
   "install-optional": "Facoltativo",
-  "install-optional-settings": "aggiunge la finestra delle impostazioni nel gioco. Senza di essa, le impostazioni si trovano in mods/configs/unicum/settings.json."
+  "install-optional-settings": "aggiunge la finestra delle impostazioni nel gioco. Senza di essa, le impostazioni si trovano in mods/configs/unicum/settings.json.",
+  "mods": "Le mod",
+  "mods-intro": "Il pacchetto le installa tutte insieme. Ognuna esiste anche separatamente, con il core {name} di cui ha necessità all’interno.",
+  "mod-version": "Versione {version}"
 }

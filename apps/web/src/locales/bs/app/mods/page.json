@@ -6,12 +6,12 @@
   "data-ratings": "Za {name}: identifikatori računa i oznake klanova igrača na vašem ekranu, kako bi se prikazali njihovi rejtingzi i jezici. Ništa o njima osim onoga što je već javno.",
   "data-twitch": "Vaš Twitch chat se anonimno čita s Twitcha. Poruke koje napišete prolaze kroz {name}, uz Twitch dozvolu koju ste dali, a možete je opozvati u svojim Twitch postavkama.",
   "description": "Mod {name} za World of Tanks: WN8 ili WNX svakog igrača i jezici njihovog klana u bitki, na ekranu Tab i ekranima učitavanja, u rezultatima bitke i širom garaže, plus vaš Twitch chat u igri. Besplatno i otvorenog izvora.",
-  "download": "Preuzmi mod",
+  "download": "Preuzmi paket",
   "download-version": "Preuzmi {version}",
   "download-hub": "Dostupno i na wgmods.net, službenom Wargamingovom centru za modove",
   "download-hub-behind": "koji trenutno nudi {version}, dok je novija konfiguracija na recenziji",
   "download-note": "Besplatno i otvorenog izvora. Najnoviju konfiguraciju dobijate pravo iz izdanja.",
-  "eyebrow": "Mod za World of Tanks",
+  "eyebrow": "Modovi za World of Tanks",
   "faq": "Često postavljana pitanja",
   "faq-allowed-answer": "Prikazuje samo javne statistike: rejtinge koje svako može provjeriti i jezike koje klanovi navode. Ne otkriva ništa što igra skriva, kao što su pozicije neprijatelja ili vremena ponovnog punjenja, ne automatizuje ništa u bitki i distribuira se putem wgmods.net, zvaničnog čvorišta za modove kompanije Wargaming.",
   "faq-allowed-question": "Da li je mod pod nazivom {name} dozvoljen?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Šta mod šalje i kome",
   "install-included": "Ništa ostalo nije potrebno instalirati. openwg_gameface, koji je potreban funkcijama garaže, nalazi se u arhivi i sam odlazi na pravo mjesto.",
   "install-optional": "Opcionalno",
-  "install-optional-settings": "dodaje prozor s postavkama u igri. Bez njega, postavke se nalaze u mods/configs/unicum/settings.json."
+  "install-optional-settings": "dodaje prozor s postavkama u igri. Bez njega, postavke se nalaze u mods/configs/unicum/settings.json.",
+  "mods": "Modovi",
+  "mods-intro": "Paket ih instalira sve odjednom. Svaki od njih postoji i zasebno, s jezgrom {name} koja mu je potrebna unutar paketa.",
+  "mod-version": "Verzija {version}"
 }

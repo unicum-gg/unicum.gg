@@ -6,7 +6,7 @@
   "data-ratings": "{name}へ、画面上のプレイヤーのアカウントIDとクランタグを送信し、レーティングと言語を取得します。すでに公開されている情報以外はなし。",
   "data-twitch": "TwitchのTwitchチャットは匿名で読み取られます。あなたが書いたメッセージは、許可したTwitchの権限を使って{name}を経由します。この権限はTwitchの設定から取り消せます。",
   "description": "World of Tanks向け{name} mod。戦闘中のTabキー画面とロード画面、戦闘結果、ガレージ全体で、各プレイヤーのWN8またはWNXと所属クランの言語を表示し、プラス、ゲーム内にTwitchチャットも表示します。フリーでオープンソースです。",
-  "download": "MODをダウンロード",
+  "download": "パックをダウンロード",
   "download-version": "{version}をダウンロード",
   "download-hub": "Wargaming公式MODハブはwgmods.netにもあります",
   "download-hub-behind": "より新しいビルドがレビュー中の状態で存在する間、現在は{version}を提供しています",
@@ -48,5 +48,8 @@
   "what-it-sends": "modが送信する情報と送信先",
   "install-included": "追加インストールは不要です。ガレージの機能に必要なopenwg_gamefaceはアーカイブに含まれており、自動的に正しい場所へ進みます。",
   "install-optional": "任意",
-  "install-optional-settings": "ゲーム内の設定ウィンドウを追加します。これがない場合、設定はmods/configs/unicum/settings.jsonにあります。"
+  "install-optional-settings": "ゲーム内の設定ウィンドウを追加します。これがない場合、設定はmods/configs/unicum/settings.jsonにあります。",
+  "mods": "MOD",
+  "mods-intro": "パックはすべてを一度にインストールします。それぞれ単体でも利用でき、必要な{name}コアを内部に備えています。",
+  "mod-version": "バージョン {version}"
 }

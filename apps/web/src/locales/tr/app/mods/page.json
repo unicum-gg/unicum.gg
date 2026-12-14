@@ -6,12 +6,12 @@
   "data-ratings": "{name} için: ekranınızdaki oyuncuların hesap kimlikleri ve klan etiketleri, puanlarını ve dillerini almak için. Onlarla ilgili, zaten herkese açık olanların dışında hiçbir şey yok.",
   "data-twitch": "Twitch sohbetiniz Twitch’ten anonim olarak okunur. Yazdığınız mesajlar, verdiğiniz Twitch izniyle {name} üzerinden gönderilir. Bu izni Twitch ayarlarınızdan iptal edebilirsiniz.",
   "description": "World of Tanks için {name} modu: savaştaki, Tab ve yükleme ekranlarındaki, savaş sonuçlarındaki ve garaj genelindeki her oyuncunun WN8 veya WNX puanı ve klanlarının dilleri, ayrıca oyun içindeki Twitch sohbetiniz. Ücretsiz ve açık kaynak.",
-  "download": "Modu indir",
+  "download": "Paketi indir",
   "download-version": "{version} sürümünü indir",
   "download-hub": "Ayrıca Wargaming’in resmî mod merkezi wgmods.net’te",
   "download-hub-behind": "daha yeni bir kurulum inceleme altında olduğundan mevcut durumda {version} sürümünü sunuyor",
   "download-note": "Ücretsiz ve açık kaynak. En yeni kurulumu doğrudan yayımdan alırsınız.",
-  "eyebrow": "World of Tanks modu",
+  "eyebrow": "World of Tanks modları",
   "faq": "Sık sorulan sorular",
   "faq-allowed-answer": "Yalnızca herkese açık istatistikleri gösterir: herkesin bakabileceği puanları ve klanların beyan ettiği dilleri. Oyunun gizlediği, düşman konumları veya yeniden yükleme sayaçları gibi hiçbir şeyi ortaya çıkarmaz, savaşta hiçbir şeyi otomatikleştirmez ve Wargaming’in resmi mod merkezi olan wgmods.net üzerinden dağıtılır.",
   "faq-allowed-question": "{name} moduna izin veriliyor mu?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Mod ne gönderir ve kime",
   "install-included": "Başka bir şey yüklemeniz gerekmez: garaj özelliklerinin ihtiyaç duyduğu openwg_gameface arşivde bulunur ve kendiliğinden doğru yere gider.",
   "install-optional": "İsteğe bağlı",
-  "install-optional-settings": "oyun içi ayarlar penceresini ekler. Onsuz ayarlar mods/configs/unicum/settings.json dosyasındadır."
+  "install-optional-settings": "oyun içi ayarlar penceresini ekler. Onsuz ayarlar mods/configs/unicum/settings.json dosyasındadır.",
+  "mods": "Modlar",
+  "mods-intro": "Paketin tümünü tek seferde yükler. Her biri, ihtiyaç duyduğu {name} çekirdeğiyle birlikte tek başına da mevcut.",
+  "mod-version": "Sürüm {version}"
 }

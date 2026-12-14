@@ -6,12 +6,12 @@
   "data-ratings": "Til {name}: konto-id’erne og klanmærkerne for spillerne på din skærm for at hente deres vurderinger og sprog. Intet om dem ud over det, der allerede er offentligt.",
   "data-twitch": "Din Twitch-chat læses anonymt fra Twitch. Beskeder, du skriver, går gennem {name} med den Twitch-tilladelse, du har givet, og som du kan tilbagekalde i dine Twitch-indstillinger.",
   "description": "Moddet {name} til World of Tanks: hver spillers WN8 eller WNX og deres klans sprog i kamp, på Tab- og indlæsningsskærmene, i kampresultaterne og på tværs af garagen, plus din Twitch-chat i spillet. Gratis og åben kildekode.",
-  "download": "Download moddet",
+  "download": "Download pakken",
   "download-version": "Download {version}",
   "download-hub": "Også på wgmods.net, den officielle mod-hub fra Wargaming",
   "download-hub-behind": "som i øjeblikket tilbyder {version}, mens en nyere opsætning bliver anmeldt",
   "download-note": "Gratis og åbn kilde. Du får den nyeste opsætning, lige fra udgivelsen.",
-  "eyebrow": "World of Tanks-mod",
+  "eyebrow": "World of Tanks-mods",
   "faq": "Ofte stillede spørgsmål",
   "faq-allowed-answer": "Det viser kun offentlige vurderinger: vurderinger, som alle kan slå op, og de sprog, klaner angiver. Det afslører ingenting, som spillet skjuler, såsom fjendens positioner eller genladningstider, automatiserer ingenting i kamp og distribueres via wgmods.net, Wargamings officielle mod-hub.",
   "faq-allowed-question": "Er {name}-moddet tilladt?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Hvad moddet sender, og til hvem",
   "install-included": "Intet andet skal installeres: openwg_gameface, som garagefunktionerne har behov for, ligger i arkivet og placeres automatisk det rigtige sted.",
   "install-optional": "Valgfrit",
-  "install-optional-settings": "tilføjer indstillingsvinduet i spillet. Uden det findes indstillingerne i mods/configs/unicum/settings.json."
+  "install-optional-settings": "tilføjer indstillingsvinduet i spillet. Uden det findes indstillingerne i mods/configs/unicum/settings.json.",
+  "mods": "De mods",
+  "mods-intro": "Pakken installerer dem alle på én gang. Hver af dem findes også separat med den nødvendige {name}-kerne indeni.",
+  "mod-version": "Version {version}"
 }

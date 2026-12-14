@@ -6,12 +6,12 @@
   "data-ratings": "Az adatok címzettje {name}: a képernyődön látható játékosok fiókazonosítói és kláncímkéi, az értékeléseik és nyelveik lekéréséhez. Semmi róluk azon túl, ami már nyilvános.",
   "data-twitch": "A Twitch-chatedet névtelenül olvassa a Twitchből. Az általad írt üzenetek a(z) {name} rendszeren keresztül mennek tovább a megadott Twitch-engedéllyel, amelyet a Twitch-beállításaidban visszavonhatsz.",
   "description": "A World of Tankshoz készült {name} mod: minden játékos WN8- vagy WNX-értékelése és klánjának nyelvei csatában, a Tab- és betöltési képernyőkön, a csata eredményeiben és szerte a garázsban, plusz a Twitch-chated a játékban. Ingyenesen és nyitott forráskódú.",
-  "download": "Mod letöltése",
+  "download": "A csomag letöltése",
   "download-version": "{version} letöltése",
   "download-hub": "A Wargaming hivatalos modközpontjában, a wgmods.net oldalon is",
   "download-hub-behind": "amely a jelenlegi {version} verziót kínálja, miközben egy újabb összeállítás értékelése folyamatban van",
   "download-note": "Ingyen és nyitott forrású. A legújabb összeállítást egyenesen a kiadásból kapod.",
-  "eyebrow": "World of Tanks-mod",
+  "eyebrow": "World of Tanks modok",
   "faq": "Gyakran ismételt kérdések",
   "faq-allowed-answer": "Csak nyilvános statisztikákat mutat: bárki által lekérdezhető értékeléseket és a klánok által megadott nyelveket. Semmit sem fed fel abból, amit a játék elrejt, például az ellenség pozícióit vagy az újratöltési időzítőket, nem automatizál semmit csatában, és a wgmods.neten, a Wargaming hivatalos modközpontján keresztül terjesztik.",
   "faq-allowed-question": "Engedélyezett a {name} mod használata?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Mit küld a mod, és kinek",
   "install-included": "Semmi mást nem kell telepíteni: az openwg_gameface, amelyre a garázsfunkcióknak szükségük van, benne van az archívumban, és magától a megfelelő helyre kerül.",
   "install-optional": "Opcionális",
-  "install-optional-settings": "hozzáadja a játékon belüli beállítások ablakát. Enélkül a beállítások a mods/configs/unicum/settings.json fájlban találhatók."
+  "install-optional-settings": "hozzáadja a játékon belüli beállítások ablakát. Enélkül a beállítások a mods/configs/unicum/settings.json fájlban találhatók.",
+  "mods": "A modok",
+  "mods-intro": "A csomag mindet egyszerre telepíti. Mindegyik külön is létezik, a szükséges {name} core-t tartalmazva.",
+  "mod-version": "Verzió {version}"
 }

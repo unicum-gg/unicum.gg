@@ -6,12 +6,12 @@
   "data-ratings": "Para {name}: os IDs das contas e as tags de clã dos jogadores na sua tela, para obter suas classificações e idiomas. Nada sobre eles além do que já é público.",
   "data-twitch": "O seu chat da Twitch é lido anonimamente a partir da Twitch. As mensagens que escrever passam por {name} com a permissão da Twitch que concedeu, que pode revogar nas definições da Twitch.",
   "description": "O mod {name} para World of Tanks: o WN8 ou WNX de cada jogador e os idiomas do respetivo clã na batalha, nas telas Tab e de carregamento, nos resultados da batalha e em toda a parte da garagem, mais o seu chat da Twitch no jogo. Grátis e de código-fonte aberto.",
-  "download": "Baixar o mod",
+  "download": "Baixar o pacote",
   "download-version": "Baixar {version}",
   "download-hub": "Também no wgmods.net, o hub oficial de mods da Wargaming",
   "download-hub-behind": "que atualmente disponibiliza {version}, enquanto uma configuração mais recente está sendo avaliada",
   "download-note": "Grátis e de fonte aberta. Você recebe a configuração mais recente, direto do lançamento.",
-  "eyebrow": "Mod para World of Tanks",
+  "eyebrow": "Mods de World of Tanks",
   "faq": "Perguntas frequentes",
   "faq-allowed-answer": "Mostra apenas estatísticas públicas: classificações que qualquer pessoa pode consultar e os idiomas que os clãs declaram. Não revela nada que o jogo oculte, como posições inimigas ou tempos de recarga, não automatiza nada na batalha e é distribuído através de wgmods.net, o centro oficial de mods da Wargaming.",
   "faq-allowed-question": "O mod {name} é permitido?",
@@ -48,5 +48,8 @@
   "what-it-sends": "O que o mod envia e para quem",
   "install-included": "Nada mais para instalar: o openwg_gameface, de que as funcionalidades da garagem precisam, está no arquivo e vai automaticamente para o local certo.",
   "install-optional": "Opcional",
-  "install-optional-settings": "adiciona a janela de definições no jogo. Sem ela, as definições estão em mods/configs/unicum/settings.json."
+  "install-optional-settings": "adiciona a janela de definições no jogo. Sem ela, as definições estão em mods/configs/unicum/settings.json.",
+  "mods": "Os mods",
+  "mods-intro": "O pacote instala todos de uma vez. Cada um também existe separadamente, com o núcleo {name} de que precisa dentro dele.",
+  "mod-version": "Versão {version}"
 }

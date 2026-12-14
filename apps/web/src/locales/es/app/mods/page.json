@@ -6,12 +6,12 @@
   "data-ratings": "Para {name}: los ID de cuenta y las etiquetas de clan de los jugadores que aparecen en tu pantalla, para obtener sus valoraciones e idiomas. Nada sobre ellos más allá de lo que ya es público.",
   "data-twitch": "Tu chat de Twitch se lee de forma anónima desde Twitch. Los mensajes que escribas pasan por {name} con el permiso de Twitch que concediste, que puedes revocar en la configuración de Twitch.",
   "description": "El mod denominado {name} para World of Tanks: el WN8 o WNX de cada jugador y los idiomas de su clan en batalla, en las pantallas de Tab y de carga, en los resultados de batalla y en todo el garaje, además de tu chat de Twitch en el juego. Gratis y de fuente abierta.",
-  "download": "Descargar el mod",
+  "download": "Descargar el paquete",
   "download-version": "Descargar {version}",
   "download-hub": "También en wgmods.net, el centro oficial de mods de Wargaming",
   "download-hub-behind": "que actualmente ofrece la versión {version}, mientras una configuración más reciente está siendo objeto de una reseña",
   "download-note": "Gratis y de fuente abierta. Obtienes la configuración más reciente, directo desde el lanzamiento.",
-  "eyebrow": "Mod de World of Tanks",
+  "eyebrow": "Mods de World of Tanks",
   "faq": "Preguntas frecuentes",
   "faq-allowed-answer": "Solo muestra estadísticas públicas: valoraciones que cualquiera puede consultar y los idiomas que declaran los clanes. No revela nada que el juego oculte, como las posiciones enemigas o los temporizadores de recarga, no automatiza nada en batalla y se distribuye mediante wgmods.net, el centro oficial de mods de Wargaming.",
   "faq-allowed-question": "¿Está permitido instalar el mod denominado {name}?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Qué envía el mod y a quién",
   "install-included": "No necesitas instalar nada más: openwg_gameface, que necesitan las funciones del garaje, está incluido en el archivo y va por sí solo al lugar correcto.",
   "install-optional": "Opcional",
-  "install-optional-settings": "añade la ventana de ajustes del juego. Sin ella, los ajustes se encuentran en mods/configs/unicum/settings.json."
+  "install-optional-settings": "añade la ventana de ajustes del juego. Sin ella, los ajustes se encuentran en mods/configs/unicum/settings.json.",
+  "mods": "Los mods",
+  "mods-intro": "El paquete los instala todos a la vez. Cada uno también existe por separado, con el núcleo {name} que necesita dentro.",
+  "mod-version": "Versión {version}"
 }

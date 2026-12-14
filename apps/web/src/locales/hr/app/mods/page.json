@@ -6,12 +6,12 @@
   "data-ratings": "Za {name}: ID-jevi računa i oznake klana igrača na vašem zaslonu, kako bi se dohvatile njihove ocjene i jezici. Ništa o njima osim onoga što je već javno.",
   "data-twitch": "Vaš Twitch chat anonimno se čita s Twitcha. Poruke koje napišete šalju se putem {name} uz dopuštenje za Twitch koje ste dali, a možete ga opozvati u svojim postavkama Twitcha.",
   "description": "Mod {name} za World of Tanks: WN8 ili WNX svakog igrača i jezici njegova klana u bitci, na zaslonima kartice Tab i učitavanja, u rezultatima bitke i diljem garaže, plus vaš Twitch chat u igri. Besplatno i otvorenog koda.",
-  "download": "Preuzmi mod",
+  "download": "Preuzmi paket",
   "download-version": "Preuzmi verziju {version}",
   "download-hub": "Dostupno i na wgmods.net, službenom središtu za modove tvrtke Wargaming",
   "download-hub-behind": "koje trenutno nudi verziju {version}, dok se novija konfiguracija podvrgava recenziji",
   "download-note": "Besplatno i otvorenog izvora. Dobivate najnoviju konfiguraciju, izravno iz izdanja.",
-  "eyebrow": "Mod za World of Tanks",
+  "eyebrow": "Modovi za World of Tanks",
   "faq": "Često postavljana pitanja",
   "faq-allowed-answer": "Prikazuje samo javne statistike: ocjene koje svatko može provjeriti i jezike koje klanovi navode. Ne otkriva ništa što igra skriva, poput položaja neprijatelja ili vremena punjenja, ne automatizira ništa u bitci i distribuira se putem wgmods.net, službenog središta modova Wargaminga.",
   "faq-allowed-question": "Je li dopušten mod {name}?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Što mod šalje i kome",
   "install-included": "Ništa drugo nije potrebno instalirati: openwg_gameface, koji je potreban značajkama garaže, nalazi se u arhivi i sam ide na pravo mjesto.",
   "install-optional": "Neobavezno",
-  "install-optional-settings": "dodaje prozor postavki u igri. Bez njega postavke se nalaze u mods/configs/unicum/settings.json."
+  "install-optional-settings": "dodaje prozor postavki u igri. Bez njega postavke se nalaze u mods/configs/unicum/settings.json.",
+  "mods": "Modovi",
+  "mods-intro": "Paket ih instalira sve odjednom. Svaki od njih postoji i zasebno, a potrebna jezgra {name} nalazi se u njemu.",
+  "mod-version": "Verzija {version}"
 }

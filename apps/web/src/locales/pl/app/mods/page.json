@@ -6,12 +6,12 @@
   "data-ratings": "Do {name}: identyfikatory kont i tagi klanów graczy na twoim ekranie, aby uzyskać ich oceny i języki. Nic o nich ponad to, co jest już publiczne.",
   "data-twitch": "Twój czat Twitch jest odczytywany anonimowo z Twitch. Pisane przez Ciebie wiadomości trafiają przez {name}, z użyciem przyznanego uprawnienia Twitch, które możesz cofnąć w ustawieniach Twitch.",
   "description": "Mod {name} do World of Tanks: WN8 lub WNX każdego gracza oraz języki jego klanu w bitwie, na ekranach Tab i ładowania, w wynikach bitwy i w całym garażu, plus Twój czat Twitcha w grze. Darmowe i otwarte źródło.",
-  "download": "Pobierz mod",
+  "download": "Pobierz paczkę",
   "download-version": "Pobierz {version}",
   "download-hub": "Dostępne również na wgmods.net, oficjalnym centrum modów Wargaming",
   "download-hub-behind": "które obecnie udostępnia {version}, podczas gdy nowsza konfiguracja jest w trakcie recenzji",
   "download-note": "Darmowe i otwórz źródło. Otrzymujesz najnowszą konfigurację prosto z wydania.",
-  "eyebrow": "Mod do World of Tanks",
+  "eyebrow": "Mody World of Tanks",
   "faq": "Najczęściej zadawane pytania",
   "faq-allowed-answer": "Pokazuje wyłącznie publiczne statystyki: oceny, które każdy może sprawdzić, oraz języki deklarowane przez klany. Nie ujawnia nic, co gra ukrywa, takich jak pozycje wrogów lub czasy przeładowania, nie automatyzuje niczego w bitwie i jest rozpowszechniany przez wgmods.net, oficjalne centrum modów Wargaming.",
   "faq-allowed-question": "Czy mod {name} jest dozwolony?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Co mod wysyła i do kogo",
   "install-included": "Nie trzeba instalować niczego więcej: openwg_gameface, którego potrzebują funkcje garażu, znajduje się w archiwum i sam trafia we właściwe miejsce.",
   "install-optional": "Opcjonalne",
-  "install-optional-settings": "dodaje okno ustawień w grze. Bez niego ustawienia znajdują się w mods/configs/unicum/settings.json."
+  "install-optional-settings": "dodaje okno ustawień w grze. Bez niego ustawienia znajdują się w mods/configs/unicum/settings.json.",
+  "mods": "Mody",
+  "mods-intro": "Paczka instaluje je wszystkie naraz. Każdy z nich istnieje również osobno, z potrzebnym rdzeniem {name} w środku.",
+  "mod-version": "Wersja {version}"
 }

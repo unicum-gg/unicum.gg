@@ -6,12 +6,12 @@
   "data-ratings": "Gửi tới {name}: ID tài khoản và thẻ Clan của những người chơi trên màn hình của bạn để lấy các chỉ số đánh giá và ngôn ngữ của họ. Không có gì về họ ngoài những gì đã công khai.",
   "data-twitch": "Trò chuyện Twitch của bạn được đọc ẩn danh từ Twitch. Tin nhắn bạn viết sẽ đi qua {name} với quyền Twitch mà bạn đã cấp. Bạn có thể thu hồi quyền này trong phần cài đặt Twitch.",
   "description": "Mod {name} cho World of Tanks: hiển thị WN8 hoặc WNX của mỗi người chơi và các ngôn ngữ của Clan của họ trong trận đấu, trên màn hình Tab và màn hình tải, trong kết quả trận đấu và trên khắp nhà chứa xe, cộng với trò chuyện Twitch của bạn trong trò chơi. Miễn phí và mã nguồn mở.",
-  "download": "Tải xuống mod",
+  "download": "Tải xuống gói",
   "download-version": "Tải xuống {version}",
   "download-hub": "Cũng có trên wgmods.net, trung tâm mod chính thức của Wargaming",
   "download-hub-behind": "nơi hiện đang cung cấp phiên bản {version}, trong khi một cấu hình mới hơn đang được đánh giá",
   "download-note": "Miễn phí và mã nguồn mở. Bạn nhận được cấu hình mới nhất, thẳng từ bản phát hành.",
-  "eyebrow": "Mod cho World of Tanks",
+  "eyebrow": "Mod World of Tanks",
   "faq": "Các câu hỏi thường gặp",
   "faq-allowed-answer": "Mod chỉ hiển thị các chỉ số đánh giá công khai: các chỉ số đánh giá mà bất kỳ ai cũng có thể tra cứu và các ngôn ngữ mà Các Clan công bố. Mod không tiết lộ không có gì mà trò chơi ẩn, chẳng hạn như vị trí kẻ địch hoặc thời gian nạp đạn, không tự động hóa bất cứ điều gì trong trận đấu và được phân phối thông qua wgmods.net, trung tâm mod chính thức của Wargaming.",
   "faq-allowed-question": "Mod {name} có được phép sử dụng không?",
@@ -48,5 +48,8 @@
   "what-it-sends": "Mod gửi gì và gửi cho ai",
   "install-included": "Không cần cài đặt thêm: openwg_gameface, thành phần mà các tính năng nhà chứa xe cần, đã có trong kho lưu trữ và tự được chuyển đến đúng vị trí.",
   "install-optional": "Tùy chọn",
-  "install-optional-settings": "thêm cửa sổ cài đặt trong trò chơi. Nếu không có, cài đặt nằm trong mods/configs/unicum/settings.json."
+  "install-optional-settings": "thêm cửa sổ cài đặt trong trò chơi. Nếu không có, cài đặt nằm trong mods/configs/unicum/settings.json.",
+  "mods": "Các mod",
+  "mods-intro": "Gói này cài đặt tất cả chúng cùng lúc. Mỗi mod cũng tồn tại riêng, với lõi có tên {name} cần thiết bên trong.",
+  "mod-version": "Phiên bản {version}"
 }
