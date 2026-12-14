@@ -47,6 +47,8 @@
     "magazines": "With a clip or an autoloader, only after the shot that empties the magazine.",
     "never-spams": "Never announces a reload shorter than the chat’s five-second limit.",
     "own-message": "The text, the seconds left and the shells are the game’s own: it only chooses when to send.",
+    "shot-chat": "The game’s own “Reloading!” in the team chat, on every gun.",
+    "shot-settings": "The Reload settings: which guns it announces, and the shortest reload it announces.",
     "sends": "Only the game’s own “Reloading!” command, through the game’s own chat, to your own team, once you have switched it on. Nothing to {name}."
   },
   "skirmish": {

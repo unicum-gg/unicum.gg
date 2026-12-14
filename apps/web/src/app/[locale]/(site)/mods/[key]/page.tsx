@@ -21,7 +21,7 @@ import { breadcrumbSchema } from "@/lib/schema-org";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { hubPageUrl, isModKey, modEntry, type ModEntry } from "@/services/mod/catalog";
-import { getModVersions, modArchiveUrl, type ModVersions } from "@/services/mod/versions";
+import { getModVersions, isOffered, modArchiveUrl, type ModVersions } from "@/services/mod/versions";
 
 type Params = Promise<{ locale: string; key: string }>;
 
@@ -29,12 +29,15 @@ type Params = Promise<{ locale: string; key: string }>;
  * The mod a URL names, or a 404: an unknown key, and a mod whose hub page has
  * nothing approved yet, which is not offered anywhere until it has.
  */
-async function loadMod(key: string): Promise<{ mod: ModEntry; versions: ModVersions; hub: string | null }> {
+async function loadMod(
+  key: string,
+): Promise<{ mod: ModEntry; versions: ModVersions; hub: string | null; onHub: boolean }> {
   if (!isModKey(key)) notFound();
   const versions = await getModVersions();
+  const mod = modEntry(key);
+  if (!isOffered(mod, versions)) notFound();
   const state = versions.mods?.[key];
-  if (!state?.listed) notFound();
-  return { mod: modEntry(key), versions, hub: state.version };
+  return { mod, versions, hub: state?.version ?? null, onHub: Boolean(state?.listed) };
 }
 
 const fullName = (mod: ModEntry) => `${APP.NAME} ${mod.title}`;
@@ -64,7 +67,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   });
 }
 
-function softwareSchema(mod: ModEntry, description: string): WithContext<SoftwareApplication> {
+function softwareSchema(mod: ModEntry, description: string, downloadUrl: string): WithContext<SoftwareApplication> {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -72,7 +75,7 @@ function softwareSchema(mod: ModEntry, description: string): WithContext<Softwar
     applicationCategory: "GameApplication",
     operatingSystem: "Windows",
     url: `${APP.URL}${ROUTES.MOD(mod.key)}`,
-    downloadUrl: hubPageUrl(mod.hub),
+    downloadUrl,
     description,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Organization", name: APP.NAME, url: APP.URL },
@@ -81,14 +84,14 @@ function softwareSchema(mod: ModEntry, description: string): WithContext<Softwar
 
 async function ModDetailPage({ params }: { params: Params }) {
   const { locale, key } = await params;
-  const { mod, versions, hub } = await loadMod(key);
+  const { mod, versions, hub, onHub } = await loadMod(key);
   const archive = versions.archives?.[mod.key] ?? null;
   const { t } = await getTranslation("app/mods/detail/page", locale);
   const block = (entry: string) => t(`${mod.key}.${entry}`, { name: APP.NAME });
 
   return (
     <div className="mx-auto w-full max-w-7xl">
-      <JsonLd data={softwareSchema(mod, block("description"))} />
+      <JsonLd data={softwareSchema(mod, block("description"), onHub || !archive ? hubPageUrl(mod.hub) : modArchiveUrl(archive))} />
       <JsonLd
         data={breadcrumbSchema([
           { name: APP.NAME, url: APP.URL },
@@ -125,7 +128,9 @@ async function ModDetailPage({ params }: { params: Params }) {
                 : t("download-hub")}
             </a>
             {archive && <p className="text-xs text-fd-muted-foreground">{t("download-note", { name: APP.NAME })}</p>}
-            <p className="text-xs text-fd-muted-foreground">
+            {/* No hub line while the page waits on review (`beforeHub`): the
+                hub answers nobody but its owner until then. */}
+            {onHub && <p className="text-xs text-fd-muted-foreground">
               {archive ? (
                 <a
                   href={hubPageUrl(mod.hub)}
@@ -138,7 +143,7 @@ async function ModDetailPage({ params }: { params: Params }) {
               ) : (
                 hub && t("hub-version", { version: hub })
               )}
-            </p>
+            </p>}
           </div>
         </PanelContent>
       </Panel>

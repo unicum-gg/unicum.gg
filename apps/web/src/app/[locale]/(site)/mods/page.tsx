@@ -196,7 +196,13 @@ async function ModPage({
               </p>
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {mods.map((mod) => {
-                  const version = versions.mods[mod.key].version;
+                  // The version its page hands over: the release's own build
+                  // when the release carries an archive for it, the hub's
+                  // approved one otherwise. Reading the hub alone left a mod
+                  // offered before its approval (`beforeHub`) with no version.
+                  const version = versions.archives?.[mod.key]
+                    ? versions.latest
+                    : versions.mods?.[mod.key]?.version;
                   const picture = modCardPicture(mod);
                   return (
                     <li key={mod.key}>

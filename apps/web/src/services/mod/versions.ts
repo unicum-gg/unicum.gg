@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import APP from "@/constants/app";
-import { isModKey, MODS, ModKey, PACK_HUB_ID } from "./catalog";
+import { isModKey, MODS, ModKey, PACK_HUB_ID, type ModEntry } from "./catalog";
 
 /**
  * Which version of the mod each place is handing out.
@@ -155,7 +155,17 @@ export function modArchiveUrl(archive: string | null): string {
   return archive ?? `${APP.EXTERNAL.MOD_SOURCE}/releases/latest`;
 }
 
-/** The mods a reader is offered: those whose hub page is listed. */
+/**
+ * Whether a reader is offered a mod: its hub page is listed, or it is one the
+ * catalogue lets out before the hub (`beforeHub`) and the release carries its
+ * archive, which is then the only download the page offers.
+ */
+export function isOffered(mod: ModEntry, versions: ModVersions): boolean {
+  if (versions.mods?.[mod.key]?.listed) return true;
+  return Boolean(mod.beforeHub && versions.archives?.[mod.key]);
+}
+
+/** The mods a reader is offered. */
 export function publishedMods(versions: ModVersions) {
-  return MODS.filter((mod) => versions.mods?.[mod.key]?.listed);
+  return MODS.filter((mod) => isOffered(mod, versions));
 }

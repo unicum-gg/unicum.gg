@@ -11,7 +11,9 @@
  * wgmods page has a version Wargaming approved, which the hub's public API is
  * the only judge of (it answers 404 for a page with nothing approved yet), so
  * a mod shipping tonight appears on its own the day it is reviewed, and a page
- * waiting on review never leads anyone to a hub page they cannot open.
+ * waiting on review never leads anyone to a hub page they cannot open. The
+ * one exception is `beforeHub`, a mod offered from the release alone while
+ * its approval is hours away.
  *
  * What a mod is called stays here rather than in the locale tree: the titles
  * are the hub's, proper nouns a player searches for, the same reason
@@ -44,6 +46,13 @@ export type ModEntry = {
   hub: number;
   /** The keys of its feature lines, under its block in the locale file. */
   features: string[];
+  /**
+   * Offered from the release while its hub page still waits on review, rather
+   * than only once Wargaming has approved it. For a mod about to be approved:
+   * the release already carries its archive, so the page can hand it over now
+   * and simply stops saying nothing about the hub the day the hub answers.
+   */
+  beforeHub?: boolean;
   /** What its card in the catalogue shows, 16:9. */
   cover?: ModPicture;
   screenshots: ModScreenshot[];
@@ -85,7 +94,12 @@ export const MODS: readonly ModEntry[] = [
     title: "Reload Announcer",
     hub: 8264,
     features: ["after-shot", "magazines", "never-spams", "own-message"],
-    screenshots: [],
+    beforeHub: true,
+    cover: { src: "/mods/reload/cover.png", ...COVER },
+    screenshots: [
+      { src: "/mods/reload/1-B10.jpg", caption: "shot-chat", ...HUB_SHOT },
+      { src: "/mods/reload/2-S4.jpg", caption: "shot-settings", ...HUB_SHOT },
+    ],
   },
   {
     key: ModKey.Skirmish,
