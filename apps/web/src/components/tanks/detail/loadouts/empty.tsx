@@ -36,7 +36,7 @@ export async function LoadoutsEmpty({
         <p className="max-w-md text-sm text-fd-muted-foreground">
           {t("why-empty")}
         </p>
-        <Link href={ROUTES.MOD} className={buttonVariants({ color: "secondary" })}>
+        <Link href={ROUTES.MODS} className={buttonVariants({ color: "secondary" })}>
           {t("get-the-mod")}
         </Link>
       </PanelContent>

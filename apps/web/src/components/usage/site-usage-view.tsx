@@ -143,7 +143,7 @@ export async function SiteUsageView({
             <StatCell
               label={t("mod-users")}
               value={
-                <Link href={ROUTES.MOD} className="underline-offset-2 hover:underline">
+                <Link href={ROUTES.MODS} className="underline-offset-2 hover:underline">
                   {t("mod-line", { users: n(mod.users), battles: n(mod.battles) })}
                 </Link>
               }

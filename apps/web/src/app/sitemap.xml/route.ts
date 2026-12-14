@@ -33,6 +33,8 @@ export async function GET() {
     // Glossary: index, section hubs and every term. Region-less, so it is one
     // small file rather than three. See `src/app/(site)/glossary/sitemap.xml`.
     "/glossary/sitemap.xml",
+    // One page per mod whose hub page has an approved version.
+    "/mods/sitemap.xml",
   ];
   try {
     const counts = await getSitemapCounts();

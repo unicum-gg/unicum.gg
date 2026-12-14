@@ -21,11 +21,13 @@ import {
   PanelSeparator,
   PanelTitle,
 } from "@/components/panel";
+import Link from "@/components/link";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
-import { getModVersions, modArchiveUrl } from "@/services/mod/versions";
+import { modCardPicture } from "@/services/mod/catalog";
+import { getModVersions, modArchiveUrl, publishedMods } from "@/services/mod/versions";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema-org";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
@@ -37,14 +39,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
-  const { t } = await getTranslation("app/mod/page", locale);
+  const { t } = await getTranslation("app/mods/page", locale);
   return constructMetadata({
     locale,
     title: t("title"),
     description: t("description", { name: APP.NAME }),
     ogTitle: t("og-title"),
     ogSubtitle: t("og-subtitle"),
-    canonical: ROUTES.MOD,
+    canonical: ROUTES.MODS,
   });
 }
 
@@ -55,7 +57,7 @@ function softwareSchema(description: string): WithContext<SoftwareApplication> {
     name: `${APP.NAME} mod`,
     applicationCategory: "GameApplication",
     operatingSystem: "Windows",
-    url: `${APP.URL}${ROUTES.MOD}`,
+    url: `${APP.URL}${ROUTES.MODS}`,
     downloadUrl: APP.EXTERNAL.MOD_DOWNLOAD,
     description,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -99,10 +101,12 @@ async function ModPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const { t } = await getTranslation("app/mod/page", locale);
+  const { t } = await getTranslation("app/mods/page", locale);
+  const { t: tMods } = await getTranslation("app/mods/detail/page", locale);
   // Cached for an hour and failing to nulls, so the hero renders whatever
   // these answer; the page never waits on GitHub or on the hub to be useful.
   const versions = await getModVersions();
+  const mods = publishedMods(versions);
   const faq = FAQ.map((key) => ({
     key,
     question: t(`faq-${key}-question`, { name: APP.NAME }),
@@ -116,7 +120,7 @@ async function ModPage({
       <JsonLd
         data={breadcrumbSchema([
           { name: APP.NAME, url: APP.URL },
-          { name: t("eyebrow"), url: `${APP.URL}${ROUTES.MOD}` },
+          { name: t("eyebrow"), url: `${APP.URL}${ROUTES.MODS}` },
         ])}
       />
 
@@ -177,6 +181,62 @@ async function ModPage({
         </PanelContent>
       </Panel>
 
+      {/* Only the mods Wargaming has approved on the hub: see `catalog.ts`. */}
+      {mods.length > 0 && (
+        <>
+          <PanelSeparator />
+          <Panel>
+            <PanelHeader>
+              <PanelTitle>{t("mods")}</PanelTitle>
+            </PanelHeader>
+            <PanelContent className="space-y-4">
+              <p className={styles.mutedDescription}>
+                {t("mods-intro", { name: APP.NAME })}
+              </p>
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {mods.map((mod) => {
+                  const version = versions.mods[mod.key].version;
+                  const picture = modCardPicture(mod);
+                  return (
+                    <li key={mod.key}>
+                      <Link
+                        href={ROUTES.MOD(mod.key)}
+                        className="group flex h-full flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-brand"
+                      >
+                        {picture && (
+                          <div className="relative aspect-video w-full overflow-hidden bg-fd-muted">
+                            <Image
+                              src={picture.src}
+                              alt={mod.title}
+                              fill
+                              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </div>
+                        )}
+                        <div className="flex flex-1 flex-col gap-1 p-4">
+                          <div className="font-heading font-semibold leading-tight text-fd-foreground group-hover:text-brand">
+                            {mod.title}
+                          </div>
+                          <p className="text-sm text-fd-muted-foreground">
+                            {tMods(`${mod.key}.tagline`)}
+                          </p>
+                          {version && (
+                            <div className="mt-auto pt-2 text-xs text-fd-muted-foreground">
+                              {t("mod-version", { version })}
+                            </div>
+                          )}
+                        </div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </PanelContent>
+          </Panel>
+        </>
+      )}
+
       <PanelSeparator />
 
       <Panel>
@@ -222,10 +282,13 @@ async function ModPage({
 
       <PanelSeparator />
 
-      <Panel>
-        <PanelContent className="grid gap-8 md:grid-cols-2">
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold">{t("installation")}</h2>
+      {/* Side by side, as the home page pairs its panels. */}
+      <div className="grid lg:grid-cols-2 *:min-w-0">
+        <Panel className="flex flex-col lg:border-r-0">
+          <PanelHeader>
+            <PanelTitle>{t("installation")}</PanelTitle>
+          </PanelHeader>
+          <PanelContent className="flex-1 space-y-3">
             <ol className="list-decimal space-y-2 ps-5">
               {INSTALL_STEPS.map((step) => (
                 <li key={step} className={styles.mutedDescription}>
@@ -246,9 +309,14 @@ async function ModPage({
               </a>{" "}
               {t("install-optional-settings")}
             </p>
-          </section>
-          <section className="space-y-3">
-            <h2 className="text-lg font-semibold">{t("what-it-sends")}</h2>
+          </PanelContent>
+        </Panel>
+
+        <Panel className="flex flex-col">
+          <PanelHeader>
+            <PanelTitle>{t("what-it-sends")}</PanelTitle>
+          </PanelHeader>
+          <PanelContent className="flex-1 space-y-3">
             <ul className="list-disc space-y-2 ps-5">
               {DATA.map((item) => (
                 <li key={item} className={styles.mutedDescription}>
@@ -265,9 +333,9 @@ async function ModPage({
               <GithubLogoIcon className="size-4" />
               {t("source-code")}
             </a>
-          </section>
-        </PanelContent>
-      </Panel>
+          </PanelContent>
+        </Panel>
+      </div>
 
       <PanelSeparator />
 
@@ -294,4 +362,4 @@ async function ModPage({
 export const dynamic = "force-static";
 export const revalidate = 3600;
 
-export default withDictionaries("[locale]/(site)/mod", ModPage);
+export default withDictionaries("[locale]/(site)/mods", ModPage);

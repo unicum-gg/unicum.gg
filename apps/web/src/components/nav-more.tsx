@@ -80,7 +80,7 @@ export function useMoreFamilies(): {
     // assistant or someone's code. First, since the mod is here.
     tools: [
       item("chat", ROUTES.CHAT, <SparkleIcon />),
-      item("mod", ROUTES.MOD, <PuzzlePieceIcon />),
+      item("mod", ROUTES.MODS, <PuzzlePieceIcon />),
       item("bot", ROUTES.BOT, <RobotIcon />),
       item("mcp", ROUTES.MCP, <PlugsConnectedIcon />),
       item("api", ROUTES.DOCS, <FileCodeIcon />),

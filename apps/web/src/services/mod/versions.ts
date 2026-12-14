@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import APP from "@/constants/app";
+import { isModKey, MODS, ModKey, PACK_HUB_ID } from "./catalog";
 
 /**
  * Which version of the mod each place is handing out.
@@ -19,12 +20,27 @@ export type ModVersions = {
   latest: string | null;
   /** The newest release's zip, as that release names it, or null when unknown. */
   archive: string | null;
-  /** What the hub currently serves, or null when its API could not be read. */
+  /** Each mod's own zip in that release (`gg.unicum.<key>_...`), where it ships one. */
+  archives: Partial<Record<ModKey, string>>;
+  /** What the hub currently serves for the pack, or null when its API could not be read. */
   hub: string | null;
+  /** Where each mod's own hub page stands: see `ModHubState`. */
+  mods: Record<ModKey, ModHubState>;
 };
+
+/**
+ * One mod's hub page. `listed` is what puts it on `/mods` and gives it a page
+ * (see `catalog.ts`): false only when the hub ANSWERED that nothing there is
+ * approved. A hub that could not be read keeps the mod listed with no version,
+ * because reading a blip as "not approved" would 404 an indexed page for the
+ * hour the answer is cached.
+ */
+export type ModHubState = { listed: boolean; version: string | null };
 
 const GITHUB_RELEASE = "https://api.github.com/repos/unicum-gg/unicum.gg-mod/releases/latest";
 const ARCHIVE = /^unicum\.gg_.+\.zip$/;
+/** A single mod's archive, named after its key: `gg.unicum.minimap_0.15.1_wot_2.4.2.1.zip`. */
+const MOD_ARCHIVE = /^gg\.unicum\.([a-z]+)_.+\.zip$/;
 
 /**
  * The hub's own endpoint, the one its mod page calls to draw itself.
@@ -34,10 +50,10 @@ const ARCHIVE = /^unicum\.gg_.+\.zip$/;
  * `X-Requested-With`, without which it answers 404 rather than saying what it
  * wants, which is how it was first mistaken for not existing at all.
  */
-const WGMODS_API = "https://wgmods.net/api/mods/7928/";
+const wgmodsApi = (id: number) => `https://wgmods.net/api/mods/${id}/`;
 
-async function readLatest(): Promise<Pick<ModVersions, "latest" | "archive">> {
-  const unknown = { latest: null, archive: null };
+async function readLatest(): Promise<Pick<ModVersions, "latest" | "archive" | "archives">> {
+  const unknown = { latest: null, archive: null, archives: {} };
   try {
     const response = await fetch(GITHUB_RELEASE, {
       headers: { Accept: "application/vnd.github+json" },
@@ -49,7 +65,15 @@ async function readLatest(): Promise<Pick<ModVersions, "latest" | "archive">> {
       assets?: { name?: unknown; browser_download_url?: unknown }[];
     };
     const zip = body.assets?.find((asset) => typeof asset.name === "string" && ARCHIVE.test(asset.name));
+    const archives: Partial<Record<ModKey, string>> = {};
+    for (const asset of body.assets ?? []) {
+      const key = typeof asset.name === "string" ? MOD_ARCHIVE.exec(asset.name)?.[1] : undefined;
+      if (key && isModKey(key) && typeof asset.browser_download_url === "string") {
+        archives[key] = asset.browser_download_url;
+      }
+    }
     return {
+      archives,
       // Releases are tagged `v0.2.0`; the page prints the version, not the tag.
       latest: typeof body.tag_name === "string" ? body.tag_name.replace(/^v/, "") : null,
       archive: typeof zip?.browser_download_url === "string" ? zip.browser_download_url : null,
@@ -59,13 +83,19 @@ async function readLatest(): Promise<Pick<ModVersions, "latest" | "archive">> {
   }
 }
 
-async function readHub(): Promise<string | null> {
+/**
+ * The newest approved version on a hub page: a string, null when the hub says
+ * there is none (its API answers 404 for a page with nothing approved), and
+ * undefined when the hub could not be read at all.
+ */
+async function readHubPage(id: number): Promise<string | null | undefined> {
   try {
-    const response = await fetch(WGMODS_API, {
+    const response = await fetch(wgmodsApi(id), {
       headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" },
       signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) return null;
+    if (response.status === 404) return null;
+    if (!response.ok) return undefined;
     const body = (await response.json()) as { versions?: unknown };
     // Only published versions are listed here; one in review is not, which is
     // exactly the state this is meant to show.
@@ -73,13 +103,28 @@ async function readHub(): Promise<string | null> {
     const newest = versions[0] as { version?: unknown } | undefined;
     return typeof newest?.version === "string" ? newest.version : null;
   } catch {
-    return null;
+    return undefined;
   }
 }
 
+function hubState(version: string | null | undefined): ModHubState {
+  return { listed: version !== null, version: version ?? null };
+}
+
 async function readVersions(): Promise<ModVersions> {
-  const [release, hub] = await Promise.all([readLatest(), readHub()]);
-  return { ...release, hub };
+  const [release, hub, ...mods] = await Promise.all([
+    readLatest(),
+    readHubPage(PACK_HUB_ID),
+    ...MODS.map((mod) => readHubPage(mod.hub)),
+  ]);
+  return {
+    ...release,
+    hub: hub ?? null,
+    mods: Object.fromEntries(MODS.map((mod, index) => [mod.key, hubState(mods[index])])) as Record<
+      ModKey,
+      ModHubState
+    >,
+  };
 }
 
 /**
@@ -87,7 +132,7 @@ async function readVersions(): Promise<ModVersions> {
  * one of the two endpoints is somebody else's. A page view must not turn into
  * a call to GitHub and to the hub.
  */
-export const getModVersions = unstable_cache(readVersions, ["mod-versions"], {
+export const getModVersions = unstable_cache(readVersions, ["mod-versions", "per-mod-archives"], {
   revalidate: 3600,
   tags: ["mod-versions"],
 });
@@ -108,4 +153,9 @@ export const getModVersions = unstable_cache(readVersions, ["mod-versions"], {
  */
 export function modArchiveUrl(archive: string | null): string {
   return archive ?? `${APP.EXTERNAL.MOD_SOURCE}/releases/latest`;
+}
+
+/** The mods a reader is offered: those whose hub page is listed. */
+export function publishedMods(versions: ModVersions) {
+  return MODS.filter((mod) => versions.mods?.[mod.key]?.listed);
 }

@@ -54,7 +54,7 @@ export function GuideEmpty({
       {state === "none" && (
         <EmptyContent>
           <Button size="sm" asChild>
-            <Link href={ROUTES.MOD}>
+            <Link href={ROUTES.MODS}>
               <DownloadSimpleIcon />
               {t("mod")}
             </Link>

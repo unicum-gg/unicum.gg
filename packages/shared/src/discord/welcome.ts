@@ -105,7 +105,7 @@ function buttons(member: WelcomeMember, withSite: boolean): WelcomeMessage["comp
       components: [
         first,
         ...(withSite ? [button("Open unicum.gg", site("/"))] : []),
-        button("Get the mod", site("/mod")),
+        button("Get the mod", site("/mods")),
         button("Add the bot", site("/bot")),
       ],
     },
@@ -142,7 +142,7 @@ export function welcomeMessage(
             linkField(member),
             {
               name: "🧩 The mod, without the wait",
-              value: `Each release is on [unicum.gg/mod](${site("/mod")}) the moment it is out, before WGMods has reviewed it.`,
+              value: `Each release is on [unicum.gg/mods](${site("/mods")}) the moment it is out, before WGMods has reviewed it.`,
             },
           ],
           "This is a one-off: we won't DM you about future updates. They go in #web-changelogs, pinged only if you picked it.",

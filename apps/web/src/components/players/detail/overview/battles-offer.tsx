@@ -68,7 +68,7 @@ export function PlayerBattlesOffer({
           description={t("empty-blurb", { nickname, name: APP.NAME })}
         >
           <Link
-            href={ROUTES.MOD}
+            href={ROUTES.MODS}
             className={buttonVariants({ variant: "primary" })}
           >
             <PuzzlePieceIcon weight="fill" className="mr-2 size-4" />

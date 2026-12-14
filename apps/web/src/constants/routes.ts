@@ -35,8 +35,10 @@ const ROUTES = {
   // - MCP server landing page
   MCP: "/mcp",
 
-  // - World of Tanks client mod landing page
-  MOD: "/mod",
+  // - World of Tanks client mods: the catalogue (the pack first), and one page
+  //   per mod keyed by the mod repository's own key (`ModKey`)
+  MODS: "/mods",
+  MOD: (key: string) => `/mods/${key}`,
 
   // - Auth: Wargaming.net ID sign-in. The region rides as a query param (WG
   //   rejects a query string on the callback path, not on this start URL).

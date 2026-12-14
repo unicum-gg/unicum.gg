@@ -28,7 +28,7 @@ export const LEGAL_VALUES: Record<string, string> = {
   "privacy-page": ROUTES.PRIVACY,
   "terms-page": ROUTES.TERMS,
   "support-page": ROUTES.SUPPORT,
-  "mod-page": ROUTES.MOD,
+  "mod-page": ROUTES.MODS,
   "chat-page": ROUTES.CHAT,
   "mcp-page": ROUTES.MCP,
   "wargaming-policy": LEGAL.POLICIES.WARGAMING,

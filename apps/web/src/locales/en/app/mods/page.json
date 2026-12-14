@@ -6,12 +6,12 @@
   "data-ratings": "To {name}: the account ids and clan tags of the players on your screen, to get their ratings and languages. Nothing about them beyond what is already public.",
   "data-twitch": "Your Twitch chat is read anonymously from Twitch. Messages you write go through {name} with the Twitch permission you granted, which you can revoke in your Twitch settings.",
   "description": "The {name} mod for World of Tanks: every player’s WN8 or WNX and the languages of their clan in battle, on the Tab and loading screens, in the battle results and across the garage, plus your Twitch chat in game. Free and open source.",
-  "download": "Download the mod",
+  "download": "Download the pack",
   "download-version": "Download {version}",
   "download-hub": "Also on wgmods.net, Wargaming’s official mod hub",
   "download-hub-behind": "which currently serves {version} while a newer build is being reviewed",
   "download-note": "Free and open source. You get the newest build, straight from the release.",
-  "eyebrow": "World of Tanks mod",
+  "eyebrow": "World of Tanks mods",
   "faq": "Frequently asked questions",
   "faq-allowed-answer": "It shows public statistics only: ratings anyone can look up and the languages clans declare. It reveals nothing the game hides, such as enemy positions or reload timers, automates nothing in battle, and is distributed through wgmods.net, Wargaming’s official mod hub.",
   "faq-allowed-question": "Is the {name} mod allowed?",
@@ -48,5 +48,8 @@
   "what-it-sends": "What the mod sends, and to whom",
   "install-included": "Nothing else to install: openwg_gameface, which the garage features need, is in the archive and goes to the right place on its own.",
   "install-optional": "Optional",
-  "install-optional-settings": "adds the in-game settings window. Without it, the settings are in mods/configs/unicum/settings.json."
+  "install-optional-settings": "adds the in-game settings window. Without it, the settings are in mods/configs/unicum/settings.json.",
+  "mods": "The mods",
+  "mods-intro": "The pack installs all of them at once. Each one also exists on its own, with the {name} core it needs inside.",
+  "mod-version": "Version {version}"
 }

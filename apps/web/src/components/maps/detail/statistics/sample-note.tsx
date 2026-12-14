@@ -48,7 +48,7 @@ export async function MapSampleNote({
             records: strong("r", integer.format(stats.records)),
             players: strong("p", integer.format(stats.players)),
             mod: (
-              <Link key="mod" href={ROUTES.MOD} className="underline">
+              <Link key="mod" href={ROUTES.MODS} className="underline">
                 {t("the-mod")}
               </Link>
             ),

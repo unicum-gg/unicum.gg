@@ -384,7 +384,7 @@ export async function HomePage({
                 <FilmSlateIcon weight="fill" className="mr-2 size-4" />
                 {t("replays.browse")}
               </Link>
-              <Link href={ROUTES.MOD} className={buttonVariants({ variant: "outline" })}>
+              <Link href={ROUTES.MODS} className={buttonVariants({ variant: "outline" })}>
                 <PuzzlePieceIcon weight="fill" className="mr-2 size-4" />
                 {t("replays.mod")}
               </Link>

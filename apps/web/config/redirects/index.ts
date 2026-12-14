@@ -143,6 +143,18 @@ const mrbRemovalRedirects = [["/glossary/mrb", "/glossary/mr"]].map(
   ([source, destination]) => ({ source, destination, permanent: true }),
 );
 
+/**
+ * The mod became mods: one archive per mod since 0.13.0, each with a page of
+ * its own under `/mods`, and the old page is the catalogue that lists them. It
+ * was linked from the Discord welcome, every release card and the hub, so it
+ * keeps its readers. The prefixed form too, since redirects run before the
+ * proxy strips the language.
+ */
+const modsRenameRedirects = [
+  { source: "/mod", destination: "/mods", permanent: true },
+  { source: "/:locale([a-z]{2})/mod", destination: "/:locale/mods", permanent: true },
+];
+
 export const redirects: NextConfig["redirects"] = async () => [
   // Tank detail: `?tab=performances` → `/tanks/is-7/performances`.
   ...legacyQueryRedirects({
@@ -231,6 +243,7 @@ export const redirects: NextConfig["redirects"] = async () => [
   ...unlistedRetiredMapRedirects,
   ...rampageRenameRedirects,
   ...mrbRemovalRedirects,
+  ...modsRenameRedirects,
   // Creator vanity URLs (`/remi`) are deliberately NOT here any more. They are
   // served by `proxy.ts`, which is the only place they can be counted: Next
   // runs these redirects before the proxy, so an entry here means the proxy

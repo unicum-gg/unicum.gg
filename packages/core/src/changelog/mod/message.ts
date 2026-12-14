@@ -168,7 +168,7 @@ export function renderModAnnouncement(release: ModRelease): Announcement | null 
       },
     ],
     buttons: [
-      { label: "Download", url: `${APP_IDENTITY.URL}/mod` },
+      { label: "Download", url: `${APP_IDENTITY.URL}/mods` },
       { label: "GitHub release", url: release.url },
     ],
     thread: hasHiddenEntries(groups)

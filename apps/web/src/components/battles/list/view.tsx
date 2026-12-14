@@ -82,7 +82,7 @@ export async function BattlesView({
                 values={{
                   mod: (
                     <Link
-                      href={ROUTES.MOD}
+                      href={ROUTES.MODS}
                       className="underline underline-offset-2 hover:text-fd-foreground"
                     >
                       {t("upload-mod-link")}
@@ -115,7 +115,7 @@ export async function BattlesView({
               template={t("about-share")}
               values={{
                 mod: (
-                  <Link href={ROUTES.MOD} className="text-brand hover:underline">
+                  <Link href={ROUTES.MODS} className="text-brand hover:underline">
                     {t("about-share-mod")}
                   </Link>
                 ),

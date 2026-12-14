@@ -368,7 +368,7 @@ export async function PlayerTankLoadoutEmpty({ locale }: { locale: string }) {
           {t("empty-blurb", { name: APP.NAME })}
         </p>
         <Link
-          href={ROUTES.MOD}
+          href={ROUTES.MODS}
           className={`${buttonVariants({ variant: "primary", size: "sm" })} shrink-0`}
         >
           <PuzzlePieceIcon weight="fill" className="mr-1.5 size-3.5" />

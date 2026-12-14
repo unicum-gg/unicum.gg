@@ -28,6 +28,8 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   "clan-finder": "2026-12-01",
   "players-clanless": "2026-11-30",
   chat: "2026-12-11",
+  // The mod became mods: a catalogue and one page per mod.
+  mod: "2026-12-14",
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;

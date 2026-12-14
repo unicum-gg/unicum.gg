@@ -177,7 +177,7 @@ export function TankMarkHolders({
               description={t("mod-blurb", { name: APP.NAME })}
             >
               <Link
-                href={ROUTES.MOD}
+                href={ROUTES.MODS}
                 className={buttonVariants({ variant: "primary" })}
               >
                 <PuzzlePieceIcon weight="fill" className="mr-2 size-4" />
@@ -287,7 +287,7 @@ export function TankMarkHolders({
                             get one. */}
                         {h.mark_percent != null ? (
                           <Link
-                            href={ROUTES.MOD}
+                            href={ROUTES.MODS}
                             title={t("mod-pill")}
                             className="inline-flex items-center gap-1.5 font-semibold hover:underline"
                           >

@@ -58,7 +58,7 @@ export async function SampleNote({
               </span>
             ),
             mod: (
-              <Link key="mod" href={ROUTES.MOD} className="underline">
+              <Link key="mod" href={ROUTES.MODS} className="underline">
                 {t("the-mod")}
               </Link>
             ),
