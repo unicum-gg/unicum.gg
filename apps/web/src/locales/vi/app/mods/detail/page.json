@@ -3,7 +3,7 @@
   "all-mods": "Tất cả mod",
   "features": "Chức năng",
   "see-it-in-action": "Xem mod hoạt động",
-  "previous": "Ảnh chụp màn hình trước",
+  "previous": "Ảnh chụp màn hình trước đó",
   "next": "Ảnh chụp màn hình tiếp theo",
   "enlarge": "Mở ở kích thước đầy đủ",
   "download": "Tải xuống",
@@ -59,7 +59,7 @@
     "shot-list": "Danh sách thành viên của phân đội, kèm theo cột chỉ số đánh giá.",
     "shot-dropdown": "Menu chọn thứ tự đã mở, gồm cả sáu thứ tự.",
     "shot-sorted": "Cùng danh sách đó, được sắp xếp theo xe tăng.",
-    "sends": "Không có gì riêng. Thứ tự theo chỉ số đánh giá cần mod Statistics, mod này lấy các chỉ số đánh giá của các thành viên.",
+    "sends": "Không có gì riêng. Thứ tự chỉ số đánh giá cần mod Thống kê, mod này lấy các chỉ số đánh giá của các thành viên.",
     "shot-settings": "Thứ tự mở danh sách thành viên trong cài đặt của mod."
   },
   "minimap": {

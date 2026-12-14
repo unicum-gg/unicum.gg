@@ -51,5 +51,8 @@
   "install-optional-settings": "dodaje prozor postavki u igri. Bez njega postavke se nalaze u mods/configs/unicum/settings.json.",
   "mods": "Modovi",
   "mods-intro": "Paket ih instalira sve odjednom. Svaki od njih postoji i zasebno, a potrebna jezgra {name} nalazi se u njemu.",
-  "mod-version": "Verzija {version}"
+  "mod-version": "Verzija {version}",
+  "previous": "Prethodna snimka zaslona",
+  "next": "Sljedeća snimka zaslona",
+  "enlarge": "Otvori u potpuno velikoj veličini"
 }

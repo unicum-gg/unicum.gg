@@ -51,5 +51,8 @@
   "install-optional-settings": "يضيف نافذة الإعدادات داخل اللعبة. بدونه، توجد الإعدادات في mods/configs/unicum/settings.json.",
   "mods": "المودات",
   "mods-intro": "تثبت الحزمة جميعها دفعة واحدة. توجد كل واحدة منها أيضًا بمفردها، مع نواة {name} اللازمة لها داخلها.",
-  "mod-version": "الإصدار {version}"
+  "mod-version": "الإصدار {version}",
+  "previous": "لقطة الشاشة السابقة",
+  "next": "لقطة الشاشة التالية",
+  "enlarge": "فتح بالحجم الكامل"
 }

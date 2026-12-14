@@ -51,5 +51,8 @@
   "install-optional-settings": "게임 내 설정 창을 추가합니다. 이 창이 없으면 설정은 mods/configs/unicum/settings.json에 있습니다.",
   "mods": "모드",
   "mods-intro": "팩은 모든 모드를 한 번에 설치합니다. 각 모드는 필요한 {name} 코어가 내부에 포함된 독립 모드로도 존재합니다.",
-  "mod-version": "버전 {version}"
+  "mod-version": "버전 {version}",
+  "previous": "이전 스크린샷",
+  "next": "다음 스크린샷",
+  "enlarge": "전체 크기로 열기"
 }

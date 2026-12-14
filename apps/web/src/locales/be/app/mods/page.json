@@ -51,5 +51,8 @@
   "install-optional-settings": "дадае акно налад у гульні. Без яго налады знаходзяцца ў mods/configs/unicum/settings.json.",
   "mods": "Моды",
   "mods-intro": "Пакет усталёўвае іх усе адразу. Кожны з іх таксама існуе асобна, з патрэбным яму ядром {name} унутры.",
-  "mod-version": "Версія {version}"
+  "mod-version": "Версія {version}",
+  "previous": "Папярэдні скрыншот",
+  "next": "Наступны скрыншот",
+  "enlarge": "Адкрыць у поўным памеры"
 }

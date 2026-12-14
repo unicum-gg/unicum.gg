@@ -51,5 +51,8 @@
   "install-optional-settings": "aggiunge la finestra delle impostazioni nel gioco. Senza di essa, le impostazioni si trovano in mods/configs/unicum/settings.json.",
   "mods": "Le mod",
   "mods-intro": "Il pacchetto le installa tutte insieme. Ognuna esiste anche separatamente, con il core {name} di cui ha necessità all’interno.",
-  "mod-version": "Versione {version}"
+  "mod-version": "Versione {version}",
+  "previous": "Schermata precedente",
+  "next": "Schermata successiva",
+  "enlarge": "Apri a dimensione completa"
 }

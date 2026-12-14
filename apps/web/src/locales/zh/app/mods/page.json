@@ -51,5 +51,8 @@
   "install-optional-settings": "添加游戏内设置窗口。不使用该窗口时，设置位于 mods/configs/unicum/settings.json。",
   "mods": "MOD",
   "mods-intro": "整合包会一次性安装所有模组。每个模组也单独存在，内部包含其需要的 {name} 核心。",
-  "mod-version": "版本 {version}"
+  "mod-version": "版本 {version}",
+  "previous": "上一张截图",
+  "next": "下一张截图",
+  "enlarge": "以完整大小打开"
 }

@@ -51,5 +51,8 @@
   "install-optional-settings": "ゲーム内の設定ウィンドウを追加します。これがない場合、設定はmods/configs/unicum/settings.jsonにあります。",
   "mods": "MOD",
   "mods-intro": "パックはすべてを一度にインストールします。それぞれ単体でも利用でき、必要な{name}コアを内部に備えています。",
-  "mod-version": "バージョン {version}"
+  "mod-version": "バージョン {version}",
+  "previous": "前のスクリーンショット",
+  "next": "次のスクリーンショット",
+  "enlarge": "完全サイズで開く"
 }

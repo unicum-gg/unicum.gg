@@ -51,5 +51,8 @@
   "install-optional-settings": "गेम में सेटिंग्स विंडो जोड़ता है। इसके बिना, सेटिंग्स mods/configs/unicum/settings.json में होती हैं।",
   "mods": "मॉड्स",
   "mods-intro": "पैक इन सभी को एक साथ इंस्टॉल करता है। हर एक अलग से भी मौजूद है और उसमें आवश्यक {name} कोर शामिल है।",
-  "mod-version": "संस्करण {version}"
+  "mod-version": "संस्करण {version}",
+  "previous": "पिछला स्क्रीनशॉट",
+  "next": "अगला स्क्रीनशॉट",
+  "enlarge": "पूर्ण आकार में खोलें"
 }

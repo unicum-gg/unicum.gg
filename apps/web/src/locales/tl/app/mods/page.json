@@ -51,5 +51,8 @@
   "install-optional-settings": "Nagdaragdag ng window ng mga setting sa laro. Kung wala ito, nasa mods/configs/unicum/settings.json ang mga setting.",
   "mods": "Ang mga mod",
   "mods-intro": "Ini-install ng pakete ang lahat ng ito nang sabay-sabay. Mayroon din ang bawat isa nang hiwalay, kasama sa loob ang {name} core na kailangan nito.",
-  "mod-version": "Bersyon {version}"
+  "mod-version": "Bersyon {version}",
+  "previous": "Nakaraang screenshot",
+  "next": "Susunod na screenshot",
+  "enlarge": "Buksan sa kumpletong laki"
 }

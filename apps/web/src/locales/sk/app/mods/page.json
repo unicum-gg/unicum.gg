@@ -51,5 +51,8 @@
   "install-optional-settings": "pridá okno nastavení v hre. Bez neho sa nastavenia nachádzajú v mods/configs/unicum/settings.json.",
   "mods": "Mody",
   "mods-intro": "Paket ich nainštaluje všetky naraz. Každý z nich existuje aj samostatne, pričom vnútri obsahuje jadro {name}, ktoré potrebuje.",
-  "mod-version": "Rôznica {version}"
+  "mod-version": "Rôznica {version}",
+  "previous": "Prejšnji posnetek zaslona",
+  "next": "Naslednji posnetek zaslona",
+  "enlarge": "Odpri v úplnej velikosti"
 }

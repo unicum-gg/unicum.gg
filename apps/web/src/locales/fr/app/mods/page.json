@@ -51,5 +51,8 @@
   "install-optional-settings": "ajoute la fenêtre des paramètres en jeu. Sans elle, les paramètres se trouvent dans mods/configs/unicum/settings.json.",
   "mods": "Les mods",
   "mods-intro": "Le pack les installe tous en une fois. Chacun existe aussi séparément, avec le noyau {name} dont il a besoin intégré.",
-  "mod-version": "Version {version}"
+  "mod-version": "Version {version}",
+  "previous": "Capture d’écran précédente",
+  "next": "Capture d’écran suivante",
+  "enlarge": "Ouvrir en taille complète"
 }

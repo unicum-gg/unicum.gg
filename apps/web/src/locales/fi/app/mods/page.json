@@ -51,5 +51,8 @@
   "install-optional-settings": "lisää pelin sisäisen asetusikkunan. Ilman sitä asetukset ovat mods/configs/unicum/settings.json-tiedostossa.",
   "mods": "Modit",
   "mods-intro": "Paketti asentaa ne kaikki kerralla. Jokainen on myös saatavilla erikseen, ja sen tarvitsema {name}-ydin on mukana.",
-  "mod-version": "Versio {version}"
+  "mod-version": "Versio {version}",
+  "previous": "Edellinen kuvakaappaus",
+  "next": "Seuraava kuvakaappaus",
+  "enlarge": "Avaa täydessä koossa"
 }

@@ -51,5 +51,8 @@
   "install-optional-settings": "lägger till fönstret med inställningar i spelet. Utan det finns inställningarna i mods/configs/unicum/settings.json.",
   "mods": "Moddarna",
   "mods-intro": "Paketet installerar alla på en gång. Var och en finns också separat, med {name}-kärnan den behöver inuti.",
-  "mod-version": "Version {version}"
+  "mod-version": "Version {version}",
+  "previous": "Föregående skärmbild",
+  "next": "Nästa skärmbild",
+  "enlarge": "Öppna i fullständig storlek"
 }

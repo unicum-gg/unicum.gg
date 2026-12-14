@@ -51,5 +51,8 @@
   "install-optional-settings": "pievieno spēles iestatījumu logu. Bez tā iestatījumi atrodas mods/configs/unicum/settings.json.",
   "mods": "Modi",
   "mods-intro": "Pakotne instalē tos visus uzreiz. Katrs no tiem pastāv arī atsevišķi ar nepieciešamo {name} kodolu iekšpusē.",
-  "mod-version": "Versija {version}"
+  "mod-version": "Versija {version}",
+  "previous": "Iepriekšējais ekrānuzņēmums",
+  "next": "Nākamais ekrānuzņēmums",
+  "enlarge": "Atvērt pilnā izmērā"
 }

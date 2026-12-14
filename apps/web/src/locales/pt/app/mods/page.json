@@ -51,5 +51,8 @@
   "install-optional-settings": "adiciona a janela de definições no jogo. Sem ela, as definições estão em mods/configs/unicum/settings.json.",
   "mods": "Os mods",
   "mods-intro": "O pacote instala todos de uma vez. Cada um também existe separadamente, com o núcleo {name} de que precisa dentro dele.",
-  "mod-version": "Versão {version}"
+  "mod-version": "Versão {version}",
+  "previous": "Captura de ecrã anterior",
+  "next": "Próxima captura de ecrã",
+  "enlarge": "Abrir em tamanho completo"
 }

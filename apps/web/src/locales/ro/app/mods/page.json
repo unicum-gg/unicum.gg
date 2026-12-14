@@ -51,5 +51,8 @@
   "install-optional-settings": "adaugă fereastra de setări din joc. Fără aceasta, setările se află în mods/configs/unicum/settings.json.",
   "mods": "Modurile",
   "mods-intro": "Pachetul le instalează pe toate deodată. Fiecare există și separat, cu nucleul {name} de care are nevoie inclus.",
-  "mod-version": "Versiunea {version}"
+  "mod-version": "Versiunea {version}",
+  "previous": "Captura de ecran anterioară",
+  "next": "Captura de ecran următoare",
+  "enlarge": "Deschide la dimensiune completă"
 }

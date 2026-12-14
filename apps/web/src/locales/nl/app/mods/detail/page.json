@@ -21,7 +21,7 @@
   "meta-title": "Mod {mod} voor World of Tanks",
   "statistics": {
     "tagline": "De WN8- of WNX-beoordeling van elke speler en de talen van diens clan, in het gevecht en in de garage.",
-    "description": "De Statistics-mod met de naam {name} voor World of Tanks: de beoordeling en clantalen van elke speler in het spelerspaneel, het Tab- en laadscherm, boven voertuigen en in de gevechtsresultaten. Beschikbaar en open source.",
+    "description": "De {name}-Statistiekenmod voor World of Tanks: de beoordeling van elke speler en de clantalen in het spelerspaneel, op het Tab-scherm en de laadschermen, boven voertuigen en in de gevechtsresultaten. Beschikbaar en open source.",
     "battle": "WN7, WN8 of WNX en clantalen in het spelerspaneel, het Tab- en laadscherm en boven voertuigen, met teamgemiddelden.",
     "results": "De beoordelingen en talen van beide teams naast de resultatentabel, inclusief geanonimiseerde spelers.",
     "garage": "Beoordelingen en vlaggen in je contacten en spelersprofielen.",
@@ -59,7 +59,7 @@
     "shot-list": "De lijst met leden van het detachement, met een kolom voor beoordelingen.",
     "shot-dropdown": "De sorteer-drop-down is open, met alle zes volgordes.",
     "shot-sorted": "Dezelfde lijst, gesorteerd op voertuig.",
-    "sends": "Niets uit zichzelf. Voor de volgorde op beoordeling is de Statistics-mod nodig, die de beoordelingen van de leden ophaalt.",
+    "sends": "Niets uit zichzelf. De volgorde van beoordelingen heeft de Statistiekenmod nodig, die de beoordelingen van de leden ophaalt.",
     "shot-settings": "De volgorde waarin de ledenlijst opent, in de instellingen van de mod."
   },
   "minimap": {

@@ -51,5 +51,8 @@
   "install-optional-settings": "thêm cửa sổ cài đặt trong trò chơi. Nếu không có, cài đặt nằm trong mods/configs/unicum/settings.json.",
   "mods": "Các mod",
   "mods-intro": "Gói này cài đặt tất cả chúng cùng lúc. Mỗi mod cũng tồn tại riêng, với lõi có tên {name} cần thiết bên trong.",
-  "mod-version": "Phiên bản {version}"
+  "mod-version": "Phiên bản {version}",
+  "previous": "Ảnh chụp màn hình trước đó",
+  "next": "Ảnh chụp màn hình tiếp theo",
+  "enlarge": "Mở ở kích thước đầy đủ"
 }

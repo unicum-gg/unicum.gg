@@ -51,5 +51,8 @@
   "install-optional-settings": "oyun içi ayarlar penceresini ekler. Onsuz ayarlar mods/configs/unicum/settings.json dosyasındadır.",
   "mods": "Modlar",
   "mods-intro": "Paketin tümünü tek seferde yükler. Her biri, ihtiyaç duyduğu {name} çekirdeğiyle birlikte tek başına da mevcut.",
-  "mod-version": "Sürüm {version}"
+  "mod-version": "Sürüm {version}",
+  "previous": "Önceki ekran görüntüsü",
+  "next": "Sonraki ekran görüntüsü",
+  "enlarge": "Tam boyutta aç"
 }

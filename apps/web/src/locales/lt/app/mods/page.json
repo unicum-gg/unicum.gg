@@ -51,5 +51,8 @@
   "install-optional-settings": "prideda žaidimo nustatymų langą. Be jo, nustatymai yra mods/configs/unicum/settings.json.",
   "mods": "Modifikacijos",
   "mods-intro": "Paketas visas jas įdiegia iš karto. Kiekviena iš jų taip pat egzistuoja atskirai, jos viduje yra reikalingas {name} branduolys.",
-  "mod-version": "Versija {version}"
+  "mod-version": "Versija {version}",
+  "previous": "Ankstesnis ekrano vaizdas",
+  "next": "Kitas ekrano vaizdas",
+  "enlarge": "Atidaryti pilnu dydžiu"
 }

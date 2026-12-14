@@ -1056,7 +1056,9 @@
     "reload": "إعادة التحميل",
     "sends": "الإرسالات",
     "shot": "طلقة",
-    "write": "كتابة"
+    "write": "كتابة",
+    "Next screenshot": "لقطة الشاشة التالية",
+    "Previous screenshot": "لقطة الشاشة السابقة"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2116,7 +2118,9 @@
     "reload": "перазарадка",
     "sends": "адпраўкі",
     "shot": "стрэл",
-    "write": "напісаць"
+    "write": "напісаць",
+    "Next screenshot": "Наступны скрыншот",
+    "Previous screenshot": "Папярэдні скрыншот"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3396,7 +3400,9 @@
     "reload": "презареждане",
     "sends": "изпращания",
     "shot": "изстрел",
-    "write": "писане"
+    "write": "писане",
+    "Next screenshot": "Следваща снимка",
+    "Previous screenshot": "Предишна снимка"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4464,7 +4470,9 @@
     "reload": "ponovno punjenje",
     "sends": "slanja",
     "shot": "hitac",
-    "write": "piši"
+    "write": "piši",
+    "Next screenshot": "Sljedeći snimak ekrana",
+    "Previous screenshot": "Prethodni snimak ekrana"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5756,7 +5764,9 @@
     "reload": "nabíjení",
     "sends": "odeslání",
     "shot": "výstřel",
-    "write": "psát"
+    "write": "psát",
+    "Next screenshot": "Další snímek obrazovky",
+    "Previous screenshot": "Předchozí snímek obrazovky"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7054,7 +7064,9 @@
     "reload": "genindlæsning",
     "sends": "sender",
     "shot": "skud",
-    "write": "skriv"
+    "write": "skriv",
+    "Next screenshot": "Næste skærmbillede",
+    "Previous screenshot": "Forrige skærmbillede"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8345,7 +8357,9 @@
     "reload": "Nachladen",
     "sends": "Sendet",
     "shot": "Schuss",
-    "write": "Schreiben"
+    "write": "Schreiben",
+    "Next screenshot": "Nächster Screenshot",
+    "Previous screenshot": "Vorheriger Screenshot"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9642,7 +9656,9 @@
     "reload": "επαναγέμιση",
     "sends": "αποστολές",
     "shot": "βολή",
-    "write": "γράψιμο"
+    "write": "γράψιμο",
+    "Next screenshot": "Επόμενο στιγμιότυπο οθόνης",
+    "Previous screenshot": "Προηγούμενο στιγμιότυπο οθόνης"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10920,7 +10936,9 @@
     "reload": "recarga",
     "sends": "envíos",
     "shot": "disparo",
-    "write": "escribir"
+    "write": "escribir",
+    "Next screenshot": "Siguiente captura de pantalla",
+    "Previous screenshot": "Captura de pantalla anterior"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12222,7 +12240,9 @@
     "reload": "uudelleenlataus",
     "sends": "lähetykset",
     "shot": "laukaus",
-    "write": "kirjoita"
+    "write": "kirjoita",
+    "Next screenshot": "Seuraava kuvakaappaus",
+    "Previous screenshot": "Edellinen kuvakaappaus"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13502,7 +13522,9 @@
     "reload": "rechargement",
     "sends": "envois",
     "shot": "tir",
-    "write": "écrire"
+    "write": "écrire",
+    "Next screenshot": "Capture d’écran suivante",
+    "Previous screenshot": "Capture d’écran précédente"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14563,7 +14585,9 @@
     "reload": "रीलोड",
     "sends": "भेजे गए",
     "shot": "शॉट",
-    "write": "लिखें"
+    "write": "लिखें",
+    "Next screenshot": "अगला स्क्रीनशॉट",
+    "Previous screenshot": "पिछला स्क्रीनशॉट"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15858,7 +15882,9 @@
     "reload": "punjenje",
     "sends": "slanja",
     "shot": "hitac",
-    "write": "pisanje"
+    "write": "pisanje",
+    "Next screenshot": "Sljedeća snimka zaslona",
+    "Previous screenshot": "Prethodna snimka zaslona"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17155,7 +17181,9 @@
     "reload": "újratöltés",
     "sends": "küldések",
     "shot": "lövés",
-    "write": "írás"
+    "write": "írás",
+    "Next screenshot": "Következő képernyőkép",
+    "Previous screenshot": "Előző képernyőkép"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18448,7 +18476,9 @@
     "reload": "ricarica",
     "sends": "invii",
     "shot": "colpo",
-    "write": "scrivi"
+    "write": "scrivi",
+    "Next screenshot": "Schermata successiva",
+    "Previous screenshot": "Schermata precedente"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19748,7 +19778,9 @@
     "reload": "装填",
     "sends": "送信",
     "shot": "射撃",
-    "write": "書き込み"
+    "write": "書き込み",
+    "Next screenshot": "次のスクリーンショット",
+    "Previous screenshot": "前のスクリーンショット"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -20809,7 +20841,9 @@
     "reload": "қайта оқтау",
     "sends": "жіберілімдер",
     "shot": "атыс",
-    "write": "жазу"
+    "write": "жазу",
+    "Next screenshot": "Келесі скриншот",
+    "Previous screenshot": "Алдыңғы скриншот"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22113,7 +22147,9 @@
     "reload": "재장전",
     "sends": "전송",
     "shot": "사격",
-    "write": "작성"
+    "write": "작성",
+    "Next screenshot": "다음 스크린샷",
+    "Previous screenshot": "이전 스크린샷"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23413,7 +23449,9 @@
     "reload": "pertaisymas",
     "sends": "siuntimai",
     "shot": "šūvis",
-    "write": "rašyti"
+    "write": "rašyti",
+    "Next screenshot": "Kitas ekrano vaizdas",
+    "Previous screenshot": "Ankstesnis ekrano vaizdas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24700,7 +24738,9 @@
     "reload": "pārlāde",
     "sends": "sūtījumi",
     "shot": "šāviens",
-    "write": "rakstīt"
+    "write": "rakstīt",
+    "Next screenshot": "Nākamais ekrānuzņēmums",
+    "Previous screenshot": "Iepriekšējais ekrānuzņēmums"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26002,7 +26042,9 @@
     "reload": "herladen",
     "sends": "verzendingen",
     "shot": "schot",
-    "write": "schrijven"
+    "write": "schrijven",
+    "Next screenshot": "Volgende schermafbeelding",
+    "Previous screenshot": "Vorige schermafbeelding"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27295,7 +27337,9 @@
     "reload": "omlading",
     "sends": "sendinger",
     "shot": "skudd",
-    "write": "skriv"
+    "write": "skriv",
+    "Next screenshot": "Neste skjermbilde",
+    "Previous screenshot": "Forrige skjermbilde"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28585,7 +28629,9 @@
     "reload": "przeładowanie",
     "sends": "wysłania",
     "shot": "strzał",
-    "write": "pisanie"
+    "write": "pisanie",
+    "Next screenshot": "Następny zrzut ekranu",
+    "Previous screenshot": "Poprzedni zrzut ekranu"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -29868,7 +29914,9 @@
     "reload": "recarga",
     "sends": "envios",
     "shot": "tiro",
-    "write": "escrever"
+    "write": "escrever",
+    "Next screenshot": "Próxima captura de ecrã",
+    "Previous screenshot": "Captura de ecrã anterior"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31152,7 +31200,9 @@
     "reload": "reîncărcare",
     "sends": "trimiteri",
     "shot": "lovitură",
-    "write": "scrie"
+    "write": "scrie",
+    "Next screenshot": "Captura de ecran următoare",
+    "Previous screenshot": "Captura de ecran anterioară"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32424,7 +32474,9 @@
     "reload": "перезарядка",
     "sends": "отправки",
     "shot": "выстрел",
-    "write": "написать"
+    "write": "написать",
+    "Next screenshot": "Следующий скриншот",
+    "Previous screenshot": "Предыдущий скриншот"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33488,7 +33540,9 @@
     "reload": "polnjenje",
     "sends": "pošiljanja",
     "shot": "strel",
-    "write": "pisanje"
+    "write": "pisanje",
+    "Next screenshot": "Naslednji posnetek zaslona",
+    "Previous screenshot": "Prejšnji posnetek zaslona"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -34785,7 +34839,9 @@
     "reload": "punjenje",
     "sends": "slanja",
     "shot": "hitac",
-    "write": "piši"
+    "write": "piši",
+    "Next screenshot": "Следећи снимак екрана",
+    "Previous screenshot": "Претходни снимак екрана"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36088,7 +36144,9 @@
     "reload": "omladdning",
     "sends": "skickar",
     "shot": "skott",
-    "write": "skriv"
+    "write": "skriv",
+    "Next screenshot": "Nästa skärmbild",
+    "Previous screenshot": "Föregående skärmbild"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -37386,7 +37444,9 @@
     "reload": "รีโหลด",
     "sends": "ส่ง",
     "shot": "นัด",
-    "write": "เขียน"
+    "write": "เขียน",
+    "Next screenshot": "ภาพหน้าจอถัดไป",
+    "Previous screenshot": "ภาพหน้าจอก่อนหน้า"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38448,7 +38508,9 @@
     "reload": "pag-reload",
     "sends": "mga pagpapadala",
     "shot": "tiro",
-    "write": "magsulat"
+    "write": "magsulat",
+    "Next screenshot": "Susunod na screenshot",
+    "Previous screenshot": "Nakaraang screenshot"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -39743,7 +39805,9 @@
     "reload": "yeniden yükleme",
     "sends": "gönderir",
     "shot": "atış",
-    "write": "yaz"
+    "write": "yaz",
+    "Next screenshot": "Sonraki ekran görüntüsü",
+    "Previous screenshot": "Önceki ekran görüntüsü"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41030,7 +41094,9 @@
     "reload": "перезаряджання",
     "sends": "надсилання",
     "shot": "постріл",
-    "write": "написати"
+    "write": "написати",
+    "Next screenshot": "Наступний скриншот",
+    "Previous screenshot": "Попередній скриншот"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -42306,7 +42372,9 @@
     "reload": "nạp đạn",
     "sends": "gửi",
     "shot": "phát bắn",
-    "write": "viết"
+    "write": "viết",
+    "Next screenshot": "Ảnh chụp màn hình tiếp theo",
+    "Previous screenshot": "Ảnh chụp màn hình trước đó"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -43604,6 +43672,8 @@
     "reload": "装填",
     "sends": "发送",
     "shot": "射击",
-    "write": "撰写"
+    "write": "撰写",
+    "Next screenshot": "下一张截图",
+    "Previous screenshot": "上一张截图"
   }
 }

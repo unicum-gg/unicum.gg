@@ -51,5 +51,8 @@
   "install-optional-settings": "додаје прозор за подешавања у игри. Без њега, подешавања се налазе у mods/configs/unicum/settings.json.",
   "mods": "Modovi",
   "mods-intro": "Paket ih instalira sve odjednom. Svaki od njih postoji i zasebno i koristi potrebno jezgro {name}.",
-  "mod-version": "Verzija {version}"
+  "mod-version": "Verzija {version}",
+  "previous": "Претходни снимак екрана",
+  "next": "Следећи снимак екрана",
+  "enlarge": "Otvori u punoj veličini"
 }

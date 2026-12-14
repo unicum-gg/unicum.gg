@@ -59,7 +59,7 @@
     "shot-list": "Liste des membres du détachement, avec une colonne de notation.",
     "shot-dropdown": "Menu déroulant de tri ouvert, avec les six ordres.",
     "shot-sorted": "Même liste, triée par véhicule.",
-    "sends": "Rien de son côté. L’ordre par notation nécessite le mod Statistics, qui récupère les notations des membres.",
+    "sends": "Rien qui lui soit propre. L’ordre des notations nécessite le mod Statistiques, qui récupère les notations des membres.",
     "shot-settings": "Ordre dans lequel la liste des membres s’ouvre, dans les paramètres du mod."
   },
   "minimap": {

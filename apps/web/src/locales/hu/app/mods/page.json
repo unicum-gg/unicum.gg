@@ -51,5 +51,8 @@
   "install-optional-settings": "hozzáadja a játékon belüli beállítások ablakát. Enélkül a beállítások a mods/configs/unicum/settings.json fájlban találhatók.",
   "mods": "A modok",
   "mods-intro": "A csomag mindet egyszerre telepíti. Mindegyik külön is létezik, a szükséges {name} core-t tartalmazva.",
-  "mod-version": "Verzió {version}"
+  "mod-version": "Verzió {version}",
+  "previous": "Előző képernyőkép",
+  "next": "Következő képernyőkép",
+  "enlarge": "Megnyitás teljes méretben"
 }

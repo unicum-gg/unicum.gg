@@ -51,5 +51,8 @@
   "install-optional-settings": "Přidává okno nastavení ve hře. Bez něj jsou nastavení v mods/configs/unicum/settings.json.",
   "mods": "Mody",
   "mods-intro": "Balíček je nainstaluje všechny najednou. Každý z nich existuje také samostatně a uvnitř obsahuje potřebné jádro {name}.",
-  "mod-version": "Verze {version}"
+  "mod-version": "Verze {version}",
+  "previous": "Předchozí snímek obrazovky",
+  "next": "Další snímek obrazovky",
+  "enlarge": "Otevřít v úplné velikosti"
 }
