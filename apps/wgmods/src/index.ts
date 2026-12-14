@@ -32,7 +32,8 @@ const LOGIN_WATCH_MS = 20 * 60 * 1000;
 async function publish(tag: string): Promise<void> {
   const outcomes = await withBrowser(async (context) => {
     if (!(await ensureLoggedIn(context))) return "logged-out" as const;
-    return await publishPages(context, await readReleases(tag));
+    const { releases, failed } = await readReleases(tag);
+    return await publishPages(context, releases, failed);
   });
   if (outcomes === "logged-out") {
     updateState((state) => {

@@ -64,11 +64,6 @@ async function gameVersionId(context: BrowserContext, mod: number, client: strin
   return Number(match.id);
 }
 
-/** True when the hub already carries this version, published or in review. */
-export async function hasVersion(context: BrowserContext, page: number, version: string): Promise<boolean> {
-  const mod = await json(context, OWNER(page));
-  return (mod.versions ?? []).some((entry: { version?: unknown }) => String(entry.version) === version);
-}
 
 /** A version as the hub holds it, in the one slot it occupies. */
 export type Slot = {
@@ -305,6 +300,25 @@ export async function hideVersion(context: BrowserContext, id: number): Promise<
   }
 }
 
+/**
+ * Write a version's own notes, which is what a moderator reads.
+ *
+ * Its own call because creating the version and attaching its notes are two
+ * requests and the second fails on its own: a later pass that finds the
+ * version already there has to be able to finish the job rather than call the
+ * page done. The mod's change log is a different field and repairs nothing
+ * here.
+ */
+export async function setNotes(context: BrowserContext, id: number, notes: string): Promise<void> {
+  const instance = `${VERSIONS}${id}/`;
+  const patched = await context.request.patch(instance, {
+    headers: { ...(await hubHeaders(context)), "Content-Type": "application/json" },
+    data: { change_log: notes },
+    failOnStatusCode: false,
+  });
+  if (![200, 202].includes(patched.status())) throw new Error(`${instance}: HTTP ${patched.status()}`);
+}
+
 /** Upload the archive and create the version. Wargaming reviews it before it shows. */
 export async function addVersion(context: BrowserContext, page: number, release: Release): Promise<number> {
   const clientId = await gameVersionId(context, page, release.client);
@@ -344,15 +358,7 @@ export async function addVersion(context: BrowserContext, page: number, release:
   // The hub's own form posts the notes nowhere, so they are checked rather
   // than trusted, and attached to the instance if they did not stick.
   if (release.notes && !String(version.change_log ?? "").trim()) {
-    const instance = `${VERSIONS}${version.id}/`;
-    const patched = await context.request.patch(instance, {
-      headers: { ...headers, "Content-Type": "application/json" },
-      data: { change_log: release.notes },
-      failOnStatusCode: false,
-    });
-    if (![200, 202].includes(patched.status())) {
-      throw new Error(`${instance}: HTTP ${patched.status()}`);
-    }
+    await setNotes(context, Number(version.id), release.notes);
   }
   return Number(version.id);
 }

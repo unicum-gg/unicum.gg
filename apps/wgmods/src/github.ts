@@ -37,7 +37,7 @@ function clientOf(zip: Buffer): string {
 }
 
 export async function readRelease(tag: string): Promise<Release> {
-  const found = (await readReleases(tag)).get("core");
+  const found = (await readReleases(tag)).releases.get("core");
   if (!found) throw new Error(`${tag} carries no unicum.gg_<version>_wot_<client>.zip`);
   return found;
 }
@@ -56,8 +56,17 @@ export async function readRelease(tag: string): Promise<Release> {
  * A release from before that change still yields `core` alone, and the pages
  * with no archive are skipped rather than failed: the service has to go on
  * publishing the pack across the version that introduces this.
+ *
+ * One archive refusing to download is NOT one of those, and it does not take
+ * the release with it either: it comes back under `failed`, so the pages that
+ * did download still go out and the tag stays pending for the one that did
+ * not. Thrown, it would have skipped `publishPages` entirely, and with it both
+ * the per-page catch and the pending write, so a 500 on one asset would have
+ * dropped a whole release with a line on Discord and nothing to retry from.
+ * The pack is the exception: its index names the client folder every other
+ * archive unpacks into, so without it there is nothing to publish anywhere.
  */
-export async function readReleases(tag: string): Promise<Map<string, Release>> {
+export async function readReleases(tag: string): Promise<{ releases: Map<string, Release>; failed: Map<string, string> }> {
   if (!/^v\d+\.\d+\.\d+$/.test(tag)) throw new Error(`not a release tag: ${tag}`);
   const release = (await (await get(`${API}/repos/${config.repository}/releases/tags/${tag}`)).json()) as {
     draft: boolean;
@@ -78,17 +87,23 @@ export async function readReleases(tag: string): Promise<Map<string, Release>> {
   if (!wanted.has("core")) throw new Error(`${tag} carries no unicum.gg_<version>_wot_<client>.zip`);
 
   const notes = plainNotes(String(release.body ?? ""));
-  const out = new Map<string, Release>();
+  const releases = new Map<string, Release>();
+  const failed = new Map<string, string>();
   // The pack first, because its index names the client folder and every other
   // archive of the release unpacks into the same one.
   let client: string | undefined;
   for (const key of ["core", ...[...wanted.keys()].filter((entry) => entry !== "core")]) {
     const asset = wanted.get(key)!;
-    const bytes = Buffer.from(await (await get(asset.url)).arrayBuffer());
-    client ??= clientOf(bytes);
-    out.set(key, { version: tag.slice(1), client, notes, archive: { name: asset.name, bytes } });
+    try {
+      const bytes = Buffer.from(await (await get(asset.url)).arrayBuffer());
+      client ??= clientOf(bytes);
+      releases.set(key, { version: tag.slice(1), client, notes, archive: { name: asset.name, bytes } });
+    } catch (error) {
+      if (key === "core") throw error;
+      failed.set(key, `${asset.name}: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
-  return out;
+  return { releases, failed };
 }
 
 /** Every published release's notes, which is what the hub's change log should list. */
