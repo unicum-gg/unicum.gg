@@ -84,9 +84,13 @@ export const MODS: readonly ModEntry[] = [
     title: "Twitch",
     hub: 8266,
     features: ["battle-chat", "garage-panel", "write"],
+    beforeHub: true,
+    cover: { src: "/mods/twitch/cover.png", ...COVER },
     screenshots: [
-      { src: "/mod/5-battle-twitch-chat.jpg", caption: "shot-battle-chat", ...PACK_SHOT },
-      { src: "/mod/2-garage-cards.jpg", caption: "shot-garage", ...PACK_SHOT },
+      { src: "/mods/twitch/1-G8.jpg", caption: "shot-garage", ...HUB_SHOT },
+      { src: "/mods/twitch/2-B7.jpg", caption: "shot-battle-chat", ...HUB_SHOT },
+      { src: "/mods/twitch/3-S3.jpg", caption: "shot-settings", ...HUB_SHOT },
+      { src: "/mods/twitch/4-B8.jpg", caption: "shot-write", ...HUB_SHOT },
     ],
   },
   {

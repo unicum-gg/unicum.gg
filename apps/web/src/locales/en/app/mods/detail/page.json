@@ -35,9 +35,11 @@
     "description": "The {name} Twitch mod for World of Tanks: your Twitch chat, badges included, in the battle chat and in a garage panel, and a TO TWITCH channel to write back without leaving the game. Free and open source.",
     "battle-chat": "Your Twitch chat in the battle chat, behind the Twitch logo and each viewer’s badges.",
     "garage-panel": "A garage panel under the mission cards that you can move, fold or close.",
-    "write": "Write back from the battle chat’s TO TWITCH channel, with !t from any channel, or from the panel.",
-    "shot-battle-chat": "Your Twitch chat in the battle chat, and the TO TWITCH channel to write back.",
-    "shot-garage": "The Twitch chat panel in the garage.",
+    "write": "Write back from the battle chat’s TO TWITCH channel, by starting any message with !t (your team never sees it), or from the panel.",
+    "shot-garage": "The Twitch chat panel in the garage, which you can move, fold or close.",
+    "shot-battle-chat": "The same chat in the battle chat, behind the Twitch logo and each viewer’s badges.",
+    "shot-settings": "The Twitch settings: your channel, where the chat shows and how large.",
+    "shot-write": "Writing back from the battle chat’s TO TWITCH channel.",
     "sends": "Your chat is read anonymously from Twitch. Messages you write go through {name} with the Twitch permission you granted, which you can revoke in your Twitch settings."
   },
   "reload": {
