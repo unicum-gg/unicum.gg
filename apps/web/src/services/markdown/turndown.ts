@@ -179,6 +179,18 @@ export function prepareForMarkdown(root: ParsedNode): void {
     if (label) link.appendChild(new TextNode(label, link));
   }
 
+  // A table cell drawn as a picture alone says what it means in its `title`,
+  // and the Markdown has no picture: the marks a holder has, drawn as one to
+  // three bars, came out as an empty column, so a reader of the twin could not
+  // tell a three-mark holder from a one-mark one. The title is written in its
+  // place. Cells only: an icon beside a name (a crest, a vehicle class) is
+  // already said by the name, and spelling it out would be noise on every row.
+  for (const node of root.querySelectorAll("td[title], th[title]")) {
+    if (hasContent(node)) continue;
+    const label = oneLine(node.getAttribute("title") ?? "");
+    if (label) node.appendChild(new TextNode(label, node));
+  }
+
   const walk = (node: ParsedNode) => {
     if (!STRUCTURAL.has(node.tagName)) {
       const spaced: typeof node.childNodes = [];
