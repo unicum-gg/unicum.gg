@@ -36,6 +36,7 @@ import {
   type BattleEconomy,
   type Participant,
   type MapOverlay,
+  isBot,
 } from "./battle-types";
 import { BattleShare } from "./battle-share";
 import { BattleDownload } from "./battle-download";
@@ -783,7 +784,7 @@ function TeamTable({
                     />
                   ) : (
                     <span className="text-muted-foreground italic">
-                      {t("unnamed")}
+                      {isBot(p) ? t("bot") : t("unnamed")}
                     </span>
                   )}
                 </span>

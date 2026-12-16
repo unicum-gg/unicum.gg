@@ -41,6 +41,7 @@
   "team-totals": "{kills} kills · {damage} damage",
   "outcome-won": "won",
   "unnamed": "unknown",
+  "bot": "bot",
   "battle-length": "Lasted {length}",
   "reported-by": "reported by {count}",
   "field": {

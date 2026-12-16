@@ -13,6 +13,7 @@ import type { Region } from "@unicum.gg/wargaming";
 import type { BattleEnemyDetail } from "@unicum.gg/shared";
 import type { BattleDetail, BattleParticipant } from "@unicum.gg/core/battles/read";
 import { PlayerName } from "@/components/entity/player-name";
+import { isBot } from "@/components/players/detail/overview/battle-types";
 import { Hint } from "@/components/hint";
 import Link from "@/components/link";
 import { TankIcon } from "@/components/tanks/tank-icon";
@@ -145,7 +146,9 @@ export async function BattlePerformance({
                       linkClassName="truncate"
                     />
                   ) : (
-                    <span className="text-muted-foreground italic">{t("unnamed")}</span>
+                    <span className="text-muted-foreground italic">
+                      {isBot(enemy) ? t("bot") : t("unnamed")}
+                    </span>
                   )}
                 </TableCell>
                 <TableCell>

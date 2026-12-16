@@ -18,7 +18,7 @@ import { VehicleTypeIcon } from "@/components/tanks/vehicle-type-icon";
 import { Button } from "@/components/ui/button";
 import ROUTES from "@/constants/routes";
 import { cn } from "@/lib/utils";
-import type { Participant } from "./battle-types";
+import { isBot, type Participant } from "./battle-types";
 
 /** What `deathReason` says when nobody killed them. Not 0: 0 is a real reason. */
 const SURVIVED = -1;
@@ -211,7 +211,7 @@ export function BattlePlayerPanel({
               <PlayerName region={region} player={player} className="min-w-0" />
             ) : (
               <span className="text-muted-foreground italic">
-                {t("unnamed")}
+                {isBot(participant) ? t("bot") : t("unnamed")}
               </span>
             )}
             {typeof rating === "number" ? (

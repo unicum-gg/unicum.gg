@@ -22,6 +22,7 @@
   "survived": "Survived",
   "performance": "Battle performance",
   "unnamed": "Unknown player",
+  "bot": "Bot",
   "mark-label": {
     "spotted": "Spotted",
     "assisted": "Assisted damage",

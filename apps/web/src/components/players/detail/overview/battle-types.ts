@@ -51,6 +51,16 @@ export enum BattleParam {
  * Kept apart from both so the panel and the table agree by construction rather
  * than by two hand-written copies drifting.
  */
+/**
+ * Whether a participant is driven by the game rather than by a player: the
+ * battle result names no account for it. Event modes field dozens of them (the
+ * Winter Raid's turrets and guardians), and read as "unknown" they looked like
+ * players we had failed to identify, where an account with no row here is.
+ */
+export function isBot(participant: { account?: number | null }): boolean {
+  return participant.account == null;
+}
+
 export type Participant = {
   /** Battle-scoped vehicle id, unique within the battle. */
   id: number;
