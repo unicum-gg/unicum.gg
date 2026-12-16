@@ -97,6 +97,36 @@ turndown.addRule("inlineLinkOneLine", {
   },
 });
 
+// A picture inside a table cell is written as what it says (its alt text, else
+// its title), never as an image. A table row is one line read for its values,
+// and the pictures in it are a flag, a vehicle thumbnail, a class glyph: each
+// one an address of about two hundred characters wrapping the optimizer, three
+// to a row, so the vehicle economics table spent 15,000 characters on a few
+// dozen of its 1,313 rows and a reader of the twin paged through addresses to
+// reach the prices. A picture with no text (a thumbnail beside the name it
+// shows) leaves nothing, since the cell already says it.
+//
+// A nameless picture that is the whole cell borrows the cell's own title, for
+// the reason `prepareForMarkdown` gives a pictured cell its title.
+function tableCellOf(node: Node): HTMLElement | null {
+  for (let parent = node.parentNode; parent; parent = parent.parentNode) {
+    if (parent.nodeName === "TD" || parent.nodeName === "TH") return parent as HTMLElement;
+    if (parent.nodeName === "TABLE") return null;
+  }
+  return null;
+}
+
+turndown.addRule("tableImageAsText", {
+  filter: (node) => node.nodeName === "IMG" && tableCellOf(node) !== null,
+  replacement(_content, node) {
+    const element = node as HTMLElement;
+    const own = element.getAttribute("alt") || element.getAttribute("title");
+    if (own) return oneLine(own);
+    const cell = tableCellOf(node);
+    return cell && !cell.textContent?.trim() ? oneLine(cell.getAttribute("title") ?? "") : "";
+  },
+});
+
 // A definition list (a vehicle's characteristics: a label, a dotted leader, a
 // value) has no Markdown form and Turndown no rule for it, so every label and
 // every value came out as a paragraph of its own, two hundred lines for one
