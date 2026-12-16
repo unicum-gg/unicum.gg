@@ -24,8 +24,12 @@ import {
  * runs at about four; three overestimates the tokens, which is the safe side. */
 export const CHARS_PER_TOKEN_UPPER = 3;
 
-/** Most output tokens one step may produce. */
-export const CHAT_MAX_OUTPUT_TOKENS = 2_000;
+/**
+ * Most output tokens one step may produce. A comparison of two players with
+ * its tables runs past 2,000 on its own, and at 2,000 three answers in the
+ * first days were cut mid-sentence on the final step.
+ */
+export const CHAT_MAX_OUTPUT_TOKENS = 4_000;
 
 /** Most steps (model calls) one answer may take. */
 export const CHAT_MAX_STEPS = 6;
