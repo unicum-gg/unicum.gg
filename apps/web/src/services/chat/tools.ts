@@ -4,6 +4,7 @@ import { chatWebTools } from "@unicum.gg/core/chat/web";
 import { markdownPath } from "@/lib/markdown-url";
 import { TOOL_DEFS, buildApiPath } from "@/services/mcp/tools";
 import { shapeToolOutput } from "./shape";
+import { siteIndex } from "./site-index";
 import { apiToolInputSchema } from "./tool-input";
 
 /**
@@ -138,8 +139,8 @@ function sitePage(raw: unknown): { path: string; search: string } | null {
 }
 
 /**
- * The whole site beside the API: its index (`llms.txt`) and any page as the
- * Markdown it already serves at `<path>.md`. The API answers figures; the pages
+ * The whole site beside the API: its page index (`siteIndex`) and any page as
+ * the Markdown it already serves at `<path>.md`. The API answers figures; the pages
  * also hold what it does not (guides, explanations, page copy, everything a
  * reader sees), so between the two the assistant can answer from anything the
  * site shows.
@@ -148,13 +149,9 @@ function siteTools(): ToolSet {
   return {
     site_index: tool({
       description:
-        "The site's index (llms.txt): every section of unicum.gg and what it covers, with page paths. Read it to find which page holds something the API tools do not answer.",
+        "Every page of unicum.gg, as path patterns. Read it to find which page holds something the API tools do not answer, and before linking or reading any page whose path you have not seen in a result.",
       inputSchema: jsonSchema<Record<string, never>>({ type: "object", properties: {} }),
-      execute: async (_input, { abortSignal }) => {
-        const res = await fetchOrThrow(`${siteBase()}/llms.txt`, abortSignal, "The index could not be read");
-        if (!res.ok) throw new Error(`HTTP ${res.status}: the index could not be read.`);
-        return res.text();
-      },
+      execute: async () => siteIndex(),
     }),
     read_page: tool({
       description:

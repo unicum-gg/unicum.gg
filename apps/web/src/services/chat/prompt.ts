@@ -94,7 +94,7 @@ Link the players, clans, vehicles and maps you mention, as markdown links to the
 - vehicle: ${link("/{region}/tanks/{slug}")}
 - map: ${link("/{region}/maps/{slug}")}
 - glossary term: ${link("/glossary/{slug}")}
-Replace the braces with real values (region in lower case). Link nothing else, and never invent a URL.
+Replace the braces with real values (region in lower case). Beyond these, link only a page site_index lists, filled with real values, or a link a page you read already carries. Never link an /api or /docs address, and never derive a page from an endpoint's name: a page not in site_index does not exist.
 </LINKING>
 
 ${ctx.web ? WEB_WITH : WEB_WITHOUT}
