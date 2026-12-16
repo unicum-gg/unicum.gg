@@ -35,9 +35,11 @@
     "description": "Der Twitch-Mod {name} für World of Tanks zeigt deinen Twitch-Chat einschließlich der Abzeichen im Gefechtschat und in einem Panel in der Garage. Über den Kanal TO TWITCH kannst du antworten, ohne das Spiel zu verlassen. Kostenlos und quelloffen.",
     "battle-chat": "Dein Twitch-Chat im Gefechtschat, hinter dem Twitch-Logo und den Abzeichen jedes Zuschauers.",
     "garage-panel": "Ein Panel in der Garage unter den Missionskarten, das du verschieben, einklappen oder schließen kannst.",
-    "write": "Antworte aus dem Gefechtschat über den Kanal TO TWITCH, mit !t aus jedem Kanal oder über das Panel.",
-    "shot-battle-chat": "Dein Twitch-Chat im Gefechtschat und der Kanal TO TWITCH zum Antworten.",
-    "shot-garage": "Das Twitch-Chat-Panel in der Garage.",
+    "write": "Aus dem Gefechtschat-kanal TO TWITCH zurückschreiben, indem du jede Nachricht mit !t beginnst, dein Team sieht sie nie, oder über das Panel.",
+    "shot-garage": "Das Twitch-Chat-Panel in der Garage, das du bewegen, einklappen oder schließen kannst.",
+    "shot-battle-chat": "Derselbe Chat im Gefechtschat, hinter dem Twitch-Logo und den Abzeichen jedes Zuschauers.",
+    "shot-settings": "Die Twitch-Einstellungen: dein kanal, wo der Chat angezeigt wird und wie groß er ist.",
+    "shot-write": "Aus dem Gefechtschat-kanal TO TWITCH zurückschreiben.",
     "sends": "Dein Chat wird anonym von Twitch gelesen. Nachrichten, die du schreibst, werden über {name} mit der von dir erteilten Twitch-Berechtigung gesendet. Du kannst sie in deinen Twitch-Einstellungen widerrufen."
   },
   "reload": {

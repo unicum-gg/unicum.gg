@@ -35,9 +35,11 @@
     "description": "World of Tanks {name} Twitch modifikacija rodo jūsų Twitch pokalbį, įskaitant ženklelius, mūšio pokalbyje ir garažo skydelyje bei suteikia TO TWITCH kanalą, kuriame galite rašyti atsakymą neišeidami iš žaidimo. Nemokama ir atvirojo šaltinio.",
     "battle-chat": "Jūsų Twitch pokalbis mūšio pokalbyje, už Twitch logotipo ir kiekvieno žiūrovo ženklelių.",
     "garage-panel": "Garažo skydelis po misijų kortelėmis, kurį galite perkelti, sutraukti arba uždaryti.",
-    "write": "Atsakykite iš mūšio pokalbio TO TWITCH kanalo, naudodami !t iš bet kurio kanalo arba skydelyje.",
-    "shot-battle-chat": "Jūsų Twitch pokalbis mūšio pokalbyje ir TO TWITCH kanalas atsakymams rašyti.",
-    "shot-garage": "Twitch pokalbio skydelis garaže.",
+    "write": "Rašykite atgal iš mūšio pokalbio kanalo TO TWITCH, pradėdami bet kurią žinutę „!t“ (jūsų komanda jos niekada nemato), arba iš skydelio.",
+    "shot-garage": "Twitch pokalbio skydelis garaže, kurį galite perkelti, sulankstyti arba uždaryti.",
+    "shot-battle-chat": "Tas pats pokalbis mūšio pokalbyje, atsiliekantis nuo Twitch logotipo ir kiekvieno žiūrovo ženklelių.",
+    "shot-settings": "Twitch nustatymai: jūsų kanalas, kur rodo pokalbį ir kokio dydžio jis yra.",
+    "shot-write": "Rašymas atgal iš mūšio pokalbio kanalo TO TWITCH.",
     "sends": "Jūsų pokalbis anonimiškai skaitomas iš Twitch. Jūsų parašytos žinutės siunčiamos per {name}, naudojant jūsų suteiktą Twitch leidimą, kurį galite atšaukti Twitch nustatymuose."
   },
   "reload": {

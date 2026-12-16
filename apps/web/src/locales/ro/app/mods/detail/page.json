@@ -35,9 +35,11 @@
     "description": "Modul Twitch {name} pentru World of Tanks: chatul tău Twitch, cu insigne incluse, în chatul bătăliei și într-un panou din garaj, precum și un canal CĂTRE TWITCH pentru a răspunde fără să părăsești jocul. Gratuit și cu sursă deschisă.",
     "battle-chat": "Chatul tău Twitch în chatul bătăliei, în spatele siglei Twitch și al insignelor fiecărui spectator.",
     "garage-panel": "Un panou în garaj, sub cardurile misiunilor, pe care îl poți muta, restrânge sau închide.",
-    "write": "Răspunde din canalul CĂTRE TWITCH al chatului bătăliei, cu !t din orice canal sau din panou.",
-    "shot-battle-chat": "Chatul tău Twitch în chatul bătăliei și canalul CĂTRE TWITCH pentru a răspunde.",
-    "shot-garage": "Panoul chatului Twitch din garaj.",
+    "write": "Scrie înapoi din canalul TO TWITCH al chatului de bătălie, începând orice mesaj cu !t (echipa ta nu îl vede niciodată), sau din panou.",
+    "shot-garage": "Panoul de chat Twitch din garaj, pe care îl poți muta, plia sau închide.",
+    "shot-battle-chat": "Același chat în chatul de bătălie, în urma siglei Twitch și a insignelor fiecărui spectator.",
+    "shot-settings": "Setările Twitch: canalul tău, unde se afișează chatul și cât de mare este.",
+    "shot-write": "Scrierea înapoi din canalul TO TWITCH al chatului de bătălie.",
     "sends": "Chatul tău este citit anonim de pe Twitch. Mesajele pe care le scrii sunt trimise prin {name}, folosind permisiunea Twitch acordată de tine, pe care o poți revoca din setările Twitch."
   },
   "reload": {

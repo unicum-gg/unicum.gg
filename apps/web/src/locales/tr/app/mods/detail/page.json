@@ -35,9 +35,11 @@
     "description": "World of Tanks için {name} Twitch modu: rozetler dahil Twitch sohbetiniz savaş sohbetinde ve garaj panelinde görünür, ayrıca oyundan çıkmadan yanıt yazabileceğiniz bir TO TWITCH kanalı bulunur. Ücretsiz ve açık kaynaklı.",
     "battle-chat": "Twitch sohbetiniz, Twitch logosunun ve her izleyicinin rozetlerinin arkasında, savaş sohbetinde.",
     "garage-panel": "Görev kartlarının altında bulunan, taşıyabileceğiniz, daraltabileceğiniz veya kapatabileceğiniz bir garaj paneli.",
-    "write": "Savaş sohbetinin TO TWITCH kanalından, herhangi bir kanaldan !t ile veya panelden yanıt yazın.",
-    "shot-battle-chat": "Twitch sohbetiniz savaş sohbetinde ve yanıt yazmak için TO TWITCH kanalı.",
-    "shot-garage": "Garajdaki Twitch sohbet paneli.",
+    "write": "Savaş sohbetindeki TO TWITCH kanalından, herhangi bir mesajı !t ile başlatıp geri yazın, takımınız bunu asla görmez, veya panelden yazın.",
+    "shot-garage": "Garajda hareket ettirebileceğiniz, katlayabileceğiniz veya kapatabileceğiniz Twitch sohbet paneli.",
+    "shot-battle-chat": "Twitch logosunun ve her izleyicinin rozetlerinin gerisindeki savaş sohbetinde bulunan aynı sohbet.",
+    "shot-settings": "Twitch ayarları: kanalınız, sohbetin gösterildiği yer ve boyutu.",
+    "shot-write": "Savaş sohbetindeki TO TWITCH kanalından geri yazma.",
     "sends": "Sohbetiniz Twitch’ten anonim olarak okunur. Yazdığınız mesajlar, Twitch ayarlarınızdan iptal edebileceğiniz verdiğiniz Twitch izniyle {name} üzerinden gönderilir."
   },
   "reload": {

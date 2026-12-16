@@ -35,9 +35,11 @@
     "description": "World of Tanks용 {name} Twitch 모드입니다. 배지를 포함한 Twitch 채팅을 전투 채팅과 차고 패널에 표시하고, 게임을 나가지 않고 답장할 수 있는 TO TWITCH 채널을 제공합니다. 무료 오픈 소스입니다.",
     "battle-chat": "Twitch 로고와 각 시청자의 배지 뒤에 Twitch 채팅을 표시합니다.",
     "garage-panel": "이동하거나 접거나 닫을 수 있는 임무 카드 아래의 차고 패널입니다.",
-    "write": "전투 채팅의 TO TWITCH 채널, 어느 채널에서든 !t 입력, 또는 패널을 통해 답장할 수 있습니다.",
-    "shot-battle-chat": "전투 채팅의 Twitch 채팅과 답장용 TO TWITCH 채널입니다.",
-    "shot-garage": "차고의 Twitch 채팅 패널입니다.",
+    "write": "전투 채팅의 TO TWITCH 채널에서 모든 메시지를 !t로 시작해 답장하거나, 패널에서 답장할 수 있습니다. 팀에는 절대 표시되지 않습니다.",
+    "shot-garage": "이동하거나 접거나 닫을 수 있는 차고의 Twitch 채팅 패널입니다.",
+    "shot-battle-chat": "Twitch 로고와 각 시청자의 배지 뒤에 전투 채팅에 표시되는 동일한 채팅입니다.",
+    "shot-settings": "채널, 채팅이 표시되는 위치와 크기를 설정하는 Twitch 설정입니다.",
+    "shot-write": "전투 채팅의 TO TWITCH 채널에서 답장하기",
     "sends": "Twitch에서 채팅을 익명으로 읽습니다. 작성한 메시지는 허용한 Twitch 권한을 사용해 {name}을 통해 전송되며, Twitch 설정에서 권한을 철회할 수 있습니다."
   },
   "reload": {

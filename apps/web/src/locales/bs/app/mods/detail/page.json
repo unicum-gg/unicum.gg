@@ -35,9 +35,11 @@
     "description": "Twitch mod {name} za World of Tanks, vaš Twitch chat, uključujući značke, u chatu bitke i panelu u garaži, uz kanal TO TWITCH za pisanje odgovora bez napuštanja igre. Besplatno i otvorenog izvora.",
     "battle-chat": "Vaš Twitch chat u chatu bitke, iza logotipa Twitcha i znački svakog gledaoca.",
     "garage-panel": "Panel u garaži ispod kartica misija, koji možete premještati, sklopiti ili zatvoriti.",
-    "write": "Odgovorite iz kanala TO TWITCH u chatu bitke, pomoću !t iz bilo kojeg kanala ili iz panela.",
-    "shot-battle-chat": "Vaš Twitch chat u chatu bitke i kanal TO TWITCH za pisanje odgovora.",
-    "shot-garage": "Panel Twitch chata u garaži.",
+    "write": "Pišite nazad iz kanala TO TWITCH u chatu bitke tako što ćete svaku poruku započeti s !t, koju vaš tim nikad ne vidi, ili iz panela.",
+    "shot-garage": "Panel Twitch chata u garaži, koji možete pomjeriti, sklopiti ili zatvoriti.",
+    "shot-battle-chat": "Isti chat u chatu bitke, iza logotipa Twitcha i znački svakog gledaoca.",
+    "shot-settings": "Postavke Twitcha: vaš kanal, gdje se chat prikazuje i koje je veličine.",
+    "shot-write": "Pisanje nazad iz kanala TO TWITCH u chatu bitke.",
     "sends": "Vaš chat se anonimno čita s Twitcha. Poruke koje napišete šalju se kroz {name} uz Twitch dozvolu koju ste odobrili, a možete je opozvati u svojim Twitch postavkama."
   },
   "reload": {

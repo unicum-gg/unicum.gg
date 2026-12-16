@@ -35,9 +35,11 @@
     "description": "{name}-Twitch-modi World of Tanksille näyttää Twitch-chatisi ansiomerkit mukaan lukien taisteluchatissa ja tallipaneelissa sekä TO TWITCH -kanavan, jolla voit kirjoittaa takaisin poistumatta pelistä. Ilmainen ja avoin lähdekoodi.",
     "battle-chat": "Twitch-chatisi taisteluchatissa Twitch-logon ja jokaisen katsojan ansiomerkkien takana.",
     "garage-panel": "Tallipaneeli tehtäväkorttien alla. Voit siirtää, pienentää tai sulkea sen.",
-    "write": "Kirjoita takaisin taisteluchatin TO TWITCH -kanavalta, komennolla !t miltä tahansa kanavalta tai paneelista.",
-    "shot-battle-chat": "Twitch-chatisi taisteluchatissa ja TO TWITCH -kanava, jolla voit kirjoittaa takaisin.",
-    "shot-garage": "Twitch-chatpaneeli tallissa.",
+    "write": "Kirjoita takaisin taisteluchatin TO TWITCH -kanavasta aloittamalla mikä tahansa viesti merkillä !t (joukkueesi ei koskaan näe sitä) tai paneelista.",
+    "shot-garage": "Tallissa oleva Twitchin chat-paneeli, jonka voit siirtää, taittaa kokoon tai sulkea.",
+    "shot-battle-chat": "Sama chat taisteluchatissa, Twitch-logon ja jokaisen katsojan ansiomerkkien jäljessä.",
+    "shot-settings": "Twitch-asetukset: kanavasi, chatin näyttöpaikka ja koko.",
+    "shot-write": "Kirjoita takaisin taisteluchatin TO TWITCH -kanavasta.",
     "sends": "Twitch lukee chatiasi nimettömästi. Kirjoittamasi viestit lähetetään palvelun {name} kautta myöntämälläsi Twitch-luvalla, jonka voit peruuttaa Twitch-asetuksistasi."
   },
   "reload": {

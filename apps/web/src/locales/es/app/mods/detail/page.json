@@ -35,9 +35,11 @@
     "description": "El mod de Twitch {name} para World of Tanks: tu chat de Twitch, con las insignias incluidas, en el chat de batalla y en un panel del garaje, además de un canal PARA TWITCH para responder sin salir del juego. Gratis y de fuente abierta.",
     "battle-chat": "Tu chat de Twitch en el chat de batalla, detrás del logo de Twitch y de las insignias de cada espectador.",
     "garage-panel": "Un panel del garaje bajo las tarjetas de misiones que puedes mover, plegar o cerrar.",
-    "write": "Responde desde el canal PARA TWITCH del chat de batalla, con !t desde cualquier canal o desde el panel.",
-    "shot-battle-chat": "Tu chat de Twitch en el chat de batalla y el canal PARA TWITCH para responder.",
-    "shot-garage": "El panel del chat de Twitch en el garaje.",
+    "write": "Escribe atrás desde el canal TO TWITCH del chat de batalla, empezando cualquier mensaje con !t, tu equipo nunca lo ve, o desde el panel.",
+    "shot-garage": "El panel del chat de Twitch en el garaje, al que puedes dar movimiento, plegar o cerrar.",
+    "shot-battle-chat": "El mismo chat en el chat de batalla, detrás del logo de Twitch y de las insignias de cada espectador.",
+    "shot-settings": "La configuración de Twitch: tu canal, dónde se muestra el chat y qué tamaño tiene.",
+    "shot-write": "Escribir atrás desde el canal TO TWITCH del chat de batalla.",
     "sends": "Tu chat se lee de forma anónima desde Twitch. Los mensajes que escribes pasan por {name} con el permiso de Twitch que concediste, que puedes revocar en la configuración de Twitch."
   },
   "reload": {

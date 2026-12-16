@@ -35,9 +35,11 @@
     "description": "Ang Twitch mod na {name} para sa World of Tanks: ang iyong Twitch chat, kasama ang mga badge, sa chat ng labanan at sa isang panel sa garahe, at isang channel na TO TWITCH para makasagot nang hindi umaalis sa laro. Libre at bukas na pinagmulan.",
     "battle-chat": "Ang iyong Twitch chat sa chat ng labanan, sa likod ng logo ng Twitch at ng mga badge ng bawat manonood.",
     "garage-panel": "Isang panel sa garahe sa ilalim ng mga card ng misyon na maaari mong ilipat, tiklupin o isara.",
-    "write": "Sumagot mula sa channel na TO TWITCH ng chat ng labanan, gamit ang !t mula sa anumang channel, o mula sa panel.",
-    "shot-battle-chat": "Ang iyong Twitch chat sa chat ng labanan, at ang channel na TO TWITCH para makasagot.",
-    "shot-garage": "Ang panel ng Twitch chat sa garahe.",
+    "write": "Sumagot mula sa channel na TO TWITCH ng chat ng labanan sa pamamagitan ng pagsisimula ng anumang mensahe sa !t, hindi kailanman ito nakikita ng iyong koponan, o mula sa panel.",
+    "shot-garage": "Ang panel ng chat ng Twitch sa garahe, na maaari mong igalaw, tiklupin o isara.",
+    "shot-battle-chat": "Ang parehong chat sa chat ng labanan, sa likod ng logo ng Twitch at mga badge ng bawat manonood.",
+    "shot-settings": "Mga setting ng Twitch: ang iyong channel, kung saan ipinapakita ang chat at kung gaano ito kalaki.",
+    "shot-write": "Pagsulat ng tugon mula sa channel na TO TWITCH sa chat ng labanan.",
     "sends": "Binabasa nang hindi nagpapakilala ang iyong chat mula sa Twitch. Dumadaan sa {name} ang mga mensaheng isinusulat mo, gamit ang pahintulot sa Twitch na ibinigay mo, na maaari mong bawiin sa iyong mga setting sa Twitch."
   },
   "reload": {

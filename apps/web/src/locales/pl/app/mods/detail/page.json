@@ -35,9 +35,11 @@
     "description": "Mod Twitch {name} do World of Tanks. Twój czat Twitch, razem z odznakami, w czacie bitwy i panelu garażu oraz kanał DO TWITCH, z którego możesz odpisywać bez wychodzenia z gry. Darmowe i z otwartym źródłem.",
     "battle-chat": "Twój czat Twitch w czacie bitwy, za logo Twitch i odznakami każdego widza.",
     "garage-panel": "Panel garażu pod kartami misji, który możesz przesuwać, zwijać lub zamykać.",
-    "write": "Odpisuj z kanału DO TWITCH na czacie bitwy, używając !t z dowolnego kanału lub panelu.",
-    "shot-battle-chat": "Twój czat Twitch w czacie bitwy oraz kanał DO TWITCH do odpisywania.",
-    "shot-garage": "Panel czatu Twitch w garażu.",
+    "write": "Odpisuj z kanału TO TWITCH na czacie bitwy, rozpoczynając każdą wiadomość od !t (Twoja drużyna nigdy jej nie zobaczy), lub z panelu.",
+    "shot-garage": "Panel czatu Twitch w garażu, przenieś go, zwiń lub zamknij.",
+    "shot-battle-chat": "Ten sam czat na czacie bitwy, za logo Twitch i odznakami każdego widza.",
+    "shot-settings": "Ustawienia Twitch: Twój kanał, miejsce, w którym pokazuje się czat, oraz jego rozmiar.",
+    "shot-write": "Odpisywanie na czacie bitwy z kanału TO TWITCH.",
     "sends": "Twój czat jest odczytywany anonimowo z Twitch. Wysyłane przez Ciebie wiadomości przechodzą przez {name} z uprawnieniem Twitch, którego udzieliłeś. Możesz je cofnąć w ustawieniach Twitch."
   },
   "reload": {

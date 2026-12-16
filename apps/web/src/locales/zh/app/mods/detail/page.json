@@ -35,9 +35,11 @@
     "description": "适用于 World of Tanks 的 {name} Twitch 模组：将你的 Twitch 聊天和徽章显示在战斗聊天及车库面板中，并提供 TO TWITCH 频道，让你无需离开游戏即可回复。免费且开源。",
     "battle-chat": "你的 Twitch 聊天显示在战斗聊天中，位于 Twitch 徽标和每位观众的徽章后方。",
     "garage-panel": "任务卡片下方的车库面板，可移动、折叠或关闭。",
-    "write": "你可以从战斗聊天的 TO TWITCH 频道回复，或在任意频道使用 !t 回复，也可以从面板回复。",
-    "shot-battle-chat": "战斗聊天中的 Twitch 聊天，以及用于回复的 TO TWITCH 频道。",
-    "shot-garage": "车库中的 Twitch 聊天面板。",
+    "write": "通过战斗聊天中的 TO TWITCH 频道返回消息，只需在任意消息开头加上 !t（你的队伍从不会看到这条消息），或从面板返回。",
+    "shot-garage": "车库中的 Twitch 聊天面板，你可以移动、折叠或关闭它。",
+    "shot-battle-chat": "战斗聊天中的同一聊天，落后于 Twitch 徽标和每位观众的徽章。",
+    "shot-settings": "Twitch 设置：你的频道、聊天显示的位置和大小。",
+    "shot-write": "通过战斗聊天中的 TO TWITCH 频道返回消息。",
     "sends": "你的聊天会从 Twitch 匿名读取。你撰写的消息会通过 {name}，使用你授予的 Twitch 权限发送，你可以在 Twitch 设置中撤销该权限。"
   },
   "reload": {

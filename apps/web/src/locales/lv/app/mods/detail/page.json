@@ -35,9 +35,11 @@
     "description": "{name} Twitch mods spēlei World of Tanks: jūsu Twitch tērzēšana, ieskaitot žetonus, kaujas tērzēšanā un garāžas panelī, kā arī kanāls TO TWITCH, lai atbildētu, neizejot no spēles. Bezmaksas un ar atvērtu avotu.",
     "battle-chat": "Jūsu Twitch tērzēšana kaujas tērzēšanā, aiz Twitch logotipa un katra skatītāja žetoniem.",
     "garage-panel": "Garāžas panelis zem misiju kartītēm, kuru varat pārvietot, sakļaut vai aizvērt.",
-    "write": "Atbildiet no kaujas tērzēšanas kanāla TO TWITCH, izmantojot !t no jebkura kanāla vai paneli.",
-    "shot-battle-chat": "Jūsu Twitch tērzēšana kaujas tērzēšanā un kanāls TO TWITCH, lai atbildētu.",
-    "shot-garage": "Twitch tērzēšanas panelis garāžā.",
+    "write": "Rakstiet atpakaļ no kaujas tērzēšanas kanāla TO TWITCH, sākot jebkuru ziņu ar !t (jūsu komanda to nekad neredz), vai no paneļa.",
+    "shot-garage": "Twitch tērzēšanas panelis garāžā, kuru varat pārvietot, salocīt vai aizvērt.",
+    "shot-battle-chat": "Tā pati tērzēšana kaujas tērzēšanā, aiz Twitch logotipa un katra skatītāja žetoniem.",
+    "shot-settings": "Twitch iestatījumi: jūsu kanāls, kur rāda tērzēšanu, un tās lielums.",
+    "shot-write": "Rakstīšana atpakaļ no kaujas tērzēšanas kanāla TO TWITCH.",
     "sends": "Jūsu tērzēšana no Twitch tiek lasīta anonīmi. Jūsu rakstītie ziņojumi tiek nosūtīti caur {name}, izmantojot jūsu piešķirto Twitch atļauju, kuru varat atsaukt Twitch iestatījumos."
   },
   "reload": {

@@ -35,9 +35,11 @@
     "description": "A(z) {name} Twitch-mod World of Tankshez: a Twitch-chated, a jelvényeket is beleértve, a csata chatjében és egy garázspanelen, valamint egy TO TWITCH csatorna, ahol a játék elhagyása nélkül válaszolhatsz. Ingyen és nyílt forráskódú.",
     "battle-chat": "A Twitch-chated a csata chatjében, a Twitch-logó és minden néző jelvényei mögött.",
     "garage-panel": "Egy garázspanel a küldetéskártyák alatt, amelyet áthelyezhetsz, összecsukhatsz vagy bezárhatsz.",
-    "write": "Válaszolj a csata chatjének TO TWITCH csatornájáról, bármely csatornáról a !t paranccsal vagy a panelről.",
-    "shot-battle-chat": "A Twitch-chated a csata chatjében, valamint a TO TWITCH csatorna a válaszadáshoz.",
-    "shot-garage": "A Twitch-chat panelje a garázsban.",
+    "write": "Írj vissza a csata chatjének TO TWITCH csatornájáról úgy, hogy bármely üzenetet a !t előtaggal kezdesz, a csapatod soha nem látja, vagy a panelről.",
+    "shot-garage": "A Twitch chat panelje a garázsban, amelyet mozgathatsz, összecsukhatsz vagy bezárhatsz.",
+    "shot-battle-chat": "Ugyanez a chat a csata chatjében, a Twitch logója és minden egyes néző jelvényei mögött.",
+    "shot-settings": "A Twitch beállításai: a csatornád, hogy hol jeleníted meg a chatet, és mekkora legyen.",
+    "shot-write": "Visszaírás a csata chatjének TO TWITCH csatornájáról.",
     "sends": "A chatedet névtelenül olvassa a Twitchről. Az általad írt üzenetek a(z) {name} közvetítésével mennek el, a megadott Twitch-jogosultsággal, amelyet a Twitch-beállításaidban visszavonhatsz."
   },
   "reload": {

@@ -35,9 +35,11 @@
     "description": "Twitch-modden {name} för World of Tanks visar din Twitch-chatt, inklusive märken, i stridschatten och i en garagepanel, samt en TILL TWITCH-kanal där du kan svara utan att lämna spelet. Gratis och öppen källkod.",
     "battle-chat": "Din Twitch-chatt i stridschatten, bakom Twitch-logotypen och varje tittares märken.",
     "garage-panel": "En garagepanel under uppdragskorten som du kan flytta, fälla ihop eller stänga.",
-    "write": "Svara från stridschattens TILL TWITCH-kanal, med !t från valfri kanal eller från panelen.",
-    "shot-battle-chat": "Din Twitch-chatt i stridschatten och TILL TWITCH-kanalen där du kan svara.",
-    "shot-garage": "Twitch-chattpanelen i garaget.",
+    "write": "Skriv tillbaka från stridchattens TO TWITCH-kanal genom att starta valfritt meddelande med !t, ditt lag ser det aldrig, eller från panelen.",
+    "shot-garage": "Twitch-chattpanelen i garaget, med funktioner för förflyttning, hopfällning eller stängning.",
+    "shot-battle-chat": "Samma chatt i stridchatten, bakom Twitch-logotypen och varje tittares märken.",
+    "shot-settings": "Twitch-inställningarna: din kanal, var chatten visas och hur stor den är.",
+    "shot-write": "Skriva tillbaka från stridchattens TO TWITCH-kanal.",
     "sends": "Din chatt läses anonymt från Twitch. Meddelanden du skriver skickas via {name} med den Twitch-behörighet du gav, som du kan återkalla i dina Twitch-inställningar."
   },
   "reload": {

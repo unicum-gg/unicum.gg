@@ -35,9 +35,11 @@
     "description": "Twitch-modden {name} for World of Tanks viser Twitch-chatten din, med merker inkludert, i kampchatten og i et garasjepanel, samt en TIL TWITCH-kanal du kan skrive tilbake i uten å forlate spillet. Gratis og åpen kildekode.",
     "battle-chat": "Twitch-chatten din i kampchatten, bak Twitch-logoen og merkene til hver seer.",
     "garage-panel": "Et garasjepanel under oppdragskortene som du kan flytte, felle sammen eller lukke.",
-    "write": "Skriv tilbake fra kampchattens TIL TWITCH-kanal, med !t fra hvilken som helst kanal eller fra panelet.",
-    "shot-battle-chat": "Twitch-chatten din i kampchatten og TIL TWITCH-kanalen du kan skrive tilbake i.",
-    "shot-garage": "Twitch-chatpanelet i garasjen.",
+    "write": "Skriv tilbake fra kampchatens TO TWITCH-kanal ved å starte enhver melding med !t (laget ditt ser den aldri), eller fra panelet.",
+    "shot-garage": "Twitch-chatpanelet i garasjen, som du kan flytte, folde sammen eller lukke.",
+    "shot-battle-chat": "Den samme chatten i kampchatten, bak Twitch-logoen og merkene til hver seer.",
+    "shot-settings": "Twitch-innstillingene: kanalen din, hvor chatten vises og hvor stor den er.",
+    "shot-write": "Skrive tilbake fra kampchatens TO TWITCH-kanal.",
     "sends": "Chatten din leses anonymt fra Twitch. Meldinger du skriver, sendes gjennom {name} med Twitch-tillatelsen du ga, som du kan trekke tilbake i Twitch-innstillingene dine."
   },
   "reload": {

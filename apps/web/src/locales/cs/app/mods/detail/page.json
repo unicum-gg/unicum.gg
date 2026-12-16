@@ -35,9 +35,11 @@
     "description": "Mod Twitch {name} pro World of Tanks: váš chat Twitch včetně odznaků v chatu bitvy a v panelu garáže a kanál TO TWITCH, ve kterém můžete odpovídat, aniž byste opustili hru. Zdarma a s otevřeným zdrojovým kódem.",
     "battle-chat": "Váš chat Twitch v chatu bitvy, za logem Twitch a odznaky každého diváka.",
     "garage-panel": "Panel garáže pod kartami misí, který můžete přesunout, sbalit nebo zavřít.",
-    "write": "Odpovídejte z kanálu TO TWITCH v chatu bitvy, pomocí !t z libovolného kanálu nebo z panelu.",
-    "shot-battle-chat": "Váš chat Twitch v chatu bitvy a kanál TO TWITCH pro odpovědi.",
-    "shot-garage": "Panel chatu Twitch v garáži.",
+    "write": "Odepište z kanálu TO TWITCH v chatu bitvy tak, že každou zprávu začnete znakem !t (váš tým ji nikdy neuvidí), nebo z panelu.",
+    "shot-garage": "Panel chatu Twitch v garáži, který můžete přesunout, sbalit nebo zavřít.",
+    "shot-battle-chat": "Stejný chat v chatu bitvy, za logem Twitch a odznaky každého diváka.",
+    "shot-settings": "Nastavení Twitch: váš kanál, kde se chat zobrazuje a jak je velký.",
+    "shot-write": "Psaní zpět z kanálu TO TWITCH v chatu bitvy.",
     "sends": "Váš chat se z Twitch čte anonymně. Zprávy, které napíšete, procházejí přes {name} s oprávněním Twitch, které jste udělili a které můžete odvolat v nastavení Twitch."
   },
   "reload": {

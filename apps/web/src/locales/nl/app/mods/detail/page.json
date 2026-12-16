@@ -35,9 +35,11 @@
     "description": "De Twitch-mod met de naam {name} voor World of Tanks: je Twitch-chat, inclusief badges, in de gevechtschat en in een garagepaneel, plus een TO TWITCH-kanaal om terug te schrijven zonder het spel te verlaten. Beschikbaar en open source.",
     "battle-chat": "Je Twitch-chat in de gevechtschat, achter het Twitch-logo en de badges van elke kijker.",
     "garage-panel": "Een garagepaneel onder de missiekaarten dat je kunt verplaatsen, inklappen of sluiten.",
-    "write": "Schrijf terug via het TO TWITCH-kanaal van de gevechtschat, met !t vanuit elk kanaal of vanuit het paneel.",
-    "shot-battle-chat": "Je Twitch-chat in de gevechtschat en het TO TWITCH-kanaal om terug te schrijven.",
-    "shot-garage": "Het Twitch-chatpaneel in de garage.",
+    "write": "Schrijf terug vanuit het TO TWITCH-kanaal van de gevechtschat door elk bericht te laten beginnen met !t (je team ziet het nooit), of vanuit het paneel.",
+    "shot-garage": "Het Twitch-chatpaneel in de garage, met opties voor verplaatsing, inklappen of sluiten.",
+    "shot-battle-chat": "Dezelfde chat in de gevechtschat, achter het Twitch-logo en de badges van elke kijker.",
+    "shot-settings": "De Twitch-instellingen: je kanaal, waar de chat wordt getoond en hoe groot die is.",
+    "shot-write": "Terugschrijven vanuit het TO TWITCH-kanaal van de gevechtschat.",
     "sends": "Je chat wordt anoniem van Twitch gelezen. Berichten die je schrijft, gaan via {name}, met de Twitch-machtiging die je hebt verleend en die je in je Twitch-instellingen kunt intrekken."
   },
   "reload": {

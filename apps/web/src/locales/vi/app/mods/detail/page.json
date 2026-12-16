@@ -35,9 +35,11 @@
     "description": "Mod Twitch {name} cho World of Tanks: trò chuyện Twitch của bạn, bao gồm cả huy hiệu, trong trò chuyện trận đấu và bảng điều khiển tại nhà chứa xe, cùng một kênh TO TWITCH để viết trả lời mà không cần rời trò chơi. Miễn phí và mã nguồn mở.",
     "battle-chat": "Trò chuyện Twitch của bạn trong trò chuyện trận đấu, phía sau logo Twitch và huy hiệu của từng người xem.",
     "garage-panel": "Một bảng điều khiển tại nhà chứa xe bên dưới các thẻ nhiệm vụ, bạn có thể di chuyển, thu gọn hoặc đóng.",
-    "write": "Viết trả lời từ kênh TO TWITCH trong trò chuyện trận đấu, bằng !t từ bất kỳ kênh nào hoặc từ bảng điều khiển.",
-    "shot-battle-chat": "Trò chuyện Twitch của bạn trong trò chuyện trận đấu và kênh TO TWITCH để viết trả lời.",
-    "shot-garage": "Bảng điều khiển trò chuyện Twitch tại nhà chứa xe.",
+    "write": "Quay lại từ kênh TO TWITCH trong trò chuyện trận đấu bằng cách bắt đầu bất kỳ tin nhắn nào với !t (đội của bạn không bao giờ thấy tin nhắn đó), hoặc từ bảng điều khiển.",
+    "shot-garage": "Bảng trò chuyện Twitch trong nhà chứa xe, bạn có thể di chuyển, thu gọn hoặc đóng.",
+    "shot-battle-chat": "Cùng một trò chuyện trong trò chuyện trận đấu, phía sau logo Twitch và các huy hiệu của từng người xem.",
+    "shot-settings": "Cài đặt Twitch: kênh của bạn, nơi trò chuyện hiển thị và kích thước.",
+    "shot-write": "Viết quay lại từ kênh TO TWITCH trong trò chuyện trận đấu.",
     "sends": "Trò chuyện của bạn được đọc ẩn danh từ Twitch. Tin nhắn bạn viết được gửi qua {name} với quyền Twitch bạn đã cấp, bạn có thể thu hồi quyền này trong cài đặt Twitch."
   },
   "reload": {
