@@ -10,8 +10,14 @@ export enum ChatModel {
   /** Meta, zero-priced, served on zero-data-retention routes. The free tier's
    * first choice: right on every benchmark question it answered. */
   MuseEmber = "muse-ember-1.1",
-  /** NVIDIA's free trial endpoint. Right, slower, and its prompts are logged by
-   * NVIDIA, so it is the fallback and the page says so. */
+  /** An anonymous ("stealth") model the provider serves at zero while it is
+   * tested, so its prompts may be kept, and the page says so. Benched on
+   * 2026-12-16 when Muse Ember left the free list overnight: right on all ten
+   * questions, every rating tagged, every answer finished. */
+  GlyphCluster = "glyph-cluster",
+  /** NVIDIA's free trial endpoint, its prompts logged by NVIDIA. The last
+   * resort: on the same bench it ran out of output on four answers of ten,
+   * its hidden reasoning counting against the cap. */
   NemotronLightningFree = "nemotron-3.5-lightning-free",
   /** The supporters' default. */
   ClaudeHaiku = "claude-haiku-5.5",
@@ -58,6 +64,15 @@ export const CHAT_MODEL_SPECS: Record<ChatModel, ChatModelSpec> = {
     logsPrompts: false,
     web: false,
   },
+  [ChatModel.GlyphCluster]: {
+    id: ChatModel.GlyphCluster,
+    label: "Glyph Cluster (an anonymous model under test)",
+    listInputPerMillion: 0,
+    listOutputPerMillion: 0,
+    zdr: false,
+    logsPrompts: true,
+    web: false,
+  },
   [ChatModel.NemotronLightningFree]: {
     id: ChatModel.NemotronLightningFree,
     label: "NVIDIA Nemotron 3.5 Lightning",
@@ -90,6 +105,7 @@ export const CHAT_MODEL_SPECS: Record<ChatModel, ChatModelSpec> = {
 /** The free tier's models, in the order they are tried. */
 export const CHAT_FREE_MODELS: readonly ChatModel[] = [
   ChatModel.MuseEmber,
+  ChatModel.GlyphCluster,
   ChatModel.NemotronLightningFree,
 ];
 
