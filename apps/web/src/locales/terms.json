@@ -1058,7 +1058,8 @@
     "shot": "طلقة",
     "write": "كتابة",
     "Next screenshot": "لقطة الشاشة التالية",
-    "Previous screenshot": "لقطة الشاشة السابقة"
+    "Previous screenshot": "لقطة الشاشة السابقة",
+    "Bot": "بوت"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2120,7 +2121,8 @@
     "shot": "стрэл",
     "write": "напісаць",
     "Next screenshot": "Наступны скрыншот",
-    "Previous screenshot": "Папярэдні скрыншот"
+    "Previous screenshot": "Папярэдні скрыншот",
+    "Bot": "Бот"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3402,7 +3404,8 @@
     "shot": "изстрел",
     "write": "писане",
     "Next screenshot": "Следваща снимка",
-    "Previous screenshot": "Предишна снимка"
+    "Previous screenshot": "Предишна снимка",
+    "Bot": "Бот"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4472,7 +4475,8 @@
     "shot": "hitac",
     "write": "piši",
     "Next screenshot": "Sljedeći snimak ekrana",
-    "Previous screenshot": "Prethodni snimak ekrana"
+    "Previous screenshot": "Prethodni snimak ekrana",
+    "Bot": "Bot"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5766,7 +5770,8 @@
     "shot": "výstřel",
     "write": "psát",
     "Next screenshot": "Další snímek obrazovky",
-    "Previous screenshot": "Předchozí snímek obrazovky"
+    "Previous screenshot": "Předchozí snímek obrazovky",
+    "Bot": "Bot"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7066,7 +7071,8 @@
     "shot": "skud",
     "write": "skriv",
     "Next screenshot": "Næste skærmbillede",
-    "Previous screenshot": "Forrige skærmbillede"
+    "Previous screenshot": "Forrige skærmbillede",
+    "Bot": "Bot"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8359,7 +8365,8 @@
     "shot": "Schuss",
     "write": "Schreiben",
     "Next screenshot": "Nächster Screenshot",
-    "Previous screenshot": "Vorheriger Screenshot"
+    "Previous screenshot": "Vorheriger Screenshot",
+    "Bot": "Bot"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9658,7 +9665,8 @@
     "shot": "βολή",
     "write": "γράψιμο",
     "Next screenshot": "Επόμενο στιγμιότυπο οθόνης",
-    "Previous screenshot": "Προηγούμενο στιγμιότυπο οθόνης"
+    "Previous screenshot": "Προηγούμενο στιγμιότυπο οθόνης",
+    "Bot": "Bot"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10938,7 +10946,8 @@
     "shot": "disparo",
     "write": "escribir",
     "Next screenshot": "Siguiente captura de pantalla",
-    "Previous screenshot": "Captura de pantalla anterior"
+    "Previous screenshot": "Captura de pantalla anterior",
+    "Bot": "Bot"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12242,7 +12251,8 @@
     "shot": "laukaus",
     "write": "kirjoita",
     "Next screenshot": "Seuraava kuvakaappaus",
-    "Previous screenshot": "Edellinen kuvakaappaus"
+    "Previous screenshot": "Edellinen kuvakaappaus",
+    "Bot": "Botti"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13524,7 +13534,8 @@
     "shot": "tir",
     "write": "écrire",
     "Next screenshot": "Capture d’écran suivante",
-    "Previous screenshot": "Capture d’écran précédente"
+    "Previous screenshot": "Capture d’écran précédente",
+    "Bot": "Bot"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14587,7 +14598,8 @@
     "shot": "शॉट",
     "write": "लिखें",
     "Next screenshot": "अगला स्क्रीनशॉट",
-    "Previous screenshot": "पिछला स्क्रीनशॉट"
+    "Previous screenshot": "पिछला स्क्रीनशॉट",
+    "Bot": "बॉट"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15884,7 +15896,8 @@
     "shot": "hitac",
     "write": "pisanje",
     "Next screenshot": "Sljedeća snimka zaslona",
-    "Previous screenshot": "Prethodna snimka zaslona"
+    "Previous screenshot": "Prethodna snimka zaslona",
+    "Bot": "Bot"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17183,7 +17196,8 @@
     "shot": "lövés",
     "write": "írás",
     "Next screenshot": "Következő képernyőkép",
-    "Previous screenshot": "Előző képernyőkép"
+    "Previous screenshot": "Előző képernyőkép",
+    "Bot": "Bot"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18478,7 +18492,8 @@
     "shot": "colpo",
     "write": "scrivi",
     "Next screenshot": "Schermata successiva",
-    "Previous screenshot": "Schermata precedente"
+    "Previous screenshot": "Schermata precedente",
+    "Bot": "Bot"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19780,7 +19795,8 @@
     "shot": "射撃",
     "write": "書き込み",
     "Next screenshot": "次のスクリーンショット",
-    "Previous screenshot": "前のスクリーンショット"
+    "Previous screenshot": "前のスクリーンショット",
+    "Bot": "ボット"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -20843,7 +20859,8 @@
     "shot": "атыс",
     "write": "жазу",
     "Next screenshot": "Келесі скриншот",
-    "Previous screenshot": "Алдыңғы скриншот"
+    "Previous screenshot": "Алдыңғы скриншот",
+    "Bot": "Бот"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22149,7 +22166,8 @@
     "shot": "사격",
     "write": "작성",
     "Next screenshot": "다음 스크린샷",
-    "Previous screenshot": "이전 스크린샷"
+    "Previous screenshot": "이전 스크린샷",
+    "Bot": "봇"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23451,7 +23469,8 @@
     "shot": "šūvis",
     "write": "rašyti",
     "Next screenshot": "Kitas ekrano vaizdas",
-    "Previous screenshot": "Ankstesnis ekrano vaizdas"
+    "Previous screenshot": "Ankstesnis ekrano vaizdas",
+    "Bot": "Bot"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24740,7 +24759,8 @@
     "shot": "šāviens",
     "write": "rakstīt",
     "Next screenshot": "Nākamais ekrānuzņēmums",
-    "Previous screenshot": "Iepriekšējais ekrānuzņēmums"
+    "Previous screenshot": "Iepriekšējais ekrānuzņēmums",
+    "Bot": "Bots"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26044,7 +26064,8 @@
     "shot": "schot",
     "write": "schrijven",
     "Next screenshot": "Volgende schermafbeelding",
-    "Previous screenshot": "Vorige schermafbeelding"
+    "Previous screenshot": "Vorige schermafbeelding",
+    "Bot": "Bot"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27339,7 +27360,8 @@
     "shot": "skudd",
     "write": "skriv",
     "Next screenshot": "Neste skjermbilde",
-    "Previous screenshot": "Forrige skjermbilde"
+    "Previous screenshot": "Forrige skjermbilde",
+    "Bot": "Bot"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28631,7 +28653,8 @@
     "shot": "strzał",
     "write": "pisanie",
     "Next screenshot": "Następny zrzut ekranu",
-    "Previous screenshot": "Poprzedni zrzut ekranu"
+    "Previous screenshot": "Poprzedni zrzut ekranu",
+    "Bot": "Bot"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -29916,7 +29939,8 @@
     "shot": "tiro",
     "write": "escrever",
     "Next screenshot": "Próxima captura de ecrã",
-    "Previous screenshot": "Captura de ecrã anterior"
+    "Previous screenshot": "Captura de ecrã anterior",
+    "Bot": "Bot"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31202,7 +31226,8 @@
     "shot": "lovitură",
     "write": "scrie",
     "Next screenshot": "Captura de ecran următoare",
-    "Previous screenshot": "Captura de ecran anterioară"
+    "Previous screenshot": "Captura de ecran anterioară",
+    "Bot": "Bot"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32476,7 +32501,8 @@
     "shot": "выстрел",
     "write": "написать",
     "Next screenshot": "Следующий скриншот",
-    "Previous screenshot": "Предыдущий скриншот"
+    "Previous screenshot": "Предыдущий скриншот",
+    "Bot": "Бот"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33542,7 +33568,8 @@
     "shot": "strel",
     "write": "pisanje",
     "Next screenshot": "Naslednji posnetek zaslona",
-    "Previous screenshot": "Prejšnji posnetek zaslona"
+    "Previous screenshot": "Prejšnji posnetek zaslona",
+    "Bot": "Bot"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -34841,7 +34868,8 @@
     "shot": "hitac",
     "write": "piši",
     "Next screenshot": "Следећи снимак екрана",
-    "Previous screenshot": "Претходни снимак екрана"
+    "Previous screenshot": "Претходни снимак екрана",
+    "Bot": "Бот"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36146,7 +36174,8 @@
     "shot": "skott",
     "write": "skriv",
     "Next screenshot": "Nästa skärmbild",
-    "Previous screenshot": "Föregående skärmbild"
+    "Previous screenshot": "Föregående skärmbild",
+    "Bot": "Bot"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -37446,7 +37475,8 @@
     "shot": "นัด",
     "write": "เขียน",
     "Next screenshot": "ภาพหน้าจอถัดไป",
-    "Previous screenshot": "ภาพหน้าจอก่อนหน้า"
+    "Previous screenshot": "ภาพหน้าจอก่อนหน้า",
+    "Bot": "บอท"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38510,7 +38540,8 @@
     "shot": "tiro",
     "write": "magsulat",
     "Next screenshot": "Susunod na screenshot",
-    "Previous screenshot": "Nakaraang screenshot"
+    "Previous screenshot": "Nakaraang screenshot",
+    "Bot": "Bot"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -39807,7 +39838,8 @@
     "shot": "atış",
     "write": "yaz",
     "Next screenshot": "Sonraki ekran görüntüsü",
-    "Previous screenshot": "Önceki ekran görüntüsü"
+    "Previous screenshot": "Önceki ekran görüntüsü",
+    "Bot": "Bot"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41096,7 +41128,8 @@
     "shot": "постріл",
     "write": "написати",
     "Next screenshot": "Наступний скриншот",
-    "Previous screenshot": "Попередній скриншот"
+    "Previous screenshot": "Попередній скриншот",
+    "Bot": "Бот"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -42374,7 +42407,8 @@
     "shot": "phát bắn",
     "write": "viết",
     "Next screenshot": "Ảnh chụp màn hình tiếp theo",
-    "Previous screenshot": "Ảnh chụp màn hình trước đó"
+    "Previous screenshot": "Ảnh chụp màn hình trước đó",
+    "Bot": "Bot"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -43674,6 +43708,7 @@
     "shot": "射击",
     "write": "撰写",
     "Next screenshot": "下一张截图",
-    "Previous screenshot": "上一张截图"
+    "Previous screenshot": "上一张截图",
+    "Bot": "机器人"
   }
 }

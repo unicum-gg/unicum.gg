@@ -41,6 +41,7 @@
   "team-totals": "{kills} εξουδετερώσεις, {damage} ζημιά",
   "outcome-won": "νίκησε",
   "unnamed": "άγνωστο",
+  "bot": "Bot",
   "battle-length": "Διήρκεσε {length}",
   "reported-by": "αναφέρθηκε από {count}",
   "field": {

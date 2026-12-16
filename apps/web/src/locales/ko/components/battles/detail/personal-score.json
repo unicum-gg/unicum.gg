@@ -22,6 +22,7 @@
   "survived": "생존",
   "performance": "전투 성능",
   "unnamed": "알 수 없는 플레이어",
+  "bot": "봇",
   "mark-label": {
     "spotted": "발견",
     "assisted": "지원 피해",

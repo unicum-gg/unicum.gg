@@ -22,6 +22,7 @@
   "survived": "Overlevede",
   "performance": "Kamppræstation",
   "unnamed": "Ukendt spiller",
+  "bot": "Bot",
   "mark-label": {
     "spotted": "Opdaget",
     "assisted": "Assisteret skade",

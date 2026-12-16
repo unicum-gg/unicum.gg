@@ -41,6 +41,7 @@
   "team-totals": "{kills} жою, {damage} зақым",
   "outcome-won": "Жеңген",
   "unnamed": "Белгісіз",
+  "bot": "Бот",
   "battle-length": "Ұзақтығы: {length}",
   "reported-by": "Хабарлағандар саны: {count}",
   "field": {

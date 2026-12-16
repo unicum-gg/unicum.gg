@@ -41,6 +41,7 @@
   "team-totals": "{kills} عملية قتل · {damage} من الضرر",
   "outcome-won": "فاز",
   "unnamed": "غير معروف",
+  "bot": "بوت",
   "battle-length": "استمرت {length}",
   "reported-by": "أُبلغ عنها من قِبل {count}",
   "field": {

@@ -41,6 +41,7 @@
   "team-totals": "{kills} zniszczeń · {damage} uszkodzeń",
   "outcome-won": "wygrana",
   "unnamed": "Nieznany",
+  "bot": "Bot",
   "battle-length": "Trwała {length}",
   "reported-by": "zgłoszona przez {count}",
   "field": {

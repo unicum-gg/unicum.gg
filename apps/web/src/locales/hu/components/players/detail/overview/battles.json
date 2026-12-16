@@ -41,6 +41,7 @@
   "team-totals": "{kills} megsemmisítés · {damage} sebzés",
   "outcome-won": "nyert",
   "unnamed": "ismeretlen",
+  "bot": "bot",
   "battle-length": "Időtartam: {length}",
   "reported-by": "Jelentések száma: {count}",
   "field": {

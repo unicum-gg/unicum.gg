@@ -22,6 +22,7 @@
   "survived": "Выжил",
   "performance": "Эффективность в бою",
   "unnamed": "Неизвестный игрок",
+  "bot": "Бот",
   "mark-label": {
     "spotted": "Обнаружено",
     "assisted": "Урон с помощью",

@@ -41,6 +41,7 @@
   "team-totals": "{kills} vernietigingen · {damage} schade",
   "outcome-won": "gewonnen",
   "unnamed": "onbekend",
+  "bot": "bot",
   "battle-length": "Duurde {length}",
   "reported-by": "gemeld door {count}",
   "field": {

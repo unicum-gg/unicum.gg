@@ -41,6 +41,7 @@
   "team-totals": "{kills} tuhoa · {damage} vahinkoa",
   "outcome-won": "voitti",
   "unnamed": "tuntematon",
+  "bot": "Botti",
   "battle-length": "Kesti {length}",
   "reported-by": "raportoitu {count} kertaa",
   "field": {

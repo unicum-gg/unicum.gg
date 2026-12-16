@@ -41,6 +41,7 @@
   "team-totals": "{kills} sunaikinimų · {damage} žala",
   "outcome-won": "laimėta",
   "unnamed": "nežinoma",
+  "bot": "Bot",
   "battle-length": "Truko {length}",
   "reported-by": "pranešė: {count}",
   "field": {

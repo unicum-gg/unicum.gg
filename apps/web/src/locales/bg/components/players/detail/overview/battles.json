@@ -41,6 +41,7 @@
   "team-totals": "{kills} унищожени · {damage} щети",
   "outcome-won": "Спечелени",
   "unnamed": "неизвестно",
+  "bot": "Бот",
   "battle-length": "Продължила {length}",
   "reported-by": "докладвано от {count}",
   "field": {

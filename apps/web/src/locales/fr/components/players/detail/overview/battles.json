@@ -41,6 +41,7 @@
   "team-totals": "{kills} éliminations · {damage} dégâts",
   "outcome-won": "gagné",
   "unnamed": "inconnu",
+  "bot": "bot",
   "battle-length": "A duré {length}",
   "reported-by": "signalée par {count}",
   "field": {

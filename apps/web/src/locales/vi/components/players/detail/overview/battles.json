@@ -41,6 +41,7 @@
   "team-totals": "{kills} lần hạ gục · {damage} sát thương",
   "outcome-won": "đã thắng",
   "unnamed": "không xác định",
+  "bot": "Bot",
   "battle-length": "Kéo dài {length}",
   "reported-by": "được báo cáo bởi {count}",
   "field": {

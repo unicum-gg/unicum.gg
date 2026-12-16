@@ -41,6 +41,7 @@
   "team-totals": "{kills} uništenja · {damage} šteta",
   "outcome-won": "pobjeda",
   "unnamed": "nepoznato",
+  "bot": "bot",
   "battle-length": "Trajanje: {length}",
   "reported-by": "prijavilo {count}",
   "field": {

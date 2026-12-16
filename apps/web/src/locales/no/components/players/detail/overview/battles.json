@@ -41,6 +41,7 @@
   "team-totals": "{kills} drepte · {damage} skade",
   "outcome-won": "vunnet",
   "unnamed": "ukjent",
+  "bot": "bot",
   "battle-length": "Varte {length}",
   "reported-by": "rapportert av {count}",
   "field": {

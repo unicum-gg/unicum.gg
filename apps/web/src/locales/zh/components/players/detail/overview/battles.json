@@ -41,6 +41,7 @@
   "team-totals": "{kills} 击杀数 · {damage} 伤害",
   "outcome-won": "获胜",
   "unnamed": "未知",
+  "bot": "机器人",
   "battle-length": "持续了 {length}",
   "reported-by": "由 {count} 人报告",
   "field": {

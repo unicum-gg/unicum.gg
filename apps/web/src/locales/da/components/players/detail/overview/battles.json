@@ -41,6 +41,7 @@
   "team-totals": "{kills} drab · {damage} skade",
   "outcome-won": "vundet",
   "unnamed": "ukendt",
+  "bot": "Bot",
   "battle-length": "Varede {length}",
   "reported-by": "rapporteret af {count}",
   "field": {

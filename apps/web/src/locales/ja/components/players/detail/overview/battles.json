@@ -41,6 +41,7 @@
   "team-totals": "撃破数 {kills}、ダメージ {damage}",
   "outcome-won": "勝利",
   "unnamed": "不明",
+  "bot": "ボット",
   "battle-length": "継続時間 {length}",
   "reported-by": "{count}件が報告",
   "field": {

@@ -41,6 +41,7 @@
   "team-totals": "Zabití {kills} · poškození {damage}",
   "outcome-won": "vyhráno",
   "unnamed": "neznámý",
+  "bot": "Bot",
   "battle-length": "Trvalo {length}",
   "reported-by": "nahlášeno uživateli {count}",
   "field": {

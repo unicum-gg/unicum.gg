@@ -22,6 +22,7 @@
   "survived": "Overleefd",
   "performance": "Gevechtsprestatie",
   "unnamed": "Onbekende speler",
+  "bot": "Bot",
   "mark-label": {
     "spotted": "Gespot",
     "assisted": "Assistentieschade",

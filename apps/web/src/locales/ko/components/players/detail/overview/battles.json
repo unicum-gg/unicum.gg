@@ -41,6 +41,7 @@
   "team-totals": "처치 {kills}회 · 피해 {damage}",
   "outcome-won": "승리함",
   "unnamed": "알 수 없음",
+  "bot": "봇",
   "battle-length": "{length} 동안 지속",
   "reported-by": "{count}명이 제보",
   "field": {

@@ -41,6 +41,7 @@
   "team-totals": "{kills} abates · {damage} dano",
   "outcome-won": "ganhou",
   "unnamed": "desconhecido",
+  "bot": "bot",
   "battle-length": "Durou {length}",
   "reported-by": "comunicada por {count}",
   "field": {

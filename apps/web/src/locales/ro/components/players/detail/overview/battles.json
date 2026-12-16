@@ -41,6 +41,7 @@
   "team-totals": "{kills} eliminări · {damage} daune",
   "outcome-won": "câștigată",
   "unnamed": "fără nume",
+  "bot": "bot",
   "battle-length": "A durat {length}",
   "reported-by": "raportată de {count}",
   "field": {

@@ -22,6 +22,7 @@
   "survived": "Sobrevivió",
   "performance": "Rendimiento en batalla",
   "unnamed": "Jugador desconocido",
+  "bot": "Bot",
   "mark-label": {
     "spotted": "Detectado",
     "assisted": "Daño asistido",

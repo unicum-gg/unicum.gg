@@ -41,6 +41,7 @@
   "team-totals": "{kills} iznīcinātie · {damage} bojājumi",
   "outcome-won": "uzvarēta",
   "unnamed": "nezināms",
+  "bot": "Bots",
   "battle-length": "Ilga {length}",
   "reported-by": "ziņojuši {count}",
   "field": {

@@ -22,6 +22,7 @@
   "survived": "Überlebt",
   "performance": "Gefechtleistung",
   "unnamed": "Unbekannter Spieler",
+  "bot": "Bot",
   "mark-label": {
     "spotted": "Aufgeklärt",
     "assisted": "Unterstützungsschaden",

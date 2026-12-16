@@ -41,6 +41,7 @@
   "team-totals": "{kills} знищень · {damage} шкоди",
   "outcome-won": "перемога",
   "unnamed": "невідомо",
+  "bot": "бот",
   "battle-length": "Тривав {length}",
   "reported-by": "повідомили {count}",
   "field": {

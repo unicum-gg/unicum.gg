@@ -41,6 +41,7 @@
   "team-totals": "{kills} imha · {damage} hasar",
   "outcome-won": "kazandı",
   "unnamed": "bilinmeyen",
+  "bot": "Bot",
   "battle-length": "{length} sürdü",
   "reported-by": "{count} kişi tarafından bildirildi",
   "field": {

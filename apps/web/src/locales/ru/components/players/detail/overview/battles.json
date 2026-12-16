@@ -41,6 +41,7 @@
   "team-totals": "Уничтожено: {kills} · урон: {damage}",
   "outcome-won": "победил",
   "unnamed": "без имени",
+  "bot": "Бот",
   "battle-length": "Продолжительность: {length}",
   "reported-by": "сообщили: {count}",
   "field": {

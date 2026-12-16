@@ -41,6 +41,7 @@
   "team-totals": "{kills} pagpatay · {damage} pinsala",
   "outcome-won": "nanalo",
   "unnamed": "hindi alam",
+  "bot": "bot",
   "battle-length": "Tumagal ng {length}",
   "reported-by": "iniulat ng {count}",
   "field": {

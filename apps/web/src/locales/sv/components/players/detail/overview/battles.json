@@ -41,6 +41,7 @@
   "team-totals": "{kills} dödanden · {damage} skada",
   "outcome-won": "vann",
   "unnamed": "okänd",
+  "bot": "bot",
   "battle-length": "Varade {length}",
   "reported-by": "rapporterad av {count}",
   "field": {

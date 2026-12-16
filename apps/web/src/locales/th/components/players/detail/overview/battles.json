@@ -41,6 +41,7 @@
   "team-totals": "สังหาร {kills} ครั้ง · ความเสียหาย {damage}",
   "outcome-won": "ชนะ",
   "unnamed": "ไม่ทราบ",
+  "bot": "บอท",
   "battle-length": "ใช้เวลา {length}",
   "reported-by": "รายงานโดย {count}",
   "field": {
