@@ -3,7 +3,7 @@
   "delete-confirm": "Dzēst šo sarunu?",
   "not-found": "Šī saruna nepastāv vai ir dzēsta.",
   "start-new": "Sākt jaunu sarunu",
-  "free-logged": "Bezmaksas modelis, kas pašlaik sniedz atbildi, ir NVIDIA modelis, kas reģistrē pieprasījumus. Nerakstiet neko personisku.",
+  "free-logged": "Bezmaksas modelis, kas pašlaik atbild, patur visu, kas tam tiek nosūtīts. Nerakstiet jebko personīgu.",
   "guest-sign-in-title": "Piesakieties, lai saņemtu atbildi",
   "guest-sign-in-body": "Asistents ir bezmaksas ar Wargaming kontu. Jūsu jautājums tiek saglabāts un nosūtīts, tiklīdz atgriezīsieties."
 }

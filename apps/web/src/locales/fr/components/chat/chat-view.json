@@ -3,7 +3,7 @@
   "delete-confirm": "Supprimer cette conversation ?",
   "not-found": "Cette conversation n’existe pas ou a été supprimée.",
   "start-new": "Démarrer une nouvelle conversation",
-  "free-logged": "Le modèle gratuit qui répond actuellement est celui de NVIDIA, qui enregistre les invites. N’écrivez rien de personnel.",
+  "free-logged": "Le modèle gratuit qui répond actuellement conserve tout ce qui lui est envoyé. N’écrivez rien de personnel.",
   "guest-sign-in-title": "Se connecter pour obtenir la réponse",
   "guest-sign-in-body": "L’assistant est gratuit avec un compte Wargaming. Votre question est conservée et envoyée dès votre retour."
 }

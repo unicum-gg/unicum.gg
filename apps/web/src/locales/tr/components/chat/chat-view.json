@@ -3,7 +3,7 @@
   "delete-confirm": "Bu konuşma silinsin mi?",
   "not-found": "Bu konuşma mevcut değil veya silindi.",
   "start-new": "Yeni bir konuşma başlat",
-  "free-logged": "Şu anda yanıt veren ücretsiz model NVIDIA’ya ait ve soruları kaydediyor. Kişisel hiçbir şey yazmayın.",
+  "free-logged": "Şu anda yanıt veren ücretsiz model, kendisine gönderilenleri tutuyor. Kişisel herhangi bir şey yazmayın.",
   "guest-sign-in-title": "Yanıtı almak için giriş yapın",
   "guest-sign-in-body": "Asistan, Wargaming hesabıyla ücretsizdir. Sorunuz korunur ve geri döndüğünüzde gönderilir."
 }

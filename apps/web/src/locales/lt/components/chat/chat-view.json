@@ -3,7 +3,7 @@
   "delete-confirm": "Ištrinti šį pokalbį?",
   "not-found": "Šis pokalbis neegzistuoja arba buvo ištrintas.",
   "start-new": "Pradėti naują pokalbį",
-  "free-logged": "Dabar atsakantis nemokamas modelis yra NVIDIA, kuris registruoja užklausas. Nerašykite nieko asmeniško.",
+  "free-logged": "Nemokamas modelis, šiuo metu pateikiantis atsakymą, išlaiko tai, kas jam išsiųsta. Nerašykite bet ko asmeniško.",
   "guest-sign-in-title": "Prisijunkite, kad gautumėte atsakymą",
   "guest-sign-in-body": "Asistentas yra nemokamas naudojant Wargaming paskyrą. Jūsų klausimas išsaugomas ir išsiunčiamas, kai tik grįšite."
 }

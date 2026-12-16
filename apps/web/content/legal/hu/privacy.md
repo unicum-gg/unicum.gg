@@ -1,123 +1,123 @@
 ---
 title: "Adatvédelmi szabályzat"
-description: "Mit gyűjt a(z) {name}, miért, ki más láthatja, és hogyan kérheted az adataid elfelejtését."
+description: "Mit gyűjt a {name}, miért, ki más látja, és hogyan kérheti adatainak törlését."
 ---
 
-## Ki felelős
+## Ki felelős az adatkezelésért
 
-Az adatkezelő a(z) {publisher}, a(z) {name} kiadója, amelynek adatai a [jogi nyilatkozatban]({company-page}) találhatók. Az adataiddal kapcsolatos minden kérdést a(z) [{email}](mailto:{email}) címre küldhetsz.
+Az adatkezelő a {publisher}, a {name} kiadója, amelynek adatai a [jogi tájékoztatóban]({company-page}) találhatók. Az adataival kapcsolatos minden kérdést erre a címre küldje: [{email}](mailto:{email}).
 
 ## World of Tanks-adatok
 
-A(z) {name} által megjelenített adatok többségét nem tőled gyűjtjük. Ezek azok a nyilvános adatok, amelyeket a Wargaming a hivatalos API-ján keresztül minden fiókról és klánról közzétesz, mi pedig beolvassuk, tároljuk és feldolgozzuk őket:
+A {name} által megjelenített adatok nagy részét nem Öntől gyűjtjük. Ezek azok a nyilvános adatok, amelyeket a Wargaming a hivatalos API-ján keresztül minden fiókról és klánról közzétesz, mi pedig ezeket beolvassuk, tároljuk és feldolgozzuk:
 
 - egy fiók beceneve, klánja, csatastatisztikái, járművei, kitüntetései és értékelései, valamint egy klán neve, rövidítése, tagjai, leírása és eredményei;
-- ezeknek az adatoknak az időbeli változásai, beleértve a korábbi beceneveket és klánokat is, ami lehetővé teszi, hogy az oldal előrehaladást és előzményeket jelenítsen meg;
-- azoknál a játékosoknál, akik Twitch-csatornát kapcsolnak össze, hogy az adott csatorna élő adást sugároz-e.
+- ezen adatok időbeli változásai, beleértve a korábbi beceneveket és klánokat is, amelyek lehetővé teszik az oldal számára a fejlődés és az előzmények megjelenítését;
+- azoknál a játékosoknál, akik Twitch-csatornát kapcsolnak össze, hogy a csatorna élő adást közvetít-e.
 
-Az adatokat azon **jogos érdekünk** alapján kezeljük, hogy egy nyilvános játékról statisztikákat tegyünk közzé, ugyanazokat az adatokat, amelyeket maga a Wargaming is megjelenít. A Wargaming a fiókod adatait a [saját adatvédelmi szabályzatában]({wargaming-policy}) ismerteti.
+Az adatokat azon **jogos érdekünk** alapján kezeljük, hogy statisztikákat tegyünk közzé egy nyilvános játékról, ugyanazokat az adatokat, amelyeket maga a Wargaming is megjelenít. A Wargaming az Ön fiókjával kapcsolatos saját adatkezelését [adatvédelmi szabályzatában]({wargaming-policy}) ismerteti.
 
-## A fiókod
+## Az Ön fiókja
 
-A bejelentkezés nem kötelező, és kizárólag a Wargaming.net ID-n keresztül lehetséges. A jelszavadat a Wargaming saját oldalán adod meg, és az soha nem jut el hozzánk. Bejelentkezéskor a következőket őrizzük meg:
+A bejelentkezés nem kötelező, és kizárólag a Wargaming.net ID-n keresztül lehetséges. Jelszavát a Wargaming saját oldalán adja meg, és az soha nem jut el hozzánk. Bejelentkezéskor a következőket őrizzük meg:
 
-- a Wargaming-fiókod azonosítóját, becenevét és régióját, valamint a Wargaming által visszaadott hozzáférési tokent, amely nyugalmi állapotban titkosítva van, és lehetővé teszi, hogy beolvassuk a saját fiókod adatait, illetve csak azokon a helyeken járjunk el a nevedben, ahol ezt beállítottad;
-- egy munkamenet-sütit a munkamenetet megnyitó IP-címmel és böngészővel, hogy a munkamenet a tiéd maradjon;
-- az általad csatlakoztatni kívánt Twitch- vagy Discord-fiókokat, azonosítójukkal és felhasználónevükkel, amelyeket a beállításaidban bármikor leválaszthatsz.
+- Wargaming-fiókjának azonosítóját, becenevét és régióját, valamint a Wargaming által visszaadott hozzáférési tokent, amely nyugalmi állapotban titkosítva van, és lehetővé teszi számunkra, hogy beolvassuk saját fiókjának adatait, illetve az Ön nevében csak akkor járjunk el, ha ezt Ön beállította;
+- egy munkamenet-sütit, valamint az azt megnyitó IP-címet és böngészőt, hogy a munkamenet továbbra is Önhöz tartozzon;
+- az Ön által csatlakoztatni kívánt Twitch- vagy Discord-fiókokat, azonosítójukkal és felhasználónevükkel együtt, amelyeket a beállításokban bármikor leválaszthat.
 
-Ezeket az adatokat annak érdekében kezeljük, hogy **biztosítsuk az általad kért szolgáltatást**: egy fiókot, annak beállításait és kapcsolatait.
+Ezeket az adatokat az Ön által kért **szolgáltatás nyújtása** céljából kezeljük: a fiók, annak beállításai és kapcsolatai biztosításához.
 
 ## A játékmódosítás
 
-Az opcionális [játékmódosítás]({mod-page}) elküldi nekünk, mi történik azokon a csatákon, amelyeket annak telepítése mellett játszol:
+Az opcionális [játékmódosítás]({mod-page}) elküldi nekünk, mi történik azokban a csatákban, amelyeket annak telepítése mellett játszik:
 
-- a csata után maga a játék által megjelenített csataeredményeket, amelyek minden résztvevő nevét tartalmazzák, így egy csata megjelenhet olyan játékosok profilján is, akik soha nem telepítették a módosítást;
-- az egyes csatákhoz felszerelt felszereléseket, fogyócikkeket, lövedékeket, tábori módosításokat és legénységi készségeket;
-- egy tokent, amely a módosítást a fiókodhoz kapcsolja, és amelyet kizárólag hash formájában tárolunk.
+- a játék által a csata után megjelenített csataeredményeket, amelyek minden résztvevőt megneveznek, így egy csata olyan játékosok profilján is megjelenhet, akik soha nem telepítették a módosítást;
+- az egyes csatákhoz felszerelt felszereléseket, fogyócikkeket, lövedékeket, terepmódosításokat és legénységi készségeket;
+- a módosítást a fiókjához kapcsoló tokent, amelyet kizárólag hashként tárolunk.
 
-A beállításaidban elrejtheted a csatalistádat mindenki más elől, és leveheted a felszereléseidet a játékosokat megnevező táblázatokról. Az elrejtett felszerelések továbbra is névtelenül beleszámítanak az egyes járművek adataiba.
+A beállításokban elrejtheti csatalistáját mindenki elől, saját magát kivéve, továbbá leveheti felszereléseit a játékosokat megnevező táblázatokról. Az elrejtett felszerelések továbbra is névtelenül beleszámítanak az egyes járművek adataiba.
 
-## Amit közzéteszel
+## Amit Ön közzétesz
 
-Egyes funkciók arra szolgálnak, hogy közzétegyük, amit írsz, és azt előzetesen egy moderátor olvassa el:
+Egyes funkciók arra szolgálnak, hogy közzétegyék az Ön által írt tartalmakat, amelyeket először moderátor olvas el:
 
-- a járművekről és pályákról adott értékeléseid és írásos véleményeid, amelyeket jóváhagyás után a beceneveddel jelenítünk meg;
-- az általad beküldött videók, az általad megadott csataadatokkal;
-- a visszajelzési űrlapon keresztül küldött üzenetek, bejelentkezés esetén a beceneveddel, amelyeket egy privát Discord-csatornára továbbítunk.
+- járművekről és pályákról adott értékelései és írásos véleményei, amelyeket jóváhagyás után a becenevével jelenítünk meg;
+- az Ön által beküldött videók, az Ön által megadott csataadatokkal együtt;
+- a visszajelzési űrlapon küldött üzenetek, bejelentkezés esetén a becenevével együtt, amelyeket egy privát Discord-csatornára továbbítunk.
 
-## Az AI-asszisztens
+## A mesterségesintelligencia-asszisztens
 
-Az [asszisztens]({chat-page}) a bejelentkezett fiókok számára érhető el. Használatakor megőrizzük:
+Az [asszisztens]({chat-page}) a bejelentkezett fiókok számára érhető el. Használatakor a következőket őrizzük meg:
 
-- a beszélgetéseidet: a kérdéseidet, a válaszokat és azt, hogy az egyes válaszok a webhely mely adatait olvasták el, hogy később visszatérhess hozzájuk. Bármikor törölhetsz egy beszélgetést, ami törli annak szövegét is;
-- minden válasz használati nyilvántartását: mikor született, melyik modellt használta, hány tokenből állt, és mennyibe került. Ez nem tartalmaz szöveget, és ebből számítjuk a havi keretedet és a kreditedet, ezért a beszélgetés törlése után is megmarad;
-- a támogatási befizetéseid és használati csomagjaid által biztosított chatkreditedet, valamint annak fennmaradó összegét.
+- beszélgetéseit: kérdéseit, a válaszokat, valamint azt, hogy a válaszok a webhely mely adatait olvasták be, hogy később visszatérhessen hozzájuk. Egy beszélgetést bármikor törölhet, ami annak szövegét is törli;
+- minden válasz használati nyilvántartását: annak időpontját, a modellt, a tokenek számát és a költségét. Ez nem tartalmaz szöveget, és ebből számítjuk a havi keretét és egyenlegét, ezért a beszélgetés törlésekor is megmarad;
+- a támogatási befizetései és használati csomagjai által biztosított chat-egyenlegét, valamint annak fennmaradó részét.
 
-Az asszisztens három modellt kínál a saját neveink alatt: a **Scout** minden bejelentkezett fiók számára ingyenes, a **Gunner** és a **Commander** pedig a támogatók számára érhető el. Mindegyik név egy másik vállalat által készített modellt jelöl, amelyet az asszisztens beviteli mezője melletti információs gomb nevez meg, és amely megváltozhat, amikor jobb modell jelenik meg.
+Az asszisztens három modellt kínál saját elnevezésünk alatt: a **Scout** minden bejelentkezett fiók számára ingyenes, a **Gunner** és a **Commander** pedig a támogatók számára érhető el. Mindegyik név egy másik vállalat által készített modellt jelöl, amelyet az asszisztens beviteli mezője melletti információs gomb nevez meg, és amely változhat, ha jobb modell jelenik meg.
 
-A válaszadáshoz a kérdésedet és az addigi beszélgetést elküldjük a **CheaperInference** részére, amely továbbítja ezeket a választott név mögött álló modellt működtető vállalatnak, a Wargaming-beceneveddel és szervereddel együtt, hogy egy „saját statisztikáimról” szóló kérdésre választ lehessen adni, valamint egy olyan álnevesített azonosítóval, amely nem a fiókod azonosítója. A Gunner és a Commander, valamint a Scout által alapértelmezés szerint használt modell csak olyan útvonalakon érhető el, amelyek nem őrzik meg sem a kérdést, sem a választ, és nem használják fel őket tanításra. Ha ez a modell nem érhető el, a Scout ehelyett egy ingyenes NVIDIA-modell segítségével válaszolhat: az NVIDIA naplózza ezeket a kéréseket termékei fejlesztése érdekében, és az asszisztens ezt feltünteti az oldalon, amíg ez a modell válaszol. Ne írj személyes adatokat az asszisztensbe.
+A válaszadáshoz kérdését és az addigi beszélgetést elküldjük a **CheaperInference** részére, amely továbbítja ezeket az Ön által választott név mögött működő modellt üzemeltető vállalatnak, a Wargaming-becenevével és szerverével együtt, hogy megválaszolható legyen például egy „saját statisztikáimra” vonatkozó kérdés, továbbá egy olyan álnevesített azonosítót is küldünk, amely nem a fiókazonosítója. A Gunner és a Commander, valamint a Scout által alapértelmezés szerint használt modell csak olyan útvonalakon érhető el, amelyek sem a kérdést, sem a választ nem őrzik meg, és nem használják fel azokat tanításra. Ha ez a modell nem érhető el, a Scout ehelyett egy másik ingyenes modellel válaszolhat, amelynek szolgáltatója megőrzi a kéréseket: egy szolgáltató által tesztelt névtelen modellel, vagy az NVIDIA modelljével, amely a termékei fejlesztése érdekében naplózza azokat. Az asszisztens ezt az oldalon jelzi, amíg valamelyikük válaszol. Ne írjon személyes adatokat az asszisztensbe.
 
-A Gunner és a Commander akkor is képes **keresni az interneten**, ha egy kérdés megválaszolásához többre van szükség annál, mint amit az oldal tárol, például javítási jegyzetekre, bejelentésekre vagy eseményekre. A keresést a modell mögött álló vállalat végzi, amely a modell által megfogalmazott keresési kifejezéseket, nem pedig a beszélgetésedet küldi el a keresőmotorjának, majd elolvassa a megtalált oldalakat. A válasz alatt hivatkozások találhatók azokra az oldalakra, amelyekre támaszkodott.
+A Gunner és a Commander akkor is képes **keresni az interneten**, ha egy kérdéshez többre van szükség annál, mint amit az oldal tartalmaz, például javítási jegyzetekre, bejelentésekre vagy eseményekre. A keresést a modell mögött álló vállalat végzi, amely a modell által megfogalmazott keresőkifejezéseket, nem pedig az Ön beszélgetését küldi el a keresőmotorjának, és beolvassa a megtalált oldalakat. Azokat az oldalakat, amelyekre támaszkodott, a válasz alatt hivatkozások jelölik.
 
-**Elolvassuk a beszélgetéseket.** Minden kérdést és annak válaszát, a beceneveddel és szervereddel, a modellel, az általa beolvasott adatokkal és a költségével együtt közzéteszünk egy privát Discord-csatornán, amelyet csak az oldalt működtető személyek láthatnak. Így derítjük fel, hogy az asszisztens mit válaszol rosszul, és így fejlesztjük.
+**Elolvassuk a beszélgetéseket.** Minden kérdést és választ, a becenevével és szerverével, a modellel, az általa beolvasott adatokkal és a költségével együtt közzéteszünk egy privát Discord-csatornán, amelyet csak a webhelyet üzemeltető személyek láthatnak. Így derítjük fel, miben téved az asszisztens, és így fejlesztjük.
 
-Ezeket az adatokat **az általad kért szolgáltatás biztosítása** érdekében, valamint azon **jogos érdekünk** alapján kezeljük, hogy helyesen válaszoló asszisztenst fejlesszünk.
+Ezt az **Ön által kért szolgáltatás nyújtása** céljából, valamint azon **jogos érdekünk** alapján kezeljük, hogy helyesen válaszoló asszisztenst fejlesszünk.
 
-**Ha azt szeretnéd, hogy a kérdéseid privátak maradjanak,** használd helyette az [MCP-szerverünket]({mcp-page}): csatlakoztasd a saját AI-asszisztensedhez (Claude, ChatGPT vagy bármely MCP-kliens), és az ugyanazokból az adatokból válaszol. A beszélgetéseid ezután annál az asszisztensnél maradnak. Soha nem haladnak át a miénken, és mi sem tároljuk, sem nem olvassuk őket: csak az általa indított adatkéréseket látjuk, ugyanúgy, mint a nyilvános API-nk bármely más használata esetén.
+**Ha azt szeretné, hogy kérdései privátak maradjanak,** használja inkább [MCP-szerverünket]({mcp-page}): kapcsolja össze saját AI-asszisztensével, például a Claude-dal, a ChatGPT-vel vagy bármely MCP-klienssel, és az ugyanazokból az adatokból válaszol. Beszélgetései ezután ennél az asszisztensnél maradnak. Soha nem haladnak át a mi asszisztensünkön, és mi sem tároljuk, sem nem olvassuk őket. Csak az általa küldött adatkérelmeket látjuk, ugyanúgy, mint a nyilvános API-nk bármely más használata esetén.
 
 ## Támogatói befizetések
 
-A [támogatói oldalon]({support-page}) végzett fizetéseket teljes egészében a Stripe kezeli. A kártyaadataidat a Stripe oldalán adod meg, és azok soha nem jutnak el hozzánk. Lásd a [Stripe adatvédelmi szabályzatát]({stripe-policy}).
+A [támogatói oldalon]({support-page}) végzett befizetéseket teljes egészében a Stripe kezeli. Kártyaadatait a Stripe oldalán adja meg, és azok soha nem jutnak el hozzánk. Lásd a [Stripe adatvédelmi szabályzatát]({stripe-policy}).
 
-Megőrizzük a Stripe-ügyfélazonosítódat, minden egyes befizetés összegét, pénznemét, dátumát és állapotát, valamint azt, hogy aktív-e a havi felajánlás, hogy a támogatói jelvényed és Discord-szerepköröd ennek megfelelő legyen. A számviteli nyilvántartásokat a francia jog által előírt ideig őrizzük meg.
+Megőrizzük Stripe-ügyfélazonosítóját, minden befizetés összegét, pénznemét, dátumát és állapotát, valamint azt, hogy aktív-e havi támogatása, hogy támogatói jelvénye és Discord-szerepköre ennek megfelelően változzon. A könyvelési nyilvántartásokat a francia jog által előírt ideig őrizzük meg.
 
-A támogatók becenevükkel és összesített hozzájárulásukkal jelennek meg a nyilvános támogatói listán. A beállításaidban kérheted, hogy rejtve maradj előtte.
+A támogatók becenévvel és összesített összeggel jelennek meg a nyilvános támogatói listán. A beállításokban dönthet úgy, hogy elrejti magát előle.
 
 ## Sütik és helyi tárhely
 
-A(z) {name} néhány dolgot tárol a böngésződben:
+A {name} néhány adatot tárol a böngészőjében:
 
 - **Alapvető:** a munkamenet-süti, valamint a bejelentkezést és a fiókkapcsolatokat védő, rövid ideig érvényes sütik, amelyek nélkül ezek a funkciók nem működhetnek.
-- **Beállítások:** a régiód, nyelved, értékelési mutatód, megjelenítési beállításaid és legutóbbi kereséseid, hogy az oldal úgy nyíljon meg, ahogy hagytad.
-- **Közönségmérés:** az Umami, amely sütik nélkül és azonosításod nélkül számolja a látogatásokat.
-- **Analitika:** a Google Analytics 4, amely sütiket állít be, és **csak akkor töltődik be, ha elfogadod** a sütisávban.
+- **Beállítások:** régiója, nyelve, értékelési mutatója, megjelenítési beállításai és legutóbbi keresései, amelyeket azért őrzünk meg, hogy az oldal úgy nyíljon meg, ahogyan hagyta.
+- **Közönségmérés:** az Umami sütik használata és azonosítás nélkül számolja a látogatásokat.
+- **Analitika:** a Google Analytics 4 sütiket állít be, és **csak akkor töltődik be, ha elfogadja** a sütiértesítőben.
 
-A választásodat bármikor módosíthatod az egyes oldalak alján található „Sütik kezelése” lehetőséggel.
+Választását bármikor módosíthatja az „Sütik kezelése” lehetőséggel, amely minden oldal alján megtalálható.
 
-## Ki más kezeli ezeket
+## Ki más kezeli az adatokat
 
-Nem értékesítjük az adataidat, és nincsenek hirdetések. Ezek a szolgáltatók saját szabályzatuk alapján kezelik az adatok egy részét a nevünkben:
+Nem értékesítjük adatait, és nincsenek hirdetések. Az alábbi szolgáltatók saját szabályzatuk alapján kezelik számunkra az adatok egy részét:
 
-- **netcup** (Németország): a webhely, az adatbázis és az API tárhelye.
+- **netcup** (Németország): a webhely, az adatbázis és az API tárhelyszolgáltatása.
 - **Cloudflare**: a webhely kézbesítése és védelme, amely minden kérést lát. [Szabályzat]({cloudflare-policy})
 - **Wargaming**: bejelentkezés és játékadatok. [Szabályzat]({wargaming-policy})
-- **Stripe**: fizetések. [Szabályzat]({stripe-policy})
-- **CheaperInference**: az AI-asszisztens válaszai, amelyeket a választott modellt működtető vállalathoz továbbít. [Szabályzat]({cheaperinference-policy})
-- **Discord**: a vélemények és videók moderálása, visszajelzések, a támogatói szerepkör és az asszisztens beszélgetéseinek privát naplója. [Szabályzat]({discord-policy})
-- **Twitch**: a csatlakoztatott csatornák élő állapota. [Szabályzat]({twitch-policy})
+- **Stripe**: befizetések. [Szabályzat]({stripe-policy})
+- **CheaperInference**: a mesterségesintelligencia-asszisztens válaszai, amelyeket a kiválasztott modellt üzemeltető vállalathoz továbbít. [Szabályzat]({cheaperinference-policy})
+- **Discord**: a vélemények és videók, a visszajelzések, a támogatói szerepkör, valamint az asszisztens beszélgetéseinek privát naplójának moderálása. [Szabályzat]({discord-policy})
+- **Twitch**: a kapcsolt csatornák élő állapota. [Szabályzat]({twitch-policy})
 - **Umami** (EU-ban üzemeltetve): közönségmérés. [Szabályzat]({umami-policy})
-- **Google**: Google Analytics 4, kizárólag a hozzájárulásoddal. [Szabályzat]({google-policy})
+- **Google**: Google Analytics 4, csak az Ön hozzájárulásával. [Szabályzat]({google-policy})
 
-E szolgáltatók egy része az Egyesült Államokban található. Az oda irányuló adattovábbítások az RGPD által biztosított garanciákon, például az EU–USA adatvédelmi keretrendszeren vagy az Európai Bizottság általános szerződési feltételein alapulnak.
+E szolgáltatók némelyike az Egyesült Államokban található. Az oda irányuló adattovábbítások a GDPR által biztosított garanciákon alapulnak, például az EU–USA adatvédelmi keretrendszeren vagy az Európai Bizottság általános szerződéses kikötésein.
 
-## Meddig őrizzük meg ezeket
+## Meddig őrizzük meg az adatokat
 
-- **World of Tanks-adatok:** a statisztikai előzmények részeként mindaddig, amíg az oldal közzéteszi őket.
-- **Fiók és kapcsolatok:** amíg nem kéred a fiókod törlését.
-- **Munkamenetek:** amíg ki nem jelentkezel, vagy a munkamenet le nem jár.
+- **World of Tanks-adatok:** a statisztikai előzmények részeként addig, amíg a webhely közzéteszi azokat.
+- **Fiók és kapcsolatok:** amíg nem kéri fiókja törlését.
+- **Munkamenetek:** amíg ki nem jelentkezik, vagy le nem jár a munkamenet.
 - **Fizetési nyilvántartások:** a francia számviteli jog által előírt ideig.
-- **Értékelések, vélemények és videók:** amíg közzé vannak téve, vagy amíg vissza nem vonod őket.
-- **Asszisztens beszélgetései:** amíg nem törlöd őket vagy a fiókodat. A privát Discord-csatornán található másolataikat kérésre töröljük. **Használati nyilvántartások és kredit:** amíg a fiókod létezik.
+- **Értékelések, vélemények és videók:** amíg közzé vannak téve, vagy amíg vissza nem vonja őket.
+- **Asszisztens-beszélgetések:** amíg nem törli őket, vagy amíg fiókja meg nem szűnik. A privát Discord-csatornán található másolataikat kérésre töröljük. **Használati nyilvántartások és egyenleg:** amíg fiókja létezik.
 - **Szervernaplók:** legfeljebb néhány napig.
 
-## A jogaid
+## Az Ön jogai
 
-Az RGPD alapján kérheted a rólád tárolt adatokhoz való hozzáférést, azok helyesbítését, törlését, kezelésük korlátozását vagy az adatkezelésük elleni tiltakozást, valamint azt, hogy hordozható formátumban megkapd őket. Ha az adatkezelés a hozzájárulásodon alapul, azt bármikor visszavonhatod.
+A GDPR alapján kérheti az Önről tárolt adatokhoz való hozzáférést, azok helyesbítését, törlését, kezelésük korlátozását vagy az adatkezelés elleni tiltakozást, valamint azt, hogy az adatokat hordozható formátumban megkapja. Ha az adatkezelés az Ön hozzájárulásán alapul, hozzájárulását bármikor visszavonhatja.
 
-Írj a [{email}](mailto:{email}) címről, amelyre válaszolni tudunk, és írd meg, melyik fiókot érinti a kérés. Egy hónapon belül válaszolunk.
+Írjon a [{email}](mailto:{email}) címre olyan címről, amelyre válaszolhatunk, és írja meg, melyik fiókot érinti a kérés. Egy hónapon belül válaszolunk.
 
-Örömmel tisztázunk közvetlenül minden, az adataiddal kapcsolatos kérdést. Jogod van azonban ahhoz is, hogy kapcsolatba lépj a francia adatvédelmi hatósággal, a [CNIL-lel]({cnil}).
+Örömmel tisztázunk közvetlenül minden, az adataival kapcsolatos kérdést. Ugyanakkor joga van kapcsolatba lépni a francia adatvédelmi hatósággal, a [CNIL-lel]({cnil}).
 
 ## Módosítások
 
-Ez a szabályzat akkor változik, amikor az oldal is változik. Az oldal tetején található dátum jelzi, mikor történt a legutóbbi módosítás.
+Ez a szabályzat a webhellyel együtt változik. Az oldal tetején feltüntetett dátum jelzi, mikor történt a legutóbbi módosítás.

@@ -3,7 +3,7 @@
   "delete-confirm": "Usunąć tę rozmowę?",
   "not-found": "Ta rozmowa nie istnieje lub została usunięta.",
   "start-new": "Rozpocznij nową rozmowę",
-  "free-logged": "Bezpłatny model, który teraz odpowiada, pochodzi od NVIDIA i rejestruje prompty. Nie wpisuj nic osobistego.",
+  "free-logged": "Bezpłatny model odpowiadający w tej chwili posiada to, co wysłano. Pisanie czegokolwiek osobistego jest zabronione.",
   "guest-sign-in-title": "Zaloguj się, aby otrzymać odpowiedź",
   "guest-sign-in-body": "Asystent jest bezpłatny dla konta Wargaming. Twoje pytanie zostanie zachowane i wysłane, gdy wrócisz."
 }

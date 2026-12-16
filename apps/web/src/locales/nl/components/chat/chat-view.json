@@ -3,7 +3,7 @@
   "delete-confirm": "Dit gesprek verwijderen?",
   "not-found": "Dit gesprek bestaat niet of is verwijderd.",
   "start-new": "Een nieuw gesprek starten",
-  "free-logged": "Het gratis model dat nu antwoord geeft, is van NVIDIA en logt prompts. Schrijf niets persoonlijks.",
+  "free-logged": "Het gratis model dat nu antwoordt, behoudt wat het verzonden krijgt. Schrijf niets persoonlijks.",
   "guest-sign-in-title": "Meld je aan om het antwoord te krijgen",
   "guest-sign-in-body": "De assistent is gratis met een Wargaming-account. Je vraag wordt bewaard en verzonden zodra je terug bent."
 }
