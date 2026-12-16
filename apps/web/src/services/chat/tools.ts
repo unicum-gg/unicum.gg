@@ -158,7 +158,7 @@ function siteTools(): ToolSet {
     }),
     read_page: tool({
       description:
-        "Read any page of unicum.gg as Markdown, by its path (\"/eu/tanks/is-7\", \"/glossary/wn8\", \"/eu/players/Straik\"). Use it for what the API tools do not return: explanations, guides, page content. A query string is passed on and the page is read as the server renders it there (\"/eu/players?page=3\" is page three of the board); a filter the page applies in the browser does not change what is read, so judge a page by its content, never by the query you sent. Long pages come in chunks: call again with the given offset to read on.",
+        "Read any page of unicum.gg as Markdown, by its path (\"/eu/tanks/is-7\", \"/glossary/wn8\", \"/eu/players/Straik\"). Use it for what the API tools do not return: explanations, guides, page content. Take the path from site_index or from a link in a page or result already read, never build one by guessing. A query string is passed on and the page is read as the server renders it there (\"/eu/players?page=3\" is page three of the board); a filter the page applies in the browser does not change what is read, so judge a page by its content, never by the query you sent. Long pages come in chunks: call again with the given offset to read on.",
       inputSchema: jsonSchema<{ path: string; offset?: number }>({
         type: "object",
         properties: {
@@ -175,7 +175,11 @@ function siteTools(): ToolSet {
           abortSignal,
           "The page could not be read",
         );
-        if (!res.ok) throw new Error(`HTTP ${res.status}: no page at ${page.path}${page.search}.`);
+        if (!res.ok) {
+          throw new Error(
+            `HTTP ${res.status}: no page at ${page.path}${page.search}. Do not guess another path: take one from site_index or from a link already read.`,
+          );
+        }
         const text = await res.text();
         const from = Math.max(0, Math.floor(offset ?? 0));
         const chunk = text.slice(from, from + PAGE_CHUNK);
