@@ -1,10 +1,6 @@
 {
-  "signed-out": "Where do you stand on this board? Sign in to see your own row here.",
-  "sign-in": "Sign in with Wargaming",
-  "other-region": "Your account plays on {region}, so it is ranked on that server's board.",
-  "see-there": "See your place there",
   "untracked": "We have not read your account yet. Open your profile once and your place will show here.",
-  "ranked": "{rank} of {ranked} · top {share}",
   "unranked": "Not ranked yet: {battles} of the {min} battles the board asks for",
-  "unranked-window": "Not on this board yet: it ranks players with {min} battles at tier {tier} and above over this window."
+  "unranked-window": "Not on this board yet: it ranks players with {min} battles at tier {tier} and above over this window.",
+  "not-on-language-board": "You are not on this board: it ranks the strongest players we infer to speak {language}, from the clans they have played in."
 }

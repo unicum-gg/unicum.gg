@@ -185,12 +185,10 @@ export function TopPlayersBoard({
     // first page under a second address.
     crawlable: page !== undefined,
   });
-  // The reader's own row floats under the whole region's board, lifetime or a
-  // recent window, which is what `/players/top/me` ranks against. A language
-  // board ranks a narrower pool, where the place printed here would be wrong.
-  const ownRow = !language;
-  const position = useMyPosition(region, metric, period, tier, ownRow);
-  const own = ownRow ? (position?.player?.account_id ?? null) : null;
+  // The reader's own row floats under every version of this board, ranked by
+  // `/players/top/me` against the very pool the board reads.
+  const position = useMyPosition(region, metric, period, tier, language, strict);
+  const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
   return (
     <>
@@ -212,7 +210,7 @@ export function TopPlayersBoard({
           pending={pending}
           highlight={own}
         />
-        {ownRow && position && !onPage && (
+        {position && !onPage && (
           <MyPositionRow
             region={region}
             metric={metric}
@@ -220,6 +218,7 @@ export function TopPlayersBoard({
             recent={recent}
             period={period}
             tier={tier}
+            language={language}
             position={position}
           />
         )}

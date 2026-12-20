@@ -16,6 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { OWN_ROW_CLASS } from "@/components/own-row/style";
 import type { Region } from "@unicum.gg/wargaming";
 import type { TopPlayerByLanguageResult } from "@/services/wargaming/wot/players/top/by-language";
 import { useTranslation } from "@/hooks/use-translation";
@@ -156,7 +157,7 @@ export function TopPlayerRow({
   return (
     <TableRow
       data-own={highlight || undefined}
-      className={cn(highlight && "bg-brand/12 hover:bg-brand/18")}
+      className={cn(highlight && OWN_ROW_CLASS)}
     >
       <TableCell
         className={cn(

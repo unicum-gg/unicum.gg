@@ -722,6 +722,8 @@ export const playersTopMeQuery = z.object({
   period: periodField.optional(),
   min_tier: minTierField.optional(),
   metric: metricField.optional(),
+  lang: playerLangField.optional(),
+  strict: strictField.optional(),
 });
 
 /** Which clan board's pool the language counts are taken over. */

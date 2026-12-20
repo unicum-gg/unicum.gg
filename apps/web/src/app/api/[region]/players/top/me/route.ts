@@ -18,7 +18,7 @@ const NO_STORE = { headers: { "cache-control": "private, no-store" } };
 
 /**
  * My place on the player leaderboard
- * @description The signed-in player's row and rank on the region's player leaderboard (lifetime, or a recent window at a tier floor), by the chosen metric, however deep it is. The subject is the session: there is no parameter naming a player. Signed out, or signed in on another server, answers with no position rather than an error.
+ * @description The signed-in player's row and rank on the region's player leaderboard (lifetime, or a recent window at a tier floor, optionally narrowed to a language), by the chosen metric, however deep it is. The subject is the session: there is no parameter naming a player. Signed out, or signed in on another server, answers with no position rather than an error.
  * @pathParams regionParams
  * @queryParams playersTopMeQuery
  * @response TopPlayersMeResponse
@@ -54,12 +54,14 @@ export async function GET(
     .catch(TopPlayersPeriod.Overall)
     .parse(url.searchParams.get("period"));
   const minTier = parseTierFloor(url.searchParams.get("min_tier"));
+  const language = url.searchParams.get("lang");
+  const strict = url.searchParams.get("strict") === "true";
   try {
     const { row, rank, ranked, minBattles } = await getTopPlayerPosition(
       region,
       metric,
       wg.accountId,
-      { period, minTier },
+      { period, minTier, language, strict },
     );
     const [player] = row
       ? withRating(await attachPlayerBadges(region, [row]), metric, "wnx")

@@ -1,0 +1,192 @@
+"use client";
+
+import type React from "react";
+import Link from "@/components/link";
+import { LoginButton } from "@/components/login-button";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { useTranslation } from "@/hooks/use-translation";
+import { numberFormat } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { isRegion, REGION_LABEL, type Region } from "@unicum.gg/wargaming";
+
+/**
+ * Who is reading, as every `/me` endpoint behind a floating row answers it:
+ * whether they are signed in, and the server their account lives on.
+ */
+export type OwnAccount = { signedIn: boolean; accountRegion: string | null };
+
+/**
+ * The reader's own row floating at the foot of a leaderboard: sticky to the
+ * bottom of the viewport while the board scrolls past, resting under its last
+ * row once it has. Each board hands over its own row (so the row reads as one
+ * more line of that board), its table class and its column widths; this is
+ * everything around it.
+ *
+ * A second table rather than a row of the board's, because boards sit in a
+ * horizontally scrolling box and a sticky element sticks to its nearest
+ * scrolling ancestor: inside, it would stick to a box that never scrolls
+ * vertically, which is to say not at all. The same table class and a
+ * `colgroup` repeating the header's widths keep its columns under the board's.
+ *
+ * Before the board's own row there are three states every board shares, and
+ * they are answered here so they read the same everywhere: signed out (the
+ * login, which is what the row is for), signed in on another server (a link to
+ * that server's board), and whatever the board says otherwise (`notice`).
+ */
+export function OwnRow({
+  region,
+  account,
+  columns,
+  colgroup,
+  tableClassName,
+  boardHref,
+  notice,
+  children,
+}: {
+  region: Region;
+  account: OwnAccount;
+  /** Columns the board has, for the message rows to span. */
+  columns: number;
+  /** `<col>` elements repeating the board header's widths. */
+  colgroup: React.ReactNode;
+  tableClassName?: string;
+  /** The same board on another server, for a reader whose account lives there. */
+  boardHref: (region: Region) => string;
+  /** A message in place of the row, when the board has nothing to rank. */
+  notice?: React.ReactNode;
+  /** The reader's row, drawn as the board draws its own. */
+  children?: React.ReactNode;
+}) {
+  const { t } = useTranslation("components/own-row");
+
+  let row: React.ReactNode;
+  if (!account.signedIn) {
+    row = (
+      <OwnRowNotice columns={columns}>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <span className="text-fd-foreground">{t("signed-out")}</span>
+          <LoginButton callbackURL={boardHref(region)}>
+            <Button size="sm">{t("sign-in")}</Button>
+          </LoginButton>
+        </div>
+      </OwnRowNotice>
+    );
+  } else if (account.accountRegion && account.accountRegion !== region) {
+    const home = isRegion(account.accountRegion) ? account.accountRegion : null;
+    row = (
+      <OwnRowNotice columns={columns}>
+        {t("other-region", {
+          region: home ? REGION_LABEL[home] : account.accountRegion.toUpperCase(),
+        })}{" "}
+        {home && (
+          <Link
+            href={boardHref(home)}
+            className="font-medium text-fd-foreground underline underline-offset-2"
+          >
+            {t("see-there")}
+          </Link>
+        )}
+      </OwnRowNotice>
+    );
+  } else if (notice) {
+    row = <OwnRowNotice columns={columns}>{notice}</OwnRowNotice>;
+  } else {
+    row = children;
+  }
+
+  return (
+    <div
+      className={cn(
+        // Opaque first, then the brand tint over it: the board scrolls under
+        // this row, and a translucent tint alone would let it show through.
+        "sticky bottom-0 z-10 -mt-px border-t border-brand/35 bg-fd-background",
+        // A shade under the row so the board reads as passing beneath it.
+        "shadow-[0_-8px_16px_-8px_rgb(0_0_0/0.45)]",
+      )}
+    >
+      <div className="bg-brand/12">
+        <Table className={tableClassName}>
+          <colgroup>{colgroup}</colgroup>
+          <TableBody>{row}</TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}
+
+/** A message spanning the floating row, in place of the reader's figures. */
+export function OwnRowNotice({
+  columns,
+  children,
+}: {
+  columns: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <TableRow className="hover:bg-transparent">
+      <TableCell colSpan={columns} className="py-2.5! pl-4! text-sm text-muted-foreground">
+        {children}
+      </TableCell>
+    </TableRow>
+  );
+}
+
+/** Past this a place no longer fits a rank column sized for the board's own. */
+const FULL_RANK_MAX = 999;
+/** Past this it is printed compactly, the exact figure sitting beside the name. */
+const FULL_RANK_MAX_EXACT = 9999;
+
+/**
+ * The rank cell's content for a place deeper than the board prints. A rank
+ * column is sized for three digits, which is all a board ever shows: a deeper
+ * place is allowed into the cell's left padding rather than over the name, and
+ * past four digits it is printed compactly (the exact one is in `OwnRankSummary`).
+ * Undefined when the board's own rendering fits.
+ */
+export function ownRankLabel(rank: number | null, locale: string) {
+  if (rank == null || rank <= FULL_RANK_MAX) return undefined;
+  const format = numberFormat(locale);
+  return (
+    <span title={format.format(rank)} className="-ml-3 block whitespace-nowrap text-xs">
+      {rank > FULL_RANK_MAX_EXACT
+        ? numberFormat(locale, { notation: "compact", maximumFractionDigits: 0 }).format(rank)
+        : format.format(rank)}
+    </span>
+  );
+}
+
+/**
+ * "1,500 of 47,598 · top 3.2%", in the brand colour beside the reader's name.
+ * `children` replaces it when the board has something else to say (not ranked
+ * yet, and why).
+ */
+export function OwnRankSummary({
+  rank,
+  ranked,
+  locale,
+  children,
+}: {
+  rank: number | null;
+  ranked: number;
+  locale: string;
+  children?: React.ReactNode;
+}) {
+  const { t } = useTranslation("components/own-row");
+  const format = numberFormat(locale);
+  const share = rank != null && ranked > 0 ? rank / ranked : null;
+  return (
+    <span className="ml-auto hidden shrink-0 truncate text-xs font-medium text-brand-strong md:inline">
+      {children ??
+        (rank != null &&
+          t("ranked", {
+            rank: format.format(rank),
+            ranked: format.format(ranked),
+            share: numberFormat(locale, {
+              style: "percent",
+              maximumFractionDigits: share != null && share < 0.01 ? 2 : 1,
+            }).format(share ?? 0),
+          }))}
+    </span>
+  );
+}

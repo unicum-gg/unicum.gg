@@ -268,7 +268,7 @@ export interface paths {
         };
         /**
          * My place on the player leaderboard
-         * @description The signed-in player's row and rank on the region's player leaderboard (lifetime, or a recent window at a tier floor), by the chosen metric, however deep it is. The subject is the session: there is no parameter naming a player. Signed out, or signed in on another server, answers with no position rather than an error.
+         * @description The signed-in player's row and rank on the region's player leaderboard (lifetime, or a recent window at a tier floor, optionally narrowed to a language), by the chosen metric, however deep it is. The subject is the session: there is no parameter naming a player. Signed out, or signed in on another server, answers with no position rather than an error.
          */
         get: operations["get-{region}-players-top-me"];
         put?: never;
@@ -10720,6 +10720,8 @@ export interface operations {
                 period?: "24h" | "7d" | "30d" | "overall";
                 min_tier?: components["schemas"]["minTierField"];
                 metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["playerLangField"];
+                strict?: components["schemas"]["strictField"];
             };
             header?: never;
             path: {
