@@ -7,6 +7,8 @@ import {
   type OnslaughtSortState,
 } from "@/components/players/list/onslaught/row";
 import { TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { OWN_ROW_GHOST_HEAD } from "@/components/own-row/style";
+import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/use-translation";
 
 /**
@@ -21,17 +23,28 @@ import { useTranslation } from "@/hooks/use-translation";
  * already in this route's scope and threading two `t` functions through a prop
  * is how a heading ends up read from the wrong catalogue.
  */
+/** The board's table layout, shared with the reader's floating row. */
+export const ONSLAUGHT_TABLE_CLASS = cn(
+  "my-0! table-fixed",
+  "[&_td]:min-w-0 [&_td]:py-2!",
+  "[&_tbody_td:first-child]:pl-4! [&_tbody_td:last-child]:pr-4!",
+  "[&_thead_th:first-child]:pl-4! [&_thead_th:last-child]:pr-4!",
+);
+
 export function OnslaughtBoardHead({
   sort,
   setSort,
+  ghost = false,
 }: {
   sort: OnslaughtSortState;
   setSort: (sort: OnslaughtSortState) => void;
+  /** Render as the floating row's invisible layout header. */
+  ghost?: boolean;
 }) {
   const { t } = useTranslation("components/players/list/onslaught/view");
   const { t: tOwn } = useTranslation("components/players/list/onslaught/board");
   return (
-    <TableHeader>
+    <TableHeader {...(ghost ? OWN_ROW_GHOST_HEAD : {})}>
       <TableRow>
         <TableHead className="w-16 text-center!">#</TableHead>
         <TableHead>{t("columns.player")}</TableHead>

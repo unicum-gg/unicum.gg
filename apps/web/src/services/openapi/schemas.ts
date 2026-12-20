@@ -853,6 +853,14 @@ export const ONSLAUGHT_MAX_LIMIT = 60000;
 
 // The Onslaught board is the game's own ranking, served in that fixed rank
 // order. `limit` caps the rows; `season` picks a past season (default current).
+/** The season to place the signed-in player in. */
+export const onslaughtMeQuery = z.object({
+  season: z.string().optional().meta({
+    description:
+      "Season event id (default the current season), as the board's own `season`.",
+  }),
+});
+
 export const onslaughtQuery = z.object({
   limit: limitField(ONSLAUGHT_MAX_LIMIT).optional(),
   offset: z.coerce.number().int().min(0).optional().meta({

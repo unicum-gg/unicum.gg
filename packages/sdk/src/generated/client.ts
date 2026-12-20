@@ -730,6 +730,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   marksMe(query?: QueryOf<"/{region}/players/marks/me">): RequestHandle<Data<"/{region}/players/marks/me">>;
   /** Onslaught season history */
   onslaughtHistory(season?: NonNullable<QueryOf<"/{region}/players/onslaught/history">>["season"]): RequestHandle<Data<"/{region}/players/onslaught/history">>;
+  /** My place in the Onslaught standings */
+  onslaughtMe(season?: NonNullable<QueryOf<"/{region}/players/onslaught/me">>["season"]): RequestHandle<Data<"/{region}/players/onslaught/me">>;
   /** My place on the Rampage board */
   rampageMe(sort?: NonNullable<QueryOf<"/{region}/players/rampage/me">>["sort"]): RequestHandle<Data<"/{region}/players/rampage/me">>;
   /** My place on the player leaderboard */
@@ -953,6 +955,14 @@ class RegionClient {
         buildUrl(this.baseUrl, "/{region}/players/onslaught/history", { region: this.region as ServedRegion }, { season }),
         () =>
           this.api.GET("/{region}/players/onslaught/history", {
+            params: { path: { region: this.region as ServedRegion }, query: { season } },
+          }),
+      );
+    ns.onslaughtMe = (season) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/onslaught/me", { region: this.region as ServedRegion }, { season }),
+        () =>
+          this.api.GET("/{region}/players/onslaught/me", {
             params: { path: { region: this.region as ServedRegion }, query: { season } },
           }),
       );

@@ -20,7 +20,14 @@ import {
   OnslaughtSeasonSelect,
   type OnslaughtSeasonRef,
 } from "@/components/players/list/onslaught/season-select";
-import { OnslaughtBoardHead } from "@/components/players/list/onslaught/board-head";
+import {
+  ONSLAUGHT_TABLE_CLASS,
+  OnslaughtBoardHead,
+} from "@/components/players/list/onslaught/board-head";
+import {
+  OnslaughtOwnRow,
+  useOnslaughtPosition,
+} from "@/components/players/list/onslaught/own-row";
 import { SegmentedControl } from "@/components/segmented-control";
 import { useOnslaughtBoardControls } from "@/components/players/list/onslaught/use-board-controls";
 import { useOnslaughtBoardRows } from "@/components/players/list/onslaught/use-board-rows";
@@ -233,6 +240,12 @@ export function OnslaughtBoard({
   // How many ranked players fall in each rank and each activity bucket, for the
   // chip labels. Folded server-side over the whole board: counted here, they
   // would count the page and a chip would promise rows it cannot name.
+  // The reader's own place in the season on screen. Wargaming's own, so it
+  // reads the same whatever the board is sorted by.
+  const position = useOnslaughtPosition(region, seasonId);
+  const own = position?.player?.account_id ?? null;
+  const onPage = own != null && paged.some((r) => r.account_id === own);
+
   const tierCounts = aggregates.tiers;
   const activityCounts = aggregates.activity;
 
@@ -361,11 +374,8 @@ export function OnslaughtBoard({
             ) : (
               <Table
                 className={cn(
-                  "my-0! table-fixed",
+                  ONSLAUGHT_TABLE_CLASS,
                   pending && "opacity-60 transition-opacity",
-                  "[&_td]:min-w-0 [&_td]:py-2!",
-                  "[&_tbody_td:first-child]:pl-4! [&_tbody_td:last-child]:pr-4!",
-                  "[&_thead_th:first-child]:pl-4! [&_thead_th:last-child]:pr-4!",
                 )}
               >
                 <OnslaughtBoardHead sort={sort} setSort={setSort} />
@@ -381,10 +391,22 @@ export function OnslaughtBoard({
                       })}
                       seasonOrdinal={seasonOrdinal}
                       assetsRef={assetsRef}
+                      highlight={r.account_id === own}
                     />
                   ))}
                 </TableBody>
               </Table>
+            )}
+            {position && !onPage && aggregates.ranked > 0 && (
+              <OnslaughtOwnRow
+                region={region}
+                sort={sort}
+                position={position}
+                elitePosition={elitePosition}
+                masterPosition={masterPosition}
+                seasonOrdinal={seasonOrdinal}
+                assetsRef={assetsRef}
+              />
             )}
             {pager.total > 0 && <TablePager pager={pager} />}
           </>

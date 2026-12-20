@@ -259,6 +259,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/onslaught/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My place in the Onslaught standings
+         * @description The signed-in player's row and Wargaming's own place for it in a season's Onslaught standings, or the place they held and lost this season. The subject is the session. Signed out, or signed in on another server, answers with no position rather than an error.
+         */
+        get: operations["get-{region}-players-onslaught-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/rampage": {
         parameters: {
             query?: never;
@@ -6463,6 +6483,24 @@ export interface components {
             eventId: string;
             series: components["schemas"]["OnslaughtSeasonSeries"];
         };
+        OnslaughtMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it. */
+            rank: number | null;
+            /** @description How many rows that board ranks. */
+            ranked: number;
+            /** @description The signed-in player as a standings row, null when signed out, on another server, or holding no place this season. */
+            player: components["schemas"]["OnslaughtSummary"] | null;
+            /** @description The season the place is in. */
+            season_id: string | null;
+            /** @description A place the player held this season and has lost since, with the best and the last position it reached. Null otherwise. */
+            lost: {
+                best_rank: number;
+                last_rank: number;
+            } | null;
+        };
         /** @description How the previous Onslaught season ended. */
         OnslaughtPreviousSeason: {
             eventId: string;
@@ -10781,6 +10819,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OnslaughtHistoryResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-onslaught-me": {
+        parameters: {
+            query?: {
+                /** @description Season event id (default the current season), as the board's own `season`. */
+                season?: string;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnslaughtMeResponse"];
                 };
             };
         };

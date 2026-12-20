@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import Image from "next/image";
 import { identityFromRow } from "@/components/entity/player-identity";
 import { PlayerName } from "@/components/entity/player-name";
@@ -10,6 +11,7 @@ import ROUTES from "@/constants/routes";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
+import { OWN_ROW_CLASS } from "@/components/own-row/style";
 import {
   ONSLAUGHT_RANK_COLOR,
   onslaughtRankIcon,
@@ -50,12 +52,21 @@ export function OnslaughtBoardRow({
   tier,
   seasonOrdinal,
   assetsRef,
+  highlight = false,
+  rankLabel,
+  nameTrailing,
 }: {
   region: Region;
   row: OnslaughtRow;
   tier: OnslaughtRank | null;
   seasonOrdinal: string | null;
   assetsRef: string | null;
+  /** The reader's own row, in place or floating (`OnslaughtOwnRow`). */
+  highlight?: boolean;
+  /** Replaces the printed place, for one too deep for the column. */
+  rankLabel?: React.ReactNode;
+  /** Sits at the end of the name cell, after any former name. */
+  nameTrailing?: React.ReactNode;
 }) {
   const { num } = useFormat();
   const { t } = useTranslation("components/players/list/onslaught/view");
@@ -63,16 +74,22 @@ export function OnslaughtBoardRow({
   const colorClass = tier ? RATING_COLOR_CLASS[ONSLAUGHT_RANK_COLOR[tier]] : "";
 
   return (
-    <TableRow>
-      <TableCell className="text-center text-muted-foreground tabular-nums">
-        {row.rank <= 3 ? (
-          <RankMedal rank={row.rank as 1 | 2 | 3} className="mx-auto" />
-        ) : (
-          row.rank
+    <TableRow className={cn(highlight && OWN_ROW_CLASS)}>
+      <TableCell
+        className={cn(
+          "text-center tabular-nums",
+          highlight ? "font-semibold text-brand-strong" : "text-muted-foreground",
         )}
+      >
+        {rankLabel ??
+          (row.rank <= 3 ? (
+            <RankMedal rank={row.rank as 1 | 2 | 3} className="mx-auto" />
+          ) : (
+            row.rank
+          ))}
       </TableCell>
       <TableCell>
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex w-full min-w-0 items-center gap-2">
           <PlayerName
             region={region}
             player={identityFromRow(row)}
@@ -88,6 +105,7 @@ export function OnslaughtBoardRow({
               })}
             </span>
           ) : null}
+          {nameTrailing}
         </div>
       </TableCell>
       <TableCell className="hidden text-right sm:table-cell">
