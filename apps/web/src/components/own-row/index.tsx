@@ -1,6 +1,7 @@
 "use client";
 
 import type React from "react";
+import { useLayoutEffect, useState } from "react";
 import Link from "@/components/link";
 import { ArrowUp } from "lucide-react";
 import { LoginButton } from "@/components/login-button";
@@ -41,6 +42,7 @@ export function OwnRow({
   columns,
   colgroup,
   head,
+  alignTo,
   tableClassName,
   boardHref,
   notice,
@@ -66,6 +68,13 @@ export function OwnRow({
    * `<col>` does not hide reliably.
    */
   head?: React.ReactNode;
+  /**
+   * The board's own table, for a board laid out automatically (its column
+   * widths follow its content, which neither a `colgroup` nor a ghost header
+   * can reproduce). Its header cells are measured and their widths copied
+   * onto this row, kept in step as the board resizes.
+   */
+  alignTo?: React.RefObject<HTMLTableElement | null>;
   tableClassName?: string;
   /** The same board on another server, for a reader whose account lives there. */
   boardHref: (region: Region) => string;
@@ -120,6 +129,7 @@ export function OwnRow({
     row = children;
   }
   const jumpable = Boolean(onJump) && row === children;
+  const widths = useMeasuredColumns(alignTo);
 
   return (
     <div
@@ -133,8 +143,19 @@ export function OwnRow({
       )}
     >
       <div className="bg-brand/12">
-        <Table className={tableClassName}>
-          {colgroup && <colgroup>{colgroup}</colgroup>}
+        <Table
+          className={cn(tableClassName, widths && "table-fixed")}
+          style={widths ? { width: widths.total } : undefined}
+        >
+          {widths ? (
+            <colgroup>
+              {widths.columns.map((width, i) => (
+                <col key={i} style={{ width }} />
+              ))}
+            </colgroup>
+          ) : (
+            colgroup && <colgroup>{colgroup}</colgroup>
+          )}
           {head}
           <TableBody
             {...(jumpable
@@ -242,4 +263,38 @@ export function OwnRankSummary({
           }))}
     </span>
   );
+}
+
+/**
+ * The widths of a table's displayed header cells, re-read whenever the table
+ * resizes. Only the cells the board shows count: a column hidden at this
+ * breakpoint is `display: none` on the floating row too, and so has no column
+ * there either.
+ */
+function useMeasuredColumns(table?: React.RefObject<HTMLTableElement | null>) {
+  const [widths, setWidths] = useState<{ columns: number[]; total: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = table?.current;
+    if (!el) return;
+    const measure = () => {
+      const cells = [...el.querySelectorAll<HTMLElement>("thead tr:first-child > *")].filter(
+        (cell) => cell.offsetWidth > 0,
+      );
+      const columns = cells.map((cell) => cell.getBoundingClientRect().width);
+      const total = el.getBoundingClientRect().width;
+      setWidths((prev) =>
+        prev &&
+        prev.total === total &&
+        prev.columns.length === columns.length &&
+        prev.columns.every((w, i) => w === columns[i])
+          ? prev
+          : { columns, total },
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [table]);
+  return table ? widths : null;
 }

@@ -1039,6 +1039,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/clans/onslaught/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My clan's place on the Onslaught clan board
+         * @description The signed-in player's clan as a row of a season's Onslaught clan board (the current season unless `season` names another), at the board's own place. The subject is the session. Signed out, on another server or clanless answers with no position rather than an error.
+         */
+        get: operations["get-{region}-clans-onslaught-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/clans/stronghold/top/me": {
         parameters: {
             query?: never;
@@ -6504,6 +6524,19 @@ export interface components {
             tournament_wins?: number;
             tournament_featured_wins?: number;
             tournament_best_title?: string | null;
+        };
+        OnslaughtClansMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it. */
+            rank: number | null;
+            /** @description How many rows that board ranks. */
+            ranked: number;
+            /** @description Whether the signed-in player is in a clan, which is what has a place here. */
+            in_clan: boolean;
+            /** @description The signed-in player's clan as a row of the season's Onslaught clan board, null when signed out, on another server, clanless, or the clan has no ranked player this season. */
+            clan: components["schemas"]["OnslaughtClanRow"] | null;
         };
         OnslaughtClansResponse: {
             season: components["schemas"]["OnslaughtSeason"] | null;
@@ -12066,6 +12099,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OnslaughtClansResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-onslaught-me": {
+        parameters: {
+            query?: {
+                /** @description Season event id (default the current season), as the board's own `season`. */
+                season?: string;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OnslaughtClansMeResponse"];
                 };
             };
         };

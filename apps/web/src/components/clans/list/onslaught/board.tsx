@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import Link from "@/components/link";
-import { ClanName } from "@/components/entity/clan-name";
 import { FilterSubject } from "@/components/filter-subject";
 import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
 import { OnslaughtSeasonSelect } from "@/components/players/list/onslaught/season-select";
@@ -14,7 +12,16 @@ import {
   PanelHeader,
   PanelTitle,
 } from "@/components/panel";
-import { RankMedal } from "@/components/rank-medal";
+import {
+  ONSLAUGHT_CLANS_TABLE_CLASS,
+  OnslaughtClanRowView,
+  type ClanRow,
+} from "@/components/clans/list/onslaught/row";
+import {
+  OnslaughtClanOwnRow,
+  useOnslaughtClanPosition,
+} from "@/components/clans/list/onslaught/own-row";
+import { goToBoardPage, jumpToOwnRow } from "@/components/own-row/jump";
 import { TablePager, usePagination } from "@/components/table-pager";
 import {
   SortableHead,
@@ -24,7 +31,6 @@ import {
 import {
   Table,
   TableBody,
-  TableCell,
   TableHead,
   TableHeader,
   TableRow,
@@ -37,21 +43,15 @@ import {
   useLeaderboardFilter,
 } from "@/hooks/use-leaderboard-filter";
 import { useTranslation } from "@/hooks/use-translation";
-import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { unicum } from "@/services/sdk";
-import {
-  type ClanRankBadge,
-  OnslaughtRank,
-  onslaughtRankIcon,
-} from "@unicum.gg/shared";
+import { OnslaughtRank, onslaughtRankIcon } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 
 export type OnslaughtClansData = Awaited<
   ReturnType<ReturnType<typeof unicum.region>["clans"]["onslaught"]>
 >;
 
-type ClanRow = OnslaughtClansData["clans"][number];
 
 enum Column {
   Place = "place",
@@ -165,6 +165,26 @@ export function OnslaughtClansBoard({
 
   const { paged, pager } = usePagination(sorted, PAGINATION.SIZE.LEADERBOARD);
 
+  // The reader's clan in the season on screen. Every clan of the season is in
+  // the browser, so its place always names a page once the board is back in
+  // its own order with nothing narrowing it.
+  const tableRef = useRef<HTMLTableElement>(null);
+  const position = useOnslaughtClanPosition(region, season?.eventId ?? null);
+  const own = position?.clan?.clan_id ?? null;
+  const onPage = own != null && paged.some((r) => r.clan_id === own);
+  const ownRank = position?.rank ?? null;
+  const jump =
+    ownRank != null && ownRank <= clans.length
+      ? () =>
+          jumpToOwnRow(
+            () => goToBoardPage(pager, ownRank),
+            () => {
+              setSort(null);
+              filters.clear?.();
+            },
+          )
+      : undefined;
+
   function toggle(key: string) {
     setSort((prev) => {
       const first = ASCENDING_FIRST.has(key)
@@ -235,11 +255,8 @@ export function OnslaughtClansBoard({
             ) : (
             <div className="overflow-x-auto">
               <Table
-                className={cn(
-                  "my-0! [&_td]:py-2! [&_th]:whitespace-nowrap",
-                  "[&_tbody_td:first-child]:pl-4! [&_tbody_td:last-child]:pr-4!",
-                  "[&_thead_th:first-child]:pl-4! [&_thead_th:last-child>button]:pr-4!",
-                )}
+                ref={tableRef}
+                className={ONSLAUGHT_CLANS_TABLE_CLASS}
               >
                 <TableHeader>
                   <TableRow>
@@ -309,83 +326,29 @@ export function OnslaughtClansBoard({
                 </TableHeader>
                 <TableBody>
                   {paged.map((row) => (
-                    <ClanRowView key={row.tag} region={region} row={row} />
+                    <OnslaughtClanRowView
+                      key={row.tag}
+                      region={region}
+                      row={row}
+                      highlight={row.clan_id != null && row.clan_id === own}
+                    />
                   ))}
                 </TableBody>
               </Table>
             </div>
+            )}
+            {position && !onPage && (
+              <OnslaughtClanOwnRow
+                region={region}
+                position={position}
+                alignTo={tableRef}
+                onJump={jump}
+              />
             )}
             {pager.total > 0 && <TablePager pager={pager} />}
           </>
         )}
       </PanelContent>
     </Panel>
-  );
-}
-
-function ClanRowView({ region, row }: { region: Region; row: ClanRow }) {
-  const { num } = useFormat();
-  const int = num(INT_FORMAT);
-  return (
-    <TableRow>
-      <TableCell className="text-center tabular-nums text-muted-foreground">
-        {row.place <= 3 ? (
-          <RankMedal rank={row.place as 1 | 2 | 3} className="mx-auto" />
-        ) : (
-          row.place
-        )}
-      </TableCell>
-      <TableCell>
-        <ClanName
-          region={region}
-          showEmblem
-          showName
-          // A tag we cannot tie to a clan we track still renders, unlinked: a
-          // link to it would land on whichever clan holds the tag today.
-          link={row.clan_id != null}
-          // Straight to its Onslaught record, as the Maneuvers clan board does.
-          href={ROUTES.CLAN_ONSLAUGHT(region, row.tag)}
-          clan={{
-            tag: row.tag,
-            name: row.name,
-            color: row.color,
-            emblem: row.emblem,
-            // The SDK types the board enum as its own string union; it is the
-            // same value `ClanRankBadge` holds, so the cast only reconciles the
-            // nominal enum, not the data.
-            badges: row.badges as ClanRankBadge[] | undefined,
-            tournamentWins: row.tournament_wins,
-            tournamentFeaturedWins: row.tournament_featured_wins,
-            tournamentBestTitle: row.tournament_best_title,
-          }}
-        />
-      </TableCell>
-      <TableCell className="text-right font-semibold tabular-nums">
-        {int.format(row.ranked)}
-      </TableCell>
-      <TableCell className="text-right tabular-nums">
-        {int.format(row.legends)}
-      </TableCell>
-      <TableCell className={cn(styles.hiddenColumn, "text-right tabular-nums")}>
-        {int.format(row.champions)}
-      </TableCell>
-      <TableCell className={cn(styles.hiddenColumn, "text-right tabular-nums")}>
-        {int.format(row.avg_rating)}
-      </TableCell>
-      <TableCell className={cn(styles.hiddenColumn, "text-right tabular-nums")}>
-        {int.format(row.battles)}
-      </TableCell>
-      <TableCell className={cn(styles.hiddenColumn, "text-right")}>
-        <Link
-          href={ROUTES.PLAYER_ONSLAUGHT(region, row.best_nickname)}
-          className="hover:underline"
-        >
-          {row.best_nickname}
-        </Link>
-        <span className="ml-1.5 tabular-nums text-fd-muted-foreground">
-          #{int.format(row.best_rank)}
-        </span>
-      </TableCell>
-    </TableRow>
   );
 }

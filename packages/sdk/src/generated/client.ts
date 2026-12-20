@@ -758,6 +758,8 @@ type ClansNamespace = ((tag: string) => ClanClient) & {
   top(query?: QueryOf<"/{region}/clans/top">): RequestHandle<Data<"/{region}/clans/top">>;
   /** Clans for me */
   finderMe(query?: QueryOf<"/{region}/clans/finder/me">): RequestHandle<Data<"/{region}/clans/finder/me">>;
+  /** My clan's place on the Onslaught clan board */
+  onslaughtMe(season?: NonNullable<QueryOf<"/{region}/clans/onslaught/me">>["season"]): RequestHandle<Data<"/{region}/clans/onslaught/me">>;
   /** Stronghold clan leaderboard */
   strongholdTop(query?: QueryOf<"/{region}/clans/stronghold/top">): RequestHandle<Data<"/{region}/clans/stronghold/top">>;
   /** My clan's place on the clan leaderboard */
@@ -1056,6 +1058,14 @@ class RegionClient {
         () =>
           this.api.GET("/{region}/clans/finder/me", {
             params: { path: { region: this.region as ServedRegion }, query },
+          }),
+      );
+    ns.onslaughtMe = (season) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/clans/onslaught/me", { region: this.region as ServedRegion }, { season }),
+        () =>
+          this.api.GET("/{region}/clans/onslaught/me", {
+            params: { path: { region: this.region as ServedRegion }, query: { season } },
           }),
       );
     ns.strongholdTop = (query) =>
