@@ -1,4 +1,4 @@
-import { wrapLanguageModel, type LanguageModel } from "ai";
+import { APICallError, wrapLanguageModel, type LanguageModel } from "ai";
 import {
   CHAT_FREE_MODELS,
   CHAT_SUPPORTER_MODELS,
@@ -71,8 +71,32 @@ export async function availableFreeModels(): Promise<ChatModel[]> {
  * A model that tries the next one when a call cannot even start (an outage, a
  * rate limit, a model withdrawn overnight). A call that started and then failed
  * is not retried, since its partial answer has already been streamed.
+ *
+ * A failure the provider calls transient is first retried on the same model
+ * (`RETRY_DELAYS_MS`), and only then handed on. The provider answers glyph
+ * with a 503 "No route ... completed this request. Retry the request." now
+ * and then (2 calls in 6 sent together, measured 2026-12-18), and every one
+ * of those fell straight through to nemotron, whose answers were the worst of
+ * the day: figures it invented, no suggestions block, a reader addressed in
+ * the third person. The SDK's own retries never reached the first model,
+ * since this middleware catches the error before they see it.
  */
 type ChatLanguageModel = ReturnType<ReturnType<typeof chatProvider>["chat"]>;
+
+const RETRY_DELAYS_MS = [500, 1_500];
+
+async function retryTransient<T>(modelId: string, call: () => PromiseLike<T>): Promise<T> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await call();
+    } catch (err) {
+      const delay = RETRY_DELAYS_MS[attempt];
+      if (delay === undefined || !APICallError.isInstance(err) || !err.isRetryable) throw err;
+      console.warn(`[chat] ${modelId} answered ${err.statusCode ?? "no status"}, retrying in ${delay}ms`);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+}
 
 function withFallback(models: ChatLanguageModel[]): ChatLanguageModel {
   const [first, ...rest] = models;
@@ -85,7 +109,7 @@ function withFallback(models: ChatLanguageModel[]): ChatLanguageModel {
       specificationVersion: "v4",
       wrapStream: async ({ doStream, params }) => {
         try {
-          return await doStream();
+          return await retryTransient(first.modelId, doStream);
         } catch (err) {
           console.warn(`[chat] ${first.modelId} failed, falling back to ${next.modelId}:`, err);
           return next.doStream(params);
@@ -93,7 +117,7 @@ function withFallback(models: ChatLanguageModel[]): ChatLanguageModel {
       },
       wrapGenerate: async ({ doGenerate, params }) => {
         try {
-          return await doGenerate();
+          return await retryTransient(first.modelId, doGenerate);
         } catch (err) {
           console.warn(`[chat] ${first.modelId} failed, falling back to ${next.modelId}:`, err);
           return next.doGenerate(params);
