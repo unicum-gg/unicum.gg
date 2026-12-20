@@ -4,6 +4,8 @@ import { useLocale } from "@onruntime/translations/react";
 import { useCallback, useMemo } from "react";
 import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
 import { TopClansList } from "@/components/clans/list/top-clans-list";
+import { ClanOwnRow, useClanPosition } from "@/components/clans/list/own-row";
+import { goToBoardPage, jumpToOwnRow } from "@/components/own-row/jump";
 import { TablePager, usePagination } from "@/components/table-pager";
 import {
   type RangeColumn,
@@ -39,6 +41,9 @@ export function TopClansBoard({
   results,
   omitBoard,
   recent = true,
+  period = "overall",
+  language = null,
+  strict = false,
 }: {
   region: Region;
   metric: RatingMetric;
@@ -46,6 +51,11 @@ export function TopClansBoard({
   omitBoard?: ClanBoard;
   /** Print the 30-day column beside the lifetime figure, see `TopClansList`. */
   recent?: boolean;
+  /** The window, language and strictness the board ranks, for the reader's
+   * clan's own row. */
+  period?: "overall" | "30d";
+  language?: string | null;
+  strict?: boolean;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/clans/list/view");
@@ -78,6 +88,15 @@ export function TopClansBoard({
   // The three metric boards (wn7/wn8/wnx) are mounted at once and share the one
   // `?page=`: they are three views of one ranking, so they mean the same page.
   const { paged, pager } = usePagination(filtered, PAGE_SIZE);
+  // The reader's clan, under the board's own metric, window and language.
+  const position = useClanPosition(region, metric, period, language, strict);
+  const own = position?.clan?.clan_id ?? null;
+  const onPage = own != null && paged.some((r) => r.clan_id === own);
+  const ownRank = position?.rank ?? null;
+  const jump =
+    ownRank != null && ownRank <= results.length
+      ? () => jumpToOwnRow(() => goToBoardPage(pager, ownRank), filters.clear)
+      : undefined;
   return (
     <>
       <div className="border-b border-fd-border px-4 py-2.5">
@@ -91,7 +110,19 @@ export function TopClansBoard({
         omitBoard={omitBoard}
         recent={recent}
         rankOffset={pager.firstShown - 1}
+        highlight={own}
       />
+      {position && !onPage && (
+        <ClanOwnRow
+          region={region}
+          metric={metric}
+          locale={locale}
+          recent={recent}
+          language={language}
+          position={position}
+          onJump={jump}
+        />
+      )}
       {pager.total > 0 && <TablePager pager={pager} />}
     </>
   );

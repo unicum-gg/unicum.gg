@@ -731,6 +731,14 @@ export const clanLanguagesQuery = z.object({
   period: clanPeriodField.optional(),
 });
 
+/** The clan board's own selectors, for the signed-in player's clan's place on it. */
+export const clansTopMeQuery = z.object({
+  period: clanPeriodField.optional(),
+  metric: metricField.optional(),
+  lang: langField.optional(),
+  strict: strictField.optional(),
+});
+
 export const clansTopQuery = z.object({
   period: clanPeriodField.optional(),
   limit: limitField(CLANS_TOP_MAX_LIMIT).optional(),

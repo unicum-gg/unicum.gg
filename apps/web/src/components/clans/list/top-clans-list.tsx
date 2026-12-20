@@ -1,4 +1,6 @@
+import type React from "react";
 import { numberFormat } from "@/lib/format";
+import { OWN_ROW_CLASS } from "@/components/own-row/style";
 import { GlossaryLabel } from "@/components/glossary/label";
 import { ClanName } from "@/components/entity/clan-name";
 import { clanIdentityFromRow } from "@/components/entity/clan-identity";
@@ -26,6 +28,18 @@ const PCT_FORMAT = {
   maximumFractionDigits: 2,
 } as const;
 
+/**
+ * The table's own layout, shared with the reader's floating clan row. Same
+ * compact padding model as the clan members table, so /clans rows feel native
+ * to the rest of the site.
+ */
+export const TOP_CLANS_TABLE_CLASS = cn(
+  "my-0! table-fixed",
+  "[&_td]:min-w-0 [&_td]:py-2!",
+  "[&_tbody_td:first-child]:pl-4! [&_tbody_td:last-child]:pr-4!",
+  "[&_thead_th:first-child]:pl-4! [&_thead_th:last-child]:pr-4!",
+);
+
 export function TopClansList({
   region,
   results,
@@ -34,6 +48,7 @@ export function TopClansList({
   rankOffset = 0,
   recent = true,
   locale,
+  highlight = null,
 }: {
   region: Region;
   results: TopClanByLanguageResult[];
@@ -51,6 +66,8 @@ export function TopClansList({
    * whose ranking figure already is it. */
   recent?: boolean;
   locale: string;
+  /** The reader's clan, marked when it is on this page. */
+  highlight?: number | null;
 }) {
   const { t } = useTranslation("components/clans/list/top-clans-list");
   const { t: tCol } = useTranslation("components/columns");
@@ -60,19 +77,8 @@ export function TopClansList({
         {t("no-clans-match-this-filter")}</div>
     );
   }
-  const colorFor = (v: number) => ratingColorClass(metric, v);
   return (
-    <Table
-      className={cn(
-        // Consolidated layout overrides: same compact padding model as the
-        // clan members table so /clans rows feel native to the rest of the
-        // site rather than spaced out at a different rhythm.
-        "my-0! table-fixed",
-        "[&_td]:min-w-0 [&_td]:py-2!",
-        "[&_tbody_td:first-child]:pl-4! [&_tbody_td:last-child]:pr-4!",
-        "[&_thead_th:first-child]:pl-4! [&_thead_th:last-child]:pr-4!",
-      )}
-    >
+    <Table className={TOP_CLANS_TABLE_CLASS}>
       <TableHeader>
         <TableRow>
           <TableHead className="w-12 text-center!">#</TableHead>
@@ -94,73 +100,120 @@ export function TopClansList({
         </TableRow>
       </TableHeader>
       <TableBody>
-        {results.map((r, i) => {
-          const rank = rankOffset + i + 1;
-          return (
-            <TableRow key={r.clan_id}>
-              <TableCell className="text-center text-muted-foreground tabular-nums">
-                {rank <= 3 ? (
-                  <RankMedal rank={rank as 1 | 2 | 3} className="mx-auto" />
-                ) : (
-                  rank
-                )}
-              </TableCell>
-              <TableCell>
-                <ClanName
-                  region={region}
-                  clan={clanIdentityFromRow(r)}
-                  showEmblem
-                  showName
-                  omitBoard={omitBoard}
-                  size={14}
-                  // The name shrinks rather than stretching, so the crests stay
-                  // beside it instead of at the cell's far edge.
-                  trailing={
-                    r.languages.length > 0 ? (
-                      <span className="ml-auto hidden h-4 shrink-0 sm:inline-flex">
-                        <LanguageFlags
-                          languages={r.languages}
-                          source={LanguageSource.Declared}
-                          size="s"
-                          region={region}
-                          link={false}
-                        />
-                      </span>
-                    ) : null
-                  }
-                />
-              </TableCell>
-              <TableCell className="text-center text-muted-foreground tabular-nums">
-                {numberFormat(locale, INT_FORMAT).format(r.members_count)}
-              </TableCell>
-              <TableCell
-                className={cn(
-                  "hidden text-right font-semibold tabular-nums sm:table-cell",
-                  r.winrate != null && RATING_COLOR_CLASS[winrateColor(r.winrate)],
-                )}
-              >
-                {r.winrate != null ? numberFormat(locale, PCT_FORMAT).format(r.winrate) : "—"}
-              </TableCell>
-              <TableCell
-                className={cn(
-                  "text-right font-semibold tabular-nums max-sm:pr-4!",
-                  colorFor(r.avg_value),
-                )}
-              >
-                {numberFormat(locale, INT_FORMAT).format(r.avg_value)}
-              </TableCell>
-              {recent && (
-                <RecentRatingCell
-                  metric={metric}
-                  value={r.wnx_30d}
-                  battles={r.battles_30d}
-                  className="hidden sm:table-cell"
-                />
-              )}
-            </TableRow>
-          );
-        })}
+        {results.map((r, i) => (
+          <TopClanRow
+            key={r.clan_id}
+            region={region}
+            row={r}
+            rank={rankOffset + i + 1}
+            metric={metric}
+            locale={locale}
+            omitBoard={omitBoard}
+            recent={recent}
+            highlight={r.clan_id === highlight}
+          />
+        ))}
       </TableBody>
     </Table>
+  );
+}
+
+/**
+ * One board row. Exported for the reader's floating clan row, which is this row
+ * with their clan's figures. `rankLabel` replaces a place too deep for the
+ * column, `nameTrailing` the language flags beside the name.
+ */
+export function TopClanRow({
+  region,
+  row: r,
+  rank,
+  metric,
+  locale,
+  omitBoard,
+  recent = true,
+  highlight = false,
+  rankLabel,
+  nameTrailing,
+}: {
+  region: Region;
+  row: TopClanByLanguageResult;
+  rank: number | null;
+  metric: RatingMetric;
+  locale: string;
+  omitBoard?: ClanBoard;
+  recent?: boolean;
+  highlight?: boolean;
+  rankLabel?: React.ReactNode;
+  nameTrailing?: React.ReactNode;
+}) {
+  return (
+    <TableRow data-own={highlight || undefined} className={cn(highlight && OWN_ROW_CLASS)}>
+      <TableCell
+        className={cn(
+          "text-center tabular-nums",
+          highlight ? "font-semibold text-brand-strong" : "text-muted-foreground",
+        )}
+      >
+        {rankLabel ??
+          (rank != null && rank <= 3 ? (
+            <RankMedal rank={rank as 1 | 2 | 3} className="mx-auto" />
+          ) : (
+            (rank ?? "—")
+          ))}
+      </TableCell>
+      <TableCell>
+        <ClanName
+          region={region}
+          clan={clanIdentityFromRow(r)}
+          showEmblem
+          showName
+          omitBoard={omitBoard}
+          size={14}
+          // The name shrinks rather than stretching, so the crests stay
+          // beside it instead of at the cell's far edge.
+          trailing={
+            nameTrailing ??
+            (r.languages.length > 0 ? (
+              <span className="ml-auto hidden h-4 shrink-0 sm:inline-flex">
+                <LanguageFlags
+                  languages={r.languages}
+                  source={LanguageSource.Declared}
+                  size="s"
+                  region={region}
+                  link={false}
+                />
+              </span>
+            ) : null)
+          }
+        />
+      </TableCell>
+      <TableCell className="text-center text-muted-foreground tabular-nums">
+        {numberFormat(locale, INT_FORMAT).format(r.members_count)}
+      </TableCell>
+      <TableCell
+        className={cn(
+          "hidden text-right font-semibold tabular-nums sm:table-cell",
+          r.winrate != null && RATING_COLOR_CLASS[winrateColor(r.winrate)],
+        )}
+      >
+        {r.winrate != null ? numberFormat(locale, PCT_FORMAT).format(r.winrate) : "—"}
+      </TableCell>
+      <TableCell
+        className={cn(
+          "text-right font-semibold tabular-nums max-sm:pr-4!",
+          ratingColorClass(metric, r.avg_value),
+        )}
+      >
+        {numberFormat(locale, INT_FORMAT).format(r.avg_value)}
+      </TableCell>
+      {recent && (
+        <RecentRatingCell
+          metric={metric}
+          value={r.wnx_30d}
+          battles={r.battles_30d}
+          className="hidden sm:table-cell"
+        />
+      )}
+    </TableRow>
   );
 }

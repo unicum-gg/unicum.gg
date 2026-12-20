@@ -197,6 +197,9 @@ export function TopClansPanel({
           results={rows}
           metric={metric}
           recent={overall}
+          period={overall ? "overall" : "30d"}
+          language={language}
+          strict={strict}
         />
       </PanelContent>
     </>

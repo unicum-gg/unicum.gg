@@ -1039,6 +1039,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/clans/top/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My clan's place on the clan leaderboard
+         * @description The signed-in player's clan as a row of the region's clan leaderboard, with its rank under the same metric, window and language as the board, however deep it is. The subject is the session. Signed out, on another server or clanless answers with no position rather than an error.
+         */
+        get: operations["get-{region}-clans-top-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/maneuvers": {
         parameters: {
             query?: never;
@@ -9842,6 +9862,19 @@ export interface components {
              */
             computedAt: Date | null;
         };
+        TopClansMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it. */
+            rank: number | null;
+            /** @description How many rows that board ranks. */
+            ranked: number;
+            /** @description Whether the signed-in player is in a clan, which is what has a place here. */
+            in_clan: boolean;
+            /** @description The signed-in player's clan as a board row, null when signed out, on another server, clanless, or the clan is not on this board. */
+            clan: components["schemas"]["topClansRow"] | null;
+        };
         TopClansResponse: {
             results: components["schemas"]["topClansRow"][];
             computed_at: string | null;
@@ -12000,6 +12033,34 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OnslaughtClansResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-top-me": {
+        parameters: {
+            query?: {
+                period?: components["schemas"]["clanPeriodField"];
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+                lang?: components["schemas"]["langField"];
+                strict?: components["schemas"]["strictField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopClansMeResponse"];
                 };
             };
         };

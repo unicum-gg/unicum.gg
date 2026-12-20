@@ -1,0 +1,6 @@
+{
+  "signed-out": "Where does your clan stand on this board? Sign in to see its row here.",
+  "clanless": "You are not in a clan, so there is no clan of yours to place on this board.",
+  "not-on-board": "Your clan is not on this board: it ranks clans with 50 members or more, all of them rated.",
+  "not-on-language-board": "Your clan is not on this board: it ranks the clans declaring {language} with 25 members or more."
+}

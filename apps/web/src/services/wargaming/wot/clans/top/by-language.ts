@@ -64,11 +64,16 @@ export type TopClansByLanguage = {
 const MIN_MEMBERS_GLOBAL = 50;
 const MIN_MEMBERS_BY_LANGUAGE = 25;
 
+/** The roster a clan needs to be on the board, the language boards asking less. */
+export function clanBoardMinMembers(language: string | null) {
+  return language ? MIN_MEMBERS_BY_LANGUAGE : MIN_MEMBERS_GLOBAL;
+}
+
 /**
  * Strict mode: clan declared ONLY this language (`languages = ['de']`), not
  * `['de', 'en']`. Nothing when no language filter is set.
  */
-function languageClause(language: string | null, strict: boolean) {
+export function languageClause(language: string | null, strict: boolean) {
   return language
     ? strict
       ? sql`AND languages = ARRAY[${language}]::text[]`
@@ -88,6 +93,7 @@ async function getMonthBoard(
   langClause: ReturnType<typeof languageClause>,
   minMembers: number,
   limit: number,
+  clanClause: ReturnType<typeof languageClause> = sql``,
 ): Promise<TopClansByLanguage> {
   const table = clanMonthRatingsByRegion[region];
   const rows = (await db.execute(sql`
@@ -100,6 +106,7 @@ async function getMonthBoard(
       AND tracked_members_count >= ${minMembers}
       AND rated_members_count >= ${CLAN_MONTH_MIN_ACTIVE}
       ${langClause}
+      ${clanClause}
     ORDER BY avg_value DESC NULLS LAST
     LIMIT ${limit}
   `)) as unknown as Array<{
@@ -151,14 +158,17 @@ export async function getTopClansByLanguage(
   limit: number,
   strict: boolean = false,
   period: TopClansPeriod = TopClansPeriod.Overall,
+  /** One clan's row, if it is on this board (`getTopClanPosition`). */
+  clanId?: number,
 ): Promise<TopClansByLanguage> {
   if (!VALID_METRIC_COLUMNS[metric]) {
     throw new Error(`top-clans by-language: unknown metric ${metric}`);
   }
   const langClause = languageClause(language, strict);
-  const minMembers = language ? MIN_MEMBERS_BY_LANGUAGE : MIN_MEMBERS_GLOBAL;
+  const minMembers = clanBoardMinMembers(language);
+  const clanClause = clanId == null ? sql`` : sql`AND clan_id = ${clanId}`;
   if (period === TopClansPeriod.Month) {
-    return getMonthBoard(region, metric, langClause, minMembers, limit);
+    return getMonthBoard(region, metric, langClause, minMembers, limit, clanClause);
   }
   const table = clanRatingsByRegion[region];
   // The 30-day figure is not materialized, so the top N are joined back to
@@ -182,6 +192,7 @@ export async function getTopClansByLanguage(
         AND members_count >= ${minMembers}
         AND rated_members_count >= ${minMembers}
         ${langClause}
+        ${clanClause}
       ORDER BY avg_value DESC NULLS LAST
       LIMIT ${limit}
     ) r

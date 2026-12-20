@@ -45,6 +45,7 @@ export function OwnRow({
   boardHref,
   notice,
   onJump,
+  signedOut,
   children,
 }: {
   region: Region;
@@ -76,6 +77,9 @@ export function OwnRow({
    * still leads to the profile.
    */
   onJump?: () => void;
+  /** What the row invites a signed-out reader to see, when it is not their own
+   * row (a clan board shows their clan's). */
+  signedOut?: React.ReactNode;
   /** The reader's row, drawn as the board draws its own. */
   children?: React.ReactNode;
 }) {
@@ -86,7 +90,7 @@ export function OwnRow({
     row = (
       <OwnRowNotice columns={columns}>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <span className="text-fd-foreground">{t("signed-out")}</span>
+          <span className="text-fd-foreground">{signedOut ?? t("signed-out")}</span>
           <LoginButton callbackURL={boardHref(region)}>
             <Button size="sm">{t("sign-in")}</Button>
           </LoginButton>

@@ -8,7 +8,7 @@ import { clanSummary, metricField } from "@/services/openapi/schemas";
  * under a WNX label. `metric` and `rating` say it plainly (see
  * `services/openapi/rating-fields`), and the legacy fields stay.
  */
-const topClansRow = clanSummary.extend({
+export const topClansRow = clanSummary.extend({
   metric: metricField.meta({
     description: "Rating metric this row is ranked by (the request's `metric`).",
   }),
