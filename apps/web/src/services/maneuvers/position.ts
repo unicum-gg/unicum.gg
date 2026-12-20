@@ -1,5 +1,6 @@
 import type { Region } from "@unicum.gg/wargaming";
 import {
+  type ManeuversClanRow,
   type ManeuversPlayerRow,
   readManeuversBoard,
 } from "@/services/maneuvers/leaderboard";
@@ -30,5 +31,29 @@ export async function getManeuversPosition(
     row,
     rank: row?.place ?? null,
     ranked: board.standing?.playerCount ?? board.players.length,
+  };
+}
+
+/** One clan's place on a Maneuvers edition's clan board. */
+export type ManeuversClanPosition = {
+  row: ManeuversClanRow | null;
+  /** The edition's own place. */
+  rank: number | null;
+  /** Clans the edition ranks, the "of N". */
+  ranked: number;
+};
+
+/** Where one clan stands on an edition's clan board, read as the board is. */
+export async function getManeuversClanPosition(
+  region: Region,
+  eventName: string | null,
+  clanId: number,
+): Promise<ManeuversClanPosition> {
+  const board = await readManeuversBoard(region, eventName);
+  const row = board.clans.find((r) => r.clanId === clanId) ?? null;
+  return {
+    row,
+    rank: row?.place ?? null,
+    ranked: board.standing?.clanCount ?? board.clans.length,
   };
 }

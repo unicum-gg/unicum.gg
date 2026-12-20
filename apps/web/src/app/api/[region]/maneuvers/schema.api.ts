@@ -183,7 +183,7 @@ export const maneuversPlayerEntry = z
     description: "One player on the Maneuvers board.",
   });
 
-const maneuversClanEntry = z
+export const maneuversClanEntry = z
   .object({
     place: z.number(),
     clanId: z.number(),

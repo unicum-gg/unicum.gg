@@ -1317,6 +1317,14 @@ class RegionClient {
     );
   }
 
+  /** My clan's place on the Maneuvers clan board */
+  maneuversClansMe(edition?: NonNullable<QueryOf<"/{region}/maneuvers/clans/me">>["edition"]) {
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maneuvers/clans/me", { region: this.region as ServedRegion }, { edition }),
+      () => this.api.GET("/{region}/maneuvers/clans/me", { params: { path: { region: this.region as ServedRegion }, query: { edition } } }),
+    );
+  }
+
   /** Credits and experience by battle mode */
   modesEconomy() {
     return handle(
