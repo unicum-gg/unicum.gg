@@ -56,17 +56,22 @@ function srbSql() {
 // period's values, so the sort is a plain column (win rate is derived from the
 // stored battles/wins). NULLS LAST keeps clans missing a metric off the top.
 function orderExpr(sort: StrongholdSort) {
+  return sql`${sortValue(sort)} DESC NULLS LAST`;
+}
+
+/** The value a column ranks by, which a clan's own place is counted against. */
+export function sortValue(sort: StrongholdSort) {
   switch (sort) {
     case StrongholdSort.Elo:
-      return sql`elo DESC NULLS LAST`;
+      return sql`elo`;
     case StrongholdSort.Battles:
-      return sql`battles DESC NULLS LAST`;
+      return sql`battles`;
     case StrongholdSort.Winrate:
-      return sql`CASE WHEN battles > 0 THEN wins::float / battles ELSE NULL END DESC NULLS LAST`;
+      return sql`CASE WHEN battles > 0 THEN wins::float / battles ELSE NULL END`;
     case StrongholdSort.RatingBattles:
-      return sql`${srbSql()} DESC NULLS LAST`;
+      return sql`${srbSql()}`;
     case StrongholdSort.Rating:
-      return sql`sr DESC NULLS LAST`;
+      return sql`sr`;
   }
 }
 
@@ -84,6 +89,8 @@ export async function getStrongholdLeaderboard(
   sort: StrongholdSort,
   period: StrongholdPeriod,
   limit: number,
+  /** One clan's row, if it is on this board (`getStrongholdPosition`). */
+  clanId?: number,
 ): Promise<StrongholdLeaderboard> {
   const table = strongholdRatingsByRegion[region];
   // Min-battles floor: SR has no volume brake, so a floor keeps a tiny lucky
@@ -99,6 +106,7 @@ export async function getStrongholdLeaderboard(
     FROM ${table}
     WHERE tier = ${tier} AND period = ${period} AND is_active
       AND battles >= ${minBattles}
+      ${clanId == null ? sql`` : sql`AND clan_id = ${clanId}`}
     ORDER BY ${orderExpr(sort)}
     LIMIT ${sql.raw(String(limit))}
   `)) as unknown as Array<{

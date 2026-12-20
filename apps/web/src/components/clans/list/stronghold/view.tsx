@@ -1,5 +1,10 @@
 "use client";
 
+import { jumpToOwnRow } from "@/components/own-row/jump";
+import {
+  StrongholdOwnRow,
+  useStrongholdPosition,
+} from "@/components/clans/list/stronghold/own-row";
 import { Interpolate } from "@/components/interpolate";
 import { BoardUpdated } from "@/components/board-updated";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -115,6 +120,17 @@ export function StrongholdLeaderboardView({
     initialRangeCol: "sr",
     syncUrl: true,
   });
+
+  // The reader's clan, on the board on screen. The board is one page of a
+  // hundred, so a place within it only needs the filter dropped to be shown.
+  const position = useStrongholdPosition(region, tier, sort, period);
+  const own = position?.clan?.clanId ?? null;
+  const onScreen = own != null && filtered.some((r) => r.clanId === own);
+  const ownRank = position?.rank ?? null;
+  const jump =
+    ownRank != null && ownRank <= results.length
+      ? () => jumpToOwnRow(() => {}, filters.clear)
+      : undefined;
 
   // Reflect sort/period in the URL without a Next navigation (a plain
   // `history.replaceState`, so no RSC round-trip), keeping the Overall/SR URL
@@ -241,7 +257,17 @@ export function StrongholdLeaderboardView({
                 sort={sort}
                 onSort={setSort}
                 rows={filtered}
+                highlight={own}
               />
+              {position && !onScreen && (
+                <StrongholdOwnRow
+                  region={region}
+                  tier={tier}
+                  sort={sort}
+                  position={position}
+                  onJump={jump}
+                />
+              )}
             </>
           )}
         </PanelContent>

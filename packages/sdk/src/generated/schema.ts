@@ -1039,6 +1039,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/clans/stronghold/top/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My clan's place on a Stronghold board
+         * @description The signed-in player's clan as a row of a Stronghold board (one mode/tier, window and column, as the board takes them), with its rank however deep it is. The subject is the session. Signed out, on another server or clanless answers with no position rather than an error.
+         */
+        get: operations["get-{region}-clans-stronghold-top-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/clans/top/me": {
         parameters: {
             query?: never;
@@ -8702,6 +8722,19 @@ export interface components {
             droppedCapturePoints: number;
             battleAvgXp: number;
         };
+        StrongholdTopMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it. */
+            rank: number | null;
+            /** @description How many rows that board ranks. */
+            ranked: number;
+            /** @description Whether the signed-in player is in a clan, which is what has a place here. */
+            in_clan: boolean;
+            /** @description The signed-in player's clan as a board row, null when signed out, on another server, clanless, or the clan is not on this board. */
+            clan: components["schemas"]["StrongholdLeaderboardEntry"] | null;
+        };
         StrongholdTopResponse: {
             results: components["schemas"]["StrongholdLeaderboardEntry"][];
             computed_at: string | null;
@@ -12033,6 +12066,36 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OnslaughtClansResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-stronghold-top-me": {
+        parameters: {
+            query?: {
+                /** @description Stronghold mode/tier (default t10). */
+                tier?: "advances" | "t11" | "t10" | "t8" | "t6";
+                /** @description Ranking column (default sr). */
+                sort?: "sr" | "srb" | "elo" | "battles" | "winrate";
+                /** @description Window the stats are computed over: the last 24 hours, 7 days, 30 days, or all-time (default overall). */
+                period?: "24h" | "7d" | "30d" | "overall";
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StrongholdTopMeResponse"];
                 };
             };
         };

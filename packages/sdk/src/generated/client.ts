@@ -762,6 +762,8 @@ type ClansNamespace = ((tag: string) => ClanClient) & {
   strongholdTop(query?: QueryOf<"/{region}/clans/stronghold/top">): RequestHandle<Data<"/{region}/clans/stronghold/top">>;
   /** My clan's place on the clan leaderboard */
   topMe(query?: QueryOf<"/{region}/clans/top/me">): RequestHandle<Data<"/{region}/clans/top/me">>;
+  /** My clan's place on a Stronghold board */
+  strongholdTopMe(query?: QueryOf<"/{region}/clans/stronghold/top/me">): RequestHandle<Data<"/{region}/clans/stronghold/top/me">>;
   /** Streamed clan search: NDJSON chunks (local DB first, then Wargaming). */
   searchStream(
     q: string,
@@ -1069,6 +1071,14 @@ class RegionClient {
         buildUrl(this.baseUrl, "/{region}/clans/top/me", { region: this.region as ServedRegion }, query),
         () =>
           this.api.GET("/{region}/clans/top/me", {
+            params: { path: { region: this.region as ServedRegion }, query },
+          }),
+      );
+    ns.strongholdTopMe = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/clans/stronghold/top/me", { region: this.region as ServedRegion }, query),
+        () =>
+          this.api.GET("/{region}/clans/stronghold/top/me", {
             params: { path: { region: this.region as ServedRegion }, query },
           }),
       );

@@ -7,7 +7,7 @@ import {
   StrongholdTier,
 } from "@unicum.gg/shared";
 
-const strongholdLeaderboardEntry = z
+export const strongholdLeaderboardEntry = z
   .object({
     clanId: z.number(),
     tag: z.string(),
