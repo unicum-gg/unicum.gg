@@ -278,12 +278,27 @@ if (redis && DEPLOY) {
   if (typeof timer.unref === "function") timer.unref();
 }
 
+// Nothing is cached in development, in either tier.
+//
+// A dev server has to render every request against the code as it stands,
+// and a page held here outlives the compile it was rendered by: its HTML names
+// the entry chunk list of that compile, so once Turbopack rebuilds the entry
+// (which a fresh server does on the first HMR connect), every held page
+// answers with a chunk list the server no longer has. The HMR client reads
+// that as "HMR hash mismatch" and reloads, the reload is served the same held
+// page, and the open tab reloads forever: every ISR page, every second or two,
+// with no source file changing and nothing in the server log but
+// `Compiled in` (2026-12-20). Next's own dev server never serves ISR; this
+// handler did, through its in-heap tier.
+const DEV = process.env.NODE_ENV === "development";
+
 module.exports = class CacheHandler {
   constructor(options) {
     this.options = options;
   }
 
   async get(key) {
+    if (DEV) return null;
     if (redis && ready) {
       try {
         const buf = await withTimeout(redis.getBuffer(CACHE_PREFIX + key));
@@ -306,6 +321,7 @@ module.exports = class CacheHandler {
   }
 
   async set(key, data, ctx) {
+    if (DEV) return;
     const tags = (ctx && ctx.tags) || [];
     const entry = { value: data, lastModified: Date.now(), tags };
     const index = indexFor(key);
