@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import { jumpToOwnRow } from "@/components/own-row/jump";
 import {
   StrongholdOwnRow,
@@ -126,6 +127,9 @@ export function StrongholdLeaderboardView({
   const position = useStrongholdPosition(region, tier, sort, period);
   const own = position?.clan?.clanId ?? null;
   const onScreen = own != null && filtered.some((r) => r.clanId === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onScreen, `${sort}:${period}:${filtered.length}`);
   const ownRank = position?.rank ?? null;
   const jump =
     ownRank != null && ownRank <= results.length
@@ -259,7 +263,7 @@ export function StrongholdLeaderboardView({
                 rows={filtered}
                 highlight={own}
               />
-              {position && !onScreen && (
+              {position && !ownInView && (
                 <StrongholdOwnRow
                   region={region}
                   tier={tier}

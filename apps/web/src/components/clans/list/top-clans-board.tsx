@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import { useLocale } from "@onruntime/translations/react";
 import { useCallback, useMemo } from "react";
 import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
@@ -92,6 +93,9 @@ export function TopClansBoard({
   const position = useClanPosition(region, metric, period, language, strict);
   const own = position?.clan?.clan_id ?? null;
   const onPage = own != null && paged.some((r) => r.clan_id === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onPage, pager.firstShown);
   const ownRank = position?.rank ?? null;
   const jump =
     ownRank != null && ownRank <= results.length
@@ -112,7 +116,7 @@ export function TopClansBoard({
         rankOffset={pager.firstShown - 1}
         highlight={own}
       />
-      {position && !onPage && (
+      {position && !ownInView && (
         <ClanOwnRow
           region={region}
           metric={metric}

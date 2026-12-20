@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
@@ -172,6 +173,9 @@ export function OnslaughtClansBoard({
   const position = useOnslaughtClanPosition(region, season?.eventId ?? null);
   const own = position?.clan?.clan_id ?? null;
   const onPage = own != null && paged.some((r) => r.clan_id === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onPage, pager.firstShown);
   const ownRank = position?.rank ?? null;
   const jump =
     ownRank != null && ownRank <= clans.length
@@ -337,7 +341,7 @@ export function OnslaughtClansBoard({
               </Table>
             </div>
             )}
-            {position && !onPage && (
+            {position && !ownInView && (
               <OnslaughtClanOwnRow
                 region={region}
                 position={position}

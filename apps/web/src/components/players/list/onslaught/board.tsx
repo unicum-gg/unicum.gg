@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import { useFormat } from "@/hooks/use-format";
 import { useCallback, useMemo } from "react";
 import Image from "next/image";
@@ -247,6 +248,9 @@ export function OnslaughtBoard({
   const position = useOnslaughtPosition(region, seasonId);
   const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onPage, pager.firstShown);
   // The whole standings are navigable, so a held place always names a page
   // once the board is back in Wargaming's order with nothing narrowing it.
   const ownRank = position?.rank ?? null;
@@ -413,7 +417,7 @@ export function OnslaughtBoard({
                 </TableBody>
               </Table>
             )}
-            {position && !onPage && aggregates.ranked > 0 && (
+            {position && !ownInView && aggregates.ranked > 0 && (
               <OnslaughtOwnRow
                 region={region}
                 sort={sort}

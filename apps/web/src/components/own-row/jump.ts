@@ -11,7 +11,7 @@ import { sharedParamStore } from "@/lib/url-param-store";
 const FIND_TIMEOUT_MS = 15000;
 
 /** The reader's row on the board itself, never the floating copy of it. */
-function findOwnRow(): HTMLElement | null {
+export function findOwnRow(): HTMLElement | null {
   for (const el of document.querySelectorAll<HTMLElement>("tr[data-own]")) {
     if (!el.closest("[data-own-floating]")) return el;
   }

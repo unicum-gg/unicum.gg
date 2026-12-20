@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import { useLocale } from "@onruntime/translations/react";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import useSWR from "swr";
@@ -191,6 +192,9 @@ export function TopPlayersBoard({
   const position = useMyPosition(region, metric, period, tier, language, strict);
   const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onPage, pager.firstShown);
   // The board holds the reader's row when their place is within its depth (a
   // thousand rows, the server's count when it cut the page), and then a click
   // on the floating row brings them to it, dropping any filter that hid it.
@@ -224,7 +228,7 @@ export function TopPlayersBoard({
           pending={pending}
           highlight={own}
         />
-        {position && !onPage && (
+        {position && !ownInView && (
           <MyPositionRow
             region={region}
             metric={metric}

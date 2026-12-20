@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import {
   Panel,
   PanelContent,
@@ -59,6 +60,9 @@ export function ManeuversPlayersBoard() {
   const position = useManeuversPosition(region, edition?.eventName ?? null);
   const own = position?.player?.accountId ?? null;
   const onPage = own != null && players.some((r) => r.accountId === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onPage, players[0]?.accountId ?? 0);
   // The whole board pages server-side, so a held place always names a page
   // once it is back in its own order with nothing narrowing it.
   const ownRank = position?.rank ?? null;
@@ -133,7 +137,7 @@ export function ManeuversPlayersBoard() {
                     ))}
                   </TableBody>
                 </Table>
-                {position && !onPage && (
+                {position && !ownInView && (
                   <ManeuversOwnRow
                     region={region}
                     position={position}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import {
   Panel,
   PanelContent,
@@ -57,6 +58,9 @@ export function ManeuversClansBoard() {
   const position = useManeuversClanPosition(region, edition?.eventName ?? null);
   const own = position?.clan?.clanId ?? null;
   const onPage = own != null && clans.some((r) => r.clanId === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onPage, clans[0]?.clanId ?? 0);
   const ownRank = position?.rank ?? null;
   const jump =
     ownRank != null && ownRank <= ranked
@@ -125,7 +129,7 @@ export function ManeuversClansBoard() {
                     ))}
                   </TableBody>
                 </Table>
-                {position && !onPage && (
+                {position && !ownInView && (
                   <ManeuversClanOwnRow
                     region={region}
                     position={position}

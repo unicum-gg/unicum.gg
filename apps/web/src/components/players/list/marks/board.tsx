@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toRoman } from "roman-numerals";
 import { FilterSubject } from "@/components/filter-subject";
@@ -172,6 +173,9 @@ export function MarksBoard({
   const position = useMarksPosition(region, sort, language, strict);
   const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onPage, `${sort}:${pager.firstShown}`);
   // Every row of the column on screen is loaded, so a place within them names
   // a page; a click on the floating row goes there, dropping any filter.
   const ownRank = position?.rank ?? null;
@@ -226,7 +230,7 @@ export function MarksBoard({
           </TableBody>
         </Table>
       )}
-      {position && !onPage && (
+      {position && !ownInView && (
         <MarksOwnRow
           region={region}
           tiers={tiers}

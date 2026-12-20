@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnRowInView } from "@/components/own-row/in-view";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
 import { TablePager, usePagination } from "@/components/table-pager";
@@ -164,6 +165,9 @@ export function RampageBoard({
   const position = useRampagePosition(region, sort);
   const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
+  // Shown until the reader's row is on screen, not merely on the page: a row
+  // further down the page is still one the reader cannot see.
+  const ownInView = useOwnRowInView(onPage, `${sort}:${pager.firstShown}`);
   // Every row of the column on screen is loaded, so a place within them names
   // a page; a click on the floating row goes there, dropping any filter.
   const ownRank = position?.rank ?? null;
@@ -214,7 +218,7 @@ export function RampageBoard({
             </TableBody>
           </Table>
         )}
-        {position && !onPage && (
+        {position && !ownInView && (
           <RampageOwnRow region={region} sort={sort} position={position} onJump={jump} />
         )}
         {pager.total > 0 && <TablePager pager={pager} />}
