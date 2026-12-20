@@ -27,11 +27,21 @@ const DROP_BY_PATH: Record<string, readonly string[]> = {
 
 /** Most rows one columnar answer keeps, and the room it may take. */
 const MAX_TABLE_ROWS = 400;
-const MAX_TABLE_CHARS = 26_000;
+const MAX_TABLE_CHARS = 32_000;
 
-/** Columns a columnar answer drops: ids, prices, labels for the page. Every
- * other column is a figure a question can be about. */
-const TABLE_DROP = /^(tankId|slug|shortName|tag|role|isPremium|isReward|owned|moePercent|buyGold|buyCredits|researchXp|avgXp|accountId|clanId|account_id|clan_id)$/;
+/** Columns a table drops: ids, prices, labels for the page. Every other
+ * column is a figure a question can be about, or (`slug`) what a link to the
+ * row is built from: without it the model guessed vehicle slugs from their
+ * names, and `/tanks/fv4025-contriver` (the page is `/tanks/contriver`) was
+ * one of the links it gave. */
+const TABLE_DROP = /^(tankId|shortName|isPremium|isReward|owned|moePercent|buyGold|buyCredits|researchXp|avgXp|accountId|clanId|account_id|clan_id)$/;
+
+/** Columns a garage drops besides: a vehicle's `tag` is the client's internal
+ * name (`A14_T30`) and its `role` the client's key for it. Elsewhere a `tag`
+ * is a clan's, which a reader reads and a link is built from, and a `role` a
+ * crew seat or a rank in a clan: a clan board read as a table had lost its
+ * tags, and a vehicle's crew skills their seats. */
+const VEHICLE_DROP = /^(tag|role)$/;
 
 /** A table cell: numbers rounded to what a reader would quote (a rating to
  * the unit, a rate to three decimals), lists joined, text quoted when it
@@ -66,6 +76,25 @@ function csv(columns: [string, unknown[]][], rows: number[], omittedHint: string
 export type TableContext = { rankFrom?: number };
 
 /**
+ * A record with its object fields spread into prefixed fields, at every
+ * depth: `{ lifetime: { wn8 } }` becomes `{ lifetime_wn8 }`. Left whole, such
+ * a field was written into its cell as escaped JSON at full precision, and a
+ * profile's 91-day rating history took 24,000 characters that way, more than
+ * half the answer, pushing what came after it past the cut.
+ */
+function flattenRecord(record: Record<string, unknown>, prefix = "", out: Record<string, unknown> = {}): Record<string, unknown> {
+  for (const [key, v] of Object.entries(record)) {
+    if (DECORATIVE.test(key) || (prefix && TABLE_DROP.test(key))) continue;
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      flattenRecord(v as Record<string, unknown>, `${prefix}${key}_`, out);
+    } else {
+      out[`${prefix}${key}`] = v;
+    }
+  }
+  return out;
+}
+
+/**
  * A list of records (one object per row, as the leaderboards and searches
  * send) as a CSV table, every row it has room for, in the order given.
  *
@@ -83,7 +112,7 @@ function recordTable(
 ): { table: string; shared: Record<string, unknown> } | null {
   if (value.length <= MAX_ARRAY) return null;
   if (!value.every((v) => v && typeof v === "object" && !Array.isArray(v))) return null;
-  const records = value as Record<string, unknown>[];
+  const records = (value as Record<string, unknown>[]).map((r) => flattenRecord(r));
   const keys = [...new Set(records.flatMap((r) => Object.keys(r)))].filter(
     (key) => !DECORATIVE.test(key) && !TABLE_DROP.test(key),
   );
@@ -91,6 +120,7 @@ function recordTable(
   const columns: [string, unknown[]][] = [];
   for (const key of keys) {
     const values = records.map((r) => r[key]);
+    if (values.every((v) => v === null || v === undefined)) continue;
     const first = JSON.stringify(values[0]);
     if (values.every((v) => JSON.stringify(v) === first)) {
       if (values[0] !== undefined && values[0] !== null) shared[key] = values[0];
@@ -107,6 +137,14 @@ function recordTable(
   return { table: csv(columns, rows, next), shared };
 }
 
+/** Whether a value is a group of columns aligned with a table of `length`
+ * rows: an object holding nothing but arrays of that length. */
+function isAlignedGroup(value: unknown, length: number): value is Record<string, unknown[]> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const entries = Object.values(value);
+  return entries.length > 0 && entries.every((v) => Array.isArray(v) && v.length === length);
+}
+
 /**
  * A columnar answer (one array per field, the same index being one row, as the
  * garage endpoints send) as a small CSV table: every row, the useful columns,
@@ -117,6 +155,14 @@ function recordTable(
  * the worst win rates it could only say it was missing the rest, and argued
  * with itself in the answer trying. One header line and one line per row cost
  * a fraction of the JSON for the same figures.
+ *
+ * A group of columns aligned with the rows (a windowed garage's `career` and
+ * `markReach`, one value per vehicle) joins the table as prefixed columns
+ * (`career_wn8`), sorted with the rows they belong to. Left to `compact`, each
+ * group became a table of its own, with no vehicle name and sorted by its own
+ * battles, so its rows matched no vehicle: asked for its best tanks over 30
+ * days, a model gave one vehicle's 30-day WN8 as another's career figure.
+ * A column empty on every row kept says nothing and is left out.
  */
 function columnarTable(value: Record<string, unknown>): { table: string; rest: Record<string, unknown> } | null {
   const columns = Object.entries(value).filter(
@@ -124,12 +170,22 @@ function columnarTable(value: Record<string, unknown>): { table: string; rest: R
   );
   const length = columns[0]?.[1].length ?? 0;
   if (columns.length < 3 || length <= MAX_ARRAY || columns.some(([, v]) => v.length !== length)) return null;
-  const kept = columns.filter(([key]) => !TABLE_DROP.test(key));
-  const battles = kept.find(([key]) => key === "battles")?.[1] as number[] | undefined;
+  const rest: Record<string, unknown> = {};
+  for (const [key, v] of Object.entries(value)) {
+    if (Array.isArray(v)) continue;
+    if (isAlignedGroup(v, length)) {
+      for (const [inner, cells] of Object.entries(v)) {
+        if (!TABLE_DROP.test(inner)) columns.push([`${key}_${inner}`, cells]);
+      }
+    } else {
+      rest[key] = v;
+    }
+  }
+  const named = columns.filter(([key]) => !TABLE_DROP.test(key) && !VEHICLE_DROP.test(key));
+  const battles = named.find(([key]) => key === "battles")?.[1] as number[] | undefined;
   let rows = Array.from({ length }, (_, i) => i);
   if (battles) rows = rows.filter((i) => (battles[i] ?? 0) > 0).sort((a, b) => (battles[b] ?? 0) - (battles[a] ?? 0));
-  const rest: Record<string, unknown> = {};
-  for (const [key, v] of Object.entries(value)) if (!Array.isArray(v)) rest[key] = v;
+  const kept = named.filter(([, v]) => rows.some((i) => v[i] !== null && v[i] !== undefined));
   return { table: csv(kept, rows, ""), rest };
 }
 
@@ -165,7 +221,18 @@ function compact(value: unknown, context: TableContext, depth = 0): unknown {
   if (typeof value === "string" && value.length > MAX_STRING) {
     return `${value.slice(0, MAX_STRING)}…`;
   }
+  if (typeof value === "number") return roundFigure(value);
   return value;
+}
+
+/**
+ * A figure outside a table, at the precision a reader would quote: from 100
+ * up to the unit, below it to four decimals, which keeps a win rate's
+ * fraction (0.5013) whole. The API sends ratings and money to the cent, and
+ * models copied them as they came ("769,26" WN8, a value of "10 546,57 €").
+ */
+function roundFigure(v: number): number {
+  return Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 10_000) / 10_000;
 }
 
 /** Item keys in a loadouts answer, named as the reader's game client names
