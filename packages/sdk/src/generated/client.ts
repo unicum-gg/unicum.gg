@@ -726,6 +726,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   winrateByTier(): RequestHandle<Data<"/{region}/players/winrate-by-tier">>;
   /** Clanless players for my clan */
   clanlessMe(query?: QueryOf<"/{region}/players/clanless/me">): RequestHandle<Data<"/{region}/players/clanless/me">>;
+  /** My place on the Marks of Excellence board */
+  marksMe(query?: QueryOf<"/{region}/players/marks/me">): RequestHandle<Data<"/{region}/players/marks/me">>;
   /** Onslaught season history */
   onslaughtHistory(season?: NonNullable<QueryOf<"/{region}/players/onslaught/history">>["season"]): RequestHandle<Data<"/{region}/players/onslaught/history">>;
   /** My place on the player leaderboard */
@@ -933,6 +935,14 @@ class RegionClient {
         buildUrl(this.baseUrl, "/{region}/players/clanless/me", { region: this.region as ServedRegion }, query),
         () =>
           this.api.GET("/{region}/players/clanless/me", {
+            params: { path: { region: this.region as ServedRegion }, query },
+          }),
+      );
+    ns.marksMe = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/marks/me", { region: this.region as ServedRegion }, query),
+        () =>
+          this.api.GET("/{region}/players/marks/me", {
             params: { path: { region: this.region as ServedRegion }, query },
           }),
       );

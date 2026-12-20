@@ -761,6 +761,16 @@ export const rampageQuery = z.object({
  * list that goes stale silently. No `period` either: a mark is an achievement a
  * player keeps, so there is no week or month of it to rank.
  */
+/** The marks board's own selectors, for the signed-in player's place on it. */
+export const playerMarksMeQuery = z.object({
+  sort: z.string().optional().meta({
+    description:
+      "Ranking column, as the board takes it: `total`, or `tier-<n>` for one tier.",
+  }),
+  lang: langField.optional(),
+  strict: strictField.optional(),
+});
+
 export const playerMarksQuery = z.object({
   limit: limitField(PLAYERS_TOP_MAX_LIMIT).optional(),
   sort: z.string().optional().meta({
@@ -769,6 +779,24 @@ export const playerMarksQuery = z.object({
   }),
   lang: langField.optional(),
   strict: strictField.optional(),
+});
+
+/**
+ * What every board's `/me` endpoint answers with beside its own row: who is
+ * asking, and where they stand. Each response `.extend`s it with its `player`,
+ * so the floating row reads these the same way on every board.
+ */
+export const ownPosition = z.object({
+  signed_in: z.boolean(),
+  account_region: z.string().nullable().meta({
+    description:
+      "The server the signed-in account lives on. A position exists only when it is the region in the path.",
+  }),
+  rank: z.number().int().nullable().meta({
+    description:
+      "The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it.",
+  }),
+  ranked: z.number().int().meta({ description: "How many rows that board ranks." }),
 });
 
 /** Rows the clan finder and the clanless board answer with at most. Both pull

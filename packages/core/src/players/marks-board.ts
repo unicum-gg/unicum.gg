@@ -99,8 +99,24 @@ type RawRow = {
  * writing either by hand is how they come apart. Both go through a named
  * helper for that reason: this one, and `markCountAtTier` in shared.
  */
-function tierCount(column: PlayerMarksTable["marks3ByTier"], tier: number) {
+export function tierCount(column: PlayerMarksTable["marks3ByTier"], tier: number) {
   return sql<number>`COALESCE(${column}[${tier}], 0)`;
+}
+
+/**
+ * The language filter, `strict` being the by-language board's own reading: the
+ * inferred set is exactly this language, with no co-dominant second one.
+ */
+export function marksLanguageClause(
+  region: Region,
+  language: string | null,
+  strict: boolean,
+) {
+  const marks = playerMarksByRegion[region];
+  if (!language) return sql``;
+  return strict
+    ? sql`AND ${marks.languages} = ARRAY[${language}]::text[]`
+    : sql`AND ${language} = ANY(${marks.languages})`;
 }
 
 /** What each column ranks by, descending. */
@@ -125,24 +141,23 @@ export async function getMarksBoard(
     limit,
     language = null,
     strict = false,
+    accountId,
   }: {
     sort?: string;
     limit: number;
     language?: string | null;
     strict?: boolean;
+    /** One account's row, if it is on this board (`getMarksBoardPosition`). */
+    accountId?: number;
   },
 ): Promise<MarksBoardRow[]> {
   const marks = playerMarksByRegion[region];
   const players = playersByRegion[region];
   const clans = clansByRegion[region];
 
-  // `strict` is the by-language board's own reading: the inferred set is
-  // exactly this language, with no co-dominant second one.
-  const langClause = language
-    ? strict
-      ? sql`AND ${marks.languages} = ARRAY[${language}]::text[]`
-      : sql`AND ${language} = ANY(${marks.languages})`
-    : sql``;
+  const langClause = marksLanguageClause(region, language, strict);
+  const accountClause =
+    accountId == null ? sql`` : sql`AND ${marks.accountId} = ${accountId}`;
 
   const rows = (await db.execute(sql`
     SELECT
@@ -166,6 +181,7 @@ export async function getMarksBoard(
       AND ${marks.battles} >= ${MARKS_MIN_BATTLES}
       AND p.soft_deleted_at IS NULL
       ${langClause}
+      ${accountClause}
     ORDER BY ${orderBy(region, sort)}
     LIMIT ${limit}
   `)) as unknown as RawRow[];

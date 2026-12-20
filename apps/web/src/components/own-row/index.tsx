@@ -39,6 +39,7 @@ export function OwnRow({
   account,
   columns,
   colgroup,
+  head,
   tableClassName,
   boardHref,
   notice,
@@ -48,8 +49,20 @@ export function OwnRow({
   account: OwnAccount;
   /** Columns the board has, for the message rows to span. */
   columns: number;
-  /** `<col>` elements repeating the board header's widths. */
-  colgroup: React.ReactNode;
+  /**
+   * `<col>` elements repeating the board header's widths. Enough for a board
+   * whose columns are fixed; one that hides columns by breakpoint or by the
+   * reader's metric passes `head` instead.
+   */
+  colgroup?: React.ReactNode;
+  /**
+   * The board's own `<thead>`, rendered with `OWN_ROW_GHOST_HEAD` so it is
+   * invisible, has no height and is out of the accessibility tree, while laying
+   * the columns out exactly as the board's header does, hidden columns
+   * included. A `colgroup` cannot follow a column CSS removes by metric, since a
+   * `<col>` does not hide reliably.
+   */
+  head?: React.ReactNode;
   tableClassName?: string;
   /** The same board on another server, for a reader whose account lives there. */
   boardHref: (region: Region) => string;
@@ -107,7 +120,8 @@ export function OwnRow({
     >
       <div className="bg-brand/12">
         <Table className={tableClassName}>
-          <colgroup>{colgroup}</colgroup>
+          {colgroup && <colgroup>{colgroup}</colgroup>}
+          {head}
           <TableBody>{row}</TableBody>
         </Table>
       </div>
