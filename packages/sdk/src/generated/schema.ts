@@ -1079,6 +1079,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/maneuvers/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My place on the Maneuvers player board
+         * @description The signed-in player's row and the edition's own place for it on a Maneuvers player board (the current edition unless `edition` names another). The subject is the session. Signed out, or signed in on another server, answers with no position rather than an error.
+         */
+        get: operations["get-{region}-maneuvers-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/clans/{tag}": {
         parameters: {
             query?: never;
@@ -5418,6 +5438,17 @@ export interface components {
             eventName: string;
             /** @description One point per capture, oldest first. */
             points: components["schemas"]["ManeuversHistoryPoint"][];
+        };
+        ManeuversMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it. */
+            rank: number | null;
+            /** @description How many rows that board ranks. */
+            ranked: number;
+            /** @description The signed-in player as a player-board row, null when signed out, on another server, or holding no place in this edition. */
+            player: components["schemas"]["ManeuversPlayerEntry"] | null;
         };
         /** @description One player on the Maneuvers board. */
         ManeuversPlayerEntry: {
@@ -12042,6 +12073,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ManeuversHistoryResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-maneuvers-me": {
+        parameters: {
+            query?: {
+                /** @description The edition, as the board's own `edition` (default the current one). */
+                edition?: string;
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManeuversMeResponse"];
                 };
             };
         };

@@ -1279,6 +1279,14 @@ class RegionClient {
     );
   }
 
+  /** My place on the Maneuvers player board */
+  maneuversMe(edition?: NonNullable<QueryOf<"/{region}/maneuvers/me">>["edition"]) {
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/maneuvers/me", { region: this.region as ServedRegion }, { edition }),
+      () => this.api.GET("/{region}/maneuvers/me", { params: { path: { region: this.region as ServedRegion }, query: { edition } } }),
+    );
+  }
+
   /** Credits and experience by battle mode */
   modesEconomy() {
     return handle(
