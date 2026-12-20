@@ -108,7 +108,18 @@ export function useManeuversRows(kind: ManeuversBoardKind) {
       pager.setPage(1);
     };
 
+  /** Back to the board in its own order, unsearched and on the page holding
+   * a place, which is what bringing the reader to their row needs. */
+  const showPlace = (place: number) => {
+    setSort(null);
+    setQuery("");
+    setMinVal("");
+    setMaxVal("");
+    pager.setPage(Math.ceil(place / pageSize));
+  };
+
   return {
+    showPlace,
     data: shown,
     total,
     pager,

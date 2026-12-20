@@ -8,6 +8,7 @@ import { parsePage, TablePager, usePagination } from "@/components/table-pager";
 import PAGINATION from "@/constants/pagination";
 import { TopPlayersList } from "@/components/players/list/top-players-list";
 import { MyPositionRow, useMyPosition } from "@/components/players/list/my-position";
+import { goToBoardPage, jumpToOwnRow } from "@/components/own-row/jump";
 import {
   type RangeColumn,
   useLeaderboardFilter,
@@ -190,6 +191,19 @@ export function TopPlayersBoard({
   const position = useMyPosition(region, metric, period, tier, language, strict);
   const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
+  // The board holds the reader's row when their place is within its depth (a
+  // thousand rows, the server's count when it cut the page), and then a click
+  // on the floating row brings them to it, dropping any filter that hid it.
+  const rank = position?.rank ?? null;
+  const depth = serverTotal ?? source.length;
+  const jump =
+    rank != null && rank <= depth
+      ? () =>
+          jumpToOwnRow(
+            () => goToBoardPage(pager, rank),
+            filters.clear,
+          )
+      : undefined;
   return (
     <>
       <div className="border-b border-fd-border px-4 py-2.5">
@@ -220,6 +234,7 @@ export function TopPlayersBoard({
             tier={tier}
             language={language}
             position={position}
+            onJump={jump}
           />
         )}
       </div>

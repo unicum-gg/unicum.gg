@@ -21,6 +21,7 @@ import {
   RampageBoardRow,
   type RampageRow,
 } from "@/components/players/list/rampage/row";
+import { goToBoardPage, jumpToOwnRow } from "@/components/own-row/jump";
 import {
   RampageOwnRow,
   useRampagePosition,
@@ -163,6 +164,17 @@ export function RampageBoard({
   const position = useRampagePosition(region, sort);
   const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
+  // Every row of the column on screen is loaded, so a place within them names
+  // a page; a click on the floating row goes there, dropping any filter.
+  const ownRank = position?.rank ?? null;
+  const jump =
+    ownRank != null && ownRank <= results.length
+      ? () =>
+          jumpToOwnRow(
+            () => goToBoardPage(pager, ownRank),
+            filters.clear,
+          )
+      : undefined;
 
   return (
     <Panel>
@@ -203,7 +215,7 @@ export function RampageBoard({
           </Table>
         )}
         {position && !onPage && (
-          <RampageOwnRow region={region} sort={sort} position={position} />
+          <RampageOwnRow region={region} sort={sort} position={position} onJump={jump} />
         )}
         {pager.total > 0 && <TablePager pager={pager} />}
       </PanelContent>

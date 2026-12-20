@@ -145,7 +145,7 @@ export function RampageBoardRow({
 }) {
   const { num } = useFormat();
   return (
-    <TableRow className={cn(highlight && OWN_ROW_CLASS)}>
+    <TableRow data-own={highlight || undefined} className={cn(highlight && OWN_ROW_CLASS)}>
       <TableCell
         className={cn(
           "text-center tabular-nums",

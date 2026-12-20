@@ -20,6 +20,7 @@ import {
   ManeuversPlayerRow,
   ManeuversPlayersHead,
 } from "@/components/players/list/maneuvers/row";
+import { jumpToOwnRow } from "@/components/own-row/jump";
 import {
   ManeuversOwnRow,
   useManeuversPosition,
@@ -58,6 +59,13 @@ export function ManeuversPlayersBoard() {
   const position = useManeuversPosition(region, edition?.eventName ?? null);
   const own = position?.player?.accountId ?? null;
   const onPage = own != null && players.some((r) => r.accountId === own);
+  // The whole board pages server-side, so a held place always names a page
+  // once it is back in its own order with nothing narrowing it.
+  const ownRank = position?.rank ?? null;
+  const jump =
+    ownRank != null && ownRank <= ranked
+      ? () => jumpToOwnRow(() => rows.showPlace(ownRank))
+      : undefined;
 
   return (
     <Panel>
@@ -133,6 +141,7 @@ export function ManeuversPlayersBoard() {
                     measured={measured}
                     sort={sort}
                     toggle={toggle}
+                    onJump={jump}
                   />
                 )}
                 {pager.total > 0 && <TablePager pager={pager} />}

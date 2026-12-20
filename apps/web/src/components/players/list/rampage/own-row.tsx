@@ -51,10 +51,13 @@ export function RampageOwnRow({
   region,
   sort,
   position,
+  onJump,
 }: {
   region: Region;
   sort: RampageSort;
   position: RampagePosition;
+  /** Bring the reader to their row, when the board holds it. */
+  onJump?: () => void;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/players/list/rampage/own-row");
@@ -67,6 +70,7 @@ export function RampageOwnRow({
       tableClassName={RAMPAGE_TABLE_CLASS}
       head={<RampageBoardHead sort={sort} onSort={() => {}} ghost />}
       boardHref={ROUTES.PLAYERS_RAMPAGE}
+      onJump={onJump}
       notice={player ? undefined : t("not-on-board")}
     >
       {player && (
@@ -76,7 +80,14 @@ export function RampageOwnRow({
           rank={rank}
           highlight
           rankLabel={ownRankLabel(rank, locale)}
-          nameTrailing={<OwnRankSummary rank={rank} ranked={ranked} locale={locale} />}
+          nameTrailing={
+            <OwnRankSummary
+              rank={rank}
+              ranked={ranked}
+              locale={locale}
+              jumpable={Boolean(onJump)}
+            />
+          }
         />
       )}
     </OwnRow>

@@ -126,6 +126,14 @@ export function useOnslaughtBoardControls() {
     activity,
     toggleActivity: (bucket: OnslaughtActivityBucket) =>
       setActivity((prev) => toggled(prev, bucket)),
+    /** Back to the standings in Wargaming's order with no chip on, which is
+     * the only arrangement in which a place names a page. */
+    reset: () => {
+      setView(BoardView.Ranked);
+      setSort({ col: OnslaughtSortCol.Rating, dir: SortDirection.Desc });
+      setTiers(new Set());
+      setActivity(new Set());
+    },
   };
 }
 

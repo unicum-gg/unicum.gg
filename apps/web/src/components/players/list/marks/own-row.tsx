@@ -68,11 +68,14 @@ export function MarksOwnRow({
   tiers,
   sort,
   position,
+  onJump,
 }: {
   region: Region;
   tiers: number[];
   sort: string;
   position: MarksPosition;
+  /** Bring the reader to their row, when the board holds it. */
+  onJump?: () => void;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/players/list/marks/own-row");
@@ -86,6 +89,7 @@ export function MarksOwnRow({
       tableClassName={MARKS_TABLE_CLASS}
       head={<MarksBoardHead tiers={tiers} sort={sort} onSort={() => {}} ghost />}
       boardHref={ROUTES.PLAYERS_MARKS}
+      onJump={onJump}
       notice={player ? undefined : t("not-on-board")}
     >
       {player && (
@@ -96,7 +100,14 @@ export function MarksOwnRow({
           tiers={tiers}
           highlight
           rankLabel={ownRankLabel(rank, locale)}
-          nameTrailing={<OwnRankSummary rank={rank} ranked={ranked} locale={locale} />}
+          nameTrailing={
+            <OwnRankSummary
+              rank={rank}
+              ranked={ranked}
+              locale={locale}
+              jumpable={Boolean(onJump)}
+            />
+          }
         />
       )}
     </OwnRow>

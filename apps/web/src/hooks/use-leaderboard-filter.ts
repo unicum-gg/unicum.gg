@@ -19,6 +19,9 @@ export type LeaderboardFilters<T> = {
   resultCount: number;
   totalCount: number;
   active: boolean;
+  /** Drop the search and the range. Optional, since a board that builds this
+   * shape by hand (the Maneuvers one) clears through its own state. */
+  clear?: () => void;
 };
 
 /**
@@ -163,6 +166,11 @@ export function useLeaderboardFilter<T>(
       resultCount: filtered.length,
       totalCount: total ?? items.length,
       active: query.trim() !== "" || minVal.trim() !== "" || maxVal.trim() !== "",
+      clear: () => {
+        setQuery("");
+        setMinVal("");
+        setMaxVal("");
+      },
     },
   };
 }

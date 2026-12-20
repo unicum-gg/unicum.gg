@@ -66,6 +66,7 @@ export function OnslaughtOwnRow({
   masterPosition,
   seasonOrdinal,
   assetsRef,
+  onJump,
 }: {
   region: Region;
   sort: OnslaughtSortState;
@@ -74,6 +75,8 @@ export function OnslaughtOwnRow({
   masterPosition: number | null;
   seasonOrdinal: string | null;
   assetsRef: string | null;
+  /** Bring the reader to their row, when the board holds it. */
+  onJump?: () => void;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/players/list/onslaught/own-row");
@@ -95,6 +98,7 @@ export function OnslaughtOwnRow({
       tableClassName={ONSLAUGHT_TABLE_CLASS}
       head={<OnslaughtBoardHead sort={sort} setSort={() => {}} ghost />}
       boardHref={ROUTES.PLAYERS_ONSLAUGHT}
+      onJump={onJump}
       notice={notice}
     >
       {player && (
@@ -106,7 +110,14 @@ export function OnslaughtOwnRow({
           assetsRef={assetsRef}
           highlight
           rankLabel={ownRankLabel(rank, locale)}
-          nameTrailing={<OwnRankSummary rank={rank} ranked={ranked} locale={locale} />}
+          nameTrailing={
+            <OwnRankSummary
+              rank={rank}
+              ranked={ranked}
+              locale={locale}
+              jumpable={Boolean(onJump)}
+            />
+          }
         />
       )}
     </OwnRow>

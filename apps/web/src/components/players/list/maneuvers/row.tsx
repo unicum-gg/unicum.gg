@@ -117,6 +117,7 @@ export function ManeuversPlayerRow({
 }) {
   return (
     <TableRow
+      data-own={highlight || undefined}
       className={cn(
         cutoffPlace != null && row.place > cutoffPlace && "text-muted-foreground",
         highlight && OWN_ROW_CLASS,

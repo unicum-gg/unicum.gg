@@ -54,6 +54,7 @@ export function ManeuversOwnRow({
   measured,
   sort,
   toggle,
+  onJump,
 }: {
   region: Region;
   position: ManeuversPosition;
@@ -61,6 +62,8 @@ export function ManeuversOwnRow({
   measured: boolean;
   sort: SortState;
   toggle: (key: string) => void;
+  /** Bring the reader to their row, when the board holds it. */
+  onJump?: () => void;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/players/list/maneuvers/own-row");
@@ -75,6 +78,7 @@ export function ManeuversOwnRow({
         <ManeuversPlayersHead measured={measured} sort={sort} toggle={toggle} ghost />
       }
       boardHref={ROUTES.PLAYERS_MANEUVERS}
+      onJump={onJump}
       notice={player ? undefined : t("not-on-board")}
     >
       {player && (
@@ -86,7 +90,14 @@ export function ManeuversOwnRow({
           measured={measured}
           highlight
           rankLabel={ownRankLabel(rank, locale)}
-          nameTrailing={<OwnRankSummary rank={rank} ranked={ranked} locale={locale} />}
+          nameTrailing={
+            <OwnRankSummary
+              rank={rank}
+              ranked={ranked}
+              locale={locale}
+              jumpable={Boolean(onJump)}
+            />
+          }
         />
       )}
     </OwnRow>

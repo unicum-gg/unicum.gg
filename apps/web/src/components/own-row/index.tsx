@@ -2,6 +2,7 @@
 
 import type React from "react";
 import Link from "@/components/link";
+import { ArrowUp } from "lucide-react";
 import { LoginButton } from "@/components/login-button";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
@@ -43,6 +44,7 @@ export function OwnRow({
   tableClassName,
   boardHref,
   notice,
+  onJump,
   children,
 }: {
   region: Region;
@@ -68,6 +70,12 @@ export function OwnRow({
   boardHref: (region: Region) => string;
   /** A message in place of the row, when the board has nothing to rank. */
   notice?: React.ReactNode;
+  /**
+   * Bring the reader to their row on the board, when the board holds it (see
+   * `jumpToOwnRow`). The row is then clickable, its links excepted: the name
+   * still leads to the profile.
+   */
+  onJump?: () => void;
   /** The reader's row, drawn as the board draws its own. */
   children?: React.ReactNode;
 }) {
@@ -107,9 +115,11 @@ export function OwnRow({
   } else {
     row = children;
   }
+  const jumpable = Boolean(onJump) && row === children;
 
   return (
     <div
+      data-own-floating
       className={cn(
         // Opaque first, then the brand tint over it: the board scrolls under
         // this row, and a translucent tint alone would let it show through.
@@ -122,7 +132,28 @@ export function OwnRow({
         <Table className={tableClassName}>
           {colgroup && <colgroup>{colgroup}</colgroup>}
           {head}
-          <TableBody>{row}</TableBody>
+          <TableBody
+            {...(jumpable
+              ? {
+                  role: "button",
+                  tabIndex: 0,
+                  title: t("jump"),
+                  className: "cursor-pointer [&_tr]:hover:bg-brand/18",
+                  onClick: (event: React.MouseEvent) => {
+                    // The name and the crests are links of their own.
+                    if ((event.target as HTMLElement).closest("a, button")) return;
+                    onJump?.();
+                  },
+                  onKeyDown: (event: React.KeyboardEvent) => {
+                    if (event.key !== "Enter" && event.key !== " ") return;
+                    event.preventDefault();
+                    onJump?.();
+                  },
+                }
+              : {})}
+          >
+            {row}
+          </TableBody>
         </Table>
       </div>
     </div>
@@ -179,18 +210,22 @@ export function OwnRankSummary({
   rank,
   ranked,
   locale,
+  jumpable = false,
   children,
 }: {
   rank: number | null;
   ranked: number;
   locale: string;
+  /** Whether clicking the row brings the reader to it, which an arrow says. */
+  jumpable?: boolean;
   children?: React.ReactNode;
 }) {
   const { t } = useTranslation("components/own-row");
   const format = numberFormat(locale);
   const share = rank != null && ranked > 0 ? rank / ranked : null;
   return (
-    <span className="ml-auto hidden shrink-0 truncate text-xs font-medium text-brand-strong md:inline">
+    <span className="ml-auto hidden shrink-0 items-center gap-1 truncate text-xs font-medium text-brand-strong md:inline-flex">
+      {jumpable && <ArrowUp className="size-3" aria-hidden />}
       {children ??
         (rank != null &&
           t("ranked", {

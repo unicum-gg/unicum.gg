@@ -11,6 +11,7 @@ import {
   type MarksRow,
 } from "@/components/players/list/marks/row";
 import { MarksOwnRow, useMarksPosition } from "@/components/players/list/marks/own-row";
+import { goToBoardPage, jumpToOwnRow } from "@/components/own-row/jump";
 import { TablePager, usePagination } from "@/components/table-pager";
 import PAGINATION from "@/constants/pagination";
 import {
@@ -171,6 +172,17 @@ export function MarksBoard({
   const position = useMarksPosition(region, sort, language, strict);
   const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
+  // Every row of the column on screen is loaded, so a place within them names
+  // a page; a click on the floating row goes there, dropping any filter.
+  const ownRank = position?.rank ?? null;
+  const jump =
+    ownRank != null && ownRank <= results.length
+      ? () =>
+          jumpToOwnRow(
+            () => goToBoardPage(pager, ownRank),
+            filters.clear,
+          )
+      : undefined;
 
   if (results.length === 0) {
     return (
@@ -215,7 +227,13 @@ export function MarksBoard({
         </Table>
       )}
       {position && !onPage && (
-        <MarksOwnRow region={region} tiers={tiers} sort={sort} position={position} />
+        <MarksOwnRow
+          region={region}
+          tiers={tiers}
+          sort={sort}
+          position={position}
+          onJump={jump}
+        />
       )}
       {pager.total > 0 && <TablePager pager={pager} />}
     </>

@@ -74,7 +74,7 @@ export function OnslaughtBoardRow({
   const colorClass = tier ? RATING_COLOR_CLASS[ONSLAUGHT_RANK_COLOR[tier]] : "";
 
   return (
-    <TableRow className={cn(highlight && OWN_ROW_CLASS)}>
+    <TableRow data-own={highlight || undefined} className={cn(highlight && OWN_ROW_CLASS)}>
       <TableCell
         className={cn(
           "text-center tabular-nums",

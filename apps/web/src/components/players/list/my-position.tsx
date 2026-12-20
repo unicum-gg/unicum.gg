@@ -84,6 +84,7 @@ export function MyPositionRow({
   tier,
   language,
   position,
+  onJump,
 }: {
   region: Region;
   metric: RatingMetric;
@@ -95,6 +96,8 @@ export function MyPositionRow({
   /** The language the board is narrowed to, null for the whole region. */
   language: string | null;
   position: MyPosition;
+  /** Bring the reader to their row, when the board holds it. */
+  onJump?: () => void;
 }) {
   const { t } = useTranslation("components/players/list/my-position");
   const format = numberFormat(locale);
@@ -117,6 +120,7 @@ export function MyPositionRow({
       tableClassName={TOP_PLAYERS_TABLE_CLASS}
       boardHref={ROUTES.PLAYERS}
       notice={notice}
+      onJump={onJump}
       colgroup={
         <>
           <col className="w-12" />
@@ -139,7 +143,12 @@ export function MyPositionRow({
           highlight
           rankLabel={ownRankLabel(rank, locale)}
           nameTrailing={
-            <OwnRankSummary rank={rank} ranked={ranked} locale={locale}>
+            <OwnRankSummary
+              rank={rank}
+              ranked={ranked}
+              locale={locale}
+              jumpable={Boolean(onJump)}
+            >
               {rank == null
                 ? t("unranked", {
                     battles: format.format(player.battles),

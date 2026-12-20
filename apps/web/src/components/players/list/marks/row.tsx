@@ -264,7 +264,7 @@ export function MarksBoardRow({
   const { t } = useTranslation("components/players/list/marks/board");
   const tierCellClassFor = (index: number) => tierCellClass(tiers, index);
   return (
-    <TableRow className={cn(highlight && OWN_ROW_CLASS)}>
+    <TableRow data-own={highlight || undefined} className={cn(highlight && OWN_ROW_CLASS)}>
       <TableCell
         className={cn(
           "text-center tabular-nums",

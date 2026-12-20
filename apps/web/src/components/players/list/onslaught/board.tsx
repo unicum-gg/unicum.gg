@@ -24,6 +24,7 @@ import {
   ONSLAUGHT_TABLE_CLASS,
   OnslaughtBoardHead,
 } from "@/components/players/list/onslaught/board-head";
+import { goToBoardPage, jumpToOwnRow } from "@/components/own-row/jump";
 import {
   OnslaughtOwnRow,
   useOnslaughtPosition,
@@ -153,6 +154,7 @@ export function OnslaughtBoard({
     toggleTier,
     activity: activitySel,
     toggleActivity,
+    reset: resetControls,
   } = useOnslaughtBoardControls();
   // A season we hold no captures of has nobody to have lost a place, so the
   // second tab is absent rather than empty, and a `?view=lost` link to such a
@@ -245,6 +247,20 @@ export function OnslaughtBoard({
   const position = useOnslaughtPosition(region, seasonId);
   const own = position?.player?.account_id ?? null;
   const onPage = own != null && paged.some((r) => r.account_id === own);
+  // The whole standings are navigable, so a held place always names a page
+  // once the board is back in Wargaming's order with nothing narrowing it.
+  const ownRank = position?.rank ?? null;
+  const jump =
+    ownRank != null && ownRank <= aggregates.ranked
+      ? () =>
+          jumpToOwnRow(
+            () => goToBoardPage(pager, ownRank),
+            () => {
+              resetControls();
+              filters.clear?.();
+            },
+          )
+      : undefined;
 
   const tierCounts = aggregates.tiers;
   const activityCounts = aggregates.activity;
@@ -406,6 +422,7 @@ export function OnslaughtBoard({
                 masterPosition={masterPosition}
                 seasonOrdinal={seasonOrdinal}
                 assetsRef={assetsRef}
+                onJump={jump}
               />
             )}
             {pager.total > 0 && <TablePager pager={pager} />}
