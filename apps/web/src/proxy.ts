@@ -23,7 +23,7 @@ import {
   partnerDestination,
 } from "@unicum.gg/core/partners";
 import { isRegion, Region, regionFromPathname } from "@unicum.gg/wargaming";
-import { capabilityForPath, regionHas } from "@unicum.gg/shared";
+import { capabilityForPath, looksLikeTankId, regionHas } from "@unicum.gg/shared";
 
 const PATHNAME_HEADER = "x-pathname";
 const LOCALE_HEADER = "x-locale";
@@ -33,8 +33,10 @@ const LOCALE_HEADER = "x-locale";
  * a sentinel appended to the section's own URL could never do. */
 const UNSERVED_PATH = "/__unserved";
 /** `/{region}/tanks/{id}` with digits for an id, optionally followed by a tab.
- * The locale prefix is already off `rest` by the time this is tested. */
-const NUMERIC_TANK = /^\/(?:eu|na|asia)\/tanks\/\d+(?:\/[a-z-]+)?$/;
+ * The locale prefix is already off `rest` by the time this is tested. Digits
+ * alone do not make an id: `looksLikeTankId` is checked on the captured group,
+ * since `/eu/tanks/720` is the Object 720's slug and must reach its page. */
+const NUMERIC_TANK = /^\/(?:eu|na|asia)\/tanks\/(\d+)(?:\/[a-z-]+)?$/;
 
 /**
  * A chat conversation's address, `/chat/<id>`. It is served by the `/chat`
@@ -499,7 +501,8 @@ export function proxy(req: NextRequest) {
   // only on a URL with a query: an id no vehicle answers to gets a bare 404
   // instead of the site's own page. That is the lesser half of the trade, and
   // it was already the behaviour for every address carrying one.
-  if (NUMERIC_TANK.test(rest)) {
+  const numericTank = NUMERIC_TANK.exec(rest);
+  if (numericTank && looksLikeTankId(numericTank[1])) {
     const url = req.nextUrl.clone();
     url.pathname = "/api/internal/tank-id";
     return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
