@@ -728,6 +728,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   clanlessMe(query?: QueryOf<"/{region}/players/clanless/me">): RequestHandle<Data<"/{region}/players/clanless/me">>;
   /** Onslaught season history */
   onslaughtHistory(season?: NonNullable<QueryOf<"/{region}/players/onslaught/history">>["season"]): RequestHandle<Data<"/{region}/players/onslaught/history">>;
+  /** My place on the player leaderboard */
+  topMe(query?: QueryOf<"/{region}/players/top/me">): RequestHandle<Data<"/{region}/players/top/me">>;
   /** Streamed player search: NDJSON chunks (local DB first, then Wargaming). */
   searchStream(
     q: string,
@@ -940,6 +942,14 @@ class RegionClient {
         () =>
           this.api.GET("/{region}/players/onslaught/history", {
             params: { path: { region: this.region as ServedRegion }, query: { season } },
+          }),
+      );
+    ns.topMe = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/top/me", { region: this.region as ServedRegion }, query),
+        () =>
+          this.api.GET("/{region}/players/top/me", {
+            params: { path: { region: this.region as ServedRegion }, query },
           }),
       );
     ns.searchStream = (q, options) =>

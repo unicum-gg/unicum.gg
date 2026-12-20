@@ -55,7 +55,8 @@ export type TopPlayersByLanguage = {
 // language-filtered pool is smaller — a 10k floor surfaces enough candidates
 // per language for niche communities to produce a useful leaderboard. Matches
 // the materialization pool floor in `players/top/ratings.ts`.
-const MIN_BATTLES = 10000;
+export const LIFETIME_BOARD_MIN_BATTLES = 10000;
+const MIN_BATTLES = LIFETIME_BOARD_MIN_BATTLES;
 
 const VALID_METRIC_COLUMNS: Record<string, RatingMetric> = {
   wn7: RatingMetric.Wn7,

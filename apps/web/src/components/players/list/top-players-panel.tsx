@@ -302,6 +302,8 @@ export function TopPlayersPanel({
           // The lifetime board prints the recent figure beside the career one;
           // a recent window already ranks by it.
           recent={overall}
+          period={period}
+          tier={tier}
         />
       </PanelContent>
     </Panel>

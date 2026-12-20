@@ -259,6 +259,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/top/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My place on the player leaderboard
+         * @description The signed-in player's row and rank on the region's player leaderboard (lifetime, or a recent window at a tier floor), by the chosen metric, however deep it is. The subject is the session: there is no parameter naming a player. Signed out, or signed in on another server, answers with no position rather than an error.
+         */
+        get: operations["get-{region}-players-top-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/winrate-by-tier": {
         parameters: {
             query?: never;
@@ -6728,11 +6748,15 @@ export interface components {
             boosters?: components["schemas"]["loadoutSlot"][];
             /** @description Consumables carried, by slot, as pictures. */
             consumables?: components["schemas"]["loadoutSlot"][];
-            /** @description The rounds loaded, as pictures, in the client's own order and WITHOUT their counts: a row is a glance, and a figure under every box would cost it twice the height. The battle's own panel carries the counts. */
+            /** @description The rounds loaded, as pictures, in the client's own order, each with its count. */
             shells?: {
                 /** @description AP, APCR, HEAT or HE, in the reader's language. */
                 name: string;
                 image: string | null;
+                /** @description Rounds of this kind loaded. A kind carried at zero is listed with 0. */
+                count: number;
+                /** @description Bought with gold. */
+                premium: boolean;
             }[];
             /** @description The field modifications this vehicle carried, as pictures, in the tree's own order so two players on one tank can be compared position by position. Present far more often than the fitted loadout: a recording carries these for everyone who has any, about twelve of the thirty. */
             fieldMods?: components["schemas"]["loadoutSlot"][];
@@ -9715,6 +9739,19 @@ export interface components {
              */
             avg_wnx?: number | null;
         };
+        TopPlayersMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player as a leaderboard row, null when signed out, on another server, or not tracked yet. */
+            player: components["schemas"]["topPlayersRow"] | null;
+            /** @description The player's place on the board asked for, ties sharing a place. Null while the player is below `min_battles`. */
+            rank: number | null;
+            /** @description How many players that board ranks. */
+            ranked: number;
+            /** @description The battle count a player must reach to be ranked: career battles on the lifetime board, battles at or above `min_tier` on a recent window. */
+            min_battles: number;
+        };
         TopPlayersResponse: {
             results: components["schemas"]["topPlayersRow"][];
             computed_at: string | null;
@@ -10673,6 +10710,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RampageResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-top-me": {
+        parameters: {
+            query?: {
+                period?: "24h" | "7d" | "30d" | "overall";
+                min_tier?: components["schemas"]["minTierField"];
+                metric?: "wn7" | "wn8" | "wnx" | "pr" | "wtr";
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopPlayersMeResponse"];
                 };
             };
         };

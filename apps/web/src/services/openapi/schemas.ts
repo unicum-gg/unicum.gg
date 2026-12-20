@@ -717,6 +717,13 @@ export const playersTopQuery = z.object({
   languages: withLanguagesField.optional(),
 });
 
+/** The signed-in player's place on a player board, read as `/players/top` reads it. */
+export const playersTopMeQuery = z.object({
+  period: periodField.optional(),
+  min_tier: minTierField.optional(),
+  metric: metricField.optional(),
+});
+
 /** Which clan board's pool the language counts are taken over. */
 export const clanLanguagesQuery = z.object({
   period: clanPeriodField.optional(),

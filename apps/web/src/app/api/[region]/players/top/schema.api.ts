@@ -11,7 +11,7 @@ import { metricField, playerSummary } from "@/services/openapi/schemas";
  * chat's model bench tripped on. `metric` and `rating` say it plainly, and
  * `wnx` stays for the callers already reading it.
  */
-const topPlayersRow = playerSummary.extend({
+export const topPlayersRow = playerSummary.extend({
   metric: metricField.meta({
     description: "Rating metric this row is ranked by (the request's `metric`).",
   }),

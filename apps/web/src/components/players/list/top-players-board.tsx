@@ -7,11 +7,18 @@ import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
 import { parsePage, TablePager, usePagination } from "@/components/table-pager";
 import PAGINATION from "@/constants/pagination";
 import { TopPlayersList } from "@/components/players/list/top-players-list";
+import { MyPositionRow, useMyPosition } from "@/components/players/list/my-position";
 import {
   type RangeColumn,
   useLeaderboardFilter,
 } from "@/hooks/use-leaderboard-filter";
-import { RATING_METRIC_LABEL, type RatingMetric } from "@unicum.gg/shared";
+import {
+  DEFAULT_TIER_FLOOR,
+  RATING_METRIC_LABEL,
+  StrongholdPeriod,
+  type RatingMetric,
+  type TierFloor,
+} from "@unicum.gg/shared";
 import type { TopPlayerByLanguageResult } from "@/services/wargaming/wot/players/top/by-language";
 import type { Region } from "@unicum.gg/wargaming";
 import { FilterSubject } from "@/components/filter-subject";
@@ -44,6 +51,8 @@ export function TopPlayersBoard({
   language = null,
   strict = false,
   recent = false,
+  period = StrongholdPeriod.Overall,
+  tier = DEFAULT_TIER_FLOOR,
 }: {
   region: Region;
   metric: RatingMetric;
@@ -63,6 +72,10 @@ export function TopPlayersBoard({
   strict?: boolean;
   /** Print the 30-day rating column, see `TopPlayersList`. */
   recent?: boolean;
+  /** The window the board ranks over, for the reader's own row. */
+  period?: StrongholdPeriod;
+  /** The tier floor a recent window counts from, same reason. */
+  tier?: TierFloor;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/players/list/view");
@@ -172,6 +185,13 @@ export function TopPlayersBoard({
     // first page under a second address.
     crawlable: page !== undefined,
   });
+  // The reader's own row floats under the whole region's board, lifetime or a
+  // recent window, which is what `/players/top/me` ranks against. A language
+  // board ranks a narrower pool, where the place printed here would be wrong.
+  const ownRow = !language;
+  const position = useMyPosition(region, metric, period, tier, ownRow);
+  const own = ownRow ? (position?.player?.account_id ?? null) : null;
+  const onPage = own != null && paged.some((r) => r.account_id === own);
   return (
     <>
       <div className="border-b border-fd-border px-4 py-2.5">
@@ -190,7 +210,19 @@ export function TopPlayersBoard({
           rankOffset={pager.firstShown - 1}
           recent={recent}
           pending={pending}
+          highlight={own}
         />
+        {ownRow && position && !onPage && (
+          <MyPositionRow
+            region={region}
+            metric={metric}
+            locale={locale}
+            recent={recent}
+            period={period}
+            tier={tier}
+            position={position}
+          />
+        )}
       </div>
       {pager.total > 0 && <TablePager pager={pager} />}
     </>
