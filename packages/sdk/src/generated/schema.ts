@@ -279,6 +279,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/rampage/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My place on the Rampage board
+         * @description The signed-in player's row and rank on the region's Rampage board, under the chosen column, however deep it is. The subject is the session. Signed out, or signed in on another server, answers with no position rather than an error.
+         */
+        get: operations["get-{region}-players-rampage-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/top/me": {
         parameters: {
             query?: never;
@@ -7911,6 +7931,17 @@ export interface components {
             totalCount: number;
             cameFromCount: number;
         };
+        RampageMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it. */
+            rank: number | null;
+            /** @description How many rows that board ranks. */
+            ranked: number;
+            /** @description The signed-in player as a board row, null when signed out, on another server, or not on this board. */
+            player: components["schemas"]["RampageSummary"] | null;
+        };
         RampageResponse: {
             results: components["schemas"]["RampageSummary"][];
             computed_at: string | null;
@@ -10778,6 +10809,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RampageResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-rampage-me": {
+        parameters: {
+            query?: {
+                /** @description Ranking column (default mr). */
+                sort?: "mr" | "battles" | "winrate" | "survival" | "damage";
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RampageMeResponse"];
                 };
             };
         };

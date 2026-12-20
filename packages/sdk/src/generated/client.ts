@@ -730,6 +730,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   marksMe(query?: QueryOf<"/{region}/players/marks/me">): RequestHandle<Data<"/{region}/players/marks/me">>;
   /** Onslaught season history */
   onslaughtHistory(season?: NonNullable<QueryOf<"/{region}/players/onslaught/history">>["season"]): RequestHandle<Data<"/{region}/players/onslaught/history">>;
+  /** My place on the Rampage board */
+  rampageMe(sort?: NonNullable<QueryOf<"/{region}/players/rampage/me">>["sort"]): RequestHandle<Data<"/{region}/players/rampage/me">>;
   /** My place on the player leaderboard */
   topMe(query?: QueryOf<"/{region}/players/top/me">): RequestHandle<Data<"/{region}/players/top/me">>;
   /** Streamed player search: NDJSON chunks (local DB first, then Wargaming). */
@@ -952,6 +954,14 @@ class RegionClient {
         () =>
           this.api.GET("/{region}/players/onslaught/history", {
             params: { path: { region: this.region as ServedRegion }, query: { season } },
+          }),
+      );
+    ns.rampageMe = (sort) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/rampage/me", { region: this.region as ServedRegion }, { sort }),
+        () =>
+          this.api.GET("/{region}/players/rampage/me", {
+            params: { path: { region: this.region as ServedRegion }, query: { sort } },
           }),
       );
     ns.topMe = (query) =>

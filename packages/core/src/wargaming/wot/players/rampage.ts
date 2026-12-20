@@ -39,15 +39,39 @@ function orderExpr(sort: RampageSort, players: (typeof playersByRegion)[Region])
   switch (sort) {
     case RampageSort.Battles:
       return desc(players.shBattles);
-    case RampageSort.Winrate:
-      return sql`${players.shWins}::float / ${players.shBattles} DESC`;
-    case RampageSort.Survival:
-      return sql`${players.shSurvived}::float / ${players.shBattles} DESC`;
-    case RampageSort.Damage:
-      return sql`${players.shDamage}::float / ${players.shBattles} DESC`;
-    default:
+    case RampageSort.Mr:
       return desc(players.hr);
+    default:
+      return sql`${sortValue(sort, players)} DESC`;
   }
+}
+
+/** The value a column ranks by, which `getRampagePosition` counts against. */
+function sortValue(sort: RampageSort, players: (typeof playersByRegion)[Region]): SQL {
+  switch (sort) {
+    case RampageSort.Battles:
+      return sql`${players.shBattles}`;
+    case RampageSort.Winrate:
+      return sql`${players.shWins}::float / ${players.shBattles}`;
+    case RampageSort.Survival:
+      return sql`${players.shSurvived}::float / ${players.shBattles}`;
+    case RampageSort.Damage:
+      return sql`${players.shDamage}::float / ${players.shBattles}`;
+    default:
+      return sql`${players.hr}`;
+  }
+}
+
+/** Who the board ranks: enough Rampage battles, and an MR behind them. */
+function onBoard(players: (typeof playersByRegion)[Region]) {
+  return and(
+    gte(players.shBattles, MR_MIN_BATTLES),
+    isNotNull(players.hr),
+    // MR now implies a non-null avg XP (see updatePlayerRatings), but guard
+    // it explicitly so a legacy row written before the sh_avg_xp backfill
+    // cannot reach the board with no effectiveness behind its rating.
+    isNotNull(players.shAvgXp),
+  );
 }
 
 /**
@@ -68,6 +92,8 @@ export async function getTopRampage(
   region: Region,
   limit: number,
   sort: RampageSort = DEFAULT_RAMPAGE_SORT,
+  /** One account's row, if it is on the board (`getRampagePosition`). */
+  accountId?: number,
 ): Promise<TopRampageResult[]> {
   const players = playersByRegion[region];
   const clans = clansByRegion[region];
@@ -90,16 +116,7 @@ export async function getTopRampage(
     })
     .from(players)
     .leftJoin(clans, eq(clans.id, players.clanId))
-    .where(
-      and(
-        gte(players.shBattles, MR_MIN_BATTLES),
-        isNotNull(players.hr),
-        // MR now implies a non-null avg XP (see updatePlayerRatings), but guard
-        // it explicitly so a legacy row written before the sh_avg_xp backfill
-        // cannot reach the board with no effectiveness behind its rating.
-        isNotNull(players.shAvgXp),
-      ),
-    )
+    .where(and(onBoard(players), accountId == null ? undefined : eq(players.accountId, accountId)))
     .orderBy(orderExpr(sort, players))
     .limit(limit);
 
@@ -115,4 +132,35 @@ export async function getTopRampage(
     damage: Number(r.damage ?? 0),
     frags: r.frags ?? 0,
   }));
+}
+
+/**
+ * Where one account stands on the Rampage board under the chosen column, for
+ * the row the board floats at its foot. The board is an archive of a few
+ * thousand accounts behind the partial `*_players_hr_idx`, so both counts are
+ * cheap and uncached; ties share a place.
+ */
+export async function getRampagePosition(
+  region: Region,
+  accountId: number,
+  sort: RampageSort = DEFAULT_RAMPAGE_SORT,
+): Promise<{ row: TopRampageResult | null; rank: number | null; ranked: number }> {
+  const players = playersByRegion[region];
+  const [row] = await getTopRampage(region, 1, sort, accountId);
+  const value = sortValue(sort, players);
+  const [counts] = await db
+    .select({
+      ranked: sql<number>`COUNT(*)::int`,
+      above: row
+        ? sql<number>`COUNT(*) FILTER (WHERE ${value} > (
+            SELECT ${value} FROM ${players} WHERE ${players.accountId} = ${accountId}
+          ))::int`
+        : sql<number>`0`,
+    })
+    .from(players)
+    .where(onBoard(players));
+  const ranked = Number(counts?.ranked ?? 0);
+  return row
+    ? { row, rank: Number(counts?.above ?? 0) + 1, ranked }
+    : { row: null, rank: null, ranked };
 }

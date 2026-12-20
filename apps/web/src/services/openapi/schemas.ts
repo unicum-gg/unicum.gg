@@ -743,6 +743,14 @@ export const clansTopQuery = z.object({
 
 // The Rampage board is a single lifetime ranking, sortable by column. Inline
 // literals: locked to `RampageSort` in `@unicum.gg/shared/constants/rampage`.
+/** The Rampage board's column, for the signed-in player's place on it. */
+export const rampageMeQuery = z.object({
+  sort: z
+    .enum(["mr", "battles", "winrate", "survival", "damage"])
+    .optional()
+    .meta({ description: "Ranking column (default mr)." }),
+});
+
 export const rampageQuery = z.object({
   limit: limitField(PLAYERS_TOP_MAX_LIMIT).optional(),
   sort: z
