@@ -68,12 +68,60 @@ async function fetchOrThrow(url: string, signal: AbortSignal | undefined, failur
   }
 }
 
+/** What a call identical to an earlier one of the same answer returns. */
+const REPEATED_CALL =
+  "Same call, same arguments as one already made in this answer: its result is above. Read it there instead of calling again.";
+
+/** Arguments as a key, the same whatever order their fields came in. */
+function argsKey(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(argsKey).join(",")}]`;
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value).filter(([, v]) => v !== undefined);
+    entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${argsKey(v)}`).join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "null";
+}
+
+/**
+ * Runs each distinct call once per answer. A model was seen asking for the
+ * same garage twice and the same day twice in one answer: each result is
+ * re-sent with every later step, so the repeat doubled what the answer read
+ * for nothing (188,000 input tokens for one question). A repeat is told where
+ * its result already is; a call that failed is forgotten, so it can be tried
+ * again.
+ */
+function oncePerAnswer() {
+  const calls = new Map<string, Promise<unknown>>();
+  return <A, O>(name: string, run: (args: A, options: O) => Promise<string>) =>
+    async (args: A, options: O): Promise<string> => {
+      const key = `${name} ${argsKey(args)}`;
+      const earlier = calls.get(key);
+      if (earlier) {
+        // Still running (the same call twice in one step): wait for it, so a
+        // failure reaches both rather than a repeat pointing at nothing.
+        await earlier;
+        return REPEATED_CALL;
+      }
+      const call = run(args, options);
+      calls.set(key, call);
+      try {
+        return await call;
+      } catch (err) {
+        calls.delete(key);
+        throw err;
+      }
+    };
+}
+
 /**
  * The chat's tools, bound to the reader's language (some answers carry game
- * keys the catalogue names in it, see `shapeToolOutput`).
+ * keys the catalogue names in it, see `shapeToolOutput`). Built for one
+ * answer, since that is the span `oncePerAnswer` remembers calls over.
  */
 export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
   const tools: ToolSet = {};
+  const once = oncePerAnswer();
   for (const path of CHAT_TOOL_PATHS) {
     const def = TOOL_DEFS.find((d) => d.path === path);
     // A path the spec no longer documents is skipped rather than fatal, so a
@@ -91,7 +139,7 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
       // A failure is thrown rather than returned: the SDK hands it to the
       // model as an error, not as a result to read figures from, and the page
       // marks the call as failed.
-      execute: async (args, { abortSignal }) => {
+      execute: once(def.name, async (args: Record<string, unknown>, { abortSignal }: { abortSignal?: AbortSignal }) => {
         const res = await fetchOrThrow(
           `${apiBase()}${buildApiPath(path, args)}`,
           abortSignal,
@@ -100,10 +148,10 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
         const text = await res.text();
         if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
         return shapeToolOutput(path, text, locale, ranked ? { rankFrom: Number(args.offset ?? 0) + 1 } : {});
-      },
+      }),
     });
   }
-  Object.assign(tools, siteTools());
+  Object.assign(tools, siteTools(once));
   // Claude's own web tools, run by its provider: only on the paid models,
   // whose usage pays for each search.
   if (opts.web) Object.assign(tools, chatWebTools());
@@ -145,7 +193,7 @@ function sitePage(raw: unknown): { path: string; search: string } | null {
  * reader sees), so between the two the assistant can answer from anything the
  * site shows.
  */
-function siteTools(): ToolSet {
+function siteTools(once: ReturnType<typeof oncePerAnswer>): ToolSet {
   return {
     site_index: tool({
       description:
@@ -164,7 +212,7 @@ function siteTools(): ToolSet {
         },
         required: ["path"],
       }),
-      execute: async ({ path: raw, offset }, { abortSignal }) => {
+      execute: once("read_page", async ({ path: raw, offset }: { path: string; offset?: number }, { abortSignal }: { abortSignal?: AbortSignal }) => {
         const page = sitePage(raw);
         if (!page) throw new Error("Only paths of unicum.gg pages can be read, starting with /.");
         const res = await fetchOrThrow(
@@ -184,7 +232,7 @@ function siteTools(): ToolSet {
         return more
           ? `${chunk}\n\n[page continues: ${text.length - from - PAGE_CHUNK} more characters, call read_page with offset ${from + PAGE_CHUNK}]`
           : chunk;
-      },
+      }),
     }),
   };
 }
