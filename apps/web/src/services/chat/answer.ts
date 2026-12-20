@@ -22,6 +22,7 @@ import {
 } from "@unicum.gg/shared";
 import {
   CHARS_PER_TOKEN_UPPER,
+  CHAT_FREE_MAX_OUTPUT_TOKENS,
   CHAT_MAX_OUTPUT_TOKENS,
   CHAT_MAX_STEPS,
   listPriceMicros,
@@ -190,7 +191,7 @@ export function streamAnswer(opts: AnswerOptions): Response {
     system: opts.system,
     messages: opts.modelMessages,
     tools: opts.tools,
-    maxOutputTokens: CHAT_MAX_OUTPUT_TOKENS,
+    maxOutputTokens: opts.tier === ChatTier.Free ? CHAT_FREE_MAX_OUTPUT_TOKENS : CHAT_MAX_OUTPUT_TOKENS,
     // Claude thinks by default on this route, and its thinking counts against
     // the output cap: answers were cut off mid-word once a long one had spent
     // the budget thinking. The answers here are lookups and summaries, so it

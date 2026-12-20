@@ -31,6 +31,18 @@ export const CHARS_PER_TOKEN_UPPER = 3;
  */
 export const CHAT_MAX_OUTPUT_TOKENS = 4_000;
 
+/**
+ * The same cap on the free models, which think before they write and count
+ * that thinking as output, low effort or not: measured on a plain "list ten
+ * tanks in a table" prompt, 1,247 of glyph's 1,754 output tokens and 2,421 of
+ * nemotron's 3,154 were reasoning. On real questions, with tool results to
+ * read, 4,000 left nothing for the answer: between 2026-12-18 and 12-20 one
+ * answer was cut mid-link at exactly 4,000 and another ended on a step that
+ * thought through its whole 4,000 and wrote no word. They are priced at zero,
+ * so the larger cap costs nothing but time.
+ */
+export const CHAT_FREE_MAX_OUTPUT_TOKENS = 12_000;
+
 /** Most steps (model calls) one answer may take. */
 export const CHAT_MAX_STEPS = 6;
 
