@@ -1,24 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
-import {
-  RATING_COLOR_CLASS,
-  RATING_METRIC_LABEL,
-  RatingMetric,
-  WN_RATING_METRICS,
-  type WnRatingMetric,
-  winrateColor,
-  wn7Color,
-  wn8Color,
-  wnxColor,
-} from "@unicum.gg/shared";
+import { useCallback, useMemo } from "react";
+import { WN_RATING_METRICS } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import type { TankMarkHolder } from "@/app/api/[region]/tanks/[slug]/mark-holders/schema.api";
 import { PuzzlePieceIcon } from "@phosphor-icons/react/dist/ssr";
-import { PlayerName } from "@/components/entity/player-name";
-import { identityFromRow } from "@/components/entity/player-identity";
 import { FilterSubject } from "@/components/filter-subject";
-import { GlossaryLabel } from "@/components/glossary/label";
+import { useOwnRowInView } from "@/components/own-row/in-view";
+import { goToBoardPage, jumpToOwnRow } from "@/components/own-row/jump";
 import {
   Panel,
   PanelContent,
@@ -30,17 +19,18 @@ import { buttonVariants } from "fumadocs-ui/components/ui/button";
 import { CtaCard } from "@/components/cta-card";
 import Link from "@/components/link";
 import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
-import { RankMedal } from "@/components/rank-medal";
 import { TablePager, usePagination } from "@/components/table-pager";
-import { MOE_COLORS, MoEIcon } from "@/components/tanks/moe-icon";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+  MarkHoldersOwnRow,
+  useTankMarkPosition,
+} from "@/components/tanks/detail/marks/holders/own-row";
+import {
+  combined,
+  MARK_HOLDERS_TABLE_CLASS,
+  MarkHolderRow,
+  MarkHoldersHead,
+} from "@/components/tanks/detail/marks/holders/row";
+import { Table, TableBody } from "@/components/ui/table";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
 import { useFormat } from "@/hooks/use-format";
@@ -49,29 +39,9 @@ import {
   useLeaderboardFilter,
 } from "@/hooks/use-leaderboard-filter";
 import { useTranslation } from "@/hooks/use-translation";
-import { styles } from "@/lib/styles";
-import { cn } from "@/lib/utils";
 
 const INT = { maximumFractionDigits: 0 } as const;
-const PCT = { minimumFractionDigits: 1, maximumFractionDigits: 1 } as const;
-const PROGRESS = {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-} as const;
 const PAGE_SIZE = 25;
-
-const RATING_COLOR: Record<WnRatingMetric, (value: number) => string> = {
-  [RatingMetric.Wn7]: (value) => RATING_COLOR_CLASS[wn7Color(value)],
-  [RatingMetric.Wn8]: (value) => RATING_COLOR_CLASS[wn8Color(value)],
-  [RatingMetric.Wnx]: (value) => RATING_COLOR_CLASS[wnxColor(value)],
-};
-
-/** The glossary entry the Combined heading opens, by its English anchor: the
- * anchors match on the label the glossary was written against, whatever the
- * reader's language. */
-const COMBINED_ANCHOR = "Combined damage";
-
-const combined = (h: TankMarkHolder) => h.avg_damage + h.avg_assist;
 
 // Module scope, so the filter hook sees one reference for the page's life.
 const searchHolder = (h: TankMarkHolder) => [h.nickname, h.clan_tag];
@@ -131,6 +101,19 @@ export function TankMarkHolders({
   const { paged, pager } = usePagination(filtered, PAGE_SIZE, {
     param: "holders",
   });
+
+  // The reader's own row, in the list and floating under it.
+  const position = useTankMarkPosition(region, slug);
+  const own = position?.holder?.account_id ?? null;
+  const onPage = own != null && paged.some((h) => h.account_id === own);
+  // Shown until the reader's row is on screen, not merely on the page.
+  const ownInView = useOwnRowInView(onPage, pager.firstShown);
+  const ownRank = position?.listed ? position.rank : null;
+  const onJump = useCallback(() => {
+    if (ownRank == null) return;
+    // The place is in the whole list, so the filters that may hide it go.
+    jumpToOwnRow(() => goToBoardPage(pager, ownRank), filters.clear);
+  }, [ownRank, pager, filters.clear]);
 
   if (holders.length === 0) return null;
 
@@ -196,170 +179,35 @@ export function TankMarkHolders({
               {t("no-match")}
             </div>
           ) : (
-            <Table className="mb-px! [&_tr]:h-11">
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-12 whitespace-nowrap px-4! text-center!">
-                    #
-                  </TableHead>
-                  <TableHead>{t("player")}</TableHead>
-                  <TableHead className="w-16 text-center!">
-                    {t("marks-col")}
-                  </TableHead>
-                  {hasProgress ? (
-                    <TableHead className="w-24 text-right!">
-                      <GlossaryLabel tip={t("progress-tip")}>
-                        {t("progress")}
-                      </GlossaryLabel>
-                    </TableHead>
-                  ) : null}
-                  <TableHead className="w-28 text-right!">
-                    <GlossaryLabel tip={t("marked-tip")}>
-                      {t("marked")}
-                    </GlossaryLabel>
-                  </TableHead>
-                  <TableHead
-                    className={cn(styles.hiddenColumn, "w-20 text-right!")}
-                  >
-                    <GlossaryLabel>{t("battles")}</GlossaryLabel>
-                  </TableHead>
-                  <TableHead className="hidden w-24 text-right! md:table-cell">
-                    <GlossaryLabel>{t("damage")}</GlossaryLabel>
-                  </TableHead>
-                  <TableHead className="hidden w-24 text-right! lg:table-cell">
-                    <GlossaryLabel>{t("assist")}</GlossaryLabel>
-                  </TableHead>
-                  <TableHead className="w-28 text-right!">
-                    <GlossaryLabel label={COMBINED_ANCHOR}>
-                      {t("combined")}
-                    </GlossaryLabel>
-                  </TableHead>
-                  <TableHead className="hidden w-20 text-right! md:table-cell">
-                    <GlossaryLabel>{t("wr")}</GlossaryLabel>
-                  </TableHead>
-                  {ratings.map((m) => (
-                    <TableHead
-                      key={m}
-                      data-rating-wn-col={m}
-                      className="hidden w-20 pr-4 text-right! sm:table-cell"
-                    >
-                      <GlossaryLabel label={RATING_METRIC_LABEL[m]}>
-                        {RATING_METRIC_LABEL[m]}
-                      </GlossaryLabel>
-                    </TableHead>
-                  ))}
-                </TableRow>
-              </TableHeader>
+            <Table className={MARK_HOLDERS_TABLE_CLASS}>
+              <MarkHoldersHead hasProgress={hasProgress} ratings={ratings} />
               <TableBody>
                 {paged.map((h) => (
-                  <TableRow key={h.account_id}>
-                    <TableCell className="px-2! text-center font-mono tabular-nums text-muted-foreground">
-                      {h.rank === 1 || h.rank === 2 || h.rank === 3 ? (
-                        <RankMedal rank={h.rank} className="mx-auto" />
-                      ) : (
-                        h.rank
-                      )}
-                    </TableCell>
-                    <TableCell className="min-w-0">
-                      {/* To this player's page ON THIS VEHICLE, as the
-                          loadouts board does: the reader is on the vehicle. */}
-                      <PlayerName
-                        region={region}
-                        player={identityFromRow(h)}
-                        href={ROUTES.PLAYER_TANK(region, h.nickname, slug)}
-                      />
-                    </TableCell>
-                    <TableCell
-                      className="text-center"
-                      title={t("marks", { count: h.marks })}
-                    >
-                      <span className="inline-flex justify-center">
-                        <MoEIcon
-                          bars={h.marks as 1 | 2 | 3}
-                          color={MOE_COLORS[h.marks as 1 | 2 | 3]}
-                        />
-                      </span>
-                    </TableCell>
-                    {hasProgress ? (
-                      <TableCell className="text-right tabular-nums">
-                        {/* The mod's own figure, and the reason this row may
-                            lead: the pill says where it comes from and how to
-                            get one. */}
-                        {h.mark_percent != null ? (
-                          <Link
-                            href={ROUTES.MODS}
-                            title={t("mod-pill")}
-                            className="inline-flex items-center gap-1.5 font-semibold hover:underline"
-                          >
-                            <PuzzlePieceIcon
-                              weight="fill"
-                              className="size-3.5 text-primary"
-                            />
-                            {num(PROGRESS).format(h.mark_percent)}%
-                          </Link>
-                        ) : null}
-                      </TableCell>
-                    ) : null}
-                    <TableCell
-                      className="text-right font-semibold tabular-nums"
-                      title={
-                        h.mark_observed
-                          ? undefined
-                          : t("marked-unobserved", { battles: h.marked_by })
-                      }
-                    >
-                      {/* Already there when we first saw the vehicle: the
-                          figure is when we started looking, said as a bound. */}
-                      {h.mark_observed
-                        ? num(INT).format(h.marked_by)
-                        : `≤ ${num(INT).format(h.marked_by)}`}
-                    </TableCell>
-                    <TableCell
-                      className={cn(
-                        styles.hiddenColumn,
-                        "text-right tabular-nums text-muted-foreground",
-                      )}
-                    >
-                      {num(INT).format(h.battles)}
-                    </TableCell>
-                    <TableCell className="hidden text-right tabular-nums text-muted-foreground md:table-cell">
-                      {num(INT).format(h.avg_damage)}
-                    </TableCell>
-                    <TableCell className="hidden text-right tabular-nums text-muted-foreground lg:table-cell">
-                      {num(INT).format(h.avg_assist)}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {num(INT).format(combined(h))}
-                    </TableCell>
-                    <TableCell
-                      className={cn(
-                        "hidden text-right tabular-nums md:table-cell",
-                        RATING_COLOR_CLASS[winrateColor(h.winrate / 100)],
-                      )}
-                    >
-                      {num(PCT).format(h.winrate)}%
-                    </TableCell>
-                    {ratings.map((m) => {
-                      const value = h[m];
-                      return (
-                        <TableCell
-                          key={m}
-                          data-rating-wn-col={m}
-                          className={cn(
-                            "hidden pr-4 text-right font-semibold tabular-nums sm:table-cell",
-                            value != null && RATING_COLOR[m](value),
-                          )}
-                        >
-                          {value != null ? num(INT).format(value) : null}
-                        </TableCell>
-                      );
-                    })}
-                  </TableRow>
+                  <MarkHolderRow
+                    key={h.account_id}
+                    holder={h}
+                    region={region}
+                    slug={slug}
+                    hasProgress={hasProgress}
+                    ratings={ratings}
+                    highlight={h.account_id === own}
+                  />
                 ))}
               </TableBody>
             </Table>
           )}
           {pager.total > PAGE_SIZE ? <TablePager pager={pager} /> : null}
+          {position && !ownInView && (
+            <MarkHoldersOwnRow
+              region={region}
+              slug={slug}
+              tankName={tankName}
+              hasProgress={hasProgress}
+              ratings={ratings}
+              position={position}
+              onJump={onJump}
+            />
+          )}
         </PanelContent>
       </Panel>
     </>

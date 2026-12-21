@@ -35,6 +35,7 @@ async function TankPerformancesPage({
     <Performances
       locale={locale}
       region={region}
+      slug={detail.slug}
       tankId={detail.tankId}
       meta={detail.meta}
       serverStats={detail.serverStats}

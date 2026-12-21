@@ -2,8 +2,6 @@ import { numberFormat } from "@/lib/format";
 import { getTranslation } from "@/lib/translations.server";
 import { Interpolate } from "@/components/interpolate";
 import {
-  RATING_METRIC_LABEL,
-  WN_RATING_METRICS,
   type VehicleMeta,
   RATING_COLOR_CLASS,
   winrateColor,
@@ -19,7 +17,7 @@ import type {
 import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-select";
 import { RatingFallbackNote } from "@/components/rating-fallback-note";
 import { RatingFallbackReason } from "@/components/rating-fallback-reason";
-import { TankTopPlayers } from "./top-players";
+import { TankTopPlayersBoards } from "./top-players/board";
 import {
   Panel,
   PanelContent,
@@ -46,6 +44,7 @@ const PCT_FORMAT = {
  */
 export async function PerformanceFigures({
   region,
+  slug,
   meta,
   serverStats,
   topByMetric,
@@ -53,6 +52,8 @@ export async function PerformanceFigures({
   locale,
 }: {
   region: Region;
+  /** The vehicle, for the reader's own row under its top players. */
+  slug: string;
   meta: VehicleMeta;
   serverStats: TankServerStats | null;
   topByMetric: TopTankPlayersByMetric;
@@ -248,17 +249,14 @@ export async function PerformanceFigures({
               className="mt-1"
             />
           </div>
-          {WN_RATING_METRICS.map((m) => (
-            <div key={m} data-rating-wn-col={m}>
-              <TankTopPlayers
-                players={topByMetric[m]}
-                metric={m}
-                metricLabel={RATING_METRIC_LABEL[m]}
-                region={region}
-                twinNames={twinNames}
-              />
-            </div>
-          ))}
+          <TankTopPlayersBoards
+            region={region}
+            slug={slug}
+            tankName={meta.name}
+            topByMetric={topByMetric}
+            twinNames={twinNames}
+            floating={!twinNames}
+          />
         </PanelContent>
       </Panel>
 

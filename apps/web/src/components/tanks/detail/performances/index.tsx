@@ -38,6 +38,7 @@ const PCT_FORMAT = {
  * first two across them. */
 export async function Performances({
   region,
+  slug,
   tankId,
   meta,
   serverStats,
@@ -49,6 +50,7 @@ export async function Performances({
   locale,
 }: {
   region: Region;
+  slug: string;
   tankId: number;
   meta: VehicleMeta;
   serverStats: TankServerStats | null;
@@ -68,6 +70,7 @@ export async function Performances({
   const figures = (
     <PerformanceFigures
       region={region}
+      slug={slug}
       meta={meta}
       serverStats={serverStats}
       topByMetric={topByMetric}
@@ -93,6 +96,7 @@ export async function Performances({
             combined={
               <PerformanceFigures
                 region={region}
+                slug={slug}
                 // Named for every vehicle it counts, so a heading over 24,836
                 // players does not read as the 3 of the page's own.
                 meta={{

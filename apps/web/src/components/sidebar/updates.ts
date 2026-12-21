@@ -21,8 +21,8 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   calendar: "2026-11-26",
   "all-maps": "2026-11-27",
   "map-changes": "2026-11-26",
-  "tank-performances": "2026-11-22",
-  "tank-moe": "2026-12-01",
+  "tank-performances": "2026-12-21",
+  "tank-moe": "2026-12-21",
   coverage: "2026-11-26",
   support: "2026-12-11",
   // Move both to the day they ship: the badge counts its fifteen days from here.

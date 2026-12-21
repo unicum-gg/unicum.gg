@@ -144,7 +144,9 @@ export function OwnRow({
     >
       <div className="bg-brand/12">
         <Table
-          className={cn(tableClassName, widths && "table-fixed")}
+          // No top margin whatever the board's class gives its own table: here
+          // it would be a band of tint between the shadow and the row.
+          className={cn(tableClassName, "mt-0!", widths && "table-fixed")}
           style={widths ? { width: widths.total } : undefined}
         >
           {widths ? (
@@ -259,7 +261,9 @@ export function OwnRankSummary({
             share: numberFormat(locale, {
               style: "percent",
               maximumFractionDigits: share != null && share < 0.01 ? 2 : 1,
-            }).format(share ?? 0),
+              // Never "top 0%": a place inside the best hundredth of a
+              // percent reads as that, the smallest share the format prints.
+            }).format(Math.max(share ?? 0, 0.0001)),
           }))}
     </span>
   );

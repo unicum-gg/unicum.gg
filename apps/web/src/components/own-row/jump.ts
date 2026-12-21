@@ -10,10 +10,17 @@ import { sharedParamStore } from "@/lib/url-param-store";
  */
 const FIND_TIMEOUT_MS = 15000;
 
-/** The reader's row on the board itself, never the floating copy of it. */
+/**
+ * The reader's row on the board itself, never the floating copy of it, and
+ * never one the page holds but does not show: a board drawn once per rating
+ * metric (the vehicle's top players) highlights the reader in all three, and
+ * only the picked one is displayed.
+ */
 export function findOwnRow(): HTMLElement | null {
   for (const el of document.querySelectorAll<HTMLElement>("tr[data-own]")) {
-    if (!el.closest("[data-own-floating]")) return el;
+    if (el.closest("[data-own-floating]")) continue;
+    if (el.getClientRects().length === 0) continue;
+    return el;
   }
   return null;
 }

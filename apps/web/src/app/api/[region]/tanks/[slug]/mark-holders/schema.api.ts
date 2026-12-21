@@ -4,7 +4,7 @@ import { z } from "zod";
 
 // Named after the endpoint, never `row`: the generator resolves local consts by
 // name across files, so a shared name would point this endpoint at another's.
-const tankMarkHolder = z.object({
+export const tankMarkHolder = z.object({
   rank: z.number().meta({
     description: "Place in the vehicle's ranking, from 1, across the levels: every listed three-mark holder ranks above every two-mark one, and the ones running the unicum.gg mod lead them.",
   }),

@@ -1899,6 +1899,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/tanks/{slug}/mark-holders/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My place among a tank's mark holders
+         * @description The signed-in player's row among the holders of Marks of Excellence on one vehicle, at their place however deep, ties sharing a place: inside the listed 500 it is the list's own place, past it the holders with more marks or the same marks in fewer battles, plus one. A player holding no mark we have read on it gets their battles on the vehicle instead. The subject is the session. Signed out, or signed in on another server, answers with no position rather than an error. 404 if the region's catalogue has no vehicle with this slug.
+         */
+        get: operations["get-{region}-tanks-{slug}-mark-holders-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/tanks/{slug}/rate": {
         parameters: {
             query?: never;
@@ -1991,6 +2011,26 @@ export interface paths {
          * @description The vehicles that play most like this one, best match first. Similarity is the distance between where each vehicle stands among the vehicles of its own tier, read on six aspects (firepower, gun handling, mobility, survivability, concealment, and how the server actually plays it), so a tier VIII and a tier X can be compared. Answers come from within one tier of this vehicle, and from the live game only. 404 if the region's catalogue has no vehicle with this slug.
          */
         get: operations["get-{region}-tanks-{slug}-similar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/tanks/{slug}/top-players/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My record on a tank
+         * @description The signed-in player's career on one vehicle, read live from their newest snapshot of it, and their place on its top players board under each rating when they are in it. The board keeps its top 30 per rating and is recomputed nightly, so a place further down is reported as null rather than estimated. The subject is the session. Signed out, or signed in on another server, answers with no record rather than an error. 404 if the region's catalogue has no vehicle with this slug.
+         */
+        get: operations["get-{region}-tanks-{slug}-top-players-me"];
         put?: never;
         post?: never;
         delete?: never;
@@ -9401,6 +9441,21 @@ export interface components {
             holders: components["schemas"]["tankMarkHolder"][];
             counts: components["schemas"]["tankMarkHolderCounts"];
         };
+        TankMarkHoldersMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it. */
+            rank: number | null;
+            /** @description How many rows that board ranks. */
+            ranked: number;
+            /** @description The signed-in player as a row of the holders list, at their place in it however deep. Null when signed out, on another server, or holding no mark we have read on this vehicle. */
+            holder: components["schemas"]["tankMarkHolder"] | null;
+            /** @description Whether that place is one of the listed holders. */
+            listed: boolean;
+            /** @description Battles on this vehicle when the player holds no mark on it, null otherwise or when they never drove it. */
+            battles: number | null;
+        };
         /** @description Where the account's own combined damage sits against the region's three Marks of Excellence bars on each vehicle: `combined` over `markN` is how much of that mark's bar the player's average covers, and 1 or more means it already clears it. A vehicle's entry is absent (null in every column) where no honest reading exists: below tier 5 (the game awards no marks there), under 25 battles on the vehicle, or when the region has no usable bars for it. This is an average against a published bar, never the game's own rolling-window progress, which is `moePercent`. The whole object is null when no vehicle in the garage has a comparison. */
         TankMarkReachColumns: {
             combined: (number | null)[] | null;
@@ -9834,6 +9889,51 @@ export interface components {
                 premium: boolean;
                 count: number;
             }[];
+        };
+        tankTopPlayersMeRanks: {
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+        };
+        tankTopPlayersMeRecord: {
+            account_id: number;
+            nickname: string;
+            clan_tag: string | null;
+            clan_color: string | null;
+            /** @description Battles on this vehicle. */
+            battles: number;
+            /** @description Damage dealt per battle. */
+            avg_damage: number;
+            /** @description Spotting and tracking assistance per battle. */
+            avg_assist: number;
+            /** @description Win rate on this vehicle, 0-100. */
+            winrate: number;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            /** @description Marks of Excellence on the gun, as last read. */
+            marks: number | null;
+            is_verified?: boolean;
+            is_supporter?: boolean;
+            twitch_login?: string | null;
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+        };
+        TankTopPlayersMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's career on this vehicle, read from their newest snapshot of it, rated with the site's formulas. Null when signed out, on another server, or not tracked. */
+            player: components["schemas"]["tankTopPlayersMeRecord"] | null;
+            /** @description Their place on the vehicle's top players board under each rating, null where they are not in its top board_size. The board is recomputed nightly. */
+            ranks: components["schemas"]["tankTopPlayersMeRanks"];
+            /** @description Players ranked on the vehicle, every one of them over min_battles. */
+            ranked: number;
+            /** @description Battles on the vehicle a player needs to be ranked on it. */
+            min_battles: number;
+            /** @description Places the board keeps per rating. */
+            board_size: number;
         };
         tankVideo: {
             id: number;
@@ -13306,6 +13406,34 @@ export interface operations {
             };
         };
     };
+    "get-{region}-tanks-{slug}-mark-holders-me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+                /**
+                 * @description Tank slug (e.g. is-7).
+                 * @example is-7
+                 */
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TankMarkHoldersMeResponse"];
+                };
+            };
+        };
+    };
     "post-{region}-tanks-{slug}-rate": {
         parameters: {
             query?: never;
@@ -13449,6 +13577,34 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SimilarTanks"];
+                };
+            };
+        };
+    };
+    "get-{region}-tanks-{slug}-top-players-me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+                /**
+                 * @description Tank slug (e.g. is-7).
+                 * @example is-7
+                 */
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TankTopPlayersMeResponse"];
                 };
             };
         };

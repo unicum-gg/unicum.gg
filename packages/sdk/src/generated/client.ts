@@ -463,6 +463,15 @@ class TankClient {
     );
   }
 
+  /** My place among a tank's mark holders */
+  markHoldersMe() {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/tanks/{slug}/mark-holders/me", path),
+      () => this.api.GET("/{region}/tanks/{slug}/mark-holders/me", { params: { path } }),
+    );
+  }
+
   /** Withdraw my rating */
   rateWithdraw() {
     const path = { region: this.region as ServedRegion, slug: this.slug };
@@ -478,6 +487,15 @@ class TankClient {
     return handle(
       buildUrl(this.baseUrl, "/{region}/tanks/{slug}/ratings/me", path),
       () => this.api.GET("/{region}/tanks/{slug}/ratings/me", { params: { path } }),
+    );
+  }
+
+  /** My record on a tank */
+  topPlayersMe() {
+    const path = { region: this.region as ServedRegion, slug: this.slug };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/tanks/{slug}/top-players/me", path),
+      () => this.api.GET("/{region}/tanks/{slug}/top-players/me", { params: { path } }),
     );
   }
 }
