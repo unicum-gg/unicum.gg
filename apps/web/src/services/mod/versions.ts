@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache";
+import { MOD_RELEASE_CACHE_SECONDS } from "@unicum.gg/shared";
 import APP from "@/constants/app";
 import { isModKey, MODS, ModKey, PACK_HUB_ID, type ModEntry } from "./catalog";
 
@@ -111,14 +112,12 @@ function hubState(version: string | null | undefined): ModHubState {
   return { listed: version !== null, version: version ?? null };
 }
 
-async function readVersions(): Promise<ModVersions> {
-  const [release, hub, ...mods] = await Promise.all([
-    readLatest(),
+async function readHubs(): Promise<Pick<ModVersions, "hub" | "mods">> {
+  const [hub, ...mods] = await Promise.all([
     readHubPage(PACK_HUB_ID),
     ...MODS.map((mod) => readHubPage(mod.hub)),
   ]);
   return {
-    ...release,
     hub: hub ?? null,
     mods: Object.fromEntries(MODS.map((mod, index) => [mod.key, hubState(mods[index])])) as Record<
       ModKey,
@@ -128,14 +127,31 @@ async function readVersions(): Promise<ModVersions> {
 }
 
 /**
- * Cached for an hour, because neither number moves faster than a release and
- * one of the two endpoints is somebody else's. A page view must not turn into
- * a call to GitHub and to the hub.
+ * The newest release, held for `MOD_RELEASE_CACHE_SECONDS` rather than the
+ * hub's hour, because it is what the Discord announcement sends players here
+ * for (see that constant). Five minutes is twelve GitHub calls an hour at most,
+ * shared through the cache handler, against the 60 an hour the host allows per
+ * IP and the four the worker's announcer spends.
  */
-export const getModVersions = unstable_cache(readVersions, ["mod-versions", "per-mod-archives"], {
+const getLatestRelease = unstable_cache(readLatest, ["mod-versions", "latest-release"], {
+  revalidate: MOD_RELEASE_CACHE_SECONDS,
+  tags: ["mod-versions"],
+});
+
+/**
+ * The hub pages, cached for an hour: a version reaches the hub only once
+ * Wargaming has reviewed it, which is days rather than minutes, and the
+ * endpoint is somebody else's. A page view must not turn into a call to it.
+ */
+const getHubVersions = unstable_cache(readHubs, ["mod-versions", "hub-pages"], {
   revalidate: 3600,
   tags: ["mod-versions"],
 });
+
+export async function getModVersions(): Promise<ModVersions> {
+  const [release, hubs] = await Promise.all([getLatestRelease(), getHubVersions()]);
+  return { ...release, ...hubs };
+}
 
 /**
  * Where a download button points, given the zip the release listed.

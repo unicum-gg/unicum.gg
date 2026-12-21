@@ -1,4 +1,4 @@
-import { ChangelogProduct, env } from "@unicum.gg/shared";
+import { ChangelogProduct, env, MOD_RELEASE_SETTLE_MS } from "@unicum.gg/shared";
 import { discordBotEnabled } from "@unicum.gg/core/discord";
 import {
   type Announcement,
@@ -98,7 +98,25 @@ export async function publishModChangelog(
   }
 
   const newest = releases.at(-1)!;
-  const pending = releasesAfter(releases, state?.ref ?? null);
+  const after = releasesAfter(releases, state?.ref ?? null);
+  // A release younger than the site's caches is held for a later tick, because
+  // the card's Download button opens `/mods` and that page would still hand out
+  // the previous version (see `MOD_RELEASE_SETTLE_MS`). The list is oldest
+  // first, so what is kept is a prefix, and the marker never jumps a release
+  // that has not gone out. A dry run previews everything, held or not.
+  const settledBy = Date.now() - MOD_RELEASE_SETTLE_MS;
+  const pending =
+    after && !options.dryRun
+      ? after.filter((release) => release.publishedAt.getTime() <= settledBy)
+      : after;
+  if (after && pending && pending.length < after.length) {
+    console.log(
+      `[mod-changelog] holding ${after
+        .slice(pending.length)
+        .map((release) => release.version)
+        .join(", ")} until /mods offers it`,
+    );
+  }
 
   // No marker, or one naming a tag that is gone. Record where we are and say
   // nothing: the first run of this feature would otherwise announce four

@@ -355,8 +355,12 @@ async function ModPage({
 
 // Prerendered and refreshed in the background: the usage panel reads live
 // figures through the SDK, and without a window the page would hold the ones
-// from the build until the next deploy.
+// from the build until the next deploy. Five minutes rather than an hour
+// because the Discord announcement of a release links here, and must not land
+// on the previous version: keep equal to `MOD_PAGES_REVALIDATE_SECONDS`
+// (`@unicum.gg/shared`), which the announcer waits out. A literal because Next
+// reads segment config statically.
 export const dynamic = "force-static";
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export default withDictionaries("[locale]/(site)/mods", ModPage);

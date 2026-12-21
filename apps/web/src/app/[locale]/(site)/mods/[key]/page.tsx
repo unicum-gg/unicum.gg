@@ -221,9 +221,11 @@ async function ModDetailPage({ params }: { params: Params }) {
   );
 }
 
-// Rendered on first request and held for an hour, like the catalogue: whether
-// a mod is offered at all follows its hub page, which is read hourly.
+// Rendered on first request and held for five minutes, like the catalogue:
+// its download is the newest release's own archive, which the Discord
+// announcement sends players to. Keep equal to `MOD_PAGES_REVALIDATE_SECONDS`
+// (`@unicum.gg/shared`); a literal because Next reads segment config statically.
 export const dynamic = "force-static";
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export default withDictionaries("[locale]/(site)/mods/[key]", ModDetailPage);
