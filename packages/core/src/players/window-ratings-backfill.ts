@@ -69,6 +69,7 @@ export async function recomputeWindowFigures(
         p.id,
         tankSnapshotsToTankStats(snapshots),
         ctx,
+        p.lastBattleAt,
       );
       await writeTierWindowRatings(region, Number(p.accountId), windows);
       // Only while the row is still the one read: an account that played

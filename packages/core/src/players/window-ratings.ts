@@ -96,15 +96,27 @@ export function rateTanks(recent: TankStats[], ctx: RatingContext): WindowRating
  * their first fetch. A tank with neither was first played inside the window and
  * all of its battles count. The old rule fell through to each tank's own oldest
  * row, which dropped those battles from the boards and the clan columns.
+ *
+ * `lastBattleAt` is Wargaming's `last_battle_time` for the account: a window
+ * that opens after it is empty without asking the snapshots.
  */
 async function windowDiff(
   region: Region,
   playerId: number,
   tanks: TankStats[],
   windowMs: number,
+  lastBattleAt: Date | null,
 ): Promise<TankStats[]> {
   const tankSnapshots = tankSnapshotsByRegion[region];
   const cutoff = new Date(Date.now() - windowMs);
+  // An account whose last battle is older than the window fought nothing in
+  // it, whatever the snapshots say. The diff alone cannot know that: a vehicle
+  // row stamped after the account's last player snapshot (a later fetch that
+  // found the same battles) becomes the baseline only once it is older than the
+  // cutoff, so for a while the battles before it read as inside the window, and
+  // the hourly refresh, which is triggered by player snapshots, never comes back
+  // to correct it.
+  if (lastBattleAt && lastBattleAt < cutoff) return [];
   const rows = await db
     .selectDistinctOn([tankSnapshots.tankId], {
       tankId: tankSnapshots.tankId,
@@ -192,9 +204,12 @@ export async function computeWindowRatings(
   playerId: number,
   tanks: TankStats[],
   ctx: RatingContext,
+  lastBattleAt: Date | null,
 ): Promise<Record<RecentWindow, WindowRatings>> {
   const diffs = await Promise.all(
-    RECENT_WINDOWS.map((w) => windowDiff(region, playerId, tanks, WINDOW_MS[w])),
+    RECENT_WINDOWS.map((w) =>
+      windowDiff(region, playerId, tanks, WINDOW_MS[w], lastBattleAt),
+    ),
   );
   const out = {} as Record<RecentWindow, WindowRatings>;
   RECENT_WINDOWS.forEach((window, i) => {

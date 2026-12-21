@@ -887,12 +887,13 @@ async function updatePlayerRatings(
   // Recent-window ratings for each leaderboard period (24h / 7d / 30d), over
   // every battle (the columns below, read by the profile and the clan pages)
   // and over each tier floor's share of them (the recent leaderboards).
-  const windows = await computeWindowRatings(region, playerId, tanks, {
-    encyclopedia,
-    wn8Expected,
-    wnxExpected,
-    wn8Fallback,
-  });
+  const windows = await computeWindowRatings(
+    region,
+    playerId,
+    tanks,
+    { encyclopedia, wn8Expected, wnxExpected, wn8Fallback },
+    new Date(info.last_battle_time * 1000),
+  );
 
   await db
     .update(players)
