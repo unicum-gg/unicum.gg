@@ -13,9 +13,11 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useSWRConfig } from "swr";
+import type { NameStyle } from "@unicum.gg/shared";
 import { REGION_LABEL } from "@unicum.gg/wargaming";
 import Link from "@/components/link";
 import { ClanTag } from "@/components/entity/clan-tag";
+import { StyledText } from "@/components/entity/name-style";
 import { LoginModal } from "@/components/login-modal";
 import { SettingsDialog } from "@/components/account/settings-dialog";
 import { Dialog } from "@/components/ui/dialog";
@@ -131,6 +133,12 @@ export function AccountMenu({
   const current = accounts?.find((a) => a.userId === active.user.id);
   const others = accounts?.filter((a) => a.userId !== active.user.id) ?? [];
   const clan = current?.clan ?? null;
+  // The reader's own name in the style they picked, as the rest of the site
+  // draws it: only while their support runs, which is when it is shown to
+  // anybody else. Read from the account entry rather than the public
+  // supporters list, so an anonymous supporter sees it too, and a style saved
+  // in the settings lands here at once (the dialog writes that entry).
+  const style = account?.supporter ? (account.nameStyle ?? null) : null;
 
   const router = useRouter();
   const { mutate } = useSWRConfig();
@@ -179,7 +187,7 @@ export function AccountMenu({
               className="size-5 shrink-0 text-fd-muted-foreground"
               aria-hidden
             />
-            <AccountName nickname={active.user.name} clan={clan} />
+            <AccountName nickname={active.user.name} clan={clan} style={style} />
             {wg && (
               <span className="ml-auto shrink-0 text-xs text-fd-muted-foreground">
                 {REGION_LABEL[wg.region]}
@@ -195,9 +203,11 @@ export function AccountMenu({
           </DropdownMenuTrigger>
         ) : (
           <DropdownMenuTrigger className="group flex min-w-0 cursor-pointer items-baseline gap-1 text-fd-foreground focus-visible:outline-none">
-            <span className="truncate font-medium tabular-nums">
-              {active.user.name}
-            </span>
+            <StyledText
+              text={active.user.name}
+              style={style}
+              className="truncate font-medium tabular-nums"
+            />
             {clan && (
               <span className="shrink-0 tabular-nums">
                 <ClanTag tag={clan.tag} color={clan.color} />
@@ -227,6 +237,7 @@ export function AccountMenu({
               <AccountLabel
                 nickname={active.user.name}
                 clan={clan}
+                style={style}
                 region={wg?.region ?? null}
               />
               <DropdownMenuSeparator />
@@ -313,13 +324,20 @@ export function AccountMenu({
 function AccountName({
   nickname,
   clan,
+  style = null,
 }: {
   nickname: string;
   clan: DeviceAccount["clan"];
+  /** The style the name is drawn in, the active account's alone. */
+  style?: NameStyle | null;
 }) {
   return (
     <span className="flex min-w-0 items-baseline gap-1">
-      <span className="truncate font-medium tabular-nums">{nickname}</span>
+      <StyledText
+        text={nickname}
+        style={style}
+        className="truncate font-medium tabular-nums"
+      />
       {clan && (
         <span className="shrink-0 tabular-nums">
           <ClanTag tag={clan.tag} color={clan.color} />
@@ -333,14 +351,16 @@ function AccountLabel({
   nickname,
   clan,
   region,
+  style,
 }: {
   nickname: string;
   clan: DeviceAccount["clan"];
   region: DeviceAccount["region"];
+  style: NameStyle | null;
 }) {
   return (
     <div className="flex items-baseline justify-between gap-4 px-1.5 py-1 text-sm">
-      <AccountName nickname={nickname} clan={clan} />
+      <AccountName nickname={nickname} clan={clan} style={style} />
       {region && (
         <span className="text-xs text-muted-foreground">
           {REGION_LABEL[region]}
