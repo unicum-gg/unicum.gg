@@ -1,4 +1,4 @@
-import { and, asc, gte, isNull, lte, sql } from "drizzle-orm";
+import { and, asc, gte, isNull, sql } from "drizzle-orm";
 import type { APIEmbedField } from "discord-api-types/v10";
 import {
   APP_IDENTITY,
@@ -256,14 +256,21 @@ export async function publishMarkRecords({
   }
   // The whole batch is stamped, the records naming no vehicle we know
   // included: they will never be postable, and left pending they would be
-  // read again every tick. Bounded by the newest one read, so a record the
-  // tick queued while this was posting waits for the next card.
-  const newest = pending[pending.length - 1].detectedAt;
+  // read again every tick. By key rather than by `detected_at`, which
+  // Postgres holds to the microsecond and a JS Date only to the millisecond:
+  // bounded by the date, the newest row of the batch matched nothing and the
+  // card went out again on the next tick.
   await db
     .update(markRecords)
     .set({ announcedAt: new Date(), messageId })
     .where(
-      and(isNull(markRecords.announcedAt), lte(markRecords.detectedAt, newest)),
+      and(
+        isNull(markRecords.announcedAt),
+        sql`(${markRecords.region}, ${markRecords.tankId}, ${markRecords.accountId}) IN (${sql.join(
+          pending.map((r) => sql`(${r.region}, ${r.tankId}, ${r.accountId})`),
+          sql`, `,
+        )})`,
+      ),
     );
   return {
     outcome: MarkRecordsOutcome.Announced,
