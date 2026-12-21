@@ -1,0 +1,9 @@
+{
+  "signed-out": "Dove si trova il tuo clan in questa classifica? Accedi per vedere qui la sua riga.",
+  "clanless": "Non fai parte di un clan, quindi non c’è nessun tuo clan da posizionare in questa classifica.",
+  "not-on-board": "Il tuo clan non è in questa classifica: classifica i clan con almeno 50 membri, tutti classificati.",
+  "not-on-language-board": "Il tuo clan non è in questa classifica: classifica i clan che dichiarano {language} con almeno 25 membri.",
+  "not-on-stronghold-board": "Il tuo clan non è in questa classifica: non ha giocato un numero sufficiente di battaglie in questa modalità durante questa finestra.",
+  "not-on-onslaught-board": "Il tuo clan non ha giocatori nelle classifiche di questa stagione di Aggressione.",
+  "not-on-maneuvers-board": "Il tuo clan non occupa alcun posto nella classifica dei clan di questa edizione: classifica i clan che vi hanno guadagnati Punti fama."
+}

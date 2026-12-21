@@ -1,0 +1,9 @@
+{
+  "signed-out": "Saan ang ranggo ng iyong klano sa talahanayan ng ranggo na ito? Mag-sign in para makita ang hanay nito rito.",
+  "clanless": "Wala ka sa isang klano, kaya walang klano na iyo na maaaring ilagay sa talahanayan ng ranggo na ito.",
+  "not-on-board": "Wala ang iyong klano sa talahanayan ng ranggo na ito: nagraranggo ito ng mga clan na may 50 o higit pang mga miyembro, na lahat ay namarkahan.",
+  "not-on-language-board": "Wala ang iyong klano sa talahanayan ng ranggo na ito: nagraranggo ito ng mga clan na nagdedeklara ng {language} na may 25 o higit pang mga miyembro.",
+  "not-on-stronghold-board": "Wala ang iyong klano sa talahanayan ng ranggo na ito: hindi ito nakapaglaro ng sapat na mga labanan sa mode na ito sa window na ito.",
+  "not-on-onslaught-board": "Walang manlalaro ang iyong klano sa ranggo ng Sugod ngayong season.",
+  "not-on-maneuvers-board": "Walang lugar ang iyong klano sa talahanayan ng ranggo ng mga clan sa edisyong ito: nagraranggo ito ng mga clan na kumita ng Mga puntos ng katanyagan rito."
+}

@@ -1,0 +1,9 @@
+{
+  "signed-out": "Gdzie Twój klan zajmuje miejsce w tej tabeli? Zaloguj się, aby zobaczyć tutaj jego wiersz.",
+  "clanless": "Nie jesteś w klanie, więc nie ma tu Twojego klanu do umieszczenia w tej tabeli.",
+  "not-on-board": "Twój klan nie jest w tej tabeli: rangi klany mające 50 członków lub więcej, a każdy z nich jest oceniany.",
+  "not-on-language-board": "Twój klan nie jest w tej tabeli: rangi klany deklarujące język {language}, mające 25 członków lub więcej.",
+  "not-on-stronghold-board": "Twój klan nie jest w tej tabeli: nie rozegrał wystarczającej liczby bitew w tym trybie w tym oknie.",
+  "not-on-onslaught-board": "Twój klan nie ma gracza w klasyfikacji Natarcia w tym sezonie.",
+  "not-on-maneuvers-board": "Twój klan nie zajmuje miejsca w tabeli klanów tej edycji: rangi klany, które zdobyły w niej Punkty sławy."
+}

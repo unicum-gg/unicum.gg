@@ -1,0 +1,6 @@
+{
+  "untracked": "Tiliäsi ei ole vielä luettu. Avaa profiilisi kerran, niin sijoituksesi näytetään täällä.",
+  "unranked": "Ei vielä rankattu: {battles} taistelua tulostaulukon vaatimasta {min} taistelusta",
+  "unranked-window": "Et ole vielä tällä tulostaulukolla: se sijoittaa pelaajat, joilla on vähintään {min} taistelua tasolla {tier} tai sitä korkeammalla tämän ikkunan aikana.",
+  "not-on-language-board": "Et ole tällä tulostaulukolla: se sijoittaa vahvimmat pelaajat sen perusteella, että heidän oletetaan puhuvan kieltä {language}, heidän pelaamiensa klaanien perusteella."
+}

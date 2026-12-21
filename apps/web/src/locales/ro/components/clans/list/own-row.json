@@ -1,0 +1,9 @@
+{
+  "signed-out": "Unde se situează clanul tău în acest clasament? Conectează-te pentru a-i vedea rândul aici.",
+  "clanless": "Nu faci parte dintr-un clan, așa că nu există niciun clan al tău care să poată fi plasat în acest clasament.",
+  "not-on-board": "Clanul tău nu se află în acest clasament. Acesta clasifică clanurile cu cel puțin 50 de membri, toți fiind clasați.",
+  "not-on-language-board": "Clanul tău nu se află în acest clasament. Acesta clasifică clanurile care declară {language} și au cel puțin 25 de membri.",
+  "not-on-stronghold-board": "Clanul tău nu se află în acest clasament. Nu a jucat suficiente bătălii în acest mod în această fereastră.",
+  "not-on-onslaught-board": "Clanul tău nu are niciun jucător în clasamentele Violenței din acest sezon.",
+  "not-on-maneuvers-board": "Clanul tău nu ocupă niciun loc în clasamentul clanurilor din această ediție. Acesta clasifică clanurile care au câștigat Puncte de faimă în cadrul ei."
+}

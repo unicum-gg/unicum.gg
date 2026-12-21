@@ -1,0 +1,9 @@
+{
+  "signed-out": "Jaké je umístění vašeho klanu v tomto žebříčku? Přihlaste se a zobrazte zde jeho řádek.",
+  "clanless": "Nejste v klanu, takže v tomto žebříčku není žádný váš klan k umístění.",
+  "not-on-board": "Váš klan není v tomto žebříčku. Jsou v něm klany s 50 nebo více členy, z nichž všichni jsou hodnocení.",
+  "not-on-language-board": "Váš klan není v tomto žebříčku. Jsou v něm klany uvádějící jazyk {language} s 25 nebo více členy.",
+  "not-on-stronghold-board": "Váš klan není v tomto žebříčku. Během tohoto okna neodehrál v tomto režimu dostatek bitev.",
+  "not-on-onslaught-board": "Váš klan nemá v pořadí této sezóny Náporu žádného hráče.",
+  "not-on-maneuvers-board": "Váš klan nemá v této edici žebříčku klanů žádné umístění. Jsou v něm klany, které v ní získaly Body slávy."
+}

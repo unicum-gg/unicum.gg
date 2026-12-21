@@ -1,0 +1,9 @@
+{
+  "signed-out": "Kde sa váš klan nachádza na tejto lestvici? Prihláste sa a zobrazte tu jeho riadok.",
+  "clanless": "Nie ste v klane, takže na tejto lestvici nie je čo umiestniť.",
+  "not-on-board": "Váš klan nie je na tejto lestvici: sú na nej klany s 50 alebo viac členmi, pričom všetci sú hodnotení.",
+  "not-on-language-board": "Váš klan nie je na tejto lestvici: sú na nej klany, ktoré uvádzajú {language} a majú aspoň 25 členov.",
+  "not-on-stronghold-board": "Váš klan nie je na tejto lestvici: v tomto režime počas tohto okna neodohral dostatok bitiek.",
+  "not-on-onslaught-board": "Váš klan nemá hráča v poradí Ofenzívy pre túto sezónu.",
+  "not-on-maneuvers-board": "Váš klan nemá miesto na klanovej lestvici tejto edície: sú na nej klany, ktoré v nej získali Body slávy."
+}

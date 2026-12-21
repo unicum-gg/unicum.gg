@@ -1,0 +1,8 @@
+{
+  "signed-out": "Quelle est votre place sur ce classement ? Se connecter pour voir votre propre ligne ici.",
+  "sign-in": "Se connecter avec Wargaming",
+  "other-region": "Votre compte joue sur {region}, il est donc classé sur le classement de ce serveur.",
+  "see-there": "Voir votre place là-bas",
+  "ranked": "{rank} sur {ranked} · parmi les {share} meilleurs",
+  "jump": "Accéder à votre ligne sur ce classement"
+}

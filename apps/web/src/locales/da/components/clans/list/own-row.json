@@ -1,0 +1,9 @@
+{
+  "signed-out": "Hvilken placering har din klan på denne rangliste? Tegn ind for at se dens række her.",
+  "clanless": "Du er ikke med i en klan, så der er ingen klan fra dig at placere på denne rangliste.",
+  "not-on-board": "Din klan er ikke på denne rangliste: Den rangerer klaner med 50 medlemmer eller flere, som alle er bedømt.",
+  "not-on-language-board": "Din klan er ikke på denne rangliste: Den rangerer klaner, der angiver {language}, med 25 medlemmer eller flere.",
+  "not-on-stronghold-board": "Din klan er ikke på denne rangliste: Den har ikke spillet nok kampe i denne spiltilstand i dette vindue.",
+  "not-on-onslaught-board": "Din klan har ingen spiller i denne sæsons Onslaught-placeringer.",
+  "not-on-maneuvers-board": "Din klan har ingen placering på denne udgaves klanrangliste: Den rangerer klaner, der optjente Berømmelsespoint i den."
+}

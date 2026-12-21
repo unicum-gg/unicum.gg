@@ -1,0 +1,6 @@
+{
+  "untracked": "La lecture de votre compte n’a pas encore été effectuée : ouvrez votre profil une fois et votre record avec ce char s’affichera ici.",
+  "not-played": "Vous n’avez pas encore joué avec {tank}.",
+  "under-floor": "{battles} batailles, classé à partir de {min}",
+  "off-board": "En dehors du top {size}"
+}

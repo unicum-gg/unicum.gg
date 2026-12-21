@@ -1,0 +1,6 @@
+{
+  "untracked": "Váš účet sme ešte nečítali. Raz otvorte svoj profil a vaše miesto sa zobrazí tu.",
+  "unranked": "Zatiaľ bez uvrstitev: {battles} z {min} bitiek, ktoré lestvica vyžaduje",
+  "unranked-window": "Zatiaľ nie ste na tejto lestvici: sú na nej hráči s {min} bitkami na úrovni {tier} a vyššej počas tohto okna.",
+  "not-on-language-board": "Nie ste na tejto lestvici: sú na nej najsilnejší hráči, o ktorých podľa klanov, v ktorých hrali, usudzujeme, že hovoria po {language}."
+}

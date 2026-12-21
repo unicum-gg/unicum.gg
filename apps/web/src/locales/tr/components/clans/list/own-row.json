@@ -1,0 +1,9 @@
+{
+  "signed-out": "Klanınızın bu tablodaki yeri nedir? Kendi satırınızı burada görmek için oturum açın.",
+  "clanless": "Bir klana üye değilsiniz, bu nedenle bu tabloda yer alacak bir klanınız yok.",
+  "not-on-board": "Klanınız bu tabloda yer almıyor: en az 50 üyesi olan ve tüm üyeleri puanlanan klanları rütbeler.",
+  "not-on-language-board": "Klanınız bu tabloda yer almıyor: {language} dilini belirten ve en az 25 üyesi olan klanları rütbeler.",
+  "not-on-stronghold-board": "Klanınız bu tabloda yer almıyor: bu pencere boyunca bu modda yeterli sayıda savaş oynamadı.",
+  "not-on-onslaught-board": "Klanınızın bu sezonun Hücum sıralamalarında oyuncusu yok.",
+  "not-on-maneuvers-board": "Klanınızın bu sezonun klan tablosunda yeri yok: bu sezonda Şöhret Puanları kazanan klanları rütbeler."
+}

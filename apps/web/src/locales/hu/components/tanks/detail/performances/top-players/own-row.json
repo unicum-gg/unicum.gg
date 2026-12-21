@@ -1,0 +1,6 @@
+{
+  "untracked": "A fiókodat még nem olvastuk: nyisd meg egyszer a profilodat, és az ezzel a járművel elért rekordod itt fog megjelenni.",
+  "not-played": "Még nem játszottál azzal a tankkal, amelynek neve {tank}.",
+  "under-floor": "{battles} csata, a helyezés kezdete: {min}",
+  "off-board": "Nem vagy a legjobb {size} között"
+}

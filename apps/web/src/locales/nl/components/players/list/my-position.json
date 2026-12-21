@@ -1,0 +1,6 @@
+{
+  "untracked": "We hebben je account nog niet gelezen. Open je profiel één keer en je plaats wordt hier getoond.",
+  "unranked": "Nog niet gerangschikt: {battles} van de {min} gevechten waar het klassement om vraagt",
+  "unranked-window": "Je staat nog niet in dit klassement: het rangschikt spelers met {min} gevechten op niveau {tier} en hoger gedurende dit venster.",
+  "not-on-language-board": "Je staat niet in dit klassement: het rangschikt de sterkste spelers van wie we afleiden dat ze {language} spreken, op basis van de clans waarin ze hebben gespeeld."
+}

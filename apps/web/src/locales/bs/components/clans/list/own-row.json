@@ -1,0 +1,9 @@
+{
+  "signed-out": "Na kojem je mjestu vaš klan na ovoj rang-listi? Prijavi se da vidiš svoj red ovdje.",
+  "clanless": "Niste u klanu, tako da nema vašeg klana za mjesto na ovoj rang-listi.",
+  "not-on-board": "Vaš klan nije na ovoj rang-listi: ona rangira klanove sa 50 ili više članova, od kojih su svi ocijenjeni.",
+  "not-on-language-board": "Vaš klan nije na ovoj rang-listi: ona rangira klanove koji navode {language}, sa 25 ili više članova.",
+  "not-on-stronghold-board": "Vaš klan nije na ovoj rang-listi: nije odigrao dovoljno bitaka u ovom režimu tokom ovog prozora.",
+  "not-on-onslaught-board": "Vaš klan nema igrača u poretku Ofenzive ove sezone.",
+  "not-on-maneuvers-board": "Vaš klan nema mjesto na rang-listi klanova ovog izdanja: ona rangira klanove koji su u njemu zaradili Bodove slave."
+}

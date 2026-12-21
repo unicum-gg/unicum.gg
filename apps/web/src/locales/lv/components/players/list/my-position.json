@@ -1,0 +1,6 @@
+{
+  "untracked": "Mēs vēl neesam nolasījuši jūsu kontu. Vienreiz atveriet savu profilu, un jūsu vieta tiks rādīta šeit.",
+  "unranked": "Vēl nav ranžēts: {battles} no {min} kaujām, ko tabula pieprasa",
+  "unranked-window": "Jūs vēl neesat šajā tabulā, tajā tiek ranžēti spēlētāji ar vismaz {min} kaujām līmenī {tier} un augstāk šajā logā.",
+  "not-on-language-board": "Jūs neesat šajā tabulā, tajā tiek ranžēti spēcīgākie spēlētāji, par kuriem mēs secinām, ka viņi runā {language}, pamatojoties uz klaniem, kuros viņi spēlējuši."
+}

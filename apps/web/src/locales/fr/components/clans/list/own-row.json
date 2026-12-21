@@ -1,0 +1,9 @@
+{
+  "signed-out": "Quelle est la place de votre clan sur ce classement ? Se connecter pour voir sa ligne ici.",
+  "clanless": "Vous n’êtes dans aucun clan, il n’y a donc aucun clan à vous à placer sur ce classement.",
+  "not-on-board": "Votre clan n’est pas sur ce classement : il classe les clans de 50 membres ou plus, tous classés.",
+  "not-on-language-board": "Votre clan n’est pas sur ce classement : il classe les clans déclarant {language} et comptant 25 membres ou plus.",
+  "not-on-stronghold-board": "Votre clan n’est pas sur ce classement : il n’a pas joué assez de batailles dans ce mode pendant cette fenêtre.",
+  "not-on-onslaught-board": "Votre clan n’a aucun joueur dans le classement d’Offensive de cette saison.",
+  "not-on-maneuvers-board": "Votre clan n’a aucune place sur le classement des clans de cette édition : il classe les clans qui y ont gagné des Points de renommée."
+}

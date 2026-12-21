@@ -1,0 +1,6 @@
+{
+  "untracked": "Dar neperskaitėme jūsų paskyros. Kartą atidarykite savo profilį ir čia bus rodoma jūsų vieta.",
+  "unranked": "Dar nereitinguojama: {battles} iš {min} mūšių, kurių klausia lentelė",
+  "unranked-window": "Jūsų dar nėra šioje lentelėje: joje reitinguojami žaidėjai, per šį langą sužaidę {min} arba daugiau mūšių nuo {tier} lygio.",
+  "not-on-language-board": "Jūsų nėra šioje lentelėje: joje reitinguojami stipriausi žaidėjai, kurie, sprendžiant iš klanų, kuriuose žaidė, kalba {language}."
+}

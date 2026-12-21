@@ -1,0 +1,9 @@
+{
+  "signed-out": "Waar staat je clan in dit klassement? Meld je aan om de rij ervan hier te zien.",
+  "clanless": "Je zit niet in een clan, dus er is geen clan van jou om in dit klassement te plaatsen.",
+  "not-on-board": "Je clan staat niet in dit klassement: het rangschikt clans met 50 leden of meer, die allemaal beoordeeld zijn.",
+  "not-on-language-board": "Je clan staat niet in dit klassement: het rangschikt clans die {language} als taal hebben opgegeven en 25 leden of meer hebben.",
+  "not-on-stronghold-board": "Je clan staat niet in dit klassement: er zijn in dit speltype en venster niet genoeg gevechten gespeeld.",
+  "not-on-onslaught-board": "Je clan heeft geen speler in de klassementen van Bestorming van dit seizoen.",
+  "not-on-maneuvers-board": "Je clan heeft geen plaats in het clan-klassement van deze editie: het rangschikt de clans die daarin Roempunten hebben verdiend."
+}

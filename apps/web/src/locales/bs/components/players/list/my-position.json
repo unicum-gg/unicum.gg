@@ -1,0 +1,6 @@
+{
+  "untracked": "Još nismo pročitali vaš račun. Otvorite profil jednom i vaše mjesto će se prikazati ovdje.",
+  "unranked": "Još nije rangirano: {battles} od {min} bitaka koje rang-lista pita",
+  "unranked-window": "Još niste na ovoj rang-listi: ona rangira igrače sa {min} bitaka na nivou {tier} i višem tokom ovog prozora.",
+  "not-on-language-board": "Niste na ovoj rang-listi: ona rangira najjače igrače za koje zaključujemo da govore {language}, na osnovu klanova u kojima su igrali."
+}

@@ -1,0 +1,6 @@
+{
+  "untracked": "아직 여러분의 계정을 읽지 못했습니다. 프로필을 한 번 열면 이 차량의 기록이 여기에 표시됩니다.",
+  "not-played": "아직 {tank} 플레이 기록이 없습니다.",
+  "under-floor": "{battles} 전투, {min}부터 랭크됨",
+  "off-board": "상위 {size}위 밖"
+}

@@ -1,0 +1,9 @@
+{
+  "signed-out": "Hvor ligger klanen din på denne tavlen? Tegn inn for å se raden din her.",
+  "clanless": "Du er ikke med i en klan, så det finnes ingen klan du har som kan plasseres på denne tavlen.",
+  "not-on-board": "Klanen din er ikke på denne tavlen: Den rangerer klaner med 50 medlemmer eller flere, som alle er vurdert.",
+  "not-on-language-board": "Klanen din er ikke på denne tavlen: Den rangerer klaner som oppgir {language}, med 25 medlemmer eller flere.",
+  "not-on-stronghold-board": "Klanen din er ikke på denne tavlen: Den har ikke spilt nok kamper i denne modusen i dette vinduet.",
+  "not-on-onslaught-board": "Klanen din har ingen spiller i denne sesongens Onslaught-rangering.",
+  "not-on-maneuvers-board": "Klanen din har ingen plass på denne utgavens klan-tavle: Den rangerer klanene som tjente Berømmelsespoeng i den."
+}

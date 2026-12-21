@@ -1,0 +1,9 @@
+{
+  "signed-out": "Hol áll a klánod ezen a ranglistán? Jelentkezz be, hogy itt lásd a sorát.",
+  "clanless": "Nem vagy klánban, ezért nincs saját klánod, amelyet el lehetne helyezni ezen a ranglistán.",
+  "not-on-board": "A klánod nincs ezen a ranglistán: legalább 50 taggal rendelkező, mind rangsorolt klánokat rangsorol.",
+  "not-on-language-board": "A klánod nincs ezen a ranglistán: legalább 25 taggal rendelkező, {language} nyelvet megadó klánokat rangsorol.",
+  "not-on-stronghold-board": "A klánod nincs ezen a ranglistán: ebben az ablakban nem játszott elegendő csatát ebben a játékmódban.",
+  "not-on-onslaught-board": "A klánodnak nincs játékosa ennek a szezonnak a Roham-ranglistáján.",
+  "not-on-maneuvers-board": "A klánodnak nincs helye ennek a kiadásnak a klánranglistáján: azokat a klánokat rangsorolja, amelyek Dicsőségpontokat szereztek benne."
+}

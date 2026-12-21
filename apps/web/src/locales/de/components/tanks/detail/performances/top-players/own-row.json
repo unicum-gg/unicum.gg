@@ -1,0 +1,6 @@
+{
+  "untracked": "Wir haben dein Konto noch nicht gelesen: Öffne dein Profil einmal, dann wird hier dein Rekord auf diesem Panzer angezeigt.",
+  "not-played": "Du hast {tank} noch nicht gespielt.",
+  "under-floor": "{battles} Gefechte, Gewertet ab {min}",
+  "off-board": "Außerhalb der besten {size}"
+}

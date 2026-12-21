@@ -1,0 +1,9 @@
+{
+  "signed-out": "Kur šajā tabulā atrodas jūsu klans? Pieteikties, lai redzētu šeit tā rindu.",
+  "clanless": "Jūs neesat klanā, tāpēc šajā tabulā nav vietas jūsu klanam.",
+  "not-on-board": "Jūsu klans nav šajā tabulā, tajā tiek ranžēti klani ar vismaz 50 biedriem, kuri visi ir novērtēti.",
+  "not-on-language-board": "Jūsu klans nav šajā tabulā, tajā tiek ranžēti klani, kas norādījuši {language}, ar vismaz 25 biedriem.",
+  "not-on-stronghold-board": "Jūsu klans nav šajā tabulā, šajā logā tas nav spēlējis pietiekami daudz kauju šajā režīmā.",
+  "not-on-onslaught-board": "Jūsu klanam šīs sezonas Uzbrukuma klasifikācijā nav neviena spēlētāja.",
+  "not-on-maneuvers-board": "Jūsu klans neieņem vietu šī izdevuma klanu tabulā, tajā tiek ranžēti klani, kas tajā nopelnīja Slavas punktus."
+}

@@ -1,0 +1,9 @@
+{
+  "signed-out": "Wo steht dein Clan in dieser Rangliste? Melde dich an, um hier die Zeile deines Clans zu sehen.",
+  "clanless": "Du bist in keinem Clan, daher gibt es keinen Clan von dir, der in dieser Rangliste platziert werden könnte.",
+  "not-on-board": "Dein Clan ist nicht in dieser Rangliste: Sie führt Clans mit mindestens 50 Mitgliedern, die alle Bewertet sind.",
+  "not-on-language-board": "Dein Clan ist nicht in dieser Rangliste: Sie führt Clans, die {language} als Sprache angegeben haben und mindestens 25 Mitglieder zählen.",
+  "not-on-stronghold-board": "Dein Clan ist nicht in dieser Rangliste: Er hat in diesem Modus während dieses Fensters nicht genug Gefechte gespielt.",
+  "not-on-onslaught-board": "Dein Clan hat keinen Spieler in der Rangliste dieser Saison des Ansturms.",
+  "not-on-maneuvers-board": "Dein Clan hat keinen Platz in der Clan-Rangliste dieser Ausgabe: Sie führt die Clans, die darin Ruhmpunkte verdient haben."
+}

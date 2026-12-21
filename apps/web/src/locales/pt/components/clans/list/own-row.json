@@ -1,0 +1,9 @@
+{
+  "signed-out": "Onde está o seu clã nesta classificação? Entre para ver a linha dele aqui.",
+  "clanless": "Você não está em um clã, portanto não há um clã seu para posicionar nesta classificação.",
+  "not-on-board": "Seu clã não está nesta classificação: ela classifica os clãs com 50 membros ou mais, todos avaliados.",
+  "not-on-language-board": "Seu clã não está nesta classificação: ela classifica os clãs que declaram {language} com 25 membros ou mais.",
+  "not-on-stronghold-board": "Seu clã não está nesta classificação: não jogou batalhas suficientes neste modo durante esta janela.",
+  "not-on-onslaught-board": "Seu clã não tem nenhum jogador na classificação de Massacre desta temporada.",
+  "not-on-maneuvers-board": "Seu clã não detém lugar na classificação de clãs desta edição: ela classifica os clãs que conquistaram Pontos de fama nela."
+}

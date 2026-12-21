@@ -1,0 +1,6 @@
+{
+  "untracked": "Tiliäsi ei ole vielä luettu: avaa profiilisi kerran, niin ennätyksesi tällä ajoneuvolla näytetään tässä.",
+  "not-played": "Et ole vielä pelannut panssarivaunulla {tank}.",
+  "under-floor": "{battles} taistelua, sijoitus alkaen {min}",
+  "off-board": "Parhaiden {size} ulkopuolella"
+}

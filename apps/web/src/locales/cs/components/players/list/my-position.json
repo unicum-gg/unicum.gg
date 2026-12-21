@@ -1,0 +1,6 @@
+{
+  "untracked": "Váš účet jsme ještě nepřečetli. Jednou otevřete svůj profil a vaše umístění se zobrazí zde.",
+  "unranked": "Zatím nehodnocený: {battles} z {min} bitev, které žebříček vyžaduje",
+  "unranked-window": "Zatím nejste v tomto žebříčku. Jsou v něm hráči s {min} bitvami na úrovni {tier} a vyššími během tohoto okna.",
+  "not-on-language-board": "Nejste v tomto žebříčku. Jsou v něm nejsilnější hráči, u kterých podle klanů, v nichž hráli, usuzujeme, že mluví {language}."
+}

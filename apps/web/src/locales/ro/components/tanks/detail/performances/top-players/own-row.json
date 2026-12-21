@@ -1,0 +1,6 @@
+{
+  "untracked": "Contul tău nu a fost citit încă. Deschide-ți profilul o dată, iar rezultatul tău cu acest vehicul va fi afișat aici.",
+  "not-played": "Nu ai jucat încă cu {tank}.",
+  "under-floor": "{battles} bătălii, clasat începând de la {min}",
+  "off-board": "În afara primilor {size}"
+}

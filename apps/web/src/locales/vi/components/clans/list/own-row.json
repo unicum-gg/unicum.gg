@@ -1,0 +1,9 @@
+{
+  "signed-out": "Clan của bạn đứng ở đâu trên bảng xếp hạng này? Đăng nhập để xem dòng của Clan tại đây.",
+  "clanless": "Bạn không thuộc Clan nào, nên không có Clan của bạn để xếp trên bảng xếp hạng này.",
+  "not-on-board": "Clan của bạn không có trên bảng xếp hạng này: bảng xếp hạng Các Clan có từ 50 thành viên trở lên, tất cả đều được đánh giá.",
+  "not-on-language-board": "Clan của bạn không có trên bảng xếp hạng này: bảng xếp hạng Các Clan khai báo {language} với từ 25 thành viên trở lên.",
+  "not-on-stronghold-board": "Clan của bạn không có trên bảng xếp hạng này: Clan chưa chơi đủ trận đấu ở chế độ này trong cửa sổ thời gian này.",
+  "not-on-onslaught-board": "Clan của bạn không có người chơi nào trong bảng xếp hạng Cường kích của mùa này.",
+  "not-on-maneuvers-board": "Clan của bạn không có vị trí trên bảng xếp hạng Clan của đợt này: bảng xếp hạng Các Clan đã kiếm được Điểm Danh tiếng trong đợt này."
+}

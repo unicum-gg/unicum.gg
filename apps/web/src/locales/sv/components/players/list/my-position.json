@@ -1,0 +1,6 @@
+{
+  "untracked": "Vi har inte läst ditt konto ännu. Öppna din profil en gång så visas din plats här.",
+  "unranked": "Inte rankad ännu: {battles} av de {min} strider som topplistan frågar efter",
+  "unranked-window": "Inte på den här topplistan ännu: den ranker spelare med {min} strider på nivå {tier} och högre under det här fönstret.",
+  "not-on-language-board": "Du finns inte på den här topplistan: den ranker de starkaste spelarna som vi bedömer talar {language}, utifrån de klaner de har spelat i."
+}

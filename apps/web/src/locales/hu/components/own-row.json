@@ -1,0 +1,8 @@
+{
+  "signed-out": "Hol állsz ezen a ranglistán? Jelentkezz be, hogy itt lásd a saját sorodat.",
+  "sign-in": "Jelentkezz be a Wargaming-fiókoddal",
+  "other-region": "A fiókod a(z) {region} régióban játszik, ezért annak a szervernek a ranglistáján szerepel.",
+  "see-there": "Nézd meg ott a helyezésedet",
+  "ranked": "{rank}. helyezés a(z) {ranked} rangsorolt közül · a legjobb {share}",
+  "jump": "Ugrás a saját sorodhoz ezen a ranglistán"
+}

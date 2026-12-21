@@ -1,0 +1,6 @@
+{
+  "untracked": "Vi har ikke læst din konto endnu. Åbn din profil én gang, så vises din placering her.",
+  "unranked": "Ikke rangeret endnu: {battles} af de {min} kampe, som ranglisten spørger efter",
+  "unranked-window": "Ikke på denne rangliste endnu: Den rangerer spillere med {min} kampe på niveau {tier} eller højere i dette vindue.",
+  "not-on-language-board": "Du er ikke på denne rangliste: Den rangerer de stærkeste spillere, som vi udleder taler {language}, ud fra de klaner, de har spillet i."
+}

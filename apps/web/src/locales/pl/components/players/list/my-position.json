@@ -1,0 +1,6 @@
+{
+  "untracked": "Nie przeczytaliśmy jeszcze Twojego konta. Otwórz raz swój profil, a Twoje miejsce pokażemy tutaj.",
+  "unranked": "Jeszcze bez rankingu: {battles} z wymaganych przez tabelę {min} bitew",
+  "unranked-window": "Nie ma Cię jeszcze w tej tabeli: rangi graczy z {min} bitwami na poziomie {tier} lub wyższym w tym oknie.",
+  "not-on-language-board": "Nie ma Cię w tej tabeli: rangi najsilniejszych graczy, o których wnioskujemy, że posługują się językiem {language}, na podstawie klanów, w których grali."
+}

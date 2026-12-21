@@ -1,0 +1,9 @@
+{
+  "signed-out": "Gde se vaš klan nalazi na ovoj tabeli? Prijavi se da vidiš svoj red ovde.",
+  "clanless": "Niste u klanu, zato na ovoj tabeli nema vašeg klana za mesto.",
+  "not-on-board": "Vaš klan nije na ovoj tabeli: ona rangira klanove sa 50 ili više članova, koji su svi oењени.",
+  "not-on-language-board": "Vaš klan nije na ovoj tabeli: ona rangira klanove koji navode {language}, sa 25 ili više članova.",
+  "not-on-stronghold-board": "Vaš klan nije na ovoj tabeli: nije odigrao dovoljno bitki u ovom režimu tokom ovog prozora.",
+  "not-on-onslaught-board": "Vaš klan nema igrača u plasmanu Juriša za ovu sezonu.",
+  "not-on-maneuvers-board": "Vaš klan nema mesto na tabeli klanova ovog izdanja: ona rangira klanove koji su u njemu zaradili Poene slave."
+}

@@ -1,0 +1,6 @@
+{
+  "untracked": "Wir haben dein Konto noch nicht gelesen. Öffne dein Profil einmal, dann wird dein Platz hier angezeigt.",
+  "unranked": "Noch nicht Gewertet: {battles} von {min} Gefechten, die diese Rangliste verlangt",
+  "unranked-window": "Noch nicht in dieser Rangliste: Sie führt Spieler mit mindestens {min} Gefechten auf Stufe {tier} und höher während dieses Fensters.",
+  "not-on-language-board": "Du bist nicht in dieser Rangliste: Sie führt die stärksten Spieler, von denen wir anhand der Clans, in denen sie gespielt haben, ableiten, dass sie {language} sprechen."
+}

@@ -1,0 +1,6 @@
+{
+  "untracked": "Contul tău nu a fost citit încă. Deschide-ți profilul o dată, iar locul tău va fi afișat aici.",
+  "unranked": "Încă nu ești clasat: {battles} din cele {min} de bătălii solicitate de clasament",
+  "unranked-window": "Nu te afli încă în acest clasament. Acesta clasifică jucătorii cu {min} bătălii la nivelul {tier} sau mai mare în această fereastră.",
+  "not-on-language-board": "Nu te afli în acest clasament. Acesta clasifică cei mai puternici jucători despre care deducem că vorbesc {language}, pe baza clanurilor în care au jucat."
+}

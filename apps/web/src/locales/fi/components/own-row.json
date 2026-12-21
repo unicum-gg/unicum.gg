@@ -1,0 +1,8 @@
+{
+  "signed-out": "Mikä on sijoituksesi tällä tulostaulukolla? Kirjaudu sisään nähdäksesi oman rivisi täällä.",
+  "sign-in": "Kirjaudu sisään Wargamingilla",
+  "other-region": "Tilisi pelaa alueella {region}, joten se on rankattu kyseisen palvelimen tulostaulukolla.",
+  "see-there": "Katso sijoituksesi siellä",
+  "ranked": "{rank} / {ranked} · parhaat {share}",
+  "jump": "Siirry rivillesi tällä tulostaulukolla"
+}

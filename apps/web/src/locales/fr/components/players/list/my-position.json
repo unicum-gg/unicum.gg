@@ -1,0 +1,6 @@
+{
+  "untracked": "La lecture de votre compte n’a pas encore été effectuée. Ouvrez votre profil une fois et votre place s’affichera ici.",
+  "unranked": "Pas encore classé : {battles} batailles sur les {min} batailles demandées par le classement",
+  "unranked-window": "Pas encore sur ce classement : il classe les joueurs ayant joué {min} batailles avec un char de rang {tier} ou supérieur pendant cette fenêtre.",
+  "not-on-language-board": "Vous ne figurez pas dans ce classement : il classe les joueurs les plus forts que nous supposons parler {language}, d’après les clans dans lesquels ils ont joué."
+}

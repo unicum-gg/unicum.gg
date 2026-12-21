@@ -1,0 +1,6 @@
+{
+  "untracked": "Hesabınızı henüz okumadık. Profilinizi bir kez açın, yeriniz burada gösterilir.",
+  "unranked": "Henüz dereceli değil: tablonun istediği {min} savaşın {battles} kadarı",
+  "unranked-window": "Henüz bu tabloda yer almıyorsunuz: bu pencere boyunca seviye {tier} ve üzerindeki tanklarla en az {min} savaş oynayan oyuncuları rütbeler.",
+  "not-on-language-board": "Bu tabloda yer almıyorsunuz: oynadıkları klanlardan {language} dilini konuştuğunu düşündüğümüz en güçlü oyuncuları rütbeler."
+}

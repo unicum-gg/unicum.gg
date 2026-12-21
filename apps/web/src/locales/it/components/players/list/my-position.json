@@ -1,0 +1,6 @@
+{
+  "untracked": "Non abbiamo ancora letto il tuo account. Apri il tuo profilo una volta e il tuo posto verrà mostrato qui.",
+  "unranked": "Non ancora classificato: {battles} delle {min} battaglie richieste dalla classifica",
+  "unranked-window": "Non sei ancora in questa classifica: classifica i giocatori con almeno {min} battaglie al livello {tier} o superiore durante questa finestra.",
+  "not-on-language-board": "Non sei in questa classifica: classifica i giocatori più forti che riteniamo parlino {language}, in base ai clan in cui hanno giocato."
+}

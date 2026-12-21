@@ -1,0 +1,6 @@
+{
+  "untracked": "A fiókodat még nem olvastuk. Nyisd meg egyszer a profilodat, és a helyed itt fog megjelenni.",
+  "unranked": "Még nincs helyezés: {battles} a ranglista által kért {min} csatából",
+  "unranked-window": "Még nem vagy ezen a ranglistán: ebben az ablakban legalább {min} csatát játszó, {tier}. szintű vagy magasabb járművekkel rendelkező játékosokat rangsorol.",
+  "not-on-language-board": "Nem szerepelsz ezen a ranglistán: a legerősebb játékosok rangjait jeleníti meg azok közül, akikről az általuk játszott klánok alapján úgy véljük, hogy a {language} nyelven beszélnek."
+}

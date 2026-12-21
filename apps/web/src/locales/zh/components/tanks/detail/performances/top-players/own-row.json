@@ -1,0 +1,6 @@
+{
+  "untracked": "我们还没有阅读你的账号：打开一次你的个人资料后，你在此车辆上的纪录就会显示在这里。",
+  "not-played": "你还没有对战过 {tank}。",
+  "under-floor": "{battles} 场战斗，排名从 {min} 开始",
+  "off-board": "不在前 {size} 名内"
+}
