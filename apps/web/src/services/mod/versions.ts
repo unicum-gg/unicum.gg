@@ -38,7 +38,9 @@ export type ModVersions = {
  */
 export type ModHubState = { listed: boolean; version: string | null };
 
-const GITHUB_RELEASE = "https://api.github.com/repos/unicum-gg/unicum.gg-mod/releases/latest";
+const GITHUB_RELEASE_BY_TAG = "https://api.github.com/repos/unicum-gg/unicum.gg-mod/releases/tags/";
+/** Answers a 302 onto `/releases/tag/<tag>`: the newest tag, outside the API's quota. */
+const LATEST_RELEASE_PAGE = `${APP.EXTERNAL.MOD_SOURCE}/releases/latest`;
 const ARCHIVE = /^unicum\.gg_.+\.zip$/;
 /** A single mod's archive, named after its key: `gg.unicum.minimap_0.15.1_wot_2.4.2.1.zip`. */
 const MOD_ARCHIVE = /^gg\.unicum\.([a-z]+)_.+\.zip$/;
@@ -53,35 +55,62 @@ const MOD_ARCHIVE = /^gg\.unicum\.([a-z]+)_.+\.zip$/;
  */
 const wgmodsApi = (id: number) => `https://wgmods.net/api/mods/${id}/`;
 
-async function readLatest(): Promise<Pick<ModVersions, "latest" | "archive" | "archives">> {
-  const unknown = { latest: null, archive: null, archives: {} };
-  try {
-    const response = await fetch(GITHUB_RELEASE, {
-      headers: { Accept: "application/vnd.github+json" },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!response.ok) return unknown;
-    const body = (await response.json()) as {
-      tag_name?: unknown;
-      assets?: { name?: unknown; browser_download_url?: unknown }[];
-    };
-    const zip = body.assets?.find((asset) => typeof asset.name === "string" && ARCHIVE.test(asset.name));
-    const archives: Partial<Record<ModKey, string>> = {};
-    for (const asset of body.assets ?? []) {
-      const key = typeof asset.name === "string" ? MOD_ARCHIVE.exec(asset.name)?.[1] : undefined;
-      if (key && isModKey(key) && typeof asset.browser_download_url === "string") {
-        archives[key] = asset.browser_download_url;
-      }
+type Release = Pick<ModVersions, "latest" | "archive" | "archives">;
+
+/**
+ * The newest release's tag, read off the redirect github.com answers for
+ * `/releases/latest` rather than off the API.
+ *
+ * Unauthenticated, the API allows 60 calls an hour per IP, and this server
+ * shares them with the vehicle mirrors and the Onslaught seasons: reading the
+ * release from it every five minutes spent that quota, and a refused call
+ * left the page with no version and no archive (2026-12-21). The redirect
+ * costs nothing against it, so the tag can be read as often as the
+ * announcement needs, and the API is asked only once per tag, below.
+ *
+ * Throws rather than answering null, so `unstable_cache` keeps no failure: a
+ * blip must cost the next render a retry, not five minutes of a page with no
+ * version on it.
+ */
+async function readLatestTag(): Promise<string> {
+  const response = await fetch(LATEST_RELEASE_PAGE, {
+    redirect: "manual",
+    signal: AbortSignal.timeout(5000),
+  });
+  const tag = /\/releases\/tag\/([^/?#]+)$/.exec(response.headers.get("location") ?? "")?.[1];
+  if (!tag) throw new Error(`GitHub answered ${response.status} without a release tag`);
+  return decodeURIComponent(tag);
+}
+
+/**
+ * One release's archives, from the API. Keyed by the tag (`unstable_cache`
+ * puts the arguments in the key) and held for a day, since a published
+ * release's assets do not move: this is one API call per release, not per
+ * page view. Throws on failure for the reason `readLatestTag` does.
+ */
+async function readRelease(tag: string): Promise<Release> {
+  const response = await fetch(`${GITHUB_RELEASE_BY_TAG}${encodeURIComponent(tag)}`, {
+    headers: { Accept: "application/vnd.github+json" },
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${tag}`);
+  const body = (await response.json()) as {
+    assets?: { name?: unknown; browser_download_url?: unknown }[];
+  };
+  const zip = body.assets?.find((asset) => typeof asset.name === "string" && ARCHIVE.test(asset.name));
+  const archives: Partial<Record<ModKey, string>> = {};
+  for (const asset of body.assets ?? []) {
+    const key = typeof asset.name === "string" ? MOD_ARCHIVE.exec(asset.name)?.[1] : undefined;
+    if (key && isModKey(key) && typeof asset.browser_download_url === "string") {
+      archives[key] = asset.browser_download_url;
     }
-    return {
-      archives,
-      // Releases are tagged `v0.2.0`; the page prints the version, not the tag.
-      latest: typeof body.tag_name === "string" ? body.tag_name.replace(/^v/, "") : null,
-      archive: typeof zip?.browser_download_url === "string" ? zip.browser_download_url : null,
-    };
-  } catch {
-    return unknown;
   }
+  return {
+    archives,
+    // Releases are tagged `v0.2.0`; the page prints the version, not the tag.
+    latest: tag.replace(/^v/, ""),
+    archive: typeof zip?.browser_download_url === "string" ? zip.browser_download_url : null,
+  };
 }
 
 /**
@@ -127,16 +156,34 @@ async function readHubs(): Promise<Pick<ModVersions, "hub" | "mods">> {
 }
 
 /**
- * The newest release, held for `MOD_RELEASE_CACHE_SECONDS` rather than the
- * hub's hour, because it is what the Discord announcement sends players here
- * for (see that constant). Five minutes is twelve GitHub calls an hour at most,
- * shared through the cache handler, against the 60 an hour the host allows per
- * IP and the four the worker's announcer spends.
+ * The newest tag, held for `MOD_RELEASE_CACHE_SECONDS` rather than the hub's
+ * hour, because the Discord announcement sends players here for it (see that
+ * constant). Free against the API quota, see `readLatestTag`.
  */
-const getLatestRelease = unstable_cache(readLatest, ["mod-versions", "latest-release"], {
+const getLatestTag = unstable_cache(readLatestTag, ["mod-versions", "latest-tag"], {
   revalidate: MOD_RELEASE_CACHE_SECONDS,
   tags: ["mod-versions"],
 });
+
+const getRelease = unstable_cache(readRelease, ["mod-versions", "release-by-tag"], {
+  revalidate: 86_400,
+  tags: ["mod-versions"],
+});
+
+/**
+ * The newest release, never failing. With the tag but not its archives, the
+ * version is still printed and the button opens that release's page; with
+ * neither, the page says less, as it always has.
+ */
+async function getLatestRelease(): Promise<Release> {
+  const tag = await getLatestTag().catch(() => null);
+  if (!tag) return { latest: null, archive: null, archives: {} };
+  return getRelease(tag).catch(() => ({
+    latest: tag.replace(/^v/, ""),
+    archive: `${APP.EXTERNAL.MOD_SOURCE}/releases/tag/${tag}`,
+    archives: {},
+  }));
+}
 
 /**
  * The hub pages, cached for an hour: a version reaches the hub only once
