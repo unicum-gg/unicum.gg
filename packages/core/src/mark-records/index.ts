@@ -177,7 +177,7 @@ export function buildMarkRecordsAnnouncement(
 }
 
 /**
- * Post what the walk queued. A record is stamped only once its card is
+ * Detect, then post what is queued. A record is stamped only once its card is
  * posted, so a failed post leaves the batch for the next tick.
  */
 export async function publishMarkRecords({
@@ -257,7 +257,7 @@ export async function publishMarkRecords({
   // The whole batch is stamped, the records naming no vehicle we know
   // included: they will never be postable, and left pending they would be
   // read again every tick. Bounded by the newest one read, so a record the
-  // walk queued while this was posting waits for the next card.
+  // tick queued while this was posting waits for the next card.
   const newest = pending[pending.length - 1].detectedAt;
   await db
     .update(markRecords)
