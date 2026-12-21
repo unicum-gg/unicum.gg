@@ -5,5 +5,5 @@
   "not-on-language-board": "Klanınız bu tabloda yer almıyor: {language} dilini belirten ve en az 25 üyesi olan klanları rütbeler.",
   "not-on-stronghold-board": "Klanınız bu tabloda yer almıyor: bu pencere boyunca bu modda yeterli sayıda savaş oynamadı.",
   "not-on-onslaught-board": "Klanınızın bu sezonun Hücum sıralamalarında oyuncusu yok.",
-  "not-on-maneuvers-board": "Klanınızın bu sezonun klan tablosunda yeri yok: bu sezonda Şöhret Puanları kazanan klanları rütbeler."
+  "not-on-maneuvers-board": "Klanınız bu sezonun klan tablosunda bir yer tutmuyor: bu tablo, bu sezonda Şöhret Puanları kazanmış klanları sıralar."
 }

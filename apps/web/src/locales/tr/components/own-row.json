@@ -1,7 +1,7 @@
 {
   "signed-out": "Bu tablodaki yeriniz nedir? Kendi satırınızı burada görmek için oturum açın.",
   "sign-in": "Wargaming ile oturum aç",
-  "other-region": "Hesabınız {region} bölgesinde oynuyor, bu nedenle o sunucunun tablosunda dereceli.",
+  "other-region": "Hesabınız {region} bölgesinde oynadığı için o sunucunun tablosunda dereceli olarak yer alıyor.",
   "see-there": "Oradaki yerinizi görün",
   "ranked": "{rank} / {ranked} · ilk {share}",
   "jump": "Bu tablodaki satırınıza gidin"

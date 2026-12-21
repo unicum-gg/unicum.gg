@@ -4,6 +4,6 @@
   "not-on-board": "Dein Clan ist nicht in dieser Rangliste: Sie führt Clans mit mindestens 50 Mitgliedern, die alle Bewertet sind.",
   "not-on-language-board": "Dein Clan ist nicht in dieser Rangliste: Sie führt Clans, die {language} als Sprache angegeben haben und mindestens 25 Mitglieder zählen.",
   "not-on-stronghold-board": "Dein Clan ist nicht in dieser Rangliste: Er hat in diesem Modus während dieses Fensters nicht genug Gefechte gespielt.",
-  "not-on-onslaught-board": "Dein Clan hat keinen Spieler in der Rangliste dieser Saison des Ansturms.",
-  "not-on-maneuvers-board": "Dein Clan hat keinen Platz in der Clan-Rangliste dieser Ausgabe: Sie führt die Clans, die darin Ruhmpunkte verdient haben."
+  "not-on-onslaught-board": "Dein Clan hat keinen Spieler in der Rangliste für den Ansturm dieser Saison.",
+  "not-on-maneuvers-board": "Dein Clan hält keinen Platz in der Rangliste dieser Ausgabe: Sie führt die Clans auf, die darin Ruhmpunkte verdient haben."
 }

@@ -1,7 +1,7 @@
 {
   "signed-out": "Saan ang iyong ranggo sa talahanayan ng ranggo na ito? Mag-sign in para makita ang iyong sariling hanay rito.",
   "sign-in": "Mag-sign in gamit ang Wargaming",
-  "other-region": "Naglalaro ang iyong account sa {region}, kaya ito ay ranked sa talahanayan ng ranggo ng server na iyon.",
+  "other-region": "Ang iyong account ay naglalaro sa {region}, kaya ito ay ranked sa talahanayan ng ranggo ng server na iyon.",
   "see-there": "Tingnan ang iyong lugar doon",
   "ranked": "{rank} sa {ranked} · nangungunang {share}",
   "jump": "Pumunta sa iyong hanay sa talahanayan ng ranggo na ito"

@@ -5,5 +5,5 @@
   "not-on-language-board": "Twój klan nie jest w tej tabeli: rangi klany deklarujące język {language}, mające 25 członków lub więcej.",
   "not-on-stronghold-board": "Twój klan nie jest w tej tabeli: nie rozegrał wystarczającej liczby bitew w tym trybie w tym oknie.",
   "not-on-onslaught-board": "Twój klan nie ma gracza w klasyfikacji Natarcia w tym sezonie.",
-  "not-on-maneuvers-board": "Twój klan nie zajmuje miejsca w tabeli klanów tej edycji: rangi klany, które zdobyły w niej Punkty sławy."
+  "not-on-maneuvers-board": "Twój klan nie posiada miejsca w tabeli klanów tej edycji, która ustala rangi klanów, które mają w niej zdobyte Punkty sławy."
 }

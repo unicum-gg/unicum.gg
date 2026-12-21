@@ -1,7 +1,7 @@
 {
   "signed-out": "Gdje ste vi na ovoj ljestvici? Prijavite se da biste ovdje vidjeli svoj redak.",
   "sign-in": "Prijavite se uz Wargaming",
-  "other-region": "Vaš račun igra na poslužitelju {region}, pa je rangiran na ljestvici tog poslužitelja.",
+  "other-region": "Vaš račun igra na {region}, pa je rangiran na ljestvici tog poslužitelja.",
   "see-there": "Pogledajte svoje mjesto ondje",
   "ranked": "{rank} od {ranked} · među najboljih {share}",
   "jump": "Idi na svoj redak na ovoj ljestvici"

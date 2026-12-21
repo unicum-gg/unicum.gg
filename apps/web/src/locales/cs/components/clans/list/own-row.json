@@ -4,6 +4,6 @@
   "not-on-board": "Váš klan není v tomto žebříčku. Jsou v něm klany s 50 nebo více členy, z nichž všichni jsou hodnocení.",
   "not-on-language-board": "Váš klan není v tomto žebříčku. Jsou v něm klany uvádějící jazyk {language} s 25 nebo více členy.",
   "not-on-stronghold-board": "Váš klan není v tomto žebříčku. Během tohoto okna neodehrál v tomto režimu dostatek bitev.",
-  "not-on-onslaught-board": "Váš klan nemá v pořadí této sezóny Náporu žádného hráče.",
-  "not-on-maneuvers-board": "Váš klan nemá v této edici žebříčku klanů žádné umístění. Jsou v něm klany, které v ní získaly Body slávy."
+  "not-on-onslaught-board": "Váš klan nemá v pořadí Náporu této sezóny žádného hráče.",
+  "not-on-maneuvers-board": "Váš klan nedrží žádné umístění na žebříčku klanů této edice: ten uvádí v pořadí klany, které v ní získaly Body slávy."
 }

@@ -1,7 +1,7 @@
 {
   "signed-out": "Hvor ligger du på denne tavlen? Tegn inn for å se din egen rad her.",
   "sign-in": "Tegn inn med Wargaming",
-  "other-region": "Kontoen din spiller på {region}, så den er rangert på denne serverens tavle.",
+  "other-region": "Kontoen din spiller på {region}, så den er rangert på den serverens tavle.",
   "see-there": "Se plassen din der",
   "ranked": "{rank} av {ranked} · topp {share}",
   "jump": "Gå til raden din på denne tavlen"

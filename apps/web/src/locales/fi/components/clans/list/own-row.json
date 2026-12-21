@@ -5,5 +5,5 @@
   "not-on-language-board": "Klaanisi ei ole tällä tulostaulukolla: se sijoittaa klaanit, jotka ovat ilmoittaneet kielekseen {language} ja joissa on vähintään 25 jäsentä.",
   "not-on-stronghold-board": "Klaanisi ei ole tällä tulostaulukolla: se ei ole pelannut tässä pelimuodossa riittävästi taisteluita tämän ajanjakson aikana.",
   "not-on-onslaught-board": "Klaanillasi ei ole pelaajaa tämän kauden Rynnistyksen sijoituksissa.",
-  "not-on-maneuvers-board": "Klaanillasi ei ole sijoitusta tämän kauden klaanien tulostaulukolla: se sijoittaa klaanit, jotka ansaitsivat siinä Mainepisteitä."
+  "not-on-maneuvers-board": "Klaanillasi ei ole sijoitusta tämän kauden klaanien tulostaulukossa: siinä ovat sijoituksissa klaanit, jotka ansaitsivat tällä kaudella Mainepisteitä."
 }

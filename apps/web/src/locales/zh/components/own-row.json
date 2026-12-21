@@ -1,7 +1,7 @@
 {
   "signed-out": "你在此榜单中的排名如何？登录后即可在此查看你自己的行。",
   "sign-in": "使用默认登录",
-  "other-region": "你的账号在{region}游玩，因此会在该服务器的榜单中排名。",
+  "other-region": "您的账号在{region}游玩，因此会在该服务器的榜单上排位。",
   "see-there": "查看你在那里的名次",
   "ranked": "排名 {rank} / {ranked} · 前 {share}",
   "jump": "前往你在此榜单中的行"

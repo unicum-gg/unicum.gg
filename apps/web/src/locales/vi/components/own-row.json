@@ -1,7 +1,7 @@
 {
   "signed-out": "Bạn đứng ở đâu trên bảng xếp hạng này? Đăng nhập để xem dòng của bạn tại đây.",
   "sign-in": "Đăng nhập bằng Wargaming",
-  "other-region": "Tài khoản của bạn chơi ở {region}, nên được xếp hạng trên bảng xếp hạng của máy chủ đó.",
+  "other-region": "Tài khoản của bạn chơi trên {region}, vì vậy được xếp hạng trên bảng xếp hạng của máy chủ đó.",
   "see-there": "Xem vị trí của bạn ở đó",
   "ranked": "{rank} trên {ranked} · top {share}",
   "jump": "Đi tới dòng của bạn trên bảng xếp hạng này"

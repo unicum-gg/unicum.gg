@@ -1,7 +1,7 @@
 {
   "signed-out": "Vilken plats har du på den här topplistan? Logga in för att se din egen rad här.",
   "sign-in": "Logga in med Wargaming",
-  "other-region": "Ditt konto spelar på {region}, så du får din placering på den serverns topplista.",
+  "other-region": "Ditt konto spelar på {region}, så det rankas på den serverns topplista.",
   "see-there": "Se din plats där",
   "ranked": "{rank} av {ranked} · bland de bästa {share}",
   "jump": "Gå till din rad på den här topplistan"

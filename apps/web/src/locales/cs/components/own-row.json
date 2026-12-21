@@ -1,7 +1,7 @@
 {
   "signed-out": "Jaké je vaše umístění v tomto žebříčku? Přihlaste se a zobrazte zde svůj řádek.",
   "sign-in": "Přihlásit se pomocí Wargaming",
-  "other-region": "Váš účet hraje v regionu {region}, takže je hodnocený v žebříčku tohoto serveru.",
+  "other-region": "Váš účet hraje na regionu {region}, takže je hodnocený v žebříčku tohoto serveru.",
   "see-there": "Zobrazit vaše umístění tam",
   "ranked": "{rank}. z {ranked} · mezi nejlepšími {share}",
   "jump": "Přejít na vaše umístění v tomto žebříčku"

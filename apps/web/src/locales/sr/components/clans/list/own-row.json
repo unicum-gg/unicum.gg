@@ -4,6 +4,6 @@
   "not-on-board": "Vaš klan nije na ovoj tabeli: ona rangira klanove sa 50 ili više članova, koji su svi oењени.",
   "not-on-language-board": "Vaš klan nije na ovoj tabeli: ona rangira klanove koji navode {language}, sa 25 ili više članova.",
   "not-on-stronghold-board": "Vaš klan nije na ovoj tabeli: nije odigrao dovoljno bitki u ovom režimu tokom ovog prozora.",
-  "not-on-onslaught-board": "Vaš klan nema igrača u plasmanu Juriša za ovu sezonu.",
-  "not-on-maneuvers-board": "Vaš klan nema mesto na tabeli klanova ovog izdanja: ona rangira klanove koji su u njemu zaradili Poene slave."
+  "not-on-onslaught-board": "Vaš klan ne drži nijedno mesto u plasmanu ove sezone Juriša.",
+  "not-on-maneuvers-board": "Vaš klan ne drži nijedno mesto na tabli klanova ovog izdanja, na kojoj se rangiraju klanovi koji su zaradili Poene slave u njemu."
 }

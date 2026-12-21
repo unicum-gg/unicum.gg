@@ -4,6 +4,6 @@
   "not-on-board": "Jūsų klano nėra šioje lentelėje: joje reitinguojami klanai, turintys 50 arba daugiau narių, ir visi jie yra įvertinti.",
   "not-on-language-board": "Jūsų klano nėra šioje lentelėje: joje reitinguojami klanai, nurodę kalbą {language} ir turintys 25 arba daugiau narių.",
   "not-on-stronghold-board": "Jūsų klano nėra šioje lentelėje: per šį langą jis nežaista pakankamai mūšių šiuo režimu.",
-  "not-on-onslaught-board": "Jūsų klanas neturi žaidėjo šio sezono Prasiveržimo įskaitoje.",
-  "not-on-maneuvers-board": "Jūsų klanas neužima vietos šiame etapo klanų lentelėje: joje reitinguojami klanai, jame uždirbę Šlovės taškų."
+  "not-on-onslaught-board": "Jūsų klanas šio sezono Prasiveržimo įskaitoje neturi nė vieno žaidėjo.",
+  "not-on-maneuvers-board": "Jūsų klanas šiame etape klanų lentelėje neturi vietos: joje reitinguojami klanai, kurie jame uždirbo Šlovės taškų."
 }

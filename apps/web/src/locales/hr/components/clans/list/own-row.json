@@ -4,6 +4,6 @@
   "not-on-board": "Vaš klan nije na ovoj ljestvici: rangira klanove s najmanje 50 članova, a svi moraju biti ocijenjeni.",
   "not-on-language-board": "Vaš klan nije na ovoj ljestvici: rangira klanove koji su naveli {language}, s najmanje 25 članova.",
   "not-on-stronghold-board": "Vaš klan nije na ovoj ljestvici: nije odigrao dovoljno bitaka u ovom načinu tijekom ovog prozora.",
-  "not-on-onslaught-board": "Vaš klan nema igrača u poretku Navale ove sezone.",
-  "not-on-maneuvers-board": "Vaš klan nema mjesto na klanskoj ljestvici ovog izdanja: rangira klanove koji su u njemu zaradili Bodove slave."
+  "not-on-onslaught-board": "Vaš klan nema igrača na poretku Navale ove sezone.",
+  "not-on-maneuvers-board": "Vaš klan ne drži mjesto na ljestvici klanova ovog izdanja: ona prikazuje rangove klanova koji su u njemu zaradili Bodove slave."
 }
