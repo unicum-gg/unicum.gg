@@ -43,6 +43,8 @@
     "./changelog/mod/cron": "./src/changelog/mod/cron.ts",
     "./game-changes": "./src/game-changes/index.ts",
     "./game-changes/cron": "./src/game-changes/cron.ts",
+    "./mark-records": "./src/mark-records/index.ts",
+    "./mark-records/cron": "./src/mark-records/cron.ts",
     "./portal-events": "./src/portal-events/index.ts",
     "./portal-events/cron": "./src/portal-events/cron.ts",
     "./twitch": "./src/twitch/index.ts",

@@ -137,6 +137,11 @@ async function startCrons(): Promise<void> {
   );
   startGameChangesCron();
 
+  const { startMarkRecordsCron } = await import(
+    "@unicum.gg/core/mark-records/cron"
+  );
+  startMarkRecordsCron();
+
   const { startMemberIdentityCron } = await import(
     "@unicum.gg/core/discord/member-identity-cron"
   );

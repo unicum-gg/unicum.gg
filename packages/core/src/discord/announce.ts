@@ -36,6 +36,8 @@ export enum AnnouncementColor {
   /** A change on the Common Test, which may never ship. */
   CommonTest = 0xf59e0b,
   Maps = 0x14b8a6,
+  /** A new fastest three marks on a vehicle. */
+  Records = 0xeab308,
 }
 
 /** Discord's own limits on one message. */
