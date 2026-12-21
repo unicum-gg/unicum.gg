@@ -117,6 +117,7 @@ export function NameStylePreview({
                 onslaughtBestRank={data.onslaughtBestRank}
                 onslaughtSeasons={data.onslaughtSeasons}
                 twitchLogin={data.twitchLogin}
+                preview
               />
           </div>
         </section>

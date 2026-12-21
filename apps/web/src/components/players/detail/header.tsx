@@ -53,6 +53,11 @@ export function PlayerHeader(
         onslaughtBestRank: number | null;
         onslaughtSeasons: number;
         twitchLogin: string | null;
+        /** Drawn as a picture of the header (the name style preview in the
+         * settings) rather than as the page's own: the action buttons lead
+         * nowhere there, and in a dialog's width they take the room the name
+         * and the meta row need. */
+        preview?: boolean;
       },
 ) {
   const { t } = useTranslation("components/players/detail/header");
@@ -95,6 +100,7 @@ export function PlayerHeader(
     onslaughtBestRank,
     onslaughtSeasons,
     twitchLogin,
+    preview = false,
   } = props;
   const addedLanguages = spokenLanguages.filter(
     (lang) => !inferredLanguages.includes(lang),
@@ -145,15 +151,19 @@ export function PlayerHeader(
               className="ml-2 align-middle text-xs"
             />
           </h1>
-          <CompareWithButton region={region} current={nickname} />
-          <MatchButton region={region} accountId={accountId} />
-          {/* Renders nothing on anybody else's profile. */}
-          <PlayerSettingsButton region={region} accountId={accountId} />
-          <PlayerActionsMenu
-            region={region}
-            accountId={accountId}
-            nickname={nickname}
-          />
+          {!preview && (
+            <>
+              <CompareWithButton region={region} current={nickname} />
+              <MatchButton region={region} accountId={accountId} />
+              {/* Renders nothing on anybody else's profile. */}
+              <PlayerSettingsButton region={region} accountId={accountId} />
+              <PlayerActionsMenu
+                region={region}
+                accountId={accountId}
+                nickname={nickname}
+              />
+            </>
+          )}
         </div>
         <div className="flex min-h-8 border-t border-fd-border sm:h-auto">
           {/* Scrolled rather than wrapped from `sm` up: the row is boxed in by
