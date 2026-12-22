@@ -105,7 +105,7 @@ function buttons(member: WelcomeMember, withSite: boolean): WelcomeMessage["comp
       components: [
         first,
         ...(withSite ? [button("Open unicum.gg", site("/"))] : []),
-        button("Get the mod", site("/mods")),
+        button("Get the mods", site("/mods")),
         button("Add the bot", site("/bot")),
       ],
     },
@@ -141,7 +141,7 @@ export function welcomeMessage(
             },
             linkField(member),
             {
-              name: "🧩 The mod, without the wait",
+              name: "🧩 The mods, without the wait",
               value: `Each release is on [unicum.gg/mods](${site("/mods")}) the moment it is out, before WGMods has reviewed it.`,
             },
           ],
@@ -159,7 +159,7 @@ export function welcomeMessage(
         `Welcome to unicum.gg, ${member.name}! 👋`,
         linked
           ? `Your account is linked: you are **${tag(member.account!)}** on the server, with the ${member.account!.region.toUpperCase()} role. Two more things:`
-          : "World of Tanks stats for 3M players, an in-game mod, and a bot you can use right here. Three things worth a minute:",
+          : "World of Tanks stats for 3M players, in-game mods, and a bot you can use right here. Three things worth a minute:",
         linked
           ? [
               {

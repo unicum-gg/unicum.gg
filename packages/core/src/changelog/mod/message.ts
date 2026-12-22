@@ -15,7 +15,9 @@ import { packMessages } from "../parts";
 import type { ModRelease } from "./releases";
 
 /**
- * The mod's Discord announcement.
+ * The Discord announcement of a mod release. One release ships every mod at
+ * once (an archive per mod plus the pack), so the card speaks of the mods in
+ * the plural and names none of them: the list grows, the card does not.
  *
  * It keeps the release notes' own structure instead of folding them onto the
  * site digest's groups. The mod writes four headings, Added, Improved, Changed
@@ -154,7 +156,7 @@ export function renderModAnnouncement(release: ModRelease): Announcement | null 
     embeds: [
       {
         color: AnnouncementColor.Mod,
-        author: { name: `${APP_IDENTITY.NAME} mod · release` },
+        author: { name: `${APP_IDENTITY.NAME} mods · release` },
         title: `Version ${release.version}`,
         url: release.url,
         description: description
@@ -168,7 +170,7 @@ export function renderModAnnouncement(release: ModRelease): Announcement | null 
       },
     ],
     buttons: [
-      { label: "Download", url: `${APP_IDENTITY.URL}/mods` },
+      { label: "Download the mods", url: `${APP_IDENTITY.URL}/mods` },
       { label: "GitHub release", url: release.url },
     ],
     thread: hasHiddenEntries(groups)
