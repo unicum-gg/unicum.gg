@@ -420,7 +420,7 @@ function emitRoot(ep: Endpoint, method: string): string {
       : "{}";
   return `${docComment(ep)}  ${method}(${params(q, b)}) {
     return handle(
-      buildUrl(this.baseUrl, "${ep.path}"${q.urlArg}),
+      buildUrl(this.baseUrl, "${ep.path}"${q.urlArg ? `, undefined${q.urlArg}` : ""}),
       () => this.api.${ep.method}("${ep.path}", ${opts}),
     );
   }`;
