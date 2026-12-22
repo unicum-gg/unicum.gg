@@ -2379,6 +2379,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/mods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Mods
+         * @description The World of Tanks mods unicum.gg ships: what each one does, its screenshots, its archive in the newest release and what Wargaming's hub serves. Only the mods offered today are listed, the same ones the site's catalogue shows.
+         */
+        get: operations["get-mods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/rates": {
         parameters: {
             query?: never;
@@ -6421,6 +6441,59 @@ export interface components {
             costsPerBattle: number | null;
             /** @description Gross minus costs: what landed in the account. A small sample of the mod's own players, carrying their habits (premium account, gold shells), so read it with netPlayers. */
             netPerBattle: number | null;
+        };
+        modsEntry: {
+            /** @description The mod's key, the one its archive and its page are named after (`statistics`, `twitch`...). */
+            key: string;
+            /** @description The mod's name as the hub lists it, after "unicum.gg". */
+            title: string;
+            /** @description Its page on unicum.gg. */
+            url: string;
+            /** @description One sentence saying what it does. */
+            tagline: string;
+            /** @description What it does, one line per feature. */
+            features: string[];
+            /** @description Absolute address of its 16:9 cover, or null for a mod that has none. */
+            cover: string | null;
+            screenshots: components["schemas"]["modsScreenshot"][];
+            /** @description Its own archive in the newest release, or null when that release carries none. */
+            archive: string | null;
+            hub: components["schemas"]["modsHubPage"];
+        };
+        modsHubPage: {
+            /** @description The page's id on wgmods.net. */
+            id: number;
+            /** @description The page on wgmods.net. */
+            url: string;
+            /** @description The newest version Wargaming has approved there, or null while none is (or the hub could not be read). Usually behind `latest`: a release reaches the hub only once it has been reviewed. */
+            version: string | null;
+        };
+        modsQueryOutput: {
+            language?: Record<string, never>;
+        };
+        ModsResponse: {
+            /** @description The newest release, e.g. `0.16.1`, or null when GitHub could not be read. */
+            latest: string | null;
+            /** @description The catalogue on unicum.gg, where the pack is offered first. */
+            url: string;
+            /** @description The mods' source code. */
+            source: string;
+            pack: {
+                /** @description What the pack is, in one sentence. */
+                intro: string;
+                /** @description The pack, every mod in one install, in the newest release. */
+                archive: string | null;
+                hub: components["schemas"]["modsHubPage"];
+            };
+            /** @description Every mod offered today, in the order the mod repository ships them. A mod appears once Wargaming has approved its hub page, or shortly before when its archive is already out. */
+            mods: components["schemas"]["modsEntry"][];
+        };
+        modsScreenshot: {
+            /** @description Absolute address of the picture. */
+            url: string;
+            caption: string;
+            width: number;
+            height: number;
         };
         moduleShell: {
             type: string;
@@ -14018,6 +14091,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    "get-mods": {
+        parameters: {
+            query?: {
+                language?: components["schemas"]["answerLanguageField"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModsResponse"];
                 };
             };
         };

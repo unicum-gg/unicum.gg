@@ -33,6 +33,7 @@ import {
 import { bindPresenceClient } from "./lib/presence.js";
 import { reportCommand } from "./usage.js";
 import { welcomeNewMember } from "./welcome.js";
+import { startModsShowcase } from "./mods-showcase/index.js";
 
 async function main(): Promise<void> {
   // dixt defaults to EVERY gateway intent, including the privileged ones the app
@@ -93,6 +94,9 @@ async function main(): Promise<void> {
       void handleRatingReview(interaction);
     }
   });
+
+  // The mods showcase forum, kept in step with the site's catalogue.
+  bot.client.once(Events.ClientReady, (client) => startModsShowcase(client));
 
   bot.client.on(Events.GuildMemberAdd, (member) => {
     void welcomeNewMember(member);

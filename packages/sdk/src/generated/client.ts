@@ -1704,6 +1704,14 @@ export class Unicum {
     );
   }
 
+  /** Mods */
+  mods(language?: NonNullable<QueryOf<"/mods">>["language"]) {
+    return handle(
+      buildUrl(this.baseUrl, "/mods", undefined, { language }),
+      () => this.api.GET("/mods", { params: { query: { language } } }),
+    );
+  }
+
   /** Exchange rates */
   rates() {
     return handle(

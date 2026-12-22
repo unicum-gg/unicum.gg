@@ -90,6 +90,12 @@ export const env = createEnv({
     // Where a new fastest three marks on a vehicle is announced. Worker-only,
     // optional: unset means the cron doesn't schedule and the records wait.
     DISCORD_MARK_RECORDS_CHANNEL_ID: z.string().optional(),
+    // The mods showcase: a forum where the bot keeps one post per mod the site
+    // offers, and the two forums whose posts it gives a tag per mod. Bot-only,
+    // optional: unset leaves the showcase alone.
+    DISCORD_MODS_SHOWCASE_CHANNEL_ID: z.string().optional(),
+    DISCORD_MODS_BUGS_CHANNEL_ID: z.string().optional(),
+    DISCORD_MODS_IDEAS_CHANNEL_ID: z.string().optional(),
     // The roles each announcement pings, one per channel, so a member opts into
     // the updates they want rather than every post pinging the whole server.
     // Optional: unset posts without a ping, never with `@here`.
@@ -231,6 +237,9 @@ export const env = createEnv({
     DISCORD_MAP_CHANGES_CHANNEL_ID: process.env.DISCORD_MAP_CHANGES_CHANNEL_ID,
     DISCORD_EVENTS_CHANNEL_ID: process.env.DISCORD_EVENTS_CHANNEL_ID,
     DISCORD_MARK_RECORDS_CHANNEL_ID: process.env.DISCORD_MARK_RECORDS_CHANNEL_ID,
+    DISCORD_MODS_SHOWCASE_CHANNEL_ID: process.env.DISCORD_MODS_SHOWCASE_CHANNEL_ID,
+    DISCORD_MODS_BUGS_CHANNEL_ID: process.env.DISCORD_MODS_BUGS_CHANNEL_ID,
+    DISCORD_MODS_IDEAS_CHANNEL_ID: process.env.DISCORD_MODS_IDEAS_CHANNEL_ID,
     DISCORD_WEBSITE_UPDATES_ROLE_ID:
       process.env.DISCORD_WEBSITE_UPDATES_ROLE_ID,
     DISCORD_MOD_UPDATES_ROLE_ID: process.env.DISCORD_MOD_UPDATES_ROLE_ID,
