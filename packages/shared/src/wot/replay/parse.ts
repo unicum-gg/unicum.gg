@@ -700,6 +700,12 @@ function entities(raw: string): string {
 /** The smallest hull turn worth keeping, in radians: about a degree. */
 const HEADING_STEP = 0.0175;
 
+/**
+ * How often an unchanged position is kept anyway, in seconds: under the
+ * viewer's one-second "lost sight of" gap, so a still vehicle stays spotted.
+ */
+const STILL_HEARTBEAT_S = 0.5;
+
 export function readMotion(stream: Uint8Array): ReplayMotion {
   const view = new DataView(stream.buffer, stream.byteOffset, stream.byteLength);
   const byVehicle = new Map<number, [number, number, number, number][]>();
@@ -798,7 +804,22 @@ export function readMotion(stream: Uint8Array): ReplayMotion {
       // A vehicle that has not moved writes the same position every tick, and
       // a battle is twenty minutes of them: keeping only the changes is what
       // makes the track small enough to draw.
-      if (!last || last[1] !== x || last[2] !== y || last[3] !== z) {
+      //
+      // But not ONLY the changes. The viewer reads a silence of over a second
+      // as "nobody can see this vehicle", because that is what a gap in the
+      // stream means: a spotted vehicle keeps arriving ten times a second
+      // while it stands still. Dropping every repeat erased exactly that, so a
+      // tank parked in plain view (sitting in the capture circle, or the
+      // recorder's own, measured at 36 seconds without a point while ten
+      // arrived every second) was drawn as lost. A repeat is kept every half
+      // second, which says "still in sight" at a fifth of the cost.
+      if (
+        !last ||
+        last[1] !== x ||
+        last[2] !== y ||
+        last[3] !== z ||
+        clock - last[0] >= STILL_HEARTBEAT_S
+      ) {
         points.push([clock, x, y, z]);
         byVehicle.set(id, points);
       }
