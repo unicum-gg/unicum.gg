@@ -49,7 +49,7 @@ export function BattleThumbnail({
   return (
     <span
       className={cn(
-        "relative shrink-0 overflow-hidden bg-[#0d0d0f] [perspective-origin:70%_0%]",
+        "relative shrink-0 overflow-hidden rounded bg-[#0d0d0f] [perspective-origin:70%_0%]",
         size === "row"
           ? "my-2 h-14 w-24 [perspective:260px] sm:w-36"
           : "h-28 w-full [perspective:520px] sm:w-56",
@@ -67,7 +67,7 @@ export function BattleThumbnail({
           arenaId={arenaId}
           alt={title}
           sizes={size === "row" ? "170px" : "420px"}
-          className="h-full w-full object-cover brightness-80 saturate-90"
+          className="h-full w-full object-cover"
         />
         {/* The game map's own grid, which is what makes a tilted texture read
             as a map rather than as a blurred photograph. */}
@@ -76,10 +76,11 @@ export function BattleThumbnail({
           className="absolute inset-0 [background:linear-gradient(rgba(255,255,255,.09)_1px,transparent_1px)_0_0/10%_10%,linear-gradient(90deg,rgba(255,255,255,.09)_1px,transparent_1px)_0_0/10%_10%]"
         />
       </span>
-      {/* The haze over the far side, where the name is set. */}
+      {/* A light haze over the far side, where the name is set: enough to
+          keep the name readable on a pale map, no more. */}
       <span
         aria-hidden
-        className="absolute inset-0 z-[1] [background:linear-gradient(to_bottom,rgba(13,13,15,.95)_0%,rgba(13,13,15,.2)_45%,transparent_70%),linear-gradient(to_right,rgba(13,13,15,.55),transparent_40%)]"
+        className="absolute inset-0 z-[1] [background:linear-gradient(to_bottom,rgba(13,13,15,.75)_0%,rgba(13,13,15,.1)_40%,transparent_60%),linear-gradient(to_right,rgba(13,13,15,.3),transparent_35%)]"
       />
       {tank ? (
         // Sized off the box's height (the picture's height is 164% of it),
