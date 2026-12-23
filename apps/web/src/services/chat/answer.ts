@@ -35,6 +35,7 @@ import { benchFreeModel, type ResolvedChatModel } from "@unicum.gg/core/chat/mod
 import { postChatExchange } from "@unicum.gg/core/chat/discord-log";
 import type { BillingMeter } from "@unicum.gg/core/chat/provider";
 import { recordChatUsage, releaseChatLock } from "@unicum.gg/core/chat/usage";
+import { withKeepAlive } from "./keep-alive";
 
 /** Added to the system prompt on an answer's last step, which runs without
  * tools: the model is told why, so it writes with what it has rather than
@@ -238,8 +239,16 @@ export function streamAnswer(opts: AnswerOptions): Response {
   // accounted for rather than lost with the connection.
   void result.consumeStream();
 
-  return result.toUIMessageStreamResponse<ChatUIMessage>({
+  const response = result.toUIMessageStreamResponse<ChatUIMessage>({
     originalMessages: opts.messages,
+    // A second reader of the same stream, independent of the page's. Without
+    // it a reader who drops (a closed tab, the proxy timing out an idle
+    // connection) cancels the stream `onFinish` reads, which then saves the
+    // answer as it stood at that instant: four answers were saved empty that
+    // way while the model went on writing them.
+    consumeSseStream: ({ stream }) => {
+      void stream.pipeTo(new WritableStream()).catch(() => undefined);
+    },
     // The pages a web answer cites, drawn as receipts beside the site's own.
     sendSources: true,
     // Without it the answer goes out with an empty id, and every answer after
@@ -261,6 +270,7 @@ export function streamAnswer(opts: AnswerOptions): Response {
     },
     onError: () => "The answer could not be completed.",
   });
+  return withKeepAlive(response);
 }
 
 /** Web searches the steps ran, each billed its own fee. */
