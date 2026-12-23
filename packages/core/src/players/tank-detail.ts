@@ -20,6 +20,7 @@ import { getTankBySlug } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
 import { getTankModeRows } from "@unicum.gg/core/players/tank-modes";
 import { markedAtSql } from "@unicum.gg/core/players/mark-landing";
 import { readMarkHistory } from "@unicum.gg/core/players/mark-history";
+import { readMasteryLanding } from "@unicum.gg/core/players/mastery-landing";
 import {
   getWN8ExpectedValues,
   getWNXExpectedValues,
@@ -185,6 +186,7 @@ export async function getPlayerTankDetail(
     modeRows,
     markLanding,
     markHistory,
+    masteryLanding,
   ] = await Promise.all([
       getVehicleEncyclopedia(region),
       getWN8ExpectedValues(),
@@ -237,6 +239,13 @@ export async function getPlayerTankDetail(
         console.error(`[tank-detail] mark history failed (${region}/${slug}):`, err);
         return [];
       }),
+      // When the Mastery Badge on it landed, read the same way. Same trade.
+      readMasteryLanding(region, Number(player.pid), identity.tankId).catch(
+        (err) => {
+          console.error(`[tank-detail] mastery landing failed (${region}/${slug}):`, err);
+          return null;
+        },
+      ),
     ]);
 
   const blocks = tankModeBlocks(
@@ -282,5 +291,6 @@ export async function getPlayerTankDetail(
     ),
     markLanding,
     markHistory,
+    masteryLanding,
   };
 }

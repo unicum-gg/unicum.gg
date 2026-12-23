@@ -204,6 +204,7 @@ export function TanksTab({
                   modes={tankDetail.modes}
                   markLanding={tankDetail.markLanding ?? null}
                   markHistory={tankDetail.markHistory ?? []}
+                  masteryLanding={tankDetail.masteryLanding ?? null}
                 />
               </Panel>
             </div>

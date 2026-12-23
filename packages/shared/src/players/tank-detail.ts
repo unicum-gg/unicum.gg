@@ -389,6 +389,27 @@ export type PlayerTankRecord = PlayerTankDetail & {
    * `readMarkHistory` for which snapshots make the cut.
    */
   markHistory: PlayerTankMarkPoint[];
+  /**
+   * When this player's Mastery Badge on the vehicle entered our data. Null
+   * when they hold none on it.
+   */
+  masteryLanding: PlayerTankMasteryLanding | null;
+};
+
+/**
+ * The Mastery Badge a player holds on a vehicle, with the battles and the date
+ * it is dated by: the first snapshot carrying that level. Both are upper
+ * bounds, close only when `observed` says a lower level was read first.
+ */
+export type PlayerTankMasteryLanding = {
+  /** 1 (3rd class) to 4 (Ace Tanker). */
+  level: number;
+  /** Battles on the vehicle at the first snapshot carrying the level. */
+  markedBy: number;
+  /** A snapshot below that level came first, so the badge was seen landing. */
+  observed: boolean;
+  /** The latest the badge can have been earned. */
+  markedAt: string | null;
 };
 
 /**

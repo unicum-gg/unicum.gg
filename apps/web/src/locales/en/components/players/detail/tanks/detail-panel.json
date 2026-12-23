@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "First seen on {date}: earned on that day or before.",
   "mark-landing-date-unobserved": "Already marked the first time we saw this vehicle, on {date}: earned on that day or before, possibly long before.",
   "mark-landing-note-observed": "Wargaming dates no mark, so this is when we first saw it: it landed then or a little before.",
-  "mark-landing-note-unobserved": "Already there the first time we read this vehicle, so these are when we started looking, and the mark may be much older."
+  "mark-landing-note-unobserved": "Already there the first time we read this vehicle, so these are when we started looking, and the mark may be much older.",
+  "mastery-landing-badge": "Best badge",
+  "mastery-landing-battles": "Battles to earn it",
+  "mastery-landing-battles-observed": "The badge was first seen on this vehicle at {battles} battles, so it took at most that many.",
+  "mastery-landing-battles-unobserved": "Already earned the first time we saw this vehicle, at {battles} battles: it took at most that many.",
+  "mastery-landing-date": "Earned on",
+  "mastery-landing-date-observed": "First seen on {date}: earned on that day or before.",
+  "mastery-landing-date-unobserved": "Already earned the first time we saw this vehicle, on {date}: earned on that day or before, possibly long before.",
+  "mastery-landing-note-observed": "Wargaming dates no badge and only reports the best one ever earned, so this is when we first saw it: it was earned then or a little before.",
+  "mastery-landing-note-unobserved": "Already there the first time we read this vehicle, so these are when we started looking, and the badge may be much older."
 }

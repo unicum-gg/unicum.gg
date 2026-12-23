@@ -7939,6 +7939,8 @@ export interface components {
             markLanding: components["schemas"]["PlayerTankMarkLanding"] | null;
             /** @description How the Marks of Excellence on the gun moved, oldest first: the snapshots carrying a damage rating, plus those where the mark count changed and the latest. Empty below tier V. */
             markHistory: components["schemas"]["PlayerTankMarkPoint"][];
+            /** @description When the Mastery Badge on this vehicle entered our data, with the battles it took. Null when the player holds none on it. */
+            masteryLanding: components["schemas"]["PlayerTankMasteryLanding"] | null;
         };
         /** @description One player's record on one vehicle. */
         PlayerTankDetailResponse: {
@@ -8006,6 +8008,8 @@ export interface components {
             markLanding: components["schemas"]["PlayerTankMarkLanding"] | null;
             /** @description How the Marks of Excellence on the gun moved, oldest first: the snapshots carrying a damage rating, plus those where the mark count changed and the latest. Empty below tier V. */
             markHistory: components["schemas"]["PlayerTankMarkPoint"][];
+            /** @description When the Mastery Badge on this vehicle entered our data, with the battles it took. Null when the player holds none on it. */
+            masteryLanding: components["schemas"]["PlayerTankMasteryLanding"] | null;
         };
         /** @description How this player has set this vehicle up. Null when we hold nothing: Wargaming publishes none of this, so a loadout exists only because that player runs the unicum.gg mod, which reads it from their own client. Null is also the answer for a player who asked for their loadouts not to be shown. */
         PlayerTankLoadoutResponse: {
@@ -8027,6 +8031,20 @@ export interface components {
                 /** Format: date-time */
                 updatedAt: Date;
             } | null;
+        };
+        /** @description The best Mastery Badge this player holds on the vehicle, dated by the first snapshot carrying it. */
+        PlayerTankMasteryLanding: {
+            /** @description Mastery Badge, 1 (3rd class) to 4 (Ace Tanker). */
+            level: number;
+            /** @description Battles on the vehicle at the first snapshot carrying that badge: an upper bound on the battles it took. */
+            markedBy: number;
+            /** @description A snapshot below that badge came first, so it was seen landing. When false it was already there the first time the vehicle was read, and both bounds may be far above the truth. */
+            observed: boolean;
+            /**
+             * Format: date-time
+             * @description The latest the badge can have been earned: the first time it was in our data. Wargaming dates no badge.
+             */
+            markedAt: Date | null;
         };
         /** @description One reading of the Marks of Excellence on a player's gun. */
         PlayerTankMarkPoint: {

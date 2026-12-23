@@ -137,6 +137,31 @@ const playerTankMarkLanding = z
   });
 
 // Named after the endpoint, for the same reason as the one above.
+const playerTankMasteryLanding = z
+  .object({
+    level: z.number().int().meta({
+      description: "Mastery Badge, 1 (3rd class) to 4 (Ace Tanker).",
+    }),
+    markedBy: z.number().int().meta({
+      description:
+        "Battles on the vehicle at the first snapshot carrying that badge: an upper bound on the battles it took.",
+    }),
+    observed: z.boolean().meta({
+      description:
+        "A snapshot below that badge came first, so it was seen landing. When false it was already there the first time the vehicle was read, and both bounds may be far above the truth.",
+    }),
+    markedAt: z.iso.datetime().nullable().meta({
+      description:
+        "The latest the badge can have been earned: the first time it was in our data. Wargaming dates no badge.",
+    }),
+  })
+  .meta({
+    id: "PlayerTankMasteryLanding",
+    description:
+      "The best Mastery Badge this player holds on the vehicle, dated by the first snapshot carrying it.",
+  });
+
+// Named after the endpoint, for the same reason as the one above.
 const playerTankMarkPoint = z
   .object({
     at: z.iso.datetime().meta({ description: "When the snapshot was taken." }),
@@ -267,6 +292,11 @@ export const PlayerTankDetailResponse = z
     markHistory: z.array(playerTankMarkPoint).meta({
       description:
         "How the Marks of Excellence on the gun moved, oldest first: the snapshots carrying a damage rating, plus those where the mark count changed and the latest. Empty below tier V.",
+    }),
+
+    masteryLanding: playerTankMasteryLanding.nullable().meta({
+      description:
+        "When the Mastery Badge on this vehicle entered our data, with the battles it took. Null when the player holds none on it.",
     }),
   })
   .meta({

@@ -15,6 +15,7 @@ import {
   type PlayerTankDetail,
   type PlayerTankMarkLanding,
   type PlayerTankMarkPoint,
+  type PlayerTankMasteryLanding,
   type PlayerTankModeRecord,
   type RatingHistoryPoint,
   type TankRecordStats,
@@ -24,6 +25,7 @@ import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-sele
 import { TankAwards } from "./awards";
 import { TankMarkLanding } from "./mark-landing";
 import { TankMarkProgress } from "./mark-progress";
+import { TankMasteryLanding } from "./mastery-landing";
 import { TankModeSelect } from "./mode-select";
 import { useRatingMetric } from "@/hooks/use-rating-metric";
 import type { Region } from "@unicum.gg/wargaming";
@@ -74,6 +76,7 @@ export function PlayerTankDetailPanel({
   modes = [],
   markLanding = null,
   markHistory = [],
+  masteryLanding = null,
 }: {
   region: Region;
   detail: PlayerTankDetail;
@@ -97,6 +100,9 @@ export function PlayerTankDetailPanel({
   /** How the marks on the gun moved, for the chart under the block above.
    * Absent on a payload cached before it existed. */
   markHistory?: PlayerTankMarkPoint[];
+  /** When the Mastery Badge on the vehicle landed. Null when there is none,
+   * and absent on a payload cached before it existed. */
+  masteryLanding?: PlayerTankMasteryLanding | null;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/players/detail/tanks/detail-panel");
@@ -270,6 +276,9 @@ export function PlayerTankDetailPanel({
         <Block title={t("record-score")} rows={recordRows(shown, locale)} />
         {/* A mark is on the gun rather than on a mode, so this ignores the
             mode select above, like the marks in the header. */}
+        {/* Mastery first, the order of the two badges in the header. Like
+            the marks, it is on the vehicle rather than on a mode. */}
+        {masteryLanding ? <TankMasteryLanding landing={masteryLanding} /> : null}
         {markLanding ? <TankMarkLanding landing={markLanding} /> : null}
         <TankMarkProgress points={markHistory} />
 
