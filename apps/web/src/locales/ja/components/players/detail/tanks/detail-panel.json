@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "{date}に初めて発見されました。その日またはそれ以前に獲得済みです。",
   "mark-landing-date-unobserved": "{date}にこの車両を初めて発見した時点ですでにマーク達成済みでした。その日またはそれ以前に獲得済みで、かなり以前の可能性もあります。",
   "mark-landing-note-observed": "Wargamingはマークの日付を記録していないため、これはマークを初めて発見した時点です。その時点または少し前に獲得済みです。",
-  "mark-landing-note-unobserved": "この車両を初めて既読にした時点ですでにマーク達成済みでした。そのため、ここに示すのは確認を開始した時点であり、マークはかなり以前のものである可能性があります。"
+  "mark-landing-note-unobserved": "この車両を初めて既読にした時点ですでにマーク達成済みでした。そのため、ここに示すのは確認を開始した時点であり、マークはかなり以前のものである可能性があります。",
+  "mastery-landing-badge": "最高バッジ",
+  "mastery-landing-battles": "獲得に必要な戦闘数",
+  "mastery-landing-battles-observed": "この車両でバッジが初めて発見されたのは{battles}戦闘時点です。そのため、かかった戦闘数は最大でもその数です。",
+  "mastery-landing-battles-unobserved": "この車両を初めて発見した時点ですでに獲得済みでした。{battles}戦闘で、かかった戦闘数は最大でもその数です。",
+  "mastery-landing-date": "獲得日",
+  "mastery-landing-date-observed": "{date}に初めて発見されたため、その日またはそれ以前に獲得されました。",
+  "mastery-landing-date-unobserved": "{date}にこの車両を初めて発見した時点ですでに獲得済みでした。その日またはそれ以前に、場合によってはずっと以前に獲得されています。",
+  "mastery-landing-note-observed": "Wargamingはバッジの獲得日を記録せず、これまでに獲得された最高のものだけをレポートしているため、これは初めて発見した日です。その時または少し前に獲得されました。",
+  "mastery-landing-note-unobserved": "この車両を初めて既読した時点ですでに存在していました。ここに記載されているのは調査を開始した時期で、バッジはずっと以前のものかもしれません。"
 }

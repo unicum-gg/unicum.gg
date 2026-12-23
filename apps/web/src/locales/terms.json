@@ -1069,7 +1069,8 @@
     "little": "صغير",
     "marked": "موسوم",
     "older": "أقدم",
-    "reading": "القراءة"
+    "reading": "القراءة",
+    "ever": "على الإطلاق"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2142,7 +2143,8 @@
     "little": "крыху",
     "marked": "адзначаны",
     "older": "старэйшы",
-    "reading": "чытанне"
+    "reading": "чытанне",
+    "ever": "калі-небудзь"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3436,7 +3438,8 @@
     "little": "малко",
     "marked": "отбелязано",
     "older": "по-стар",
-    "reading": "четене"
+    "reading": "четене",
+    "ever": "някога"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4517,7 +4520,8 @@
     "little": "malo",
     "marked": "označeno",
     "older": "starije",
-    "reading": "čitanje"
+    "reading": "čitanje",
+    "ever": "ikad"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5823,7 +5827,8 @@
     "little": "malý",
     "marked": "označený",
     "older": "starší",
-    "reading": "čtení"
+    "reading": "čtení",
+    "ever": "někdy"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7135,7 +7140,8 @@
     "little": "lille",
     "marked": "markeret",
     "older": "ældre",
-    "reading": "læser"
+    "reading": "læser",
+    "ever": "nogensinde"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8440,7 +8446,8 @@
     "little": "klein",
     "marked": "markiert",
     "older": "älter",
-    "reading": "Lesen"
+    "reading": "Lesen",
+    "ever": "je"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9751,7 +9758,8 @@
     "little": "λίγο",
     "marked": "με σήμα",
     "older": "παλαιότερο",
-    "reading": "ανάγνωση"
+    "reading": "ανάγνωση",
+    "ever": "ποτέ"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11043,7 +11051,8 @@
     "little": "pequeño",
     "marked": "marcado",
     "older": "más antiguo",
-    "reading": "lectura"
+    "reading": "lectura",
+    "ever": "alguna vez"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12359,7 +12368,8 @@
     "little": "pieni",
     "marked": "merkitty",
     "older": "vanhempi",
-    "reading": "lukeminen"
+    "reading": "lukeminen",
+    "ever": "koskaan"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13653,7 +13663,8 @@
     "little": "petit",
     "marked": "marqué",
     "older": "plus ancien",
-    "reading": "lecture"
+    "reading": "lecture",
+    "ever": "jamais"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14727,7 +14738,8 @@
     "little": "थोड़ा",
     "marked": "चिह्नित",
     "older": "पुराना",
-    "reading": "पढ़ना"
+    "reading": "पढ़ना",
+    "ever": "अब तक"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16036,7 +16048,8 @@
     "little": "malo",
     "marked": "označeno",
     "older": "stariji",
-    "reading": "čitanje"
+    "reading": "čitanje",
+    "ever": "ikad"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17347,7 +17360,8 @@
     "little": "kevés",
     "marked": "megjelölve",
     "older": "régebbi",
-    "reading": "olvasás"
+    "reading": "olvasás",
+    "ever": "valaha"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18654,7 +18668,8 @@
     "little": "piccolo",
     "marked": "contrassegnato",
     "older": "più vecchio",
-    "reading": "lettura"
+    "reading": "lettura",
+    "ever": "mai"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19968,7 +19983,8 @@
     "little": "少し",
     "marked": "マーク達成済み",
     "older": "以前の",
-    "reading": "読み込み"
+    "reading": "読み込み",
+    "ever": "これまで"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21042,7 +21058,8 @@
     "little": "шағын",
     "marked": "белгіленген",
     "older": "ескі",
-    "reading": "оқу"
+    "reading": "оқу",
+    "ever": "бұрын-соңды"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22360,7 +22377,8 @@
     "little": "조금",
     "marked": "숙련도 달성",
     "older": "이전",
-    "reading": "읽기"
+    "reading": "읽기",
+    "ever": "역대"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23674,7 +23692,8 @@
     "little": "mažai",
     "marked": "pažymėta",
     "older": "senesni",
-    "reading": "skaitymas"
+    "reading": "skaitymas",
+    "ever": "kada nors"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24975,7 +24994,8 @@
     "little": "mazs",
     "marked": "atzīmēts",
     "older": "vecāks",
-    "reading": "lasīšana"
+    "reading": "lasīšana",
+    "ever": "jebkad"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26291,7 +26311,8 @@
     "little": "klein",
     "marked": "gemarkeerd",
     "older": "ouder",
-    "reading": "lezen"
+    "reading": "lezen",
+    "ever": "ooit"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27598,7 +27619,8 @@
     "little": "litt",
     "marked": "merket",
     "older": "eldre",
-    "reading": "lesing"
+    "reading": "lesing",
+    "ever": "noensinne"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28902,7 +28924,8 @@
     "little": "trochę",
     "marked": "oznaczony",
     "older": "starszy",
-    "reading": "czytanie"
+    "reading": "czytanie",
+    "ever": "kiedykolwiek"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30199,7 +30222,8 @@
     "little": "pouco",
     "marked": "marcado",
     "older": "mais antigos",
-    "reading": "leitura"
+    "reading": "leitura",
+    "ever": "alguma vez"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31497,7 +31521,8 @@
     "little": "mic",
     "marked": "marcat",
     "older": "mai vechi",
-    "reading": "citire"
+    "reading": "citire",
+    "ever": "vreodată"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32783,7 +32808,8 @@
     "little": "маленький",
     "marked": "отмечен",
     "older": "старше",
-    "reading": "чтение"
+    "reading": "чтение",
+    "ever": "когда-либо"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33860,7 +33886,8 @@
     "little": "malo",
     "marked": "označeno",
     "older": "starejši",
-    "reading": "branje"
+    "reading": "branje",
+    "ever": "kdajkoli"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35171,7 +35198,8 @@
     "little": "мало",
     "marked": "означено",
     "older": "старији",
-    "reading": "čitanje"
+    "reading": "čitanje",
+    "ever": "ikad"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36488,7 +36516,8 @@
     "little": "lite",
     "marked": "märkt",
     "older": "äldre",
-    "reading": "läsning"
+    "reading": "läsning",
+    "ever": "någonsin"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -37800,7 +37829,8 @@
     "little": "เล็กน้อย",
     "marked": "ติดเครื่องหมายแล้ว",
     "older": "เก่ากว่า",
-    "reading": "การอ่าน"
+    "reading": "การอ่าน",
+    "ever": "เคย"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38875,7 +38905,8 @@
     "little": "kaunti",
     "marked": "namarkahan",
     "older": "mas luma",
-    "reading": "pagbabasa"
+    "reading": "pagbabasa",
+    "ever": "kailanman"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40184,7 +40215,8 @@
     "little": "küçük",
     "marked": "işaretli",
     "older": "eski",
-    "reading": "okuma"
+    "reading": "okuma",
+    "ever": "şimdiye kadar"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41485,7 +41517,8 @@
     "little": "маленький",
     "marked": "відзначено",
     "older": "старіші",
-    "reading": "читання"
+    "reading": "читання",
+    "ever": "коли-небудь"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -42775,7 +42808,8 @@
     "little": "nhỏ",
     "marked": "được đánh dấu",
     "older": "cũ hơn",
-    "reading": "đọc"
+    "reading": "đọc",
+    "ever": "từng"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44087,6 +44121,7 @@
     "little": "小",
     "marked": "已标记",
     "older": "较旧",
-    "reading": "读取"
+    "reading": "读取",
+    "ever": "曾经"
   }
 }

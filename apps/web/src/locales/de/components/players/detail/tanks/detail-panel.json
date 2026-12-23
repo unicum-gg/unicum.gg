@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Erstmals am {date} gesehen: an diesem Tag oder früher verdient.",
   "mark-landing-date-unobserved": "Beim ersten Lesen dieses Fahrzeugs am {date} war es bereits markiert: an diesem Tag oder früher verdient, möglicherweise lange davor.",
   "mark-landing-note-observed": "Wargaming datiert keine Marke, daher ist dies der Zeitpunkt, an dem wir sie erstmals gesehen haben: Sie wurde dann oder kurz davor verdient.",
-  "mark-landing-note-unobserved": "Beim ersten Lesen dieses Fahrzeugs war die Marke bereits vorhanden. Daher zeigen diese Angaben, wann wir mit dem Lesen gestartet sind, und die Marke kann deutlich älter sein."
+  "mark-landing-note-unobserved": "Beim ersten Lesen dieses Fahrzeugs war die Marke bereits vorhanden. Daher zeigen diese Angaben, wann wir mit dem Lesen gestartet sind, und die Marke kann deutlich älter sein.",
+  "mastery-landing-badge": "Bestes Abzeichen",
+  "mastery-landing-battles": "Gefechte zum Verdienen",
+  "mastery-landing-battles-observed": "Das Abzeichen wurde bei diesem Fahrzeug erstmals nach {battles} Gefechten gesehen, es benötigte also höchstens so viele.",
+  "mastery-landing-battles-unobserved": "Bereits beim ersten Lesen dieses Fahrzeugs bei {battles} Gefechten verdient, es benötigte also höchstens so viele.",
+  "mastery-landing-date": "Verdient am",
+  "mastery-landing-date-observed": "Erstmals am {date} gesehen, an diesem Tag oder davor verdient.",
+  "mastery-landing-date-unobserved": "Bereits beim ersten Lesen dieses Fahrzeugs am {date} verdient, also an diesem Tag oder davor, möglicherweise lange davor.",
+  "mastery-landing-note-observed": "Wargaming datiert kein Abzeichen und meldet nur das beste, das je verdient wurde. Daher ist dies der Zeitpunkt, an dem wir es erstmals gesehen haben: Es wurde damals oder kurz davor verdient.",
+  "mastery-landing-note-unobserved": "Bereits beim ersten Lesen dieses Fahrzeugs vorhanden. Daher sind dies die Zeitpunkte, an denen wir mit der Suche begonnen haben, und das Abzeichen kann deutlich älter sein."
 }

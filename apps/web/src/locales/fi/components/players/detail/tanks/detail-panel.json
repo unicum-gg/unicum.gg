@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Nähty ensimmäisen kerran {date}: ansaittu sinä päivänä tai aiemmin.",
   "mark-landing-date-unobserved": "Jo merkitty, kun näimme tämän ajoneuvon ensimmäisen kerran {date}: ansaittu sinä päivänä tai aiemmin, mahdollisesti paljon aiemmin.",
   "mark-landing-note-observed": "Wargaming ei merkitse merkkien päivämääriä, joten tämä on ajankohta, jolloin näimme sen ensimmäisen kerran: se ansaittiin silloin tai hieman aiemmin.",
-  "mark-landing-note-unobserved": "Jo paikallaan, kun luimme tämän ajoneuvon ensimmäisen kerran, joten nämä ovat ajankohtia, jolloin aloitimme tarkkailun, ja merkki voi olla paljon vanhempi."
+  "mark-landing-note-unobserved": "Jo paikallaan, kun luimme tämän ajoneuvon ensimmäisen kerran, joten nämä ovat ajankohtia, jolloin aloitimme tarkkailun, ja merkki voi olla paljon vanhempi.",
+  "mastery-landing-badge": "Parhaat merkki",
+  "mastery-landing-battles": "Taisteluita, joilla sen voi ansaita",
+  "mastery-landing-battles-observed": "Merkki nähtiin ensimmäisen kerran tässä ajoneuvossa, kun taisteluita oli käyty {battles}, joten sen saattoi ansaita enintään siinä määrässä.",
+  "mastery-landing-battles-unobserved": "Jo ansaittu, kun näimme tämän ajoneuvon ensimmäisen kerran, {battles} taistelun jälkeen: sen saattoi ansaita enintään siinä määrässä.",
+  "mastery-landing-date": "Ansaittu",
+  "mastery-landing-date-observed": "Nähty ensimmäisen kerran {date}: ansaittu tuona päivänä tai aiemmin.",
+  "mastery-landing-date-unobserved": "Jo ansaittu, kun näimme tämän ajoneuvon ensimmäisen kerran {date}: ansaittu tuona päivänä tai aiemmin, mahdollisesti paljon aiemmin.",
+  "mastery-landing-note-observed": "Wargaming ei merkitse yhdellekään merkille päivämäärää eikä raportoi kuin parhaan koskaan ansaitun, joten tämä on ajankohta, jolloin näimme sen ensimmäisen kerran: se ansaittiin silloin tai vähän aiemmin.",
+  "mastery-landing-note-unobserved": "Jo luettu, kun tämä ajoneuvo luettiin ensimmäisen kerran, joten nämä ovat ajankohtia, jolloin tarkkailu on aloitettu, ja merkki voi olla paljon vanhempi."
 }

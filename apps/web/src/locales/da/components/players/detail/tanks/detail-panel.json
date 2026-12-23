@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Først set den {date}: optjent den dag eller før.",
   "mark-landing-date-unobserved": "Allerede markeret første gang vi så dette køretøj, den {date}: optjent den dag eller før, muligvis længe før.",
   "mark-landing-note-observed": "Wargaming angiver ingen dato for mærket, så dette er, hvornår vi først så det: det blev optjent dengang eller lidt før.",
-  "mark-landing-note-unobserved": "Allerede der første gang vi har læst dette køretøj, så dette er, hvornår vi er startet med at kigge, og mærket kan være meget ældre."
+  "mark-landing-note-unobserved": "Allerede der første gang vi har læst dette køretøj, så dette er, hvornår vi er startet med at kigge, og mærket kan være meget ældre.",
+  "mastery-landing-badge": "Bedste mærke",
+  "mastery-landing-battles": "Kampe for at optjene det",
+  "mastery-landing-battles-observed": "Mærket blev først set på dette køretøj efter {battles} kampe, så det tog højst så mange.",
+  "mastery-landing-battles-unobserved": "Allerede optjent første gang, vi så dette køretøj, efter {battles} kampe: Det tog højst så mange.",
+  "mastery-landing-date": "Optjent den",
+  "mastery-landing-date-observed": "Først set den {date}: optjent den dag eller før.",
+  "mastery-landing-date-unobserved": "Allerede optjent første gang, vi så dette køretøj, den {date}: optjent den dag eller før, muligvis lang tid før.",
+  "mastery-landing-note-observed": "Wargaming daterer ingen mærker og rapporterer kun det bedste, der nogensinde er optjent, så dette er, hvornår vi først så det: det blev optjent da eller lidt før.",
+  "mastery-landing-note-unobserved": "Allerede til stede første gang, vi læste om dette køretøj, så det er, hvornår vi begyndte at kigge, og mærket kan være meget ældre."
 }

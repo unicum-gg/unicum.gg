@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Vu pour la première fois le {date} : gagné ce jour-là ou avant.",
   "mark-landing-date-unobserved": "Déjà marqué la première fois que nous avons vu ce véhicule, le {date} : gagné ce jour-là ou avant, peut-être bien plus tôt.",
   "mark-landing-note-observed": "Wargaming ne date aucune marque, donc c’est le moment où nous l’avons vue pour la première fois : elle a été gagnée à ce moment-là ou un peu avant.",
-  "mark-landing-note-unobserved": "Déjà présente lors de la première lecture de ce véhicule, voici donc le moment où nous avons commencé à le consulter, et la marque peut être bien plus ancienne."
+  "mark-landing-note-unobserved": "Déjà présente lors de la première lecture de ce véhicule, voici donc le moment où nous avons commencé à le consulter, et la marque peut être bien plus ancienne.",
+  "mastery-landing-badge": "Meilleur badge",
+  "mastery-landing-battles": "Batailles pour le gagner",
+  "mastery-landing-battles-observed": "Le badge a été vu pour la première fois sur ce véhicule après {battles} batailles, il a donc fallu au plus ce nombre de batailles.",
+  "mastery-landing-battles-unobserved": "Déjà gagné lors de la première observation de ce véhicule, après {battles} batailles, il a donc fallu au plus ce nombre de batailles.",
+  "mastery-landing-date": "Gagné le",
+  "mastery-landing-date-observed": "Vu pour la première fois le {date}, gagné ce jour-là ou avant.",
+  "mastery-landing-date-unobserved": "Déjà gagné lors de la première observation de ce véhicule, le {date}, gagné ce jour-là ou avant, peut-être bien plus tôt.",
+  "mastery-landing-note-observed": "Wargaming ne date aucun badge et ne signale que le meilleur jamais gagné, donc voici la date à laquelle nous l’avons vu pour la première fois, il a été gagné ce jour-là ou un peu avant.",
+  "mastery-landing-note-unobserved": "Déjà présent lors de la première lecture de ce véhicule, voici donc quand nous avons commencé à regarder, et le badge peut être beaucoup plus ancien."
 }

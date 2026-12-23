@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Visto por primera vez el {date}: obtenidos ese día o antes.",
   "mark-landing-date-unobserved": "Ya estaba marcado la primera vez que vimos este vehículo, el {date}: obtenidos ese día o antes, posiblemente mucho antes.",
   "mark-landing-note-observed": "Wargaming no fecha ninguna marca, así que este es el momento en que la vimos por primera vez: se obtuvo entonces o un poco antes.",
-  "mark-landing-note-unobserved": "Ya estaba allí la primera vez que leímos los datos de este vehículo, así que estas son las fechas en que empezamos a buscarlo, y la marca puede ser mucho más antigua."
+  "mark-landing-note-unobserved": "Ya estaba allí la primera vez que leímos los datos de este vehículo, así que estas son las fechas en que empezamos a buscarlo, y la marca puede ser mucho más antigua.",
+  "mastery-landing-badge": "Mejor insignia",
+  "mastery-landing-battles": "Batallas para obtenerla",
+  "mastery-landing-battles-observed": "La insignia se vio por primera vez con este vehículo tras {battles} batallas, por lo que tardó como máximo ese número.",
+  "mastery-landing-battles-unobserved": "Ya se había obtenido la primera vez que vimos este vehículo, tras {battles} batallas, por lo que tardó como máximo ese número.",
+  "mastery-landing-date": "Obtenido el",
+  "mastery-landing-date-observed": "Visto por primera vez el {date}, obtenido ese día o antes.",
+  "mastery-landing-date-unobserved": "Ya se había obtenido la primera vez que vimos este vehículo, el {date}, por lo que se obtuvo ese día o antes, posiblemente mucho antes.",
+  "mastery-landing-note-observed": "Wargaming no fecha ninguna insignia y solo informa de la mejor obtenida alguna vez, así que esta es la fecha en que la vimos por primera vez, se obtuvo entonces o un poco antes.",
+  "mastery-landing-note-unobserved": "Ya estaba ahí la primera vez que leímos los datos de este vehículo, así que estas fechas indican cuándo empezamos a buscar, y la insignia puede ser mucho más antigua."
 }

@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Första gången sedd den {date}: intjänad den dagen eller tidigare.",
   "mark-landing-date-unobserved": "Redan märkt första gången vi såg detta fordon, den {date}: intjänad den dagen eller tidigare, möjligen långt tidigare.",
   "mark-landing-note-observed": "Wargaming daterar inget märke, så detta är när vi först såg det: det intjänades då eller lite tidigare.",
-  "mark-landing-note-unobserved": "Redan där första gången vi läste detta fordon, så detta är när vi startade vår bevakning, och märket kan vara mycket äldre."
+  "mark-landing-note-unobserved": "Redan där första gången vi läste detta fordon, så detta är när vi startade vår bevakning, och märket kan vara mycket äldre.",
+  "mastery-landing-badge": "Bäst märke",
+  "mastery-landing-battles": "Strider för att tjäna det",
+  "mastery-landing-battles-observed": "Märket sågs första gången på detta fordon efter {battles} strider, så det tog högst så många.",
+  "mastery-landing-battles-unobserved": "Redan intjänad första gången vi såg detta fordon, efter {battles} strider: det tog högst så många.",
+  "mastery-landing-date": "Intjänad den",
+  "mastery-landing-date-observed": "Först sedd den {date}: intjänad den dagen eller tidigare.",
+  "mastery-landing-date-unobserved": "Redan intjänad första gången vi såg detta fordon, den {date}: intjänad den dagen eller tidigare, möjligen långt tidigare.",
+  "mastery-landing-note-observed": "Wargaming daterar nej märke och rapporterar bara det bästa som någonsin intjänad, så detta är när vi först såg det: det var intjänad då eller lite tidigare.",
+  "mastery-landing-note-unobserved": "Redan där första gången vi läst detta fordon, så detta är när vi startade leta, och märket kan vara mycket äldre."
 }

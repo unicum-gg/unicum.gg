@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Először {date} dátumon láttuk, ezért a megszerzés aznap vagy korábban történt.",
   "mark-landing-date-unobserved": "Már megjelölve láttuk ezt a járművet az első alkalommal, {date} dátumon, ezért a megszerzés aznap vagy korábban történt, akár jóval korábban.",
   "mark-landing-note-observed": "A Wargaming nem dátumozza a jeleket, ezért ez az időpont, amikor először láttuk: a megszerzés ekkor vagy kevéssel korábban történt.",
-  "mark-landing-note-unobserved": "Már ott volt, amikor először olvastuk ennek a járműnek az adatait, ezért ezek azt mutatják, mikor kezdődött a figyelésünk, és a jel lehet sokkal régebbi."
+  "mark-landing-note-unobserved": "Már ott volt, amikor először olvastuk ennek a járműnek az adatait, ezért ezek azt mutatják, mikor kezdődött a figyelésünk, és a jel lehet sokkal régebbi.",
+  "mastery-landing-badge": "Legjobb jelvény",
+  "mastery-landing-battles": "Csaták a megszerzéséhez",
+  "mastery-landing-battles-observed": "A jelvény ezen a járművön először {battles} csatánál volt látva, így a megszerzéséhez legfeljebb ennyi csata kellett.",
+  "mastery-landing-battles-unobserved": "Már megszerzett volt, amikor ezt a járművet először láttuk, {battles} csatánál, így a megszerzéséhez legfeljebb ennyi csata kellett.",
+  "mastery-landing-date": "Megszerezve ekkor",
+  "mastery-landing-date-observed": "Először {date} napján volt látva, így aznap vagy korábban megszerzett.",
+  "mastery-landing-date-unobserved": "Már megszerzett volt, amikor ezt a járművet először láttuk, {date} napján, így aznap vagy korábban, esetleg jóval korábban megszerzett.",
+  "mastery-landing-note-observed": "A Wargaming egyetlen jelvényt sem dátumoz, és csak a valaha megszerzett legjobbról ad jelentést, ezért ekkor láttuk először. Akkor vagy kevés idővel korábban szerezték meg.",
+  "mastery-landing-note-unobserved": "Már ott volt, amikor ezt a járművet először olvasott állapotban láttuk, ezért ezek a keresés kezdésének időpontjai, és a jelvény sokkal régebbi lehet."
 }

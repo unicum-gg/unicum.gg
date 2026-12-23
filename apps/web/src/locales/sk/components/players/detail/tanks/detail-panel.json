@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Prvýkrát videné dňa {date}: získané v ten deň alebo skôr.",
   "mark-landing-date-unobserved": "Že označené pri prvom videní tohto vozidla dňa {date}: získané v ten deň alebo skôr, možno oveľa skôr.",
   "mark-landing-note-observed": "Wargaming neuvádza dátum žiadnej značky, takže toto je čas, keď sme ju prvýkrát videli: získané vtedy alebo o trochu skôr.",
-  "mark-landing-note-unobserved": "Že tam bolo pri prvom čítaní tohto vozidla, takže toto je čas, keď sme ho začali sledovať, a značka môže byť oveľa staršia."
+  "mark-landing-note-unobserved": "Že tam bolo pri prvom čítaní tohto vozidla, takže toto je čas, keď sme ho začali sledovať, a značka môže byť oveľa staršia.",
+  "mastery-landing-badge": "Najboljši značka",
+  "mastery-landing-battles": "Bitky za získať značko",
+  "mastery-landing-battles-observed": "Značka je bila na tem vozilu prvič viden po {battles} bitkách, zato je pridobitev trajala največ toliko časa.",
+  "mastery-landing-battles-unobserved": "Že pridobljeno, ko smo to vozilo prvič videli, pri {battles} bitkah, zato je trajalo največ toliko časa.",
+  "mastery-landing-date": "Získané dne",
+  "mastery-landing-date-observed": "Prvič videno dne {date}: získané tisti dan ali prej.",
+  "mastery-landing-date-unobserved": "Že získané, ko smo to vozilo prvič videli, dne {date}: získané tisti dan ali prej, morda že dolgo prej.",
+  "mastery-landing-note-observed": "Wargaming ne datira nobene značke in poroča le o najboljšem, ki je bilo kdajkoli získané, zato je to čas, ko smo jo prvič viden: získané je bilo takrat ali malo prej.",
+  "mastery-landing-note-unobserved": "Že tam, ko smo prvič začeli čítať podatke o tem vozilu, zato so to časi, ko smo začeli gledati, značka pa je lahko precej starejši."
 }

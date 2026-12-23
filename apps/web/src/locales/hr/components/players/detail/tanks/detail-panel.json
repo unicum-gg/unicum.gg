@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Prvi put viđeno {date}: zarađeno tog dana ili prije.",
   "mark-landing-date-unobserved": "Već označeno kad smo prvi put vidjeli ovo vozilo, {date}: zarađeno tog dana ili prije, možda puno prije.",
   "mark-landing-note-observed": "Wargaming ne datira nijednu oznaku, pa je ovo vrijeme kad smo je prvi put vidjeli: zarađena je tada ili malo prije.",
-  "mark-landing-note-unobserved": "Već je bila tamo kad smo prvi put pročitali ovo vozilo, pa je ovo vrijeme kad smo počeli gledati, a oznaka može biti puno starija."
+  "mark-landing-note-unobserved": "Već je bila tamo kad smo prvi put pročitali ovo vozilo, pa je ovo vrijeme kad smo počeli gledati, a oznaka može biti puno starija.",
+  "mastery-landing-badge": "Najbolja značka",
+  "mastery-landing-battles": "Bitke za zaraditi je",
+  "mastery-landing-battles-observed": "Značka je prvi put viđena na ovom vozilu nakon {battles} bitaka, pa je za to trebalo najviše toliko.",
+  "mastery-landing-battles-unobserved": "Već zarađeno kad je ovo vozilo prvi put viđeno, nakon {battles} bitaka, za to je trebalo najviše toliko.",
+  "mastery-landing-date": "Zarađeno",
+  "mastery-landing-date-observed": "Prvi put viđeno {date}: zarađeno tog dana ili prije.",
+  "mastery-landing-date-unobserved": "Već zarađeno kad je ovo vozilo prvi put viđeno, {date}: zarađeno tog dana ili prije, možda mnogo ranije.",
+  "mastery-landing-note-observed": "Wargaming ne navodi datum nijedne značke i izvješćuje samo o najboljoj ikad zarađenoj, pa je ovo trenutak kad smo je prvi put vidjeli: zarađena je tada ili malo prije.",
+  "mastery-landing-note-unobserved": "Već prisutna pri prvom čitanju podataka o ovom vozilu, pa su ovo datumi kada smo počeli gledati, a značka može biti mnogo starija."
 }

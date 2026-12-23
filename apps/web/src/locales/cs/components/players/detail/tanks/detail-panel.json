@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Poprvé viděno dne {date}: získané v tento den nebo dříve.",
   "mark-landing-date-unobserved": "Již označeno při prvním přečtení tohoto vozidla dne {date}: získané v tento den nebo dříve, možná mnohem dříve.",
   "mark-landing-note-observed": "Wargaming žádnou známku nedatuje, takže toto je okamžik, kdy jsme ji poprvé viděli: získaná tehdy nebo krátce předtím.",
-  "mark-landing-note-unobserved": "Již tam byla při prvním přečtení tohoto vozidla, takže toto je okamžik, kdy jsme je začali sledovat, a známka může být mnohem starší."
+  "mark-landing-note-unobserved": "Již tam byla při prvním přečtení tohoto vozidla, takže toto je okamžik, kdy jsme je začali sledovat, a známka může být mnohem starší.",
+  "mastery-landing-badge": "Nejlepší odznak",
+  "mastery-landing-battles": "Bitvy k získání",
+  "mastery-landing-battles-observed": "Odznak byl u tohoto vozidla poprvé viděn po {battles} bitvách, takže jejich získání zabralo nejvýše tolik.",
+  "mastery-landing-battles-unobserved": "Již získané při prvním zobrazení tohoto vozidla po {battles} bitvách, zabralo to nejvýše tolik.",
+  "mastery-landing-date": "Získané dne",
+  "mastery-landing-date-observed": "Poprvé viděno dne {date}: získané v tento den nebo dříve.",
+  "mastery-landing-date-unobserved": "Již získané při prvním přečtení tohoto vozidla dne {date}: získané v tento den nebo dříve, možná mnohem dříve.",
+  "mastery-landing-note-observed": "Wargaming neuvádí datum u žádného odznaku a hlásí pouze nejlepší odznak, který byl kdy získán, takže toto je datum, kdy jsme jej poprvé viděli: získaný byl tehdy nebo o něco dříve.",
+  "mastery-landing-note-unobserved": "Již tam byl, když jsme toto vozidlo poprvé přečetli, takže toto je čas, kdy jsme začali hledat, a odznak může být mnohem starší."
 }

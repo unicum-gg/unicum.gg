@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Pirmą kartą matyta {date}: uždirbta tą dieną arba anksčiau.",
   "mark-landing-date-unobserved": "Ši transporto priemonė jau buvo pažymėta pirmą kartą ją pamačius {date}: uždirbta tą dieną arba anksčiau, galbūt gerokai anksčiau.",
   "mark-landing-note-observed": "Wargaming nenurodo ženklo datos, todėl tai laikas, kada pirmą kartą jį matėme: jis atsirado tada arba šiek tiek anksčiau.",
-  "mark-landing-note-unobserved": "Jau buvo pažymėta pirmą kartą skaitant šią transporto priemonę, todėl tai yra laikas, kada pradėta ieškoti, o ženklas gali būti daug senesnis."
+  "mark-landing-note-unobserved": "Jau buvo pažymėta pirmą kartą skaitant šią transporto priemonę, todėl tai yra laikas, kada pradėta ieškoti, o ženklas gali būti daug senesnis.",
+  "mastery-landing-badge": "Geriausias ženklelis",
+  "mastery-landing-battles": "Mūšiai ženkleliui uždirbti",
+  "mastery-landing-battles-observed": "Ženklelis pirmą kartą matytas šioje transporto priemonėje po {battles} mūšių, todėl jam uždirbti prireikė ne daugiau mūšių.",
+  "mastery-landing-battles-unobserved": "Jau uždirbta pirmą kartą pamačius šią transporto priemonę, po {battles} mūšių, todėl prireikė ne daugiau mūšių.",
+  "mastery-landing-date": "Uždirbta",
+  "mastery-landing-date-observed": "Pirmą kartą matyta {date}: uždirbta tą dieną arba anksčiau.",
+  "mastery-landing-date-unobserved": "Jau uždirbta pirmą kartą pamačius šią transporto priemonę {date}: uždirbta tą dieną arba anksčiau, galbūt gerokai anksčiau.",
+  "mastery-landing-note-observed": "Wargaming nenurodo ženklelio datos ir praneša tik apie geriausią kada nors uždirbtą ženklelį, todėl tai laikas, kai pirmą kartą jį matėme: jis buvo uždirbtas tada arba šiek tiek anksčiau.",
+  "mastery-landing-note-unobserved": "Jau buvo, kai pirmą kartą perskaitėme apie šią transporto priemonę, todėl tai yra laikas, nuo kurio pradėjome stebėti, o ženklelis gali būti daug senesnis."
 }

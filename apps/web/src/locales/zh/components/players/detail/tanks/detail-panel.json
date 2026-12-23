@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "首次已见于 {date}，于当天或更早获得。",
   "mark-landing-date-unobserved": "首次已见这辆车辆时已经标记，在 {date}，于当天或更早获得，可能早得多。",
   "mark-landing-note-observed": "默认不记录标记日期，因此这是我们首次看到它的时间，标记在当时或稍早获得。",
-  "mark-landing-note-unobserved": "首次阅读这辆车辆时它已经在那里，因此这些是我们开始阅读的时间，而该标记可能已经较旧很多。"
+  "mark-landing-note-unobserved": "首次阅读这辆车辆时它已经在那里，因此这些是我们开始阅读的时间，而该标记可能已经较旧很多。",
+  "mastery-landing-badge": "最佳徽章",
+  "mastery-landing-battles": "赚取徽章所需的战斗场次",
+  "mastery-landing-battles-observed": "该徽章在此车辆上首次已见于 {battles} 战斗场次，因此最多花费了这么多。",
+  "mastery-landing-battles-unobserved": "在我们首次已见此车辆时已经获得，即 {battles} 战斗场次，因此最多花费了这么多。",
+  "mastery-landing-date": "获得时间",
+  "mastery-landing-date-observed": "首次已见于 {date}：在当天或更早获得。",
+  "mastery-landing-date-unobserved": "在我们于 {date} 首次已见此车辆时已经获得：在当天或更早获得，可能早得多。",
+  "mastery-landing-note-observed": "默认不记录徽章日期，只报告曾经获得的最佳徽章，因此这是我们首次已见它的时间：它是在那时或稍早获得的。",
+  "mastery-landing-note-unobserved": "在我们首次阅读此车辆时它就已经存在，因此这些时间是我们开始查找的时间，而徽章可能要早得多。"
 }

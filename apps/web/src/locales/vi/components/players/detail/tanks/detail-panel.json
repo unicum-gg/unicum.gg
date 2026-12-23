@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Đã thấy lần đầu vào {date}: đã kiếm được vào ngày đó hoặc trước đó.",
   "mark-landing-date-unobserved": "Đã được đánh dấu ngay lần đầu chúng tôi thấy xe tăng này, vào {date}: đã kiếm được vào ngày đó hoặc trước đó, có thể từ rất lâu trước đó.",
   "mark-landing-note-observed": "Wargaming không ghi ngày cho dấu nào, nên đây là thời điểm chúng tôi thấy dấu lần đầu: dấu được kiếm được vào lúc đó hoặc sớm hơn một chút.",
-  "mark-landing-note-unobserved": "Đã có ngay lần đầu chúng tôi đọc xe tăng này, nên đây là thời điểm chúng tôi bắt đầu theo dõi, và dấu có thể cũ hơn rất nhiều."
+  "mark-landing-note-unobserved": "Đã có ngay lần đầu chúng tôi đọc xe tăng này, nên đây là thời điểm chúng tôi bắt đầu theo dõi, và dấu có thể cũ hơn rất nhiều.",
+  "mastery-landing-badge": "Huy hiệu tốt nhất",
+  "mastery-landing-battles": "Số trận để kiếm được huy hiệu này",
+  "mastery-landing-battles-observed": "Huy hiệu lần đầu đã thấy trên xe tăng này sau {battles} trận đấu, vì vậy để kiếm được huy hiệu đó nhiều nhất là mất từng đó trận đấu.",
+  "mastery-landing-battles-unobserved": "Đã kiếm được ngay lần đầu chúng tôi đã thấy xe tăng này, sau {battles} trận đấu: đã mất nhiều nhất từng đó trận đấu.",
+  "mastery-landing-date": "Đã kiếm được vào",
+  "mastery-landing-date-observed": "Lần đầu đã thấy vào {date}: đã kiếm được vào ngày đó hoặc trước đó.",
+  "mastery-landing-date-unobserved": "Đã kiếm được ngay lần đầu chúng tôi đã thấy xe tăng này, vào {date}: đã kiếm được vào ngày đó hoặc trước đó, có thể từ rất lâu trước đó.",
+  "mastery-landing-note-observed": "Wargaming không ghi ngày cho huy hiệu nào và chỉ báo cáo huy hiệu tốt nhất từng đã kiếm được, vì vậy đây là thời điểm chúng tôi lần đầu đã thấy huy hiệu đó: huy hiệu đã kiếm được vào thời điểm đó hoặc sớm hơn một chút.",
+  "mastery-landing-note-unobserved": "Đã có ngay lần đầu chúng tôi đọc dữ liệu xe tăng này, vì vậy đây là thời điểm chúng tôi bắt đầu tìm kiếm, và huy hiệu có thể cũ hơn nhiều."
 }

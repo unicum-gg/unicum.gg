@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Văzut pentru prima dată pe {date}: câștigat în acea zi sau înainte.",
   "mark-landing-date-unobserved": "Deja marcat când am văzut prima dată acest vehicul, pe {date}: câștigat în acea zi sau înainte, posibil cu mult timp înainte.",
   "mark-landing-note-observed": "Wargaming nu datează niciun semn, deci acesta este momentul când l-am văzut pentru prima dată: a fost câștigat atunci sau cu puțin timp înainte.",
-  "mark-landing-note-unobserved": "Era deja acolo prima dată când am citit acest vehicul, deci acestea sunt momentele când am început să-l urmărim, iar semnul poate fi mult mai vechi."
+  "mark-landing-note-unobserved": "Era deja acolo prima dată când am citit acest vehicul, deci acestea sunt momentele când am început să-l urmărim, iar semnul poate fi mult mai vechi.",
+  "mastery-landing-badge": "Cea mai bună insignă",
+  "mastery-landing-battles": "Lupte pentru a o câștiga",
+  "mastery-landing-battles-observed": "Insigna a fost văzută pentru prima dată pe acest vehicul la {battles} bătălii, deci a necesitat cel mult atât.",
+  "mastery-landing-battles-unobserved": "Deja câștigat la prima dată când am văzut acest vehicul, la {battles} bătălii, a necesitat cel mult atât.",
+  "mastery-landing-date": "Câștigat la",
+  "mastery-landing-date-observed": "Văzut pentru prima dată pe {date}, câștigat în acea zi sau înainte.",
+  "mastery-landing-date-unobserved": "Deja câștigat la prima dată când am văzut acest vehicul, pe {date}, câștigat în acea zi sau înainte, posibil cu mult timp înainte.",
+  "mastery-landing-note-observed": "Wargaming nu datează nicio insignă și raportează doar cea mai bună insignă câștigată vreodată, așa că acesta este momentul când am văzut-o pentru prima dată, a fost câștigată atunci sau cu puțin timp înainte.",
+  "mastery-landing-note-unobserved": "Era deja acolo prima dată când am citit despre acest vehicul, deci acestea sunt momentele când am început să ne uităm, iar insigna poate fi mult mai veche."
 }

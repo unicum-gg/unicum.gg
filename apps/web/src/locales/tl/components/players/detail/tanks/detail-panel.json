@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Unang nakita noong {date}, kinita sa araw na iyon o mas maaga.",
   "mark-landing-date-unobserved": "Mayroon nang marka noong unang nakita namin ang sasakyang ito, noong {date}, kinita sa araw na iyon o mas maaga, at posibleng mas matagal pa bago iyon.",
   "mark-landing-note-observed": "Walang petsa ang Wargaming para sa marka, kaya ito ang unang pagkakataong nakita namin ito. Namarkahan ito noon o kaunti bago iyon.",
-  "mark-landing-note-unobserved": "Mayroon na ito noong unang basahin namin ang sasakyang ito, kaya ito ang mga panahong nagsimula kaming tumingin, at maaaring mas luma pa nang husto ang marka."
+  "mark-landing-note-unobserved": "Mayroon na ito noong unang basahin namin ang sasakyang ito, kaya ito ang mga panahong nagsimula kaming tumingin, at maaaring mas luma pa nang husto ang marka.",
+  "mastery-landing-badge": "Pinakamahusay na insignia",
+  "mastery-landing-battles": "Mga laban para kumita nito",
+  "mastery-landing-battles-observed": "Ang insignia ay unang nakita sa sasakyang ito sa {battles} mga laban, kaya hindi hihigit sa ganoong bilang ang kinailangan.",
+  "mastery-landing-battles-unobserved": "Mayroon na ito noong unang beses naming nakita ang sasakyang ito, sa {battles} mga laban: hindi hihigit sa ganoong bilang ang kinailangan.",
+  "mastery-landing-date": "Nakuha noong",
+  "mastery-landing-date-observed": "Unang nakita noong {date}: nakuha sa araw na iyon o mas maaga.",
+  "mastery-landing-date-unobserved": "Mayroon na ito noong unang beses naming nakita ang sasakyang ito, noong {date}: nakuha sa araw na iyon o mas maaga, at posibleng mas matagal pa bago iyon.",
+  "mastery-landing-note-observed": "Hindi nilalagyan ng Wargaming ng petsa ang anumang insignia at inuulat lamang ang pinakamahusay na kinita kailanman, kaya ito ang unang pagkakataong nakita namin ito: kinita ito noon o kaunti bago nito.",
+  "mastery-landing-note-unobserved": "Mayroon na ito noong unang beses naming binasa ang sasakyang ito, kaya ito ang oras kung kailan kami nagsimula ng pagtingin, at maaaring mas luma pa nang husto ang insignia."
 }

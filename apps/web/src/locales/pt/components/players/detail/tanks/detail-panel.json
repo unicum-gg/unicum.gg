@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Visto pela primeira vez em {date}: conquistado nesse dia ou antes.",
   "mark-landing-date-unobserved": "Já estava marcado quando vimos este veículo pela primeira vez, em {date}: conquistado nesse dia ou antes, possivelmente muito antes.",
   "mark-landing-note-observed": "A Wargaming não registra a data de nenhuma marca, então esta é a data em que a vimos pela primeira vez: ela foi conquistada nessa data ou pouco antes.",
-  "mark-landing-note-unobserved": "Já estava lá na primeira vez que lemos este veículo, então estas são as datas em que começamos a procurar, e a marca pode ser muito mais antiga."
+  "mark-landing-note-unobserved": "Já estava lá na primeira vez que lemos este veículo, então estas são as datas em que começamos a procurar, e a marca pode ser muito mais antiga.",
+  "mastery-landing-badge": "Melhores distintivos",
+  "mastery-landing-battles": "Batalhas para o conquistar",
+  "mastery-landing-battles-observed": "O distintivo foi visto pela primeira vez neste veículo após {battles} batalhas, por isso levou no máximo esse número.",
+  "mastery-landing-battles-unobserved": "Já conquistado na primeira vez em que este veículo foi visto por nós, com {battles} batalhas: levou no máximo esse número.",
+  "mastery-landing-date": "Conquistado em",
+  "mastery-landing-date-observed": "Visto pela primeira vez em {date}: conquistado nesse dia ou antes.",
+  "mastery-landing-date-unobserved": "Já conquistado na primeira vez em que este veículo foi visto por nós, em {date}: conquistado nesse dia ou antes, possivelmente muito antes.",
+  "mastery-landing-note-observed": "A Wargaming não data nenhum distintivo e só reporta o melhor conquistado alguma vez, por isso esta é a data em que o vimos pela primeira vez: foi conquistado nessa altura ou pouco antes.",
+  "mastery-landing-note-unobserved": "Já estava lá na primeira vez que lemos sobre este veículo, por isso estas são as datas em que iniciámos a procura, e o distintivo pode ser muito mais antigo."
 }

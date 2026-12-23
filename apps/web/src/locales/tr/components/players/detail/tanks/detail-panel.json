@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "İlk olarak {date} tarihinde görüldü: o gün veya daha önce kazanıldı.",
   "mark-landing-date-unobserved": "Bu araç, onu {date} tarihinde ilk gördüğümüzde zaten işaretliydi: o gün veya daha önce kazanıldı, belki de çok daha önce.",
   "mark-landing-note-observed": "Wargaming hiçbir işarete tarih vermediği için bu, onu ilk gördüğümüz zamandır: işaret o zaman veya biraz önce kazanıldı.",
-  "mark-landing-note-unobserved": "Bu araç, onu ilk okuduğumuzda zaten oradaydı, bu nedenle bunlar bakmaya başladığımız zamanlar ve işaret çok daha eski olabilir."
+  "mark-landing-note-unobserved": "Bu araç, onu ilk okuduğumuzda zaten oradaydı, bu nedenle bunlar bakmaya başladığımız zamanlar ve işaret çok daha eski olabilir.",
+  "mastery-landing-badge": "En iyi rozet",
+  "mastery-landing-battles": "Kazanmak için gereken savaşlar",
+  "mastery-landing-battles-observed": "Rozet bu araçta ilk olarak {battles} savaşta görüldü, bu nedenle en fazla bu kadar savaş aldı.",
+  "mastery-landing-battles-unobserved": "Zaten bu aracı ilk gördüğümüzde, {battles} savaşta kazanılmıştı: en fazla bu kadar savaş aldı.",
+  "mastery-landing-date": "Kazanıldığı tarih",
+  "mastery-landing-date-observed": "{date} tarihinde ilk kez görüldü: o gün veya daha önce kazanıldı.",
+  "mastery-landing-date-unobserved": "Bu aracı {date} tarihinde ilk gördüğümüzde zaten kazanılmıştı: o gün veya daha önce kazanıldı, belki de çok daha önce.",
+  "mastery-landing-note-observed": "Wargaming hiçbir rozete tarih vermez ve şimdiye kadar kazanılan yalnızca en iyi rozeti raporlar, bu yüzden bu rozeti ilk gördüğümüz zaman budur: o zaman veya biraz önce kazanılmıştı.",
+  "mastery-landing-note-unobserved": "Bu araçta, onu ilk okuduğumuzda zaten vardı, bu nedenle bunlar bakmaya başladığımız tarihlerdir ve rozet çok daha eski olabilir."
 }

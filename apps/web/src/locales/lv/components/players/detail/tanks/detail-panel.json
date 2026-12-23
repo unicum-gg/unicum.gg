@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Pirmo reizi redzēts {date}: nopelnīts tajā dienā vai pirms tās.",
   "mark-landing-date-unobserved": "Jau atzīmēts pirmajā reizē, kad redzējām šo transportlīdzekli, {date}: nopelnīts tajā dienā vai pirms tās, iespējams, daudz agrāk.",
   "mark-landing-note-observed": "Wargaming nenorāda nevienas atzīmes datumu, tāpēc šis ir laiks, kad mēs to pirmo reizi redzējām: tas tika nopelnīts tad vai mazliet agrāk.",
-  "mark-landing-note-unobserved": "Jau tur bija pirmajā reizē, kad mēs lasījām par šo transportlīdzekli, tāpēc šie ir laiki, kad sākām meklēt, un atzīme var būt daudz vecāks."
+  "mark-landing-note-unobserved": "Jau tur bija pirmajā reizē, kad mēs lasījām par šo transportlīdzekli, tāpēc šie ir laiki, kad sākām meklēt, un atzīme var būt daudz vecāks.",
+  "mastery-landing-badge": "Labākā nozīmīte",
+  "mastery-landing-battles": "Kaujas, lai to nopelnītu",
+  "mastery-landing-battles-observed": "Nozīmīte pirmo reizi tika redzēta šajā transportlīdzeklī pēc {battles} kaujām, tāpēc tās nopelnīšanai bija vajadzīgs ne vairāk kā tik daudz kauju.",
+  "mastery-landing-battles-unobserved": "Jau nopelnīta, kad pirmo reizi redzējām šo transportlīdzekli pēc {battles} kaujām, tāpēc tās nopelnīšanai bija vajadzīgs ne vairāk kā tik daudz kauju.",
+  "mastery-landing-date": "Nopelnīta",
+  "mastery-landing-date-observed": "Pirmo reizi redzēta {date}, nopelnīta tajā dienā vai agrāk.",
+  "mastery-landing-date-unobserved": "Jau nopelnīta, kad pirmo reizi redzējām šo transportlīdzekli {date}, nopelnīta tajā dienā vai agrāk, iespējams, daudz agrāk.",
+  "mastery-landing-note-observed": "Wargaming nenorāda nozīmītes datumu un ziņo tikai par labāko jebkad nopelnīto, tāpēc šis ir brīdis, kad mēs to pirmo reizi redzējām, tā tika nopelnīta toreiz vai nedaudz agrāk.",
+  "mastery-landing-note-unobserved": "Jau bija tur, kad pirmo reizi nolasījām šo transportlīdzekli, tāpēc šie ir datumi, kad sākām meklēt, un nozīmīte var būt daudz vecāka."
 }

@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "처음 확인된 날짜: {date}. 해당 날짜 또는 그 이전에 획득함.",
   "mark-landing-date-unobserved": "이 차량을 처음 확인한 {date}에 이미 숙련도 달성 상태였습니다. 해당 날짜 또는 그 이전에 획득함, 어쩌면 훨씬 이전일 수 있습니다.",
   "mark-landing-note-observed": "워게이밍은 표식에 날짜를 기록하지 않으므로, 이것이 우리가 처음 확인한 시점입니다. 그때 또는 조금 전에 숙련도 달성함.",
-  "mark-landing-note-unobserved": "이 차량을 처음 읽었을 때 이미 있었습니다. 따라서 이는 우리가 확인을 시작한 시점이며, 표식은 훨씬 이전일 수 있습니다."
+  "mark-landing-note-unobserved": "이 차량을 처음 읽었을 때 이미 있었습니다. 따라서 이는 우리가 확인을 시작한 시점이며, 표식은 훨씬 이전일 수 있습니다.",
+  "mastery-landing-badge": "최고 배지",
+  "mastery-landing-battles": "배지 획득에 필요한 전투",
+  "mastery-landing-battles-observed": "이 차량에서 배지가 {battles}번째 전투에 처음 확인됨, 따라서 걸린 전투는 최대 그만큼입니다.",
+  "mastery-landing-battles-unobserved": "이 차량을 처음 확인했을 때 이미 획득함, 당시 {battles}번째 전투였음: 걸린 전투는 최대 그만큼입니다.",
+  "mastery-landing-date": "획득일",
+  "mastery-landing-date-observed": "{date}에 처음 확인됨: 해당 날짜 또는 그 이전에 획득함.",
+  "mastery-landing-date-unobserved": "이 차량을 처음 확인했을 때 이미 획득함, {date}에 확인됨: 해당 날짜 또는 그 이전에 획득함, 어쩌면 훨씬 이전일 수 있음.",
+  "mastery-landing-note-observed": "워게이밍은 배지의 획득 날짜를 기록하지 않고 역대 최고 배지만 보고서에 표시하므로, 이는 배지를 처음 확인한 시점입니다. 당시 또는 조금 전에 획득함.",
+  "mastery-landing-note-unobserved": "이 차량을 처음 읽었을 때 이미 획득함. 따라서 이 날짜는 확인을 시작한 시점이며, 배지는 훨씬 이전 것일 수 있습니다."
 }

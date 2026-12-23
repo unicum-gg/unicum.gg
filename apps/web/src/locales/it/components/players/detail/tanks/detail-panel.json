@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Visto per la prima volta in data {date}: guadagnato quel giorno o prima.",
   "mark-landing-date-unobserved": "Già contrassegnato la prima volta che abbiamo visto questo veicolo, in data {date}: guadagnato quel giorno o prima, forse molto tempo prima.",
   "mark-landing-note-observed": "Wargaming non assegna una data ai marchi, quindi questa è la data in cui l’abbiamo visto per la prima volta: è stato guadagnato allora o poco prima.",
-  "mark-landing-note-unobserved": "Era già presente la prima volta che abbiamo letto i dati di questo veicolo, quindi queste sono le date in cui abbiamo iniziato a osservarlo e il marchio potrebbe essere molto più vecchio."
+  "mark-landing-note-unobserved": "Era già presente la prima volta che abbiamo letto i dati di questo veicolo, quindi queste sono le date in cui abbiamo iniziato a osservarlo e il marchio potrebbe essere molto più vecchio.",
+  "mastery-landing-badge": "Miglior distintivo",
+  "mastery-landing-battles": "Battaglie per guadagnarlo",
+  "mastery-landing-battles-observed": "Il distintivo è stato visto per la prima volta su questo veicolo dopo {battles} battaglie, quindi ha richiesto al massimo così tante battaglie.",
+  "mastery-landing-battles-unobserved": "Già guadagnato la prima volta che abbiamo visto questo veicolo, dopo {battles} battaglie: ha richiesto al massimo così tante battaglie.",
+  "mastery-landing-date": "Guadagnato il",
+  "mastery-landing-date-observed": "Visto per la prima volta il {date}: guadagnato quel giorno o prima.",
+  "mastery-landing-date-unobserved": "Già guadagnato la prima volta che abbiamo visto questo veicolo, il {date}: guadagnato quel giorno o prima, forse molto tempo prima.",
+  "mastery-landing-note-observed": "Wargaming non assegna una data ai distintivi e segnala solo il migliore mai guadagnato, quindi questa è la prima volta che lo abbiamo visto: è stato guadagnato allora o poco prima.",
+  "mastery-landing-note-unobserved": "Già presente la prima volta che abbiamo letto i dati di questo veicolo, quindi questa è la data in cui abbiamo iniziato a cercare, e il distintivo potrebbe essere molto più vecchio."
 }

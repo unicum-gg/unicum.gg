@@ -18,5 +18,14 @@
   "mark-landing-date-observed": "Po raz pierwszy odnotowano ją {date}, więc została zdobyta tego dnia lub wcześniej.",
   "mark-landing-date-unobserved": "Pojazd miał już odznakę, gdy po raz pierwszy zobaczyliśmy go {date}, więc została zdobyta tego dnia lub wcześniej, być może dużo wcześniej.",
   "mark-landing-note-observed": "Wargaming nie podaje dat zdobycia odznak, więc jest to moment, gdy po raz pierwszy ją zobaczyliśmy. Została zdobyta wtedy lub trochę wcześniej.",
-  "mark-landing-note-unobserved": "Odznaka już tam była, gdy po raz pierwszy odczytaliśmy dane tego pojazdu, więc podane daty wskazują, kiedy rozpoczęliśmy obserwację, a odznaka może być dużo starsza."
+  "mark-landing-note-unobserved": "Odznaka już tam była, gdy po raz pierwszy odczytaliśmy dane tego pojazdu, więc podane daty wskazują, kiedy rozpoczęliśmy obserwację, a odznaka może być dużo starsza.",
+  "mastery-landing-badge": "Najlepsza odznaka",
+  "mastery-landing-battles": "Bitwy potrzebne do zdobycia odznaki",
+  "mastery-landing-battles-observed": "Odznakę po raz pierwszy odnotowano na tym pojeździe po {battles} bitwach, więc zdobycie jej zajęło najwyżej tyle.",
+  "mastery-landing-battles-unobserved": "Już zdobyta przy pierwszym odnotowaniu tego pojazdu, po {battles} bitwach, więc zdobycie jej zajęło najwyżej tyle.",
+  "mastery-landing-date": "Zdobyte dnia",
+  "mastery-landing-date-observed": "Po raz pierwszy odnotowano ją {date}: zdobyta tego dnia lub wcześniej.",
+  "mastery-landing-date-unobserved": "Już zdobyta przy pierwszym odnotowaniu tego pojazdu, {date}: zdobyta tego dnia lub wcześniej, być może znacznie wcześniej.",
+  "mastery-landing-note-observed": "Wargaming nie podaje dat zdobycia odznak i raportuje wyłącznie najlepszą odznakę zdobytą kiedykolwiek, więc jest to data pierwszego jej odnotowania: została zdobyta wtedy lub nieco wcześniej.",
+  "mastery-landing-note-unobserved": "Już była przy pierwszym odczytaniu danych tego pojazdu, więc są to daty rozpoczęcia obserwacji, a odznaka może być znacznie starsza."
 }
