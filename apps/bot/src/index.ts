@@ -34,6 +34,7 @@ import { bindPresenceClient } from "./lib/presence.js";
 import { reportCommand } from "./usage.js";
 import { welcomeNewMember } from "./welcome.js";
 import { startModsShowcase } from "./mods-showcase/index.js";
+import { cacheOurMembers, onMemberUpdate } from "./boosts.js";
 
 async function main(): Promise<void> {
   // dixt defaults to EVERY gateway intent, including the privileged ones the app
@@ -96,7 +97,16 @@ async function main(): Promise<void> {
   });
 
   // The mods showcase forum, kept in step with the site's catalogue.
-  bot.client.once(Events.ClientReady, (client) => startModsShowcase(client));
+  bot.client.once(Events.ClientReady, (client) => {
+    startModsShowcase(client);
+    void cacheOurMembers(client.guilds);
+  });
+
+  // A boost starting or stopping: the profile crest follows it, and a new one
+  // is thanked.
+  bot.client.on(Events.GuildMemberUpdate, (before, after) => {
+    void onMemberUpdate(before, after);
+  });
 
   bot.client.on(Events.GuildMemberAdd, (member) => {
     void welcomeNewMember(member);

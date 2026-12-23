@@ -9,6 +9,8 @@ import {
 import { Region, REGIONS } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { getPlayersByAccountIds } from "@unicum.gg/core/players/search-local";
+import { bustPlayerDetailCache } from "@unicum.gg/core/players/detail-cache";
+import { recordBoost } from "./boosters";
 import { assignGuildRole, botFetch, botRequestOk, removeGuildRole } from "./index";
 
 /**
@@ -138,7 +140,7 @@ async function linkedIdentity(
   return { ...identity, nickname };
 }
 
-type Member = { nick: string | null; roles: string[] };
+type Member = { nick: string | null; roles: string[]; premium_since?: string | null };
 
 /**
  * Make one member wear the identity it should: the linked account's, or none
@@ -157,6 +159,13 @@ async function apply(
     `/guilds/${cfg.guildId}/members/${discordUserId}`,
   );
   if (!member) return;
+
+  // Whether they boost the server, which their profile wears as a crest. Read
+  // here because this is already the one place that fetches each linked
+  // member; a change empties the profile's cache so the crest moves now
+  // rather than when the cached payload expires.
+  const boostChanged = await recordBoost(discordUserId, member.premium_since);
+  if (boostChanged && identity) bustPlayerDetailCache(identity.region, identity.nickname);
 
   if (!identity) {
     // Only on a disconnect: the hourly pass never touches a member it has no

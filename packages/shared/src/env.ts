@@ -96,6 +96,9 @@ export const env = createEnv({
     DISCORD_MODS_SHOWCASE_CHANNEL_ID: z.string().optional(),
     DISCORD_MODS_BUGS_CHANNEL_ID: z.string().optional(),
     DISCORD_MODS_IDEAS_CHANNEL_ID: z.string().optional(),
+    // Where the bot thanks a member who starts boosting the server. Bot-only,
+    // optional: unset thanks nobody, and the crest still follows the boost.
+    DISCORD_BOOST_THANKS_CHANNEL_ID: z.string().optional(),
     // The roles each announcement pings, one per channel, so a member opts into
     // the updates they want rather than every post pinging the whole server.
     // Optional: unset posts without a ping, never with `@here`.
@@ -240,6 +243,7 @@ export const env = createEnv({
     DISCORD_MODS_SHOWCASE_CHANNEL_ID: process.env.DISCORD_MODS_SHOWCASE_CHANNEL_ID,
     DISCORD_MODS_BUGS_CHANNEL_ID: process.env.DISCORD_MODS_BUGS_CHANNEL_ID,
     DISCORD_MODS_IDEAS_CHANNEL_ID: process.env.DISCORD_MODS_IDEAS_CHANNEL_ID,
+    DISCORD_BOOST_THANKS_CHANNEL_ID: process.env.DISCORD_BOOST_THANKS_CHANNEL_ID,
     DISCORD_WEBSITE_UPDATES_ROLE_ID:
       process.env.DISCORD_WEBSITE_UPDATES_ROLE_ID,
     DISCORD_MOD_UPDATES_ROLE_ID: process.env.DISCORD_MOD_UPDATES_ROLE_ID,

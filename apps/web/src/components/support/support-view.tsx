@@ -12,6 +12,7 @@ import { SupportersPodium } from "./podium";
 import { SupportBox } from "./support-box";
 import { SupportPerksTable } from "./perks-table";
 import { SupporterTiersLegend } from "./tiers-legend";
+import { DiscordBoostPanel } from "./discord-boost";
 
 /**
  * The /support page body (server component): a clean hero, the funding bar +
@@ -103,6 +104,10 @@ export async function SupportView({ locale }: { locale: string }) {
         </PanelHeader>
         <SupportPerksTable locale={locale} />
       </Panel>
+
+      <PanelSeparator />
+
+      <DiscordBoostPanel locale={locale} />
 
       <PanelSeparator />
 

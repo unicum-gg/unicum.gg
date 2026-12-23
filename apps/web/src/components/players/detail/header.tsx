@@ -45,6 +45,8 @@ export function PlayerHeader(
         /** Languages the player added in their settings (a supporter's option). */
         spokenLanguages: string[];
         supporterBadge: SupporterBadgeState | null;
+        /** Boosts our Discord server. */
+        isBooster?: boolean;
         verified: boolean;
         tournamentWins: number;
         tournamentFeaturedWins: number;
@@ -100,6 +102,7 @@ export function PlayerHeader(
     onslaughtBestRank,
     onslaughtSeasons,
     twitchLogin,
+    isBooster = false,
     preview = false,
   } = props;
   const addedLanguages = spokenLanguages.filter(
@@ -119,6 +122,7 @@ export function PlayerHeader(
     isVerified: verified,
     supporterState: supporterBadge,
     supporterKind,
+    isBooster,
     twitchLogin,
     tournamentWins,
     tournamentFeaturedWins,

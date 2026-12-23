@@ -26,6 +26,7 @@ export enum CrestKind {
   TournamentFeatured = "tournament-featured",
   OnslaughtChampion = "onslaught-champion",
   OnslaughtLegend = "onslaught-legend",
+  Booster = "booster",
 }
 
 // Flat-top regular hexagon in a 100×86.6 box: flat top/bottom edges (x 25–75),
@@ -168,6 +169,9 @@ const TINCTURE: Record<CrestKind, { fill: string; edge: string }> = {
   // 16px.
   [CrestKind.OnslaughtChampion]: rankTincture(OnslaughtRank.Champion),
   [CrestKind.OnslaughtLegend]: rankTincture(OnslaughtRank.Legend),
+  // Discord's own boost pink, so a member recognises the colour their client
+  // paints a booster in.
+  [CrestKind.Booster]: { fill: "#f47fff", edge: "#b93dc4" },
 };
 
 // Muted tincture for the owner-only supporter states (hidden / invite): a slate
@@ -236,6 +240,14 @@ const CHARGE: Record<CrestKind, ReactNode> = {
   [CrestKind.TournamentFeatured]: TOURNAMENT_CHARGE,
   [CrestKind.OnslaughtChampion]: ONSLAUGHT_CHARGE,
   [CrestKind.OnslaughtLegend]: ONSLAUGHT_CHARGE,
+  // The cut gem Discord draws a boost as: a crown over a point, with the
+  // facet line that keeps it a gem rather than a shield at 16px.
+  [CrestKind.Booster]: (
+    <g>
+      <path d="M36 24 H64 L74 37 L50 64 L26 37 Z" fill="#fff" />
+      <path d="M26 37 H74" stroke="#d65ce0" strokeWidth="4" />
+    </g>
+  ),
   // Lettered rather than a device: "CT" is what the community calls it, and no
   // pictogram reads as "test build" at 16px.
   [CrestKind.CommonTest]: (

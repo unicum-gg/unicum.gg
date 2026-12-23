@@ -335,6 +335,9 @@ export const PlayerDetailResponse = z.object({
         "Previous nicknames of this account, newest first. Empty until a rename is observed (WG exposes no historical names).",
     }),
   isSupporter: z.boolean(),
+  isBooster: z.boolean().optional().meta({
+    description: "Whether the account's owner boosts the unicum.gg Discord server, with their Discord account linked on the site.",
+  }),
   spokenLanguages: z.array(z.string()).optional().meta({
     description:
       "Languages the player chose to add in their settings, beside the ones inferred from their clan history.",

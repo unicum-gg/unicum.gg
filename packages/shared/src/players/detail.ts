@@ -83,6 +83,11 @@ export type PlayerDetailData = {
    * before the field existed must still read.
    */
   spokenLanguages?: string[];
+  /**
+   * Whether the account's owner boosts the unicum.gg Discord server, which the
+   * profile wears as a crest. Optional for the reason `spokenLanguages` is.
+   */
+  isBooster?: boolean;
   // The Twitch login of this account's linked channel (for the streamer badge's
   // link), or null when the account is not a streamer.
   twitchLogin: string | null;

@@ -1,6 +1,8 @@
 import { and, eq, gt, inArray, isNotNull, isNull, or } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import {
+  account,
+  discordBoosters,
   playersByRegion,
   streamers,
   subscription,
@@ -175,6 +177,27 @@ export async function isAccountVerified(
   const [row] = await db
     .select({ id: user.id })
     .from(user)
+    .where(eq(user.email, synthEmail(region, accountId)))
+    .limit(1);
+  return !!row;
+}
+
+/**
+ * Whether a single WoT account's owner boosts our Discord server: the account
+ * is connected, its user has linked Discord, and that Discord account is in
+ * `discord_boosters`. Profile-only, unlike the crests above, which ride every
+ * list: it rewards a few people for something they chose to do for the
+ * community, and the profile is where they will look for it.
+ */
+export async function isAccountBooster(
+  region: string,
+  accountId: number,
+): Promise<boolean> {
+  const [row] = await db
+    .select({ id: discordBoosters.discordUserId })
+    .from(user)
+    .innerJoin(account, and(eq(account.userId, user.id), eq(account.providerId, "discord")))
+    .innerJoin(discordBoosters, eq(discordBoosters.discordUserId, account.accountId))
     .where(eq(user.email, synthEmail(region, accountId)))
     .limit(1);
   return !!row;

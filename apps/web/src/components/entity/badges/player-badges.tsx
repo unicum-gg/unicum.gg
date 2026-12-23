@@ -9,6 +9,8 @@ import {
 import { useSupporterTier } from "@/components/entity/badges/supporter-tier";
 import { VerifiedBadge } from "@/components/entity/badges/verified-badge";
 import { StreamerBadge } from "@/components/entity/badges/streamer-badge";
+import { BoosterBadge } from "@/components/entity/badges/booster-badge";
+import APP from "@/constants/app";
 import { OnslaughtBadge } from "@/components/entity/badges/onslaught-badge";
 import { TournamentBadge } from "@/components/entity/badges/tournament-badge";
 import {
@@ -51,6 +53,7 @@ export function buildPlayerBadges({
   isVerified,
   supporterState,
   supporterKind = CrestKind.Supporter,
+  isBooster = false,
   twitchLogin,
   tournamentWins,
   tournamentFeaturedWins,
@@ -85,6 +88,8 @@ export function buildPlayerBadges({
   /** The metal an active supporter's seniority earns (`useSupporterTier`),
    * so the folded crest and the "+N" carry it too and not only the badge. */
   supporterKind?: CrestKind;
+  /** Boosts our Discord server. Only the profile header knows it. */
+  isBooster?: boolean;
   twitchLogin: string | null;
   tournamentWins: number;
   tournamentFeaturedWins: number;
@@ -174,6 +179,19 @@ export function buildPlayerBadges({
           size={size}
         />
       ),
+    });
+  }
+
+  // Beside the supporter crest, the other thing a player does for the
+  // community, and ahead of what a player merely has.
+  if (isBooster) {
+    badges.push({
+      key: "booster",
+      href: APP.EXTERNAL.DISCORD,
+      label: t("server-booster"),
+      crest: <Crest kind={CrestKind.Booster} />,
+      tint: crestTincture(CrestKind.Booster),
+      node: <BoosterBadge size={size} />,
     });
   }
 

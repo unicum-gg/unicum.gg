@@ -7233,6 +7233,8 @@ export interface components {
                 recordedAt: Date;
             }[];
             isSupporter: boolean;
+            /** @description Whether the account's owner boosts the unicum.gg Discord server, with their Discord account linked on the site. */
+            isBooster?: boolean;
             /** @description Languages the player chose to add in their settings, beside the ones inferred from their clan history. */
             spokenLanguages?: string[];
             isVerified: boolean;

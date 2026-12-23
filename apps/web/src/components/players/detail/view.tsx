@@ -228,6 +228,7 @@ export function PlayerProfile({
             onslaughtBestRank={detail.onslaughtBestRank}
             onslaughtSeasons={detail.onslaughtSeasons}
             twitchLogin={detail.twitchLogin}
+            isBooster={detail.isBooster ?? false}
           />
         </PanelContent>
       </Panel>

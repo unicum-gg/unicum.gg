@@ -24,7 +24,8 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   "tank-performances": "2026-12-21",
   "tank-moe": "2026-12-21",
   coverage: "2026-11-26",
-  support: "2026-12-11",
+  // The Discord boost panel and its profile crest.
+  support: "2026-12-23",
   // Move both to the day they ship: the badge counts its fifteen days from here.
   "clan-finder": "2026-12-01",
   "players-clanless": "2026-11-30",

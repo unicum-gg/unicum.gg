@@ -39,6 +39,7 @@ import { tracedSync } from "@unicum.gg/core/lib/perf-trace";
 import { isAccountPublicSupporter } from "@unicum.gg/core/subscription";
 import {
   getAccountTwitchLogin,
+  isAccountBooster,
   isAccountVerified,
 } from "@unicum.gg/core/players/badges";
 import { getPlayerNameHistory } from "@unicum.gg/core/players/name-history";
@@ -109,6 +110,8 @@ export async function buildPlayerDetail(args: {
   // Started before the block below rather than joining it: one indexed read
   // of a handful of supporter rows, with nothing to wait for.
   const spokenRead = readSpokenLanguages(region, [accountId]);
+  // Same shape: one indexed join, for the booster crest.
+  const boosterRead = isAccountBooster(region, accountId).catch(() => false);
 
   const [
     // Whether each of those clans still exists is resolved here rather than
@@ -325,6 +328,7 @@ export async function buildPlayerDetail(args: {
     isVerified,
     twitchLogin,
     spokenLanguages: (await spokenRead).get(accountId) ?? [],
+    isBooster: await boosterRead,
     // Straight off the player row, written when a tournament settles.
     tournamentWins: player.tournamentWins,
     tournamentFeaturedWins: player.tournamentFeaturedWins,
