@@ -2,5 +2,7 @@
   "description": "Fiecare turneu Wargaming din {region}: clasamentele zilnice pentru aur, campionatele clanurilor, cine a participat și cine a câștigat. Tabele complete, scoruri și componențe.",
   "title": "{tournaments} în World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "Grupe, loturi și rezultate din {region}"
+  "og-subtitle": "Grupe, loturi și rezultate din {region}",
+  "intro-live": "{count, plural, one {# turneu este deschis sau se joacă în {region} chiar acum, de la clasamente 1v1 pentru aur până la campionate de clan pentru bani. Tablouri și scoruri complete, fiecare echipă cu lista sa și partea de pe care a început fiecare, hartă cu hartă.} few {# turnee sunt deschise sau se joacă în {region} chiar acum, de la clasamente 1v1 pentru aur până la campionate de clan pentru bani. Tablouri și scoruri complete, fiecare echipă cu lista sa și partea de pe care a început fiecare, hartă cu hartă.} other {# de turnee sunt deschise sau se joacă în {region} chiar acum, de la clasamente 1v1 pentru aur până la campionate de clan pentru bani. Tablouri și scoruri complete, fiecare echipă cu lista sa și partea de pe care a început fiecare, hartă cu hartă.}}",
+  "intro-quiet": "Turneele se desfășoară în {region} în fiecare zi, de la clasamente 1v1 pentru aur până la campionate de clan pentru bani. Tablouri și scoruri complete, fiecare echipă cu lista sa și partea de pe care a început fiecare, hartă cu hartă."
 }

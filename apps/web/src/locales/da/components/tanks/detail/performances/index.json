@@ -24,6 +24,7 @@
   "spots": "Spotter",
   "survival": "Overlevelse",
   "tank-id-expected-values-are": "Kampvogns-id {tankId}. Forventede værdier kommer fra fællesskabets WN8 / WNX-datasæt og opdateres automatisk.",
+  "top-tank-players-by": "Top spillere på {tank} <muted>efter</muted> {metric}",
   "win-rate": "Vindrate",
   "with-battles": ", {battles} kampe, min. 100 hver"
 }

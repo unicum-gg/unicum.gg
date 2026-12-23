@@ -2,5 +2,7 @@
   "description": "Alle Wargaming-Turniere auf {region}: tägliche Gold-Ranglisten, Clanmeisterschaften sowie Informationen dazu, wer teilgenommen und wer gewonnen hat. Vollständige Turnierbäume, Ergebnisse und Aufstellungen.",
   "title": "{tournaments} in World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "Turnierbäume, Aufstellungen und Ergebnisse in {region}"
+  "og-subtitle": "Turnierbäume, Aufstellungen und Ergebnisse in {region}",
+  "intro-live": "{count, plural, one {# Turnier ist} other {# Turniere sind}} in {region} gerade offen oder werden gespielt, von Ranglisten für 1 gegen 1, bei denen es um Gold geht, bis zu Clan-Meisterschaften, bei denen um Geld gespielt wird. Vollständige Turnierbäume und Punktzahlen, jedes Team mit seiner Aufstellung und der Seite, auf der es gestartet ist, für jede Karte.",
+  "intro-quiet": "In {region} finden täglich Turniere statt, von Ranglisten für 1 gegen 1, bei denen es um Gold geht, bis zu Clan-Meisterschaften, bei denen um Geld gespielt wird. Vollständige Turnierbäume und Punktzahlen, jedes Team mit seiner Aufstellung und der Seite, auf der es gestartet ist, für jede Karte."
 }

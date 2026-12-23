@@ -2,5 +2,7 @@
   "description": "Všechny turnaje Wargaming v regionu {region}: denní žebříčky s výhrami v podobě zlaťáků, klanová mistrovství, kdo se zúčastnil a kdo vyhrál. Kompletní pavouky, skóre a soupisky.",
   "title": "{tournaments} ve World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "Rozpisy, soupisky a výsledky v regionu {region}"
+  "og-subtitle": "Rozpisy, soupisky a výsledky v regionu {region}",
+  "intro-live": "{count, plural, one {# turnaj je v regionu {region} právě otevřený nebo probíhá} few {# turnaje jsou v regionu {region} právě otevřené nebo probíhají} many {# turnajů je v regionu {region} právě otevřených nebo probíhá} other {# turnajů je v regionu {region} právě otevřených nebo probíhá}} od žebříčků 1v1 s hraním o zlaťáky po klanové šampionáty s hraním o peníze. Celý přehled pavouků a skóre, každý tým se soupiskou a strana, na které každý začal, mapa po mapě.",
+  "intro-quiet": "Turnaje probíhají v regionu {region} každý den, od žebříčků 1v1 s hraním o zlaťáky po klanové šampionáty s hraním o peníze. Celý přehled pavouků a skóre, každý tým se soupiskou a strana, na které každý začal, mapa po mapě."
 }

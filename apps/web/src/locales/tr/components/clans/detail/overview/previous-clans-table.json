@@ -2,7 +2,7 @@
   "rank": "#",
   "clan": "Klan",
   "total": "Toplam",
-  "came-from": "Nereden geldi",
+  "came-from": "Doğrudan katıldı",
   "no-previous-clan-history-recorded": "Mevcut kadro için önceki klan geçmişi kaydedilmedi.",
   "no-match": "Hiçbir klan bu filtrelerle maç yapmıyor."
 }

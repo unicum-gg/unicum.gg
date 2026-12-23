@@ -24,6 +24,7 @@
   "spots": "Pronađeno",
   "survival": "Opstanak",
   "tank-id-expected-values-are": "ID tenka {tankId}. Očekivane vrednosti potiču iz skupova podataka zajednice za WN8 / WNX i automatski se osvežavaju.",
+  "top-tank-players-by": "Najbolji igrači za тенк {tank} <muted>po</muted> {metric}",
   "win-rate": "Procenat pobeda",
   "with-battles": ", {battles} bitaka, najmanje 100 svaki"
 }

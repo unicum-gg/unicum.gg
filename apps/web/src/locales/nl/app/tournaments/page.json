@@ -2,5 +2,7 @@
   "description": "Alle Toernooien van Wargaming op {region}: de dagelijkse ladders om Goud, de clankampioenschappen, wie deelnam en wie won. Volledige toernooischema’s, scores en spelerslijsten.",
   "title": "{tournaments} in World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "Indelingen, teams en resultaten in {region}"
+  "og-subtitle": "Indelingen, teams en resultaten in {region}",
+  "intro-live": "{count, plural, one {# toernooi is} other {# toernooien zijn}} momenteel open of worden gespeeld op {region}, van 1v1-ranglijsten waarop om Goud wordt gespeeld tot clan-kampioenschappen waarop om geld wordt gespeeld. Volledig overzicht van de schema’s en scores, elk team met zijn selectie en de kant waarop het is gestart, per map.",
+  "intro-quiet": "Toernooien worden elke dag op {region} gehouden, van 1v1-ranglijsten waarop om Goud wordt gespeeld tot clan-kampioenschappen waarop om geld wordt gespeeld. Volledig overzicht van de schema’s en scores, elk team met zijn selectie en de kant waarop het is gestart, per map."
 }

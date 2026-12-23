@@ -24,6 +24,7 @@
   "spots": "조준",
   "survival": "생존",
   "tank-id-expected-values-are": "전차 ID {tankId}. 예상 수치는 커뮤니티 WN8 / WNX 데이터 세트에서 가져오며 자동으로 업데이트됩니다.",
+  "top-tank-players-by": "상위 {tank} 플레이어들, {metric} <muted>기준</muted>",
   "win-rate": "승률",
   "with-battles": ", 전투 {battles}회, 각각 최소 100회"
 }

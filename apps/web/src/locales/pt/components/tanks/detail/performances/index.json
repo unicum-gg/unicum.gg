@@ -24,6 +24,7 @@
   "spots": "Observações",
   "survival": "Sobrevivência",
   "tank-id-expected-values-are": "ID do tanque: {tankId}. Os valores esperados provêm dos conjuntos de dados da comunidade de WN8 / WNX e são atualizados automaticamente.",
+  "top-tank-players-by": "Top jogadores de {tank} <muted>por</muted> {metric}",
   "win-rate": "Taxa de vitórias",
   "with-battles": ", {battles} batalhas, mínimo de 100 por jogador"
 }

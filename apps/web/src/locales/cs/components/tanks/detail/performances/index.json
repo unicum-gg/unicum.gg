@@ -24,6 +24,7 @@
   "spots": "Sledování",
   "survival": "Životnost",
   "tank-id-expected-values-are": "Tank má ID {tankId}. Očekávané hodnoty pocházejí z komunitních datových sad WN8 / WNX a automaticky se aktualizují.",
+  "top-tank-players-by": "Nejlepší hráči tanku {tank} <muted>podle</muted> {metric}",
   "win-rate": "Procento vítězství",
   "with-battles": ", celkem bitev: {battles}, min. 100 na každého"
 }

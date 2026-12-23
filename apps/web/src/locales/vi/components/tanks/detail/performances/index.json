@@ -24,6 +24,7 @@
   "spots": "Phát hiện",
   "survival": "Tồn tại",
   "tank-id-expected-values-are": "ID xe tăng {tankId}. Các giá trị dự kiến lấy từ các bộ dữ liệu WN8 / WNX của cộng đồng và được tự động làm mới.",
+  "top-tank-players-by": "Người chơi hàng đầu với xe tăng {tank} <muted>theo</muted> {metric}",
   "win-rate": "Tỷ lệ thắng",
   "with-battles": ", {battles} trận đấu, tối thiểu 100 trận mỗi người"
 }

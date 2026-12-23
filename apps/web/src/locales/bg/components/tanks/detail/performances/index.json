@@ -24,6 +24,7 @@
   "spots": "Спотове",
   "survival": "Оцеляване",
   "tank-id-expected-values-are": "ID на танка {tankId}. Очакваните стойности са взети от наборите от данни на общността за WN8 / WNX и се обновяват автоматично.",
+  "top-tank-players-by": "Най-добри играчи на {tank} <muted>по</muted> {metric}",
   "win-rate": "Процент на победи",
   "with-battles": ", {battles} битки, минимум 100 за всеки"
 }

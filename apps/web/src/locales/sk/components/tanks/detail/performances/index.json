@@ -24,6 +24,7 @@
   "spots": "Zasadenia",
   "survival": "Prežitie",
   "tank-id-expected-values-are": "ID tanku: {tankId}. Očakávané hodnoty pochádzajú z komunitných dátových súborov WN8 / WNX a automaticky sa obnovujú.",
+  "top-tank-players-by": "Najboljši igralci tanka {tank} <muted>po</muted> {metric}",
   "win-rate": "Miera výhier",
   "with-battles": ", {battles} bitiek, min. 100 na hráča"
 }

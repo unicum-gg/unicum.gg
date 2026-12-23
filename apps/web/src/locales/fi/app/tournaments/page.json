@@ -2,5 +2,7 @@
   "description": "Kaikki Wargamingin turnaukset alueella {region}: päivittäiset kultatulostaulukot, klaanimestaruuskilpailut, osallistujat ja voittajat. Täydelliset kaaviot, tulokset ja kokoonpanot.",
   "title": "{tournaments} World of Tanksissa",
   "meta-title": "World of Tanksin {tournaments} ({region})",
-  "og-subtitle": "{region}-alueen kaaviot, kokoonpanot ja tulokset"
+  "og-subtitle": "{region}-alueen kaaviot, kokoonpanot ja tulokset",
+  "intro-live": "{count, plural, one {# turnaus on avoinna tai käynnissä alueella {region} juuri nyt, aina kultaa tavoittelevista 1v1-tulostaulukoista rahasta pelaaviin klaanimestaruuksiin. Täydet kaaviot ja tulokset, jokainen joukkue kokoonpanoineen sekä puoli, jolta se aloitti, kartta kerrallaan.} other {# turnausta on avoinna tai käynnissä alueella {region} juuri nyt, aina kultaa tavoittelevista 1v1-tulostaulukoista rahasta pelaaviin klaanimestaruuksiin. Täydet kaaviot ja tulokset, jokainen joukkue kokoonpanoineen sekä puoli, jolta se aloitti, kartta kerrallaan.}}",
+  "intro-quiet": "Turnauksia järjestetään alueella {region} joka päivä, aina kultaa tavoittelevista 1v1-tulostaulukoista rahasta pelaaviin klaanimestaruuksiin. Täydet kaaviot ja tulokset, jokainen joukkue kokoonpanoineen sekä puoli, jolta se aloitti, kartta kerrallaan."
 }

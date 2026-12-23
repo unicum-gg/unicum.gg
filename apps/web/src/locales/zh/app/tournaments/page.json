@@ -2,5 +2,7 @@
   "description": "{region}的每场默认锦标赛：每日金币排行榜、军团锦标赛、参赛者和获胜者。完整对阵表、比分和阵容。",
   "title": "World of Tanks中的{tournaments}",
   "meta-title": "World of Tanks {tournaments}（{region}）",
-  "og-subtitle": "{region}锦标赛分组、名单和结果"
+  "og-subtitle": "{region}锦标赛分组、名单和结果",
+  "intro-live": "{count, plural, other {# 场锦标赛目前在{region}开放或正在进行，从争夺金币的 1v1 天梯到争夺现金的军团锦标赛。提供完整的对阵表和分数、每支队伍的名单，以及每支队伍在每张地图上开始时所在的侧。}}",
+  "intro-quiet": "赛事每天在{region}进行，从争夺金币的 1v1 天梯到争夺现金的军团锦标赛。提供完整的对阵表和分数、每支队伍的名单，以及每支队伍在每张地图上开始时所在的侧。"
 }

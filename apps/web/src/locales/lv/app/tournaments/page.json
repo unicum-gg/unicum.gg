@@ -2,5 +2,7 @@
   "description": "Katrs Wargaming turnīrs reģionā {region}: ikdienas zelta līderu saraksti, klanu čempionāti, dalībnieki un uzvarētāji. Pilnas tabulas, rezultāti un sastāvi.",
   "title": "{tournaments} spēlē World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "Reģiona {region} grupas, sastāvi un rezultāti"
+  "og-subtitle": "Reģiona {region} grupas, sastāvi un rezultāti",
+  "intro-live": "{count, plural, one {# turnīrs ir atvērts vai tiek spēlēts reģionā {region} šobrīd, no 1v1 reitingu tabulām par zeltu līdz klanu čempionātiem par naudu. Pilns turnīru izspēles tīkls un rezultāti, katra komanda ar sastāvu un pusi, no kuras tā sāka, karte pa kartei.} other {# turnīri ir atvērti vai tiek spēlēti reģionā {region} šobrīd, no 1v1 reitingu tabulām par zeltu līdz klanu čempionātiem par naudu. Pilns turnīru izspēles tīkls un rezultāti, katra komanda ar sastāvu un pusi, no kuras tā sāka, karte pa kartei.}}",
+  "intro-quiet": "Turnīri reģionā {region} notiek katru dienu, no 1v1 reitingu tabulām par zeltu līdz klanu čempionātiem par naudu. Pilns turnīru izspēles tīkls un rezultāti, katra komanda ar sastāvu un pusi, no kuras tā sāka, karte pa kartei."
 }

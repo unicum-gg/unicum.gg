@@ -24,6 +24,7 @@
   "spots": "การตรวจพบ",
   "survival": "การอยู่รอด",
   "tank-id-expected-values-are": "ID รถถัง {tankId} ค่าที่คาดหมายมาจากชุดข้อมูล WN8 / WNX ของชุมชนและรีเฟรชโดยอัตโนมัติ",
+  "top-tank-players-by": "ผู้เล่นที่ดีที่สุดเมื่อใช้ {tank} <muted>ตาม</muted> {metric}",
   "win-rate": "อัตราชนะ",
   "with-battles": ", การรบ {battles} ครั้ง ขั้นต่ำคนละ 100 ครั้ง"
 }

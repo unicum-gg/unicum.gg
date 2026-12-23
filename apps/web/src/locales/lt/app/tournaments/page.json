@@ -2,5 +2,7 @@
   "description": "Kiekvienas Wargaming turnyras regione {region}: kasdienės aukso lyderių lentelės, klanų čempionatai, dalyviai ir nugalėtojai. Visos schemos, rezultatai ir sudėtys.",
   "title": "{tournaments} žaidime World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "{region} turnyrų tinkleliai, sąrašai ir rezultatai"
+  "og-subtitle": "{region} turnyrų tinkleliai, sąrašai ir rezultatai",
+  "intro-live": "{count, plural, one {# turnyras yra atidarytas arba vyksta regione {region} šiuo metu} few {# turnyrai yra atidaryti arba vyksta regione {region} šiuo metu} other {# turnyrų yra atidaryta arba vyksta regione {region} šiuo metu}} nuo 1v1 reitingų lentelių, kuriose žaidžiama dėl aukso, iki klanų čempionatų, kuriuose žaidžiama dėl pinigų. Pilnas turnyrų tinklelis ir rezultatai, kiekviena komanda su savo sudėtimi bei pusė, kurioje ji pradėjo, žemėlapis po žemėlapio.",
+  "intro-quiet": "Turnyrai regione {region} vyksta kiekvieną dieną, nuo 1v1 reitingų lentelių, kuriose žaidžiama dėl aukso, iki klanų čempionatų, kuriuose žaidžiama dėl pinigų. Pilnas turnyrų tinklelis ir rezultatai, kiekviena komanda su savo sudėtimi bei pusė, kurioje ji pradėjo, žemėlapis po žemėlapio."
 }

@@ -2,5 +2,7 @@
   "description": "Każdy turniej Wargaming w regionie {region}: codzienne drabinki z nagrodami w postaci złota, mistrzostwa klanów, informacje o uczestnikach i zwycięzcach. Pełne drabinki, wyniki i składy.",
   "title": "{tournaments} w World of Tanks",
   "meta-title": "World of Tanks: {tournaments} ({region})",
-  "og-subtitle": "Drabinki, składy i wyniki w regionie {region}"
+  "og-subtitle": "Drabinki, składy i wyniki w regionie {region}",
+  "intro-live": "{count, plural, one {# turniej jest otwarty lub rozgrywany} few {# turnieje są otwarte lub rozgrywane} many {# turniejów jest otwartych lub rozgrywanych} other {# turniejów jest otwartych lub rozgrywanych}} w regionie {region} właśnie teraz, od rankingów 1 na 1 grających o złota po mistrzostwa klanów grające o gotówkę. Pełne drabinki i wyniki, każda drużyna ze swoim składem oraz stroną, po której rozpoczęła grę, mapa po mapie.",
+  "intro-quiet": "Turnieje odbywają się codziennie w regionie {region}, od rankingów 1 na 1 grających o złota po mistrzostwa klanów grające o gotówkę. Pełne drabinki i wyniki, każda drużyna ze swoim składem oraz stroną, po której rozpoczęła grę, mapa po mapie."
 }

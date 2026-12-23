@@ -2,5 +2,7 @@
   "description": "Svaki Wargaming turnir na regiji {region}: dnevne zlatne ljestvice, prvenstva klanova, ko je učestvovao i ko je pobijedio. Pune tabele, rezultati i sastavi.",
   "title": "{tournaments} u igri World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "Grupe, sastavi i rezultati u regiji {region}"
+  "og-subtitle": "Grupe, sastavi i rezultati u regiji {region}",
+  "intro-live": "{count, plural, one {# turnir je otvoren ili se trenutno igra na {region}} few {# turnira su otvorena ili se trenutno igraju na {region}} other {# turnira je otvoreno ili se trenutno igra na {region}}}, od ljestvica 1 na 1 koje se igraju za zlato do prvenstava klanova koja se igraju za novac. Potpuni žrijebovi i skorovi, svaki tim sa svojim sastavom i stranom na kojoj je započeo, mapa po mapa.",
+  "intro-quiet": "Turniri se svakog dana održavaju u regiji {region}, od ljestvica 1 na 1 koje se igraju za zlato do prvenstava klanova koja se igraju za novac. Potpuni žrijebovi i skorovi, svaki tim sa svojim sastavom i stranom na kojoj je započeo, mapa po mapa."
 }

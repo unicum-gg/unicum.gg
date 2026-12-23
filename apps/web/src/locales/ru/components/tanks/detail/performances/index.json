@@ -24,6 +24,7 @@
   "spots": "Обнаружения",
   "survival": "Выживание",
   "tank-id-expected-values-are": "ID танка {tankId}. Ожидаемые значения взяты из наборов данных WN8 / WNX сообщества и обновляются автоматически.",
+  "top-tank-players-by": "Топ игроков на {tank} <muted>по</muted> {metric}",
   "win-rate": "Процент побед",
   "with-battles": ", {battles} боёв, минимум по 100"
 }

@@ -2,5 +2,7 @@
   "description": "A Wargaming minden tornája {region} régióban: napi ranglétraversenyek aranyért, klánbajnokságok, a nevezők és a győztesek. Teljes ágrajzok, eredmények és csapatnévsorok.",
   "title": "{tournaments} a World of Tanksben",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "{region} versenyágai, keretei és eredményei"
+  "og-subtitle": "{region} versenyágai, keretei és eredményei",
+  "intro-live": "{count, plural, one {# verseny van nyitva vagy játékban} other {# verseny van nyitva vagy játékban}} jelenleg a {region} régióban, az aranyért játszó 1v1-es ranglistáktól a pénzdíjért játszó klánbajnokságokig. Teljes versenyágak és pontszámok, minden csapat a névsorával, valamint az egyes csapatok kezdőoldala, térképről térképre.",
+  "intro-quiet": "Tornák zajlanak minden nap a {region} régióban, az aranyért játékban lévő 1v1 ranglistáktól a készpénzért játékban lévő klánbajnokságokig. Teljes ágak és pontszámok, minden csapat a névsorával és azzal az oldallal, ahol kezdődött, térképről térképre."
 }

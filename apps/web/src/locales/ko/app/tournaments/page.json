@@ -2,5 +2,7 @@
   "description": "{region}의 모든 워게이밍 토너먼트: 일일 골드 순위표, 클랜 선수권 대회, 참가자와 우승자를 확인하세요. 전체 대진표, 점수 및 명단을 제공합니다.",
   "title": "World of Tanks의 {tournaments}",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "{region} 대진표, 명단 및 결과"
+  "og-subtitle": "{region} 대진표, 명단 및 결과",
+  "intro-live": "{count, plural, other {#개의 토너먼트가}} 지금 {region}에서 열려 있거나 진행 중이며, 골드를 놓고 플레이하는 1대1 순위표부터 현금을 놓고 플레이하는 클랜 챔피언십까지 다양합니다. 전체 대진표와 점수, 명단이 포함된 모든 팀, 그리고 각 팀의 시작 측면을 맵별로 확인할 수 있습니다.",
+  "intro-quiet": "토너먼트는 매일 {region}에서 진행되며, 골드를 놓고 플레이하는 1대1 순위표부터 현금을 놓고 플레이하는 클랜 챔피언십까지 다양합니다. 전체 대진표와 점수, 명단이 포함된 모든 팀, 그리고 각 팀의 시작 측면을 맵별로 확인할 수 있습니다."
 }

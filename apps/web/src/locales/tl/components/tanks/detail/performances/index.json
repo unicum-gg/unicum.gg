@@ -24,6 +24,7 @@
   "spots": "Spots",
   "survival": "Buhay",
   "tank-id-expected-values-are": "ID ng tank na {tankId}. Ang mga inaasahang halaga ay nagmumula sa mga dataset ng WN8 / WNX ng komunidad at awtomatikong nagre-refresh.",
+  "top-tank-players-by": "Mga nangungunang manlalaro ng {tank} <muted>ayon sa</muted> {metric}",
   "win-rate": "Win rate",
   "with-battles": ", {battles} mga laban, minimum na 100 bawat isa"
 }

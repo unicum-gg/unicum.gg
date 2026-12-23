@@ -24,6 +24,7 @@
   "spots": "स्पॉट्स",
   "survival": "जिंदगी",
   "tank-id-expected-values-are": "टैंक ID {tankId}। अपेक्षित मान समुदाय के WN8 / WNX डेटासेट से लिए जाते हैं और अपने-आप रीफ़्रेश होते हैं।",
+  "top-tank-players-by": "शीर्ष {tank} खिलाड़ी {metric} <muted>के अनुसार</muted>",
   "win-rate": "जीत दर",
   "with-battles": ", {battles} युद्ध, प्रत्येक के न्यूनतम 100"
 }

@@ -2,5 +2,7 @@
   "description": "Alle Wargaming-turneringer på {region}: de daglige guld-ranglister, klanmesterskaberne, hvem der deltog, og hvem der vandt. Fuld bracket, resultater og holdopstillinger.",
   "title": "{tournaments} i World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "Turneringsskemaer, holdopstillinger og resultater i {region}"
+  "og-subtitle": "Turneringsskemaer, holdopstillinger og resultater i {region}",
+  "intro-live": "{count, plural, one {# turnering er} other {# turneringer er}} åbne eller bliver spillet på {region} lige nu, fra 1v1-ranglister, der spiller om guld, til klanmesterskaber, der spiller om penge. Fuld oversigt over brackets og scorer, hvert hold med sin holdopstilling og den side, det startede på, kort for kort.",
+  "intro-quiet": "Turneringer afholdes på {region} hver dag, fra 1v1-ranglister, der spiller om guld, til klanmesterskaber, der spiller om penge. Fuld oversigt over brackets og scorer, hvert hold med sin holdopstilling og den side, det startede på, kort for kort."
 }

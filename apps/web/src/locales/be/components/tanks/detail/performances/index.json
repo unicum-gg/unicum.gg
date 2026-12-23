@@ -24,6 +24,7 @@
   "spots": "Споты",
   "survival": "Выжывальнасць",
   "tank-id-expected-values-are": "ID танка {tankId}. Чаканыя значэнні атрымліваюцца з набораў даных WN8 / WNX супольнасці і абнаўляюцца аўтаматычна.",
+  "top-tank-players-by": "Топ гульцы на танку {tank} <muted>па</muted> {metric}",
   "win-rate": "Коэфіцыент перамог",
   "with-battles": ", {battles} баёў, мінімум 100 у кожнага"
 }

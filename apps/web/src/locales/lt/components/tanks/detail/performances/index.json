@@ -24,6 +24,7 @@
   "spots": "Apsilankymai",
   "survival": "Išgyvenimas",
   "tank-id-expected-values-are": "Tanko ID {tankId}. Tikėtinos reikšmės gaunamos iš bendruomenės WN8 / WNX duomenų rinkinių ir atnaujinamos automatiškai.",
+  "top-tank-players-by": "Geriausi žaidėjai su {tank} <muted>pagal</muted> {metric}",
   "win-rate": "Pergalės rodiklis",
   "with-battles": ", {battles} mūšių, mažiausiai po 100"
 }

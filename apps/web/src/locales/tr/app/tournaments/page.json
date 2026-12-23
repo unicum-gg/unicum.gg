@@ -2,5 +2,7 @@
   "description": "{region} bölgesindeki her Wargaming turnuvası: günlük altın liderlik tabloları, klan şampiyonaları, kimlerin katıldığı ve kimin kazandığı. Tam fikstürler, skorlar ve kadrolar.",
   "title": "World of Tanks’taki {tournaments}",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "{region} turnuva tabloları, kadroları ve sonuçları"
+  "og-subtitle": "{region} turnuva tabloları, kadroları ve sonuçları",
+  "intro-live": "{count, plural, other {# turnuva {region} bölgesinde şu anda açık veya oynanıyor}}. Altın için oynayan 1v1 sıralamalardan nakit ödüllü klan şampiyonalarına kadar. Tam eşleşmeler ve skorlar, her takımın kadrosu ve her takımın her haritadaki başlangıç tarafı.",
+  "intro-quiet": "Turnuvalar {region} bölgesinde her gün düzenleniyor, altın için oynayan 1v1 sıralamalardan nakit ödüllü klan şampiyonalarına kadar. Tam eşleşmeler ve skorlar, her takımın kadrosu ve her takımın her haritadaki başlangıç tarafı."
 }

@@ -24,6 +24,7 @@
   "spots": "探测",
   "survival": "生存",
   "tank-id-expected-values-are": "坦克 ID {tankId}。预期数值来源于社区 WN8 / WNX 数据集，并自动刷新。",
+  "top-tank-players-by": "<muted>按</muted> {metric} 排名的 {tank}顶级玩家",
   "win-rate": "胜率",
   "with-battles": "，{battles}场战斗，每人至少100场"
 }

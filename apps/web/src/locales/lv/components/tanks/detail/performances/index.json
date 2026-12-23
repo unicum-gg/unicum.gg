@@ -24,6 +24,7 @@
   "spots": "Redzēti",
   "survival": "Izdzīvošana",
   "tank-id-expected-values-are": "Tanka ID {tankId}. Paredzamās vērtības iegūtas no kopienas WN8 / WNX datu kopām un tiek automātiski atjauninātas.",
+  "top-tank-players-by": "Top spēlētāji, kuri spēlē ar {tank}, <muted>pēc</muted> {metric}",
   "win-rate": "Uzvaru procents",
   "with-battles": ", {battles} kaujas, vismaz 100 katram"
 }

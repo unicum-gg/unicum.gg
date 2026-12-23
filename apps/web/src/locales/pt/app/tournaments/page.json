@@ -2,5 +2,7 @@
   "description": "Todos os torneios da Wargaming em {region}: as competições diárias por ouro, os campeonatos de clãs, quem participou e quem venceu. Chaves, pontuações e escalações completas.",
   "title": "{tournaments} no World of Tanks",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "Chaves, elencos e resultados da região {region}"
+  "og-subtitle": "Chaves, elencos e resultados da região {region}",
+  "intro-live": "{count, plural, one {# torneio está} other {# torneios estão}} aberto ou a ser jogado em {region} neste momento, desde classificações 1v1 a jogar por ouro até campeonatos de clãs a jogar por dinheiro. Completo, com chaves e pontuações, cada equipe com a sua lista e o lado em que começou, mapa a mapa.",
+  "intro-quiet": "Os Torneios acontecem em {region} todos os dias, desde classificações 1v1 a jogar por ouro até campeonatos de clãs a jogar por dinheiro. Completo, com chaves e pontuações, cada equipe com a sua lista e o lado em que começou, mapa a mapa."
 }

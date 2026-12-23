@@ -6,7 +6,7 @@
   },
   "reward": "奖励",
   "places": "名次",
-  "holders": "持有者",
+  "holders": "持有该奖励的玩家",
   "reward-name": {
     "players": "坦克",
     "clans": "黄金",

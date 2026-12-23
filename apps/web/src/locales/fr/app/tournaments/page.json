@@ -2,5 +2,7 @@
   "description": "Tous les tournois Wargaming sur {region} : les classements quotidiens avec de l’or à la clé, les championnats de clans, les participants et les vainqueurs. Tableaux, scores et effectifs complets.",
   "title": "{tournaments} dans World of Tanks",
   "meta-title": "{tournaments} de World of Tanks ({region})",
-  "og-subtitle": "Tableaux, effectifs et résultats de {region}"
+  "og-subtitle": "Tableaux, effectifs et résultats de {region}",
+  "intro-live": "{count, plural, one {# tournoi est} other {# tournois sont}} ouverts ou en jeu sur {region} en ce moment, des classements 1v1 disputés pour de l’or aux championnats de clan disputés pour de l’argent. Tableaux et scores complets, chaque équipe avec son effectif et le côté par lequel elle a commencé, carte par carte.",
+  "intro-quiet": "Les tournois se déroulent chaque jour sur {region}, des classements 1v1 disputés pour de l’or aux championnats de clan disputés pour de l’argent. Tableaux et scores complets, chaque équipe avec son effectif et le côté par lequel elle a commencé, carte par carte."
 }
