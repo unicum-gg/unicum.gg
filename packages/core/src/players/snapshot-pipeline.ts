@@ -178,9 +178,15 @@ export function startSnapshotPipeline({
   // Throughput accounting, logged once a minute instead of per chunk (chunks now
   // complete several times a second across the pool).
   setInterval(() => {
-    // Read and clear once for every region, since the counter is the client's
-    // and a per-region take would empty the others' minute.
-    const refusals = wg.takeQuotaRefusals();
+    // Drain the client's counter every minute and HOLD what it gives until the
+    // region it belongs to has a line to print it on. Read straight into the
+    // line instead, the count is lost on any realm whose chunks are longer than
+    // a minute: China paces one chunk over several, so the minutes in between
+    // carry refusals and no `chunks > 0` to report them, and the next take
+    // cleared them unseen. The drain still has to happen on a timer rather than
+    // per region, since the counter is the client's and one region's take would
+    // empty the others'.
+    holdRefusals(wg.takeQuotaRefusals());
     for (const region of regionsWith(RegionCapability.PlayerSweep)) {
       const s = stats[region];
       if (s && s.chunks > 0) {
@@ -189,7 +195,7 @@ export function startSnapshotPipeline({
         const fetchAvg = Math.round(s.fetchMs / s.chunks);
         const writeAvg = Math.round(s.writeMs / s.chunks);
         console.log(
-          `[snapshot-pipeline-${region}] last 60s: ${s.ok} ok (${s.skipped} unchanged), ${s.failed} failed, ${s.chunks} chunks, avg/chunk fetch ${fetchAvg}ms / write ${writeAvg}ms${describeRefusals(region, refusals)}`,
+          `[snapshot-pipeline-${region}] last 60s: ${s.ok} ok (${s.skipped} unchanged), ${s.failed} failed, ${s.chunks} chunks, avg/chunk fetch ${fetchAvg}ms / write ${writeAvg}ms${takeHeldRefusals(region)}`,
         );
         stats[region] = { ok: 0, failed: 0, skipped: 0, chunks: 0, fetchMs: 0, writeMs: 0 };
       }
@@ -247,7 +253,7 @@ function bump(
 }
 
 /**
- * This region's quota refusals, per endpoint, for the minute log.
+ * Quota refusals waiting for their region's next log line, per endpoint.
  *
  * On a realm with a key of our own there are none and the line stays as it was.
  * On one reading through a shared credential a refusal is the ORDINARY answer
@@ -257,11 +263,25 @@ function bump(
  * a sweep that is simply being paced. Nothing else can say it, because the
  * limiter paces a pool and the refusal happens one layer above it.
  */
-function describeRefusals(region: Region, refusals: QuotaRefusals): string {
-  const mine = Object.entries(refusals)
-    .filter(([key]) => key.startsWith(`${region}|`))
-    .map(([key, count]) => [key.slice(region.length + 1), count] as const)
-    .sort((a, b) => b[1] - a[1]);
+const heldRefusals: Record<string, Record<string, number>> = {};
+
+function holdRefusals(refusals: QuotaRefusals): void {
+  for (const [key, count] of Object.entries(refusals)) {
+    const split = key.indexOf("|");
+    if (split < 0) continue;
+    const region = key.slice(0, split);
+    const path = key.slice(split + 1);
+    const byPath = (heldRefusals[region] ??= {});
+    byPath[path] = (byPath[path] ?? 0) + count;
+  }
+}
+
+/** Render this region's held refusals and drop them. */
+function takeHeldRefusals(region: Region): string {
+  const mine = Object.entries(heldRefusals[region] ?? {}).sort(
+    (a, b) => b[1] - a[1],
+  );
+  delete heldRefusals[region];
   if (mine.length === 0) return "";
   const total = mine.reduce((sum, [, count]) => sum + count, 0);
   return `, ${total} refused (${mine.map(([path, count]) => `${path} ${count}`).join(", ")})`;
