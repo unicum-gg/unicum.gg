@@ -82,10 +82,27 @@ function clanDueAtSql(clans: (typeof clansByRegion)[Region]) {
   )} end)`;
 }
 
+/**
+ * The clan's own cadence in seconds, generated from the same record
+ * `clanDueAtSql` reads so the two cannot disagree about which bucket a roster
+ * falls in.
+ */
+function clanCadenceSecsSql(clans: (typeof clansByRegion)[Region]) {
+  const branches = CLAN_BUCKETS_BY_SIZE.map(
+    ({ bucket, minMembers }) =>
+      sql`when ${clans.membersCount} >= ${minMembers} then ${CLAN_CADENCE_MS[bucket] / 1000}::numeric`,
+  );
+  return sql`case ${sql.join(branches, sql` `)} end`;
+}
+
 async function pickStaleForRegion(
   region: Region,
   limit: number,
-): Promise<{ clanIds: number[]; staleCount: number }> {
+): Promise<{
+  clanIds: number[];
+  staleCount: number;
+  headOverdueCycles: number;
+}> {
   const clans = clansByRegion[region];
   const dueAt = clanDueAtSql(clans);
   // Disbanded clans are out: a WG clan id that has ended never comes back, so
@@ -102,7 +119,30 @@ async function pickStaleForRegion(
   const where = and(eq(clans.isDisbanded, false), sql`${dueAt} <= NOW()`);
   const [rows, [{ staleCount }]] = await Promise.all([
     db
-      .select({ id: clans.id })
+      .select({
+        id: clans.id,
+        // How far past its own due date this clan is, as a multiple of its own
+        // cadence. Free here, because the claim is already ordered by due date,
+        // so the head row answers for the front of the queue with no second
+        // aggregate over 140,000 rows once a second.
+        //
+        // The HEAD rather than the realm's worst ratio, and the two differ: the
+        // queue is ordered by how far past due a clan is in absolute time,
+        // which is the right order to read in, while the largest ratio belongs
+        // to whichever long-cadence clan has slipped furthest and is not what
+        // the realm is about to read. What this says is "the clan we are
+        // reading now is N cycles late", which is the figure that moves when a
+        // rotation starts losing ground.
+        //
+        // A multiple rather than an age, which is the whole lesson of the
+        // 2026-12-13 reversal: "oldest past 25h" was carried over unexamined
+        // from the flat-24h world into the tiered one, where it means nothing.
+        // The oldest CN clan had five members, so its cadence is 96h and its
+        // 25h was healthy. Against its own cadence a clan either has or has not
+        // missed a cycle, whatever bucket it sits in, and that reads the same
+        // on every realm.
+        headOverdueCycles: sql<number>`EXTRACT(epoch FROM NOW() - (${dueAt})) / (${clanCadenceSecsSql(clans)})`,
+      })
       .from(clans)
       .where(where)
       .orderBy(asc(dueAt))
@@ -112,20 +152,29 @@ async function pickStaleForRegion(
   return {
     clanIds: rows.map((r) => Number(r.id)),
     staleCount: Number(staleCount),
+    headOverdueCycles: rows.length > 0 ? Number(rows[0].headOverdueCycles) : 0,
   };
 }
 
 export async function refreshDueClansForRegion(
   region: Region,
 ): Promise<ClanBackfillResult> {
-  const { clanIds, staleCount } = await pickStaleForRegion(
+  const { clanIds, staleCount, headOverdueCycles } = await pickStaleForRegion(
     region,
     BATCH_SIZE_PER_REGION,
   );
   if (clanIds.length === 0) return { processed: 0, succeeded: 0, failed: 0 };
 
+  // `staleCount` is clans past their OWN due date and nothing else, which is
+  // the realm's honest backlog, and the cycles figure beside it says how far
+  // the front of the queue has slipped. Together they are the reversal condition for
+  // anything sharing this realm's credential: a sweep that is starving the
+  // rotation shows up here as a backlog that grows and a worst case past one
+  // whole extra cycle, where a sweep merely being paced by the key leaves both
+  // flat. Judge a change to this realm's load on these two and never on a bare
+  // age.
   console.log(
-    `[clan-backfill-cron-${region}] refreshing ${clanIds.length}/${staleCount}`,
+    `[clan-backfill-cron-${region}] refreshing ${clanIds.length}/${staleCount}, head ${headOverdueCycles.toFixed(2)}x its own cadence`,
   );
 
   const clans = clansByRegion[region];
