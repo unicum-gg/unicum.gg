@@ -11,7 +11,7 @@ import {
   timestamp,
 } from "drizzle-orm/pg-core";
 import { Region } from "@unicum.gg/wargaming";
-import type { LoadoutCrewMember, LoadoutShell } from "../../wot/loadouts";
+import type { LoadoutCrewMember, LoadoutSetups, LoadoutShell } from "../../wot/loadouts";
 
 /**
  * What a player actually had fitted in one battle, for one life.
@@ -215,6 +215,16 @@ export function makeBattleLoadoutsTable(region: string) {
       crew: jsonb("crew").$type<LoadoutCrewMember[]>(),
       /** The rounds loaded, each with its kind, its price and its count. */
       shells: jsonb("shells").$type<LoadoutShell[]>(),
+      /**
+       * Both setup groups whole, as the recording gives them: every layout of
+       * each, and which one was active.
+       *
+       * The flat columns above are the ACTIVE layout only, which is what every
+       * aggregate wants; this is what lets a battle be drawn the way the
+       * garage draws it, the second setup beside the one played. Null on a row
+       * written before it existed and whose recording has not been read again.
+       */
+      setups: jsonb("setups").$type<LoadoutSetups>(),
 
       createdAt: timestamp("created_at", { withTimezone: true })
         .notNull()

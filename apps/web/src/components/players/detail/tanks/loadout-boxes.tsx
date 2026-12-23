@@ -138,8 +138,11 @@ export function LoadoutSlotBox({
         <Picture
           src={slot.image}
           alt={slot.name ?? ""}
-          size={Math.round(size * 0.65)}
-          className={pictureClassName}
+          size={pictureSize(size)}
+          // Filling a small box, a picture with a ground of its own (the
+          // field modifications) would poke its square corners out of the
+          // box's rounded ones, so it takes the same radius.
+          className={cn(size < BOX && "rounded", pictureClassName)}
         />
       ) : slot.name && size >= 32 ? (
         // Wargaming publishes no picture for this one. Its name is still the
@@ -158,7 +161,12 @@ export function ShellGroup({
   active,
 }: {
   label: string;
-  layouts: { shells: LoadoutShellView[]; goldPercent: number | null }[];
+  layouts: {
+    shells: LoadoutShellView[];
+    goldPercent: number | null;
+    /** Free slots after the rounds, for a setup line that holds none. */
+    free?: number;
+  }[];
   active: number;
 }) {
   return (
@@ -168,6 +176,9 @@ export function ShellGroup({
           <Row key={index}>
             {layout.shells.map((shell) => (
               <LoadoutShellBox key={shell.id} shell={shell} />
+            ))}
+            {Array.from({ length: layout.free ?? 0 }, (_, at) => (
+              <LoadoutSlotBox key={`free-${at}`} slot={{ name: null, image: null }} />
             ))}
             {layout.goldPercent !== null && layout.goldPercent > 0 ? (
               <span className="self-center pl-1 text-xs font-medium tabular-nums text-amber-600 dark:text-amber-400">
@@ -202,7 +213,7 @@ export function LoadoutShellBox({
       dimmed={shell.count === 0}
     >
       {shell.image ? (
-        <Picture src={shell.image} alt={shell.kind} size={Math.round(size * 0.65)} />
+        <Picture src={shell.image} alt={shell.kind} size={pictureSize(size)} />
       ) : null}
       <span className="absolute -right-1 -bottom-1.5 rounded bg-fd-background px-0.5 text-[10px] leading-tight font-medium tabular-nums">
         {shell.count}
@@ -340,6 +351,17 @@ export function Group({
   );
 }
 
+/**
+ * How big a picture is drawn inside a box of `size`. The game's own icons
+ * carry a transparent margin of their own, so on a full-size tile two thirds
+ * of the box is the right weight, but on the small boxes of a preview the same
+ * share left a speck in the middle of every square: there the picture fills
+ * the box (not clipped: a round's count hangs off its corner).
+ */
+function pictureSize(size: number): number {
+  return Math.round(size * (size < BOX ? 1 : 0.65));
+}
+
 function Picture({
   src,
   alt,
@@ -400,7 +422,10 @@ function Box({
       className={cn(
         "relative flex shrink-0 items-center justify-center",
         small ? "rounded" : "rounded-lg",
-        !filled && "border-dashed border-fd-border",
+        // The muted text colour rather than the rule colour: a rule is meant to
+        // recede, and on the dark theme a free slot drawn with one all but
+        // vanished, which is the opposite of saying the slot is there.
+        !filled && "border-dashed border-fd-muted-foreground/20",
         !filled && (small ? "border" : "border-2"),
         filled && "bg-fd-secondary/30",
         filled && subdued && "border border-fd-border",

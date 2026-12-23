@@ -142,6 +142,9 @@ export async function storeBattleLoadouts(
       ...(packed ? { fieldModsPacked: packed } : {}),
       crew: life.crew ?? null,
       shells: ammo?.shells ?? null,
+      // Both groups whole, the layout not played included, so the battle can
+      // be drawn with its second setup beside the active one.
+      setups: life.setups ?? null,
     };
   });
 
@@ -211,6 +214,7 @@ export async function storeBattleLoadouts(
     table.fieldModsPacked,
     table.crew,
     table.shells,
+    table.setups,
   ];
   const keep = (column: (typeof fillable)[number]) =>
     sql`coalesce(${column}, excluded.${sql.identifier(column.name)})`;
@@ -407,6 +411,11 @@ export async function backfillBattleLoadouts(
     gapsOnly?: boolean;
     /** Only battles with no row at all, which is the ordinary resumed sweep. */
     missingOnly?: boolean;
+    /**
+     * Only battles holding a fitted loadout written before both setups were
+     * kept, so the layout not played can be read back out of the recording.
+     */
+    setupsOnly?: boolean;
     /** Called for each battle that yielded rows. */
     onBattle?: (arenaUniqueId: string, rows: number) => void;
     /** Called for each battle that could not be read. */
@@ -440,6 +449,19 @@ export async function backfillBattleLoadouts(
         and ${loadouts.arenaUniqueId} = ${battles.arenaUniqueId}
         and ${loadouts.optDevices} is not null
         and ${loadouts.fieldModsPacked} is null
+    )`);
+  }
+
+  if (options.setupsOnly) {
+    // A fitted loadout (devices or consumables) with no setups beside it. A
+    // row carrying field modifications alone has no setups to recover, which
+    // is why the test is on the fitted columns rather than on the null.
+    conditions.push(sql`exists (
+      select 1 from ${loadouts}
+      where ${loadouts.startedAt} = ${battles.startedAt}
+        and ${loadouts.arenaUniqueId} = ${battles.arenaUniqueId}
+        and (${loadouts.optDevices} is not null or ${loadouts.consumables} is not null)
+        and ${loadouts.setups} is null
     )`);
   }
 

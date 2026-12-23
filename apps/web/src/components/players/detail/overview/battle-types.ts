@@ -124,6 +124,19 @@ export type BattleLoadoutView = {
   consumables: BattleLoadoutSlot[];
   shells: { kind: string; count: number; premium: boolean; image: string | null }[];
   fieldMods: BattleLoadoutSlot[];
+  /** Both equipment setups and which was played, when there were two. */
+  deviceSetups?: {
+    active: number;
+    layouts: { optDevices: BattleLoadoutSlot[]; boosters: BattleLoadoutSlot[] }[];
+  };
+  /** Both ammunition setups and which was played, when there were two. */
+  ammoSetups?: {
+    active: number;
+    layouts: {
+      consumables: BattleLoadoutSlot[];
+      shells: { kind: string; count: number; premium: boolean; image: string | null }[];
+    }[];
+  };
   crew: {
     role: string;
     roleImage: string | null;

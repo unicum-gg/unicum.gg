@@ -25,6 +25,9 @@ import { isRegion } from "@unicum.gg/wargaming";
  *
  *   curl -XPOST -H "authorization: Bearer $CRON_SECRET" \
  *     "$APP/api/cron/backfill-battle-loadouts?region=eu&gaps=1&limit=25"
+ *
+ * `setups=1` instead walks the fitted loadouts that hold only the active
+ * layout, written before both setups were kept.
  */
 export async function POST(req: Request) {
   if (req.headers.get("authorization") !== `Bearer ${env.CRON_SECRET}`) {
@@ -52,6 +55,8 @@ export async function POST(req: Request) {
     // battle with a recording, which is the slow and complete option.
     gapsOnly: url.searchParams.get("gaps") === "1",
     missingOnly: url.searchParams.get("missing") === "1",
+    // The fitted loadouts written before the second setup was kept.
+    setupsOnly: url.searchParams.get("setups") === "1",
     onFailure: (arenaUniqueId, reason) =>
       console.error(
         `[cron/backfill-battle-loadouts] ${region}/${arenaUniqueId}`,

@@ -3573,6 +3573,14 @@ export interface components {
             /** @description `-1` when it survived, otherwise the game's own reason code. */
             deathReason: number;
         };
+        BattleLoadoutAmmoSetups: {
+            /** @description Index into `layouts` of the setup the battle was played with. */
+            active: number;
+            layouts: {
+                consumables: components["schemas"]["BattleLoadoutSlot"][];
+                shells: components["schemas"]["BattleLoadoutShell"][];
+            }[];
+        };
         BattleLoadoutCrew: {
             /** @description The seat, in the reader's language: commander, gunner, driver… */
             role: string;
@@ -3582,6 +3590,14 @@ export interface components {
             skills: {
                 name: string;
                 image: string;
+            }[];
+        };
+        BattleLoadoutDeviceSetups: {
+            /** @description Index into `layouts` of the setup the battle was played with. */
+            active: number;
+            layouts: {
+                optDevices: components["schemas"]["BattleLoadoutSlot"][];
+                boosters: components["schemas"]["BattleLoadoutSlot"][];
             }[];
         };
         BattleLoadoutShell: {
@@ -3662,6 +3678,10 @@ export interface components {
             shells: components["schemas"]["BattleLoadoutShell"][];
             /** @description The field modifications this vehicle carried, in the tree's own order. Present far more often than the rest: a recording carries these for everyone who has any. */
             fieldMods: components["schemas"]["BattleLoadoutSlot"][];
+            /** @description Both equipment-and-directives setups, in the client's order, and which one was played. Present only when the player had a second one; `optDevices` and `boosters` are always the one played. */
+            deviceSetups?: components["schemas"]["BattleLoadoutDeviceSetups"];
+            /** @description Both rounds-and-consumables setups, in the client's order, and which one was played. Independent of the equipment group, as in the game. Present only when the player had a second one. */
+            ammoSetups?: components["schemas"]["BattleLoadoutAmmoSetups"];
             crew: components["schemas"]["BattleLoadoutCrew"][];
         };
         /** @description A participant's public identity. */
@@ -7086,23 +7106,35 @@ export interface components {
             /** @description Consumables carried, by slot, as pictures. */
             consumables?: components["schemas"]["loadoutSlot"][];
             /** @description The rounds loaded, as pictures, in the client's own order, each with its count. */
-            shells?: {
-                /** @description AP, APCR, HEAT or HE, in the reader's language. */
-                name: string;
-                image: string | null;
-                /** @description Rounds of this kind loaded. A kind carried at zero is listed with 0. */
-                count: number;
-                /** @description Bought with gold. */
-                premium: boolean;
-            }[];
+            shells?: components["schemas"]["playerBattleShell"][];
             /** @description The field modifications this vehicle carried, as pictures, in the tree's own order so two players on one tank can be compared position by position. Present far more often than the fitted loadout: a recording carries these for everyone who has any, about twelve of the thirty. */
             fieldMods?: components["schemas"]["loadoutSlot"][];
+            /** @description Both equipment-and-directives setups, in the client's order, and which one the battle was played with. Present only when the player had unlocked a second one; `devices` and `boosters` above are always the one played. */
+            deviceSetups?: components["schemas"]["playerBattleDeviceSetups"];
+            /** @description Both rounds-and-consumables setups, in the client's order, and which one the battle was played with. Independent of the equipment group, as in the game. Present only when the player had a second one; `consumables` and `shells` above are always the one played. */
+            ammoSetups?: components["schemas"]["playerBattleAmmoSetups"];
             /** @description Accounts the battle named, bots excluded. */
             players: number;
             /** @description How many clients reported this battle. Two means two of our players were in it. */
             reporters: number;
             /** @description What the battle earned this player, present only when it was this account's own client that reported it. The results carry an economy for the reporting client alone, so a battle somebody else uploaded has none for them at any price. */
             personal: components["schemas"]["BattleEconomy"] | null;
+        };
+        playerBattleAmmoSetups: {
+            /** @description Index into `layouts` of the setup the battle was played with. */
+            active: number;
+            layouts: {
+                consumables: components["schemas"]["loadoutSlot"][];
+                shells: components["schemas"]["playerBattleShell"][];
+            }[];
+        };
+        playerBattleDeviceSetups: {
+            /** @description Index into `layouts` of the setup the battle was played with. */
+            active: number;
+            layouts: {
+                devices: components["schemas"]["loadoutSlot"][];
+                boosters: components["schemas"]["loadoutSlot"][];
+            }[];
         };
         /** @description Somebody this player keeps meeting in battle. */
         PlayerBattleEncounter: {
@@ -7166,6 +7198,15 @@ export interface components {
                 value: string;
                 count: number;
             }[];
+        };
+        playerBattleShell: {
+            /** @description AP, APCR, HEAT or HE, in the reader's language. */
+            name: string;
+            image: string | null;
+            /** @description Rounds of this kind loaded. A kind carried at zero is listed with 0. */
+            count: number;
+            /** @description Bought with gold. */
+            premium: boolean;
         };
         /** @description A player's most recent battles, as the clients that played them reported. */
         PlayerBattlesResponse: {

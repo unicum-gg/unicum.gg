@@ -11,6 +11,7 @@ import {
   type BattleEconomy,
   type BattleEnemyDetail,
   type LoadoutCrewMember,
+  type LoadoutSetups,
   type LoadoutShell,
   wn7AccAdd,
   wn7AccZero,
@@ -30,6 +31,12 @@ import {
   resolveStoredShell,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import {
+  rowSetups,
+  type RowAmmoLayout,
+  type RowDevicesLayout,
+  type RowSetupGroup,
+} from "@unicum.gg/core/battles/row-setups";
 import {
   playerBattlesWhere,
   type PlayerBattleFilter,
@@ -194,6 +201,13 @@ export type PlayerBattle = {
    * than the rest: a replay carries these for everyone who has any.
    */
   fieldModsPacked?: number[];
+  /**
+   * Both equipment setups and which was played, when the player had two.
+   * The flat fields above are the played one. See `rowSetups`.
+   */
+  deviceSetups?: RowSetupGroup<RowDevicesLayout>;
+  /** Both ammunition setups and which was played, when the player had two. */
+  ammoSetups?: RowSetupGroup<RowAmmoLayout>;
   /** How many accounts the battle named, bots excluded. */
   players: number;
   /**
@@ -428,6 +442,7 @@ function battleRows(region: Region, accountId: number) {
         consumables: (string | null)[] | null;
         shells: { id: number; type: string; count: number; premium: boolean }[] | null;
         field_mods_packed: number[] | null;
+        setups: LoadoutSetups | null;
       } | null>`(
         SELECT to_jsonb(l) FROM ${loadouts} l
         WHERE l.started_at = ${outer}.started_at
@@ -525,6 +540,7 @@ async function assembleBattles(
             ...(row.loadout.field_mods_packed?.length
               ? { fieldModsPacked: row.loadout.field_mods_packed }
               : {}),
+            ...rowSetups(row.loadout.setups),
           }
         : {}),
       players: row.players,
@@ -709,6 +725,10 @@ export type BattleLoadout = {
   tankId: number | null;
   /** The field modifications, still packed. See `fieldModSlots` to draw them. */
   fieldModsPacked: number[];
+  /** Both equipment setups and which was played, when there were two. */
+  deviceSetups?: RowSetupGroup<RowDevicesLayout>;
+  /** Both ammunition setups and which was played, when there were two. */
+  ammoSetups?: RowSetupGroup<RowAmmoLayout>;
 };
 
 /** A whole battle: both teams, named and rated. */
@@ -991,6 +1011,7 @@ async function loadoutsOf(
       crew: table.crew,
       tankId: table.tankId,
       fieldModsPacked: table.fieldModsPacked,
+      setups: table.setups,
     })
     .from(table)
     // `eq` rather than a raw `sql` template: the template has no idea the
@@ -1016,6 +1037,7 @@ async function loadoutsOf(
       crew: row.crew ?? [],
       tankId: row.tankId,
       fieldModsPacked: row.fieldModsPacked ?? [],
+      ...rowSetups(row.setups),
     });
     out.set(row.vehicleId, list);
   }

@@ -21,6 +21,7 @@ import { getTranslation } from "@/lib/translations.server";
 const AMMO_ICONS = iconUrl("ammopanel/ammo");
 
 type NamedSlot = { name: string | null; image: string | null; overlay: string | null };
+type NamedShell = { kind: string; count: number; premium: boolean; image: string | null };
 
 /** One vehicle's loadout for one life, named and pictured. */
 export type NamedBattleLoadout = {
@@ -30,6 +31,16 @@ export type NamedBattleLoadout = {
   consumables: NamedSlot[];
   shells: { kind: string; count: number; premium: boolean; image: string | null }[];
   fieldMods: NamedSlot[];
+  /** Both equipment setups and which was played, when there were two. */
+  deviceSetups?: {
+    active: number;
+    layouts: { optDevices: NamedSlot[]; boosters: NamedSlot[] }[];
+  };
+  /** Both ammunition setups and which was played, when there were two. */
+  ammoSetups?: {
+    active: number;
+    layouts: { consumables: NamedSlot[]; shells: NamedShell[] }[];
+  };
   crew: {
     role: string;
     roleImage: string | null;
@@ -175,6 +186,16 @@ export async function nameBattleLoadouts(
     };
   };
 
+  // AP, APCR, HEAT, HE, in the reader's language. The same block the tank
+  // pages read, so the two call a round by the same name. No file exists for a
+  // kind the catalogues do not hold.
+  const namedShell = (shell: { type: string; count: number; premium: boolean }): NamedShell => ({
+    kind: shell.type === UNKNOWN_SHELL ? unknownItem : tGame(`shells.${shell.type}`) || shell.type,
+    count: shell.count,
+    premium: shell.premium,
+    image: shell.type === UNKNOWN_SHELL ? null : `${AMMO_ICONS}/${shell.type}.png`,
+  });
+
   const named = (participant: Participant, loadout: BattleLoadout): NamedBattleLoadout => {
     const tank = tankOf(participant, loadout);
     const icons = tank === null ? undefined : catalogues.get(tank);
@@ -183,18 +204,30 @@ export async function nameBattleLoadouts(
       optDevices: loadout.optDevices.map((key) => slot(key, icons)),
       boosters: loadout.boosters.map((key) => slot(key, icons)),
       consumables: loadout.consumables.map((key) => slot(key, icons)),
-      shells: loadout.shells.map((shell) => ({
-        // AP, APCR, HEAT, HE, in the reader's language. The same block the
-        // tank pages read, so the two call a round by the same name.
-        kind:
-          shell.type === UNKNOWN_SHELL
-            ? unknownItem
-            : tGame(`shells.${shell.type}`) || shell.type,
-        count: shell.count,
-        premium: shell.premium,
-        // No file exists for a kind the catalogues do not hold.
-        image: shell.type === UNKNOWN_SHELL ? null : `${AMMO_ICONS}/${shell.type}.png`,
-      })),
+      shells: loadout.shells.map(namedShell),
+      // The setup not played beside the one that was, named the same way.
+      ...(loadout.deviceSetups
+        ? {
+            deviceSetups: {
+              active: loadout.deviceSetups.active,
+              layouts: loadout.deviceSetups.layouts.map((layout) => ({
+                optDevices: layout.devices.map((key) => slot(key, icons)),
+                boosters: layout.boosters.map((key) => slot(key, icons)),
+              })),
+            },
+          }
+        : {}),
+      ...(loadout.ammoSetups
+        ? {
+            ammoSetups: {
+              active: loadout.ammoSetups.active,
+              layouts: loadout.ammoSetups.layouts.map((layout) => ({
+                consumables: layout.consumables.map((key) => slot(key, icons)),
+                shells: layout.shells.map(namedShell),
+              })),
+            },
+          }
+        : {}),
       fieldMods: (mods.get(modKey(tank, loadout.fieldModsPacked)) ?? []).map(
         (mod) => {
           if (!mod.key) return { name: null, image: null, overlay: null };

@@ -106,6 +106,36 @@ export function BattleLoadout({
             premium: shell.premium,
             image: shell.image,
           }));
+          const shellViews = (from: BattleLoadoutView["shells"]): LoadoutShellView[] =>
+            from.map((shell, at) => ({
+              id: at,
+              kind: shell.kind,
+              count: shell.count,
+              premium: shell.premium,
+              image: shell.image,
+            }));
+          // Both setups of each group, the played one marked, as the garage
+          // draws them and as the battle rows do. A group with one setup still
+          // shows the second line as free slots, so "no second setup" reads as
+          // such rather than as nothing recorded.
+          const free = (count: number): LoadoutSlotView[] =>
+            Array.from({ length: count }, () => ({ name: null, image: null, overlay: null }));
+          const deviceLayouts = panel.deviceSetups?.layouts ?? [
+            { optDevices: panel.optDevices, boosters: panel.boosters },
+            { optDevices: [], boosters: [] },
+          ];
+          const deviceActive = panel.deviceSetups?.active ?? 0;
+          const ammoLayouts = panel.ammoSetups?.layouts ?? [
+            { consumables: panel.consumables, shells: panel.shells },
+            { consumables: [], shells: [] },
+          ];
+          const ammoActive = panel.ammoSetups?.active ?? 0;
+          // Every line of a group as long as its longest.
+          const even = (lines: BattleLoadoutSlot[][]) => {
+            const width = Math.max(...lines.map((line) => line.length));
+            return lines.map((line) => [...slots(line), ...free(width - line.length)]);
+          };
+          const shellWidth = Math.max(...ammoLayouts.map((layout) => layout.shells.length));
           const crew: LoadoutCrewView[] = panel.crew.map((member) => ({
             role: member.role,
             roleImage: member.roleImage,
@@ -133,22 +163,32 @@ export function BattleLoadout({
               {panel.optDevices.length ? (
                 <SlotGroup
                   label={t("equipment")}
-                  layouts={[slots(panel.optDevices)]}
-                  active={0}
+                  layouts={even(deviceLayouts.map((layout) => layout.optDevices))}
+                  active={deviceActive}
                 />
               ) : null}
-              {panel.boosters.some((slot) => slot.name) ? (
+              {/* Shown whenever the loadout is, empty or not: a free directive
+                  slot is part of the build, and a missing group reads as
+                  "unknown" rather than "none fitted". Every vehicle has at
+                  least one slot, so an empty list is drawn as one free box. */}
+              {panel.optDevices.length ? (
                 <SlotGroup
                   label={t("directives")}
-                  layouts={[slots(panel.boosters)]}
-                  active={0}
+                  layouts={even(
+                    deviceLayouts.map((layout) =>
+                      layout.boosters.length
+                        ? layout.boosters
+                        : [{ name: null, image: null, overlay: null }],
+                    ),
+                  )}
+                  active={deviceActive}
                 />
               ) : null}
               {panel.consumables.length ? (
                 <SlotGroup
                   label={t("consumables")}
-                  layouts={[slots(panel.consumables)]}
-                  active={0}
+                  layouts={even(ammoLayouts.map((layout) => layout.consumables))}
+                  active={ammoActive}
                 />
               ) : null}
               {shells.length ? (
@@ -158,8 +198,12 @@ export function BattleLoadout({
                   // weigh, not for a reader opening one battle, and as a
                   // bare percentage beside the rounds it said nothing.
                   // The column behind it stays: that is what it is for.
-                  layouts={[{ shells, goldPercent: null }]}
-                  active={0}
+                  layouts={ammoLayouts.map((layout) => ({
+                    shells: shellViews(layout.shells),
+                    free: shellWidth - layout.shells.length,
+                    goldPercent: null,
+                  }))}
+                  active={ammoActive}
                 />
               ) : null}
               {panel.fieldMods.length ? (
@@ -169,7 +213,14 @@ export function BattleLoadout({
                   active={0}
                 />
               ) : null}
-              {crew.length ? <CrewGroup label={t("crew")} crew={crew} /> : null}
+              {/* Always on a line of its own: beside the field modifications
+                  on a wide panel, the crew's rows of skills started wherever
+                  the line happened to end and read as part of the build. */}
+              {crew.length ? (
+                <div className="basis-full">
+                  <CrewGroup label={t("crew")} crew={crew} />
+                </div>
+              ) : null}
             </div>
           );
         })}

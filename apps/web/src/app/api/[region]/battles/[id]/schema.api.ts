@@ -54,6 +54,32 @@ export const BattleLoadoutCrew = z.object({
     }),
 });
 
+/** Both layouts of the equipment-and-directives group of one life. */
+export const BattleLoadoutDeviceSetups = z.object({
+  active: z.number().int().meta({
+    description: "Index into `layouts` of the setup the battle was played with.",
+  }),
+  layouts: z.array(
+    z.object({
+      optDevices: z.array(BattleLoadoutSlot),
+      boosters: z.array(BattleLoadoutSlot),
+    }),
+  ),
+});
+
+/** Both layouts of the rounds-and-consumables group of one life. */
+export const BattleLoadoutAmmoSetups = z.object({
+  active: z.number().int().meta({
+    description: "Index into `layouts` of the setup the battle was played with.",
+  }),
+  layouts: z.array(
+    z.object({
+      consumables: z.array(BattleLoadoutSlot),
+      shells: z.array(BattleLoadoutShell),
+    }),
+  ),
+});
+
 /** One vehicle's loadout for one life. */
 export const BattleLoadoutPanel = z.object({
   life: z.number().meta({
@@ -67,6 +93,14 @@ export const BattleLoadoutPanel = z.object({
   fieldMods: z.array(BattleLoadoutSlot).meta({
     description:
       "The field modifications this vehicle carried, in the tree's own order. Present far more often than the rest: a recording carries these for everyone who has any.",
+  }),
+  deviceSetups: BattleLoadoutDeviceSetups.optional().meta({
+    description:
+      "Both equipment-and-directives setups, in the client's order, and which one was played. Present only when the player had a second one; `optDevices` and `boosters` are always the one played.",
+  }),
+  ammoSetups: BattleLoadoutAmmoSetups.optional().meta({
+    description:
+      "Both rounds-and-consumables setups, in the client's order, and which one was played. Independent of the equipment group, as in the game. Present only when the player had a second one.",
   }),
   crew: z.array(BattleLoadoutCrew),
 }).meta({

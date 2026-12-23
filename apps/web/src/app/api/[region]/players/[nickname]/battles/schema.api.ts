@@ -188,6 +188,44 @@ const loadoutSlot = z.object({
   }),
 });
 
+/** A round on a battle row: its kind named and pictured, and how many. */
+const playerBattleShell = z.object({
+  name: z.string().meta({
+    description: "AP, APCR, HEAT or HE, in the reader's language.",
+  }),
+  image: z.string().nullable(),
+  count: z.number().int().meta({
+    description: "Rounds of this kind loaded. A kind carried at zero is listed with 0.",
+  }),
+  premium: z.boolean().meta({ description: "Bought with gold." }),
+});
+
+/** Both layouts of the equipment-and-directives group of a battle row. */
+const playerBattleDeviceSetups = z.object({
+  active: z.number().int().meta({
+    description: "Index into `layouts` of the setup the battle was played with.",
+  }),
+  layouts: z.array(
+    z.object({
+      devices: z.array(loadoutSlot),
+      boosters: z.array(loadoutSlot),
+    }),
+  ),
+});
+
+/** Both layouts of the rounds-and-consumables group of a battle row. */
+const playerBattleAmmoSetups = z.object({
+  active: z.number().int().meta({
+    description: "Index into `layouts` of the setup the battle was played with.",
+  }),
+  layouts: z.array(
+    z.object({
+      consumables: z.array(loadoutSlot),
+      shells: z.array(playerBattleShell),
+    }),
+  ),
+});
+
 export const playerBattle = z
   .object({
     id: z.string().meta({
@@ -271,18 +309,7 @@ export const playerBattle = z
       .optional()
       .meta({ description: "Consumables carried, by slot, as pictures." }),
     shells: z
-      .array(
-        z.object({
-          name: z.string().meta({
-            description: "AP, APCR, HEAT or HE, in the reader's language.",
-          }),
-          image: z.string().nullable(),
-          count: z.number().int().meta({
-            description: "Rounds of this kind loaded. A kind carried at zero is listed with 0.",
-          }),
-          premium: z.boolean().meta({ description: "Bought with gold." }),
-        }),
-      )
+      .array(playerBattleShell)
       .optional()
       .meta({
         description:
@@ -295,6 +322,14 @@ export const playerBattle = z
         description:
           "The field modifications this vehicle carried, as pictures, in the tree's own order so two players on one tank can be compared position by position. Present far more often than the fitted loadout: a recording carries these for everyone who has any, about twelve of the thirty.",
       }),
+    deviceSetups: playerBattleDeviceSetups.optional().meta({
+      description:
+        "Both equipment-and-directives setups, in the client's order, and which one the battle was played with. Present only when the player had unlocked a second one; `devices` and `boosters` above are always the one played.",
+    }),
+    ammoSetups: playerBattleAmmoSetups.optional().meta({
+      description:
+        "Both rounds-and-consumables setups, in the client's order, and which one the battle was played with. Independent of the equipment group, as in the game. Present only when the player had a second one; `consumables` and `shells` above are always the one played.",
+    }),
     players: z.number().meta({
       description: "Accounts the battle named, bots excluded.",
     }),

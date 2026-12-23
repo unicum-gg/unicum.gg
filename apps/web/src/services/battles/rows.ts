@@ -106,7 +106,16 @@ export async function pictureBattleRows(
   );
 
   return battles.map(
-    ({ devices, boosters, consumables, shells, fieldModsPacked, ...battle }) => {
+    ({
+      devices,
+      boosters,
+      consumables,
+      shells,
+      fieldModsPacked,
+      deviceSetups,
+      ammoSetups,
+      ...battle
+    }) => {
       // Both lookups are keyed on a tank, so an unnamed one has neither
       // pictures nor a tree: the loadout is drawn with what the row carries.
       const tank = battle.own.tank;
@@ -125,6 +134,33 @@ export async function pictureBattleRows(
         ...(consumables?.length
           ? { consumables: pictured(consumables, icons, name) }
           : {}),
+        // The second setup, beside the one played, pictured the same way.
+        ...(deviceSetups
+          ? {
+              deviceSetups: {
+                active: deviceSetups.active,
+                layouts: deviceSetups.layouts.map((layout) => ({
+                  devices: pictured(layout.devices, icons, name),
+                  boosters: pictured(
+                    layout.boosters.length ? layout.boosters : [null],
+                    icons,
+                    name,
+                  ),
+                })),
+              },
+            }
+          : {}),
+        ...(ammoSetups
+          ? {
+              ammoSetups: {
+                active: ammoSetups.active,
+                layouts: ammoSetups.layouts.map((layout) => ({
+                  consumables: pictured(layout.consumables, icons, name),
+                  shells: layout.shells.map((shell) => shellPicture(shell, tGame, unknownItem)),
+                })),
+              },
+            }
+          : {}),
         // Shells need no catalogue: the round's KIND picks its icon, and
         // that is one folder on the assets mirror rather than something
         // the vehicle's own profile has to answer for. The kind names
@@ -132,18 +168,7 @@ export async function pictureBattleRows(
         // is called the same thing everywhere.
         ...(shells?.length
           ? {
-              shells: shells.map(({ type: kind, count, premium }) =>
-                // A round no catalogue holds has no kind to name or picture.
-                // The slot stays, because it is still a round in the rack.
-                kind === UNKNOWN_SHELL
-                  ? { name: unknownItem, image: null, count, premium }
-                  : {
-                      name: tGame(`shells.${kind}`) || kind,
-                      image: `${AMMO_ICONS}/${kind}.png`,
-                      count,
-                      premium,
-                    },
-              ),
+              shells: shells.map((shell) => shellPicture(shell, tGame, unknownItem)),
             }
           : {}),
         ...(fieldModsPacked?.length
@@ -205,6 +230,26 @@ function namer(
     if (translated !== key) return translated;
     return icons?.get(key)?.name || key;
   };
+}
+
+/**
+ * A round as the row draws it, named and pictured by its kind. A round no
+ * catalogue holds has no kind to name or picture; the slot stays, because it
+ * is still a round in the rack.
+ */
+function shellPicture(
+  { type: kind, count, premium }: { type: string; count: number; premium: boolean },
+  tGame: (key: string) => string,
+  unknownItem: string,
+) {
+  return kind === UNKNOWN_SHELL
+    ? { name: unknownItem, image: null, count, premium }
+    : {
+        name: tGame(`shells.${kind}`) || kind,
+        image: `${AMMO_ICONS}/${kind}.png`,
+        count,
+        premium,
+      };
 }
 
 /** Where the round icons live, one file per kind. */
