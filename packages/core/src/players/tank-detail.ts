@@ -5,8 +5,10 @@ import {
   buildPlayerTankDetail,
   buildPlayerTankModeRecords,
   playersByRegion,
+  tankMarkHoldersByRegion,
   tankModeBlocks,
   tankSnapshotsByRegion,
+  type PlayerTankMarkLanding,
   type PlayerTankRecord,
   type TankStats,
 } from "@unicum.gg/shared";
@@ -16,6 +18,7 @@ import { getRatingHistory } from "@unicum.gg/core/players/rating-history";
 import { getTankAwards } from "@unicum.gg/core/players/tank-achievements";
 import { getTankBySlug } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
 import { getTankModeRows } from "@unicum.gg/core/players/tank-modes";
+import { markedAtSql } from "@unicum.gg/core/players/mark-landing";
 import {
   getWN8ExpectedValues,
   getWNXExpectedValues,
@@ -87,6 +90,42 @@ function snapshotTank(tankId: number, row: RawRow): TankStats {
 }
 
 /**
+ * The highest mark this player was ever recorded holding on the vehicle, from
+ * the table the vehicle's Marks tab lists, dated the way that list dates it
+ * (`markedAtSql`). One primary-key range of at most three rows.
+ */
+async function readMarkLanding(
+  region: Region,
+  playerId: number,
+  accountId: number,
+  tankId: number,
+): Promise<PlayerTankMarkLanding | null> {
+  const holders = tankMarkHoldersByRegion[region];
+  const [row] = (await db.execute(sql`
+    SELECT h.marks, h.marked_by, h.mark_observed,
+           ${markedAtSql(region, sql`${playerId}`, tankId, sql`h.marked_by`, sql`h.recorded_at`)}
+             AS marked_at
+    FROM ${holders} h
+    WHERE h.tank_id = ${tankId} AND h.account_id = ${accountId}
+    ORDER BY h.marks DESC
+    LIMIT 1
+  `)) as unknown as {
+    marks: number;
+    marked_by: number;
+    mark_observed: boolean;
+    marked_at: Date | string | null;
+  }[];
+  if (!row) return null;
+  return {
+    marks: Number(row.marks),
+    markedBy: Number(row.marked_by),
+    observed: Boolean(row.mark_observed),
+    markedAt:
+      row.marked_at == null ? null : new Date(row.marked_at).toISOString(),
+  };
+}
+
+/**
  * One player's record on one vehicle.
  *
  * Reads a single row: the newest snapshot for that (player, tank), which the
@@ -136,8 +175,15 @@ export async function getPlayerTankDetail(
     ? snapshotTank(identity.tankId, row)
     : { tank_id: identity.tankId, mark_of_mastery: null, all: { ...EMPTY_TANK_OVERALL } };
 
-  const [encyclopedia, wn8Expected, wnxExpected, history, awards, modeRows] =
-    await Promise.all([
+  const [
+    encyclopedia,
+    wn8Expected,
+    wnxExpected,
+    history,
+    awards,
+    modeRows,
+    markLanding,
+  ] = await Promise.all([
       getVehicleEncyclopedia(region),
       getWN8ExpectedValues(),
       getWNXExpectedValues(),
@@ -167,6 +213,17 @@ export async function getPlayerTankDetail(
         // breakdown, and the reverse is not true.
         console.error(`[tank-detail] modes failed (${region}/${slug}):`, err);
         return [];
+      }),
+      // When the mark on the gun entered our data, as the vehicle's Marks tab
+      // dates it. Same trade again: the record is worth serving without it.
+      readMarkLanding(
+        region,
+        Number(player.pid),
+        Number(player.acct),
+        identity.tankId,
+      ).catch((err) => {
+        console.error(`[tank-detail] mark landing failed (${region}/${slug}):`, err);
+        return null;
       }),
     ]);
 
@@ -211,5 +268,6 @@ export async function getPlayerTankDetail(
       wn8Expected,
       wnxExpected,
     ),
+    markLanding,
   };
 }

@@ -6,7 +6,10 @@ import {
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import type { Region } from "@unicum.gg/wargaming";
-import { markLandingSql } from "@unicum.gg/core/players/mark-landing";
+import {
+  markedAtSql,
+  markLandingSql,
+} from "@unicum.gg/core/players/mark-landing";
 
 /** What the mod last reported for one player on one vehicle. */
 export type ModMark = { marks: number | null; percent: number };
@@ -46,6 +49,7 @@ export type ModHolderRecord = {
   winrate: number;
   markedBy: number;
   markObserved: boolean;
+  markedAt: Date | null;
 };
 
 /**
@@ -75,7 +79,8 @@ export async function readModHolderRecords(
   const rows = (await db.execute(sql`
     SELECT p.account_id, p.nickname, s.battles, s.wins, s.damage_dealt,
            s.radio_assisted_damage, s.track_assisted_damage,
-           f.first_at, f.first_below
+           f.first_at, f.first_below,
+           ${markedAtSql(region, sql`p.id`, tankId, sql`f.first_at`, null)} AS marked_at
     FROM ${players} p
     CROSS JOIN LATERAL (
       SELECT battles, wins, damage_dealt, radio_assisted_damage,
@@ -109,6 +114,8 @@ export async function readModHolderRecords(
         r.first_at != null &&
         r.first_below != null &&
         Number(r.first_below) < firstAt,
+      // Null when the mod saw the mark before any snapshot carried it.
+      markedAt: r.marked_at == null ? null : new Date(String(r.marked_at)),
     };
   });
 }

@@ -22,7 +22,7 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   "all-maps": "2026-11-27",
   "map-changes": "2026-11-26",
   "tank-performances": "2026-12-21",
-  "tank-moe": "2026-12-21",
+  "tank-moe": "2026-12-23",
   coverage: "2026-11-26",
   // The Discord boost panel and its profile crest.
   support: "2026-12-23",

@@ -55,3 +55,36 @@ export function markLandingSql(
     ) y
   )`;
 }
+
+/**
+ * When a mark was in our data at the latest, as a scalar expression: the
+ * `taken_at` of the snapshot at `markedBy` battles (the one `marked_by` was
+ * read from), or the holder row's `recorded_at` when that is earlier or no
+ * snapshot has those battles (a portal reading is dated by its own battles,
+ * which no snapshot may share, see `MarkReading`).
+ *
+ * Both are upper bounds and nothing better exists: Wargaming dates a mark
+ * nowhere, and we only learn of one when we read the portal, so the mark
+ * landed somewhere between the read before and this one. No lower bound is
+ * published, deliberately: a snapshot showing fewer marks may carry an older
+ * value forward (`carryForwardMarks`) rather than a reading, so it proves
+ * nothing about when the mark was not there yet. `recordedAt` is null where
+ * the caller has no holder row (a mod user read from their own snapshots).
+ */
+export function markedAtSql(
+  region: Region,
+  playerId: SQL,
+  tankId: SQL | number,
+  markedBy: SQL,
+  recordedAt: SQL | null,
+): SQL {
+  const snapshots = tankSnapshotsByRegion[region];
+  // LEAST ignores nulls in Postgres, so either bound alone still answers.
+  return sql`LEAST(
+    (SELECT s.taken_at FROM ${snapshots} s
+      WHERE s.player_id = ${playerId}
+        AND s.tank_id = ${tankId}
+        AND s.battles = ${markedBy}),
+    ${recordedAt ?? sql`NULL::timestamptz`}
+  )`;
+}

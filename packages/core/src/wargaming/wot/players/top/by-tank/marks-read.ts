@@ -31,6 +31,9 @@ export type TankMarkHolder = {
   /** Whether we saw the vehicle without the mark first. When false,
    * `marked_by` is when we started tracking it rather than when it landed. */
   mark_observed: boolean;
+  /** When the mark was in our data at the latest (see `markedAtSql`): the
+   * date it landed by. Null when nothing dates it. */
+  marked_at: Date | null;
   /** The mark percentage, 0 to 100, as the player's own garage last reported
    * it through the mod: towards the next mark below three, the standing of
    * the third at three. Null for everyone not running it. */
@@ -153,6 +156,7 @@ export async function getTankMarkHolders(
         wnx: r.wnx,
         marked_by: r.markedBy,
         mark_observed: r.markObserved,
+        marked_at: r.markedAt,
         mark_percent: r.percent,
         is_verified: b?.verified ?? false,
         is_supporter: b?.supporter ?? false,

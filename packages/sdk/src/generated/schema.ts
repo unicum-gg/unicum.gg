@@ -7935,6 +7935,8 @@ export interface components {
             awards: components["schemas"]["TankAward"][] | null;
             /** @description Where those battles were fought, in mode order. Empty on a vehicle only ever taken into Random Battles (which is most of them) and on a record predating the breakdown being collected, which fills in on the player's next refresh: Wargaming reports lifetime totals, so there is nothing historical to backfill. */
             modes: components["schemas"]["PlayerTankModeRecord"][];
+            /** @description When the mark on the gun entered our data, with the battles it took. Null when no mark was ever read for this player on this vehicle. */
+            markLanding: components["schemas"]["PlayerTankMarkLanding"] | null;
         };
         /** @description One player's record on one vehicle. */
         PlayerTankDetailResponse: {
@@ -7998,6 +8000,8 @@ export interface components {
             awards: components["schemas"]["TankAward"][] | null;
             /** @description Where those battles were fought, in mode order. Empty on a vehicle only ever taken into Random Battles (which is most of them) and on a record predating the breakdown being collected, which fills in on the player's next refresh: Wargaming reports lifetime totals, so there is nothing historical to backfill. */
             modes: components["schemas"]["PlayerTankModeRecord"][];
+            /** @description When the mark on the gun entered our data, with the battles it took. Null when no mark was ever read for this player on this vehicle. */
+            markLanding: components["schemas"]["PlayerTankMarkLanding"] | null;
         };
         /** @description How this player has set this vehicle up. Null when we hold nothing: Wargaming publishes none of this, so a loadout exists only because that player runs the unicum.gg mod, which reads it from their own client. Null is also the answer for a player who asked for their loadouts not to be shown. */
         PlayerTankLoadoutResponse: {
@@ -8029,6 +8033,20 @@ export interface components {
             multiVehicle: boolean;
         };
         /** @description One player's record on one vehicle in one battle mode. `wn7`, `wn8` and `wnx` are null on every mode but `random`: all three are built against expected values measured on random battles, where a shorter tier-limited format and a win rate nowhere near 50% make them score a mode against a standard it was never set by. */
+        /** @description The highest Marks of Excellence level this player was recorded holding on the vehicle, read from the same record as the vehicle's mark holders list. */
+        PlayerTankMarkLanding: {
+            /** @description Marks of Excellence, 1 to 3. */
+            marks: number;
+            /** @description Battles on the vehicle at the first reading carrying that many marks: an upper bound on the battles it took. */
+            markedBy: number;
+            /** @description A reading below that level came first, so the mark was seen landing. When false it was already there the first time the vehicle was read, and both bounds may be far above the truth. */
+            observed: boolean;
+            /**
+             * Format: date-time
+             * @description The latest the mark can have landed: the first time it was in our data. Wargaming dates no mark. Null when nothing dates it.
+             */
+            markedAt: Date | null;
+        };
         PlayerTankModeRecord: {
             /**
              * @description Wargaming's own key for the battle mode. `random` is derived from the overall figures and the two other parts of them (`all` is `random` + `clan` + `company`, exactly); the rest are stored as reported.
@@ -9496,6 +9514,11 @@ export interface components {
             marked_by: number;
             /** @description Whether an earlier snapshot showed fewer marks. False means the mark was already there the first time the vehicle was seen, so marked_by is when tracking began rather than when the mark was earned. */
             mark_observed: boolean;
+            /**
+             * Format: date-time
+             * @description When the mark was in our data at the latest: the snapshot marked_by was read from, or the moment we recorded the mark if that is earlier. An upper bound on when it was earned, since Wargaming dates a mark nowhere and we learn of one when we read the portal; with mark_observed false it is when we first saw the mark, which may be long after it was earned. Null when nothing dates it.
+             */
+            marked_at: Date | null;
             /** @description The mark percentage, 0-100, as the player's own garage last reported it through the unicum.gg mod: the standing of the third mark for a three-mark holder, the way to the next mark below that. Null for players not running it. */
             mark_percent: number | null;
             is_verified: boolean;

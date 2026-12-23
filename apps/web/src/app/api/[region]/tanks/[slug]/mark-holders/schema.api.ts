@@ -32,6 +32,10 @@ export const tankMarkHolder = z.object({
     description:
       "Whether an earlier snapshot showed fewer marks. False means the mark was already there the first time the vehicle was seen, so marked_by is when tracking began rather than when the mark was earned.",
   }),
+  marked_at: z.coerce.date().nullable().meta({
+    description:
+      "When the mark was in our data at the latest: the snapshot marked_by was read from, or the moment we recorded the mark if that is earlier. An upper bound on when it was earned, since Wargaming dates a mark nowhere and we learn of one when we read the portal; with mark_observed false it is when we first saw the mark, which may be long after it was earned. Null when nothing dates it.",
+  }),
   mark_percent: z.number().nullable().meta({
     description:
       "The mark percentage, 0-100, as the player's own garage last reported it through the unicum.gg mod: the standing of the third mark for a three-mark holder, the way to the next mark below that. Null for players not running it.",

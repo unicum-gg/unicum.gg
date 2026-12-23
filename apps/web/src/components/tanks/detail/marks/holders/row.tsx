@@ -93,6 +93,11 @@ export function MarkHoldersHead({
             {t("marked")}
           </GlossaryLabel>
         </TableHead>
+        <TableHead className="hidden w-28 text-right! sm:table-cell">
+          <GlossaryLabel tip={t("marked-on-tip")}>
+            {t("marked-on")}
+          </GlossaryLabel>
+        </TableHead>
         <TableHead
           className={cn(styles.hiddenColumn, "w-20 text-right!")}
         >
@@ -156,7 +161,10 @@ export function MarkHolderRow({
   nameTrailing?: React.ReactNode;
 }) {
   const { t } = useTranslation("components/tanks/detail/marks/holders/index");
-  const { num } = useFormat();
+  const { num, date } = useFormat();
+  // A cached payload from before the field existed carries no date.
+  const markedAt = h.marked_at ? new Date(h.marked_at) : null;
+  const markedOn = markedAt ? date("d MMM yyyy").format(markedAt) : null;
   return (
     <TableRow data-own={highlight || undefined} className={cn(highlight && OWN_ROW_CLASS)}>
       <TableCell
@@ -226,6 +234,19 @@ export function MarkHolderRow({
         {h.mark_observed
           ? num(INT).format(h.marked_by)
           : `≤ ${num(INT).format(h.marked_by)}`}
+      </TableCell>
+      <TableCell
+        className="hidden whitespace-nowrap text-right tabular-nums sm:table-cell"
+        title={
+          markedOn
+            ? t(h.mark_observed ? "marked-on-observed" : "marked-on-unobserved", {
+                date: markedOn,
+              })
+            : undefined
+        }
+      >
+        {/* Always an upper bound; the "≤" says it may be far from the day. */}
+        {markedOn ? (h.mark_observed ? markedOn : `≤ ${markedOn}`) : null}
       </TableCell>
       <TableCell
         className={cn(

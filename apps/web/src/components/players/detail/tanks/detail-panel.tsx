@@ -13,6 +13,7 @@ import {
   DEFAULT_TANK_BATTLE_MODE,
   type PlayerAchievement,
   type PlayerTankDetail,
+  type PlayerTankMarkLanding,
   type PlayerTankModeRecord,
   type RatingHistoryPoint,
   type TankRecordStats,
@@ -20,6 +21,7 @@ import {
 import { MountOnVisible } from "@/components/mount-on-visible";
 import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-select";
 import { TankAwards } from "./awards";
+import { TankMarkLanding } from "./mark-landing";
 import { TankModeSelect } from "./mode-select";
 import { useRatingMetric } from "@/hooks/use-rating-metric";
 import type { Region } from "@unicum.gg/wargaming";
@@ -68,6 +70,7 @@ export function PlayerTankDetailPanel({
   awards,
   loadout,
   modes = [],
+  markLanding = null,
 }: {
   region: Region;
   detail: PlayerTankDetail;
@@ -85,6 +88,9 @@ export function PlayerTankDetailPanel({
   /** Where those battles were fought. Empty on a vehicle only ever taken into
    * Random Battles, which is most of them, and the pills then draw nothing. */
   modes?: PlayerTankModeRecord[];
+  /** When the mark on the gun entered our data. Null when no mark was ever
+   * read for the pair, and absent on a payload cached before it existed. */
+  markLanding?: PlayerTankMarkLanding | null;
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/players/detail/tanks/detail-panel");
@@ -256,6 +262,9 @@ export function PlayerTankDetailPanel({
         />
         <Block title={t("average-score-per-battle")} rows={averageRows(shown, locale)} />
         <Block title={t("record-score")} rows={recordRows(shown, locale)} />
+        {/* A mark is on the gun rather than on a mode, so this ignores the
+            mode select above, like the marks in the header. */}
+        {markLanding ? <TankMarkLanding landing={markLanding} /> : null}
 
         <div>
           {/* The same inline picker the profile's chart carries: the metric is

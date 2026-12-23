@@ -377,4 +377,28 @@ export type PlayerTankRecord = PlayerTankDetail & {
    * recover.
    */
   modes: PlayerTankModeRecord[];
+  /**
+   * When this player's highest mark on the vehicle entered our data, read from
+   * the same record the vehicle's Marks tab lists. Null when no mark was ever
+   * read for the pair.
+   */
+  markLanding: PlayerTankMarkLanding | null;
+};
+
+/**
+ * The highest Marks of Excellence level a player was seen holding on a vehicle,
+ * with the battles and the date it is dated by. Wargaming dates no mark, so
+ * both are upper bounds: the mark landed at or before them, and only when
+ * `observed` is true did we read the vehicle below that level first, which
+ * keeps the bound close.
+ */
+export type PlayerTankMarkLanding = {
+  /** 1 to 3. */
+  marks: number;
+  /** Battles on the vehicle at the first reading carrying the level. */
+  markedBy: number;
+  /** A reading below that level came first, so the mark was seen landing. */
+  observed: boolean;
+  /** The latest the mark can have landed. Null when nothing dates it. */
+  markedAt: string | null;
 };

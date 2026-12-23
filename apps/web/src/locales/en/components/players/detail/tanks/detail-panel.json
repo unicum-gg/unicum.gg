@@ -8,5 +8,15 @@
   "mode-retired": "This mode is no longer played, so the record below can only shrink as accounts lapse.",
   "mode-multi-vehicle": "This mode let you field several vehicles in one battle, so a battle is counted on each of them and these numbers do not add up to a mode total.",
   "by-mode": "Where it was played",
-  "never-played-in": "This vehicle was never taken into {mode}, so the record below is the one it does have."
+  "never-played-in": "This vehicle was never taken into {mode}, so the record below is the one it does have.",
+  "mark-landing": "Marks of Excellence",
+  "mark-landing-marks": "{count, plural, one {# mark} other {# marks}}",
+  "mark-landing-battles": "Marked in",
+  "mark-landing-battles-observed": "The mark was first seen on the gun at {battles} battles, so it took at most that many.",
+  "mark-landing-battles-unobserved": "Already marked the first time we saw this vehicle, at {battles} battles: it took at most that many.",
+  "mark-landing-date": "Marked on",
+  "mark-landing-date-observed": "First seen on {date}: earned on that day or before.",
+  "mark-landing-date-unobserved": "Already marked the first time we saw this vehicle, on {date}: earned on that day or before, possibly long before.",
+  "mark-landing-note-observed": "Wargaming dates no mark, so this is when we first saw it: it landed then or a little before.",
+  "mark-landing-note-unobserved": "Already there the first time we read this vehicle, so these are when we started looking, and the mark may be much older."
 }

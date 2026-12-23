@@ -202,6 +202,7 @@ export function TanksTab({
                   awards={tankDetail.awards}
                   loadout={tankLoadout}
                   modes={tankDetail.modes}
+                  markLanding={tankDetail.markLanding ?? null}
                 />
               </Panel>
             </div>

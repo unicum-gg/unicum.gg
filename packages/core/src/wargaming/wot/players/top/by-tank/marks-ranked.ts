@@ -6,6 +6,7 @@ import {
   tankSnapshotsByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import { markedAtSql } from "@unicum.gg/core/players/mark-landing";
 import { ratingContext, ratingsOf } from "@unicum.gg/core/tanks/loadout-sql";
 import type { Region } from "@unicum.gg/wargaming";
 
@@ -26,6 +27,8 @@ export type RankedMarkHolder = {
   wnx: number | null;
   markedBy: number;
   markObserved: boolean;
+  /** When the mark was first in our data, at the latest: see `markedAtSql`. */
+  markedAt: Date | null;
 };
 
 /** How many players we know to hold at least each level on a vehicle. */
@@ -44,6 +47,7 @@ type Row = {
   marks: number;
   marked_by: number;
   mark_observed: boolean;
+  marked_at: Date | string | null;
   battles: number;
   wins: number;
   damage_dealt: string | number;
@@ -75,7 +79,8 @@ export async function readRankedMarkHolders(
   const [rows, counted, context] = await Promise.all([
     db.execute(sql`
       WITH best AS (
-        SELECT DISTINCT ON (account_id) account_id, marks, marked_by, mark_observed
+        SELECT DISTINCT ON (account_id) account_id, marks, marked_by,
+               mark_observed, recorded_at
         FROM ${holders}
         WHERE tank_id = ${tankId}
         ORDER BY account_id, marks DESC
@@ -91,7 +96,9 @@ export async function readRankedMarkHolders(
       SELECT l.account_id, l.nickname, l.marks, l.marked_by, l.mark_observed,
              s.battles, s.wins, s.damage_dealt, s.spotted, s.frags,
              s.dropped_capture_points, s.radio_assisted_damage,
-             s.track_assisted_damage
+             s.track_assisted_damage,
+             ${markedAtSql(region, sql`l.player_id`, tankId, sql`l.marked_by`, sql`l.recorded_at`)}
+               AS marked_at
       FROM listed l
       CROSS JOIN LATERAL (
         SELECT * FROM ${snapshots}
@@ -135,6 +142,7 @@ export async function readRankedMarkHolders(
       wnx: finite(ratings[RatingMetric.Wnx]),
       markedBy: Number(r.marked_by),
       markObserved: r.mark_observed === true,
+      markedAt: r.marked_at == null ? null : new Date(r.marked_at),
     };
   });
   // Fewest battles first within a level, ties on combined damage per battle,

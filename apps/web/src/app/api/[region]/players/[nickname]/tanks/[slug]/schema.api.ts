@@ -112,6 +112,30 @@ const tankModeRecord = z
       "One player's record on one vehicle in one battle mode. `wn7`, `wn8` and `wnx` are null on every mode but `random`: all three are built against expected values measured on random battles, where a shorter tier-limited format and a win rate nowhere near 50% make them score a mode against a standard it was never set by.",
   });
 
+// Named after the endpoint rather than `markLanding`, since the generator
+// resolves a schema's local consts by name across files.
+const playerTankMarkLanding = z
+  .object({
+    marks: z.number().int().meta({ description: "Marks of Excellence, 1 to 3." }),
+    markedBy: z.number().int().meta({
+      description:
+        "Battles on the vehicle at the first reading carrying that many marks: an upper bound on the battles it took.",
+    }),
+    observed: z.boolean().meta({
+      description:
+        "A reading below that level came first, so the mark was seen landing. When false it was already there the first time the vehicle was read, and both bounds may be far above the truth.",
+    }),
+    markedAt: z.iso.datetime().nullable().meta({
+      description:
+        "The latest the mark can have landed: the first time it was in our data. Wargaming dates no mark. Null when nothing dates it.",
+    }),
+  })
+  .meta({
+    id: "PlayerTankMarkLanding",
+    description:
+      "The highest Marks of Excellence level this player was recorded holding on the vehicle, read from the same record as the vehicle's mark holders list.",
+  });
+
 /**
  * Response of `GET /{region}/players/{nickname}/tanks/{slug}`.
  *
@@ -212,6 +236,11 @@ export const PlayerTankDetailResponse = z
     modes: z.array(tankModeRecord).meta({
       description:
         "Where those battles were fought, in mode order. Empty on a vehicle only ever taken into Random Battles (which is most of them) and on a record predating the breakdown being collected, which fills in on the player's next refresh: Wargaming reports lifetime totals, so there is nothing historical to backfill.",
+    }),
+
+    markLanding: playerTankMarkLanding.nullable().meta({
+      description:
+        "When the mark on the gun entered our data, with the battles it took. Null when no mark was ever read for this player on this vehicle.",
     }),
   })
   .meta({

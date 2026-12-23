@@ -13,6 +13,7 @@ import {
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { resolvePlayerBadges } from "@unicum.gg/core/players/badges";
+import { markedAtSql } from "@unicum.gg/core/players/mark-landing";
 import { cachedInRedis } from "@unicum.gg/core/redis";
 import { ratingContext, ratingsOf } from "@unicum.gg/core/tanks/loadout-sql";
 import type { Region } from "@unicum.gg/wargaming";
@@ -207,11 +208,20 @@ export async function getTankMarkPosition(
       getTankMarkHolders(region, tankId),
     ),
     db.execute(sql`
-      SELECT marks, marked_by, mark_observed FROM ${holdersTable}
-      WHERE tank_id = ${tankId} AND account_id = ${accountId}
-      ORDER BY marks DESC LIMIT 1
+      SELECT h.marks, h.marked_by, h.mark_observed,
+             ${markedAtSql(region, sql`p.id`, tankId, sql`h.marked_by`, sql`h.recorded_at`)}
+               AS marked_at
+      FROM ${holdersTable} h
+      LEFT JOIN ${playersByRegion[region]} p ON p.account_id = h.account_id
+      WHERE h.tank_id = ${tankId} AND h.account_id = ${accountId}
+      ORDER BY h.marks DESC LIMIT 1
     `) as unknown as Promise<
-      Array<{ marks: number; marked_by: number; mark_observed: boolean }>
+      Array<{
+        marks: number;
+        marked_by: number;
+        mark_observed: boolean;
+        marked_at: Date | string | null;
+      }>
     >,
     db.execute(sql`
       SELECT count(DISTINCT account_id)::int AS n FROM ${holdersTable}
@@ -261,6 +271,7 @@ export async function getTankMarkPosition(
       wnx: record.wnx,
       marked_by: Number(held.marked_by),
       mark_observed: held.mark_observed === true,
+      marked_at: held.marked_at == null ? null : new Date(held.marked_at),
       mark_percent: null,
       is_verified: b?.verified ?? false,
       is_supporter: b?.supporter ?? false,
