@@ -50,6 +50,27 @@ export const getAccountNickname = (region: Region, accountId: number) =>
 export const getPlayersInfoBatch = (region: Region, accountIds: number[]) =>
   wg.region(region).api.wot.accounts.infoBatch({ accountIds, extra: EXTRA_STATS });
 
+/**
+ * When each of these accounts last played, and nothing else.
+ *
+ * `getPlayersInfoBatch` above asks for the six extra stat blocks a snapshot
+ * needs, which is the wrong trade for a pass whose whole question is whether an
+ * account is worth snapshotting at all: `last_battle_time` advances on a battle
+ * in ANY mode, so it answers that on its own, and narrowing `fields` to it
+ * takes the response for a hundred accounts from tens of kilobytes to a few
+ * hundred bytes. The request count is identical, which is what the realms
+ * reached with a shared key are rationed on, so this buys bandwidth rather than
+ * budget; it is the activity survey's reader (`players/activity-survey`) and
+ * says in one line what that pass is allowed to learn.
+ */
+export const getAccountsLastBattleBatch = (region: Region, accountIds: number[]) =>
+  wg
+    .region(region)
+    .api.wot.accounts.infoBatch({
+      accountIds,
+      fields: ["account_id", "last_battle_time"] as const,
+    });
+
 export const getAccountWTR = (region: Region, accountId: number) =>
   wg.region(region).api.wot.accounts.wtr({ accountId });
 
