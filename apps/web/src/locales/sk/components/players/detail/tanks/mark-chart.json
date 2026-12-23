@@ -1,0 +1,11 @@
+{
+  "title": "Postup značky",
+  "chart-label": "Značky excelencie na tomto vozidle v priebehu času",
+  "series-percent": "Hodnotenie poškodenia",
+  "series-marks": "Znaki odličnosti",
+  "battles": "Bitky",
+  "threshold": "{count, plural, one {# značka} two {# značky} few {# značky} other {# značiek}}",
+  "marks-only": "Značky podľa hlásení Wargamingu, načítané pri každom obnovení údajov o tomto hráčovi. Hodnotenie poškodenia za nimi je iba v hernom klientovi, takže presná krivulja potrebuje mod unicum.gg.",
+  "percent-pending": "Mod zatiaľ odoslal hodnotenie poškodenia iba raz: jeho krivulja sa začína ďalším načítaním.",
+  "get-the-mod": "Prenesi mod"
+}

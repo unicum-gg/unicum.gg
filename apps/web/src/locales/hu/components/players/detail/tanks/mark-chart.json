@@ -1,0 +1,11 @@
+{
+  "title": "Kiválósági jel fejlődése",
+  "chart-label": "Kiválóság jele ezen a járművön az idő múlásával",
+  "series-percent": "Sebzésértékelés",
+  "series-marks": "Kiválósági jelek",
+  "battles": "Csaták",
+  "threshold": "{count, plural, one {# jel} other {# jel}}",
+  "marks-only": "A Wargaming által jelentett Kiválósági jelek, amelyeket minden frissítéskor beolvasunk ennél a játékosnál. A mögöttük álló sebzésértékelés csak a játék kliensében érhető el, ezért a pontos görbéhez az unicum.gg mod szükséges.",
+  "percent-pending": "A mod eddig egyszer küldte el a sebzésértékelést, a görbéje a következő olvasással kezdődik.",
+  "get-the-mod": "Mod letöltése"
+}

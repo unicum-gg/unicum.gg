@@ -1,0 +1,11 @@
+{
+  "title": "Tiến trình Dấu Ấn",
+  "chart-label": "Dấu hiệu Thiện chiến trên xe tăng này theo thời gian",
+  "series-percent": "Chỉ số đánh giá sát thương",
+  "series-marks": "Dấu hiệu",
+  "battles": "Số trận",
+  "threshold": "{count, plural, other {# dấu}}",
+  "marks-only": "Các dấu theo báo cáo của Wargaming, được đọc mỗi lần chúng tôi làm mới dữ liệu của người chơi này. Chỉ số đánh giá sát thương phía sau các dấu này chỉ có trong máy khách trò chơi, vì vậy đường cong chính xác cần mod unicum.gg.",
+  "percent-pending": "Cho đến nay, mod đã gửi chỉ số đánh giá sát thương một lần: đường cong của nó bắt đầu từ lần đọc tiếp theo.",
+  "get-the-mod": "Tải mod"
+}

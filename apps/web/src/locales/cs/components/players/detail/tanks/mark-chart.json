@@ -1,0 +1,11 @@
+{
+  "title": "Postup známky excelence",
+  "chart-label": "Vítězné znaky na tomto vozidle v průběhu času",
+  "series-percent": "Hodnocení poškození",
+  "series-marks": "Znaky",
+  "battles": "Bitvy",
+  "threshold": "{count, plural, one {# známka} few {# známky} other {# známek}}",
+  "marks-only": "Znaky se přečtou tak, jak je Wargaming hlásí, při každém obnovení tohoto hráče. Hodnocení poškození za nimi je pouze v herním klientovi, takže přesná křivka potřebuje mod unicum.gg.",
+  "percent-pending": "Mod zatím jednou odeslal hodnocení poškození, jeho křivka začíná dalším čtením.",
+  "get-the-mod": "Stáhnout mod"
+}

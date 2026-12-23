@@ -1,0 +1,11 @@
+{
+  "title": "Progression des marques",
+  "chart-label": "Marques d’excellence sur ce véhicule au fil du temps",
+  "series-percent": "Notation des dégâts",
+  "series-marks": "Marques",
+  "battles": "Batailles",
+  "threshold": "{count, plural, one {# marque} other {# marques}}",
+  "marks-only": "Marques telles que Wargaming les rapporte, lecture à chaque actualisation de ce joueur. La notation des dégâts derrière elles n’est disponible que dans le client du jeu, la courbe exacte a donc besoin du mod unicum.gg.",
+  "percent-pending": "Le mod a envoyé la notation des dégâts une seule fois jusqu’à présent : sa courbe commence à la prochaine lecture.",
+  "get-the-mod": "Obtenir le mod"
+}

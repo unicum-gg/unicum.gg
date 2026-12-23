@@ -1,0 +1,11 @@
+{
+  "title": "标记进度",
+  "chart-label": "这辆车辆的特级标识随时间变化情况",
+  "series-percent": "损伤评分",
+  "series-marks": "卓越印记",
+  "battles": "战斗场次",
+  "threshold": "{count, plural, other {# 环}}",
+  "marks-only": "按照默认报告的标记，我们每次刷新该玩家时都会读取。其背后的伤害评分仅存在于游戏客户端中，因此精确曲线需要 unicum.gg 模组。",
+  "percent-pending": "截至目前，模组仅发送过一次损伤评分，曲线将从下一次读取开始。",
+  "get-the-mod": "获取模组"
+}

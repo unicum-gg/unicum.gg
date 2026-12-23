@@ -1,0 +1,11 @@
+{
+  "title": "Izcilības zīmes progresija",
+  "chart-label": "Izcilības zīmes šim transportlīdzeklim laika gaitā",
+  "series-percent": "Bojājumu vērtējums",
+  "series-marks": "Izcilības zīmes",
+  "battles": "Kaujas",
+  "threshold": "{count, plural, one {# atzīme} other {# atzīmes}}",
+  "marks-only": "Atzīmes, kā par tām ziņo Wargaming, lasītas katru reizi, kad atsvaidzinām šī spēlētāja datus. To pamatā esošais bojājumu vērtējums ir tikai spēles klientā, tāpēc precīzai līknei nepieciešams unicum.gg mod.",
+  "percent-pending": "Bojājumu vērtējumu mods līdz šim ir nosūtījis tikai vienu reizi, tāpēc līkne sākas ar nākamo lasīšanu.",
+  "get-the-mod": "Iegūt modu"
+}

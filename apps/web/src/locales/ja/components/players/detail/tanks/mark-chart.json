@@ -1,0 +1,11 @@
+{
+  "title": "マークの進行状況",
+  "chart-label": "時間経過に伴うこの車両の優等マーク",
+  "series-percent": "ダメージレーティング",
+  "series-marks": "マーク",
+  "battles": "戦闘数",
+  "threshold": "{count, plural, other {#マーク}}",
+  "marks-only": "Wargamingがレポートするマーク。プレイヤーの情報を更新するたびに読み込みます。マークの後方にあるダメージレーティングはゲームクライアントでのみ確認できるため、正確な曲線にはunicum.gg modが必要です。",
+  "percent-pending": "これまでにMODからダメージレーティングが1回送信済みです。曲線は次回の読み込みから開始します。",
+  "get-the-mod": "MODを入手"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Fortschritt der Markierung",
+  "chart-label": "Erfolgsmarkierungen auf diesem Fahrzeug im Zeitverlauf",
+  "series-percent": "Schadenwertung",
+  "series-marks": "Zeichen",
+  "battles": "Gefechte",
+  "threshold": "{count, plural, one {# Marke} other {# Marken}}",
+  "marks-only": "Zeichen, wie Wargaming sie meldet, bei jeder Aktualisierung dieses Spielers neu gelesen. Die dahinterliegende Schadenwertung ist nur im Spielclient verfügbar. Für die exakte Kurve ist der unicum.gg-Mod erforderlich.",
+  "percent-pending": "Der Mod hat die Schadenwertung bisher einmal gesendet. Seine Kurve beginnt mit dem nächsten Lesen.",
+  "get-the-mod": "Mod herunterladen"
+}

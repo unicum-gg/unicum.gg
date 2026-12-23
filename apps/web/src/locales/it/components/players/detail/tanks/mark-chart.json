@@ -1,0 +1,11 @@
+{
+  "title": "Progressione dei Marchi d’Eccellenza",
+  "chart-label": "Marchi d’Eccellenza su questo veicolo nel tempo",
+  "series-percent": "Valutazione del danno",
+  "series-marks": "Marchi d’eccellenza",
+  "battles": "Battaglie",
+  "threshold": "{count, plural, one {# marchio} other {# marchi}}",
+  "marks-only": "Marchi d’Eccellenza come li segnala Wargaming, letti ogni volta che aggiorniamo questo giocatore. La valutazione del danno dietro di essi è disponibile solo nel client di gioco, quindi per ottenere la curva esatta serve la mod di unicum.gg.",
+  "percent-pending": "La mod ha inviato la valutazione del danno una sola volta finora: la sua curva inizia dalla prossima lettura.",
+  "get-the-mod": "Scarica la mod"
+}

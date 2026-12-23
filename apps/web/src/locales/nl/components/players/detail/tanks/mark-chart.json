@@ -1,0 +1,11 @@
+{
+  "title": "Voortgang van de markering",
+  "chart-label": "Markeringen van uitmuntendheid op dit voertuig in de loop van de tijd",
+  "series-percent": "Schadebeoordeling",
+  "series-marks": "Markeringen",
+  "battles": "Gevechten",
+  "threshold": "{count, plural, one {# markering} other {# markeringen}}",
+  "marks-only": "Markeringen zoals Wargaming ze rapporteert, gelezen telkens wanneer we deze speler vernieuwen. De schadebeoordeling erachter is alleen in de spelclient, dus de exacte curve vereist de unicum.gg-mod.",
+  "percent-pending": "De mod heeft de schadebeoordeling tot nu toe één keer verzonden: de curve begint bij de volgende lezing.",
+  "get-the-mod": "Download de mod"
+}

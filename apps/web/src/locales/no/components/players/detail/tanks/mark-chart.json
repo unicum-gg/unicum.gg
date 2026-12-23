@@ -1,0 +1,11 @@
+{
+  "title": "Merkeprogresjon",
+  "chart-label": "Marks of Excellence på dette kjøretøyet over tid",
+  "series-percent": "Skadevurdering",
+  "series-marks": "Merker",
+  "battles": "Kamper",
+  "threshold": "{count, plural, one {# merke} other {# merker}}",
+  "marks-only": "Merker slik Wargaming rapporterer dem, lest hver gang vi oppdaterer denne spilleren. Skadevurderingen bak dem finnes bare i spillklienten, så den nøyaktige kurven trenger unicum.gg-modden.",
+  "percent-pending": "Modden har så langt sendt skadevurderingen én gang: kurven starter med neste lesing.",
+  "get-the-mod": "Last ned modden"
+}

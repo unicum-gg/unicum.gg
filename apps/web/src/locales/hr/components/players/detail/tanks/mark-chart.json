@@ -1,0 +1,11 @@
+{
+  "title": "Napredovanje oznake",
+  "chart-label": "Oznake izvrsnosti na ovom vozilu tijekom vremena",
+  "series-percent": "Ocjena štete",
+  "series-marks": "Oznake",
+  "battles": "Bitke",
+  "threshold": "{count, plural, one {# oznaka} few {# oznake} other {# oznaka}}",
+  "marks-only": "Oznake kako ih Wargaming prijavljuje, pročitane svaki put kada osvježimo ovog igrača. Ocjena štete iza njih nalazi se samo u klijentu igre, stoga je za točnu krivulju potreban mod unicum.gg.",
+  "percent-pending": "Mod je dosad jednom poslao ocjenu štete, njegova krivulja počinje sljedećim čitanjem.",
+  "get-the-mod": "Preuzmi mod"
+}

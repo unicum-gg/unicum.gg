@@ -1,0 +1,11 @@
+{
+  "title": "Mærkeprogression",
+  "chart-label": "Fortræffelighedsmærker på dette køretøj over tid",
+  "series-percent": "Skadevurdering",
+  "series-marks": "Mærker",
+  "battles": "Kampe",
+  "threshold": "{count, plural, one {# mærke} other {# mærker}}",
+  "marks-only": "Mærker, som Wargaming rapporterer dem, læses hver gang vi opdaterer denne spiller. Skadevurderingen bagved dem findes kun i spilklienten, så den præcise kurve kræver unicum.gg-moddet.",
+  "percent-pending": "Moddet har sendt skadevurderingen én gang indtil videre, dets kurve starter med den næste læsning.",
+  "get-the-mod": "Hent moddet"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Üstünlük İşareti ilerlemesi",
+  "chart-label": "Zaman içinde bu araçtaki Mükemmellik İşaretleri",
+  "series-percent": "Hasar puanı",
+  "series-marks": "İşaretler",
+  "battles": "Savaşlar",
+  "threshold": "{count, plural, one {# işaret} other {# işaret}}",
+  "marks-only": "İşaretler, Wargaming’in rapor ettiği şekliyle, bu oyuncuyu her yenilediğimizde okunur. Bunların arkasındaki hasar puanı yalnızca oyun istemcisinde bulunur, bu nedenle tam eğri için unicum.gg modu gerekir.",
+  "percent-pending": "Mod şu ana kadar hasar puanını yalnızca bir kez gönderdi: eğrisi bir sonraki okumayla başlar.",
+  "get-the-mod": "Modu al"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Progreso ng marka",
+  "chart-label": "Mga marka ng kahusayan sa sasakyang ito sa paglipas ng panahon",
+  "series-percent": "Rating ng pinsala",
+  "series-marks": "Mga Marka",
+  "battles": "Mga labanan",
+  "threshold": "{count, plural, other {# marka}}",
+  "marks-only": "Mga marka ayon sa ulat ng Wargaming, binabasa sa tuwing nag-i-refresh kami ng manlalarong ito. Ang rating ng pinsala sa likod ng mga ito ay nasa client ng laro lamang, kaya kailangan ang mod ng unicum.gg para sa eksaktong kurba.",
+  "percent-pending": "Ipinadala ng mod ang rating ng pinsala nang isang beses pa lamang: magsisimula ang kurba nito sa susunod na pagbabasa.",
+  "get-the-mod": "Kunin ang mod"
+}

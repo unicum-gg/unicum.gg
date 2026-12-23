@@ -1,0 +1,11 @@
+{
+  "title": "Märkets progression",
+  "chart-label": "Skyttemärken på detta fordon över tid",
+  "series-percent": "Skadebetyg",
+  "series-marks": "Märken",
+  "battles": "Strider",
+  "threshold": "{count, plural, one {# märke} other {# märken}}",
+  "marks-only": "Märken som Wargaming rapporterar dem, lästa varje gång vi uppdaterar den här spelaren. Betyget bakom dem finns bara i spelklienten, så den exakta kurvan behöver unicum.gg-modden.",
+  "percent-pending": "Modden har skickat skadebetyget en gång hittills: dess kurva börjar med nästa läsning.",
+  "get-the-mod": "Ladda ner modden"
+}

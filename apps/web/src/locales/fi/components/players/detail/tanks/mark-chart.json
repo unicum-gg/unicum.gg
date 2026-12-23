@@ -1,0 +1,11 @@
+{
+  "title": "Merkin eteneminen",
+  "chart-label": "Merkit erinomaisuudesta tässä ajoneuvossa ajan mittaan",
+  "series-percent": "Vahinkoa aiheutettu -arvosana",
+  "series-marks": "Erinomaisuuden merkit",
+  "battles": "Taisteluita",
+  "threshold": "{count, plural, one {# merkki} other {# merkkiä}}",
+  "marks-only": "Merkit sellaisina kuin Wargaming raportoi ne, luettuina aina, kun päivitämme tämän pelaajan tiedot. Niiden taustalla oleva Vahinkoa aiheutettu -arvosana on vain pelin asiakasohjelmassa, joten tarkka käyrä tarvitsee unicum.gg-modin.",
+  "percent-pending": "Modi on lähettänyt Vahinkoa aiheutettu -arvosanan tähän mennessä kerran, sen käyrä alkaa seuraavasta lukemisesta.",
+  "get-the-mod": "Lataa modi"
+}

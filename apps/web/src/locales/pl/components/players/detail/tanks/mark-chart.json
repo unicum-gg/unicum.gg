@@ -1,0 +1,11 @@
+{
+  "title": "Progresja odznaki",
+  "chart-label": "Odznaki biegłości na tym pojeździe na przestrzeni czasu",
+  "series-percent": "Ocena zadanych uszkodzeń",
+  "series-marks": "Odznaki",
+  "battles": "Bitwy",
+  "threshold": "{count, plural, one {# odznaka} few {# odznaki} many {# odznak} other {# odznaki}}",
+  "marks-only": "Odznaki zgodnie z raportami Wargaming, odczytywane za każdym razem, gdy odświeżamy dane tego gracza. Stojąca za nimi ocena zadanych uszkodzeń jest dostępna tylko w kliencie gry, dlatego dokładna krzywa wymaga moda unicum.gg.",
+  "percent-pending": "Mod wysłał dotąd ocenę zadanych uszkodzeń tylko raz. Jego krzywa rozpoczyna się od następnego odczytu.",
+  "get-the-mod": "Pobierz mod"
+}

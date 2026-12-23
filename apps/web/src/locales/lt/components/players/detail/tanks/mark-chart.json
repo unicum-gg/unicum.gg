@@ -1,0 +1,11 @@
+{
+  "title": "Ženklo progresas",
+  "chart-label": "Meistriškumo žymos šioje transporto priemonėje laikui bėgant",
+  "series-percent": "Žalos reitingas",
+  "series-marks": "Meistriškumo ženklai",
+  "battles": "Mūšiai",
+  "threshold": "{count, plural, one {# ženklas} few {# ženklai} many {# ženklų} other {# ženklo}}",
+  "marks-only": "Ženklai, kaip apie juos praneša Wargaming, skaitomi kiekvieną kartą, kai atnaujiname šį žaidėją. Už jų atsiliekantis žalos reitingas yra tik žaidimo kliente, todėl tiksliai kreivei reikia unicum.gg modo.",
+  "percent-pending": "Modas kol kas vieną kartą išsiuntė žalos reitingą, jo kreivė prasideda nuo kito skaitymo.",
+  "get-the-mod": "Gauti modą"
+}

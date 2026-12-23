@@ -1,0 +1,11 @@
+{
+  "title": "Progresia semnelor",
+  "chart-label": "Însemne de Excelenţă pentru acest vehicul de-a lungul timpului",
+  "series-percent": "Ratingul daunelor produse",
+  "series-marks": "Semne de excelență",
+  "battles": "Lupte",
+  "threshold": "{count, plural, one {# semn} few {# semne} other {# de semne}}",
+  "marks-only": "Semne de excelență, așa cum le raportează Wargaming, citite la fiecare reîmprospătare a acestui jucător. Ratingul daunelor pe baza căruia sunt calculate este disponibil doar în clientul jocului, așadar curba exactă necesită modul unicum.gg.",
+  "percent-pending": "Modul a trimis până acum ratingul daunelor o singură dată, curba sa începe cu următoarea citire.",
+  "get-the-mod": "Descarcă mod-ul"
+}

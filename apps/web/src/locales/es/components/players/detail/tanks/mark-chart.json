@@ -1,0 +1,11 @@
+{
+  "title": "Progresión de la marca",
+  "chart-label": "Marcas de excelencia en este vehículo a lo largo del tiempo",
+  "series-percent": "Valoración del daño",
+  "series-marks": "Marcas",
+  "battles": "Batallas",
+  "threshold": "{count, plural, one {# marca} other {# marcas}}",
+  "marks-only": "Marcas según el informe de Wargaming, leídas cada vez que actualizamos los datos de este jugador. La valoración del daño que hay detrás de ellas solo está en el cliente del juego, por lo que la curva exacta necesita el mod de unicum.gg.",
+  "percent-pending": "El mod ha enviado la valoración del daño una vez hasta ahora: su curva comienza con la próxima lectura.",
+  "get-the-mod": "Descarga el mod"
+}

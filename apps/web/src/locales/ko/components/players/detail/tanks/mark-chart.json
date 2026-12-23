@@ -1,0 +1,11 @@
+{
+  "title": "표식 진행도",
+  "chart-label": "시간에 따른 해당 차량의 화력의 증표",
+  "series-percent": "피해량 평점",
+  "series-marks": "숙련의 증표",
+  "battles": "전투",
+  "threshold": "{count, plural, other {# 증표}}",
+  "marks-only": "워게이밍이 보고하는 숙련의 증표를 이 플레이어의 정보를 새로 고칠 때마다 읽습니다. 그 뒤의 피해량 평점은 게임 클라이언트에만 있으므로, 정확히 일치하는 곡선을 보려면 the unicum.gg 모드가 필요합니다.",
+  "percent-pending": "모드가 지금까지 피해량 평점을 한 번 전송했으며, 곡선은 다음 읽기부터 시작됩니다.",
+  "get-the-mod": "모드 받기"
+}
