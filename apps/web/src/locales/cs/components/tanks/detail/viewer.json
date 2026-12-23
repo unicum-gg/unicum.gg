@@ -46,7 +46,7 @@
     },
     "screen": {
       "enter": "Vyplnit obrazovku",
-      "leave": "Opustit režim celé obrazovky"
+      "leave": "Opustit celou obrazovku"
     }
   },
   "marks-count": {

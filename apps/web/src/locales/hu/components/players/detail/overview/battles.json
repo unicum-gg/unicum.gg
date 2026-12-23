@@ -211,6 +211,24 @@
         "received-crit": "Elszenvedett kritikus találatok",
         "module": "Modultalálat"
       }
+    },
+    "capture": {
+      "ours": "Bázisunk elfoglalás alatt lévő állapotban van",
+      "theirs": "Az ellenség bázisának elfoglalása",
+      "held": "Megszerezett",
+      "fallen-ours": "Bázisunk elfoglalva",
+      "fallen-theirs": "Ellenséges bázis elfoglalva",
+      "invaders": "{count} a körben"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Ablak kitöltése",
+        "leave": "Vissza az oldalra"
+      },
+      "screen": {
+        "enter": "Képernyő kitöltése",
+        "leave": "Teljes képernyős mód elhagyása"
+      }
     }
   },
   "lineup": {

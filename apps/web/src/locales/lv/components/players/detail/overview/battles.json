@@ -211,6 +211,24 @@
         "received-crit": "Saņemtie kritiskie trāpījumi",
         "module": "Moduļa trāpījums"
       }
+    },
+    "capture": {
+      "ours": "Mūsu bāze tiek ieņemta",
+      "theirs": "Ienaidnieka bāze tiek ieņemta",
+      "held": "Iegūtās",
+      "fallen-ours": "Mūsu bāze ieņemta",
+      "fallen-theirs": "Ienaidnieka bāze ieņemta",
+      "invaders": "{count} aplī"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Aizpildīt logu",
+        "leave": "Atpakaļ lapā"
+      },
+      "screen": {
+        "enter": "Aizpildīt ekrānu",
+        "leave": "Iziet no pilnekrāna režīma"
+      }
     }
   },
   "lineup": {

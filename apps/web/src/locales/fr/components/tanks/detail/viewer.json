@@ -41,11 +41,11 @@
   },
   "presentation": {
     "windowed": {
-      "enter": "Afficher dans toute la fenêtre",
+      "enter": "Remplir la fenêtre",
       "leave": "Revenir dans la page"
     },
     "screen": {
-      "enter": "Passer en plein écran",
+      "enter": "Remplir l’écran",
       "leave": "Quitter le plein écran"
     }
   },

@@ -10,7 +10,7 @@
       "loss": "Wszystkie sojusznicze pojazdy zniszczone"
     },
     "base": {
-      "win": "Zdobyto bazę przeciwnika",
+      "win": "Zajęto bazę przeciwnika",
       "loss": "Zdobyto naszą bazę"
     },
     "timeout": {

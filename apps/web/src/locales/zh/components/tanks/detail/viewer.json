@@ -41,11 +41,11 @@
   },
   "presentation": {
     "windowed": {
-      "enter": "填充窗口",
+      "enter": "填满窗口",
       "leave": "返回页面"
     },
     "screen": {
-      "enter": "填充屏幕",
+      "enter": "填满屏幕",
       "leave": "退出全屏"
     }
   },

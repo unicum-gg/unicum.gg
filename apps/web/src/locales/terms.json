@@ -1071,7 +1071,13 @@
     "older": "أقدم",
     "reading": "القراءة",
     "ever": "على الإطلاق",
-    "Discord boost": "تعزيز Discord"
+    "Discord boost": "تعزيز Discord",
+    "Enemy base captured": "تم الاستيلاء على قاعدة العدو",
+    "Fill": "ملء",
+    "Fill the screen": "ملء الشاشة",
+    "Fill the window": "ملء النافذة",
+    "Leave full screen": "الخروج من ملء الشاشة",
+    "base": "القاعدة"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2146,7 +2152,13 @@
     "older": "старэйшы",
     "reading": "чытанне",
     "ever": "калі-небудзь",
-    "Discord boost": "Discord-буст"
+    "Discord boost": "Discord-буст",
+    "Enemy base captured": "Захоплена варожая база",
+    "Fill": "Запоўніць",
+    "Fill the screen": "Запоўніць экран",
+    "Fill the window": "Запоўніць акно",
+    "Leave full screen": "Выйсці з поўнаэкраннага рэжыму",
+    "base": "база"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3442,7 +3454,13 @@
     "older": "по-стар",
     "reading": "четене",
     "ever": "някога",
-    "Discord boost": "Подсилване в Discord"
+    "Discord boost": "Подсилване в Discord",
+    "Enemy base captured": "Вражеската база е превзета",
+    "Fill": "Запълване",
+    "Fill the screen": "Запълване на екрана",
+    "Fill the window": "Запълване на прозореца",
+    "Leave full screen": "Изход от цял екран",
+    "base": "база"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4525,7 +4543,13 @@
     "older": "starije",
     "reading": "čitanje",
     "ever": "ikad",
-    "Discord boost": "Pojačanje na Discordu"
+    "Discord boost": "Pojačanje na Discordu",
+    "Enemy base captured": "Zauzeta neprijateljska baza",
+    "Fill": "Ispuni",
+    "Fill the screen": "Ispuni ekran",
+    "Fill the window": "Ispuni prozor",
+    "Leave full screen": "Napusti cijeli ekran",
+    "base": "baza"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5833,7 +5857,13 @@
     "older": "starší",
     "reading": "čtení",
     "ever": "někdy",
-    "Discord boost": "boost Discordu"
+    "Discord boost": "boost Discordu",
+    "Enemy base captured": "Obsazení nepřátelské základny",
+    "Fill": "Vyplnit",
+    "Fill the screen": "Vyplnit obrazovku",
+    "Fill the window": "Vyplnit okno",
+    "Leave full screen": "Opustit celou obrazovku",
+    "base": "základna"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7147,7 +7177,13 @@
     "older": "ældre",
     "reading": "læser",
     "ever": "nogensinde",
-    "Discord boost": "Discord-boost"
+    "Discord boost": "Discord-boost",
+    "Enemy base captured": "Fjendens base erobret",
+    "Fill": "Fyld",
+    "Fill the screen": "Fyld skærmen",
+    "Fill the window": "Fyld vinduet",
+    "Leave full screen": "Afslut fuldskærm",
+    "base": "base"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8454,7 +8490,13 @@
     "older": "älter",
     "reading": "Lesen",
     "ever": "je",
-    "Discord boost": "Discord-Boost"
+    "Discord boost": "Discord-Boost",
+    "Enemy base captured": "Feindbasis erobert",
+    "Fill": "Ausfüllen",
+    "Fill the screen": "Bildschirm ausfüllen",
+    "Fill the window": "Fenster ausfüllen",
+    "Leave full screen": "Vollbild verlassen",
+    "base": "Basis"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9767,7 +9809,13 @@
     "older": "παλαιότερο",
     "reading": "ανάγνωση",
     "ever": "ποτέ",
-    "Discord boost": "Ενίσχυση Discord"
+    "Discord boost": "Ενίσχυση Discord",
+    "Enemy base captured": "Καταλήφθηκε η εχθρική βάση",
+    "Fill": "Γέμισε",
+    "Fill the screen": "Γέμισε την οθόνη",
+    "Fill the window": "Γέμισε το παράθυρο",
+    "Leave full screen": "Έξοδος από την πλήρη οθόνη",
+    "base": "βάση"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11061,7 +11109,13 @@
     "older": "más antiguo",
     "reading": "lectura",
     "ever": "alguna vez",
-    "Discord boost": "impulso de Discord"
+    "Discord boost": "impulso de Discord",
+    "Enemy base captured": "Base enemiga capturada",
+    "Fill": "Rellenar",
+    "Fill the screen": "Rellenar la pantalla",
+    "Fill the window": "Rellenar la ventana",
+    "Leave full screen": "Salir de pantalla completa",
+    "base": "base"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12379,7 +12433,13 @@
     "older": "vanhempi",
     "reading": "lukeminen",
     "ever": "koskaan",
-    "Discord boost": "Discord-tehostus"
+    "Discord boost": "Discord-tehostus",
+    "Enemy base captured": "Vihollisen tukikohta vallattu",
+    "Fill": "Täytä",
+    "Fill the screen": "Täytä näyttö",
+    "Fill the window": "Täytä ikkuna",
+    "Leave full screen": "Poistu koko näytön tilasta",
+    "base": "tukikohta"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13675,7 +13735,13 @@
     "older": "plus ancien",
     "reading": "lecture",
     "ever": "jamais",
-    "Discord boost": "boost Discord"
+    "Discord boost": "boost Discord",
+    "Enemy base captured": "Base ennemie capturée",
+    "Fill": "Remplir",
+    "Fill the screen": "Remplir l'écran",
+    "Fill the window": "Remplir la fenêtre",
+    "Leave full screen": "Quitter le plein écran",
+    "base": "base"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14751,7 +14817,13 @@
     "older": "पुराना",
     "reading": "पढ़ना",
     "ever": "अब तक",
-    "Discord boost": "Discord बूस्ट"
+    "Discord boost": "Discord बूस्ट",
+    "Enemy base captured": "दुश्मन का बेस़ कब्ज़े में लिया गया",
+    "Fill": "भरें",
+    "Fill the screen": "स्क्रीन भरें",
+    "Fill the window": "विंडो भरें",
+    "Leave full screen": "फ़ुल स्क्रीन से बाहर निकलें",
+    "base": "बेस़"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16062,7 +16134,13 @@
     "older": "stariji",
     "reading": "čitanje",
     "ever": "ikad",
-    "Discord boost": "Discord pojačanje"
+    "Discord boost": "Discord pojačanje",
+    "Enemy base captured": "Zauzeta neprijateljska baza",
+    "Fill": "Ispuni",
+    "Fill the screen": "Ispuni zaslon",
+    "Fill the window": "Ispuni prozor",
+    "Leave full screen": "Izađi iz cijelog zaslona",
+    "base": "baza"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17375,7 +17453,13 @@
     "older": "régebbi",
     "reading": "olvasás",
     "ever": "valaha",
-    "Discord boost": "Discord-kiemelés"
+    "Discord boost": "Discord-kiemelés",
+    "Enemy base captured": "Ellenséges bázis elfoglalva",
+    "Fill": "Kitöltés",
+    "Fill the screen": "Képernyő kitöltése",
+    "Fill the window": "Ablak kitöltése",
+    "Leave full screen": "Teljes képernyős mód elhagyása",
+    "base": "bázis"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18684,7 +18768,13 @@
     "older": "più vecchio",
     "reading": "lettura",
     "ever": "mai",
-    "Discord boost": "Boost di Discord"
+    "Discord boost": "Boost di Discord",
+    "Enemy base captured": "Base nemica catturata",
+    "Fill": "Riempi",
+    "Fill the screen": "Riempi lo schermo",
+    "Fill the window": "Riempi la finestra",
+    "Leave full screen": "Esci dalla modalità a schermo intero",
+    "base": "base"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20000,7 +20090,13 @@
     "older": "以前の",
     "reading": "読み込み",
     "ever": "これまで",
-    "Discord boost": "Discordブースト"
+    "Discord boost": "Discordブースト",
+    "Enemy base captured": "敵陣地占領",
+    "Fill": "引き伸ばす",
+    "Fill the screen": "画面いっぱいに表示",
+    "Fill the window": "ウィンドウいっぱいに表示",
+    "Leave full screen": "全画面表示を終了",
+    "base": "陣地"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21076,7 +21172,13 @@
     "older": "ескі",
     "reading": "оқу",
     "ever": "бұрын-соңды",
-    "Discord boost": "Discord бусті"
+    "Discord boost": "Discord бусті",
+    "Enemy base captured": "Қарсыластың базасы басып алынды",
+    "Fill": "Толтыру",
+    "Fill the screen": "Экранды толтыру",
+    "Fill the window": "Терезені толтыру",
+    "Leave full screen": "Толық экраннан шығу",
+    "base": "база"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22396,7 +22498,13 @@
     "older": "이전",
     "reading": "읽기",
     "ever": "역대",
-    "Discord boost": "Discord 부스트"
+    "Discord boost": "Discord 부스트",
+    "Enemy base captured": "적 기지 점령",
+    "Fill": "채우기",
+    "Fill the screen": "화면 채우기",
+    "Fill the window": "창 채우기",
+    "Leave full screen": "전체 화면 종료",
+    "base": "기지"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23712,7 +23820,13 @@
     "older": "senesni",
     "reading": "skaitymas",
     "ever": "kada nors",
-    "Discord boost": "Discord stiprinimas"
+    "Discord boost": "Discord stiprinimas",
+    "Enemy base captured": "Užimta priešo bazė",
+    "Fill": "Užpildyti",
+    "Fill the screen": "Užpildyti ekraną",
+    "Fill the window": "Užpildyti langą",
+    "Leave full screen": "Išeiti iš viso ekrano režimo",
+    "base": "bazė"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25015,7 +25129,13 @@
     "older": "vecāks",
     "reading": "lasīšana",
     "ever": "jebkad",
-    "Discord boost": "Discord uzlabojums"
+    "Discord boost": "Discord uzlabojums",
+    "Enemy base captured": "Ienaidnieka bāze ieņemta",
+    "Fill": "Aizpildīt",
+    "Fill the screen": "Aizpildīt ekrānu",
+    "Fill the window": "Aizpildīt logu",
+    "Leave full screen": "Iziet no pilnekrāna režīma",
+    "base": "bāze"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26333,7 +26453,13 @@
     "older": "ouder",
     "reading": "lezen",
     "ever": "ooit",
-    "Discord boost": "Discord-boost"
+    "Discord boost": "Discord-boost",
+    "Enemy base captured": "Vijandelijke basis veroverd",
+    "Fill": "Vullen",
+    "Fill the screen": "Scherm vullen",
+    "Fill the window": "Venster vullen",
+    "Leave full screen": "Volledig scherm verlaten",
+    "base": "basis"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27642,7 +27768,13 @@
     "older": "eldre",
     "reading": "lesing",
     "ever": "noensinne",
-    "Discord boost": "Discord-boost"
+    "Discord boost": "Discord-boost",
+    "Enemy base captured": "Fiendens base erobret",
+    "Fill": "Fyll",
+    "Fill the screen": "Fyll skjermen",
+    "Fill the window": "Fyll vinduet",
+    "Leave full screen": "Avslutt fullskjerm",
+    "base": "base"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28948,7 +29080,13 @@
     "older": "starszy",
     "reading": "czytanie",
     "ever": "kiedykolwiek",
-    "Discord boost": "Boost Discorda"
+    "Discord boost": "Boost Discorda",
+    "Enemy base captured": "Zajęto bazę przeciwnika",
+    "Fill": "Wypełnij",
+    "Fill the screen": "Wypełnij ekran",
+    "Fill the window": "Wypełnij okno",
+    "Leave full screen": "Opuść pełny ekran",
+    "base": "baza"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30247,7 +30385,13 @@
     "older": "mais antigos",
     "reading": "leitura",
     "ever": "alguma vez",
-    "Discord boost": "Impulsionamento do Discord"
+    "Discord boost": "Impulsionamento do Discord",
+    "Enemy base captured": "Base inimiga capturada",
+    "Fill": "Preencher",
+    "Fill the screen": "Preencher a tela",
+    "Fill the window": "Preencher a janela",
+    "Leave full screen": "Sair da tela cheia",
+    "base": "base"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31547,7 +31691,13 @@
     "older": "mai vechi",
     "reading": "citire",
     "ever": "vreodată",
-    "Discord boost": "boost Discord"
+    "Discord boost": "boost Discord",
+    "Enemy base captured": "Baza inamicului capturată",
+    "Fill": "Umple",
+    "Fill the screen": "Umple ecranul",
+    "Fill the window": "Umple fereastra",
+    "Leave full screen": "Ieși din ecran complet",
+    "base": "bază"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32835,7 +32985,13 @@
     "older": "старше",
     "reading": "чтение",
     "ever": "когда-либо",
-    "Discord boost": "буст Discord"
+    "Discord boost": "буст Discord",
+    "Enemy base captured": "Захват базы противника",
+    "Fill": "Заполнить",
+    "Fill the screen": "На весь экран",
+    "Fill the window": "Во всё окно",
+    "Leave full screen": "Выйти из полноэкранного режима",
+    "base": "база"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33914,7 +34070,13 @@
     "older": "starejši",
     "reading": "branje",
     "ever": "kdajkoli",
-    "Discord boost": "Discord ojačitev"
+    "Discord boost": "Discord ojačitev",
+    "Enemy base captured": "Zajeta sovražnikova baza",
+    "Fill": "Zapolni",
+    "Fill the screen": "Zapolni zaslon",
+    "Fill the window": "Zapolni okno",
+    "Leave full screen": "Zapusti celozaslonski način",
+    "base": "baza"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35227,7 +35389,13 @@
     "older": "старији",
     "reading": "čitanje",
     "ever": "ikad",
-    "Discord boost": "Discord pojačanje"
+    "Discord boost": "Discord pojačanje",
+    "Enemy base captured": "Neprijateljska baza osvojena",
+    "Fill": "Popuni",
+    "Fill the screen": "Popuni ekran",
+    "Fill the window": "Popuni prozor",
+    "Leave full screen": "Izađi iz režima celog ekrana",
+    "base": "baza"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36546,7 +36714,13 @@
     "older": "äldre",
     "reading": "läsning",
     "ever": "någonsin",
-    "Discord boost": "Discord-boost"
+    "Discord boost": "Discord-boost",
+    "Enemy base captured": "Fiendens bas erövrad",
+    "Fill": "Fyll",
+    "Fill the screen": "Fyll skärmen",
+    "Fill the window": "Fyll fönstret",
+    "Leave full screen": "Lämna helskärmsläge",
+    "base": "bas"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -37860,7 +38034,13 @@
     "older": "เก่ากว่า",
     "reading": "การอ่าน",
     "ever": "เคย",
-    "Discord boost": "บูสต์ Discord"
+    "Discord boost": "บูสต์ Discord",
+    "Enemy base captured": "ยึดฐานศัตรูได้",
+    "Fill": "เติมเต็ม",
+    "Fill the screen": "เต็มหน้าจอ",
+    "Fill the window": "เต็มหน้าต่าง",
+    "Leave full screen": "ออกจากโหมดเต็มหน้าจอ",
+    "base": "ฐาน"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38937,7 +39117,13 @@
     "older": "mas luma",
     "reading": "pagbabasa",
     "ever": "kailanman",
-    "Discord boost": "boost sa Discord"
+    "Discord boost": "boost sa Discord",
+    "Enemy base captured": "Nakuha ang base ng kalaban",
+    "Fill": "Punan",
+    "Fill the screen": "Punuin ang screen",
+    "Fill the window": "Punuin ang window",
+    "Leave full screen": "Lumabas sa full screen",
+    "base": "base"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40248,7 +40434,13 @@
     "older": "eski",
     "reading": "okuma",
     "ever": "şimdiye kadar",
-    "Discord boost": "Discord takviyesi"
+    "Discord boost": "Discord takviyesi",
+    "Enemy base captured": "Düşman üssü ele geçirildi",
+    "Fill": "Doldur",
+    "Fill the screen": "Ekranı doldur",
+    "Fill the window": "Pencereyi doldur",
+    "Leave full screen": "Tam ekrandan çık",
+    "base": "üs"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41551,7 +41743,13 @@
     "older": "старіші",
     "reading": "читання",
     "ever": "коли-небудь",
-    "Discord boost": "буст Discord"
+    "Discord boost": "буст Discord",
+    "Enemy base captured": "Захоплення ворожої бази",
+    "Fill": "Заповнити",
+    "Fill the screen": "Заповнити екран",
+    "Fill the window": "Заповнити вікно",
+    "Leave full screen": "Вийти з повноекранного режиму",
+    "base": "база"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -42843,7 +43041,13 @@
     "older": "cũ hơn",
     "reading": "đọc",
     "ever": "từng",
-    "Discord boost": "Boost Discord"
+    "Discord boost": "Boost Discord",
+    "Enemy base captured": "Đã chiếm căn cứ địch",
+    "Fill": "Lấp đầy",
+    "Fill the screen": "Lấp đầy màn hình",
+    "Fill the window": "Lấp đầy cửa sổ",
+    "Leave full screen": "Thoát toàn màn hình",
+    "base": "căn cứ"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44157,6 +44361,12 @@
     "older": "较旧",
     "reading": "读取",
     "ever": "曾经",
-    "Discord boost": "Discord 加成"
+    "Discord boost": "Discord 加成",
+    "Enemy base captured": "占领敌方基地",
+    "Fill": "填充",
+    "Fill the screen": "填满屏幕",
+    "Fill the window": "填满窗口",
+    "Leave full screen": "退出全屏",
+    "base": "基地"
   }
 }

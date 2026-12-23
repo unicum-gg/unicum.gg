@@ -211,6 +211,24 @@
         "received-crit": "Erhaltene kritische Treffer",
         "module": "Modultreffer"
       }
+    },
+    "capture": {
+      "ours": "Unsere Basis wird erobert",
+      "theirs": "Gegnerbasis wird erobert",
+      "held": "Ausgetragen",
+      "fallen-ours": "Unsere Basis wurde erobert",
+      "fallen-theirs": "Feindbasis erobert",
+      "invaders": "{count} im Kreis"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Fenster ausfüllen",
+        "leave": "Zurück zur Seite"
+      },
+      "screen": {
+        "enter": "Bildschirm ausfüllen",
+        "leave": "Vollbild verlassen"
+      }
     }
   },
   "lineup": {

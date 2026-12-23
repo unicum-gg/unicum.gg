@@ -211,6 +211,24 @@
         "received-crit": "Impactos críticos recibidos",
         "module": "Impacto en el módulo"
       }
+    },
+    "capture": {
+      "ours": "Nuestra base está siendo capturada",
+      "theirs": "Capturando la base enemiga",
+      "held": "Celebrado",
+      "fallen-ours": "Nuestra base fue capturada",
+      "fallen-theirs": "Base enemiga capturada",
+      "invaders": "{count} en el círculo"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Rellenar la ventana",
+        "leave": "Volver a la página"
+      },
+      "screen": {
+        "enter": "Rellenar la pantalla",
+        "leave": "Salir de pantalla completa"
+      }
     }
   },
   "lineup": {

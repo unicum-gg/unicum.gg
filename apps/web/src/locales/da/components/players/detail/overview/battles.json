@@ -211,6 +211,24 @@
         "received-crit": "Kritiske træffere modtaget",
         "module": "Modultræffer"
       }
+    },
+    "capture": {
+      "ours": "Vores base bliver erobret",
+      "theirs": "Erobrer fjendens base",
+      "held": "Afholdt",
+      "fallen-ours": "Vores base blev erobret",
+      "fallen-theirs": "Fjendens base erobret",
+      "invaders": "{count} i cirklen"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Fyld vinduet",
+        "leave": "Tilbage til siden"
+      },
+      "screen": {
+        "enter": "Fyld skærmen",
+        "leave": "Afslut fuldskærm"
+      }
     }
   },
   "lineup": {

@@ -46,7 +46,7 @@
     },
     "screen": {
       "enter": "Umple ecranul",
-      "leave": "Ieși din modul ecran complet"
+      "leave": "Ieși din ecran complet"
     }
   },
   "marks-count": {

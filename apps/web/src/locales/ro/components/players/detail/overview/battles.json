@@ -211,6 +211,24 @@
         "received-crit": "Lovituri critice primite",
         "module": "Modul lovit"
       }
+    },
+    "capture": {
+      "ours": "Baza noastră este capturată",
+      "theirs": "Capturarea bazei inamicului",
+      "held": "Deținute",
+      "fallen-ours": "Baza noastră a fost capturată",
+      "fallen-theirs": "Baza inamicului capturată",
+      "invaders": "{count} în cerc"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Umple fereastra",
+        "leave": "Înapoi în pagină"
+      },
+      "screen": {
+        "enter": "Umple ecranul",
+        "leave": "Ieși din ecran complet"
+      }
     }
   },
   "lineup": {

@@ -211,6 +211,24 @@
         "received-crit": "Ontvangen kritieke treffers",
         "module": "Module geraakt"
       }
+    },
+    "capture": {
+      "ours": "Onze basis wordt veroverd",
+      "theirs": "Vijandelijke basis veroveren",
+      "held": "Behaald",
+      "fallen-ours": "Onze basis is veroverd",
+      "fallen-theirs": "Vijandelijke basis veroverd",
+      "invaders": "{count} in de cirkel"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Venster vullen",
+        "leave": "Terug naar de pagina"
+      },
+      "screen": {
+        "enter": "Scherm vullen",
+        "leave": "Volledig scherm verlaten"
+      }
     }
   },
   "lineup": {

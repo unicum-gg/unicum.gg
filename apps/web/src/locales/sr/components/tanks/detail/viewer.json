@@ -41,12 +41,12 @@
   },
   "presentation": {
     "windowed": {
-      "enter": "Испуни прозор",
+      "enter": "Popuni prozor",
       "leave": "Назад на страницу"
     },
     "screen": {
-      "enter": "Испуни екран",
-      "leave": "Напусти цео екран"
+      "enter": "Popuni ekran",
+      "leave": "Izađi iz režima celog ekrana"
     }
   },
   "marks-count": {

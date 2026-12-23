@@ -211,6 +211,24 @@
         "received-crit": "受けたクリティカル命中",
         "module": "モジュール命中"
       }
+    },
+    "capture": {
+      "ours": "味方陣地を占領されている",
+      "theirs": "敵陣地を占領中",
+      "held": "所持",
+      "fallen-ours": "味方陣地は占領された",
+      "fallen-theirs": "敵陣地占領",
+      "invaders": "サークル内に{count}両"
+    },
+    "size": {
+      "windowed": {
+        "enter": "ウィンドウいっぱいに表示",
+        "leave": "ページに戻る"
+      },
+      "screen": {
+        "enter": "画面いっぱいに表示",
+        "leave": "全画面表示を終了"
+      }
     }
   },
   "lineup": {

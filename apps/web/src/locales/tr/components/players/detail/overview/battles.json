@@ -211,6 +211,24 @@
         "received-crit": "Alınan kritik isabetler",
         "module": "Modül isabeti"
       }
+    },
+    "capture": {
+      "ours": "Üssümüz ele geçiriliyor",
+      "theirs": "Düşman üssü ele geçiriliyor",
+      "held": "Sahip olunan",
+      "fallen-ours": "Üssümüz ele geçirildi",
+      "fallen-theirs": "Düşman üssü ele geçirildi",
+      "invaders": "Çemberde {count} kişi"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Pencereyi doldur",
+        "leave": "Sayfaya geri dön"
+      },
+      "screen": {
+        "enter": "Ekranı doldur",
+        "leave": "Tam ekrandan çık"
+      }
     }
   },
   "lineup": {

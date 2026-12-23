@@ -10,7 +10,7 @@
       "loss": "Đã phá hủy toàn bộ xe tăng phe ta"
     },
     "base": {
-      "win": "Đã chiếm được căn cứ phe địch",
+      "win": "Đã chiếm căn cứ địch",
       "loss": "Căn cứ của chúng ta đã bị chiếm được"
     },
     "timeout": {

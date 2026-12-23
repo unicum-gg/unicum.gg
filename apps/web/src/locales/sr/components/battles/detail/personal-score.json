@@ -10,7 +10,7 @@
       "loss": "Sva savezna возила уништено"
     },
     "base": {
-      "win": "Neprijateljska baza je zauzeta",
+      "win": "Neprijateljska baza osvojena",
       "loss": "Naša baza je zauzeta"
     },
     "timeout": {

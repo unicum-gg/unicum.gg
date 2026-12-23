@@ -211,6 +211,24 @@
         "received-crit": "Primljeni kritični pogoci",
         "module": "Pogodak modula"
       }
+    },
+    "capture": {
+      "ours": "Naša baza se zauzima",
+      "theirs": "Zauzimanje neprijateljske baze",
+      "held": "Održano",
+      "fallen-ours": "Naša baza je zauzeta",
+      "fallen-theirs": "Zauzeta neprijateljska baza",
+      "invaders": "{count} u krugu"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Ispuni prozor",
+        "leave": "Natrag na stranicu"
+      },
+      "screen": {
+        "enter": "Ispuni zaslon",
+        "leave": "Izađi iz cijelog zaslona"
+      }
     }
   },
   "lineup": {

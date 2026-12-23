@@ -211,6 +211,24 @@
         "received-crit": "Prijaté kritické zásahy",
         "module": "Zásah modulu"
       }
+    },
+    "capture": {
+      "ours": "Naša baza je obsadzovaná",
+      "theirs": "Obsadzovanie nepriateľovej bazy",
+      "held": "V lasti",
+      "fallen-ours": "Naša baza bola obsadená",
+      "fallen-theirs": "Zajeta sovražnikova baza",
+      "invaders": "{count} v kruhu"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Zapolni okno",
+        "leave": "Nazaj na stránku"
+      },
+      "screen": {
+        "enter": "Zapolni zaslon",
+        "leave": "Zapusti celozaslonski način"
+      }
     }
   },
   "lineup": {

@@ -211,6 +211,24 @@
         "received-crit": "Kritiske treff mottatt",
         "module": "Modultreff"
       }
+    },
+    "capture": {
+      "ours": "Basen vår er i ferd med å være erobret",
+      "theirs": "Erobrer fiendens base",
+      "held": "Holdt",
+      "fallen-ours": "Vår base ble erobret",
+      "fallen-theirs": "Fiendens base erobret",
+      "invaders": "{count} i sirkelen"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Fyll vinduet",
+        "leave": "Tilbake til siden"
+      },
+      "screen": {
+        "enter": "Fyll skjermen",
+        "leave": "Avslutt fullskjerm"
+      }
     }
   },
   "lineup": {

@@ -45,8 +45,8 @@
       "leave": "Voltar à página"
     },
     "screen": {
-      "enter": "Preencher o ecrã",
-      "leave": "Sair do ecrã inteiro"
+      "enter": "Preencher a tela",
+      "leave": "Sair da tela cheia"
     }
   },
   "marks-count": {

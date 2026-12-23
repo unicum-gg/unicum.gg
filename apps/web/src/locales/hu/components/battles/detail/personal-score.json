@@ -10,7 +10,7 @@
       "loss": "Minden szövetséges jármű megsemmisítve"
     },
     "base": {
-      "win": "Az ellenséges bázis elfoglalva",
+      "win": "Ellenséges bázis elfoglalva",
       "loss": "A saját bázisunkat elfoglalták"
     },
     "timeout": {

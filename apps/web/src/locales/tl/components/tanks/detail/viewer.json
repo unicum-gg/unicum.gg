@@ -46,7 +46,7 @@
     },
     "screen": {
       "enter": "Punuin ang screen",
-      "leave": "Umalis sa full screen"
+      "leave": "Lumabas sa full screen"
     }
   },
   "marks-count": {

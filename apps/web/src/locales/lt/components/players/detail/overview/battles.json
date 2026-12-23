@@ -211,6 +211,24 @@
         "received-crit": "Gauti kritiniai pataikymai",
         "module": "Modulio pataikymas"
       }
+    },
+    "capture": {
+      "ours": "Vyksta mūsų bazės užėmimas",
+      "theirs": "Užimama priešo bazė",
+      "held": "Turimi",
+      "fallen-ours": "Mūsų bazė užimta",
+      "fallen-theirs": "Užimta priešo bazė",
+      "invaders": "{count} rate"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Užpildyti langą",
+        "leave": "Atgal į puslapį"
+      },
+      "screen": {
+        "enter": "Užpildyti ekraną",
+        "leave": "Išeiti iš viso ekrano režimo"
+      }
     }
   },
   "lineup": {

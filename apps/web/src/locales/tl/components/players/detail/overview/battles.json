@@ -211,6 +211,24 @@
         "received-crit": "Mga kritikal na tama na natanggap",
         "module": "Tama sa module"
       }
+    },
+    "capture": {
+      "ours": "Ang aming base ay nasa proseso ng pagiging nakukuha",
+      "theirs": "Kinukuha ang base ng kalaban",
+      "held": "Taglay",
+      "fallen-ours": "Nasakop ang aming base",
+      "fallen-theirs": "Nakuha ang base ng kalaban",
+      "invaders": "May {count} sa bilog"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Punuin ang window",
+        "leave": "Bumalik sa pahina"
+      },
+      "screen": {
+        "enter": "Punuin ang screen",
+        "leave": "Lumabas sa full screen"
+      }
     }
   },
   "lineup": {

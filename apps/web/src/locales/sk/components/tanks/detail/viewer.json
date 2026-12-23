@@ -41,12 +41,12 @@
   },
   "presentation": {
     "windowed": {
-      "enter": "Vyplniť okno",
+      "enter": "Zapolni okno",
       "leave": "Späť na stránku"
     },
     "screen": {
-      "enter": "Zobraziť na celej obrazovke",
-      "leave": "Opustiť režim celej obrazovky"
+      "enter": "Zapolni zaslon",
+      "leave": "Zapusti celozaslonski način"
     }
   },
   "marks-count": {

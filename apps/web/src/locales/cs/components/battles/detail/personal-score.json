@@ -10,7 +10,7 @@
       "loss": "Všechna spojenecká vozidla byla zničena"
     },
     "base": {
-      "win": "Nepřátelská základna byla obsazena",
+      "win": "Obsazení nepřátelské základny",
       "loss": "Naše základna byla obsazena"
     },
     "timeout": {

@@ -46,7 +46,7 @@
     },
     "screen": {
       "enter": "Képernyő kitöltése",
-      "leave": "Kilépés a teljes képernyőből"
+      "leave": "Teljes képernyős mód elhagyása"
     }
   },
   "marks-count": {

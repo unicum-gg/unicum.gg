@@ -211,6 +211,24 @@
         "received-crit": "Otrzymane trafienia krytyczne",
         "module": "Trafienie modułu"
       }
+    },
+    "capture": {
+      "ours": "Nasza baza jest w trakcie zdobywania",
+      "theirs": "Zdobywanie bazy przeciwnika",
+      "held": "Posiadane",
+      "fallen-ours": "Zdobyto naszą bazę",
+      "fallen-theirs": "Zajęto bazę przeciwnika",
+      "invaders": "{count} w kręgu"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Wypełnij okno",
+        "leave": "Wstecz do strony"
+      },
+      "screen": {
+        "enter": "Wypełnij ekran",
+        "leave": "Opuść pełny ekran"
+      }
     }
   },
   "lineup": {

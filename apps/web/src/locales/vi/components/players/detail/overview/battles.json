@@ -211,6 +211,24 @@
         "received-crit": "Lần bắn trúng chí mạng nhận được",
         "module": "Trúng mô-đun"
       }
+    },
+    "capture": {
+      "ours": "Căn cứ của chúng ta đang được chiếm",
+      "theirs": "Đang chiếm căn cứ của kẻ địch",
+      "held": "Sở hữu",
+      "fallen-ours": "Kẻ địch đã chiếm được căn cứ của chúng ta",
+      "fallen-theirs": "Đã chiếm căn cứ địch",
+      "invaders": "Có {count} trong vòng tròn"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Lấp đầy cửa sổ",
+        "leave": "Quay lại trang"
+      },
+      "screen": {
+        "enter": "Lấp đầy màn hình",
+        "leave": "Thoát toàn màn hình"
+      }
     }
   },
   "lineup": {

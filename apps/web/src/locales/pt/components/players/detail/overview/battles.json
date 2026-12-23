@@ -211,6 +211,24 @@
         "received-crit": "Acertos críticos recebidos",
         "module": "Módulo atingido"
       }
+    },
+    "capture": {
+      "ours": "Nossa base está sendo capturada",
+      "theirs": "Capturando a base inimiga",
+      "held": "Conquistadas",
+      "fallen-ours": "Nossa base foi capturada",
+      "fallen-theirs": "Base inimiga capturada",
+      "invaders": "{count} no círculo"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Preencher a janela",
+        "leave": "Voltar para a página"
+      },
+      "screen": {
+        "enter": "Preencher a tela",
+        "leave": "Sair da tela cheia"
+      }
     }
   },
   "lineup": {

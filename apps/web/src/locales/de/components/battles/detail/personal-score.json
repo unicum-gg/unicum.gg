@@ -10,7 +10,7 @@
       "loss": "Alle verbündeten Fahrzeuge zerstört"
     },
     "base": {
-      "win": "Basis des Gegners erobert",
+      "win": "Feindbasis erobert",
       "loss": "Unsere Basis wurde erobert"
     },
     "timeout": {

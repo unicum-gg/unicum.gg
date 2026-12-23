@@ -41,11 +41,11 @@
   },
   "presentation": {
     "windowed": {
-      "enter": "Išdidinti langą",
+      "enter": "Užpildyti langą",
       "leave": "Grįžti į puslapį"
     },
     "screen": {
-      "enter": "Išdidinti ekraną",
+      "enter": "Užpildyti ekraną",
       "leave": "Išeiti iš viso ekrano režimo"
     }
   },

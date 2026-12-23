@@ -41,12 +41,12 @@
   },
   "presentation": {
     "windowed": {
-      "enter": "ウィンドウに表示",
+      "enter": "ウィンドウいっぱいに表示",
       "leave": "ページに戻る"
     },
     "screen": {
       "enter": "画面いっぱいに表示",
-      "leave": "全画面を終了"
+      "leave": "全画面表示を終了"
     }
   },
   "marks-count": {

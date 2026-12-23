@@ -46,7 +46,7 @@
     },
     "screen": {
       "enter": "화면 채우기",
-      "leave": "전체 화면 나가기"
+      "leave": "전체 화면 종료"
     }
   },
   "marks-count": {

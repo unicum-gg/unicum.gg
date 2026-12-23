@@ -46,7 +46,7 @@
     },
     "screen": {
       "enter": "Fyld skærmen",
-      "leave": "Forlad fuldskærm"
+      "leave": "Afslut fuldskærm"
     }
   },
   "marks-count": {

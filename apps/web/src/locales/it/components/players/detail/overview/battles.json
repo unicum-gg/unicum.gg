@@ -211,6 +211,24 @@
         "received-crit": "Colpi critici ricevuti",
         "module": "Colpo al modulo"
       }
+    },
+    "capture": {
+      "ours": "La nostra base viene catturata",
+      "theirs": "Cattura della base nemica",
+      "held": "Posseduti",
+      "fallen-ours": "La nostra base è stata catturata",
+      "fallen-theirs": "Base nemica catturata",
+      "invaders": "{count} nel cerchio"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Riempi la finestra",
+        "leave": "Torna nella pagina"
+      },
+      "screen": {
+        "enter": "Riempi lo schermo",
+        "leave": "Esci dalla modalità a schermo intero"
+      }
     }
   },
   "lineup": {

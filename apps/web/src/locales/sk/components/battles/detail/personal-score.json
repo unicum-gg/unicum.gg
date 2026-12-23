@@ -10,7 +10,7 @@
       "loss": "Všetky spojenecké vozidlá sú zničené"
     },
     "base": {
-      "win": "Osnova nepriateľa je obsadená",
+      "win": "Zajeta sovražnikova baza",
       "loss": "Naša osnova bola obsadená"
     },
     "timeout": {

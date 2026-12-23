@@ -211,6 +211,24 @@
         "received-crit": "Vastaanotetut kriittiset osumat",
         "module": "Osuma moduuliin"
       }
+    },
+    "capture": {
+      "ours": "Tukikohtaamme vallataan",
+      "theirs": "Vihollisen tukikohtaa vallataan",
+      "held": "Hallussa",
+      "fallen-ours": "Tukikohtamme vallattiin",
+      "fallen-theirs": "Vihollisen tukikohta vallattu",
+      "invaders": "{count} kehässä"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Täytä ikkuna",
+        "leave": "Takaisin sivulle"
+      },
+      "screen": {
+        "enter": "Täytä näyttö",
+        "leave": "Poistu koko näytön tilasta"
+      }
     }
   },
   "lineup": {

@@ -46,7 +46,7 @@
     },
     "screen": {
       "enter": "Bildschirm ausfüllen",
-      "leave": "Vollbildmodus verlassen"
+      "leave": "Vollbild verlassen"
     }
   },
   "marks-count": {

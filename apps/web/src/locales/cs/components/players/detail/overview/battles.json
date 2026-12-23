@@ -211,6 +211,24 @@
         "received-crit": "Obdržené kritické zásahy",
         "module": "Zásah modulu"
       }
+    },
+    "capture": {
+      "ours": "Probíhá obsazování naší základny",
+      "theirs": "Obsazování nepřátelské základny",
+      "held": "Vlastněné",
+      "fallen-ours": "Naše základna byla obsazena",
+      "fallen-theirs": "Obsazení nepřátelské základny",
+      "invaders": "{count} v kruhu"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Vyplnit okno",
+        "leave": "Zpět na stránku"
+      },
+      "screen": {
+        "enter": "Vyplnit obrazovku",
+        "leave": "Opustit celou obrazovku"
+      }
     }
   },
   "lineup": {

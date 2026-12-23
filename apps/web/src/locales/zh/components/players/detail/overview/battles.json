@@ -211,6 +211,24 @@
         "received-crit": "受到的暴击命中",
         "module": "模块命中"
       }
+    },
+    "capture": {
+      "ours": "我方基地正在被占领",
+      "theirs": "正在占领敌方基地",
+      "held": "持有",
+      "fallen-ours": "我方基地已被占领",
+      "fallen-theirs": "占领敌方基地",
+      "invaders": "圈内有 {count} 个"
+    },
+    "size": {
+      "windowed": {
+        "enter": "填满窗口",
+        "leave": "返回页面"
+      },
+      "screen": {
+        "enter": "填满屏幕",
+        "leave": "退出全屏"
+      }
     }
   },
   "lineup": {

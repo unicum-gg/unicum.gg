@@ -211,6 +211,24 @@
         "received-crit": "Mottagna kritiska träffar",
         "module": "Modulträff"
       }
+    },
+    "capture": {
+      "ours": "Vår bas är på väg att bli erövrad",
+      "theirs": "Erövrar fiendens bas",
+      "held": "Hållna",
+      "fallen-ours": "Vår bas blev erövrad",
+      "fallen-theirs": "Fiendens bas erövrad",
+      "invaders": "{count} i cirkeln"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Fyll fönstret",
+        "leave": "Bakåt till sidan"
+      },
+      "screen": {
+        "enter": "Fyll skärmen",
+        "leave": "Lämna helskärmsläge"
+      }
     }
   },
   "lineup": {

@@ -41,12 +41,12 @@
   },
   "presentation": {
     "windowed": {
-      "enter": "Espandi nella finestra",
+      "enter": "Riempi la finestra",
       "leave": "Torna alla pagina"
     },
     "screen": {
-      "enter": "Passa a schermo intero",
-      "leave": "Esci dallo schermo intero"
+      "enter": "Riempi lo schermo",
+      "leave": "Esci dalla modalità a schermo intero"
     }
   },
   "marks-count": {

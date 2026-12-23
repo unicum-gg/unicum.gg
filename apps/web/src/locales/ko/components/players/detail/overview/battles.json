@@ -211,6 +211,24 @@
         "received-crit": "받은 치명타 명중",
         "module": "모듈 명중"
       }
+    },
+    "capture": {
+      "ours": "우리 기지 점령 진행 중",
+      "theirs": "적 기지 점령 중",
+      "held": "보유",
+      "fallen-ours": "우리 기지 점령",
+      "fallen-theirs": "적군 기지 점령",
+      "invaders": "원 안에 {count}명"
+    },
+    "size": {
+      "windowed": {
+        "enter": "창 채우기",
+        "leave": "페이지로 뒤로 가기"
+      },
+      "screen": {
+        "enter": "화면 채우기",
+        "leave": "전체 화면 종료"
+      }
     }
   },
   "lineup": {

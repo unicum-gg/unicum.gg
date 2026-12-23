@@ -10,7 +10,7 @@
       "loss": "Toate vehiculele aliate distruse"
     },
     "base": {
-      "win": "Baza inamică capturată",
+      "win": "Baza inamicului capturată",
       "loss": "Baza noastră a fost capturată"
     },
     "timeout": {

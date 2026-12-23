@@ -211,6 +211,24 @@
         "received-crit": "Coups critiques reçus",
         "module": "Module touché"
       }
+    },
+    "capture": {
+      "ours": "Notre base est capturée",
+      "theirs": "Capture de la base ennemie",
+      "held": "Obtenus",
+      "fallen-ours": "Notre base a été capturée",
+      "fallen-theirs": "Base ennemie capturée",
+      "invaders": "{count} dans le cercle"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Remplir la fenêtre",
+        "leave": "Retour dans la page"
+      },
+      "screen": {
+        "enter": "Remplir l’écran",
+        "leave": "Quitter le plein écran"
+      }
     }
   },
   "lineup": {

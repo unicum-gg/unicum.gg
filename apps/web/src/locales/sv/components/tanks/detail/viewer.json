@@ -46,7 +46,7 @@
     },
     "screen": {
       "enter": "Fyll skärmen",
-      "leave": "Avsluta helskärmsläget"
+      "leave": "Lämna helskärmsläge"
     }
   },
   "marks-count": {
