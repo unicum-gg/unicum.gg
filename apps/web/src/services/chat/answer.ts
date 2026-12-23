@@ -36,6 +36,7 @@ import { postChatExchange } from "@unicum.gg/core/chat/discord-log";
 import type { BillingMeter } from "@unicum.gg/core/chat/provider";
 import { recordChatUsage, releaseChatLock } from "@unicum.gg/core/chat/usage";
 import { withKeepAlive } from "./keep-alive";
+import { ChatToolError } from "./tools";
 
 /** Added to the system prompt on an answer's last step, which runs without
  * tools: the model is told why, so it writes with what it has rather than
@@ -268,7 +269,10 @@ export function streamAnswer(opts: AnswerOptions): Response {
       }
       void logExchange(opts, responseMessage, settlement, isAborted || finishReason === "error");
     },
-    onError: () => "The answer could not be completed.",
+    // A tool's own failure is ours to show and says why it failed; anything
+    // else may carry a provider's internals.
+    onError: (error) =>
+      error instanceof ChatToolError ? error.message : "The answer could not be completed.",
   });
   return withKeepAlive(response);
 }

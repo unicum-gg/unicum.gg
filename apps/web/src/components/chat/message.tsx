@@ -112,8 +112,9 @@ export function ChatMessage({
       />
       {body && <ChatMarkdown text={body} live={live} />}
       {live && !reading && !body && <ThinkingLine />}
+      {!live && !body && <NoAnswerLine />}
       {!live && extra}
-      {!live && body && actions}
+      {!live && actions}
     </ChatTurn>
   );
 }
@@ -126,6 +127,16 @@ function ThinkingLine() {
       {t("thinking")}
     </span>
   );
+}
+
+/**
+ * An answer that ended without a word, said rather than left blank: one died
+ * on 2026-12-23 while the site was stalling, its tool calls timed out, and the
+ * reader was left with a list of failed sources and nothing under it.
+ */
+function NoAnswerLine() {
+  const { t } = useTranslation("components/chat/message");
+  return <p className="text-sm text-fd-muted-foreground">{t("no-answer")}</p>;
 }
 
 /** The answer being written, before its first word arrives. */

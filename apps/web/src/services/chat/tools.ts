@@ -51,6 +51,14 @@ function apiBase(): string {
   return `http://localhost:${process.env.PORT ?? 3000}/api`;
 }
 
+/**
+ * A tool call that failed, with a reason of our own writing: the model reads
+ * it, and so does the saved conversation, where a generic text had replaced
+ * every one. Three calls of an answer of 2026-12-23 failed while the site was
+ * stalling, and nothing on record said whether they timed out or were refused.
+ */
+export class ChatToolError extends Error {}
+
 /** How long one tool call may take before the model is told it failed. */
 const TOOL_TIMEOUT_MS = 20_000;
 
@@ -141,7 +149,7 @@ function oncePerAnswer() {
         return await call;
       } catch (err) {
         calls.delete(key);
-        throw err;
+        throw err instanceof ChatToolError ? err : new ChatToolError(err instanceof Error ? err.message : String(err));
       }
     };
 }

@@ -189,8 +189,8 @@ export function AnswerActions({
   const { t } = useTranslation("components/chat/message");
   return (
     <div className="-ml-1.5 flex items-center gap-0.5">
-      <CopyAction text={text} />
-      <SpeakAction text={text} />
+      {text && <CopyAction text={text} />}
+      {text && <SpeakAction text={text} />}
       {onFeedback && <FeedbackActions initial={feedback ?? null} onFeedback={onFeedback} />}
       {onRegenerate && (
         <Action label={t("regenerate")} onClick={onRegenerate}>
