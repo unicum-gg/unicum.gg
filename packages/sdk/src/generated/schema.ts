@@ -7223,6 +7223,11 @@ export interface components {
                 createdAt: Date;
                 /** Format: date-time */
                 lastBattleAt: Date | null;
+                /**
+                 * Format: date-time
+                 * @description When the player last left the game, as Wargaming reports it (logout_at), as of our last read of the account. Null until a read has recorded it.
+                 */
+                logoutAt?: Date | null;
                 /** Format: date-time */
                 updatedAt: Date;
             };

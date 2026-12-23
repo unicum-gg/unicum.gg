@@ -320,6 +320,10 @@ export const PlayerDetailResponse = z.object({
       nickname: z.string(),
       createdAt: z.coerce.date(),
       lastBattleAt: z.coerce.date().nullable(),
+      logoutAt: z.coerce.date().nullable().optional().meta({
+        description:
+          "When the player last left the game, as Wargaming reports it (logout_at), as of our last read of the account. Null until a read has recorded it.",
+      }),
       updatedAt: z.coerce.date(),
     })
     .loose(),

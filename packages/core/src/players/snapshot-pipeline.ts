@@ -15,6 +15,7 @@ import {
   type TankStatsWithModes,
 } from "@unicum.gg/core/wargaming/wot/tanks";
 import { recordCurrentSnapshot } from ".";
+import { writeLogoutTimes } from "./logout-times";
 import { dueAtSql } from "./refresh-policy";
 
 // Players claimed per chunk. Sized to the account/info batch granularity (/100):
@@ -517,6 +518,7 @@ async function processRegionBatch(
         ),
       );
   }
+  await writeLogoutTimes(region, unchanged, infosByAccount);
   const writeMs = Date.now() - tWrite0;
   succeeded += unchanged.length;
 

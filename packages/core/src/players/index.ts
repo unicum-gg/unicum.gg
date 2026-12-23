@@ -410,6 +410,16 @@ function snapshotFromInfo(
   };
 }
 
+/**
+ * When the player last left the game, from `account/info`'s `logout_at`.
+ *
+ * Null for an account that reports none (0 or absent), so a write can keep the
+ * value already held rather than store 1970.
+ */
+export function logoutAtOf(info: Pick<PlayerInfo, "logout_at">): Date | null {
+  return info.logout_at > 0 ? new Date(info.logout_at * 1000) : null;
+}
+
 export async function markPlayerSeen(
   region: Region,
   info: PlayerInfo,
@@ -417,6 +427,7 @@ export async function markPlayerSeen(
   const players = playersByRegion[region];
   const createdAt = new Date(info.created_at * 1000);
   const lastBattleAt = new Date(info.last_battle_time * 1000);
+  const logoutAt = logoutAtOf(info);
   const [player] = await db
     .insert(players)
     .values({
@@ -424,6 +435,7 @@ export async function markPlayerSeen(
       nickname: info.nickname,
       createdAt,
       lastBattleAt,
+      logoutAt,
       clanId: info.clan_id,
       dueAt: computeDueAt(lastBattleAt),
     })
@@ -433,6 +445,7 @@ export async function markPlayerSeen(
         nickname: info.nickname,
         createdAt,
         lastBattleAt,
+        logoutAt: logoutAt ?? sql`${players.logoutAt}`,
         clanId: info.clan_id,
         lastSeenAt: new Date(),
         // Fresh last_battle_at ⇒ recompute the next-due time in lockstep.
@@ -463,6 +476,7 @@ export async function recordCurrentSnapshot(
   const playerSnapshots = playerSnapshotsByRegion[region];
   const createdAt = new Date(info.created_at * 1000);
   const lastBattleAt = new Date(info.last_battle_time * 1000);
+  const logoutAt = logoutAtOf(info);
   const [player] = await db
     .insert(players)
     .values({
@@ -470,6 +484,7 @@ export async function recordCurrentSnapshot(
       nickname: info.nickname,
       createdAt,
       lastBattleAt,
+      logoutAt,
       clanId: info.clan_id,
       dueAt: computeDueAt(lastBattleAt),
       pr: info.global_rating,
@@ -481,6 +496,7 @@ export async function recordCurrentSnapshot(
         nickname: info.nickname,
         createdAt,
         lastBattleAt,
+        logoutAt: logoutAt ?? sql`${players.logoutAt}`,
         clanId: info.clan_id,
         lastSeenAt: new Date(),
         // Fresh last_battle_at ⇒ recompute the next-due time in lockstep.

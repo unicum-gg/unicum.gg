@@ -28,6 +28,10 @@ export function makePlayersTable(region: string) {
       nickname: text("nickname").notNull(),
       createdAt: timestamp("created_at", { withTimezone: true }),
       lastBattleAt: timestamp("last_battle_at", { withTimezone: true }),
+      // Wargaming's `logout_at`: when the player last left the game, which
+      // moves on a session with no battle in it (unlike `last_battle_at`).
+      // Never fresher than our last read of `account/info`. Migration 0176.
+      logoutAt: timestamp("logout_at", { withTimezone: true }),
       clanId: bigint("clan_id", { mode: "number" }),
       firstSeenAt: timestamp("first_seen_at", { withTimezone: true })
         .notNull()

@@ -65,6 +65,10 @@ export type PlayerDetailData = {
     /** Null when the account has no battle to date: never played, or never
      * fetched (see `lastBattleOrNull`, which is what maps both to null). */
     lastBattleAt: Date | null;
+    /** When the player last left the game (Wargaming's `logout_at`), as of
+     * our last read of the account. Null until a read has recorded it;
+     * optional because payloads cached before the field existed lack it. */
+    logoutAt?: Date | null;
     updatedAt: Date;
   };
   /** Previous nicknames of this account, newest first (empty until a rename is

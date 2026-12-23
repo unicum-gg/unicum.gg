@@ -215,6 +215,7 @@ export function PlayerProfile({
             nickname={nickname}
             createdAt={detail.player.createdAt}
             lastBattleAt={detail.player.lastBattleAt}
+            logoutAt={detail.player.logoutAt}
             updatedAt={detail.player.updatedAt}
             currentStint={detail.clanHistory.currentStint}
             inferredLanguages={inferPlayerLanguages(detail.clanHistory, nowMs)}

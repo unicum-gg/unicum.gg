@@ -29,6 +29,7 @@ type RawPlayer = {
   nickname: string;
   created_at: string | null;
   last_battle_at: string | null;
+  logout_at: string | null;
   clan_id: number | null;
   first_seen_at: string;
   first_snapshot_at: string | null;
@@ -291,6 +292,8 @@ function playerFromRaw(r: RawPlayer): Player {
     nickname: r.nickname,
     createdAt: r.created_at ? new Date(r.created_at) : null,
     lastBattleAt: r.last_battle_at ? new Date(r.last_battle_at) : null,
+    // Absent from the row until migration 0176 is applied, which reads as null.
+    logoutAt: r.logout_at ? new Date(r.logout_at) : null,
     clanId: r.clan_id === null ? null : Number(r.clan_id),
     firstSeenAt: new Date(r.first_seen_at),
     firstSnapshotAt: r.first_snapshot_at ? new Date(r.first_snapshot_at) : null,

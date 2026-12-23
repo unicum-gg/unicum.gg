@@ -321,6 +321,7 @@ export async function buildPlayerDetail(args: {
       nickname: player.nickname,
       createdAt: player.createdAt ?? new Date(0),
       lastBattleAt: lastBattleOrNull(player.lastBattleAt),
+      logoutAt: player.logoutAt,
       updatedAt: player.lastSeenAt,
     },
     nameHistory,

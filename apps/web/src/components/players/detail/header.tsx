@@ -39,6 +39,9 @@ export function PlayerHeader(
         createdAt: Date;
         /** Null when the account has never entered a battle. */
         lastBattleAt: Date | null;
+        /** When the player last left the game, as of our last read of the
+         * account. Absent or null hides the line. */
+        logoutAt?: Date | null;
         updatedAt: Date;
         currentStint: ClanStint | null;
         inferredLanguages: string[];
@@ -89,6 +92,7 @@ export function PlayerHeader(
     nickname,
     createdAt,
     lastBattleAt,
+    logoutAt,
     updatedAt,
     currentStint,
     inferredLanguages,
@@ -199,6 +203,19 @@ export function PlayerHeader(
             ) : (
               <span>{t("never-played")}</span>
             )}
+            {logoutAt ? (
+              <>
+                <span className="hidden sm:inline">·</span>
+                <Hint content={formatDate(logoutAt, DateShape.DateTime)}>
+                  <span>
+                    <Interpolate
+                      template={t("last-online")}
+                      values={{ when: <RelativeTime date={logoutAt} /> }}
+                    />
+                  </span>
+                </Hint>
+              </>
+            ) : null}
             <span className="hidden sm:inline">·</span>
             <span>
               <Interpolate
