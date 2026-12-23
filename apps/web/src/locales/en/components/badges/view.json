@@ -7,6 +7,11 @@
     "how": "A place in the top {rank} of the {board}. Held while the clan holds the place, and lost when it does not."
   },
   "clan-overflow": "A clan holding more than three places folds the rest into a {plus} badge, best first, so the tag stays readable. Hovering it names them.",
+  "discord-boost": {
+    "name": "Discord boost",
+    "server": "our Discord server",
+    "how": "Boosting {discord} with a Discord account linked to the profile. Worn on the profile only, for as long as the boost runs, and gone when it stops."
+  },
   "featured-tournament-winner": {
     "name": "Featured tournament winner",
     "how": "The same, won at an event Wargaming flags as featured. Gold instead of steel, exactly as on the player side."

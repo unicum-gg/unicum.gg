@@ -86,7 +86,7 @@ const SUPPORTER_TIERS = [
 ] as const;
 
 /** Counted rather than typed, so the hero cannot drift from the list. */
-const PLAYER_BADGE_COUNT = 7 + SUPPORTER_TIERS.length;
+const PLAYER_BADGE_COUNT = 8 + SUPPORTER_TIERS.length;
 
 const CLAN_BOARDS = [
   { board: ClanBoard.Advances, tier: StrongholdTier.Advances },
@@ -176,6 +176,27 @@ export function BadgesView() {
                 })}
               />
             ))}
+            <BadgeRow
+              crest={<Crest kind={CrestKind.Booster} size={20} />}
+              name={t("discord-boost.name")}
+              how={
+                <Interpolate
+                  template={t("discord-boost.how")}
+                  values={{
+                    discord: (
+                      <a
+                        href={APP.EXTERNAL.DISCORD}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2"
+                      >
+                        {t("discord-boost.server")}
+                      </a>
+                    ),
+                  }}
+                />
+              }
+            />
             <BadgeRow
               crest={<Crest kind={CrestKind.Streamer} size={20} />}
               name={t("streamer.name")}
