@@ -28,7 +28,7 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   support: "2026-12-23",
   // Move both to the day they ship: the badge counts its fifteen days from here.
   "clan-finder": "2026-12-01",
-  "players-clanless": "2026-11-30",
+  "players-clanless": "2026-12-23",
   chat: "2026-12-11",
   // The mod became mods: a catalogue and one page per mod.
   mod: "2026-12-14",
