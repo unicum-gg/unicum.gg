@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/translations";
 import { chatWebTools } from "@unicum.gg/core/chat/web";
 import { markdownPath } from "@/lib/markdown-url";
 import { TOOL_DEFS, buildApiPath } from "@/services/mcp/tools";
+import { askTools } from "./ask";
 import { shapeToolOutput } from "./shape";
 import { siteIndex } from "./site-index";
 import { apiToolInputSchema } from "./tool-input";
@@ -193,7 +194,7 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
       }),
     });
   }
-  Object.assign(tools, siteTools(once));
+  Object.assign(tools, siteTools(once), askTools());
   // Claude's own web tools, run by its provider: only on the paid models,
   // whose usage pays for each search.
   if (opts.web) Object.assign(tools, chatWebTools());

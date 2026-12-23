@@ -1,6 +1,7 @@
 import {
   convertToModelMessages,
   getToolName,
+  hasToolCall,
   isToolUIPart,
   stepCountIs,
   type ModelMessage,
@@ -11,12 +12,14 @@ import {
   type UIMessage,
 } from "ai";
 import {
+  CHAT_ASK_TOOL,
   ChatModel,
   type ChatModelChoice,
   ChatTier,
   CHAT_WEB_SEARCH_TOOL,
   CHAT_WEB_TOOLS,
   chatAnswerText,
+  parseChatQuestion,
   splitChatSuggestions,
   stripChatMarkup,
 } from "@unicum.gg/shared";
@@ -199,7 +202,9 @@ export function streamAnswer(opts: AnswerOptions): Response {
     // the budget thinking. The answers here are lookups and summaries, so it
     // is switched off, which also halves what an answer costs.
     providerOptions: { anthropic: { thinking: { type: "disabled" } } },
-    stopWhen: [stepCountIs(CHAT_MAX_STEPS), withinCredit],
+    // A question put back to the reader ends the answer: their reply is the
+    // next message, so a further step would only answer in their place.
+    stopWhen: [stepCountIs(CHAT_MAX_STEPS), withinCredit, hasToolCall(CHAT_ASK_TOOL)],
     // How the tools are taken away differs by route. Claude refuses a history
     // holding tool calls once no tool is declared, and honours `none`; the
     // free models answer `none` with a 400 ("only auto is supported") and are
@@ -307,6 +312,19 @@ export function toModelMessages(messages: ChatUIMessage[], tools: ToolSet) {
   return convertToModelMessages(history, { tools, ignoreIncompleteToolCalls: true });
 }
 
+/** An answer as the log shows it: its text, then any question it put back
+ * to the reader, which carries no text of its own. */
+function loggedAnswer(answer: ChatUIMessage): string {
+  const text = stripChatMarkup(splitChatSuggestions(chatAnswerText(answer.parts)).body).trim();
+  const asked = answer.parts
+    .filter(isToolUIPart)
+    .filter((p) => getToolName(p) === CHAT_ASK_TOOL)
+    .map((p) => parseChatQuestion(p.input))
+    .filter((q) => q !== null)
+    .map((q) => `❓ ${q.question}\n${q.options.map((o) => `- ${o}`).join("\n")}`);
+  return [text, ...asked].filter(Boolean).join("\n\n");
+}
+
 /** Post the exchange to the private log once its cost is known. */
 async function logExchange(
   opts: AnswerOptions,
@@ -328,7 +346,7 @@ async function logExchange(
       choice: opts.log.choice,
       model: settled?.model ?? opts.resolved.ids[0],
       question: opts.log.question,
-      answer: stripChatMarkup(splitChatSuggestions(chatAnswerText(answer.parts)).body).trim(),
+      answer: loggedAnswer(answer),
       tools: answer.parts.filter(isToolUIPart).map((p) => getToolName(p)),
       inputTokens: settled?.inputTokens ?? 0,
       outputTokens: settled?.outputTokens ?? 0,

@@ -1,8 +1,8 @@
 "use client";
 
 import { UserIcon } from "@phosphor-icons/react";
-import { type SourceUrlUIPart, isToolUIPart } from "ai";
-import { chatAnswerText, splitChatSuggestions } from "@unicum.gg/shared";
+import { type SourceUrlUIPart, getToolName, isToolUIPart } from "ai";
+import { CHAT_ASK_TOOL, type ChatQuestion, chatAnswerText, parseChatQuestion, splitChatSuggestions } from "@unicum.gg/shared";
 import type { ReactNode } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import APP from "@/constants/app";
@@ -11,6 +11,7 @@ import { PlayerName } from "@/components/entity/player-name";
 import { useReaderIdentity } from "@/hooks/use-reader-identity";
 import type { ChatUIMessage } from "@/services/chat/answer";
 import { ChatMarkdown } from "./markdown";
+import { ChatQuestionCard } from "./question";
 import { ChatSources } from "./sources";
 
 /** Who said it, above what was said: no bubbles, one reading column. The
@@ -63,6 +64,16 @@ export function ChatTurn({
   );
 }
 
+/** The question an answer put back to the reader, if it ended on one. */
+export function askedQuestionOf(message: ChatUIMessage): ChatQuestion | null {
+  for (const part of message.parts) {
+    if (!isToolUIPart(part) || getToolName(part) !== CHAT_ASK_TOOL) continue;
+    const question = parseChatQuestion(part.input);
+    if (question) return question;
+  }
+  return null;
+}
+
 /** A question's text. */
 export function questionOf(message: ChatUIMessage): string {
   return message.parts.map((p) => (p.type === "text" ? p.text : "")).join("\n");
@@ -74,6 +85,8 @@ export function ChatMessage({
   actions,
   editor,
   extra,
+  answered,
+  onAnswer,
 }: {
   message: ChatUIMessage;
   /** This is the answer being written right now. */
@@ -85,6 +98,10 @@ export function ChatMessage({
   /** Drawn under an answer's text, above its actions (an offer the page
    * makes, like asking a model with the web). */
   extra?: ReactNode;
+  /** The reader's reply to the question this answer put to them, if any. */
+  answered?: string;
+  /** Sends a reply to that question; absent when it cannot be answered. */
+  onAnswer?: (text: string) => void;
 }) {
   if (message.role === "user") {
     return (
@@ -95,14 +112,17 @@ export function ChatMessage({
   }
   // The sources lead the answer whatever step read them: a reader checks
   // where a figure came from before reading what it says.
-  const tools = message.parts.filter(isToolUIPart);
+  const calls = message.parts.filter(isToolUIPart);
+  // A question put back to the reader is drawn as one, not as a source.
+  const tools = calls.filter((p) => getToolName(p) !== CHAT_ASK_TOOL);
+  const asked = askedQuestionOf(message);
   const body = splitChatSuggestions(chatAnswerText(message.parts)).body;
   // While this answer is being written, something always moves: a source
   // still being read spins on its own receipt; once they are all read and
   // before the first word, the model is thinking and says so; and while it
   // writes, a cursor sits at the end of the text, so a pause mid-sentence does
   // not read as an answer that stopped.
-  const reading = tools.some((p) => p.state === "input-streaming" || p.state === "input-available");
+  const reading = calls.some((p) => p.state === "input-streaming" || p.state === "input-available");
   return (
     <ChatTurn assistant>
       <ChatSources
@@ -111,8 +131,9 @@ export function ChatMessage({
         live={live}
       />
       {body && <ChatMarkdown text={body} live={live} />}
-      {live && !reading && !body && <ThinkingLine />}
-      {!live && !body && <NoAnswerLine />}
+      {live && !reading && !body && !asked && <ThinkingLine />}
+      {asked && <ChatQuestionCard question={asked} answered={answered} onAnswer={live ? undefined : onAnswer} />}
+      {!live && !body && !asked && <NoAnswerLine />}
       {!live && extra}
       {!live && actions}
     </ChatTurn>

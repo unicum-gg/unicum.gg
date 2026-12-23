@@ -203,6 +203,8 @@ export function ChatConversation({
               key={m.id}
               message={m}
               live={busy && i === messages.length - 1}
+              answered={messages[i + 1]?.role === "user" ? questionOf(messages[i + 1]) : undefined}
+              onAnswer={!busy && i === messages.length - 1 ? send : undefined}
               editor={
                 editing === i ? (
                   <QuestionEditor
