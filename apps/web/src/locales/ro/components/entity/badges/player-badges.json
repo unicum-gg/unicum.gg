@@ -14,6 +14,6 @@
   "tournament-wins": "{count, plural, one {# victorie în turneu} few {# victorii în turneu} other {# de victorii în turneu}}",
   "watch-on-twitch": "Urmărește-l pe {name} pe Twitch",
   "watch-on-twitch-viewers": "Urmărește-l pe {name} pe Twitch · {viewers} spectatori",
-  "server-booster": "Booster pentru server",
+  "server-booster": "boost Discord",
   "server-booster-hint": "Oferă boost serverului Discord {name}"
 }

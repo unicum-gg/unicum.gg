@@ -7,6 +7,11 @@
     "how": "Een plaats bij de beste {rank} in {board}. Wordt gedragen zolang de clan die plaats behoudt en verdwijnt zodra dat niet meer zo is."
   },
   "clan-overflow": "Een clan die meer dan drie plaatsen vasthoudt, vouwt de rest samen in een {plus}-badge, met de beste eerst, zodat de tag leesbaar blijft. Als je erover beweegt, worden hun namen getoond.",
+  "discord-boost": {
+    "name": "Discord-boost",
+    "server": "onze Discord-server",
+    "how": "Door {discord} te boosten met een Discord-account dat aan het profiel is gekoppeld. Alleen op het profiel zichtbaar zolang de boost draait, en verdwenen wanneer de boost stopt."
+  },
   "featured-tournament-winner": {
     "name": "Winnaar van een Uitgelicht toernooi",
     "how": "Hetzelfde, maar gewonnen tijdens een evenement dat Wargaming als Uitgelicht aanmerkt. Goud in plaats van staal, precies zoals aan de spelerskant."

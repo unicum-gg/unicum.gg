@@ -7,6 +7,11 @@
     "how": "Umiestnenie medzi {rank} najlepšími v rebríčku {board}. Odznak zostáva, kým si klan drží dané miesto, a stratí ho, keď o toto miesto príde."
   },
   "clan-overflow": "Klan z več kot tremi mesti preostanek združi v značko {plus}, najprej najboljša mesta, da oznaka ostane berljiva. Ko se s kazalcem pomaknete nanjo, se prikažejo njihova imena.",
+  "discord-boost": {
+    "name": "Discord ojačitev",
+    "server": "náš server na Discorde",
+    "how": "Okrepitev {discord} pomocou účtu Discord, ktorý je povezano s profilom. Zobrazuje sa iba na profile, kým okrepitev deluje, a zmizne, keď sa zastaví."
+  },
   "featured-tournament-winner": {
     "name": "Víťaz významného turnaja",
     "how": "Rovnaký odznak za víťazstvo na podujatí, ktoré Wargaming označil ako významné. Je zlatý namiesto oceľového, presne ako pri hráčoch."

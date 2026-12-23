@@ -7,6 +7,11 @@
     "how": "Helyezés az első {rank} között ezen a ranglistán: {board}. Addig marad meg, amíg a klán tartja a helyezést, és elveszik, amikor már nem."
   },
   "clan-overflow": "A háromnál több helyet tartó klán a többit egy {plus} jelvénybe vonja össze, a legjobbal kezdve, így a címke olvasható marad. Rámutatva megjelennek a nevek.",
+  "discord-boost": {
+    "name": "Discord-kiemelés",
+    "server": "Discord-szerverünk",
+    "how": "Boostolás {discord} részére a profilhoz összekapcsolt Discord-fiókkal. Csak a profilon viselhető, amíg a boost fut, és a megállók bekövetkezésekor eltűnik."
+  },
   "featured-tournament-winner": {
     "name": "Kiemelt verseny: Győztes",
     "how": "Ugyanez, egy olyan eseményen megszerezve, amelyet a Wargaming Kiemelt verseny megjelöléssel lát el. Acél helyett aranyszínű, pontosan úgy, mint a játékosoknál."

@@ -1,7 +1,7 @@
 {
   "title": "Već imate Discord Nitro?",
   "intro": "Nitro dolazi s dva pojačanja servera. Ako ih dodijelite našem Discordu, ne košta vas ništa više, a zajednica dobija nešto zauzvrat.",
-  "crest": "Grb pored vašeg nadimka na vašem profilu na stranici {name}, dok pojačanje radi.",
+  "crest": "Grb pojačanja pored vašeg nadimka na vašem profilu {name}, dok pojačanje radi.",
   "crest-link": "Pojavljuje se kada je vaš Discord račun povezan s vašim profilom.",
   "tag": "Nakon tri pojačanja, oznaka {name} koju svaki član može nositi pored svog imena na svakom Discord serveru.",
   "note": "Pojačanje plaća Discordu, a ne stranici {name}. Ako namjeravate finansirati stranicu, podrška navedena iznad je ono što je održava u radu.",

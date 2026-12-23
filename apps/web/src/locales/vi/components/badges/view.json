@@ -7,6 +7,11 @@
     "how": "Một vị trí trong top {rank} của {board}. Được giữ khi Clan vẫn giữ vị trí đó và bị mất khi không còn giữ được."
   },
   "clan-overflow": "Clan giữ hơn ba vị trí sẽ gộp phần còn lại vào một huy hiệu {plus}, theo thứ tự tốt nhất trước, để thẻ vẫn dễ đọc. Di chuột lên đó sẽ hiển thị tên các vị trí.",
+  "discord-boost": {
+    "name": "Boost Discord",
+    "server": "máy chủ Discord của chúng tôi",
+    "how": "Tăng cường {discord} bằng tài khoản Discord đã liên kết với hồ sơ. Chỉ hiển thị trên hồ sơ trong thời gian lượt chạy diễn ra và biến mất khi lượt chạy chạm mốc dừng."
+  },
   "featured-tournament-winner": {
     "name": "Người chiến thắng Giải đấu nổi bật",
     "how": "Tương tự, nhưng chiến thắng tại một sự kiện được Wargaming đánh dấu là Nổi bật. Màu vàng thay vì thép, chính xác như ở phía người chơi."

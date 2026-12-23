@@ -14,6 +14,6 @@
   "tournament-wins": "{count, plural, other {#回のトーナメント勝利}}",
   "watch-on-twitch": "Twitchで{name}を見る",
   "watch-on-twitch-viewers": "Twitchで{name}を見る · 視聴者{viewers}人",
-  "server-booster": "サーバーブースター",
+  "server-booster": "Discordブースト",
   "server-booster-hint": "{name} Discordサーバーをブーストします"
 }

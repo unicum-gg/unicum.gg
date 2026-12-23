@@ -7,6 +7,11 @@
     "how": "{board} tablosunda ilk {rank} içindeki bir yer. Klan o yeri koruduğu sürece tutulur, koruyamadığında kaybedilir."
   },
   "clan-overflow": "Üçten fazla yer tutan bir klan, etiket okunabilir kalsın diye geri kalanı en iyiden başlayarak bir {plus} rozetinde toplar. Üzerine gelindiğinde adları gösterilir.",
+  "discord-boost": {
+    "name": "Discord takviyesi",
+    "server": "Discord sunucumuz",
+    "how": "Profiline bağlı bir Discord hesabıyla {discord} takviye edilir. Yalnızca profilde, takviye çalıştığı sürece görünür ve takviye durakladığında kaldırılır."
+  },
   "featured-tournament-winner": {
     "name": "Öne çıkan turnuva kazananı",
     "how": "Aynısı, Wargaming’in öne çıkan olarak işaretlediği bir etkinlikte kazanılmıştır. Oyuncu tarafında olduğu gibi çelik yerine altın."

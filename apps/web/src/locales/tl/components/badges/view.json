@@ -7,6 +7,11 @@
     "how": "Isang lugar sa pinakamahusay na {rank} ng {board}. Nanatili ito habang hawak ng klano ang lugar, at nawawala kapag hindi na."
   },
   "clan-overflow": "Kapag ang isang klano ay may hawak na higit sa tatlong lugar, isinasama ang iba pa sa isang insignia na {plus}, mula sa pinakamahusay pababa, para manatiling madaling basahin ang tag. Kapag itinapat dito ang pointer, ipinapakita ang mga pangalan nila.",
+  "discord-boost": {
+    "name": "boost sa Discord",
+    "server": "aming Discord server",
+    "how": "Pagbo-boost sa {discord} gamit ang Discord account na naka-link sa profile. Nakalagay lamang sa profile sa buong takbo ng boost, at nawawala kapag dumating ang mga hinto nito."
+  },
   "featured-tournament-winner": {
     "name": "Itinatampok na nagwagi sa torneo",
     "how": "Pareho ito, ngunit napanalunan sa isang kaganapang itinampok ng Wargaming. Ginto sa halip na bakal, eksaktong katulad sa panig ng manlalaro."

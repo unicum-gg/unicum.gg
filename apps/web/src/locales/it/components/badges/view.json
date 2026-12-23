@@ -7,6 +7,11 @@
     "how": "Un posto tra i primi {rank} della classifica {board}. Lo stemma resta finché il clan mantiene la posizione e viene perso quando non la mantiene più."
   },
   "clan-overflow": "Un clan che occupa più di tre posti trascina il resto in un distintivo {plus}, prima i migliori, così il tag rimane leggibile. Passandoci sopra, ne mostra i nomi.",
+  "discord-boost": {
+    "name": "Boost di Discord",
+    "server": "il nostro server Discord",
+    "how": "Potenziamento di {discord} tramite un account Discord collegato al profilo. Visibile solo sul profilo per tutto il tempo in cui funziona il potenziamento, e rimosso quando si interrompe."
+  },
   "featured-tournament-winner": {
     "name": "Vincitore di un torneo in evidenza",
     "how": "Lo stesso riconoscimento, ottenuto in un evento che Wargaming segnala come in evidenza. Oro anziché acciaio, esattamente come per i giocatori."

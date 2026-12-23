@@ -7,6 +7,11 @@
     "how": "Ein Platz unter den besten {rank} auf der Rangliste {board}. Bleibt erhalten, solange der Clan diesen Platz belegt, und geht verloren, sobald das nicht mehr der Fall ist."
   },
   "clan-overflow": "Ein Clan, der mehr als drei Plätze hält, fasst den Rest in einem {plus}-Abzeichen zusammen, zuerst den besten, damit der Tag lesbar bleibt. Beim Darüberfahren werden die Namen angezeigt.",
+  "discord-boost": {
+    "name": "Discord-Boost",
+    "server": "unser Discord-Server",
+    "how": "Boost von {discord} mit einem mit dem Profil verknüpften Discord-Konto. Nur im Profil sichtbar, solange der Boost in Betrieb ist, und verschwunden, wenn er stoppt."
+  },
   "featured-tournament-winner": {
     "name": "Ausgewähltes Turnier: Gewinner",
     "how": "Dasselbe, aber bei einem Event gewonnen, das Wargaming als hervorgehoben kennzeichnet. Gold statt Stahl, genau wie bei den Spielern."

@@ -14,6 +14,6 @@
   "tournament-wins": "{count, plural, one {# टूर्नामेंट जीत} other {# टूर्नामेंट जीतें}}",
   "watch-on-twitch": "Twitch पर {name} देखें",
   "watch-on-twitch-viewers": "Twitch पर {name} देखें · {viewers} दर्शक",
-  "server-booster": "सर्वर बूस्टर",
+  "server-booster": "Discord बूस्ट",
   "server-booster-hint": "{name} Discord सर्वर को बूस्ट करता है"
 }

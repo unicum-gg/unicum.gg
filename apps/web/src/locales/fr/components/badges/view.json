@@ -7,6 +7,11 @@
     "how": "Une place parmi les {rank} premiers du classement {board}. Conservé tant que le clan occupe cette place, puis perdu dès que ce n’est plus le cas."
   },
   "clan-overflow": "Un clan qui maintient plus de trois places regroupe le reste dans un insigne {plus}, du meilleur au moins bon, pour que le tag reste lisible. Le survol affiche leurs noms.",
+  "discord-boost": {
+    "name": "Boost Discord",
+    "server": "notre serveur Discord",
+    "how": "Boost de {discord} avec un compte Discord lié au profil. Affiché uniquement sur le profil, pendant toute la durée du boost, puis supprimé à son arrêt."
+  },
   "featured-tournament-winner": {
     "name": "Vainqueur d’un tournoi mis à l’honneur",
     "how": "Le même écusson, remporté lors d’un événement désigné comme vedette par Wargaming. En or plutôt qu’en acier, exactement comme pour les joueurs."

@@ -14,6 +14,6 @@
   "tournament-wins": "{count, plural, one {# перамога ў турніры} few {# перамогі ў турніры} many {# перамог у турніры} other {# перамогі ў турніры}}",
   "watch-on-twitch": "Глядзець {name} на Twitch",
   "watch-on-twitch-viewers": "Глядзець {name} на Twitch · гледачоў: {viewers}",
-  "server-booster": "Буст сервера",
+  "server-booster": "Discord-буст",
   "server-booster-hint": "Дае бусты серверу Discord з назвай {name}"
 }

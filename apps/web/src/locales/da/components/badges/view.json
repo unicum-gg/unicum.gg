@@ -7,6 +7,11 @@
     "how": "En placering i top {rank} på {board}. Beholdes, så længe klanen har placeringen, og mistes, når den ikke længere har den."
   },
   "clan-overflow": "En klan, der har mere end tre placeringer, samler resten i et {plus}-mærke, med den bedste først, så mærket forbliver læseligt. Når du holder markøren over det, vises deres navne.",
+  "discord-boost": {
+    "name": "Discord-boost",
+    "server": "vores Discord-server",
+    "how": "Boost af {discord} med en Discord-konto, der er tilknyttet profilen. Vises kun på profilen, så længe boostet kører, og forsvinder, når det stopper."
+  },
   "featured-tournament-winner": {
     "name": "Fremhævet turneringsvinder",
     "how": "Det samme, vundet ved et arrangement, Wargaming har fremhævet. Guld i stedet for stål, præcis som på spillersiden."

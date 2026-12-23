@@ -1,7 +1,7 @@
 {
   "title": "Zaten Discord Nitro’da mısınız?",
   "intro": "Nitro iki sunucu takviyesiyle gelir. Bunları Discord’umuza eklemenin size hiçbir ek maliyeti olmaz ve topluluk bundan bir şey kazanır.",
-  "crest": "Takviyeniz devam ettiği sürece, {name} profilinizde takma adınızın yanında bir takviye arması bulunur.",
+  "crest": "{name} profilinizde, takviye çalıştığı sürece takma adınızın yanında görünen bir takviye arması.",
   "crest-link": "Discord hesabınız profilinize bağlantılı olduğunda görünür.",
   "tag": "Üç takviyeden sonra, her üyenin her Discord sunucusunda adının yanında takabileceği bir {name} etiketi bulunur.",
   "note": "Bir takviye, {name} yerine Discord’a ödeme yapar. Amacınız siteyi finanse etmekse, siteyi çalışır durumda tutan şey yukarıdaki destektir.",

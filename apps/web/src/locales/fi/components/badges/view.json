@@ -7,6 +7,11 @@
     "how": "Sijoitus {board}-taulun parhaiden {rank} joukossa. Pysyy käytössä niin kauan kuin klaani pitää sijoituksen ja menetetään, kun se ei enää pidä sitä."
   },
   "clan-overflow": "Jos klaanilla on yli kolme sijoitusta, loput kootaan {plus}-merkkiin parhaasta alkaen, jotta tunniste pysyy luettavana. Sen päällä pitäminen näyttää niiden nimet.",
+  "discord-boost": {
+    "name": "Discord-tehostus",
+    "server": "Discord-palvelimemme",
+    "how": "Kohteen {discord} boosti Discord-tilillä, joka on linkitetty profiiliin. Näkyy vain profiilissa niin kauan kuin boostin ajot kestävät ja poistuu pysäytysten alkaessa."
+  },
   "featured-tournament-winner": {
     "name": "Esittelyssä olevan turnauksen voittaja",
     "how": "Sama kuin edellä, mutta voitettu tapahtumassa, jonka Wargaming on merkinnyt esittelyyn. Teräksen sijaan kultaa, täsmälleen kuten pelaajan puolella."

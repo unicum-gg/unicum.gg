@@ -7,6 +7,11 @@
     "how": "Umístění mezi prvními {rank} v žebříčku {board}. Klan má odznak, dokud si umístění drží, a ztratí ho, jakmile o něj přijde."
   },
   "clan-overflow": "Klan, který drží více než tři umístění, sbalí zbytek do odznaku {plus}, od nejlepšího po nejhorší, aby značka zůstala čitelná. Po najetí kurzorem se zobrazí jejich názvy.",
+  "discord-boost": {
+    "name": "boost Discordu",
+    "server": "náš server Discordu",
+    "how": "Boostování {discord} pomocí účtu Discordu, přičemž je propojeno s profilem. Zobrazuje se pouze na profilu po dobu provozu boostu a po zastavení provozu zmizí."
+  },
   "featured-tournament-winner": {
     "name": "Zvýrazněný turnaj: Vítěz",
     "how": "Totéž, ale získané na akci, kterou Wargaming označil štítkem Hlavní. Odznak je zlatý, nikoli ocelový, přesně jako u hráčů."

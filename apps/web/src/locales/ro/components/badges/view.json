@@ -7,6 +7,11 @@
     "how": "Un loc în top {rank} al clasamentului {board}. Este păstrat cât timp clanul ocupă locul și pierdut când nu îl mai ocupă."
   },
   "clan-overflow": "Un clan care menține mai mult de trei locuri pliază restul într-o insignă {plus}, începând cu cel mai bun, astfel încât eticheta să rămână lizibilă. La trecerea cursorului peste ea, sunt afișate numele lor.",
+  "discord-boost": {
+    "name": "boost Discord",
+    "server": "serverul nostru Discord",
+    "how": "Boost pentru {discord} folosind un cont Discord asociat profilului. Se afișează doar pe profil, cât timp boost funcționează, și dispare când se oprește."
+  },
   "featured-tournament-winner": {
     "name": "Câștigător al turneului recomandat",
     "how": "La fel, câștigată la un eveniment marcat de Wargaming ca recomandat. Aur în loc de oțel, exact ca în secțiunea jucătorului."

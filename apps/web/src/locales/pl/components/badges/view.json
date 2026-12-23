@@ -7,6 +7,11 @@
     "how": "Zajęcie {rank}. miejsca w rankingu {board}. Emblemat jest wyświetlany, dopóki klan utrzymuje to miejsce, i znika po jego utracie."
   },
   "clan-overflow": "Klan, który ma więcej niż trzy miejsca, składa resztę w odznakę {plus}, od najlepszej począwszy, aby oznaczenie pozostało czytelne. Najechanie na nią pokazuje ich nazwy.",
+  "discord-boost": {
+    "name": "Boost Discorda",
+    "server": "nasz serwer Discorda",
+    "how": "Wzmocnienie {discord} za pomocą konta Discord powiązanego z profilem. Widoczne tylko na profilu, dopóki wzmocnienie działa, i znika, gdy się kończy."
+  },
   "featured-tournament-winner": {
     "name": "Wyróżniony turniej: zwycięzca",
     "how": "Taka sama odznaka, lecz zdobywana podczas wydarzenia oznaczonego przez Wargaming jako Wyróżnione. Złota zamiast stalowej, dokładnie tak jak w przypadku graczy."

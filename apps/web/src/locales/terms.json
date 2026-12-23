@@ -1070,7 +1070,8 @@
     "marked": "موسوم",
     "older": "أقدم",
     "reading": "القراءة",
-    "ever": "على الإطلاق"
+    "ever": "على الإطلاق",
+    "Discord boost": "تعزيز Discord"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2144,7 +2145,8 @@
     "marked": "адзначаны",
     "older": "старэйшы",
     "reading": "чытанне",
-    "ever": "калі-небудзь"
+    "ever": "калі-небудзь",
+    "Discord boost": "Discord-буст"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3439,7 +3441,8 @@
     "marked": "отбелязано",
     "older": "по-стар",
     "reading": "четене",
-    "ever": "някога"
+    "ever": "някога",
+    "Discord boost": "Подсилване в Discord"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4521,7 +4524,8 @@
     "marked": "označeno",
     "older": "starije",
     "reading": "čitanje",
-    "ever": "ikad"
+    "ever": "ikad",
+    "Discord boost": "Pojačanje na Discordu"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5828,7 +5832,8 @@
     "marked": "označený",
     "older": "starší",
     "reading": "čtení",
-    "ever": "někdy"
+    "ever": "někdy",
+    "Discord boost": "boost Discordu"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7141,7 +7146,8 @@
     "marked": "markeret",
     "older": "ældre",
     "reading": "læser",
-    "ever": "nogensinde"
+    "ever": "nogensinde",
+    "Discord boost": "Discord-boost"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8447,7 +8453,8 @@
     "marked": "markiert",
     "older": "älter",
     "reading": "Lesen",
-    "ever": "je"
+    "ever": "je",
+    "Discord boost": "Discord-Boost"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9759,7 +9766,8 @@
     "marked": "με σήμα",
     "older": "παλαιότερο",
     "reading": "ανάγνωση",
-    "ever": "ποτέ"
+    "ever": "ποτέ",
+    "Discord boost": "Ενίσχυση Discord"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11052,7 +11060,8 @@
     "marked": "marcado",
     "older": "más antiguo",
     "reading": "lectura",
-    "ever": "alguna vez"
+    "ever": "alguna vez",
+    "Discord boost": "impulso de Discord"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12369,7 +12378,8 @@
     "marked": "merkitty",
     "older": "vanhempi",
     "reading": "lukeminen",
-    "ever": "koskaan"
+    "ever": "koskaan",
+    "Discord boost": "Discord-tehostus"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13664,7 +13674,8 @@
     "marked": "marqué",
     "older": "plus ancien",
     "reading": "lecture",
-    "ever": "jamais"
+    "ever": "jamais",
+    "Discord boost": "boost Discord"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14739,7 +14750,8 @@
     "marked": "चिह्नित",
     "older": "पुराना",
     "reading": "पढ़ना",
-    "ever": "अब तक"
+    "ever": "अब तक",
+    "Discord boost": "Discord बूस्ट"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16049,7 +16061,8 @@
     "marked": "označeno",
     "older": "stariji",
     "reading": "čitanje",
-    "ever": "ikad"
+    "ever": "ikad",
+    "Discord boost": "Discord pojačanje"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17361,7 +17374,8 @@
     "marked": "megjelölve",
     "older": "régebbi",
     "reading": "olvasás",
-    "ever": "valaha"
+    "ever": "valaha",
+    "Discord boost": "Discord-kiemelés"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18669,7 +18683,8 @@
     "marked": "contrassegnato",
     "older": "più vecchio",
     "reading": "lettura",
-    "ever": "mai"
+    "ever": "mai",
+    "Discord boost": "Boost di Discord"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19984,7 +19999,8 @@
     "marked": "マーク達成済み",
     "older": "以前の",
     "reading": "読み込み",
-    "ever": "これまで"
+    "ever": "これまで",
+    "Discord boost": "Discordブースト"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21059,7 +21075,8 @@
     "marked": "белгіленген",
     "older": "ескі",
     "reading": "оқу",
-    "ever": "бұрын-соңды"
+    "ever": "бұрын-соңды",
+    "Discord boost": "Discord бусті"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22378,7 +22395,8 @@
     "marked": "숙련도 달성",
     "older": "이전",
     "reading": "읽기",
-    "ever": "역대"
+    "ever": "역대",
+    "Discord boost": "Discord 부스트"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23693,7 +23711,8 @@
     "marked": "pažymėta",
     "older": "senesni",
     "reading": "skaitymas",
-    "ever": "kada nors"
+    "ever": "kada nors",
+    "Discord boost": "Discord stiprinimas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24995,7 +25014,8 @@
     "marked": "atzīmēts",
     "older": "vecāks",
     "reading": "lasīšana",
-    "ever": "jebkad"
+    "ever": "jebkad",
+    "Discord boost": "Discord uzlabojums"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26312,7 +26332,8 @@
     "marked": "gemarkeerd",
     "older": "ouder",
     "reading": "lezen",
-    "ever": "ooit"
+    "ever": "ooit",
+    "Discord boost": "Discord-boost"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27620,7 +27641,8 @@
     "marked": "merket",
     "older": "eldre",
     "reading": "lesing",
-    "ever": "noensinne"
+    "ever": "noensinne",
+    "Discord boost": "Discord-boost"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28925,7 +28947,8 @@
     "marked": "oznaczony",
     "older": "starszy",
     "reading": "czytanie",
-    "ever": "kiedykolwiek"
+    "ever": "kiedykolwiek",
+    "Discord boost": "Boost Discorda"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30223,7 +30246,8 @@
     "marked": "marcado",
     "older": "mais antigos",
     "reading": "leitura",
-    "ever": "alguma vez"
+    "ever": "alguma vez",
+    "Discord boost": "Impulsionamento do Discord"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31522,7 +31546,8 @@
     "marked": "marcat",
     "older": "mai vechi",
     "reading": "citire",
-    "ever": "vreodată"
+    "ever": "vreodată",
+    "Discord boost": "boost Discord"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32809,7 +32834,8 @@
     "marked": "отмечен",
     "older": "старше",
     "reading": "чтение",
-    "ever": "когда-либо"
+    "ever": "когда-либо",
+    "Discord boost": "буст Discord"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33887,7 +33913,8 @@
     "marked": "označeno",
     "older": "starejši",
     "reading": "branje",
-    "ever": "kdajkoli"
+    "ever": "kdajkoli",
+    "Discord boost": "Discord ojačitev"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35199,7 +35226,8 @@
     "marked": "означено",
     "older": "старији",
     "reading": "čitanje",
-    "ever": "ikad"
+    "ever": "ikad",
+    "Discord boost": "Discord pojačanje"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36517,7 +36545,8 @@
     "marked": "märkt",
     "older": "äldre",
     "reading": "läsning",
-    "ever": "någonsin"
+    "ever": "någonsin",
+    "Discord boost": "Discord-boost"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -37830,7 +37859,8 @@
     "marked": "ติดเครื่องหมายแล้ว",
     "older": "เก่ากว่า",
     "reading": "การอ่าน",
-    "ever": "เคย"
+    "ever": "เคย",
+    "Discord boost": "บูสต์ Discord"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38906,7 +38936,8 @@
     "marked": "namarkahan",
     "older": "mas luma",
     "reading": "pagbabasa",
-    "ever": "kailanman"
+    "ever": "kailanman",
+    "Discord boost": "boost sa Discord"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40216,7 +40247,8 @@
     "marked": "işaretli",
     "older": "eski",
     "reading": "okuma",
-    "ever": "şimdiye kadar"
+    "ever": "şimdiye kadar",
+    "Discord boost": "Discord takviyesi"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41518,7 +41550,8 @@
     "marked": "відзначено",
     "older": "старіші",
     "reading": "читання",
-    "ever": "коли-небудь"
+    "ever": "коли-небудь",
+    "Discord boost": "буст Discord"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -42809,7 +42842,8 @@
     "marked": "được đánh dấu",
     "older": "cũ hơn",
     "reading": "đọc",
-    "ever": "từng"
+    "ever": "từng",
+    "Discord boost": "Boost Discord"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44122,6 +44156,7 @@
     "marked": "已标记",
     "older": "较旧",
     "reading": "读取",
-    "ever": "曾经"
+    "ever": "曾经",
+    "Discord boost": "Discord 加成"
   }
 }

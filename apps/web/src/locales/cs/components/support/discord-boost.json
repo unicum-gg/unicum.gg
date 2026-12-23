@@ -1,7 +1,7 @@
 {
   "title": "Už máte Discord Nitro?",
   "intro": "Nitro obsahuje dva boosty serveru. Přidat je na náš Discord vás nic navíc nestojí a komunita za to něco získá.",
-  "crest": "Znak boostera vedle vaší přezdívky na profilu {name}, po dobu, kdy boost probíhá.",
+  "crest": "A znak boostu vedle vaší přezdívky na profilu {name}, po dobu provozu boostu.",
   "crest-link": "Zobrazuje se po propojení vašeho účtu Discord s profilem.",
   "tag": "Při třech boostech se na každém Discord serveru vedle jména každého člena zobrazuje štítek {name}, který může nosit.",
   "note": "Boost platí Discordu, ne {name}. Pokud chcete financovat web, výše uvedená podpora je to, co ho udržuje v provozu.",

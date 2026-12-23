@@ -14,6 +14,6 @@
   "tournament-wins": "{count, plural, one {# turnyro pergalė} few {# turnyro pergalės} other {# turnyro pergalės}}",
   "watch-on-twitch": "Žiūrėti {name} per Twitch",
   "watch-on-twitch-viewers": "Žiūrėti {name} per Twitch · žiūrovų: {viewers}",
-  "server-booster": "Serverio stiprintojas",
+  "server-booster": "Discord stiprinimas",
   "server-booster-hint": "Stiprina {name} Discord serverį"
 }

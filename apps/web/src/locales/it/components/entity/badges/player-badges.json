@@ -14,6 +14,6 @@
   "tournament-wins": "{count, plural, one {# vittoria al torneo} other {# vittorie al torneo}}",
   "watch-on-twitch": "Guarda {name} su Twitch",
   "watch-on-twitch-viewers": "Guarda {name} su Twitch · {viewers} spettatori",
-  "server-booster": "Potenziamento del server",
+  "server-booster": "Boost di Discord",
   "server-booster-hint": "Potenzia il server Discord di {name}"
 }

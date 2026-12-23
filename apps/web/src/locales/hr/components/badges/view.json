@@ -7,6 +7,11 @@
     "how": "Mjesto među prvih {rank} na ljestvici {board}. Zadržava se dok klan drži to mjesto, a gubi kada ga više ne drži."
   },
   "clan-overflow": "Klan koji drži više od tri mjesta ostatak sažima u značku {plus}, počevši od najboljeg, kako bi oznaka ostala čitljiva. Prelaskom pokazivača preko nje prikazuju se njihova imena.",
+  "discord-boost": {
+    "name": "Discord pojačanje",
+    "server": "naš Discord poslužitelj",
+    "how": "Pojačanje {discord} putem Discord računa povezanog s profilom. Vidljivo je samo na profilu dok pojačanje radi i nestaje kad se zaustavi."
+  },
   "featured-tournament-winner": {
     "name": "Istaknuti pobjednik turnira",
     "how": "Isto kao prethodno, osvojeno na događaju koji je Wargaming označio kao istaknuti. Zlato umjesto čelika, točno kao na strani igrača."

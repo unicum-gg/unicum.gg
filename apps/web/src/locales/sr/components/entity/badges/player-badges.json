@@ -14,6 +14,6 @@
   "tournament-wins": "{count, plural, one {# победа na turniru} few {# pobede na turniru} other {# pobede na turniru}}",
   "watch-on-twitch": "Гледај {name} на Twitch-у",
   "watch-on-twitch-viewers": "Гледај {name} на Twitch-у · {viewers} гледалаца",
-  "server-booster": "Booster servera",
+  "server-booster": "Discord pojačanje",
   "server-booster-hint": "Boostuje Discord сервер {name}"
 }

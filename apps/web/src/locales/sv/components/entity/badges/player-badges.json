@@ -14,6 +14,6 @@
   "tournament-wins": "{count, plural, one {# seger i turnering} other {# segrar i turneringar}}",
   "watch-on-twitch": "Titta på {name} på Twitch",
   "watch-on-twitch-viewers": "Titta på {name} på Twitch · {viewers} tittare",
-  "server-booster": "Serverboost",
+  "server-booster": "Discord-boost",
   "server-booster-hint": "Boostar Discord-servern för {name}"
 }

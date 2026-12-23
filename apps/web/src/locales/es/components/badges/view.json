@@ -7,6 +7,11 @@
     "how": "Un puesto entre los {rank} primeros en la tabla {board}. Se conserva mientras el clan mantenga ese puesto y se pierde cuando deja de ocuparlo."
   },
   "clan-overflow": "Un clan que lleva más de tres posiciones agrupa el resto en una insignia de {plus}, primero la mejor, para que la etiqueta permanezca legible. Al pasar el cursor sobre ella aparecen sus nombres.",
+  "discord-boost": {
+    "name": "Impulso de Discord",
+    "server": "nuestro servidor de Discord",
+    "how": "Impulso a {discord} con una cuenta de Discord vinculada al perfil. Se muestra únicamente en el perfil durante las partidas del impulso y desaparece al producirse las paradas."
+  },
   "featured-tournament-winner": {
     "name": "Ganador del Torneo destacado",
     "how": "Lo mismo, pero obtenido en un evento que Wargaming destaca como especial. Es de oro en lugar de acero, exactamente igual que para los jugadores."

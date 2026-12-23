@@ -7,6 +7,11 @@
     "how": "Vieta {board} labāko {rank} vidū. To saglabā, kamēr klans šo vietu ieņem, un zaudē, kad vairs neieņem."
   },
   "clan-overflow": "Klans, kas tur vairāk nekā trīs vietas, pārējo apvieno {plus} nozīmītē, sākot ar labāko, lai tags paliktu salasāms. Novietojot kursoru uz tās, tiek parādīti to nosaukumi.",
+  "discord-boost": {
+    "name": "Discord uzlabojums",
+    "server": "mūsu Discord serveris",
+    "how": "{discord} pastiprināšana ar Discord kontu, kas saistīts ar profilu. Redzama tikai profilā, kamēr darbojas pastiprinājums, un pazūd, kad tas pieturas."
+  },
   "featured-tournament-winner": {
     "name": "Izceltā turnīra uzvarētājs",
     "how": "Tas pats, tikai uzvara gūta pasākumā, ko Wargaming atzīmējis kā izceltu. Tērauda vietā zelts, tieši tāpat kā spēlētāja pusē."

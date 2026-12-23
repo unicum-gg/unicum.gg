@@ -7,6 +7,11 @@
     "how": "Vieta tarp {rank} geriausiųjų lentelėje „{board}“. Išlieka, kol klanas išlaiko šią vietą, ir prarandama, kai jos nebeišlaiko."
   },
   "clan-overflow": "Jei klanas užima daugiau nei tris vietas, likusi dalis sutraukiama į {plus} ženklelį, pirmiausia rodant geriausius rezultatus, kad žyma išliktų įskaitoma. Užvedus pelės žymeklį ant jo, rodomi jų vardai.",
+  "discord-boost": {
+    "name": "Discord stiprinimas",
+    "server": "mūsų Discord serveris",
+    "how": "{discord} stiprinimas naudojant su profiliu susietą Discord paskyrą. Rodomas tik profilyje, kol veikia stiprinimas, o jam sustojus pašalinamas."
+  },
   "featured-tournament-winner": {
     "name": "Iškeltas turnyro nugalėtojas",
     "how": "Tas pats ženklelis, laimėtas įvykyje, kurį Wargaming pažymėjo kaip iškeltą. Plieną pakeičia auksas, tiksliai kaip žaidėjo pusėje."
