@@ -1,11 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { PuzzlePieceIcon } from "@phosphor-icons/react";
 import type { PlayerTankMarkPoint } from "@unicum.gg/shared";
-import Link from "@/components/link";
 import { MountOnVisible } from "@/components/mount-on-visible";
-import ROUTES from "@/constants/routes";
+import { ModInvite } from "./mod-invite";
 import { useTranslation } from "@/hooks/use-translation";
 import { styles } from "@/lib/styles";
 
@@ -40,27 +38,16 @@ export function TankMarkProgress({ points }: { points: PlayerTankMarkPoint[] }) 
       <MountOnVisible placeholder={<div className="h-56 w-full" />}>
         <MarkHistoryChart points={points} percent={percent} />
       </MountOnVisible>
-      {percent ? null : (
-        <p
-          className={`mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ${styles.mutedText}`}
-        >
-          {/* A player who runs the mod but was read once has nothing to
-              install: the curve simply starts at the next reading. */}
-          {percentReadings > 0 ? (
-            t("percent-pending")
-          ) : (
-            <>
-              <span>{t("marks-only")}</span>
-              <Link
-                href={ROUTES.MODS}
-                className="inline-flex items-center gap-1 font-medium text-fd-primary hover:underline"
-              >
-                <PuzzlePieceIcon weight="fill" className="size-3" />
-                {t("get-the-mod")}
-              </Link>
-            </>
-          )}
+      {/* A player who runs the mod but was read once has nothing to
+          install: the curve simply starts at the next reading. */}
+      {percent ? null : percentReadings > 0 ? (
+        <p className={`mt-1.5 text-xs ${styles.mutedText}`}>
+          {t("percent-pending")}
         </p>
+      ) : (
+        <div className="mt-2">
+          <ModInvite blurb={t("marks-only")} cta={t("get-the-mod")} />
+        </div>
       )}
     </div>
   );
