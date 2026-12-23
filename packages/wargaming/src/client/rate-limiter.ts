@@ -128,10 +128,15 @@ export const DEFAULT_WG_RPS: RegionRps = {
   [Region.NA]: 8,
   [Region.ASIA]: 8,
   // Measured 2026-10-13 and deliberately the lowest of the five: 15/15 clean
-  // at 0.5 rps, 6 of 30 on a sustained 3, so roughly 1 rps PER SOURCE IP. That
-  // is a property of the credentials this realm is reached with rather than of
-  // the host, which very probably allows a great deal more. It stays at what
-  // was actually proved. Per-IP like the others, so lanes multiply it.
+  // at 0.5 rps, 6 of 30 on a sustained 3, so roughly 1 rps. That is a property
+  // of the credentials this realm is reached with rather than of the host,
+  // which very probably allows a great deal more. It stays at what was actually
+  // proved. NOT per-IP, unlike the others: the ceiling is the shared key's, so
+  // this is the whole realm's budget and the lanes divide it rather than
+  // multiplying it (`CREDENTIAL_WIDE_API_REGIONS`). What one address really
+  // gets accepted moves with the hour in Beijing: 7 of 25 paced calls on a
+  // 2026-12-21 evening against 10 of 10 on a 2026-12-02 morning, so the 1 here
+  // is what we may OFFER and about a third of it is what comes back.
   [Region.CN]: 1,
   // Lesta blocks `application_id=demo` outright, so unlike China not even a
   // shared-key probe is possible: this is a placeholder for a realm we have no
@@ -217,6 +222,46 @@ const HOST_WIDE_POOLS: ReadonlySet<RateLimiterKind> = new Set([
 ]);
 
 /**
+ * The realms whose DOCUMENTED-API ceiling belongs to the `application_id`
+ * rather than to each source IP.
+ *
+ * It is measured, not assumed, and it is the opposite of what holds everywhere
+ * else: the other realms are capped by the G-Core WAF, which bans by address,
+ * so a second whitelisted IP there really is a second budget. China is reached
+ * with a key shared with everybody, and on 2026-12-13 it answered
+ * `REQUEST_LIMIT_EXCEEDED` with **`field: application_id`** on `account/info`,
+ * on the achievements batch and on `tanks/stats` alike, within minutes of a
+ * sweep starting, while the clan rotation's own calls were refused in the same
+ * breath. A budget named after the credential cannot be multiplied by leaving
+ * from somewhere else.
+ *
+ * Which is exactly what this list repairs: the realm's second egress lane
+ * landed on 2026-12-11 and this pool was per-IP, so each lane was granted a
+ * full 1 rps and the limiter offered **2 rps against a key measured at about
+ * 0.3 accepted calls a second** (25 paced `tanks/stats` calls on 2026-12-21,
+ * one a second from one address: 7 answered, 18 refused). The sweep that was
+ * switched on two days after the lane therefore ran at twice the ceiling, and
+ * the pacing was blamed on the pipeline. Shared out, the same two lanes offer
+ * what one key is worth and the egress keeps its other purpose, which is being
+ * whitelisted rather than being fast.
+ */
+const CREDENTIAL_WIDE_API_REGIONS: ReadonlySet<Region> = new Set([Region.CN]);
+
+/**
+ * Whether a pool's ceiling is SHARED across our egress lanes rather than
+ * granted to each of them.
+ *
+ * Two different owners end at the same arithmetic: a host-wide limit belongs to
+ * the service in front of the endpoint, a credential-wide one to the key we
+ * send, and neither cares which address the call left from. Only a per-IP
+ * ceiling multiplies.
+ */
+function isSharedCeiling(kind: RateLimiterKind, region: Region): boolean {
+  if (HOST_WIDE_POOLS.has(kind)) return true;
+  return kind === RateLimit.Wg && CREDENTIAL_WIDE_API_REGIONS.has(region);
+}
+
+/**
  * One limiter per region, keyed off the given RPS map (burst = rps). Uses
  * `factory` when provided (shared/distributed limiter), else in-memory buckets.
  */
@@ -280,8 +325,8 @@ export function regionLanes(
   egress?: EgressConfig,
 ): Record<Region, Lane[]> {
   const bucket = (region: Region, lanes: number, ip?: string): WgRateLimiter => {
-    // A host-wide ceiling is shared out; a per-IP one is granted to each lane.
-    const share = HOST_WIDE_POOLS.has(kind) ? rps[region] / lanes : rps[region];
+    // A shared ceiling is divided out; a per-IP one is granted to each lane.
+    const share = isSharedCeiling(kind, region) ? rps[region] / lanes : rps[region];
     return factory
       ? factory({ region, kind, rps: share, egress: ip })
       : new RateLimiter(share, share);
