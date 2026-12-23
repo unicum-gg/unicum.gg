@@ -199,140 +199,118 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       RegionCapability.Stronghold,
       RegionCapability.Tournaments,
       RegionCapability.Login,
-      // And NEITHER sweep. `PlayerSweep` was switched on here on 2026-12-13 on
-      // the bucket measurement below and taken back out the same hour, which is
-      // the third reversal on this realm and the one that finally says why.
+      // `PlayerSweep` is carried from 2026-12-23, at cadences of its own
+      // (`refreshCadenceMs`, which is what a realm reading through a shared
+      // credential needs and what the three failed attempts below were missing).
+      // Not `PlayerPortalSweep`: the portal second is the clan rotation's and
+      // the split between the two halves is exactly so this realm can run the
+      // job that fills its accounts without the three that starve its rotation.
       //
-      // The refusal names the thing: `REQUEST_LIMIT_EXCEEDED` with
-      // `field: application_id`, on `account/info`, on the achievements batch
-      // and on `tanks/stats` alike, within minutes of the pipeline starting.
-      // So the documented-API ceiling here is a property of the CREDENTIAL and
-      // not of the source address, and that is the question the entry below
-      // called unmeasured. It is measured now, and it closes the whole family
-      // of fixes that were being reached for: a second egress lane cannot help,
-      // separating the buckets cannot help, and a lane the crons do not share
-      // cannot help, because none of them changes how many requests one
-      // `application_id` may make. China's only credential is a shared demo key
-      // and it does not carry a player sweep at any arrangement of lanes.
+      // What settles it is a budget nobody had measured, as against a ceiling
+      // everybody had guessed at. A full survey of the realm's own activity ran
+      // 2026-12-22 on the cheap half alone (one batched `account/info` per
+      // hundred accounts, `surveyAccountActivity`): 738,539 accounts asked over
+      // 12h21, 4,881 refusals, so about 14,350 accepted requests a day to one
+      // consumer, 0.166 a second. And the clan rotation held THROUGHOUT, which
+      // is the part that makes the figure usable: zero clans past their own due
+      // date at the end of it, worst overdue 0h, against 32,297 living clans.
+      // The budget is in addition to the rotation rather than taken off it.
       //
-      // It also cost the clan rotation immediately rather than over hours,
-      // which the 12-10 reading had not separated either: the same minutes
-      // carried `[clan-backfill-cron-cn] members 33061 failed:
-      // REQUEST_LIMIT_EXCEEDED (application_id)`. The rotation's own calls were
-      // being refused on the key, not queued behind a bucket, so no cadence or
-      // pacing on our side would have protected it.
+      // The ceiling is a property of the CREDENTIAL and not of the source
+      // address, measured 2026-12-13 as `REQUEST_LIMIT_EXCEEDED` with
+      // `field: application_id`. That is settled and it is what the limiter now
+      // models (`isSharedCeiling`): the two CN egress lanes DIVIDE the key's
+      // ceiling instead of each being granted it. Which is also the dated
+      // mechanical reason the 12-13 attempt failed, and the reason it says less
+      // than it appeared to: `RateLimit.Wg` was not in `HOST_WIDE_POOLS`, the
+      // second lane had landed two days earlier, so the sweep was paced at twice
+      // what the key would ever accept and the rotation's own calls were refused
+      // beside it. A quota refusal has not been retried since 2026-12-02, so
+      // retry amplification does not explain it either. The attempt was never run
+      // at the key's real rate, and no reading taken from it bounds what the
+      // realm can do.
       //
-      // What WOULD change it is a credential of our own for this realm, which
-      // is an application request to the operator rather than anything in this
-      // repository. Until then the realm serves what a page view fills in, and
-      // the split between `PlayerSweep` and `PlayerPortalSweep` stays: it is
-      // still the right axis, the measurement below still holds, and it is what
-      // let this attempt test one variable instead of four.
+      // What the budget buys, which is the honest part to carry rather than the
+      // ceiling: a snapshot costs about 1.03 requests, since `account/info`,
+      // `account/wtr` and `account/achievements` all batch a hundred accounts to
+      // the request and `tanks/stats` alone is one call per account. So roughly
+      // 10,700 requests a day of steady-state demand under the cadences above,
+      // about 13,900 snapshots a day at the ceiling, and a first pass over the
+      // 739,000 accounts holding no battle count that runs for weeks rather than
+      // hours. Against the 1 to 9 a day a page view alone was landing over the
+      // week to 2026-12-21.
       //
-      // The record of the attempt that conflated them follows.
+      // The realm's activity, measured by that survey rather than projected:
+      // 145,082 accounts played inside 24 hours, 284,439 inside 7 days, 359,000
+      // inside 30 days, of 746,788 we hold a date for and 752,797 held. Read it
+      // as "359,000 active players we can see" and not as a share of the realm:
+      // the realm publishes no account directory, so every account here was
+      // discovered from a clan member list and the population skews active by
+      // construction. A projection off the first tenth of that walk said 60.6%
+      // active in 30 days and the whole walk said 48.0%, which is the correction
+      // worth remembering about any figure taken from the head of this table.
       //
-      // The realm holds 748,631 accounts, more than North America's 367,352 and
-      // Asia's 269,630 together, because its clan catalogue is the only
-      // enumerated one and its rosters are complete. It holds a battle count for
-      // 13,389 of them, 1.8%, against 92 to 96% on the other three. Nothing had
-      // landed since the ninety minutes below: 1,555 snapshots on 12-10, then 0,
-      // 0 and 2 a day, those two being page views.
+      // The realm holds more accounts than North America's 367,352 and Asia's
+      // 269,630 together, because its clan catalogue is the only enumerated one
+      // and its rosters are complete, and it holds a battle count for 13,880 of
+      // them, 1.8%, against 92 to 96% on the other three. Filling that is what
+      // the sweep is FOR, and it is the one thing the cadences above are
+      // generous enough to do: the 24h and 7d columns stay the business of a
+      // page view on this realm and the coverage page says so, reading these
+      // same figures rather than Europe's.
       //
-      // What unblocked it was tracing which bucket each job spends rather than
-      // reasoning about it (see `PlayerPortalSweep`). The pipeline is on the
-      // documented API, measured at 0.0 of this realm's 2 rps; the marks refresh
-      // and the clan-history spider are on the portal, which carries 0.7 of 2
-      // and which `clans.members` and `clans.events` need. The pipeline was
-      // never the drain's competitor. The two it shares with the rotation at
-      // all are `clans/info` and the global map, about 0.4 rps of the
-      // documented-API bucket.
+      // A credential of our own would end all of this arithmetic and it is a
+      // closed route rather than a pending request: both ends refused in
+      // writing, a fortnight apart. Asked from a 360 account of the realm
+      // itself, the operator's support answered five times over on 2026-12-01
+      // that no such channel exists. Wargaming closed its own ticket on
+      // 2026-12-15 stating that it does not support the CN region and holds no
+      // information about its application process or about the party
+      // responsible for issuing an `application_id` for `api.wotgame.cn`, so it
+      // could not even name where to ask instead. The mail filed with the
+      // operator on 2026-09-13 has been silent for fourteen weeks and their
+      // support cannot see a forwarded request's handling, so there is no status
+      // to ask after. Nobody is left to chase.
       //
-      // The first sweep was switched on here on 2026-12-10,
-      // the clan list having landed (roster gap 0 of 32,302 against 9,198 five
-      // days earlier, the rotation closing its 24h cycle with a minute to
-      // spare), and taken back out ninety minutes later. That condition is
-      // necessary and NOT sufficient, which is the thing this comment exists
-      // to carry: the list does not merely have to land once, it has to be
-      // MAINTAINED at about 1,346 clans an hour to hold the cycle, and at one
-      // request a second the sweep and that maintenance cannot both run.
+      // Three lessons from the attempts, each of which outlives its attempt:
       //
-      // Measured on the attempt rather than argued. The clan drain held 80 to
-      // 140 clans per five minutes until the sweep's first snapshots landed at
-      // 14:30 UTC, then went 40, 20, and nothing at all for the next
-      // twenty-five minutes while snapshots came in at 100 to 200 a slot. The
-      // arithmetic that said there was room was wrong in a way worth naming:
-      // it compared DAILY volumes (about 323 clan calls a cycle against the
-      // 86,400 a day 1 rps allows) when the limiter is a token bucket two
-      // greedy consumers do not split fairly. The pipeline runs in its own
-      // process against the same Redis bucket and holds it continuously, so
-      // the crons never acquire a token, which is why `api:cn` vanished from
-      // the crons' own rate line and the backfill logged nothing while it sat
-      // blocked. That is the 2026-12-02 measurement again, one layer down.
+      // Which BUCKET a job spends is the question, not which realm it runs on.
+      // Traced call by call on 2026-12-13: the pipeline is entirely on the
+      // documented-API bucket (measured at 0.0 of this realm's 2 rps) while the
+      // marks refresh, the clan-history spider and the weekly roster walk are
+      // all on the portal, which carries 0.7 of 2 and which `clans.members` and
+      // `clans.events` ARE the rotation. The 12-10 attempt turned on one
+      // consumer of an empty bucket and three of the contended one at the same
+      // instant and the failure was attributed to the pipeline. That is why
+      // there are two capabilities here and not one.
       //
-      // The sweep could not have paid for it either way: it managed about
-      // 1,200 snapshots an hour, so one pass over the 725,857 due accounts is
-      // twenty-five days, against EU's 48,000 an hour. So this is not a realm
-      // waiting on a threshold, it is a realm waiting on BUDGET, and the way
-      // in was `WG_EGRESS_CN`: the ceiling is roughly 1 rps per source IP and
-      // the proxy already pins one lane per IP, so a second lane is what makes
-      // the sweep and the rotation stop being each other's cost.
+      // Under `CLAN_CADENCE_MS` the only honest health metric is how many clans
+      // are past their OWN due date. The 12-13 reversal trigger was "the oldest
+      // `last_refreshed_at` past 25h", carried over unexamined from the flat-24h
+      // world, where it means nothing: the oldest CN clan had five members, so
+      // its cadence is 96h and its 25h was healthy. Any watcher still reading a
+      // bare age is reading the previous design. The same attempt's other
+      // watcher asked for "zero CN snapshots in eight minutes", which is true
+      // both when the sweep is off and when the worker is restarting, and it
+      // fired on the restart: a condition that cannot distinguish success from
+      // absence is not a check.
       //
-      // That lane was WIRED on 2026-12-11, and the reason it had not been is
-      // worth keeping: the second whitelisted address had been running since
-      // July, billed yearly and already carrying EU and Asia, while CN was
-      // absent from `egressTargets` in the wargaming client, so the variable
-      // was declared in env, validated at boot, and read nowhere. The realm
-      // left on the container's default IP alone for that whole time.
-      //
-      // The portal second really does double, measured the same night: the
-      // drain went from 127 clans per five minutes to 240 across both slots
-      // where a backlog still remained, about 2,880 an hour against 1,524,
-      // with no refusal or timeout on any CN pool. It then fell to 132 and 40
-      // as the last overdue clan cleared, which is the drain going
-      // ARRIVAL-bound rather than capacity-bound: `pickStaleForRegion` can
-      // only pick what is past 24h, so a second lane reads as headroom instead
-      // of throughput the moment the rotation is level.
-      //
-      // That the sweep could come back did not follow from that lane, and the
-      // two reasons given then were half right. Whether the documented-API
-      // ceiling is per-IP or a property of the shared key is STILL unmeasured,
-      // and that is the risk this carries knowingly. But the other reason was
-      // wrong in a way worth keeping: it said the 12-10 failure was a shape
-      // rather than a scale, a continuous greedy consumer starving a bursty one
-      // at any size, so only a lane the crons do not share would settle it.
-      // That is true of two consumers of ONE bucket and the three jobs were
-      // never in one bucket. Separating them by bucket is what a second lane
-      // could not do and what `PlayerPortalSweep` does.
-      //
-      // What the interruption COST took three tries to get right, and the two
-      // wrong answers failed the same way: both read ONE hour's surplus as a
-      // rate. Twenty-five minutes of stopped drain became fifty minutes of
-      // drift. Against a flat 1,346 clans an hour the repayment looked like
-      // eleven hours; against the rate the clans had actually been refreshed
-      // at twenty-four hours earlier it looked like days, 1.4 minutes an hour
-      // of oldest and twenty clans an hour of backlog measured over five.
-      //
-      // The mechanism behind the second answer is the real one and the
-      // conclusion drawn from it was still wrong. Clans fall due at the rate
-      // they were refreshed a day earlier, so the surplus is not a number but
-      // yesterday's own hourly SHAPE read back: it swings hour by hour and
-      // integrates to the deficit over one cycle, and the debt is repaid in
-      // the window where the slow hours echo, about twenty-four hours after
-      // the incident, rather than evenly. Measured at 01:09 UTC on 12-11, the
-      // echo of the incident arriving: 410 clans overdue against 1,359 three
-      // hours earlier, oldest 24h28 against 24h50, with the next six hours
-      // due 922, 1,526, 1,156, 1,510, 1,312 and 1,263 against a drain holding
-      // 1,524. So it cleared overnight, on its own, in about the eleven hours
-      // first guessed and for none of the reasons that guess gave.
-      //
-      // The figure to weigh before stopping this drain again is therefore
-      // neither of the two rates but the shape: an interruption is repaid a
-      // day later, in the hour it happened, and it is invisible until then.
+      // An interruption to the clan drain is repaid a day later, in the hour it
+      // happened, and is invisible until then. Clans fall due at the rate they
+      // were refreshed a day earlier, so the surplus is not a number but
+      // yesterday's own hourly shape read back: it swings hour by hour and
+      // integrates to the deficit over one cycle. Measured at 01:09 UTC on
+      // 12-11, the echo of the 12-10 incident arriving: 410 clans overdue
+      // against 1,359 three hours earlier, oldest 24h28 against 24h50, the next
+      // six hours due 922, 1,526, 1,156, 1,510, 1,312 and 1,263 against a drain
+      // holding 1,524. It cleared overnight on its own. Two earlier answers read
+      // ONE hour's surplus as a rate and got eleven hours and then days.
       //
       // Not `Maneuvers` and not `Battles`: both are fed by something we run
       // rather than by the realm, and neither runs there. Measured 2026-12-01,
       // zero rows against EU's 1,778 and 1,814. A page of dashes is exactly
       // what the November encyclopedia lesson says not to serve.
+      RegionCapability.PlayerSweep,
     ],
     // Russia serves nothing: it is not in `REGIONS` either, for the two
     // blockers spelled out there.
