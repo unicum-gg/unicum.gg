@@ -2,6 +2,7 @@
   "joined": "Gick med {date}",
   "last-battle": "Senaste strid {when}",
   "never-played": "Aldrig spelat",
+  "last-online": "Senast sedda online {when}",
   "updated": "Uppdaterad {when}",
   "clan-role-joined": "{role} · Gick med {date}"
 }

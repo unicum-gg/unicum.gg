@@ -8,7 +8,7 @@
   },
   "clan-overflow": "Un clan que lleva más de tres posiciones agrupa el resto en una insignia de {plus}, primero la mejor, para que la etiqueta permanezca legible. Al pasar el cursor sobre ella aparecen sus nombres.",
   "discord-boost": {
-    "name": "Impulso de Discord",
+    "name": "impulso de Discord",
     "server": "nuestro servidor de Discord",
     "how": "Impulso a {discord} con una cuenta de Discord vinculada al perfil. Se muestra únicamente en el perfil durante las partidas del impulso y desaparece al producirse las paradas."
   },

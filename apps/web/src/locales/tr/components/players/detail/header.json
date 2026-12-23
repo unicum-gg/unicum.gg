@@ -2,6 +2,7 @@
   "joined": "Katılma tarihi {date}",
   "last-battle": "Son savaş {when}",
   "never-played": "Hiç oynanmadı",
+  "last-online": "Çevrimiçi son görülme: {when}",
   "updated": "Güncellendi {when}",
   "clan-role-joined": "{role} · {date} tarihinde katıldı"
 }

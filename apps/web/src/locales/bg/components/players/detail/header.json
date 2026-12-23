@@ -2,6 +2,7 @@
   "joined": "Присъединил се на {date}",
   "last-battle": "Последна битка {when}",
   "never-played": "Не е играл",
+  "last-online": "Последно видян онлайн {when}",
   "updated": "Актуализирано {when}",
   "clan-role-joined": "{role} · присъединяване на {date}"
 }

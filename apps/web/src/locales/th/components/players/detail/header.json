@@ -2,6 +2,7 @@
   "joined": "เข้าร่วมเมื่อ {date}",
   "last-battle": "การรบล่าสุด {when}",
   "never-played": "ไม่เคยเล่น",
+  "last-online": "พบเห็นล่าสุดทางออนไลน์เมื่อ {when}",
   "updated": "อัปเดตเมื่อ {when}",
   "clan-role-joined": "{role} · เข้าร่วมเมื่อ {date}"
 }

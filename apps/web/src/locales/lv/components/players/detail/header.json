@@ -2,6 +2,7 @@
   "joined": "Pievienojās {date}",
   "last-battle": "Pēdējā kauja {when}",
   "never-played": "Nav spēlēts",
+  "last-online": "Pēdējo reizi tiešsaistē redzēts {when}",
   "updated": "Atjaunots {when}",
   "clan-role-joined": "{role} · pievienojās {date}"
 }

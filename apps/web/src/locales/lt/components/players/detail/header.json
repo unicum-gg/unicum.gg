@@ -2,6 +2,7 @@
   "joined": "Užsiregistravo {date}",
   "last-battle": "Paskutinis mūšis {when}",
   "never-played": "Niekada nežaista",
+  "last-online": "Paskutinį kartą matyta prisijungus {when}",
   "updated": "Atnaujinta {when}",
   "clan-role-joined": "{role} · prisijungė {date}"
 }

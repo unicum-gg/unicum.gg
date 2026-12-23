@@ -2,6 +2,7 @@
   "joined": "Csatlakozott: {date}",
   "last-battle": "Utolsó csata: {when}",
   "never-played": "Soha nem játszott",
+  "last-online": "Utoljára online látva: {when}",
   "updated": "Frissítve: {when}",
   "clan-role-joined": "{role} · csatlakozott: {date}"
 }

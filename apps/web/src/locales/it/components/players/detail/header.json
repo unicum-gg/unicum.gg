@@ -2,6 +2,7 @@
   "joined": "Registrato il {date}",
   "last-battle": "Ultima battaglia {when}",
   "never-played": "Mai giocato",
+  "last-online": "Ultimo accesso online: {when}",
   "updated": "Aggiornato {when}",
   "clan-role-joined": "{role} · nel clan dal {date}"
 }

@@ -2,6 +2,7 @@
   "joined": "Тіркелген күні: {date}",
   "last-battle": "Соңғы шайқас: {when}",
   "never-played": "Ойналмаған",
+  "last-online": "Желіде соңғы рет {when} көрілген",
   "updated": "Жаңартылған {when}",
   "clan-role-joined": "{role} · {date} күні қосылды"
 }

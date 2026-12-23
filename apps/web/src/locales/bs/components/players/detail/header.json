@@ -2,6 +2,7 @@
   "joined": "Pridružio se {date}",
   "last-battle": "Posljednja bitka {when}",
   "never-played": "Nikad igrano",
+  "last-online": "Posljednji put viđeno na mreži: {when}",
   "updated": "Ažurirano {when}",
   "clan-role-joined": "{role} · pridružio se {date}"
 }

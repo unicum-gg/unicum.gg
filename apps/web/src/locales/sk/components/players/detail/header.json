@@ -2,6 +2,7 @@
   "joined": "Registrácia {date}",
   "last-battle": "Posledná bitka {when}",
   "never-played": "Nikoli igrano",
+  "last-online": "Naposledy online {when}",
   "updated": "Aktualizované {when}",
   "clan-role-joined": "{role} · v klane od {date}"
 }

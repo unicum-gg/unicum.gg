@@ -2,6 +2,7 @@
   "joined": "Далучыўся {date}",
   "last-battle": "Апошні бой {when}",
   "never-played": "Не гуляў",
+  "last-online": "Апошні раз бачыў анлайн {when}",
   "updated": "Абноўлена {when}",
   "clan-role-joined": "{role} · уступіў {date}"
 }

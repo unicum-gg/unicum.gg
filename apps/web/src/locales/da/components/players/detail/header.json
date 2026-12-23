@@ -2,6 +2,7 @@
   "joined": "Tilmeldt {date}",
   "last-battle": "Seneste kamp {when}",
   "never-played": "Aldrig spillet",
+  "last-online": "Sidst set online {when}",
   "updated": "Opdateret {when}",
   "clan-role-joined": "{role} · tilsluttet {date}"
 }

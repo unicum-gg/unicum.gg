@@ -2,6 +2,7 @@
   "joined": "Liittynyt {date}",
   "last-battle": "Viimeisin taistelu {when}",
   "never-played": "Ei pelannut koskaan",
+  "last-online": "Nähty viimeksi paikalla {when}",
   "updated": "Päivitetty {when}",
   "clan-role-joined": "{role} · liittyi {date}"
 }
