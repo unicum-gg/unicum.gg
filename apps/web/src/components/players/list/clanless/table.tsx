@@ -7,6 +7,8 @@ import {
   type RecruitmentFit,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
+import { ArrowSquareOutIcon } from "@phosphor-icons/react";
+import { REGION_WOT_HOST } from "@unicum.gg/wargaming";
 import { ClanName } from "@/components/entity/clan-name";
 import { identityFromRow } from "@/components/entity/player-identity";
 import { PlayerName } from "@/components/entity/player-name";
@@ -106,6 +108,10 @@ export function ClanlessTable({
         <TableRow>
           <TableHead className="w-12 text-center!">#</TableHead>
           <TableHead>{t("player")}</TableHead>
+          {/* Right beside the name when the list is ranked for the reader's
+              clan: it is the column the ranking is about, and at the far end
+              of thirteen it was the one a recruiter had to hunt for. */}
+          {ranked && <TableHead className="w-32 text-right!">{t("fit")}</TableHead>}
           <TableHead className="hidden w-32 lg:table-cell">
             {t("previously-in")}
           </TableHead>
@@ -130,7 +136,9 @@ export function ClanlessTable({
           <TableHead className="hidden w-36 text-right! 2xl:table-cell">
             {t("last-battle")}
           </TableHead>
-          {ranked && <TableHead className="w-32 text-right!">{t("fit")}</TableHead>}
+          <TableHead className="w-10">
+            <span className="sr-only">{t("portal")}</span>
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -159,6 +167,7 @@ export function ClanlessTable({
                 )}
               </span>
             </TableCell>
+            {ranked && <FitCell fit={r.fit} />}
             <TableCell className="hidden lg:table-cell">
               {r.last_clan_tag ? (
                 <ClanName
@@ -235,7 +244,22 @@ export function ClanlessTable({
                 "—"
               )}
             </TableCell>
-            {ranked && <FitCell fit={r.fit} />}
+            <TableCell className="text-center">
+              {/* The finder's join link, seen from the other side: the way
+                  out to the player on Wargaming's own portal, quiet at the
+                  end of the row. */}
+              <Hint side="left" content={t("portal-tip")}>
+                <a
+                  href={`https://${REGION_WOT_HOST[region]}/en/community/accounts/${r.account_id}-${r.nickname}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("portal")}
+                  className="inline-flex p-1 align-middle text-muted-foreground/60 transition-colors hover:text-foreground"
+                >
+                  <ArrowSquareOutIcon className="size-4" weight="bold" />
+                </a>
+              </Hint>
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
