@@ -109,6 +109,11 @@ export function PlayerHeader(
     isBooster = false,
     preview = false,
   } = props;
+  // A player online when we read the account reports the logout of their
+  // PREVIOUS session (31% of the rows on the first morning), so a battle after
+  // it is the later proof of being online. Shown only once a logout is known.
+  const lastOnlineAt =
+    logoutAt && lastBattleAt && lastBattleAt > logoutAt ? lastBattleAt : logoutAt;
   const addedLanguages = spokenLanguages.filter(
     (lang) => !inferredLanguages.includes(lang),
   );
@@ -203,14 +208,14 @@ export function PlayerHeader(
             ) : (
               <span>{t("never-played")}</span>
             )}
-            {logoutAt ? (
+            {lastOnlineAt ? (
               <>
                 <span className="hidden sm:inline">·</span>
-                <Hint content={formatDate(logoutAt, DateShape.DateTime)}>
+                <Hint content={formatDate(lastOnlineAt, DateShape.DateTime)}>
                   <span>
                     <Interpolate
                       template={t("last-online")}
-                      values={{ when: <RelativeTime date={logoutAt} /> }}
+                      values={{ when: <RelativeTime date={lastOnlineAt} /> }}
                     />
                   </span>
                 </Hint>
