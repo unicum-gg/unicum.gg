@@ -7937,6 +7937,8 @@ export interface components {
             modes: components["schemas"]["PlayerTankModeRecord"][];
             /** @description When the mark on the gun entered our data, with the battles it took. Null when no mark was ever read for this player on this vehicle. */
             markLanding: components["schemas"]["PlayerTankMarkLanding"] | null;
+            /** @description How the Marks of Excellence on the gun moved, oldest first: the snapshots carrying a damage rating, plus those where the mark count changed and the latest. Empty below tier V. */
+            markHistory: components["schemas"]["PlayerTankMarkPoint"][];
         };
         /** @description One player's record on one vehicle. */
         PlayerTankDetailResponse: {
@@ -8002,6 +8004,8 @@ export interface components {
             modes: components["schemas"]["PlayerTankModeRecord"][];
             /** @description When the mark on the gun entered our data, with the battles it took. Null when no mark was ever read for this player on this vehicle. */
             markLanding: components["schemas"]["PlayerTankMarkLanding"] | null;
+            /** @description How the Marks of Excellence on the gun moved, oldest first: the snapshots carrying a damage rating, plus those where the mark count changed and the latest. Empty below tier V. */
+            markHistory: components["schemas"]["PlayerTankMarkPoint"][];
         };
         /** @description How this player has set this vehicle up. Null when we hold nothing: Wargaming publishes none of this, so a loadout exists only because that player runs the unicum.gg mod, which reads it from their own client. Null is also the answer for a player who asked for their loadouts not to be shown. */
         PlayerTankLoadoutResponse: {
@@ -8023,6 +8027,20 @@ export interface components {
                 /** Format: date-time */
                 updatedAt: Date;
             } | null;
+        };
+        /** @description One reading of the Marks of Excellence on a player's gun. */
+        PlayerTankMarkPoint: {
+            /**
+             * Format: date-time
+             * @description When the snapshot was taken.
+             */
+            at: Date;
+            /** @description Battles on the vehicle at that snapshot. */
+            battles: number;
+            /** @description Marks of Excellence on the gun, 0 to 3. Null on snapshots taken before the marks column was reliable. */
+            marks: number | null;
+            /** @description The game's damage rating the marks are awarded on (a mark at 65, 85 and 95). Only known for players running the unicum.gg mod, null otherwise. */
+            percent: number | null;
         };
         /** @description A battle mode this player's garage has a record in. */
         PlayerTankModeOption: {

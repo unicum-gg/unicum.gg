@@ -1,0 +1,11 @@
+{
+  "title": "Mark progression",
+  "chart-label": "Marks of Excellence on this vehicle over time",
+  "series-percent": "Damage rating",
+  "series-marks": "Marks",
+  "battles": "Battles",
+  "threshold": "{count, plural, one {# mark} other {# marks}}",
+  "marks-only": "Marks as Wargaming reports them, read each time we refresh this player. The damage rating behind them is only in the game client, so the exact curve needs the unicum.gg mod.",
+  "percent-pending": "The mod has sent the damage rating once so far: its curve starts with the next reading.",
+  "get-the-mod": "Get the mod"
+}

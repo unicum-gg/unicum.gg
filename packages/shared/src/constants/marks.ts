@@ -101,3 +101,22 @@ export const MARKS_MIN_BATTLES = 1000;
  * (`backfillMarkHolders`), and these rows only bound when it landed.
  */
 export const MARKS_RELIABLE_SINCE = "2026-07-12T00:00:00Z";
+
+/**
+ * The damage rating (the game's own percentage) at which each mark is awarded:
+ * the first at 65, the second at 85, the third at 95, the percentiles of the
+ * vehicle's combined damage Wargaming judges a gun against.
+ */
+export const MARK_PERCENT_THRESHOLDS: Record<1 | 2 | 3, number> = {
+  1: 65,
+  2: 85,
+  3: 95,
+};
+
+/** How many marks a damage rating is worth, 0 to 3. */
+export function marksForPercent(percent: number): 0 | 1 | 2 | 3 {
+  if (percent >= MARK_PERCENT_THRESHOLDS[3]) return 3;
+  if (percent >= MARK_PERCENT_THRESHOLDS[2]) return 2;
+  if (percent >= MARK_PERCENT_THRESHOLDS[1]) return 1;
+  return 0;
+}

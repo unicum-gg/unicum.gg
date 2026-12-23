@@ -203,6 +203,7 @@ export function TanksTab({
                   loadout={tankLoadout}
                   modes={tankDetail.modes}
                   markLanding={tankDetail.markLanding ?? null}
+                  markHistory={tankDetail.markHistory ?? []}
                 />
               </Panel>
             </div>

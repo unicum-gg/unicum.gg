@@ -19,6 +19,7 @@ import { getTankAwards } from "@unicum.gg/core/players/tank-achievements";
 import { getTankBySlug } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
 import { getTankModeRows } from "@unicum.gg/core/players/tank-modes";
 import { markedAtSql } from "@unicum.gg/core/players/mark-landing";
+import { readMarkHistory } from "@unicum.gg/core/players/mark-history";
 import {
   getWN8ExpectedValues,
   getWNXExpectedValues,
@@ -183,6 +184,7 @@ export async function getPlayerTankDetail(
     awards,
     modeRows,
     markLanding,
+    markHistory,
   ] = await Promise.all([
       getVehicleEncyclopedia(region),
       getWN8ExpectedValues(),
@@ -224,6 +226,16 @@ export async function getPlayerTankDetail(
       ).catch((err) => {
         console.error(`[tank-detail] mark landing failed (${region}/${slug}):`, err);
         return null;
+      }),
+      // How those marks moved, for the chart under them. Same trade.
+      readMarkHistory(
+        region,
+        Number(player.pid),
+        identity.tankId,
+        identity.meta?.tier ?? null,
+      ).catch((err) => {
+        console.error(`[tank-detail] mark history failed (${region}/${slug}):`, err);
+        return [];
       }),
     ]);
 
@@ -269,5 +281,6 @@ export async function getPlayerTankDetail(
       wnxExpected,
     ),
     markLanding,
+    markHistory,
   };
 }

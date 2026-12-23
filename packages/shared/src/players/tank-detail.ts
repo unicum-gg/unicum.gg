@@ -383,6 +383,29 @@ export type PlayerTankRecord = PlayerTankDetail & {
    * read for the pair.
    */
   markLanding: PlayerTankMarkLanding | null;
+  /**
+   * How the marks on the gun moved, oldest first, from the snapshots. Empty
+   * below tier V and for a pair nothing was ever read for. See
+   * `readMarkHistory` for which snapshots make the cut.
+   */
+  markHistory: PlayerTankMarkPoint[];
+};
+
+/**
+ * One reading of the marks on a player's gun. Two independent halves, because
+ * two sources stand behind them: `marks` (0 to 3) is known for everybody from
+ * the portal, `percent` (the game's damage rating, 0 to 100, which awards a
+ * mark at 65, 85 and 95) is read by the mod alone.
+ */
+export type PlayerTankMarkPoint = {
+  /** When the snapshot was taken. */
+  at: string;
+  /** Battles on the vehicle at that snapshot. */
+  battles: number;
+  /** Marks on the gun, 0 to 3. Null where the reading is not one we trust. */
+  marks: number | null;
+  /** The damage rating, 0 to 100. Null for every player without the mod. */
+  percent: number | null;
 };
 
 /**

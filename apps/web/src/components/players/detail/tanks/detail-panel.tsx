@@ -14,6 +14,7 @@ import {
   type PlayerAchievement,
   type PlayerTankDetail,
   type PlayerTankMarkLanding,
+  type PlayerTankMarkPoint,
   type PlayerTankModeRecord,
   type RatingHistoryPoint,
   type TankRecordStats,
@@ -22,6 +23,7 @@ import { MountOnVisible } from "@/components/mount-on-visible";
 import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-select";
 import { TankAwards } from "./awards";
 import { TankMarkLanding } from "./mark-landing";
+import { TankMarkProgress } from "./mark-progress";
 import { TankModeSelect } from "./mode-select";
 import { useRatingMetric } from "@/hooks/use-rating-metric";
 import type { Region } from "@unicum.gg/wargaming";
@@ -71,6 +73,7 @@ export function PlayerTankDetailPanel({
   loadout,
   modes = [],
   markLanding = null,
+  markHistory = [],
 }: {
   region: Region;
   detail: PlayerTankDetail;
@@ -91,6 +94,9 @@ export function PlayerTankDetailPanel({
   /** When the mark on the gun entered our data. Null when no mark was ever
    * read for the pair, and absent on a payload cached before it existed. */
   markLanding?: PlayerTankMarkLanding | null;
+  /** How the marks on the gun moved, for the chart under the block above.
+   * Absent on a payload cached before it existed. */
+  markHistory?: PlayerTankMarkPoint[];
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/players/detail/tanks/detail-panel");
@@ -265,6 +271,7 @@ export function PlayerTankDetailPanel({
         {/* A mark is on the gun rather than on a mode, so this ignores the
             mode select above, like the marks in the header. */}
         {markLanding ? <TankMarkLanding landing={markLanding} /> : null}
+        <TankMarkProgress points={markHistory} />
 
         <div>
           {/* The same inline picker the profile's chart carries: the metric is

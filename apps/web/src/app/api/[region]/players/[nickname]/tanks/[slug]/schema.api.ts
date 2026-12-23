@@ -136,6 +136,27 @@ const playerTankMarkLanding = z
       "The highest Marks of Excellence level this player was recorded holding on the vehicle, read from the same record as the vehicle's mark holders list.",
   });
 
+// Named after the endpoint, for the same reason as the one above.
+const playerTankMarkPoint = z
+  .object({
+    at: z.iso.datetime().meta({ description: "When the snapshot was taken." }),
+    battles: z.number().int().meta({
+      description: "Battles on the vehicle at that snapshot.",
+    }),
+    marks: z.number().int().nullable().meta({
+      description:
+        "Marks of Excellence on the gun, 0 to 3. Null on snapshots taken before the marks column was reliable.",
+    }),
+    percent: z.number().nullable().meta({
+      description:
+        "The game's damage rating the marks are awarded on (a mark at 65, 85 and 95). Only known for players running the unicum.gg mod, null otherwise.",
+    }),
+  })
+  .meta({
+    id: "PlayerTankMarkPoint",
+    description: "One reading of the Marks of Excellence on a player's gun.",
+  });
+
 /**
  * Response of `GET /{region}/players/{nickname}/tanks/{slug}`.
  *
@@ -241,6 +262,11 @@ export const PlayerTankDetailResponse = z
     markLanding: playerTankMarkLanding.nullable().meta({
       description:
         "When the mark on the gun entered our data, with the battles it took. Null when no mark was ever read for this player on this vehicle.",
+    }),
+
+    markHistory: z.array(playerTankMarkPoint).meta({
+      description:
+        "How the Marks of Excellence on the gun moved, oldest first: the snapshots carrying a damage rating, plus those where the mark count changed and the latest. Empty below tier V.",
     }),
   })
   .meta({
