@@ -1,0 +1,10 @@
+{
+  "title": "Oletko jo Discord Nitrossa?",
+  "intro": "Nitron mukana tulee kaksi palvelimen boostia. Niiden lisääminen Discord-palvelimellemme ei maksa sinulle mitään enempää, ja yhteisö saa siitä jotain.",
+  "crest": "Boostaajan vaakuna nimimerkkisi vieressä {name}-profiilissasi niin pitkäksi ajaksi kuin boosti on käynnissä.",
+  "crest-link": "Se näkyy, kun Discord-tilisi on linkitetty profiiliisi.",
+  "tag": "Kun boosteja on kolme, {name}-tunniste, jota jokainen jäsen voi käyttää nimensä vieressä kaikilla Discord-palvelimilla.",
+  "note": "Boostin maksu menee Discordille, ei {name}-sivustolle. Jos tarkoituksesi on rahoittaa sivustoa, edellä mainittu tuki pitää sen käynnissä.",
+  "open-discord": "Avaa Discordimme",
+  "link-discord": "Linkitä Discordini"
+}

@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, one {# panalo sa torneo} other {# mga panalo sa torneo}}",
   "watch-on-twitch": "Panoorin si {name} sa Twitch",
-  "watch-on-twitch-viewers": "Panoorin si {name} sa Twitch · {viewers} manonood"
+  "watch-on-twitch-viewers": "Panoorin si {name} sa Twitch · {viewers} manonood",
+  "server-booster": "Booster ng server",
+  "server-booster-hint": "Nagbibigay ng boost sa Discord server ng {name}"
 }

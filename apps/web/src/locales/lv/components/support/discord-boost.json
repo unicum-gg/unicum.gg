@@ -1,0 +1,10 @@
+{
+  "title": "Vai jums jau ir Discord Nitro?",
+  "intro": "Nitro ietver divus servera pastiprinājumus. Izmantojot tos mūsu Discord serverim, jums tas neko papildus nemaksā, bet kopiena par to kaut ko iegūst.",
+  "crest": "Pastiprinājuma emblēma blakus jūsu segvārdam jūsu {name} profilā, kamēr darbojas pastiprinājums.",
+  "crest-link": "Tā parādās, tiklīdz jūsu Discord konts ir saistīts ar jūsu profilu.",
+  "tag": "Pēc trim pastiprinājumiem katrs biedrs var nēsāt {name} birku blakus savam vārdam jebkurā Discord serverī.",
+  "note": "Pastiprinājums sniedz līdzekļus Discord, nevis {name}. Ja vēlaties finansēt vietni, iepriekš minētais atbalsts nodrošina tās darbību.",
+  "open-discord": "Atvērt mūsu Discord",
+  "link-discord": "Saistīt manu Discord"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Már Discord Nitroval rendelkezel?",
+  "intro": "A Nitro két szerver boostot tartalmaz. Ha ezeket a Discordunkra helyezed, az neked nem kerül többe, a közösség pedig kap érte valamit.",
+  "crest": "A beceneved mellett megjelenő boostoló címer {name} profilján, amíg a boost fut.",
+  "crest-link": "Akkor jelenik meg, amikor Discord-fiókod össze van kapcsolva a profiloddal.",
+  "tag": "Három boost után minden tag viselheti {name} tagját a neve mellett, minden Discord-szerveren.",
+  "note": "A boost a Discordnak fizet, nem a {name} részére. Ha a webhelyet szeretnéd támogatni, a fenti támogatás tartja működésben.",
+  "open-discord": "Discordunk megnyitása",
+  "link-discord": "Discordom összekapcsolása"
+}

@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, one {# νίκη σε τουρνουά} other {# νίκες σε τουρνουά}}",
   "watch-on-twitch": "Παρακολουθήστε τον {name} στο Twitch",
-  "watch-on-twitch-viewers": "Παρακολουθήστε τον {name} στο Twitch · {viewers} θεατές"
+  "watch-on-twitch-viewers": "Παρακολουθήστε τον {name} στο Twitch · {viewers} θεατές",
+  "server-booster": "Ενίσχυση διακομιστή",
+  "server-booster-hint": "Παρέχει ενίσχυση στον διακομιστή Discord του {name}"
 }

@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, one {# versenygyőzelem} other {# versenygyőzelem}}",
   "watch-on-twitch": "{name}: Nézd a Twitchen!",
-  "watch-on-twitch-viewers": "{name}: Nézd a Twitchen! · {viewers} néző"
+  "watch-on-twitch-viewers": "{name}: Nézd a Twitchen! · {viewers} néző",
+  "server-booster": "Szerver boostoló",
+  "server-booster-hint": "{name} Discord-szerverét boostolja"
 }

@@ -1,0 +1,10 @@
+{
+  "title": "Už máte Discord Nitro?",
+  "intro": "Nitro zahŕňa dve okrepitve. Ich použitím na našom serveri Discord vás to nič navyše nestojí a komunita z toho niečo získa.",
+  "crest": "Znak poskytovateľa okrepitev vedľa vašej prezývky na profile {name}, kým okrepitev trvá.",
+  "crest-link": "Zobrazí sa, keď je váš účet Discord prepojený s vaším profilom.",
+  "tag": "Pri troch okrepitvah získate značku {name}, ktorú môže každý člen nosiť vedľa svojho mena na každom serveri Discord.",
+  "note": "Okrepitev platí službe Discord, nie {name}. Ak chcete financovať stránku, práve vyššie uvedená podpora ju udržiava v chode.",
+  "open-discord": "Otvoriť náš Discord",
+  "link-discord": "Prepojiť môj Discord"
+}

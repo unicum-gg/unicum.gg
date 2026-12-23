@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, one {# víťazstvo v turnaji} few {# víťazstvá v turnaji} other {# víťazstiev v turnaji}}",
   "watch-on-twitch": "Sledujte na Twitchi: {name}",
-  "watch-on-twitch-viewers": "Sledujte na Twitchi: {name} · počet divákov: {viewers}"
+  "watch-on-twitch-viewers": "Sledujte na Twitchi: {name} · počet divákov: {viewers}",
+  "server-booster": "Poskytovateľ okrepitev servera Discord",
+  "server-booster-hint": "Poskytuje okrepitev serveru Discord {name}"
 }

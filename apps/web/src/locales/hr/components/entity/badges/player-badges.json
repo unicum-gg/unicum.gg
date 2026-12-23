@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, one {# pobjeda na turniru} few {# pobjede na turniru} other {# pobjeda na turniru}}",
   "watch-on-twitch": "Gledaj igrača {name} na Twitchu",
-  "watch-on-twitch-viewers": "Gledaj igrača {name} na Twitchu · {viewers} gledatelja"
+  "watch-on-twitch-viewers": "Gledaj igrača {name} na Twitchu · {viewers} gledatelja",
+  "server-booster": "Pojačanje poslužitelja",
+  "server-booster-hint": "Pojačava Discord poslužitelj {name}"
 }

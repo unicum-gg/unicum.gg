@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, other {#회 토너먼트 승리}}",
   "watch-on-twitch": "Twitch에서 {name} 시청",
-  "watch-on-twitch-viewers": "Twitch에서 {name} 시청 · 시청자 {viewers}명"
+  "watch-on-twitch-viewers": "Twitch에서 {name} 시청 · 시청자 {viewers}명",
+  "server-booster": "서버 부스터",
+  "server-booster-hint": "{name} Discord 서버를 부스트합니다"
 }

@@ -1,0 +1,10 @@
+{
+  "title": "Već koristiš Discord Nitro?",
+  "intro": "Nitro dolazi s dva pojačanja poslužitelja. Ako ih staviš na naš Discord, to te ne košta ništa dodatno, a zajednica dobiva nešto zauzvrat.",
+  "crest": "Grb pojačanja pored tvog nadimka na profilu {name}, dok pojačanje traje.",
+  "crest-link": "Pojavljuje se nakon povezivanja tvog Discord računa s profilom.",
+  "tag": "S tri pojačanja dobivaš oznaku {name} koju svaki član može nositi pored svog imena na svakom Discord poslužitelju.",
+  "note": "Pojačanje ide Discordu, a ne {name}. Ako želiš financirati web-mjesto, upravo je ta podrška ono što ga održava u radu.",
+  "open-discord": "Otvori naš Discord",
+  "link-discord": "Poveži moj Discord"
+}

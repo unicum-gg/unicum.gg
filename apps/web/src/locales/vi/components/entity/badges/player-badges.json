@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, other {# chiến thắng giải đấu}}",
   "watch-on-twitch": "Xem {name} trên Twitch",
-  "watch-on-twitch-viewers": "Xem {name} trên Twitch · {viewers} người xem"
+  "watch-on-twitch-viewers": "Xem {name} trên Twitch · {viewers} người xem",
+  "server-booster": "Tăng cường máy chủ",
+  "server-booster-hint": "Tăng cường máy chủ Discord của {name}"
 }

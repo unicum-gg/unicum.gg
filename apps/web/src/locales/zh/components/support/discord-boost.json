@@ -1,0 +1,10 @@
+{
+  "title": "已经拥有 Discord Nitro？",
+  "intro": "Nitro 包含两次服务器加成。将它们用于我们的 Discord 不会产生额外费用，社区也能因此获得某项内容。",
+  "crest": "在你的 {name} 个人资料中，昵称旁边会显示加成徽章，只要加成仍在运行就会一直显示。",
+  "crest-link": "你的 Discord 账号已关联到个人资料后，它就会出现。",
+  "tag": "加成达到三次后，每位成员都可以在任何 Discord 服务器上将 {name} 标签佩戴在自己名称旁边。",
+  "note": "一次加成的费用支付给 Discord，而不是 {name}。如果你的意思是资助网站，上述支持才是让网站持续运行的方式。",
+  "open-discord": "打开我们的 Discord",
+  "link-discord": "关联我的 Discord"
+}

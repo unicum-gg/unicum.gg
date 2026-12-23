@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, one {# turnuva galibiyeti} other {# turnuva galibiyetleri}}",
   "watch-on-twitch": "{name} adlı oyuncuyu Twitch’te izle",
-  "watch-on-twitch-viewers": "{name} adlı oyuncuyu Twitch’te izle · {viewers} izleyici"
+  "watch-on-twitch-viewers": "{name} adlı oyuncuyu Twitch’te izle · {viewers} izleyici",
+  "server-booster": "Sunucu takviyesi",
+  "server-booster-hint": "{name} Discord sunucusunu takviye eder"
 }

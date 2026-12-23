@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, other {# 锦标赛胜利}}",
   "watch-on-twitch": "在 Twitch 上观看 {name}",
-  "watch-on-twitch-viewers": "在 Twitch 上观看 {name} · {viewers} 名观众"
+  "watch-on-twitch-viewers": "在 Twitch 上观看 {name} · {viewers} 名观众",
+  "server-booster": "服务器加成",
+  "server-booster-hint": "为 {name} Discord 服务器提供加成"
 }

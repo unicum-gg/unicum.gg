@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, zero {# uzvaras turnīrā} one {# uzvara turnīrā} other {# uzvaras turnīrā}}",
   "watch-on-twitch": "Skatīties {name} Twitch",
-  "watch-on-twitch-viewers": "Skatīties {name} Twitch · {viewers} skatītāji"
+  "watch-on-twitch-viewers": "Skatīties {name} Twitch · {viewers} skatītāji",
+  "server-booster": "Servera pastiprinājums",
+  "server-booster-hint": "Pastiprina {name} Discord serveri"
 }

@@ -1060,7 +1060,9 @@
     "Next screenshot": "لقطة الشاشة التالية",
     "Previous screenshot": "لقطة الشاشة السابقة",
     "Bot": "بوت",
-    "seen": "المشاهدات"
+    "seen": "المشاهدات",
+    "boost": "تعزيز",
+    "boosts": "تعزيزات"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2124,7 +2126,9 @@
     "Next screenshot": "Наступны скрыншот",
     "Previous screenshot": "Папярэдні скрыншот",
     "Bot": "Бот",
-    "seen": "бачыў"
+    "seen": "бачыў",
+    "boost": "буст",
+    "boosts": "бусты"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3409,7 +3413,9 @@
     "Previous screenshot": "Предишна снимка",
     "Bot": "Бот",
     "Your place": "Вашето място",
-    "seen": "видян"
+    "seen": "видян",
+    "boost": "буст",
+    "boosts": "бустове"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4481,7 +4487,9 @@
     "Next screenshot": "Sljedeći snimak ekrana",
     "Previous screenshot": "Prethodni snimak ekrana",
     "Bot": "Bot",
-    "seen": "viđeno"
+    "seen": "viđeno",
+    "boost": "pojačanje",
+    "boosts": "pojačanja"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5778,7 +5786,9 @@
     "Previous screenshot": "Předchozí snímek obrazovky",
     "Bot": "Bot",
     "Your place": "Vaše místo",
-    "seen": "viděno"
+    "seen": "viděno",
+    "boost": "boost",
+    "boosts": "boosty"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7081,7 +7091,9 @@
     "Previous screenshot": "Forrige skærmbillede",
     "Bot": "Bot",
     "Your place": "Din plads",
-    "seen": "set"
+    "seen": "set",
+    "boost": "boost",
+    "boosts": "boosts"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8377,7 +8389,9 @@
     "Previous screenshot": "Vorheriger Screenshot",
     "Bot": "Bot",
     "Your place": "Ihr Platz",
-    "seen": "gesehen"
+    "seen": "gesehen",
+    "boost": "boost",
+    "boosts": "boosts"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9679,7 +9693,9 @@
     "Previous screenshot": "Προηγούμενο στιγμιότυπο οθόνης",
     "Bot": "Bot",
     "Your place": "Η θέση σας",
-    "seen": "εμφανίσεις"
+    "seen": "εμφανίσεις",
+    "boost": "ενίσχυση",
+    "boosts": "ενισχύσεις"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10962,7 +10978,9 @@
     "Previous screenshot": "Captura de pantalla anterior",
     "Bot": "Bot",
     "Your place": "Tu posición",
-    "seen": "vistos"
+    "seen": "vistos",
+    "boost": "impulso",
+    "boosts": "impulsos"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12269,7 +12287,9 @@
     "Previous screenshot": "Edellinen kuvakaappaus",
     "Bot": "Botti",
     "Your place": "Sijoituksesi",
-    "seen": "nähty"
+    "seen": "nähty",
+    "boost": "boosti",
+    "boosts": "boostit"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13554,7 +13574,9 @@
     "Previous screenshot": "Capture d’écran précédente",
     "Bot": "Bot",
     "Your place": "Votre place",
-    "seen": "vu"
+    "seen": "vu",
+    "boost": "boost",
+    "boosts": "boosts"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14619,7 +14641,9 @@
     "Next screenshot": "अगला स्क्रीनशॉट",
     "Previous screenshot": "पिछला स्क्रीनशॉट",
     "Bot": "बॉट",
-    "seen": "देखे गए"
+    "seen": "देखे गए",
+    "boost": "बूस्ट",
+    "boosts": "बूस्ट"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15919,7 +15943,9 @@
     "Previous screenshot": "Prethodna snimka zaslona",
     "Bot": "Bot",
     "Your place": "Vaše mjesto",
-    "seen": "viđeno"
+    "seen": "viđeno",
+    "boost": "pojačanje",
+    "boosts": "pojačanja"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17221,7 +17247,9 @@
     "Previous screenshot": "Előző képernyőkép",
     "Bot": "Bot",
     "Your place": "Te helyezésed",
-    "seen": "látva"
+    "seen": "látva",
+    "boost": "boost",
+    "boosts": "boostok"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18519,7 +18547,9 @@
     "Previous screenshot": "Schermata precedente",
     "Bot": "Bot",
     "Your place": "La tua posizione",
-    "seen": "visti"
+    "seen": "visti",
+    "boost": "potenziamento",
+    "boosts": "potenziamenti"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19824,7 +19854,9 @@
     "Previous screenshot": "前のスクリーンショット",
     "Bot": "ボット",
     "Your place": "自分の順位",
-    "seen": "発見"
+    "seen": "発見",
+    "boost": "ブースト",
+    "boosts": "ブースト"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -20889,7 +20921,9 @@
     "Next screenshot": "Келесі скриншот",
     "Previous screenshot": "Алдыңғы скриншот",
     "Bot": "Бот",
-    "seen": "көрілген"
+    "seen": "көрілген",
+    "boost": "буст",
+    "boosts": "бусттар"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22198,7 +22232,9 @@
     "Previous screenshot": "이전 스크린샷",
     "Bot": "봇",
     "Your place": "순위",
-    "seen": "확인됨"
+    "seen": "확인됨",
+    "boost": "부스트",
+    "boosts": "부스트"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23503,7 +23539,9 @@
     "Previous screenshot": "Ankstesnis ekrano vaizdas",
     "Bot": "Bot",
     "Your place": "Jūsų vieta",
-    "seen": "matyta"
+    "seen": "matyta",
+    "boost": "stiprinimas",
+    "boosts": "stiprinimai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24795,7 +24833,9 @@
     "Previous screenshot": "Iepriekšējais ekrānuzņēmums",
     "Bot": "Bots",
     "Your place": "Jūsu vieta",
-    "seen": "redzēts"
+    "seen": "redzēts",
+    "boost": "pastiprinājums",
+    "boosts": "pastiprinājumi"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26102,7 +26142,9 @@
     "Previous screenshot": "Vorige schermafbeelding",
     "Bot": "Bot",
     "Your place": "Je plaats",
-    "seen": "gezien"
+    "seen": "gezien",
+    "boost": "boost",
+    "boosts": "boosts"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27400,7 +27442,9 @@
     "Previous screenshot": "Forrige skjermbilde",
     "Bot": "Bot",
     "Your place": "Din plassering",
-    "seen": "sett"
+    "seen": "sett",
+    "boost": "boost",
+    "boosts": "boosts"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28695,7 +28739,9 @@
     "Previous screenshot": "Poprzedni zrzut ekranu",
     "Bot": "Bot",
     "Your place": "Twoje miejsce",
-    "seen": "widziani"
+    "seen": "widziani",
+    "boost": "wzmocnienie",
+    "boosts": "wzmocnienia"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -29983,7 +30029,9 @@
     "Previous screenshot": "Captura de ecrã anterior",
     "Bot": "Bot",
     "Your place": "A sua posição",
-    "seen": "visto"
+    "seen": "visto",
+    "boost": "impulso",
+    "boosts": "impulsos"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31272,7 +31320,9 @@
     "Previous screenshot": "Captura de ecran anterioară",
     "Bot": "Bot",
     "Your place": "Locul tău",
-    "seen": "văzut"
+    "seen": "văzut",
+    "boost": "boost",
+    "boosts": "boosturi"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32549,7 +32599,9 @@
     "Previous screenshot": "Предыдущий скриншот",
     "Bot": "Бот",
     "Your place": "Ваше место",
-    "seen": "увидено"
+    "seen": "увидено",
+    "boost": "буст",
+    "boosts": "бусты"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33617,7 +33669,9 @@
     "Next screenshot": "Naslednji posnetek zaslona",
     "Previous screenshot": "Prejšnji posnetek zaslona",
     "Bot": "Bot",
-    "seen": "viden"
+    "seen": "viden",
+    "boost": "okrepitev",
+    "boosts": "okrepitve"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -34919,7 +34973,9 @@
     "Previous screenshot": "Претходни снимак екрана",
     "Bot": "Бот",
     "Your place": "Vaša pozicija",
-    "seen": "viđeno"
+    "seen": "viđeno",
+    "boost": "boost",
+    "boosts": "boostovi"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36227,7 +36283,9 @@
     "Previous screenshot": "Föregående skärmbild",
     "Bot": "Bot",
     "Your place": "Din placering",
-    "seen": "sedda"
+    "seen": "sedda",
+    "boost": "boost",
+    "boosts": "boostar"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -37530,7 +37588,9 @@
     "Previous screenshot": "ภาพหน้าจอก่อนหน้า",
     "Bot": "บอท",
     "Your place": "ลำดับของคุณ",
-    "seen": "พบเห็น"
+    "seen": "พบเห็น",
+    "boost": "บูสต์",
+    "boosts": "บูสต์"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38596,7 +38656,9 @@
     "Next screenshot": "Susunod na screenshot",
     "Previous screenshot": "Nakaraang screenshot",
     "Bot": "Bot",
-    "seen": "nakita"
+    "seen": "nakita",
+    "boost": "boost",
+    "boosts": "mga boost"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -39896,7 +39958,9 @@
     "Previous screenshot": "Önceki ekran görüntüsü",
     "Bot": "Bot",
     "Your place": "Yeriniz",
-    "seen": "görülen"
+    "seen": "görülen",
+    "boost": "takviye",
+    "boosts": "takviyeler"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41188,7 +41252,9 @@
     "Previous screenshot": "Попередній скриншот",
     "Bot": "Бот",
     "Your place": "Ваше місце",
-    "seen": "виявлено"
+    "seen": "виявлено",
+    "boost": "буст",
+    "boosts": "бусти"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -42469,7 +42535,9 @@
     "Previous screenshot": "Ảnh chụp màn hình trước đó",
     "Bot": "Bot",
     "Your place": "Vị trí của bạn",
-    "seen": "đã thấy"
+    "seen": "đã thấy",
+    "boost": "tăng cường",
+    "boosts": "các lượt tăng cường"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -43772,6 +43840,8 @@
     "Previous screenshot": "上一张截图",
     "Bot": "机器人",
     "Your place": "您的排名",
-    "seen": "已见"
+    "seen": "已见",
+    "boost": "加成",
+    "boosts": "加成"
   }
 }

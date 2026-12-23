@@ -13,5 +13,7 @@
   },
   "tournament-wins": "{count, plural, one {# турнир жеңісі} other {# турнир жеңістері}}",
   "watch-on-twitch": "{name} ойыншысын Twitch-те көру",
-  "watch-on-twitch-viewers": "{name} ойыншысын Twitch-те көру · {viewers} көрермен"
+  "watch-on-twitch-viewers": "{name} ойыншысын Twitch-те көру · {viewers} көрермен",
+  "server-booster": "Сервер бустері",
+  "server-booster-hint": "{name} Discord серверіне буст береді"
 }
