@@ -68,6 +68,38 @@ async function fetchOrThrow(url: string, signal: AbortSignal | undefined, failur
   }
 }
 
+/** Every tool path that names one player, whose account a call refreshes. */
+const PLAYER_PATH = "/{region}/players/{nickname}";
+
+/**
+ * Asks for a fresh read of the player a tool call named, as their page does on
+ * each view, once per player per answer and without waiting for it.
+ *
+ * The page queues that read and the chat read the same rows without it, so an
+ * account looked up only through the chat kept whatever the background sweep
+ * had last stored: an answer of 2026-12-21 gave a player's last battle as the
+ * 19th while they had played on the 20th and the 21st. The answer itself is
+ * still written from the rows as they are (the read takes seconds to land), so
+ * this is what makes the next question right, and the prompt has the model say
+ * how old the figures are.
+ */
+function refreshPlayers() {
+  const queued = new Set<string>();
+  return (path: string, args: Record<string, unknown>) => {
+    if (path !== PLAYER_PATH && !path.startsWith(`${PLAYER_PATH}/`)) return;
+    const { region, nickname } = args;
+    if (typeof region !== "string" || typeof nickname !== "string") return;
+    const key = `${region.toLowerCase()} ${nickname.toLowerCase()}`;
+    if (queued.has(key)) return;
+    queued.add(key);
+    void fetch(`${apiBase()}${buildApiPath(`${PLAYER_PATH}/enqueue`, { region, nickname })}`, {
+      method: "POST",
+      cache: "no-store",
+      signal: AbortSignal.timeout(TOOL_TIMEOUT_MS),
+    }).catch(() => undefined);
+  };
+}
+
 /** What a call identical to an earlier one of the same answer returns. */
 const REPEATED_CALL =
   "Same call, same arguments as one already made in this answer: its result is above. Read it there instead of calling again.";
@@ -122,6 +154,7 @@ function oncePerAnswer() {
 export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
   const tools: ToolSet = {};
   const once = oncePerAnswer();
+  const refresh = refreshPlayers();
   for (const path of CHAT_TOOL_PATHS) {
     const def = TOOL_DEFS.find((d) => d.path === path);
     // A path the spec no longer documents is skipped rather than fatal, so a
@@ -147,6 +180,7 @@ export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
         );
         const text = await res.text();
         if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
+        refresh(path, args);
         return shapeToolOutput(path, text, locale, ranked ? { rankFrom: Number(args.offset ?? 0) + 1 } : {});
       }),
     });
