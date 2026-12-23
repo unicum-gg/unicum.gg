@@ -14,7 +14,7 @@ export const NEW_BADGE_DAYS = 15;
  * date spread across them is a date somebody forgets to move.
  */
 export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
-  battles: "2026-11-20",
+  battles: "2026-12-23",
   "top-players": "2026-12-20",
   "clans-onslaught": "2026-11-29",
   "top-clans": "2026-12-04",

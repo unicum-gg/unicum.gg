@@ -74,14 +74,20 @@ export async function BattlePerformance({
   const { t } = await getTranslation("components/battles/detail/personal-score", locale);
   const count = numberFormat(locale);
   const byVehicle = new Map(details.map((detail) => [detail.vehicle, detail]));
-  // Every enemy: one they never touched is part of the picture too. The ones
-  // they did something to first, the most damaged first.
+  // Only the enemies the recorder did something to, as the game's own screen
+  // lists them: a row with every mark empty says nothing and buried the ones
+  // that do. The most damaged first.
+  const touched = (id: number) => {
+    const detail = byVehicle.get(id);
+    return !!detail && MARKS.some((mark) => amount(mark.value(detail)) > 0);
+  };
   const enemies = battle.participants
-    .filter((one) => one.team !== player.team)
+    .filter((one) => one.team !== player.team && touched(one.id))
     .sort(
       (a, b) =>
         (byVehicle.get(b.id)?.damageDealt ?? -1) - (byVehicle.get(a.id)?.damageDealt ?? -1),
     );
+  if (enemies.length === 0) return null;
   const enemyDetails = enemies.flatMap((one) => byVehicle.get(one.id) ?? []);
   // A column nobody could have lit (no stun from a tank that cannot stun) is
   // left out rather than drawn empty all the way down.
@@ -99,16 +105,15 @@ export async function BattlePerformance({
       <Table className="my-0! text-xs">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead className="ps-0">{t("column.player")}</TableHead>
-            <TableHead>{t("column.vehicle")}</TableHead>
+            <TableHead className="ps-0">{t("column.vehicle")}</TableHead>
             {shown.map(({ key, icon: MarkIcon, value }) => (
-              <TableHead key={key} className="w-12 px-0 last:pe-0">
+              <TableHead key={key} className="px-1 last:pe-0 sm:w-12 sm:px-0">
                 {/* The column's total over the enemies: a sum for an amount,
                     a count of enemies for a yes-or-no mark. */}
                 <Hint
                   as="span"
                   content={t(`mark-hint.${key}`)}
-                  className="flex flex-col items-center gap-0.5 py-1"
+                  className="mx-auto flex w-9 flex-col items-center gap-0.5 py-1 sm:w-12"
                 >
                   <MarkIcon className="size-4" aria-label={t(`mark-label.${key}`)} />
                   <span className="text-foreground text-[10px] font-semibold tabular-nums">
@@ -131,59 +136,38 @@ export async function BattlePerformance({
                 // Destroyed, said the way the rosters say it: the line dims.
                 className={cn(dead && "text-muted-foreground")}
               >
-                <TableCell className="max-w-[9rem] ps-0">
-                  {enemy.player ? (
-                    // Name and clan only, like a roster row: a crest on every
-                    // line would crowd the names and say nothing about the
-                    // battle.
-                    <PlayerName
-                      region={region}
-                      player={{
-                        nickname: enemy.player.nickname,
-                        clanTag: enemy.player.clanTag,
-                        clanColor: enemy.player.clanColor,
-                      }}
-                      linkClassName="truncate"
-                    />
-                  ) : (
-                    <span className="text-muted-foreground italic">
-                      {isBot(enemy) ? t("bot") : t("unnamed")}
+                {/* One line per enemy: the vehicle first and whole, since it
+                    is what the marks were scored against, then the player,
+                    who gives way first when the half-width panel runs short.
+                    Below `sm` the two stack, the vehicle on top. */}
+                <TableCell className="w-full max-w-0 ps-0">
+                  <span className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+                    {/* A fixed width from `sm`, so the players' names start
+                        on one line down the table whatever the vehicle's. */}
+                    <span className="shrink-0 sm:w-40">
+                      <EnemyVehicle region={region} enemy={enemy} />
                     </span>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {enemy.tank ? (
-                    <span className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap">
-                      <VehicleTypeIcon type={enemy.tank.type} />
-                      <span className="text-fd-muted-foreground w-5 shrink-0 text-xs">
-                        {toRoman(enemy.tank.tier)}
-                      </span>
-                      <TankIcon
-                        region={region}
-                        tag={enemy.tank.tag}
-                        type={enemy.tank.type}
-                        nation={enemy.tank.nation}
-                        className="h-3 w-auto shrink-0 object-contain"
-                      />
-                      {enemy.tank.slug && enemy.player ? (
-                        <Link
-                          // This player on this vehicle, like the battle lists;
-                          // an event vehicle has no record, so the vehicle.
-                          href={
-                            enemy.tank.isEvent
-                              ? ROUTES.TANK(region, enemy.tank.slug)
-                              : ROUTES.PLAYER_TANK(region, enemy.player.nickname, enemy.tank.slug)
-                          }
-                          prefetch={false}
-                          className="truncate hover:underline"
-                        >
-                          {enemy.tank.shortName || enemy.tank.name}
-                        </Link>
+                    <span className="flex min-w-0">
+                      {enemy.player ? (
+                        // Name and clan only, like a roster row: a crest on
+                        // every line would crowd the names and say nothing
+                        // about the battle.
+                        <PlayerName
+                          region={region}
+                          player={{
+                            nickname: enemy.player.nickname,
+                            clanTag: enemy.player.clanTag,
+                            clanColor: enemy.player.clanColor,
+                          }}
+                          linkClassName="truncate"
+                        />
                       ) : (
-                        <span className="truncate">{enemy.tank.shortName || enemy.tank.name}</span>
+                        <span className="text-muted-foreground truncate italic">
+                          {isBot(enemy) ? t("bot") : t("unnamed")}
+                        </span>
                       )}
                     </span>
-                  ) : null}
+                  </span>
                 </TableCell>
                 {shown.map(({ key, icon: MarkIcon, value }) => {
                   // The header carries the icon: a line carries the amount,
@@ -192,7 +176,10 @@ export async function BattlePerformance({
                   const raw = detail ? value(detail) : false;
                   const on = amount(raw) > 0;
                   return (
-                    <TableCell key={key} className="w-12 px-0 text-center tabular-nums last:pe-0">
+                    <TableCell
+                      key={key}
+                      className="px-1 text-center tabular-nums last:pe-0 sm:w-12 sm:px-0"
+                    >
                       {on ? (
                         <Hint
                           as="span"
@@ -220,4 +207,40 @@ export async function BattlePerformance({
       </Table>
     </div>
   );
+}
+
+/** An enemy's vehicle, at the head of its line. */
+function EnemyVehicle({ region, enemy }: { region: Region; enemy: BattleParticipant }) {
+  return enemy.tank ? (
+    <span className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap">
+      <VehicleTypeIcon type={enemy.tank.type} />
+      <span className="text-fd-muted-foreground w-5 shrink-0 text-xs">
+        {toRoman(enemy.tank.tier)}
+      </span>
+      <TankIcon
+        region={region}
+        tag={enemy.tank.tag}
+        type={enemy.tank.type}
+        nation={enemy.tank.nation}
+        className="h-3 w-auto shrink-0 object-contain"
+      />
+      {enemy.tank.slug && enemy.player ? (
+        <Link
+          // This player on this vehicle, like the battle lists;
+          // an event vehicle has no record, so the vehicle.
+          href={
+            enemy.tank.isEvent
+              ? ROUTES.TANK(region, enemy.tank.slug)
+              : ROUTES.PLAYER_TANK(region, enemy.player.nickname, enemy.tank.slug)
+          }
+          prefetch={false}
+          className="truncate hover:underline"
+        >
+          {enemy.tank.shortName || enemy.tank.name}
+        </Link>
+      ) : (
+        <span className="truncate">{enemy.tank.shortName || enemy.tank.name}</span>
+      )}
+    </span>
+  ) : null;
 }

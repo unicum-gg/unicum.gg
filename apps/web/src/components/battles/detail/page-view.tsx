@@ -77,8 +77,11 @@ export async function BattlePageView({
     // above and below, which is what makes a page look like it belongs here.
     <div className="mx-auto w-full max-w-7xl">
       <Panel>
-        <PanelHeader className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-col gap-0.5">
+        {/* The share button stays beside the title at every width, the title
+            wrapping instead: wrapped under it, on a phone it took a line of
+            its own for one icon. */}
+        <PanelHeader className="flex items-start justify-between gap-2 sm:items-center">
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <PanelTitle as="h1">{heading}</PanelTitle>
             {recorders.length > 0 || others.length > 0 ? (
               <span className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
@@ -124,6 +127,7 @@ export async function BattlePageView({
               </span>
             ) : null}
           </div>
+          <div className="shrink-0">
           <BattlePageShare
             region={region}
             battleId={battle.id}
@@ -132,6 +136,7 @@ export async function BattlePageView({
             initialPlayer={initialPlayer}
             defaultTab={recording ? BattleTab.Personal : BattleTab.Teams}
           />
+          </div>
         </PanelHeader>
         <PanelContent className="p-0">
           <BattleDetail

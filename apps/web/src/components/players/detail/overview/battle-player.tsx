@@ -206,15 +206,20 @@ export function BattlePlayerPanel({
     <div className="bg-muted/30 flex min-w-0 flex-col">
       <div className="flex items-start justify-between gap-2 px-4 pt-2">
         <div className="flex min-w-0 flex-col gap-1">
+          {/* Compact is the recorder's personal score, whose header above
+              already names the player, the vehicle and how they went out:
+              repeating those three lines here was the same facts twice in a
+              row. The rating moved up beside the name; what the header does
+              not carry stays here: who they destroyed. */}
           <div className="flex min-w-0 items-center gap-2">
-            {player ? (
+            {compact ? null : player ? (
               <PlayerName region={region} player={player} className="min-w-0" />
             ) : (
               <span className="text-muted-foreground italic">
                 {isBot(participant) ? t("bot") : t("unnamed")}
               </span>
             )}
-            {typeof rating === "number" ? (
+            {typeof rating === "number" && !compact ? (
               <span
                 className={cn(
                   "rounded px-1.5 text-sm font-semibold tabular-nums",
@@ -225,7 +230,7 @@ export function BattlePlayerPanel({
               </span>
             ) : null}
           </div>
-          {tank ? (
+          {tank && !compact ? (
             <div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm">
               <VehicleTypeIcon type={tank.type} />
               <span className="text-xs">{toRoman(tank.tier)}</span>
@@ -254,7 +259,7 @@ export function BattlePlayerPanel({
               )}
             </div>
           ) : null}
-          <p className="text-muted-foreground text-xs">
+          <p className={cn("text-muted-foreground text-xs", compact && "hidden")}>
             {survived
               ? t("survived-the-battle")
               : killer

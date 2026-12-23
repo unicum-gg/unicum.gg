@@ -6,7 +6,12 @@ import {
   mapFinishReasonOf,
   MapFinishReason,
   minimapUrl,
+  RatingMetric,
+  ratingColorClass,
 } from "@unicum.gg/shared";
+
+/** The ratings a single battle has, each shown only to the reader who picked it. */
+const WN_METRICS = [RatingMetric.Wn7, RatingMetric.Wn8, RatingMetric.Wnx] as const;
 import type {
   BattleDetail,
   BattleParticipant,
@@ -17,11 +22,11 @@ import { masteryBadgeName } from "@/components/game-name";
 import { Hint } from "@/components/hint";
 import Link from "@/components/link";
 import ROUTES from "@/constants/routes";
-import { MinimapImage } from "@/components/maps/minimap-image";
+import { BattleThumbnail } from "@/components/players/detail/overview/battle-thumbnail";
 import { PlayerName } from "@/components/entity/player-name";
 import { MoMIcon } from "@/components/tanks/mom-icon";
 import { TankIcon } from "@/components/tanks/tank-icon";
-import { dateFormat } from "@/lib/format";
+import { dateFormat, numberFormat } from "@/lib/format";
 import { getTranslation } from "@/lib/translations.server";
 import { cn } from "@/lib/utils";
 import { BattlePerformance } from "./performance";
@@ -101,19 +106,18 @@ export async function personalScore({
         )}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:flex-row sm:items-center">
-        <span className="relative h-28 w-full shrink-0 overflow-hidden rounded sm:w-56">
-          <MinimapImage
-            src={battle.mapImage ?? minimapUrl(battle.map)}
-            arenaId={battle.map}
-            alt={map}
-            sizes="224px"
-            className="h-full w-full object-cover"
-          />
-          <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-          <span className="absolute inset-x-2 bottom-1.5 truncate text-sm font-medium text-white drop-shadow">
-            {map}
-          </span>
-        </span>
+        {/* The battle list's thumbnail, larger: the map as the ground and
+            the vehicle on it, so the page opens on the same picture the row
+            that led here showed. */}
+        <BattleThumbnail
+          size="hero"
+          region={region}
+          mapImage={battle.mapImage ?? minimapUrl(battle.map)}
+          arenaId={battle.map}
+          title={map}
+          length={null}
+          tank={player.tank}
+        />
 
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           {result ? (
@@ -135,7 +139,27 @@ export async function personalScore({
             </div>
           ) : null}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <PlayerName region={region} player={player.player!} />
+            <span className="flex min-w-0 items-center gap-2">
+              <PlayerName region={region} player={player.player!} />
+              {/* The battle's rating beside the name it belongs to, in each WN
+                  metric, the reader's own picked by the page's CSS like every
+                  per-battle figure on the site (`data-rating-wn-col`). */}
+              {WN_METRICS.map((metric) => {
+                const value = player.rating[metric];
+                return typeof value === "number" ? (
+                  <span
+                    key={metric}
+                    data-rating-wn-col={metric}
+                    className={cn(
+                      "rounded px-1.5 text-sm font-semibold tabular-nums",
+                      ratingColorClass(metric, value),
+                    )}
+                  >
+                    {numberFormat(locale).format(Math.round(value))}
+                  </span>
+                ) : null;
+              })}
+            </span>
             {player.tank ? (
               <span className="flex items-center gap-1.5">
                 <span className="text-muted-foreground">

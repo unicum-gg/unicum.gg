@@ -25,13 +25,13 @@ import {
 import type { Region } from "@unicum.gg/wargaming";
 import Link from "@/components/link";
 import { mapName } from "@/components/game-name";
+import type { LoadoutSlotView } from "@/components/players/detail/tanks/loadout-boxes";
 import {
-  LoadoutShellBox,
-  LoadoutSlotBox,
-  LoadoutTooltips,
-  type LoadoutSlotView,
-} from "@/components/players/detail/tanks/loadout-boxes";
-import { MinimapImage } from "@/components/maps/minimap-image";
+  BattleRowLoadout,
+  type BattleRowLoadoutShell,
+  type RowSetups,
+} from "@/components/players/detail/overview/battle-row-loadout";
+import { BattleThumbnail } from "@/components/players/detail/overview/battle-thumbnail";
 import { TankIcon } from "@/components/tanks/tank-icon";
 import { VehicleTypeIcon } from "@/components/tanks/vehicle-type-icon";
 import ROUTES from "@/constants/routes";
@@ -114,6 +114,10 @@ export type PlayerBattleRow = {
   }[];
   /** The field modifications carried, in the tree's own order. */
   fieldMods?: LoadoutSlotView[];
+  /** Both equipment setups and which was played, when there were two. */
+  deviceSetups?: RowSetups<{ devices: LoadoutSlotView[]; boosters: LoadoutSlotView[] }>;
+  /** Both ammunition setups and which was played, when there were two. */
+  ammoSetups?: RowSetups<{ consumables: LoadoutSlotView[]; shells: BattleRowLoadoutShell[] }>;
   own: {
     damage: number;
     radio: number;
@@ -323,35 +327,33 @@ export function PlayerBattlesTable({
               )}
             />
 
-            {/* The map, with its own name over it. The gradient is what keeps
-                the name legible over ground that is pale in one corner and
-                dark in the next. */}
-            <span className="relative my-2 h-14 w-28 shrink-0 overflow-hidden rounded sm:w-36">
-              <MinimapImage
-                // The catalogue's answer when it has one: an Onslaught night
-                // arena ships a daylight image under its own name, so deriving
-                // the url from the id drew the wrong map.
-                src={battle.mapImage ?? minimapUrl(battle.map)}
-                arenaId={battle.map}
-                alt={title}
-                sizes="144px"
-                className="h-full w-full object-cover"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-              <span className="absolute inset-x-1.5 bottom-1 flex items-end justify-between gap-1">
-                <span className="truncate text-xs font-medium text-white drop-shadow">
-                  {title}
-                </span>
-                {length ? (
-                  <span className="shrink-0 text-[10px] text-white/70 tabular-nums">
-                    {length}
-                  </span>
-                ) : null}
-              </span>
-            </span>
+            {/* Everything but the rail, which has to run the row's full height
+                whether the row sits on one line or two. Below `md` the figures
+                wrap onto a line of their own under the map and the name: on a
+                phone, one line asked the name to fit between a 112px map and
+                some 250px of figures, and it got nothing. */}
+            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3">
+            {/* The map as the ground and the vehicle on it. */}
+            <BattleThumbnail
+              region={region}
+              mapImage={battle.mapImage ?? minimapUrl(battle.map)}
+              arenaId={battle.map}
+              title={title}
+              length={length ?? null}
+              tank={battle.tank}
+            />
 
             <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-2">
-              <span className="flex min-w-0 items-center gap-1.5">
+              <span
+                className={cn(
+                  "flex min-w-0 items-center gap-1.5",
+                  // A player and their vehicle are two things, so on a narrow
+                  // row the vehicle goes under the name rather than both being
+                  // cut to their first letter. A vehicle alone is one thing in
+                  // five pieces, which must not break apart.
+                  battle.player && "flex-wrap gap-y-0.5 md:flex-nowrap",
+                )}
+              >
                 {battle.player ? (
                   <>
                     <PlayerName
@@ -475,59 +477,47 @@ export function PlayerBattlesTable({
             </span>
 
             {/*
-              To the RIGHT, on two rows, as its own column between the text and
-              the figures.
+              A line of its own at the bottom of the row, after the figures
+              (one step past their `order-last`): a column per kind of item,
+              read down the list, which is five columns and about 430 pixels
+              that would leave the name little beside them. Only from `xl`
+              does the row have room to carry it beside the name, between the
+              text and the figures.
 
               It sat on the first line for a while, which crowded the tank's
-              name with ten boxes that say nothing about which tank it is, and
-              then on the second, which buried it on the left among the dates.
-              It belongs to neither: it is a third thing about the battle, and
-              a column of its own is what lets it be read without competing
-              with either. Two rows because ten boxes in one make a strip
-              nearly as wide as the name beside it; split by what they are --
-              what was bolted on above, what was carried below -- they stay a
-              glance.
-
-              Hidden below `lg`, like the figures beside it would be if they
-              could: at that width the row is already choosing between the map,
-              the name and the numbers, and a preview is the first thing to go.
+              name with boxes that say nothing about which tank it is, and then
+              among the dates, which buried it. It is a third thing about the
+              battle, and a place of its own is what lets it be read without
+              competing with either.
             */}
             {battle.devices?.length ||
             battle.consumables?.length ||
             battle.shells?.length ||
             battle.fieldMods?.length ? (
-              <LoadoutTooltips>
-                <span className="hidden shrink-0 flex-col items-end gap-1 self-center lg:flex">
-                  {/* Bolted on the tank: devices, directives and the field
-                      modifications, which belong with them rather than with
-                      what the tank carries. */}
-                  <span className="flex items-center gap-3">
-                    <SlotRow slots={battle.devices} />
-                    <SlotRow slots={battle.boosters} />
-                    <SlotRow slots={battle.fieldMods} />
-                  </span>
-                  <span className="flex items-center gap-3">
-                    <SlotRow slots={battle.consumables} />
-                    {battle.shells?.length ? (
-                      <span className="flex items-center gap-1">
-                        {battle.shells.map((shell, at) => (
-                          <LoadoutShellBox
-                            key={at}
-                            shell={{ ...shell, kind: shell.name }}
-                            size={PREVIEW}
-                          />
-                        ))}
-                      </span>
-                    ) : null}
-                  </span>
-                </span>
-              </LoadoutTooltips>
+              <BattleRowLoadout
+                devices={battle.devices}
+                boosters={battle.boosters}
+                fieldMods={battle.fieldMods}
+                consumables={battle.consumables}
+                shells={battle.shells}
+                deviceSetups={battle.deviceSetups}
+                ammoSetups={battle.ammoSetups}
+                className="order-[10000] shrink-0 basis-full pb-2.5 xl:order-none xl:basis-auto xl:self-center xl:pb-0"
+              />
             ) : null}
 
-            {/* Two rows of two rather than one row of four: it halves the width
-                the figures need, which is what makes room for the map on a
-                narrow screen. */}
-            <span className="grid shrink-0 grid-cols-2 items-center gap-x-3 gap-y-0.5 self-center sm:gap-x-5">
+            {/* The figures, and a replay's audience beside them. Last and full
+                width below `md`, a strip of their own under the header, spread
+                evenly so they read as one row of four rather than a cluster on
+                the left; in place from `md` up, where the row has room for them
+                beside the name. `order-last` rather than a second copy in the
+                markup, and the rating follows them to close the strip, which
+                leaves the header's whole width to the name and the vehicle. */}
+            <span className="order-last flex min-w-0 grow basis-[calc(100%-4.75rem)] items-center gap-x-3 pb-2 md:order-none md:grow-0 md:basis-auto md:pb-0">
+            {/* Two rows of two from `md` up rather than one row of four: it
+                halves the width the figures need, which is what makes room for
+                the map. Below it they have the whole line, so one row. */}
+            <span className="grid flex-1 grid-cols-4 items-center gap-x-3 gap-y-0.5 md:flex-none md:grid-cols-2 md:gap-x-5">
               <Figure
                 icon={<CrosshairSimpleIcon className="size-3.5" weight="bold" />}
                 label={t("column.damage")}
@@ -555,9 +545,11 @@ export function PlayerBattlesTable({
 
             {/* A replay's audience, in a column of its own and of a fixed width
                 so it lines up down the whole list: how often it was opened and
-                downloaded, which the catalogue can also be ranked by. */}
+                downloaded, which the catalogue can also be ranked by. Not on a
+                phone, where it is the two figures the line has no room for and
+                the battle's own four come first. */}
             {battle.replayStats ? (
-              <span className="flex w-14 shrink-0 flex-col items-end gap-y-0.5 self-center">
+              <span className="hidden shrink-0 items-center gap-x-3 sm:flex md:w-14 md:flex-col md:items-end md:gap-y-0.5">
                 <Figure
                   icon={<MonitorPlayIcon className="size-3.5" weight="fill" />}
                   label={t("replay-views", { count: battle.replayStats.views })}
@@ -572,11 +564,12 @@ export function PlayerBattlesTable({
                 />
               </span>
             ) : null}
+            </span>
 
             {/* The one number that says whether the battle was any good, in the
                 bands the site uses everywhere else. A dash rather than a zero
                 for a vehicle the expected values do not carry. */}
-            <span className="flex w-16 shrink-0 items-center justify-end self-center">
+            <span className="order-last flex w-16 shrink-0 items-center justify-end self-center pb-2 md:order-none md:pb-0">
               {typeof rating === "number" ? (
                 <Hint content={t("rating-title", { metric: metric.toUpperCase() })}>
                   <span
@@ -597,17 +590,20 @@ export function PlayerBattlesTable({
             {href ? (
               <CaretRightIcon
                 aria-hidden
-                className="text-muted-foreground size-4 shrink-0 self-center"
+                className="text-muted-foreground hidden size-4 shrink-0 self-center md:block"
               />
             ) : (
               <CaretDownIcon
                 aria-hidden
                 className={cn(
-                  "text-muted-foreground size-4 shrink-0 self-center transition-transform",
+                  // Not on a phone, where the whole row is the target and the
+                  // width is the header's: the name needs it more.
+                  "text-muted-foreground hidden size-4 shrink-0 self-center transition-transform md:block",
                   expanded && "rotate-180",
                 )}
               />
             )}
+            </span>
           </RowShell>
 
           {/* Fetched only once opened: a roster is thirty rows and most cards
@@ -659,7 +655,7 @@ function Figure({
       <TooltipTrigger asChild>
         <span
           className={cn(
-            "inline-flex items-center justify-end gap-1 text-sm tabular-nums",
+            "inline-flex items-center justify-start gap-1 text-sm tabular-nums md:justify-end",
             muted ? "text-muted-foreground" : "font-medium",
           )}
         >
@@ -673,27 +669,3 @@ function Figure({
     </Tooltip>
   );
 }
-
-/** The edge of a preview box, small enough to sit on one line of a row. */
-const PREVIEW = 20;
-
-/**
- * One group of slots, or nothing.
- *
- * Through the garage's own box, not a square of this file's own. There was one
- * here for a while and it drifted within the hour: it lost the grade badge
- * that tells a Bounty device from an ordinary one, and the category dots, so
- * the same device looked like two different things on two pages. The reason to
- * share the component is exactly that, and it is why this file now has none.
- */
-function SlotRow({ slots }: { slots?: LoadoutSlotView[] }) {
-  if (!slots?.length) return null;
-  return (
-    <span className="flex items-center gap-1">
-      {slots.map((slot, at) => (
-        <LoadoutSlotBox key={at} slot={slot} size={PREVIEW} />
-      ))}
-    </span>
-  );
-}
-
