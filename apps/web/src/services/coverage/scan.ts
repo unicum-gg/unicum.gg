@@ -13,7 +13,7 @@ import {
   ACTIVITY_BUCKET_ORDER,
   ActivityBucket,
   activityBucketSql,
-  REFRESH_CADENCE_MS,
+  refreshCadenceMs,
   refreshCutoffSql,
 } from "@unicum.gg/shared/players/refresh-policy";
 import type { Region } from "@unicum.gg/wargaming";
@@ -102,6 +102,10 @@ export async function getCoverageStatsUncached(
   region: Region,
 ): Promise<CoverageScan> {
   const playersTable = playersByRegion[region];
+  // The realm reads at its OWN cadences, so the breakdown panel reports what
+  // this region is actually held to rather than Europe's figures (see
+  // refresh-policy.ts: China is read in weeks, not hours).
+  const cadences = refreshCadenceMs(region);
   const clansTable = clansByRegion[region];
   const clanMembersTable = clanMembersByRegion[region];
   const clanRecentEventsTable = clanRecentEventsByRegion[region];
@@ -191,7 +195,7 @@ export async function getCoverageStatsUncached(
         // the cron actually drains.
         sql`SELECT COUNT(*)::text AS count
             FROM ${playersTable}
-            WHERE ${playersTable.lastSeenAt} < ${refreshCutoffSql(playersTable.lastBattleAt)}
+            WHERE ${playersTable.lastSeenAt} < ${refreshCutoffSql(region, playersTable.lastBattleAt)}
               AND (${playersTable.softDeletedAt} IS NULL
                    OR ${playersTable.softDeletedAt} < NOW() - INTERVAL '30 days')`,
       )
@@ -271,7 +275,7 @@ export async function getCoverageStatsUncached(
               COUNT(*)::text AS total,
               COUNT(*) FILTER (
                 WHERE ${playersTable.dueAt} <> 'epoch'::timestamptz
-                  AND ${playersTable.lastSeenAt} >= ${refreshCutoffSql(playersTable.lastBattleAt)}
+                  AND ${playersTable.lastSeenAt} >= ${refreshCutoffSql(region, playersTable.lastBattleAt)}
               )::text AS on_time,
               COUNT(*) FILTER (WHERE ${playersTable.dueAt} = 'epoch'::timestamptz)::text AS never_snapped
             FROM ${playersTable}
@@ -284,7 +288,7 @@ export async function getCoverageStatsUncached(
             const r = byBucket.get(bucket);
             return {
               bucket,
-              cadenceMs: REFRESH_CADENCE_MS[bucket],
+              cadenceMs: cadences[bucket],
               total: r ? Number(r.total) : 0,
               onTime: r ? Number(r.on_time) : 0,
               neverSnapped: r ? Number(r.never_snapped) : 0,

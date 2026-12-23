@@ -437,7 +437,7 @@ export async function markPlayerSeen(
       lastBattleAt,
       logoutAt,
       clanId: info.clan_id,
-      dueAt: computeDueAt(lastBattleAt),
+      dueAt: computeDueAt(region, lastBattleAt),
     })
     .onConflictDoUpdate({
       target: players.accountId,
@@ -449,7 +449,7 @@ export async function markPlayerSeen(
         clanId: info.clan_id,
         lastSeenAt: new Date(),
         // Fresh last_battle_at ⇒ recompute the next-due time in lockstep.
-        dueAt: computeDueAt(lastBattleAt),
+        dueAt: computeDueAt(region, lastBattleAt),
       },
     })
     .returning();
@@ -486,7 +486,7 @@ export async function recordCurrentSnapshot(
       lastBattleAt,
       logoutAt,
       clanId: info.clan_id,
-      dueAt: computeDueAt(lastBattleAt),
+      dueAt: computeDueAt(region, lastBattleAt),
       pr: info.global_rating,
       wtr,
     })
@@ -500,7 +500,7 @@ export async function recordCurrentSnapshot(
         clanId: info.clan_id,
         lastSeenAt: new Date(),
         // Fresh last_battle_at ⇒ recompute the next-due time in lockstep.
-        dueAt: computeDueAt(lastBattleAt),
+        dueAt: computeDueAt(region, lastBattleAt),
         // Wargaming's two account ratings, written here rather than with the
         // WN ones in `updatePlayerRatings` because they need no tanks: every
         // path that reads `account/info` lands here, including the ones that

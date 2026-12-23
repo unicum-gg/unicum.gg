@@ -2,7 +2,8 @@ import { and, asc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import { tryAcquireLease } from "@unicum.gg/core/cron/lease";
 import { db } from "@unicum.gg/core/db";
 import { playersByRegion, type Player, RegionCapability, regionsWith } from "@unicum.gg/shared";
-import { type Region } from "@unicum.gg/wargaming";
+import { type QuotaRefusals, Region } from "@unicum.gg/wargaming";
+import { wg } from "@unicum.gg/core/wargaming/client";
 import { recordAchievements } from "@unicum.gg/core/players/achievements";
 import {
   getAccountsAchievementsBatch,
@@ -56,6 +57,32 @@ const FETCH_CHUNK = 100;
 // disk starts stalling; raising it past what the volume sustains buys backlog
 // speed for a few days and then takes the whole site down.
 const PIPELINE_CONCURRENCY = Number(process.env.PIPELINE_CONCURRENCY) || 2;
+/**
+ * How many WG requests a second this realm's sweep may ASK for, where that is
+ * less than the limiter would allow. Absent means the tight loop below, which
+ * is right wherever we hold a key of our own.
+ *
+ * It exists because of the one thing the 2026-12-22 survey proved about China
+ * that no cadence can express. The limiter is a token bucket and two greedy
+ * consumers do not split one fairly: the pipeline runs in its own process,
+ * wants about 103 requests per chunk and wants them continuously, so on
+ * 2026-12-10 it held the realm's documented-API bucket and the clan crons never
+ * acquired a token at all. Lowering the bucket cannot fix that, because the
+ * rotation needs about 0.4 rps of it and would be squeezed by the same change.
+ * What fixed it in the survey was the survey's own manners: a second between
+ * batches, so the bucket sat free most of the time, and the rotation finished
+ * the run with zero clans past their own due date.
+ *
+ * So the repair is for the CONTINUOUS consumer to yield rather than for the
+ * bursty one to be protected, and this is that yield. 0.25 is the survey's
+ * measured shape (0.276 requests a second offered, 0.166 accepted, 39.8%
+ * refused), which is what the realm's ~14,350 accepted requests a day were
+ * measured AT: asking much above it buys no snapshots, since the key refuses
+ * them, and spends the rotation's tokens to be told so.
+ */
+const SWEEP_RPS: Partial<Record<Region, number>> = {
+  [Region.CN]: 0.25,
+};
 // Per-player write fan-out inside a chunk. Total concurrent writers is roughly
 // REGIONS x PIPELINE_CONCURRENCY x WRITE_CONCURRENCY; with NA/Asia usually drained
 // (only EU busy) that's ~8 x 2 = 16, within the background DB pool (writes release
@@ -151,6 +178,9 @@ export function startSnapshotPipeline({
   // Throughput accounting, logged once a minute instead of per chunk (chunks now
   // complete several times a second across the pool).
   setInterval(() => {
+    // Read and clear once for every region, since the counter is the client's
+    // and a per-region take would empty the others' minute.
+    const refusals = wg.takeQuotaRefusals();
     for (const region of regionsWith(RegionCapability.PlayerSweep)) {
       const s = stats[region];
       if (s && s.chunks > 0) {
@@ -159,7 +189,7 @@ export function startSnapshotPipeline({
         const fetchAvg = Math.round(s.fetchMs / s.chunks);
         const writeAvg = Math.round(s.writeMs / s.chunks);
         console.log(
-          `[snapshot-pipeline-${region}] last 60s: ${s.ok} ok (${s.skipped} unchanged), ${s.failed} failed, ${s.chunks} chunks, avg/chunk fetch ${fetchAvg}ms / write ${writeAvg}ms`,
+          `[snapshot-pipeline-${region}] last 60s: ${s.ok} ok (${s.skipped} unchanged), ${s.failed} failed, ${s.chunks} chunks, avg/chunk fetch ${fetchAvg}ms / write ${writeAvg}ms${describeRefusals(region, refusals)}`,
         );
         stats[region] = { ok: 0, failed: 0, skipped: 0, chunks: 0, fetchMs: 0, writeMs: 0 };
       }
@@ -216,6 +246,27 @@ function bump(
   s.writeMs += writeMs;
 }
 
+/**
+ * This region's quota refusals, per endpoint, for the minute log.
+ *
+ * On a realm with a key of our own there are none and the line stays as it was.
+ * On one reading through a shared credential a refusal is the ORDINARY answer
+ * to offering more than the key will take, so the count is context rather than
+ * an alarm: read beside the ok/unchanged counts it says which endpoint is
+ * spending the key, which is the only thing that tells a starved rotation from
+ * a sweep that is simply being paced. Nothing else can say it, because the
+ * limiter paces a pool and the refusal happens one layer above it.
+ */
+function describeRefusals(region: Region, refusals: QuotaRefusals): string {
+  const mine = Object.entries(refusals)
+    .filter(([key]) => key.startsWith(`${region}|`))
+    .map(([key, count]) => [key.slice(region.length + 1), count] as const)
+    .sort((a, b) => b[1] - a[1]);
+  if (mine.length === 0) return "";
+  const total = mine.reduce((sum, [, count]) => sum + count, 0);
+  return `, ${total} refused (${mine.map(([path, count]) => `${path} ${count}`).join(", ")})`;
+}
+
 async function regionWorker(
   region: Region,
   workerIdx: number,
@@ -232,11 +283,25 @@ async function regionWorker(
         await sleep(LEASE_REFRESH_MS);
         continue;
       }
+      const startedAt = Date.now();
       const rows = await claimDuePlayers(region, FETCH_CHUNK, mode);
       if (rows.length > 0) {
-        const { succeeded, failed, skipped, fetchMs, writeMs } =
+        const { succeeded, failed, skipped, fetchMs, writeMs, requests } =
           await processRegionBatch(region, rows);
         bump(region, succeeded, failed, skipped, fetchMs, writeMs);
+        // Pay for what the chunk asked for, at the realm's own rate. The
+        // budget is the REALM's, so each of its workers may ask for its share
+        // of it and no more, and the debt is measured from the chunk's START,
+        // so the pause is what is LEFT of the chunk's share of the second and
+        // never a delay on top of a chunk that already took longer than it.
+        // Read per chunk rather than hoisted, since a region with no entry has
+        // to keep the tight loop.
+        const budget = SWEEP_RPS[region];
+        if (budget) {
+          const share = budget / PIPELINE_CONCURRENCY;
+          const owed = (requests / share) * 1000 - (Date.now() - startedAt);
+          if (owed > 0) await sleep(owed);
+        }
       }
       if (rows.length < FETCH_CHUNK) {
         // Couldn't fill a chunk => this region is caught up on its immediate
@@ -327,7 +392,7 @@ async function claimDuePlayers(
     .update(players)
     // Bumping last_seen_at IS the claim; due_at moves with it (one cadence out)
     // so the row drops out of the due set until it's actually processed.
-    .set({ lastSeenAt: sql`NOW()`, dueAt: dueAtSql(players.lastBattleAt) })
+    .set({ lastSeenAt: sql`NOW()`, dueAt: dueAtSql(region, players.lastBattleAt) })
     .where(inArray(players.id, claimIds))
     .returning();
 }
@@ -341,6 +406,8 @@ async function processRegionBatch(
   skipped: number;
   fetchMs: number;
   writeMs: number;
+  /** WG requests this chunk asked for, refused ones included. */
+  requests: number;
 }> {
   const players = playersByRegion[region];
   const accountIds = rows.map((r) => r.accountId);
@@ -440,7 +507,7 @@ async function processRegionBatch(
         .update(players)
         .set({
           lastSeenAt: sql`NOW()`,
-          dueAt: dueAtSql(players.lastBattleAt),
+          dueAt: dueAtSql(region, players.lastBattleAt),
           nullCount: nextCount,
           softDeletedAt:
             nextCount >= NULL_THRESHOLD ? sql`NOW()` : players.softDeletedAt,
@@ -448,9 +515,38 @@ async function processRegionBatch(
         .where(eq(players.id, player.id));
       return;
     }
+    const tanks = tanksByAccount.get(player.accountId) ?? [];
+    // `tanks/stats` is the one call of the chunk that does not batch, so it is
+    // the one a quota refusal takes down on its own: `statsBatch` settles each
+    // account separately and a refused account is simply ABSENT from the map,
+    // indistinguishable there from one holding no vehicles. An account whose
+    // own `account/info` reports battles has vehicles by construction, so the
+    // two can be told apart here, and they must be: written through, the player
+    // snapshot lands with the battle count set and no garage behind it, the
+    // change detector then reads `battles != null` and the account is not
+    // looked at again until it next plays. On a realm that refuses two calls in
+    // five that is not an edge case, it is most of a first pass arriving
+    // half-written. So it counts as a failed fetch and the row goes back in the
+    // queue, which is what the queues already do with a call that never
+    // answered.
+    //
+    // An hour out rather than due again at once, which would put the row at the
+    // head of a `due_at ASC` claim and spin: the key is refusing now, so asking
+    // again in the same second is asking the same question. An hour leaves it
+    // BEHIND the first pass's epoch rows, so the realm goes on reading accounts
+    // it has never read, and well AHEAD of anything already snapshotted. It
+    // costs the pass nothing either, since the budget is counted in accepted
+    // requests and a refused one bought nothing to begin with.
+    if (info.statistics.all.battles > 0 && tanks.length === 0) {
+      failed += 1;
+      await db
+        .update(players)
+        .set({ lastSeenAt: sql`NOW()`, dueAt: sql`NOW() + INTERVAL '1 hour'` })
+        .where(eq(players.id, player.id));
+      return;
+    }
     try {
       const wtr = wtrByAccount.get(player.accountId) ?? null;
-      const tanks = tanksByAccount.get(player.accountId) ?? [];
       // fetchMarks=false: the bulk backfill must not spend the 1 RPS/region
       // portal budget per player — that serialises snapshot writes and starves
       // on-time freshness. Marks are carried forward and refreshed on-demand.
@@ -479,7 +575,7 @@ async function processRegionBatch(
       );
       await db
         .update(players)
-        .set({ lastSeenAt: sql`NOW()`, dueAt: dueAtSql(players.lastBattleAt) })
+        .set({ lastSeenAt: sql`NOW()`, dueAt: dueAtSql(region, players.lastBattleAt) })
         .where(eq(players.id, player.id));
     }
   };
@@ -522,7 +618,20 @@ async function processRegionBatch(
   const writeMs = Date.now() - tWrite0;
   succeeded += unchanged.length;
 
-  return { succeeded, failed, skipped: unchanged.length, fetchMs, writeMs };
+  // One batched `account/info` gates the chunk, then the movers alone cost one
+  // `tanks/stats` each (it does not batch) plus one `account/wtr` and one
+  // `account/achievements` for the whole set (they do, a hundred at a time).
+  // Counted rather than estimated because it is what `SWEEP_RPS` pays for.
+  const requests = 1 + changedIds.length + (changedIds.length > 0 ? 2 : 0);
+
+  return {
+    succeeded,
+    failed,
+    skipped: unchanged.length,
+    fetchMs,
+    writeMs,
+    requests,
+  };
 }
 
 export async function refreshDuePlayersForRegion(
