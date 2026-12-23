@@ -2924,6 +2924,8 @@
   "components/players/list/clanless/board:never-in-clan": "c6be6250ab6d",
   "components/players/list/clanless/board:clan-battles": "da107e4edd0d",
   "components/players/list/clanless/board:loading": "33ce417454bf",
+  "components/players/list/clanless/board:portal": "3397ad2652f6",
+  "components/players/list/clanless/board:portal-tip": "9e57761e0115",
   "components/players/list/clanless/view:heading.plain": "f5649cee4ead",
   "components/players/list/clanless/view:heading.language": "59269c7c35b2",
   "components/players/list/clanless/view:intro.all": "59b868eef194",

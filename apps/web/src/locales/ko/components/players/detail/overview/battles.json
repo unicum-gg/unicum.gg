@@ -217,7 +217,7 @@
       "theirs": "적 기지 점령 중",
       "held": "보유",
       "fallen-ours": "우리 기지 점령",
-      "fallen-theirs": "적군 기지 점령",
+      "fallen-theirs": "적 기지 점령",
       "invaders": "원 안에 {count}명"
     },
     "size": {
