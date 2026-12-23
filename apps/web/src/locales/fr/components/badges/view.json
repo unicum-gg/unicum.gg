@@ -8,7 +8,7 @@
   },
   "clan-overflow": "Un clan qui maintient plus de trois places regroupe le reste dans un insigne {plus}, du meilleur au moins bon, pour que le tag reste lisible. Le survol affiche leurs noms.",
   "discord-boost": {
-    "name": "Boost Discord",
+    "name": "boost Discord",
     "server": "notre serveur Discord",
     "how": "Boost de {discord} avec un compte Discord lié au profil. Affiché uniquement sur le profil, pendant toute la durée du boost, puis supprimé à son arrêt."
   },
