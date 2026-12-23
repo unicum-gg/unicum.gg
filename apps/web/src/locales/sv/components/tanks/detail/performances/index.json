@@ -4,7 +4,6 @@
   "avg-damage": "Genomsnittlig skada",
   "best-players-on-ranked-by": "Bästa spelare med {shortName} på {region}, rankade efter tankspecifikt betyg (minst 100 strider med tanken).",
   "blocked": "Blockerat",
-  "by": "efter",
   "exp-assist-wnx": "Förv. assistans (WNX)",
   "exp-damage-wn8": "Förv. skada (WN8)",
   "exp-damage-wnx": "Förv. skada (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Spottade",
   "survival": "Överlevnad",
   "tank-id-expected-values-are": "Tank-id {tankId}. De förväntade värdena hämtas från communityns datauppsättningar för WN8 / WNX och uppdateras automatiskt.",
-  "top-tank-players-by": "Topp spelare med {tank} {by} {metric}",
   "win-rate": "Vinnande hastighet",
   "with-battles": ", {battles} strider, minst 100 vardera"
 }

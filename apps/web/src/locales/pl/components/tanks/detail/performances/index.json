@@ -4,7 +4,6 @@
   "avg-damage": "Średnie uszkodzenia",
   "best-players-on-ranked-by": "Najlepsi gracze czołgu {shortName} w regionie {region}, sklasyfikowani według oceny gry jednym czołgiem (min. 100 bitew tym czołgiem).",
   "blocked": "Blokowane",
-  "by": "według",
   "exp-assist-wnx": "Oczek. asysta (WNX)",
   "exp-damage-wn8": "Oczek. uszkodzenia (WN8)",
   "exp-damage-wnx": "Oczek. uszkodzenia (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Spoty",
   "survival": "Przeżycie",
   "tank-id-expected-values-are": "Czołg, ID: {tankId}. Wartości oczekiwane pochodzą ze społecznościowych zbiorów danych WN8 / WNX i są automatycznie odświeżane.",
-  "top-tank-players-by": "Najlepsi gracze czołgu {tank} {by} {metric}",
   "win-rate": "Współczynnik zwycięstw",
   "with-battles": ", {battles} bitew, min. 100 na gracza"
 }

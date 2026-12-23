@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Lignende samlet",
     "closest": "Nærmest på {axes}",
-    "closest-furthest": "Nærmest på {axes}, længst fra på {apart}",
-    "and": "og"
+    "closest-furthest": "Nærmest på {axes}, længst fra på {apart}"
   }
 }

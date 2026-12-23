@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Līdzīgas kopējā",
     "closest": "Tuvākais pēc {axes}",
-    "closest-furthest": "Tuvākais pēc {axes}, vistālākais pēc {apart}",
-    "and": "un"
+    "closest-furthest": "Tuvākais pēc {axes}, vistālākais pēc {apart}"
   }
 }

@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Общее похоже",
     "closest": "Ближе всего по параметрам {axes}",
-    "closest-furthest": "Ближе всего по параметрам {axes}, дальше всего по {apart}",
-    "and": "и"
+    "closest-furthest": "Ближе всего по параметрам {axes}, дальше всего по {apart}"
   }
 }

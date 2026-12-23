@@ -4,7 +4,6 @@
   "avg-damage": "Средний урон",
   "best-players-on-ranked-by": "Лучшие игроки на {shortName} в регионе {region}, ранжированные по рейтингу на одном танке, минимум 100 боёв на танке.",
   "blocked": "Заблокировано",
-  "by": "по",
   "exp-assist-wnx": "Ожид. помощь уроном (WNX)",
   "exp-damage-wn8": "Ожид. урон (WN8)",
   "exp-damage-wnx": "Ожид. урон (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Обнаружения",
   "survival": "Выживание",
   "tank-id-expected-values-are": "ID танка {tankId}. Ожидаемые значения взяты из наборов данных WN8 / WNX сообщества и обновляются автоматически.",
-  "top-tank-players-by": "Лучшие игроки на танке {tank} {by} {metric}",
   "win-rate": "Процент побед",
   "with-battles": ", {battles} боёв, минимум по 100"
 }

@@ -127,12 +127,8 @@ export async function renderTournaments(region: Region, locale: string) {
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-fd-muted-foreground">
             {live > 0
-              ? t(live === 1 ? "live-one" : "live-many", {
-                  count: live,
-                  region: REGION_LABEL[region],
-                })
-              : t("no-live", { region: REGION_LABEL[region] })}{" "}
-            {t("what-you-find")}
+              ? t("intro-live", { count: live, region: REGION_LABEL[region] })
+              : t("intro-quiet", { region: REGION_LABEL[region] })}
           </p>
         </PanelContent>
       </Panel>

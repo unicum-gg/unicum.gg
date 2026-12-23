@@ -4,7 +4,6 @@
   "avg-damage": "Сярэдні ўрон",
   "best-players-on-ranked-by": "Лепшыя гульцы на {shortName} у рэгіёне {region}, у парадку рэйтынгу за адзін танк, мінімум 100 баёў на танку.",
   "blocked": "Блакаваньне",
-  "by": "па",
   "exp-assist-wnx": "Чаканыя дапаможныя страты (WNX)",
   "exp-damage-wn8": "Чаканыя страты (WN8)",
   "exp-damage-wnx": "Чаканыя страты (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Споты",
   "survival": "Выжывальнасць",
   "tank-id-expected-values-are": "ID танка {tankId}. Чаканыя значэнні атрымліваюцца з набораў даных WN8 / WNX супольнасці і абнаўляюцца аўтаматычна.",
-  "top-tank-players-by": "Лепшыя гульцы на {tank} {by} {metric}",
   "win-rate": "Коэфіцыент перамог",
   "with-battles": ", {battles} баёў, мінімум 100 у кожнага"
 }

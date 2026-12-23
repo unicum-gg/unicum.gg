@@ -1,10 +1,8 @@
 {
   "description": "Every Wargaming tournament on {region}: the daily gold ladders, the clan championships, who entered and who won. Full brackets, scores and rosters.",
-  "live-many": "{count} tournaments open or being played on {region} right now,",
-  "live-one": "{count} tournament open or being played on {region} right now,",
-  "no-live": "Tournaments run on {region} every day,",
   "title": "{tournaments} in World of Tanks",
-  "what-you-find": "from 1v1 ladders playing for gold to clan championships playing for cash. Full brackets and scores, every team with its roster, and the side each one started on, map by map.",
   "meta-title": "World of Tanks {tournaments} ({region})",
-  "og-subtitle": "{region} brackets, rosters and results"
+  "og-subtitle": "{region} brackets, rosters and results",
+  "intro-live": "{count, plural, one {# tournament is} other {# tournaments are}} open or being played on {region} right now, from 1v1 ladders playing for gold to clan championships playing for cash. Full brackets and scores, every team with its roster, and the side each one started on, map by map.",
+  "intro-quiet": "Tournaments run on {region} every day, from 1v1 ladders playing for gold to clan championships playing for cash. Full brackets and scores, every team with its roster, and the side each one started on, map by map."
 }

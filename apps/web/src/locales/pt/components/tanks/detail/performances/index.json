@@ -4,7 +4,6 @@
   "avg-damage": "Dano médio",
   "best-players-on-ranked-by": "Melhores jogadores de {shortName} em {region}, ordenados pela classificação num único tanque (mín. de 100 batalhas com o tanque).",
   "blocked": "Bloqueado",
-  "by": "por",
   "exp-assist-wnx": "Assistência esperada (WNX)",
   "exp-damage-wn8": "Dano esperado (WN8)",
   "exp-damage-wnx": "Dano esperado (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Observações",
   "survival": "Sobrevivência",
   "tank-id-expected-values-are": "ID do tanque: {tankId}. Os valores esperados provêm dos conjuntos de dados da comunidade de WN8 / WNX e são atualizados automaticamente.",
-  "top-tank-players-by": "Top jogadores de {tank} {by} {metric}",
   "win-rate": "Taxa de vitórias",
   "with-battles": ", {battles} batalhas, mínimo de 100 por jogador"
 }

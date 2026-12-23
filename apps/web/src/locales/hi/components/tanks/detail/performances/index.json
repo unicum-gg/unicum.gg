@@ -4,7 +4,6 @@
   "avg-damage": "औसत क्षति",
   "best-players-on-ranked-by": "{region} पर {shortName} के सर्वश्रेष्ठ खिलाड़ी, एकल-टैंक रेटिंग के अनुसार रैंक किए गए, टैंक पर न्यूनतम 100 युद्ध।",
   "blocked": "अवरोधित",
-  "by": "द्वारा",
   "exp-assist-wnx": "अपेक्षित सहायता (WNX)",
   "exp-damage-wn8": "अपेक्षित क्षति (WN8)",
   "exp-damage-wnx": "अपेक्षित क्षति (WNX)",
@@ -25,7 +24,6 @@
   "spots": "स्पॉट्स",
   "survival": "जिंदगी",
   "tank-id-expected-values-are": "टैंक ID {tankId}। अपेक्षित मान समुदाय के WN8 / WNX डेटासेट से लिए जाते हैं और अपने-आप रीफ़्रेश होते हैं।",
-  "top-tank-players-by": "{tank} के सर्वश्रेष्ठ खिलाड़ी, {metric} के अनुसार {by}",
   "win-rate": "जीत दर",
   "with-battles": ", {battles} युद्ध, प्रत्येक के न्यूनतम 100"
 }

@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "総合的に似ています",
     "closest": "{axes} で最も近い",
-    "closest-furthest": "{axes} で最も近く、{apart} で最も遠い",
-    "and": "と"
+    "closest-furthest": "{axes} で最も近く、{apart} で最も遠い"
   }
 }

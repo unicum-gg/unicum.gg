@@ -4,7 +4,6 @@
   "avg-damage": "Avg damage",
   "best-players-on-ranked-by": "Best {shortName} players on {region}, ranked by single-tank rating (min. 100 battles on the tank).",
   "blocked": "Blocked",
-  "by": "by",
   "exp-assist-wnx": "Exp. assist (WNX)",
   "exp-damage-wn8": "Exp. damage (WN8)",
   "exp-damage-wnx": "Exp. damage (WNX)",
@@ -25,7 +24,7 @@
   "spots": "Spots",
   "survival": "Survival",
   "tank-id-expected-values-are": "Tank id {tankId}. Expected values are sourced from the community WN8 / WNX datasets and refresh automatically.",
-  "top-tank-players-by": "Top {tank} players {by} {metric}",
+  "top-tank-players-by": "Top {tank} players <muted>by</muted> {metric}",
   "win-rate": "Win rate",
   "with-battles": ", {battles} battles, min. 100 each"
 }

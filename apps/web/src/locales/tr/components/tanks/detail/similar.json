@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Benzer genel",
     "closest": "{axes} açısından en yakın",
-    "closest-furthest": "{axes} açısından en yakın, {apart} açısından en uzak",
-    "and": "ve"
+    "closest-furthest": "{axes} açısından en yakın, {apart} açısından en uzak"
   }
 }

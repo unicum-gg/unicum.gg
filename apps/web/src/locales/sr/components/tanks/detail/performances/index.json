@@ -4,7 +4,6 @@
   "avg-damage": "Prosečna šteta",
   "best-players-on-ranked-by": "Najbolji igrači tenka {shortName} na regionu {region}, rangirani prema rejtingu za jedan tenk, najmanje 100 bitaka sa tenkom.",
   "blocked": "Blokirano",
-  "by": "prema",
   "exp-assist-wnx": "Očekivana asistirana šteta (WNX)",
   "exp-damage-wn8": "Očekivana šteta (WN8)",
   "exp-damage-wnx": "Očekivana šteta (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Pronađeno",
   "survival": "Opstanak",
   "tank-id-expected-values-are": "ID tenka {tankId}. Očekivane vrednosti potiču iz skupova podataka zajednice za WN8 / WNX i automatski se osvežavaju.",
-  "top-tank-players-by": "Najbolji igrači tenka {tank} {by} {metric}",
   "win-rate": "Procenat pobeda",
   "with-battles": ", {battles} bitaka, najmanje 100 svaki"
 }

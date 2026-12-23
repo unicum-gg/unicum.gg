@@ -232,11 +232,11 @@ export async function PerformanceFigures({
           <PanelTitle>
             <Interpolate
               template={t("top-tank-players-by", { tank: meta.name })}
-              values={{
-                by: (
-                  <span className="text-fd-muted-foreground">{t("by")}</span>
+              values={{ metric: <RatingMetricInlineSelect wnOnly /> }}
+              wrap={{
+                muted: (text) => (
+                  <span className="text-fd-muted-foreground">{text}</span>
                 ),
-                metric: <RatingMetricInlineSelect wnOnly />,
               }}
             />
           </PanelTitle>

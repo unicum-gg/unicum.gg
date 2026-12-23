@@ -4,7 +4,6 @@
   "avg-damage": "Durchschnittsschaden",
   "best-players-on-ranked-by": "Beste {shortName}-spieler in {region}, sortiert nach Einzelpanzerwertung (mind. 100 Gefechte mit diesem Panzer).",
   "blocked": "Blockiert",
-  "by": "nach",
   "exp-assist-wnx": "Erw. Unterstützungsschaden (WNX)",
   "exp-damage-wn8": "Erw. Schaden (WN8)",
   "exp-damage-wnx": "Erw. Schaden (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Spots",
   "survival": "Überleben",
   "tank-id-expected-values-are": "Panzer-ID {tankId}. Die Erwartungswerte stammen aus den WN8 / WNX-Datensätzen der Community und werden automatisch aktualisiert.",
-  "top-tank-players-by": "Top-Spieler für {tank} {by} {metric}",
   "win-rate": "Siegquote",
   "with-battles": ", {battles} Gefechte, je mind. 100"
 }

@@ -4,7 +4,6 @@
   "avg-damage": "Ortalama hasar",
   "best-players-on-ranked-by": "{region} bölgesindeki en iyi {shortName} oyuncuları, tek tank puanına göre sıralanmıştır (tankla en az 100 savaş).",
   "blocked": "Engellenen",
-  "by": "ölçütü",
   "exp-assist-wnx": "Beklenen asist (WNX)",
   "exp-damage-wn8": "Beklenen hasar (WN8)",
   "exp-damage-wnx": "Beklenen hasar (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Görmeler",
   "survival": "Hayatta kalma",
   "tank-id-expected-values-are": "Tank kimliği {tankId}. Beklenen değerler topluluk WN8 / WNX veri kümelerinden alınır ve otomatik olarak yenilenir.",
-  "top-tank-players-by": "{tank} için en iyi oyuncular, {by} {metric}",
   "win-rate": "Kazanma oranı",
   "with-battles": ", {battles} savaş, her biri en az 100"
 }

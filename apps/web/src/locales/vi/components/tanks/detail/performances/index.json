@@ -4,7 +4,6 @@
   "avg-damage": "Sát thương Trung bình",
   "best-players-on-ranked-by": "Những người chơi {shortName} giỏi nhất tại {region}, xếp hạng theo chỉ số xe tăng riêng lẻ (tối thiểu 100 trận đấu với xe).",
   "blocked": "Chặn",
-  "by": "theo",
   "exp-assist-wnx": "Hỗ trợ dự kiến (WNX)",
   "exp-damage-wn8": "Sát thương dự kiến (WN8)",
   "exp-damage-wnx": "Sát thương dự kiến (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Phát hiện",
   "survival": "Tồn tại",
   "tank-id-expected-values-are": "ID xe tăng {tankId}. Các giá trị dự kiến lấy từ các bộ dữ liệu WN8 / WNX của cộng đồng và được tự động làm mới.",
-  "top-tank-players-by": "Những người chơi {tank} giỏi nhất {by} {metric}",
   "win-rate": "Tỷ lệ thắng",
   "with-battles": ", {battles} trận đấu, tối thiểu 100 trận mỗi người"
 }

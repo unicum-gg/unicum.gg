@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Παρόμοια Γενικά",
     "closest": "Πλησιέστερο ως προς {axes}",
-    "closest-furthest": "Πλησιέστερο ως προς {axes}, πιο μακρινό ως προς {apart}",
-    "and": "και"
+    "closest-furthest": "Πλησιέστερο ως προς {axes}, πιο μακρινό ως προς {apart}"
   }
 }

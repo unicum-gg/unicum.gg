@@ -1,5 +1,3 @@
 {
-  "free-xp-from": "Free Experience from",
-  "xp-1-gold": "XP = 1 gold",
-  "free-xp-at": "at"
+  "free-xp-rate": "Free Experience from {tier} at {rate} XP = 1 gold"
 }

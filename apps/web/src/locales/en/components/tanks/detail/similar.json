@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Similar overall",
     "closest": "Closest on {axes}",
-    "closest-furthest": "Closest on {axes}, furthest on {apart}",
-    "and": "and"
+    "closest-furthest": "Closest on {axes}, furthest on {apart}"
   }
 }

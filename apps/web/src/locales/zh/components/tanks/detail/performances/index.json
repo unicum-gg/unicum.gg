@@ -4,7 +4,6 @@
   "avg-damage": "平均损伤",
   "best-players-on-ranked-by": "{region}地区的{shortName}最佳玩家，按单辆坦克评分排名（该坦克至少进行过100场战斗）。",
   "blocked": "阻挡",
-  "by": "按",
   "exp-assist-wnx": "预期助攻伤害（WNX）",
   "exp-damage-wn8": "预期伤害（WN8）",
   "exp-damage-wnx": "预期伤害（WNX）",
@@ -25,7 +24,6 @@
   "spots": "探测",
   "survival": "生存",
   "tank-id-expected-values-are": "坦克 ID {tankId}。预期数值来源于社区 WN8 / WNX 数据集，并自动刷新。",
-  "top-tank-players-by": "按{by}{metric}排名的{tank}顶级玩家",
   "win-rate": "胜率",
   "with-battles": "，{battles}场战斗，每人至少100场"
 }

@@ -2,7 +2,7 @@
   "rank": "#",
   "clan": "Clan",
   "total": "Total",
-  "came-from": "Came from",
+  "came-from": "Joined directly",
   "no-previous-clan-history-recorded": "No previous-clan history recorded for the current roster.",
   "no-match": "No clan matches these filters."
 }

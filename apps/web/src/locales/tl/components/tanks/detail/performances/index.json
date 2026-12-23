@@ -4,7 +4,6 @@
   "avg-damage": "Avg na pinsala",
   "best-players-on-ranked-by": "Pinakamahuhusay na manlalaro ng {shortName} sa {region}, niranggo ayon sa rating sa isang tank (minimum na 100 laban sa tank).",
   "blocked": "Naharang",
-  "by": "ayon sa",
   "exp-assist-wnx": "Inaasahang assist (WNX)",
   "exp-damage-wn8": "Inaasahang pinsala (WN8)",
   "exp-damage-wnx": "Inaasahang pinsala (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Spots",
   "survival": "Buhay",
   "tank-id-expected-values-are": "ID ng tank na {tankId}. Ang mga inaasahang halaga ay nagmumula sa mga dataset ng WN8 / WNX ng komunidad at awtomatikong nagre-refresh.",
-  "top-tank-players-by": "Pinakamahuhusay na manlalaro ng {tank} {by} {metric}",
   "win-rate": "Win rate",
   "with-battles": ", {battles} mga laban, minimum na 100 bawat isa"
 }

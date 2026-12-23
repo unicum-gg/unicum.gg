@@ -4,7 +4,6 @@
   "avg-damage": "Průměrné poškození",
   "best-players-on-ranked-by": "Tank {shortName}, server {region}: nejlepší hráči seřazení podle hodnocení na jednom tanku (min. 100 bitev s tímto tankem).",
   "blocked": "Blokováno",
-  "by": "podle",
   "exp-assist-wnx": "Oček. asistence (WNX)",
   "exp-damage-wn8": "Oček. poškození (WN8)",
   "exp-damage-wnx": "Oček. poškození (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Sledování",
   "survival": "Životnost",
   "tank-id-expected-values-are": "Tank má ID {tankId}. Očekávané hodnoty pocházejí z komunitních datových sad WN8 / WNX a automaticky se aktualizují.",
-  "top-tank-players-by": "Nejlepší hráči pro tank: {tank} {by} {metric}",
   "win-rate": "Procento vítězství",
   "with-battles": ", celkem bitev: {battles}, min. 100 na každého"
 }

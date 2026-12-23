@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "У цэлым падобна",
     "closest": "Найбліжэйшыя па {axes}",
-    "closest-furthest": "Найбліжэйшыя па {axes}, найдалейшыя па {apart}",
-    "and": "і"
+    "closest-furthest": "Найбліжэйшыя па {axes}, найдалейшыя па {apart}"
   }
 }

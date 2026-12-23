@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Hasonló összesen",
     "closest": "Legközelebb ezen: {axes}",
-    "closest-furthest": "Legközelebb ezen: {axes}, legtávolabb ezen: {apart}",
-    "and": "és"
+    "closest-furthest": "Legközelebb ezen: {axes}, legtávolabb ezen: {apart}"
   }
 }

@@ -14,6 +14,7 @@ import { TankCard } from "@/components/tanks/tank-card";
 import { MAX_COMPARE_TANKS } from "@/constants/compare";
 import ROUTES from "@/constants/routes";
 import type { SimilarTankRow } from "@/app/api/[region]/tanks/[slug]/similar/schema.api";
+import { useLocale } from "@onruntime/translations/react";
 import { useTranslation } from "@/hooks/use-translation";
 import { tankParamName } from "@/components/game-name";
 
@@ -116,6 +117,7 @@ function Verdict({
 }) {
   const { t: tSim } = useTranslation("components/tanks/detail/similar");
   const { t: tParams } = useTranslation("game/tank-params");
+  const { locale } = useLocale();
   // Looked up defensively, though the type says it cannot miss. These rows
   // crossed HTTP as plain strings and are served from a day-long cache, so a
   // renamed axis would arrive here as a value the label map has never heard of,
@@ -129,7 +131,9 @@ function Verdict({
     furthest && !closest.includes(furthest)
       ? axisName(furthest)
       : null;
-  const axes = alike.join(` ${tSim("verdict.and")} `);
+  // The language's own list, not a translated "and" between the names: the
+  // conjunction, the comma before it and the order are all the language's.
+  const axes = new Intl.ListFormat(locale, { type: "conjunction" }).format(alike);
   return (
     <>
       {apart

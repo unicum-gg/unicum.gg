@@ -43,6 +43,7 @@ import {
   type EconColumn,
 } from "./columns";
 import { useTranslation } from "@/hooks/use-translation";
+import { Interpolate } from "@/components/interpolate";
 import { useStatLabels } from "@/hooks/use-stat-labels";
 
 export function EconColumnSelector() {
@@ -215,12 +216,16 @@ export function TanksEconTable({
 
       <TablePager pager={pager}>
         {showFreeXpControls && (
-          <div className="flex items-center gap-2">
-            <span>{tOwn("free-xp-from")}</span>
-            <FreeXpTierSelect value={tier} onChange={setTier} maxTier={10} />
-            <span className="ml-1">{tOwn("free-xp-at")}</span>
-            <XpRateInput value={rateInput} onChange={setRate} />
-            <span>{tOwn("xp-1-gold")}</span>
+          <div className="flex items-center gap-1.5 whitespace-nowrap">
+            <Interpolate
+              template={tOwn("free-xp-rate")}
+              values={{
+                tier: (
+                  <FreeXpTierSelect value={tier} onChange={setTier} maxTier={10} />
+                ),
+                rate: <XpRateInput value={rateInput} onChange={setRate} />,
+              }}
+            />
           </div>
         )}
       </TablePager>

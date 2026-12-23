@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Ұқсас жалпы",
     "closest": "{axes} бойынша ең жақын",
-    "closest-furthest": "{axes} бойынша ең жақын, {apart} бойынша ең алыс",
-    "and": "және"
+    "closest-furthest": "{axes} бойынша ең жақын, {apart} бойынша ең алыс"
   }
 }

@@ -352,6 +352,7 @@ Rules:
 - Write the apostrophe as \u2019, the typographic apostrophe, never as the ASCII quote. It elides in French ("l\u2019IS-7"), contracts in English ("doesn\u2019t") and takes a suffix in Turkish ("3 \u20ac\u2019dan"): one character for all of them, and left to chance the tree carries both spellings in the same sentence.
 - Never answer in ALL CAPS when the English is not. A heading is styled by the interface, not by the string: "Grand Final" is "Grande finale", never "GRANDE FINALE". If your language shouts it in the game, it is the game shouting, not the sentence.
 - Punctuate the way your language punctuates. No em-dashes or en-dashes inside a sentence: use a comma, a colon, or two sentences. French puts a narrow space before ? ! : and ;, and uses « » for quotation marks. Spanish opens a question with ¿ and an exclamation with ¡. Follow your own conventions rather than the source's.
+- A short label that ends on a preposition ("Marked in", "Earned on", "Held by") is a heading whose value fills the gap: a battle count, a date, a list of players. Never carry the preposition across word for word. Write the heading your language puts above that value ("Battles to mark" is "Batailles pour marquer", "Date marked" is "Date de la marque"), using the context given at the end of the request when there is any.
 - "Top" before a plural is a ranking, not a position: "Top players" is "Meilleurs joueurs" in French and never "Haut joueurs". The same holds for "Best" and "Leading".
 - After "become", "be" or "sign up as", a role noun takes no article in most languages even though English gives it one: "Become a supporter" is "Devenez soutien" in French and "Werden Sie Unterstützer" in German, not "Devenez un soutien".
 - No em-dashes and no semicolons.
@@ -1194,6 +1195,50 @@ function gameNameBlock(
 }
 
 /**
+ * The sibling keys that say what a label MEANS, rather than being one.
+ *
+ * A column heading is a few words standing above a value, and a few words alone
+ * are often not enough to translate: "Marked in" heads a count of battles and
+ * "Marked on" a date, and every language but Spanish came back with the word for
+ * word reading ("Marqué dans", "Markiert auf", "Отмечен на"), since nothing in
+ * the request said what the gap after the preposition holds. The answer was in
+ * the same file, in `marked-tip`, and never in the same request: a heading is a
+ * label and its tip is prose, so the two are batched for different models and
+ * cannot meet. So whenever a key carries a note like that, the note travels
+ * with it as context, read and never returned.
+ */
+const NOTE_SUFFIXES = ["-tip", "-hint", "-description", "-help", ".tip", ".hint", ".description"];
+
+const englishCache = new Map<string, Record<string, string>>();
+
+function englishOf(namespace: string): Record<string, string> {
+  const held = englishCache.get(namespace);
+  if (held) return held;
+  const source = readJson(join(localesRoot, DEFAULT_LOCALE, `${namespace}.json`));
+  const flat = source ? flatten(source) : {};
+  englishCache.set(namespace, flat);
+  return flat;
+}
+
+function noteBlock(entries: Record<string, string>): string {
+  const lines: string[] = [];
+  for (const address of Object.keys(entries)) {
+    const cut = address.indexOf(":");
+    if (cut < 0) continue;
+    const namespace = address.slice(0, cut);
+    const key = address.slice(cut + 1);
+    const english = englishOf(namespace);
+    const note = NOTE_SUFFIXES.map((suffix) => key + suffix).find(
+      (candidate) => english[candidate] !== undefined,
+    );
+    if (!note || Object.hasOwn(entries, `${namespace}:${note}`)) continue;
+    lines.push(`- ${JSON.stringify(address)}: ${english[note]}`);
+  }
+  if (lines.length === 0) return "";
+  return `\n\nWhat some of these labels stand above, as the page explains it to the reader. This is context only: do not translate it and do not return it. Use it to write each label as the heading YOUR language would put above that value, never word for word:\n${lines.join("\n")}`;
+}
+
+/**
  * A global gate on the prose model, independent of the job pool.
  *
  * The pool runs 25 namespace jobs at once and each issues its prose and its
@@ -1285,7 +1330,7 @@ async function ask(
 
 ${instructionsFor(namespace, locale)}${extra}
 
-${JSON.stringify(Object.entries(entries).map(([key, value]) => ({ key, value })))}${termBlock(locale, entries)}${gameNameBlock(locale, namespace, entries)}`,
+${JSON.stringify(Object.entries(entries).map(([key, value]) => ({ key, value })))}${termBlock(locale, entries)}${gameNameBlock(locale, namespace, entries)}${noteBlock(entries)}`,
     });
 
   try {

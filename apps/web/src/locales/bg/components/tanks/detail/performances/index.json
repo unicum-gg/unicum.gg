@@ -4,7 +4,6 @@
   "avg-damage": "Средни поражения",
   "best-players-on-ranked-by": "Най-добрите играчи с {shortName} в {region}, класирани по рейтинг с един танк, минимум 100 битки с танка.",
   "blocked": "Блокирано",
-  "by": "по",
   "exp-assist-wnx": "Очаквани асистирани щети (WNX)",
   "exp-damage-wn8": "Очаквани щети (WN8)",
   "exp-damage-wnx": "Очаквани щети (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Спотове",
   "survival": "Оцеляване",
   "tank-id-expected-values-are": "ID на танка {tankId}. Очакваните стойности са взети от наборите от данни на общността за WN8 / WNX и се обновяват автоматично.",
-  "top-tank-players-by": "Най-добрите играчи с {tank} {by} {metric}",
   "win-rate": "Процент на победи",
   "with-battles": ", {battles} битки, минимум 100 за всеки"
 }

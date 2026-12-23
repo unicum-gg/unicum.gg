@@ -4,7 +4,6 @@
   "avg-damage": "متوسط الضرر",
   "best-players-on-ranked-by": "أفضل لاعبي {shortName} على {region}، مرتبين حسب تقييم الدبابة الواحدة، بحد أدنى 100 معركة على الدبابة.",
   "blocked": "محجوب",
-  "by": "حسب",
   "exp-assist-wnx": "الضرر المساعد المتوقع (WNX)",
   "exp-damage-wn8": "الضرر المتوقع (WN8)",
   "exp-damage-wnx": "الضرر المتوقع (WNX)",
@@ -25,7 +24,6 @@
   "spots": "رصدات",
   "survival": "البقاء",
   "tank-id-expected-values-are": "معرّف الدبابة {tankId}. القيم المتوقعة مصدرها مجموعات بيانات WN8 / WNX الخاصة بالمجتمع ويتم تحديثها تلقائيًا.",
-  "top-tank-players-by": "أفضل لاعبي الدبابة {tank} {by} {metric}",
   "win-rate": "معدل الفوز",
   "with-battles": "، {battles} معارك، بحد أدنى 100 لكل منهم"
 }

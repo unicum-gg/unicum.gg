@@ -4,7 +4,6 @@
   "avg-damage": "Danno medio",
   "best-players-on-ranked-by": "Migliori giocatori per il carro {shortName} sul server {region}, classificati in base alla valutazione del singolo carro (min. 100 battaglie con il carro).",
   "blocked": "Bloccato",
-  "by": "per",
   "exp-assist-wnx": "Assistenza prevista (WNX)",
   "exp-damage-wn8": "Danni previsti (WN8)",
   "exp-damage-wnx": "Danni previsti (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Avvistamenti",
   "survival": "Sopravvivenza",
   "tank-id-expected-values-are": "ID del carro: {tankId}. I valori attesi provengono dai set di dati WN8 / WNX della comunità e vengono aggiornati automaticamente.",
-  "top-tank-players-by": "Migliori giocatori con {tank} {by} {metric}",
   "win-rate": "Percentuale di vittorie",
   "with-battles": ", {battles} battaglie, min. 100 a testa"
 }

@@ -4,6 +4,7 @@ import { DEFAULT_LOCALE, LOCALES } from "../../../src/lib/translations";
 import { boundaryTests } from "./boundary";
 import { articlesTests } from "./articles";
 import { copyTests } from "./copy";
+import { danglingTests } from "./dangling";
 import { directiveTests } from "./directive";
 import { glossaryTests } from "./glossary";
 import { holesTests } from "./holes";
@@ -75,6 +76,7 @@ export function localesTests() {
   completenessTests();
   namingTests();
   qualityTests();
+  danglingTests();
   usageTests();
   scopeTests();
   boundaryTests();

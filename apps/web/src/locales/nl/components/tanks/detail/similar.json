@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Vergelijkbare totaalresultaten",
     "closest": "Meest vergelijkbaar qua {axes}",
-    "closest-furthest": "Meest vergelijkbaar qua {axes}, minst vergelijkbaar qua {apart}",
-    "and": "en"
+    "closest-furthest": "Meest vergelijkbaar qua {axes}, minst vergelijkbaar qua {apart}"
   }
 }

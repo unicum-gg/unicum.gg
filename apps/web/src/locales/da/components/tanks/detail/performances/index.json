@@ -4,7 +4,6 @@
   "avg-damage": "Gns. skade",
   "best-players-on-ranked-by": "Bedste {shortName}-spillere på {region}, rangeret efter vurdering for én kampvogn (min. 100 kampe på kampvognen).",
   "blocked": "Blokeret",
-  "by": "efter",
   "exp-assist-wnx": "Forv. assist (WNX)",
   "exp-damage-wn8": "Forv. skade (WN8)",
   "exp-damage-wnx": "Forv. skade (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Spotter",
   "survival": "Overlevelse",
   "tank-id-expected-values-are": "Kampvogns-id {tankId}. Forventede værdier kommer fra fællesskabets WN8 / WNX-datasæt og opdateres automatisk.",
-  "top-tank-players-by": "Bedste spillere på {tank} {by} {metric}",
   "win-rate": "Vindrate",
   "with-battles": ", {battles} kampe, min. 100 hver"
 }

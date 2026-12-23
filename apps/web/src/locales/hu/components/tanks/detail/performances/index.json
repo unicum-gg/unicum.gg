@@ -4,7 +4,6 @@
   "avg-damage": "Átlagos sebzés",
   "best-players-on-ranked-by": "A(z) {region} legjobb {shortName} játékosai, egytankos értékelés alapján rangsorolva, minimum 100 csatával a tankon.",
   "blocked": "Lekérdezés",
-  "by": "szerint",
   "exp-assist-wnx": "Várható támogatás (WNX)",
   "exp-damage-wn8": "Várható sebzés (WN8)",
   "exp-damage-wnx": "Várható sebzés (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Feldobások",
   "survival": "Túlélés",
   "tank-id-expected-values-are": "Tankazonosító: {tankId}. A várható értékek a közösségi WN8 / WNX-adatkészletekből származnak, és automatikusan frissülnek.",
-  "top-tank-players-by": "A(z) {tank} legjobb játékosai: {by} {metric}",
   "win-rate": "Győzelmi arány",
   "with-battles": ", {battles} csata, fejenként minimum 100"
 }

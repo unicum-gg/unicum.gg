@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Celkovo podobné",
     "closest": "Najväčšia podobnosť: {axes}",
-    "closest-furthest": "Najväčšia podobnosť: {axes}, najväčší rozdiel: {apart}",
-    "and": "a"
+    "closest-furthest": "Najväčšia podobnosť: {axes}, najväčší rozdiel: {apart}"
   }
 }

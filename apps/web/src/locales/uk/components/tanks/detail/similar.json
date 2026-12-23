@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Схожі результати Всього",
     "closest": "Найближчий за {axes}",
-    "closest-furthest": "Найближчий за {axes}, найдальший за {apart}",
-    "and": "і"
+    "closest-furthest": "Найближчий за {axes}, найдальший за {apart}"
   }
 }

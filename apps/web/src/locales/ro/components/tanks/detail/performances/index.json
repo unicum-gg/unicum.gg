@@ -4,7 +4,6 @@
   "avg-damage": "Daune medii",
   "best-players-on-ranked-by": "Cei mai buni jucători de {shortName} pe {region}, clasați după ratingul pentru un singur tanc (minimum 100 de bătălii cu tancul).",
   "blocked": "Blocat",
-  "by": "după",
   "exp-assist-wnx": "Asistență estimată (WNX)",
   "exp-damage-wn8": "Daune estimate (WN8)",
   "exp-damage-wnx": "Daune estimate (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Locații",
   "survival": "Supraviețuire",
   "tank-id-expected-values-are": "ID tanc {tankId}. Valorile așteptate provin din seturile de date WN8 / WNX ale comunității și sunt actualizate automat.",
-  "top-tank-players-by": "Cei mai buni jucători de {tank} {by} {metric}",
   "win-rate": "Rată de câștig",
   "with-battles": ", {battles} bătălii, minimum 100 fiecare"
 }

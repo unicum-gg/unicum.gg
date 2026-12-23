@@ -4,7 +4,6 @@
   "avg-damage": "Vid. bojājumi",
   "best-players-on-ranked-by": "Labākie {shortName} spēlētāji reģionā {region}, sarindoti pēc viena tanka vērtējuma (vismaz 100 kaujas ar tanku).",
   "blocked": "Bloķēts",
-  "by": "pēc",
   "exp-assist-wnx": "Paredzētie asistētie bojājumi (WNX)",
   "exp-damage-wn8": "Paredzētie bojājumi (WN8)",
   "exp-damage-wnx": "Paredzētie bojājumi (WNX)",
@@ -25,7 +24,6 @@
   "spots": "Redzēti",
   "survival": "Izdzīvošana",
   "tank-id-expected-values-are": "Tanka ID {tankId}. Paredzamās vērtības iegūtas no kopienas WN8 / WNX datu kopām un tiek automātiski atjauninātas.",
-  "top-tank-players-by": "Labākie {tank} spēlētāji {by} {metric}",
   "win-rate": "Uzvaru procents",
   "with-battles": ", {battles} kaujas, vismaz 100 katram"
 }

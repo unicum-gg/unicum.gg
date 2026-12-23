@@ -5,7 +5,6 @@
   "verdict": {
     "overall": "Tương tự tổng thể",
     "closest": "Gần nhất theo {axes}",
-    "closest-furthest": "Gần nhất theo {axes}, xa nhất theo {apart}",
-    "and": "và"
+    "closest-furthest": "Gần nhất theo {axes}, xa nhất theo {apart}"
   }
 }
