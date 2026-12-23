@@ -211,6 +211,24 @@
         "received-crit": "Critical hits received",
         "module": "Module hit"
       }
+    },
+    "capture": {
+      "ours": "Our base is being captured",
+      "theirs": "Capturing the enemy base",
+      "held": "Held",
+      "fallen-ours": "Our base was captured",
+      "fallen-theirs": "Enemy base captured",
+      "invaders": "{count} in the circle"
+    },
+    "size": {
+      "windowed": {
+        "enter": "Fill the window",
+        "leave": "Back into the page"
+      },
+      "screen": {
+        "enter": "Fill the screen",
+        "leave": "Leave full screen"
+      }
     }
   },
   "lineup": {

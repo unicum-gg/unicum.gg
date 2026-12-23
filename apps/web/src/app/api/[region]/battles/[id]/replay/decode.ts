@@ -1,6 +1,7 @@
 import {
   activeLayout,
   minimapIndex,
+  readCaptures,
   readLoadouts,
   readMotion,
   readReplay,
@@ -89,6 +90,7 @@ export async function decodeReplayView(
 ): Promise<{ view: ReplayView } | ReplayViewError> {
   let motion;
   let loadouts: ReplayLoadout[] = [];
+  let captures: ReturnType<typeof readCaptures> = { updates: [], captured: [] };
   try {
     const { stream } = await readReplay(file);
     if (stream.length === 0) {
@@ -102,6 +104,8 @@ export async function decodeReplayView(
     // crew, and the walk itself is a rounding error beside the decryption and
     // the inflate that had to happen first.
     loadouts = readLoadouts(stream);
+    // The base captures, a walk of their own for the same reason.
+    captures = readCaptures(stream);
   } catch {
     return { error: "unreadable_replay", status: 422 };
   }
@@ -231,7 +235,13 @@ export async function decodeReplayView(
       // their place in it, which is the order the first full list arrives in
       // and the loadout's own), their modules and crew, their battle feed,
       // and what their commander could see of the vehicle they aimed at.
-      ...recorderState(motion, TICKS),
+      ...recorderState(
+        motion,
+        TICKS,
+        // The first loadout is the recorder's, which is whose rack the
+        // stream's counts are.
+        (activeLayout(loadouts[0]?.setups?.ammo)?.shells ?? []).map((shell) => shell.id),
+      ),
       // Every hit this client heard about, with its author, on the same clock.
       hits: motion.hits.map(
         (hit) =>
@@ -296,6 +306,23 @@ export async function decodeReplayView(
       // which only speaks for what the recording client could see. Taking the
       // better half of each rather than one or the other is why this is built
       // here and not in the parser: only this function holds both.
+      // The bases being taken, in the clock the rest of this answer uses,
+      // which is what says why a battle ended with tanks still on the field.
+      capture: {
+        updates: captures.updates.map((update) => [
+          Math.round(update.at * TICKS),
+          update.team,
+          update.base,
+          update.points,
+          update.invaders,
+          update.stopped ? 1 : 0,
+        ]),
+        captured: captures.captured.map((fall) => [
+          Math.round(fall.at * TICKS),
+          fall.team,
+          fall.base,
+        ]),
+      },
       deaths,
       // What was typed, in the clock the rest of this answer uses.
       //
@@ -345,8 +372,19 @@ const tickOf = (at: number, ticks: number) => Math.max(0, Math.round(at * ticks)
  * left out, since only their use would say anything and the loadout already
  * names them.
  */
-function recorderState(motion: ReturnType<typeof readMotion>, ticks: number) {
-  const slots: number[] = [];
+function recorderState(
+  motion: ReturnType<typeof readMotion>,
+  ticks: number,
+  /** The recorder's rack in its own order, by round, from the loadout. */
+  rack: number[],
+) {
+  // A round's place is its place in the RACK, which is the order the page
+  // draws the loadout in. It used to be the order the stream first mentioned
+  // each round, and the stream only mentions a round when its count changes:
+  // a battle that opened by firing the third kind numbered it first, so the
+  // counts were drawn under the wrong pictures, and the main round, untouched
+  // until the first shot, sat at a place the page had no picture for.
+  const slots = [...rack];
   const ammo: [number, number, number][] = [];
   for (const entry of motion.ammo) {
     if ((entry.item & 0xf) !== 10) continue;

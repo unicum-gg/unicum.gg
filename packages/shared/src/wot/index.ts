@@ -14,6 +14,7 @@ export * from "./battle-modes";
 export * from "./event-modes.generated";
 export * from "./battle-squads";
 export * from "./replay/blowfish";
+export * from "./replay/capture";
 export * from "./replay/clock";
 export * from "./replay/death-messages";
 export * from "./replay/loadout-event-items";

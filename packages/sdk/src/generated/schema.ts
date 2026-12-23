@@ -3703,6 +3703,12 @@ export interface components {
             onslaughtBestRank: number | null;
             onslaughtSeasons: number;
         };
+        BattleReplayCapture: {
+            /** @description `[tick, team, base, points, invaders, stopped]`, one entry per update the server sent (about two a second while a base is contested). `team` OWNS the base being taken, `points` runs 0 to 100, `stopped` is 1 while the capture is held by a defender or reset by damage. */
+            updates: number[][];
+            /** @description `[tick, team, base]` for each base that fell, `team` being its owner. */
+            captured: number[][];
+        };
         BattleReplayChatLine: {
             /** @description The clock tick the line was sent, in the same clock the tracks use. */
             at: number;
@@ -3783,6 +3789,8 @@ export interface components {
             startsAt: number;
             /** @description Every line typed in the battle, in order. Empty for a battle nobody spoke in, which is the commoner case: two of four real recordings carried none at all. */
             chat: components["schemas"]["BattleReplayChatLine"][];
+            /** @description Base captures as the recording client was told about them, which is what explains a battle won or lost on the base rather than on the last tank. Absent on an answer decoded before it was read. */
+            capture?: components["schemas"]["BattleReplayCapture"];
             /** @description Every vehicle destroyed, in order. The timing is the battle's own, so a tank nobody watched die is still here; the killer is the recording's, so it is null wherever the client could not see the shot. */
             deaths: components["schemas"]["BattleReplayDeath"][];
             /** @description The minimap this battle was played on, resolved for its own mode. Here as well as on the battle itself so a caller holding only this answer can draw the positions on something. */

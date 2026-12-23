@@ -9,6 +9,10 @@ import { minimapUrl } from "@unicum.gg/shared";
 import { MinimapImage } from "@/components/maps/minimap-image";
 import { replayRead } from "./replay-request";
 import { Overlay } from "@/components/maps/detail/minimap-overlay";
+import { CaptureBars, CaptureRings, capturesAt } from "./replay-capture";
+import { cn } from "@/lib/utils";
+import { Presentation } from "@/components/tanks/detail/viewer/presentation";
+import { usePresentation } from "@/components/tanks/detail/viewer/use-hero-window";
 import type { MapOverlay, Participant } from "./battle-types";
 import { ReplaySkeleton } from "./replay-skeleton";
 import { ShotLayer } from "./replay-shots";
@@ -79,6 +83,7 @@ export function BattleReplay({
   overlay,
   participants,
   highlightAccount: initialFocus,
+  onFocus,
   t,
 }: {
   region: Region;
@@ -92,10 +97,21 @@ export function BattleReplay({
   overlay: MapOverlay | null;
   participants: Participant[];
   highlightAccount?: number;
+  /** Told whenever the reader follows another player, so the page can move
+   * its address to theirs. */
+  onFocus?: (account: number) => void;
   t: TranslateFunction;
 }) {
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // The tank page's sizes, from the same hook: filling the window or the
+  // screen, left by Escape. The two refs it also takes are the tank scene's
+  // framing, which a minimap has none of.
+  const held = useRef<HTMLDivElement | null>(null);
+  const noRecentre = useRef<((on?: boolean) => void) | null>(null);
+  const noFraming = useRef(false);
+  const { presentation, present } = usePresentation(held, noRecentre, noFraming, false);
+  const big = presentation !== Presentation.Inline;
   // Read through a ref by the frame loop, so changing it does not restart the
   // loop (and lose the frame in progress).
   const [speed, setSpeed] = useState(DEFAULT_SPEED);
@@ -106,7 +122,11 @@ export function BattleReplay({
   // Whose battle this is read as: the page's player to begin with, and anybody
   // else a reader picks in a roster or on the map. Everything relative follows
   // it: which side is green, whose name is yellow, which roster sits left.
-  const [highlightAccount, setFocus] = useState(initialFocus);
+  const [highlightAccount, setHighlight] = useState(initialFocus);
+  const setFocus = (account: number | undefined) => {
+    setHighlight(account);
+    if (account !== undefined) onFocus?.(account);
+  };
   const frame = useRef<number | null>(null);
   const map = useRef<HTMLDivElement | null>(null);
   const [mapWidth, setMapWidth] = useState(0);
@@ -295,6 +315,8 @@ export function BattleReplay({
     participants.find((p) => p.account !== undefined && p.account === highlightAccount)
       ?.team ?? 1;
 
+  const captures = capturesAt(motion.capture, at, ticks);
+
   return (
     <RosterContext.Provider
       value={{
@@ -308,7 +330,16 @@ export function BattleReplay({
         observed: motion.observed ?? [],
       }}
     >
-    <div className="px-4 py-3">
+    <div
+      ref={held}
+      className={cn(
+        "px-4 py-3",
+        // Over the whole window, the page still behind it; in full screen the
+        // browser sizes the element and it only needs a ground of its own.
+        presentation === Presentation.Windowed && "bg-background fixed inset-0 z-50 overflow-auto",
+        presentation === Presentation.Screen && "bg-background overflow-auto",
+      )}
+    >
       {/* One instrument, not three widgets. The strip, the map and the transport
           are a single column of one width, because they are one reading: how
           the battle stands, where everyone is, and when. The chat sits beside
@@ -350,7 +381,13 @@ export function BattleReplay({
       />
       <div
         ref={panel}
-        className="border-border bg-background/40 flex w-full max-w-lg shrink-0 flex-col overflow-hidden rounded-lg border"
+        className={cn(
+          "border-border bg-background/40 flex w-full shrink-0 flex-col overflow-hidden rounded-lg border",
+          // Bigger, the map is as large as the height allows once the strip,
+          // the bars and the transport have theirs; the chat and the roster
+          // share what is left beside it.
+          big ? "max-w-[min(100%,calc(100dvh-15rem))]" : "max-w-lg",
+        )}
       >
       <TeamStrip
         tracks={motion.tracks}
@@ -389,6 +426,23 @@ export function BattleReplay({
             mapWidth={overlay.widthMeters}
             mapHeight={overlay.heightMeters}
             scale={(mapWidth || OVERLAY_REFERENCE_WIDTH) / OVERLAY_REFERENCE_WIDTH}
+          />
+        ) : null}
+        {/* The capture bars over the top of the map rather than above it: in
+            the column they pushed the map down the moment a capture began and
+            back up when it ended, which moved everything a reader was
+            watching. */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20">
+          <CaptureBars states={captures} ourTeam={ourTeam} t={t} />
+        </div>
+        {/* The base being taken, filling as the capture runs. */}
+        {overlay ? (
+          <CaptureRings
+            states={captures}
+            bases={overlay.bases}
+            ourTeam={ourTeam}
+            sizeX={(CAPTURE_DIAMETER_M / overlay.widthMeters) * 100}
+            sizeY={(CAPTURE_DIAMETER_M / overlay.heightMeters) * 100}
           />
         ) : null}
         {/* The game's rings around the vehicle being followed, under
@@ -461,6 +515,8 @@ export function BattleReplay({
         setPlaying={setPlaying}
         speed={speed}
         setSpeed={setSpeed}
+        presentation={presentation}
+        onPresentation={present}
         t={t}
       />
       {(() => {

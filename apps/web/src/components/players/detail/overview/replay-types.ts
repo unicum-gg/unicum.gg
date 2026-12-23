@@ -60,6 +60,12 @@ export type Motion = {
   /** Optional, because a browser may hold an answer from before this existed. */
   chat?: ChatLine[];
   deaths?: Death[];
+  /**
+   * Base captures: `updates` as `[tick, owner team, base, points, invaders,
+   * stopped]`, `captured` as `[tick, owner team, base]`. Optional for an
+   * answer decoded before it was read.
+   */
+  capture?: { updates: number[][]; captured: number[][] };
   shots?: ReplayShot[];
   /** The recorder's view range as the server sent it, `[tick, metres]`. */
   vision?: [number, number][];

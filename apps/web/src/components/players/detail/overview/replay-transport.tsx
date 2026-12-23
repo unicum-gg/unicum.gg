@@ -1,6 +1,8 @@
 "use client";
 
 import { plyrLayoutIcons } from "@vidstack/react/player/layouts/plyr";
+import { Fullscreen, Maximize2, Minimize, Minimize2 } from "lucide-react";
+import { Presentation } from "@/components/tanks/detail/viewer/presentation";
 import type { TranslateFunction } from "@onruntime/translations";
 import { Slider } from "@/components/ui/slider";
 import { clock } from "./replay-math";
@@ -25,6 +27,8 @@ export function Transport({
   setPlaying,
   speed,
   setSpeed,
+  presentation,
+  onPresentation,
   t,
 }: {
   at: number;
@@ -36,6 +40,10 @@ export function Transport({
   /** Battle seconds per second of playback. */
   speed: number;
   setSpeed: (speed: number) => void;
+  /** How much room the viewer has, and the way to ask for more: the tank
+   * page's two sizes, filling the window or the screen. */
+  presentation: Presentation;
+  onPresentation: (next: Presentation) => void;
   t: TranslateFunction;
 }) {
   return (
@@ -71,7 +79,10 @@ export function Transport({
           setPlaying(false);
           setAt(value);
         }}
-        className="flex-1 [&_[data-slot=slider-range]]:bg-brand [&_[data-slot=slider-thumb]]:size-[13px] [&_[data-slot=slider-thumb]]:border-0 [&_[data-slot=slider-thumb]]:shadow-[0_1px_1px_rgba(35,40,47,0.15),0_0_0_1px_rgba(35,40,47,0.2)] [&_[data-slot=slider-thumb]]:ring-brand/30 [&_[data-slot=slider-track]]:h-[5px]"
+        // A tall hit area round a thin rail: the root was only the rail's own
+        // five pixels, so a click a hair above or below it landed on nothing
+        // and the only way to move was to drag the thumb.
+        className="flex-1 cursor-pointer py-3 [&_[data-slot=slider-range]]:bg-brand [&_[data-slot=slider-thumb]]:size-[13px] [&_[data-slot=slider-thumb]]:border-0 [&_[data-slot=slider-thumb]]:shadow-[0_1px_1px_rgba(35,40,47,0.15),0_0_0_1px_rgba(35,40,47,0.2)] [&_[data-slot=slider-thumb]]:ring-brand/30 [&_[data-slot=slider-track]]:h-[5px]"
       />
       <span className="shrink-0 text-[13px] tabular-nums">
         {clock(at)}
@@ -88,6 +99,33 @@ export function Transport({
       >
         {`${speed}×`}
       </button>
+      {/* Two buttons rather than one that cycles, as on the tank page: the
+          window and the screen are two different offers, and a reader who
+          wants the screen should not pass through the window to ask. */}
+      {([Presentation.Windowed, Presentation.Screen] as const).map((size) => {
+        const on = presentation === size;
+        const words = t(`replay.size.${size}.${on ? "leave" : "enter"}`);
+        const Icon = on
+          ? size === Presentation.Windowed
+            ? Minimize2
+            : Minimize
+          : size === Presentation.Windowed
+            ? Maximize2
+            : Fullscreen;
+        return (
+          <button
+            key={size}
+            type="button"
+            onClick={() => onPresentation(size)}
+            aria-label={words}
+            aria-pressed={on}
+            title={words}
+            className="hover:bg-brand focus-visible:bg-brand focus-visible:ring-brand/40 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] transition-colors outline-none hover:text-white focus-visible:text-white focus-visible:ring-3"
+          >
+            <Icon className="size-4" aria-hidden />
+          </button>
+        );
+      })}
     </div>
   );
 }

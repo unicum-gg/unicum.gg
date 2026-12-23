@@ -2,7 +2,7 @@
 
 import useSWR from "swr";
 import { useLocale } from "@onruntime/translations/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRatingMetric } from "@/hooks/use-rating-metric";
 import { EarningsSummary } from "./battle-earnings";
 import { BattleSkeleton } from "./battle-skeleton";
@@ -62,6 +62,9 @@ import { unicum } from "@/services/sdk";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
+import { usePathname } from "@/hooks/use-pathname";
+import { useRouter } from "@/hooks/use-router";
+import { ScrollRail } from "@/components/scroll-rail";
 
 const INT = { maximumFractionDigits: 0 } as const;
 const SURVIVED = -1;
@@ -85,8 +88,13 @@ const SURVIVED = -1;
  */
 const LAST_GUTTER = "last:ps-4";
 
-const NAME_WIDTH = "w-[11rem] max-w-[11rem]";
-const VEHICLE_WIDTH = "w-[10rem] max-w-[10rem]";
+// Below `sm` the name takes whatever the figures leave (`max-w-0` with a
+// full width is what lets a table cell truncate rather than push the figures
+// off the edge) and carries the vehicle on a line under it, its own column
+// being hidden: two fixed columns of 11rem and 10rem were wider than a phone
+// before a single figure.
+const NAME_WIDTH = "w-full max-w-0 sm:w-[11rem] sm:max-w-[11rem]";
+const VEHICLE_WIDTH = "hidden w-[10rem] max-w-[10rem] sm:table-cell";
 
 
 /**
@@ -262,6 +270,11 @@ export function BattleDetail({
   // The view, and the row a reader has opened by its battle-scoped vehicle id.
   const { wnMetric } = useRatingMetric();
   const metric: RatingMetric = metricProp ?? wnMetric;
+  // The opened player's panel, scrolled to on a phone (see `openPlayer`).
+  const panel = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  // Without the language prefix; the router puts it back.
+  const pathname = usePathname();
   const { tab, setTab, opened, setOpened } = useBattleView({
     syncUrl,
     initialTab,
@@ -383,6 +396,18 @@ export function BattleDetail({
     ? (data.participants.find((p) => p.account === highlightAccount) ?? null)
     : null;
   const open = data.participants.find((p) => p.id === opened) ?? null;
+  // Below `lg` the rosters are stacked, so the panel that replaces the other
+  // team lands a whole roster away from the row that opened it: brought into
+  // view on a click (never on load, where `?player=` already decides).
+  const openPlayer = (id: number) => {
+    const next = id === opened ? null : id;
+    setOpened(next);
+    if (next !== null && !window.matchMedia("(min-width: 1024px)").matches) {
+      requestAnimationFrame(() =>
+        panel.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
+    }
+  };
   const killer =
     open && open.own.killer
       ? (data.participants.find((p) => p.id === open.own.killer) ?? null)
@@ -405,7 +430,12 @@ export function BattleDetail({
             on an owner who does not exist hid it completely.
           */}
           {mine || data.hasReplay || personalScore ? (
+            // One line that scrolls rather than labels broken in two: four
+            // tabs in French run past a phone's width, and a segment two lines
+            // tall in a box sized for one read as a broken control.
+            <ScrollRail compact containerClassName="max-w-full">
             <SegmentedControl
+              className="whitespace-nowrap"
               active={tab}
               onSelect={setTab}
               segments={[
@@ -419,6 +449,7 @@ export function BattleDetail({
                   : []),
               ]}
             />
+            </ScrollRail>
           ) : (
             <span />
           )}
@@ -508,6 +539,29 @@ export function BattleDetail({
             overlay={mapOverlay}
             participants={data.participants}
             highlightAccount={highlightAccount}
+            // The battle's own address names a player, `/players/<account>`:
+            // following somebody else in the viewer moves it to theirs, so the
+            // address bar is always the page of whoever is being watched and a
+            // copied link opens on them. Only on the battle's own page, where
+            // the address is this battle's; a player's list holds several.
+            onFocus={
+              syncUrl
+                ? (account) => {
+                    const path = pathname.replace(
+                      /\/players\/\d+(?=\/?$)/,
+                      `/players/${account}`,
+                    );
+                    if (path === pathname) return;
+                    // A real navigation, so the title, the tab's title and
+                    // everything else the server writes for a player follow;
+                    // a bare `replaceState` moved the address and left the
+                    // page naming the previous player. The viewer keeps its
+                    // place: it is the same component in the same position,
+                    // so React keeps it and only its props change.
+                    router.replace(`${path}${window.location.search}`, { scroll: false });
+                  }
+                : undefined
+            }
             t={t}
           />
         ) : tab === BattleTab.Report && mine ? (
@@ -540,8 +594,8 @@ export function BattleDetail({
         <div className="divide-border/40 divide-y lg:grid lg:grid-cols-2 lg:gap-px lg:divide-y-0">
           {teams.map((team) =>
             open && open.team !== team ? (
+              <div key={team} ref={panel} className="min-w-0 scroll-mt-20">
               <BattlePlayerPanel
-                key={team}
                 region={region}
                 participant={open}
                 killer={killer}
@@ -554,6 +608,7 @@ export function BattleDetail({
                 count={count}
                 time={time}
               />
+              </div>
             ) : (
               <TeamTable
                 key={team}
@@ -574,7 +629,7 @@ export function BattleDetail({
                 count={count}
                 highlightAccount={highlightAccount}
                 opened={opened}
-                onOpen={(id) => setOpened(id === opened ? null : id)}
+                onOpen={openPlayer}
                 t={t}
               />
             ),
@@ -755,6 +810,7 @@ function TeamTable({
               )}
             >
               <TableCell className={cn(gutter, NAME_WIDTH)}>
+                <span className="flex flex-col gap-0.5">
                 <span className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap">
                   {squads ? (
                     <SquadBadge
@@ -788,39 +844,18 @@ function TeamTable({
                     </span>
                   )}
                 </span>
+                {/* The vehicle's own column is hidden below `sm`; it lives
+                    here instead, a line under the name. */}
+                <span className="text-muted-foreground sm:hidden">
+                  <RosterVehicle region={region} participant={p} t={t} count={count} />
+                </span>
+                </span>
               </TableCell>
               {/* Its own column, as the game's own results screen gives it:
                   squeezed beside the name it lost the one thing a reader
                   wants from it, which is the vehicle's name. */}
               <TableCell className={VEHICLE_WIDTH}>
-                {p.tank ? (
-                  <span className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap">
-                    <VehicleTypeIcon type={p.tank.type} />
-                    <span className="text-fd-muted-foreground text-xs">
-                      {toRoman(p.tank.tier)}
-                    </span>
-                    <TankIcon
-                      region={region}
-                      tag={p.tank.tag}
-                      type={p.tank.type}
-                      nation={p.tank.nation}
-                      className="h-3 w-auto shrink-0 object-contain"
-                    />
-                    <span className="truncate">
-                      {p.tank.shortName || p.tank.name}
-                    </span>
-                    <LineupMore
-                      region={region}
-                      lineup={p.lineup}
-                      t={t}
-                      count={count}
-                    />
-                  </span>
-                ) : (
-                  <span className="text-muted-foreground italic">
-                    {t("unknown-vehicle")}
-                  </span>
-                )}
+                <RosterVehicle region={region} participant={p} t={t} count={count} />
               </TableCell>
               {columns.map((c) => {
                 const value = c.value(p, metric);
@@ -857,6 +892,52 @@ function TeamTable({
         </TableBody>
       </Table>
     </div>
+  );
+}
+
+/**
+ * A roster row's vehicle: its class, tier, picture and name. Its own column
+ * from `sm` up, a line under the player's name below it, so the one markup
+ * serves both.
+ */
+function RosterVehicle({
+  region,
+  participant: p,
+  t,
+  count,
+}: {
+  region: Region;
+  participant: Participant;
+  t: TranslateFunction;
+  count: Intl.NumberFormat;
+}) {
+  return p.tank ? (
+    <span className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap">
+      <VehicleTypeIcon type={p.tank.type} />
+      <span className="text-fd-muted-foreground text-xs">
+        {toRoman(p.tank.tier)}
+      </span>
+      <TankIcon
+        region={region}
+        tag={p.tank.tag}
+        type={p.tank.type}
+        nation={p.tank.nation}
+        className="h-3 w-auto shrink-0 object-contain"
+      />
+      <span className="truncate">
+        {p.tank.shortName || p.tank.name}
+      </span>
+      <LineupMore
+        region={region}
+        lineup={p.lineup}
+        t={t}
+        count={count}
+      />
+    </span>
+  ) : (
+    <span className="text-muted-foreground italic">
+      {t("unknown-vehicle")}
+    </span>
   );
 }
 

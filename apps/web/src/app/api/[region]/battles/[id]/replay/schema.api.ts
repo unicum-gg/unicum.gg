@@ -212,6 +212,21 @@ export const BattleReplayShot = z.object({
   ricochet: z.boolean().meta({ description: "A ricochet the game drew as its own tracer." }),
 });
 
+/** A base under capture: every reading the recording client was sent. */
+export const BattleReplayCapture = z.object({
+  updates: z
+    .array(z.array(z.number()))
+    .meta({
+      description:
+        "`[tick, team, base, points, invaders, stopped]`, one entry per update the server sent (about two a second while a base is contested). `team` OWNS the base being taken, `points` runs 0 to 100, `stopped` is 1 while the capture is held by a defender or reset by damage.",
+    }),
+  captured: z
+    .array(z.array(z.number()))
+    .meta({
+      description: "`[tick, team, base]` for each base that fell, `team` being its owner.",
+    }),
+});
+
 export const BattleReplayResponse = z.object({
   duration: z.number().meta({
     description: "How long the recording runs, in seconds.",
@@ -227,6 +242,10 @@ export const BattleReplayResponse = z.object({
   chat: z.array(BattleReplayChatLine).meta({
     description:
       "Every line typed in the battle, in order. Empty for a battle nobody spoke in, which is the commoner case: two of four real recordings carried none at all.",
+  }),
+  capture: BattleReplayCapture.optional().meta({
+    description:
+      "Base captures as the recording client was told about them, which is what explains a battle won or lost on the base rather than on the last tank. Absent on an answer decoded before it was read.",
   }),
   deaths: z.array(BattleReplayDeath).meta({
     description:

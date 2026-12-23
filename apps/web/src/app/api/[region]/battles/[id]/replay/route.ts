@@ -36,7 +36,7 @@ export const dynamic = "force-dynamic";
  * changes no field and still changes the values, and every kept answer would
  * go on serving the old ones until this moves.
  */
-const FORMAT = 20;
+const FORMAT = 23;
 
 /**
  * Always revalidate, and the ETag decides.
