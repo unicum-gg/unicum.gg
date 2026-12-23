@@ -8,5 +8,15 @@
   "mode-retired": "Ang mode na ito ay hindi na nilaro, kaya maaari lamang lumiit ang rekord sa ibaba habang nagiging hindi aktibo ang mga account.",
   "mode-multi-vehicle": "Pinapayagan ka ng mode na ito na gumamit ng ilang sasakyan sa isang labanan, kaya nabilang ang isang labanan para sa bawat isa sa mga ito at hindi katumbas ng kabuuan ng mode ang mga bilang na ito.",
   "by-mode": "Kung saan ito nilaro",
-  "never-played-in": "Ang sasakyang ito ay hindi kailanman natanggap sa {mode}, kaya ang rekord sa ibaba lamang ang mayroon ito."
+  "never-played-in": "Ang sasakyang ito ay hindi kailanman natanggap sa {mode}, kaya ang rekord sa ibaba lamang ang mayroon ito.",
+  "mark-landing": "Mga marka ng kahusayan",
+  "mark-landing-marks": "{count, plural, one {# marka} other {# mga marka}}",
+  "mark-landing-battles": "Namarkahan sa",
+  "mark-landing-battles-observed": "Unang nakita ang marka sa baril sa {battles} mga laban, kaya kinuha ito nang hindi hihigit sa bilang na iyon.",
+  "mark-landing-battles-unobserved": "Mayroon nang marka noong unang nakita namin ang sasakyang ito, sa {battles} mga laban, kaya kinuha ito nang hindi hihigit sa bilang na iyon.",
+  "mark-landing-date": "Namarkahan sa",
+  "mark-landing-date-observed": "Unang nakita noong {date}, kinita sa araw na iyon o mas maaga.",
+  "mark-landing-date-unobserved": "Mayroon nang marka noong unang nakita namin ang sasakyang ito, noong {date}, kinita sa araw na iyon o mas maaga, at posibleng mas matagal pa bago iyon.",
+  "mark-landing-note-observed": "Walang petsa ang Wargaming para sa marka, kaya ito ang unang pagkakataong nakita namin ito. Namarkahan ito noon o kaunti bago iyon.",
+  "mark-landing-note-unobserved": "Mayroon na ito noong unang basahin namin ang sasakyang ito, kaya ito ang mga panahong nagsimula kaming tumingin, at maaaring mas luma pa nang husto ang marka."
 }

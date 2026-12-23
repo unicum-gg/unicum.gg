@@ -8,5 +8,15 @@
   "mode-retired": "Ezt a játékmódot már nem játszották, ezért az alábbi rekord csak csökkenhet, ahogy a fiókok megszűnnek.",
   "mode-multi-vehicle": "Ez a játékmód lehetővé tette, hogy egy csatában több járművet is bevesse, ezért egy csata mindegyiknél számított, és ezek a számok nem adódnak össze a játékmód összesévé.",
   "by-mode": "Ahol játszották",
-  "never-played-in": "Ezzel a járművel soha nem játszottak {mode} játékmódban, ezért az alábbi rekord az egyetlen, amellyel rendelkezik."
+  "never-played-in": "Ezzel a járművel soha nem játszottak {mode} játékmódban, ezért az alábbi rekord az egyetlen, amellyel rendelkezik.",
+  "mark-landing": "Kiválóság jele",
+  "mark-landing-marks": "{count, plural, one {# jel} other {# jelek}}",
+  "mark-landing-battles": "Megjelölve itt",
+  "mark-landing-battles-observed": "A jel először a lövegen volt látható {battles} csatában, így a megszerzéséhez legfeljebb ennyi csata kellett.",
+  "mark-landing-battles-unobserved": "Már megjelölve láttuk ezt a járművet az első alkalommal, {battles} csatában, ezért a megszerzéséhez legfeljebb ennyi csata kellett.",
+  "mark-landing-date": "Megjelölve ezen",
+  "mark-landing-date-observed": "Először {date} dátumon láttuk, ezért a megszerzés aznap vagy korábban történt.",
+  "mark-landing-date-unobserved": "Már megjelölve láttuk ezt a járművet az első alkalommal, {date} dátumon, ezért a megszerzés aznap vagy korábban történt, akár jóval korábban.",
+  "mark-landing-note-observed": "A Wargaming nem dátumozza a jeleket, ezért ez az időpont, amikor először láttuk: a megszerzés ekkor vagy kevéssel korábban történt.",
+  "mark-landing-note-unobserved": "Már ott volt, amikor először olvastuk ennek a járműnek az adatait, ezért ezek azt mutatják, mikor kezdődött a figyelésünk, és a jel lehet sokkal régebbi."
 }

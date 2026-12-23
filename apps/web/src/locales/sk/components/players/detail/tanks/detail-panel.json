@@ -8,5 +8,15 @@
   "mode-retired": "Tento režim už nemá odohrané bitky, takže záznam nižšie sa môže iba zmenšovať, keď računi prestanú byť aktívne.",
   "mode-multi-vehicle": "Tento režim umožňoval nasadiť viacero vozidiel v jednej bitke, takže každá bitka sa započítava pri každom z nich a tieto počty nedávajú celkom súčet za režim.",
   "by-mode": "Kde sa odohrával",
-  "never-played-in": "Toto vozidlo nikdy nebolo prijaté do {mode}, takže nižšie uvedený záznam je ten, ktorý má."
+  "never-played-in": "Toto vozidlo nikdy nebolo prijaté do {mode}, takže nižšie uvedený záznam je ten, ktorý má.",
+  "mark-landing": "Značky excelencie",
+  "mark-landing-marks": "{count, plural, one {# značka} few {# značky} other {# značiek}}",
+  "mark-landing-battles": "Označeno v",
+  "mark-landing-battles-observed": "Značka bola prvýkrát videná na dele pri {battles} bitkách, takže to trvalo najviac toľko.",
+  "mark-landing-battles-unobserved": "Že označené pri prvom videní tohto vozidla, pri {battles} bitkách: trvalo to najviac toľko.",
+  "mark-landing-date": "Označeno dne",
+  "mark-landing-date-observed": "Prvýkrát videné dňa {date}: získané v ten deň alebo skôr.",
+  "mark-landing-date-unobserved": "Že označené pri prvom videní tohto vozidla dňa {date}: získané v ten deň alebo skôr, možno oveľa skôr.",
+  "mark-landing-note-observed": "Wargaming neuvádza dátum žiadnej značky, takže toto je čas, keď sme ju prvýkrát videli: získané vtedy alebo o trochu skôr.",
+  "mark-landing-note-unobserved": "Že tam bolo pri prvom čítaní tohto vozidla, takže toto je čas, keď sme ho začali sledovať, a značka môže byť oveľa staršia."
 }

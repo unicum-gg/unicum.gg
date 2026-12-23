@@ -8,5 +8,15 @@
   "mode-retired": "Šis režīms vairs netiek spēlēts, tāpēc zemāk redzamais rekords var tikai samazināties, kontiem pārtraucot darbību.",
   "mode-multi-vehicle": "Šis režīms ļāva vienā kaujā izmantot vairākus transportlīdzekļus, tāpēc kauja tiek uzskaitīta katram no tiem un šie skaiti nesummējas režīma kopā.",
   "by-mode": "Kur tas tika spēlēts",
-  "never-played-in": "Šis transportlīdzeklis nekad nav paņemts režīmā {mode}, tāpēc zemāk redzamais rekords ir vienīgais, kas tam ir."
+  "never-played-in": "Šis transportlīdzeklis nekad nav paņemts režīmā {mode}, tāpēc zemāk redzamais rekords ir vienīgais, kas tam ir.",
+  "mark-landing": "Izcilības zīmes",
+  "mark-landing-marks": "{count, plural, one {# atzīme} other {# atzīmes}}",
+  "mark-landing-battles": "Atzīmēts iekšā",
+  "mark-landing-battles-observed": "Atzīme pirmo reizi redzēta uz lielgabala pēc {battles} kaujām, tāpēc transportlīdzeklis to saņēma ne vairāk kā pēc tik daudz kaujām.",
+  "mark-landing-battles-unobserved": "Jau atzīmēts pirmajā reizē, kad redzējām šo transportlīdzekli, pēc {battles} kaujām, tāpēc tas saņēma atzīmi ne vairāk kā pēc tik daudz kaujām.",
+  "mark-landing-date": "Atzīmēts uz",
+  "mark-landing-date-observed": "Pirmo reizi redzēts {date}: nopelnīts tajā dienā vai pirms tās.",
+  "mark-landing-date-unobserved": "Jau atzīmēts pirmajā reizē, kad redzējām šo transportlīdzekli, {date}: nopelnīts tajā dienā vai pirms tās, iespējams, daudz agrāk.",
+  "mark-landing-note-observed": "Wargaming nenorāda nevienas atzīmes datumu, tāpēc šis ir laiks, kad mēs to pirmo reizi redzējām: tas tika nopelnīts tad vai mazliet agrāk.",
+  "mark-landing-note-unobserved": "Jau tur bija pirmajā reizē, kad mēs lasījām par šo transportlīdzekli, tāpēc šie ir laiki, kad sākām meklēt, un atzīme var būt daudz vecāks."
 }

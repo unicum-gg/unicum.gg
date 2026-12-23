@@ -8,5 +8,15 @@
   "mode-retired": "Tätä pelimuotoa ei enää pelata, joten alla oleva ennätys voi vain pienentyä tilien vanhetessa.",
   "mode-multi-vehicle": "Tässä pelimuodossa saattoi käyttää useita ajoneuvoja yhdessä taistelussa, joten taistelu on laskettu jokaiselle niistä, eivätkä nämä määrät muodosta pelimuodon yhteismäärää.",
   "by-mode": "Missä sitä pelattiin",
-  "never-played-in": "Tätä ajoneuvoa ei koskaan otettu käyttöön pelimuodossa {mode}, joten alla oleva ennätys on ainoa, joka sillä on."
+  "never-played-in": "Tätä ajoneuvoa ei koskaan otettu käyttöön pelimuodossa {mode}, joten alla oleva ennätys on ainoa, joka sillä on.",
+  "mark-landing": "Merkit erinomaisuudesta",
+  "mark-landing-marks": "{count, plural, one {# merkki} other {# merkit}}",
+  "mark-landing-battles": "Merkitty",
+  "mark-landing-battles-observed": "Merkki nähtiin ensimmäisen kerran tykillä, kun taisteluita oli käyty {battles}, joten sen ansaitseminen vei enintään sen verran.",
+  "mark-landing-battles-unobserved": "Jo merkitty, kun näimme tämän ajoneuvon ensimmäisen kerran {battles} taistelun jälkeen, joten sen ansaitseminen vei enintään sen verran.",
+  "mark-landing-date": "Merkitty",
+  "mark-landing-date-observed": "Nähty ensimmäisen kerran {date}: ansaittu sinä päivänä tai aiemmin.",
+  "mark-landing-date-unobserved": "Jo merkitty, kun näimme tämän ajoneuvon ensimmäisen kerran {date}: ansaittu sinä päivänä tai aiemmin, mahdollisesti paljon aiemmin.",
+  "mark-landing-note-observed": "Wargaming ei merkitse merkkien päivämääriä, joten tämä on ajankohta, jolloin näimme sen ensimmäisen kerran: se ansaittiin silloin tai hieman aiemmin.",
+  "mark-landing-note-unobserved": "Jo paikallaan, kun luimme tämän ajoneuvon ensimmäisen kerran, joten nämä ovat ajankohtia, jolloin aloitimme tarkkailun, ja merkki voi olla paljon vanhempi."
 }

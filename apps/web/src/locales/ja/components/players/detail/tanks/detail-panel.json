@@ -8,5 +8,15 @@
   "mode-retired": "このモードはもうプレイされていないため、以下の記録はアカウントが使われなくなるにつれて減る一方です。",
   "mode-multi-vehicle": "このモードでは1回の戦闘で複数の車両を使用できたため、戦闘は各車両で集計され、これらの数値を合計してもモードの合計にはなりません。",
   "by-mode": "プレイしたモード",
-  "never-played-in": "この車両は{mode}でプレイされたことが決してないため、以下の記録がこの車両に存在する唯一の記録です。"
+  "never-played-in": "この車両は{mode}でプレイされたことが決してないため、以下の記録がこの車両に存在する唯一の記録です。",
+  "mark-landing": "優等マーク",
+  "mark-landing-marks": "{count, plural, other {# マーク}}",
+  "mark-landing-battles": "達成時の戦闘数",
+  "mark-landing-battles-observed": "銃でマークを初めて発見した時点では{battles}戦闘だったため、かかったのは最大でその数です。",
+  "mark-landing-battles-unobserved": "この車両を初めて発見した時点ですでにマーク達成済みでした。{battles}戦闘時点だったため、かかったのは最大でその数です。",
+  "mark-landing-date": "達成日",
+  "mark-landing-date-observed": "{date}に初めて発見されました。その日またはそれ以前に獲得済みです。",
+  "mark-landing-date-unobserved": "{date}にこの車両を初めて発見した時点ですでにマーク達成済みでした。その日またはそれ以前に獲得済みで、かなり以前の可能性もあります。",
+  "mark-landing-note-observed": "Wargamingはマークの日付を記録していないため、これはマークを初めて発見した時点です。その時点または少し前に獲得済みです。",
+  "mark-landing-note-unobserved": "この車両を初めて既読にした時点ですでにマーク達成済みでした。そのため、ここに示すのは確認を開始した時点であり、マークはかなり以前のものである可能性があります。"
 }

@@ -8,5 +8,15 @@
   "mode-retired": "Denne spiltilstand bliver ikke længere spillet, så rekorden nedenfor kan kun blive mindre, efterhånden som konti udløber.",
   "mode-multi-vehicle": "Denne spiltilstand lod dig indsætte flere køretøjer i én kamp, så en kamp bliver talt for hvert af dem, og disse tal lægges ikke sammen til et samlet antal for spiltilstanden.",
   "by-mode": "Hvor det blev spillet",
-  "never-played-in": "Dette køretøj blev aldrig taget med i {mode}, så rekorden nedenfor er den, det har."
+  "never-played-in": "Dette køretøj blev aldrig taget med i {mode}, så rekorden nedenfor er den, det har.",
+  "mark-landing": "Fortræffelighedsmærker",
+  "mark-landing-marks": "{count, plural, one {# mærke} other {# mærker}}",
+  "mark-landing-battles": "Markeret i",
+  "mark-landing-battles-observed": "Mærket blev først set på kanonen efter {battles} kampe, så det tog højst så mange.",
+  "mark-landing-battles-unobserved": "Allerede markeret første gang vi så dette køretøj, ved {battles} kampe: det tog højst så mange.",
+  "mark-landing-date": "Markeret på",
+  "mark-landing-date-observed": "Først set den {date}: optjent den dag eller før.",
+  "mark-landing-date-unobserved": "Allerede markeret første gang vi så dette køretøj, den {date}: optjent den dag eller før, muligvis længe før.",
+  "mark-landing-note-observed": "Wargaming angiver ingen dato for mærket, så dette er, hvornår vi først så det: det blev optjent dengang eller lidt før.",
+  "mark-landing-note-unobserved": "Allerede der første gang vi har læst dette køretøj, så dette er, hvornår vi er startet med at kigge, og mærket kan være meget ældre."
 }

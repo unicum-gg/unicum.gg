@@ -8,5 +8,15 @@
   "mode-retired": "Det här läget spelas inte längre, så rekordet nedan kan bara minska när konton blir inaktiva.",
   "mode-multi-vehicle": "Det här läget gjorde det möjligt att använda flera fordon i samma strid, så en strid räknas för vart och ett av dem och de här numren blir inte lägets totala antal.",
   "by-mode": "Var den spelades",
-  "never-played-in": "Det här fordonet togs aldrig in i {mode}, så rekordet nedan är det enda det har."
+  "never-played-in": "Det här fordonet togs aldrig in i {mode}, så rekordet nedan är det enda det har.",
+  "mark-landing": "Skyttemärken",
+  "mark-landing-marks": "{count, plural, one {# märke} other {# märken}}",
+  "mark-landing-battles": "Märkt i",
+  "mark-landing-battles-observed": "Märket sågs först på kanonen efter {battles} strider, så det tog högst så många strider.",
+  "mark-landing-battles-unobserved": "Redan märkt första gången vi såg detta fordon, efter {battles} strider: det tog högst så många strider.",
+  "mark-landing-date": "Märkt på",
+  "mark-landing-date-observed": "Första gången sedd den {date}: intjänad den dagen eller tidigare.",
+  "mark-landing-date-unobserved": "Redan märkt första gången vi såg detta fordon, den {date}: intjänad den dagen eller tidigare, möjligen långt tidigare.",
+  "mark-landing-note-observed": "Wargaming daterar inget märke, så detta är när vi först såg det: det intjänades då eller lite tidigare.",
+  "mark-landing-note-unobserved": "Redan där första gången vi läste detta fordon, så detta är när vi startade vår bevakning, och märket kan vara mycket äldre."
 }

@@ -8,5 +8,15 @@
   "mode-retired": "Bu mod artık oynanmıyor, bu nedenle aşağıdaki rekor yalnızca hesaplar etkinliğini yitirdikçe küçülebilir.",
   "mode-multi-vehicle": "Bu mod, tek bir savaşta birden fazla araç kullanmanıza izin veriyordu, bu nedenle bir savaş her araç için sayılmıştır ve bu sayılar bir mod toplamına eklenmez.",
   "by-mode": "Oynandığı mod",
-  "never-played-in": "Bu araç {mode} içinde asla oynanmadı, dolayısıyla aşağıdaki rekor sahip olduğu tek rekordur."
+  "never-played-in": "Bu araç {mode} içinde asla oynanmadı, dolayısıyla aşağıdaki rekor sahip olduğu tek rekordur.",
+  "mark-landing": "Mükemmellik İşaretleri",
+  "mark-landing-marks": "{count, plural, one {# işaret} other {# işaretler}}",
+  "mark-landing-battles": "İşaretlendiği",
+  "mark-landing-battles-observed": "İşaret, top üzerinde {battles} savaşta ilk kez görüldü, bu nedenle en fazla o kadar zaman aldı.",
+  "mark-landing-battles-unobserved": "Bu araç, {battles} savaşta ilk gördüğümüzde zaten işaretliydi, yani en fazla o kadar zaman aldı.",
+  "mark-landing-date": "Üzerinde işaretlendi",
+  "mark-landing-date-observed": "İlk olarak {date} tarihinde görüldü: o gün veya daha önce kazanıldı.",
+  "mark-landing-date-unobserved": "Bu araç, onu {date} tarihinde ilk gördüğümüzde zaten işaretliydi: o gün veya daha önce kazanıldı, belki de çok daha önce.",
+  "mark-landing-note-observed": "Wargaming hiçbir işarete tarih vermediği için bu, onu ilk gördüğümüz zamandır: işaret o zaman veya biraz önce kazanıldı.",
+  "mark-landing-note-unobserved": "Bu araç, onu ilk okuduğumuzda zaten oradaydı, bu nedenle bunlar bakmaya başladığımız zamanlar ve işaret çok daha eski olabilir."
 }

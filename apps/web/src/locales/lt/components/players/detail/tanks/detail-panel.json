@@ -8,5 +8,15 @@
   "mode-retired": "Šiame režime daugiau nebežaista, todėl toliau pateiktas rekordas gali tik mažėti, kai paskyros tampa neaktyvios.",
   "mode-multi-vehicle": "Šis režimas leido viename mūšyje naudoti kelias transporto priemones, todėl kiekvienai iš jų įskaičiuota po mūšį, o šie skaičiai nesudaro bendro režimo skaičiaus iš viso.",
   "by-mode": "Kur žaista",
-  "never-played-in": "Šia transporto priemone niekada nebuvo žaista režime {mode}, todėl toliau pateiktas rekordas yra vienintelis, kurį ji turi."
+  "never-played-in": "Šia transporto priemone niekada nebuvo žaista režime {mode}, todėl toliau pateiktas rekordas yra vienintelis, kurį ji turi.",
+  "mark-landing": "Meistriškumo žymos",
+  "mark-landing-marks": "{count, plural, one {# ženklas} few {# ženklai} other {# ženklų}}",
+  "mark-landing-battles": "Pažymėta per",
+  "mark-landing-battles-observed": "Ženklas pirmą kartą pastebėtas ant patrankos po {battles} mūšių, taigi daugiausia tiek jų ir užėmė.",
+  "mark-landing-battles-unobserved": "Ši transporto priemonė jau buvo pažymėta pirmą kartą ją pamačius, po {battles} mūšių, taigi daugiausia tiek jų ir užėmė.",
+  "mark-landing-date": "Pažymėta",
+  "mark-landing-date-observed": "Pirmą kartą matyta {date}: uždirbta tą dieną arba anksčiau.",
+  "mark-landing-date-unobserved": "Ši transporto priemonė jau buvo pažymėta pirmą kartą ją pamačius {date}: uždirbta tą dieną arba anksčiau, galbūt gerokai anksčiau.",
+  "mark-landing-note-observed": "Wargaming nenurodo ženklo datos, todėl tai laikas, kada pirmą kartą jį matėme: jis atsirado tada arba šiek tiek anksčiau.",
+  "mark-landing-note-unobserved": "Jau buvo pažymėta pirmą kartą skaitant šią transporto priemonę, todėl tai yra laikas, kada pradėta ieškoti, o ženklas gali būti daug senesnis."
 }

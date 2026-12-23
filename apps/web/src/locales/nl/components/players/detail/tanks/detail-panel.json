@@ -8,5 +8,15 @@
   "mode-retired": "Dit speltype wordt niet meer gespeeld, dus het onderstaande record kan alleen maar kleiner worden naarmate accounts inactief raken.",
   "mode-multi-vehicle": "Met dit speltype kon je meerdere voertuigen in één gevecht inzetten, waardoor een gevecht voor elk voertuig wordt geteld en deze aantallen niet optellen tot een totaal voor het speltype.",
   "by-mode": "Waar het gespeeld werd",
-  "never-played-in": "Dit voertuig werd nooit in {mode} genomen, dus het onderstaande record is het enige dat het heeft."
+  "never-played-in": "Dit voertuig werd nooit in {mode} genomen, dus het onderstaande record is het enige dat het heeft.",
+  "mark-landing": "Markeringen van uitmuntendheid",
+  "mark-landing-marks": "{count, plural, one {# markering} other {# markeringen}}",
+  "mark-landing-battles": "Gemarkeerd in",
+  "mark-landing-battles-observed": "De markering werd voor het eerst op het kanon gezien bij {battles} gevechten, dus het duurde hoogstens zoveel.",
+  "mark-landing-battles-unobserved": "Al gemarkeerd toen we dit voertuig voor het eerst zagen, bij {battles} gevechten: het duurde hoogstens zoveel.",
+  "mark-landing-date": "Gemarkeerd op",
+  "mark-landing-date-observed": "Voor het eerst gezien op {date}: verdiend op die dag of eerder.",
+  "mark-landing-date-unobserved": "Al gemarkeerd toen we dit voertuig voor het eerst zagen, op {date}: verdiend op die dag of eerder, mogelijk veel eerder.",
+  "mark-landing-note-observed": "Wargaming dateert geen markering, dus dit is wanneer we die voor het eerst zagen: die werd toen of iets eerder verdiend.",
+  "mark-landing-note-unobserved": "Al gemarkeerd toen we dit voertuig voor het eerst gelezen hadden, dus dit is wanneer we begonnen te kijken, en de markering kan veel ouder zijn."
 }

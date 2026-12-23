@@ -1062,7 +1062,13 @@
     "Bot": "بوت",
     "seen": "المشاهدات",
     "boost": "تعزيز",
-    "boosts": "تعزيزات"
+    "boosts": "تعزيزات",
+    "Already": "بالفعل",
+    "Marked in": "موسوم في",
+    "Marked on": "موسوم على",
+    "little": "صغير",
+    "marked": "موسوم",
+    "older": "أقدم"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2128,7 +2134,13 @@
     "Bot": "Бот",
     "seen": "бачыў",
     "boost": "буст",
-    "boosts": "бусты"
+    "boosts": "бусты",
+    "Already": "Ужо",
+    "Marked in": "Адзначаны ў",
+    "Marked on": "Адзначаны на",
+    "little": "крыху",
+    "marked": "адзначаны",
+    "older": "старэйшы"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3415,7 +3427,13 @@
     "Your place": "Вашето място",
     "seen": "видян",
     "boost": "буст",
-    "boosts": "бустове"
+    "boosts": "бустове",
+    "Already": "Вече",
+    "Marked in": "Отбелязано в",
+    "Marked on": "Отбелязано на",
+    "little": "малко",
+    "marked": "отбелязано",
+    "older": "по-стар"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4489,7 +4507,13 @@
     "Bot": "Bot",
     "seen": "viđeno",
     "boost": "pojačanje",
-    "boosts": "pojačanja"
+    "boosts": "pojačanja",
+    "Already": "Već",
+    "Marked in": "Označeno u",
+    "Marked on": "Označeno na",
+    "little": "malo",
+    "marked": "označeno",
+    "older": "starije"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5788,7 +5812,13 @@
     "Your place": "Vaše místo",
     "seen": "viděno",
     "boost": "boost",
-    "boosts": "boosty"
+    "boosts": "boosty",
+    "Already": "Již",
+    "Marked in": "Označeno v",
+    "Marked on": "Označeno dne",
+    "little": "malý",
+    "marked": "označený",
+    "older": "starší"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7093,7 +7123,13 @@
     "Your place": "Din plads",
     "seen": "set",
     "boost": "boost",
-    "boosts": "boosts"
+    "boosts": "boosts",
+    "Already": "Allerede",
+    "Marked in": "Markeret i",
+    "Marked on": "Markeret på",
+    "little": "lille",
+    "marked": "markeret",
+    "older": "ældre"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8391,7 +8427,13 @@
     "Your place": "Ihr Platz",
     "seen": "gesehen",
     "boost": "boost",
-    "boosts": "boosts"
+    "boosts": "boosts",
+    "Already": "Bereits",
+    "Marked in": "Markiert in",
+    "Marked on": "Markiert auf",
+    "little": "klein",
+    "marked": "markiert",
+    "older": "älter"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9695,7 +9737,13 @@
     "Your place": "Η θέση σας",
     "seen": "εμφανίσεις",
     "boost": "ενίσχυση",
-    "boosts": "ενισχύσεις"
+    "boosts": "ενισχύσεις",
+    "Already": "Ήδη",
+    "Marked in": "Αποκτήθηκε σε",
+    "Marked on": "Αποκτήθηκε στις",
+    "little": "λίγο",
+    "marked": "με σήμα",
+    "older": "παλαιότερο"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -10980,7 +11028,13 @@
     "Your place": "Tu posición",
     "seen": "vistos",
     "boost": "impulso",
-    "boosts": "impulsos"
+    "boosts": "impulsos",
+    "Already": "Ya",
+    "Marked in": "Marcado en",
+    "Marked on": "Marcado el",
+    "little": "pequeño",
+    "marked": "marcado",
+    "older": "más antiguo"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12289,7 +12343,13 @@
     "Your place": "Sijoituksesi",
     "seen": "nähty",
     "boost": "boosti",
-    "boosts": "boostit"
+    "boosts": "boostit",
+    "Already": "Jo",
+    "Marked in": "Merkitty",
+    "Marked on": "Merkitty",
+    "little": "pieni",
+    "marked": "merkitty",
+    "older": "vanhempi"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13576,7 +13636,13 @@
     "Your place": "Votre place",
     "seen": "vu",
     "boost": "boost",
-    "boosts": "boosts"
+    "boosts": "boosts",
+    "Already": "Déjà",
+    "Marked in": "Marqué dans",
+    "Marked on": "Marqué sur",
+    "little": "petit",
+    "marked": "marqué",
+    "older": "plus ancien"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14643,7 +14709,13 @@
     "Bot": "बॉट",
     "seen": "देखे गए",
     "boost": "बूस्ट",
-    "boosts": "बूस्ट"
+    "boosts": "बूस्ट",
+    "Already": "पहले से",
+    "Marked in": "में चिह्नित",
+    "Marked on": "पर चिह्नित",
+    "little": "थोड़ा",
+    "marked": "चिह्नित",
+    "older": "पुराना"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -15945,7 +16017,13 @@
     "Your place": "Vaše mjesto",
     "seen": "viđeno",
     "boost": "pojačanje",
-    "boosts": "pojačanja"
+    "boosts": "pojačanja",
+    "Already": "Već",
+    "Marked in": "Označeno u",
+    "Marked on": "Označeno na",
+    "little": "malo",
+    "marked": "označeno",
+    "older": "stariji"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17249,7 +17327,13 @@
     "Your place": "Te helyezésed",
     "seen": "látva",
     "boost": "boost",
-    "boosts": "boostok"
+    "boosts": "boostok",
+    "Already": "Már",
+    "Marked in": "Megjelölve itt",
+    "Marked on": "Megjelölve ezen",
+    "little": "kevés",
+    "marked": "megjelölve",
+    "older": "régebbi"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18549,7 +18633,13 @@
     "Your place": "La tua posizione",
     "seen": "visti",
     "boost": "potenziamento",
-    "boosts": "potenziamenti"
+    "boosts": "potenziamenti",
+    "Already": "Già",
+    "Marked in": "Contrassegnato in",
+    "Marked on": "Contrassegnato su",
+    "little": "piccolo",
+    "marked": "contrassegnato",
+    "older": "più vecchio"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -19856,7 +19946,13 @@
     "Your place": "自分の順位",
     "seen": "発見",
     "boost": "ブースト",
-    "boosts": "ブースト"
+    "boosts": "ブースト",
+    "Already": "取得済み",
+    "Marked in": "達成時の戦闘数",
+    "Marked on": "達成日",
+    "little": "少し",
+    "marked": "マーク達成済み",
+    "older": "以前の"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -20923,7 +21019,13 @@
     "Bot": "Бот",
     "seen": "көрілген",
     "boost": "буст",
-    "boosts": "бусттар"
+    "boosts": "бусттар",
+    "Already": "Қазірдің өзінде",
+    "Marked in": "Ішінде белгіленген",
+    "Marked on": "Үстінде белгіленген",
+    "little": "шағын",
+    "marked": "белгіленген",
+    "older": "ескі"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22234,7 +22336,13 @@
     "Your place": "순위",
     "seen": "확인됨",
     "boost": "부스트",
-    "boosts": "부스트"
+    "boosts": "부스트",
+    "Already": "이미",
+    "Marked in": "숙련도 달성 전투 수",
+    "Marked on": "숙련도 달성일",
+    "little": "조금",
+    "marked": "숙련도 달성",
+    "older": "이전"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23541,7 +23649,13 @@
     "Your place": "Jūsų vieta",
     "seen": "matyta",
     "boost": "stiprinimas",
-    "boosts": "stiprinimai"
+    "boosts": "stiprinimai",
+    "Already": "Jau",
+    "Marked in": "Pažymėta per",
+    "Marked on": "Pažymėta",
+    "little": "mažai",
+    "marked": "pažymėta",
+    "older": "senesni"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -24835,7 +24949,13 @@
     "Your place": "Jūsu vieta",
     "seen": "redzēts",
     "boost": "pastiprinājums",
-    "boosts": "pastiprinājumi"
+    "boosts": "pastiprinājumi",
+    "Already": "Jau",
+    "Marked in": "Atzīmēts iekšā",
+    "Marked on": "Atzīmēts uz",
+    "little": "mazs",
+    "marked": "atzīmēts",
+    "older": "vecāks"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26144,7 +26264,13 @@
     "Your place": "Je plaats",
     "seen": "gezien",
     "boost": "boost",
-    "boosts": "boosts"
+    "boosts": "boosts",
+    "Already": "Al",
+    "Marked in": "Gemarkeerd in",
+    "Marked on": "Gemarkeerd op",
+    "little": "klein",
+    "marked": "gemarkeerd",
+    "older": "ouder"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27444,7 +27570,13 @@
     "Your place": "Din plassering",
     "seen": "sett",
     "boost": "boost",
-    "boosts": "boosts"
+    "boosts": "boosts",
+    "Already": "Allerede",
+    "Marked in": "Merket i",
+    "Marked on": "Merket på",
+    "little": "litt",
+    "marked": "merket",
+    "older": "eldre"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -28741,7 +28873,13 @@
     "Your place": "Twoje miejsce",
     "seen": "widziani",
     "boost": "wzmocnienie",
-    "boosts": "wzmocnienia"
+    "boosts": "wzmocnienia",
+    "Already": "Już",
+    "Marked in": "Oznaczono w",
+    "Marked on": "Oznaczono na",
+    "little": "trochę",
+    "marked": "oznaczony",
+    "older": "starszy"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30031,7 +30169,13 @@
     "Your place": "A sua posição",
     "seen": "visto",
     "boost": "impulso",
-    "boosts": "impulsos"
+    "boosts": "impulsos",
+    "Already": "Já",
+    "Marked in": "Marcado em",
+    "Marked on": "Marcado em",
+    "little": "pouco",
+    "marked": "marcado",
+    "older": "mais antigos"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31322,7 +31466,13 @@
     "Your place": "Locul tău",
     "seen": "văzut",
     "boost": "boost",
-    "boosts": "boosturi"
+    "boosts": "boosturi",
+    "Already": "Deja",
+    "Marked in": "Marcat în",
+    "Marked on": "Marcat pe",
+    "little": "mic",
+    "marked": "marcat",
+    "older": "mai vechi"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -32601,7 +32751,13 @@
     "Your place": "Ваше место",
     "seen": "увидено",
     "boost": "буст",
-    "boosts": "бусты"
+    "boosts": "бусты",
+    "Already": "Уже",
+    "Marked in": "Отмечен в",
+    "Marked on": "Отмечен на",
+    "little": "маленький",
+    "marked": "отмечен",
+    "older": "старше"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -33671,7 +33827,13 @@
     "Bot": "Bot",
     "seen": "viden",
     "boost": "okrepitev",
-    "boosts": "okrepitve"
+    "boosts": "okrepitve",
+    "Already": "Že",
+    "Marked in": "Označeno v",
+    "Marked on": "Označeno dne",
+    "little": "malo",
+    "marked": "označeno",
+    "older": "starejši"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -34975,7 +35137,13 @@
     "Your place": "Vaša pozicija",
     "seen": "viđeno",
     "boost": "boost",
-    "boosts": "boostovi"
+    "boosts": "boostovi",
+    "Already": "Већ",
+    "Marked in": "Означено у",
+    "Marked on": "Означено на",
+    "little": "мало",
+    "marked": "означено",
+    "older": "старији"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36285,7 +36453,13 @@
     "Your place": "Din placering",
     "seen": "sedda",
     "boost": "boost",
-    "boosts": "boostar"
+    "boosts": "boostar",
+    "Already": "Redan",
+    "Marked in": "Märkt i",
+    "Marked on": "Märkt på",
+    "little": "lite",
+    "marked": "märkt",
+    "older": "äldre"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -37590,7 +37764,13 @@
     "Your place": "ลำดับของคุณ",
     "seen": "พบเห็น",
     "boost": "บูสต์",
-    "boosts": "บูสต์"
+    "boosts": "บูสต์",
+    "Already": "แล้ว",
+    "Marked in": "ติดเครื่องหมายใน",
+    "Marked on": "ติดเครื่องหมายเมื่อ",
+    "little": "เล็กน้อย",
+    "marked": "ติดเครื่องหมายแล้ว",
+    "older": "เก่ากว่า"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -38658,7 +38838,13 @@
     "Bot": "Bot",
     "seen": "nakita",
     "boost": "boost",
-    "boosts": "mga boost"
+    "boosts": "mga boost",
+    "Already": "Mayroon na",
+    "Marked in": "Namarkahan sa",
+    "Marked on": "Namarkahan sa",
+    "little": "kaunti",
+    "marked": "namarkahan",
+    "older": "mas luma"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -39960,7 +40146,13 @@
     "Your place": "Yeriniz",
     "seen": "görülen",
     "boost": "takviye",
-    "boosts": "takviyeler"
+    "boosts": "takviyeler",
+    "Already": "Zaten",
+    "Marked in": "İşaretlendiği",
+    "Marked on": "Üzerinde işaretlendi",
+    "little": "küçük",
+    "marked": "işaretli",
+    "older": "eski"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41254,7 +41446,13 @@
     "Your place": "Ваше місце",
     "seen": "виявлено",
     "boost": "буст",
-    "boosts": "бусти"
+    "boosts": "бусти",
+    "Already": "Уже",
+    "Marked in": "Відзначено в",
+    "Marked on": "Відзначено на",
+    "little": "маленький",
+    "marked": "відзначено",
+    "older": "старіші"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -42537,7 +42735,13 @@
     "Your place": "Vị trí của bạn",
     "seen": "đã thấy",
     "boost": "tăng cường",
-    "boosts": "các lượt tăng cường"
+    "boosts": "các lượt tăng cường",
+    "Already": "Đã",
+    "Marked in": "Được đánh dấu trong",
+    "Marked on": "Được đánh dấu trên",
+    "little": "nhỏ",
+    "marked": "được đánh dấu",
+    "older": "cũ hơn"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -43842,6 +44046,12 @@
     "Your place": "您的排名",
     "seen": "已见",
     "boost": "加成",
-    "boosts": "加成"
+    "boosts": "加成",
+    "Already": "已经",
+    "Marked in": "标记于",
+    "Marked on": "标记在",
+    "little": "小",
+    "marked": "已标记",
+    "older": "较旧"
   }
 }

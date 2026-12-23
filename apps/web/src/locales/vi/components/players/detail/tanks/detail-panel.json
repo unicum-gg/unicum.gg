@@ -8,5 +8,15 @@
   "mode-retired": "Chế độ này không còn được chơi, vì vậy kỷ lục bên dưới chỉ có thể giảm khi các tài khoản không còn hoạt động.",
   "mode-multi-vehicle": "Chế độ này cho phép bạn đưa nhiều xe tăng vào một trận đấu, vì vậy một trận đấu được tính cho từng xe tăng và các số này không cộng lại thành tổng của chế độ.",
   "by-mode": "Nơi đã chơi",
-  "never-played-in": "Xe tăng này không bao giờ được đưa vào {mode}, vì vậy kỷ lục bên dưới là kỷ lục duy nhất mà nó có."
+  "never-played-in": "Xe tăng này không bao giờ được đưa vào {mode}, vì vậy kỷ lục bên dưới là kỷ lục duy nhất mà nó có.",
+  "mark-landing": "Dấu hiệu Thiện chiến",
+  "mark-landing-marks": "{count, plural, other {# dấu}}",
+  "mark-landing-battles": "Được đánh dấu trong",
+  "mark-landing-battles-observed": "Lần đầu dấu được thấy trên nòng súng là ở {battles} trận đấu, nên mất nhiều nhất chừng đó.",
+  "mark-landing-battles-unobserved": "Đã được đánh dấu ngay lần đầu chúng tôi thấy xe tăng này, ở {battles} trận đấu: mất nhiều nhất chừng đó.",
+  "mark-landing-date": "Được đánh dấu trên",
+  "mark-landing-date-observed": "Đã thấy lần đầu vào {date}: đã kiếm được vào ngày đó hoặc trước đó.",
+  "mark-landing-date-unobserved": "Đã được đánh dấu ngay lần đầu chúng tôi thấy xe tăng này, vào {date}: đã kiếm được vào ngày đó hoặc trước đó, có thể từ rất lâu trước đó.",
+  "mark-landing-note-observed": "Wargaming không ghi ngày cho dấu nào, nên đây là thời điểm chúng tôi thấy dấu lần đầu: dấu được kiếm được vào lúc đó hoặc sớm hơn một chút.",
+  "mark-landing-note-unobserved": "Đã có ngay lần đầu chúng tôi đọc xe tăng này, nên đây là thời điểm chúng tôi bắt đầu theo dõi, và dấu có thể cũ hơn rất nhiều."
 }

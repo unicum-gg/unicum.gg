@@ -8,5 +8,15 @@
   "mode-retired": "Questa modalità non viene più giocata, quindi il record qui sotto può solo diminuire man mano che gli account diventano inattivi.",
   "mode-multi-vehicle": "Questa modalità permetteva di schierare diversi veicoli in una sola battaglia, quindi una battaglia viene conteggiata per ciascuno di essi e questi numeri non corrispondono al totale della modalità.",
   "by-mode": "Dove si è giocato",
-  "never-played-in": "Questo veicolo non è mai stato impiegato in {mode}, quindi il record qui sotto è quello disponibile."
+  "never-played-in": "Questo veicolo non è mai stato impiegato in {mode}, quindi il record qui sotto è quello disponibile.",
+  "mark-landing": "Marchi d’Eccellenza",
+  "mark-landing-marks": "{count, plural, one {# marchio} other {# marchi}}",
+  "mark-landing-battles": "Contrassegnato in",
+  "mark-landing-battles-observed": "Il marchio è stato visto per la prima volta sul cannone dopo {battles} battaglie, quindi ne ha richieste al massimo altrettante.",
+  "mark-landing-battles-unobserved": "Già contrassegnato la prima volta che abbiamo visto questo veicolo, dopo {battles} battaglie: ne ha richieste al massimo altrettante.",
+  "mark-landing-date": "Contrassegnato su",
+  "mark-landing-date-observed": "Visto per la prima volta in data {date}: guadagnato quel giorno o prima.",
+  "mark-landing-date-unobserved": "Già contrassegnato la prima volta che abbiamo visto questo veicolo, in data {date}: guadagnato quel giorno o prima, forse molto tempo prima.",
+  "mark-landing-note-observed": "Wargaming non assegna una data ai marchi, quindi questa è la data in cui l’abbiamo visto per la prima volta: è stato guadagnato allora o poco prima.",
+  "mark-landing-note-unobserved": "Era già presente la prima volta che abbiamo letto i dati di questo veicolo, quindi queste sono le date in cui abbiamo iniziato a osservarlo e il marchio potrebbe essere molto più vecchio."
 }
