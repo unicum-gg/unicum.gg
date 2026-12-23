@@ -153,6 +153,13 @@ async function throwHttp(res: Response, pathname: string): Promise<never> {
   throw new WargamingHttpError(res.status, res.statusText, pathname);
 }
 
+/**
+ * Quota refusals keyed `<region>|<path>`, the shape `Transport.quotaRefusals`
+ * answers in. A flat string key rather than a nested record because the reader
+ * is a log line or an alert body, and both want one list to sort.
+ */
+export type QuotaRefusals = Record<string, number>;
+
 type WgEnvelope<T> =
   | { status: "ok"; data: T; meta?: { count: number } }
   | { status: "error"; error: { code: number; message: string; field?: string; value?: string } };
@@ -185,6 +192,8 @@ type WgEnvelope<T> =
  * of a host rather than from the application id's budget.
  */
 const RETRIABLE_WG_CODES = new Set(["SOURCE_NOT_AVAILABLE"]);
+/** What WG calls being over the application id's budget. */
+export const QUOTA_REFUSAL_CODE = "REQUEST_LIMIT_EXCEEDED";
 const RETRIABLE_NODE_ERROR_CODES = new Set([
   "UND_ERR_CONNECT_TIMEOUT",
   "UND_ERR_SOCKET",
@@ -242,6 +251,7 @@ const FETCH_TIMEOUT_MS = 30_000;
  * uses. Nothing here is global, two clients are fully independent.
  */
 export class Transport {
+  readonly #quotaRefusals = new Map<string, number>();
   readonly #appId: (region: Region) => string;
   readonly #language?: WgLanguage;
   readonly #headers?: (region: Region) => Record<string, string>;
@@ -315,6 +325,38 @@ export class Transport {
   /** Inspect the response cache (entry count + keys). */
   cacheStats(): Promise<{ size: number; keys: string[] }> {
     return this.#cache?.stats() ?? Promise.resolve({ size: 0, keys: [] });
+  }
+
+  /**
+   * How many calls each endpoint has had refused on budget, per region, since
+   * the last reset.
+   *
+   * A quota refusal is not an error on every realm. On one reading through a
+   * credential it is the ORDINARY answer to offering more than the key will
+   * take: a full survey of China ran at a 39.8% refusal rate and the realm's
+   * clan rotation held its cadence throughout. So the count is not an alarm,
+   * it is the only thing that says WHICH endpoint is spending the key when a
+   * rotation does start drifting. Nothing else can: the limiter paces a pool
+   * and the refusal happens past it, one layer up, where only the caller's
+   * path identifies the consumer.
+   *
+   * Counted here rather than at the call sites because this is the one place
+   * the envelope's refusal is read, so no resource can be the one that forgets.
+   */
+  quotaRefusals(): QuotaRefusals {
+    return Object.fromEntries(this.#quotaRefusals);
+  }
+
+  /** Read and clear, for a watcher reporting a rate over its own interval. */
+  takeQuotaRefusals(): QuotaRefusals {
+    const taken = this.quotaRefusals();
+    this.#quotaRefusals.clear();
+    return taken;
+  }
+
+  #countQuotaRefusal(region: Region, path: string): void {
+    const key = `${region}|${path}`;
+    this.#quotaRefusals.set(key, (this.#quotaRefusals.get(key) ?? 0) + 1);
   }
 
   applicationId(region: Region): string {
@@ -460,6 +502,9 @@ export class Transport {
           if (!res.ok) await throwHttp(res, url.pathname);
           const envelope = (await res.json()) as WgEnvelope<T>;
           if (envelope.status === "error") {
+            if (envelope.error.message === QUOTA_REFUSAL_CODE) {
+              this.#countQuotaRefusal(region, path);
+            }
             throw new WargamingApiError(envelope.error.message, envelope.error.field);
           }
           return envelope.data;

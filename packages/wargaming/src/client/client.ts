@@ -1,5 +1,5 @@
 import { Region } from "../region";
-import { Transport, type WargamingClientOptions } from "./transport";
+import { Transport, type QuotaRefusals, type WargamingClientOptions } from "./transport";
 import { AccountsResource } from "../api/wot/accounts";
 import { AuthResource } from "../api/wot/auth";
 import { EncyclopediaResource } from "../api/wot/encyclopedia";
@@ -165,6 +165,16 @@ export class WargamingClient {
   /** Inspect the response cache (entry count + keys). */
   cacheStats(): Promise<{ size: number; keys: string[] }> {
     return this.#transport.cacheStats();
+  }
+
+  /** Quota refusals per `<region>|<path>` since the last reset. */
+  quotaRefusals(): QuotaRefusals {
+    return this.#transport.quotaRefusals();
+  }
+
+  /** Read and clear them, for a watcher reporting a rate over its interval. */
+  takeQuotaRefusals(): QuotaRefusals {
+    return this.#transport.takeQuotaRefusals();
   }
 
   #region(region: Region): RegionClient {
