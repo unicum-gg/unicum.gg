@@ -134,7 +134,7 @@ export async function POST(request: Request): Promise<Response> {
       now: new Date(),
       web,
     });
-    const { tools, active } = chatTools(locale, { web, cookie: request.headers.get("cookie") });
+    const { tools, active, repair } = chatTools(locale, { web, cookie: request.headers.get("cookie") });
 
     let creditMicros = 0;
     if (tier === ChatTier.Supporter) {
@@ -159,6 +159,7 @@ export async function POST(request: Request): Promise<Response> {
       system,
       tools,
       activeTools: active,
+      repairToolCall: repair,
       messages,
       modelMessages: await toModelMessages(messages, tools),
       question,

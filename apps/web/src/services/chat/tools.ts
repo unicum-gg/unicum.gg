@@ -1,4 +1,4 @@
-import { jsonSchema, tool, type ToolSet } from "ai";
+import { jsonSchema, tool, type ToolCallRepairFunction, type ToolSet } from "ai";
 import type { Locale } from "@/lib/translations";
 import { chatWebTools } from "@unicum.gg/core/chat/web";
 import { markdownPath } from "@/lib/markdown-url";
@@ -186,6 +186,8 @@ export type ChatToolbox = {
   tools: ToolSet;
   /** The core set plus whatever `load_tools` switched on so far. */
   active: () => string[];
+  /** Turns a call to a listed tool not loaded yet into its load. */
+  repair: ToolCallRepairFunction<ToolSet>;
 };
 
 /**
@@ -221,7 +223,7 @@ export function chatTools(
   if (opts.web) Object.assign(own, chatWebTools());
   Object.assign(tools, own);
   core.push(...Object.keys(own));
-  return { tools, active: () => [...core, ...loader.loaded] };
+  return { tools, active: () => [...core, ...loader.loaded], repair: loader.repair };
 }
 
 /** One API endpoint as a tool. */

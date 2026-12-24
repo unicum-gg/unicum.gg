@@ -1,3 +1,4 @@
+import { calendarTitle } from "@unicum.gg/shared";
 import type { Locale } from "@/lib/translations";
 import { getDictionaries } from "@/lib/translations.server";
 
@@ -257,6 +258,36 @@ async function nameLoadoutItems(json: unknown, locale: Locale): Promise<unknown>
   return walk(json);
 }
 
+/** How far back the calendar answer reaches, for "what just ended". */
+const CALENDAR_PAST_DAYS = 14;
+
+/**
+ * The calendar as a question about it needs it: what is on, what is coming and
+ * what just ended, each in the reader's language. The endpoint answers its
+ * whole recorded past, oldest first (197 entries on EU when this was written),
+ * and the generic cut keeps the first thirty, so the model read March to June
+ * 2025 and answered, on 2026-12-24, that nothing was scheduled after June 2025.
+ */
+function calendarNow(json: unknown, locale: Locale): unknown {
+  if (!json || typeof json !== "object" || !Array.isArray((json as { entries?: unknown }).entries)) return json;
+  const since = Date.now() - CALENDAR_PAST_DAYS * 86_400_000;
+  const entries = (json as { entries: Record<string, unknown>[] }).entries
+    .filter((e) => typeof e.end === "string" && Date.parse(e.end) >= since)
+    .sort((a, b) => String(a.start).localeCompare(String(b.start)))
+    .map((e) => ({
+      title: calendarTitle((e.titles ?? {}) as Record<string, string>, locale, String(e.title ?? "")),
+      description: e.descriptions
+        ? calendarTitle(e.descriptions as Record<string, string>, locale, "")
+        : undefined,
+      category: e.category,
+      start: e.start,
+      end: e.end,
+      allDay: e.allDay,
+      link: e.link,
+    }));
+  return { ...(json as object), entries, note: `Entries ending from ${CALENDAR_PAST_DAYS} days ago on, oldest start first.` };
+}
+
 export async function shapeToolOutput(
   path: string,
   text: string,
@@ -277,6 +308,7 @@ export async function shapeToolOutput(
   if (path === "/{region}/tanks/{slug}/loadouts") {
     json = await nameLoadoutItems(json, locale);
   }
+  if (path === "/{region}/calendar") json = calendarNow(json, locale);
   const out = JSON.stringify(compact(json, context));
   // A table is already reduced to what a question needs, so it gets more room.
   const max = out.includes('"table":') ? MAX_TABLE_CHARS + MAX_CHARS : MAX_CHARS;

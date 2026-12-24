@@ -8,6 +8,7 @@ import {
   streamText,
   type StepResult,
   type StopCondition,
+  type ToolCallRepairFunction,
   type ToolSet,
   type UIMessage,
 } from "ai";
@@ -107,6 +108,8 @@ export type AnswerOptions = {
   /** The tools callable at this point of the answer, which grow as
    * `load_tools` switches more on (see `chatTools`). */
   activeTools: () => string[];
+  /** Turns a call to a tool not loaded yet into its load (`toolLoader`). */
+  repairToolCall: ToolCallRepairFunction<ToolSet>;
   /** History plus the new question, as the page will show them. */
   messages: ChatUIMessage[];
   /** The same, converted for the model. */
@@ -226,6 +229,7 @@ export function streamAnswer(opts: AnswerOptions): Response {
     tools: opts.tools,
     // The core set, never the whole catalogue (`prepareStep` widens it).
     activeTools: opts.activeTools(),
+    repairToolCall: opts.repairToolCall,
     maxOutputTokens: opts.tier === ChatTier.Free ? CHAT_FREE_MAX_OUTPUT_TOKENS : CHAT_MAX_OUTPUT_TOKENS,
     // Claude thinks by default on this route, and its thinking counts against
     // the output cap: answers were cut off mid-word once a long one had spent

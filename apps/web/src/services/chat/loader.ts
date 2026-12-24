@@ -1,4 +1,4 @@
-import { jsonSchema, tool, type ToolSet } from "ai";
+import { jsonSchema, NoSuchToolError, tool, type ToolCallRepairFunction, type ToolSet } from "ai";
 import { CHAT_LOAD_TOOL } from "@unicum.gg/shared";
 
 /** Most tools one call may switch on: each one's schema is re-sent with every
@@ -31,11 +31,25 @@ function oneLine(text: string): string {
 export function toolLoader(catalogue: ReadonlyMap<string, string>): {
   tools: ToolSet;
   loaded: ReadonlySet<string>;
+  repair: ToolCallRepairFunction<ToolSet>;
 } {
   const loaded = new Set<string>();
   const lines = [...catalogue].map(([name, summary]) => `${name}: ${oneLine(summary)}`).join("\n");
   return {
     loaded,
+    // A model that calls a listed tool without loading it first has its call
+    // turned into the load it skipped: it reads "loaded, call it next" and
+    // calls it, where an error sent it elsewhere. Measured on the bench of
+    // 2026-12-24: nemotron called the battles tool straight from the list,
+    // was refused, fell back on the period endpoint and invented its figures.
+    repair: async ({ toolCall, error }) =>
+      NoSuchToolError.isInstance(error) && catalogue.has(toolCall.toolName)
+        ? {
+            ...toolCall,
+            toolName: CHAT_LOAD_TOOL,
+            input: JSON.stringify({ names: [toolCall.toolName] }),
+          }
+        : null,
     tools: {
       [CHAT_LOAD_TOOL]: tool({
         description: `Switch on more of the site's API tools. Your active tools cover players, clans, vehicles, maps, leaderboards and the glossary; the site holds much more, listed below, including live streams (read for a few seconds) and the reader's own data (endpoints ending in /me, /mine, /editable). When a question needs one of these, call this with their names (up to ${MAX_LOAD}): they become callable from your next step, with their parameters. Load before saying the site does not hold something.\n\n${lines}`,
