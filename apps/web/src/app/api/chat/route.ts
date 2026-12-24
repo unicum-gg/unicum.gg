@@ -134,14 +134,14 @@ export async function POST(request: Request): Promise<Response> {
       now: new Date(),
       web,
     });
-    const tools = chatTools(locale, { web });
+    const { tools, active } = chatTools(locale, { web, cookie: request.headers.get("cookie") });
 
     let creditMicros = 0;
     if (tier === ChatTier.Supporter) {
       creditMicros = (await chatCreditBalance(userId)).micros;
       const firstStep = stepWorstCaseMicros(
         CHAT_SUPPORTER_MODELS[choice],
-        firstStepInputUpper(system, tools, messages),
+        firstStepInputUpper(system, tools, active(), messages),
       );
       if (creditMicros < firstStep) return release("insufficient_credit", 402);
     }
@@ -158,6 +158,7 @@ export async function POST(request: Request): Promise<Response> {
       meter,
       system,
       tools,
+      activeTools: active,
       messages,
       modelMessages: await toModelMessages(messages, tools),
       question,

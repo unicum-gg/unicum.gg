@@ -2,7 +2,7 @@
 
 import { UserIcon } from "@phosphor-icons/react";
 import { type SourceUrlUIPart, getToolName, isToolUIPart } from "ai";
-import { CHAT_ASK_TOOL, type ChatQuestion, chatAnswerText, parseChatQuestion, splitChatSuggestions } from "@unicum.gg/shared";
+import { CHAT_ASK_TOOL, CHAT_SILENT_TOOLS, type ChatQuestion, chatAnswerText, parseChatQuestion, splitChatSuggestions } from "@unicum.gg/shared";
 import type { ReactNode } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import APP from "@/constants/app";
@@ -113,8 +113,9 @@ export function ChatMessage({
   // The sources lead the answer whatever step read them: a reader checks
   // where a figure came from before reading what it says.
   const calls = message.parts.filter(isToolUIPart);
-  // A question put back to the reader is drawn as one, not as a source.
-  const tools = calls.filter((p) => getToolName(p) !== CHAT_ASK_TOOL);
+  // A question put back to the reader is drawn as one, and loading tools
+  // reads nothing: neither is a source.
+  const tools = calls.filter((p) => !CHAT_SILENT_TOOLS.includes(getToolName(p)));
   const asked = askedQuestionOf(message);
   const body = splitChatSuggestions(chatAnswerText(message.parts)).body;
   // While this answer is being written, something always moves: a source

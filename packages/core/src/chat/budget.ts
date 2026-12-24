@@ -43,8 +43,10 @@ export const CHAT_MAX_OUTPUT_TOKENS = 4_000;
  */
 export const CHAT_FREE_MAX_OUTPUT_TOKENS = 12_000;
 
-/** Most steps (model calls) one answer may take. */
-export const CHAT_MAX_STEPS = 6;
+/** Most steps (model calls) one answer may take. Eight rather than six since
+ * the tools beyond the core set are loaded on demand, which spends a step of
+ * its own before the call it was for. */
+export const CHAT_MAX_STEPS = 8;
 
 /**
  * A step's worst-case cost, micro-dollars. On a model with the web, a single

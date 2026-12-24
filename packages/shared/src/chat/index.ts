@@ -12,6 +12,7 @@
 export * from "./ask";
 export * from "./models";
 export * from "./suggestions";
+export * from "./tools";
 export * from "./web";
 
 /** A reader's verdict on an answer. */

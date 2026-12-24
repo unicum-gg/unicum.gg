@@ -2,24 +2,22 @@ import { jsonSchema, tool, type ToolSet } from "ai";
 import type { Locale } from "@/lib/translations";
 import { chatWebTools } from "@unicum.gg/core/chat/web";
 import { markdownPath } from "@/lib/markdown-url";
-import { TOOL_DEFS, buildApiPath } from "@/services/mcp/tools";
+import { ALL_TOOL_DEFS, buildApiPath } from "@/services/mcp/tools";
 import { askTools } from "./ask";
+import { toolLoader } from "./loader";
 import { shapeToolOutput } from "./shape";
 import { siteIndex } from "./site-index";
+import { ndjsonAsArray, readSseSnapshot } from "./stream-read";
 import { apiToolInputSchema } from "./tool-input";
 
 /**
- * The public API endpoints the chat's model may call, by OpenAPI path.
- *
- * A selection rather than the MCP server's whole list, for two measured
- * reasons: every tool schema is re-sent on each step, so 160 of them cost tens
- * of thousands of input tokens per question; and a model choosing among 160
- * picks worse. Excluded on purpose: the list endpoints whose payloads run to a
- * megabyte (`/tanks`, `/calendar`), the per-session ones (`.../me`, `mine`),
- * which would answer for nobody since the call carries no session, and the
- * image and streaming routes.
+ * The endpoints an answer starts with, by OpenAPI path: the questions most
+ * asked (a player, a clan, a vehicle, a map, a board), whose schemas go out
+ * with every step. Every other endpoint is declared too and loaded on demand
+ * through `load_tools` (see `toolLoader`), so this list decides what is cheap,
+ * never what is reachable.
  */
-const CHAT_TOOL_PATHS: readonly string[] = [
+const CHAT_CORE_TOOL_PATHS: readonly string[] = [
   "/{region}/players/search",
   "/{region}/players/{nickname}",
   "/{region}/players/{nickname}/tanks",
@@ -68,10 +66,19 @@ const TOOL_TIMEOUT_MS = 20_000;
  * tool stops with the answer it serves. A request that never answered is
  * thrown with `failure` leading the reason, for the model to read as an error.
  */
-async function fetchOrThrow(url: string, signal: AbortSignal | undefined, failure: string): Promise<Response> {
+async function fetchOrThrow(
+  url: string,
+  signal: AbortSignal | undefined,
+  failure: string,
+  headers?: Record<string, string>,
+): Promise<Response> {
   const timeout = AbortSignal.timeout(TOOL_TIMEOUT_MS);
   try {
-    return await fetch(url, { cache: "no-store", signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
+    return await fetch(url, {
+      cache: "no-store",
+      headers,
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    });
   } catch (err) {
     throw new Error(`${failure} (${err instanceof Error ? err.message : String(err)}).`);
   }
@@ -156,49 +163,101 @@ function oncePerAnswer() {
 }
 
 /**
+ * Endpoints the chat never calls: the share images, which redraw figures the
+ * model can already read and that the free models cannot see, and the replay
+ * file, a binary the model cannot read (the battle itself is
+ * `/battles/{id}`). Every write is out too, by construction: the tools are
+ * the API's GETs, and a model writing on a reader's behalf is what a prompt
+ * injection hidden in a clan description would aim for.
+ */
+const NEVER_PATHS: readonly RegExp[] = [/^\/og(\/|$)/, /\/replay$/];
+
+/**
+ * Endpoints that answer about the signed-in reader (their votes, their place
+ * in the clan finder, their videos). The chat's calls are made by the server,
+ * so the reader's own session cookie is passed on to these, and to nothing
+ * else: the model reads the reader's data as the reader would, never anyone
+ * else's.
+ */
+const SESSION_PATH = /\/(me|mine|editable)$/;
+
+/** The tools of one answer, and which of them it may call at this step. */
+export type ChatToolbox = {
+  tools: ToolSet;
+  /** The core set plus whatever `load_tools` switched on so far. */
+  active: () => string[];
+};
+
+/**
  * The chat's tools, bound to the reader's language (some answers carry game
  * keys the catalogue names in it, see `shapeToolOutput`). Built for one
- * answer, since that is the span `oncePerAnswer` remembers calls over.
+ * answer, since that is the span `oncePerAnswer` remembers calls over and
+ * `load_tools` loads tools for.
  */
-export function chatTools(locale: Locale, opts: { web: boolean }): ToolSet {
+export function chatTools(
+  locale: Locale,
+  opts: { web: boolean; /** The reader's cookie header, for `SESSION_PATH`. */ cookie: string | null },
+): ChatToolbox {
   const tools: ToolSet = {};
+  const core: string[] = [];
+  const catalogue = new Map<string, string>();
   const once = oncePerAnswer();
   const refresh = refreshPlayers();
-  for (const path of CHAT_TOOL_PATHS) {
-    const def = TOOL_DEFS.find((d) => d.path === path);
-    // A path the spec no longer documents is skipped rather than fatal, so a
-    // renamed endpoint costs one tool instead of the whole chat.
-    if (!def) {
-      console.warn(`[chat] tool path ${path} is not in the OpenAPI spec`);
-      continue;
-    }
-    const description = [def.description, def.details].filter(Boolean).join(". ").slice(0, 900);
-    // A board is ranked, so its rows are numbered from the offset asked for.
-    const ranked = path.endsWith("/top");
-    tools[def.name] = tool({
-      description,
-      inputSchema: apiToolInputSchema(def.inputSchema),
-      // A failure is thrown rather than returned: the SDK hands it to the
-      // model as an error, not as a result to read figures from, and the page
-      // marks the call as failed.
-      execute: once(def.name, async (args: Record<string, unknown>, { abortSignal }: { abortSignal?: AbortSignal }) => {
-        const res = await fetchOrThrow(
-          `${apiBase()}${buildApiPath(path, args)}`,
-          abortSignal,
-          "The call failed. Say the data could not be read rather than guessing",
-        );
-        const text = await res.text();
-        if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
-        refresh(path, args);
-        return shapeToolOutput(path, text, locale, ranked ? { rankFrom: Number(args.offset ?? 0) + 1 } : {});
-      }),
-    });
+  for (const def of ALL_TOOL_DEFS) {
+    if (NEVER_PATHS.some((re) => re.test(def.path))) continue;
+    tools[def.name] = apiTool(def, locale, once, refresh, opts.cookie);
+    if (CHAT_CORE_TOOL_PATHS.includes(def.path)) core.push(def.name);
+    else catalogue.set(def.name, [def.description, def.details].filter(Boolean).join(". "));
   }
-  Object.assign(tools, siteTools(once), askTools());
+  // A path the spec no longer documents is skipped rather than fatal, so a
+  // renamed endpoint costs one tool instead of the whole chat.
+  for (const path of CHAT_CORE_TOOL_PATHS) {
+    if (!ALL_TOOL_DEFS.some((d) => d.path === path)) console.warn(`[chat] tool path ${path} is not in the OpenAPI spec`);
+  }
+  const loader = toolLoader(catalogue);
+  const own: ToolSet = { ...siteTools(once), ...askTools(), ...loader.tools };
   // Claude's own web tools, run by its provider: only on the paid models,
   // whose usage pays for each search.
-  if (opts.web) Object.assign(tools, chatWebTools());
-  return tools;
+  if (opts.web) Object.assign(own, chatWebTools());
+  Object.assign(tools, own);
+  core.push(...Object.keys(own));
+  return { tools, active: () => [...core, ...loader.loaded] };
+}
+
+/** One API endpoint as a tool. */
+function apiTool(
+  def: (typeof ALL_TOOL_DEFS)[number],
+  locale: Locale,
+  once: ReturnType<typeof oncePerAnswer>,
+  refresh: ReturnType<typeof refreshPlayers>,
+  cookie: string | null,
+) {
+  const { path } = def;
+  const stream = path.endsWith("/sse");
+  const headers = SESSION_PATH.test(path) && cookie ? { cookie } : undefined;
+  const description = [def.description, def.details].filter(Boolean).join(". ").slice(0, 900);
+  // A board is ranked, so its rows are numbered from the offset asked for.
+  const ranked = path.endsWith("/top");
+  return tool({
+    description,
+    inputSchema: apiToolInputSchema(def.inputSchema),
+    // A failure is thrown rather than returned: the SDK hands it to the
+    // model as an error, not as a result to read figures from, and the page
+    // marks the call as failed.
+    execute: once(def.name, async (args: Record<string, unknown>, { abortSignal }: { abortSignal?: AbortSignal }) => {
+      const res = await fetchOrThrow(
+        `${apiBase()}${buildApiPath(path, args)}`,
+        abortSignal,
+        "The call failed. Say the data could not be read rather than guessing",
+        headers,
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      const raw = stream ? await readSseSnapshot(res) : await res.text();
+      const text = path.endsWith("/ndjson") ? ndjsonAsArray(raw) : raw;
+      refresh(path, args);
+      return shapeToolOutput(path, text, locale, ranked ? { rankFrom: Number(args.offset ?? 0) + 1 } : {});
+    }),
+  });
 }
 
 /** Longest Markdown chunk one `read_page` call returns. */

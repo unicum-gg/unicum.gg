@@ -74,10 +74,25 @@ export function trimHistory<M extends StoredChatMessage | ChatUIMessage>(message
   return messages.slice(start);
 }
 
-/** Upper bound of the first step's input, tokens. */
-export function firstStepInputUpper(system: string, tools: ToolSet, history: ChatUIMessage[]): number {
-  const schemas = Object.values(tools).map((t) => JSON.stringify({ d: t.description, s: t.inputSchema }));
-  const chars = system.length + schemas.join("").length + history.reduce((n, m) => n + charsOf(m), 0);
+/** Characters the named tools' schemas add to a step's input. */
+export function schemaChars(tools: ToolSet, names: Iterable<string>): number {
+  let chars = 0;
+  for (const name of names) {
+    const t = tools[name];
+    if (t) chars += JSON.stringify({ d: t.description, s: t.inputSchema }).length;
+  }
+  return chars;
+}
+
+/** Upper bound of the first step's input, tokens: only the tools active at
+ * the start are sent, so only theirs count. */
+export function firstStepInputUpper(
+  system: string,
+  tools: ToolSet,
+  active: string[],
+  history: ChatUIMessage[],
+): number {
+  const chars = system.length + schemaChars(tools, active) + history.reduce((n, m) => n + charsOf(m), 0);
   return Math.ceil(chars / CHARS_PER_TOKEN_UPPER) + 500;
 }
 
@@ -89,6 +104,9 @@ export type AnswerOptions = {
   meter: BillingMeter;
   system: string;
   tools: ToolSet;
+  /** The tools callable at this point of the answer, which grow as
+   * `load_tools` switches more on (see `chatTools`). */
+  activeTools: () => string[];
   /** History plus the new question, as the page will show them. */
   messages: ChatUIMessage[];
   /** The same, converted for the model. */
@@ -166,6 +184,10 @@ export function streamAnswer(opts: AnswerOptions): Response {
     }
   };
 
+  // The active tools each step was sent with, so the next step's worst case
+  // can count the schemas a `load_tools` call has just added.
+  const activeAtStep: string[][] = [];
+
   // Whether the credit left covers `count` more steps after `steps`, each at
   // the next step's worst case (an upper bound for the later ones too, since
   // a step's input only grows by what the step before added). The free tier
@@ -175,7 +197,13 @@ export function streamAnswer(opts: AnswerOptions): Response {
     const last = steps.at(-1);
     if (!last) return true;
     const spent = steps.reduce((n, s) => n + listPriceMicros(model, s.usage, webSearchesOf([s])), 0);
-    const toolResultChars = JSON.stringify(last.toolResults ?? []).length;
+    // Tools the last step loaded are sent from the next one on, schemas and
+    // all, and the last step's own input did not carry them yet.
+    const loadedSchemaChars = schemaChars(
+      opts.tools,
+      opts.activeTools().filter((name) => !activeAtStep.at(-1)?.includes(name)),
+    );
+    const toolResultChars = JSON.stringify(last.toolResults ?? []).length + loadedSchemaChars;
     const next = stepWorstCaseMicros(
       model,
       nextStepInputUpper({ ...last.usage, toolResultChars }),
@@ -196,6 +224,8 @@ export function streamAnswer(opts: AnswerOptions): Response {
     system: opts.system,
     messages: opts.modelMessages,
     tools: opts.tools,
+    // The core set, never the whole catalogue (`prepareStep` widens it).
+    activeTools: opts.activeTools(),
     maxOutputTokens: opts.tier === ChatTier.Free ? CHAT_FREE_MAX_OUTPUT_TOKENS : CHAT_MAX_OUTPUT_TOKENS,
     // Claude thinks by default on this route, and its thinking counts against
     // the output cap: answers were cut off mid-word once a long one had spent
@@ -209,15 +239,23 @@ export function streamAnswer(opts: AnswerOptions): Response {
     // holding tool calls once no tool is declared, and honours `none`; the
     // free models answer `none` with a 400 ("only auto is supported") and are
     // fine with no tools at all.
-    prepareStep: ({ stepNumber, steps }) =>
-      isFinalStep(stepNumber, steps)
+    // Every step is also sent only its active tools: the core set plus what
+    // `load_tools` has switched on, never the whole catalogue.
+    prepareStep: ({ stepNumber, steps }) => {
+      const active = opts.activeTools();
+      // Judged before this step is recorded, so the worst case still sees
+      // the tools the last step loaded as new.
+      const final = isFinalStep(stepNumber, steps);
+      activeAtStep[stepNumber] = active;
+      return final
         ? {
             ...(opts.tier === ChatTier.Supporter
-              ? { toolChoice: "none" as const }
+              ? { toolChoice: "none" as const, activeTools: active }
               : { activeTools: [] }),
             system: `${opts.system}\n\n${FINAL_STEP_NOTE}`,
           }
-        : {},
+        : { activeTools: active };
+    },
     onFinish: ({ totalUsage, steps }) =>
       settle(
         {

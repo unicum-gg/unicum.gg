@@ -102,12 +102,13 @@ export type ToolDef = {
   path: string;
 };
 
-// Derived once at module load from the generated OpenAPI spec.
-// SSE endpoints (/sse) are excluded: they stream, not respond.
-export const TOOL_DEFS: ToolDef[] = Object.entries(
+// Every documented GET, derived once at module load from the generated
+// OpenAPI spec, the SSE streams included: the site's AI chat reads one by
+// taking what it says in its first seconds (`services/chat/stream-read`).
+export const ALL_TOOL_DEFS: ToolDef[] = Object.entries(
   (spec as OpenApiSpec).paths ?? {},
 )
-  .filter(([path, item]) => !path.endsWith("/sse") && !!item.get?.operationId)
+  .filter(([, item]) => !!item.get?.operationId)
   .map(([path, item]) => {
     const op = item.get!;
     return {
@@ -119,12 +120,16 @@ export const TOOL_DEFS: ToolDef[] = Object.entries(
     };
   });
 
+// The MCP server's tools: SSE endpoints (/sse) are excluded, since an MCP
+// call waits for a response and a stream never ends.
+export const TOOL_DEFS: ToolDef[] = ALL_TOOL_DEFS.filter((d) => !d.path.endsWith("/sse"));
+
 // Fail loud at module load if two operations derive the same tool name: the MCP
 // server registers tools by name and throws on a duplicate, which would 500
 // every request. This turns a future collision into a build/dev-time error
 // instead of a silent production outage.
 const seenToolNames = new Set<string>();
-for (const { name, path } of TOOL_DEFS) {
+for (const { name, path } of ALL_TOOL_DEFS) {
   if (seenToolNames.has(name)) {
     throw new Error(
       `Duplicate MCP tool name "${name}" (from ${path}). deriveToolName must map each API route to a unique name.`,
