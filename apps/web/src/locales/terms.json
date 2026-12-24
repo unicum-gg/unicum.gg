@@ -1078,7 +1078,8 @@
     "Fill the window": "ملء النافذة",
     "Leave full screen": "الخروج من ملء الشاشة",
     "base": "القاعدة",
-    "seconds": "ثوانٍ"
+    "seconds": "ثوانٍ",
+    "counting": "العدّ"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2160,7 +2161,8 @@
     "Fill the window": "Запоўніць акно",
     "Leave full screen": "Выйсці з поўнаэкраннага рэжыму",
     "base": "база",
-    "seconds": "секунды"
+    "seconds": "секунды",
+    "counting": "падлік"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3463,7 +3465,8 @@
     "Fill the window": "Запълване на прозореца",
     "Leave full screen": "Изход от цял екран",
     "base": "база",
-    "seconds": "секунди"
+    "seconds": "секунди",
+    "counting": "брой"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4553,7 +4556,8 @@
     "Fill the window": "Ispuni prozor",
     "Leave full screen": "Napusti cijeli ekran",
     "base": "baza",
-    "seconds": "sekunde"
+    "seconds": "sekunde",
+    "counting": "brojanje"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5868,7 +5872,8 @@
     "Fill the window": "Vyplnit okno",
     "Leave full screen": "Opustit celou obrazovku",
     "base": "základna",
-    "seconds": "sekund"
+    "seconds": "sekund",
+    "counting": "počet"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7189,7 +7194,8 @@
     "Fill the window": "Fyld vinduet",
     "Leave full screen": "Afslut fuldskærm",
     "base": "base",
-    "seconds": "sekunder"
+    "seconds": "sekunder",
+    "counting": "optælling"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8503,7 +8509,8 @@
     "Fill the window": "Fenster ausfüllen",
     "Leave full screen": "Vollbild verlassen",
     "base": "Basis",
-    "seconds": "Sekunden"
+    "seconds": "Sekunden",
+    "counting": "Zählung"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9823,7 +9830,8 @@
     "Fill the window": "Γέμισε το παράθυρο",
     "Leave full screen": "Έξοδος από την πλήρη οθόνη",
     "base": "βάση",
-    "seconds": "δευτερόλεπτα"
+    "seconds": "δευτερόλεπτα",
+    "counting": "καταμέτρηση"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11124,7 +11132,8 @@
     "Fill the window": "Rellenar la ventana",
     "Leave full screen": "Salir de pantalla completa",
     "base": "base",
-    "seconds": "segundos"
+    "seconds": "segundos",
+    "counting": "conteo"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12449,7 +12458,8 @@
     "Fill the window": "Täytä ikkuna",
     "Leave full screen": "Poistu koko näytön tilasta",
     "base": "tukikohta",
-    "seconds": "sekuntia"
+    "seconds": "sekuntia",
+    "counting": "laskenta"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13752,7 +13762,8 @@
     "Fill the window": "Remplir la fenêtre",
     "Leave full screen": "Quitter le plein écran",
     "base": "base",
-    "seconds": "secondes"
+    "seconds": "secondes",
+    "counting": "comptage"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14835,7 +14846,8 @@
     "Fill the window": "विंडो भरें",
     "Leave full screen": "फ़ुल स्क्रीन से बाहर निकलें",
     "base": "बेस़",
-    "seconds": "सेकंड"
+    "seconds": "सेकंड",
+    "counting": "गणना"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16153,7 +16165,8 @@
     "Fill the window": "Ispuni prozor",
     "Leave full screen": "Izađi iz cijelog zaslona",
     "base": "baza",
-    "seconds": "sekundi"
+    "seconds": "sekundi",
+    "counting": "brojanje"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17473,7 +17486,8 @@
     "Fill the window": "Ablak kitöltése",
     "Leave full screen": "Teljes képernyős mód elhagyása",
     "base": "bázis",
-    "seconds": "másodperc"
+    "seconds": "másodperc",
+    "counting": "számlálás"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18789,7 +18803,8 @@
     "Fill the window": "Riempi la finestra",
     "Leave full screen": "Esci dalla modalità a schermo intero",
     "base": "base",
-    "seconds": "secondi"
+    "seconds": "secondi",
+    "counting": "conteggio"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20112,7 +20127,8 @@
     "Fill the window": "ウィンドウいっぱいに表示",
     "Leave full screen": "全画面表示を終了",
     "base": "陣地",
-    "seconds": "秒"
+    "seconds": "秒",
+    "counting": "カウント"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21195,7 +21211,8 @@
     "Fill the window": "Терезені толтыру",
     "Leave full screen": "Толық экраннан шығу",
     "base": "база",
-    "seconds": "секунд"
+    "seconds": "секунд",
+    "counting": "санау"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22522,7 +22539,8 @@
     "Fill the window": "창 채우기",
     "Leave full screen": "전체 화면 종료",
     "base": "기지",
-    "seconds": "초"
+    "seconds": "초",
+    "counting": "집계"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23845,7 +23863,8 @@
     "Fill the window": "Užpildyti langą",
     "Leave full screen": "Išeiti iš viso ekrano režimo",
     "base": "bazė",
-    "seconds": "sekundės"
+    "seconds": "sekundės",
+    "counting": "skaičiavimas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25155,7 +25174,8 @@
     "Fill the window": "Aizpildīt logu",
     "Leave full screen": "Iziet no pilnekrāna režīma",
     "base": "bāze",
-    "seconds": "sekundes"
+    "seconds": "sekundes",
+    "counting": "skaits"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26480,7 +26500,8 @@
     "Fill the window": "Venster vullen",
     "Leave full screen": "Volledig scherm verlaten",
     "base": "basis",
-    "seconds": "seconden"
+    "seconds": "seconden",
+    "counting": "aantal"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27796,7 +27817,8 @@
     "Fill the window": "Fyll vinduet",
     "Leave full screen": "Avslutt fullskjerm",
     "base": "base",
-    "seconds": "sekunder"
+    "seconds": "sekunder",
+    "counting": "telling"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29109,7 +29131,8 @@
     "Fill the window": "Wypełnij okno",
     "Leave full screen": "Opuść pełny ekran",
     "base": "baza",
-    "seconds": "sekundy"
+    "seconds": "sekundy",
+    "counting": "zliczanie"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30415,7 +30438,8 @@
     "Fill the window": "Preencher a janela",
     "Leave full screen": "Sair da tela cheia",
     "base": "base",
-    "seconds": "segundos"
+    "seconds": "segundos",
+    "counting": "contagem"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31722,7 +31746,8 @@
     "Fill the window": "Umple fereastra",
     "Leave full screen": "Ieși din ecran complet",
     "base": "bază",
-    "seconds": "secunde"
+    "seconds": "secunde",
+    "counting": "numărare"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33017,7 +33042,8 @@
     "Fill the window": "Во всё окно",
     "Leave full screen": "Выйти из полноэкранного режима",
     "base": "база",
-    "seconds": "секунд"
+    "seconds": "секунд",
+    "counting": "количество"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34103,7 +34129,8 @@
     "Fill the window": "Zapolni okno",
     "Leave full screen": "Zapusti celozaslonski način",
     "base": "baza",
-    "seconds": "sekund"
+    "seconds": "sekund",
+    "counting": "štetje"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35423,7 +35450,8 @@
     "Fill the window": "Popuni prozor",
     "Leave full screen": "Izađi iz režima celog ekrana",
     "base": "baza",
-    "seconds": "sekunde"
+    "seconds": "sekunde",
+    "counting": "brojanje"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36749,7 +36777,8 @@
     "Fill the window": "Fyll fönstret",
     "Leave full screen": "Lämna helskärmsläge",
     "base": "bas",
-    "seconds": "sekunder"
+    "seconds": "sekunder",
+    "counting": "antal"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38070,7 +38099,8 @@
     "Fill the window": "เต็มหน้าต่าง",
     "Leave full screen": "ออกจากโหมดเต็มหน้าจอ",
     "base": "ฐาน",
-    "seconds": "วินาที"
+    "seconds": "วินาที",
+    "counting": "การนับ"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39154,7 +39184,8 @@
     "Fill the window": "Punuin ang window",
     "Leave full screen": "Lumabas sa full screen",
     "base": "base",
-    "seconds": "segundo"
+    "seconds": "segundo",
+    "counting": "bilang"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40472,7 +40503,8 @@
     "Fill the window": "Pencereyi doldur",
     "Leave full screen": "Tam ekrandan çık",
     "base": "üs",
-    "seconds": "saniye"
+    "seconds": "saniye",
+    "counting": "sayım"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41782,7 +41814,8 @@
     "Fill the window": "Заповнити вікно",
     "Leave full screen": "Вийти з повноекранного режиму",
     "base": "база",
-    "seconds": "секунд"
+    "seconds": "секунд",
+    "counting": "підрахунок"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43081,7 +43114,8 @@
     "Fill the window": "Lấp đầy cửa sổ",
     "Leave full screen": "Thoát toàn màn hình",
     "base": "căn cứ",
-    "seconds": "giây"
+    "seconds": "giây",
+    "counting": "số lượng"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44402,6 +44436,7 @@
     "Fill the window": "填满窗口",
     "Leave full screen": "退出全屏",
     "base": "基地",
-    "seconds": "秒"
+    "seconds": "秒",
+    "counting": "计数"
   }
 }
