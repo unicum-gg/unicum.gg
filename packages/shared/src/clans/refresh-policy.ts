@@ -31,6 +31,8 @@
  * instead of 4.4x over it. And it spends that budget where it changes
  * something: a 30+ clan gains a true 24h where it had 2.7 days.
  */
+import { type AnyColumn, type SQL, sql } from "drizzle-orm";
+
 export enum ClanSizeBucket {
   /** 30 or more members. The clans a reader looks up. */
   Large = "large",
@@ -102,4 +104,96 @@ export function clanSizeBucket(membersCount: number): ClanSizeBucket {
 /** When a clan of this size, read now, should next be read. */
 export function clanRefreshDueAt(membersCount: number, from = Date.now()): Date {
   return new Date(from + CLAN_CADENCE_MS[clanSizeBucket(membersCount)]);
+}
+
+/**
+ * The `WHEN ... THEN ...` arms every CASE below shares: one arm per bucket, in
+ * the policy's own descending order, which is what makes the first matching arm
+ * the right bucket. No `ELSE`, because the last arm is `>= 0` and a clan cannot
+ * hold fewer members than none.
+ *
+ * The member counts are bound as parameters, so nothing here is string-built
+ * SQL.
+ */
+function sizeCase(
+  membersCount: AnyColumn | SQL,
+  then: (bucket: ClanSizeBucket) => SQL,
+): SQL {
+  return sql.join(
+    CLAN_BUCKETS_BY_SIZE.map(
+      ({ bucket, minMembers }) =>
+        sql`when ${membersCount} >= ${minMembers} then ${then(bucket)}`,
+    ),
+    sql` `,
+  );
+}
+
+/**
+ * The instant each clan is next due, as SQL.
+ *
+ * GENERATED from `CLAN_BUCKETS_BY_SIZE` and `CLAN_CADENCE_MS` rather than
+ * written out beside them, so the thresholds have one definition. It lived in
+ * `clan-backfill-cron` while the rotation was its only reader; the coverage page
+ * reports the same rotation's health, and a second SQL-shaped copy of "how a
+ * roster becomes a cadence" is a second answer waiting to disagree, which is the
+ * lesson `buildPlayerMarkCounts` already carries.
+ *
+ * `coalesce(..., 'epoch')` is what carries the "never read" state the policy
+ * deliberately has no bucket for: a clan reaches this table with a null
+ * `last_refreshed_at` whenever something queued it without reading it, and the
+ * epoch plus any cadence is still long past, so it sorts to the head of the
+ * claim and is read once at full priority. Left as null it would sort LAST under
+ * `ASC` (Postgres defaults to NULLS LAST) and a clan nobody had read yet would
+ * be the final thing the realm ever read.
+ *
+ * The id-space walk no longer arrives that way, which is the point of it writing
+ * rather than queueing: it stamps the clan as read, so the member count it just
+ * learned schedules the first PORTAL read instead of the walk's output landing
+ * at the head of the queue 116,426 clans deep.
+ *
+ * Returned PARENTHESISED, and that is not tidying. This resolves to a sum, and
+ * `+` and `-` share a precedence and associate leftwards, so a caller writing
+ * `NOW() - ${clanDueAtSql(...)}` without parentheses of its own gets
+ * `(NOW() - coalesce(...)) + cadence`, which is a different number and still a
+ * valid timestamp, so nothing fails and the figure is simply wrong. Measured
+ * while checking this very move: the check query read a 60-day drift against the
+ * hand-written SQL it replaced, which was two cadences of the empty bucket and
+ * entirely the check's own missing parentheses.
+ */
+export function clanDueAtSql(
+  lastRefreshedAt: AnyColumn | SQL,
+  membersCount: AnyColumn | SQL,
+): SQL {
+  return sql`(coalesce(${lastRefreshedAt}, 'epoch') + (case ${sizeCase(
+    membersCount,
+    (bucket) => sql`make_interval(secs => ${CLAN_CADENCE_MS[bucket] / 1000})`,
+  )} end))`;
+}
+
+/**
+ * The clan's own cadence in seconds, generated from the same record
+ * {@link clanDueAtSql} reads so the two cannot disagree about which bucket a
+ * roster falls in.
+ *
+ * Each arm is cast, because the arms are bound parameters and
+ * `EXTRACT(epoch FROM ...) / (case ... end)` over untyped ones leaves Postgres
+ * with `numeric / unknown`, which has no operator (42883).
+ */
+export function clanCadenceSecsSql(membersCount: AnyColumn | SQL): SQL {
+  return sql`(case ${sizeCase(
+    membersCount,
+    (bucket) => sql`${CLAN_CADENCE_MS[bucket] / 1000}::numeric`,
+  )} end)`;
+}
+
+/**
+ * SQL CASE that resolves to the `ClanSizeBucket` a clan falls in, for a
+ * reporting query to GROUP BY. The JS twin of this is {@link clanSizeBucket},
+ * and both read `CLAN_BUCKETS_BY_SIZE`.
+ */
+export function clanSizeBucketSql(membersCount: AnyColumn | SQL): SQL {
+  return sql`(case ${sizeCase(
+    membersCount,
+    (bucket) => sql`${bucket}::text`,
+  )} end)`;
 }

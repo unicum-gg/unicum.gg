@@ -2,8 +2,8 @@ import { and, asc, count, eq, sql } from "drizzle-orm";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { db } from "@unicum.gg/core/db";
 import {
-  CLAN_BUCKETS_BY_SIZE,
-  CLAN_CADENCE_MS,
+  clanCadenceSecsSql,
+  clanDueAtSql,
   clansByRegion,
   RegionCapability,
   regionsWith,
@@ -45,56 +45,6 @@ export type ClanBackfillResult = {
   failed: number;
 };
 
-/**
- * The instant each clan is next due, as SQL.
- *
- * GENERATED from `CLAN_BUCKETS_BY_SIZE` and `CLAN_CADENCE_MS` rather than
- * written out beside them, so the thresholds have one definition. The branches
- * are emitted in the policy's own descending order, which is what makes the
- * first matching `when` the right bucket.
- *
- * `coalesce(..., 'epoch')` is what carries the "never read" state the policy
- * deliberately has no bucket for: a clan reaches this table with a null
- * `last_refreshed_at` whenever something queued it without reading it, and the
- * epoch plus any cadence is still long past, so it sorts to the head of the
- * claim and is read once at full priority. Left as null it would sort LAST
- * under `ASC` (Postgres defaults to NULLS LAST) and a clan nobody had read yet
- * would be the final thing the realm ever read.
- *
- * The id-space walk no longer arrives that way, which is the point of it
- * writing rather than queueing: it stamps the clan as read, so the member count
- * it just learned schedules the first PORTAL read instead of the walk's output
- * landing at the head of the queue 116,426 clans deep.
- *
- * The member counts are bound as parameters and the cadences go through
- * `make_interval`, so nothing here is string-built SQL.
- */
-function clanDueAtSql(clans: (typeof clansByRegion)[Region]) {
-  const branches = CLAN_BUCKETS_BY_SIZE.map(
-    ({ bucket, minMembers }) =>
-      sql`when ${clans.membersCount} >= ${minMembers} then make_interval(secs => ${
-        CLAN_CADENCE_MS[bucket] / 1000
-      })`,
-  );
-  return sql`coalesce(${clans.lastRefreshedAt}, 'epoch') + (case ${sql.join(
-    branches,
-    sql` `,
-  )} end)`;
-}
-
-/**
- * The clan's own cadence in seconds, generated from the same record
- * `clanDueAtSql` reads so the two cannot disagree about which bucket a roster
- * falls in.
- */
-function clanCadenceSecsSql(clans: (typeof clansByRegion)[Region]) {
-  const branches = CLAN_BUCKETS_BY_SIZE.map(
-    ({ bucket, minMembers }) =>
-      sql`when ${clans.membersCount} >= ${minMembers} then ${CLAN_CADENCE_MS[bucket] / 1000}::numeric`,
-  );
-  return sql`case ${sql.join(branches, sql` `)} end`;
-}
-
 async function pickStaleForRegion(
   region: Region,
   limit: number,
@@ -104,7 +54,7 @@ async function pickStaleForRegion(
   headOverdueCycles: number;
 }> {
   const clans = clansByRegion[region];
-  const dueAt = clanDueAtSql(clans);
+  const dueAt = clanDueAtSql(clans.lastRefreshedAt, clans.membersCount);
   // Disbanded clans are out: a WG clan id that has ended never comes back, so
   // re-asking changes nothing, and they are 770 of the 160,380 clans we hold
   // (584 EU, 137 NA, 49 Asia), each of which cost a slot of every sweep.
@@ -141,7 +91,7 @@ async function pickStaleForRegion(
         // 25h was healthy. Against its own cadence a clan either has or has not
         // missed a cycle, whatever bucket it sits in, and that reads the same
         // on every realm.
-        headOverdueCycles: sql<number>`EXTRACT(epoch FROM NOW() - (${dueAt})) / (${clanCadenceSecsSql(clans)})`,
+        headOverdueCycles: sql<number>`EXTRACT(epoch FROM NOW() - (${dueAt})) / ${clanCadenceSecsSql(clans.membersCount)}`,
       })
       .from(clans)
       .where(where)
