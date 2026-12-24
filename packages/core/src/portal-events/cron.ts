@@ -4,6 +4,9 @@ import {
   REGIONS,
   type Region,
 } from "@unicum.gg/wargaming";
+import { portalEventsByRegion } from "@unicum.gg/shared";
+import { max } from "drizzle-orm";
+import { db } from "@unicum.gg/core/db";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { createStallAlert } from "@unicum.gg/core/cron/stall-alert";
 import { capturePortalEvents } from "./capture";
@@ -19,7 +22,7 @@ import { publishMonthlyEvents } from "./publish-monthly";
  */
 const SCHEDULE = "12 * * * *";
 
-/** Where a region the shield turned away at :12 is asked again. */
+/** Where a region no capture reached since the top of the hour is asked again. */
 const CATCHUP_SCHEDULE = "27,42 * * * *";
 
 /**
@@ -33,14 +36,31 @@ const missingWidget = createStallAlert({
 });
 
 /**
- * The regions whose last capture was handed the bot shield, which the catch-up
- * ticks ask again. Since December 2026 the shield answers Asia's portal on most
- * ticks from our addresses (and EU's on some), whatever the pace, while it lets
- * the same page through at other moments of the hour, so a lost tick is worth
- * two more tries rather than an hour's wait. In memory: a redeploy forgets it,
- * which costs at most the rest of one hour.
+ * The regions no capture has reached since the top of the hour, which the
+ * catch-up ticks ask again. Since December 2026 the shield answers Asia's
+ * portal on most ticks from our addresses (and EU's on some), whatever the
+ * pace, while it lets the same page through at other moments of the hour, so a
+ * lost tick is worth two more tries rather than an hour's wait.
+ *
+ * Read from the table rather than kept in memory: the worker is redeployed by
+ * every translation commit, several times a day, and a list held in the
+ * process forgot the regions it was due to retry (EU and Asia lost the whole
+ * hour of 2026-12-16 09:00 that way). A region whose widget is empty writes no
+ * row and so is asked again too, which costs two requests an hour in a week
+ * that has nothing on it.
  */
-const shielded = new Set<Region>();
+async function regionsBehind(now = new Date()): Promise<Region[]> {
+  const hourStart = new Date(now);
+  hourStart.setUTCMinutes(0, 0, 0);
+  const behind = await Promise.all(
+    REGIONS.map(async (region) => {
+      const table = portalEventsByRegion[region];
+      const [row] = await db.select({ seen: max(table.lastSeenAt) }).from(table);
+      return !row?.seen || row.seen < hourStart ? [region] : [];
+    }),
+  );
+  return behind.flat();
+}
 
 export async function captureAllPortalEvents(
   regions: readonly Region[] = REGIONS,
@@ -50,7 +70,6 @@ export async function captureAllPortalEvents(
     regions.map(async (region) => {
       try {
         counts[region] = await capturePortalEvents(region);
-        shielded.delete(region);
         await missingWidget.recover(
           region,
           `✅ The ${region.toUpperCase()} portal's events widget is readable again.`,
@@ -61,11 +80,9 @@ export async function captureAllPortalEvents(
         // it is logged, asked again later in the hour, and never announced as
         // the widget going away.
         if (err instanceof PortalChallengeError) {
-          shielded.add(region);
           console.warn(`[portal-events-cron] ${err.message}, retried later this hour`);
           return;
         }
-        shielded.delete(region);
         if (err instanceof PortalCalendarMissingError) {
           // The alert is said once; the log says what the page was every time.
           console.warn(`[portal-events-cron] ${err.message}`);
@@ -138,8 +155,9 @@ export function startPortalEventsCron(): void {
   }
   scheduleCron("portal-events-catchup", CATCHUP_SCHEDULE, () =>
     exclusive(async () => {
-      if (!shielded.size) return;
-      const counts = await captureAllPortalEvents([...shielded]);
+      const behind = await regionsBehind();
+      if (!behind.length) return;
+      const counts = await captureAllPortalEvents(behind);
       console.log("[portal-events-catchup] captured", counts);
       if (publishing && Object.values(counts).some((count) => count > 0)) await publish();
     }),
