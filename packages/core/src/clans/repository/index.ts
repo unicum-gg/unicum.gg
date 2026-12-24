@@ -1,4 +1,4 @@
-import { asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, ne, sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { type Clan, clansByRegion, parseClanAddress } from "@unicum.gg/shared";
 import { clanChannel, publish } from "@unicum.gg/core/live/pubsub";
@@ -12,6 +12,10 @@ import {
 } from "@unicum.gg/core/wargaming/wot/clans/info";
 import { findClanIdByTag } from "@unicum.gg/core/wargaming/wot/clans/search";
 import { findClanIdByFormerTag } from "@unicum.gg/core/clans/name-history";
+import {
+  enqueueClanRefresh,
+  LIVE_CLAN_REFRESH_PRIORITY,
+} from "@unicum.gg/core/clans/refresh-queue";
 
 function clanFullInfoFromRow(row: Clan): ClanFullInfo {
   return {
@@ -308,6 +312,184 @@ export async function refreshClanById(
   return info;
 }
 
+type ClansTable = (typeof clansByRegion)[Region];
+type LiveClanRow = ClansTable["$inferInsert"];
+
+/** Postgres SQLSTATE for a unique violation. */
+const UNIQUE_VIOLATION = "23505";
+
+/**
+ * Whether this failure is a live clan claiming a tag our table still shows on
+ * somebody else.
+ *
+ * Drizzle wraps a failed statement in `DrizzleQueryError` and keeps the
+ * driver's own error as `cause`, so the SQLSTATE is one level down and a check
+ * on the error itself finds nothing.
+ *
+ * Narrowed to the tag index deliberately: a violation on the primary key would
+ * be a different bug, and degrading it into the per-row retry below would hide
+ * it behind a slower write that still succeeds.
+ */
+function isTagCollision(region: Region, err: unknown): boolean {
+  const cause = (
+    err as { cause?: { code?: string; constraint_name?: string } } | null
+  )?.cause;
+  return (
+    cause?.code === UNIQUE_VIOLATION &&
+    cause?.constraint_name === `${region}_clans_tag_lower_idx`
+  );
+}
+
+/**
+ * What a live clan's row becomes when we already hold it.
+ *
+ * Read by both the batch write and its per-row fallback, so the two cannot
+ * disagree about what a refresh is allowed to overwrite.
+ */
+function liveClanConflictSet(clans: ClansTable, skipPortal: boolean) {
+  return {
+    tag: sql`excluded.tag`,
+    tagLower: sql`excluded.tag_lower`,
+    name: sql`excluded.name`,
+    color: sql`excluded.color`,
+    emblem: sql`excluded.emblem`,
+    motto: sql`excluded.motto`,
+    descriptionHtml: sql`excluded.description_html`,
+    membersCount: sql`excluded.members_count`,
+    leaderId: sql`excluded.leader_id`,
+    leaderName: sql`excluded.leader_name`,
+    creatorId: sql`excluded.creator_id`,
+    creatorName: sql`excluded.creator_name`,
+    createdAtWg: sql`excluded.created_at_wg`,
+    // `is_disbanded` is deliberately NOT written here. Clearing it would put an
+    // archive row back inside the partial unique index, where the clan that has
+    // since taken its tag already sits. Only the disband path writes that
+    // column; a clan that has ended never comes back, so the one-way door costs
+    // nothing real.
+    languages: skipPortal ? sql`${clans.languages}` : sql`excluded.languages`,
+    ...keepRecruitingOnMiss(clans),
+    lastRefreshedAt: sql`excluded.last_refreshed_at`,
+  };
+}
+
+async function upsertLiveClans(
+  region: Region,
+  rows: LiveClanRow[],
+  skipPortal: boolean,
+): Promise<void> {
+  const clans = clansByRegion[region];
+  await db
+    .insert(clans)
+    .values(rows)
+    .onConflictDoUpdate({
+      target: clans.id,
+      set: liveClanConflictSet(clans, skipPortal),
+    });
+}
+
+/**
+ * Ask for a re-read of whoever our table still shows holding this tag.
+ *
+ * Wargaming has just handed the tag to somebody else, so that row is stale on
+ * its own identity and only Wargaming can say what replaced it: the clan has
+ * either renamed or ended, and the two are indistinguishable from here. So
+ * nothing is guessed, the holder is queued at the priority a page view uses and
+ * the on-demand drain reads it within its ten seconds. A holder that has ended
+ * comes back tag-less, which `isDisbandedPayload` reads as disbanded, and the
+ * partial index is on living clans alone, so the tag frees itself.
+ *
+ * `enqueueClanRefresh` rather than a timestamp of our own: it is the mechanism
+ * that already exists for "read this clan now", it is idempotent on the clan,
+ * and it refuses an id we have recorded as disbanded, so a collision against an
+ * archive row cannot queue work that can never change anything.
+ */
+async function requeueTagHolders(
+  region: Region,
+  row: LiveClanRow,
+): Promise<number[]> {
+  const clans = clansByRegion[region];
+  const holders = await db
+    .select({ id: clans.id })
+    .from(clans)
+    .where(
+      and(
+        eq(clans.tagLower, row.tagLower),
+        eq(clans.isDisbanded, false),
+        ne(clans.id, row.id),
+      ),
+    );
+  const ids = holders.map((h) => Number(h.id));
+  await enqueueClanRefresh(region, ids, {
+    priority: LIVE_CLAN_REFRESH_PRIORITY,
+  });
+  return ids;
+}
+
+/**
+ * Write the living clans of a batch, and never lose the batch to one of them.
+ *
+ * A clan that renames into a tag our table still shows on another living clan
+ * violates the partial unique index, and the write is ONE multi-row statement,
+ * so the violation aborts every clan beside it. Measured on Europe, 2026-12-22:
+ * clan 500357284 renamed itself to `DK362`, a tag we still held for 500339269,
+ * and for two days every batch carrying it was lost whole. The on-demand drain
+ * leaves a failed batch queued, correctly so for a quota refusal, so it re-read
+ * the same five clans every ten seconds and held the realm's one portal request
+ * a second while it did. Europe went from 7,777 clans refreshed on the 21st to
+ * 135 on the 22nd and 8 on the 23rd, against North America's 3,181 that
+ * morning, and the whole rotation stopped on one rename.
+ *
+ * So the write degrades the way the Wargaming batches above it already do when
+ * one element of a batch is refused: it falls back to one row at a time, and a
+ * tag we cannot write costs that clan rather than the nineteen beside it. The
+ * fallback only runs after a collision, so the ordinary write is unchanged.
+ *
+ * The failures are then retried once, because a batch can collide with ITSELF:
+ * two clans that traded tags both arrive here, and whichever is written first
+ * refuses the other until its own rename has landed. One extra pass settles a
+ * swap; anything still refused is reported and its holder queued.
+ */
+async function writeLiveClans(
+  region: Region,
+  rows: LiveClanRow[],
+  skipPortal: boolean,
+): Promise<Set<number>> {
+  if (rows.length === 0) return new Set();
+  try {
+    await upsertLiveClans(region, rows, skipPortal);
+    return new Set();
+  } catch (err) {
+    if (!isTagCollision(region, err)) throw err;
+  }
+
+  const collided: LiveClanRow[] = [];
+  for (const row of rows) {
+    try {
+      await upsertLiveClans(region, [row], skipPortal);
+    } catch (err) {
+      if (!isTagCollision(region, err)) throw err;
+      collided.push(row);
+    }
+  }
+
+  const unwritten = new Set<number>();
+  for (const row of collided) {
+    try {
+      await upsertLiveClans(region, [row], skipPortal);
+    } catch (err) {
+      if (!isTagCollision(region, err)) throw err;
+      const holders = await requeueTagHolders(region, row);
+      unwritten.add(Number(row.id));
+      console.warn(
+        `[clans-${region}] ${row.tag} is on ${row.id} at wargaming and on ${
+          holders.join(", ") || "nothing we hold"
+        } here, queued them for a re-read and left ${row.id} for the next pass`,
+      );
+    }
+  }
+  return unwritten;
+}
+
 /**
  * Batched variant: fetches & upserts many clans at once. Used by the cron
  * to avoid 1 WG round-trip per clan.
@@ -317,7 +499,6 @@ export async function refreshClansByIdsBatch(
   clanIds: number[],
   options: { skipPortal?: boolean } = {},
 ): Promise<Map<number, ClanFullInfo>> {
-  const clans = clansByRegion[region];
   // `skipPortal` reads the documented API alone, which is what makes a walk of
   // a realm's unheld ids affordable (see `getClansApiInfoBatch`). It costs the
   // two columns only the portal can fill, so neither is written: `languages`
@@ -360,38 +541,12 @@ export async function refreshClansByIdsBatch(
     lastRefreshedAt: now,
   }));
 
-  await db
-    .insert(clans)
-    .values(rows)
-    .onConflictDoUpdate({
-      target: clans.id,
-      set: {
-        tag: sql`excluded.tag`,
-        tagLower: sql`excluded.tag_lower`,
-        name: sql`excluded.name`,
-        color: sql`excluded.color`,
-        emblem: sql`excluded.emblem`,
-        motto: sql`excluded.motto`,
-        descriptionHtml: sql`excluded.description_html`,
-        membersCount: sql`excluded.members_count`,
-        leaderId: sql`excluded.leader_id`,
-        leaderName: sql`excluded.leader_name`,
-        creatorId: sql`excluded.creator_id`,
-        creatorName: sql`excluded.creator_name`,
-        createdAtWg: sql`excluded.created_at_wg`,
-        // `is_disbanded` is deliberately NOT written here. Clearing it would
-        // put an archive row back inside the partial unique index, where the
-        // clan that has since taken its tag already sits, and the violation
-        // would abort this whole multi-row insert and lose every clan in the
-        // batch. Only the disband path writes that column; a clan that has
-        // ended never comes back, so the one-way door costs nothing real.
-        languages: options.skipPortal
-          ? sql`${clans.languages}`
-          : sql`excluded.languages`,
-        ...keepRecruitingOnMiss(clans),
-        lastRefreshedAt: sql`excluded.last_refreshed_at`,
-      },
-    });
+  // A row we could not write is dropped from the answer rather than reported as
+  // refreshed: the caller writes a roster and events against what comes back,
+  // and for a clan we have never held there would be no row for them to hang
+  // off at all.
+  const unwritten = await writeLiveClans(region, rows, options.skipPortal ?? false);
+  for (const id of unwritten) infos.delete(id);
 
   for (const info of infos.values()) {
     publish(clanChannel(region, info.id), { kind: "info" });
