@@ -5,5 +5,7 @@
   "start-new": "Započni novi razgovor",
   "free-logged": "Besplatni model koji trenutačno odgovara zadržava ono što mu se pošalje. Ne piši bilo što osobno.",
   "guest-sign-in-title": "Prijavite se da biste dobili odgovor",
-  "guest-sign-in-body": "Asistent je besplatno dostupan uz Wargaming račun. Vaše se pitanje zadržava i šalje čim se ponovno prijavite."
+  "guest-sign-in-body": "Asistent je besplatno dostupan uz Wargaming račun. Vaše se pitanje zadržava i šalje čim se ponovno prijavite.",
+  "pack-thanks": "Zahvala! Vaš paket dodaje se u vašu potrošnju i prikazuje se za nekoliko sekundi.",
+  "pack-canceled": "Plaćanje je otkazano, ništa nije naplaćeno."
 }

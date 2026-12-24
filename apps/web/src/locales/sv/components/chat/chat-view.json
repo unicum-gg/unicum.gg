@@ -5,5 +5,7 @@
   "start-new": "Starta en ny konversation",
   "free-logged": "Den gratis modell som svarar just nu behåller allt som är skickat till den. Skriv inte något personligt.",
   "guest-sign-in-title": "Logga in för att få svaret",
-  "guest-sign-in-body": "Assistenten är gratis med ett Wargaming-konto. Din fråga sparas och skickas så snart du är tillbaka."
+  "guest-sign-in-body": "Assistenten är gratis med ett Wargaming-konto. Din fråga sparas och skickas så snart du är tillbaka.",
+  "pack-thanks": "Tack! Ditt paket är tillagd till din användning och visas om några sekunder.",
+  "pack-canceled": "Kassan avbröts, inget debiterades."
 }

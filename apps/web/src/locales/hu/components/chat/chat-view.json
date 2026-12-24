@@ -5,5 +5,7 @@
   "start-new": "Új beszélgetés indítása",
   "free-logged": "A most válaszoló ingyenes modell megtartott mindent, amit elküldve kap. Személyes bármi írása nem megengedett.",
   "guest-sign-in-title": "Jelentkezz be a válaszért",
-  "guest-sign-in-body": "Az asszisztens Wargaming-fiókkal ingyenes. A kérdésedet megőrizzük, és elküldjük, amint visszatérsz."
+  "guest-sign-in-body": "Az asszisztens Wargaming-fiókkal ingyenes. A kérdésedet megőrizzük, és elküldjük, amint visszatérsz.",
+  "pack-thanks": "Köszönet! A csomag a felhasználásodhoz hozzáadva lévő, és néhány másodperc múlva megjelenít.",
+  "pack-canceled": "Ellenőrzés megszakítva, semmi nem lett felszámítva."
 }

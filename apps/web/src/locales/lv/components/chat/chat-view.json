@@ -5,5 +5,7 @@
   "start-new": "Sākt jaunu sarunu",
   "free-logged": "Bezmaksas modelis, kas pašlaik atbild, patur visu, kas tam tiek nosūtīts. Nerakstiet jebko personīgu.",
   "guest-sign-in-title": "Piesakieties, lai saņemtu atbildi",
-  "guest-sign-in-body": "Asistents ir bezmaksas ar Wargaming kontu. Jūsu jautājums tiek saglabāts un nosūtīts, tiklīdz atgriezīsieties."
+  "guest-sign-in-body": "Asistents ir bezmaksas ar Wargaming kontu. Jūsu jautājums tiek saglabāts un nosūtīts, tiklīdz atgriezīsieties.",
+  "pack-thanks": "Paldies! Jūsu pakotne tiek pievienota jūsu lietojumam, tā rāda pēc dažām sekundēm.",
+  "pack-canceled": "Norēķināšanās atcelta, nekas netika iekasēts."
 }

@@ -5,5 +5,7 @@
   "start-new": "Bắt đầu cuộc trò chuyện mới",
   "free-logged": "Mô hình miễn phí đang trả lời ngay lúc này đang giữ lại những gì được gửi đến. Đừng viết bất kỳ điều gì mang tính cá nhân.",
   "guest-sign-in-title": "Đăng nhập để nhận câu trả lời",
-  "guest-sign-in-body": "Trợ lý miễn phí với tài khoản Wargaming. Câu hỏi của bạn đã được giữ lại và sẽ được gửi ngay khi bạn quay lại."
+  "guest-sign-in-body": "Trợ lý miễn phí với tài khoản Wargaming. Câu hỏi của bạn đã được giữ lại và sẽ được gửi ngay khi bạn quay lại.",
+  "pack-thanks": "Cảm ơn! Gói của bạn đang được thêm vào lượt sử dụng của bạn, gói sẽ hiển thị sau vài giây.",
+  "pack-canceled": "Đã hủy thanh toán, không có gì bị tính phí."
 }

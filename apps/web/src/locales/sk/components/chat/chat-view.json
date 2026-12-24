@@ -5,5 +5,7 @@
   "start-new": "Začať novú konverzáciu",
   "free-logged": "Brezplačni model, ki trenutno odgovarja, ohranja vse, kar mu je poslano. Ne pišite ničesar osebnega.",
   "guest-sign-in-title": "Prihláste sa a získajte odpoveď",
-  "guest-sign-in-body": "Pomočník je bezplatný s účtom Wargaming. Vaše otázky sa zachovajú a odošlú hneď, ako sa vrátite."
+  "guest-sign-in-body": "Pomočník je bezplatný s účtom Wargaming. Vaše otázky sa zachovajú a odošlú hneď, ako sa vrátite.",
+  "pack-thanks": "Hvala! Dodano je v vašo porabo, vaš paket se prikaže čez nekaj sekund.",
+  "pack-canceled": "Plačilo je preklicano, nič ni bilo zaračunano."
 }

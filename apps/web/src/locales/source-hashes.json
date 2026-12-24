@@ -767,6 +767,8 @@
   "components/chat/chat-view:free-logged": "654474d2a260",
   "components/chat/chat-view:guest-sign-in-title": "769d5873e536",
   "components/chat/chat-view:guest-sign-in-body": "7334fa2eb85d",
+  "components/chat/chat-view:pack-thanks": "4c08e11600d1",
+  "components/chat/chat-view:pack-canceled": "d653afefdec0",
   "components/chat/composer:placeholder": "f87e455095bb",
   "components/chat/composer:send": "9bc2575c3930",
   "components/chat/composer:stop": "9e253470c876",

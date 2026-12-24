@@ -5,5 +5,7 @@
   "start-new": "Pradėti naują pokalbį",
   "free-logged": "Nemokamas modelis, šiuo metu pateikiantis atsakymą, išlaiko tai, kas jam išsiųsta. Nerašykite bet ko asmeniško.",
   "guest-sign-in-title": "Prisijunkite, kad gautumėte atsakymą",
-  "guest-sign-in-body": "Asistentas yra nemokamas naudojant Wargaming paskyrą. Jūsų klausimas išsaugomas ir išsiunčiamas, kai tik grįšite."
+  "guest-sign-in-body": "Asistentas yra nemokamas naudojant Wargaming paskyrą. Jūsų klausimas išsaugomas ir išsiunčiamas, kai tik grįšite.",
+  "pack-thanks": "Dėkoti! Jūsų paketas pridedamas prie jūsų naudojimo, jis rodo po kelių sekundžių.",
+  "pack-canceled": "Apmokėjimas atšauktas, nieko nenuskaičiuota."
 }

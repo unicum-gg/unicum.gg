@@ -5,5 +5,7 @@
   "start-new": "Începe o conversație nouă",
   "free-logged": "Modelul gratuit care răspunde acum păstrează ceea ce i se trimite. Nu scrie nimic personal.",
   "guest-sign-in-title": "Conectează-te pentru a primi răspunsul",
-  "guest-sign-in-body": "Asistentul este gratuit cu un cont Wargaming. Întrebarea ta este păstrată și trimisă imediat ce revii."
+  "guest-sign-in-body": "Asistentul este gratuit cu un cont Wargaming. Întrebarea ta este păstrată și trimisă imediat ce revii.",
+  "pack-thanks": "Mulțumesc! Pachetul tău este adăugat la utilizarea ta și va fi afișat în câteva secunde.",
+  "pack-canceled": "Finalizarea comenzii a fost anulată, nu s-a perceput nimic."
 }

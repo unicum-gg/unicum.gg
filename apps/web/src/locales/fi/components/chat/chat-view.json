@@ -5,5 +5,7 @@
   "start-new": "Aloita uusi keskustelu",
   "free-logged": "Juuri nyt vastaava ilmainen malli säilyttää kaiken sille lähetetyn. Älä kirjoita mitä tahansa henkilökohtaista.",
   "guest-sign-in-title": "Kirjaudu sisään saadaksesi vastauksen",
-  "guest-sign-in-body": "Avustaja on ilmainen Wargaming-tilillä. Kysymyksesi säilytetään ja lähetetään heti, kun olet taas paikalla."
+  "guest-sign-in-body": "Avustaja on ilmainen Wargaming-tilillä. Kysymyksesi säilytetään ja lähetetään heti, kun olet taas paikalla.",
+  "pack-thanks": "Kiitos! Pakettisi on lisätty käyttöön, ja se tulee näkyviin muutaman sekunnin kuluttua.",
+  "pack-canceled": "Maksaminen peruutettiin, mitään ei veloitettu."
 }

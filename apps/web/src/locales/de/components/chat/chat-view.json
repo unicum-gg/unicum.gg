@@ -5,5 +5,7 @@
   "start-new": "Neue Unterhaltung beginnen",
   "free-logged": "Das kostenlose Modell, das gerade antwortet, behält, was ihm gesendet wird. Schreiben Sie nichts Persönliches.",
   "guest-sign-in-title": "Melde dich an, um die Antwort zu erhalten",
-  "guest-sign-in-body": "Der Assistent ist mit einem Wargaming-Konto kostenlos. Deine Frage wird beibehalten und gesendet, sobald du zurück bist."
+  "guest-sign-in-body": "Der Assistent ist mit einem Wargaming-Konto kostenlos. Deine Frage wird beibehalten und gesendet, sobald du zurück bist.",
+  "pack-thanks": "Danke! Dein Paket wird deiner Nutzung hinzugefügt und in wenigen Sekunden angezeigt.",
+  "pack-canceled": "Checkout abgebrochen, nichts wurde berechnet."
 }

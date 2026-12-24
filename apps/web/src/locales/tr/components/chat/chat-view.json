@@ -5,5 +5,7 @@
   "start-new": "Yeni bir konuşma başlat",
   "free-logged": "Şu anda yanıt veren ücretsiz model, kendisine gönderilenleri tutuyor. Kişisel herhangi bir şey yazmayın.",
   "guest-sign-in-title": "Yanıtı almak için giriş yapın",
-  "guest-sign-in-body": "Asistan, Wargaming hesabıyla ücretsizdir. Sorunuz korunur ve geri döndüğünüzde gönderilir."
+  "guest-sign-in-body": "Asistan, Wargaming hesabıyla ücretsizdir. Sorunuz korunur ve geri döndüğünüzde gönderilir.",
+  "pack-thanks": "Teşekkürler! Paketiniz kullanımınıza ekleniyor, birkaç saniye içinde görünür.",
+  "pack-canceled": "Ödeme işlemi iptal edildi, hiçbir ücret alınmadı."
 }
