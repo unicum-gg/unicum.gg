@@ -9,6 +9,13 @@
     "dormant_1y": "休眠中 < 1年",
     "inactive": "非アクティブ > 1年"
   },
+  "clan-size-buckets": {
+    "large": "メンバー30人以上",
+    "medium": "メンバー10～29人",
+    "small": "メンバー2～9人",
+    "solo": "メンバー1人",
+    "empty": "メンバーなし"
+  },
   "rating-hype": {
     "overrated": "過大評価",
     "fair": "公平な評価",

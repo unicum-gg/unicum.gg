@@ -9,6 +9,13 @@
     "dormant_1y": "Neaktyvus > 1 m.",
     "inactive": "Neaktyvus > 1 m."
   },
+  "clan-size-buckets": {
+    "large": "30 ar daugiau narių",
+    "medium": "Nuo 10 iki 29 narių",
+    "small": "Nuo 2 iki 9 narių",
+    "solo": "Vienas narys",
+    "empty": "Nėra narių"
+  },
   "rating-hype": {
     "overrated": "Pervertintas",
     "fair": "Teisingai įvertintas",

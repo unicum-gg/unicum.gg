@@ -9,6 +9,13 @@
     "dormant_1y": "Ruhend < 1 J.",
     "inactive": "Inaktiv > 1 J."
   },
+  "clan-size-buckets": {
+    "large": "30 oder mehr Mitglieder",
+    "medium": "10 bis 29 Mitglieder",
+    "small": "2 bis 9 Mitglieder",
+    "solo": "Ein Mitglied",
+    "empty": "Keine Mitglieder"
+  },
   "rating-hype": {
     "overrated": "Überschätzt",
     "fair": "Fair bewertet",

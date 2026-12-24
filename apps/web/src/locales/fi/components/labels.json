@@ -9,6 +9,13 @@
     "dormant_1y": "Käyttämätön < 1 v",
     "inactive": "Epäaktiivinen > 1 v"
   },
+  "clan-size-buckets": {
+    "large": "30 tai enemmän jäsentä",
+    "medium": "10–29 jäsentä",
+    "small": "2–9 jäsentä",
+    "solo": "Yksi jäsen",
+    "empty": "Ei jäseniä"
+  },
   "rating-hype": {
     "overrated": "Ylätetty",
     "fair": "Kohtuullisesti arvioitu",

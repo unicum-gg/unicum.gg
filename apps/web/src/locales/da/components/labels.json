@@ -9,6 +9,13 @@
     "dormant_1y": "Inaktiv < 1 år",
     "inactive": "Inaktiv > 1 år"
   },
+  "clan-size-buckets": {
+    "large": "30 eller flere medlemmer",
+    "medium": "10 til 29 medlemmer",
+    "small": "2 til 9 medlemmer",
+    "solo": "Ét medlem",
+    "empty": "Ingen medlemmer"
+  },
   "rating-hype": {
     "overrated": "Overvurderet",
     "fair": "Retfærdigt bedømt",

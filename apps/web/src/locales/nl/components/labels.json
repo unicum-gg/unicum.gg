@@ -9,6 +9,13 @@
     "dormant_1y": "Slapend < 1 jaar",
     "inactive": "Inactief > 1 jaar"
   },
+  "clan-size-buckets": {
+    "large": "30 of meer leden",
+    "medium": "10 tot 29 leden",
+    "small": "2 tot 9 leden",
+    "solo": "Eén lid",
+    "empty": "Geen leden"
+  },
   "rating-hype": {
     "overrated": "Overschat",
     "fair": "Redelijk beoordeeld",

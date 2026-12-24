@@ -9,6 +9,13 @@
     "dormant_1y": "Tétlen < 1 év",
     "inactive": "Inaktív > 1 év"
   },
+  "clan-size-buckets": {
+    "large": "Tagok száma: 30 vagy több",
+    "medium": "Tagok száma: 10–29",
+    "small": "Tagok száma: 2–9",
+    "solo": "Tagok száma: 1",
+    "empty": "Nem találhatók tagok"
+  },
   "rating-hype": {
     "overrated": "Túldicsért",
     "fair": "Megfelelően értékelt",

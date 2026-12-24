@@ -9,6 +9,13 @@
     "dormant_1y": "Vilande < 1 år",
     "inactive": "Inaktiv > 1 år"
   },
+  "clan-size-buckets": {
+    "large": "30 eller fler medlemmar",
+    "medium": "10 till 29 medlemmar",
+    "small": "2 till 9 medlemmar",
+    "solo": "En medlem",
+    "empty": "Inga medlemmar"
+  },
   "rating-hype": {
     "overrated": "Övervurderad",
     "fair": "Rättvist bedömd",

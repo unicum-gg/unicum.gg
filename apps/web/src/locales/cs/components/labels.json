@@ -9,6 +9,13 @@
     "dormant_1y": "Dlouhodobě neaktivní < 1 rok",
     "inactive": "Neaktivní > 1 rok"
   },
+  "clan-size-buckets": {
+    "large": "Členové: 30 nebo více",
+    "medium": "Členové: 10 až 29",
+    "small": "Členové: 2 až 9",
+    "solo": "Jeden člen",
+    "empty": "Členové: ne"
+  },
   "rating-hype": {
     "overrated": "Přeceňováno",
     "fair": "Správně hodnoceno",

@@ -9,6 +9,13 @@
     "dormant_1y": "Inactiv < 1 an",
     "inactive": "Inactiv > 1 an"
   },
+  "clan-size-buckets": {
+    "large": "30 sau mai mulți membri",
+    "medium": "Între 10 și 29 de membri",
+    "small": "Între 2 și 9 membri",
+    "solo": "Un membru",
+    "empty": "Nu are membri"
+  },
   "rating-hype": {
     "overrated": "Supărătoare",
     "fair": "Evaluare rezonabilă",

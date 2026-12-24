@@ -9,6 +9,13 @@
     "dormant_1y": "Neaktīvs 1 gadu",
     "inactive": "Neaktīvs > 1 g."
   },
+  "clan-size-buckets": {
+    "large": "30 vai vairāk biedri",
+    "medium": "10 līdz 29 biedri",
+    "small": "2 līdz 9 biedri",
+    "solo": "Viens biedrs",
+    "empty": "Nē, biedri"
+  },
   "rating-hype": {
     "overrated": "Pārvērtēts",
     "fair": "Piemēroti novērtēts",

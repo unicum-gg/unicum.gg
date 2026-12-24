@@ -9,6 +9,13 @@
     "dormant_1y": "휴면 < 1년",
     "inactive": "비활성 > 1년"
   },
+  "clan-size-buckets": {
+    "large": "구성원 30명 이상",
+    "medium": "구성원 10~29명",
+    "small": "구성원 2~9명",
+    "solo": "구성원 1명",
+    "empty": "구성원 없음"
+  },
   "rating-hype": {
     "overrated": "과대평가됨",
     "fair": "공정하게 평가됨",

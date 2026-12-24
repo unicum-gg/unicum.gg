@@ -9,6 +9,13 @@
     "dormant_1y": "Không hoạt động > 1 năm",
     "inactive": "Không hoạt động > 1 năm"
   },
+  "clan-size-buckets": {
+    "large": "30 hoặc nhiều hơn các thành viên",
+    "medium": "10 đến 29 các thành viên",
+    "small": "2 đến 9 các thành viên",
+    "solo": "Một thành viên",
+    "empty": "Không có thành viên"
+  },
   "rating-hype": {
     "overrated": "Đánh giá quá cao",
     "fair": "Đánh giá công bằng",

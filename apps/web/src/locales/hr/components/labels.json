@@ -9,6 +9,13 @@
     "dormant_1y": "Neaktivno < 1 g.",
     "inactive": "Neaktivno > 1 g."
   },
+  "clan-size-buckets": {
+    "large": "30 ili više članova",
+    "medium": "10 do 29 članova",
+    "small": "2 do 9 članova",
+    "solo": "Jedan član",
+    "empty": "Nema članova"
+  },
   "rating-hype": {
     "overrated": "Preuveličan",
     "fair": "Prikladno ocijenjen",

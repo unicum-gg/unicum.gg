@@ -9,6 +9,13 @@
     "dormant_1y": "Hindi aktibo < 1 taon",
     "inactive": "Hindi aktibo > 1 taon"
   },
+  "clan-size-buckets": {
+    "large": "30 o higit pang mga miyembro",
+    "medium": "10 hanggang 29 na mga miyembro",
+    "small": "2 hanggang 9 na mga miyembro",
+    "solo": "Isang miyembro",
+    "empty": "Walang miyembro"
+  },
   "rating-hype": {
     "overrated": "Sobra ang pag-pahalaga",
     "fair": "Tamang pag-pahalaga",

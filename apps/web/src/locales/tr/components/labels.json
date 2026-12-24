@@ -9,6 +9,13 @@
     "dormant_1y": "> 1 yıldır hareketsiz",
     "inactive": "> 1 yıldır etkin değil"
   },
+  "clan-size-buckets": {
+    "large": "30 veya daha fazla üye",
+    "medium": "10 ila 29 üye",
+    "small": "2 ila 9 üye",
+    "solo": "Bir üye",
+    "empty": "Üye yok"
+  },
   "rating-hype": {
     "overrated": "Abartılan",
     "fair": "Adil olarak değerlendirilmiş",
