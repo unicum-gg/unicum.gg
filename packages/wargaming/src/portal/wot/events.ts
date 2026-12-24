@@ -108,7 +108,7 @@ export class PortalChallengeError extends Error {
 const CHALLENGE = /<title[^>]*>\s*Loading site please wait/i;
 
 /** Throws when the page is the bot shield rather than the page asked for. */
-function assertNotChallenge(html: string, region: Region, url: URL): void {
+export function assertNotChallenge(html: string, region: Region, url: URL): void {
   if (CHALLENGE.test(html)) throw new PortalChallengeError(region, url);
 }
 

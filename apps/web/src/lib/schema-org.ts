@@ -111,6 +111,20 @@ function aggregateRatingOf(
   };
 }
 
+/**
+ * A vehicle the region's shop sells today. The price is the shop's own where it
+ * publishes one (China's), and otherwise the estimate the hero prints beside
+ * the gold cost, so the markup states the figure the page shows.
+ */
+export type TankOfferForSchema = {
+  url: string;
+  price: number;
+  /** ISO 4217. */
+  currency: string;
+  /** Who sells it: Wargaming, or 360 on China's realm. */
+  seller: string;
+};
+
 export function tankSchema(args: {
   name: string;
   url: string;
@@ -124,8 +138,11 @@ export function tankSchema(args: {
    * every tab because the score is in the hero on every tab, which is the
    * visibility rule Google actually enforces. */
   rating?: TankRatingSummaryForSchema | null;
+  /** The vehicle on sale in the region's shop, when it is. */
+  offer?: TankOfferForSchema | null;
 }): WithContext<Product> {
   const aggregateRating = aggregateRatingOf(args.rating);
+  const offer = args.offer;
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -139,6 +156,17 @@ export function tankSchema(args: {
     brand: { "@type": "Brand", name: "World of Tanks" },
     ...(args.image && { image: args.image }),
     ...(aggregateRating && { aggregateRating }),
+    ...(offer && {
+      offers: {
+        "@type": "Offer",
+        url: offer.url,
+        // Two decimals, as the page prints money.
+        price: Number(offer.price.toFixed(2)),
+        priceCurrency: offer.currency,
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: offer.seller },
+      },
+    }),
     additionalProperty: [
       { "@type": "PropertyValue", name: "Tier", value: args.tier },
       { "@type": "PropertyValue", name: "Nation", value: args.nation },

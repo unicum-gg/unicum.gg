@@ -7,6 +7,7 @@ import { TankShell } from "@/components/tanks/detail/shell";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
 import { breadcrumbSchema, tankSchema } from "@/lib/schema-org";
+import { tankShopOffer } from "@/lib/tank-shop-offer";
 import {
   availableTabs,
   loadTankDetail,
@@ -64,6 +65,8 @@ export default async function TankLayout({
   const { meta } = detail;
   const tierLabel = meta.tier ? toRoman(meta.tier) : String(meta.tier);
   const tankUrl = `${APP.URL}${ROUTES.TANK(region, detail.slug)}`;
+  const specs = detail.specs as unknown as TankSpec | null;
+  const shopPrice = detail.shopPrice ?? null;
 
   return (
     <Dictionaries
@@ -94,6 +97,13 @@ export default async function TankLayout({
               votes: rating.votes,
               reviews: rating.reviewCount,
             },
+            offer: tankShopOffer({
+              region,
+              shopUrl: detail.shopUrl ?? null,
+              shopPrice,
+              buyGold: specs?.buyGold ?? null,
+              isReward: meta.isReward,
+            }),
           })}
         />
         <JsonLd
@@ -112,7 +122,7 @@ export default async function TankLayout({
           // the build whose files are already on their way rather than resolving
           // one of its own.
           model={detail.model ?? null}
-          specs={detail.specs as unknown as TankSpec | null}
+          specs={specs}
           videos={videos}
           available={availableTabs(detail)}
           rating={{ overall: rating.overall, votes: rating.votes }}
@@ -127,6 +137,8 @@ export default async function TankLayout({
           // same characters and not the same type.
           paintLock={(detail.paintLock ?? null) as PaintLock | null}
           shells={heroShells(detail)}
+          shopUrl={detail.shopUrl ?? null}
+          shopPrice={shopPrice}
         >
           {children}
           {/* On every tab rather than on History alone, where it first went:

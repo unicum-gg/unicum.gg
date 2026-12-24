@@ -14,6 +14,8 @@ import { WgnClansResource } from "../api/wgn/clans";
 import { PortalClansResource } from "../portal/wot/clans";
 import { PortalProfileResource } from "../portal/wot/profile";
 import { PortalEventsResource } from "../portal/wot/events";
+import { PortalTankopediaResource } from "../portal/wot/tankopedia";
+import { PortalCnShopResource } from "../portal/wot/cn-shop";
 import { StrongholdResource } from "../stronghold/wot";
 import { TournamentsResource } from "../tournaments/wot/resource";
 import { SourceVehiclesResource } from "../source/wot/vehicles";
@@ -74,16 +76,23 @@ class ApiSurface {
 }
 
 /** The portal surface (clan portal on `<region>.wargaming.net`, plus the player
- * profile SPA and the home page's events calendar on `worldoftanks.<tld>`). */
+ * profile SPA, the home page's events calendar and the Tankopedia on
+ * `worldoftanks.<tld>`, and China's shop on `shop.wot.360.cn`, which its
+ * Tankopedia does not link to). */
 class PortalSurface {
   readonly clans: PortalClansResource;
   readonly profile: PortalProfileResource;
   readonly events: PortalEventsResource;
+  readonly tankopedia: PortalTankopediaResource;
+  /** China's shop, which answers for that realm only whatever region asks. */
+  readonly cnShop: PortalCnShopResource;
 
   constructor(transport: Transport, region: Region) {
     this.clans = new PortalClansResource(transport, region);
     this.profile = new PortalProfileResource(transport, region);
     this.events = new PortalEventsResource(transport, region);
+    this.tankopedia = new PortalTankopediaResource(transport, region);
+    this.cnShop = new PortalCnShopResource(transport);
   }
 }
 

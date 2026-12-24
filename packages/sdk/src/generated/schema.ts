@@ -9330,6 +9330,15 @@ export interface components {
             client: "live" | "ct";
             /** @description The Common Test build that rebalances this tank, e.g. `2.4.0.5415`. Null when no test is running or when this one leaves the vehicle alone. Present whichever client the payload is for, so a caller can offer the other one. */
             testVersion: string | null;
+            /** @description The vehicle's page in the region's Premium Shop, when that shop sells it today. Null when it is not on sale there. Read from the region's own Tankopedia (China: from its shop) every few hours, so a sale that has just started can be missing for that long. */
+            shopUrl?: string | null;
+            /** @description The price the region's shop publishes for the vehicle. Only China's shop publishes one, so it is null elsewhere, where the hero estimates the price from the gold cost instead. */
+            shopPrice?: {
+                /** @description What the shop charges, in `currency`. */
+                amount: number;
+                /** @description ISO 4217 code, e.g. `CNY`. */
+                currency: string;
+            } | null;
             /** @description The community's verdict in three figures, for the hero badge and the page's structured data. The full breakdown is on `/ratings`. */
             rating: {
                 /** @description Plain mean of the community's Overall stars, 1 to 5. */
@@ -9440,6 +9449,15 @@ export interface components {
             client: "live" | "ct";
             /** @description The Common Test build that rebalances this tank, e.g. `2.4.0.5415`. Null when no test is running or when this one leaves the vehicle alone. Present whichever client the payload is for, so a caller can offer the other one. */
             testVersion: string | null;
+            /** @description The vehicle's page in the region's Premium Shop, when that shop sells it today. Null when it is not on sale there. Read from the region's own Tankopedia (China: from its shop) every few hours, so a sale that has just started can be missing for that long. */
+            shopUrl?: string | null;
+            /** @description The price the region's shop publishes for the vehicle. Only China's shop publishes one, so it is null elsewhere, where the hero estimates the price from the gold cost instead. */
+            shopPrice?: {
+                /** @description What the shop charges, in `currency`. */
+                amount: number;
+                /** @description ISO 4217 code, e.g. `CNY`. */
+                currency: string;
+            } | null;
             /** @description The community's verdict in three figures, for the hero badge and the page's structured data. The full breakdown is on `/ratings`. */
             rating: {
                 /** @description Plain mean of the community's Overall stars, 1 to 5. */

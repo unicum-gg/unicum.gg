@@ -82,8 +82,11 @@ export const TANK_DETAIL_TTL_SECONDS = 26 * 60 * 60;
  * v28: the timed abilities (the Victorious' Combat Throttle and the four tier
  *   XI ones) as a `mechanic` and an `ability` mode. A v27 entry says these
  *   vehicles have no mode, and would go on saying it for a day.
+ * v29: `shopUrl`, the vehicle's page in the region's Premium Shop.
+ * v30: `shopPrice`, the price that shop publishes for it, where it publishes
+ *   one. v29 entries were written by a dev server before it existed.
  */
-const SHAPE_VERSION = 28;
+const SHAPE_VERSION = 30;
 
 // The client is part of the key, not a second cache: the same tank on the test
 // build is a different payload under the same slug, and the two must never

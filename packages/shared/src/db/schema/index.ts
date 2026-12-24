@@ -66,6 +66,7 @@ export * from "./server-online";
 export * from "./player-activity";
 export * from "./player-distribution";
 export * from "./portal-events";
+export * from "./premium-shop";
 export * from "./portal-monthly-events";
 export * from "./tier-winrate";
 export * from "./mode-economy";

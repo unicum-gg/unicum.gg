@@ -144,6 +144,13 @@ export enum RegionCapability {
    * it up with no entry of its own.
    */
   PlayerPortalSweep = "player-portal-sweep",
+  /**
+   * Which vehicles the realm's Premium Shop sells and the link to each one:
+   * from the realm's Tankopedia on Wargaming's three realms, from the shop's
+   * own product list on China, whose shop is its operator's (360) and which
+   * its Tankopedia never links to.
+   */
+  PremiumShop = "premium-shop",
 }
 
 const EVERYTHING = Object.freeze(
@@ -193,6 +200,7 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
     // aggregate. Players is what fills those figures in, so the section now
     // answers something `/eu` does not.
     [Region.CN]: [
+      RegionCapability.PremiumShop,
       RegionCapability.Encyclopedia,
       RegionCapability.Players,
       RegionCapability.Clans,

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowSquareOutIcon, ShoppingCartIcon } from "@phosphor-icons/react";
 import { useFormat } from "@/hooks/use-format";
 
 import type { TankSpec } from "@unicum.gg/shared";
@@ -21,10 +22,19 @@ import {
   CREDITS_PER_GOLD,
   freeXpFromTier,
   goldToMoney,
+  intlTag,
   moneyFmt,
 } from "@unicum.gg/shared";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
+
+/** The shop's page, tagged so Wargaming can see the visit came from us. */
+function shopLink(url: string): string {
+  const link = new URL(url);
+  link.searchParams.set("utm_source", "unicum.gg");
+  link.searchParams.set("utm_medium", "referral");
+  return link.toString();
+}
 
 type CostRow = {
   label: string;
@@ -47,10 +57,16 @@ export function TankCost({
   specs,
   region,
   isReward,
+  shopUrl,
+  shopPrice,
 }: {
   specs: TankSpec;
   region: Region;
   isReward: boolean;
+  /** The vehicle's page in the region's Premium Shop, when it is on sale. */
+  shopUrl: string | null;
+  /** The price that shop publishes, where it publishes one (China). */
+  shopPrice: { amount: number; currency: string } | null;
 }) {
   const { num, locale } = useFormat();
   const { t } = useTranslation("components/tanks/detail/cost");
@@ -59,6 +75,16 @@ export function TankCost({
   const price = (gold: number) => goldToMoney(region, gold)?.amount ?? null;
   const money = (n: number | null) =>
     n != null && fmt ? `~${fmt.format(n)}` : "";
+  // The shop's own price, where it publishes one (China, whose realm has no
+  // estimate), shown where the estimate would be but without its tilde.
+  const shopMoney = shopPrice
+    ? new Intl.NumberFormat(intlTag(locale), {
+        style: "currency",
+        currency: shopPrice.currency,
+      }).format(shopPrice.amount)
+    : "";
+  const shown = (r: CostRow) =>
+    money(r.money) || (r.unit === "gold" ? shopMoney : "");
   const rows: CostRow[] = [];
 
   if (specs.researchXp && specs.researchXp > 0) {
@@ -102,7 +128,7 @@ export function TankCost({
     });
   }
 
-  if (rows.length === 0) return null;
+  if (rows.length === 0 && !shopUrl) return null;
 
   const totalMoney =
     fmt && rows.every((r) => r.money != null)
@@ -136,8 +162,8 @@ export function TankCost({
               <TooltipTrigger asChild>
                 <span className="flex cursor-help items-center gap-1.5 text-sm font-bold tabular-nums">
                   {num(INT_FORMAT).format(r.value)}
-                  {money(r.money) && (
-                    <span className="text-white/60">({money(r.money)})</span>
+                  {shown(r) && (
+                    <span className="text-white/60">({shown(r)})</span>
                   )}
                   <CurrencyIcon type={r.icon} />
                 </span>
@@ -146,9 +172,9 @@ export function TankCost({
                 <div className="text-center">
                   <p>
                     {r.unit === "gold"
-                      ? t(money(r.money) ? "gold-line-money" : "gold-line", {
+                      ? t(shown(r) ? "gold-line-money" : "gold-line", {
                           value: num(INT_FORMAT).format(r.value),
-                          money: money(r.money),
+                          money: shown(r),
                         })
                       : t(money(r.money) ? "unit-line-money" : "unit-line", {
                           value: num(INT_FORMAT).format(r.value),
@@ -247,6 +273,18 @@ export function TankCost({
             </span>
           </div>
         ) : null}
+        {shopUrl && (
+          <a
+            href={shopLink(shopUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-md border border-fd-primary/40 bg-fd-primary/10 px-3 py-2 text-sm font-medium text-fd-primary transition-colors hover:bg-fd-primary/20 focus-visible:outline-none"
+          >
+            <ShoppingCartIcon className="size-4" weight="fill" aria-hidden />
+            {t("buy-in-premium-shop")}
+            <ArrowSquareOutIcon className="size-3.5 opacity-70" aria-hidden />
+          </a>
+        )}
       </div>
     </TooltipProvider>
   );

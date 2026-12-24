@@ -213,6 +213,21 @@ export const TankDetailResponse = z
       description:
         "The Common Test build that rebalances this tank, e.g. `2.4.0.5415`. Null when no test is running or when this one leaves the vehicle alone. Present whichever client the payload is for, so a caller can offer the other one.",
     }),
+    shopUrl: z.string().nullable().optional().meta({
+      description:
+        "The vehicle's page in the region's Premium Shop, when that shop sells it today. Null when it is not on sale there. Read from the region's own Tankopedia (China: from its shop) every few hours, so a sale that has just started can be missing for that long.",
+    }),
+    shopPrice: z
+      .object({
+        amount: z.number().meta({ description: "What the shop charges, in `currency`." }),
+        currency: z.string().meta({ description: "ISO 4217 code, e.g. `CNY`." }),
+      })
+      .nullable()
+      .optional()
+      .meta({
+        description:
+          "The price the region's shop publishes for the vehicle. Only China's shop publishes one, so it is null elsewhere, where the hero estimates the price from the gold cost instead.",
+      }),
     rating: z
       .object({
         overall: z.number().nullable().meta({

@@ -43,6 +43,7 @@ import {
 import { getTestVersion } from "@unicum.gg/core/wargaming/wot/tanks/test-changes";
 import { WotSrcBranch, type Region } from "@unicum.gg/wargaming";
 import { getTankRatingHeadline } from "@unicum.gg/core/tanks/ratings-read";
+import { getPremiumShopOffer } from "@unicum.gg/core/premium-shop/read";
 
 const TOP_LIMIT = 25;
 
@@ -148,6 +149,7 @@ export async function assembleTankDetail(
     paintLock,
     model,
     twins,
+    shopOffer,
   ] = await Promise.all([
     getTopPlayersByTankAllMetrics(region, tankId, TOP_LIMIT),
     getTankStats(region, tankId),
@@ -192,6 +194,8 @@ export async function assembleTankDetail(
     // The vehicles that are this one under another name, which the
     // Performances tab offers to read together with it.
     safe(() => getTankTwins(region, tankId), [] as TankTwin[]),
+    // Where the region's Premium Shop sells it, if it does today.
+    safe(() => getPremiumShopOffer(region, tankId), null),
   ]);
 
   const withTwins = await safe(
@@ -251,6 +255,8 @@ export async function assembleTankDetail(
     client: onTest ? TankClient.CommonTest : TankClient.Live,
     testVersion,
     rating,
+    shopUrl: shopOffer?.url ?? null,
+    shopPrice: shopOffer?.price ?? null,
     model,
     twins,
     // This vehicle's Performances read across its twins, for the switch that

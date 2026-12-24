@@ -71,6 +71,8 @@ export function TankShell({
   shells,
   mechanic,
   paintLock,
+  shopUrl,
+  shopPrice,
   children,
 }: {
   region: Region;
@@ -108,6 +110,10 @@ export function TankShell({
    * so the picture has no way of knowing on its own.
    */
   paintLock?: PaintLock | null;
+  /** The vehicle's page in the region's Premium Shop, when it is on sale. */
+  shopUrl?: string | null;
+  /** The price that shop publishes for it, where it publishes one (China). */
+  shopPrice?: { amount: number; currency: string } | null;
   /** The community's verdict, for the badge under the title. Only the two
    * figures the badge draws, not the whole summary: the hero renders on every
    * tab and has no use for thirty reviews. */
@@ -429,6 +435,8 @@ export function TankShell({
                           specs={specs}
                           region={region}
                           isReward={meta.isReward}
+                          shopUrl={shopUrl ?? null}
+                          shopPrice={shopPrice ?? null}
                         />
                       </div>
                     </div>

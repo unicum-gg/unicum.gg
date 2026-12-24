@@ -19,6 +19,7 @@
     "partner-hits": "tsx --env-file-if-exists=../web/.env.local src/scripts/partner-hits.ts",
     "sample-servers": "tsx --env-file-if-exists=../web/.env.local src/scripts/sample-servers.ts",
     "capture-portal-events": "tsx --env-file-if-exists=../web/.env.local src/scripts/capture-portal-events.ts",
+    "capture-premium-shop": "tsx --env-file-if-exists=../web/.env.local src/scripts/capture-premium-shop.ts",
     "capture-portal-monthly": "tsx --env-file-if-exists=../web/.env.local src/scripts/capture-portal-monthly.ts",
     "check-portal-articles": "tsx --env-file-if-exists=../web/.env.local src/scripts/check-portal-articles.ts",
     "publish-portal-events": "tsx --env-file-if-exists=../web/.env.local src/scripts/publish-portal-events.ts",

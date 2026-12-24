@@ -173,6 +173,9 @@ async function startCrons(): Promise<void> {
   startPortalEventsCron();
   startPortalMonthlyCron();
 
+  const { startPremiumShopCron } = await import("@unicum.gg/core/premium-shop/cron");
+  startPremiumShopCron();
+
   const { startServerOnlineWatchdogCron } = await import(
     "@unicum.gg/core/wargaming/wot/server/watchdog"
   );
