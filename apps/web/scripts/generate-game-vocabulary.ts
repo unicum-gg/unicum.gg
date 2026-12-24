@@ -33,6 +33,7 @@ import { MECHANIC_STATES } from "@unicum.gg/wargaming/source/wot/specs/mechanic"
 import { CLAN_BOARD_LABEL } from "@unicum.gg/shared/clans/badges";
 import { SHELL_LABEL } from "@unicum.gg/shared/wot/tank-spec-fields";
 import { ACTIVITY_BUCKET_LABEL } from "@unicum.gg/shared/players/refresh-policy";
+import { CLAN_BUCKET_LABEL } from "@unicum.gg/shared/clans/refresh-policy";
 import {
   RATING_CONSENSUS_LABEL,
   RATING_HYPE_LABEL,
@@ -153,6 +154,16 @@ async function vocabularyFor(language: string): Promise<Record<string, Json>> {
 function englishLabels(): Json {
   return {
     "activity-buckets": { ...ACTIVITY_BUCKET_LABEL },
+    // The clan rotation's own buckets, beside the player ones above. They were
+    // typed straight into the generated file when that panel shipped, and this
+    // script rewrites that file whole on every run: the translations workflow
+    // runs it before the model's half, so the family was erased forty minutes
+    // after it landed, in the same commit that was supposed to translate it.
+    // Nothing fell back to English either, since the writer only ever writes
+    // what English holds, so the table rendered `clan-size-buckets.large` in
+    // all thirty-six languages. A label the catalogue serves belongs in the
+    // constant this reads, never in what it emits.
+    "clan-size-buckets": { ...CLAN_BUCKET_LABEL },
     "rating-hype": { ...RATING_HYPE_LABEL },
     "rating-consensus": { ...RATING_CONSENSUS_LABEL },
     "rating-axes": { ...TANK_RATING_AXIS_LABEL },
