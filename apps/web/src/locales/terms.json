@@ -3466,7 +3466,8 @@
     "Leave full screen": "Изход от цял екран",
     "base": "база",
     "seconds": "секунди",
-    "counting": "брой"
+    "counting": "брой",
+    "Premium Shop": "Премиум магазин"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -5873,7 +5874,8 @@
     "Leave full screen": "Opustit celou obrazovku",
     "base": "základna",
     "seconds": "sekund",
-    "counting": "počet"
+    "counting": "počet",
+    "Premium Shop": "Prémiový obchod"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7195,7 +7197,8 @@
     "Leave full screen": "Afslut fuldskærm",
     "base": "base",
     "seconds": "sekunder",
-    "counting": "optælling"
+    "counting": "optælling",
+    "Premium Shop": "Premium butik"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8510,7 +8513,8 @@
     "Leave full screen": "Vollbild verlassen",
     "base": "Basis",
     "seconds": "Sekunden",
-    "counting": "Zählung"
+    "counting": "Zählung",
+    "Premium Shop": "Premium-Laden"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9831,7 +9835,8 @@
     "Leave full screen": "Έξοδος από την πλήρη οθόνη",
     "base": "βάση",
     "seconds": "δευτερόλεπτα",
-    "counting": "καταμέτρηση"
+    "counting": "καταμέτρηση",
+    "Premium Shop": "Premium Shop"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11133,7 +11138,8 @@
     "Leave full screen": "Salir de pantalla completa",
     "base": "base",
     "seconds": "segundos",
-    "counting": "conteo"
+    "counting": "conteo",
+    "Premium Shop": "Tienda premium"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12459,7 +12465,8 @@
     "Leave full screen": "Poistu koko näytön tilasta",
     "base": "tukikohta",
     "seconds": "sekuntia",
-    "counting": "laskenta"
+    "counting": "laskenta",
+    "Premium Shop": "Premium-kauppa"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13763,7 +13770,8 @@
     "Leave full screen": "Quitter le plein écran",
     "base": "base",
     "seconds": "secondes",
-    "counting": "comptage"
+    "counting": "comptage",
+    "Premium Shop": "Boutique premium"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -16166,7 +16174,8 @@
     "Leave full screen": "Izađi iz cijelog zaslona",
     "base": "baza",
     "seconds": "sekundi",
-    "counting": "brojanje"
+    "counting": "brojanje",
+    "Premium Shop": "Premium prodavaonica"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17487,7 +17496,8 @@
     "Leave full screen": "Teljes képernyős mód elhagyása",
     "base": "bázis",
     "seconds": "másodperc",
-    "counting": "számlálás"
+    "counting": "számlálás",
+    "Premium Shop": "Prémium bolt"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18804,7 +18814,8 @@
     "Leave full screen": "Esci dalla modalità a schermo intero",
     "base": "base",
     "seconds": "secondi",
-    "counting": "conteggio"
+    "counting": "conteggio",
+    "Premium Shop": "Negozio Premium"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20128,7 +20139,8 @@
     "Leave full screen": "全画面表示を終了",
     "base": "陣地",
     "seconds": "秒",
-    "counting": "カウント"
+    "counting": "カウント",
+    "Premium Shop": "プレミアムショップ"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -22540,7 +22552,8 @@
     "Leave full screen": "전체 화면 종료",
     "base": "기지",
     "seconds": "초",
-    "counting": "집계"
+    "counting": "집계",
+    "Premium Shop": "프리미엄 상점"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23864,7 +23877,8 @@
     "Leave full screen": "Išeiti iš viso ekrano režimo",
     "base": "bazė",
     "seconds": "sekundės",
-    "counting": "skaičiavimas"
+    "counting": "skaičiavimas",
+    "Premium Shop": "Premium parduotuvė"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25175,7 +25189,8 @@
     "Leave full screen": "Iziet no pilnekrāna režīma",
     "base": "bāze",
     "seconds": "sekundes",
-    "counting": "skaits"
+    "counting": "skaits",
+    "Premium Shop": "Premium veikals"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26501,7 +26516,8 @@
     "Leave full screen": "Volledig scherm verlaten",
     "base": "basis",
     "seconds": "seconden",
-    "counting": "aantal"
+    "counting": "aantal",
+    "Premium Shop": "Premiumwinkel"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27818,7 +27834,8 @@
     "Leave full screen": "Avslutt fullskjerm",
     "base": "base",
     "seconds": "sekunder",
-    "counting": "telling"
+    "counting": "telling",
+    "Premium Shop": "Premium Shop"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29132,7 +29149,8 @@
     "Leave full screen": "Opuść pełny ekran",
     "base": "baza",
     "seconds": "sekundy",
-    "counting": "zliczanie"
+    "counting": "zliczanie",
+    "Premium Shop": "Sklep premium"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30439,7 +30457,8 @@
     "Leave full screen": "Sair da tela cheia",
     "base": "base",
     "seconds": "segundos",
-    "counting": "contagem"
+    "counting": "contagem",
+    "Premium Shop": "Loja Premium"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31747,7 +31766,8 @@
     "Leave full screen": "Ieși din ecran complet",
     "base": "bază",
     "seconds": "secunde",
-    "counting": "numărare"
+    "counting": "numărare",
+    "Premium Shop": "Magazinul Premium"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33043,7 +33063,8 @@
     "Leave full screen": "Выйти из полноэкранного режима",
     "base": "база",
     "seconds": "секунд",
-    "counting": "количество"
+    "counting": "количество",
+    "Premium Shop": "Премиум магазин"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -35451,7 +35472,8 @@
     "Leave full screen": "Izađi iz režima celog ekrana",
     "base": "baza",
     "seconds": "sekunde",
-    "counting": "brojanje"
+    "counting": "brojanje",
+    "Premium Shop": "Premijum prodavnica"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36778,7 +36800,8 @@
     "Leave full screen": "Lämna helskärmsläge",
     "base": "bas",
     "seconds": "sekunder",
-    "counting": "antal"
+    "counting": "antal",
+    "Premium Shop": "Premiumaffären"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38100,7 +38123,8 @@
     "Leave full screen": "ออกจากโหมดเต็มหน้าจอ",
     "base": "ฐาน",
     "seconds": "วินาที",
-    "counting": "การนับ"
+    "counting": "การนับ",
+    "Premium Shop": "ร้านค้าพิเศษ"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -40504,7 +40528,8 @@
     "Leave full screen": "Tam ekrandan çık",
     "base": "üs",
     "seconds": "saniye",
-    "counting": "sayım"
+    "counting": "sayım",
+    "Premium Shop": "Premium Dükkân"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41815,7 +41840,8 @@
     "Leave full screen": "Вийти з повноекранного режиму",
     "base": "база",
     "seconds": "секунд",
-    "counting": "підрахунок"
+    "counting": "підрахунок",
+    "Premium Shop": "Преміум магазин"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43115,7 +43141,8 @@
     "Leave full screen": "Thoát toàn màn hình",
     "base": "căn cứ",
     "seconds": "giây",
-    "counting": "số lượng"
+    "counting": "số lượng",
+    "Premium Shop": "Shop Premium"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44437,6 +44464,7 @@
     "Leave full screen": "退出全屏",
     "base": "基地",
     "seconds": "秒",
-    "counting": "计数"
+    "counting": "计数",
+    "Premium Shop": "特惠商城"
   }
 }
