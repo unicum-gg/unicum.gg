@@ -36,7 +36,6 @@
   "players": "Giocatori",
   "players-on-time": "Giocatori on-time",
   "players-past-their-adaptive-refresh": "Giocatori che hanno superato la scadenza prevista per l’aggiornamento adattivo, più quelli in attesa del primo snapshot. Il cron smaltisce la coda continuamente, dando la precedenza ai giocatori i cui dati non sono ancora stati acquisiti.",
-  "refresh-policy": "Politica di ricarica",
   "refresh-queues": "Coda di ricarica",
   "snapshot-backlog": "Ritardo delle istantanee",
   "snapshot-cadence-adapts-to-each": "La cadenza degli snapshot si adatta a ciascun giocatore in base a quanto è recente la sua ultima battaglia. I giocatori attivi (ultima battaglia nelle ultime 24 ore) vengono aggiornati ogni 6 ore, quelli inattivi a intervalli più lunghi, fino a 90 giorni. Il dato Puntuali conta i giocatori che abbiamo ricontrollato entro la cadenza prevista per la relativa fascia. La suddivisione seguente illustra in dettaglio i criteri.",

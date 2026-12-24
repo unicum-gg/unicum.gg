@@ -36,7 +36,6 @@
   "players": "Mga manlalaro",
   "players-on-time": "Mga manlalaro sa oras",
   "players-past-their-adaptive-refresh": "Mga manlalarong lumampas na sa target nilang adaptive refresh, pati ang mga naghihintay ng unang snapshot. Patuloy na inuubos ng cron ang pila, at inuuna ang mga manlalarong hindi pa na-fetch.",
-  "refresh-policy": "Patakaran sa pag-refresh",
   "refresh-queues": "Mga pila ng pag-refresh",
   "snapshot-backlog": "Backlog ng snapshot",
   "snapshot-cadence-adapts-to-each": "Umaangkop ang cadence ng snapshot sa bawat manlalaro batay sa kung gaano katagal mula sa huli nilang labanan. Ang mga aktibong manlalaro (huling 24 oras) ay nire-refresh bawat 6 na oras, habang ang mga dormant ay nasa mas mahahabang window hanggang 90 araw. Binibilang bilang nasa oras ang mga manlalarong na-check muli sa loob ng target cadence ng kanilang bucket. Ipinapakita nang detalyado ng breakdown sa ibaba ang policy.",

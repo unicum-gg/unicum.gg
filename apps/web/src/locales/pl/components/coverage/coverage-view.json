@@ -36,7 +36,6 @@
   "players": "Gracze",
   "players-on-time": "Gracze na czas",
   "players-past-their-adaptive-refresh": "Gracze po terminie adaptacyjnego odświeżenia oraz oczekujący na pierwszy zrzut. Zadanie cron opróżnia kolejkę bez przerwy, zaczynając od graczy, których danych jeszcze nie pobrano.",
-  "refresh-policy": "Polityka odświeżania",
   "refresh-queues": "Kolejki odświeżania",
   "snapshot-backlog": "Zaległości w zrzutach",
   "snapshot-cadence-adapts-to-each": "Częstotliwość zrzutów dostosowuje się do każdego gracza na podstawie czasu od jego ostatniej bitwy. Aktywni gracze, którzy grali w ciągu ostatnich 24 godz., są odświeżani co 6 godz., a nieaktywni w dłuższych odstępach, maksymalnie co 90 dni. Terminowość obejmuje graczy sprawdzonych ponownie zgodnie z częstotliwością przypisaną do ich przedziału. Poniższe zestawienie szczegółowo przedstawia te zasady.",

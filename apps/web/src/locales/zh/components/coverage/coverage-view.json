@@ -36,7 +36,6 @@
   "players": "玩家",
   "players-on-time": "准时玩家",
   "players-past-their-adaptive-refresh": "超过自适应刷新目标时间的玩家，以及等待首次快照的玩家。定时任务持续处理，优先处理尚未获取的玩家。",
-  "refresh-policy": "刷新政策",
   "refresh-queues": "刷新队列",
   "snapshot-backlog": "快照积压",
   "snapshot-cadence-adapts-to-each": "快照频率根据每位玩家距上次战斗的时间进行调整。活跃玩家（过去 24小时内有战斗）每 6小时刷新一次，休眠玩家使用更长的时间窗口，最长 90天。按时完成表示我们在其目标分组频率内重新检查了玩家。下方细分内容展示了具体策略。",

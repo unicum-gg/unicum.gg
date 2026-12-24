@@ -21,6 +21,29 @@ import { getCoverageStatsUncached, type CoverageScan } from "./scan";
  */
 export type CoverageStats = CoverageScan & { computedAt: Date };
 
+/**
+ * Bump this whenever {@link CoverageScan} gains, loses or renames a field.
+ *
+ * The row is a payload stored whole, so a deploy that adds a field meets rows
+ * written by the deploy before it, and the endpoint validates its own response:
+ * the stored object is missing the new key, `jsonResponse` refuses it and the
+ * page 500s on every reader until the hour runs out. Measured while adding the
+ * clan rotation's breakdown, 2026-12-24: `/coverage` answered 500 with
+ * `expected array, received undefined` at `clanRefreshPolicy`, on a row that was
+ * perfectly valid for the code that wrote it.
+ *
+ * This is the `SHAPE_VERSION` the Redis caches carry in their key
+ * (`mapcatalog:v10:`, `tankdetail:v28:`), which this one has nowhere to put: it
+ * is a Postgres row keyed on a constant, so the version lives in the payload and
+ * is compared on read. A row of another shape is treated as ABSENT rather than
+ * stale: a stale row is served and replaced behind the reader, which is exactly
+ * what must not happen to one that cannot be served at all.
+ */
+const SHAPE_VERSION = 1;
+
+/** What actually goes in the jsonb column: the scan, plus the shape it is. */
+type StoredCoverageScan = CoverageScan & { shapeVersion?: number };
+
 // How long a materialized row stands before a reader schedules its replacement.
 // An hour, which is exactly what the cache this replaces always claimed and
 // never delivered.
@@ -41,7 +64,8 @@ const REFRESH_LEASE_MS = 5 * 60 * 1000;
  */
 async function recomputeCoverageStats(region: Region): Promise<CoverageStats> {
   const table = coverageStatsByRegion[region];
-  const payload = await getCoverageStatsUncached(region);
+  const scan = await getCoverageStatsUncached(region);
+  const payload: StoredCoverageScan = { ...scan, shapeVersion: SHAPE_VERSION };
   const computedAt = new Date();
   await db
     .insert(table)
@@ -50,7 +74,7 @@ async function recomputeCoverageStats(region: Region): Promise<CoverageStats> {
       target: table.id,
       set: { payload, computedAt, refreshStartedAt: null },
     });
-  return { ...payload, computedAt };
+  return { ...scan, computedAt };
 }
 
 /**
@@ -93,10 +117,14 @@ function toDate(v: Date | string | null): Date | null {
  * for every caller.
  */
 function reviveCoverageStats(
-  stored: CoverageScan,
+  stored: StoredCoverageScan,
   computedAt: Date,
 ): CoverageStats {
-  const c = stored as CoverageScan & {
+  // The shape marker is storage bookkeeping and not part of the documented
+  // response, so it is dropped here rather than spread into it.
+  const rest = { ...stored };
+  delete rest.shapeVersion;
+  const c = rest as CoverageScan & {
     activity: {
       lastPlayerSnapshotAt: Date | string | null;
       lastClanRefreshAt: Date | string | null;
@@ -215,7 +243,11 @@ export async function getCoverageStats(region: Region): Promise<CoverageStats> {
   // Nothing materialized yet: a fresh database, or a region whose first run has
   // not landed. Whoever finds it empty pays for it once, and is the only reader
   // who ever can.
-  if (!row) {
+  // A row of another shape counts as no row at all: it predates a field this
+  // build's response carries, so serving it answers 500 rather than something
+  // merely old. Whoever first reaches it after a deploy pays one scan.
+  const stored = row?.payload as StoredCoverageScan | undefined;
+  if (!row || stored?.shapeVersion !== SHAPE_VERSION) {
     const fresh = await recomputeCoverageStats(region);
     return withLiveReadings(fresh, await readLiveReadings(region));
   }
@@ -231,9 +263,6 @@ export async function getCoverageStats(region: Region): Promise<CoverageStats> {
     }
   }
 
-  const stats = reviveCoverageStats(
-    row.payload as CoverageScan,
-    row.computedAt,
-  );
+  const stats = reviveCoverageStats(stored, row.computedAt);
   return withLiveReadings(stats, await readLiveReadings(region));
 }

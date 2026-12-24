@@ -36,7 +36,6 @@
   "players": "Hráči",
   "players-on-time": "Hráči na čas",
   "players-past-their-adaptive-refresh": "Hráči po stanoveném termínu adaptivní obnovy a hráči čekající na první snímek. Úloha cron frontu průběžně zpracovává, nejprve hráče, jejichž data ještě nebyla načtena.",
-  "refresh-policy": "Pravidla obnovení",
   "refresh-queues": "Obnovit fronty",
   "snapshot-backlog": "Zpoždění snímků",
   "snapshot-cadence-adapts-to-each": "Frekvence pořizování snímků se u každého hráče přizpůsobuje tomu, kdy odehrál poslední bitvu. Aktivní hráči s poslední bitvou během 24 h se obnovují každých 6 h, neaktivní v delších intervalech až 90 dní. Hodnota Včas započítává hráče, které jsme znovu zkontrolovali v intervalu určeném pro jejich cílovou kategorii. Podrobná pravidla zobrazuje rozpis níže.",

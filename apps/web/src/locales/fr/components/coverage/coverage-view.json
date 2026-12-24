@@ -36,7 +36,6 @@
   "players": "Joueurs",
   "players-on-time": "Joueurs à l’heure",
   "players-past-their-adaptive-refresh": "Joueurs ayant dépassé leur cible d’actualisation adaptative, plus ceux en attente de la première capture. Le cron se vide en continu, joueurs non récupérés en premier.",
-  "refresh-policy": "Politique d’actualisation",
   "refresh-queues": "Files d’attente d’actualisation",
   "snapshot-backlog": "Retard des captures",
   "snapshot-cadence-adapts-to-each": "La cadence des captures s’adapte à chaque joueur selon la récence de sa dernière bataille. Les joueurs actifs (dernières 24h) sont actualisés toutes les 6h, les dormants sur des fenêtres plus longues jusqu’à 90 jours. À l’heure comptages les joueurs que nous avons revérifiés dans la fenêtre de leur palier cible. La répartition ci-dessous détaille la politique.",

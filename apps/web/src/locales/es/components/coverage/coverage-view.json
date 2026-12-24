@@ -36,7 +36,6 @@
   "players": "Jugadores",
   "players-on-time": "Jugadores a tiempo",
   "players-past-their-adaptive-refresh": "Jugadores que han superado el objetivo de su actualización adaptativa, más los que esperan su primera instantánea. El proceso cron vacía la cola continuamente, empezando por los jugadores cuyos datos aún no se han obtenido.",
-  "refresh-policy": "Política de actualización",
   "refresh-queues": "Actualizar colas",
   "snapshot-backlog": "Pendiente de instantáneas",
   "snapshot-cadence-adapts-to-each": "La frecuencia de las instantáneas se adapta a cada jugador según lo reciente que sea su última batalla. Los jugadores activos, con una batalla en las últimas 24 h, se actualizan cada 6 h. Los inactivos se actualizan en intervalos más largos, de hasta 90 días. La cifra «A tiempo» cuenta a los jugadores que volvimos a comprobar dentro de la frecuencia objetivo de su grupo. El desglose siguiente muestra la política en detalle.",

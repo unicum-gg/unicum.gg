@@ -36,7 +36,6 @@
   "players": "Jucători",
   "players-on-time": "Jucători la timp",
   "players-past-their-adaptive-refresh": "Jucători care au depășit ținta de reîmprospătare adaptivă, precum și cei care așteaptă prima captură. Cron-ul golește coada continuu, începând cu jucătorii pentru care nu s-a făcut încă o captură.",
-  "refresh-policy": "Politica de reîmprospătare",
   "refresh-queues": "Reîmprospătează cozile",
   "snapshot-backlog": "Stoc de instantanee",
   "snapshot-cadence-adapts-to-each": "Ritmul capturilor se adaptează fiecărui jucător pe baza timpului scurs de la ultima bătălie. Jucătorii activi (în ultimele 24 de ore) sunt reîmprospătați la fiecare 6 ore, iar cei inactivi la intervale mai lungi, de până la 90 de zile. La timp înseamnă jucătorii verificați din nou în ritmul țintă al categoriei lor. Defalcarea de mai jos prezintă politica în detaliu.",

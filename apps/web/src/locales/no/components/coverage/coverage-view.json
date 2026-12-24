@@ -36,7 +36,6 @@
   "players": "Spillere",
   "players-on-time": "Spillere til rett tid",
   "players-past-their-adaptive-refresh": "Spillere som har passert målet for tilpasset oppdatering, samt de som venter på sitt første øyeblikksbilde. Cron-jobben tømmer køen kontinuerlig, med spillere som ikke er hentet først.",
-  "refresh-policy": "Gjenoppfriskningspolicy",
   "refresh-queues": "Gjenoppfriskningskøer",
   "snapshot-backlog": "Snapshot restanser",
   "snapshot-cadence-adapts-to-each": "Intervallene for øyeblikksbilder tilpasses hver spiller basert på hvor nylig deres siste kamp var. Aktive spillere (siste 24 timer) oppdateres hver 6. time, mens inaktive spillere har lengre intervaller på opptil 90 dager. Til rett tid teller spillere vi sjekket på nytt innenfor intervallet i sin målkategori. Oversikten nedenfor viser retningslinjene i detalj.",

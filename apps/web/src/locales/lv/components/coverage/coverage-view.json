@@ -36,7 +36,6 @@
   "players": "Spēlētāji",
   "players-on-time": "Spēlētāji laikā",
   "players-past-their-adaptive-refresh": "Spēlētāji, kuri pārsnieguši savu pielāgojamās atsvaidzināšanas mērķi, kā arī tie, kuri gaida pirmo momentuzņēmumu. Cron darbojas nepārtraukti, vispirms apstrādājot neiegūtos spēlētājus.",
-  "refresh-policy": "Atjaunošanas politika",
   "refresh-queues": "Atjaunošanas rindas",
   "snapshot-backlog": "Attēlu atlikums",
   "snapshot-cadence-adapts-to-each": "Momentuzņēmumu biežums tiek pielāgots katram spēlētājam, ņemot vērā laiku kopš pēdējās kaujas. Aktīvie spēlētāji (pēdējo 24 stundu laikā) tiek atsvaidzināti ik pēc 6 stundām, neaktīvie ilgākos intervālos līdz 90 dienām. Savlaicīgi apstrādāti tiek skaitīti spēlētāji, kurus atkārtoti pārbaudījām viņu mērķa intervāla laikā. Tālāk redzamais sadalījums detalizēti parāda šo politiku.",

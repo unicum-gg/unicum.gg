@@ -4549,6 +4549,18 @@ export interface components {
             recent: components["schemas"]["ratingTriplet"];
             avgWinrate: number | null;
         };
+        clanRefreshPolicyBucket: {
+            /** @enum {string} */
+            bucket: "large" | "medium" | "small" | "solo" | "empty";
+            /** @description Target refresh cadence for a clan of this size, in ms. */
+            cadenceMs: number;
+            /** @description Living clans of this size. Disbanded clans are excluded throughout, as the rotation itself excludes them. */
+            total: number;
+            /** @description Clans of this size that are NOT past their own due date. Under a tiered cadence this is the only honest health figure: a bare age says nothing, since a five-member clan is read every 96h by design. */
+            onTime: number;
+            /** @description Clans of this size we hold but have never read, queued by a roster or an id-space walk. They sort to the head of the rotation. */
+            neverRead: number;
+        };
         /** @description Inputs for a side-by-side clan comparison: each clan's profile, rated members and per-tank aggregates, plus the vehicle catalogue and WN8/WNX expected-value tables. */
         ClansCompare: {
             slots: components["schemas"]["clanCompareSlot"][];
@@ -4824,8 +4836,15 @@ export interface components {
                     fetched: number;
                 };
                 awaitingFirstSnapshot: number;
+                /** @description The clan rotation's own freshness: living clans not past their own due date, over the living clans we hold. */
+                clanFreshness: {
+                    onTime: number;
+                    tracked: number;
+                };
+                clansNeverRead: number;
             };
             refreshPolicy: components["schemas"]["refreshPolicyBucket"][];
+            clanRefreshPolicy: components["schemas"]["clanRefreshPolicyBucket"][];
             funFacts: {
                 /** Format: date-time */
                 oldestPlayerSnapshotAt: Date | null;
@@ -4906,8 +4925,15 @@ export interface components {
                     fetched: number;
                 };
                 awaitingFirstSnapshot: number;
+                /** @description The clan rotation's own freshness: living clans not past their own due date, over the living clans we hold. */
+                clanFreshness: {
+                    onTime: number;
+                    tracked: number;
+                };
+                clansNeverRead: number;
             };
             refreshPolicy: components["schemas"]["refreshPolicyBucket"][];
+            clanRefreshPolicy: components["schemas"]["clanRefreshPolicyBucket"][];
             funFacts: {
                 /** Format: date-time */
                 oldestPlayerSnapshotAt: Date | null;
@@ -8086,17 +8112,17 @@ export interface components {
                 updatedAt: Date;
             } | null;
         };
-        /** @description The best Mastery Badge this player holds on the vehicle, dated by the first snapshot carrying it. */
-        PlayerTankMasteryLanding: {
-            /** @description Mastery Badge, 1 (3rd class) to 4 (Ace Tanker). */
-            level: number;
-            /** @description Battles on the vehicle at the first snapshot carrying that badge: an upper bound on the battles it took. */
+        /** @description The highest Marks of Excellence level this player was recorded holding on the vehicle, read from the same record as the vehicle's mark holders list. */
+        PlayerTankMarkLanding: {
+            /** @description Marks of Excellence, 1 to 3. */
+            marks: number;
+            /** @description Battles on the vehicle at the first reading carrying that many marks: an upper bound on the battles it took. */
             markedBy: number;
-            /** @description A snapshot below that badge came first, so it was seen landing. When false it was already there the first time the vehicle was read, and both bounds may be far above the truth. */
+            /** @description A reading below that level came first, so the mark was seen landing. When false it was already there the first time the vehicle was read, and both bounds may be far above the truth. */
             observed: boolean;
             /**
              * Format: date-time
-             * @description The latest the badge can have been earned: the first time it was in our data. Wargaming dates no badge.
+             * @description The latest the mark can have landed: the first time it was in our data. Wargaming dates no mark. Null when nothing dates it.
              */
             markedAt: Date | null;
         };
@@ -8114,6 +8140,20 @@ export interface components {
             /** @description The game's damage rating the marks are awarded on (a mark at 65, 85 and 95). Only known for players running the unicum.gg mod, null otherwise. */
             percent: number | null;
         };
+        /** @description The best Mastery Badge this player holds on the vehicle, dated by the first snapshot carrying it. */
+        PlayerTankMasteryLanding: {
+            /** @description Mastery Badge, 1 (3rd class) to 4 (Ace Tanker). */
+            level: number;
+            /** @description Battles on the vehicle at the first snapshot carrying that badge: an upper bound on the battles it took. */
+            markedBy: number;
+            /** @description A snapshot below that badge came first, so it was seen landing. When false it was already there the first time the vehicle was read, and both bounds may be far above the truth. */
+            observed: boolean;
+            /**
+             * Format: date-time
+             * @description The latest the badge can have been earned: the first time it was in our data. Wargaming dates no badge.
+             */
+            markedAt: Date | null;
+        };
         /** @description A battle mode this player's garage has a record in. */
         PlayerTankModeOption: {
             mode: components["schemas"]["battleMode"];
@@ -8123,20 +8163,6 @@ export interface components {
             multiVehicle: boolean;
         };
         /** @description One player's record on one vehicle in one battle mode. `wn7`, `wn8` and `wnx` are null on every mode but `random`: all three are built against expected values measured on random battles, where a shorter tier-limited format and a win rate nowhere near 50% make them score a mode against a standard it was never set by. */
-        /** @description The highest Marks of Excellence level this player was recorded holding on the vehicle, read from the same record as the vehicle's mark holders list. */
-        PlayerTankMarkLanding: {
-            /** @description Marks of Excellence, 1 to 3. */
-            marks: number;
-            /** @description Battles on the vehicle at the first reading carrying that many marks: an upper bound on the battles it took. */
-            markedBy: number;
-            /** @description A reading below that level came first, so the mark was seen landing. When false it was already there the first time the vehicle was read, and both bounds may be far above the truth. */
-            observed: boolean;
-            /**
-             * Format: date-time
-             * @description The latest the mark can have landed: the first time it was in our data. Wargaming dates no mark. Null when nothing dates it.
-             */
-            markedAt: Date | null;
-        };
         PlayerTankModeRecord: {
             /**
              * @description Wargaming's own key for the battle mode. `random` is derived from the overall figures and the two other parts of them (`all` is `random` + `clan` + `company`, exactly); the rest are stored as reported.

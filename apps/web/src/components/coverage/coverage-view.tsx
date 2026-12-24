@@ -14,14 +14,12 @@ import {
 import { RelativeTime } from "@/components/relative-time";
 import APP from "@/constants/app";
 import { buildSafe, unicum } from "@/services/sdk";
-import {
-  formatCadence,
-} from "@unicum.gg/shared";
 import { Region, REGION_EMOJI, REGION_LABEL } from "@unicum.gg/wargaming";
 import { ChartMode } from "./chart-mode";
 import { CoverageAreaChart } from "./coverage-charts-lazy";
 import { CostBreakdown } from "./cost-breakdown";
 import { CoverageTabs, CoverageTab } from "./coverage-tabs";
+import { RefreshPolicyTable } from "./refresh-policy-table";
 import { StatCell } from "./stat-cell";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
@@ -185,8 +183,20 @@ export async function CoverageView({ region, locale }: { region: Region; locale:
             )}
             />
             <StatCell
+              label={tr("clans-on-time")}
+              value={formatOnTime(
+                stats.activity.clanFreshness.onTime,
+                stats.activity.clanFreshness.tracked,
+                locale,
+              )}
+            />
+            <StatCell
               label={tr("awaiting-first-snapshot")}
               value={numberFormat(locale, INT_FORMAT).format(stats.activity.awaitingFirstSnapshot)}
+            />
+            <StatCell
+              label={tr("clans-never-read")}
+              value={numberFormat(locale, INT_FORMAT).format(stats.activity.clansNeverRead)}
             />
           </div>
           <p className="text-xs text-fd-muted-foreground">
@@ -201,38 +211,40 @@ export async function CoverageView({ region, locale }: { region: Region; locale:
           <PanelTitle>{tr("refresh-policy")}</PanelTitle>
         </PanelHeader>
         <PanelContent className="p-0">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-fd-border text-xs uppercase tracking-wide text-fd-muted-foreground">
-                <th className="px-4 py-2 text-left font-medium">{tr("bucket")}</th>
-                <th className="px-4 py-2 text-right font-medium">{tr("players")}</th>
-                <th className="px-4 py-2 text-right font-medium">
-                  {tr("target-cadence")}</th>
-                <th className="px-4 py-2 text-right font-medium">{tr("on-time")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {stats.refreshPolicy.map((row) => (
-                <tr
-                  key={row.bucket}
-                  className="border-b border-fd-border last:border-b-0"
-                >
-                  <td className="px-4 py-2">
-                    {tLabel(`activity-buckets.${row.bucket}`)}
-                  </td>
-                  <td className="px-4 py-2 text-right tabular-nums">
-                    {numberFormat(locale, INT_FORMAT).format(row.total)}
-                  </td>
-                  <td className="px-4 py-2 text-right tabular-nums text-fd-muted-foreground">
-                    {formatCadence(row.cadenceMs)}
-                  </td>
-                  <td className="px-4 py-2 text-right tabular-nums">
-                    {formatOnTime(row.onTime, row.total, locale)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <RefreshPolicyTable
+            rows={stats.refreshPolicy}
+            locale={locale}
+            bucketLabel={(bucket) => tLabel(`activity-buckets.${bucket}`)}
+            headers={{
+              bucket: tr("bucket"),
+              count: tr("players"),
+              cadence: tr("target-cadence"),
+              onTime: tr("on-time"),
+            }}
+          />
+        </PanelContent>
+      </Panel>
+
+      <PanelSeparator />
+
+      <Panel>
+        <PanelHeader>
+          <PanelTitle>{tr("clan-refresh-policy")}</PanelTitle>
+        </PanelHeader>
+        <PanelContent className="p-0">
+          <RefreshPolicyTable
+            rows={stats.clanRefreshPolicy}
+            locale={locale}
+            bucketLabel={(bucket) => tLabel(`clan-size-buckets.${bucket}`)}
+            headers={{
+              bucket: tr("bucket"),
+              count: tr("clans"),
+              cadence: tr("target-cadence"),
+              onTime: tr("on-time"),
+            }}
+          />
+          <p className="border-t border-fd-border p-4 text-xs text-fd-muted-foreground">
+            {tr("clan-cadence-keyed-on-size")}</p>
         </PanelContent>
       </Panel>
 

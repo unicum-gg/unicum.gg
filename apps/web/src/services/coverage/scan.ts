@@ -1,6 +1,11 @@
 import { sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import {
+  CLAN_BUCKETS_BY_SIZE,
+  CLAN_CADENCE_MS,
+  clanDueAtSql,
+  type ClanSizeBucket,
+  clanSizeBucketSql,
   clanMembersByRegion,
   clanRecentEventsByRegion,
   clanRefreshQueueByRegion,
@@ -32,6 +37,24 @@ export type RefreshPolicyBucket = {
   neverSnapped: number;
 };
 
+/**
+ * One row of the clan rotation's own breakdown, the twin of
+ * {@link RefreshPolicyBucket} over `CLAN_CADENCE_MS`.
+ *
+ * `onTime` is the clan rotation's ONLY honest health metric: clans not past
+ * their own due date. A bare age means nothing under a tiered cadence, which is
+ * the reading error the 2026-12-13 China reversal was judged on (its oldest clan
+ * held five members, so its cadence is 96h and its 25h was healthy). Anything
+ * still reading a flat age is reading the previous design.
+ */
+export type ClanRefreshPolicyBucket = {
+  bucket: ClanSizeBucket;
+  cadenceMs: number;
+  total: number;
+  onTime: number;
+  neverRead: number;
+};
+
 export type CoverageScan = {
   region: Region;
   players: number;
@@ -58,8 +81,18 @@ export type CoverageScan = {
       fetched: number;
     };
     awaitingFirstSnapshot: number;
+    // The same reading for the clan rotation: living clans not past their own
+    // due date, over the living clans we hold. Disbanded ones are out, as the
+    // rotation itself excludes them, so an archive can never read as a backlog
+    // nothing will ever drain.
+    clanFreshness: {
+      onTime: number;
+      tracked: number;
+    };
+    clansNeverRead: number;
   };
   refreshPolicy: RefreshPolicyBucket[];
+  clanRefreshPolicy: ClanRefreshPolicyBucket[];
   funFacts: {
     oldestPlayerSnapshotAt: Date | null;
     /** Accounts that have run the mod on this region, and the battles they
@@ -145,6 +178,7 @@ export async function getCoverageStatsUncached(
     playersDiscoveredRows,
     clansDiscoveredRows,
     refreshPolicyReport,
+    clanRefreshPolicyReport,
     databaseBytes,
     tableSizeRows,
     discordServers,
@@ -314,6 +348,65 @@ export async function getCoverageStatsUncached(
         };
       }),
     db
+      .execute<{
+        bucket: ClanSizeBucket;
+        total: string;
+        on_time: string;
+        never_read: string;
+      }>(
+        // The clan rotation's own breakdown, read through the SAME generated
+        // expressions the rotation claims with (`clanDueAtSql`,
+        // `clanSizeBucketSql`), so the page and the cron cannot disagree about
+        // which bucket a roster falls in or when it next comes round. They lived
+        // in `clan-backfill-cron` while it was their only reader and moved into
+        // the shared policy for this panel.
+        //
+        // `is_disbanded = false` mirrors the rotation's own WHERE. Counting the
+        // archives would publish a backlog nothing will ever drain (770 clans,
+        // 584 of them on Europe), since a clan that has ended is never re-read.
+        //
+        // One sequential scan of a 160,000-row table, against the 2M-row player
+        // aggregate beside it, so it rides the same pass rather than earning a
+        // cache of its own.
+        sql`SELECT
+              ${clanSizeBucketSql(clansTable.membersCount)} AS bucket,
+              COUNT(*)::text AS total,
+              COUNT(*) FILTER (
+                WHERE ${clanDueAtSql(clansTable.lastRefreshedAt, clansTable.membersCount)} > NOW()
+              )::text AS on_time,
+              COUNT(*) FILTER (WHERE ${clansTable.lastRefreshedAt} IS NULL)::text AS never_read
+            FROM ${clansTable}
+            WHERE ${clansTable.isDisbanded} = false
+            GROUP BY bucket`,
+      )
+      .then((rows) => {
+        const byBucket = new Map(rows.map((r) => [r.bucket, r]));
+        // Ordered by the policy's own list rather than by whatever the GROUP BY
+        // returned, and a bucket with no clans still gets its row: an empty line
+        // at a stated cadence is a fact about the realm, where a missing one
+        // reads as a realm with no such clans.
+        const breakdown: ClanRefreshPolicyBucket[] = CLAN_BUCKETS_BY_SIZE.map(
+          ({ bucket }) => {
+            const r = byBucket.get(bucket);
+            return {
+              bucket,
+              cadenceMs: CLAN_CADENCE_MS[bucket],
+              total: r ? Number(r.total) : 0,
+              onTime: r ? Number(r.on_time) : 0,
+              neverRead: r ? Number(r.never_read) : 0,
+            };
+          },
+        );
+        return {
+          breakdown,
+          freshness: {
+            onTime: breakdown.reduce((sum, b) => sum + b.onTime, 0),
+            tracked: breakdown.reduce((sum, b) => sum + b.total, 0),
+          },
+          neverRead: breakdown.reduce((sum, b) => sum + b.neverRead, 0),
+        };
+      }),
+    db
       .execute<{ bytes: string }>(
         sql`SELECT pg_database_size(current_database())::text AS bytes`,
       )
@@ -347,8 +440,11 @@ export async function getCoverageStatsUncached(
       clansRefreshedLast24h: clansRefreshedLast24h,
       snapshotFreshness: refreshPolicyReport.freshness,
       awaitingFirstSnapshot: refreshPolicyReport.awaitingFirstSnapshot,
+      clanFreshness: clanRefreshPolicyReport.freshness,
+      clansNeverRead: clanRefreshPolicyReport.neverRead,
     },
     refreshPolicy: refreshPolicyReport.breakdown,
+    clanRefreshPolicy: clanRefreshPolicyReport.breakdown,
     funFacts: {
       oldestPlayerSnapshotAt: oldestSnapshot,
       modUsers: modUsage.users,

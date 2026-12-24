@@ -36,7 +36,6 @@
   "players": "Žaidėjai",
   "players-on-time": "Žaidėjai laiku",
   "players-past-their-adaptive-refresh": "Žaidėjai, kurių prisitaikančio atnaujinimo terminas praėjo, ir laukiantys pirmosios momentinės kopijos. Cron procesas veikia nuolat, pirmiausia apdorodamas neatsisiųstus žaidėjus.",
-  "refresh-policy": "Atnaujinimo politika",
   "refresh-queues": "Atnaujinimo eilės",
   "snapshot-backlog": "Momentinių nuotraukų delsimas",
   "snapshot-cadence-adapts-to-each": "Momentinių kopijų dažnis pritaikomas kiekvienam žaidėjui pagal laiką nuo paskutinio mūšio. Aktyvūs žaidėjai, žaidę per pastarąsias 24 val., atnaujinami kas 6 val., o neaktyvūs ilgesniais intervalais, iki 90 dienų. Laiku atnaujintais laikomi žaidėjai, kuriuos pakartotinai patikrinome pagal jų tikslinį dažnio intervalą. Toliau pateiktas išsamus šios tvarkos paaiškinimas.",

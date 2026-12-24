@@ -36,7 +36,6 @@
   "players": "Igrači",
   "players-on-time": "Igrači na vrijeme",
   "players-past-their-adaptive-refresh": "Igrači kojima je prošao cilj prilagodljivog osvježavanja, kao i oni koji čekaju prvi snimak. Cron se neprekidno prazni, prvo se obrađuju igrači bez podataka.",
-  "refresh-policy": "Politika osvježavanja",
   "refresh-queues": "Redovi osvježavanja",
   "snapshot-backlog": "Zalihe snimaka",
   "snapshot-cadence-adapts-to-each": "Ritam snimanja prilagođava se svakom igraču na osnovu vremena od njegove posljednje bitke. Aktivni igrači (u posljednja 24 sata) osvježavaju se svakih 6 sati, a neaktivni u dužim intervalima do 90 dana. Na vrijeme se računaju igrači koje smo ponovo provjerili unutar ciljanog ritma njihove grupe. Donji pregled detaljno prikazuje pravila.",

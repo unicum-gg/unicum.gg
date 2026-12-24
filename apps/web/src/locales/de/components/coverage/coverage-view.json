@@ -36,7 +36,6 @@
   "players": "Spieler",
   "players-on-time": "Spieler pünktlich",
   "players-past-their-adaptive-refresh": "Spieler, deren adaptiv festgelegter Zeitpunkt zum Aktualisieren überschritten ist, sowie alle, die auf ihren ersten Snapshot warten. Der Cronjob arbeitet die Warteschlange kontinuierlich ab, Einträge ohne bisherigen Abruf zuerst.",
-  "refresh-policy": "Aktualisierungsrichtlinie",
   "refresh-queues": "Aktualisierungswarteschlangen",
   "snapshot-backlog": "Snapshot-Rückstand",
   "snapshot-cadence-adapts-to-each": "Der Snapshot-Rhythmus wird für jeden Spieler daran angepasst, wie lange sein letztes Gefecht zurückliegt. Bei aktiven spielern (letztes Gefecht innerhalb von 24 Std.) erfolgt das Aktualisieren alle 6 Std., bei inaktiven in längeren Abständen von bis zu 90 Tagen. Als pünktlich gelten spieler, die wir innerhalb des für ihre Kategorie vorgesehenen Intervalls erneut geprüft haben. Die Aufschlüsselung unten zeigt die Regeln im Detail.",

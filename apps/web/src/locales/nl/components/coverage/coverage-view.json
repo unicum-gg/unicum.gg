@@ -36,7 +36,6 @@
   "players": "Spelers",
   "players-on-time": "Spelers op tijd",
   "players-past-their-adaptive-refresh": "Spelers bij wie het adaptieve verversingsmoment is verstreken, plus spelers die op hun eerste snapshot wachten. De crontaak verwerkt de wachtrij continu, met nog niet opgehaalde spelers eerst.",
-  "refresh-policy": "Verversbeleid",
   "refresh-queues": "Ververswachtrijen",
   "snapshot-backlog": "Snapshot achterstand",
   "snapshot-cadence-adapts-to-each": "Het snapshotinterval wordt voor elke speler aangepast op basis van hoe recent diens laatste gevecht was. Actieve spelers (afgelopen 24 u) worden elke 6 u ververst, inactieve spelers met langere intervallen tot maximaal 90 dagen. Op tijd omvat spelers die we opnieuw hebben gecontroleerd binnen het interval van hun doelcategorie. Het onderstaande overzicht toont het beleid in detail.",

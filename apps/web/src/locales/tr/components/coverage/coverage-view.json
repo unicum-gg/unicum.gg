@@ -36,7 +36,6 @@
   "players": "Oyuncular",
   "players-on-time": "Zamanında oyuncular",
   "players-past-their-adaptive-refresh": "Uyarlanabilir yenileme hedefini aşan ve ilk anlık görüntüsünü bekleyen oyuncular. Zamanlanmış görev sürekli olarak sırayı boşaltır, önce alınmamış oyuncuları işler.",
-  "refresh-policy": "Yenileme politikası",
   "refresh-queues": "Yenileme kuyrukları",
   "snapshot-backlog": "Anlık görüntü birikimi",
   "snapshot-cadence-adapts-to-each": "Anlık görüntü sıklığı, her oyuncunun son savaşının ne kadar önce olduğuna göre uyarlanır. Aktif oyuncular, son 24 saat içinde oynayanlar, her 6 saatte bir yenilenir. Etkin olmayan oyuncular daha uzun aralıklarla, 90 güne kadar yenilenir. Zamanında sayısı, hedef aralık içinde yeniden kontrol ettiğimiz oyuncuları gösterir. Aşağıdaki döküm politikayı ayrıntılı olarak gösterir.",

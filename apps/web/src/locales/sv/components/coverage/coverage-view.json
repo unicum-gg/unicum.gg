@@ -36,7 +36,6 @@
   "players": "Spelare",
   "players-on-time": "Spelare i tid",
   "players-past-their-adaptive-refresh": "Spelare vars adaptiva uppdateringstid har passerats samt de som väntar på första ögonblicksbild. Cron-jobbet bearbetar kön kontinuerligt, med spelare som ännu inte hämtats först.",
-  "refresh-policy": "Uppdateringspolicy",
   "refresh-queues": "Uppdateringsköer",
   "snapshot-backlog": "Ögonblicksbilder backlog",
   "snapshot-cadence-adapts-to-each": "Intervallet mellan ögonblicksbilder anpassas till varje spelare baserat på hur nyligen deras senaste strid ägde rum. Aktiva spelare (senaste 24 t) uppdateras var 6:e t, inaktiva enligt längre intervall på upp till 90 dagar. I tid räknar spelare som vi har kontrollerat på nytt inom målintervallet för deras kategori. Uppdelningen nedan visar policyn i detalj.",

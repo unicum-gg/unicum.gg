@@ -36,7 +36,6 @@
   "players": "Pelaajat",
   "players-on-time": "Pelaajat ajoissa",
   "players-past-their-adaptive-refresh": "Pelaajat, joiden mukautuva päivitystavoite on ohitettu, sekä ensimmäistä tilannekuvaa odottavat. Cron tyhjentää jonon jatkuvasti, hakemattomat pelaajat ensin.",
-  "refresh-policy": "Päivityskäytäntö",
   "refresh-queues": "Päivitä jonot",
   "snapshot-backlog": "Kuvauksen taakka",
   "snapshot-cadence-adapts-to-each": "Tilannekuvien aikataulu mukautuu jokaiseen pelaajaan heidän viimeisimmän taistelunsa ajankohdan perusteella. Aktiiviset pelaajat (viimeiset 24 tuntia) päivitetään 6 tunnin välein, passiiviset pidemmillä jaksoilla, enintään 90 päivän välein. Ajantasaisiksi lasketaan pelaajat, jotka tarkistimme uudelleen oman tavoitejaksonsa mukaisesti. Alla oleva erittely näyttää käytännön yksityiskohtaisesti.",

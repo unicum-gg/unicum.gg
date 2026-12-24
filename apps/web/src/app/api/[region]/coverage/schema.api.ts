@@ -52,6 +52,27 @@ const refreshPolicyBucket = z.object({
   neverSnapped: z.number(),
 });
 
+const clanRefreshPolicyBucket = z.object({
+  // Inline literals: the generator cannot read an imported enum. Locked to
+  // `ClanSizeBucket` in `@unicum.gg/shared/clans/refresh-policy`.
+  bucket: z.enum(["large", "medium", "small", "solo", "empty"]),
+  cadenceMs: z.number().meta({
+    description: "Target refresh cadence for a clan of this size, in ms.",
+  }),
+  total: z.number().meta({
+    description:
+      "Living clans of this size. Disbanded clans are excluded throughout, as the rotation itself excludes them.",
+  }),
+  onTime: z.number().meta({
+    description:
+      "Clans of this size that are NOT past their own due date. Under a tiered cadence this is the only honest health figure: a bare age says nothing, since a five-member clan is read every 96h by design.",
+  }),
+  neverRead: z.number().meta({
+    description:
+      "Clans of this size we hold but have never read, queued by a roster or an id-space walk. They sort to the head of the rotation.",
+  }),
+});
+
 /** Response of `GET /{region}/coverage`: how much of the region the tracker
  * covers, refresh-policy health, 30-day trends and infrastructure facts. */
 export const CoverageResponse = z
@@ -85,8 +106,19 @@ export const CoverageResponse = z
         fetched: z.number(),
       }),
       awaitingFirstSnapshot: z.number(),
+      clanFreshness: z
+        .object({
+          onTime: z.number(),
+          tracked: z.number(),
+        })
+        .meta({
+          description:
+            "The clan rotation's own freshness: living clans not past their own due date, over the living clans we hold.",
+        }),
+      clansNeverRead: z.number(),
     }),
     refreshPolicy: z.array(refreshPolicyBucket),
+    clanRefreshPolicy: z.array(clanRefreshPolicyBucket),
     funFacts: z.object({
       oldestPlayerSnapshotAt: z.coerce.date().nullable(),
       modUsers: z.number().meta({

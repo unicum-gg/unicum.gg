@@ -36,7 +36,6 @@
   "players": "Jogadores",
   "players-on-time": "Jogadores pontuais",
   "players-past-their-adaptive-refresh": "Jogadores que ultrapassaram o prazo da atualização adaptativa, além dos que aguardam o primeiro instantâneo. O processo cron esvazia a fila continuamente, começando pelos jogadores ainda não consultados.",
-  "refresh-policy": "Política de atualização",
   "refresh-queues": "Atualizar filas",
   "snapshot-backlog": "Acúmulo de captura",
   "snapshot-cadence-adapts-to-each": "A cadência dos instantâneos adapta-se a cada jogador com base no tempo decorrido desde a sua última batalha. Os jogadores ativos (nas últimas 24 h) são atualizados a cada 6 h, enquanto os inativos seguem intervalos mais longos, até 90 dias. A contagem dentro do prazo inclui os jogadores que voltámos a verificar dentro da cadência definida para a respetiva categoria. O quadro abaixo apresenta a política em detalhe.",

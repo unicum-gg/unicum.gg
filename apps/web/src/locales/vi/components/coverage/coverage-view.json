@@ -36,7 +36,6 @@
   "players": "Người chơi",
   "players-on-time": "Người chơi đúng giờ",
   "players-past-their-adaptive-refresh": "Người chơi đã quá thời điểm làm mới thích ứng cùng những người đang chờ ảnh chụp nhanh đầu tiên. Tác vụ định kỳ liên tục xử lý, ưu tiên người chơi chưa được truy xuất.",
-  "refresh-policy": "Chính sách cập nhật",
   "refresh-queues": "Hàng chờ cập nhật",
   "snapshot-backlog": "Tồn đọng bức ảnh",
   "snapshot-cadence-adapts-to-each": "Nhịp ảnh chụp nhanh thích ứng với từng người chơi dựa trên thời điểm trận đấu gần nhất của họ. Người chơi đang hoạt động (trong 24 giờ qua) được làm mới mỗi 6 giờ, người chơi không hoạt động theo các khoảng thời gian dài hơn, tối đa 90 ngày. Đúng hạn tính những người chơi được chúng tôi kiểm tra lại trong nhịp mục tiêu của nhóm tương ứng. Phần phân tích bên dưới trình bày chi tiết chính sách.",

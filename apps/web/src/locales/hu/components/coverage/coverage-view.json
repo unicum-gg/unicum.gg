@@ -36,7 +36,6 @@
   "players": "Játékosok",
   "players-on-time": "Időben lévő játékosok",
   "players-past-their-adaptive-refresh": "Az adaptív frissítési határidőt túllépő játékosok, valamint az első pillanatképre várók. A cron-feladat folyamatosan dolgozza fel a várólistát, elsőként a még le nem kérdezett játékosokat.",
-  "refresh-policy": "Frissítési politika",
   "refresh-queues": "Frissítési sorok",
   "snapshot-backlog": "Pillanatkép hátralék",
   "snapshot-cadence-adapts-to-each": "A pillanatképek készítési üteme játékosonként az utolsó csatájuk óta eltelt időhöz igazodik. Az aktív játékosoknál (csata az elmúlt 24 ó során) 6 ó időközönként történik frissítés, az inaktívaknál hosszabb időközönként, akár 90 naponta. Az „időben” mutató azokat a játékosokat számolja, akiket a célkategóriájuk ütemezésén belül újra ellenőriztünk. Az alábbi bontás részletesen bemutatja a szabályrendszert.",
