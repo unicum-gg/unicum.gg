@@ -240,34 +240,89 @@ jobs:
           echo "${{ env.IMAGE }}:latest" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
-      # Telling Coolify to pull, which is what makes building here worth
-      # anything. Until 2026-11-11 this workflow published an image and nothing
-      # deployed it: the host rebuilt the same commit itself with Railpack, on
-      # the same twelve cores that serve the site.
-      #
-      # What that cost, measured that evening: a host build holds about 1.4
-      # cores for 14 to 25 minutes, and with the queue it ran most of the
-      # afternoon. The origin needs ~0.5s to render a page when the machine is
-      # calm and a Cloudflare miss was answering in 4.2 to 4.6 seconds, against
-      # 70ms on a hit. The deploy is a `docker compose pull` now.
-      #
-      # It runs after the push because Coolify can only fetch an image that
-      # exists, and Coolify re-reads the tag on every deployment of a prebuilt
-      # image, so `latest` is the commit this job has just published rather
-      # than whatever the host happens to hold. The immutable `:<sha>` tag
-      # beside it is what a rollback names.
-      #
-      # Coolify's own git webhook is OFF on this application, and it has to
-      # stay off. Left on, a push starts a deploy within seconds and pulls the
-      # image of the commit BEFORE it, ten minutes before this job has one to
-      # offer, and the site would run one commit behind for good.
-      #
-      # The instance URL and the application id are secrets for the reason
-      # CI_TUNNEL_HOST is one: this repository is public, and neither the
-      # control plane's address nor the handle that deploys the site is
-      # something to publish ourselves.
+  # Telling Coolify to pull, which is what makes building here worth
+  # anything. Until 2026-11-11 this workflow published an image and nothing
+  # deployed it: the host rebuilt the same commit itself with Railpack, on
+  # the same twelve cores that serve the site.
+  #
+  # What that cost, measured that evening: a host build holds about 1.4
+  # cores for 14 to 25 minutes, and with the queue it ran most of the
+  # afternoon. The origin needs ~0.5s to render a page when the machine is
+  # calm and a Cloudflare miss was answering in 4.2 to 4.6 seconds, against
+  # 70ms on a hit. The deploy is a `docker compose pull` now.
+  #
+  # It runs after the push because Coolify can only fetch an image that
+  # exists, and Coolify re-reads the tag on every deployment of a prebuilt
+  # image, so `latest` is the commit this job has just published rather
+  # than whatever the host happens to hold. The immutable `:<sha>` tag
+  # beside it is what a rollback names.
+  #
+  # Coolify's own git webhook is OFF on this application, and it has to
+  # stay off. Left on, a push starts a deploy within seconds and pulls the
+  # image of the commit BEFORE it, ten minutes before this job has one to
+  # offer, and the site would run one commit behind for good.
+  #
+  # The instance URL and the application id are secrets for the reason
+  # CI_TUNNEL_HOST is one: this repository is public, and neither the
+  # control plane's address nor the handle that deploys the site is
+  # something to publish ourselves.
+  #
+  # A job of its own rather than a step of the build, and that split is the
+  # whole point: the build publishes an image, where this is the only thing
+  # that moves production, and for months the two were one green tick named
+  # `build`. It said nothing about whether the site had the commit, and the
+  # Environments tab answered with a deployment from 2026-06-03, the last one
+  # anything recorded before the move to Coolify.
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # What writes the deployment and its statuses, so the commit carries
+      # "Deployed to production" and the Environments tab stays honest.
+      deployments: write
+    # The call below waits twenty minutes on a pull and a rolling update that
+    # take about one. Five more so the job's own ceiling is never what cuts
+    # that wait short, which would report a wedged deploy as a timeout here.
+    timeout-minutes: 25
+
+    steps:
+      # Opened before Coolify is called rather than recorded after it answers,
+      # so the commit says "deploying" while it is, which is the state nothing
+      # published until now. `required_contexts` is empty and `auto_merge` off
+      # on purpose: left at their defaults, GitHub holds the deployment until
+      # every check on the sha has passed, and this one is started BY a check,
+      # so it would wait on itself.
+      - name: Open the deployment
+        id: open
+        # Bookkeeping must never be what stops a release. If the deployments
+        # API is down, or the token loses the scope, the worst this may cost is
+        # the record: the step below still runs and production still gets the
+        # commit, and `Record the outcome` skips itself on the empty id.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          id=$(jq -n --arg ref "$GITHUB_SHA" '{
+              ref: $ref,
+              environment: "production",
+              production_environment: true,
+              description: "web",
+              auto_merge: false,
+              required_contexts: []
+            }' | gh api "repos/$GITHUB_REPOSITORY/deployments" --input - --jq '.id')
+
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" \
+            -f state=in_progress \
+            -f description="Pulling the image" \
+            -f environment_url=https://unicum.gg --silent
+
       - name: Deploy
-        if: github.ref == 'refs/heads/main'
+        id: coolify
         env:
           COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
           COOLIFY_APP_UUID: ${{ secrets.COOLIFY_APP_UUID }}
@@ -321,3 +376,28 @@ jobs:
 
           echo "deployment still '$status' after 20 minutes"
           exit 1
+
+      # `always()`, because the state this has to publish most is the one where
+      # the step above failed: a deployment left open reads as still running for
+      # ever, which is the silence this job exists to end. Guarded on the id so
+      # a failure to OPEN the deployment does not fail the job a second time
+      # trying to close one that was never created.
+      - name: Record the outcome
+        if: always() && steps.open.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.coolify.outcome }}
+          DEPLOYMENT: ${{ steps.open.outputs.id }}
+        run: |
+          set -euo pipefail
+
+          # `failure` rather than `error`: a deployment that did not land is the
+          # ordinary bad outcome rather than a broken pipeline, and it is what
+          # the Environments tab reads back as "Failed". A skipped step (the
+          # deploy never ran) lands here too, which is correct.
+          state=failure
+          if [ "$OUTCOME" = "success" ]; then state=success; fi
+
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$DEPLOYMENT/statuses" \
+            -f state="$state" \
+            -f environment_url=https://unicum.gg --silent
