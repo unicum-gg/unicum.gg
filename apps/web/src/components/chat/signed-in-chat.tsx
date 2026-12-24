@@ -2,6 +2,7 @@
 
 import { WarningIcon } from "@phosphor-icons/react";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { toast } from "sonner";
 import useSWR from "swr";
 import { ChatModelChoice } from "@unicum.gg/shared";
 import { Button } from "@/components/ui/button";
@@ -21,11 +22,14 @@ import {
 import { useRegion } from "@/hooks/use-region";
 import { useTranslation } from "@/hooks/use-translation";
 import { splitLocale } from "@/lib/translations";
+import { CHECKOUT_RETURN_PARAMS, trackCheckoutReturn } from "@/services/analytics/checkout";
+import { ChatQuota } from "@/services/analytics/events";
 import type { ChatUIMessage } from "@/services/chat/answer";
 import { ChatComposer, FREE_CHOICE, FreeLock, type ChatChoice } from "./composer";
 import { ChatConversation } from "./conversation";
 import { ChatConversationList } from "./conversation-list";
 import { ChatDisclaimer, ChatShell } from "./shell";
+import { reportChatQuota } from "./quota-analytics";
 import { ChatConversationSkeleton } from "./skeleton";
 import { ChatUsageBar } from "./usage-bar";
 
@@ -152,6 +156,29 @@ export function SignedInChat({
   };
 
   const loading = requested !== null && requested !== draftId && !stored.data && !stored.error;
+
+  // A reader whose free model is locked has met the moment a pack is offered,
+  // whether a refusal brought them here or they opened the chat already locked.
+  useEffect(() => {
+    if (freeLock === FreeLock.Day) reportChatQuota(ChatQuota.Daily);
+    if (freeLock === FreeLock.Month) reportChatQuota(ChatQuota.Monthly);
+  }, [freeLock]);
+
+  // Back from Stripe after a chat pack: report it, thank or reassure, and
+  // drop the parameters so a reload neither reports nor toasts it twice.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const status = url.searchParams.get("status");
+    if (!status) return;
+    trackCheckoutReturn(url.searchParams);
+    if (status === "success") toast.success(t("pack-thanks"));
+    if (status === "canceled") toast(t("pack-canceled"));
+    for (const key of CHECKOUT_RETURN_PARAMS) url.searchParams.delete(key);
+    window.history.replaceState(null, "", url.pathname + url.search);
+    // Once, on arrival: re-running on a new `t` would toast a redirect that
+    // already happened.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Remembered for the next visit: see `ChatPending`.
   useEffect(() => {

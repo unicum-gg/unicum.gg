@@ -24,6 +24,9 @@ import { Spinner } from "@/components/ui/spinner";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
+import { track } from "@/services/analytics";
+import { CHECKOUT_CURRENCY } from "@/services/analytics/checkout";
+import { AnalyticsEvent } from "@/services/analytics/events";
 
 /**
  * Buy chat usage once. A pack is a one-off support payment: it shows on the
@@ -52,6 +55,11 @@ export function ChatPackDialog({ children }: { children: ReactNode }) {
       });
       const json = (await res.json()) as { url?: string };
       if (!res.ok || !json.url) throw new Error("checkout");
+      track(AnalyticsEvent.BeginCheckout, {
+        mode: SupportMode.ChatPack,
+        value: eur,
+        currency: CHECKOUT_CURRENCY,
+      });
       window.location.href = json.url;
     } catch {
       setError(true);
@@ -60,7 +68,7 @@ export function ChatPackDialog({ children }: { children: ReactNode }) {
   };
 
   return (
-    <Dialog>
+    <Dialog onOpenChange={(open) => open && track(AnalyticsEvent.ChatPackOpen, {})}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>

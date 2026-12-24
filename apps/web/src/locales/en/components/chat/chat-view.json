@@ -5,5 +5,7 @@
   "start-new": "Start a new conversation",
   "free-logged": "The free model answering right now keeps what it is sent. Do not write anything personal.",
   "guest-sign-in-title": "Sign in to get the answer",
-  "guest-sign-in-body": "The assistant is free with a Wargaming account. Your question is kept and sent as soon as you are back."
+  "guest-sign-in-body": "The assistant is free with a Wargaming account. Your question is kept and sent as soon as you are back.",
+  "pack-thanks": "Thank you! Your pack is being added to your usage, it shows up in a few seconds.",
+  "pack-canceled": "Checkout canceled, nothing was charged."
 }

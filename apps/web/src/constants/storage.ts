@@ -27,6 +27,13 @@ const STORAGE = {
     // had: lets the page draw the signed-in layout while the session is still
     // being read, instead of flashing the signed-out one.
     CHAT_SIGNED_IN: "unicum.chat-signed-in",
+    // Where the reader first came from (source, medium, campaign, landing
+    // page), written once on the first visit and attached to the conversion
+    // events. See `services/analytics/attribution`.
+    ANALYTICS_ATTRIBUTION: "unicum.analytics-attribution",
+    // The id of the last account whose sign-up was reported, so a reload in
+    // the minutes after creating an account does not report it twice.
+    ANALYTICS_SIGN_UP_REPORTED: "unicum.analytics-sign-up-reported",
   },
   // BroadcastChannel names. Same `unicum.*` namespace as the rest: a channel
   // name is shared with every other script on the origin exactly like a storage

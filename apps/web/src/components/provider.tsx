@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, type ReactNode } from "react";
 import { SWRConfig } from "swr";
 import { CookieConsent } from "@/components/cookie-consent";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AnalyticsTracker } from "@/components/analytics/tracker";
 import Script from "@/components/script";
 import { CookieConsentProvider } from "@/contexts/cookie-consent";
 import STORAGE from "@/constants/storage";
@@ -141,6 +142,7 @@ export function Provider({
               {children}
               {askCookieConsent && <CookieConsent />}
               <Script />
+              <AnalyticsTracker />
             </CookieConsentProvider>
           </RootProvider>
         </TooltipProvider>

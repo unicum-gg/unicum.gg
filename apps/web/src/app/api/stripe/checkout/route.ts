@@ -66,8 +66,11 @@ export async function POST(request: Request): Promise<Response> {
     name: session.user.name,
     amountCents,
     mode,
-    successUrl: `${base}/${back}?status=success&support=${mode}`,
-    cancelUrl: `${base}/${back}?status=canceled`,
+    // The amount and Stripe's own session id (a template Stripe fills in) ride
+    // back so the page can report the purchase to analytics with its value,
+    // and with an id that dedupes it (`services/analytics/checkout`).
+    successUrl: `${base}/${back}?status=success&support=${mode}&amount=${amountCents}&session_id={CHECKOUT_SESSION_ID}`,
+    cancelUrl: `${base}/${back}?status=canceled&support=${mode}`,
   });
 
   return NextResponse.json({ url });

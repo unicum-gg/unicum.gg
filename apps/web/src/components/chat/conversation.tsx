@@ -13,11 +13,13 @@ import {
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
+import { ChatQuota } from "@/services/analytics/events";
 import type { ChatUIMessage } from "@/services/chat/answer";
 import { ChatComposer, type ChatChoice, type FreeLock } from "./composer";
 import { ChatMessage, ChatThinking, questionOf } from "./message";
 import { AnswerActions, QuestionActions, QuestionEditor } from "./message-actions";
 import { useChatExamples } from "./examples";
+import { reportChatQuota } from "./quota-analytics";
 import { NeedsWebCard } from "./needs-web";
 import { ChatStage, ChatSuggestions } from "./shell";
 
@@ -42,6 +44,13 @@ const ERROR_KEYS: Record<KnownError | "generic", string> = {
   unavailable: "error-unavailable",
   not_logged_in: "error-not-logged-in",
   generic: "error-generic",
+};
+
+/** The refusals that are a limit reached, each as the quota analytics reports. */
+const QUOTA_OF: Partial<Record<KnownError, ChatQuota>> = {
+  quota_daily: ChatQuota.Daily,
+  quota_exhausted: ChatQuota.Monthly,
+  insufficient_credit: ChatQuota.Credit,
 };
 
 function errorCode(error: Error | undefined): KnownError | "generic" | null {
@@ -167,6 +176,13 @@ export function ChatConversation({
   }, [autoSend]);
 
   const code = errorCode(error);
+  // Once per refusal: a new error object is a new question refused. This is
+  // the moment a pack is worth offering, so it is the one counted.
+  useEffect(() => {
+    const refused = errorCode(error);
+    const quota = refused && refused !== "generic" ? QUOTA_OF[refused] : undefined;
+    if (quota) reportChatQuota(quota);
+  }, [error]);
   const waiting =
     status === "submitted" || (status === "streaming" && messages.at(-1)?.role === "user");
   const examples = useChatExamples();

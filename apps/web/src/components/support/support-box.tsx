@@ -15,6 +15,9 @@ import { useMoney } from "@/hooks/use-money";
 import { useRouter } from "@/hooks/use-router";
 import { useTranslation } from "@/hooks/use-translation";
 import { useSession } from "@/lib/auth-client";
+import { track } from "@/services/analytics";
+import { CHECKOUT_CURRENCY, trackCheckoutReturn } from "@/services/analytics/checkout";
+import { AnalyticsEvent } from "@/services/analytics/events";
 import { ClanSupportSwitch, type SupportBoxClan } from "./clan-switch";
 import { PaymentMarks } from "./payment-marks";
 import { SupportForm } from "./support-form";
@@ -90,6 +93,7 @@ export function SupportBox() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const s = params.get("status");
+    trackCheckoutReturn(params);
     if (s === "success")
       toast.success(
         params.get("support") === SupportMode.OneOff
@@ -117,7 +121,14 @@ export function SupportBox() {
         amountCents,
         mode,
       });
-      if (typeof url === "string") window.location.href = url;
+      if (typeof url === "string") {
+        track(AnalyticsEvent.BeginCheckout, {
+          mode,
+          value: amountCents / 100,
+          currency: CHECKOUT_CURRENCY,
+        });
+        window.location.href = url;
+      }
     } catch (err) {
       // The endpoint refuses a second monthly pledge, which a reader can reach
       // honestly: right after a successful checkout the webhook may not have
@@ -136,7 +147,14 @@ export function SupportBox() {
     setBusy(true);
     try {
       const { url } = await postJson("/api/stripe/portal");
-      if (typeof url === "string") window.location.href = url;
+      if (typeof url === "string") {
+        track(AnalyticsEvent.BeginCheckout, {
+          mode,
+          value: amountCents / 100,
+          currency: CHECKOUT_CURRENCY,
+        });
+        window.location.href = url;
+      }
     } catch {
       toast.error(t("could-not-open-the-billing-portal"));
     } finally {
