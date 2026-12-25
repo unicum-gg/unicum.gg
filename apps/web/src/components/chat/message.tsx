@@ -2,7 +2,18 @@
 
 import { UserIcon } from "@phosphor-icons/react";
 import { type SourceUrlUIPart, getToolName, isToolUIPart } from "ai";
-import { CHAT_ASK_TOOL, CHAT_SILENT_TOOLS, type ChatQuestion, chatAnswerText, parseChatQuestion, splitChatSuggestions } from "@unicum.gg/shared";
+import {
+  CHAT_ASK_TOOL,
+  CHAT_OFFER_TOOL,
+  CHAT_SILENT_TOOLS,
+  type ChatOffer,
+  type ChatOfferCall,
+  type ChatQuestion,
+  chatAnswerText,
+  parseChatOffer,
+  parseChatQuestion,
+  splitChatSuggestions,
+} from "@unicum.gg/shared";
 import type { ReactNode } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import APP from "@/constants/app";
@@ -11,6 +22,7 @@ import { PlayerName } from "@/components/entity/player-name";
 import { useReaderIdentity } from "@/hooks/use-reader-identity";
 import type { ChatUIMessage } from "@/services/chat/answer";
 import { ChatMarkdown } from "./markdown";
+import { ChatOfferCard } from "./offer";
 import { ChatQuestionCard } from "./question";
 import { ChatSources } from "./sources";
 
@@ -74,6 +86,17 @@ export function askedQuestionOf(message: ChatUIMessage): ChatQuestion | null {
   return null;
 }
 
+/** The products an answer offered, each once, in the order offered. */
+export function offersOf(message: ChatUIMessage): ChatOfferCall[] {
+  const offers = new Map<ChatOffer, ChatOfferCall>();
+  for (const part of message.parts) {
+    if (!isToolUIPart(part) || getToolName(part) !== CHAT_OFFER_TOOL) continue;
+    const offer = parseChatOffer(part.input);
+    if (offer && !offers.has(offer.product)) offers.set(offer.product, offer);
+  }
+  return [...offers.values()];
+}
+
 /** A question's text. */
 export function questionOf(message: ChatUIMessage): string {
   return message.parts.map((p) => (p.type === "text" ? p.text : "")).join("\n");
@@ -117,6 +140,7 @@ export function ChatMessage({
   // reads nothing: neither is a source.
   const tools = calls.filter((p) => !CHAT_SILENT_TOOLS.includes(getToolName(p)));
   const asked = askedQuestionOf(message);
+  const offers = offersOf(message);
   const body = splitChatSuggestions(chatAnswerText(message.parts)).body;
   // While this answer is being written, something always moves: a source
   // still being read spins on its own receipt; once they are all read and
@@ -135,6 +159,7 @@ export function ChatMessage({
       {live && !reading && !body && !asked && <ThinkingLine />}
       {asked && <ChatQuestionCard question={asked} answered={answered} onAnswer={live ? undefined : onAnswer} />}
       {!live && !body && !asked && <NoAnswerLine />}
+      {!live && offers.map((offer) => <ChatOfferCard key={offer.product} offer={offer} />)}
       {!live && extra}
       {!live && actions}
     </ChatTurn>

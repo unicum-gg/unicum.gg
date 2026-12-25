@@ -11,6 +11,7 @@
 
 export * from "./ask";
 export * from "./models";
+export * from "./offer";
 export * from "./suggestions";
 export * from "./tools";
 export * from "./web";

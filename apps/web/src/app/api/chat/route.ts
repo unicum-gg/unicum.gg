@@ -5,6 +5,7 @@ import {
   CHAT_MODEL_SPECS,
   CHAT_SUPPORTER_MODELS,
   ChatModelChoice,
+  ChatOffer,
   ChatTier,
   isChatModelChoice,
 } from "@unicum.gg/shared";
@@ -17,6 +18,7 @@ import {
   truncateConversation,
 } from "@unicum.gg/core/chat/conversations";
 import { chatCreditBalance } from "@unicum.gg/core/chat/credits";
+import { chatOffersFor } from "@unicum.gg/core/chat/offers";
 import { resolveChatModel } from "@unicum.gg/core/chat/models";
 import { BillingMeter } from "@unicum.gg/core/chat/provider";
 import { acquireChatLock, freeQuota, freeQuotaLeft, releaseChatLock } from "@unicum.gg/core/chat/usage";
@@ -29,6 +31,8 @@ import {
   toModelMessages,
   trimHistory,
 } from "@/services/chat/answer";
+import { offeredIn } from "@/services/chat/offer";
+import { getModVersions, publishedMods } from "@/services/mod/versions";
 import { chatSystemPrompt } from "@/services/chat/prompt";
 import { chatTools } from "@/services/chat/tools";
 
@@ -134,7 +138,16 @@ export async function POST(request: Request): Promise<Response> {
       now: new Date(),
       web,
     });
-    const { tools, active, repair } = chatTools(locale, { web, cookie: request.headers.get("cookie") });
+    // Read against the whole stored conversation rather than the trimmed
+    // history, so an offer made long ago is still not made again.
+    const offered = offeredIn((stored?.messages ?? []) as ChatUIMessage[]);
+    const offers = (await chatOffersFor(userId).catch(() => [])).filter((o) => !offered.has(o));
+    const mods = offers.includes(ChatOffer.Mods)
+      ? await getModVersions()
+          .then((versions) => publishedMods(versions).map((mod) => mod.key))
+          .catch(() => [])
+      : [];
+    const { tools, active, repair } = chatTools(locale, { web, cookie: request.headers.get("cookie"), offers, mods });
 
     let creditMicros = 0;
     if (tier === ChatTier.Supporter) {

@@ -1,4 +1,5 @@
 import { CHAT_ASK_TOOL } from "./ask";
+import { CHAT_OFFER_TOOL } from "./offer";
 
 /** The tool an answer calls to switch on API tools beyond the ones it starts
  * with: the chat declares every endpoint, but sends the schemas of a core set

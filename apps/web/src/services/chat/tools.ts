@@ -1,10 +1,13 @@
 import { jsonSchema, tool, type ToolCallRepairFunction, type ToolSet } from "ai";
+import type { ChatOffer } from "@unicum.gg/shared";
 import type { Locale } from "@/lib/translations";
 import { chatWebTools } from "@unicum.gg/core/chat/web";
 import { markdownPath } from "@/lib/markdown-url";
 import { ALL_TOOL_DEFS, buildApiPath } from "@/services/mcp/tools";
 import { askTools } from "./ask";
 import { toolLoader } from "./loader";
+import type { ModKey } from "@/services/mod/catalog";
+import { offerTools } from "./offer";
 import { shapeToolOutput } from "./shape";
 import { siteIndex } from "./site-index";
 import { ndjsonAsArray, readSseSnapshot } from "./stream-read";
@@ -198,7 +201,15 @@ export type ChatToolbox = {
  */
 export function chatTools(
   locale: Locale,
-  opts: { web: boolean; /** The reader's cookie header, for `SESSION_PATH`. */ cookie: string | null },
+  opts: {
+    web: boolean;
+    /** The reader's cookie header, for `SESSION_PATH`. */
+    cookie: string | null;
+    /** The products the reader may still be offered (`offerTools`). */
+    offers?: readonly ChatOffer[];
+    /** The mods `/mods` offers right now, which a mods card may name. */
+    mods?: readonly ModKey[];
+  },
 ): ChatToolbox {
   const tools: ToolSet = {};
   const core: string[] = [];
@@ -219,7 +230,7 @@ export function chatTools(
   // `core` is read when the model calls `load_tools`, by which point the
   // site, ask and loader tools below have joined it.
   const loader = toolLoader(catalogue, core);
-  const own: ToolSet = { ...siteTools(once), ...askTools(), ...loader.tools };
+  const own: ToolSet = { ...siteTools(once), ...askTools(), ...offerTools(opts.offers ?? [], opts.mods), ...loader.tools };
   // Claude's own web tools, run by its provider: only on the paid models,
   // whose usage pays for each search.
   if (opts.web) Object.assign(own, chatWebTools());

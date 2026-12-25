@@ -14,12 +14,14 @@ import {
 } from "ai";
 import {
   CHAT_ASK_TOOL,
+  CHAT_OFFER_TOOL,
   ChatModel,
   type ChatModelChoice,
   ChatTier,
   CHAT_WEB_SEARCH_TOOL,
   CHAT_WEB_TOOLS,
   chatAnswerText,
+  parseChatOffer,
   parseChatQuestion,
   splitChatSuggestions,
   stripChatMarkup,
@@ -364,7 +366,13 @@ function loggedAnswer(answer: ChatUIMessage): string {
     .map((p) => parseChatQuestion(p.input))
     .filter((q) => q !== null)
     .map((q) => `❓ ${q.question}\n${q.options.map((o) => `- ${o}`).join("\n")}`);
-  return [text, ...asked].filter(Boolean).join("\n\n");
+  const offered = answer.parts
+    .filter(isToolUIPart)
+    .filter((p) => getToolName(p) === CHAT_OFFER_TOOL)
+    .map((p) => parseChatOffer(p.input))
+    .filter((o) => o !== null)
+    .map((o) => `🎁 Card offered: ${o.product}${o.mod ? ` (${o.mod})` : ""}`);
+  return [text, ...asked, ...offered].filter(Boolean).join("\n\n");
 }
 
 /** Post the exchange to the private log once its cost is known. */
