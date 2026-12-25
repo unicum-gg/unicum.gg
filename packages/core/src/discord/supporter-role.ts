@@ -6,6 +6,7 @@ import {
   SupporterTier,
   supporterMonths,
   supporterTier,
+  SUPPORTER_STATUSES,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { assignGuildRole, removeGuildRole } from "./index";
@@ -15,7 +16,6 @@ import { assignGuildRole, removeGuildRole } from "./index";
 // reads that link and grants/revokes the supporter roles via the bot — it never
 // keeps a second copy of the Discord id.
 const DISCORD_PROVIDER = "discord";
-const ACTIVE_STATUSES = ["active", "trialing"] as const;
 
 type MetalTier = Exclude<SupporterTier, SupporterTier.Base>;
 const METAL_TIERS: MetalTier[] = [
@@ -98,7 +98,7 @@ async function owedTier(
       and(
         eq(account.providerId, DISCORD_PROVIDER),
         eq(account.accountId, discordUserId),
-        inArray(subscription.status, [...ACTIVE_STATUSES]),
+        inArray(subscription.status, [...SUPPORTER_STATUSES]),
         exceptUserId ? ne(account.userId, exceptUserId) : undefined,
       ),
     );

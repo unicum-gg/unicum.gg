@@ -4,6 +4,7 @@ import {
   account,
   subscription,
   supportProfile,
+  SUPPORTER_STATUSES,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import type { Region } from "@unicum.gg/wargaming";
@@ -40,7 +41,7 @@ export function spokenLanguagesSql(region: Region): SQL {
       AND EXISTS (
         SELECT 1 FROM ${subscription}
         WHERE ${subscription.userId} = ${supportProfile.userId}
-          AND ${subscription.status} IN ('active', 'trialing')
+          AND ${subscription.status} IN (${sql.join(SUPPORTER_STATUSES.map((s) => sql`${s}`), sql`, `)})
       )
     ORDER BY split_part(${account.accountId}, '-', 2)::bigint,
       ${supportProfile.updatedAt} DESC

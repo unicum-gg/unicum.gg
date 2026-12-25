@@ -85,3 +85,24 @@ export function supporterTier(months: number): SupporterTier {
 }
 
 export * from "./name-style";
+
+/**
+ * Stripe subscription statuses that count as a supporter, everywhere a pledge
+ * earns something (the badge, the Discord role, the clan board, the perks).
+ *
+ * `past_due` is in on purpose: it is a renewal Stripe failed to charge and is
+ * still retrying, usually over a couple of weeks. Dropping the perks on the
+ * first decline took them from someone whose card had merely expired, before
+ * anybody had told them, and is what Stripe itself advises against. The perks
+ * go once Stripe gives up (`unpaid` or `canceled`). One list rather than the
+ * four copies core kept, which had to be edited in step.
+ */
+export const SUPPORTER_STATUSES = ["active", "trialing", "past_due"] as const;
+
+/** The status of a pledge whose last renewal was declined and is being retried. */
+export const PAYMENT_RETRYING_STATUS = "past_due";
+
+/** Whether a Stripe subscription status counts as a supporter. */
+export function isSupporterStatus(status: string): boolean {
+  return (SUPPORTER_STATUSES as readonly string[]).includes(status);
+}

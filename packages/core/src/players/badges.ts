@@ -8,6 +8,7 @@ import {
   subscription,
   supportProfile,
   user,
+  SUPPORTER_STATUSES,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 
@@ -43,8 +44,6 @@ export type PlayerBadges = {
   onslaughtSeasons: number;
 };
 
-// Stripe statuses that count as an active supporter (mirrors subscription/index).
-const ACTIVE_STATUSES = ["active", "trialing"] as const;
 
 /** The synthetic login email that bridges a WG account to its Better Auth user
  * (`<accountId>@<region>.wargaming.local`, see auth/wargaming `synthEmail`). */
@@ -105,7 +104,7 @@ export async function resolvePlayerBadges(
       .where(
         and(
           inArray(user.email, emails),
-          inArray(subscription.status, [...ACTIVE_STATUSES]),
+          inArray(subscription.status, [...SUPPORTER_STATUSES]),
           or(
             isNull(supportProfile.anonymous),
             eq(supportProfile.anonymous, false),

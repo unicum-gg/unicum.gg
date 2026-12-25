@@ -20,12 +20,16 @@ import { track } from "@/services/analytics";
 import { CHECKOUT_CURRENCY, trackCheckoutReturn } from "@/services/analytics/checkout";
 import { AnalyticsEvent } from "@/services/analytics/events";
 import { ClanSupportSwitch, type SupportBoxClan } from "./clan-switch";
+import { PaymentFailedNotice } from "./payment-failed-notice";
 import { PaymentMarks } from "./payment-marks";
 import { SupportForm } from "./support-form";
 
 type MeStatus = {
   enabled: boolean;
   isSupporter: boolean;
+  /** A declined renewal Stripe is retrying. Optional: absent from a response
+   * served before the field existed. */
+  paymentFailed?: boolean;
   anonymous: boolean;
   contributedCents: number;
   discordRoleEnabled: boolean;
@@ -266,6 +270,7 @@ export function SupportBox() {
         <p className="text-center text-sm">
           {t("you-are-a-supporter-thank", { NAME: APP.NAME })}
         </p>
+        {me.paymentFailed && <PaymentFailedNotice busy={busy} onUpdate={manage} />}
         {anonymitySwitch}
         {clanSwitch}
         {namePicker}

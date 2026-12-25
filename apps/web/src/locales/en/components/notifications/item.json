@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Your support payment did not go through. Update your card to keep your pledge",
   "published": {
     "battle": {
       "named": "Your comment on a battle on {name} is published",

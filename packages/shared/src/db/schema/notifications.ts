@@ -15,6 +15,10 @@ export enum NotificationKind {
   /** Somebody else's comment was published under a battle the reader
    * recorded a replay of. */
   ReplayComment = "replay_comment",
+  /** A renewal of the reader's monthly pledge was declined. Stripe retries it
+   * and their perks stay on meanwhile, so the point is to get the card
+   * updated before it gives up. */
+  PaymentFailed = "payment_failed",
 }
 
 /** Where the thing being talked about lives. */
@@ -22,6 +26,8 @@ export enum NotificationSubject {
   Battle = "battle",
   Tank = "tank",
   Map = "map",
+  /** The reader's own pledge, on the support page. */
+  Support = "support",
 }
 
 /**

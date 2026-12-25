@@ -8,6 +8,7 @@ import {
   isActiveStatus,
 } from "@unicum.gg/core/subscription";
 import { stripeConfigured } from "@unicum.gg/core/stripe";
+import { PAYMENT_RETRYING_STATUS } from "@unicum.gg/shared";
 import {
   getCurrentClanOfUser,
   getSupportClanOfUser,
@@ -22,6 +23,7 @@ export const dynamic = "force-dynamic";
 
 const EMPTY = {
   isSupporter: false,
+  paymentFailed: false,
   anonymous: false,
   contributedCents: 0,
   discordLinked: false,
@@ -60,6 +62,9 @@ export async function GET(): Promise<Response> {
   return NextResponse.json({
     enabled: true,
     isSupporter: sub ? isActiveStatus(sub.status) : false,
+    // A declined renewal Stripe is still retrying: still a supporter, and the
+    // page asks them to update their card.
+    paymentFailed: sub?.status === PAYMENT_RETRYING_STATUS,
     anonymous: profile?.anonymous ?? false,
     contributedCents,
     // The clan the switch would count their support for, and the one it

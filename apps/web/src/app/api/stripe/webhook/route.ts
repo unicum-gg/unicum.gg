@@ -6,6 +6,7 @@ import {
   stripeConfigured,
   syncSubscription,
 } from "@unicum.gg/core/stripe";
+import { recordPaymentFailure } from "@unicum.gg/core/stripe/payment-failed";
 
 // Verifies the Stripe signature over the raw body, so it must run per-request
 // and read the unparsed body.
@@ -47,6 +48,11 @@ export async function POST(request: Request): Promise<Response> {
       // Append to the support ledger (keyed by charge id) so the cumulative
       // funding bar reflects it.
       await recordChargePayment(event.data.object);
+      break;
+    case "invoice.payment_failed":
+      // A declined renewal: tell the supporter so they can update their card
+      // while Stripe retries (the status itself rides subscription.updated).
+      await recordPaymentFailure(event.data.object);
       break;
     case "charge.refunded":
       // Subtract the refund from the ledger so it stops counting as received.

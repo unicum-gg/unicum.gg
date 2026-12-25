@@ -3,6 +3,7 @@
 import {
   ChatCircleTextIcon,
   CheckCircleIcon,
+  WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { NotificationKind, NotificationSubject } from "@unicum.gg/shared";
 import Link from "@/components/link";
@@ -37,15 +38,22 @@ export function NotificationRow({
         ? payload.name
         : mapName(payload.name, payload.name, tMaps);
   const replay = item.kind === NotificationKind.ReplayComment;
+  const paymentFailed = item.kind === NotificationKind.PaymentFailed;
 
-  const title = replay
+  const title = paymentFailed
+    ? t("payment-failed")
+    : replay
     ? name
       ? t("replay-comment.named", { by: payload.by ?? "", map: name })
       : t("replay-comment.unnamed", { by: payload.by ?? "" })
     : name
       ? t(`published.${payload.subject}.named`, { name })
       : t(`published.${payload.subject}.unnamed`);
-  const Icon = replay ? ChatCircleTextIcon : CheckCircleIcon;
+  const Icon = paymentFailed
+    ? WarningCircleIcon
+    : replay
+      ? ChatCircleTextIcon
+      : CheckCircleIcon;
 
   return (
     <Link

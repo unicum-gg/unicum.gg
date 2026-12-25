@@ -10,18 +10,17 @@ import {
   parseNameStyle,
   wgIdentityFromAccountKey,
   type NameStyle,
+  SUPPORTER_STATUSES,
+  isSupporterStatus,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 
 export type Subscription = typeof subscription.$inferSelect;
 export type SupportProfile = typeof supportProfile.$inferSelect;
 
-// Stripe statuses that count as an active supporter (entitlement + badge).
-const ACTIVE_STATUSES = ["active", "trialing"] as const;
-
 /** Whether a Stripe subscription status counts as an active supporter. */
 export function isActiveStatus(status: string): boolean {
-  return (ACTIVE_STATUSES as readonly string[]).includes(status);
+  return isSupporterStatus(status);
 }
 
 /** The synthetic login email that bridges a WG account to its Better Auth user
@@ -48,7 +47,7 @@ export async function getSubscription(userId: string): Promise<Subscription | nu
  */
 function publicSupporterFilter() {
   return and(
-    inArray(subscription.status, [...ACTIVE_STATUSES]),
+    inArray(subscription.status, [...SUPPORTER_STATUSES]),
     or(isNull(supportProfile.anonymous), eq(supportProfile.anonymous, false)),
   );
 }
@@ -86,7 +85,7 @@ export async function isSupporter(userId: string): Promise<boolean> {
     .where(
       and(
         eq(subscription.userId, userId),
-        inArray(subscription.status, [...ACTIVE_STATUSES]),
+        inArray(subscription.status, [...SUPPORTER_STATUSES]),
       ),
     )
     .limit(1);
@@ -288,7 +287,7 @@ export async function getMonthlyPledgeCents(): Promise<number> {
       total: sql<number>`coalesce(sum(${subscription.amountCents}), 0)`,
     })
     .from(subscription)
-    .where(inArray(subscription.status, [...ACTIVE_STATUSES]));
+    .where(inArray(subscription.status, [...SUPPORTER_STATUSES]));
   return Number(row?.total ?? 0);
 }
 

@@ -8,12 +8,9 @@ import {
   supportPayment,
   supportProfile,
   wgIdentityFromAccountKey,
+  SUPPORTER_STATUSES,
 } from "@unicum.gg/shared";
 import { REGIONS, isRegion, type Region } from "@unicum.gg/wargaming";
-
-// Kept beside `ACTIVE_STATUSES` in `./index`, which it must match: a clan's
-// badge says the same thing a player's does, "is funding the site right now".
-const ACTIVE_STATUSES = ["active", "trialing"];
 
 /** A clan as the support surfaces name it. */
 export type SupportClan = {
@@ -124,7 +121,7 @@ export async function countClanSupporters(region: Region, clanId: number): Promi
     )
     .where(
       and(
-        inArray(subscription.status, ACTIVE_STATUSES),
+        inArray(subscription.status, [...SUPPORTER_STATUSES]),
         eq(supportProfile.clanRegion, region),
         eq(supportProfile.clanId, clanId),
         eq(accountRegionOf, region),

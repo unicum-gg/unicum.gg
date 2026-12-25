@@ -11,6 +11,7 @@ import {
   user,
   userActivityDay,
   UsageMetric,
+  SUPPORTER_STATUSES,
 } from "@unicum.gg/shared";
 import type { ServedRegion } from "@unicum.gg/wargaming";
 import { utcDay } from "./record";
@@ -71,7 +72,7 @@ export async function readSiteUsage() {
         GROUP BY 1`),
       db.execute<{ n: string }>(sql`
         SELECT COUNT(*)::text AS n FROM ${subscription}
-        WHERE ${subscription.status} IN ('active', 'trialing')`),
+        WHERE ${subscription.status} IN (${sql.join(SUPPORTER_STATUSES.map((s) => sql`${s}`), sql`, `)})`),
       db.execute<{ day: string; count: string }>(sql`
         SELECT ${userActivityDay.day}::text AS day, COUNT(*)::text AS count
         FROM ${userActivityDay}
