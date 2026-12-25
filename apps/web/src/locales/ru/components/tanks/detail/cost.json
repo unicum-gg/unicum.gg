@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Купить в Премиум магазине",
+  "buy-in-premium-shop": "Купить в магазине",
   "credits": "кредиты",
   "credits-cost": "Стоимость кредитов",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} золота = {money}",
   "priced-from-the-wot-gold": "Цена рассчитана по наборам золота WoT",
   "rate": "Оценка",
+  "shop-account-hint": "Продан в Премиум магазине региона {region}. Отображается как недоступный? Войти с помощью аккаунта региона {region}.",
   "tier": "Уровень {tier}",
   "total-cost": "Всего Стоимость",
   "unit-line": "{value} {unit} = {gold} золота",

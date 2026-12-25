@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Comprar na Loja Premium",
+  "buy-in-premium-shop": "Comprar na loja",
   "credits": "créditos",
   "credits-cost": "Custo de créditos",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} ouro = {money}",
   "priced-from-the-wot-gold": "Preço calculado com base nos pacotes de ouro do WoT",
   "rate": "Taxa",
+  "shop-account-hint": "Vendido na Loja Premium de {region}. Aparece como indisponível? Entrar com sua conta da {region}.",
   "tier": "Nível {tier}",
   "total-cost": "Custo Total",
   "unit-line": "{value} {unit} = {gold} ouro",

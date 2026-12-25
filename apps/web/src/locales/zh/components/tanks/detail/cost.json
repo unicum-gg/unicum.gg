@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "在特惠商城购买",
+  "buy-in-premium-shop": "在商城购买",
   "credits": "银币",
   "credits-cost": "银币价格",
   "credits-per-gold": "{amount}{credits} = 1{gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value}金币 = {money}",
   "priced-from-the-wot-gold": "根据 WoT 金币礼包定价",
   "rate": "评分",
+  "shop-account-hint": "已在{region}特惠商城出售。显示为不可用？请使用您的{region}账号登录。",
   "tier": "等级 {tier}",
   "total-cost": "总计价格",
   "unit-line": "{value}{unit} = {gold}金币",

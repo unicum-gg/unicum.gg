@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "プレミアムショップで購入",
+  "buy-in-premium-shop": "ショップで購入",
   "credits": "クレジット",
   "credits-cost": "クレジットコスト",
   "credits-per-gold": "{amount} {credits} = {gold} ゴールド",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} ゴールド = {money}",
   "priced-from-the-wot-gold": "WoT ゴールドバンドルを基準とした価格",
   "rate": "レート",
+  "shop-account-hint": "{region} プレミアムショップで売却済みです。利用可能ではないと表示される場合は、{region} アカウントでログインしてください。",
   "tier": "Tier {tier}",
   "total-cost": "合計コスト",
   "unit-line": "{value} {unit} = {gold} ゴールド",

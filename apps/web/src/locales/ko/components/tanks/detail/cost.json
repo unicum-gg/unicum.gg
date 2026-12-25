@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "프리미엄 상점에서 구매",
+  "buy-in-premium-shop": "상점에서 구매",
   "credits": "크레딧",
   "credits-cost": "크레딧 가격",
   "credits-per-gold": "{amount} {credits} = {gold} 1개",
@@ -14,6 +14,7 @@
   "gold-line-money": "골드 {value} = {money}",
   "priced-from-the-wot-gold": "WoT 골드 묶음 기준 가격",
   "rate": "평점",
+  "shop-account-hint": "{region} 프리미엄 상점에서 판매됨. 사용 불가로 표시되나요? {region} 계정으로 로그인하세요.",
   "tier": "단계 {tier}",
   "total-cost": "전체 가격",
   "unit-line": "{value} {unit} = 골드 {gold}",

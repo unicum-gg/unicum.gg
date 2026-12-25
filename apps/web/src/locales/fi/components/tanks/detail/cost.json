@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Osta Premium-kaupasta",
+  "buy-in-premium-shop": "Osta kaupasta",
   "credits": "krediitit",
   "credits-cost": "Crediteillä ostohinta",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} kultaa = {money}",
   "priced-from-the-wot-gold": "Hinnoittelu WoT-kultapakettien perusteella",
   "rate": "Arvioi",
+  "shop-account-hint": "Myydään {region} Premium-kaupassa. Näkyykö siinä teksti ”Ei saatavilla”? Kirjaudu sisään {region}-tililläsi.",
   "tier": "Taso {tier}",
   "total-cost": "Kaikkiaan Hinta",
   "unit-line": "{value} {unit} = {gold} kultaa",

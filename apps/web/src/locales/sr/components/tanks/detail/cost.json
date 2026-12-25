@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Kupite u Premijum prodavnici",
+  "buy-in-premium-shop": "Kupi u prodavnici",
   "credits": "kredita",
   "credits-cost": "Cena kredita",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} zlata = {money}",
   "priced-from-the-wot-gold": "Cena prema WoT paketima zlata",
   "rate": "Ocena",
+  "shop-account-hint": "Продато u Premijum prodavnici za {region}. Prikazuje se kao nedostupno? Prijavi se nalogom za {region}.",
   "tier": "Nivo {tier}",
   "total-cost": "Ukupno cena",
   "unit-line": "{value} {unit} = {gold} zlata",

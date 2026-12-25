@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "اشترِ من متجر بريميوم",
+  "buy-in-premium-shop": "اشترِ من المتجر",
   "credits": "ائتمانات",
   "credits-cost": "تكلفة Credits",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} ذهب = {money}",
   "priced-from-the-wot-gold": "السعر محسوب من حزم ذهب WoT",
   "rate": "معدل",
+  "shop-account-hint": "مباع في متجر بريميوم لمنطقة {region}. هل يظهر على أنه غير متاح؟ نفّذ تسجيل الدخول باستخدام حسابك في {region}.",
   "tier": "مرتبة {tier}",
   "total-cost": "التكلفة الإجمالية",
   "unit-line": "{value} {unit} = {gold} ذهب",

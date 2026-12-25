@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Mua trong Shop Premium",
+  "buy-in-premium-shop": "Mua trong cửa hàng",
   "credits": "bạc",
   "credits-cost": "Giá bạc",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} vàng = {money}",
   "priced-from-the-wot-gold": "Tính giá từ các gói vàng WoT",
   "rate": "Tỷ lệ",
+  "shop-account-hint": "Đã bán trong Shop Premium khu vực {region}. Hiển thị là không có sẵn? Đăng nhập bằng tài khoản {region} của bạn.",
   "tier": "Cấp {tier}",
   "total-cost": "Tổng giá",
   "unit-line": "{value} {unit} = {gold} vàng",

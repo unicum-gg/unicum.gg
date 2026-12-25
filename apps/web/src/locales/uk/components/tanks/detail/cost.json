@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Купити через Преміум магазин",
+  "buy-in-premium-shop": "Купити в магазині",
   "credits": "кредити",
   "credits-cost": "Вартість Кредитів",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} золота = {money}",
   "priced-from-the-wot-gold": "Ціну розраховано за наборами золота WoT",
   "rate": "Рейтинг",
+  "shop-account-hint": "Продається в Преміум магазині регіону {region}. Відображається як недоступний? Увійти за допомогою облікового запису {region}.",
   "tier": "Рівень {tier}",
   "total-cost": "Разом вартість",
   "unit-line": "{value} {unit} = {gold} золота",

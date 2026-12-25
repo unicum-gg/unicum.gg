@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Im Premium-Laden kaufen",
+  "buy-in-premium-shop": "Im Shop kaufen",
   "credits": "Kreditpunkte",
   "credits-cost": "Kreditpunkte Preis",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} Gold = {money}",
   "priced-from-the-wot-gold": "Preis basierend auf den WoT-Goldpaketen",
   "rate": "Wertung",
+  "shop-account-hint": "Im Premium-Laden der {region} verkauft. Wird als nicht verfügbar angezeigt? Melden Sie sich mit Ihrem {region}-Konto an.",
   "tier": "Stufe {tier}",
   "total-cost": "Gesamt Preis",
   "unit-line": "{value} {unit} = {gold} Gold",

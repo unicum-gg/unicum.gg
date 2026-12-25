@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Kúpiť v Prémiovom obchode",
+  "buy-in-premium-shop": "Kúpiť v obchode",
   "credits": "kredity",
   "credits-cost": "Cena Credits",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} zlata = {money}",
   "priced-from-the-wot-gold": "Cena vypočítaná podľa balíkov zlaťákov vo WoT",
   "rate": "Stopnja",
+  "shop-account-hint": "Prodano v prémiovom obchode regiónu {region}. Zobrazuje sa ako nie je na voljo? Prihlásiť sa pomocou svojho računa pre región {region}.",
   "tier": "Trieda {tier}",
   "total-cost": "Celková cena",
   "unit-line": "{value} {unit} = {gold} zlata",

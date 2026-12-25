@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Köp i Premiumaffären",
+  "buy-in-premium-shop": "Köp i butiken",
   "credits": "krediter",
   "credits-cost": "Kostnad av krediter",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} guld = {money}",
   "priced-from-the-wot-gold": "Prissatt utifrån WoT:s paket med guld",
   "rate": "Betyg",
+  "shop-account-hint": "Sålt i Premiumaffären för {region}. Visas som otillgänglig? Logga in med ditt {region}-konto.",
   "tier": "Klass {tier}",
   "total-cost": "Totalt kostnad",
   "unit-line": "{value} {unit} = {gold} guld",

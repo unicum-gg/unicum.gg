@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Cumpără din Magazinul Premium",
+  "buy-in-premium-shop": "Cumpără din magazin",
   "credits": "credite",
   "credits-cost": "Preţ Credite",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} aur = {money}",
   "priced-from-the-wot-gold": "Preț calculat din pachetele de aur WoT",
   "rate": "Rată",
+  "shop-account-hint": "Vândut în Magazinul Premium din {region}. Se afișează ca indisponibil? Conectează-te cu contul tău {region}.",
   "tier": "Generaţie {tier}",
   "total-cost": "Preţ Total",
   "unit-line": "{value} {unit} = {gold} aur",

@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "ซื้อในร้านค้าพิเศษ",
+  "buy-in-premium-shop": "ซื้อในร้านค้า",
   "credits": "เงิน",
   "credits-cost": "ราคา เงิน",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "ทอง {value} = {money}",
   "priced-from-the-wot-gold": "คำนวณราคาจากชุดทอง WoT",
   "rate": "อัตรา",
+  "shop-account-hint": "ขายแล้วในร้านค้าพิเศษของ {region} แสดงว่าไม่พร้อมใช้งานใช่ไหม เข้าสู่ระบบด้วยบัญชี {region} ของคุณ",
   "tier": "ระดับ {tier}",
   "total-cost": "ราคา ทั้งหมด",
   "unit-line": "{value} {unit} = {gold} ทอง",

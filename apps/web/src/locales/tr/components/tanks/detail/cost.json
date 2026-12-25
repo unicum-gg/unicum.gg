@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Premium Dükkân’dan satın al",
+  "buy-in-premium-shop": "Dükkândan satın al",
   "credits": "kredi",
   "credits-cost": "Kredi fiyatı",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} altın = {money}",
   "priced-from-the-wot-gold": "WoT altın paketlerine göre fiyatlandırılmıştır",
   "rate": "Oran",
+  "shop-account-hint": "{region} Premium Dükkânı’nda satılır. Mevcut değil olarak mı gösteriliyor? {region} hesabınızla giriş yapın.",
   "tier": "Seviye {tier}",
   "total-cost": "Toplam fiyat",
   "unit-line": "{value} {unit} = {gold} altın",

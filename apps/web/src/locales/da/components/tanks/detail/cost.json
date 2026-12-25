@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Køb i Premium butik",
+  "buy-in-premium-shop": "Køb i butikken",
   "credits": "credits",
   "credits-cost": "credits pris",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} guld = {money}",
   "priced-from-the-wot-gold": "Prissat ud fra WoT-guldpakkerne",
   "rate": "Vurder",
+  "shop-account-hint": "Solgt i {region} Premium butik. Vises som utilgængelig? Log ind med din konto for {region}.",
   "tier": "Niveau {tier}",
   "total-cost": "I alt pris",
   "unit-line": "{value} {unit} = {gold} guld",

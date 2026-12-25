@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Pirkti Premium parduotuvėje",
+  "buy-in-premium-shop": "Pirkti parduotuvėje",
   "credits": "kreditai",
   "credits-cost": "Credits kaina",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} aukso = {money}",
   "priced-from-the-wot-gold": "Kaina pagal WoT aukso paketus",
   "rate": "Rodiklis",
+  "shop-account-hint": "Parduota {region} Premium parduotuvėje. Rodoma kaip neprieinama? Prisijungti su savo {region} paskyra.",
   "tier": "Lygis {tier}",
   "total-cost": "Iš viso kaina",
   "unit-line": "{value} {unit} = {gold} aukso",
