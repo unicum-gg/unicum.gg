@@ -27,12 +27,19 @@ export type Commit = {
   /** Subject line only. Bodies are noise for a changelog. */
   subject: string;
   url: string;
+  /** For a feed read by path, the files of those paths the commit changed. */
+  files?: string[];
+  /** For a feed read by path, the message below the subject: where a commit
+   * that shipped a website feature says what its bot part does. */
+  body?: string;
 };
 
 type ApiCommit = {
   sha: string;
   html_url: string;
   commit: { message: string; committer: { date: string } };
+  /** Only on the single-commit endpoint. */
+  files?: { filename: string }[];
 };
 
 /** A read that came back with no commits, told apart by what the nothing means.
@@ -71,7 +78,15 @@ async function githubFetch<T>(
   path: string,
 ): Promise<{ data: T | null; status: number }> {
   const res = await fetch(`${API}${path}`, {
-    headers: { ...botHeaders(), accept: "application/vnd.github+json" },
+    headers: {
+      ...botHeaders(),
+      accept: "application/vnd.github+json",
+      // Optional: unauthenticated is 60 requests an hour per IP, which a
+      // weekly run never reaches but a few dry runs from one machine do.
+      ...(process.env.GITHUB_TOKEN
+        ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+        : {}),
+    },
   }).catch(() => null);
   if (!res) return { data: null, status: 0 };
   if (!res.ok) return { data: null, status: res.status };
@@ -196,6 +211,41 @@ async function commitsOnPaths(
   return [...bySha.values()];
 }
 
+/**
+ * Each commit with the files of `paths` it changed, and its body.
+ *
+ * A commit is picked for a path feed because it touched the path, but its
+ * subject describes the whole change, and a change that also shipped a website
+ * feature is named after that feature: the bot's booster thanks arrived in a
+ * commit called "add a booster crest ... with a column on /support", and the
+ * writer announced the crest as a bot change twice, through a rule telling it
+ * not to. The file names say what the bot part is. One request per commit,
+ * which a path feed can afford (a few a week); a commit whose files cannot be
+ * read is written from its subject alone rather than failing the run.
+ */
+/** Enough of a body for the sentence about the bot, without handing the
+ * writer an essay per commit. */
+const BODY_CHARS = 800;
+
+async function withFiles(commits: Commit[], paths: string[]): Promise<Commit[]> {
+  return Promise.all(
+    commits.map(async (c) => {
+      const { data } = await githubFetch<ApiCommit>(
+        `/repos/${APP_IDENTITY.REPO}/commits/${c.sha}`,
+      );
+      const files = data?.files
+        ?.map((f) => f.filename)
+        .filter((f) => paths.some((p) => f === p || f.startsWith(`${p}/`)));
+      const body = data?.commit.message.split("\n").slice(1).join(" ").replace(/\s+/g, " ").trim();
+      return {
+        ...c,
+        ...(files?.length ? { files } : {}),
+        ...(body ? { body: body.slice(0, BODY_CHARS) } : {}),
+      };
+    }),
+  );
+}
+
 const hoursAgo = (hours: number): string =>
   new Date(Date.now() - hours * 3_600_000).toISOString();
 
@@ -222,7 +272,10 @@ async function pathCommitsAfter(
   }
   const raw = await commitsOnPaths(data.commit.committer.date, paths);
   if (!raw) return ReadFailure.Unreadable;
-  return chronological(raw.filter((c) => c.sha !== sinceSha));
+  return withFiles(
+    chronological(raw.filter((c) => c.sha !== sinceSha)),
+    paths,
+  );
 }
 
 /**
@@ -254,6 +307,10 @@ export async function listNewCommits(
     );
   }
   const since = hoursAgo(fallbackHours);
-  const raw = paths ? await commitsOnPaths(since, paths) : await commitsSince(since);
-  return raw ? chronological(raw) : null;
+  if (!paths) {
+    const raw = await commitsSince(since);
+    return raw ? chronological(raw) : null;
+  }
+  const raw = await commitsOnPaths(since, paths);
+  return raw ? withFiles(chronological(raw), paths) : null;
 }

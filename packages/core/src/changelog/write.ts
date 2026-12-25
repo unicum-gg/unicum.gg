@@ -90,7 +90,17 @@ ${rules.map((r) => `- ${r}`).join("\n")}`;
 
 /** The subjects, one per line: everything the model needs, nothing else. */
 function promptFrom(commits: Commit[]): string {
-  const lines = commits.map((c) => `- ${c.subject}`).join("\n");
+  const lines = commits
+    .map((c) =>
+      [
+        `- ${c.subject}`,
+        c.body && `  details: ${c.body}`,
+        c.files?.length && `  files changed: ${c.files.join(", ")}`,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    )
+    .join("\n");
   return `${commits.length} commits landed since the last changelog, oldest first:\n\n${lines}`;
 }
 

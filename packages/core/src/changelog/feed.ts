@@ -85,6 +85,8 @@ export const BOT_FEED: CommitFeed = {
   rules: [
     "Only write about what the bot itself does in Discord: its slash commands, their options and replies, the cards it posts and the messages it sends. Every entry must name something that happens inside Discord.",
     "The commits were picked because they touched the bot's code, so many of them also shipped a website feature, and their subject names that feature (a page, a profile crest, a column on the site, a leaderboard). Write only the part the bot does. If the subject says nothing about what the bot does, leave the commit out entirely rather than describing the website change.",
+    "Under each commit are its details and the bot's files it changed. Write the entry from what the details say the bot does, not from the subject: a commit named after a website feature whose details say the bot thanks new boosters is a change to the bot's messages (\"A thank-you message when someone boosts the server\"), never the website feature itself.",
+    "Leave out what only the staff sees: the moderation queue, review cards, alerts and logs posted to private channels.",
     "Name commands as they are typed, in backticks (`/player`, `/follow`), and say what they do in a few words when they are new.",
   ],
   card: {
