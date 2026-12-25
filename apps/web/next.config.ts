@@ -18,6 +18,41 @@ const nextConfig: NextConfig = {
   // cache.
   cacheHandler: require.resolve("./config/cache-handler.js"),
   cacheMaxMemorySize: 0,
+  // Next gzips every response through the bundled `compression` middleware,
+  // which calls `zlib.createGzip()` per response. A live Gzip instance costs
+  // 183 KiB of RSS once it has compressed anything, and declares only 16 KiB of
+  // it to V8 (measured 2026-12-25, 1000 instances, locally): a factor of 11. V8
+  // sizes collection pressure on the heap and the external figure it is told
+  // about, so it sees a few hundred bytes per instance and has no reason to
+  // collect them. Measured on a production worker the same day: 1,007 live Gzip
+  // instances holding ~184 MiB, while 2,700 of the 2,966 live streams were
+  // already destroyed.
+  //
+  // Next knows: `server/lib/release-compression-stream.js` exists in 16.4.6 and
+  // says "the middleware never ends its zlib stream, which then leaks past GC".
+  // Its repair only covers a client disconnect, returning early on
+  // `res.writableFinished`, so a response that completed normally still waits
+  // for a GC that the under-reporting above is what delays.
+  //
+  // That is what broke the memory budget. `ecosystem.config.cjs` derives the V8
+  // heap ceiling by subtracting a NON_HEAP_MB of 1150 from each worker's slice,
+  // and the non-heap it was measured against on 2026-11-30 was 520 to 720 MiB.
+  // It read 1,178 MiB on 2026-12-25, so the budget's margin went from +430 MiB
+  // to -28 and every worker converged on PM2's 2,380 MiB kill threshold: 11
+  // restarts in 6 hours, with the heap capped at 1,230 MiB running at 82% and
+  // spending 16% of wall clock in GC (mark-compacts averaging 354 ms).
+  //
+  // Turning it off is free for the reader because Cloudflare sits in front and
+  // compresses for the client either way. What it costs is bandwidth on the
+  // origin-to-Cloudflare hop, where an entity page is ~405 KB rather than ~50.
+  //
+  // One thing to know before reverting: the middleware is also what puts
+  // `Accept-Encoding` in the response `Vary`, and the Cloudflare cache rule for
+  // entity pages bypasses the cache when any header named there has no explicit
+  // per-header configuration. Removing it from `Vary` leaves the four RSC
+  // headers, which do have one. Putting it back needs the `accept-encoding`
+  // entry on that rule to still exist.
+  compress: false,
   // Self-contained server bundle so we can run N worker processes across all
   // cores (PM2 cluster) instead of one `next start` pinned to a single core.
   // `outputFileTracingRoot` points at the pnpm workspace root so the traced
