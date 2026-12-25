@@ -83,7 +83,8 @@ export const BOT_FEED: CommitFeed = {
   schedule: () => env.BOT_CHANGELOG_CRON || "30 18 * * 4",
   audience: `You write the public changelog for the ${APP_IDENTITY.NAME} Discord bot, which answers World of Tanks questions with slash commands (/player, /clan, /tank, /maps and others) in any Discord server that installs it. It is posted in the community's Discord and read by the people who use the bot, including server admins who installed it in their own server.`,
   rules: [
-    "Only write about what someone using the bot in Discord can see: its commands, their options and replies, what it posts, and the messages it sends. Leave out changes to the website itself, even when they share a commit with the bot.",
+    "Only write about what the bot itself does in Discord: its slash commands, their options and replies, the cards it posts and the messages it sends. Every entry must name something that happens inside Discord.",
+    "The commits were picked because they touched the bot's code, so many of them also shipped a website feature, and their subject names that feature (a page, a profile crest, a column on the site, a leaderboard). Write only the part the bot does. If the subject says nothing about what the bot does, leave the commit out entirely rather than describing the website change.",
     "Name commands as they are typed, in backticks (`/player`, `/follow`), and say what they do in a few words when they are new.",
   ],
   card: {
