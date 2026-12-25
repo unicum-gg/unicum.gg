@@ -18,16 +18,20 @@ const bodySchema = z
     timezone: z.string().min(1).max(64),
     days: z.number().int().min(0).max(127),
     windowStart: z.number().int().min(0).max(1439),
-    windowEnd: z.number().int().min(1).max(1440),
+    // Past 1440 when the window crosses midnight (16:00 to 02:00 is 960..1560).
+    windowEnd: z.number().int().min(1).max(2880),
     minOnline: z.number().int().min(1).max(100),
     reserves: z
       .array(z.object({ type: z.string().min(1).max(64), level: z.number().int().min(1).max(20) }))
       .max(20),
   })
-  .refine((v) => v.windowStart < v.windowEnd, {
-    message: "window_start must be before window_end",
-    path: ["windowStart"],
-  });
+  .refine(
+    (v) => v.windowStart < v.windowEnd && v.windowEnd - v.windowStart <= 1440,
+    {
+      message: "window_end must be after window_start, at most 24 hours later",
+      path: ["windowStart"],
+    },
+  );
 
 export async function POST(req: Request, { params }: Params): Promise<Response> {
   const { region } = await params;

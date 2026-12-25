@@ -27,6 +27,7 @@ import {
   fromHHMM,
   toHHMM,
   tzLabel,
+  windowEndFrom,
 } from "@/components/clans/detail/boost-time";
 import {
   Panel,
@@ -105,16 +106,15 @@ export function WorkflowCard({
   // token runs it. Only that owner can't be someone else without a takeover.
   const isOwner = !workflow || workflow.ownerAccountId === viewerAccountId;
 
-  // A window can't cross midnight (the server rejects To ≤ From too); surface it
-  // in the form so the officer isn't left with a generic save error.
+  // A To at or before From runs past midnight into the next day, so every pair
+  // of clock times is a window and there is nothing to refuse here.
   const startMin = fromHHMM(form.start);
-  const endMin = fromHHMM(form.end);
-  const windowValid = endMin > startMin;
+  const endMin = windowEndFrom(startMin, fromHHMM(form.end));
   const minOnlineValid =
     Number.isFinite(form.minOnline) &&
     form.minOnline >= 1 &&
     form.minOnline <= 100;
-  const formValid = windowValid && minOnlineValid;
+  const formValid = minOnlineValid;
 
   // Live schedule forecast from the current selection.
   const picked = reserves.filter((r) => r.type in form.picked);
@@ -283,9 +283,9 @@ export function WorkflowCard({
           <div className="-mt-2 flex flex-col gap-1">
             <p className="text-xs text-fd-muted-foreground">
               {t("times-are-in-your-timezone", { tz: tzLabel(tz) })}</p>
-            {!windowValid && (
-              <p className="text-xs text-red-500">
-                {t("the-end-time-must-be")}</p>
+            {endMin > 1440 && (
+              <p className="text-xs text-fd-muted-foreground">
+                {t("runs-past-midnight", { end: form.end })}</p>
             )}
             {!minOnlineValid && (
               <p className="text-xs text-red-500">

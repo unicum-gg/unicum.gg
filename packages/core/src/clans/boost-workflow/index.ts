@@ -37,7 +37,15 @@ export type EvaluateResult = {
   error?: string;
 };
 
-/** Local-time window check in the workflow's timezone (bitmask Mon=bit0…Sun=bit6). */
+/**
+ * Local-time window check in the workflow's timezone (bitmask Mon=bit0…Sun=bit6).
+ *
+ * `windowEnd` may run past 1440: a window from 16:00 to 02:00 is stored as
+ * 960..1560, so it crosses midnight. Such a window belongs to the day it STARTS
+ * on, which is the day an officer ticked: "Friday evenings, 22:00 to 02:00"
+ * still fires at 01:00 on Saturday even with Saturday unticked, and does not
+ * fire at 01:00 on Friday unless Thursday is ticked.
+ */
 export function isWithinWindow(
   workflow: {
     timezone: string;
@@ -58,11 +66,18 @@ export function isWithinWindow(
   const dayIndex = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(
     get("weekday"),
   );
-  if (dayIndex < 0 || (workflow.days & (1 << dayIndex)) === 0) return false;
+  if (dayIndex < 0) return false;
   // "24" at midnight in some locales → normalize to 0.
   const hour = Number(get("hour")) % 24;
   const minutes = hour * 60 + Number(get("minute"));
-  return minutes >= workflow.windowStart && minutes < workflow.windowEnd;
+  const dayOn = (index: number) => (workflow.days & (1 << index)) !== 0;
+  const inside = (m: number) =>
+    m >= workflow.windowStart && m < workflow.windowEnd;
+  // Today's window, then yesterday's spilling over past midnight.
+  return (
+    (dayOn(dayIndex) && inside(minutes)) ||
+    (dayOn((dayIndex + 6) % 7) && inside(minutes + 1440))
+  );
 }
 
 async function patch(

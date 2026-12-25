@@ -31,8 +31,11 @@ export const tzLabel = (tz: string): string => {
   }
 };
 
-export const toHHMM = (m: number): string =>
-  `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+/** Wraps past midnight, so a window end stored as 1560 reads 02:00. */
+export const toHHMM = (min: number): string => {
+  const m = ((min % 1440) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+};
 
 export const fromHHMM = (s: string): number => {
   const [h, m] = s.split(":").map(Number);
@@ -47,3 +50,12 @@ export const clockTime = (iso: string, tz: string): string =>
     minute: "2-digit",
     timeZone: tz,
   });
+
+/**
+ * The stored end of a window from the two clock times an officer picked. An end
+ * at or before the start runs into the next day, so 16:00 to 00:00 ends at
+ * midnight (1440), 16:00 to 02:00 at 02:00 the day after (1560), and equal
+ * times are a whole day.
+ */
+export const windowEndFrom = (startMin: number, endClock: number): number =>
+  endClock > startMin ? endClock : endClock + 1440;

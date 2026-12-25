@@ -14,11 +14,28 @@ const HHMM = (min: number) => {
 const pct = (min: number) => (Math.max(0, Math.min(1440, min)) / 1440) * 100;
 
 /**
+ * A span of minutes as the pieces it covers on a 24h bar: whatever runs past
+ * midnight wraps round to 00:00, so 22:00-02:00 is 22:00-24:00 plus 00:00-02:00.
+ */
+const daySegments = (start: number, end: number) => {
+  const segments: { left: string; width: string }[] = [];
+  const push = (from: number, to: number) => {
+    if (to > from) {
+      segments.push({ left: `${pct(from)}%`, width: `${pct(to) - pct(from)}%` });
+    }
+  };
+  push(start, Math.min(end, 1440));
+  if (end > 1440) push(0, Math.min(end - 1440, start));
+  return segments;
+};
+
+/**
  * A one-day forecast of when a workflow fires. Reserves last `blockMin` minutes
  * (~2h), so a window longer than one block chains several back-to-back
  * activations (18:00-22:00 with 2h boosts = fire at 18:00 and 20:00). Shows the
  * eligible window as a light band and each activation as a solid block on a 24h
- * bar, plus the exact fire times.
+ * bar, plus the exact fire times. A window past midnight (`windowEnd` above
+ * 1440) wraps round to the left of the bar.
  */
 export function BoostSchedulePreview({
   windowStart,
@@ -95,25 +112,27 @@ export function BoostSchedulePreview({
           onMouseLeave={() => setHoverMin(null)}
         >
           {/* Eligible window band. */}
-          <div
-            className="absolute inset-y-0 bg-brand/10"
-            style={{
-              left: `${pct(windowStart)}%`,
-              width: `${pct(windowEnd) - pct(windowStart)}%`,
-            }}
-          />
-          {/* Each activation (clipped to the day at 24:00). */}
-          {blocks.map((b) => (
-            <Hint key={b.start} content={`${HHMM(b.start)} - ${HHMM(b.end)}`}>
-              <div
-                className="absolute inset-y-1 rounded-sm border border-brand/40 bg-brand/70"
-                style={{
-                  left: `${pct(b.start)}%`,
-                  width: `${pct(b.end) - pct(b.start)}%`,
-                }}
-              />
-            </Hint>
+          {daySegments(windowStart, windowEnd).map((style) => (
+            <div
+              key={style.left}
+              className="absolute inset-y-0 bg-brand/10"
+              style={style}
+            />
           ))}
+          {/* Each activation, wrapped round past 24:00. */}
+          {blocks.flatMap((b) =>
+            daySegments(b.start, b.end).map((style) => (
+              <Hint
+                key={`${b.start}-${style.left}`}
+                content={`${HHMM(b.start)} - ${HHMM(b.end)}`}
+              >
+                <div
+                  className="absolute inset-y-1 rounded-sm border border-brand/40 bg-brand/70"
+                  style={style}
+                />
+              </Hint>
+            )),
+          )}
           {/* Cursor readout line. */}
           {hoverMin !== null && (
             <div
