@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Link din Twitch-kanal",
+    "body": "Din kanal er opført på webstedet, hver gang du går live, din profil viser streamermærket, og moddet kan vise din chat i spillet og svare på den.",
+    "action": "Forbind Twitch",
+    "done": "Twitch tilknyttet"
+  },
+  "discord": {
+    "title": "Deltag i vores Discord",
+    "body": "Når du linker Discord, kommer du på vores server under dit Wargaming-navn, og du får at vide, hvad der blev af de videoer og anmeldelser, du sender ind.",
+    "action": "Forbind Discord",
+    "done": "Discord tilknyttet"
+  },
+  "bot": {
+    "title": "Føj botten til din Discord-server",
+    "body": "Spiller-, klan-, kampvogns- og kortstatistik i enhver kanal, inklusive WN8 og WNX, fra de samme data som på webstedet. Gratis og åben kildekode.",
+    "action": "Føj til Discord"
+  },
+  "mods": {
+    "pack-title": "Installér {name}-modpakken",
+    "pack-body": "Alle spilleres WN8 eller WNX og sprog i kamp, din Twitch-chat i spillet, spillernavne på minikortet og meget mere, samlet i én installation. Dine kampe og opsætninger vises på din profil. Gratis og åben kildekode.",
+    "pack-action": "Hent pakken",
+    "mod-action": "Hent moddet"
+  }
+}

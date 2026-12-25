@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Savienot savu Twitch kanālu",
+    "body": "Jūsu kanāls tiek uzskaitīts vietnē ikreiz, kad sākat tiešraidi, jūsu profilā tiek rādīta straumētāja nozīmīte, un spēles mods var rādīt jūsu tērzēšanu spēlē un uz to atbildēt.",
+    "action": "Savienot Twitch",
+    "done": "Twitch savienots"
+  },
+  "discord": {
+    "title": "Pievienoties mūsu Discord serverim",
+    "body": "Savienojot Discord, jūs mūsu serverī tiksiet pievienots ar savu Wargaming vārdu, un uzzināsiet, kas noticis ar jūsu nosūtītajiem video un atsauksmēm.",
+    "action": "Savienot Discord",
+    "done": "Discord savienots"
+  },
+  "bot": {
+    "title": "Pievienot botu savam Discord serverim",
+    "body": "Spēlētāju, klanu, tanku un karšu statistika jebkurā kanālā, tostarp WN8 un WNX, izmantojot tos pašus datus, ko vietne. Bezmaksas un ar atvērtu pirmkodu.",
+    "action": "Pievienot Discord"
+  },
+  "mods": {
+    "pack-title": "Instalēt modu pakotni {name}",
+    "pack-body": "Katra spēlētāja WN8 vai WNX un valodas kaujā, jūsu Twitch tērzēšana spēlē, spēlētāju nosaukumi minikartē un vēl daudz kas cits, viss vienā instalācijā. Jūsu kaujas un komplektācijas tiek rādītas jūsu profilā. Bezmaksas un ar atvērtu pirmkodu.",
+    "pack-action": "Iegūt pakotni",
+    "mod-action": "Iegūt modu"
+  }
+}

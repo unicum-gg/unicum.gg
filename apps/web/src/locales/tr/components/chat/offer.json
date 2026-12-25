@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Twitch kanalını bağla",
+    "body": "Kanalın canlı olduğunda sitede listelenir, profilinde yayıncı rozeti gösterilir ve oyun modu, oyun içinde sohbetini gösterebilir ve cevaplayabilir.",
+    "action": "Twitch’e bağlan",
+    "done": "Twitch bağlı"
+  },
+  "discord": {
+    "title": "Discord’umuza katıl",
+    "body": "Discord’u bağlamak, Wargaming adınla sunucumuza katılmanı ve gönderdiğin video ve incelemelerin ne olduğunu öğrenmeni sağlar.",
+    "action": "Discord’a Bağlan",
+    "done": "Discord bağlı"
+  },
+  "bot": {
+    "title": "Botu Discord sunucuna ekle",
+    "body": "Herhangi bir kanalda oyuncu, klan, tank ve harita istatistikleri, WN8 ve WNX dahil, sitenin kullandığı verilerin aynısıyla. Ücretsiz ve açık kaynaklı.",
+    "action": "Discord’a ekle"
+  },
+  "mods": {
+    "pack-title": "{name} mod paketini yükle",
+    "pack-body": "Her oyuncunun WN8’i veya WNX’i ve savaşta diller, oyun içindeki Twitch sohbetin, mini haritada oyuncu adları ve daha fazlası, tek yüklemeyle. Savaşların ve donanımların profilinde görünür. Ücretsiz ve açık kaynaklı.",
+    "pack-action": "Paketi al",
+    "mod-action": "Modu al"
+  }
+}

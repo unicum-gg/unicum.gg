@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Linkitä Twitch-kanavasi",
+    "body": "Kanavasi listataan sivustolle aina, kun olet live, profiilissasi näkyy striimaajan merkki, ja pelin modi voi näyttää chatisi pelissä ja vastata siihen.",
+    "action": "Yhdistä Twitch",
+    "done": "Twitch yhdistetty"
+  },
+  "discord": {
+    "title": "Liity Discordiimme",
+    "body": "Discordin linkittäminen lisää sinut palvelimellemme Wargaming-nimelläsi ja kertoo, mitä lähettämillesi videoille ja arvosteluille tapahtui.",
+    "action": "Yhdistä Discord",
+    "done": "Discord yhdistetty"
+  },
+  "bot": {
+    "title": "Lisää botti Discord-palvelimellesi",
+    "body": "Pelaaja-, klaani-, panssarivaunu- ja karttatilastot missä tahansa kanavassa, WN8 ja WNX sisällytettyinä, samoista tiedoista kuin sivustolla. Ilmainen ja avoin lähdekoodi.",
+    "action": "Lisää Discordiin"
+  },
+  "mods": {
+    "pack-title": "Asenna {name}-modipaketti",
+    "pack-body": "Jokaisen pelaajan WN8 tai WNX ja kielet taistelussa, Twitch-chatisi pelissä, pelaajien nimet minikartalla ja paljon muuta, kaikki yhdellä asennuksella. Taistelusi ja varustuksesi näkyvät profiilissasi. Ilmainen ja avoin lähdekoodi.",
+    "pack-action": "Hanki paketti",
+    "mod-action": "Lataa modi"
+  }
+}

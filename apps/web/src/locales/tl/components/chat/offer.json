@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "I-link ang iyong Twitch channel",
+    "body": "Nakalista ang iyong channel sa website tuwing mag-live ka, ipinapakita ng iyong profile ang insignia ng streamer, at maipapakita ng mod ng laro ang iyong chat sa laro at makapagbibigay ito ng sagot.",
+    "action": "Kumonekta sa Twitch",
+    "done": "Nakakonekta ang Twitch"
+  },
+  "discord": {
+    "title": "Sumali sa aming Discord",
+    "body": "Ang pag-link sa Discord ay naglalagay sa iyo sa aming server gamit ang iyong pangalan sa Wargaming, at sinasabi sa iyo kung ano ang nangyari sa mga video at review na ipinapadala mo.",
+    "action": "Ikonekta ang Discord",
+    "done": "Nakakonekta ang Discord"
+  },
+  "bot": {
+    "title": "Idagdag ang bot sa iyong Discord server",
+    "body": "Istatistika ng manlalaro, klano, tank at mapa sa anumang channel, kasama ang WN8 at WNX, mula sa parehong datos ng website. Libre at bukas ang pinagmulan.",
+    "action": "Idagdag sa Discord"
+  },
+  "mods": {
+    "pack-title": "I-install ang pakete ng mod na {name}",
+    "pack-body": "WN8 o WNX ng bawat manlalaro at mga wika sa labanan, ang iyong Twitch chat sa laro, mga pangalan ng manlalaro sa minimapa at iba pa, sa iisang pag-i-install. Lumilitaw ang iyong mga laban at mga loadout sa iyong profile. Libre at bukas ang pinagmulan.",
+    "pack-action": "Kunin ang pack",
+    "mod-action": "Kunin ang mod"
+  }
+}

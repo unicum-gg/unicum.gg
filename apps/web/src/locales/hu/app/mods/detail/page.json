@@ -15,7 +15,7 @@
   "core-note": "A(z) {name} magja az archívum része, és nem választható ki. Kezeli a fiók összekapcsolását és a feltöltéseket, és addig semmit sem küld, amíg nem kapcsolsz össze egy fiókot.",
   "in-the-pack": "Szintén a csomagban, minden más {name} moddal együtt, egyetlen telepítésben.",
   "pack": "A csomag",
-  "get-the-pack": "A csomag beszerzése",
+  "get-the-pack": "Szerezd meg a csomagot",
   "what-it-sends": "Amit küld",
   "source-code": "Forráskód a GitHubon",
   "meta-title": "{mod}, egy World of Tanks-mod",

@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Koppel je Twitch-kanaal",
+    "body": "Je kanaal wordt op de site vermeld wanneer je live gaat, je profiel toont de streamerbadge en de spelmod kan je chat in het spel tonen en beantwoorden.",
+    "action": "Twitch verbinden",
+    "done": "Twitch verbonden"
+  },
+  "discord": {
+    "title": "Word lid van onze Discord",
+    "body": "Door Discord te koppelen, kom je op onze server onder je Wargaming-naam te staan en vertelt het je wat er is geworden van de video’s en recensies die je verzendt.",
+    "action": "Verbind Discord",
+    "done": "Discord verbonden"
+  },
+  "bot": {
+    "title": "Voeg de bot toe aan je Discord-server",
+    "body": "Statistieken van spelers, clans, tanks en maps in elk kanaal, inclusief WN8 en WNX, met dezelfde gegevens als de site. Beschikbaar en open bron.",
+    "action": "Aan Discord toevoegen"
+  },
+  "mods": {
+    "pack-title": "Installeer het modpakket {name}",
+    "pack-body": "De WN8 of WNX van elke speler en talen in gevecht, je Twitch-chat in het spel, spelersnamen op de minimap en meer, in één installatie. Je gevechten en uitrustingen verschijnen op je profiel. Beschikbaar en open bron.",
+    "pack-action": "Download het pakket",
+    "mod-action": "Download de mod"
+  }
+}

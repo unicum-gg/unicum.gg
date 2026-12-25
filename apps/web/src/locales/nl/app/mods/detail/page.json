@@ -15,7 +15,7 @@
   "core-note": "De core van {name} wordt meegeleverd in het archief en is niet optioneel: deze verzorgt de accountkoppeling en uploads en verstuurt niets voordat je een account koppelt.",
   "in-the-pack": "Ook in het pakket, samen met alle andere mods van {name} in één installatie.",
   "pack": "Het pakket",
-  "get-the-pack": "Het pakket ophalen",
+  "get-the-pack": "Download het pakket",
   "what-it-sends": "Wat het verstuurt",
   "source-code": "Broncode op GitHub",
   "meta-title": "Mod {mod} voor World of Tanks",

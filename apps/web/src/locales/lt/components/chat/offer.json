@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Susieti savo Twitch kanalą",
+    "body": "Jūsų kanalas įtraukiamas į svetainę, kai pradedate transliuoti tiesiogiai, jūsų profilyje rodomas transliuotojo ženklelis, o žaidimo modas gali rodyti jūsų pokalbį žaidime ir į jį atsakyti.",
+    "action": "Prisijungti prie Twitch",
+    "done": "Twitch susietas"
+  },
+  "discord": {
+    "title": "Prisijungti prie mūsų Discord",
+    "body": "Susiejus Discord, mūsų serveryje būsite rodomi savo Wargaming vardu, taip pat sužinosite, kas nutiko jūsų atsiųstiems vaizdo įrašams ir apžvalgoms.",
+    "action": "Prijungti Discord",
+    "done": "Discord susietas"
+  },
+  "bot": {
+    "title": "Pridėti botą prie savo Discord serverio",
+    "body": "Žaidėjų, klanų, tankų ir žemėlapių statistika bet kuriame kanale, įskaitant WN8 ir WNX, naudojant tuos pačius duomenis kaip svetainėje. Nemokamai ir su atidarytu šaltiniu.",
+    "action": "Pridėti prie Discord"
+  },
+  "mods": {
+    "pack-title": "Įdiegti {name} modų paketą",
+    "pack-body": "Kiekvieno žaidėjo WN8 arba WNX ir kalbos mūšyje, jūsų Twitch pokalbis žaidime, žaidėjų vardai minižemėlapyje ir dar daugiau, viskas viename įdiegime. Jūsų mūšiai ir komplektacijos pasirodo jūsų profilyje. Nemokamai ir su atidarytu šaltiniu.",
+    "pack-action": "Gauti paketą",
+    "mod-action": "Gauti modą"
+  }
+}

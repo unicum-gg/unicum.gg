@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Propojit váš kanál Twitch",
+    "body": "Váš kanál je na webu uvedený, kdykoli vysíláte živě, na vašem profilu se zobrazuje odznak streamera a mod do hry může zobrazit váš chat ve hře a odpovídat na něj.",
+    "action": "Připojit Twitch",
+    "done": "Twitch připojený"
+  },
+  "discord": {
+    "title": "Připojit se k našemu Discordu",
+    "body": "Propojení s Discordem vás na našem serveru uvede pod vaším jménem Wargaming a sdělí vám, co se stalo s videi a recenzemi, která odesíláte.",
+    "action": "Připojit Discord",
+    "done": "Discord připojený"
+  },
+  "bot": {
+    "title": "Přidat bota na váš Discord server",
+    "body": "Statistiky hráčů, klanů, tanků a map v jakémkoli kanálu, včetně WN8 a WNX, ze stejných dat jako na webu. Zdarma a s otevřeným zdrojovým kódem.",
+    "action": "Přidat na Discord"
+  },
+  "mods": {
+    "pack-title": "Instalovat modový balíček {name}",
+    "pack-body": "WN8 nebo WNX každého hráče a jazyky v bitvě, váš chat Twitch ve hře, názvy hráčů na minimapě a další funkce v jediné instalaci. Vaše bitvy a sestavy se zobrazí na profilu. Zdarma a s otevřeným zdrojovým kódem.",
+    "pack-action": "Získat balíček",
+    "mod-action": "Stáhnout mod"
+  }
+}

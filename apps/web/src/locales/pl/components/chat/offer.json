@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Połącz swój kanał Twitch",
+    "body": "Twój kanał jest wymieniany na witrynie, gdy tylko jesteś na żywo, Twój profil pokazuje odznakę streamera, a mod do gry może pokazywać Twój czat w grze i na niego odpowiadać.",
+    "action": "Połącz Twitch",
+    "done": "Twitch połączone"
+  },
+  "discord": {
+    "title": "Dołącz do naszego Discorda",
+    "body": "Połączenie Discorda umieszcza Cię na naszym serwerze pod Twoją nazwą Wargaming i informuje Cię, co stało się z przesłanymi przez Ciebie filmami i opiniami.",
+    "action": "Połącz z Discordem",
+    "done": "Discord połączone"
+  },
+  "bot": {
+    "title": "Dodaj bota do swojego serwera Discord",
+    "body": "Statystyki graczy, klanów, czołgów i map na każdym kanale, w tym WN8 i WNX, z tych samych danych co na witrynie. Darmowe i z otwartym kodem źródłowym.",
+    "action": "Dodaj do Discorda"
+  },
+  "mods": {
+    "pack-title": "Zainstaluj paczkę modów {name}",
+    "pack-body": "WN8 lub WNX każdego gracza i języki w bitwie, Twój czat Twitch w grze, nazwy graczy na minimapie i wiele więcej, wszystko w ramach jednej instalacji. Twoje bitwy i konfiguracje pojawiają się na Twoim profilu. Darmowe i z otwartym kodem źródłowym.",
+    "pack-action": "Pobierz paczkę",
+    "mod-action": "Pobierz mod"
+  }
+}

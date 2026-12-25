@@ -4,7 +4,7 @@
   "a-player-reply": "Et {command}-svar",
   "a-vehicle-s-server-average-performance-acros": "Et kjøretøys gjennomsnittlige serverprestasjon på tvers av sporede spillere, med gjeldende krav for utmerkelser og esskjemper.",
   "add-the-bot-to-your": "Legg {NAME}-boten til serveren din for øyeblikkelig World of Tanks-statistikk for spillere, klaner, stridsvogner og kampkart. Basert på de samme dataene som nettstedet, inkludert WN8 og WNX. Gratis og åpen kildekode.",
-  "add-to-discord": "Legg til i Discord",
+  "add-to-discord": "Legg til på Discord",
   "any-player-instantly": "Enhver spiller, umiddelbart",
   "any-player-s-overall-stats-battles-winrate-a": "Enhver spillers samlede statistikk: kamper, seiersprosent, gjennomsnittlig skade og WN7/WN8/WNX. Fungerer for alle, hentet direkte fra Wargaming ved første oppslag.",
   "autocomplete-over-tracked-players-and-a-firs": "Autofullføring blant sporede spillere, og første gangs oppslag henter kontoen direkte fra Wargaming.",

@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Liên kết kênh Twitch",
+    "body": "Kênh của bạn được liệt kê trên trang web mỗi khi bạn phát trực tiếp, hồ sơ hiển thị huy hiệu streamer, và mod trò chơi có thể hiển thị trò chuyện của bạn trong trò chơi cũng như đưa ra câu trả lời.",
+    "action": "Kết nối Twitch",
+    "done": "Twitch đã kết nối"
+  },
+  "discord": {
+    "title": "Tham gia Discord của chúng tôi",
+    "body": "Việc liên kết Discord đưa bạn vào máy chủ của chúng tôi dưới tên Wargaming của bạn, đồng thời báo cho bạn biết chuyện gì đã xảy ra với các video và đánh giá bạn gửi.",
+    "action": "Kết nối Discord",
+    "done": "Discord đã kết nối"
+  },
+  "bot": {
+    "title": "Thêm bot vào máy chủ Discord của bạn",
+    "body": "Thống kê người chơi, Clan, xe tăng và bản đồ trong bất kỳ kênh nào, bao gồm WN8 và WNX, từ cùng dữ liệu với trang web. Miễn phí và mã nguồn mở.",
+    "action": "Thêm vào Discord"
+  },
+  "mods": {
+    "pack-title": "Cài đặt gói mod {name}",
+    "pack-body": "WN8 hoặc WNX của mọi người chơi và các ngôn ngữ trong trận đấu, trò chuyện Twitch trong trò chơi, tên người chơi trên bản đồ nhỏ và nhiều tính năng khác, tất cả trong một lần cài đặt. Các trận đấu và bộ trang bị của bạn xuất hiện trên hồ sơ. Miễn phí và mã nguồn mở.",
+    "pack-action": "Nhận gói",
+    "mod-action": "Tải mod"
+  }
+}

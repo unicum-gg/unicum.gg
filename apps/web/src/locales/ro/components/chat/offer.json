@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Conectează-ți canalul Twitch",
+    "body": "Canalul tău este listat pe site ori de câte ori ești live, profilul tău afișează insigna de streamer, iar mod-ul jocului poate afișa chat-ul tău în joc și îi poate răspunde.",
+    "action": "Conectează Twitch",
+    "done": "Twitch conectat"
+  },
+  "discord": {
+    "title": "Alătură-te serverului nostru Discord",
+    "body": "Conectarea la Discord te adaugă pe serverul nostru sub numele tău Wargaming și îți spune ce s-a întâmplat cu videoclipurile și recenziile pe care le trimiți.",
+    "action": "Conectează Discord",
+    "done": "Discord conectat"
+  },
+  "bot": {
+    "title": "Adaugă botul pe serverul tău Discord",
+    "body": "Statistici pentru jucători, clanuri, tancuri și hărți în orice canal, inclusiv WN8 și WNX, din aceleași date ca site-ul. Gratuit și cu sursă deschisă.",
+    "action": "Adaugă pe Discord"
+  },
+  "mods": {
+    "pack-title": "Instalează pachetul de mod-uri {name}",
+    "pack-body": "WN8-ul sau WNX-ul fiecărui jucător și limbile în bătălie, chat-ul tău Twitch în joc, numele jucătorilor pe mini-hartă și multe altele, într-o singură instalare. Bătăliile și configurațiile tale apar pe profilul tău. Gratuit și cu sursă deschisă.",
+    "pack-action": "Obține pachetul",
+    "mod-action": "Descarcă mod-ul"
+  }
+}

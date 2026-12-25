@@ -1081,7 +1081,12 @@
     "seconds": "ثوانٍ",
     "counting": "العدّ",
     "Tank changes": "تغييرات الدبابات",
-    "post": "منشور"
+    "post": "منشور",
+    "Add to Discord": "أضف إلى Discord",
+    "Get the pack": "احصل على الحزمة",
+    "reviews": "المراجعات",
+    "send": "إرسال",
+    "tells": "يخبر"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2166,7 +2171,12 @@
     "seconds": "секунды",
     "counting": "падлік",
     "Tank changes": "Змены танкаў",
-    "post": "публікацыя"
+    "post": "публікацыя",
+    "Add to Discord": "Дадаць у Discord",
+    "Get the pack": "Атрымаць пакет",
+    "reviews": "водгукі",
+    "send": "адправіць",
+    "tells": "паведамленні"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3473,7 +3483,12 @@
     "counting": "брой",
     "Premium Shop": "Премиум магазин",
     "Tank changes": "Промени по танковете",
-    "post": "публикация"
+    "post": "публикация",
+    "Add to Discord": "Добави в Discord",
+    "Get the pack": "Вземи пакета",
+    "reviews": "отзиви",
+    "send": "изпрати",
+    "tells": "казва"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4566,7 +4581,12 @@
     "seconds": "sekunde",
     "counting": "brojanje",
     "Tank changes": "Promjene tenkova",
-    "post": "objava"
+    "post": "objava",
+    "Add to Discord": "Dodaj na Discord",
+    "Get the pack": "Preuzmi paket",
+    "reviews": "recenzije",
+    "send": "pošalji",
+    "tells": "poruke"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5885,7 +5905,12 @@
     "counting": "počet",
     "Premium Shop": "Prémiový obchod",
     "Tank changes": "Změny tanků",
-    "post": "příspěvek"
+    "post": "příspěvek",
+    "Add to Discord": "Přidat na Discord",
+    "Get the pack": "Získat balíček",
+    "reviews": "recenze",
+    "send": "odeslat",
+    "tells": "sděluje"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7210,7 +7235,12 @@
     "counting": "optælling",
     "Premium Shop": "Premium butik",
     "Tank changes": "Tankændringer",
-    "post": "opslag"
+    "post": "opslag",
+    "Add to Discord": "Føj til Discord",
+    "Get the pack": "Hent pakken",
+    "reviews": "anmeldelser",
+    "send": "send",
+    "tells": "fortæller"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8528,7 +8558,12 @@
     "counting": "Zählung",
     "Premium Shop": "Premium-Laden",
     "Tank changes": "Panzeränderungen",
-    "post": "Beitrag"
+    "post": "Beitrag",
+    "Add to Discord": "Zu Discord hinzufügen",
+    "Get the pack": "Paket herunterladen",
+    "reviews": "Bewertungen",
+    "send": "senden",
+    "tells": "sagt"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9852,7 +9887,12 @@
     "counting": "καταμέτρηση",
     "Premium Shop": "Premium Shop",
     "Tank changes": "Αλλαγές αρμάτων",
-    "post": "ανάρτηση"
+    "post": "ανάρτηση",
+    "Add to Discord": "Προσθήκη στο Discord",
+    "Get the pack": "Λήψη του πακέτου",
+    "reviews": "κριτικές",
+    "send": "αποστολή",
+    "tells": "λέει"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11157,7 +11197,12 @@
     "counting": "conteo",
     "Premium Shop": "Tienda premium",
     "Tank changes": "Cambios de tanques",
-    "post": "publicación"
+    "post": "publicación",
+    "Add to Discord": "Añadir a Discord",
+    "Get the pack": "Obtener el paquete",
+    "reviews": "reseñas",
+    "send": "enviar",
+    "tells": "dice"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12486,7 +12531,12 @@
     "counting": "laskenta",
     "Premium Shop": "Premium-kauppa",
     "Tank changes": "Tankkien muutokset",
-    "post": "viesti"
+    "post": "viesti",
+    "Add to Discord": "Lisää Discordiin",
+    "Get the pack": "Hanki paketti",
+    "reviews": "arvostelut",
+    "send": "lähetä",
+    "tells": "kertoo"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13793,7 +13843,12 @@
     "counting": "comptage",
     "Premium Shop": "Boutique premium",
     "Tank changes": "Changements de chars",
-    "post": "publication"
+    "post": "publication",
+    "Add to Discord": "Ajouter à Discord",
+    "Get the pack": "Obtenir le pack",
+    "reviews": "avis",
+    "send": "envoyer",
+    "tells": "messages"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14879,7 +14934,12 @@
     "seconds": "सेकंड",
     "counting": "गणना",
     "Tank changes": "टैंकों में बदलाव",
-    "post": "पोस्ट"
+    "post": "पोस्ट",
+    "Add to Discord": "Discord में जोड़ें",
+    "Get the pack": "पैक लें",
+    "reviews": "समीक्षाएँ",
+    "send": "भेजें",
+    "tells": "संदेश"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16201,7 +16261,12 @@
     "counting": "brojanje",
     "Premium Shop": "Premium prodavaonica",
     "Tank changes": "Promjene tenkova",
-    "post": "objava"
+    "post": "objava",
+    "Add to Discord": "Dodaj na Discord",
+    "Get the pack": "Preuzmi paket",
+    "reviews": "recenzije",
+    "send": "pošalji",
+    "tells": "poruke"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17525,7 +17590,12 @@
     "counting": "számlálás",
     "Premium Shop": "Prémium bolt",
     "Tank changes": "Tankváltozások",
-    "post": "poszt"
+    "post": "poszt",
+    "Add to Discord": "Hozzáadás a Discordhoz",
+    "Get the pack": "Szerezd meg a csomagot",
+    "reviews": "értékelések",
+    "send": "küldés",
+    "tells": "üzenetek"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18845,7 +18915,12 @@
     "counting": "conteggio",
     "Premium Shop": "Negozio Premium",
     "Tank changes": "Modifiche ai carri",
-    "post": "post"
+    "post": "post",
+    "Add to Discord": "Aggiungi a Discord",
+    "Get the pack": "Ottieni il pacchetto",
+    "reviews": "recensioni",
+    "send": "invia",
+    "tells": "dice"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20172,7 +20247,12 @@
     "counting": "カウント",
     "Premium Shop": "プレミアムショップ",
     "Tank changes": "車輌変更",
-    "post": "投稿"
+    "post": "投稿",
+    "Add to Discord": "Discordに追加",
+    "Get the pack": "パックを入手",
+    "reviews": "レビュー",
+    "send": "送信",
+    "tells": "メッセージ"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21258,7 +21338,12 @@
     "seconds": "секунд",
     "counting": "санау",
     "Tank changes": "Танктердегі өзгерістер",
-    "post": "жазба"
+    "post": "жазба",
+    "Add to Discord": "Discord-қа қосу",
+    "Get the pack": "Пакетті алу",
+    "reviews": "пікірлер",
+    "send": "жіберу",
+    "tells": "айтады"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22589,7 +22674,12 @@
     "counting": "집계",
     "Premium Shop": "프리미엄 상점",
     "Tank changes": "전차 변경 사항",
-    "post": "게시물"
+    "post": "게시물",
+    "Add to Discord": "Discord에 추가",
+    "Get the pack": "팩 받기",
+    "reviews": "리뷰",
+    "send": "전송",
+    "tells": "귓속말"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23916,7 +24006,12 @@
     "counting": "skaičiavimas",
     "Premium Shop": "Premium parduotuvė",
     "Tank changes": "Tankų pakeitimai",
-    "post": "įrašas"
+    "post": "įrašas",
+    "Add to Discord": "Pridėti prie Discord",
+    "Get the pack": "Gauti paketą",
+    "reviews": "apžvalgos",
+    "send": "siųsti",
+    "tells": "žinutės"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25230,7 +25325,12 @@
     "counting": "skaits",
     "Premium Shop": "Premium veikals",
     "Tank changes": "Tanku izmaiņas",
-    "post": "ieraksts"
+    "post": "ieraksts",
+    "Add to Discord": "Pievienot Discord",
+    "Get the pack": "Iegūt pakotni",
+    "reviews": "atsauksmes",
+    "send": "nosūtīt",
+    "tells": "privātās ziņas"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26559,7 +26659,12 @@
     "counting": "aantal",
     "Premium Shop": "Premiumwinkel",
     "Tank changes": "Tankwijzigingen",
-    "post": "bericht"
+    "post": "bericht",
+    "Add to Discord": "Aan Discord toevoegen",
+    "Get the pack": "Download het pakket",
+    "reviews": "recensies",
+    "send": "verzenden",
+    "tells": "vertelt"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27879,7 +27984,12 @@
     "counting": "telling",
     "Premium Shop": "Premium Shop",
     "Tank changes": "Stridsvognendringer",
-    "post": "innlegg"
+    "post": "innlegg",
+    "Add to Discord": "Legg til på Discord",
+    "Get the pack": "Last ned pakken",
+    "reviews": "anmeldelser",
+    "send": "send",
+    "tells": "privatmeldinger"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29196,7 +29306,12 @@
     "counting": "zliczanie",
     "Premium Shop": "Sklep premium",
     "Tank changes": "Zmiany czołgów",
-    "post": "post"
+    "post": "post",
+    "Add to Discord": "Dodaj do Discorda",
+    "Get the pack": "Pobierz paczkę",
+    "reviews": "opinie",
+    "send": "wyślij",
+    "tells": "wiadomości"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30506,7 +30621,12 @@
     "counting": "contagem",
     "Premium Shop": "Loja Premium",
     "Tank changes": "Alterações nos tanques",
-    "post": "publicação"
+    "post": "publicação",
+    "Add to Discord": "Adicionar ao Discord",
+    "Get the pack": "Obter o pacote",
+    "reviews": "avaliações",
+    "send": "enviar",
+    "tells": "diz"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31817,7 +31937,12 @@
     "counting": "numărare",
     "Premium Shop": "Magazinul Premium",
     "Tank changes": "Schimbări ale tancurilor",
-    "post": "postare"
+    "post": "postare",
+    "Add to Discord": "Adaugă pe Discord",
+    "Get the pack": "Obține pachetul",
+    "reviews": "recenzii",
+    "send": "trimite",
+    "tells": "spune"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33116,7 +33241,12 @@
     "counting": "количество",
     "Premium Shop": "Премиум магазин",
     "Tank changes": "Изменения техники",
-    "post": "пост"
+    "post": "пост",
+    "Add to Discord": "Добавить в Discord",
+    "Get the pack": "Получить пакет",
+    "reviews": "отзывы",
+    "send": "отправить",
+    "tells": "сообщает"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34205,7 +34335,12 @@
     "seconds": "sekund",
     "counting": "štetje",
     "Tank changes": "Spremembe tankov",
-    "post": "objava"
+    "post": "objava",
+    "Add to Discord": "Dodaj v Discord",
+    "Get the pack": "Prenesi paket",
+    "reviews": "ocene",
+    "send": "pošlji",
+    "tells": "zasebna sporočila"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35529,7 +35664,12 @@
     "counting": "brojanje",
     "Premium Shop": "Premijum prodavnica",
     "Tank changes": "Izmene tenkova",
-    "post": "objava"
+    "post": "objava",
+    "Add to Discord": "Dodaj na Discord",
+    "Get the pack": "Preuzmi paket",
+    "reviews": "recenzije",
+    "send": "pošalji",
+    "tells": "govori"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36859,7 +36999,12 @@
     "counting": "antal",
     "Premium Shop": "Premiumaffären",
     "Tank changes": "Ändringar av stridsvagnar",
-    "post": "inlägg"
+    "post": "inlägg",
+    "Add to Discord": "Lägg till i Discord",
+    "Get the pack": "Hämta paketet",
+    "reviews": "recensioner",
+    "send": "skicka",
+    "tells": "berättar"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38184,7 +38329,12 @@
     "counting": "การนับ",
     "Premium Shop": "ร้านค้าพิเศษ",
     "Tank changes": "การเปลี่ยนแปลงรถถัง",
-    "post": "โพสต์"
+    "post": "โพสต์",
+    "Add to Discord": "เพิ่มเข้า Discord",
+    "Get the pack": "รับแพ็ก",
+    "reviews": "รีวิว",
+    "send": "ส่ง",
+    "tells": "บอก"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39271,7 +39421,12 @@
     "seconds": "segundo",
     "counting": "bilang",
     "Tank changes": "Mga pagbabago sa tangke",
-    "post": "paskil"
+    "post": "paskil",
+    "Add to Discord": "Idagdag sa Discord",
+    "Get the pack": "Kunin ang pack",
+    "reviews": "mga review",
+    "send": "Ipadala",
+    "tells": "mga mensahe"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40593,7 +40748,12 @@
     "counting": "sayım",
     "Premium Shop": "Premium Dükkân",
     "Tank changes": "Tank değişiklikleri",
-    "post": "gönderi"
+    "post": "gönderi",
+    "Add to Discord": "Discord'a ekle",
+    "Get the pack": "Paketi al",
+    "reviews": "incelemeler",
+    "send": "gönder",
+    "tells": "fısıltılar"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41907,7 +42067,12 @@
     "counting": "підрахунок",
     "Premium Shop": "Преміум магазин",
     "Tank changes": "Зміни танків",
-    "post": "пост"
+    "post": "пост",
+    "Add to Discord": "Додати до Discord",
+    "Get the pack": "Отримати пакунок",
+    "reviews": "відгуки",
+    "send": "надіслати",
+    "tells": "повідомлення"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43210,7 +43375,12 @@
     "counting": "số lượng",
     "Premium Shop": "Shop Premium",
     "Tank changes": "Thay đổi xe tăng",
-    "post": "bài đăng"
+    "post": "bài đăng",
+    "Add to Discord": "Thêm vào Discord",
+    "Get the pack": "Nhận gói",
+    "reviews": "đánh giá",
+    "send": "gửi",
+    "tells": "báo"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44535,6 +44705,11 @@
     "counting": "计数",
     "Premium Shop": "特惠商城",
     "Tank changes": "坦克改动",
-    "post": "帖子"
+    "post": "帖子",
+    "Add to Discord": "添加到 Discord",
+    "Get the pack": "获取礼包",
+    "reviews": "评价",
+    "send": "发送",
+    "tells": "私聊"
   }
 }

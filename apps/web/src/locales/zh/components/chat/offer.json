@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "链接你的 Twitch 频道",
+    "body": "你开始直播时，你的频道会显示在网站上，你的个人资料会显示主播徽章，游戏模组还可以在游戏中显示并回答你的聊天。",
+    "action": "连接 Twitch",
+    "done": "Twitch 已连接"
+  },
+  "discord": {
+    "title": "加入我们的 Discord",
+    "body": "链接 Discord 后，你会以你的默认名称加入我们的服务器，并通过私聊了解你发送的视频和评价的后续情况。",
+    "action": "连接 Discord",
+    "done": "Discord 已连接"
+  },
+  "bot": {
+    "title": "将机器人添加到你的 Discord 服务器",
+    "body": "在任意频道中查看玩家、军团、坦克和地图数据，包括 WN8 和 WNX，数据与网站相同。免费且开源。",
+    "action": "添加到 Discord"
+  },
+  "mods": {
+    "pack-title": "安装 {name} 模组整合包",
+    "pack-body": "一次安装即可获得每位玩家的 WN8 或 WNX、战斗中的语言、游戏内的 Twitch 聊天、 小地图上的玩家名称等功能。你的战斗场次和配装会出现在个人资料中。免费且开源。",
+    "pack-action": "获取礼包",
+    "mod-action": "获取模组"
+  }
+}

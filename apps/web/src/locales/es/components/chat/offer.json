@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Vincula tu canal de Twitch",
+    "body": "Tu canal aparece listado en el sitio cada vez que haces un directo, tu perfil muestra la insignia de streamer y el mod del juego puede mostrar tu chat en el juego y responderlo.",
+    "action": "Conectar Twitch",
+    "done": "Twitch conectado"
+  },
+  "discord": {
+    "title": "Únete a nuestro Discord",
+    "body": "Al vincular Discord, aparecerás en nuestro servidor con tu nombre de Wargaming y te diremos qué fue de los vídeos y reseñas que nos envíes.",
+    "action": "Conectar Discord",
+    "done": "Discord conectado"
+  },
+  "bot": {
+    "title": "Añade el bot a tu servidor de Discord",
+    "body": "Estadísticas de jugadores, clanes, tanques y mapas en cualquier canal, con WN8 y WNX incluidos, usando los mismos datos que el sitio. Gratis y de código fuente abierto.",
+    "action": "Añadir a Discord"
+  },
+  "mods": {
+    "pack-title": "Instala el paquete de mods {name}",
+    "pack-body": "El WN8 o WNX de cada jugador y los idiomas durante la batalla, tu chat de Twitch dentro del juego, los nombres de los jugadores en el minimapa y mucho más, todo en una sola instalación. Tus batallas y configuraciones aparecen en tu perfil. Gratis y de código fuente abierto.",
+    "pack-action": "Obtener el paquete",
+    "mod-action": "Descarga el mod"
+  }
+}

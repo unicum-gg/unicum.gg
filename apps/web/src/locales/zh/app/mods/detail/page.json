@@ -15,7 +15,7 @@
   "core-note": "{name} 核心包含在压缩包内，无法选择移除。它负责账号关联和上传，只有在你关联账号后才会发送任何内容。",
   "in-the-pack": "整合包中还包含其他所有 {name} 模组，一次安装即可。",
   "pack": "整合包",
-  "get-the-pack": "获取整合包",
+  "get-the-pack": "获取礼包",
   "what-it-sends": "发送内容",
   "source-code": "GitHub 上的源代码",
   "meta-title": "{mod}，World of Tanks 模组",

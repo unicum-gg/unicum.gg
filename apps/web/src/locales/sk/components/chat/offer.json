@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "Poveži svoj kanal Twitch",
+    "body": "Tvoj kanal je na strani naveden vedno, ko si naživo, na tvojem profilu je prikazana značka streamerja, mod za igro pa lahko v igri prikaže tvoj chat in nanj pošlje odgovor.",
+    "action": "Poveži Twitch",
+    "done": "Twitch povezan"
+  },
+  "discord": {
+    "title": "Pridruži se našemu Discordu",
+    "body": "Odkaz Discorda te doda na naš server pod tvojim imenom Wargaming in ti pove, kaj se je zgodilo z videi in ocenami, ki jih pošlješ.",
+    "action": "Pripojiť Discord",
+    "done": "Discord povezan"
+  },
+  "bot": {
+    "title": "Dodaj bota v svoj Discord server",
+    "body": "Statistike igralcev, klanov, tankov in zemljevidov v katerem koli kanalu, vključno z WN8 in WNX, iz istih podatkov kot na strani. Brezplačno in z odprtim virom.",
+    "action": "Dodaj v Discord"
+  },
+  "mods": {
+    "pack-title": "Namesti paket modov {name}",
+    "pack-body": "WN8 ali WNX vsakega igralca in jeziki v bitki, tvoj Twitch chat v igri, imena igralcev na minizemljevidu in še več, vse v eni namestitvi. Tvoje bitke in kompleti opreme se pojavijo na tvojem profilu. Brezplačno in z odprtim virom.",
+    "pack-action": "Prenesi paket",
+    "mod-action": "Prenesi mod"
+  }
+}

@@ -15,7 +15,7 @@
   "core-note": "Der Kern von {name} ist im Archiv enthalten und nicht optional. Er übernimmt die Kontoverknüpfung und die Uploads und sendet erst etwas, wenn du ein Konto verknüpft hast.",
   "in-the-pack": "Ebenfalls im Paket, zusammen mit jedem anderen {name}-Mod in einer Installation.",
   "pack": "Das Paket",
-  "get-the-pack": "Paket erhalten",
+  "get-the-pack": "Paket herunterladen",
   "what-it-sends": "Was es sendet",
   "source-code": "Quellcode auf GitHub",
   "meta-title": "{mod}, ein World of Tanks-Mod",

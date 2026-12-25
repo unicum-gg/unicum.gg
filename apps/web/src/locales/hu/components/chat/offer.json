@@ -1,0 +1,25 @@
+{
+  "twitch": {
+    "title": "A Twitch-csatorna hivatkozása",
+    "body": "A csatornád megjelenik a webhelyen, amikor élőben közvetítesz, a profilodon megjelenik a közvetítői jelvény, a játékmod pedig megjelenítheti a chatet a játékban, és válaszolhat rá.",
+    "action": "Csatlakozás a Twitchhez",
+    "done": "A Twitch csatlakoztatva"
+  },
+  "discord": {
+    "title": "Csatlakozás a Discordunkhoz",
+    "body": "A Discord hivatkozásával a Wargaming-neved alatt kerülsz a szerverünkre, és megtudhatod, mi lett a beküldött videóidból és értékeléseidből.",
+    "action": "Csatlakozás a Discordhoz",
+    "done": "A Discord csatlakoztatva"
+  },
+  "bot": {
+    "title": "A bot hozzáadása a Discord-szerveredhez",
+    "body": "Játékos-, klán-, tank- és pályastatisztikák bármelyik csatornán, a WN8-cal és a WNX-szel együtt, ugyanazokból az adatokból, mint a webhelyen. Ingyen és nyitott forrás.",
+    "action": "Hozzáadás a Discordhoz"
+  },
+  "mods": {
+    "pack-title": "A {name} modcsomagjának telepítése",
+    "pack-body": "Minden játékos WN8-a vagy WNX-e, valamint nyelvei csatában, a Twitch-chat a játékban, játékosnevek a minitérképen és még sok más, egyetlen telepítéssel. A csatáid és felszereléseid megjelennek a profilodon. Ingyen és nyitott forrás.",
+    "pack-action": "Szerezd meg a csomagot",
+    "mod-action": "Mod letöltése"
+  }
+}
