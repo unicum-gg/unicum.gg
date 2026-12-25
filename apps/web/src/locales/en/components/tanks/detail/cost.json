@@ -1,5 +1,5 @@
 {
-  "buy-in-premium-shop": "Buy in the Premium Shop",
+  "buy-in-premium-shop": "Buy in the shop",
   "credits": "credits",
   "credits-cost": "Credits cost",
   "credits-per-gold": "{amount} {credits} = 1 {gold}",
@@ -14,6 +14,7 @@
   "gold-line-money": "{value} gold = {money}",
   "priced-from-the-wot-gold": "Priced from the WoT gold bundles",
   "rate": "Rate",
+  "shop-account-hint": "Sold in the {region} Premium Shop. Shown as unavailable? Log in with your {region} account.",
   "tier": "Tier {tier}",
   "total-cost": "Total cost",
   "unit-line": "{value} {unit} = {gold} gold",

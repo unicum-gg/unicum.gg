@@ -4,7 +4,7 @@ import { ArrowSquareOutIcon, ShoppingCartIcon } from "@phosphor-icons/react";
 import { useFormat } from "@/hooks/use-format";
 
 import type { TankSpec } from "@unicum.gg/shared";
-import type { Region } from "@unicum.gg/wargaming";
+import { REGION_LABEL, type Region } from "@unicum.gg/wargaming";
 import { CurrencyIcon, type Currency } from "@/components/tanks/currency-icon";
 import {
   FreeXpTierSelect,
@@ -280,10 +280,18 @@ export function TankCost({
             rel="noopener noreferrer"
             className="mt-2 flex w-full items-center justify-center gap-2 rounded-md border border-fd-primary/40 bg-fd-primary/10 px-3 py-2 text-sm font-medium text-fd-primary transition-colors hover:bg-fd-primary/20 focus-visible:outline-none"
           >
-            <ShoppingCartIcon className="size-4" weight="fill" aria-hidden />
-            {t("buy-in-premium-shop")}
-            <ArrowSquareOutIcon className="size-3.5 opacity-70" aria-hidden />
+            <ShoppingCartIcon className="size-4 shrink-0" weight="fill" aria-hidden />
+            <span className="truncate">{t("buy-in-premium-shop")}</span>
+            <ArrowSquareOutIcon className="size-3.5 shrink-0 opacity-70" aria-hidden />
           </a>
+        )}
+        {shopUrl && (
+          // The shop answers by the visitor's country, or by the account they
+          // are logged in with, so a reader browsing another realm's pages is
+          // told the item is unavailable where they live.
+          <p className="text-center text-xs text-white/50">
+            {t("shop-account-hint", { region: REGION_LABEL[region] })}
+          </p>
         )}
       </div>
     </TooltipProvider>
