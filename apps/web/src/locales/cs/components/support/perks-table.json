@@ -37,5 +37,6 @@
   "row-language": "Přidejte do profilu jazyk, kterým mluvíte",
   "row-hide-loadouts": "Skrýt moje sestavy",
   "row-discord": "Role podporovatele na našem Discord serveru",
-  "row-scout-hint": "{tokens} tokenů měsíčně a nejvýše {daily} denně, stejně pro všechny."
+  "row-scout-hint": "{tokens} tokenů měsíčně a nejvýše {daily} denně, stejně pro všechny.",
+  "row-packs-buy": "Koupit balíček"
 }

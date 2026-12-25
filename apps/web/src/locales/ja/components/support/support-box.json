@@ -22,5 +22,7 @@
   "manage-connected-accounts": "連携アカウントを管理",
   "name-style-title": "ニックネームのスタイル",
   "name-style-hint": "{NAME} のどこでも表示されるニックネームのフォント、効果、色を選択",
-  "name-style-open": "自分のスタイルを選択"
+  "name-style-open": "自分のスタイルを選択",
+  "pack-prompt": "AIアシスタントをもっと利用したいだけですか？",
+  "pack-cta": "利用量パックを購入"
 }

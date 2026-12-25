@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Gestisci gli account collegati",
   "name-style-title": "Stile del tuo nickname",
   "name-style-hint": "Scegli un carattere, un effetto e un colore per il tuo nickname ovunque su {NAME}.",
-  "name-style-open": "Scegli il mio stile"
+  "name-style-open": "Scegli il mio stile",
+  "pack-prompt": "Vuoi solo altro dell’Assistente IA?",
+  "pack-cta": "Acquista un pacchetto di utilizzo"
 }

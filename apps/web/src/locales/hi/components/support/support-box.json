@@ -22,5 +22,7 @@
   "manage-connected-accounts": "कनेक्टेड अकाउंट्स प्रबंधित करें",
   "name-style-title": "आपके उपनाम की शैली",
   "name-style-hint": "{NAME} पर हर जगह अपने उपनाम के लिए फ़ॉन्ट, प्रभाव और रंग चुनें।",
-  "name-style-open": "मेरी शैली चुनें"
+  "name-style-open": "मेरी शैली चुनें",
+  "pack-prompt": "क्या आप केवल और AI सहायक चाहते हैं?",
+  "pack-cta": "उपयोग पैक खरीदें"
 }

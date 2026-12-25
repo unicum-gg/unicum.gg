@@ -37,5 +37,6 @@
   "row-language": "Pridėkite į profilį kalbą, kuria kalbate",
   "row-hide-loadouts": "Slėpti mano komplektacijas",
   "row-discord": "Rėmėjo vaidmuo mūsų Discord serveryje",
-  "row-scout-hint": "{tokens} žetonų per mėnesį ir daugiausia {daily} per dieną, vienodai visiems."
+  "row-scout-hint": "{tokens} žetonų per mėnesį ir daugiausia {daily} per dieną, vienodai visiems.",
+  "row-packs-buy": "Pirkti paketą"
 }

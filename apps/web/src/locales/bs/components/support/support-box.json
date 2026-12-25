@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Upravljaj povezanim računima",
   "name-style-title": "Stil vašeg nadimka",
   "name-style-hint": "Odaberi font, efekat i boju za svoj nadimak svuda na stranici {NAME}.",
-  "name-style-open": "Odaberi moj stil"
+  "name-style-open": "Odaberi moj stil",
+  "pack-prompt": "Želiš samo još AI asistenta?",
+  "pack-cta": "Kupi paket korištenja"
 }

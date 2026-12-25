@@ -9,5 +9,6 @@
   "error-unavailable": "El asistente no está disponible ahora. Inténtalo de nuevo en unos minutos.",
   "error-not-logged-in": "Tu sesión ha terminado. Inicia sesión de nuevo.",
   "error-generic": "Algo ha salido mal. Inténtalo de nuevo.",
-  "error-quota-daily": "Has usado tu cuota gratuita de hoy. Volverá a medianoche UTC. Artillero y Comandante, los modelos de los colaboradores, no se ven afectados."
+  "error-quota-daily": "Has usado tu cuota gratuita de hoy. Se restablece a medianoche UTC, o compra uso para continuar ahora. Artillero y Comandante, los modelos de los colaboradores, no se ven afectados.",
+  "buy-usage": "Comprar uso"
 }

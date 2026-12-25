@@ -37,5 +37,6 @@
   "row-language": "Legg til et språk du snakker i profilen din",
   "row-hide-loadouts": "Skjul oppsettene mine",
   "row-discord": "Supporterrolle på Discord-serveren vår",
-  "row-scout-hint": "{tokens} tokens i måneden og høyst {daily} per dag, det samme for alle."
+  "row-scout-hint": "{tokens} tokens i måneden og høyst {daily} per dag, det samme for alle.",
+  "row-packs-buy": "Kjøp en pakke"
 }

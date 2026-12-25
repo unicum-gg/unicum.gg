@@ -9,5 +9,6 @@
   "error-unavailable": "Assistenten er ikke tilgængelig lige nu. Prøv igen om et par minutter.",
   "error-not-logged-in": "Din session er afsluttet. Log ind igen.",
   "error-generic": "Noget gik galt. Prøv igen.",
-  "error-quota-daily": "Du har brugt dagens gratis forbrug. Det kommer tilbage ved midnat UTC. Skytte og Kommandør, modellerne til bidragydere, er ikke berørt."
+  "error-quota-daily": "Du har brugt dagens gratis forbrug. Det kommer tilbage ved midnat UTC, eller køb forbrug for at fortsætte nu. Skytte og Kommandør, bidragydernes modeller, påvirkes ikke.",
+  "buy-usage": "Køb forbrug"
 }

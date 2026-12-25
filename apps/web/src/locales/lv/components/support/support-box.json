@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Pārvaldīt savienotos kontus",
   "name-style-title": "Jūsu segvārda stils",
   "name-style-hint": "Izvēlēties fontu, efektu un krāsu savam segvārdam visur vietnē {NAME}.",
-  "name-style-open": "Izvēlēties manu stilu"
+  "name-style-open": "Izvēlēties manu stilu",
+  "pack-prompt": "Vēlaties tikai vairāk MI asistenta?",
+  "pack-cta": "Iegādāties lietojuma pakotni"
 }

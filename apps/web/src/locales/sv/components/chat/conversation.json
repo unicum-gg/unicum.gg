@@ -9,5 +9,6 @@
   "error-unavailable": "Assistenten är inte tillgänglig just nu. Försök igen om några minuter.",
   "error-not-logged-in": "Din session har avslutats. Logga in igen.",
   "error-generic": "Något gick fel. Försök igen.",
-  "error-quota-daily": "Du har använt dagens gratis tilldelning. Den kommer tillbaka vid midnatt UTC. Skytt och Befälhavare, supporters modeller, påverkas inte."
+  "error-quota-daily": "Du har använt dagens gratisanvändning. Den kommer tillbaka vid midnatt UTC, eller köp användning för att fortsätta nu. Skytt och Befälhavare, supporters modeller, påverkas inte.",
+  "buy-usage": "Köp användning"
 }

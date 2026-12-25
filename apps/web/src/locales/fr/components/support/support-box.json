@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Gérer les comptes connectés",
   "name-style-title": "Style de votre pseudonyme",
   "name-style-hint": "Choisissez une police, un effet et une couleur pour votre pseudonyme partout sur {NAME}.",
-  "name-style-open": "Choisir mon style"
+  "name-style-open": "Choisir mon style",
+  "pack-prompt": "Vous voulez seulement davantage de l’Assistant IA ?",
+  "pack-cta": "Acheter un pack d’utilisation"
 }

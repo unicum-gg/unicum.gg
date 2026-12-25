@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Pamahalaan ang mga nakakonektang account",
   "name-style-title": "Ang istilo ng iyong palayaw",
   "name-style-hint": "Pumili ng font, epekto at kulay para sa iyong palayaw kahit saan sa {NAME}.",
-  "name-style-open": "Pumili ng istilo ko"
+  "name-style-open": "Pumili ng istilo ko",
+  "pack-prompt": "Mas gusto mo lang ba ng mas maraming Katulong na AI?",
+  "pack-cta": "Bumili ng pakete ng paggamit"
 }

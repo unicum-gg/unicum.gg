@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Hallitse yhdistettyjä tilejä",
   "name-style-title": "Nimimerkkisi tyyli",
   "name-style-hint": "Valitse nimimerkillesi fontti, vaikutus ja väri kaikkialla sivustolla {NAME}.",
-  "name-style-open": "Valitse tyylini"
+  "name-style-open": "Valitse tyylini",
+  "pack-prompt": "Haluatko vain lisää AI-avustajaa?",
+  "pack-cta": "Osta käyttöpaketti"
 }

@@ -37,5 +37,6 @@
   "row-language": "Thêm ngôn ngữ bạn nói vào hồ sơ",
   "row-hide-loadouts": "Ẩn bộ trang bị của tôi",
   "row-discord": "Vai trò Người hỗ trợ trên máy chủ Discord của chúng tôi",
-  "row-scout-hint": "{tokens} token mỗi tháng và tối đa {daily} token mỗi ngày, giống nhau cho mọi người."
+  "row-scout-hint": "{tokens} token mỗi tháng và tối đa {daily} token mỗi ngày, giống nhau cho mọi người.",
+  "row-packs-buy": "Mua gói"
 }

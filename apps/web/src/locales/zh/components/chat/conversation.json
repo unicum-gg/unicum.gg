@@ -9,5 +9,6 @@
   "error-unavailable": "助手目前不可用。请几分钟后重试。",
   "error-not-logged-in": "你的会话已结束。请重新登录。",
   "error-generic": "出现错误。请重试。",
-  "error-quota-daily": "你已使用今天的免费额度。额度会在 UTC 午夜返回。炮手和指挥官这两款支持者模型不受影响。"
+  "error-quota-daily": "您已用完今天的免费用量。用量将在 UTC 午夜恢复，或立即购买用量以继续使用。炮手和指挥官这两位支持者的模型不受影响。",
+  "buy-usage": "购买用量"
 }

@@ -37,5 +37,6 @@
   "row-language": "프로필에 구사하는 언어 추가",
   "row-hide-loadouts": "내 장비 구성 숨기기",
   "row-discord": "Discord 서버의 후원자 역할",
-  "row-scout-hint": "월 {tokens} 토큰, 하루 최대 {daily} 토큰이며 모두에게 동일합니다."
+  "row-scout-hint": "월 {tokens} 토큰, 하루 최대 {daily} 토큰이며 모두에게 동일합니다.",
+  "row-packs-buy": "팩 구매"
 }

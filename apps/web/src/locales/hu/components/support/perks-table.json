@@ -37,5 +37,6 @@
   "row-language": "Adj hozzá a profilodhoz egy általad beszélt nyelvet",
   "row-hide-loadouts": "Felszereléseim elrejtése",
   "row-discord": "Támogatói szerep a Discord szerverünkön",
-  "row-scout-hint": "Havonta {tokens} tokenek és naponta legfeljebb {daily}, mindenkinek ugyanannyi."
+  "row-scout-hint": "Havonta {tokens} tokenek és naponta legfeljebb {daily}, mindenkinek ugyanannyi.",
+  "row-packs-buy": "Csomag vásárlása"
 }

@@ -37,5 +37,6 @@
   "row-language": "将您使用的语言添加到个人资料",
   "row-hide-loadouts": "隐藏我的配置",
   "row-discord": "我们 Discord 服务器上的支持者角色",
-  "row-scout-hint": "每月 {tokens} 个令牌，每天最多 {daily} 个，对所有人都相同。"
+  "row-scout-hint": "每月 {tokens} 个令牌，每天最多 {daily} 个，对所有人都相同。",
+  "row-packs-buy": "购买整合包"
 }

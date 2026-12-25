@@ -9,5 +9,6 @@
   "error-unavailable": "Der Assistent ist derzeit nicht verfügbar. Versuche es in ein paar Minuten erneut.",
   "error-not-logged-in": "Deine Sitzung ist beendet. Melde dich erneut an.",
   "error-generic": "Etwas ist schiefgelaufen. Versuche es erneut.",
-  "error-quota-daily": "Du hast deine kostenlose Nutzung für heute verwendet. Sie kommt um Mitternacht UTC zurück. Richtschütze und Kommandant, die Modelle der Unterstützer, sind davon nicht betroffen."
+  "error-quota-daily": "Du hast die kostenlose Nutzung für heute aufgebraucht. Sie kommt um Mitternacht UTC zurück, oder kaufe jetzt Nutzung, um weiterzumachen. Richtschütze und Kommandant, die Modelle der Unterstützer, sind nicht betroffen.",
+  "buy-usage": "Nutzung kaufen"
 }

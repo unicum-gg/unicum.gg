@@ -9,5 +9,6 @@
   "error-unavailable": "De assistent is momenteel niet beschikbaar. Probeer het over een paar minuten opnieuw.",
   "error-not-logged-in": "Je sessie is beëindigd. Meld je opnieuw aan.",
   "error-generic": "Er is iets misgegaan. Probeer het opnieuw.",
-  "error-quota-daily": "Je hebt je gratis tegoed voor vandaag gebruikt. Het komt om middernacht UTC terug. Schutter en Commandant, de modellen voor supporters, worden niet beïnvloed."
+  "error-quota-daily": "Je hebt je gratis gebruik voor vandaag verbruikt. Het komt terug om middernacht UTC, of koop nu gebruik om door te gaan. Schutter en Commandant, de modellen van de supporters, worden niet beïnvloed.",
+  "buy-usage": "Gebruik kopen"
 }

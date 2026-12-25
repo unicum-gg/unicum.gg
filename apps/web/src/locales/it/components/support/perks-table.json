@@ -37,5 +37,6 @@
   "row-language": "Aggiungi una lingua che parli al tuo profilo",
   "row-hide-loadouts": "Nascondi le mie configurazioni",
   "row-discord": "Ruolo Sostenitore sul nostro server Discord",
-  "row-scout-hint": "{tokens} token al mese e al massimo {daily} al giorno, uguale per tutti."
+  "row-scout-hint": "{tokens} token al mese e al massimo {daily} al giorno, uguale per tutti.",
+  "row-packs-buy": "Acquista un pacchetto"
 }

@@ -37,5 +37,6 @@
   "row-language": "Pridajte do profilu jazyk, ktorým hovoríte",
   "row-hide-loadouts": "Skrij moje postavitve",
   "row-discord": "Rola podpornika na našom serveri Discord",
-  "row-scout-hint": "{tokens} žetoni mesačne a najviac {daily} denne, rovnako pre všetkých."
+  "row-scout-hint": "{tokens} žetoni mesačne a najviac {daily} denne, rovnako pre všetkých.",
+  "row-packs-buy": "Kupi paket"
 }

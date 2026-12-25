@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Spravovať povezane račune",
   "name-style-title": "Štýl vašej prezývky",
   "name-style-hint": "Vyberte písmo, efekt a farbu pre svoju prezývku povsod na {NAME}.",
-  "name-style-open": "Vybrať môj štýl"
+  "name-style-open": "Vybrať môj štýl",
+  "pack-prompt": "Želite samo več AI-pomočnika?",
+  "pack-cta": "Kupi paket porabe"
 }

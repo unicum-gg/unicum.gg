@@ -9,5 +9,6 @@
   "error-unavailable": "L’assistente non è disponibile al momento. Riprova tra qualche minuto.",
   "error-not-logged-in": "La tua sessione è terminata. Accedi di nuovo.",
   "error-generic": "Qualcosa è andato storto. Riprova.",
-  "error-quota-daily": "Hai utilizzato la tua quota gratuita di oggi. Torna indietro a mezzanotte UTC. Cannoniere e Comandante, i modelli dei sostenitori, non sono interessati."
+  "error-quota-daily": "Hai esaurito l’utilizzo gratuito di oggi. Torna disponibile a mezzanotte UTC, oppure acquista utilizzo per continuare subito. I modelli del Cannoniere e del Comandante per i sostenitori non sono interessati.",
+  "buy-usage": "Acquista utilizzo"
 }

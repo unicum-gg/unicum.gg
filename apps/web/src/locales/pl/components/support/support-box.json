@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Zarządzaj połączonymi kontami",
   "name-style-title": "Styl Twojego nicku",
   "name-style-hint": "Wybierz czcionkę, efekt i kolor swojego nicku wszędzie w witrynie {NAME}.",
-  "name-style-open": "Wybierz mój styl"
+  "name-style-open": "Wybierz mój styl",
+  "pack-prompt": "Chcesz tylko więcej Asystenta AI?",
+  "pack-cta": "Kup paczkę wykorzystania"
 }

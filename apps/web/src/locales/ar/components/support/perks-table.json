@@ -37,5 +37,6 @@
   "row-language": "أضف لغة تتحدث بها إلى ملفك الشخصي",
   "row-hide-loadouts": "إخفاء تجهيزاتي",
   "row-discord": "دور الداعم على خادم Discord",
-  "row-scout-hint": "{tokens} من الرموز شهريًا وبحد أقصى {daily} يوميًا، وهو المعدل نفسه للجميع."
+  "row-scout-hint": "{tokens} من الرموز شهريًا وبحد أقصى {daily} يوميًا، وهو المعدل نفسه للجميع.",
+  "row-packs-buy": "شراء حزمة"
 }

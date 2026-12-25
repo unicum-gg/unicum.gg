@@ -22,5 +22,7 @@
   "manage-connected-accounts": "연결된 계정 관리",
   "name-style-title": "내 닉네임 스타일",
   "name-style-hint": "{NAME}에서 어디서나 닉네임에 적용할 글꼴, 효과 및 색상을 선택하세요.",
-  "name-style-open": "내 스타일 선택"
+  "name-style-open": "내 스타일 선택",
+  "pack-prompt": "AI 어시스턴트만 더 원하시나요?",
+  "pack-cta": "사용량 팩 구매"
 }

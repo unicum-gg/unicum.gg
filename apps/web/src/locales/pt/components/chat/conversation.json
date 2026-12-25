@@ -9,5 +9,6 @@
   "error-unavailable": "O assistente não está disponível agora. Tente novamente em alguns minutos.",
   "error-not-logged-in": "Sua sessão terminou. Entre novamente.",
   "error-generic": "Algo deu errado. Tente novamente.",
-  "error-quota-daily": "Você usou sua cota gratuita de hoje. Ela volta à meia-noite UTC. Artilheiro e Comandante, os modelos dos apoiadores, não são afetados."
+  "error-quota-daily": "Você usou a cota gratuita de hoje. Ela volta à meia-noite UTC, ou compre uso para continuar agora. Os modelos do Artilheiro e do Comandante, os modelos dos apoiadores, não são afetados.",
+  "buy-usage": "Comprar uso"
 }

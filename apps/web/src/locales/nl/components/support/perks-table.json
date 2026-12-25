@@ -37,5 +37,6 @@
   "row-language": "Voeg een taal die je spreekt toe aan je profiel",
   "row-hide-loadouts": "Mijn uitrustingen verbergen",
   "row-discord": "Supporter-rol op onze Discord-server",
-  "row-scout-hint": "{tokens} tokens per maand en maximaal {daily} per dag, hetzelfde voor iedereen."
+  "row-scout-hint": "{tokens} tokens per maand en maximaal {daily} per dag, hetzelfde voor iedereen.",
+  "row-packs-buy": "Een pakket kopen"
 }

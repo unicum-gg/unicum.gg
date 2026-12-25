@@ -9,5 +9,6 @@
   "error-unavailable": "Pomočník momentálne nie je na voljo. Skúste to znova o niekoľko minút.",
   "error-not-logged-in": "Vaša seja sa skončila. Prihláste sa znova.",
   "error-generic": "Niečo sa pokazilo. Skúste to znova.",
-  "error-quota-daily": "Využili ste dnešnú bezplatnú porabu. Obnoví sa o polnoci UTC. Strelec a Veliteľ, modely podporovateľov, nie sú ovplyvnené."
+  "error-quota-daily": "Današnjo brezplačno kvoto porabe ste že porabili. Ponovno bo na voljo ob polnoči UTC, lahko pa porabo kupite že zdaj in nadaljujete. Strelec in Veliteľ, modeli podporovatelia, niso prizadeti.",
+  "buy-usage": "Kupi uporabo"
 }

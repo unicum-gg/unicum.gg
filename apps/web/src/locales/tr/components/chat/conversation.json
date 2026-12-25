@@ -9,5 +9,6 @@
   "error-unavailable": "Asistan şu anda mevcut değil. Birkaç dakika sonra tekrar deneyin.",
   "error-not-logged-in": "Oturumunuz sona erdi. Tekrar giriş yapın.",
   "error-generic": "Bir şeyler ters gitti. Tekrar deneyin.",
-  "error-quota-daily": "Bugünkü ücretsiz kotanızı kullandınız. Gece yarısı UTC’de geri gelir. Destekçilerin modelleri olan Nişancı ve Komutan etkilenmez."
+  "error-quota-daily": "Bugünkü ücretsiz kullanım hakkınızı kullandınız. Bu hak UTC’de gece yarısında geri gelir veya şimdi devam etmek için kullanım satın alın. Destekçilerin modelleri olan Nişancı ve Komutan etkilenmez.",
+  "buy-usage": "Kullanım satın al"
 }

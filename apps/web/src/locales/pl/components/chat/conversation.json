@@ -9,5 +9,6 @@
   "error-unavailable": "Asystent jest teraz niedostępny. Spróbuj ponownie za kilka minut.",
   "error-not-logged-in": "Twoja sesja się zakończyła. Zaloguj się ponownie.",
   "error-generic": "Coś poszło nie tak. Spróbuj ponownie.",
-  "error-quota-daily": "Wykorzystałeś dzisiejszy bezpłatny limit. Zostanie on przywrócony o północy UTC. Modele Celowniczy i Dowódca, przeznaczone dla wspierających, nie są objęte tym ograniczeniem."
+  "error-quota-daily": "Wykorzystano dzisiejszy bezpłatny limit. Odnowi się o północy czasu UTC lub kup pakiet, aby kontynuować już teraz. Modele Celowniczego i Dowódcy, czyli modele wspierających, nie są objęte tym limitem.",
+  "buy-usage": "Kup pakiet"
 }

@@ -9,5 +9,6 @@
   "error-unavailable": "Trợ lý hiện không có sẵn. Hãy thử lại sau vài phút.",
   "error-not-logged-in": "Phiên của bạn đã kết thúc. Hãy đăng nhập lại.",
   "error-generic": "Đã xảy ra lỗi. Hãy thử lại.",
-  "error-quota-daily": "Bạn đã sử dụng hạn mức miễn phí hôm nay. Hạn mức này sẽ quay lại vào nửa đêm UTC. Pháo thủ và Chỉ huy, các mô hình của người ủng hộ, không bị ảnh hưởng."
+  "error-quota-daily": "Bạn đã sử dụng hết lượt miễn phí hôm nay. Lượt sử dụng sẽ quay lại vào nửa đêm UTC, hoặc mua lượt sử dụng để tiếp tục ngay bây giờ. Pháo thủ và Chỉ huy, các mô hình dành cho người ủng hộ, không bị ảnh hưởng.",
+  "buy-usage": "Mua lượt sử dụng"
 }

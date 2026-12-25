@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Tvarkyti susietas paskyras",
   "name-style-title": "Jūsų slapyvardžio stilius",
   "name-style-hint": "Pasirinkite šriftą, efektą ir spalvą savo slapyvardžiui visur svetainėje {NAME}.",
-  "name-style-open": "Pasirinkti mano stilių"
+  "name-style-open": "Pasirinkti mano stilių",
+  "pack-prompt": "Norite tik daugiau DI asistento?",
+  "pack-cta": "Pirkti naudojimo paketą"
 }

@@ -9,5 +9,6 @@
   "error-unavailable": "Az asszisztens jelenleg nem érhető el. Próbáld újra néhány perc múlva.",
   "error-not-logged-in": "A munkameneted véget ért. Jelentkezz be újra.",
   "error-generic": "Valami hiba történt. Próbáld újra.",
-  "error-quota-daily": "Felhasználtad a mai ingyenes keretedet. UTC szerint éjfélkor visszatér. A Lövész és a Parancsnok, a támogatók modelljei, nem érintettek."
+  "error-quota-daily": "Felhasználtad a mai ingyenes keretedet. Éjfélkor, UTC szerint, visszaérkezik, vagy vásárolj felhasználást, hogy most is folytathasd. A Lövész és a Parancsnok, a támogatók modelljei, nem érintettek.",
+  "buy-usage": "Használat vásárlása"
 }

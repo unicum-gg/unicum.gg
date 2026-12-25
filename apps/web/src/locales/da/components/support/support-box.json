@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Administrer tilknyttede konti",
   "name-style-title": "Din kaldenavnsstil",
   "name-style-hint": "Vælg en skrifttype, en effekt og en farve til dit kaldenavn overalt på {NAME}.",
-  "name-style-open": "Vælg min stil"
+  "name-style-open": "Vælg min stil",
+  "pack-prompt": "Vil du kun have mere fra AI-assistenten?",
+  "pack-cta": "Køb en pakke med forbrug"
 }

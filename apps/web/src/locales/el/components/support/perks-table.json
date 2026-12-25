@@ -37,5 +37,6 @@
   "row-language": "Προσθήκη γλώσσας που μιλάς στο προφίλ σου",
   "row-hide-loadouts": "Απόκρυψη των διατάξεών μου",
   "row-discord": "Ρόλος Υποστηρικτή στον Discord server μας",
-  "row-scout-hint": "{tokens} tokens τον μήνα και το πολύ {daily} την ημέρα, ίδιο για όλους."
+  "row-scout-hint": "{tokens} tokens τον μήνα και το πολύ {daily} την ημέρα, ίδιο για όλους.",
+  "row-packs-buy": "Αγορά πακέτου"
 }

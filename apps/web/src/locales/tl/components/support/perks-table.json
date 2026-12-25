@@ -37,5 +37,6 @@
   "row-language": "Magdagdag ng wikang sinasalita mo sa iyong profile",
   "row-hide-loadouts": "Itago ang mga loadout ko",
   "row-discord": "Role ng tagasuporta sa aming Discord server",
-  "row-scout-hint": "{tokens} mga token bawat buwan at hanggang {daily} bawat araw, pareho para sa lahat."
+  "row-scout-hint": "{tokens} mga token bawat buwan at hanggang {daily} bawat araw, pareho para sa lahat.",
+  "row-packs-buy": "Bumili ng pakete"
 }

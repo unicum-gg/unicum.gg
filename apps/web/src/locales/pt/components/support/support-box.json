@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Gerenciar contas conectadas",
   "name-style-title": "Estilo do seu apelido",
   "name-style-hint": "Escolher uma fonte, um efeito e uma cor para seu apelido em todo lugar no site {NAME}.",
-  "name-style-open": "Escolher meu estilo"
+  "name-style-open": "Escolher meu estilo",
+  "pack-prompt": "Só quer mais do assistente de IA?",
+  "pack-cta": "Comprar um pacote de uso"
 }

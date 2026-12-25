@@ -37,5 +37,6 @@
   "row-language": "Adaugă în profilul tău o limbă pe care o vorbești",
   "row-hide-loadouts": "Ascunde-mi configurațiile",
   "row-discord": "Rol de Suportator pe serverul nostru de Discord",
-  "row-scout-hint": "{tokens} tokenuri pe lună și cel mult {daily} pe zi, la fel pentru toată lumea."
+  "row-scout-hint": "{tokens} tokenuri pe lună și cel mult {daily} pe zi, la fel pentru toată lumea.",
+  "row-packs-buy": "Cumpără un pachet"
 }

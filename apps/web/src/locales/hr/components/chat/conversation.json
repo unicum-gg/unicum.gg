@@ -9,5 +9,6 @@
   "error-unavailable": "Asistent trenutačno nije dostupan. Pokušajte ponovno za nekoliko minuta.",
   "error-not-logged-in": "Vaša je sesija završila. Ponovno se prijavite.",
   "error-generic": "Nešto nije u redu. Pokušajte ponovno.",
-  "error-quota-daily": "Iskoristili ste današnju besplatnu kvotu. Vraća se u ponoć po UTC-u. Nišandžija i Zapovjednik, modeli podržavatelja, nisu pogođeni."
+  "error-quota-daily": "Danas ste iskoristili besplatnu potrošnju. Dolazi natrag u ponoć prema UTC-u ili kupite korištenje kako biste nastavili odmah. Modeli Nišandžije i Zapovjednika, modeli podržavatelja, nisu pogođeni.",
+  "buy-usage": "Kupi korištenje"
 }

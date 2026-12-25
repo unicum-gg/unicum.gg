@@ -37,5 +37,6 @@
   "row-language": "Konuştuğunuz bir dili profilinize ekleyin",
   "row-hide-loadouts": "Donanımlarımı gizle",
   "row-discord": "Discord sunucumuzda Destekçi rolü",
-  "row-scout-hint": "Ayda {tokens} tokenlar ve günde en fazla {daily} tokenlar, herkes için aynı."
+  "row-scout-hint": "Ayda {tokens} tokenlar ve günde en fazla {daily} tokenlar, herkes için aynı.",
+  "row-packs-buy": "Bir paket satın al"
 }

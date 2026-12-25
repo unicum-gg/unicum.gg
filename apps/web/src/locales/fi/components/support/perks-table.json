@@ -37,5 +37,6 @@
   "row-language": "Lisää profiiliisi kieli, jota puhut",
   "row-hide-loadouts": "Piilota varustukseni",
   "row-discord": "Tukijan rooli Discord-palvelimellamme",
-  "row-scout-hint": "{tokens} tokenia kuukaudessa ja enintään {daily} päivässä, sama kaikille."
+  "row-scout-hint": "{tokens} tokenia kuukaudessa ja enintään {daily} päivässä, sama kaikille.",
+  "row-packs-buy": "Osta paketti"
 }

@@ -9,5 +9,6 @@
   "error-unavailable": "Asistent nyní není dostupný. Zkuste to znovu za několik minut.",
   "error-not-logged-in": "Vaše relace skončila. Přihlaste se znovu.",
   "error-generic": "Něco se pokazilo. Zkuste to znovu.",
-  "error-quota-daily": "Dnešní bezplatný limit jste již využili. Vrátí se o půlnoci UTC. Modely Střelec a Velitel pro podporovatele nejsou ovlivněny."
+  "error-quota-daily": "Dnešní limit zdarma jste vyčerpali. Obnoví se o půlnoci UTC, nebo si nyní kupte kredity a pokračujte. Střelec a Velitel, modely podporovatelů, nejsou ovlivněny.",
+  "buy-usage": "Koupit kredity"
 }

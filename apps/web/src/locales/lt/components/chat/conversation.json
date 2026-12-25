@@ -9,5 +9,6 @@
   "error-unavailable": "Asistentas šiuo metu neprieinamas. Bandykite dar kartą po kelių minučių.",
   "error-not-logged-in": "Jūsų seansas baigėsi. Prisijunkite dar kartą.",
   "error-generic": "Kažkas nutiko. Bandykite dar kartą.",
-  "error-quota-daily": "Išnaudojote šiandienos nemokamą limitą. Jis grįš vidurnaktį UTC. Taikytojui ir Vadui, rėmėjų modeliams, tai netaikoma."
+  "error-quota-daily": "Išnaudojote šiandienos nemokamą naudojimą. Jis vėl bus prieinamas UTC vidurnaktį arba nusipirkite naudojimą, kad galėtumėte tęsti dabar. Taikytojo ir Vado modeliai, kurie yra rėmėjų modeliai, nepaveikti.",
+  "buy-usage": "Pirkti naudojimą"
 }

@@ -22,5 +22,7 @@
   "manage-connected-accounts": "Quản lý tài khoản đã kết nối",
   "name-style-title": "Phong cách biệt danh của bạn",
   "name-style-hint": "Chọn một phông chữ, hiệu ứng và màu sắc cho biệt danh của bạn mọi nơi trên {NAME}.",
-  "name-style-open": "Chọn phong cách của tôi"
+  "name-style-open": "Chọn phong cách của tôi",
+  "pack-prompt": "Chỉ muốn thêm lượt sử dụng cho Trợ lý AI?",
+  "pack-cta": "Mua gói lượt sử dụng"
 }

@@ -37,5 +37,6 @@
   "row-language": "Dodajte jezik koji govorite na svoj profil",
   "row-hide-loadouts": "Sakrij moje konfiguracije",
   "row-discord": "Uloga podržavaoca na našem Discord serveru",
-  "row-scout-hint": "{tokens} tokena mjesečno i najviše {daily} dnevno, isto za sve."
+  "row-scout-hint": "{tokens} tokena mjesečno i najviše {daily} dnevno, isto za sve.",
+  "row-packs-buy": "Kupi paket"
 }

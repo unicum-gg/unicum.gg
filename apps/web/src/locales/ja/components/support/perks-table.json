@@ -37,5 +37,6 @@
   "row-language": "話せる言語をプロフィールに追加",
   "row-hide-loadouts": "装備構成を非公開",
   "row-discord": "当Discordサーバーでのサポーター役割",
-  "row-scout-hint": "毎月{tokens}トークン、1日最大{daily}トークン。全員同じです。"
+  "row-scout-hint": "毎月{tokens}トークン、1日最大{daily}トークン。全員同じです。",
+  "row-packs-buy": "パックを購入"
 }

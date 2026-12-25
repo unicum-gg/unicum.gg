@@ -9,5 +9,6 @@
   "error-unavailable": "Asistents pašlaik nav pieejams. Mēģiniet vēlreiz pēc dažām minūtēm.",
   "error-not-logged-in": "Jūsu sesija ir beigusies. Piesakieties vēlreiz.",
   "error-generic": "Radās kļūda. Mēģiniet vēlreiz.",
-  "error-quota-daily": "Jūs esat izmantojis šodienas bezmaksas limitu. Tas nāk atpakaļ pusnaktī pēc UTC. Tēmētājs un Komandieris, atbalstītāju modeļi, netiek ietekmēti."
+  "error-quota-daily": "Šodien esat izmantojis bezmaksas limitu. Tas atjaunojas pusnaktī pēc UTC, vai arī tagad iegādājieties lietojumu, lai turpinātu. Tēmētāja un Komandiera, atbalstītāju modeļi, netiek ietekmēti.",
+  "buy-usage": "Iegādāties lietojumu"
 }

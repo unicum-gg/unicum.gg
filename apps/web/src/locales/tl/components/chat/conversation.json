@@ -9,5 +9,6 @@
   "error-unavailable": "Hindi magagamit ang katulong ngayon. Subukan muli pagkalipas ng ilang minuto.",
   "error-not-logged-in": "Natapos na ang iyong sesyon. Mag-sign in muli.",
   "error-generic": "May nangyaring mali. Subukan muli.",
-  "error-quota-daily": "Nagamit mo na ang iyong libreng allowance ngayong araw. Bumabalik ito sa hatinggabi ng UTC. Hindi apektado ang Gunner at Komandante, mga modelo ng mga tagasuporta."
+  "error-quota-daily": "Nagamit mo na ang libreng allowance para sa araw na ito. Bumabalik ito sa hatinggabi UTC, o piliin ang “Bumili ng paggamit” para makapagpatuloy ngayon. Hindi apektado ang mga modelo nina Gunner at Komandante, na para sa mga tagasuporta.",
+  "buy-usage": "Bumili ng paggamit"
 }

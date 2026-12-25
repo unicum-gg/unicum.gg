@@ -9,5 +9,6 @@
   "error-unavailable": "Assistenten er ikke tilgjengelig akkurat nå. Prøv igjen om noen minutter.",
   "error-not-logged-in": "Økten din er avsluttet. Logg inn igjen.",
   "error-generic": "Noe gikk galt. Prøv igjen.",
-  "error-quota-daily": "Du har brukt opp dagens gratis kvote. Den kommer tilbake ved midnatt UTC. Skytter og Kommandør, støttespillernes modeller, påvirkes ikke."
+  "error-quota-daily": "Du har brukt opp dagens gratis bruk. Den kommer tilbake ved midnatt UTC, eller kjøp bruk for å fortsette nå. Skytter og Kommandør, modellene til støttespillerne, påvirkes ikke.",
+  "buy-usage": "Kjøp bruk"
 }
