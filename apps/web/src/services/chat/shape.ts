@@ -190,7 +190,61 @@ function columnarTable(value: Record<string, unknown>): { table: string; rest: R
   return { table: csv(kept, rows, ""), rest };
 }
 
+/** A language code as the API keys translations by (`en`, `fr`, `pt-br`). */
+const LANGUAGE_KEY = /^[a-z]{2}(-[a-z]{2,4})?$/;
+
+/**
+ * Every translation map (`{ en, fr, de, ... }` of strings) replaced by the
+ * text in the reader's language, English when there is none in theirs.
+ *
+ * Some answers carry a field in every language the source publishes: one
+ * calendar entry held its title and description in eleven, which a table then
+ * spread into twenty-two columns, so a 197-entry calendar filled the room a
+ * table may take with its first rows alone.
+ */
+function localize(value: unknown, locale: Locale): unknown {
+  if (Array.isArray(value)) return value.map((v) => localize(v, locale));
+  if (!value || typeof value !== "object") return value;
+  const entries = Object.entries(value);
+  if (
+    entries.length > 0 &&
+    entries.every(([key, v]) => LANGUAGE_KEY.test(key) && typeof v === "string") &&
+    "en" in value
+  ) {
+    return calendarTitle(value as Record<string, string>, locale, "");
+  }
+  return Object.fromEntries(entries.map(([key, v]) => [key, localize(v, locale)]));
+}
+
+/** An ISO date or timestamp, as the API writes them. */
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
+
+/**
+ * A list of records in chronological order, turned newest first.
+ *
+ * Every cut keeps the head of a list, and in a list sent oldest first the head
+ * is the past: the calendar answers its whole record from March 2025 on, and
+ * after the cut the model read March to June 2025 and said, on 2026-12-24, that
+ * nothing was scheduled after June 2025. A list is judged chronological on the
+ * first field every record dates, and only reversed when it runs oldest first.
+ */
+function newestFirst(value: unknown[]): unknown[] {
+  if (value.length <= MAX_ARRAY) return value;
+  const records = value.filter((v): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v));
+  if (records.length !== value.length) return value;
+  const key = Object.keys(records[0]).find((k) =>
+    records.every((r) => typeof r[k] === "string" && ISO_DATE.test(r[k] as string)),
+  );
+  if (!key) return value;
+  const dates = records.map((r) => r[key] as string);
+  const ascending = dates.every((d, i) => i === 0 || dates[i - 1] <= d);
+  return ascending && dates[0] < dates[dates.length - 1] ? [...value].reverse() : value;
+}
+
 function compact(value: unknown, context: TableContext, depth = 0): unknown {
+  if (Array.isArray(value)) {
+    value = newestFirst(value);
+  }
   if (Array.isArray(value)) {
     const records = recordTable(value, context);
     if (records) {
@@ -258,36 +312,6 @@ async function nameLoadoutItems(json: unknown, locale: Locale): Promise<unknown>
   return walk(json);
 }
 
-/** How far back the calendar answer reaches, for "what just ended". */
-const CALENDAR_PAST_DAYS = 14;
-
-/**
- * The calendar as a question about it needs it: what is on, what is coming and
- * what just ended, each in the reader's language. The endpoint answers its
- * whole recorded past, oldest first (197 entries on EU when this was written),
- * and the generic cut keeps the first thirty, so the model read March to June
- * 2025 and answered, on 2026-12-24, that nothing was scheduled after June 2025.
- */
-function calendarNow(json: unknown, locale: Locale): unknown {
-  if (!json || typeof json !== "object" || !Array.isArray((json as { entries?: unknown }).entries)) return json;
-  const since = Date.now() - CALENDAR_PAST_DAYS * 86_400_000;
-  const entries = (json as { entries: Record<string, unknown>[] }).entries
-    .filter((e) => typeof e.end === "string" && Date.parse(e.end) >= since)
-    .sort((a, b) => String(a.start).localeCompare(String(b.start)))
-    .map((e) => ({
-      title: calendarTitle((e.titles ?? {}) as Record<string, string>, locale, String(e.title ?? "")),
-      description: e.descriptions
-        ? calendarTitle(e.descriptions as Record<string, string>, locale, "")
-        : undefined,
-      category: e.category,
-      start: e.start,
-      end: e.end,
-      allDay: e.allDay,
-      link: e.link,
-    }));
-  return { ...(json as object), entries, note: `Entries ending from ${CALENDAR_PAST_DAYS} days ago on, oldest start first.` };
-}
-
 export async function shapeToolOutput(
   path: string,
   text: string,
@@ -308,7 +332,7 @@ export async function shapeToolOutput(
   if (path === "/{region}/tanks/{slug}/loadouts") {
     json = await nameLoadoutItems(json, locale);
   }
-  if (path === "/{region}/calendar") json = calendarNow(json, locale);
+  json = localize(json, locale);
   const out = JSON.stringify(compact(json, context));
   // A table is already reduced to what a question needs, so it gets more room.
   const max = out.includes('"table":') ? MAX_TABLE_CHARS + MAX_CHARS : MAX_CHARS;
