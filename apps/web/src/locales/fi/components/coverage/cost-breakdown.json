@@ -8,5 +8,6 @@
   "free": "ilmainen",
   "one-off-spend": "Kertainvestointi",
   "paid-once-so-it-is": "Maksettu kerran, joten se ei sisälly yllä olevaan kuukausilaskuun. Se lasketaan silti mukaan projektin tähänastisiin kustannuksiin.",
-  "previously": "Aikaisemmin"
+  "previously": "Aikaisemmin",
+  "see-past-and-one-off-costs": "Näytä aiemmat ja kertaluonteiset hinnat"
 }

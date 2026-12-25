@@ -8,5 +8,6 @@
   "free": "gratuito",
   "one-off-spend": "Gasto único",
   "paid-once-so-it-is": "Se pagó una sola vez, por lo que no forma parte de la factura mensual anterior. Aun así, cuenta para calcular cuánto ha costado el proyecto hasta ahora.",
-  "previously": "Anteriormente"
+  "previously": "Anteriormente",
+  "see-past-and-one-off-costs": "Ver la cuesta pasada y única"
 }

@@ -1277,6 +1277,7 @@
   "components/coverage/cost-breakdown:one-off-spend": "0148de6f7f10",
   "components/coverage/cost-breakdown:paid-once-so-it-is": "31994ea15d87",
   "components/coverage/cost-breakdown:previously": "1e4343649bf5",
+  "components/coverage/cost-breakdown:see-past-and-one-off-costs": "68a0d8770cc5",
   "components/coverage/coverage-charts:count": "66e12969c225",
   "components/coverage/coverage-charts:cumulative": "ae6ade1e6dd6",
   "components/coverage/coverage-charts:daily": "728298d3dbf4",
