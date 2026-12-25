@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Twoja płatność za wsparcie nie powiodła się. Odśwież dane karty, aby zachować zobowiązanie",
   "published": {
     "battle": {
       "named": "Opublikowano Twój komentarz dotyczący bitwy na {name}",

@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Destek ödemeniz gerçekleşmedi. Taahhüdünüzü sürdürmek için kartınızı güncelleyin",
   "published": {
     "battle": {
       "named": "{name} adlı savaştaki yorumunuz yayınlandı",

@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Betalingen din for støtte gikk ikke gjennom. Oppdatér kortet ditt for å beholde løftet ditt",
   "published": {
     "battle": {
       "named": "Kommentaren din til en kamp på {name} er publisert",

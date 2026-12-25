@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Plata pentru susținere nu a fost procesată. Actualizează-ți cardul pentru a-ți păstra angajamentul",
   "published": {
     "battle": {
       "named": "Comentariul tău despre o bătălie pe {name} este publicat",

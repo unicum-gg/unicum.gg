@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Thanh toán hỗ trợ của bạn không thành công. Cập nhật thẻ để tiếp tục cam kết",
   "published": {
     "battle": {
       "named": "Bình luận của bạn về một trận đấu trên {name} đã đăng",

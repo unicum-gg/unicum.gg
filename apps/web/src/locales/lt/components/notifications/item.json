@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Jūsų paramos mokėjimas nepavyko. Atnaujinkite savo kortelę, kad išlaikytumėte įsipareigojimą",
   "published": {
     "battle": {
       "named": "Paskelbta tai, ką parašėte komentare apie mūšį {name}",

@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Jūsu atbalsta maksājums neizdevās. Atjauniniet karti, lai saglabātu ziedojuma solījumu",
   "published": {
     "battle": {
       "named": "Jūsu komentārs par kauju {name} ir publicēts",

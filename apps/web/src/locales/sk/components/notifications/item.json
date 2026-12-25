@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Vaše platba podpory neprešlo. Aktualizujte kartu, aby vaša obljuba pokračovala.",
   "published": {
     "battle": {
       "named": "Tvoj komentar o bitki {name} je zverejnen",

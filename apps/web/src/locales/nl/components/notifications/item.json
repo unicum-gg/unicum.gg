@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Je steunbetaling is niet gelukt. Update je kaart om je toezegging te behouden",
   "published": {
     "battle": {
       "named": "Jouw opmerking over een gevecht op {name} is gepubliceerd",

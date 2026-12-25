@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Vaše plaćanje podrške nije prošlo. Ažuriranje kartice kako biste zadržali svoje obećanje",
   "published": {
     "battle": {
       "named": "Vaš komentar o bitci na mapi {name} je objavljen",

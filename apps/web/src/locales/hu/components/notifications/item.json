@@ -1,4 +1,5 @@
 {
+  "payment-failed": "A támogatási fizetésed nem ment át. Frissítés a kártyádon a felajánlásod megtartásához",
   "published": {
     "battle": {
       "named": "A {name} nevű csatáról írt megjegyzésed közzétéve",

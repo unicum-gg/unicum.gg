@@ -1,4 +1,5 @@
 {
+  "payment-failed": "您的支持支付未成功。更新卡片以保留您的承诺",
   "published": {
     "battle": {
       "named": "你在 {name} 这场战斗中的评论已发布",

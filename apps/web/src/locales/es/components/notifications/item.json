@@ -1,4 +1,5 @@
 {
+  "payment-failed": "Tu pago de apoyo no se ha realizado. Actualiza tu tarjeta para mantener tu compromiso",
   "published": {
     "battle": {
       "named": "Tu comentario sobre una batalla en {name} se ha publicado",
