@@ -216,7 +216,9 @@ export function chatTools(
   for (const path of CHAT_CORE_TOOL_PATHS) {
     if (!ALL_TOOL_DEFS.some((d) => d.path === path)) console.warn(`[chat] tool path ${path} is not in the OpenAPI spec`);
   }
-  const loader = toolLoader(catalogue);
+  // `core` is read when the model calls `load_tools`, by which point the
+  // site, ask and loader tools below have joined it.
+  const loader = toolLoader(catalogue, core);
   const own: ToolSet = { ...siteTools(once), ...askTools(), ...loader.tools };
   // Claude's own web tools, run by its provider: only on the paid models,
   // whose usage pays for each search.

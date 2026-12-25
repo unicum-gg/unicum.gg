@@ -5,6 +5,27 @@ import { CHAT_LOAD_TOOL } from "@unicum.gg/shared";
  * later step, so loading the whole catalogue at once would undo the point. */
 const MAX_LOAD = 8;
 
+/** How many near names an unknown one is answered with. */
+const MAX_SUGGESTIONS = 3;
+
+/** The names sharing the most words with one the model got wrong, so it has
+ * something to try other than the same name again. */
+function nearNames(name: string, names: Iterable<string>): string[] {
+  // Compared without a plural "s", so "tank_history" finds "tanks_by_slug_history".
+  const stems = (text: string) =>
+    text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w) => w.replace(/s$/, ""));
+  const words = new Set(stems(name));
+  return [...names]
+    .map((candidate) => ({
+      candidate,
+      shared: stems(candidate).filter((w) => words.has(w)).length,
+    }))
+    .filter((c) => c.shared > 0)
+    .sort((a, b) => b.shared - a.shared || a.candidate.length - b.candidate.length)
+    .slice(0, MAX_SUGGESTIONS)
+    .map((c) => c.candidate);
+}
+
 /** A summary on one line, short enough for a catalogue of a hundred. */
 function oneLine(text: string): string {
   const flat = text.replace(/\s+/g, " ").trim();
@@ -27,8 +48,17 @@ function oneLine(text: string): string {
  * tools it names become active from the next step, with their full schema
  * (`streamAnswer` reads `loaded` in `prepareStep`). A question the core set
  * answers costs nothing more; one that needs a loaded tool costs one step.
+ *
+ * A name already active is answered as such rather than as unknown. On
+ * 2026-12-24 a model asked to load the vehicle history tool, which is in the
+ * core set, six times over, read "Not in the list" six times, and told a
+ * reader the site keeps no history of a vehicle's changes.
  */
-export function toolLoader(catalogue: ReadonlyMap<string, string>): {
+export function toolLoader(
+  catalogue: ReadonlyMap<string, string>,
+  /** The tools active from the first step, which the catalogue leaves out. */
+  core: readonly string[],
+): {
   tools: ToolSet;
   loaded: ReadonlySet<string>;
   repair: ToolCallRepairFunction<ToolSet>;
@@ -52,7 +82,7 @@ export function toolLoader(catalogue: ReadonlyMap<string, string>): {
         : null,
     tools: {
       [CHAT_LOAD_TOOL]: tool({
-        description: `Switch on more of the site's API tools. Your active tools cover players, clans, vehicles, maps, leaderboards and the glossary; the site holds much more, listed below, including live streams (read for a few seconds) and the reader's own data (endpoints ending in /me, /mine, /editable). When a question needs one of these, call this with their names (up to ${MAX_LOAD}): they become callable from your next step, with their parameters. Load before saying the site does not hold something.\n\n${lines}`,
+        description: `Switch on more of the site's API tools. Your active tools cover players, clans, vehicles, maps, leaderboards and the glossary; the site holds much more, listed below, including live streams (read for a few seconds) and the reader's own data (endpoints ending in /me, /mine, /editable). When a question needs one of these, call this with their names (up to ${MAX_LOAD}): they become callable from your next step, with their parameters. Your active tools are not in this list and never need loading: call them directly. Load before saying the site does not hold something.\n\n${lines}`,
         inputSchema: jsonSchema<{ names: string[] }>({
           type: "object",
           properties: {
@@ -67,12 +97,21 @@ export function toolLoader(catalogue: ReadonlyMap<string, string>): {
         }),
         execute: async ({ names }: { names: string[] }) => {
           const asked = [...new Set((Array.isArray(names) ? names : []).map((n) => String(n).trim()))];
-          const known = asked.filter((n) => catalogue.has(n)).slice(0, MAX_LOAD);
-          const unknown = asked.filter((n) => !catalogue.has(n));
+          const active = asked.filter((n) => core.includes(n) || loaded.has(n));
+          const known = asked.filter((n) => catalogue.has(n) && !loaded.has(n)).slice(0, MAX_LOAD);
+          const unknown = asked.filter((n) => !catalogue.has(n) && !core.includes(n));
           for (const name of known) loaded.add(name);
           const parts = [];
+          if (active.length > 0) parts.push(`Already active: ${active.join(", ")}. Call them now, no loading needed.`);
           if (known.length > 0) parts.push(`Loaded: ${known.join(", ")}. Call them from your next step.`);
-          if (unknown.length > 0) parts.push(`Not in the list: ${unknown.join(", ")}. Use names exactly as listed.`);
+          for (const name of unknown) {
+            const near = nearNames(name, [...catalogue.keys(), ...core]);
+            parts.push(
+              near.length > 0
+                ? `No tool named ${name}. Closest: ${near.join(", ")}.`
+                : `No tool named ${name}. Use names exactly as listed.`,
+            );
+          }
           if (asked.length > MAX_LOAD) parts.push(`At most ${MAX_LOAD} per call.`);
           return parts.join(" ") || "No tool named.";
         },
