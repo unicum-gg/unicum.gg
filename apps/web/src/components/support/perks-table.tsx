@@ -10,7 +10,9 @@ import {
   chatTokensAtLeast,
 } from "@unicum.gg/shared";
 import type { ReactNode } from "react";
+import { ChatPackTrigger } from "@/components/chat/pack-trigger";
 import { Crest, CrestKind } from "@/components/entity/badges/crest";
+import ROUTES from "@/constants/routes";
 import { getTranslation } from "@/lib/translations.server";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +33,8 @@ type Row = {
   label: string;
   hint?: string;
   icon?: ReactNode;
+  /** Something to do about the row right there, under its hint. */
+  action?: ReactNode;
   free: Cell;
   /** Boosts our Discord server: a free reader plus what the boost gives. */
   booster: Cell;
@@ -108,6 +112,13 @@ export async function SupportPerksTable({ locale }: { locale: string }) {
         {
           label: t("row-packs"),
           hint: t("row-packs-hint", { share: CHAT_PACK_SHARE * 100 }),
+          action: (
+            <ChatPackTrigger callbackURL={ROUTES.SUPPORT}>
+              <button type="button" className="mt-1 text-xs font-medium text-brand hover:underline">
+                {t("row-packs-buy")}
+              </button>
+            </ChatPackTrigger>
+          ),
           free: true,
           booster: true,
           once: true,
@@ -216,6 +227,7 @@ export async function SupportPerksTable({ locale }: { locale: string }) {
                     {row.icon}
                   </span>
                   {row.hint && <span className="block text-xs text-fd-muted-foreground">{row.hint}</span>}
+                  {row.action}
                 </th>
                 {columns.map((c) => (
                   <td key={c.key} className={cn("px-1 py-3 text-center sm:px-3", "featured" in c && "bg-brand/5")}>

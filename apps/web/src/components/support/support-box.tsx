@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { SupportMode } from "@unicum.gg/shared";
 import { ConnectionsDialog } from "@/components/account/connections-dialog";
+import { ChatPackTrigger } from "@/components/chat/pack-trigger";
 import { LoginButton } from "@/components/login-button";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
@@ -168,6 +169,20 @@ export function SupportBox() {
     }
   }
 
+  // One quiet line rather than a section: the pack is the assistant's, and
+  // this box is about supporting the site, but it was otherwise only buyable
+  // from inside the chat, which nobody reading this page knew.
+  const packLine = (
+    <p className="text-center text-xs text-fd-muted-foreground">
+      {t("pack-prompt")}{" "}
+      <ChatPackTrigger callbackURL={ROUTES.SUPPORT}>
+        <button type="button" className="font-medium text-brand hover:underline">
+          {t("pack-cta")}
+        </button>
+      </ChatPackTrigger>
+    </p>
+  );
+
   if (isPending || (session?.user && !status)) {
     return (
       <div className="flex justify-center py-6">
@@ -198,6 +213,7 @@ export function SupportBox() {
             payment form, and "will I be able to pay the way I usually do" is a
             question they have to answer before they click, not after. */}
         <PaymentMarks />
+        {packLine}
       </div>
     );
   }
@@ -301,6 +317,7 @@ export function SupportBox() {
             busy={busy}
             onCheckout={checkout}
           />
+          {packLine}
         </div>
       </div>
     );
@@ -313,6 +330,7 @@ export function SupportBox() {
         busy={busy}
         onCheckout={checkout}
       />
+      {packLine}
       {/* Offered before anything has been given too: someone deciding whether
           to give should see that it can be counted for their clan. */}
       {clanSwitch && (

@@ -19,6 +19,7 @@ import { ChatComposer, type ChatChoice, type FreeLock } from "./composer";
 import { ChatMessage, ChatThinking, questionOf } from "./message";
 import { AnswerActions, QuestionActions, QuestionEditor } from "./message-actions";
 import { useChatExamples } from "./examples";
+import { ChatPackDialog } from "./pack-dialog";
 import { reportChatQuota } from "./quota-analytics";
 import { NeedsWebCard } from "./needs-web";
 import { ChatStage, ChatSuggestions } from "./shell";
@@ -265,9 +266,18 @@ export function ChatConversation({
           ))}
           {waiting && <ChatThinking />}
           {code && (
-            <p className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-500">
-              {t(ERROR_KEYS[code])}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-500">
+              <p>{t(ERROR_KEYS[code])}</p>
+              {/* A limit reached is the one refusal a pack answers, so the
+                  way to buy one sits in the refusal rather than below it. */}
+              {code !== "generic" && QUOTA_OF[code] && (
+                <ChatPackDialog>
+                  <button type="button" className="shrink-0 font-medium text-brand hover:underline">
+                    {t("buy-usage")}
+                  </button>
+                </ChatPackDialog>
+              )}
+            </div>
           )}
         </>
       }
