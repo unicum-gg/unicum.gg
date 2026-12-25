@@ -1,5 +1,6 @@
 "use client";
 
+import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { statLabel } from "@/components/stat-label";
 
 import { useTranslation } from "@/hooks/use-translation";
@@ -29,22 +30,27 @@ export type InfraCosts = ExpenseLedger;
  * That is a client concern: these pages are prerendered, so the region (and
  * therefore the currency) is only known in the browser.
  */
-export function CostBreakdown({ costs }: { costs: InfraCosts }) {
+export function CostBreakdown({
+  costs,
+  collapsed = false,
+}: {
+  costs: InfraCosts;
+  /**
+   * Folds what is no longer billed monthly (closed lines, one-off spend) under
+   * a native disclosure, leaving the total and what it is made of today. The
+   * support page asks for help and only needs the present bill; the coverage
+   * page is the full ledger and keeps everything open. A native
+   * `<details>` keeps the lines in the HTML, so nothing is hidden from a
+   * crawler or a reader without JavaScript.
+   */
+  collapsed?: boolean;
+}) {
   const { t: tStats } = useStatLabels();
   const { date } = useFormat();
   const { t } = useTranslation("components/coverage/cost-breakdown");
   const money = useMoney();
-  return (
-    <div className="space-y-6">
-      <div className="space-y-1">
-        <div className="text-xs uppercase tracking-wide text-fd-muted-foreground">
-          {t("estimated-annual-cost")}</div>
-        <div className="font-heading text-4xl font-bold tabular-nums text-brand">
-          {money.format(costs.totalAnnualEur, 2)}
-        </div>
-        <div className="text-sm text-fd-muted-foreground">
-          {t("fixed-month-bill-no-surprises", { totalAnnualEur: money.format(costs.totalAnnualEur / 12, 2) })}</div>
-      </div>
+  const current = (
+    <>
       <div className="space-y-1.5">
         <div className="text-xs uppercase tracking-wide text-fd-muted-foreground">
           {t("cost-breakdown")}</div>
@@ -86,6 +92,10 @@ export function CostBreakdown({ costs }: { costs: InfraCosts }) {
           ))}
         </ul>
       </div>
+    </>
+  );
+  const history = (
+    <>
       {costs.past.length > 0 && (
         <div className="space-y-1.5">
           <div className="text-xs uppercase tracking-wide text-fd-muted-foreground">
@@ -143,6 +153,31 @@ export function CostBreakdown({ costs }: { costs: InfraCosts }) {
           <p className="text-xs text-fd-muted-foreground">
             {t("paid-once-so-it-is")}</p>
         </div>
+      )}
+    </>
+  );
+  return (
+    <div className="space-y-6">
+      <div className="space-y-1">
+        <div className="text-xs uppercase tracking-wide text-fd-muted-foreground">
+          {t("estimated-annual-cost")}</div>
+        <div className="font-heading text-4xl font-bold tabular-nums text-brand">
+          {money.format(costs.totalAnnualEur, 2)}
+        </div>
+        <div className="text-sm text-fd-muted-foreground">
+          {t("fixed-month-bill-no-surprises", { totalAnnualEur: money.format(costs.totalAnnualEur / 12, 2) })}</div>
+      </div>
+      {current}
+      {collapsed ? (
+        <details className="group">
+          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-brand hover:underline [&::-webkit-details-marker]:hidden">
+            <CaretRightIcon className="size-3.5 transition-transform group-open:rotate-90" />
+            {t("see-past-and-one-off-costs")}
+          </summary>
+          <div className="mt-4 space-y-6">{history}</div>
+        </details>
+      ) : (
+        history
       )}
       {money.converted && (
         <p className="text-xs text-fd-muted-foreground">

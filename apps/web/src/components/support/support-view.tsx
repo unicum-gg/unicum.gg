@@ -115,7 +115,7 @@ export async function SupportView({ locale }: { locale: string }) {
         <PanelContent className="grid grid-cols-1 p-0 md:grid-cols-2 md:divide-x md:divide-fd-border">
           <section className="space-y-4 p-4">
             <h2 className="text-xl font-semibold">{t("where-your-money-goes")}</h2>
-            <CostBreakdown costs={costs} />
+            <CostBreakdown costs={costs} collapsed />
             <p className="text-xs text-fd-muted-foreground">
               <Interpolate
                 template={t("same-numbers-as")}
