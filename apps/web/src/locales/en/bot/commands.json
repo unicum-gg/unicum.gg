@@ -15,6 +15,16 @@
     "description": "World of Tanks battle maps from {app}",
     "map": "Map name"
   },
+  "follow": {
+    "description": "Post {app}'s tank changes, map changes or mark records in a channel",
+    "feed": "What to post",
+    "channel": "Where to post it (default this channel)",
+    "feeds": {
+      "tank-changes": "Tank changes",
+      "map-changes": "Map changes",
+      "mark-records": "Mark records"
+    }
+  },
   "feedback": {
     "description": "Send feedback to the {app} team",
     "topic": "What it is about (default Other)",

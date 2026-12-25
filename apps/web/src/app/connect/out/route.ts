@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { env } from "@unicum.gg/shared";
+import { APP_IDENTITY, env } from "@unicum.gg/shared";
 
 /**
  * The one address every link on `/connect/done` points at.
@@ -20,7 +20,7 @@ import { env } from "@unicum.gg/shared";
  * an open redirect with our domain's name on it.
  */
 const DESTINATIONS: Record<string, string> = {
-  discord: "https://discord.gg/Hqbfb8YPbU",
+  discord: APP_IDENTITY.DISCORD_INVITE_URL,
   support: "https://unicum.gg/support",
   // The door. Inside the game this is never followed: the mod sees the same
   // prefix, takes the window away and the player is back in their garage.

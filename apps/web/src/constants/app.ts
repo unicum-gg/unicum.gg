@@ -13,7 +13,7 @@ const APP = {
     EMAIL: "contact@unicum.gg",
   },
   EXTERNAL: {
-    DISCORD: "https://discord.gg/Hqbfb8YPbU",
+    DISCORD: APP_IDENTITY.DISCORD_INVITE_URL,
     // The two announcement channels, opened in the client. Only a member sees
     // them, and a member is who can press Follow on one.
     DISCORD_TANK_CHANGES:

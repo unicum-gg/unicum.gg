@@ -27,6 +27,9 @@ export const APP_IDENTITY = {
    * the same reason as `MOD_REPO`: the web's download button and the worker's
    * release announcement both link to it. */
   MOD_HUB_URL: "https://wgmods.net/7928",
+  /** The community server's permanent invite. Read by the web's Discord links
+   * and by the bot, which hands it to the servers following our feeds. */
+  DISCORD_INVITE_URL: "https://discord.gg/Hqbfb8YPbU",
 };
 
 export default APP_IDENTITY;

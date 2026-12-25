@@ -7,6 +7,7 @@ import {
   type EmbedBuilder,
 } from "discord.js";
 import { APP_IDENTITY } from "@unicum.gg/shared";
+import { followHint } from "../commands/follow.js";
 
 /** Button that promotes the private (ephemeral) reply to a public message. */
 const SHARE_ID = "share:public";
@@ -52,6 +53,7 @@ export async function editReplyWithShare(
     new ActionRowBuilder<ButtonBuilder>().addComponents(...buttons);
 
   const message = await interaction.editReply({
+    content: followHint(interaction),
     embeds: [embed],
     components: [rowOf(shareButton, linkButton)],
   });
