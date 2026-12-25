@@ -15,6 +15,16 @@
     "description": "Cartes de bataille de World of Tanks depuis {app}",
     "map": "Nom de la carte"
   },
+  "follow": {
+    "description": "Publier les changements de chars, les modifications de cartes ou les records de {app} dans une chaîne",
+    "feed": "Que publier",
+    "channel": "Où publier, cette chaîne par défaut",
+    "feeds": {
+      "tank-changes": "Changements de chars",
+      "map-changes": "Modifications de cartes",
+      "mark-records": "Records de marques"
+    }
+  },
   "feedback": {
     "description": "Envoyer des commentaires à l’équipe de {app}",
     "topic": "Sujet (Autre par défaut)",

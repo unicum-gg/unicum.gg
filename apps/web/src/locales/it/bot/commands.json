@@ -15,6 +15,16 @@
     "description": "Mappe delle battaglie di World of Tanks da {app}",
     "map": "Nome della mappa"
   },
+  "follow": {
+    "description": "Pubblica in un canale le modifiche ai carri, le modifiche alle mappe o i record dei marchi di {app}",
+    "feed": "Cosa pubblicare",
+    "channel": "Dove pubblicarlo (questo canale per impostazione predefinita)",
+    "feeds": {
+      "tank-changes": "Modifiche ai carri",
+      "map-changes": "Modifiche alle mappe",
+      "mark-records": "Record dei marchi"
+    }
+  },
   "feedback": {
     "description": "Invia un feedback alla squadra di {app}",
     "topic": "Argomento (predefinito Altro)",

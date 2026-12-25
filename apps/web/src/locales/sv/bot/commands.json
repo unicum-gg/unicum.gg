@@ -15,6 +15,16 @@
     "description": "World of Tanks-stridskartor från {app}",
     "map": "Kartans namn"
   },
+  "follow": {
+    "description": "Publicera ändringar av stridsvagnar för {app}, kartändringar eller märkesrekord i en kanal",
+    "feed": "Vad som ska publiceras",
+    "channel": "Var det ska publiceras (standard: den här kanalen)",
+    "feeds": {
+      "tank-changes": "Ändringar av stridsvagnar",
+      "map-changes": "Kartändringar",
+      "mark-records": "Märkesrekord"
+    }
+  },
   "feedback": {
     "description": "Skicka feedback till laget för {app}",
     "topic": "Vad det gäller (standard Övrigt)",

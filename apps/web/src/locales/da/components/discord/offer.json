@@ -20,7 +20,7 @@
     "map-title": "Opdatering 2.4.2 · 6 kort ændret"
   },
   "tank": {
-    "description": "Hver opdatering og hver Offentlig Test opslås i #tank-changes den dag, den udgives, med {tank} inkluderet. Tag rollen Tank changes for at blive pinget.",
+    "description": "Hver opdatering og hver Offentlig Test opslås i #tank-changes på udgivelsesdagen, med {tank} inkluderet. Vælg rollen Tankændringer for at blive pinget.",
     "heading": "Hør om den næste buff eller nerf til {tank} på Discord"
   },
   "events": {

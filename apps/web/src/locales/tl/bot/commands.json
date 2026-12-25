@@ -15,6 +15,16 @@
     "description": "Mga mapa ng labanan sa World of Tanks mula sa {app}",
     "map": "Pangalan ng mapa"
   },
+  "follow": {
+    "description": "Ipaskil ang mga pagbabago sa tangke, mga pagbabago sa mapa o mga rekord ng marka ng {app} sa isang channel",
+    "feed": "Ano ang ipapaskil",
+    "channel": "Saan ito ipapaskil (paunang itinakda sa channel na ito)",
+    "feeds": {
+      "tank-changes": "Mga pagbabago sa tangke",
+      "map-changes": "Mga pagbabago sa mapa",
+      "mark-records": "Mga rekord ng marka"
+    }
+  },
   "feedback": {
     "description": "Magpadala ng puna sa koponan ng {app}",
     "topic": "Tungkol saan ito (paunang itinakda: Iba pa)",

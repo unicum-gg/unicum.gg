@@ -15,6 +15,16 @@
     "description": "World of Tanksの戦闘マップ（{app}より）",
     "map": "マップの名前"
   },
+  "follow": {
+    "description": "{app}の車輌変更、マップ変更または優等マーク記録をチャンネルに投稿",
+    "feed": "投稿内容",
+    "channel": "投稿先（デフォルトはこのチャンネル）",
+    "feeds": {
+      "tank-changes": "車輌変更",
+      "map-changes": "マップ変更",
+      "mark-records": "優等マーク記録"
+    }
+  },
   "feedback": {
     "description": "{app}チームにフィードバックを送信",
     "topic": "内容（デフォルト: その他）",

@@ -15,6 +15,16 @@
     "description": "Hărți de bătălie World of Tanks de la {app}",
     "map": "Numele hărții"
   },
+  "follow": {
+    "description": "Postează schimbările tancurilor, schimbările hărților sau recordurile de Marcă raportate de {app} într-un canal",
+    "feed": "Ce să postezi",
+    "channel": "Unde să postezi (implicit, acest canal)",
+    "feeds": {
+      "tank-changes": "Schimbări ale tancurilor",
+      "map-changes": "Schimbări ale hărților",
+      "mark-records": "Recorduri de Marcă"
+    }
+  },
   "feedback": {
     "description": "Trimite feedback echipei {app}",
     "topic": "Despre ce este vorba (implicit Altele)",

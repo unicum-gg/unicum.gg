@@ -15,6 +15,16 @@
     "description": "Bojové mapy World of Tanks z {app}",
     "map": "Meno mapy"
   },
+  "follow": {
+    "description": "Objava sprememb tankov, sprememb zemljevidov ali rekordov značk aplikacije {app} v kanalu",
+    "feed": "Kaj objaviti",
+    "channel": "Kam objaviti (privzeto v tem kanalu)",
+    "feeds": {
+      "tank-changes": "Spremembe tankov",
+      "map-changes": "Spremembe zemljevidov",
+      "mark-records": "Rekordi značk"
+    }
+  },
   "feedback": {
     "description": "Odoslať spätnú väzbu tímu {app}",
     "topic": "Čoho sa to týka (privzeto Iné)",

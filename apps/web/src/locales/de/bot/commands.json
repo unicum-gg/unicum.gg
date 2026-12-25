@@ -15,6 +15,16 @@
     "description": "World of Tanks-Gefechtskarten von {app}",
     "map": "Name der Karte"
   },
+  "follow": {
+    "description": "Panzeränderungen, Kartenänderungen oder Rekorde von {app} in einem kanal posten",
+    "feed": "Was gepostet werden soll",
+    "channel": "Wohin es gepostet wird, standardmäßig in diesen kanal",
+    "feeds": {
+      "tank-changes": "Panzeränderungen",
+      "map-changes": "Kartenänderungen",
+      "mark-records": "Markierungsrekorde"
+    }
+  },
   "feedback": {
     "description": "Feedback an das Team von {app} senden",
     "topic": "Worum es geht (standard Sonstiges)",

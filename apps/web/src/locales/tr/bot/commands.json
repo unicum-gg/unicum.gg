@@ -15,6 +15,16 @@
     "description": "World of Tanks savaş haritaları, {app} üzerinden",
     "map": "Harita adı"
   },
+  "follow": {
+    "description": "{app} tarafından tank değişikliklerini, harita değişikliklerini veya Üstünlük İşareti Kayıtlarını bir kanala gönder",
+    "feed": "Ne gönderilecek",
+    "channel": "Nereye gönderilecek (varsayılan olarak bu kanal)",
+    "feeds": {
+      "tank-changes": "Tank değişiklikleri",
+      "map-changes": "Harita değişiklikleri",
+      "mark-records": "Üstünlük İşareti Kayıtları"
+    }
+  },
   "feedback": {
     "description": "Geri bildirimi {app} ekibine gönder",
     "topic": "Konusu (varsayılan Diğer)",

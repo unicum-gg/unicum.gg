@@ -1079,7 +1079,9 @@
     "Leave full screen": "الخروج من ملء الشاشة",
     "base": "القاعدة",
     "seconds": "ثوانٍ",
-    "counting": "العدّ"
+    "counting": "العدّ",
+    "Tank changes": "تغييرات الدبابات",
+    "post": "منشور"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2162,7 +2164,9 @@
     "Leave full screen": "Выйсці з поўнаэкраннага рэжыму",
     "base": "база",
     "seconds": "секунды",
-    "counting": "падлік"
+    "counting": "падлік",
+    "Tank changes": "Змены танкаў",
+    "post": "публікацыя"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3467,7 +3471,9 @@
     "base": "база",
     "seconds": "секунди",
     "counting": "брой",
-    "Premium Shop": "Премиум магазин"
+    "Premium Shop": "Премиум магазин",
+    "Tank changes": "Промени по танковете",
+    "post": "публикация"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4558,7 +4564,9 @@
     "Leave full screen": "Napusti cijeli ekran",
     "base": "baza",
     "seconds": "sekunde",
-    "counting": "brojanje"
+    "counting": "brojanje",
+    "Tank changes": "Promjene tenkova",
+    "post": "objava"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5875,7 +5883,9 @@
     "base": "základna",
     "seconds": "sekund",
     "counting": "počet",
-    "Premium Shop": "Prémiový obchod"
+    "Premium Shop": "Prémiový obchod",
+    "Tank changes": "Změny tanků",
+    "post": "příspěvek"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7198,7 +7208,9 @@
     "base": "base",
     "seconds": "sekunder",
     "counting": "optælling",
-    "Premium Shop": "Premium butik"
+    "Premium Shop": "Premium butik",
+    "Tank changes": "Tankændringer",
+    "post": "opslag"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8514,7 +8526,9 @@
     "base": "Basis",
     "seconds": "Sekunden",
     "counting": "Zählung",
-    "Premium Shop": "Premium-Laden"
+    "Premium Shop": "Premium-Laden",
+    "Tank changes": "Panzeränderungen",
+    "post": "Beitrag"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9836,7 +9850,9 @@
     "base": "βάση",
     "seconds": "δευτερόλεπτα",
     "counting": "καταμέτρηση",
-    "Premium Shop": "Premium Shop"
+    "Premium Shop": "Premium Shop",
+    "Tank changes": "Αλλαγές αρμάτων",
+    "post": "ανάρτηση"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11139,7 +11155,9 @@
     "base": "base",
     "seconds": "segundos",
     "counting": "conteo",
-    "Premium Shop": "Tienda premium"
+    "Premium Shop": "Tienda premium",
+    "Tank changes": "Cambios de tanques",
+    "post": "publicación"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12466,7 +12484,9 @@
     "base": "tukikohta",
     "seconds": "sekuntia",
     "counting": "laskenta",
-    "Premium Shop": "Premium-kauppa"
+    "Premium Shop": "Premium-kauppa",
+    "Tank changes": "Tankkien muutokset",
+    "post": "viesti"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13771,7 +13791,9 @@
     "base": "base",
     "seconds": "secondes",
     "counting": "comptage",
-    "Premium Shop": "Boutique premium"
+    "Premium Shop": "Boutique premium",
+    "Tank changes": "Changements de chars",
+    "post": "publication"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14855,7 +14877,9 @@
     "Leave full screen": "फ़ुल स्क्रीन से बाहर निकलें",
     "base": "बेस़",
     "seconds": "सेकंड",
-    "counting": "गणना"
+    "counting": "गणना",
+    "Tank changes": "टैंकों में बदलाव",
+    "post": "पोस्ट"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16175,7 +16199,9 @@
     "base": "baza",
     "seconds": "sekundi",
     "counting": "brojanje",
-    "Premium Shop": "Premium prodavaonica"
+    "Premium Shop": "Premium prodavaonica",
+    "Tank changes": "Promjene tenkova",
+    "post": "objava"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17497,7 +17523,9 @@
     "base": "bázis",
     "seconds": "másodperc",
     "counting": "számlálás",
-    "Premium Shop": "Prémium bolt"
+    "Premium Shop": "Prémium bolt",
+    "Tank changes": "Tankváltozások",
+    "post": "poszt"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18815,7 +18843,9 @@
     "base": "base",
     "seconds": "secondi",
     "counting": "conteggio",
-    "Premium Shop": "Negozio Premium"
+    "Premium Shop": "Negozio Premium",
+    "Tank changes": "Modifiche ai carri",
+    "post": "post"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20140,7 +20170,9 @@
     "base": "陣地",
     "seconds": "秒",
     "counting": "カウント",
-    "Premium Shop": "プレミアムショップ"
+    "Premium Shop": "プレミアムショップ",
+    "Tank changes": "車輌変更",
+    "post": "投稿"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21224,7 +21256,9 @@
     "Leave full screen": "Толық экраннан шығу",
     "base": "база",
     "seconds": "секунд",
-    "counting": "санау"
+    "counting": "санау",
+    "Tank changes": "Танктердегі өзгерістер",
+    "post": "жазба"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22553,7 +22587,9 @@
     "base": "기지",
     "seconds": "초",
     "counting": "집계",
-    "Premium Shop": "프리미엄 상점"
+    "Premium Shop": "프리미엄 상점",
+    "Tank changes": "전차 변경 사항",
+    "post": "게시물"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -23878,7 +23914,9 @@
     "base": "bazė",
     "seconds": "sekundės",
     "counting": "skaičiavimas",
-    "Premium Shop": "Premium parduotuvė"
+    "Premium Shop": "Premium parduotuvė",
+    "Tank changes": "Tankų pakeitimai",
+    "post": "įrašas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25190,7 +25228,9 @@
     "base": "bāze",
     "seconds": "sekundes",
     "counting": "skaits",
-    "Premium Shop": "Premium veikals"
+    "Premium Shop": "Premium veikals",
+    "Tank changes": "Tanku izmaiņas",
+    "post": "ieraksts"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26517,7 +26557,9 @@
     "base": "basis",
     "seconds": "seconden",
     "counting": "aantal",
-    "Premium Shop": "Premiumwinkel"
+    "Premium Shop": "Premiumwinkel",
+    "Tank changes": "Tankwijzigingen",
+    "post": "bericht"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27835,7 +27877,9 @@
     "base": "base",
     "seconds": "sekunder",
     "counting": "telling",
-    "Premium Shop": "Premium Shop"
+    "Premium Shop": "Premium Shop",
+    "Tank changes": "Stridsvognendringer",
+    "post": "innlegg"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29150,7 +29194,9 @@
     "base": "baza",
     "seconds": "sekundy",
     "counting": "zliczanie",
-    "Premium Shop": "Sklep premium"
+    "Premium Shop": "Sklep premium",
+    "Tank changes": "Zmiany czołgów",
+    "post": "post"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30458,7 +30504,9 @@
     "base": "base",
     "seconds": "segundos",
     "counting": "contagem",
-    "Premium Shop": "Loja Premium"
+    "Premium Shop": "Loja Premium",
+    "Tank changes": "Alterações nos tanques",
+    "post": "publicação"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31767,7 +31815,9 @@
     "base": "bază",
     "seconds": "secunde",
     "counting": "numărare",
-    "Premium Shop": "Magazinul Premium"
+    "Premium Shop": "Magazinul Premium",
+    "Tank changes": "Schimbări ale tancurilor",
+    "post": "postare"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33064,7 +33114,9 @@
     "base": "база",
     "seconds": "секунд",
     "counting": "количество",
-    "Premium Shop": "Премиум магазин"
+    "Premium Shop": "Премиум магазин",
+    "Tank changes": "Изменения техники",
+    "post": "пост"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34151,7 +34203,9 @@
     "Leave full screen": "Zapusti celozaslonski način",
     "base": "baza",
     "seconds": "sekund",
-    "counting": "štetje"
+    "counting": "štetje",
+    "Tank changes": "Spremembe tankov",
+    "post": "objava"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35473,7 +35527,9 @@
     "base": "baza",
     "seconds": "sekunde",
     "counting": "brojanje",
-    "Premium Shop": "Premijum prodavnica"
+    "Premium Shop": "Premijum prodavnica",
+    "Tank changes": "Izmene tenkova",
+    "post": "objava"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -36801,7 +36857,9 @@
     "base": "bas",
     "seconds": "sekunder",
     "counting": "antal",
-    "Premium Shop": "Premiumaffären"
+    "Premium Shop": "Premiumaffären",
+    "Tank changes": "Ändringar av stridsvagnar",
+    "post": "inlägg"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38124,7 +38182,9 @@
     "base": "ฐาน",
     "seconds": "วินาที",
     "counting": "การนับ",
-    "Premium Shop": "ร้านค้าพิเศษ"
+    "Premium Shop": "ร้านค้าพิเศษ",
+    "Tank changes": "การเปลี่ยนแปลงรถถัง",
+    "post": "โพสต์"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39209,7 +39269,9 @@
     "Leave full screen": "Lumabas sa full screen",
     "base": "base",
     "seconds": "segundo",
-    "counting": "bilang"
+    "counting": "bilang",
+    "Tank changes": "Mga pagbabago sa tangke",
+    "post": "paskil"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40529,7 +40591,9 @@
     "base": "üs",
     "seconds": "saniye",
     "counting": "sayım",
-    "Premium Shop": "Premium Dükkân"
+    "Premium Shop": "Premium Dükkân",
+    "Tank changes": "Tank değişiklikleri",
+    "post": "gönderi"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -41841,7 +41905,9 @@
     "base": "база",
     "seconds": "секунд",
     "counting": "підрахунок",
-    "Premium Shop": "Преміум магазин"
+    "Premium Shop": "Преміум магазин",
+    "Tank changes": "Зміни танків",
+    "post": "пост"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43142,7 +43208,9 @@
     "base": "căn cứ",
     "seconds": "giây",
     "counting": "số lượng",
-    "Premium Shop": "Shop Premium"
+    "Premium Shop": "Shop Premium",
+    "Tank changes": "Thay đổi xe tăng",
+    "post": "bài đăng"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44465,6 +44533,8 @@
     "base": "基地",
     "seconds": "秒",
     "counting": "计数",
-    "Premium Shop": "特惠商城"
+    "Premium Shop": "特惠商城",
+    "Tank changes": "坦克改动",
+    "post": "帖子"
   }
 }

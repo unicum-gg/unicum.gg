@@ -15,6 +15,16 @@
     "description": "Mape bitaka igre World of Tanks iz {app}",
     "map": "Ime Mape"
   },
+  "follow": {
+    "description": "Objavite promjene tenkova, promjene mapa ili rekorde oznaka aplikacije {app} u kanal",
+    "feed": "Šta objaviti",
+    "channel": "Gdje objaviti, zadano: ovaj kanal",
+    "feeds": {
+      "tank-changes": "Promjene tenkova",
+      "map-changes": "Promjene mapa",
+      "mark-records": "Rekordi oznaka"
+    }
+  },
   "feedback": {
     "description": "Pošalji povratne informacije timu aplikacije {app}",
     "topic": "O čemu se radi (zadano: Drugo)",

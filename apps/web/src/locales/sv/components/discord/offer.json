@@ -20,7 +20,7 @@
     "map-title": "Uppdatering 2.4.2 · 6 kartor ändrade"
   },
   "tank": {
-    "description": "Varje uppdatering och varje Vanlig Test publiceras i #tank-changes samma dag som den släpps, inklusive {tank}. Ta rollen Tank changes för att bli pingad.",
+    "description": "Varje uppdatering och varje Vanlig Test publiceras i #tank-changes den dag det släpps, inklusive {tank}. Ta rollen Ändringar av stridsvagnar för att få aviseringar.",
     "heading": "Få reda på nästa buff eller nerf för {tank} i Discord"
   },
   "events": {

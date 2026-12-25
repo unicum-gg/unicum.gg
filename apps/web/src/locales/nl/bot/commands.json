@@ -15,6 +15,16 @@
     "description": "Gevechtskaarten van World of Tanks van {app}",
     "map": "Kaartnaam"
   },
+  "follow": {
+    "description": "Plaats Tankwijzigingen, Kaartwijzigingen of markeringsrecords van {app} in een kanaal",
+    "feed": "Wat moet worden geplaatst",
+    "channel": "Waar moet het worden geplaatst (standaard dit kanaal)",
+    "feeds": {
+      "tank-changes": "Tankwijzigingen",
+      "map-changes": "Kaartwijzigingen",
+      "mark-records": "Markeringsrecords"
+    }
+  },
   "feedback": {
     "description": "Stuur feedback naar het team van {app}",
     "topic": "Waar gaat het over (standaard Overig)",

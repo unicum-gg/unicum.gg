@@ -15,6 +15,16 @@
     "description": "Kampkart i World of Tanks fra {app}",
     "map": "Kartnavn"
   },
+  "follow": {
+    "description": "Legg ut Stridsvognendringer, Kartendringer eller merkerekorder fra {app} i en kanal",
+    "feed": "Hva som skal legges ut",
+    "channel": "Hvor det skal legges ut (standard: denne kanalen)",
+    "feeds": {
+      "tank-changes": "Stridsvognendringer",
+      "map-changes": "Kartendringer",
+      "mark-records": "Merkerekorder"
+    }
+  },
   "feedback": {
     "description": "Send tilbakemelding til {app}-laget",
     "topic": "Hva det gjelder (standard Annet)",

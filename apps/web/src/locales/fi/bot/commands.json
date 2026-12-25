@@ -15,6 +15,16 @@
     "description": "World of Tanksin taistelukartat sovelluksesta {app}",
     "map": "Kartan nimi"
   },
+  "follow": {
+    "description": "Viesti {app}-sovelluksen Tankkien muutoksista, Karttamuutoksista tai merkkien ennätyksistä kanavalle",
+    "feed": "Mitä viestitään",
+    "channel": "Mihin se viestitään (oletuksena tämä kanava)",
+    "feeds": {
+      "tank-changes": "Tankkien muutokset",
+      "map-changes": "Karttamuutokset",
+      "mark-records": "Merkkien ennätykset"
+    }
+  },
   "feedback": {
     "description": "Lähetä palautetta {app}-sovelluksen joukkueelle",
     "topic": "Aihe (oletus: Muut)",

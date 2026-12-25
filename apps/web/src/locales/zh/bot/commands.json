@@ -15,6 +15,16 @@
     "description": "World of Tanks 战斗地图，来自 {app}",
     "map": "地图名称"
   },
+  "follow": {
+    "description": "在频道中发布 {app} 的坦克改动、地图改动或标记记录",
+    "feed": "发布内容",
+    "channel": "发布到哪里（默认此频道）",
+    "feeds": {
+      "tank-changes": "坦克改动",
+      "map-changes": "地图改动",
+      "mark-records": "标记记录"
+    }
+  },
   "feedback": {
     "description": "向 {app} 队伍发送反馈",
     "topic": "主题（默认其他）",

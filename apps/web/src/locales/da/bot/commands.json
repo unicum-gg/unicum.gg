@@ -15,6 +15,16 @@
     "description": "World of Tanks-kort over kampe fra {app}",
     "map": "Kortnavn"
   },
+  "follow": {
+    "description": "Opslag med Tankændringer, Kortændringer eller Mærkerekorder fra {app} i en kanal",
+    "feed": "Hvad skal opslås",
+    "channel": "Hvor skal det opslås (standard: denne kanal)",
+    "feeds": {
+      "tank-changes": "Tankændringer",
+      "map-changes": "Kortændringer",
+      "mark-records": "Mærkerekorder"
+    }
+  },
   "feedback": {
     "description": "Send feedback til {app}-holdet",
     "topic": "Hvad det handler om (standard Andet)",

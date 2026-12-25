@@ -15,6 +15,16 @@
     "description": "Bản đồ trận đấu World of Tanks từ {app}",
     "map": "Tên bản đồ"
   },
+  "follow": {
+    "description": "Đăng các thay đổi xe tăng, thay đổi bản đồ hoặc thành tích dấu của {app} vào một kênh",
+    "feed": "Nội dung cần đăng",
+    "channel": "Nơi đăng bài, mặc định là kênh này",
+    "feeds": {
+      "tank-changes": "Thay đổi xe tăng",
+      "map-changes": "Thay đổi bản đồ",
+      "mark-records": "Thành tích dấu"
+    }
+  },
   "feedback": {
     "description": "Gửi phản hồi đến đội ngũ {app}",
     "topic": "Nội dung phản hồi (mặc định Khác)",

@@ -15,6 +15,16 @@
     "description": "{app}에서 제공하는 World of Tanks 전투 지도",
     "map": "지도 이름"
   },
+  "follow": {
+    "description": "{app}의 전차 변경 사항, 지도 변경 또는 표식 기록을 채널에 게시",
+    "feed": "게시할 내용",
+    "channel": "게시할 위치(기본값: 이 채널)",
+    "feeds": {
+      "tank-changes": "전차 변경 사항",
+      "map-changes": "지도 변경",
+      "mark-records": "표식 기록"
+    }
+  },
   "feedback": {
     "description": "{app} 팀에 피드백 보내기",
     "topic": "무엇에 관한 내용인지 (기본값 기타)",

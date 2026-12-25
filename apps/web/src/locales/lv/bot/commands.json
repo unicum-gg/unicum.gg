@@ -15,6 +15,16 @@
     "description": "World of Tanks kauju kartes no {app}",
     "map": "Kartes nosaukums"
   },
+  "follow": {
+    "description": "Publicēt {app} Tanku izmaiņas, Kartes izmaiņas vai atzīmju rekordus kanālā",
+    "feed": "Ko publicēt",
+    "channel": "Kur to publicēt (noklusējums: šis kanāls)",
+    "feeds": {
+      "tank-changes": "Tanku izmaiņas",
+      "map-changes": "Kartes izmaiņas",
+      "mark-records": "Atzīmju rekordi"
+    }
+  },
   "feedback": {
     "description": "Nosūtīt atsauksmes {app} komandai",
     "topic": "Par ko tas ir (noklusējums: Cits)",

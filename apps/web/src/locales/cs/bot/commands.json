@@ -15,6 +15,16 @@
     "description": "Mapy bitev ve World of Tanks z {app}",
     "map": "Název mapy"
   },
+  "follow": {
+    "description": "Zveřejňovat změny tanků, změny map nebo rekordy známek excelence aplikace {app} v kanálu",
+    "feed": "Co zveřejňovat",
+    "channel": "Kam zveřejňovat (výchozí tento kanál)",
+    "feeds": {
+      "tank-changes": "Změny tanků",
+      "map-changes": "Změny map",
+      "mark-records": "Rekordy známek excelence"
+    }
+  },
   "feedback": {
     "description": "Odeslat zpětnou vazbu týmu {app}",
     "topic": "Čeho se to týká (výchozí Jiný)",

@@ -15,6 +15,16 @@
     "description": "World of Tanks csatapályái {app} adatai alapján",
     "map": "Pálya neve"
   },
+  "follow": {
+    "description": "Posztolja {app} Tankváltozásait, Térképmódosításait vagy Kiválósági jel rekordjait egy csatornára",
+    "feed": "Mit posztoljon",
+    "channel": "Hová posztolja (alapértelmezett: ez a csatorna)",
+    "feeds": {
+      "tank-changes": "Tankváltozások",
+      "map-changes": "Térképmódosítások",
+      "mark-records": "Rekordok"
+    }
+  },
   "feedback": {
     "description": "Visszajelzés küldése {app} csapatának",
     "topic": "Miről szól (alapértelmezett: Egyéb)",

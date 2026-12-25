@@ -15,6 +15,16 @@
     "description": "World of Tanks mūšio žemėlapiai iš {app}",
     "map": "Žemėlapio pavadinimas"
   },
+  "follow": {
+    "description": "Skelbti {app} tankų pakeitimus, Žemėlapių pakeitimus arba ženklų rekordus kanale",
+    "feed": "Ką skelbti",
+    "channel": "Kur skelbti (numatytasis kanalas)",
+    "feeds": {
+      "tank-changes": "Tankų pakeitimai",
+      "map-changes": "Žemėlapių pakeitimai",
+      "mark-records": "Ženklų rekordai"
+    }
+  },
   "feedback": {
     "description": "Siųsti atsiliepimą {app} komandai",
     "topic": "Tema (numatytasis: Kitas)",
