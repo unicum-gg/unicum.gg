@@ -2,6 +2,8 @@
 //
 //   pnpm --filter @unicum.gg/worker changelog:dry   → write it, print it, post nothing
 //   pnpm --filter @unicum.gg/worker changelog       → write it and post it now
+//   pnpm --filter @unicum.gg/worker bot-changelog:dry / bot-changelog
+//                                                   → the same for the bot's
 //
 // The dry run is the one to reach for while tuning the writer: it reads the real
 // commits and calls the real model, but leaves both Discord and the published
@@ -10,16 +12,22 @@
 // Both scripts pin `NEXT_PUBLIC_APP_URL` to the live site (a shell variable wins
 // over `--env-file`), because the message's closing link comes from it: run from
 // a dev machine it would otherwise send a community channel to localhost.
-import { ChangelogOutcome, publishChangelog } from "@unicum.gg/core/changelog";
+import {
+  BOT_FEED,
+  ChangelogOutcome,
+  publishChangelog,
+  WEB_FEED,
+} from "@unicum.gg/core/changelog";
 import { describeAnnouncement } from "@unicum.gg/core/discord/announce";
 
 async function main(): Promise<void> {
   const dryRun = process.argv.includes("--dry");
+  const feed = process.argv.includes("--bot") ? BOT_FEED : WEB_FEED;
   // `--model=gpt-5.6-luna` to preview what a different model would have written.
   const model = process.argv
     .find((arg) => arg.startsWith("--model="))
     ?.slice("--model=".length);
-  const result = await publishChangelog({ dryRun, model });
+  const result = await publishChangelog({ feed, dryRun, model });
 
   console.log(`\noutcome: ${result.outcome} (${result.commits} commits)\n`);
   // The card and its thread as text, so the cut between the two can be read.

@@ -13,6 +13,8 @@ export enum ChangelogProduct {
   Web = "web",
   /** The client mod, taken from its published releases as written. */
   Mod = "mod",
+  /** The Discord bot, written by the model from the commits that touched it. */
+  Bot = "bot",
   /** Vehicle balance changes that shipped, keyed by the last game version
    * announced. */
   TankChanges = "tank-changes",

@@ -1,14 +1,11 @@
-import { ChangelogProduct, env } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { ChangelogOutcome, changelogEnabled, publishChangelog } from ".";
+import { COMMIT_FEEDS, type CommitFeed } from "./feed";
 import { readChangelogState } from "./state";
 
-// Thursdays at 18:00, one digest a week rather than one a day: a day of work is
-// a handful of entries and reads as noise in a community channel, a week of it
-// reads as an update. The cadence stays env-driven, so a different day or a
-// return to daily ("0 18 * * *") is a variable change on the worker, not a
+// Each feed's slot is its own (`./feed`), and env-driven, so a different day or
+// a return to daily ("0 18 * * *") is a variable change on the worker, not a
 // deploy.
-const DEFAULT_SCHEDULE = "0 18 * * 4";
 
 // Read in Paris time, not the container's UTC: this is the hour a message shows
 // up in a community channel, so it is a human decision, and it should not drift
@@ -56,36 +53,75 @@ const CATCHUP_SCHEDULE = "20 9-22 * * *";
 const MAX_SILENCE_MS = 7 * 24 * 60 * 60 * 1000 + 3 * 60 * 60 * 1000;
 
 /**
- * Holds the two schedules apart. They sit hours from each other, but a run has
- * no deadline of its own (nothing bounds the model call or the Discord post),
- * and two at once is the one mistake the marker cannot undo: both would read the
- * same batch and the channel would get the update twice. A flag in the process
- * is enough, the cron lease means no second instance ever executes these.
+ * Holds a feed's two schedules apart. They sit hours from each other, but a run
+ * has no deadline of its own (nothing bounds the model call or the Discord
+ * post), and two at once is the one mistake the marker cannot undo: both would
+ * read the same batch and the channel would get the update twice. A flag in the
+ * process is enough, the cron lease means no second instance ever executes
+ * these. Per feed, since two feeds read different batches into different
+ * channels.
  */
-let publishing = false;
+const publishing = new Set<string>();
 
-async function runChangelog(trigger: string): Promise<void> {
-  if (publishing) {
-    console.log(`[changelog-cron] ${trigger} skipped, a run is in flight`);
+async function runChangelog(feed: CommitFeed, trigger: string): Promise<void> {
+  const tag = `[${feed.label}-cron]`;
+  if (publishing.has(feed.product)) {
+    console.log(`${tag} ${trigger} skipped, a run is in flight`);
     return;
   }
-  publishing = true;
+  publishing.add(feed.product);
   try {
-    const result = await publishChangelog();
-    console.log(
-      `[changelog-cron] ${trigger}: ${result.outcome} (${result.commits} commits)`,
-    );
+    const result = await publishChangelog({ feed });
+    console.log(`${tag} ${trigger}: ${result.outcome} (${result.commits} commits)`);
     if (result.outcome === ChangelogOutcome.Failed) {
-      console.error("[changelog-cron] the batch stays unpublished");
+      console.error(`${tag} the batch stays unpublished`);
     }
   } finally {
-    publishing = false;
+    publishing.delete(feed.product);
   }
 }
 
+/** One feed's slot and the net under it. The site's keeps the job names it has
+ * always had, since they key the cron lease. */
+function scheduleFeed(feed: CommitFeed): void {
+  if (!changelogEnabled(feed)) {
+    console.log(`[${feed.label}-cron] not configured, not scheduling`);
+    return;
+  }
+  const schedule = feed.schedule();
+  if (
+    !scheduleCron(`${feed.label}-cron`, schedule, () => runChangelog(feed, "slot"), {
+      timezone: TIMEZONE,
+    })
+  ) {
+    return;
+  }
+  console.log(`[${feed.label}-cron] scheduled (${schedule} ${TIMEZONE})`);
+
+  scheduleCron(
+    `${feed.label}-catchup`,
+    CATCHUP_SCHEDULE,
+    async () => {
+      // Reads the stamp every completed run leaves, so a digest that went out
+      // late, or found nothing to say, counts as the week being answered.
+      const lastRunAt = (await readChangelogState(feed.product))?.lastRunAt ?? null;
+      if (lastRunAt && Date.now() - lastRunAt.getTime() <= MAX_SILENCE_MS) {
+        return;
+      }
+      console.log(
+        `[${feed.label}-catchup] nothing since ${lastRunAt?.toISOString() ?? "ever"}, running now`,
+      );
+      await runChangelog(feed, "catch-up");
+    },
+    { timezone: TIMEZONE },
+  );
+  console.log(`[${feed.label}-catchup] scheduled (${CATCHUP_SCHEDULE} ${TIMEZONE})`);
+}
+
 /**
- * Schedules the changelog digest, on its slot and on the net under it. Silent
- * when the feature is unconfigured (no bot, no OpenAI key or no channel).
+ * Schedules the commit-log changelogs (the site's digest and the bot's), each
+ * on its slot and on the net under it. A feed is silent when it is
+ * unconfigured (no bot, no writer key or no channel).
  *
  * Production only, and that is not a detail: `scheduleCron` skips the leader
  * election in development so local crons actually run, and this one writes to
@@ -98,38 +134,5 @@ export function startChangelogCron(): void {
     console.log("[changelog-cron] development, not scheduling");
     return;
   }
-  if (!changelogEnabled()) {
-    console.log("[changelog-cron] not configured, not scheduling");
-    return;
-  }
-
-  const schedule = env.CHANGELOG_CRON || DEFAULT_SCHEDULE;
-  if (
-    !scheduleCron("changelog-cron", schedule, () => runChangelog("slot"), {
-      timezone: TIMEZONE,
-    })
-  ) {
-    return;
-  }
-  console.log(`[changelog-cron] scheduled (${schedule} ${TIMEZONE})`);
-
-  scheduleCron(
-    "changelog-catchup",
-    CATCHUP_SCHEDULE,
-    async () => {
-      // Reads the stamp every completed run leaves, so a digest that went out
-      // late, or found nothing to say, counts as the week being answered.
-      const lastRunAt =
-        (await readChangelogState(ChangelogProduct.Web))?.lastRunAt ?? null;
-      if (lastRunAt && Date.now() - lastRunAt.getTime() <= MAX_SILENCE_MS) {
-        return;
-      }
-      console.log(
-        `[changelog-catchup] nothing since ${lastRunAt?.toISOString() ?? "ever"}, running now`,
-      );
-      await runChangelog("catch-up");
-    },
-    { timezone: TIMEZONE },
-  );
-  console.log(`[changelog-catchup] scheduled (${CATCHUP_SCHEDULE} ${TIMEZONE})`);
+  for (const feed of COMMIT_FEEDS) scheduleFeed(feed);
 }

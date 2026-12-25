@@ -1,6 +1,4 @@
-import { APP_IDENTITY, env } from "@unicum.gg/shared";
 import {
-  AnnouncementColor,
   clamp,
   DISCORD_LIMITS,
   type Announcement,
@@ -12,10 +10,12 @@ import {
   groupThread,
   hasHiddenEntries,
 } from "./card";
+import type { CommitFeed } from "./feed";
 import type { ChangelogDraft } from "./write";
 
 /**
- * The site's weekly digest as a Discord announcement. The shape is fixed here
+ * A commit-log changelog (the site's weekly digest, the bot's) as a Discord
+ * announcement, dressed by its feed (`./feed`). The shape is fixed here
  * rather than left to the model, so every week reads the same: the model's
  * headline, then each group's most significant entries, then the whole list in
  * a thread under the card. The model only writes sentences and orders them.
@@ -40,6 +40,7 @@ function groups(draft: ChangelogDraft): EntryGroup[] {
 
 /** The digest as one announcement. The caller answers an empty draft first. */
 export function renderChangelogAnnouncement(
+  feed: CommitFeed,
   draft: ChangelogDraft,
 ): Announcement {
   const all = groups(draft);
@@ -47,13 +48,13 @@ export function renderChangelogAnnouncement(
   const hidden = hasHiddenEntries(all);
 
   return {
-    pingRoleId: env.DISCORD_WEBSITE_UPDATES_ROLE_ID ?? null,
+    pingRoleId: feed.roleId() ?? null,
     embeds: [
       {
-        color: AnnouncementColor.Website,
-        author: { name: `${APP_IDENTITY.NAME} · Website update` },
-        title: "What's new this week",
-        url: `${APP_IDENTITY.URL}/`,
+        color: feed.card.color,
+        author: { name: feed.card.author },
+        title: feed.card.title,
+        url: feed.card.url,
         description: draft.headline
           ? clamp(draft.headline, DISCORD_LIMITS.description)
           : undefined,
@@ -64,7 +65,7 @@ export function renderChangelogAnnouncement(
         timestamp: new Date().toISOString(),
       },
     ],
-    buttons: [{ label: "Open unicum.gg", url: `${APP_IDENTITY.URL}/` }],
+    buttons: [feed.card.button],
     // Only when the card left something out: a thread repeating the card word
     // for word is a second copy for nobody.
     thread: hidden

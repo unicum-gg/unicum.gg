@@ -32,7 +32,7 @@ export type Commit = {
 type ApiCommit = {
   sha: string;
   html_url: string;
-  commit: { message: string };
+  commit: { message: string; committer: { date: string } };
 };
 
 /** A read that came back with no commits, told apart by what the nothing means.
@@ -122,7 +122,8 @@ async function commitsAfter(sha: string): Promise<Commit[] | ReadFailure> {
   return raw.map(toCommit).filter((c) => !isMerge(c.subject));
 }
 
-/** Everything from the last `hours`, oldest first.
+/** Everything since `since` (an ISO date, inclusive), oldest first, touching
+ * `path` when one is given.
  *
  * Pages until a short one, and answers null both if a page fails and if the
  * window turns out to be wider than `MAX_PAGES` can read: this endpoint answers
@@ -133,13 +134,16 @@ async function commitsAfter(sha: string): Promise<Commit[] | ReadFailure> {
  * the caller: a window that really landed nothing is a completed run and gets
  * stamped as one, which is what keeps the catch-up from re-reading it every
  * hour. A read that failed must not be able to consume a week that way. */
-async function commitsWithin(hours: number): Promise<Commit[] | null> {
-  const since = new Date(Date.now() - hours * 3_600_000).toISOString();
+async function commitsSince(
+  since: string,
+  path?: string,
+): Promise<ApiCommit[] | null> {
   const raw: ApiCommit[] = [];
+  const filter = path ? `&path=${encodeURIComponent(path)}` : "";
   let covered = false;
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     const { data: commits, status } = await githubFetch<ApiCommit[]>(
-      `/repos/${APP_IDENTITY.REPO}/commits?since=${since}&per_page=${PER_PAGE}&page=${page}`,
+      `/repos/${APP_IDENTITY.REPO}/commits?since=${since}${filter}&per_page=${PER_PAGE}&page=${page}`,
     );
     if (!commits) {
       console.warn(
@@ -160,19 +164,72 @@ async function commitsWithin(hours: number): Promise<Commit[] | null> {
   // rather than an outage.
   if (!covered) {
     console.error(
-      `[changelog] the last ${hours}h hold more than ${MAX_PAGES * PER_PAGE} commits, skipping this run`,
+      `[changelog] more than ${MAX_PAGES * PER_PAGE} commits since ${since}, skipping this run`,
     );
     return null;
   }
-  // The list endpoint answers newest first, the compare endpoint oldest first.
-  // Normalize on oldest first so a changelog reads in the order things shipped.
-  return raw.reverse().map(toCommit).filter((c) => !isMerge(c.subject));
+  return raw;
+}
+
+/** Oldest first, merges dropped. The list endpoint answers newest first and
+ * the compare endpoint oldest first; a changelog reads in the order things
+ * shipped. Sorted on the date rather than reversed, because the commits of
+ * several paths arrive as several lists. */
+function chronological(raw: ApiCommit[]): Commit[] {
+  return [...raw]
+    .sort((a, b) => a.commit.committer.date.localeCompare(b.commit.committer.date))
+    .map(toCommit)
+    .filter((c) => !isMerge(c.subject));
+}
+
+/** Everything since `since` touching any of `paths`, each commit once. One read
+ * per path, since the endpoint filters on one; any of them failing fails the
+ * whole read, for `commitsSince`'s reason. */
+async function commitsOnPaths(
+  since: string,
+  paths: string[],
+): Promise<ApiCommit[] | null> {
+  const lists = await Promise.all(paths.map((p) => commitsSince(since, p)));
+  if (lists.some((l) => l === null)) return null;
+  const bySha = new Map<string, ApiCommit>();
+  for (const c of (lists as ApiCommit[][]).flat()) bySha.set(c.sha, c);
+  return [...bySha.values()];
+}
+
+const hoursAgo = (hours: number): string =>
+  new Date(Date.now() - hours * 3_600_000).toISOString();
+
+/**
+ * The commits touching `paths` after `sinceSha`.
+ *
+ * The compare endpoint cannot filter on a path, and the list endpoint can
+ * filter on a path but not start from a commit, so the published commit is
+ * turned into its date and the list read from there, less the commit itself.
+ * Only the marker's own date is trusted: it is a commit this feed already
+ * covered, so anything older is covered too.
+ */
+async function pathCommitsAfter(
+  sinceSha: string,
+  paths: string[],
+): Promise<Commit[] | ReadFailure> {
+  const { data, status } = await githubFetch<ApiCommit>(
+    `/repos/${APP_IDENTITY.REPO}/commits/${sinceSha}`,
+  );
+  if (!data) {
+    return status === 404 || status === 422
+      ? ReadFailure.UnknownSha
+      : ReadFailure.Unreadable;
+  }
+  const raw = await commitsOnPaths(data.commit.committer.date, paths);
+  if (!raw) return ReadFailure.Unreadable;
+  return chronological(raw.filter((c) => c.sha !== sinceSha));
 }
 
 /**
  * The commits to write about: everything since the last published one, or the
  * last `fallbackHours` when there is no last one (first run, or a history the
- * API no longer recognises).
+ * API no longer recognises). With `paths`, only the commits touching one of
+ * them.
  *
  * An empty list is an answer ("nothing landed"), null is the absence of one
  * ("GitHub did not say"), and the caller has to keep them apart: it consumes
@@ -181,9 +238,12 @@ async function commitsWithin(hours: number): Promise<Commit[] | null> {
 export async function listNewCommits(
   sinceSha: string | null,
   fallbackHours: number,
+  paths?: string[],
 ): Promise<Commit[] | null> {
   if (sinceSha) {
-    const commits = await commitsAfter(sinceSha);
+    const commits = paths
+      ? await pathCommitsAfter(sinceSha, paths)
+      : await commitsAfter(sinceSha);
     if (Array.isArray(commits)) return commits;
     // The window is a recovery from a history GitHub lost, not a retry: it
     // reaches back further than the batch, so covering it because GitHub was
@@ -193,5 +253,7 @@ export async function listNewCommits(
       `[changelog] ${sinceSha.slice(0, 7)} is unknown to GitHub, falling back to the last ${fallbackHours}h`,
     );
   }
-  return commitsWithin(fallbackHours);
+  const since = hoursAgo(fallbackHours);
+  const raw = paths ? await commitsOnPaths(since, paths) : await commitsSince(since);
+  return raw ? chronological(raw) : null;
 }

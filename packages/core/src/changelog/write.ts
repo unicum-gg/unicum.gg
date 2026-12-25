@@ -1,8 +1,8 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateText, Output } from "ai";
 import * as z from "zod";
-import { APP_IDENTITY } from "@unicum.gg/shared";
 import type { Commit } from "./commits";
+import type { CommitFeed } from "./feed";
 
 /**
  * Turns raw commit subjects into the lines a player reads on Discord.
@@ -59,23 +59,34 @@ const draftSchema = z.object({
 });
 export type ChangelogDraft = z.infer<typeof draftSchema>;
 
-const INSTRUCTIONS = `You write the public changelog for ${APP_IDENTITY.NAME}, a free World of Tanks stats site (player, clan and tank statistics, ratings like WN8, leaderboards, a public API and a Discord bot). It is posted in the community's Discord.
+/** The rules every commit-log changelog shares. Each feed opens with who it is
+ * written for and adds the rules of its own (`./feed`). */
+const SHARED_RULES = [
+  "Write for players, not developers. Never mention code, files, components, caches, endpoints, migrations, refactors, dependencies or infrastructure.",
+  "Drop anything a visitor cannot see. Internal work is most of the log and belongs in none of the lists.",
+  "One entry per user-visible change. Merge the commits that make up a single change into one entry, and split a commit that shipped two unrelated things.",
+  "Put each entry in exactly one list: added (new), improved (better), fixed (was broken), removed (gone).",
+  'Do not start an entry with the list\'s own verb ("Added", "Fixed", "Improved", "Removed"): each list is shown under its own heading, so write the thing itself. A new entry names what arrived ("A replay catalogue and battle pages"), an improvement says what got better ("Faster player pages and leaderboards"), a fix names what was wrong ("Projected Maneuvers cutoffs being too low during rising races").',
+  "Order every list by how much it matters to a player, most significant first. Only the first few of each list are shown on the card, the rest in a thread under it.",
+  "Keep an entry to one line, no final period.",
+  "The headline is one sentence about the single change a player would most want to hear about, in the same plain voice. Not a summary of the lists.",
+];
+
+const CLOSING_RULES = [
+  "Never invent a change that is not in the commits, and never pad the lists to make the update look bigger.",
+  "Plain English. No marketing tone, no emoji, no exclamation marks.",
+  "If nothing in the batch is user-visible, return four empty lists and an empty headline.",
+];
+
+function instructionsFor(feed: CommitFeed): string {
+  const rules = [...SHARED_RULES, ...feed.rules, ...CLOSING_RULES];
+  return `${feed.audience}
 
 You are given the commit subjects that landed since the last changelog. Turn them into entries a player understands.
 
 Rules:
-- Write for players, not developers. Never mention code, files, components, caches, endpoints, migrations, refactors, dependencies or infrastructure.
-- Drop anything a visitor cannot see. Internal work is most of the log and belongs in none of the lists.
-- One entry per user-visible change. Merge the commits that make up a single change into one entry, and split a commit that shipped two unrelated things.
-- Put each entry in exactly one list: added (new), improved (better), fixed (was broken), removed (gone).
-- Do not start an entry with the list's own verb ("Added", "Fixed", "Improved", "Removed"): each list is shown under its own heading, so write the thing itself. A new entry names what arrived ("A replay catalogue and battle pages"), an improvement says what got better ("Faster player pages and leaderboards"), a fix names what was wrong ("Projected Maneuvers cutoffs being too low during rising races").
-- Order every list by how much it matters to a player, most significant first. Only the first few of each list are shown on the card, the rest in a thread under it.
-- Keep an entry to one line, no final period.
-- The headline is one sentence about the single change a player would most want to hear about this week, in the same plain voice. Not a summary of the lists.
-- Name pages by their path in backticks (\`/eu/tanks\`, \`/docs\`) when the change is about a specific page.
-- Never invent a change that is not in the commits, and never pad the lists to make the update look bigger.
-- Plain English. No marketing tone, no emoji, no exclamation marks.
-- If nothing in the batch is user-visible, return four empty lists and an empty headline.`;
+${rules.map((r) => `- ${r}`).join("\n")}`;
+}
 
 /** The subjects, one per line: everything the model needs, nothing else. */
 function promptFrom(commits: Commit[]): string {
@@ -91,6 +102,7 @@ export function changelogWriterEnabled(): boolean {
  * again next tick" rather than "nothing to say" (an empty draft is the latter,
  * and it must not consume the batch). */
 export async function writeChangelog(
+  feed: CommitFeed,
   commits: Commit[],
   // Overridable so a dry run can put a candidate model side by side with the
   // one in production before the constant above is touched.
@@ -99,14 +111,14 @@ export async function writeChangelog(
   try {
     const { output } = await generateText({
       model: createOpenAI({ baseURL: BASE_URL, apiKey: writerKey() }).chat(model),
-      instructions: INSTRUCTIONS,
+      instructions: instructionsFor(feed),
       prompt: promptFrom(commits),
       output: Output.object({ schema: draftSchema }),
       abortSignal: AbortSignal.timeout(TIMEOUT_MS),
     });
     return output;
   } catch (err) {
-    console.error("[changelog] the writer failed:", err);
+    console.error(`[${feed.label}] the writer failed:`, err);
     return null;
   }
 }

@@ -1,16 +1,18 @@
-import { ChangelogProduct, env } from "@unicum.gg/shared";
 import { discordBotEnabled } from "@unicum.gg/core/discord";
 import {
   type Announcement,
   postAnnouncement,
 } from "@unicum.gg/core/discord/announce";
 import { listNewCommits } from "./commits";
+import { type CommitFeed, WEB_FEED } from "./feed";
 import { renderChangelogAnnouncement } from "./message";
 import { readChangelogState, touchLastRun, writeLastPublished } from "./state";
 import { changelogWriterEnabled, isEmptyDraft, writeChangelog } from "./write";
 
+export { BOT_FEED, COMMIT_FEEDS, type CommitFeed, WEB_FEED } from "./feed";
+
 /**
- * Publishes the changelog to Discord: read the commits that landed since the
+ * Publishes a commit-log changelog to Discord: read the commits that landed since the
  * last one, have the model write them up for players (`./write`), render the
  * message (`./message`), post it, remember how far we got (`./state`).
  *
@@ -18,11 +20,12 @@ import { changelogWriterEnabled, isEmptyDraft, writeChangelog } from "./write";
  * entity: they all reach the channel because they were committed.
  */
 
-/** How far back the first run (or one whose stored commit GitHub no longer
- * knows) reaches: the week the digest covers, plus a day of slack for a tick
- * that ran late. Wide enough to cover the window without reaching far into a
- * batch already published, so it follows the cadence in `./cron`: left at the
- * daily 48h it would have covered two days of a seven-day digest. */
+/** How far back a run whose stored commit GitHub no longer knows reaches: the
+ * week the digest covers, plus a day of slack for a tick that ran late. Wide
+ * enough to cover the window without reaching far into a batch already
+ * published, so it follows the cadence in `./cron`: left at the daily 48h it
+ * would have covered two days of a seven-day digest. The very first run reaches
+ * as far as its feed says (`firstRunHours`). */
 const FALLBACK_HOURS = 8 * 24;
 
 export enum ChangelogOutcome {
@@ -47,19 +50,24 @@ export type ChangelogResult = {
   announcement?: Announcement;
 };
 
-export function changelogEnabled(): boolean {
+export function changelogEnabled(feed: CommitFeed = WEB_FEED): boolean {
   return (
     discordBotEnabled() &&
     changelogWriterEnabled() &&
-    Boolean(env.DISCORD_CHANGELOG_CHANNEL_ID)
+    Boolean(feed.channelId())
   );
 }
 
 export async function publishChangelog(
-  options: { dryRun?: boolean; model?: string } = {},
+  options: { feed?: CommitFeed; dryRun?: boolean; model?: string } = {},
 ): Promise<ChangelogResult> {
-  const state = await readChangelogState(ChangelogProduct.Web);
-  let commits = await listNewCommits(state?.ref ?? null, FALLBACK_HOURS);
+  const feed = options.feed ?? WEB_FEED;
+  const state = await readChangelogState(feed.product);
+  let commits = await listNewCommits(
+    state?.ref ?? null,
+    state ? FALLBACK_HOURS : feed.firstRunHours,
+    feed.paths,
+  );
   // Null is "GitHub did not answer", which is not "nothing shipped": the empty
   // case below consumes the slot, and consuming it on a failed read is a digest
   // the channel never gets.
@@ -71,13 +79,13 @@ export async function publishChangelog(
       // Nothing landed. Stamp the run anyway: it is as done as a published one,
       // and left unstamped the catch-up would re-read this window every hour
       // and then post a one-line digest on whatever day the next commit landed.
-      await touchLastRun(ChangelogProduct.Web);
+      await touchLastRun(feed.product);
       return { outcome: ChangelogOutcome.NoCommits, commits: 0 };
     }
     // A dry run whose only answer is "nothing new" is useless for tuning the
     // writer, and by definition nothing is new right after a publish. Show the
     // last window instead, so the preview always has something to render.
-    const window = await listNewCommits(null, FALLBACK_HOURS);
+    const window = await listNewCommits(null, feed.firstRunHours, feed.paths);
     // The same distinction on the one path a human reads directly: a window
     // GitHub never answered must not print as "nothing new".
     if (window === null) {
@@ -89,7 +97,7 @@ export async function publishChangelog(
     }
   }
 
-  const draft = await writeChangelog(commits, options.model);
+  const draft = await writeChangelog(feed, commits, options.model);
   if (!draft) {
     return { outcome: ChangelogOutcome.Failed, commits: commits.length };
   }
@@ -98,11 +106,11 @@ export async function publishChangelog(
   if (isEmptyDraft(draft)) {
     // Internal-only batch: consume it anyway, otherwise every later run pays to
     // re-read the same commits and the model keeps answering "nothing here".
-    if (!options.dryRun) await writeLastPublished(ChangelogProduct.Web, head);
+    if (!options.dryRun) await writeLastPublished(feed.product, head);
     return { outcome: ChangelogOutcome.NothingToSay, commits: commits.length };
   }
 
-  const announcement = renderChangelogAnnouncement(draft);
+  const announcement = renderChangelogAnnouncement(feed, draft);
   if (options.dryRun) {
     return {
       outcome: ChangelogOutcome.DryRun,
@@ -113,10 +121,7 @@ export async function publishChangelog(
 
   // Posted once the card is: its thread is best-effort, and a thread that
   // failed is not a reason to tell the channel the same week twice.
-  const posted = await postAnnouncement(
-    env.DISCORD_CHANGELOG_CHANNEL_ID!,
-    announcement,
-  );
+  const posted = await postAnnouncement(feed.channelId()!, announcement);
   if (!posted) {
     // Nothing reached the channel: leave the batch for the next run rather
     // than swallow an update nobody ever saw.
@@ -128,7 +133,7 @@ export async function publishChangelog(
   }
 
   // Only after Discord took it.
-  await writeLastPublished(ChangelogProduct.Web, head);
+  await writeLastPublished(feed.product, head);
   return {
     outcome: ChangelogOutcome.Posted,
     commits: commits.length,

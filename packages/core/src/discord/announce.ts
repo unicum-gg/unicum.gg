@@ -31,6 +31,8 @@ import { botFetch } from "./index";
 export enum AnnouncementColor {
   Website = 0x3b82f6,
   Mod = 0xa855f7,
+  /** Discord's own blurple, since the bot lives there. */
+  Bot = 0x5865f2,
   /** A change that shipped. */
   Live = 0x22c55e,
   /** A change on the Common Test, which may never ship. */

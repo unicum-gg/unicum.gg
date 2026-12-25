@@ -77,6 +77,10 @@ export const env = createEnv({
     // one without following the other. Worker-only, optional for the same
     // reason: unset means the cron doesn't schedule.
     DISCORD_MOD_CHANGELOG_CHANNEL_ID: z.string().optional(),
+    // Channel id the bot's own changelog is posted to, written from the commits
+    // that touched the bot. Worker-only, optional: unset means that feed
+    // doesn't schedule.
+    DISCORD_BOT_CHANGELOG_CHANNEL_ID: z.string().optional(),
     // The two game-change feeds: vehicle balance and map changes, live and on
     // the Common Test, each in a channel of its own because a reader follows
     // one without the other. Worker-only, optional: unset means that half of
@@ -104,6 +108,7 @@ export const env = createEnv({
     // Optional: unset posts without a ping, never with `@here`.
     DISCORD_WEBSITE_UPDATES_ROLE_ID: z.string().optional(),
     DISCORD_MOD_UPDATES_ROLE_ID: z.string().optional(),
+    DISCORD_BOT_UPDATES_ROLE_ID: z.string().optional(),
     DISCORD_TANK_CHANGES_ROLE_ID: z.string().optional(),
     DISCORD_MAP_CHANGES_ROLE_ID: z.string().optional(),
     DISCORD_EVENTS_ROLE_ID: z.string().optional(),
@@ -158,6 +163,8 @@ export const env = createEnv({
     // it", which is a different question from the digest's "when is a good hour
     // to post". Unset = the default below.
     MOD_CHANGELOG_CRON: z.string().optional(),
+    // Cron expression for the bot's changelog. Unset = Thursdays at 18:30.
+    BOT_CHANGELOG_CRON: z.string().optional(),
     // Role id granted to active supporters who claim it (via the bot) in our
     // guild. Web and worker. Optional so the app/worker boot without it; the claim
     // button hides and the routes 404 when unset. The bot must have Manage Roles
@@ -236,6 +243,8 @@ export const env = createEnv({
     DISCORD_CHANGELOG_CHANNEL_ID: process.env.DISCORD_CHANGELOG_CHANNEL_ID,
     DISCORD_MOD_CHANGELOG_CHANNEL_ID:
       process.env.DISCORD_MOD_CHANGELOG_CHANNEL_ID,
+    DISCORD_BOT_CHANGELOG_CHANNEL_ID:
+      process.env.DISCORD_BOT_CHANGELOG_CHANNEL_ID,
     DISCORD_TANK_CHANGES_CHANNEL_ID: process.env.DISCORD_TANK_CHANGES_CHANNEL_ID,
     DISCORD_MAP_CHANGES_CHANNEL_ID: process.env.DISCORD_MAP_CHANGES_CHANNEL_ID,
     DISCORD_EVENTS_CHANNEL_ID: process.env.DISCORD_EVENTS_CHANNEL_ID,
@@ -247,6 +256,7 @@ export const env = createEnv({
     DISCORD_WEBSITE_UPDATES_ROLE_ID:
       process.env.DISCORD_WEBSITE_UPDATES_ROLE_ID,
     DISCORD_MOD_UPDATES_ROLE_ID: process.env.DISCORD_MOD_UPDATES_ROLE_ID,
+    DISCORD_BOT_UPDATES_ROLE_ID: process.env.DISCORD_BOT_UPDATES_ROLE_ID,
     DISCORD_TANK_CHANGES_ROLE_ID: process.env.DISCORD_TANK_CHANGES_ROLE_ID,
     DISCORD_MAP_CHANGES_ROLE_ID: process.env.DISCORD_MAP_CHANGES_ROLE_ID,
     DISCORD_EVENTS_ROLE_ID: process.env.DISCORD_EVENTS_ROLE_ID,
@@ -263,6 +273,7 @@ export const env = createEnv({
     DISCORD_CHAT_LOG_CHANNEL_ID: process.env.DISCORD_CHAT_LOG_CHANNEL_ID,
     CHANGELOG_CRON: process.env.CHANGELOG_CRON,
     MOD_CHANGELOG_CRON: process.env.MOD_CHANGELOG_CRON,
+    BOT_CHANGELOG_CRON: process.env.BOT_CHANGELOG_CRON,
     DISCORD_SUPPORTER_ROLE_ID: process.env.DISCORD_SUPPORTER_ROLE_ID,
     DISCORD_SUPPORTER_BRONZE_ROLE_ID: process.env.DISCORD_SUPPORTER_BRONZE_ROLE_ID,
     DISCORD_SUPPORTER_SILVER_ROLE_ID: process.env.DISCORD_SUPPORTER_SILVER_ROLE_ID,
