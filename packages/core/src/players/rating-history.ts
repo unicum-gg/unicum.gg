@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, gte, lt } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { traced, tracedSync } from "@unicum.gg/core/lib/perf-trace";
 import {
   RatingMetric,
@@ -66,33 +66,44 @@ export async function getRatingHistory(
 ): Promise<RatingHistory> {
   const tankSnapshots = tankSnapshotsByRegion[region];
 
-  const rows: TankSnapshotRow[] = await traced("rh: read snapshots", () =>
-    db
-      .select({
-        tankId: tankSnapshots.tankId,
-        takenAt: tankSnapshots.takenAt,
-        battles: tankSnapshots.battles,
-        wins: tankSnapshots.wins,
-        damageDealt: tankSnapshots.damageDealt,
-        spotted: tankSnapshots.spotted,
-        frags: tankSnapshots.frags,
-        droppedCapturePoints: tankSnapshots.droppedCapturePoints,
-        radioAssistedDamage: tankSnapshots.radioAssistedDamage,
-        trackAssistedDamage: tankSnapshots.trackAssistedDamage,
-      })
-      .from(tankSnapshots)
-      .where(
-        tankId === undefined
-          ? eq(tankSnapshots.playerId, playerId)
-          : and(
-              eq(tankSnapshots.playerId, playerId),
-              eq(tankSnapshots.tankId, tankId),
-            ),
-      )
-      // Same-`taken_at` tie-break on battles (monotonic per tank), so a chunk
-      // written under one `now()` still replays in the order it happened.
-      .orderBy(asc(tankSnapshots.takenAt), asc(tankSnapshots.battles)),
-  );
+  // Wargaming's two account ratings ride the whole-player series only (a
+  // vehicle has neither), and they are read HERE, beside the tank snapshots,
+  // rather than once the window is known. See `readAccountRatings`.
+  const [rows, accountRatings] = await Promise.all([
+    traced("rh: read snapshots", () =>
+      db
+        .select({
+          tankId: tankSnapshots.tankId,
+          takenAt: tankSnapshots.takenAt,
+          battles: tankSnapshots.battles,
+          wins: tankSnapshots.wins,
+          damageDealt: tankSnapshots.damageDealt,
+          spotted: tankSnapshots.spotted,
+          frags: tankSnapshots.frags,
+          droppedCapturePoints: tankSnapshots.droppedCapturePoints,
+          radioAssistedDamage: tankSnapshots.radioAssistedDamage,
+          trackAssistedDamage: tankSnapshots.trackAssistedDamage,
+        })
+        .from(tankSnapshots)
+        .where(
+          tankId === undefined
+            ? eq(tankSnapshots.playerId, playerId)
+            : and(
+                eq(tankSnapshots.playerId, playerId),
+                eq(tankSnapshots.tankId, tankId),
+              ),
+        )
+        // Same-`taken_at` tie-break on battles (monotonic per tank), so a
+        // chunk written under one `now()` still replays in the order it
+        // happened.
+        .orderBy(asc(tankSnapshots.takenAt), asc(tankSnapshots.battles)),
+    ),
+    tankId === undefined
+      ? traced("rh: read account ratings", () =>
+          readAccountRatings(region, playerId),
+        )
+      : Promise.resolve([] as AccountRatingRow[]),
+  ]);
 
   if (rows.length === 0) return { points: [] };
 
@@ -117,14 +128,6 @@ export async function getRatingHistory(
     getWNXExpectedValues(),
   ]);
   const wn8Fallback = buildWN8Fallback(wn8Expected, encyclopedia);
-
-  // Wargaming's two account ratings, for the whole-player series only: a
-  // vehicle has neither. Read from the lookback's start, plus the last reading
-  // before it so the first day carries the value standing at the time.
-  const accountRatings =
-    tankId === undefined
-      ? await readAccountRatings(region, playerId, startDay)
-      : [];
 
   const points: RatingHistoryPoint[] = [];
   let prevCumulative: Map<number, TankStats> | null = null;
@@ -217,37 +220,39 @@ type AccountRatingRow = {
 };
 
 /**
- * The player's PR and WTR readings from `fromMs` on, ascending, preceded by the
- * last reading before it. One indexed range read on `(player_id, taken_at)`.
+ * Every PR and WTR reading we hold for the player, ascending. One indexed range
+ * read on `(player_id, taken_at)`.
+ *
+ * Unbounded, and read beside the tank snapshots rather than after them, which
+ * is the same answer for one query fewer and one serial step fewer. It used to
+ * take the window's first day and ask for two ranges, the readings from that
+ * day on plus the single one before it, so the first day could carry the value
+ * standing at the time. That day is derived from the tank snapshots, so the
+ * pair could only be issued once they had come back: two more connections of
+ * the worker's twelve, on the critical path of the site's busiest endpoint,
+ * where `ratingHistory` measured 394ms at p50 in production against 179 for the
+ * snapshot read and 7 for the rebuild (2026-12-27).
+ *
+ * The extra rows cost nothing and change nothing. A player holds 56 of these at
+ * p50 and 222 at the most (EU, measured on accounts over 5,000 battles seen
+ * inside a day), three narrow columns each, and the series only ever asks for
+ * the latest reading at or before a given day: over a superset of the same
+ * ascending rows, that answer is identical.
  */
 async function readAccountRatings(
   region: Region,
   playerId: number,
-  fromMs: number,
 ): Promise<AccountRatingRow[]> {
   const snapshots = playerSnapshotsByRegion[region];
-  const columns = {
-    takenAt: snapshots.takenAt,
-    pr: snapshots.globalRating,
-    wtr: snapshots.wtr,
-  };
-  const from = new Date(fromMs);
-  const [before, inRange] = await Promise.all([
-    db
-      .select(columns)
-      .from(snapshots)
-      .where(and(eq(snapshots.playerId, playerId), lt(snapshots.takenAt, from)))
-      .orderBy(desc(snapshots.takenAt))
-      .limit(1),
-    db
-      .select(columns)
-      .from(snapshots)
-      .where(
-        and(eq(snapshots.playerId, playerId), gte(snapshots.takenAt, from)),
-      )
-      .orderBy(asc(snapshots.takenAt)),
-  ]);
-  return [...before, ...inRange];
+  return db
+    .select({
+      takenAt: snapshots.takenAt,
+      pr: snapshots.globalRating,
+      wtr: snapshots.wtr,
+    })
+    .from(snapshots)
+    .where(eq(snapshots.playerId, playerId))
+    .orderBy(asc(snapshots.takenAt));
 }
 
 // The three WN metrics from one tank set (the DB scan + day bucketing is the
