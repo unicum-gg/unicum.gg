@@ -1,8 +1,9 @@
-import { and, desc, eq, lt, notInArray, or, sql } from "drizzle-orm";
+import { and, eq, notInArray, sql } from "drizzle-orm";
 import {
   TIER_FLOORS,
   TOP_PLAYERS_MIN_BATTLES,
   type TierFloor,
+  type TankSnapshot,
   type VehicleMeta,
   type WN8Expected,
   type WNXExpected,
@@ -86,118 +87,184 @@ export function rateTanks(recent: TankStats[], ctx: RatingContext): WindowRating
   return { wn7, wn8, wnx, battles: agg.battles, wins: agg.wins };
 }
 
+type BaselineRow = {
+  tank_id: number;
+  battles: number;
+  wins: number;
+  damage_dealt: number;
+  spotted: number;
+  frags: number;
+  dropped_capture_points: number;
+  radio_assisted_damage: number;
+  track_assisted_damage: number;
+  xp: number;
+  mark_of_mastery: number | null;
+  taken_at: Date | string;
+  in_24h: boolean;
+  in_7d: boolean;
+  in_30d: boolean;
+};
+
 /**
- * What a player fought in each vehicle over the last `windowMs`.
+ * What a player fought in each vehicle over each of the three windows, from ONE
+ * read of their snapshots.
  *
- * The same baseline rule as the profile's period columns (see
+ * Per window and per tank the baseline is the newest row older than that
+ * window's cutoff or, for a player tracked for less than the window, the newest
+ * row of their first fetch (everything within a minute of their oldest row,
+ * since one fetch writes in chunks). A tank with neither was first played
+ * inside the window and all of its battles count. The old rule fell through to
+ * each tank's own oldest row, which dropped those battles from the boards and
+ * the clan columns. Same rule as the profile's period columns (see
  * `loadPlayerInitialData`) and the same diff (`tankPeriod`), so a board and the
- * profile count the same battles: per tank, the newest row older than the
- * cutoff or, for a player tracked for less than the window, the newest row of
- * their first fetch. A tank with neither was first played inside the window and
- * all of its battles count. The old rule fell through to each tank's own oldest
- * row, which dropped those battles from the boards and the clan columns.
+ * profile count the same battles.
  *
- * `lastBattleAt` is Wargaming's `last_battle_time` for the account: a window
- * that opens after it is empty without asking the snapshots.
+ * **One statement rather than one per window**, which is the whole of this
+ * function's shape. The three asked the same question of the same rows with
+ * three different cutoffs, so each read the player's entire snapshot range
+ * again: measured over the 9.5 days to 2026-12-27 that was 21,644,401 calls at
+ * 17ms, 104 core-hours of the database's 1,831, from a background pass that
+ * already runs about 26 times a second. Ranked once by `(tank_id, taken_at
+ * DESC, battles DESC)` and each window's baseline is then the FIRST rank its
+ * predicate accepts, which is the same row the per-window `DISTINCT ON` picked
+ * and costs no further sort.
+ *
+ * `lastBattleAt` is Wargaming's `last_battle_time` for the account: every
+ * window that opens after it is empty without asking the snapshots at all, and
+ * when that is true of the longest one there is nothing to read.
  */
-async function windowDiff(
+async function windowBaselines(
   region: Region,
   playerId: number,
-  tanks: TankStats[],
-  windowMs: number,
   lastBattleAt: Date | null,
-): Promise<TankStats[]> {
-  const tankSnapshots = tankSnapshotsByRegion[region];
-  const cutoff = new Date(Date.now() - windowMs);
+): Promise<Record<RecentWindow, Map<number, TankSnapshot> | null>> {
+  // Null and empty are not the same answer. Null is a window that opened after
+  // the account's last battle, so nothing was fought in it. Empty is a window
+  // no snapshot predates, where every battle on every vehicle is inside it:
+  // `tankPeriod` reads a tank with no baseline as first played in the window
+  // and counts all of it, which is the rule the profile's columns follow.
+  const out = {} as Record<RecentWindow, Map<number, TankSnapshot> | null>;
+  for (const w of RECENT_WINDOWS) out[w] = null;
+  const now = Date.now();
+  const cutoff = (w: RecentWindow) => new Date(now - WINDOW_MS[w]);
+  // A bare `Date` in a raw `sql` template reaches postgres.js as a parameter it
+  // has no column type to serialise against, and it throws rather than binding
+  // (the query builder this replaced inferred the type from the column). The
+  // cast is what gives it one.
+  const at = (w: RecentWindow) =>
+    sql`${cutoff(w).toISOString()}::timestamptz`;
   // An account whose last battle is older than the window fought nothing in
   // it, whatever the snapshots say. The diff alone cannot know that: a vehicle
   // row stamped after the account's last player snapshot (a later fetch that
   // found the same battles) becomes the baseline only once it is older than the
   // cutoff, so for a while the battles before it read as inside the window, and
-  // the hourly refresh, which is triggered by player snapshots, never comes back
-  // to correct it.
-  if (lastBattleAt && lastBattleAt < cutoff) return [];
-  const rows = await db
-    .selectDistinctOn([tankSnapshots.tankId], {
-      tankId: tankSnapshots.tankId,
-      battles: tankSnapshots.battles,
-      wins: tankSnapshots.wins,
-      damageDealt: tankSnapshots.damageDealt,
-      spotted: tankSnapshots.spotted,
-      frags: tankSnapshots.frags,
-      droppedCapturePoints: tankSnapshots.droppedCapturePoints,
-      radioAssistedDamage: tankSnapshots.radioAssistedDamage,
-      trackAssistedDamage: tankSnapshots.trackAssistedDamage,
-      xp: tankSnapshots.xp,
-      markOfMastery: tankSnapshots.markOfMastery,
-      takenAt: tankSnapshots.takenAt,
-    })
-    .from(tankSnapshots)
-    .where(
-      and(
-        eq(tankSnapshots.playerId, playerId),
-        or(
-          lt(tankSnapshots.takenAt, cutoff),
-          sql`${tankSnapshots.takenAt} <= (SELECT MIN(ts2.taken_at) + interval '1 minute' FROM ${tankSnapshots} ts2 WHERE ts2.player_id = ${playerId})`,
-        ),
-      ),
-    )
-    .orderBy(
-      tankSnapshots.tankId,
-      desc(tankSnapshots.takenAt),
-      // Same-`taken_at` tie-break: battles is monotonic per tank (see
-      // carryForwardMarks).
-      desc(tankSnapshots.battles),
-    );
-  const baseline = new Map(
-    rows.map((r) => [
-      r.tankId,
-      {
-        id: 0,
-        playerId,
-        tankId: r.tankId,
-        takenAt: r.takenAt,
-        battles: r.battles,
-        wins: r.wins,
-        damageDealt: r.damageDealt,
-        spotted: r.spotted,
-        frags: r.frags,
-        droppedCapturePoints: r.droppedCapturePoints,
-        radioAssistedDamage: r.radioAssistedDamage,
-        trackAssistedDamage: r.trackAssistedDamage,
-        xp: r.xp,
-        markOfMastery: r.markOfMastery,
-        // Not needed for the rating diff.
-        marksOnGun: null,
-        markPercent: null,
-        survivedBattles: null,
-        hits: null,
-        shots: null,
-        piercings: null,
-        damageBlocked: null,
-        damageReceived: null,
-        capturePoints: null,
-        stunNumber: null,
-        stunAssistedDamage: null,
-        tankingFactor: null,
-        maxXp: null,
-        maxFrags: null,
-        draws: null,
-      },
-    ]),
+  // the hourly refresh, which is triggered by player snapshots, never comes
+  // back to correct it.
+  const open = RECENT_WINDOWS.filter(
+    (w) => !lastBattleAt || lastBattleAt >= cutoff(w),
   );
-  return tankPeriod(tanks, baseline, null)?.tanks ?? [];
+  for (const w of open) out[w] = new Map();
+  if (open.length === 0) return out;
+
+  const tankSnapshots = tankSnapshotsByRegion[region];
+  const rows = (await db.execute(sql`
+    WITH base AS (
+      SELECT tank_id, battles, wins, damage_dealt, spotted, frags,
+             dropped_capture_points, radio_assisted_damage,
+             track_assisted_damage, xp, mark_of_mastery, taken_at,
+             taken_at <= min(taken_at) OVER () + interval '1 minute'
+               AS first_fetch
+      FROM ${tankSnapshots}
+      WHERE player_id = ${playerId}
+    ),
+    ranked AS (
+      SELECT *, row_number() OVER (
+               PARTITION BY tank_id ORDER BY taken_at DESC, battles DESC
+             ) AS rn
+      FROM base
+    ),
+    picks AS (
+      SELECT tank_id,
+             min(rn) FILTER (
+               WHERE taken_at < ${at(TopPlayersPeriod.Day)} OR first_fetch
+             ) AS rn_24h,
+             min(rn) FILTER (
+               WHERE taken_at < ${at(TopPlayersPeriod.Week)} OR first_fetch
+             ) AS rn_7d,
+             min(rn) FILTER (
+               WHERE taken_at < ${at(TopPlayersPeriod.Month)} OR first_fetch
+             ) AS rn_30d
+      FROM ranked
+      GROUP BY tank_id
+    )
+    SELECT r.tank_id, r.battles, r.wins, r.damage_dealt, r.spotted, r.frags,
+           r.dropped_capture_points, r.radio_assisted_damage,
+           r.track_assisted_damage, r.xp, r.mark_of_mastery, r.taken_at,
+           r.rn = p.rn_24h AS in_24h,
+           r.rn = p.rn_7d  AS in_7d,
+           r.rn = p.rn_30d AS in_30d
+    FROM ranked r
+    INNER JOIN picks p ON p.tank_id = r.tank_id
+    WHERE r.rn IN (p.rn_24h, p.rn_7d, p.rn_30d)
+  `)) as unknown as BaselineRow[];
+
+  const flag: Record<RecentWindow, (r: BaselineRow) => boolean> = {
+    [TopPlayersPeriod.Day]: (r) => r.in_24h === true,
+    [TopPlayersPeriod.Week]: (r) => r.in_7d === true,
+    [TopPlayersPeriod.Month]: (r) => r.in_30d === true,
+  };
+  for (const r of rows) {
+    const snapshot = baselineSnapshot(playerId, r);
+    for (const w of open) if (flag[w](r)) out[w]?.set(snapshot.tankId, snapshot);
+  }
+  return out;
+}
+
+/** A baseline row as `tankPeriod` consumes it: only the rating inputs are
+ * real, the rest is absent because nothing diffs it. */
+function baselineSnapshot(playerId: number, r: BaselineRow): TankSnapshot {
+  return {
+    playerId,
+    tankId: Number(r.tank_id),
+    takenAt: new Date(r.taken_at),
+    battles: Number(r.battles),
+    wins: Number(r.wins),
+    damageDealt: Number(r.damage_dealt),
+    spotted: Number(r.spotted),
+    frags: Number(r.frags),
+    droppedCapturePoints: Number(r.dropped_capture_points),
+    radioAssistedDamage: Number(r.radio_assisted_damage),
+    trackAssistedDamage: Number(r.track_assisted_damage),
+    xp: Number(r.xp),
+    markOfMastery: r.mark_of_mastery == null ? null : Number(r.mark_of_mastery),
+    // Not needed for the rating diff.
+    marksOnGun: null,
+    markPercent: null,
+    survivedBattles: null,
+    hits: null,
+    shots: null,
+    piercings: null,
+    damageBlocked: null,
+    damageReceived: null,
+    capturePoints: null,
+    stunNumber: null,
+    stunAssistedDamage: null,
+    tankingFactor: null,
+    maxXp: null,
+    maxFrags: null,
+    draws: null,
+  };
 }
 
 /**
  * A player's ratings over each recent window (24h, 7d, 30d), over every battle
- * and over each tier floor's share of them, from one diff per window.
+ * and over each tier floor's share of them, from ONE read of the snapshots.
  *
  * The floors are a filter on the same diff rather than a query of their own, so
- * they cost nothing beyond the arithmetic. The cheap per-player DISTINCT-ON
- * queries run in parallel; keeping these in lockstep with every snapshot is what
- * lets the leaderboards rank by stored values instead of scanning the
- * 300M-row tank_snapshots table every hour.
+ * they cost nothing beyond the arithmetic, and the three windows share one
+ * ranking of the player's rows (see `windowBaselines`). Keeping these in
+ * lockstep with every snapshot is what lets the leaderboards rank by stored
+ * values instead of scanning the 588M-row tank_snapshots table every hour.
  */
 export async function computeWindowRatings(
   region: Region,
@@ -206,14 +273,12 @@ export async function computeWindowRatings(
   ctx: RatingContext,
   lastBattleAt: Date | null,
 ): Promise<Record<RecentWindow, WindowRatings>> {
-  const diffs = await Promise.all(
-    RECENT_WINDOWS.map((w) =>
-      windowDiff(region, playerId, tanks, WINDOW_MS[w], lastBattleAt),
-    ),
-  );
+  const baselines = await windowBaselines(region, playerId, lastBattleAt);
   const out = {} as Record<RecentWindow, WindowRatings>;
-  RECENT_WINDOWS.forEach((window, i) => {
-    const recent = diffs[i];
+  RECENT_WINDOWS.forEach((window) => {
+    const baseline = baselines[window];
+    const recent =
+      baseline === null ? [] : (tankPeriod(tanks, baseline, null)?.tanks ?? []);
     const byFloor = {} as Record<TierFloor, WindowRating>;
     for (const floor of TIER_FLOORS) {
       byFloor[floor] = rateTanks(
