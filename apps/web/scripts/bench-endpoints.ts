@@ -24,6 +24,7 @@
  *   BENCH_BASE_URL=http://localhost:3000/api node --import tsx scripts/bench-endpoints.ts
  */
 import { readFileSync } from "node:fs";
+import { BUDGETS, BUDGET_SLACK, TARGET_MS } from "./bench-budgets";
 import { join } from "node:path";
 
 const BASE_URL = (
@@ -112,7 +113,11 @@ function buildUrl(ep: Endpoint): string | null {
   return `${BASE_URL}${path}${qs}`;
 }
 
-type Timing = { total?: number; cpu?: number; spans: { name: string; dur: number }[] };
+type Timing = {
+  total?: number;
+  cpu?: number;
+  spans: { name: string; dur: number }[];
+};
 
 function parseServerTiming(header: string | null): Timing {
   const t: Timing = { spans: [] };
@@ -145,7 +150,9 @@ type Result = {
   timingWarm: Timing;
 };
 
-async function hit(url: string): Promise<{ ms: number; status: number | "error"; header: string | null }> {
+async function hit(
+  url: string,
+): Promise<{ ms: number; status: number | "error"; header: string | null }> {
   const t0 = performance.now();
   try {
     const ctrl = new AbortController();
@@ -182,7 +189,9 @@ async function main(): Promise<void> {
     await Promise.allSettled(urls.map((u) => hit(u)));
   }
 
-  console.log(`\nBenching ${endpoints.length} GET endpoints against ${BASE_URL}\n`);
+  console.log(
+    `\nBenching ${endpoints.length} GET endpoints against ${BASE_URL}\n`,
+  );
   for (const ep of endpoints) {
     const url = buildUrl(ep);
     if (!url) {
@@ -214,37 +223,90 @@ async function main(): Promise<void> {
       timingWarm: rep.timing,
     };
     results.push(r);
-    const cpu = r.timingWarm.cpu !== undefined ? `${r.timingWarm.cpu.toFixed(0)}ms cpu` : "no cpu";
+    const cpu =
+      r.timingWarm.cpu !== undefined
+        ? `${r.timingWarm.cpu.toFixed(0)}ms cpu`
+        : "no cpu";
     console.log(
       `  ${String(r.status).padEnd(5)} cold ${String(r.coldMs).padStart(6)}ms  warm ${String(r.warmMs).padStart(6)}ms  ${cpu.padStart(10)}  ${r.path}`,
     );
   }
 
-  const ok = results.filter((r) => typeof r.status === "number" && r.status < 400);
+  const ok = results.filter(
+    (r) => typeof r.status === "number" && r.status < 400,
+  );
   const line = (r: Result) => {
-    const cpu = r.timingWarm.cpu !== undefined ? `${r.timingWarm.cpu.toFixed(0)}ms` : "  -  ";
-    const top = r.timingWarm.spans[0] ? ` [${r.timingWarm.spans[0].name} ${r.timingWarm.spans[0].dur.toFixed(0)}ms]` : "";
+    const cpu =
+      r.timingWarm.cpu !== undefined
+        ? `${r.timingWarm.cpu.toFixed(0)}ms`
+        : "  -  ";
+    const top = r.timingWarm.spans[0]
+      ? ` [${r.timingWarm.spans[0].name} ${r.timingWarm.spans[0].dur.toFixed(0)}ms]`
+      : "";
     return `  ${String(r.warmMs).padStart(6)}ms warm  cpu ${cpu.padStart(7)}  ${r.path}${top}`;
   };
 
   console.log("\n================ SLOWEST (warm wall time) ================");
-  for (const r of [...ok].sort((a, b) => b.warmMs - a.warmMs).slice(0, 20)) console.log(line(r));
+  for (const r of [...ok].sort((a, b) => b.warmMs - a.warmMs).slice(0, 20))
+    console.log(line(r));
 
   const withCpu = ok.filter((r) => r.timingWarm.cpu !== undefined);
-  console.log(`\n================ HEAVIEST (server cpu, warm) ${withCpu.length}/${ok.length} instrumented ================`);
-  for (const r of withCpu.sort((a, b) => (b.timingWarm.cpu ?? 0) - (a.timingWarm.cpu ?? 0)).slice(0, 20)) console.log(line(r));
+  console.log(
+    `\n================ HEAVIEST (server cpu, warm) ${withCpu.length}/${ok.length} instrumented ================`,
+  );
+  for (const r of withCpu
+    .sort((a, b) => (b.timingWarm.cpu ?? 0) - (a.timingWarm.cpu ?? 0))
+    .slice(0, 20))
+    console.log(line(r));
 
-  const errors = results.filter((r) => r.status === "error" || (typeof r.status === "number" && r.status >= 400));
+  const errors = results.filter(
+    (r) =>
+      r.status === "error" || (typeof r.status === "number" && r.status >= 400),
+  );
   if (errors.length) {
     console.log("\n================ NON-2xx / ERROR ================");
-    for (const r of errors) console.log(`  ${String(r.status).padEnd(6)} ${r.path}`);
+    for (const r of errors)
+      console.log(`  ${String(r.status).padEnd(6)} ${r.path}`);
   }
-  if (skipped.length) console.log(`\nSkipped (no sample for a required param): ${skipped.join(", ")}`);
+  if (skipped.length)
+    console.log(
+      `\nSkipped (no sample for a required param): ${skipped.join(", ")}`,
+    );
 
   const outPath = join(process.cwd(), "bench-endpoints.json");
   const fs = await import("node:fs");
-  fs.writeFileSync(outPath, JSON.stringify({ baseUrl: BASE_URL, results }, null, 2));
+  fs.writeFileSync(
+    outPath,
+    JSON.stringify({ baseUrl: BASE_URL, results }, null, 2),
+  );
   console.log(`\nFull results -> ${outPath}`);
+
+  // The verdict. An endpoint with no budget recorded is held to the target, so a
+  // NEW endpoint cannot arrive slow without somebody deciding to write its debt
+  // down.
+  const over = ok
+    .map((r) => {
+      const budget = BUDGETS[r.path] ?? TARGET_MS;
+      return { r, budget, allowed: Math.round(budget * (1 + BUDGET_SLACK)) };
+    })
+    .filter(({ r, allowed }) => r.warmMs > allowed);
+  const atTarget = ok.filter((r) => r.warmMs <= TARGET_MS).length;
+  console.log(
+    `\n================ BUDGET ================\n` +
+      `  ${atTarget}/${ok.length} endpoints at or under the ${TARGET_MS}ms target`,
+  );
+  if (over.length) {
+    console.log(`  ${over.length} over budget:`);
+    for (const { r, budget, allowed } of over.sort(
+      (a, b) => b.r.warmMs - b.allowed - (a.r.warmMs - a.allowed),
+    )) {
+      console.log(
+        `    ${String(r.warmMs).padStart(6)}ms  > ${String(allowed).padStart(6)}ms allowed (budget ${budget})  ${r.path}`,
+      );
+    }
+    process.exit(1);
+  }
+  console.log("  nothing over budget");
   process.exit(0);
 }
 
