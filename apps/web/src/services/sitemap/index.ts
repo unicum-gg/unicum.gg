@@ -5,19 +5,10 @@ import {
   type SitemapConfig,
   type SitemapEntry,
 } from "@onruntime/next-sitemap";
-import { sql } from "drizzle-orm";
 import APP from "@/constants/app";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/translations";
 import { REGIONAL_PAGES, REGIONLESS_PAGES } from "@/proxy-routes.generated";
-import { db } from "@unicum.gg/core/db";
-import {
-  clansByRegion,
-  playersByRegion,
-  tournamentsByRegion,
-  capabilityForPath,
-  RegionCapability,
-  regionHas,
-} from "@unicum.gg/shared";
+import { capabilityForPath, regionHas } from "@unicum.gg/shared";
 import { listTanks } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
 import { REGIONS, Region } from "@unicum.gg/wargaming";
 
@@ -87,62 +78,24 @@ export function createLocalizedSitemapEntry(
   };
 }
 
-export type RegionCounts = Record<
-  Region,
-  { clans: number; players: number; tanks: number; tournaments: number }
->;
-
-// A section the region does not serve counts zero rather than being queried:
-// its table may not even exist there, and a count of zero is also what makes
-// the index emit no stream for it, so the two follow from one check.
-const counted = (
-  region: Region,
-  capability: RegionCapability,
-  run: () => Promise<number>,
-) => (regionHas(region, capability) ? run() : Promise.resolve(0));
-
-export async function getSitemapCounts(): Promise<RegionCounts> {
-  // Per-region counts so each region gets its own sitemap stream — Google can
-  // crawl them in parallel and a small region (Asia) isn't blocked behind a
-  // big one (EU).
+/**
+ * How many tank sitemap files each region needs.
+ *
+ * Tanks alone: the three streams read from the database page by cursor now (see
+ * `getSitemapCursors`), and the length of that list IS their file count, so the
+ * index and the pages are derived from one read and cannot advertise a file the
+ * route answers 404 for. This half is a bounded catalogue rather than a table,
+ * so it has no cursors and needs none.
+ */
+export async function getTankSitemapCounts(): Promise<Record<Region, number>> {
+  // Per region so each gets its own stream: Google can crawl them in parallel
+  // and a small region (Asia) is not blocked behind a big one (EU).
   const counts = await Promise.all(
-    REGIONS.map(async (region) => {
-      const [clans, players, tanks, tournaments] = await Promise.all([
-        counted(region, RegionCapability.Clans, () =>
-          db
-            .execute<{ count: string }>(
-              // Live clans only, matching the stream's own filter: a disbanded
-              // clan keeps an archive page but it is deliberately not submitted
-              // for indexing, and the two halves have to agree or the index
-              // advertises sitemaps the paged route answers 404 for.
-              sql`SELECT COUNT(*)::text AS count FROM ${clansByRegion[region]} WHERE is_disbanded = false`,
-            )
-            .then((rows) => Number(rows[0]?.count ?? 0)),
-        ),
-        counted(region, RegionCapability.Players, () =>
-          db
-            .execute<{ count: string }>(
-              sql`SELECT COUNT(*)::text AS count FROM ${playersByRegion[region]}`,
-            )
-            .then((rows) => Number(rows[0]?.count ?? 0)),
-        ),
-        // Tanks come from the bounded catalogue, not a DB table.
-        listTanks(region).then((t) => t.length),
-        // Only the mirrored ones: a catalogue row whose bracket has not been
-        // read yet renders an empty page, and the sitemap must not offer one.
-        counted(region, RegionCapability.Tournaments, () =>
-          db
-            .execute<{ count: string }>(
-              sql`SELECT COUNT(*)::text AS count FROM ${tournamentsByRegion[region]}
-                  WHERE detail_synced_at IS NOT NULL`,
-            )
-            .then((rows) => Number(rows[0]?.count ?? 0)),
-        ),
-      ]);
-      return [region, { clans, players, tanks, tournaments }] as const;
-    }),
+    REGIONS.map(
+      async (region) => [region, (await listTanks(region)).length] as const,
+    ),
   );
-  return Object.fromEntries(counts) as RegionCounts;
+  return Object.fromEntries(counts) as Record<Region, number>;
 }
 
 export const sitemapConfig: Pick<

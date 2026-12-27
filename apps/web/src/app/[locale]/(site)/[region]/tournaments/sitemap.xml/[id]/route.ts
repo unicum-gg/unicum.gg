@@ -1,9 +1,10 @@
 import { generateSitemapXml } from "@onruntime/next-sitemap";
-import { asc, sql } from "drizzle-orm";
+import { and, asc, gte, sql } from "drizzle-orm";
 import ROUTES from "@/constants/routes";
 import { db } from "@unicum.gg/core/db";
 import { tournamentsByRegion } from "@unicum.gg/shared";
 import { createLocalizedSitemapEntry, URLS_PER_SITEMAP } from "@/services/sitemap";
+import { SitemapStream, getSitemapCursors } from "@/services/sitemap/cursors";
 import { isRegion } from "@unicum.gg/wargaming";
 
 // Dynamic, not `force-static`, and the one reason is its size: with the
@@ -38,6 +39,13 @@ export async function GET(
     return new Response("Invalid sitemap ID", { status: 400 });
   }
 
+  // Where this page starts; see `getSitemapCursors`.
+  const cursors = await getSitemapCursors(region, SitemapStream.Tournaments);
+  const from = cursors[sitemapId];
+  if (from === undefined) {
+    return new Response("Sitemap not found", { status: 404 });
+  }
+
   const tournaments = tournamentsByRegion[region];
   const rows = await db
     .select({
@@ -45,13 +53,14 @@ export async function GET(
       detailSyncedAt: tournaments.detailSyncedAt,
     })
     .from(tournaments)
-    .where(sql`${tournaments.detailSyncedAt} IS NOT NULL`)
+    .where(
+      and(sql`${tournaments.detailSyncedAt} IS NOT NULL`, gte(tournaments.id, from)),
+    )
     // By id, like the clan and player sitemaps, and NOT by date: paging with
     // OFFSET over a newest-first order reshuffles every file each time a
     // tournament is mirrored, since the new row sorts to position 0 and shifts
     // everything after it. Ascending ids only ever append.
     .orderBy(asc(tournaments.id))
-    .offset(sitemapId * URLS_PER_SITEMAP)
     .limit(URLS_PER_SITEMAP);
 
   if (rows.length === 0) {

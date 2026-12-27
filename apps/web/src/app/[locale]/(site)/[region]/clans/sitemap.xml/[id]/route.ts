@@ -1,5 +1,5 @@
 import { generateSitemapXml } from "@onruntime/next-sitemap";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq, gte } from "drizzle-orm";
 import ROUTES from "@/constants/routes";
 import { db } from "@unicum.gg/core/db";
 import { clansByRegion } from "@unicum.gg/shared";
@@ -7,6 +7,7 @@ import {
   createLocalizedSitemapEntry,
   URLS_PER_SITEMAP,
 } from "@/services/sitemap";
+import { SitemapStream, getSitemapCursors } from "@/services/sitemap/cursors";
 import { isRegion } from "@unicum.gg/wargaming";
 
 // Dynamic, not `force-static`, and the one reason is its size: with the
@@ -30,6 +31,13 @@ export async function GET(
     return new Response("Invalid sitemap ID", { status: 400 });
   }
 
+  // Where this page starts; see `getSitemapCursors`.
+  const cursors = await getSitemapCursors(region, SitemapStream.Clans);
+  const from = cursors[sitemapId];
+  if (from === undefined) {
+    return new Response("Sitemap not found", { status: 404 });
+  }
+
   const clans = clansByRegion[region];
   const rows = await db
     .select({
@@ -42,9 +50,8 @@ export async function GET(
     // indexing: it describes a clan that no longer exists, and its tag may
     // since have been taken by one that does. The index's own count applies the
     // same filter, or it would advertise pages this route 404s.
-    .where(eq(clans.isDisbanded, false))
+    .where(and(eq(clans.isDisbanded, false), gte(clans.id, from)))
     .orderBy(asc(clans.id))
-    .offset(sitemapId * URLS_PER_SITEMAP)
     .limit(URLS_PER_SITEMAP);
 
   if (rows.length === 0) {

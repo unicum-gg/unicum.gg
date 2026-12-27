@@ -1,11 +1,12 @@
 import { generateSitemapIndexXml } from "@onruntime/next-sitemap";
 import {
   getSitemapCount,
-  getSitemapCounts,
+  getTankSitemapCounts,
   sectionPaths,
   sitemapConfig,
   URLS_PER_SITEMAP,
 } from "@/services/sitemap";
+import { SitemapStream, getSitemapCursors } from "@/services/sitemap/cursors";
 import { REGIONS } from "@unicum.gg/wargaming";
 
 // Static-first, stale-while-revalidate on a 1h window. The pre-built XML
@@ -37,32 +38,38 @@ export async function GET() {
     "/mods/sitemap.xml",
   ];
   try {
-    const counts = await getSitemapCounts();
+    // The database streams page by cursor, so the length of a stream's cursor
+    // list is both where each of its files starts and how many there are: the
+    // index cannot advertise a file the route has nothing to answer with, which
+    // a separate COUNT(*) could and did (it floored at one, so a region serving
+    // none of a section still offered a file that 404s). Tanks come from the
+    // bounded catalogue and are counted from it.
+    const [tanks, ...streams] = await Promise.all([
+      getTankSitemapCounts(),
+      ...REGIONS.flatMap((region) =>
+        [
+          SitemapStream.Clans,
+          SitemapStream.Players,
+          SitemapStream.Tournaments,
+        ].map(async (stream) => ({
+          // Every mirrored tournament is in there too. The biggest stream of
+          // the regions combined (NA alone runs to thousands), and pages
+          // nothing else links to in bulk, so leaving them out kept them
+          // undiscoverable.
+          pattern: `/${region}/${stream}/sitemap-{id}.xml`,
+          count: (await getSitemapCursors(region, stream)).length,
+        })),
+      ),
+    ]);
     additionalSitemaps.push(
-      ...REGIONS.flatMap((region) => [
-        {
-          pattern: `/${region}/clans/sitemap-{id}.xml`,
-          count: getSitemapCount(counts[region].clans, URLS_PER_SITEMAP),
-        },
-        {
-          pattern: `/${region}/players/sitemap-{id}.xml`,
-          count: getSitemapCount(counts[region].players, URLS_PER_SITEMAP),
-        },
-        {
-          pattern: `/${region}/tanks/sitemap-{id}.xml`,
-          count: getSitemapCount(counts[region].tanks, URLS_PER_SITEMAP),
-        },
-        // Every mirrored tournament. The biggest stream of the three regions
-        // combined (NA alone runs to thousands), and pages nothing else links
-        // to in bulk, so leaving them out kept them undiscoverable.
-        {
-          pattern: `/${region}/tournaments/sitemap-{id}.xml`,
-          count: getSitemapCount(counts[region].tournaments, URLS_PER_SITEMAP),
-        },
-      ]),
+      ...streams.filter((s) => s.count > 0),
+      ...REGIONS.filter((region) => tanks[region] > 0).map((region) => ({
+        pattern: `/${region}/tanks/sitemap-{id}.xml`,
+        count: getSitemapCount(tanks[region], URLS_PER_SITEMAP),
+      })),
     );
   } catch (err) {
-    console.warn("[sitemap] counts failed, falling back to empty:", err);
+    console.warn("[sitemap] stream counts failed, falling back to empty:", err);
   }
 
   return new Response(
