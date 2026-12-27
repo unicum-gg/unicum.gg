@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { localizePath } from "@/lib/translations";
-import { notFound, redirect } from "next/navigation";
+import { redirectLocalized } from "@/lib/redirect";
+
+import { notFound } from "next/navigation";
 import { PlayerCompareView } from "@/components/players/compare/view";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
@@ -79,7 +80,7 @@ async function ComparePlayersPage({ params }: RouteParams) {
   // If the URL had duplicates or empty segments, canonicalize.
   const canonical = ROUTES.COMPARE_PLAYERS(region, nicks);
   const requested = `/${region}/players/${nickname}/vs/${(rest ?? []).join("/")}`;
-  if (canonical !== requested) redirect(localizePath(canonical, locale));
+  if (canonical !== requested) redirectLocalized(canonical, locale);
 
   // The page consumes its own public API through the SDK: one composite
   // compare payload with every player's raw inputs + the shared tables.

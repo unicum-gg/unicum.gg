@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { localizePath } from "@/lib/translations";
-import { notFound, redirect } from "next/navigation";
+import { redirectLocalized } from "@/lib/redirect";
+
+import { notFound } from "next/navigation";
 import { ClanCompareView } from "@/components/clans/compare/view";
 import APP from "@/constants/app";
 import ROUTES from "@/constants/routes";
@@ -78,7 +79,7 @@ async function CompareClansPage({ params }: RouteParams) {
 
   const canonical = ROUTES.COMPARE_CLANS(region, tags);
   const requested = `/${region}/clans/${tag}/vs/${(rest ?? []).join("/")}`;
-  if (canonical !== requested) redirect(localizePath(canonical, locale));
+  if (canonical !== requested) redirectLocalized(canonical, locale);
 
   // The page consumes its own public API through the SDK: one composite
   // compare payload with every clan's inputs + the shared tables.

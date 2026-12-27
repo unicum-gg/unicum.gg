@@ -2,8 +2,9 @@ import { numberFormat } from "@/lib/format";
 import { playerModeName } from "@/components/game-name";
 import type { Metadata } from "next";
 import type { TranslateFunction } from "@onruntime/translations";
-import { localizePath } from "@/lib/translations";
-import { notFound, redirect } from "next/navigation";
+import { redirectLocalized } from "@/lib/redirect";
+
+import { notFound } from "next/navigation";
 import {
   DEFAULT_PLAYER_VIEW,
   PlayerMode,
@@ -441,7 +442,7 @@ async function PlayerProfileServer({
     isArchivedPlayerMode(view.mode) &&
     archivedModeRecord(detail, view.mode) === null
   ) {
-    redirect(localizePath(ROUTES.PLAYER(region, detail.player.nickname), locale));
+    redirectLocalized(ROUTES.PLAYER(region, detail.player.nickname), locale);
   }
 
   // Send the visitor to the nickname this account actually goes by. Two cases
@@ -454,11 +455,9 @@ async function PlayerProfileServer({
   // a permanent redirect would be cached by browsers long after that happened,
   // stranding the new owner behind the old one's profile.
   if (detail.player.nickname !== decoded) {
-    redirect(
-      localizePath(
-        playerViewHref(ROUTES.PLAYER(region, detail.player.nickname), view),
-        locale,
-      ),
+    redirectLocalized(
+      playerViewHref(ROUTES.PLAYER(region, detail.player.nickname), view),
+      locale,
     );
   }
 

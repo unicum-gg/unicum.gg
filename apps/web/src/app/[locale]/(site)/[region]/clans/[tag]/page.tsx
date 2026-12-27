@@ -7,8 +7,9 @@ import {
   type ClanGlobalMapView,
   type ClanStrongholdView,
 } from "@unicum.gg/shared";
-import { localizePath } from "@/lib/translations";
-import { notFound, redirect } from "next/navigation";
+import { redirectLocalized } from "@/lib/redirect";
+
+import { notFound } from "next/navigation";
 import { ClanProfile } from "@/components/clans/detail/view";
 import {
   availableClanModes,
@@ -346,9 +347,7 @@ async function ClanProfileServer({
   // one: a freed tag can be taken by another clan.
   const address = clanAddress(clan);
   if (address !== decoded) {
-    redirect(
-      localizePath(clanViewHref(ROUTES.CLAN(region, address), view), locale),
-    );
+    redirectLocalized(clanViewHref(ROUTES.CLAN(region, address), view), locale);
   }
   // Every sub-fetch goes through the ADDRESS, never the tag. For an archive
   // whose tag has since been taken, the tag resolves to the clan playing under
