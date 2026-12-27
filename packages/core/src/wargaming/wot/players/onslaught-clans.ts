@@ -6,6 +6,7 @@ import {
   onslaughtRatingsByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import { createRegionCache } from "@unicum.gg/core/lib/region-cache";
 import { type Region } from "@unicum.gg/wargaming";
 import {
   describeOnslaughtSeason,
@@ -245,20 +246,42 @@ async function resolveClansByTag(
 }
 
 /**
+ * How many seasons put a player wearing each tag on the board, by lowercased
+ * tag, read whole and held for ten minutes.
+ *
+ * The clan page asks this of every clan it renders, to decide whether to offer
+ * an Onslaught tab at all, and a clan that has never been on the board is the
+ * overwhelming majority: measured over the 9.5 days to 2026-12-27 it was
+ * 1,441,132 calls at 120ms, 48 core-hours of the database's 1,831, nearly all
+ * of it `lower(trim())` over every row of the table to answer zero. The table
+ * holds 7,523 rows on EU, so the whole fold is cheaper than one of those calls
+ * and the answer is then a map lookup.
+ *
+ * Ten minutes against a capture that writes every five, so a clan reaching the
+ * board gets its tab within two passes. Nothing here is on screen, only whether
+ * a tab is: see `onslaught-watchdog` for why a settled season stops moving.
+ */
+const seasonsByTag = createRegionCache(async (region) => {
+  const ratings = onslaughtRatingsByRegion[region];
+  const rows = (await db.execute(sql`
+    SELECT lower(trim(clan_tag)) AS tag, count(DISTINCT event_id)::int AS n
+    FROM ${ratings}
+    WHERE clan_tag IS NOT NULL AND trim(clan_tag) <> ''
+    GROUP BY 1
+  `)) as unknown as Array<{ tag: string; n: number }>;
+  return new Map(rows.map((r) => [r.tag, Number(r.n)]));
+}, 10 * 60 * 1000);
+
+/**
  * How many seasons put a player wearing this tag on the board, which is
  * whether the clan page offers an Onslaught tab at all. It matches on the tag
  * the way the fold does, so it agrees with the clan's own record without
- * folding every season to find out: a count over a few thousand rows a season,
- * measured at 19ms on EU.
+ * folding every season to find out.
  */
 export async function countClanOnslaughtSeasons(
   region: Region,
   tag: string,
 ): Promise<number> {
-  const ratings = onslaughtRatingsByRegion[region];
-  const [row] = await db
-    .select({ count: sql<number>`count(distinct ${ratings.eventId})::int` })
-    .from(ratings)
-    .where(sql`lower(trim(${ratings.clanTag})) = ${tag.trim().toLowerCase()}`);
-  return row?.count ?? 0;
+  const seasons = await seasonsByTag.get(region);
+  return seasons.get(tag.trim().toLowerCase()) ?? 0;
 }
