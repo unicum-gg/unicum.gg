@@ -22,9 +22,33 @@
 # through the SDK loopback against the live database, so a credential-less build
 # would emit empty shells that only heal on their first revalidation.
 
-# Pin the exact runtime the Railpack image ran, so moving the build does not
-# quietly become a Node upgrade too.
-ARG NODE_VERSION=22.23.2
+# Pinned exactly, so moving the build never quietly becomes a Node upgrade. It
+# was 22.23.2 (the runtime the Railpack image ran) until 2026-12-27, and the
+# move to 24 is a MEMORY fix rather than housekeeping.
+#
+# Next keeps the promise it hands to `params` in a module-scope WeakMap
+# (`CachedParams`, server/request/params.js), keyed by the route's own params
+# object. On node 22 a promise references every async local store that was
+# active when it was created, so that cached promise carries the render's work
+# store, which carries `afterContext`, its `onClose`, the ServerResponse and the
+# whole request. Measured on a production worker: 167 live `IncomingMessage` at
+# three minutes old, 2,144 at forty-seven, every one of them already complete and
+# 98% already destroyed, at roughly half a megabyte of page each against a
+# 1,278 MiB heap ceiling. The workers died at PM2's 2,380 MiB threshold every
+# 50 to 70 minutes, all five together, and spent 26.6% of their CPU in GC while
+# doing it. Upstream knows (vercel/next.js#96533, PR #101362 still open).
+#
+# The version is the fix, and that was measured rather than taken on trust,
+# because the first reading of it was wrong. Reproducing the exact pattern
+# (module WeakMap, promise created inside an AsyncLocalStorage run, key held
+# elsewhere) and forcing a full collection: the store is RETAINED on 22.13 and
+# COLLECTED on 24.15, 24.24 and 26.13. Node 24 carries AsyncContextFrame, which
+# no longer pins the store to the promise that way.
+#
+# Two things to re-measure here rather than assume, since both were established
+# against 22.23.2: `ecosystem.config.cjs` documents `heap_size_limit` as
+# `--max-old-space-size` plus 48 MiB, and `NON_HEAP_MB` is a measured constant.
+ARG NODE_VERSION=24.24.0
 
 FROM node:${NODE_VERSION}-bookworm-slim AS base
 ENV PNPM_HOME=/pnpm

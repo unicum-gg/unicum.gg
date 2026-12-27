@@ -54,8 +54,10 @@ const dbPoolMax = process.env.DB_POOL_MAX
 // N = 512, 777, 900, 1042, 1230, 1500 and 2048, +48 at every one of them. It
 // was recorded here as +192 from a reading on an earlier node 22, so treat the
 // figure as belonging to the binary in the image and re-measure it after a node
-// upgrade rather than trusting this line. Second, what lives outside the V8
-// heap entirely: native buffers, sockets, stacks, compiled code.
+// upgrade rather than trusting this line. The image moved to node 24.24.0 on
+// 2026-12-27 (see the Dockerfile for why) and this +48 has NOT been re-measured
+// against it yet, which is the one line here to check first. Second, what lives
+// outside the V8 heap entirely: native buffers, sockets, stacks, compiled code.
 //
 // The rest of the slice is the allowance for that, and 1150 is generous for it
 // by about 400 MiB: a 1230 ceiling really tops out at 1278, which leaves 1102
