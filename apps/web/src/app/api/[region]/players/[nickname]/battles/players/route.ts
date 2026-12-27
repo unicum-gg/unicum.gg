@@ -1,6 +1,6 @@
 import { isRegion } from "@unicum.gg/wargaming";
 import { playerBattleEncounters } from "@unicum.gg/core/battles/met";
-import { resolveAccountByNickname } from "@unicum.gg/core/players/resolve-account";
+import { resolveAccountIdByNickname } from "@unicum.gg/core/players/resolve-account";
 import { attachPlayerCrests } from "@/services/players/attach-badges";
 import { battleFilterFrom } from "@/services/battles/filter";
 import { jsonResponse } from "@/services/openapi/json-response";
@@ -33,7 +33,7 @@ async function GET__perf(
   const filter = battleFilterFrom(new URL(req.url).searchParams);
 
   try {
-    const account = await resolveAccountByNickname(region, decoded);
+    const account = await resolveAccountIdByNickname(region, decoded);
     if (!account) {
       return Response.json({ error: "not_found" }, { status: 404 });
     }

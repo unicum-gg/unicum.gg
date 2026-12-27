@@ -2,7 +2,7 @@ import { isRegion } from "@unicum.gg/wargaming";
 import { MODE_ECONOMY_WINDOW_DAYS } from "@unicum.gg/shared";
 import { playerModeEconomy } from "@unicum.gg/core/battles/player-economy";
 import { isBattlesHidden } from "@unicum.gg/core/battles/privacy";
-import { resolveAccountByNickname } from "@unicum.gg/core/players/resolve-account";
+import { resolveAccountIdByNickname } from "@unicum.gg/core/players/resolve-account";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { PlayerModeEconomyResponse } from "./schema.api";
 import { measured } from "@/services/perf";
@@ -32,7 +32,7 @@ async function GET__perf(
   const decoded = decodeURIComponent(nickname);
 
   try {
-    const account = await resolveAccountByNickname(region, decoded);
+    const account = await resolveAccountIdByNickname(region, decoded);
     if (!account) {
       return Response.json({ error: "not_found" }, { status: 404 });
     }

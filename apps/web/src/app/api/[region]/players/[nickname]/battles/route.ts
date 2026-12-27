@@ -6,7 +6,7 @@ import {
   countPlayerBattles,
   recentBattlesOf,
 } from "@unicum.gg/core/battles/read";
-import { resolveAccountByNickname } from "@unicum.gg/core/players/resolve-account";
+import { resolveAccountIdByNickname } from "@unicum.gg/core/players/resolve-account";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { PlayerBattlesResponse } from "./schema.api";
 import { contentLanguage, interfaceLanguage } from "@/services/openapi/locale";
@@ -50,7 +50,7 @@ async function GET__perf(
   const filter = battleFilterFrom(query);
 
   try {
-    const account = await resolveAccountByNickname(region, decoded);
+    const account = await resolveAccountIdByNickname(region, decoded);
     if (!account) {
       return Response.json({ error: "not_found" }, { status: 404 });
     }
