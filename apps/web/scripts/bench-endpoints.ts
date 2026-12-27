@@ -9,6 +9,9 @@
  * (`cpu`), not just wall time. That is the number that decides throughput and
  * the one to optimise first.
  *
+ * The warm figure is the FASTEST of the samples, not their median: see
+ * `Result.warmMs`. The median is printed beside it.
+ *
  * Run it against a LOCAL PRODUCTION BUILD (routes precompiled, no dev-compile
  * noise) with Redis ON so the sub-caches (wot-src, encyclopedia, WN-expected)
  * are warm like prod, and PERF_BYPASS_PAYLOAD_CACHE=1 so the per-entity payload
@@ -142,7 +145,17 @@ type Result = {
   url: string;
   status: number | "error";
   coldMs: number;
+  /** The FASTEST warm sample, which is what the budget is judged on. The
+   * database is 32ms away and shared with production, so every reading carries
+   * however loaded it was at that instant; noise only ever ADDS time, so the
+   * minimum is the closest this bench gets to the code's own cost and the only
+   * figure stable enough to hold a budget against. Two clean runs of the same
+   * build half an hour apart disagreed by up to 37% on their medians. */
   warmMs: number;
+  /** The median of the same samples, printed beside it: the gap between the two
+   * is how loaded the database was, which is worth seeing and worth never
+   * budgeting against. */
+  warmMedianMs: number;
   // Server-Timing from the cold (first) and warm (second) hit. In a dev server
   // the first hit of a route also compiles it, inflating its cpu, so the warm
   // reading is the clean compute cost and what the cpu ranking uses.
@@ -218,7 +231,8 @@ async function main(): Promise<void> {
       url,
       status: cold.status,
       coldMs: Math.round(cold.ms),
-      warmMs: Math.round(median(warmHits.map((w) => w.ms))),
+      warmMs: Math.round(Math.min(...warmHits.map((w) => w.ms))),
+      warmMedianMs: Math.round(median(warmHits.map((w) => w.ms))),
       timing: parseServerTiming(cold.header),
       timingWarm: rep.timing,
     };
@@ -228,7 +242,7 @@ async function main(): Promise<void> {
         ? `${r.timingWarm.cpu.toFixed(0)}ms cpu`
         : "no cpu";
     console.log(
-      `  ${String(r.status).padEnd(5)} cold ${String(r.coldMs).padStart(6)}ms  warm ${String(r.warmMs).padStart(6)}ms  ${cpu.padStart(10)}  ${r.path}`,
+      `  ${String(r.status).padEnd(5)} cold ${String(r.coldMs).padStart(6)}ms  warm ${String(r.warmMs).padStart(6)}ms  (med ${String(r.warmMedianMs).padStart(6)}ms)  ${cpu.padStart(10)}  ${r.path}`,
     );
   }
 
