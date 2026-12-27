@@ -49,22 +49,28 @@ const dbPoolMax = process.env.DB_POOL_MAX
 // NON_HEAP_MB covers the two things a worker holds beyond its old space.
 // First, V8's other spaces: `--max-old-space-size=N` is not the heap limit,
 // `v8.getHeapStatistics().heap_size_limit` comes back above it by a constant
-// rather than by a ratio, and that constant is 48 MiB on the binary production
-// runs: measured on 2026-12-01 inside the web container on node 22.23.2 at
-// N = 512, 777, 900, 1042, 1230, 1500 and 2048, +48 at every one of them. It
-// was recorded here as +192 from a reading on an earlier node 22, so treat the
-// figure as belonging to the binary in the image and re-measure it after a node
-// upgrade rather than trusting this line. The image moved to node 24.24.0 on
-// 2026-12-27 (see the Dockerfile for why) and this +48 has NOT been re-measured
-// against it yet, which is the one line here to check first. Second, what lives
-// outside the V8 heap entirely: native buffers, sockets, stacks, compiled code.
+// rather than by a ratio, and that constant is **192 MiB** on the binary
+// production runs: measured on 2026-12-27 inside the web container on node
+// 24.24.0 at N = 512, 777, 900, 1042, 1230, 1500 and 2048, +192 at every one of
+// them. It is 48 on node 22.23.2, measured the same way on 2026-12-01, and was
+// 192 again on an earlier node 22, so the figure belongs to the BINARY and
+// swings between releases: re-measure it after every node upgrade rather than
+// trusting this line. What it costs at today's 1230 ceiling: V8 really stops at
+// 1422 rather than 1278, so 958 MiB of the 2380 kill threshold is left for the
+// non-heap instead of 1102. That still clears the 520 to 720 MiB measured on a
+// worker at its plateau, with about 240 MiB of margin where there used to be
+// 400. Second, what lives outside the V8 heap entirely: native buffers,
+// sockets, stacks, compiled code.
 //
-// The rest of the slice is the allowance for that, and 1150 is generous for it
-// by about 400 MiB: a 1230 ceiling really tops out at 1278, which leaves 1102
-// for a non-heap measured between 520 and 720 MiB on a worker sitting at its
-// plateau (2026-11-30, the four unprofiled workers at 45 minutes of uptime,
-// holding 1799 to 2001 MiB of RSS). That surplus is the headroom a spike is
-// absorbed by, so it is doing work even though the name no longer describes it.
+// The rest of the slice is the allowance for that, and 1150 is still generous
+// for it, by about 240 MiB on node 24: a 1230 ceiling really tops out at 1422,
+// which leaves 958 for a non-heap measured between 520 and 720 MiB on a worker
+// sitting at its plateau (2026-11-30, the four unprofiled workers at 45 minutes
+// of uptime, holding 1799 to 2001 MiB of RSS). That surplus is the headroom a
+// spike is absorbed by, so it is doing work even though the name no longer
+// describes it. It was 400 MiB under node 22's +48, and the margin is the thing
+// to watch when that constant moves: it is subtracted from the spike headroom,
+// never from the heap.
 //
 // 1150, measured again on 2026-09-15 after this number caused an outage. The
 // earlier 550 came from a run at a 900 MiB ceiling holding ~1200 MiB RSS. It
