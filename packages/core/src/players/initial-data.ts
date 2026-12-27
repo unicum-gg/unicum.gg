@@ -537,37 +537,50 @@ export async function loadPlayerInitialData(
       ? sql`${lookup.accountId}::bigint`
       : sql`(SELECT account_id FROM p)`;
 
-  // Baseline snapshot for a period diff. The ORDER BY alone expresses the rule:
-  // rows older than `interval` sort first (newest of them wins), and when the
-  // player has been tracked for less than that window (no such row) it falls
-  // through to the oldest snapshot we hold, otherwise a player with only a few
-  // days of history would show a blank column instead of the games they played.
+  // The player's own snapshots are read ONCE and every row the page needs is
+  // picked out of that one read by rank, where the four CTEs this replaces each
+  // scanned `(player_id)` again: the latest row plus a baseline per period,
+  // four index ranges and four sorts of the same rows (56 of them at p50 on EU,
+  // 222 at the most) to answer with four.
   //
-  // There is deliberately no WHERE filter beyond `player_id`. The old clause also
-  // OR-ed in `taken_at <= (latest snapshot's taken_at)`, but that is the max
-  // taken_at by construction, so it is true for EVERY row. The predicate was a
-  // no-op that, per tank, forced a correlated re-scan of the (unindexed) latest_*
-  // CTE for every candidate row, i.e. an O(rows x tanks) blowup that dominated
-  // the query for long-tracked players (hundreds of ms). Dropping it leaves the
-  // exact same row set (verified: identical output for every player/interval),
-  // orders it the same way, and removes the quadratic.
-  const playerPeriodCte = (interval: string) => sql`
-      SELECT * FROM ${playerSnapshots}
-      WHERE player_id = (SELECT id FROM p)
-      ORDER BY
-        (taken_at < NOW() - ${interval}::interval) DESC,
-        CASE WHEN taken_at < NOW() - ${interval}::interval THEN taken_at END DESC,
-        taken_at ASC
-      LIMIT 1
-    `;
+  // Baseline rule, unchanged: the newest row older than `interval`, and when
+  // the player has been tracked for less than that window (no such row) the
+  // OLDEST row we hold, otherwise a player with only a few days of history
+  // would show a blank column instead of the games they played. `rn` counts
+  // newest-first, so the newest row older than the cutoff is the smallest rank
+  // among those, and the oldest row of all is the largest rank there is.
+  //
+  // There is deliberately no WHERE filter beyond `player_id`. The old clause
+  // also OR-ed in `taken_at <= (latest snapshot's taken_at)`, but that is the
+  // max taken_at by construction, so it was true for EVERY row: a no-op that,
+  // per tank, forced a correlated re-scan of the (unindexed) latest_* CTE for
+  // every candidate row, an O(rows x tanks) blowup that dominated the query for
+  // long-tracked players.
+  //
+  // The four rows come back carrying `rn` and the three `old_*` flags, which
+  // `snapshotFromRaw` ignores. Projecting them away (`to_jsonb(s.*) - 'rn' …`)
+  // would cost more than the four extra keys on four objects, and the table has
+  // 119 columns, so naming them is not an option either.
+  const olderThan = (interval: string) =>
+    sql`taken_at < NOW() - ${interval}::interval`;
 
   // The tank side reads the player's tank snapshots ONCE (tank_scan) and picks,
-  // per tank, the latest row plus each period's baseline via row_number() ranks
-  // instead of four separate DISTINCT ON scans of the same partition. Measured
-  // ~42% faster than the four-scan form (one heap scan, not four). It is a clear
-  // win only because tank_scan projects the twenty columns the page actually
-  // reads: carrying `SELECT *` (~40 cols) through the four window sorts was a
-  // net loss, as was stripping rank columns with `to_jsonb - key` per row.
+  // per tank, the latest row plus each period's baseline by rank instead of four
+  // separate DISTINCT ON scans of the same partition. Measured ~42% faster than
+  // the four-scan form (one heap scan, not four). It is a clear win only because
+  // tank_scan projects the twenty columns the page actually reads: carrying
+  // `SELECT *` (~40 cols) through the window sorts was a net loss, as was
+  // stripping rank columns with `to_jsonb - key` per row.
+  //
+  // ONE ranking, by `(taken_at DESC, battles DESC)`, and each period's baseline
+  // is the first rank its own predicate accepts (`tank_picks`). It was four
+  // rankings, one per period plus the latest, each ordering by its own
+  // `in_base DESC` ahead of the same two keys, so Postgres sorted the rows four
+  // times: a full sort and three incremental ones, 36ms of a 106ms query on a
+  // 5,225-row garage (EU, 2026-12-27). Reading the first accepted rank is the
+  // same row the per-period ranking picked, since a rank of 1 under
+  // `in_base DESC, taken_at DESC, battles DESC` filtered to in_base rows IS the
+  // newest in_base row.
   //
   // Baseline rule: per tank, the newest row older than `interval`, or, for a
   // player tracked for less than that, the newest row of their first fetch
@@ -579,29 +592,38 @@ export async function loadPlayerInitialData(
   // all of its battles. The old rule fell through to each tank's own oldest
   // row instead, which for a vehicle bought inside the window is the row
   // recording its first battles, so those battles vanished from every period
-  // figure. rn_latest ranks by battles (monotonic per tank), so it is the
-  // current per-tank row.
+  // figure. `rn` ranks by battles (monotonic per tank) after `taken_at`, so
+  // rank 1 is the current per-tank row.
   const inBase = (interval: string) => sql`(
-      taken_at < NOW() - ${interval}::interval
+      ${olderThan(interval)}
       OR taken_at <= first_at + interval '1 minute'
     )`;
-  const tankRank = (interval: string) => sql`
-      row_number() OVER (
-        PARTITION BY tank_id
-        ORDER BY ${inBase(interval)} DESC, taken_at DESC, battles DESC
-      )`;
-  // The exact columns tankSnapshotFromRaw consumes; keep in sync with it.
-  const tankCols = sql`
-      player_id, tank_id, taken_at, battles, wins, damage_dealt, spotted, frags,
-      dropped_capture_points, radio_assisted_damage, track_assisted_damage, xp,
-      mark_of_mastery, marks_on_gun, mark_percent, survived_battles, hits,
-      shots, capture_points, draws`;
-  const pickTanks = (rank: string, interval?: string) => sql`
+  // The exact columns tankSnapshotFromRaw consumes; keep in sync with it. Named
+  // once and qualified where a join needs it, so the two spellings cannot drift.
+  const TANK_COLUMNS = [
+    "player_id", "tank_id", "taken_at", "battles", "wins", "damage_dealt",
+    "spotted", "frags", "dropped_capture_points", "radio_assisted_damage",
+    "track_assisted_damage", "xp", "mark_of_mastery", "marks_on_gun",
+    "mark_percent", "survived_battles", "hits", "shots", "capture_points",
+    "draws",
+  ];
+  const tankCols = (alias?: string) =>
+    sql.raw(
+      TANK_COLUMNS.map((c) => (alias ? `${alias}.${c}` : c)).join(", "),
+    );
+  // The current row per tank: rank 1 of the one ranking.
+  const pickLatestTanks = sql`
+      (SELECT json_agg(row_to_json(t))
+       FROM (SELECT ${tankCols()} FROM tank_scan WHERE rn = 1) t)`;
+  // A period's baseline per tank, joined to the picks rather than looked up per
+  // row: `tank_picks` carries no index, and a correlated read of it is the
+  // quadratic this query already paid for once.
+  const pickBaselineTanks = (rank: string) => sql`
       (SELECT json_agg(row_to_json(t))
        FROM (
-         SELECT ${tankCols} FROM tank_scan
-         WHERE ${sql.raw(rank)} = 1
-         ${interval ? sql`AND ${inBase(interval)}` : sql``}
+         SELECT ${tankCols("s")} FROM tank_scan s
+         INNER JOIN tank_picks k ON k.tank_id = s.tank_id
+         WHERE s.rn = k.${sql.raw(rank)}
        ) t)`;
 
   const rows = (await traced("db loadPlayerInitialData", () => db.execute(sql`
@@ -611,32 +633,50 @@ export async function loadPlayerInitialData(
       WHERE ${matchClause}
       LIMIT 1
     ),
-    latest_snap AS (
-      SELECT * FROM ${playerSnapshots}
+    snap_scan AS (
+      SELECT *,
+        row_number() OVER (ORDER BY taken_at DESC, id DESC) AS rn,
+        ${olderThan("24 hours")} AS old_24h,
+        ${olderThan("7 days")} AS old_7d,
+        ${olderThan("30 days")} AS old_30d
+      FROM ${playerSnapshots}
       WHERE player_id = (SELECT id FROM p)
-      ORDER BY taken_at DESC, id DESC
-      LIMIT 1
+    ),
+    snap_picks AS (
+      SELECT
+        COALESCE(min(rn) FILTER (WHERE old_24h), max(rn)) AS rn_24h,
+        COALESCE(min(rn) FILTER (WHERE old_7d), max(rn)) AS rn_7d,
+        COALESCE(min(rn) FILTER (WHERE old_30d), max(rn)) AS rn_30d
+      FROM snap_scan
     ),
     tank_rows AS (
-      SELECT ${tankCols}, min(taken_at) OVER () AS first_at
+      SELECT ${tankCols()}, min(taken_at) OVER () AS first_at
       FROM ${tankSnapshots}
       WHERE player_id = (SELECT id FROM p)
     ),
     tank_scan AS (
-      SELECT ${tankCols}, first_at,
-        row_number() OVER (PARTITION BY tank_id ORDER BY taken_at DESC, battles DESC) AS rn_latest,
-        ${tankRank("24 hours")} AS rn_24h,
-        ${tankRank("7 days")} AS rn_7d,
-        ${tankRank("30 days")} AS rn_30d
+      SELECT ${tankCols()}, first_at,
+        row_number() OVER (
+          PARTITION BY tank_id ORDER BY taken_at DESC, battles DESC
+        ) AS rn,
+        ${inBase("24 hours")} AS in_24h,
+        ${inBase("7 days")} AS in_7d,
+        ${inBase("30 days")} AS in_30d
       FROM tank_rows
     ),
-    snap_24h AS (${playerPeriodCte("24 hours")}),
-    snap_7d AS (${playerPeriodCte("7 days")}),
-    snap_30d AS (${playerPeriodCte("30 days")})
+    tank_picks AS (
+      SELECT tank_id,
+        min(rn) FILTER (WHERE in_24h) AS rn_24h,
+        min(rn) FILTER (WHERE in_7d) AS rn_7d,
+        min(rn) FILTER (WHERE in_30d) AS rn_30d
+      FROM tank_scan
+      GROUP BY tank_id
+    )
     SELECT
       (SELECT row_to_json(p.*) FROM p) AS player,
-      (SELECT row_to_json(latest_snap.*) FROM latest_snap) AS latest_snapshot,
-      ${pickTanks("rn_latest")} AS latest_tank_snapshots,
+      (SELECT row_to_json(s.*) FROM snap_scan s WHERE s.rn = 1)
+        AS latest_snapshot,
+      ${pickLatestTanks} AS latest_tank_snapshots,
       (SELECT row_to_json(ch.*)
        FROM ${playerClanHistory} ch
        WHERE ch.account_id = ${accountIdClause}
@@ -647,12 +687,15 @@ export async function loadPlayerInitialData(
       (SELECT COALESCE(json_agg(am.*), '[]'::json)
        FROM ${archivedModes} am
        WHERE am.player_id = (SELECT id FROM p)) AS archived_modes,
-      (SELECT row_to_json(snap_24h.*) FROM snap_24h) AS snap_24h,
-      (SELECT row_to_json(snap_7d.*) FROM snap_7d) AS snap_7d,
-      (SELECT row_to_json(snap_30d.*) FROM snap_30d) AS snap_30d,
-      ${pickTanks("rn_24h", "24 hours")} AS tanks_24h,
-      ${pickTanks("rn_7d", "7 days")} AS tanks_7d,
-      ${pickTanks("rn_30d", "30 days")} AS tanks_30d
+      (SELECT row_to_json(s.*) FROM snap_scan s, snap_picks k
+        WHERE s.rn = k.rn_24h) AS snap_24h,
+      (SELECT row_to_json(s.*) FROM snap_scan s, snap_picks k
+        WHERE s.rn = k.rn_7d) AS snap_7d,
+      (SELECT row_to_json(s.*) FROM snap_scan s, snap_picks k
+        WHERE s.rn = k.rn_30d) AS snap_30d,
+      ${pickBaselineTanks("rn_24h")} AS tanks_24h,
+      ${pickBaselineTanks("rn_7d")} AS tanks_7d,
+      ${pickBaselineTanks("rn_30d")} AS tanks_30d
   `))) as unknown as Array<{
     player: RawPlayer | null;
     latest_snapshot: RawPlayerSnapshot | null;
