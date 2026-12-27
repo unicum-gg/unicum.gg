@@ -73,6 +73,7 @@ export const MODS: readonly ModEntry[] = [
     key: ModKey.Statistics,
     title: "Statistics",
     hub: 8265,
+    beforeHub: true,
     features: ["battle", "results", "garage", "skirmish"],
     screenshots: [
       { src: "/mod/3-battle-players.jpg", caption: "shot-players", ...PACK_SHOT },
