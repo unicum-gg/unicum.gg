@@ -1,9 +1,7 @@
 import type { Region } from "@unicum.gg/wargaming";
 import { getRedisClient } from "@unicum.gg/core/redis";
-import {
-  startDetached,
-  type DetachedWork,
-} from "@unicum.gg/core/lib/detached";
+import { startDetached, type DetachedWork } from "@unicum.gg/core/lib/detached";
+import { currentTrace, runWithTrace } from "@unicum.gg/core/lib/perf-trace";
 
 /**
  * Short-TTL Redis cache of the fully-serialized player-detail JSON response.
@@ -80,7 +78,12 @@ export async function setCachedPlayerDetailJson(
   const redis = getRedisClient();
   if (!redis) return;
   try {
-    await redis.set(key(region, nickname), json, "EX", PLAYER_DETAIL_TTL_SECONDS);
+    await redis.set(
+      key(region, nickname),
+      json,
+      "EX",
+      PLAYER_DETAIL_TTL_SECONDS,
+    );
   } catch {
     // ignore — caching is best-effort
   }
@@ -223,30 +226,43 @@ export function assemblePlayerDetailOnce<T>(
 ): DetachedWork<{ result: T; json: string | null }> | typeof ASSEMBLY_REFUSED {
   const cacheKey = key(region, nickname);
   const pending = inFlight.get(cacheKey) as
-    | DetachedWork<{ result: T; json: string | null }>
-    | undefined;
+    DetachedWork<{ result: T; json: string | null }> | undefined;
   // Joining one already running is always allowed: it costs nothing and is the
   // whole point of sharing them. Only a NEW player is held against the ceiling.
   if (pending) return pending;
   if (inFlight.size >= MAX_CONCURRENT_ASSEMBLIES) return ASSEMBLY_REFUSED;
 
+  // Detaching sheds EVERY async context, the performance trace's included, so
+  // the assembly's own spans stopped reaching the log the day this shipped: a
+  // request that used to report `db loadPlayerInitialData`, `tankRows` and the
+  // rest came back carrying one span for the whole wait, which is the number
+  // that was already known. The trace is carried back in by hand here, and it
+  // is safe to: a `PerfTrace` holds span names, durations and a CPU reading,
+  // and nothing of the request, so re-entering it cannot restore the retention
+  // the detachment exists to end.
+  //
+  // Taken from the caller that STARTS the assembly. A second caller joining it
+  // records the wait alone, which is honest: the work is the first one's.
+  const trace = currentTrace();
   // Every link of the chain is built INSIDE `startDetached`, deliberately: the
   // publication and the bookkeeping attach themselves to the assembly, so one
   // of them created out here would pull the request back in and undo the whole
   // thing (measured, see `@unicum.gg/core/lib/detached`).
-  const work = startDetached(() =>
-    assemble()
-      .then((result) => {
-        const json = serialize(result);
-        if (json !== null) {
-          void setCachedPlayerDetailJson(region, nickname, json);
-        }
-        return { result, json };
-      })
-      .finally(() => {
-        inFlight.delete(cacheKey);
-      }),
-  );
+  const work = startDetached(() => {
+    const run = () =>
+      assemble()
+        .then((result) => {
+          const json = serialize(result);
+          if (json !== null) {
+            void setCachedPlayerDetailJson(region, nickname, json);
+          }
+          return { result, json };
+        })
+        .finally(() => {
+          inFlight.delete(cacheKey);
+        });
+    return trace ? runWithTrace(trace, run) : run();
+  });
 
   inFlight.set(cacheKey, work);
   return work;
