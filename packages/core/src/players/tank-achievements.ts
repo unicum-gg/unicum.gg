@@ -6,6 +6,7 @@ import {
 import type { Region, WgLanguage } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
 import { cachedInRedis } from "@unicum.gg/core/redis";
+import { withDeadline } from "@unicum.gg/core/lib/deadline";
 import { wg } from "@unicum.gg/core/wargaming/client";
 import { getCatalog, joinCatalog } from "./achievements";
 
@@ -139,25 +140,18 @@ async function getTankCounts(
   const stored = await readStoredTank(region, playerId, tankId);
   if (stored) return stored;
 
-  const pending = backfillAccount(region, playerId, accountId);
-  // Detached from the race below, so abandoning the wait never surfaces as an
-  // unhandled rejection.
-  pending.catch(() => {});
-
-  const fetched = await Promise.race([pending, expireAfter(COLD_DEADLINE_MS)]);
+  // Started outside this render's async context: the backfill outlives the
+  // render that asked for it by design, and raced bare it kept that render's
+  // whole request reachable for as long as it ran. See
+  // `@unicum.gg/core/lib/detached`.
+  const fetched = await withDeadline(
+    () => backfillAccount(region, playerId, accountId),
+    COLD_DEADLINE_MS,
+  );
   // Null, not empty: the fetch outran the render, and "we do not know yet" must
   // not reach the panel as "nothing earned on this tank".
   if (!fetched) return null;
   return fetched[String(tankId)] ?? {};
-}
-
-/** Resolves to null once the render has waited long enough. Unrefs its timer so
- * a pending deadline never holds the process open at shutdown. */
-function expireAfter(ms: number): Promise<null> {
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(null), ms);
-    timer.unref?.();
-  });
 }
 
 /** Fetch this account's whole garage and store it, for a player we hold none of.

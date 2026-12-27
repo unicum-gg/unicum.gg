@@ -1,6 +1,6 @@
 import type { Region } from "@unicum.gg/wargaming";
 import { cachedInRedis } from "@unicum.gg/core/redis";
-import { withDeadline } from "@unicum.gg/core/lib/deadline";
+import { startDetached } from "@unicum.gg/core/lib/detached";
 import { wg } from "../../client";
 
 // The Clan Wars map pool is the set of arenas the current Global Map season is
@@ -165,14 +165,12 @@ export async function getClanWarsArenaIds(region: Region): Promise<Set<string>> 
   const held = cache.get(region);
   if (held && held.expiresAt > Date.now()) return held.value;
 
-  const promise = refreshClanWarsArenaIds(region);
-  if (held) {
-    // Detached on purpose: the refresh writes the memo itself, and nothing here
-    // is waiting for it. It never rejects, so there is no unhandled rejection
-    // to answer for.
-    void promise;
-    return held.value;
-  }
+  // Started outside this request's async context, so a reader who gives up
+  // below stops holding the walk, and the walk stops holding the reader. It
+  // writes the memo itself and never rejects, so an expired value can be served
+  // with nothing here waiting for it.
+  const refresh = startDetached(() => refreshClanWarsArenaIds(region));
+  if (held) return held.value;
 
   // Only a cold region reaches the deadline, and it bounds the WAIT rather than
   // the walk, which is the whole reason it can be this short. The walk keeps
@@ -183,5 +181,5 @@ export async function getClanWarsArenaIds(region: Region): Promise<Set<string>> 
   // and cached the empty set for five minutes, so a region taking longer than
   // the deadline would have lost the tag repeatedly, forever, which is a worse
   // bug than the one being fixed.
-  return (await withDeadline(promise, WALK_DEADLINE_MS)) ?? new Set();
+  return (await refresh.wait(WALK_DEADLINE_MS)) ?? new Set();
 }

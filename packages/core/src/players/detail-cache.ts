@@ -1,5 +1,9 @@
 import type { Region } from "@unicum.gg/wargaming";
 import { getRedisClient } from "@unicum.gg/core/redis";
+import {
+  startDetached,
+  type DetachedWork,
+} from "@unicum.gg/core/lib/detached";
 
 /**
  * Short-TTL Redis cache of the fully-serialized player-detail JSON response.
@@ -128,8 +132,18 @@ export function bustPlayerDetailCache(region: Region, nickname: string): void {
  * workers can still run N assemblies of one player: that is a ceiling where
  * there was none, and the published payload closes the rest, since the next
  * request finds it warm whichever worker it reaches.
+ *
+ * What that fix did NOT do is stop an abandoned caller holding its request,
+ * and on 2026-12-27 the same shape came back one layer down: 4.5
+ * `still_loading` answers a second, 30% of this endpoint's traffic, each
+ * leaving a suspended assembly that kept the whole request reachable through
+ * Next's async store. A worker held 167 live requests at three minutes old and
+ * 2,144 at forty-seven, every one of them already complete, which is most of a
+ * 1,278 MiB heap. `@unicum.gg/core/lib/detached` carries the measurements and
+ * the repair: the assembly is started outside the request's context and the
+ * waiters unsubscribe, so walking away now actually lets go.
  */
-const inFlight = new Map<string, Promise<unknown>>();
+const inFlight = new Map<string, DetachedWork<unknown>>();
 
 /**
  * How many DIFFERENT players one process will assemble at a time.
@@ -176,7 +190,10 @@ const MAX_CONCURRENT_ASSEMBLIES = Number(
  * So a refused caller waits for a slot instead of being refused outright. What
  * it holds while it waits is a connection and a closure, never an assembly,
  * which is the whole difference: six hundred waiters cost nothing measurable,
- * where six hundred assemblies are what took the site down. Three seconds is
+ * where six hundred assemblies are what took the site down. That sentence was
+ * written as a design intent and only became true on 2026-12-27: until the
+ * assemblies were detached, a waiter held its entire request too, which is the
+ * fuel the heap ran on. Three seconds is
  * well inside the thirty the caller would otherwise have spent, and the cache
  * is re-read first, since the player may have been published by another process
  * while this one was full.
@@ -203,28 +220,36 @@ export function assemblePlayerDetailOnce<T>(
   nickname: string,
   assemble: () => Promise<T>,
   serialize: (result: T) => string | null,
-): Promise<{ result: T; json: string | null }> | typeof ASSEMBLY_REFUSED {
+): DetachedWork<{ result: T; json: string | null }> | typeof ASSEMBLY_REFUSED {
   const cacheKey = key(region, nickname);
   const pending = inFlight.get(cacheKey) as
-    | Promise<{ result: T; json: string | null }>
+    | DetachedWork<{ result: T; json: string | null }>
     | undefined;
   // Joining one already running is always allowed: it costs nothing and is the
   // whole point of sharing them. Only a NEW player is held against the ceiling.
   if (pending) return pending;
   if (inFlight.size >= MAX_CONCURRENT_ASSEMBLIES) return ASSEMBLY_REFUSED;
 
-  const promise = assemble()
-    .then((result) => {
-      const json = serialize(result);
-      if (json !== null) void setCachedPlayerDetailJson(region, nickname, json);
-      return { result, json };
-    })
-    .finally(() => {
-      inFlight.delete(cacheKey);
-    });
+  // Every link of the chain is built INSIDE `startDetached`, deliberately: the
+  // publication and the bookkeeping attach themselves to the assembly, so one
+  // of them created out here would pull the request back in and undo the whole
+  // thing (measured, see `@unicum.gg/core/lib/detached`).
+  const work = startDetached(() =>
+    assemble()
+      .then((result) => {
+        const json = serialize(result);
+        if (json !== null) {
+          void setCachedPlayerDetailJson(region, nickname, json);
+        }
+        return { result, json };
+      })
+      .finally(() => {
+        inFlight.delete(cacheKey);
+      }),
+  );
 
-  inFlight.set(cacheKey, promise);
-  return promise;
+  inFlight.set(cacheKey, work);
+  return work;
 }
 
 /**

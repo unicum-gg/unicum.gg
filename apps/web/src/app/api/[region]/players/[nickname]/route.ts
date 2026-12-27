@@ -11,7 +11,6 @@ import {
 import { jsonResponse } from "@/services/openapi/json-response";
 import { measured } from "@/services/perf";
 import { traced, tracedSync } from "@unicum.gg/core/lib/perf-trace";
-import { withDeadline } from "@unicum.gg/core/lib/deadline";
 import { isRegion } from "@unicum.gg/wargaming";
 import { PlayerDetailResponse } from "./schema.api";
 import {
@@ -107,7 +106,7 @@ export async function GET(
         );
       }
       const assembled = await traced("loadPlayerDetailLive", () =>
-        withDeadline(shared, COLD_DEADLINE_MS),
+        shared.wait(COLD_DEADLINE_MS),
       );
       // Not an error state: the assembly is still running and will store what it
       // fetches. 503 + Retry-After says "ask again", where 504 would read as a

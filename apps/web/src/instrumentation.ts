@@ -5,6 +5,15 @@ declare global {
 
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  // Load-bearing import, not a warm-up. `lib/detached` captures the async
+  // context it will start background work from at the instant it is first
+  // evaluated, so it has to be evaluated HERE: `register` runs to completion
+  // before Next serves anything, which is the only way to be sure that context
+  // holds no request. Loaded lazily on the first hit instead, every later
+  // assembly would run under that one request's work store and keep it alive
+  // for the life of the process. Above the `RUN_CRONS` return on purpose, so a
+  // web instance that runs no crons is covered too.
+  await import("@unicum.gg/core/lib/detached");
   // Observe event-loop stalls on every node instance (before the RUN_CRONS
   // early-return, so RUN_CRONS=0 web instances are covered too). Diagnostic
   // only: it logs the worst stall per window, no behaviour change. See the

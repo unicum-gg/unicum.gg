@@ -48,11 +48,11 @@ export async function GET(
     // Boxed so the deadline's null is distinguishable from the resolver's own
     // null, which means "no such clan" — racing them bare would answer 404 to a
     // clan that merely took too long, and the client could cache that.
-    const resolved = await withDeadline(
-      traced("clan resolve", () =>
-        getClanByTagCached(region, decoded).then((clan) => ({ clan })),
+    const resolved = await traced("clan resolve", () =>
+      withDeadline(
+        () => getClanByTagCached(region, decoded).then((clan) => ({ clan })),
+        COLD_DEADLINE_MS,
       ),
-      COLD_DEADLINE_MS,
     );
     if (resolved === null) {
       return Response.json(
