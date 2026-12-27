@@ -35,7 +35,7 @@ import {
   type Stats,
   type StrongholdStats,
 } from "@unicum.gg/core/players";
-import { tracedSync } from "@unicum.gg/core/lib/perf-trace";
+import { traced, tracedSync } from "@unicum.gg/core/lib/perf-trace";
 import { isAccountPublicSupporter } from "@unicum.gg/core/subscription";
 import {
   getAccountTwitchLogin,
@@ -80,7 +80,10 @@ import {
   getWN8ExpectedValues,
   getWNXExpectedValues,
 } from "@unicum.gg/core/wargaming/wot/wn-expected";
-import type { TankStats, TankStatsWithModes } from "@unicum.gg/core/wargaming/wot/tanks";
+import type {
+  TankStats,
+  TankStatsWithModes,
+} from "@unicum.gg/core/wargaming/wot/tanks";
 import { computePlayerValuation, type TankEconomics } from "@unicum.gg/shared";
 import { loadPlayerGarage } from "@unicum.gg/core/players/garage";
 import { buildPlayerMarkProgress, withTankMarkReach } from "@unicum.gg/shared";
@@ -136,56 +139,70 @@ export async function buildPlayerDetail(args: {
     moeThresholds,
     garage,
     battlesHidden,
-  ] = await Promise.all([
-    withDisbandedFlags(region, args.clanHistory),
-    getVehicleEncyclopedia(region),
-    getWN8ExpectedValues(),
-    getWNXExpectedValues(),
-    getRatingHistory(region, player.id),
-    getAllTankSpecs(),
-    isAccountPublicSupporter(region, accountId),
-    getPlayerNameHistory(region, accountId),
-    isAccountVerified(region, accountId),
-    getAccountTwitchLogin(region, accountId),
-    // Distinct medals earned, for the "Achievements (N)" tab label. Reads the
-    // denormalised column rather than counting the jsonb map, so it is a
-    // primary-key lookup on a table with one row per player, and it rides in
-    // the parallel batch the detail already makes.
-    countEarnedAchievements(region, player.id),
-    // Tournaments entered, for the "Tournaments (N)" tab label. An index scan
-    // on the roster's `account_id`, so it rides this batch like the medal count
-    // above rather than making the tab's own read happen on every section.
-    countPlayerTournaments(region, accountId),
-    // Battles shared through the mod, for the "Battles (N)" tab label. Same
-    // reasoning as the tournaments above: the GIN index on `player_ids`
-    // answers it in milliseconds, and the label belongs on every section.
-    countPlayerBattles(region, accountId),
-    // Maneuvers editions ranked in, which decides whether the mode row offers
-    // the tab at all. Same index scan shape as the two above.
-    countPlayerManeuversEditions(region, accountId),
-    // The region's Marks of Excellence bars, for the profile's marks panel.
-    // A cached catalogue read (see `@unicum.gg/core/moe`), so it rides here
-    // without adding a scan per profile view.
-    getTankMoeByRegion(region),
-    // The account's own garage, when its owner has signed in with Wargaming.net
-    // ID. A primary-key range read on a table holding a few hundred rows per
-    // verified account, so it rides this batch rather than costing the profile
-    // a round trip, and it answers null for everybody else.
-    loadPlayerGarage(region, accountId),
-    // The owner may keep their battle list to themselves, and then the count
-    // goes too: "Battles (312)" on a tab that refuses to list them would still
-    // say how much they play the modes they asked to keep quiet.
-    isBattlesHidden(`${region}-${accountId}`),
-  ]);
+    // Spanned individually, and the batch spanned around them, because the only
+    // figure this endpoint ever published about itself was its own total. The
+    // six catalogue reads at the head of the list are the ones worth telling
+    // apart: each is a process-wide cached read that answers in microseconds
+    // when warm and walks a table when it is not, so a cold one hides inside
+    // this batch looking exactly like a slow database.
+  ] = await traced("detail parallel reads", () =>
+    Promise.all([
+      traced("clanDisbandedFlags", () =>
+        withDisbandedFlags(region, args.clanHistory),
+      ),
+      traced("encyclopedia", () => getVehicleEncyclopedia(region)),
+      traced("wn8Expected", () => getWN8ExpectedValues()),
+      traced("wnxExpected", () => getWNXExpectedValues()),
+      traced("ratingHistory", () => getRatingHistory(region, player.id)),
+      traced("tankSpecs", () => getAllTankSpecs()),
+      isAccountPublicSupporter(region, accountId),
+      getPlayerNameHistory(region, accountId),
+      isAccountVerified(region, accountId),
+      getAccountTwitchLogin(region, accountId),
+      // Distinct medals earned, for the "Achievements (N)" tab label. Reads the
+      // denormalised column rather than counting the jsonb map, so it is a
+      // primary-key lookup on a table with one row per player, and it rides in
+      // the parallel batch the detail already makes.
+      countEarnedAchievements(region, player.id),
+      // Tournaments entered, for the "Tournaments (N)" tab label. An index scan
+      // on the roster's `account_id`, so it rides this batch like the medal count
+      // above rather than making the tab's own read happen on every section.
+      countPlayerTournaments(region, accountId),
+      // Battles shared through the mod, for the "Battles (N)" tab label. Same
+      // reasoning as the tournaments above: the GIN index on `player_ids`
+      // answers it in milliseconds, and the label belongs on every section.
+      countPlayerBattles(region, accountId),
+      // Maneuvers editions ranked in, which decides whether the mode row offers
+      // the tab at all. Same index scan shape as the two above.
+      countPlayerManeuversEditions(region, accountId),
+      // The region's Marks of Excellence bars, for the profile's marks panel.
+      // A cached catalogue read (see `@unicum.gg/core/moe`), so it rides here
+      // without adding a scan per profile view.
+      traced("moeThresholds", () => getTankMoeByRegion(region)),
+      // The account's own garage, when its owner has signed in with
+      // Wargaming.net ID. A primary-key range read on a table holding a few
+      // hundred rows per verified account, so it rides this batch rather than
+      // costing the profile a round trip, and it answers null for everybody
+      // else.
+      traced("garage", () => loadPlayerGarage(region, accountId)),
+      // The owner may keep their battle list to themselves, and then the count
+      // goes too: "Battles (312)" on a tab that refuses to list them would
+      // still say how much they play the modes they asked to keep quiet.
+      isBattlesHidden(`${region}-${accountId}`),
+    ]),
+  );
   // Lite economics map for the vehicle rows' account-value fields.
-  const economics = new Map<number, TankEconomics>();
-  for (const [tankId, s] of specs) {
-    economics.set(tankId, {
-      buyGold: s.buyGold,
-      buyCredits: s.buyCredits,
-      researchXp: s.researchXp,
-    });
-  }
+  const economics = tracedSync("economicsMap", () => {
+    const map = new Map<number, TankEconomics>();
+    for (const [tankId, s] of specs) {
+      map.set(tankId, {
+        buyGold: s.buyGold,
+        buyCredits: s.buyCredits,
+        researchXp: s.researchXp,
+      });
+    }
+    return map;
+  });
 
   const current = statsFromSnapshot(latest);
   // The account's own diff, kept for PR and WTR (see `accountPeriodDiff`).
@@ -195,7 +212,9 @@ export async function buildPlayerDetail(args: {
   // tier, damage and ratings are computed from, is one diff of the vehicles
   // (see `tankPeriod`): Wargaming refreshes the account only at logout, so the
   // vehicles are the side that is current during a session.
-  const windows = {
+  // Spanned because it is the heaviest pure-CPU block here: three diffs over
+  // every vehicle the account owns, and a large garage is a thousand of them.
+  const windows = tracedSync("tankPeriods", () => ({
     h24: tankPeriod(
       tanks,
       initial.periodTankSnapshots.h24,
@@ -211,7 +230,7 @@ export async function buildPlayerDetail(args: {
       initial.periodTankSnapshots.d30,
       accountDiff(initial.periodSnapshots.d30),
     ),
-  };
+  }));
   const periods: PeriodStats = {
     h24: windows.h24?.stats ?? null,
     d7: windows.d7?.stats ?? null,
@@ -263,7 +282,10 @@ export async function buildPlayerDetail(args: {
       if (!current || !snap) return null;
       const past = fromSnap(snap);
       return past !== null
-        ? diffStrongholdStats(current, past, { curr: xpOf(latest), prev: xpOf(snap) })
+        ? diffStrongholdStats(current, past, {
+            curr: xpOf(latest),
+            prev: xpOf(snap),
+          })
         : null;
     }
     return {
@@ -481,7 +503,9 @@ export async function loadPlayerDetailLive(
 ): Promise<PlayerDetailLiveResult> {
   // Who this nickname belongs to, and what we already hold about them. The
   // four sources and the order they are asked in live in `resolve-account`.
-  const resolved = await resolveAccountByNickname(region, nickname);
+  const resolved = await traced("resolveAccount", () =>
+    resolveAccountByNickname(region, nickname),
+  );
   if (resolved === null) return { status: PlayerDetailLiveStatus.Unknown };
   const { accountId, initial } = resolved;
   const resolvedNickname = resolved.nickname;

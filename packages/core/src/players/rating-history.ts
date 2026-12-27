@@ -1,5 +1,21 @@
 import { and, asc, desc, eq, gte, lt } from "drizzle-orm";
-import { RatingMetric, type WnRatingMetric, playerSnapshotsByRegion, tankSnapshotsByRegion, computeAvgTier, type WN8Expected, type WNXExpected, buildWN8Fallback, computeWN7, computeWN8, computeWNX, type RatingHistory, type RatingHistoryPoint, type RatingHistoryMetricValues } from "@unicum.gg/shared";
+import { traced, tracedSync } from "@unicum.gg/core/lib/perf-trace";
+import {
+  RatingMetric,
+  type WnRatingMetric,
+  playerSnapshotsByRegion,
+  tankSnapshotsByRegion,
+  computeAvgTier,
+  type WN8Expected,
+  type WNXExpected,
+  buildWN8Fallback,
+  computeWN7,
+  computeWN8,
+  computeWNX,
+  type RatingHistory,
+  type RatingHistoryPoint,
+  type RatingHistoryMetricValues,
+} from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import type { Region } from "@unicum.gg/wargaming";
 import { getVehicleEncyclopedia } from "@unicum.gg/core/wargaming/wot/tanks/encyclopedia";
@@ -50,31 +66,33 @@ export async function getRatingHistory(
 ): Promise<RatingHistory> {
   const tankSnapshots = tankSnapshotsByRegion[region];
 
-  const rows: TankSnapshotRow[] = await db
-    .select({
-      tankId: tankSnapshots.tankId,
-      takenAt: tankSnapshots.takenAt,
-      battles: tankSnapshots.battles,
-      wins: tankSnapshots.wins,
-      damageDealt: tankSnapshots.damageDealt,
-      spotted: tankSnapshots.spotted,
-      frags: tankSnapshots.frags,
-      droppedCapturePoints: tankSnapshots.droppedCapturePoints,
-      radioAssistedDamage: tankSnapshots.radioAssistedDamage,
-      trackAssistedDamage: tankSnapshots.trackAssistedDamage,
-    })
-    .from(tankSnapshots)
-    .where(
-      tankId === undefined
-        ? eq(tankSnapshots.playerId, playerId)
-        : and(
-            eq(tankSnapshots.playerId, playerId),
-            eq(tankSnapshots.tankId, tankId),
-          ),
-    )
-    // Same-`taken_at` tie-break on battles (monotonic per tank), so a chunk
-    // written under one `now()` still replays in the order it happened.
-    .orderBy(asc(tankSnapshots.takenAt), asc(tankSnapshots.battles));
+  const rows: TankSnapshotRow[] = await traced("rh: read snapshots", () =>
+    db
+      .select({
+        tankId: tankSnapshots.tankId,
+        takenAt: tankSnapshots.takenAt,
+        battles: tankSnapshots.battles,
+        wins: tankSnapshots.wins,
+        damageDealt: tankSnapshots.damageDealt,
+        spotted: tankSnapshots.spotted,
+        frags: tankSnapshots.frags,
+        droppedCapturePoints: tankSnapshots.droppedCapturePoints,
+        radioAssistedDamage: tankSnapshots.radioAssistedDamage,
+        trackAssistedDamage: tankSnapshots.trackAssistedDamage,
+      })
+      .from(tankSnapshots)
+      .where(
+        tankId === undefined
+          ? eq(tankSnapshots.playerId, playerId)
+          : and(
+              eq(tankSnapshots.playerId, playerId),
+              eq(tankSnapshots.tankId, tankId),
+            ),
+      )
+      // Same-`taken_at` tie-break on battles (monotonic per tank), so a chunk
+      // written under one `now()` still replays in the order it happened.
+      .orderBy(asc(tankSnapshots.takenAt), asc(tankSnapshots.battles)),
+  );
 
   if (rows.length === 0) return { points: [] };
 
@@ -111,82 +129,92 @@ export async function getRatingHistory(
   const points: RatingHistoryPoint[] = [];
   let prevCumulative: Map<number, TankStats> | null = null;
 
-  for (let dayMs = startDay; dayMs <= endDay; dayMs += DAY_MS) {
-    const currentMs = dayMs + DAY_MS - 1;
-    const currentCumulative = new Map<number, TankStats>();
-    for (const [tankId, snaps] of byTank) {
-      const cur = findLatestAtOrBefore(snaps, currentMs);
-      if (cur) currentCumulative.set(tankId, rowToTankStats(cur));
-    }
-    const currentTanks = Array.from(currentCumulative.values());
-
-    const lifetime = computeAllMetrics(
-      currentTanks,
-      encyclopedia,
-      wn8Expected,
-      wn8Fallback,
-      wnxExpected,
-    );
-
-    const account = findLatestAtOrBefore(accountRatings, currentMs);
-    lifetime.pr = account?.pr ?? null;
-    lifetime.wtr = account?.wtr ?? null;
-
-    let session: RatingHistoryMetricValues = {
-      wn7: null,
-      wn8: null,
-      wnx: null,
-      pr: null,
-      wtr: null,
-    };
-    if (prevCumulative !== null) {
-      const sessionDelta: TankStats[] = [];
-      for (const t of currentTanks) {
-        const p = prevCumulative.get(t.tank_id);
-        if (!p) {
-          // Tank that didn't exist in the previous snapshot — count its
-          // full current stats as "earned this session" (the player
-          // acquired and played it inside the window).
-          if (t.all.battles > 0) sessionDelta.push(t);
-          continue;
-        }
-        const battlesDiff = t.all.battles - p.all.battles;
-        if (battlesDiff <= 0) continue;
-        sessionDelta.push({
-          tank_id: t.tank_id,
-          mark_of_mastery: null,
-          all: {
-            battles: battlesDiff,
-            wins: t.all.wins - p.all.wins,
-            damage_dealt: t.all.damage_dealt - p.all.damage_dealt,
-            spotted: t.all.spotted - p.all.spotted,
-            frags: t.all.frags - p.all.frags,
-            dropped_capture_points:
-              t.all.dropped_capture_points - p.all.dropped_capture_points,
-            radio_assisted_damage:
-              t.all.radio_assisted_damage - p.all.radio_assisted_damage,
-            track_assisted_damage:
-              t.all.track_assisted_damage - p.all.track_assisted_damage,
-            xp: t.all.xp - p.all.xp,
-          },
-        });
+  // Spanned apart from the read above because the two are different costs:
+  // one day of the window is rebuilt per vehicle the account owns, and the
+  // metrics are recomputed for each, so a 587-vehicle garage over 90 days is
+  // ~53,000 evaluations on the render thread.
+  tracedSync("rh: rebuild days", () => {
+    for (let dayMs = startDay; dayMs <= endDay; dayMs += DAY_MS) {
+      const currentMs = dayMs + DAY_MS - 1;
+      const currentCumulative = new Map<number, TankStats>();
+      for (const [tankId, snaps] of byTank) {
+        const cur = findLatestAtOrBefore(snaps, currentMs);
+        if (cur) currentCumulative.set(tankId, rowToTankStats(cur));
       }
-      session = computeAllMetrics(
-        sessionDelta,
+      const currentTanks = Array.from(currentCumulative.values());
+
+      const lifetime = computeAllMetrics(
+        currentTanks,
         encyclopedia,
         wn8Expected,
         wn8Fallback,
         wnxExpected,
       );
-    }
 
-    points.push({ day: dayToISO(dayMs), lifetime, session });
-    prevCumulative = currentCumulative;
-  }
+      const account = findLatestAtOrBefore(accountRatings, currentMs);
+      lifetime.pr = account?.pr ?? null;
+      lifetime.wtr = account?.wtr ?? null;
+
+      let session: RatingHistoryMetricValues = {
+        wn7: null,
+        wn8: null,
+        wnx: null,
+        pr: null,
+        wtr: null,
+      };
+      if (prevCumulative !== null) {
+        const sessionDelta: TankStats[] = [];
+        for (const t of currentTanks) {
+          const p = prevCumulative.get(t.tank_id);
+          if (!p) {
+            // Tank that didn't exist in the previous snapshot — count its
+            // full current stats as "earned this session" (the player
+            // acquired and played it inside the window).
+            if (t.all.battles > 0) sessionDelta.push(t);
+            continue;
+          }
+          const battlesDiff = t.all.battles - p.all.battles;
+          if (battlesDiff <= 0) continue;
+          sessionDelta.push({
+            tank_id: t.tank_id,
+            mark_of_mastery: null,
+            all: {
+              battles: battlesDiff,
+              wins: t.all.wins - p.all.wins,
+              damage_dealt: t.all.damage_dealt - p.all.damage_dealt,
+              spotted: t.all.spotted - p.all.spotted,
+              frags: t.all.frags - p.all.frags,
+              dropped_capture_points:
+                t.all.dropped_capture_points - p.all.dropped_capture_points,
+              radio_assisted_damage:
+                t.all.radio_assisted_damage - p.all.radio_assisted_damage,
+              track_assisted_damage:
+                t.all.track_assisted_damage - p.all.track_assisted_damage,
+              xp: t.all.xp - p.all.xp,
+            },
+          });
+        }
+        session = computeAllMetrics(
+          sessionDelta,
+          encyclopedia,
+          wn8Expected,
+          wn8Fallback,
+          wnxExpected,
+        );
+      }
+
+      points.push({ day: dayToISO(dayMs), lifetime, session });
+      prevCumulative = currentCumulative;
+    }
+  });
   return { points };
 }
 
-type AccountRatingRow = { takenAt: Date; pr: number | null; wtr: number | null };
+type AccountRatingRow = {
+  takenAt: Date;
+  pr: number | null;
+  wtr: number | null;
+};
 
 /**
  * The player's PR and WTR readings from `fromMs` on, ascending, preceded by the
@@ -214,7 +242,9 @@ async function readAccountRatings(
     db
       .select(columns)
       .from(snapshots)
-      .where(and(eq(snapshots.playerId, playerId), gte(snapshots.takenAt, from)))
+      .where(
+        and(eq(snapshots.playerId, playerId), gte(snapshots.takenAt, from)),
+      )
       .orderBy(asc(snapshots.takenAt)),
   ]);
   return [...before, ...inRange];
@@ -232,9 +262,30 @@ function computeAllMetrics(
   wnxExpected: Map<number, WNXExpected>,
 ): RatingHistoryMetricValues {
   return {
-    wn7: computeMetric(RatingMetric.Wn7, tanks, encyclopedia, wn8Expected, wn8Fallback, wnxExpected),
-    wn8: computeMetric(RatingMetric.Wn8, tanks, encyclopedia, wn8Expected, wn8Fallback, wnxExpected),
-    wnx: computeMetric(RatingMetric.Wnx, tanks, encyclopedia, wn8Expected, wn8Fallback, wnxExpected),
+    wn7: computeMetric(
+      RatingMetric.Wn7,
+      tanks,
+      encyclopedia,
+      wn8Expected,
+      wn8Fallback,
+      wnxExpected,
+    ),
+    wn8: computeMetric(
+      RatingMetric.Wn8,
+      tanks,
+      encyclopedia,
+      wn8Expected,
+      wn8Fallback,
+      wnxExpected,
+    ),
+    wnx: computeMetric(
+      RatingMetric.Wnx,
+      tanks,
+      encyclopedia,
+      wn8Expected,
+      wn8Fallback,
+      wnxExpected,
+    ),
     pr: null,
     wtr: null,
   };
