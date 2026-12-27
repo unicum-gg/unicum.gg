@@ -6,6 +6,7 @@ import {
   regionHas,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import { traced } from "@unicum.gg/core/lib/perf-trace";
 import { resolvePlayerBadges } from "@unicum.gg/core/players/badges";
 import type { Region } from "@unicum.gg/wargaming";
 import { readModHolderRecords, readModMarks } from "./marks-mod";
@@ -78,7 +79,7 @@ export async function getTankMarkHolders(
   }
   const [ranked, mod] = await Promise.all([
     readRankedMarkHolders(region, tankId),
-    readModMarks(region, tankId),
+    traced("marks: mod garages", () => readModMarks(region, tankId)),
   ]);
   const stored = ranked.holders;
 
@@ -96,11 +97,8 @@ export async function getTankMarkHolders(
   const missing = [...mod]
     .filter(([id, m]) => m.marks === FEATURED_LEVEL && !listed.has(id))
     .map(([id]) => id);
-  for (const r of await readModHolderRecords(
-    region,
-    tankId,
-    missing,
-    FEATURED_LEVEL,
+  for (const r of await traced("marks: mod records", () =>
+    readModHolderRecords(region, tankId, missing, FEATURED_LEVEL),
   )) {
     rows.push({
       ...r,
@@ -131,8 +129,8 @@ export async function getTankMarkHolders(
 
   const ids = rows.map((r) => r.accountId);
   const [badges, clansOf] = await Promise.all([
-    resolvePlayerBadges(region, ids),
-    readClans(region, ids),
+    traced("marks: badges", () => resolvePlayerBadges(region, ids)),
+    traced("marks: clans", () => readClans(region, ids)),
   ]);
 
   return {
