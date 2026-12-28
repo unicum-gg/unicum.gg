@@ -16,7 +16,7 @@
     "map": "Kartnavn"
   },
   "follow": {
-    "description": "Legg ut Stridsvognendringer, Kartendringer eller merkerekorder fra {app} i en kanal",
+    "description": "Legg ut endringer for stridsvogner, kartendringer eller merkerekorder fra {app} i en kanal",
     "feed": "Hva som skal legges ut",
     "channel": "Hvor det skal legges ut (standard: denne kanalen)",
     "feeds": {

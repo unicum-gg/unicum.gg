@@ -16,7 +16,7 @@
     "map": "Nazwa mapy"
   },
   "follow": {
-    "description": "Postuj zmiany czołgów, zmiany map lub rekordy odznak biegłości aplikacji {app} na kanale",
+    "description": "Publikuj na kanale zmiany czołgów, zmiany map lub rekordy odznak aplikacji {app}",
     "feed": "Co postować",
     "channel": "Gdzie postować (domyślnie: ten kanał)",
     "feeds": {

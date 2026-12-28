@@ -16,7 +16,7 @@
     "map": "Numele hărții"
   },
   "follow": {
-    "description": "Postează schimbările tancurilor, schimbările hărților sau recordurile de Marcă raportate de {app} într-un canal",
+    "description": "Postează în canal schimbările tancurilor, schimbările hărților sau recordurile de semne ale {app}",
     "feed": "Ce să postezi",
     "channel": "Unde să postezi (implicit, acest canal)",
     "feeds": {

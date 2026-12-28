@@ -16,7 +16,7 @@
     "map": "Nome della mappa"
   },
   "follow": {
-    "description": "Pubblica in un canale le modifiche ai carri, le modifiche alle mappe o i record dei marchi di {app}",
+    "description": "Pubblica in un canale le modifiche ai carri armati e alle mappe o i record dei marchi di {app}",
     "feed": "Cosa pubblicare",
     "channel": "Dove pubblicarlo (questo canale per impostazione predefinita)",
     "feeds": {

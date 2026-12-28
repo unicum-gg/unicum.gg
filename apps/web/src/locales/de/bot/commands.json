@@ -16,7 +16,7 @@
     "map": "Name der Karte"
   },
   "follow": {
-    "description": "Panzeränderungen, Kartenänderungen oder Rekorde von {app} in einem kanal posten",
+    "description": "Panzeränderungen, Kartenänderungen oder Rekorde für Marken von {app} in einem kanal veröffentlichen",
     "feed": "Was gepostet werden soll",
     "channel": "Wohin es gepostet wird, standardmäßig in diesen kanal",
     "feeds": {

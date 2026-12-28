@@ -16,7 +16,7 @@
     "map": "Pangalan ng mapa"
   },
   "follow": {
-    "description": "Ipaskil ang mga pagbabago sa tangke, mga pagbabago sa mapa o mga rekord ng marka ng {app} sa isang channel",
+    "description": "I-post sa isang channel ang mga pagbabago sa tank, mga pagbabago sa mapa o mga rekord ng marka ng {app}",
     "feed": "Ano ang ipapaskil",
     "channel": "Saan ito ipapaskil (paunang itinakda sa channel na ito)",
     "feeds": {

@@ -16,7 +16,7 @@
     "map": "Kaartnaam"
   },
   "follow": {
-    "description": "Plaats Tankwijzigingen, Kaartwijzigingen of markeringsrecords van {app} in een kanaal",
+    "description": "Plaats wijzigingen aan tanks, wijzigingen op kaarten of records van markeringen van {app} in een kanaal",
     "feed": "Wat moet worden geplaatst",
     "channel": "Waar moet het worden geplaatst (standaard dit kanaal)",
     "feeds": {

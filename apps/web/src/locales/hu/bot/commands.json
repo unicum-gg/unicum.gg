@@ -16,7 +16,7 @@
     "map": "Pálya neve"
   },
   "follow": {
-    "description": "Posztolja {app} Tankváltozásait, Térképmódosításait vagy Kiválósági jel rekordjait egy csatornára",
+    "description": "Tedd közzé {app} tankváltozásait, térképváltozásait vagy jelrekordjait egy csatornában",
     "feed": "Mit posztoljon",
     "channel": "Hová posztolja (alapértelmezett: ez a csatorna)",
     "feeds": {

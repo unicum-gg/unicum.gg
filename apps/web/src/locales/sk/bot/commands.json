@@ -16,7 +16,7 @@
     "map": "Meno mapy"
   },
   "follow": {
-    "description": "Objava sprememb tankov, sprememb zemljevidov ali rekordov značk aplikacije {app} v kanalu",
+    "description": "Objavi spremembe tankov in zemljevidov aplikacije {app} ali njene rekorde značk odličnosti v kanalu",
     "feed": "Kaj objaviti",
     "channel": "Kam objaviti (privzeto v tem kanalu)",
     "feeds": {

@@ -16,7 +16,7 @@
     "map": "Tên bản đồ"
   },
   "follow": {
-    "description": "Đăng các thay đổi xe tăng, thay đổi bản đồ hoặc thành tích dấu của {app} vào một kênh",
+    "description": "Đăng các thay đổi về xe tăng, bản đồ hoặc thành tích dấu của {app} lên một kênh",
     "feed": "Nội dung cần đăng",
     "channel": "Nơi đăng bài, mặc định là kênh này",
     "feeds": {

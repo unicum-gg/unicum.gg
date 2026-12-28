@@ -16,7 +16,7 @@
     "map": "Kartes nosaukums"
   },
   "follow": {
-    "description": "Publicēt {app} Tanku izmaiņas, Kartes izmaiņas vai atzīmju rekordus kanālā",
+    "description": "Publicēt kanālā {app} tanku izmaiņas, karšu izmaiņas vai atzīmju rekordus",
     "feed": "Ko publicēt",
     "channel": "Kur to publicēt (noklusējums: šis kanāls)",
     "feeds": {

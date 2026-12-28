@@ -457,7 +457,7 @@
   "bot/commands:tank.tank": "80d6ebc890fb",
   "bot/commands:maps.description": "f60dd6663213",
   "bot/commands:maps.map": "ca6fcaed995c",
-  "bot/commands:follow.description": "64ca9080fb8f",
+  "bot/commands:follow.description": "60de363879cf",
   "bot/commands:follow.feed": "9de5f8e79e94",
   "bot/commands:follow.channel": "a5c31bd2f997",
   "bot/commands:follow.feeds.tank-changes": "e7b08aca8e93",

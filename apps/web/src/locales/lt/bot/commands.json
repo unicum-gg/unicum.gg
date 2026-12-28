@@ -16,7 +16,7 @@
     "map": "Žemėlapio pavadinimas"
   },
   "follow": {
-    "description": "Skelbti {app} tankų pakeitimus, Žemėlapių pakeitimus arba ženklų rekordus kanale",
+    "description": "Skelbti {app} tankų pakeitimus, žemėlapių pakeitimus arba ženklų rekordus kanale",
     "feed": "Ką skelbti",
     "channel": "Kur skelbti (numatytasis kanalas)",
     "feeds": {

@@ -16,7 +16,7 @@
     "map": "Kortnavn"
   },
   "follow": {
-    "description": "Opslag med Tankændringer, Kortændringer eller Mærkerekorder fra {app} i en kanal",
+    "description": "Slå følgende fra {app} op i en kanal: ændringer af kampvogne, ændringer på kort eller rekorder for mærker",
     "feed": "Hvad skal opslås",
     "channel": "Hvor skal det opslås (standard: denne kanal)",
     "feeds": {

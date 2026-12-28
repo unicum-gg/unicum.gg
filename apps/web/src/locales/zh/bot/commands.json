@@ -16,7 +16,7 @@
     "map": "地图名称"
   },
   "follow": {
-    "description": "在频道中发布 {app} 的坦克改动、地图改动或标记记录",
+    "description": "在频道中发布 {app} 的坦克变更、地图变更或标记记录",
     "feed": "发布内容",
     "channel": "发布到哪里（默认此频道）",
     "feeds": {

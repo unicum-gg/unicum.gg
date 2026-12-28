@@ -16,7 +16,7 @@
     "map": "Ime mape"
   },
   "follow": {
-    "description": "Objavite promjene tenkova, promjene karata ili rekorde oznaka aplikacije {app} u kanal",
+    "description": "Objavite promjene tenkova, promjene mapa ili rekorde oznaka aplikacije {app} u kanalu",
     "feed": "Što objaviti",
     "channel": "Gdje objaviti (zadano: ovaj kanal)",
     "feeds": {

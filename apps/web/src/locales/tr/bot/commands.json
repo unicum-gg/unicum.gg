@@ -16,7 +16,7 @@
     "map": "Harita adı"
   },
   "follow": {
-    "description": "{app} tarafından tank değişikliklerini, harita değişikliklerini veya Üstünlük İşareti Kayıtlarını bir kanala gönder",
+    "description": "Bir kanalda {app} tarafından bildirilen tank değişikliklerini, harita değişikliklerini veya işaret rekorlarını paylaş",
     "feed": "Ne gönderilecek",
     "channel": "Nereye gönderilecek (varsayılan olarak bu kanal)",
     "feeds": {

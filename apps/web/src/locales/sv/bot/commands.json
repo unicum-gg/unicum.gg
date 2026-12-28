@@ -16,7 +16,7 @@
     "map": "Kartans namn"
   },
   "follow": {
-    "description": "Publicera ändringar av stridsvagnar för {app}, kartändringar eller märkesrekord i en kanal",
+    "description": "Publicera förändringar av vagnar, kartförändringar eller märkesrekord från {app} i en kanal",
     "feed": "Vad som ska publiceras",
     "channel": "Var det ska publiceras (standard: den här kanalen)",
     "feeds": {

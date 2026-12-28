@@ -16,7 +16,7 @@
     "map": "Nome do mapa"
   },
   "follow": {
-    "description": "Publique as alterações nos tanques, as alterações de mapas ou os registos de marcas de {app} num canal",
+    "description": "Publique as alterações de tanques, alterações de mapas ou registos de marcas de {app} num canal",
     "feed": "O que publicar",
     "channel": "Onde publicar (canal padrão)",
     "feeds": {

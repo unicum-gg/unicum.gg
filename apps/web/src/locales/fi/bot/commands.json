@@ -16,7 +16,7 @@
     "map": "Kartan nimi"
   },
   "follow": {
-    "description": "Viesti {app}-sovelluksen Tankkien muutoksista, Karttamuutoksista tai merkkien ennätyksistä kanavalle",
+    "description": "Julkaise {app}-sovelluksen panssarivaunujen muutokset, karttojen muutokset tai merkkiennätykset kanavalla",
     "feed": "Mitä viestitään",
     "channel": "Mihin se viestitään (oletuksena tämä kanava)",
     "feeds": {

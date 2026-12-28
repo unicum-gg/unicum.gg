@@ -16,7 +16,7 @@
     "map": "Název mapy"
   },
   "follow": {
-    "description": "Zveřejňovat změny tanků, změny map nebo rekordy známek excelence aplikace {app} v kanálu",
+    "description": "Zveřejňovat v kanálu změny tanků, změny map nebo rekordy známek z aplikace {app}",
     "feed": "Co zveřejňovat",
     "channel": "Kam zveřejňovat (výchozí tento kanál)",
     "feeds": {

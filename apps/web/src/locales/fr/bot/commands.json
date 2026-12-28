@@ -16,7 +16,7 @@
     "map": "Nom de la carte"
   },
   "follow": {
-    "description": "Publier les changements de chars, les modifications de cartes ou les records de {app} dans une chaîne",
+    "description": "Publiez les modifications de chars, les modifications de cartes ou les records de {app} dans une chaîne",
     "feed": "Que publier",
     "channel": "Où publier, cette chaîne par défaut",
     "feeds": {
