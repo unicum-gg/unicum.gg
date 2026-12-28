@@ -16,7 +16,7 @@
     "map": "Map name"
   },
   "follow": {
-    "description": "Post {app}'s tank changes, map changes or mark records in a channel",
+    "description": "Post {app}’s tank changes, map changes or mark records in a channel",
     "feed": "What to post",
     "channel": "Where to post it (default this channel)",
     "feeds": {
