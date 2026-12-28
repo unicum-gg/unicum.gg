@@ -112,10 +112,11 @@ export async function recomputePlayerPeriodRatings(
   // read 19.7 GB off disk a pass. 6,703 autovacuums recovered none of it.
   //
   // So the pool goes to a temp table, the accounts that left it are deleted,
-  // and the rest is upserted with a `WHERE` that skips a row identical to the
-  // one already stored, which touches no index and leaves no dead row. The
-  // transaction commits in seconds, so what it does leave is vacuumable at
-  // once, which is the part that makes this hold rather than creep.
+  // and the rest is joined against what is stored so that only the rows whose
+  // figures differ are written at all: an unchanged row touches no index and
+  // leaves no dead tuple. The transaction commits in seconds, so what it does
+  // leave IS vacuumable, which is the part that makes this hold rather than
+  // creep. Measured on EU: 2,449 of 637,167 rows leave the pool in an hour.
   //
   // Deliberately NOT a rebuild-and-swap, which was tried and measured faster
   // still on its own (14.5s, indexes rebuilt to 120 MB): `DROP`/`RENAME` needs
