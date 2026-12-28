@@ -103,12 +103,29 @@ jobs:
     permissions:
       contents: read
       packages: write
+      # The commit status a dispatched run publishes, see `status` below.
+      statuses: write
     # The build prerenders pages against the live database and can reach out to
     # Wargaming, so it is slower than a pure compile. The default 360 minute
     # ceiling would let a wedged build sit there all day.
     timeout-minutes: 60
 
     steps:
+      # A dispatched run says "building" on its commit from its first second,
+      # for the reason the `status` job explains. Bookkeeping, so it can never
+      # be what stops a build.
+      - name: Mark the commit as building
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state=pending \
+            -f context=build-web \
+            -f description="Building and deploying" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
+
       - uses: actions/checkout@v4
 
       # `network=host` on the driver itself, not just on the build.
@@ -401,3 +418,50 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/deployments/$DEPLOYMENT/statuses" \
             -f state="$state" \
             -f environment_url=https://unicum.gg --silent
+
+  # A dispatched run is invisible on its own commit, so it publishes a commit
+  # status of its own.
+  #
+  # The locale commits are pushed with GITHUB_TOKEN, which starts no workflow,
+  # so `translations.yml` dispatches this one for them. The run is recorded
+  # against the commit, but GitHub leaves `workflow_dispatch` check suites out
+  # of the commit's status rollup, which is the only thing the commit page, the
+  # branch list and the pull requests read. Measured on 2026-12-28: `1ae9b3771`
+  # had its build green and its deploy running with `statusCheckRollup: null`,
+  # against three contexts on `53e0785aa` built by a push. So every locale
+  # commit showed no checks at all, and a red build on one would have said
+  # nothing anywhere a person looks. A commit status IS in the rollup.
+  #
+  # A push needs none of this: its own check runs already show.
+  status:
+    needs: [build, deploy]
+    if: always() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    timeout-minutes: 5
+    steps:
+      - name: Publish the outcome on the commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ needs.build.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+        run: |
+          set -euo pipefail
+
+          # The deploy is skipped off main, where a green build is the whole
+          # answer. A cancelled run was superseded by a newer one, which is
+          # `error` rather than `failure`: nothing about this commit broke.
+          if [ "$BUILD" = "success" ] && { [ "$DEPLOY" = "success" ] || [ "$DEPLOY" = "skipped" ]; }; then
+            state=success; description="Built and deployed"
+          elif [ "$BUILD" = "cancelled" ] || [ "$DEPLOY" = "cancelled" ]; then
+            state=error; description="Cancelled by a newer build"
+          else
+            state=failure; description="build: $BUILD, deploy: $DEPLOY"
+          fi
+
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state="$state" \
+            -f context=build-web \
+            -f description="$description" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
