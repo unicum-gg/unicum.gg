@@ -264,8 +264,15 @@ export async function submitTankRating(
   if (queueing && row && storedReview) {
     // Best-effort, like the video card: the vote is saved either way, and
     // failing the submission because Discord hiccuped would ask someone to
-    // retype an opinion the database already holds.
-    await postRatingModerationCard({
+    // retype an opinion the database already holds. But never silently: this
+    // card is the only way a pending review is ever settled, so one that did
+    // not go out leaves the row saved, unpublished and in front of nobody,
+    // while its author is told it is with a moderator. The line below names
+    // the row -- the id the card's own buttons carry -- so it can be found and
+    // posted again, until the author's next edit queues it anyway. A channel
+    // that is not configured at all answers `false` rather than throwing, and
+    // that is the case this catches: it strands every review, not one.
+    const carded = await postRatingModerationCard({
       id: row.id,
       digest: reviewDigest(storedReview),
       tankName: submission.tankName,
@@ -285,9 +292,16 @@ export async function submitTankRating(
       avgDamage: record.avgDamage,
       playerWn8: player?.wn8 ?? null,
       body: storedReview,
-    }).catch((err) =>
-      console.error("[tank-ratings] moderation card failed:", err),
-    );
+    }).catch((err) => {
+      console.error("[tank-ratings] moderation card failed:", err);
+      return false;
+    });
+    if (!carded) {
+      console.error(
+        "[tank-ratings] review %s is pending with no card on the board",
+        row.id,
+      );
+    }
   }
 
   return {
