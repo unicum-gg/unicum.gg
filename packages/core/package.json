@@ -18,6 +18,7 @@
     "./discord/member-identity-cron": "./src/discord/member-identity-cron.ts",
     "./stripe": "./src/stripe/index.ts",
     "./db": "./src/db/index.ts",
+    "./db/swap-rebuild": "./src/db/swap-rebuild.ts",
     "./db/schema": "./src/db/schema/index.ts",
     "./finance": "./src/finance/index.ts",
     "./redis": "./src/redis/index.ts",

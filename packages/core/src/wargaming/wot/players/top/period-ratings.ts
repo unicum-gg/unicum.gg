@@ -7,6 +7,10 @@ import {
   playersByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import {
+  createRebuildTable,
+  swapRebuiltTable,
+} from "@unicum.gg/core/db/swap-rebuild";
 import { type Region } from "@unicum.gg/wargaming";
 import { PERIOD_WINDOW, TopPlayersPeriod } from ".";
 import { languageInferenceCtes } from "./language-inference";
@@ -96,15 +100,24 @@ export async function recomputePlayerPeriodRatings(
 
   // Built, swapped and counted entirely inside Postgres. Shipping ~135,000 EU
   // rows to Node and back was most of the pass (35s against a 4s write), and
-  // nothing here needs them in JS. The new pool lands in a temp table first
-  // because it reads the previous rows (`prev`) to carry their languages,
-  // which the DELETE would otherwise take away from under it. One transaction,
-  // so a reader sees the previous hour or this one and never half of each.
+  // nothing here needs them in JS. One transaction, so a reader sees the
+  // previous hour or this one and never half of each.
+  //
+  // The pool is written to a replacement table that is indexed in bulk and
+  // swapped in, rather than over the live rows: see `createRebuildTable` for
+  // the measurement, which is the whole reason this pass went from 932s to
+  // ~45s. It is also what lets `prev` read the previous languages straight
+  // from the live table, which the `DELETE` this replaces took away from
+  // under it, so the temp table that existed to work around that is gone.
   return db.transaction(async (tx) => {
     // JIT off, like the lifetime pass: compiling dwarfs one execution here.
     await tx.execute(sql`SET LOCAL jit = off`);
-    await tx.execute(sql`
-      CREATE TEMP TABLE next_period_ratings ON COMMIT DROP AS
+    const target = await createRebuildTable(tx, table);
+    const inserted = await tx.execute(sql`
+      INSERT INTO ${target} (
+        period, min_tier, account_id, nickname, battles, wins, wn7, wn8, wnx,
+        pr, wtr, languages, languages_at, clan_tag, clan_color
+      )
       WITH pool AS (
         ${sql.join(
           RECENT_PERIODS.map((period) => sql`(${poolFor(region, period)})`),
@@ -140,16 +153,7 @@ export async function recomputePlayerPeriodRatings(
       LEFT JOIN prev USING (account_id)
       LEFT JOIN ${clans} cl ON cl.id = p.clan_id
     `);
-    await tx.delete(table);
-    const inserted = await tx.execute(sql`
-      INSERT INTO ${table} (
-        period, min_tier, account_id, nickname, battles, wins, wn7, wn8, wnx,
-        pr, wtr, languages, languages_at, clan_tag, clan_color
-      )
-      SELECT period, min_tier, account_id, nickname, battles, wins, wn7, wn8, wnx,
-        pr, wtr, languages, languages_at, clan_tag, clan_color
-      FROM next_period_ratings
-    `);
+    await swapRebuiltTable(tx, table);
     return inserted.count;
   });
 }
