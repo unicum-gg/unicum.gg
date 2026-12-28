@@ -19,8 +19,20 @@ import { DISCORD_REGIONS } from "./group";
  * or a widget entry and its monthly twin, from adopting each other's).
  */
 
-/** When Discord made the object with this id (a snowflake). */
-const madeAt = (id: string) => Number((BigInt(id) >> 22n) + 1420070400000n);
+/**
+ * When Discord made the object with this id (a snowflake).
+ *
+ * `BigInt(...)` rather than the `22n` literal form: core targets ES2022, where
+ * that literal is fine, but `apps/web` targets ES2017 and type-checks core under
+ * its own tsconfig, so the literals made `npx tsc --noEmit` fail for the whole
+ * web app. The build never minded, which is why it went unnoticed; a red
+ * validation command is worse than it sounds, since it leaves no way to tell a
+ * real regression from the noise.
+ */
+const DISCORD_EPOCH_MS = BigInt(1420070400000);
+const SNOWFLAKE_TIMESTAMP_SHIFT = BigInt(22);
+const madeAt = (id: string) =>
+  Number((BigInt(id) >> SNOWFLAKE_TIMESTAMP_SHIFT) + DISCORD_EPOCH_MS);
 
 /** Every Discord id a calendar row already holds, across both sources. */
 async function recordedIds(): Promise<Set<string>> {
