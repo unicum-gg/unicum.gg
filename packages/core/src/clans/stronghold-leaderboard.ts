@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { lt, sql } from "drizzle-orm";
 import {
   SR_BOOST_SCALE,
   STRONGHOLD_MIN_BATTLES,
@@ -276,6 +276,9 @@ export async function recomputeStrongholdRatings(
   const table = strongholdRatingsByRegion[region];
   const members = clanMembersByRegion[region];
   const values: InsertValue[] = [];
+  // One stamp for the whole pass, so the sweep below can tell this pass's rows
+  // from the ones it did not write.
+  const computedAt = new Date();
 
   await db.transaction(async (tx) => {
     // `roster` (median PR + boost signal per clan) is tier- and period-
@@ -348,10 +351,42 @@ export async function recomputeStrongholdRatings(
       }
     }
 
-    await tx.delete(table);
+    // Upserted and then swept, rather than emptied and refilled, for the reason
+    // `clans/top/ratings` documents: `DELETE` everything plus `INSERT`
+    // everything inside one transaction can reuse no space, since the deleted
+    // rows are not vacuumable while the transaction that deleted them is open.
+    // Measured on EU, 2026-12-28: 207,080 live rows against 828,292 dead ones,
+    // 80% of the table, and this one is read by the slowest page on the site.
+    // `computed_at` is what lets the clans that have left a board be swept
+    // without naming every key.
     for (let i = 0; i < values.length; i += INSERT_CHUNK) {
-      await tx.insert(table).values(values.slice(i, i + INSERT_CHUNK));
+      await tx
+        .insert(table)
+        .values(
+          values.slice(i, i + INSERT_CHUNK).map((v) => ({ ...v, computedAt })),
+        )
+        .onConflictDoUpdate({
+          target: [table.tier, table.period, table.clanId],
+          set: {
+            tag: sql`EXCLUDED.tag`,
+            name: sql`EXCLUDED.name`,
+            color: sql`EXCLUDED.color`,
+            emblem: sql`EXCLUDED.emblem`,
+            languages: sql`EXCLUDED.languages`,
+            membersCount: sql`EXCLUDED.members_count`,
+            elo: sql`EXCLUDED.elo`,
+            battles: sql`EXCLUDED.battles`,
+            wins: sql`EXCLUDED.wins`,
+            personalRating: sql`EXCLUDED.personal_rating`,
+            boostRatio: sql`EXCLUDED.boost_ratio`,
+            sr: sql`EXCLUDED.sr`,
+            rank: sql`EXCLUDED.rank`,
+            isActive: sql`EXCLUDED.is_active`,
+            computedAt: sql`EXCLUDED.computed_at`,
+          },
+        });
     }
+    await tx.delete(table).where(lt(table.computedAt, computedAt));
   });
 
   return values.length;

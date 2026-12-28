@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { lt, sql } from "drizzle-orm";
 import {
   CLANLESS_MIN_BATTLES,
   CLANLESS_MIN_BATTLES_30D,
@@ -218,11 +218,46 @@ export async function recomputeClanlessPlayers(region: Region): Promise<number> 
     };
   });
 
+  // Upserted and then swept, rather than emptied and refilled, for the reason
+  // `clans/top/ratings` documents: `DELETE` everything plus `INSERT` everything
+  // inside one transaction can reuse no space, since the deleted rows are not
+  // vacuumable while the transaction that deleted them is open. Measured on EU,
+  // 2026-12-28: 161,863 live rows against 806,972 dead ones, 83% of the table.
+  // `computed_at`, which the rows above already carry, is what lets the players
+  // who have since joined a clan be swept without naming every key.
   await db.transaction(async (tx) => {
-    await tx.delete(table);
     for (let i = 0; i < values.length; i += INSERT_CHUNK) {
-      await tx.insert(table).values(values.slice(i, i + INSERT_CHUNK));
+      await tx
+        .insert(table)
+        .values(values.slice(i, i + INSERT_CHUNK))
+        .onConflictDoUpdate({
+          target: table.accountId,
+          set: {
+            nickname: sql`EXCLUDED.nickname`,
+            battles: sql`EXCLUDED.battles`,
+            battles30d: sql`EXCLUDED.battles_30d`,
+            winrate: sql`EXCLUDED.winrate`,
+            wn7: sql`EXCLUDED.wn7`,
+            wn8: sql`EXCLUDED.wn8`,
+            wnx: sql`EXCLUDED.wnx`,
+            pr: sql`EXCLUDED.pr`,
+            wtr: sql`EXCLUDED.wtr`,
+            wn730d: sql`EXCLUDED.wn7_30d`,
+            wn830d: sql`EXCLUDED.wn8_30d`,
+            wnx30d: sql`EXCLUDED.wnx_30d`,
+            lastBattleAt: sql`EXCLUDED.last_battle_at`,
+            languages: sql`EXCLUDED.languages`,
+            lastClanTag: sql`EXCLUDED.last_clan_tag`,
+            lastClanColor: sql`EXCLUDED.last_clan_color`,
+            lastClanLeftAt: sql`EXCLUDED.last_clan_left_at`,
+            skirmishBattles: sql`EXCLUDED.skirmish_battles`,
+            advancesBattles: sql`EXCLUDED.advances_battles`,
+            clanWarsBattles: sql`EXCLUDED.clan_wars_battles`,
+            computedAt: sql`EXCLUDED.computed_at`,
+          },
+        });
     }
+    await tx.delete(table).where(lt(table.computedAt, computedAt));
   });
   return values.length;
 }

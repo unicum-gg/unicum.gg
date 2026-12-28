@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { lt, sql } from "drizzle-orm";
 import {
   RATING_METRICS,
   type RatingMetric,
@@ -173,11 +173,47 @@ export async function recomputeClanRatings(region: Region): Promise<number> {
     });
   }
 
+  // Upserted and then swept, rather than emptied and refilled. `DELETE`
+  // everything plus `INSERT` everything inside one transaction can reuse no
+  // space at all: the deleted rows are not vacuumable while the transaction
+  // that deleted them is open, so each hourly pass has to allocate fresh pages
+  // for the whole board. Measured on EU, 2026-12-28, during the nightly
+  // `pg_dump` (which freezes the vacuum horizon database-wide for the hours it
+  // spends on `*_tank_snapshots`): 76,655 live rows against 383,310 dead ones,
+  // 83% of the table, in 109 MB holding maybe 15 MB of rows.
+  //
+  // `computed_at` is what makes the sweep possible without naming every key:
+  // the pass stamps what it writes, so whatever still carries an older stamp
+  // is a clan this metric's board no longer holds. One statement rather than
+  // the 76,655-key `NOT IN` the alternative would need.
+  const computedAt = new Date();
   await db.transaction(async (tx) => {
-    await tx.delete(table);
     for (let i = 0; i < values.length; i += INSERT_CHUNK) {
-      await tx.insert(table).values(values.slice(i, i + INSERT_CHUNK));
+      await tx
+        .insert(table)
+        .values(
+          values
+            .slice(i, i + INSERT_CHUNK)
+            .map((v) => ({ ...v, rank: v.rank ?? null, computedAt })),
+        )
+        .onConflictDoUpdate({
+          target: [table.metric, table.clanId],
+          set: {
+            tag: sql`EXCLUDED.tag`,
+            name: sql`EXCLUDED.name`,
+            color: sql`EXCLUDED.color`,
+            emblem: sql`EXCLUDED.emblem`,
+            languages: sql`EXCLUDED.languages`,
+            membersCount: sql`EXCLUDED.members_count`,
+            ratedMembersCount: sql`EXCLUDED.rated_members_count`,
+            avgValue: sql`EXCLUDED.avg_value`,
+            winrate: sql`EXCLUDED.winrate`,
+            rank: sql`EXCLUDED.rank`,
+            computedAt: sql`EXCLUDED.computed_at`,
+          },
+        });
     }
+    await tx.delete(table).where(lt(table.computedAt, computedAt));
   });
 
   return values.length;
