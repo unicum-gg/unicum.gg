@@ -2,6 +2,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { env } from "@unicum.gg/shared";
 import { schema } from "@unicum.gg/shared";
+import { tallyLogger } from "./query-tally";
 
 type DbContext = "request" | "background";
 
@@ -147,7 +148,11 @@ export async function closeDbPools(): Promise<void> {
   globalForDb.__pgBackground = undefined;
 }
 
-export const db = drizzle(client, { schema });
+// `tallyLogger` is what lets a test assert on how many statements a piece of
+// work issues (see `query-tally`). Outside a tally it is one branch on a
+// module-level variable per statement, so it ships here rather than behind a
+// flag that would leave the counting path untested.
+export const db = drizzle(client, { schema, logger: tallyLogger });
 export { schema };
 
 /**
