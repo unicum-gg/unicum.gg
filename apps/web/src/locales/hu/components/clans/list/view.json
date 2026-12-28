@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>klánok</accent>",
-    "language": "Legjobb <accent>{language}</accent> nyelvű klánok"
+    "language": "Legjobb <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region} ranglista, az egyes klánok követett tagjai körében számított átlagos {metric} alapján rangsorolva (minimum 50 tag, legalább 100 csatával).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} klán {metric} alapján",
-    "language": "Top {count} klán ({language}) {metric} alapján",
-    "strict": "Top {count} klán (csak {language}) {metric} alapján"
+    "language": "{count} legjobb {clans} {metric} szerint",
+    "strict": "{count} szigorú legjobb {clans} {metric} szerint"
   },
   "members": "Tagok",
   "strict-toggle": "Szigorú",

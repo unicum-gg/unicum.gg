@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>spillere</accent>",
-    "language": "Bedste spillere med <accent>{language}</accent>"
+    "language": "Bedste <accent>{players}</accent>"
   },
   "intro": {
     "all": "Rangliste for {region}, rangeret efter {metric} gennem hele historikken, med minimum 20.000 kampe.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} spillere efter {metric}",
-    "language": "Top {count} spillere ({language}) efter {metric}",
-    "strict": "Top {count} spillere (kun {language}) efter {metric}"
+    "language": "Bedste {count} {players} efter {metric}",
+    "strict": "Bedste {count} {players} (streng) efter {metric}"
   },
   "modes": {
     "overall": "Samlet"

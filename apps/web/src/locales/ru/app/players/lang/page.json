@@ -1,6 +1,6 @@
 {
-  "title": "Лучшие игроки World of Tanks на языке {language} ({region})",
+  "title": "Лучшие {players} в World of Tanks ({region})",
   "description": "Таблица лидеров игроков {name} в регионе {region}, в истории кланов которых предполагаемый набор языков включает {language}, с ранжированием по WNX.",
-  "og-title": "Лучшие игроки на языке {language}",
+  "og-title": "Лучшие {players}",
   "og-subtitle": "Таблица лидеров {region}"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "Лепшыя кланы World of Tanks на мове {language} ({region})",
+  "title": "Лепшыя {clans} у World of Tanks ({region})",
   "description": "Табліца лідараў кланаў {name} у рэгіёне {region} для кланаў, якія пазначылі {language} як адну са сваіх моў, з рэйтынгам паводле WNX.",
-  "og-title": "Лепшыя кланы на мове {language}",
+  "og-title": "Лепшыя {clans}",
   "og-subtitle": "Рэйтынг рэгіёна {region}"
 }

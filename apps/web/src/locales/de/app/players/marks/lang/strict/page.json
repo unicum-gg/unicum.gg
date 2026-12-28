@@ -1,6 +1,6 @@
 {
-  "title": "Die meisten {marks}: strikt {language}-sprachige Spieler ({region})",
+  "title": "Die meisten {marks}: {players} (streng) ({region})",
   "description": "{name}-Rangliste für {region} der Spieler, deren abgeleitete Sprache aus dem Clanverlauf ausschließlich {language} ist und die die meisten Geschütze mit {marks} halten.",
-  "og-title": "Die meisten {marks}: strikt {language}",
+  "og-title": "Die meisten {marks} unter {players} (streng)",
   "og-subtitle": "Rangliste für {region}"
 }

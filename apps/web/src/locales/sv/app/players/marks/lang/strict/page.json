@@ -1,6 +1,6 @@
 {
-  "title": "Flest {marks}: enbart {language}-spelare ({region})",
+  "title": "Flest {marks}: {players} (strikt) ({region})",
   "description": "{name} topplista för {region} över spelare vars härledda klanhistorikspråk uteslutande är {language}, med flest kanoner med {marks} märken.",
-  "og-title": "Flest {marks}: enbart {language}",
+  "og-title": "Flest {marks} bland {players} (strikt)",
   "og-subtitle": "Topplista för {region}"
 }

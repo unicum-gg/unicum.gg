@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "상위 <accent>클랜</accent>",
-    "language": "상위 <accent>{language}</accent> 클랜"
+    "language": "상위 <accent>{clans}</accent>"
   },
   "intro": {
     "all": "각 클랜의 추적됨 상태인 구성원 전체에서 계산한 평균 {metric}을 기준으로 랭크된 {region} 순위표 (최소 100 전투를 치른 구성원 50명 이상).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "{metric} 기준 상위 {count} 클랜",
-    "language": "{metric} 기준 상위 {count} 클랜 ({language})",
-    "strict": "{metric} 기준 상위 {count} 클랜 ({language} 전용)"
+    "language": "{metric} 기준 상위 {count} {clans}",
+    "strict": "{metric} 기준 상위 {count} {clans} (엄격)"
   },
   "members": "회원",
   "strict-toggle": "엄격한",

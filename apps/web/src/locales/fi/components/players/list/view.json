@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Paras <accent>pelaajat</accent>",
-    "language": "Parhaat <accent>{language}</accent>-pelaajat"
+    "language": "Parhaat <accent>{players}</accent>"
   },
   "intro": {
     "all": "{region}-alueen tulostaulukko, rankattuna kaikkien aikojen {metric}-arvon mukaan, vähintään 20 000 taistelua.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} pelaajaa mittarilla {metric}",
-    "language": "Top {count} pelaajaa ({language}) mittarilla {metric}",
-    "strict": "Top {count} pelaajaa (vain {language}) mittarilla {metric}"
+    "language": "Parhaat {count} {players} {metric}-arvon perusteella",
+    "strict": "Parhaat {count} {players} (tiukka), {metric} huomioiden"
   },
   "modes": {
     "overall": "Yhteensä"

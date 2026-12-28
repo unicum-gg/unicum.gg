@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Nejvíce <accent>{marks}</accent>",
-    "language": "Nejvíce <accent>{marks}</accent> mezi hráči s jazykem {language}"
+    "language": "Nejvíce <accent>{marks}</accent> mezi {players}"
   },
   "intro": {
     "all": "Hráči z regionu {region} s největším počtem děl se {marks}, rozdělení podle úrovně, minimum {battles} bitev.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} hráčů podle {marks}",
-    "language": "Top {count} hráčů ({language}) podle {marks}",
-    "strict": "Top {count} hráčů (pouze {language}) podle {marks}"
+    "language": "Nejlepších {count} {players} podle počtu {marks}",
+    "strict": "Nejlepších {count} {players} podle počtu {marks}, přísný žebříček"
   },
   "coverage": {
     "title": "Co tento žebříček zahrnuje",

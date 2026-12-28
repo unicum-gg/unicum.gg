@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "En iyi <accent>klanlar</accent>",
-    "language": "En iyi <accent>{language}</accent> klanlar"
+    "language": "En iyi <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Her klanın takip edilen üyeleri genelinde ortalaması alınan {metric} değerine göre dereceli {region} liderlik tablosu, minimum 50 üyesi bulunan ve en az 100 savaş yapmış klanlar.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "{metric} değerine göre en iyi {count} klan",
-    "language": "{metric} değerine göre en iyi {count} klan ({language})",
-    "strict": "{metric} değerine göre en iyi {count} klan (yalnızca {language})"
+    "language": "{metric} ölçütüne göre en iyi {count} {clans}",
+    "strict": "{metric} ölçütüne göre en iyi {count} {clans} (katı)"
   },
   "members": "Üyeler",
   "strict-toggle": "Sıkı",

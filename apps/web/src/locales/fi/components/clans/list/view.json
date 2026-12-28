@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Topp <accent>klaanit</accent>",
-    "language": "Parhaat <accent>{language}</accent> klaanit"
+    "language": "Parhaat <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region}-tulostaulukko, rankattu kunkin klaanin seurattujen jäsenten {metric}-keskiarvon mukaan (vähintään 50 jäsentä, joilla on vähintään 100 taistelua).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} klaania mittarilla {metric}",
-    "language": "Top {count} klaania ({language}) mittarilla {metric}",
-    "strict": "Top {count} klaania (vain {language}) mittarilla {metric}"
+    "language": "Parhaat {count} {clans} {metric}-arvon perusteella",
+    "strict": "Parhaat {count} {clans} (tiukka), {metric} huomioiden"
   },
   "members": "Jäsenet",
   "strict-toggle": "Tiukka",

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Nhiều <accent>{marks}</accent> nhất",
-    "language": "Nhiều <accent>{marks}</accent> nhất trong số người chơi nói {language}"
+    "language": "Có nhiều <accent>{marks}</accent> nhất trong số {players}"
   },
   "intro": {
     "all": "Người chơi {region} sở hữu nhiều pháo đạt {marks} nhất, phân theo cấp, với tối thiểu {battles} trận đấu.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} người chơi theo {marks}",
-    "language": "Top {count} người chơi ({language}) theo {marks}",
-    "strict": "Top {count} người chơi (chỉ {language}) theo {marks}"
+    "language": "{count} {players} hàng đầu theo {marks}",
+    "strict": "{count} {players} hàng đầu (nghiêm ngặt) theo {marks}"
   },
   "coverage": {
     "title": "Bảng xếp hạng này bao quát những gì",

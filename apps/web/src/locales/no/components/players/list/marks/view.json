@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Flest <accent>{marks}</accent>",
-    "language": "Flest <accent>{marks}</accent> blant spillere på {language}"
+    "language": "Flest <accent>{marks}</accent> blant {players}"
   },
   "intro": {
     "all": "{region}-spillere med flest kanoner med {marks}, fordelt etter nivå (minimum {battles} kamper).",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Topp {count} spillere etter {marks}",
-    "language": "Topp {count} spillere ({language}) etter {marks}",
-    "strict": "Topp {count} spillere (kun {language}) etter {marks}"
+    "language": "De {count} beste {players} etter {marks}",
+    "strict": "De {count} beste {players} (strengt) etter {marks}"
   },
   "coverage": {
     "title": "Hva denne tavlen dekker",

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Meilleurs <accent>joueurs</accent>",
-    "language": "Meilleurs joueurs ayant <accent>{language}</accent> comme langue"
+    "language": "Meilleurs <accent>{players}</accent>"
   },
   "intro": {
     "all": "Classement {region} selon {metric} sur l’ensemble de la carrière (20 000 batailles minimum).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} des joueurs en {metric}",
-    "language": "Top {count} des joueurs ({language}) en {metric}",
-    "strict": "Top {count} des joueurs (exclusivement {language}) en {metric}"
+    "language": "Les {count} meilleurs {players} selon {metric}",
+    "strict": "Les {count} meilleurs {players} stricts selon {metric}"
   },
   "modes": {
     "overall": "Global"

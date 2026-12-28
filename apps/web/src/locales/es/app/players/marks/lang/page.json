@@ -1,6 +1,6 @@
 {
-  "title": "Más {marks}: jugadores de {language} ({region})",
+  "title": "Más {marks}: {players} ({region})",
   "description": "Clasificación de {name} en {region} de los jugadores de habla {language} que tienen más cañones con {marks}, desglosada por nivel.",
-  "og-title": "Más {marks} entre los jugadores de {language}",
+  "og-title": "Más {marks} entre {players}",
   "og-subtitle": "Clasificación de {region}"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "{region}纯{language} World of Tanks 军团",
+  "title": "World of Tanks（{region}）中的严格顶尖{clans}",
   "description": "{name} {region}军团排行榜，面向将{language}声明为唯一语言的军团，按 WNX 排名。",
-  "og-title": "纯{language}军团",
+  "og-title": "严格顶尖{clans}",
   "og-subtitle": "{region} 排行榜"
 }

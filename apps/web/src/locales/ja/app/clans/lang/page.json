@@ -1,6 +1,6 @@
 {
-  "title": "{language}語のWorld of Tanksクラン上位（{region}地域）",
+  "title": "World of Tanksの{region}における上位{clans}",
   "description": "{language}語を使用言語の1つとして登録したクランの、{name} {region}クランランキング。WNX順です。",
-  "og-title": "{language}語クラン上位",
+  "og-title": "上位{clans}",
   "og-subtitle": "{region}ランキング"
 }

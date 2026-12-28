@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>clãs</accent>",
-    "language": "Melhores clãs de língua <accent>{language}</accent>"
+    "language": "Melhores <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Classificação de {region}, em ordem classificatória por {metric} médio em toda a parte entre os membros rastreados de cada clã, com mínimo de 50 membros com pelo menos 100 batalhas.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} clãs por {metric}",
-    "language": "Top {count} clãs ({language}) por {metric}",
-    "strict": "Top {count} clãs (apenas {language}) por {metric}"
+    "language": "Os {count} melhores {clans} por {metric}",
+    "strict": "Os {count} melhores {clans} (rigoroso) por {metric}"
   },
   "members": "Membros",
   "strict-toggle": "Estrito",

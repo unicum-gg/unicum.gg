@@ -1,6 +1,6 @@
 {
-  "title": "Klany World of Tanks używające wyłącznie języka {language} ({region})",
+  "title": "Najlepsze {clans} w World of Tanks ({region}) (ścisłe)",
   "description": "Ranking klanów {name} w regionie {region}, które zadeklarowały język {language} jako jedyny, uszeregowanych według WNX.",
-  "og-title": "Klany używające wyłącznie języka {language}",
+  "og-title": "Najlepsze {clans} (ścisłe)",
   "og-subtitle": "Klasyfikacja {region}"
 }

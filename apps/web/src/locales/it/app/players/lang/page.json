@@ -1,6 +1,6 @@
 {
-  "title": "Migliori giocatori di World of Tanks di lingua {language} ({region})",
+  "title": "Migliori {players} in World of Tanks ({region})",
   "description": "Classifica dei giocatori {name}, regione {region}, il cui insieme di lingue, dedotto dalla cronologia dei clan, include {language}, ordinata per WNX.",
-  "og-title": "Migliori giocatori di lingua {language}",
+  "og-title": "Migliori {players}",
   "og-subtitle": "Classifica della regione {region}"
 }

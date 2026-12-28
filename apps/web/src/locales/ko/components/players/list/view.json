@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>플레이어들</accent>",
-    "language": "<accent>{language}</accent> 최고의 플레이어들"
+    "language": "상위 <accent>{players}</accent>"
   },
   "intro": {
     "all": "전체 기간 {metric}으로 순위를 매긴 {region} 순위표입니다. 최소 전투 20,000회입니다.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "{metric} 기준 상위 {count} 플레이어",
-    "language": "{metric} 기준 상위 {count} 플레이어 ({language})",
-    "strict": "{metric} 기준 상위 {count} 플레이어 ({language} 전용)"
+    "language": "{metric} 기준 상위 {count} {players}",
+    "strict": "{metric} 기준 상위 {count} {players} (엄격)"
   },
   "modes": {
     "overall": "전체"

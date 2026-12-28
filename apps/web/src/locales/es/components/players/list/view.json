@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Mejores <accent>jugadores</accent>",
-    "language": "Mejores jugadores en <accent>{language}</accent>"
+    "language": "Mejores <accent>{players}</accent>"
   },
   "intro": {
     "all": "Clasificación de jugadores de la región {region}, ordenada por {metric} de todos los tiempos (mínimo: 20.000 batallas).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} jugadores por {metric}",
-    "language": "Top {count} jugadores ({language}) por {metric}",
-    "strict": "Top {count} jugadores (solo {language}) por {metric}"
+    "language": "Los mejores {count} {players} por {metric}",
+    "strict": "Los mejores {count} {players} (estricto) por {metric}"
   },
   "modes": {
     "overall": "General"

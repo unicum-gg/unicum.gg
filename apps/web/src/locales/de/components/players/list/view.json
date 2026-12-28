@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>spieler</accent>",
-    "language": "Top-Spieler: <accent>{language}</accent>"
+    "language": "Beste <accent>{players}</accent>"
   },
   "intro": {
     "all": "Rangliste der spieler aus {region}, geordnet nach der bisherigen Gesamtwertung in {metric} (mindestens 20.000 Gefechte).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} Spieler nach {metric}",
-    "language": "Top {count} Spieler ({language}) nach {metric}",
-    "strict": "Top {count} Spieler (nur {language}) nach {metric}"
+    "language": "Die besten {count} {players} nach {metric}",
+    "strict": "Die besten {count} {players} (streng) nach {metric}"
   },
   "modes": {
     "overall": "Insgesamt"

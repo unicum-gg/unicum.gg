@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Най-много <accent>{marks}</accent>",
-    "language": "Най-много <accent>{marks}</accent> сред {language} игачи"
+    "language": "Най-много <accent>{marks}</accent> сред {players}"
   },
   "intro": {
     "all": "Игачи от регион {region} с най-много оръдия с {marks}, подредени по ниво, с минимум {battles} битки.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Топ {count} играчи по {marks}",
-    "language": "Топ {count} играчи ({language}) по {marks}",
-    "strict": "Топ {count} играчи (само {language}) по {marks}"
+    "language": "Най-добрите {count} {players} по {marks}",
+    "strict": "Най-добрите {count} {players} (строг) по {marks}"
   },
   "coverage": {
     "title": "Какво обхваща тази класация",

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "最も多くの<accent>{marks}</accent>",
-    "language": "{language}プレイヤーの中で最も多くの<accent>{marks}</accent>"
+    "language": "{players}の中で<accent>{marks}</accent>が最多"
   },
   "intro": {
     "all": "{region}のプレイヤーを、{marks}の砲の保有数が多い順にTier別で表示します（最小{battles}戦闘）。",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "{marks}によるトップ{count}プレイヤー",
-    "language": "{marks}によるトップ{count}プレイヤー（{language}）",
-    "strict": "{marks}によるトップ{count}プレイヤー（{language}のみ）"
+    "language": "{marks}別、上位{count}{players}",
+    "strict": "{marks}別、上位{count}{players}（厳密）"
   },
   "coverage": {
     "title": "このランキングの対象範囲",

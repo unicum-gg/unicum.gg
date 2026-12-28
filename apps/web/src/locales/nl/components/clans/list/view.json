@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>clans</accent>",
-    "language": "Top clans met <accent>{language}</accent> als taal"
+    "language": "Beste <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region}-klassement, gerangschikt op {metric}, gemiddeld over de gevolgde leden van elke clan (minimum 50 leden met ten minste 100 gevechten).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} clans op basis van {metric}",
-    "language": "Top {count} clans ({language}) op basis van {metric}",
-    "strict": "Top {count} clans (alleen {language}) op basis van {metric}"
+    "language": "Beste {count} {clans} op basis van {metric}",
+    "strict": "Beste {count} {clans} (strikt) op basis van {metric}"
   },
   "members": "Leden",
   "strict-toggle": "Streng",

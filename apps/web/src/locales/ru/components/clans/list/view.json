@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Топ <accent>кланов</accent>",
-    "language": "Топ <accent>{language}</accent> кланов"
+    "language": "Лучшие <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Таблица лидеров региона {region} в рейтинговом порядке по среднему значению {metric}, рассчитанному по отслеживаемым участникам каждого клана (минимум 50 участников, у каждого минимум 100 боёв).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Топ-{count} кланов по {metric}",
-    "language": "Топ-{count} кланов ({language}) по {metric}",
-    "strict": "Топ-{count} кланов (только {language}) по {metric}"
+    "language": "Топ-{count} {clans} по {metric}",
+    "strict": "Топ-{count} {clans} по {metric}, строгий рейтинг"
   },
   "members": "Члены",
   "strict-toggle": "Строго",

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Найбольш <accent>{marks}</accent>",
-    "language": "Найбольш <accent>{marks}</accent> сярод гульцоў, якія размаўляюць на {language}"
+    "language": "Найбольшая колькасць <accent>{marks}</accent> сярод {players}"
   },
   "intro": {
     "all": "Гульцы рэгіёна {region}, якія валодаюць найбольшай колькасцю гармат з {marks} знакамі, з разбіўкай па ўзроўнях, мінімум {battles} баёў.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Топ-{count} гульцоў: {marks}",
-    "language": "Топ-{count} гульцоў ({language}): {marks}",
-    "strict": "Топ-{count} гульцоў (толькі {language}): {marks}"
+    "language": "Лепшыя {count} {players} паводле колькасці {marks}",
+    "strict": "Лепшыя {count} {players}, строгі рэйтынг, паводле колькасці {marks}"
   },
   "coverage": {
     "title": "Што ахоплівае гэтая табліца",

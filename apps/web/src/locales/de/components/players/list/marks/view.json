@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Die meisten <accent>{marks}</accent>",
-    "language": "Die meisten <accent>{marks}</accent> unter {language}-sprachigen Spielern"
+    "language": "Die meisten <accent>{marks}</accent> unter {players}"
   },
   "intro": {
     "all": "Spieler aus {region} mit den meisten Geschützen mit {marks}, aufgeschlüsselt nach Stufe, mindestens {battles} Gefechte.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} Spieler nach {marks}",
-    "language": "Top {count} Spieler ({language}) nach {marks}",
-    "strict": "Top {count} Spieler (nur {language}) nach {marks}"
+    "language": "Die besten {count} {players} nach {marks}",
+    "strict": "Die besten {count} {players} (streng) nach {marks}"
   },
   "coverage": {
     "title": "Was diese Rangliste abdeckt",

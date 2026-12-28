@@ -1,6 +1,6 @@
 {
-  "title": "Klany World of Tanks s jediným jazykom: {language} ({region})",
+  "title": "Najlepšie {clans} (strogo) vo World of Tanks ({region})",
   "description": "Rebríček klanov na webe {name} pre región {region}, ktoré uviedli jediný jazyk: {language}. Zoradené podľa WNX.",
-  "og-title": "Klany s jediným jazykom: {language}",
+  "og-title": "Najlepšie {clans} (strogo)",
   "og-subtitle": "Rebríček pre región {region}"
 }

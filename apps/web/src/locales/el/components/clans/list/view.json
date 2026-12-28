@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Κορυφαίοι <accent>κλάνς</accent>",
-    "language": "Κορυφαία <accent>{language}</accent> κλαν"
+    "language": "Κορυφαία <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Πίνακας κατάταξης {region}, σε κατάταξη βάσει του μέσου όρου του {metric} σε όλο το σύνολο των παρακολουθούμενων μελών κάθε κλαν, με ελάχιστο 50 μέλη με τουλάχιστον 100 μάχες.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} κλαν κατά {metric}",
-    "language": "Top {count} κλαν ({language}) κατά {metric}",
-    "strict": "Top {count} κλαν (μόνο {language}) κατά {metric}"
+    "language": "Οι κορυφαίοι {count} {clans} κατά {metric}",
+    "strict": "Οι κορυφαίοι {count} {clans} (αυστηρό) κατά {metric}"
   },
   "members": "Μέλη",
   "strict-toggle": "Αυστηρό",

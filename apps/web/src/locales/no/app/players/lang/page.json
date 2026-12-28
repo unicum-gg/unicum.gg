@@ -1,6 +1,6 @@
 {
-  "title": "Beste {language} World of Tanks-spillere ({region})",
+  "title": "Beste {players} i World of Tanks ({region})",
   "description": "{name} {region}-spillerrangering for spillere hvis utledede språksett fra klanhistorikken inkluderer {language}, rangert etter WNX.",
-  "og-title": "Beste {language}-spillere",
+  "og-title": "Beste {players}",
   "og-subtitle": "Resultatliste for {region}"
 }

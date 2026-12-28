@@ -1,6 +1,6 @@
 {
-  "title": "En çok {marks}: {language} oyuncular ({region})",
+  "title": "En çok {marks}: {players} ({region})",
   "description": "{name} {region} liderlik tablosu, {marks} olan en fazla topa sahip, seviyeye göre ayrılmış {language} konuşan oyuncular.",
-  "og-title": "{language} oyuncuları arasında en çok {marks}",
+  "og-title": "{players} arasında en çok {marks}",
   "og-subtitle": "{region} liderlik tablosu"
 }

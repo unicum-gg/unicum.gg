@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "トップ <accent>クラン</accent>",
-    "language": "トップ <accent>{language}</accent> クラン"
+    "language": "上位<accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region}ランキング、各クランの追跡済みメンバー全体で平均した{metric}によってランク戦（最小50メンバー、各メンバーが100回以上の戦闘を行っている）。",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "{metric}によるトップ{count}クラン",
-    "language": "{metric}によるトップ{count}クラン（{language}）",
-    "strict": "{metric}によるトップ{count}クラン（{language}のみ）"
+    "language": "{metric}別、上位{count}{clans}",
+    "strict": "{metric}別、上位{count}{clans}（厳密）"
   },
   "members": "メンバー",
   "strict-toggle": "厳密",

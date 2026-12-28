@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Más <accent>{marks}</accent>",
-    "language": "Más <accent>{marks}</accent> entre jugadores de {language}"
+    "language": "Más <accent>{marks}</accent> entre {players}"
   },
   "intro": {
     "all": "Jugadores de {region} con más cañones con {marks}, desglosados por nivel, con un mínimo de {battles} batallas.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} jugadores por {marks}",
-    "language": "Top {count} jugadores ({language}) por {marks}",
-    "strict": "Top {count} jugadores (solo {language}) por {marks}"
+    "language": "Los mejores {count} {players} por {marks}",
+    "strict": "Los mejores {count} {players} (estricto) por {marks}"
   },
   "coverage": {
     "title": "Qué cubre esta clasificación",

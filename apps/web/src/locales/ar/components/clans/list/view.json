@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "أفضل <accent>العشائر</accent>",
-    "language": "أفضل عشائر <accent>{language}</accent>"
+    "language": "أفضل <accent>{clans}</accent>"
   },
   "intro": {
     "all": "قائمة المتصدرين في {region}، مصنّفة حسب متوسط {metric} عبر الأعضاء المتتبعة لكل قبيلة، مع حد أدنى يبلغ 50 عضوًا لديهم 100 من المعارك على الأقل.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "أفضل {count} من العشائر حسب {metric}",
-    "language": "أفضل {count} من العشائر ({language}) حسب {metric}",
-    "strict": "أفضل {count} من العشائر ({language} فقط) حسب {metric}"
+    "language": "أفضل {count} من {clans} حسب {metric}",
+    "strict": "أفضل {count} من {clans} (صارم) حسب {metric}"
   },
   "members": "الأعضاء",
   "strict-toggle": "صارم",

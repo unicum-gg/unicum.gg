@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Labākie <accent>spēlētāji</accent>",
-    "language": "Labākie <accent>{language}</accent> spēlētāji"
+    "language": "Labākie <accent>{players}</accent>"
   },
   "intro": {
     "all": "{region} līderu saraksts, sakārtots pēc visu laiku {metric}, ņemot vērā vismaz 20 000 kauju.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} spēlētāji pēc {metric}",
-    "language": "Top {count} spēlētāji ({language}) pēc {metric}",
-    "strict": "Top {count} spēlētāji (tikai {language}) pēc {metric}"
+    "language": "Labākie {count} {players} pēc {metric}",
+    "strict": "Labākie {count} {players} (stingrs) pēc {metric}"
   },
   "modes": {
     "overall": "Kopējā"

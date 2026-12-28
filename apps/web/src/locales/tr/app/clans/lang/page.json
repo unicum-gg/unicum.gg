@@ -1,6 +1,6 @@
 {
-  "title": "En iyi {language} World of Tanks klanları ({region})",
+  "title": "World of Tanks’te {region} bölgesindeki en iyi {clans}",
   "description": "{language} dilini dillerinden biri olarak belirleyen klanlar için {name} {region} klan liderlik tablosu, WNX’e göre sıralanmıştır.",
-  "og-title": "En iyi {language} klanları",
+  "og-title": "En iyi {clans}",
   "og-subtitle": "{region} Skor Tahtası"
 }

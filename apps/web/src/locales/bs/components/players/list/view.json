@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>igrači</accent>",
-    "language": "Najbolji igrači na jeziku <accent>{language}</accent>"
+    "language": "Najbolji <accent>{players}</accent>"
   },
   "intro": {
     "all": "Ljestvica regije {region}, rangirana prema ukupnom {metric} kroz cijelu historiju, uz minimum od 20.000 bitaka.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} igrača prema {metric}",
-    "language": "Top {count} igrača ({language}) prema {metric}",
-    "strict": "Top {count} igrača (samo {language}) prema {metric}"
+    "language": "Najboljih {count} {players} prema {metric}",
+    "strict": "Najboljih {count} {players} (strogo) prema {metric}"
   },
   "modes": {
     "overall": "Sveukupno"

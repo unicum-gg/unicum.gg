@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Topp <accent>klaner</accent>",
-    "language": "Toppklaner med <accent>{language}</accent> som språk"
+    "language": "Bästa <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region} topplista, rankad efter {metric}, med genomsnittet beräknat över de spårade medlemmarna i varje klan, minimum 50 medlemmar med minst 100 strider.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Topp {count} klaner efter {metric}",
-    "language": "Topp {count} klaner ({language}) efter {metric}",
-    "strict": "Topp {count} klaner (endast {language}) efter {metric}"
+    "language": "Bästa {count} {clans} efter {metric}",
+    "strict": "Bästa {count} {clans} (strikt) efter {metric}"
   },
   "members": "Medlemmar",
   "strict-toggle": "Strikt",

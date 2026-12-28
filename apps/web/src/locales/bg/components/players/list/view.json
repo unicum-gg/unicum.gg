@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Най-добри <accent>играчи</accent>",
-    "language": "Най-добрите играчи на <accent>{language}</accent>"
+    "language": "Най-добрите <accent>{players}</accent>"
   },
   "intro": {
     "all": "Класация за {region}, подредена по общия {metric} за всички времена, с минимум 20 000 битки.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Топ {count} играчи по {metric}",
-    "language": "Топ {count} играчи ({language}) по {metric}",
-    "strict": "Топ {count} играчи (само {language}) по {metric}"
+    "language": "Най-добрите {count} {players} по {metric}",
+    "strict": "Най-добрите {count} {players} (строг) по {metric}"
   },
   "modes": {
     "overall": "Общо"

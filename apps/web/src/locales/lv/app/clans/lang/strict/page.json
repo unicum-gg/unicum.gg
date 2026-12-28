@@ -1,6 +1,6 @@
 {
-  "title": "Tikai {language} World of Tanks klani ({region})",
+  "title": "Labākie {clans} spēlētāji (stingrs) World of Tanks ({region})",
   "description": "{name} {region} klanu līderu saraksts klaniem, kuri {language} norādījuši kā savu vienīgo valodu, sakārtots pēc WNX.",
-  "og-title": "Tikai {language} klani",
+  "og-title": "Labākie {clans} spēlētāji (stingrs)",
   "og-subtitle": "{region} līderu saraksts"
 }

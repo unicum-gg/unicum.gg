@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Найкращі <accent>клани</accent>",
-    "language": "Топ <accent>{language}</accent> кланів"
+    "language": "Найкращі <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Таблиця лідерів регіону {region}, рейтинговий порядок за середнім показником {metric} по всьому складу відстежуваних учасників кожного клану, мінімум 50 учасників, які мають щонайменше 100 боїв.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Топ-{count} кланів за {metric}",
-    "language": "Топ-{count} кланів ({language}) за {metric}",
-    "strict": "Топ-{count} кланів (лише {language}) за {metric}"
+    "language": "Найкращі {clans} за {metric}, кількість: {count}",
+    "strict": "Найкращі {clans} за {metric}, кількість: {count}, суворий режим"
   },
   "members": "Члени",
   "strict-toggle": "Суворий",

@@ -1,6 +1,6 @@
 {
-  "title": "Toppklaner i World of Tanks på {language} ({region})",
+  "title": "Bästa {clans} i World of Tanks ({region})",
   "description": "Klaner i regionen {region} som har angett {language} som ett av sina språk, rankade på {name} efter WNX.",
-  "og-title": "Toppklaner på {language}",
+  "og-title": "Bästa {clans}",
   "og-subtitle": "Topplista för {region}"
 }

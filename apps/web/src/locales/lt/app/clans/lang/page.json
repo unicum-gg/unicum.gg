@@ -1,6 +1,6 @@
 {
-  "title": "Geriausi {language} World of Tanks klanai ({region})",
+  "title": "Geriausi {clans} žaidime World of Tanks ({region})",
   "description": "{name} {region} klanų lyderių lentelė klanams, kurie {language} deklaravo kaip vieną iš savo kalbų, reitinguojama pagal WNX.",
-  "og-title": "Geriausi {language} klanai",
+  "og-title": "Geriausi {clans}",
   "og-subtitle": "{region} reitingas"
 }

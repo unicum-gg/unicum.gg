@@ -1,6 +1,6 @@
 {
-  "title": "Највише {marks}: играчи на {language} језику ({region})",
+  "title": "Najviše {marks}: {players} ({region})",
   "description": "{name} {region} ранг-листа играча на {language} језику који имају највише topova са {marks}, разврстаних по нивоу.",
-  "og-title": "Najviše {marks} među igračima koji govore na jeziku {language}",
+  "og-title": "Najviše {marks} među {players}",
   "og-subtitle": "Ранг-листа за {region}"
 }

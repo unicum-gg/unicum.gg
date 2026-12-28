@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Najlepsi <accent>gracze</accent>",
-    "language": "Najlepsi gracze, język: <accent>{language}</accent>"
+    "language": "Najlepsi <accent>{players}</accent>"
   },
   "intro": {
     "all": "Ranking graczy z regionu {region} według wskaźnika {metric} z całego okresu (minimum 20 000 bitew).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} graczy według {metric}",
-    "language": "Top {count} graczy ({language}) według {metric}",
-    "strict": "Top {count} graczy (tylko {language}) według {metric}"
+    "language": "{count} najlepszych {players} według {metric}",
+    "strict": "{count} najlepszych {players} (ścisłe) według {metric}"
   },
   "modes": {
     "overall": "Ogółem"

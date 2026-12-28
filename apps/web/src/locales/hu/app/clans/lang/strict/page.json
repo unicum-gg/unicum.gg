@@ -1,6 +1,6 @@
 {
-  "title": "Kizárólag {language} nyelvű World of Tanks-klánok ({region})",
+  "title": "Legjobb {clans} a World of Tanks játékban, szigorú ({region})",
   "description": "{name}: {region} régiós klánranglista a kizárólag {language} nyelvet megjelölő klánok számára, WNX szerint rangsorolva.",
-  "og-title": "Kizárólag {language} nyelvű klánok",
+  "og-title": "Legjobb {clans} (szigorú)",
   "og-subtitle": "{region} ranglista"
 }

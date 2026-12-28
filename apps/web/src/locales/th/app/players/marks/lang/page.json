@@ -1,6 +1,6 @@
 {
-  "title": "{marks} มากที่สุด: ผู้เล่นภาษา {language} ({region})",
+  "title": "ผู้เล่นที่มี {marks} มากที่สุด: {players} ({region})",
   "description": "ตารางอันดับ {region} ของ {name} สำหรับผู้เล่นที่ใช้ภาษา {language} ซึ่งครอบครองปืนที่มี {marks} มากที่สุด โดยแยกตามระดับ",
-  "og-title": "ผู้เล่นภาษา {language} ที่มี {marks} มากที่สุด",
+  "og-title": "{marks} มากที่สุดในกลุ่ม {players}",
   "og-subtitle": "ตารางอันดับ {region}"
 }

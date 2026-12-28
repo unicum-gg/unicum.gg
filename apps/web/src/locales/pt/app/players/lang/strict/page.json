@@ -1,6 +1,6 @@
 {
-  "title": "Jogadores de World of Tanks que falam exclusivamente {language} ({region})",
+  "title": "Melhores {players} (rigoroso) no World of Tanks ({region})",
   "description": "Classificação {name} de jogadores da região {region} cujo idioma, inferido a partir do histórico de clãs, é exclusivamente {language}, ordenada por WNX.",
-  "og-title": "Jogadores que falam exclusivamente {language}",
+  "og-title": "Melhores {players} (rigoroso)",
   "og-subtitle": "Tabela de Classificação {region}"
 }

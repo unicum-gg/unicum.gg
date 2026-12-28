@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Nejlepší <accent>klany</accent>",
-    "language": "Nejlepší klany s jazykem <accent>{language}</accent>"
+    "language": "Nejlepší <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Žebříček klanů v regionu {region}, hodnocený podle průměru {metric} napříč sledovanými členy každého klanu, s minimem 50 členů s alespoň 100 bitvami.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} klanů podle {metric}",
-    "language": "Top {count} klanů ({language}) podle {metric}",
-    "strict": "Top {count} klanů (pouze {language}) podle {metric}"
+    "language": "Nejlepších {count} {clans} podle {metric}",
+    "strict": "Nejlepších {count} {clans} podle {metric}, přísný žebříček"
   },
   "members": "Členové",
   "strict-toggle": "Přísný",

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Topp <accent>klaner</accent>",
-    "language": "Topp <accent>{language}</accent>-klaner"
+    "language": "Beste <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Rangering for {region}, rangert etter gjennomsnittet for {metric} på tvers av de sporede medlemmene i hver klan (minimum 50 medlemmer med minst 100 kamper).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Topp {count} klaner etter {metric}",
-    "language": "Topp {count} klaner ({language}) etter {metric}",
-    "strict": "Topp {count} klaner (kun {language}) etter {metric}"
+    "language": "De {count} beste {clans} etter {metric}",
+    "strict": "De {count} beste {clans} (strengt) etter {metric}"
   },
   "members": "Medlemmer",
   "strict-toggle": "Streng",

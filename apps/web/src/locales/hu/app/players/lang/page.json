@@ -1,6 +1,6 @@
 {
-  "title": "Legjobb {language} nyelvű World of Tanks-játékosok ({region})",
+  "title": "Legjobb {players} a World of Tanks játékban ({region})",
   "description": "{name} {region} játékosranglista azoknak a játékosoknak, akiknél a klántörténet alapján kikövetkeztetett nyelvek között {language} is szerepel, WNX szerint rangsorolva.",
-  "og-title": "Legjobb {language} nyelvű játékosok",
+  "og-title": "Legjobb {players}",
   "og-subtitle": "{region} ranglista"
 }

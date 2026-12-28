@@ -1,6 +1,6 @@
 {
-  "title": "Najbolji igrači igre World of Tanks na jeziku {language} ({region})",
+  "title": "Najbolji {players} u igri World of Tanks ({region})",
   "description": "{name} {region} ljestvica igrača čiji skup jezika izveden iz historije klana uključuje {language}, rangiranih prema WNX-u.",
-  "og-title": "Najbolji igrači na jeziku {language}",
+  "og-title": "Najbolji {players}",
   "og-subtitle": "Rang-lista za regiju {region}"
 }

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Najwięcej <accent>{marks}</accent>",
-    "language": "Najwięcej <accent>{marks}</accent> wśród graczy używających języka {language}"
+    "language": "Najwięcej <accent>{marks}</accent> wśród {players}"
   },
   "intro": {
     "all": "Gracze z regionu {region} posiadający najwięcej dział z {marks}, z podziałem na poziomy, minimum {battles} bitew.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} graczy według {marks}",
-    "language": "Top {count} graczy ({language}) według {marks}",
-    "strict": "Top {count} graczy (tylko {language}) według {marks}"
+    "language": "{count} najlepszych {players} według {marks}",
+    "strict": "{count} najlepszych {players} (ścisłe) według {marks}"
   },
   "coverage": {
     "title": "Co obejmuje ta tabela",

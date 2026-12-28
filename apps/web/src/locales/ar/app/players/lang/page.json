@@ -1,6 +1,6 @@
 {
-  "title": "أفضل لاعبي World of Tanks الناطقين بـ{language} ({region})",
+  "title": "أفضل {players} في World of Tanks ({region})",
   "description": "قائمة متصدري لاعبي {name} في {region} للاعبين الذين تتضمن مجموعة لغات تاريخ عشائرهم المستنتجة {language}، مرتبة حسب WNX.",
-  "og-title": "أفضل اللاعبين الناطقين بـ{language}",
+  "og-title": "أفضل {players}",
   "og-subtitle": "لوحة صدارة {region}"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "{marks} มากที่สุด: ผู้เล่นภาษา {language} อย่างเคร่งครัด ({region})",
+  "title": "ผู้เล่นที่มี {marks} มากที่สุด: {players} (แบบเข้มงวด) ({region})",
   "description": "ตารางอันดับ {region} ของ {name} สำหรับผู้เล่นที่ภาษาประวัติแคลนที่อนุมานได้มีเพียง {language} และครอบครองปืนที่มี {marks} มากที่สุด",
-  "og-title": "{marks} มากที่สุด: {language} อย่างเคร่งครัด",
+  "og-title": "{marks} มากที่สุดในกลุ่ม {players} (แบบเข้มงวด)",
   "og-subtitle": "ตารางอันดับ {region}"
 }

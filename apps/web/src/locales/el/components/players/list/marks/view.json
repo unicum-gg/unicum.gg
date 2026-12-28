@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Τα περισσότερα <accent>{marks}</accent>",
-    "language": "Τα περισσότερα <accent>{marks}</accent> μεταξύ παικτών που μιλούν {language}"
+    "language": "Τα περισσότερα <accent>{marks}</accent> μεταξύ {players}"
   },
   "intro": {
     "all": "Παίκτες από την {region} με τα περισσότερα πυροβόλα με {marks}, ανά επίπεδο, με ελάχιστο αριθμό {battles} μαχών.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} παίκτες κατά {marks}",
-    "language": "Top {count} παίκτες ({language}) κατά {marks}",
-    "strict": "Top {count} παίκτες (μόνο {language}) κατά {marks}"
+    "language": "Οι κορυφαίοι {count} {players} κατά {marks}",
+    "strict": "Οι κορυφαίοι {count} {players} (αυστηρό) κατά {marks}"
   },
   "coverage": {
     "title": "Τι καλύπτει αυτή η κατάταξη",

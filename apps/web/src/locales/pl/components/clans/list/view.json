@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Najlepsze <accent>klany</accent>",
-    "language": "Najlepsze klany, język: <accent>{language}</accent>"
+    "language": "Najlepsze <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Ranking {region}, rankingowy według średniej {metric} w całym gronie śledzonych członków każdego klanu, minimum 50 członków mających co najmniej 100 bitew.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} klanów według {metric}",
-    "language": "Top {count} klanów ({language}) według {metric}",
-    "strict": "Top {count} klanów (tylko {language}) według {metric}"
+    "language": "{count} najlepszych {clans} według {metric}",
+    "strict": "{count} najlepszych {clans} (ścisłe) według {metric}"
   },
   "members": "Członkowie",
   "strict-toggle": "Ścisły",

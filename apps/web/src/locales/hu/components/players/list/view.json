@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Legjobb <accent>játékosok</accent>",
-    "language": "Legjobb <accent>{language}</accent> játékosok"
+    "language": "Legjobb <accent>{players}</accent>"
   },
   "intro": {
     "all": "A(z) {region} ranglista, minden idők {metric} értéke szerint rendezve, minimum 20 000 csatával.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} játékos {metric} alapján",
-    "language": "Top {count} játékos ({language}) {metric} alapján",
-    "strict": "Top {count} játékos (csak {language}) {metric} alapján"
+    "language": "{count} legjobb {players} {metric} szerint",
+    "strict": "{count} szigorú legjobb {players} {metric} szerint"
   },
   "modes": {
     "overall": "Összesen"

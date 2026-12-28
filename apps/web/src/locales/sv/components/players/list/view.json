@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>spelare</accent>",
-    "language": "Topp spelare på <accent>{language}</accent>"
+    "language": "Bästa <accent>{players}</accent>"
   },
   "intro": {
     "all": "Topplista för {region}, rankad efter {metric} för hela speltiden (minst 20 000 strider).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Topp {count} spelare efter {metric}",
-    "language": "Topp {count} spelare ({language}) efter {metric}",
-    "strict": "Topp {count} spelare (endast {language}) efter {metric}"
+    "language": "Bästa {count} {players} efter {metric}",
+    "strict": "Bästa {count} {players} (strikt) efter {metric}"
   },
   "modes": {
     "overall": "Övergripande"

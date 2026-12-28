@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Najbolji <accent>klanovi</accent>",
-    "language": "Najbolji <accent>{language}</accent> klanovi"
+    "language": "Najbolji <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Ljestvica regije {region}, rangirano prema prosjeku {metric} izračunatom širom praćenih članova svakog klana (minimum 50 članova s najmanje 100 bitaka).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} klanova prema {metric}",
-    "language": "Top {count} klanova ({language}) prema {metric}",
-    "strict": "Top {count} klanova (samo {language}) prema {metric}"
+    "language": "Najboljih {count} {clans} prema {metric}",
+    "strict": "Najboljih {count} {clans} (strogo) prema {metric}"
   },
   "members": "Članovi",
   "strict-toggle": "Strog",

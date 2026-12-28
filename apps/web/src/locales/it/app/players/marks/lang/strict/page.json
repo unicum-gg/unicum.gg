@@ -1,6 +1,6 @@
 {
-  "title": "Più {marks}: giocatori strettamente di lingua {language} ({region})",
+  "title": "Più {marks}: {players} rigorosi ({region})",
   "description": "Classifica {name} della {region} dei giocatori la cui lingua dedotta dalla cronologia del clan è strettamente {language}, in possesso del maggior numero di cannoni con {marks}.",
-  "og-title": "Più {marks}: strettamente {language}",
+  "og-title": "Più {marks} tra {players} rigorosi",
   "og-subtitle": "Classifica della {region}"
 }

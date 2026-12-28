@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>Clans</accent>",
-    "language": "Top-Clans mit <accent>{language}</accent> als Sprache"
+    "language": "Beste <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Rangliste für {region}, gewertet nach dem Durchschnitt von {metric} über die verfolgten Mitglieder jedes Clans (Minimum: 50 Mitglieder mit mindestens 100 Gefechten).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} Clans nach {metric}",
-    "language": "Top {count} Clans ({language}) nach {metric}",
-    "strict": "Top {count} Clans (nur {language}) nach {metric}"
+    "language": "Die besten {count} {clans} nach {metric}",
+    "strict": "Die besten {count} {clans} (streng) nach {metric}"
   },
   "members": "Mitglieder",
   "strict-toggle": "Streng",

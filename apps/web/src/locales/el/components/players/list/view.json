@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Κορυφαίοι <accent>παίκτες</accent>",
-    "language": "Κορυφαίοι παίκτες με <accent>{language}</accent>"
+    "language": "Κορυφαίοι <accent>{players}</accent>"
   },
   "intro": {
     "all": "Πίνακας κατάταξης της {region}, ταξινομημένος κατά {metric} όλων των εποχών, με ελάχιστο 20.000 μάχες.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} παίκτες κατά {metric}",
-    "language": "Top {count} παίκτες ({language}) κατά {metric}",
-    "strict": "Top {count} παίκτες (μόνο {language}) κατά {metric}"
+    "language": "Οι κορυφαίοι {count} {players} κατά {metric}",
+    "strict": "Οι κορυφαίοι {count} {players} (αυστηρό) κατά {metric}"
   },
   "modes": {
     "overall": "Γενικά"

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Ең көп <accent>{marks}</accent> белгісі",
-    "language": "{language} тіліндегі ойыншылар арасындағы ең көп <accent>{marks}</accent> белгісі"
+    "language": "{players} арасындағы ең көп <accent>{marks}</accent> жинағандар"
   },
   "intro": {
     "all": "{region} аймағындағы ең көп {marks} белгісі бар зеңбіректерді иеленген ойыншылар, деңгейлер бойынша бөлінген, ең аз {battles} ұрыс.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "{marks} бойынша үздік {count} ойыншы",
-    "language": "{marks} бойынша үздік {count} ойыншы ({language})",
-    "strict": "{marks} бойынша үздік {count} ойыншы (тек {language})"
+    "language": "{marks} бойынша үздік {count} {players}",
+    "strict": "Қатаң, {marks} бойынша үздік {count} {players}"
   },
   "coverage": {
     "title": "Бұл көшбасшылар тақтасы нені қамтиды",

@@ -1,6 +1,6 @@
 {
-  "title": "Найбільше {marks}: гравці лише з мовою {language} ({region})",
+  "title": "Найбільше {marks}: {players} ({region}), суворий режим",
   "description": "Таблиця лідерів {name} у регіоні {region} серед гравців, у яких припущена мова історії клану виключно {language}, і які утримують найбільше гармат із {marks} відмітками.",
-  "og-title": "Найбільше {marks}: лише {language}",
+  "og-title": "Найбільше {marks} серед {players}, суворий режим",
   "og-subtitle": "Таблиця лідерів регіону {region}"
 }

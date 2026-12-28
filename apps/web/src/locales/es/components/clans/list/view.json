@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Mejores <accent>clanes</accent>",
-    "language": "Mejores clanes en <accent>{language}</accent>"
+    "language": "Mejores <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Clasificación de {region}, clasificada por {metric}, con el promedio de {metric} en todo el conjunto de miembros registrados de cada clan, mínimo 50 miembros con al menos 100 batallas.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} clanes por {metric}",
-    "language": "Top {count} clanes ({language}) por {metric}",
-    "strict": "Top {count} clanes (solo {language}) por {metric}"
+    "language": "Los mejores {count} {clans} por {metric}",
+    "strict": "Los mejores {count} {clans} (estricto) por {metric}"
   },
   "members": "Miembros",
   "strict-toggle": "Estricto",

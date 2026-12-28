@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>clanuri</accent>",
-    "language": "Clanuri de top <accent>{language}</accent>"
+    "language": "Cele mai bune <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Clasamentul pentru {region}, clasat după {metric}, cu media calculată în toate clanurile pe baza membrilor urmăriți ai fiecărui clan, minim 50 de membri cu cel puțin 100 de bătălii.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} clanuri după {metric}",
-    "language": "Top {count} clanuri ({language}) după {metric}",
-    "strict": "Top {count} clanuri (doar {language}) după {metric}"
+    "language": "Primele {count} {clans} după {metric}",
+    "strict": "Primele {count} {clans} (strict) după {metric}"
   },
   "members": "Membri",
   "strict-toggle": "Strict",

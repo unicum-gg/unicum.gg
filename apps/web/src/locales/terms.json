@@ -1086,7 +1086,8 @@
     "Get the pack": "احصل على الحزمة",
     "reviews": "المراجعات",
     "send": "إرسال",
-    "tells": "يخبر"
+    "tells": "يخبر",
+    "strict": "صارم"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2176,7 +2177,8 @@
     "Get the pack": "Атрымаць пакет",
     "reviews": "водгукі",
     "send": "адправіць",
-    "tells": "паведамленні"
+    "tells": "паведамленні",
+    "strict": "строгі"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3488,7 +3490,8 @@
     "Get the pack": "Вземи пакета",
     "reviews": "отзиви",
     "send": "изпрати",
-    "tells": "казва"
+    "tells": "казва",
+    "strict": "строг"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4586,7 +4589,8 @@
     "Get the pack": "Preuzmi paket",
     "reviews": "recenzije",
     "send": "pošalji",
-    "tells": "poruke"
+    "tells": "poruke",
+    "strict": "strogo"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5910,7 +5914,8 @@
     "Get the pack": "Získat balíček",
     "reviews": "recenze",
     "send": "odeslat",
-    "tells": "sděluje"
+    "tells": "sděluje",
+    "strict": "přísný"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7240,7 +7245,8 @@
     "Get the pack": "Hent pakken",
     "reviews": "anmeldelser",
     "send": "send",
-    "tells": "fortæller"
+    "tells": "fortæller",
+    "strict": "streng"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8563,7 +8569,8 @@
     "Get the pack": "Paket herunterladen",
     "reviews": "Bewertungen",
     "send": "senden",
-    "tells": "sagt"
+    "tells": "sagt",
+    "strict": "streng"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9892,7 +9899,8 @@
     "Get the pack": "Λήψη του πακέτου",
     "reviews": "κριτικές",
     "send": "αποστολή",
-    "tells": "λέει"
+    "tells": "λέει",
+    "strict": "αυστηρό"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11202,7 +11210,8 @@
     "Get the pack": "Obtener el paquete",
     "reviews": "reseñas",
     "send": "enviar",
-    "tells": "dice"
+    "tells": "dice",
+    "strict": "estricto"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12536,7 +12545,8 @@
     "Get the pack": "Hanki paketti",
     "reviews": "arvostelut",
     "send": "lähetä",
-    "tells": "kertoo"
+    "tells": "kertoo",
+    "strict": "tiukka"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13848,7 +13858,8 @@
     "Get the pack": "Obtenir le pack",
     "reviews": "avis",
     "send": "envoyer",
-    "tells": "messages"
+    "tells": "messages",
+    "strict": "strict"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14939,7 +14950,8 @@
     "Get the pack": "पैक लें",
     "reviews": "समीक्षाएँ",
     "send": "भेजें",
-    "tells": "संदेश"
+    "tells": "संदेश",
+    "strict": "सख्त"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16266,7 +16278,8 @@
     "Get the pack": "Preuzmi paket",
     "reviews": "recenzije",
     "send": "pošalji",
-    "tells": "poruke"
+    "tells": "poruke",
+    "strict": "strogo"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17595,7 +17608,8 @@
     "Get the pack": "Szerezd meg a csomagot",
     "reviews": "értékelések",
     "send": "küldés",
-    "tells": "üzenetek"
+    "tells": "üzenetek",
+    "strict": "szigorú"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18920,7 +18934,8 @@
     "Get the pack": "Ottieni il pacchetto",
     "reviews": "recensioni",
     "send": "invia",
-    "tells": "dice"
+    "tells": "dice",
+    "strict": "rigoroso"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20252,7 +20267,8 @@
     "Get the pack": "パックを入手",
     "reviews": "レビュー",
     "send": "送信",
-    "tells": "メッセージ"
+    "tells": "メッセージ",
+    "strict": "厳密"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21343,7 +21359,8 @@
     "Get the pack": "Пакетті алу",
     "reviews": "пікірлер",
     "send": "жіберу",
-    "tells": "айтады"
+    "tells": "айтады",
+    "strict": "қатаң"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22679,7 +22696,8 @@
     "Get the pack": "팩 받기",
     "reviews": "리뷰",
     "send": "전송",
-    "tells": "귓속말"
+    "tells": "귓속말",
+    "strict": "엄격"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24011,7 +24029,8 @@
     "Get the pack": "Gauti paketą",
     "reviews": "apžvalgos",
     "send": "siųsti",
-    "tells": "žinutės"
+    "tells": "žinutės",
+    "strict": "griežtas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25330,7 +25349,8 @@
     "Get the pack": "Iegūt pakotni",
     "reviews": "atsauksmes",
     "send": "nosūtīt",
-    "tells": "privātās ziņas"
+    "tells": "privātās ziņas",
+    "strict": "stingrs"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26664,7 +26684,8 @@
     "Get the pack": "Download het pakket",
     "reviews": "recensies",
     "send": "verzenden",
-    "tells": "vertelt"
+    "tells": "vertelt",
+    "strict": "strikt"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -27989,7 +28010,8 @@
     "Get the pack": "Last ned pakken",
     "reviews": "anmeldelser",
     "send": "send",
-    "tells": "privatmeldinger"
+    "tells": "privatmeldinger",
+    "strict": "strengt"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29311,7 +29333,8 @@
     "Get the pack": "Pobierz paczkę",
     "reviews": "opinie",
     "send": "wyślij",
-    "tells": "wiadomości"
+    "tells": "wiadomości",
+    "strict": "ścisłe"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30626,7 +30649,8 @@
     "Get the pack": "Obter o pacote",
     "reviews": "avaliações",
     "send": "enviar",
-    "tells": "diz"
+    "tells": "diz",
+    "strict": "rigoroso"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31942,7 +31966,8 @@
     "Get the pack": "Obține pachetul",
     "reviews": "recenzii",
     "send": "trimite",
-    "tells": "spune"
+    "tells": "spune",
+    "strict": "strict"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33246,7 +33271,8 @@
     "Get the pack": "Получить пакет",
     "reviews": "отзывы",
     "send": "отправить",
-    "tells": "сообщает"
+    "tells": "сообщает",
+    "strict": "строгий"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34340,7 +34366,8 @@
     "Get the pack": "Prenesi paket",
     "reviews": "ocene",
     "send": "pošlji",
-    "tells": "zasebna sporočila"
+    "tells": "zasebna sporočila",
+    "strict": "strogo"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35669,7 +35696,8 @@
     "Get the pack": "Preuzmi paket",
     "reviews": "recenzije",
     "send": "pošalji",
-    "tells": "govori"
+    "tells": "govori",
+    "strict": "strogo"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37004,7 +37032,8 @@
     "Get the pack": "Hämta paketet",
     "reviews": "recensioner",
     "send": "skicka",
-    "tells": "berättar"
+    "tells": "berättar",
+    "strict": "strikt"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38334,7 +38363,8 @@
     "Get the pack": "รับแพ็ก",
     "reviews": "รีวิว",
     "send": "ส่ง",
-    "tells": "บอก"
+    "tells": "บอก",
+    "strict": "เข้มงวด"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39426,7 +39456,8 @@
     "Get the pack": "Kunin ang pack",
     "reviews": "mga review",
     "send": "Ipadala",
-    "tells": "mga mensahe"
+    "tells": "mga mensahe",
+    "strict": "mahigpit"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40753,7 +40784,8 @@
     "Get the pack": "Paketi al",
     "reviews": "incelemeler",
     "send": "gönder",
-    "tells": "fısıltılar"
+    "tells": "fısıltılar",
+    "strict": "katı"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42072,7 +42104,8 @@
     "Get the pack": "Отримати пакунок",
     "reviews": "відгуки",
     "send": "надіслати",
-    "tells": "повідомлення"
+    "tells": "повідомлення",
+    "strict": "суворий"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43380,7 +43413,8 @@
     "Get the pack": "Nhận gói",
     "reviews": "đánh giá",
     "send": "gửi",
-    "tells": "báo"
+    "tells": "báo",
+    "strict": "nghiêm ngặt"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44710,6 +44744,7 @@
     "Get the pack": "获取礼包",
     "reviews": "评价",
     "send": "发送",
-    "tells": "私聊"
+    "tells": "私聊",
+    "strict": "严格"
   }
 }

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>giocatori</accent>",
-    "language": "Migliori giocatori che parlano <accent>{language}</accent>"
+    "language": "Migliori <accent>{players}</accent>"
   },
   "intro": {
     "all": "Classifica della regione {region}, ordinata per {metric} di tutti i tempi (minimo 20.000 battaglie).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} giocatori per {metric}",
-    "language": "Top {count} giocatori ({language}) per {metric}",
-    "strict": "Top {count} giocatori (solo {language}) per {metric}"
+    "language": "Migliori {count} {players} per {metric}",
+    "strict": "Migliori {count} {players} rigorosi per {metric}"
   },
   "modes": {
     "overall": "Globale"

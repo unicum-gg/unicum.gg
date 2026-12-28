@@ -1,6 +1,6 @@
 {
-  "title": "Najlepsze klany World of Tanks: {language} ({region})",
+  "title": "Najlepsze {clans} w World of Tanks ({region})",
   "description": "{name}: ranking klanów z regionu {region}, w których {language} jest jednym z zadeklarowanych języków, uporządkowany według WNX.",
-  "og-title": "Najlepsze klany: {language}",
+  "og-title": "Najlepsze {clans}",
   "og-subtitle": "Klasyfikacja {region}"
 }

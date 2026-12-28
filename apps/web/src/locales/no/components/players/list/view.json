@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Topp <accent>spillere</accent>",
-    "language": "Beste <accent>{language}</accent>-spillere"
+    "language": "Beste <accent>{players}</accent>"
   },
   "intro": {
     "all": "Rangering for {region}, rangert etter samlet {metric} gjennom hele perioden, minimum 20 000 kamper.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Topp {count} spillere etter {metric}",
-    "language": "Topp {count} spillere ({language}) etter {metric}",
-    "strict": "Topp {count} spillere (kun {language}) etter {metric}"
+    "language": "De {count} beste {players} etter {metric}",
+    "strict": "De {count} beste {players} (strengt) etter {metric}"
   },
   "modes": {
     "overall": "Totalt"

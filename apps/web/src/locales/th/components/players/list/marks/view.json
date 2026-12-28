@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "<accent>{marks}</accent> ที่มีมากที่สุด",
-    "language": "<accent>{marks}</accent> ที่มีมากที่สุดในกลุ่มผู้เล่นภาษา{language}"
+    "language": "ผู้เล่นที่มี <accent>{marks}</accent> มากที่สุดในกลุ่ม {players}"
   },
   "intro": {
     "all": "ผู้เล่นใน {region} ที่มีปืนซึ่งมี {marks} มากที่สุด โดยแยกตามระดับ (ขั้นต่ำ {battles} การรบ)",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "ผู้เล่น {count} อันดับแรก ตาม {marks}",
-    "language": "ผู้เล่น {count} อันดับแรก ({language}) ตาม {marks}",
-    "strict": "ผู้เล่น {count} อันดับแรก (เฉพาะ{language}) ตาม {marks}"
+    "language": "{players} {count} อันดับแรกตาม {marks}",
+    "strict": "{players} {count} อันดับแรก (เข้มงวด) ตาม {marks}"
   },
   "coverage": {
     "title": "กระดานอันดับนี้ครอบคลุมอะไรบ้าง",

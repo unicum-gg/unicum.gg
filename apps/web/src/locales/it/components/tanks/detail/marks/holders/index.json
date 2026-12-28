@@ -12,7 +12,7 @@
   "marked-on-observed": "Visto per la prima volta in data {date}: guadagnato quel giorno o prima.",
   "marked-on-unobserved": "Già contrassegnato la prima volta che abbiamo visto questo veicolo, in data {date}: guadagnato quel giorno o prima, forse molto tempo prima.",
   "marks": "{count, plural, one {# marchio} other {# marchi}}",
-  "marks-col": "Marchi d’eccellenza",
+  "marks-col": "Marchi",
   "mod-blurb": "Wargaming dice solo quanti marchi carry un cannone. La mod {name} legge la percentuale esatta dalla tua officina e ogni possessore di tre marchi con la mod in corso è in testa a questa lista, classificato in base a essa.",
   "mod-cta": "Scarica la mod",
   "mod-heading": "Metti in cima il tuo marchio esatto per {tank}",

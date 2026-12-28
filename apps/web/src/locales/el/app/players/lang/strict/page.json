@@ -1,6 +1,6 @@
 {
-  "title": "Αυστηρά παίκτες World of Tanks στα {language} ({region})",
+  "title": "Κορυφαίοι {players} στο World of Tanks ({region}) (αυστηρό)",
   "description": "Πίνακας κατάταξης παικτών {name} στην περιοχή {region} για παίκτες των οποίων η συναγόμενη γλώσσα από το ιστορικό κλαν είναι αποκλειστικά τα {language}, με κατάταξη βάσει WNX.",
-  "og-title": "Αυστηρά παίκτες στα {language}",
+  "og-title": "Κορυφαίοι {players} (αυστηρό)",
   "og-subtitle": "Πίνακας Κατάταξης {region}"
 }

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Flest <accent>{marks}</accent>",
-    "language": "Flest <accent>{marks}</accent> bland {language}-spelare"
+    "language": "Flest <accent>{marks}</accent> bland {players}"
   },
   "intro": {
     "all": "Spelare i {region} med flest kanoner med {marks} märken, uppdelat efter nivå, med minimum {battles} strider.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Topp {count} spelare efter {marks}",
-    "language": "Topp {count} spelare ({language}) efter {marks}",
-    "strict": "Topp {count} spelare (endast {language}) efter {marks}"
+    "language": "Bästa {count} {players} efter {marks}",
+    "strict": "Bästa {count} {players} (strikt) efter {marks}"
   },
   "coverage": {
     "title": "Vad denna topplista omfattar",

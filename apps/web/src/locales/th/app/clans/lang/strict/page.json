@@ -1,6 +1,6 @@
 {
-  "title": "แคลน World of Tanks ที่ใช้ภาษา {language} เพียงภาษาเดียว ({region})",
+  "title": "อันดับสูงสุดของ {clans} แบบเข้มงวดใน World of Tanks ({region})",
   "description": "ตารางอันดับแคลนใน {region} ของ {name} สำหรับแคลนที่ระบุว่า {language} เป็นภาษาเดียวของตน จัดอันดับด้วย WNX",
-  "og-title": "แคลนที่ใช้ภาษา {language} เพียงภาษาเดียว",
+  "og-title": "อันดับสูงสุดของ {clans} แบบเข้มงวด",
   "og-subtitle": "กระดานผู้นำ {region}"
 }

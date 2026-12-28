@@ -1,6 +1,6 @@
 {
-  "title": "Tik {language} World of Tanks klanai ({region})",
+  "title": "Geriausi {clans} žaidime World of Tanks (griežtas) ({region})",
   "description": "{name} {region} klanų lyderių lentelė klanams, kurie {language} deklaravo kaip vienintelę savo kalbą, reitinguojama pagal WNX.",
-  "og-title": "Tik {language} klanai",
+  "og-title": "Geriausi {clans} (griežtas)",
   "og-subtitle": "{region} klanų reitingas"
 }

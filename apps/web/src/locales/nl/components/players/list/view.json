@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>spelers</accent>",
-    "language": "Top spelers met <accent>{language}</accent> als taal"
+    "language": "Beste <accent>{players}</accent>"
   },
   "intro": {
     "all": "{region}-klassement, gerangschikt volgens {metric} over alle gespeelde gevechten (minimaal 20.000 gevechten).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} spelers op basis van {metric}",
-    "language": "Top {count} spelers ({language}) op basis van {metric}",
-    "strict": "Top {count} spelers (alleen {language}) op basis van {metric}"
+    "language": "Beste {count} {players} op basis van {metric}",
+    "strict": "Beste {count} {players} (strikt) op basis van {metric}"
   },
   "modes": {
     "overall": "Totaal"

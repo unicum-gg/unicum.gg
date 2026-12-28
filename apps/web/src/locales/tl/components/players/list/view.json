@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>mga manlalaro</accent>",
-    "language": "Mga nangungunang manlalaro sa <accent>{language}</accent>"
+    "language": "Mga nangungunang <accent>{players}</accent>"
   },
   "intro": {
     "all": "Talaan ng ranggo para sa {region}, ranked ayon sa {metric} sa lahat ng panahon (may pinakamababang 20,000 mga laban).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Nangungunang {count} manlalaro ayon sa {metric}",
-    "language": "Nangungunang {count} manlalaro ({language}) ayon sa {metric}",
-    "strict": "Nangungunang {count} manlalaro (puro {language}) ayon sa {metric}"
+    "language": "Nangungunang {count} {players} ayon sa {metric}",
+    "strict": "Nangungunang {count} {players} (mahigpit) ayon sa {metric}"
   },
   "modes": {
     "overall": "Pangkalahatan"

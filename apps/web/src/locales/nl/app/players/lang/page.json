@@ -1,6 +1,6 @@
 {
-  "title": "Top spelers van World of Tanks met {language} als taal ({region})",
+  "title": "Beste {players} in World of Tanks ({region})",
   "description": "Spelersklassement van {name} voor {region}, gerangschikt op WNX, voor spelers bij wie {language} op basis van hun clangeschiedenis als taal is afgeleid.",
-  "og-title": "Top spelers met {language} als taal",
+  "og-title": "Beste {players}",
   "og-subtitle": "{region} klassement"
 }

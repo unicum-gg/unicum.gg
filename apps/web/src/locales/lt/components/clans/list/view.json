@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Geriausi <accent>klanai</accent>",
-    "language": "Geriausi <accent>{language}</accent> klanai"
+    "language": "Geriausi <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region} lyderių lentelė, reitinguojama pagal {metric} vidurkį, apskaičiuotą visoje kiekvieno klano stebimų narių grupėje (minimumas 50 narių, turinčių bent 100 mūšių).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} klanų pagal {metric}",
-    "language": "Top {count} klanų ({language}) pagal {metric}",
-    "strict": "Top {count} klanų (tik {language}) pagal {metric}"
+    "language": "Geriausi {count} {clans} pagal {metric}",
+    "strict": "Geriausi {count} {clans} (griežtas) pagal {metric}"
   },
   "members": "Nariai",
   "strict-toggle": "Griežtas",

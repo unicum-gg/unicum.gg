@@ -1,6 +1,6 @@
 {
-  "title": "Eniten {marks}: tiukasti {language}-kieliset pelaajat ({region})",
+  "title": "Eniten {marks}: {players} (tiukka) ({region})",
   "description": "{name} {region}-alueen tulostaulukko pelaajista, joiden päätelty klaanihistorian kieli on yksinomaan {language} ja joiden hallussa on eniten {marks}-merkkisiä tykkejä.",
-  "og-title": "Eniten {marks}: tiukasti {language}",
+  "og-title": "Eniten {marks} joukossa: {players} (tiukka)",
   "og-subtitle": "{region}-alueen tulostaulukko"
 }

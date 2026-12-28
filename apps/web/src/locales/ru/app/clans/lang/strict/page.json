@@ -1,6 +1,6 @@
 {
-  "title": "Кланы World of Tanks только на языке {language} ({region})",
+  "title": "Лучшие {clans} в World of Tanks ({region}), строгий рейтинг",
   "description": "Таблица лидеров кланов {name} в регионе {region}, указавших {language} единственным языком, с ранжированием по WNX.",
-  "og-title": "Только кланы на языке {language}",
+  "og-title": "Лучшие {clans}, строгий рейтинг",
   "og-subtitle": "Таблица лидеров {region}"
 }

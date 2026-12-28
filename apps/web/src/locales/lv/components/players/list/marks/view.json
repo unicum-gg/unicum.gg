@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Visvairāk <accent>{marks}</accent>",
-    "language": "Visvairāk <accent>{marks}</accent> starp spēlētājiem, kuri runā {language}"
+    "language": "Visvairāk <accent>{marks}</accent> starp {players}"
   },
   "intro": {
     "all": "{region} spēlētāji ar visvairāk lielgabaliem ar {marks}, sadalīti pa līmeņiem, minimums {battles} kaujas.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} spēlētāji pēc {marks}",
-    "language": "Top {count} spēlētāji ({language}) pēc {marks}",
-    "strict": "Top {count} spēlētāji (tikai {language}) pēc {marks}"
+    "language": "Labākie {count} {players} pēc {marks}",
+    "strict": "Labākie {count} {players} (stingrs) pēc {marks}"
   },
   "coverage": {
     "title": "Ko šī tabula aptver",

@@ -1,6 +1,6 @@
 {
-  "title": "Найбільше {marks}: гравці з мовою {language} ({region})",
+  "title": "Найбільше {marks}: {players} ({region})",
   "description": "Таблиця лідерів {name} у регіоні {region} серед гравців із мовою {language}, які утримують найбільше гармат із {marks} відмітками, з розподілом за рівнями.",
-  "og-title": "Найбільше {marks} серед гравців із мовою {language}",
+  "og-title": "Найбільше {marks} серед {players}",
   "og-subtitle": "Таблиця лідерів регіону {region}"
 }

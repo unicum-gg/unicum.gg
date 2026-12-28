@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Mga nangungunang <accent>klan</accent>",
-    "language": "Mga nangungunang <accent>{language}</accent> clan"
+    "language": "Mga nangungunang <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region} talaan ng ranggo, ranked ayon sa {metric} na karaniwan sa lahat ng sinusubaybayang mga miyembro ng bawat klano (pinakamababa na 50 mga miyembro na may hindi bababa sa 100 mga laban).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Nangungunang {count} clan ayon sa {metric}",
-    "language": "Nangungunang {count} clan ({language}) ayon sa {metric}",
-    "strict": "Nangungunang {count} clan (puro {language}) ayon sa {metric}"
+    "language": "Nangungunang {count} {clans} ayon sa {metric}",
+    "strict": "Nangungunang {count} {clans} (mahigpit) ayon sa {metric}"
   },
   "members": "Mga miyembro",
   "strict-toggle": "Mahigpit",

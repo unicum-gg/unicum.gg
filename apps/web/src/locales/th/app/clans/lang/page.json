@@ -1,6 +1,6 @@
 {
-  "title": "แคลน World of Tanks ภาษา {language} อันดับต้นๆ ({region})",
+  "title": "อันดับสูงสุดของ {clans} ใน World of Tanks ({region})",
   "description": "ตารางอันดับแคลนใน {region} ของ {name} สำหรับแคลนที่ระบุว่า {language} เป็นหนึ่งในภาษาของตน จัดอันดับด้วย WNX",
-  "og-title": "แคลนภาษา {language} อันดับต้นๆ",
+  "og-title": "อันดับสูงสุดของ {clans}",
   "og-subtitle": "กระดานผู้นำ {region}"
 }

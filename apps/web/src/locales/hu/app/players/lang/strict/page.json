@@ -1,6 +1,6 @@
 {
-  "title": "Kizárólag {language} nyelvű World of Tanks játékosok ({region})",
+  "title": "Legjobb {players} a World of Tanks játékban, szigorú ({region})",
   "description": "{name} játékosranglista {region} régióbeli játékosok számára, akiknek a klántörténete alapján kizárólag {language} nyelv használata feltételezhető, WNX alapján rangsorolva.",
-  "og-title": "Kizárólag {language} nyelvű játékosok",
+  "og-title": "Legjobb {players} (szigorú)",
   "og-subtitle": "{region} ranglista"
 }

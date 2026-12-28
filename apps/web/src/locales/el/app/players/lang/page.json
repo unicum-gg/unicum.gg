@@ -1,6 +1,6 @@
 {
-  "title": "Καλύτεροι παίκτες World of Tanks στα {language} ({region})",
+  "title": "Κορυφαίοι {players} στο World of Tanks ({region})",
   "description": "Πίνακας κατάταξης παικτών {name} στην περιοχή {region} για παίκτες των οποίων το συναγόμενο σύνολο γλώσσας από το ιστορικό κλαν περιλαμβάνει τα {language}, με κατάταξη βάσει WNX.",
-  "og-title": "Καλύτεροι παίκτες στα {language}",
+  "og-title": "Κορυφαίοι {players}",
   "og-subtitle": "Πίνακας Κατάταξης {region}"
 }

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Più <accent>{marks}</accent>",
-    "language": "Più <accent>{marks}</accent> tra i giocatori di lingua {language}"
+    "language": "Più <accent>{marks}</accent> tra {players}"
   },
   "intro": {
     "all": "Giocatori della {region} con il maggior numero di cannoni con {marks}, suddivisi per livello, minimo {battles} battaglie.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} giocatori per {marks}",
-    "language": "Top {count} giocatori ({language}) per {marks}",
-    "strict": "Top {count} giocatori (solo {language}) per {marks}"
+    "language": "Migliori {count} {players} per {marks}",
+    "strict": "Migliori {count} {players} rigorosi per {marks}"
   },
   "coverage": {
     "title": "Cosa copre questa classifica",

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "أفضل <accent>اللاعبين</accent>",
-    "language": "أفضل لاعبي <accent>{language}</accent>"
+    "language": "أفضل <accent>{players}</accent>"
   },
   "intro": {
     "all": "قائمة متصدري {region}، مرتبة حسب {metric} طوال الوقت، بحد أدنى 20,000 معركة.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "أفضل {count} من اللاعبين حسب {metric}",
-    "language": "أفضل {count} من اللاعبين ({language}) حسب {metric}",
-    "strict": "أفضل {count} من اللاعبين ({language} فقط) حسب {metric}"
+    "language": "أفضل {count} من {players} حسب {metric}",
+    "strict": "أفضل {count} من {players} (صارم) حسب {metric}"
   },
   "modes": {
     "overall": "بشكل عام"

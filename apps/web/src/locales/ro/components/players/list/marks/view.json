@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Cele mai multe <accent>{marks}</accent>",
-    "language": "Cele mai multe <accent>{marks}</accent> printre jucătorii de limbă {language}"
+    "language": "Cele mai multe <accent>{marks}</accent> printre {players}"
   },
   "intro": {
     "all": "Jucătorii din {region} cu cele mai multe tunuri cu {marks}, împărțiți pe niveluri, minim {battles} bătălii.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} jucători după {marks}",
-    "language": "Top {count} jucători ({language}) după {marks}",
-    "strict": "Top {count} jucători (doar {language}) după {marks}"
+    "language": "Cei mai buni {count} {players} după {marks}",
+    "strict": "Cei mai buni {count} {players} (strict) după {marks}"
   },
   "coverage": {
     "title": "Ce acoperă acest clasament",

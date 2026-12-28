@@ -1,6 +1,6 @@
 {
-  "title": "Clãs de World of Tanks exclusivamente em {language} ({region})",
+  "title": "Melhores {clans} (rigoroso) no World of Tanks ({region})",
   "description": "{name}: classificação de clãs de {region} para clãs que declararam {language} como seu único idioma, classificados por WNX.",
-  "og-title": "Clãs exclusivamente em {language}",
+  "og-title": "Melhores {clans} (rigoroso)",
   "og-subtitle": "Tabela de Classificação {region}"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "Суворо гравці World of Tanks із мовою {language} ({region})",
+  "title": "Найкращі {players} у World of Tanks ({region}), суворий режим",
   "description": "{name}: таблиця лідерів гравців у регіоні {region}, для яких припущена мова історії клану виключно {language}, з рейтингом за WNX.",
-  "og-title": "Суворо гравці з мовою {language}",
+  "og-title": "Найкращі {players}, суворий режим",
   "og-subtitle": "Таблиця лідерів {region}"
 }

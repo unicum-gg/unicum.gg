@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "أكبر عدد من <accent>{marks}</accent>",
-    "language": "أكبر عدد من <accent>{marks}</accent> بين اللاعبين الناطقين باللغة {language}"
+    "language": "الأكثر من حيث <accent>{marks}</accent> بين {players}"
   },
   "intro": {
     "all": "اللاعبون في {region} المالكون لأكبر عدد من المدافع ذات {marks}، مقسّمين حسب المستوى، بحد أدنى يبلغ {battles} من المعارك.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "أفضل {count} من اللاعبين حسب {marks}",
-    "language": "أفضل {count} من اللاعبين ({language}) حسب {marks}",
-    "strict": "أفضل {count} من اللاعبين ({language} فقط) حسب {marks}"
+    "language": "أفضل {count} من {players} حسب {marks}",
+    "strict": "أفضل {count} من {players} (صارم) حسب {marks}"
   },
   "coverage": {
     "title": "ما الذي تغطيه لوحة المتصدرين هذه",

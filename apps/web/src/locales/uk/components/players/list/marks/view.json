@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Найбільше <accent>{marks}</accent>",
-    "language": "Найбільше <accent>{marks}</accent> серед гравців із мовою {language}"
+    "language": "Найбільше <accent>{marks}</accent> серед {players}"
   },
   "intro": {
     "all": "Гравці регіону {region}, які утримують найбільше гармат із {marks} відмітками, з розподілом за рівнями, мінімум {battles} боїв.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Топ-{count} гравців: {marks}",
-    "language": "Топ-{count} гравців ({language}): {marks}",
-    "strict": "Топ-{count} гравців (лише {language}): {marks}"
+    "language": "Найкращі {players} за {marks}, кількість: {count}",
+    "strict": "Найкращі {players} за {marks}, кількість: {count}, суворий режим"
   },
   "coverage": {
     "title": "Що охоплює ця таблиця",

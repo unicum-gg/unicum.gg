@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Най-добри <accent>кланове</accent>",
-    "language": "Най-добри кланове на <accent>{language}</accent>"
+    "language": "Най-добрите <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region} класация на клановете, класирани според среден {metric}, изчислен навсякъде сред проследените членове на всеки клан, минимум 50 членове с поне 100 битки.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Топ {count} клана по {metric}",
-    "language": "Топ {count} клана ({language}) по {metric}",
-    "strict": "Топ {count} клана (само {language}) по {metric}"
+    "language": "Най-добрите {count} {clans} по {metric}",
+    "strict": "Най-добрите {count} {clans} (строг) по {metric}"
   },
   "members": "Членове",
   "strict-toggle": "Стриктен",

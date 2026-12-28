@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Больше всего <accent>{marks}</accent>",
-    "language": "Больше всего <accent>{marks}</accent> среди игроков на языке {language}"
+    "language": "Больше всего <accent>{marks}</accent> среди {players}"
   },
   "intro": {
     "all": "Игроки из региона {region} с наибольшим количеством орудий с {marks}, с разбивкой по уровням, минимум {battles} боёв.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Топ-{count} игроков: {marks}",
-    "language": "Топ-{count} игроков ({language}): {marks}",
-    "strict": "Топ-{count} игроков (только {language}): {marks}"
+    "language": "Топ-{count} {players} по количеству {marks}",
+    "strict": "Топ-{count} {players} по количеству {marks}, строгий рейтинг"
   },
   "coverage": {
     "title": "Что охватывает эта таблица",

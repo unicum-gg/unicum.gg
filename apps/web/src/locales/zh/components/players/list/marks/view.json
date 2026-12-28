@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "最多 <accent>{marks}</accent>",
-    "language": "{language}语言玩家中最多 <accent>{marks}</accent>"
+    "language": "{players}中拥有最多<accent>{marks}</accent>的玩家"
   },
   "intro": {
     "all": "{region}地区拥有最多{marks}炮管的玩家，按等级细分（最低 {battles} 场战斗）。",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "按{marks}排名前{count}的玩家",
-    "language": "按{marks}排名前{count}的玩家（{language}）",
-    "strict": "按{marks}排名前{count}的玩家（仅{language}）"
+    "language": "按{marks}排名的前{count}名{players}",
+    "strict": "按 {marks} 排名的前 {count} 名{players}（严格）"
   },
   "coverage": {
     "title": "此榜单涵盖的内容",

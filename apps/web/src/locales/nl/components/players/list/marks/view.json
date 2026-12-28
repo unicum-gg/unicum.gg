@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Meeste <accent>{marks}</accent>",
-    "language": "Meeste <accent>{marks}</accent> onder spelers met {language} als taal"
+    "language": "Meeste <accent>{marks}</accent> onder {players}"
   },
   "intro": {
     "all": "Spelers uit {region} met de meeste kanonnen met {marks} in bezit, uitgesplitst per niveau, met minimum {battles} gevechten.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} spelers op basis van {marks}",
-    "language": "Top {count} spelers ({language}) op basis van {marks}",
-    "strict": "Top {count} spelers (alleen {language}) op basis van {marks}"
+    "language": "Beste {count} {players} op basis van {marks}",
+    "strict": "Beste {count} {players} (strikt) op basis van {marks}"
   },
   "coverage": {
     "title": "Wat dit klassement omvat",

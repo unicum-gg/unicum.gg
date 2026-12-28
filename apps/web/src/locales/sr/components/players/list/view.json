@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>igrači</accent>",
-    "language": "Најбољи играчи који користе <accent>{language}</accent>"
+    "language": "Najbolji <accent>{players}</accent>"
   },
   "intro": {
     "all": "Ранг-листа за {region}, рангирана према укупном {metric} током целе историје, уз минимум од 20.000 битака.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Топ {count} играча према {metric}",
-    "language": "Топ {count} играча ({language}) према {metric}",
-    "strict": "Топ {count} играча (само {language}) према {metric}"
+    "language": "Najboljih {count} {players} prema {metric}",
+    "strict": "Najboljih {count} {players} (strogo) prema {metric}"
   },
   "modes": {
     "overall": "Ukupno"

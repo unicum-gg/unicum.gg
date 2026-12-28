@@ -1,6 +1,6 @@
 {
-  "title": "Sở hữu nhiều {marks} nhất: người chơi chỉ dùng {language} ({region})",
+  "title": "Có nhiều {marks} nhất: {players} (nghiêm ngặt) ({region})",
   "description": "{name} {region} bảng xếp hạng những người chơi có ngôn ngữ lịch sử Clan được suy đoán chỉ là {language}, sở hữu nhiều pháo đạt {marks} nhất.",
-  "og-title": "Sở hữu nhiều {marks} nhất: chỉ {language}",
+  "og-title": "Có nhiều {marks} nhất trong số {players} (nghiêm ngặt)",
   "og-subtitle": "Bảng xếp hạng {region}"
 }

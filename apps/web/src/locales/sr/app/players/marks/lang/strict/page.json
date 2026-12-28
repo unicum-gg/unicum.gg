@@ -1,6 +1,6 @@
 {
-  "title": "Највише {marks}: strogo {language} играчи ({region})",
+  "title": "Najviše {marks}: {players} (strogo) ({region})",
   "description": "{name} {region} ранг-листа играча чији је изведени језик историје клана strogo {language}, а који имају највише topova са {marks}.",
-  "og-title": "Највише {marks}: strogo {language}",
+  "og-title": "Najviše {marks} među {players} (strogo)",
   "og-subtitle": "Ранг-листа за {region}"
 }

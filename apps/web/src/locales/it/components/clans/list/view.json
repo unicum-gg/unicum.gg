@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>clan</accent>",
-    "language": "Migliori clan di lingua <accent>{language}</accent>"
+    "language": "Migliori <accent>{clans}</accent>"
   },
   "intro": {
     "all": "Classifica per {region}, classificata in base alla media di {metric} attraverso i membri monitorati di ogni clan (minimo 50 membri con almeno 100 battaglie).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} clan per {metric}",
-    "language": "Top {count} clan ({language}) per {metric}",
-    "strict": "Top {count} clan (solo {language}) per {metric}"
+    "language": "Migliori {count} {clans} per {metric}",
+    "strict": "Migliori {count} {clans} rigorosi per {metric}"
   },
   "members": "Membri",
   "strict-toggle": "Severo",

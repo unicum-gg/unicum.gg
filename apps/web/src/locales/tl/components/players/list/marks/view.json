@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Pinakamaraming <accent>{marks}</accent>",
-    "language": "Pinakamaraming <accent>{marks}</accent> sa mga manlalarong {language}"
+    "language": "Pinakamaraming <accent>{marks}</accent> sa mga {players}"
   },
   "intro": {
     "all": "Mga manlalaro sa {region} na may pinakamaraming baril na may {marks}, ayon sa tier, na may pinakamababang {battles}.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Nangungunang {count} manlalaro ayon sa {marks}",
-    "language": "Nangungunang {count} manlalaro ({language}) ayon sa {marks}",
-    "strict": "Nangungunang {count} manlalaro (puro {language}) ayon sa {marks}"
+    "language": "Nangungunang {count} {players} ayon sa {marks}",
+    "strict": "Nangungunang {count} {players} (mahigpit) ayon sa {marks}"
   },
   "coverage": {
     "title": "Ano ang saklaw ng talahanayan ng ranggo na ito",

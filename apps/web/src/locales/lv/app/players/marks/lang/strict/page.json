@@ -1,6 +1,6 @@
 {
-  "title": "Visvairāk {marks}: tikai spēlētāji, kuri runā {language} ({region})",
+  "title": "Visvairāk {marks}: {players} (stingrs) ({region})",
   "description": "{name} {region} līderu saraksts ar spēlētājiem, kuru secinātā klana vēstures valoda ir tikai {language} un kuriem ir visvairāk lielgabalu ar {marks}.",
-  "og-title": "Visvairāk {marks}: tikai {language}",
+  "og-title": "Visvairāk {marks} starp {players} (stingrs)",
   "og-subtitle": "{region} līderu saraksts"
 }

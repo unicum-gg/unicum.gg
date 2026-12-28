@@ -1,6 +1,6 @@
 {
-  "title": "Udelukkende {language}-World of Tanks-spillere ({region})",
+  "title": "Bedste {players} (streng) i World of Tanks ({region})",
   "description": "{name} {region}-spillerrangliste for spillere, hvis udledte klanhistoriske sprog udelukkende er {language}, rangeret efter WNX.",
-  "og-title": "Udelukkende {language}-spillere",
+  "og-title": "Bedste {players} (streng)",
   "og-subtitle": "{region}-rangliste"
 }

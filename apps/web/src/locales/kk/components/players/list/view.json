@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Ең үздік <accent>ойыншылар</accent>",
-    "language": "<accent>{language}</accent> тіліндегі үздік ойыншылар"
+    "language": "Үздік <accent>{players}</accent>"
   },
   "intro": {
     "all": "{region} жетекші таблицасы, барлық уақыттағы {metric} бойынша рейтингтелген, кемінде 20 000 ұрыс.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "{metric} бойынша үздік {count} ойыншы",
-    "language": "{metric} бойынша үздік {count} ойыншы ({language})",
-    "strict": "{metric} бойынша үздік {count} ойыншы (тек {language})"
+    "language": "{metric} бойынша үздік {count} {players}",
+    "strict": "Қатаң, {metric} бойынша үздік {count} {players}"
   },
   "modes": {
     "overall": "Жалпы"

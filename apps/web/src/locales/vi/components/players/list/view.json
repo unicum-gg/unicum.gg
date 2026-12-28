@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>người chơi</accent>",
-    "language": "Những người chơi <accent>{language}</accent> hàng đầu"
+    "language": "<accent>{players}</accent> hàng đầu"
   },
   "intro": {
     "all": "Bảng xếp hạng khu vực {region}, xếp theo {metric} mọi thời đại, tối thiểu 20.000 trận đấu.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} người chơi theo {metric}",
-    "language": "Top {count} người chơi ({language}) theo {metric}",
-    "strict": "Top {count} người chơi (chỉ {language}) theo {metric}"
+    "language": "{count} {players} hàng đầu theo {metric}",
+    "strict": "{count} {players} hàng đầu (nghiêm ngặt) theo {metric}"
   },
   "modes": {
     "overall": "Tổng thể"

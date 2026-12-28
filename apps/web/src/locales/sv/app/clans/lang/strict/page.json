@@ -1,6 +1,6 @@
 {
-  "title": "Klaner i World of Tanks med enbart {language} ({region})",
+  "title": "Bästa {clans} (strikt) i World of Tanks ({region})",
   "description": "{name}: rankning av klaner i {region} som har angett {language} som sitt enda språk, rankade efter WNX.",
-  "og-title": "Klaner med enbart {language}",
+  "og-title": "Bästa {clans} (strikt)",
   "og-subtitle": "Topplista för {region}"
 }

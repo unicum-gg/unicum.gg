@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Najviše <accent>{marks}</accent>",
-    "language": "Najviše <accent>{marks}</accent> među igračima koji govore {language}"
+    "language": "Najviše <accent>{marks}</accent> među {players}"
   },
   "intro": {
     "all": "Igrači iz regije {region} s najviše topova s {marks}, raspoređeni po nivou, uz minimum od {battles} bitaka.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} igrača: {marks}",
-    "language": "Top {count} igrača ({language}): {marks}",
-    "strict": "Top {count} igrača (samo {language}): {marks}"
+    "language": "Najboljih {count} {players} prema {marks}",
+    "strict": "Najboljih {count} {players} (strogo) prema {marks}"
   },
   "coverage": {
     "title": "Šta ova rang-lista obuhvata",

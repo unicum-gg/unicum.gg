@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Le plus de <accent>{marks}</accent>",
-    "language": "Le plus de <accent>{marks}</accent> parmi les joueurs de langue {language}"
+    "language": "Le plus de <accent>{marks}</accent> parmi les {players}"
   },
   "intro": {
     "all": "Joueurs de {region} détenant le plus de canons avec {marks}, répartis par rang, avec un minimum de {battles} batailles.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} des joueurs en {marks}",
-    "language": "Top {count} des joueurs ({language}) en {marks}",
-    "strict": "Top {count} des joueurs (exclusivement {language}) en {marks}"
+    "language": "Les {count} meilleurs {players} selon {marks}",
+    "strict": "Les {count} meilleurs {players} stricts selon {marks}"
   },
   "coverage": {
     "title": "Ce que couvre ce classement",

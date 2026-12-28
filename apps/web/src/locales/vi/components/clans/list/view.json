@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Bang hội hàng đầu <accent>clans</accent>",
-    "language": "Các Clan <accent>{language}</accent> hàng đầu"
+    "language": "<accent>{clans}</accent> hàng đầu"
   },
   "intro": {
     "all": "Bảng xếp hạng {region}, được xếp hạng theo {metric} trung bình trên khắp các thành viên được theo dõi của mỗi Clan (tối thiểu 50 thành viên với ít nhất 100 trận đấu).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} Clan theo {metric}",
-    "language": "Top {count} Clan ({language}) theo {metric}",
-    "strict": "Top {count} Clan (chỉ {language}) theo {metric}"
+    "language": "{count} {clans} hàng đầu theo {metric}",
+    "strict": "{count} {clans} hàng đầu (nghiêm ngặt) theo {metric}"
   },
   "members": "Thành viên",
   "strict-toggle": "Nghiêm ngặt",

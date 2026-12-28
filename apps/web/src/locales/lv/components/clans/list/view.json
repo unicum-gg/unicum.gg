@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>klani</accent>",
-    "language": "Top <accent>{language}</accent> klani"
+    "language": "Labākie <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region} līderu saraksts, ranžēts pēc {metric} vidējā rādītāja visā katra klana izsekoto biedru kopumā (minimums 50 biedri ar vismaz 100 kaujām).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} klani pēc {metric}",
-    "language": "Top {count} klani ({language}) pēc {metric}",
-    "strict": "Top {count} klani (tikai {language}) pēc {metric}"
+    "language": "Labākie {count} {clans} pēc {metric}",
+    "strict": "Labākie {count} {clans} (stingrs) pēc {metric}"
   },
   "members": "Dalībnieki",
   "strict-toggle": "Ierobežots",

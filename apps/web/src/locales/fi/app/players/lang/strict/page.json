@@ -1,6 +1,6 @@
 {
-  "title": "Tiukat {language}-kieliset World of Tanks -pelaajat ({region})",
+  "title": "Parhaat {players} (tiukka) World of Tanksissa ({region})",
   "description": "{name}: alueen {region} pelaajien tulostaulukko pelaajille, joiden päätelty klaanihistorian kieli on yksinomaan {language}, järjestettynä WNX:n mukaan.",
-  "og-title": "Tiukat {language}-kieliset pelaajat",
+  "og-title": "Parhaat {players} (tiukka)",
   "og-subtitle": "{region} Tuloslista"
 }

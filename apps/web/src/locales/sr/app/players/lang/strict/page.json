@@ -1,6 +1,6 @@
 {
-  "title": "Strog {language} World of Tanks igrači ({region})",
+  "title": "Najbolji {players} (strogo) u World of Tanks ({region})",
   "description": "Ранг-листа igrači за {name}, регион {region}, за играче чији је изведено језик историја клана искључиво {language}, рангирање по WNX.",
-  "og-title": "Strog {language} igrači",
+  "og-title": "Najbolji {players} (strogo)",
   "og-subtitle": "Tabela za {region}"
 }

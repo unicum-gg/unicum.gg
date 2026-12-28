@@ -1,6 +1,6 @@
 {
-  "title": "Mejores clanes de World of Tanks en {language} ({region})",
+  "title": "Mejores {clans} en World of Tanks ({region})",
   "description": "Clasificación de clanes por idioma en la región {region}: {name}. Incluye los clanes que declararon {language} como uno de sus idiomas, ordenados por WNX.",
-  "og-title": "Mejores clanes en {language}",
+  "og-title": "Mejores {clans}",
   "og-subtitle": "Tabla clasificatoria de {region}"
 }

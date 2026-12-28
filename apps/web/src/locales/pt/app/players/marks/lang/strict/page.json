@@ -1,6 +1,6 @@
 {
-  "title": "Mais {marks}: jogadores estritamente de {language} ({region})",
+  "title": "Mais {marks}: {players} (rigoroso) ({region})",
   "description": "Classificação de {name} na {region} dos jogadores cujo idioma inferido do histórico do clã é exclusivamente {language}, que mantêm mais canhões com {marks}.",
-  "og-title": "Mais {marks}: estritamente {language}",
+  "og-title": "Mais {marks} entre {players} (rigoroso)",
   "og-subtitle": "Classificação da {region}"
 }

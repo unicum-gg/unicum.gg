@@ -1,6 +1,6 @@
 {
-  "title": "Die meisten {marks}: {language}-sprachige Spieler ({region})",
+  "title": "Die meisten {marks}: {players} ({region})",
   "description": "{name}-Rangliste für {region} der {language}-sprachigen Spieler, die die meisten Geschütze mit {marks} halten, aufgeschlüsselt nach Stufe.",
-  "og-title": "Die meisten {marks} unter Spielern mit {language} als Sprache",
+  "og-title": "Die meisten {marks} unter {players}",
   "og-subtitle": "Rangliste für {region}"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "Clans World of Tanks exclusivement en {language} ({region})",
+  "title": "Meilleurs {clans} stricts dans World of Tanks ({region})",
   "description": "Classement des clans {name} de la région {region} ayant déclaré {language} comme seule langue, classés selon le WNX.",
-  "og-title": "Clans exclusivement en {language}",
+  "og-title": "Meilleurs {clans} stricts",
   "og-subtitle": "Classement {region}"
 }

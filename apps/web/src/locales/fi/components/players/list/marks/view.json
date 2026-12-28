@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Eniten <accent>{marks}</accent>",
-    "language": "Eniten <accent>{marks}</accent> {language}-kielisten pelaajien joukossa"
+    "language": "Eniten <accent>{marks}</accent> {players} joukossa"
   },
   "intro": {
     "all": "{region}-alueen pelaajat, joiden hallussa on eniten {marks}-merkkisiä tykkejä, tasoittain jaoteltuna, vähintään {battles} taistelua.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} pelaajaa: {marks}",
-    "language": "Top {count} pelaajaa ({language}): {marks}",
-    "strict": "Top {count} pelaajaa (vain {language}): {marks}"
+    "language": "Parhaat {count} {players} {marks}-arvon perusteella",
+    "strict": "Parhaat {count} {players} (tiukka), {marks} huomioiden"
   },
   "coverage": {
     "title": "Mitä tämä tulostaulukko kattaa",

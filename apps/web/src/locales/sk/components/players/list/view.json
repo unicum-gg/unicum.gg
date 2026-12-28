@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>hráči</accent>",
-    "language": "Najlepší hráči podľa jazyka <accent>{language}</accent>"
+    "language": "Najlepší <accent>{players}</accent>"
   },
   "intro": {
     "all": "Rebríček regiónu {region} zoradený podľa celkového hodnotenia {metric} (minimálne 20 000 bitiek).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} hráčov podľa {metric}",
-    "language": "Top {count} hráčov ({language}) podľa {metric}",
-    "strict": "Top {count} hráčov (iba {language}) podľa {metric}"
+    "language": "Najlepších {count} {players} podľa {metric}",
+    "strict": "Najlepších {count} {players} (strogo) podľa {metric}"
   },
   "modes": {
     "overall": "Celkovo"

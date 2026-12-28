@@ -1,6 +1,6 @@
 {
-  "title": "{language}プレイヤーの{marks}保有数最多（{region}）",
+  "title": "{marks}が最多の{players}（{region}）",
   "description": "{name}の{region}ランキング。{language}を話すプレイヤーのうち、{marks}の砲を最も多く保有するプレイヤーをTier別に表示します。",
-  "og-title": "{language}のプレイヤーの中で最も多い{marks}",
+  "og-title": "{players}の中で{marks}が最多",
   "og-subtitle": "{region}ランキング"
 }

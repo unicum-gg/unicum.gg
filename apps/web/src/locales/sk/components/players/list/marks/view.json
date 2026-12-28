@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Najviac <accent>{marks}</accent>",
-    "language": "Najviac <accent>{marks}</accent> medzi hráčmi s jazykom {language}"
+    "language": "Najviac <accent>{marks}</accent> medzi {players}"
   },
   "intro": {
     "all": "Hráči z regiónu {region} s najväčším počtom topov so {marks}, rozdelení podľa úrovne, minimum {battles} bitiek.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} hráčov podľa {marks}",
-    "language": "Top {count} hráčov ({language}) podľa {marks}",
-    "strict": "Top {count} hráčov (iba {language}) podľa {marks}"
+    "language": "Najlepších {count} {players} podľa {marks}",
+    "strict": "Najlepších {count} {players} (strogo) podľa {marks}"
   },
   "coverage": {
     "title": "Čo táto lestvica pokrýva",

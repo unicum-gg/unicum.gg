@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Daugiausia <accent>{marks}</accent>",
-    "language": "Daugiausia <accent>{marks}</accent> tarp {language} žaidėjų"
+    "language": "Daugiausia <accent>{marks}</accent> tarp {players}"
   },
   "intro": {
     "all": "{region} žaidėjai, turintys daugiausia pabūklų su {marks}, suskirstyti pagal lygį, mažiausiai {battles} mūšių.",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} žaidėjų pagal {marks}",
-    "language": "Top {count} žaidėjų ({language}) pagal {marks}",
-    "strict": "Top {count} žaidėjų (tik {language}) pagal {marks}"
+    "language": "Geriausi {count} {players} pagal {marks}",
+    "strict": "Geriausi {count} {players} (griežtas) pagal {marks}"
   },
   "coverage": {
     "title": "Ką apima ši lentelė",

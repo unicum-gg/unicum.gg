@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>jucători</accent>",
-    "language": "Cei mai buni jucători <accent>{language}</accent>"
+    "language": "Cei mai buni <accent>{players}</accent>"
   },
   "intro": {
     "all": "Clasamentul pentru {region}, ordonat după {metric} din toate timpurile, cu minimum 20.000 de bătălii.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} jucători după {metric}",
-    "language": "Top {count} jucători ({language}) după {metric}",
-    "strict": "Top {count} jucători (doar {language}) după {metric}"
+    "language": "Cei mai buni {count} {players} după {metric}",
+    "strict": "Cei mai buni {count} {players} (strict) după {metric}"
   },
   "modes": {
     "overall": "General"

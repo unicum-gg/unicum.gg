@@ -1,6 +1,6 @@
 {
-  "title": "Cele mai multe {marks}: strict jucători de limbă {language} ({region})",
+  "title": "Cele mai multe {marks}: {players} (strict) ({region})",
   "description": "Clasamentul {name} din {region} al jucătorilor al căror istoric al clanului dedus este exclusiv în {language}, care dețin cele mai multe tunuri cu {marks}.",
-  "og-title": "Cele mai multe {marks}: strict {language}",
+  "og-title": "Cele mai multe {marks} printre {players} (strict)",
   "og-subtitle": "Clasament din {region}"
 }

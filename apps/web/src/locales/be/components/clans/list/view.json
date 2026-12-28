@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Топ <accent>кланы</accent>",
-    "language": "Топ <accent>{language}</accent> кланаў"
+    "language": "Лепшыя <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region}: табліца лідараў, рэйтынгавая па {metric}, з сярэднім значэннем па ўсім наборы адсочаных удзельнікаў кожнага клана (мінімум 50 удзельнікаў, якія маюць не менш за 100 баёў).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Топ-{count} кланаў па {metric}",
-    "language": "Топ-{count} кланаў ({language}) па {metric}",
-    "strict": "Топ-{count} кланаў (толькі {language}) па {metric}"
+    "language": "Лепшыя {count} {clans} паводле {metric}",
+    "strict": "Лепшыя {count} {clans}, строгі рэйтынг, паводле {metric}"
   },
   "members": "Члены",
   "strict-toggle": "Суровая",

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "ผู้เล่น <accent>ที่ดีที่สุด</accent>",
-    "language": "ผู้เล่น <accent>{language}</accent> ชั้นนำ"
+    "language": "ผู้เล่นอันดับสูงสุด <accent>{players}</accent>"
   },
   "intro": {
     "all": "ตารางอันดับของ {region} จัดอันดับตาม {metric} ตลอดกาล (ขั้นต่ำ 20,000 การรบ)",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "ผู้เล่น {count} อันดับแรก ตาม {metric}",
-    "language": "ผู้เล่น {count} อันดับแรก ({language}) ตาม {metric}",
-    "strict": "ผู้เล่น {count} อันดับแรก (เฉพาะ{language}) ตาม {metric}"
+    "language": "{players} {count} อันดับแรกตาม {metric}",
+    "strict": "{players} {count} อันดับแรก (เข้มงวด) ตาม {metric}"
   },
   "modes": {
     "overall": "โดยรวม"

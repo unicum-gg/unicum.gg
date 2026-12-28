@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "En çok <accent>{marks}</accent>",
-    "language": "{language} oyuncular arasında en çok <accent>{marks}</accent>"
+    "language": "En çok <accent>{marks}</accent> alan {players} arasında"
   },
   "intro": {
     "all": "{region} oyuncular arasında, {marks} olan en fazla topa sahip olanlar, seviyeye göre ayrılmıştır (minimum {battles} savaş).",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "{marks} sayısına göre en iyi {count} oyuncu",
-    "language": "{marks} sayısına göre en iyi {count} oyuncu ({language})",
-    "strict": "{marks} sayısına göre en iyi {count} oyuncu (yalnızca {language})"
+    "language": "{marks} ölçütüne göre en iyi {count} {players}",
+    "strict": "{marks} ölçütüne göre en iyi {count} {players} (katı)"
   },
   "coverage": {
     "title": "Bu tablonun kapsadığı şeyler",

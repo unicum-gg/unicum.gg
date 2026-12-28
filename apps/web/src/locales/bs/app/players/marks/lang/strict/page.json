@@ -1,6 +1,6 @@
 {
-  "title": "Najviše {marks}: strogo igrači koji govore {language} ({region})",
+  "title": "Najviše {marks}: {players} (strogo) ({region})",
   "description": "{name} ljestvica za regiju {region} igrača čiji jezik zaključен na osnovu historije klana isključivo glasi {language}, a koji posjeduju najviše topova s {marks}.",
-  "og-title": "Najviše {marks}: strogo {language}",
+  "og-title": "Najviše {marks} među {players} (strogo)",
   "og-subtitle": "Ljestvica za regiju {region}"
 }

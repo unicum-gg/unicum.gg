@@ -1,6 +1,6 @@
 {
-  "title": "{language}語のWorld of Tanksプレイヤー上位（{region}地域）",
+  "title": "World of Tanksの{region}における上位{players}",
   "description": "推定クラン履歴の言語に{language}語を含むプレイヤーの、{name} {region}プレイヤーランキング。WNX順です。",
-  "og-title": "{language}語プレイヤー上位",
+  "og-title": "上位{players}",
   "og-subtitle": "{region}ランキング"
 }

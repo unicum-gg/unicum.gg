@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Топ <accent>гульцы</accent>",
-    "language": "Лепшыя гульцы на <accent>{language}</accent>"
+    "language": "Лепшыя <accent>{players}</accent>"
   },
   "intro": {
     "all": "Табліца лідараў рэгіёна {region}, упарадкаваная паводле {metric} за ўвесь час, мінімум 20 000 баёў.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Топ-{count} гульцоў па {metric}",
-    "language": "Топ-{count} гульцоў ({language}) па {metric}",
-    "strict": "Топ-{count} гульцоў (толькі {language}) па {metric}"
+    "language": "Лепшыя {count} {players} паводле {metric}",
+    "strict": "Лепшыя {count} {players}, строгі рэйтынг, паводле {metric}"
   },
   "modes": {
     "overall": "У цэлым"

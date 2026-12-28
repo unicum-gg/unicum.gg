@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>žaidėjai</accent>",
-    "language": "Geriausi <accent>{language}</accent> žaidėjai"
+    "language": "Geriausi <accent>{players}</accent>"
   },
   "intro": {
     "all": "{region} lyderių lentelė, surikiuota pagal visų laikų {metric} (mažiausiai 20 000 mūšių).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} žaidėjų pagal {metric}",
-    "language": "Top {count} žaidėjų ({language}) pagal {metric}",
-    "strict": "Top {count} žaidėjų (tik {language}) pagal {metric}"
+    "language": "Geriausi {count} {players} pagal {metric}",
+    "strict": "Geriausi {count} {players} (griežtas) pagal {metric}"
   },
   "modes": {
     "overall": "Bendrai"

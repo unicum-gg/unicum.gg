@@ -1,6 +1,6 @@
 {
-  "title": "Больше всего {marks}: игроки на языке {language} ({region})",
+  "title": "Больше всего {marks}: {players} ({region})",
   "description": "Таблица лидеров {region} от {name} среди игроков на языке {language}, владеющих наибольшим количеством орудий с {marks}, с разбивкой по уровням.",
-  "og-title": "Больше всего {marks} среди игроков, использующих язык {language}",
+  "og-title": "Больше всего {marks} среди {players}",
   "og-subtitle": "Таблица лидеров {region}"
 }

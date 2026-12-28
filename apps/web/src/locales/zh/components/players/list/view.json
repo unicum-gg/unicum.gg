@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "顶尖<accent>玩家</accent>",
-    "language": "<accent>{language}</accent>顶尖玩家"
+    "language": "顶尖<accent>{players}</accent>"
   },
   "intro": {
     "all": "{region}排行榜，按历史{metric}排名（最低20,000场战斗）。",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "按{metric}排名前{count}的玩家",
-    "language": "按{metric}排名前{count}的玩家（{language}）",
-    "strict": "按{metric}排名前{count}的玩家（仅{language}）"
+    "language": "按{metric}排名的前{count}名{players}",
+    "strict": "按{metric}排名的前{count}名{players}（严格）"
   },
   "modes": {
     "overall": "总体"

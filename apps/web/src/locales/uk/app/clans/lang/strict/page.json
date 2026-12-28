@@ -1,6 +1,6 @@
 {
-  "title": "Клани World of Tanks лише мовою {language}, регіон {region}",
+  "title": "Найкращі {clans} у World of Tanks ({region}), суворий режим",
   "description": "{name} {region}: таблиця лідерів кланів, де мови заявлені лише як {language}, рейтинговий показник: WNX.",
-  "og-title": "Клани лише мовою {language}",
+  "og-title": "Найкращі {clans}, суворий режим",
   "og-subtitle": "Таблиця лідерів {region}"
 }

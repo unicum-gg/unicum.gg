@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Топ <accent>гравці</accent>",
-    "language": "Найкращі гравці з мовою <accent>{language}</accent>"
+    "language": "Найкращі <accent>{players}</accent>"
   },
   "intro": {
     "all": "Таблиця лідерів регіону {region}, упорядкована за {metric} за весь час, мінімум 20 000 боїв.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Топ-{count} гравців за {metric}",
-    "language": "Топ-{count} гравців ({language}) за {metric}",
-    "strict": "Топ-{count} гравців (лише {language}) за {metric}"
+    "language": "Найкращі {players} за {metric}, кількість: {count}",
+    "strict": "Найкращі {players} за {metric}, кількість: {count}, суворий режим"
   },
   "modes": {
     "overall": "Всього"

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "กลุ่มที่ดีที่สุด <accent>กองทัพ</accent>",
-    "language": "แคลนชั้นนำสำหรับภาษา <accent>{language}</accent>"
+    "language": "แคลนอันดับสูงสุด <accent>{clans}</accent>"
   },
   "intro": {
     "all": "ตารางอันดับของ{region} จัดอันดับตาม{metric} ที่เฉลี่ยทั่วสมาชิกที่ติดตามแล้วของแต่ละแคลน (สมาชิกขั้นต่ำ 50 คนที่มีการรบอย่างน้อย 100 ครั้ง)",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "แคลน {count} อันดับแรก ตาม {metric}",
-    "language": "แคลน {count} อันดับแรก ({language}) ตาม {metric}",
-    "strict": "แคลน {count} อันดับแรก (เฉพาะ{language}) ตาม {metric}"
+    "language": "{clans} {count} อันดับแรกตาม {metric}",
+    "strict": "{clans} {count} อันดับแรก (เข้มงวด) ตาม {metric}"
   },
   "members": "สมาชิก",
   "strict-toggle": "เข้มงวด",

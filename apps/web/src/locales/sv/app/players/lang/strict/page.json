@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks-spelare med enbart {language} som språk ({region})",
+  "title": "Bästa {players} (strikt) i World of Tanks ({region})",
   "description": "{name}: topplista över {region}-spelare vars språk, baserat på klanhistoriken, bedöms vara enbart {language}, rankade efter WNX.",
-  "og-title": "Spelare med enbart {language} som språk",
+  "og-title": "Bästa {players} (strikt)",
   "og-subtitle": "{region} topplista"
 }

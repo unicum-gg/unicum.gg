@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "शीर्ष <accent>क्लान्स</accent>",
-    "language": "शीर्ष <accent>{language}</accent> क्लान"
+    "language": "शीर्ष <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region} लीडरबोर्ड, प्रत्येक क्लान के ट्रैक किए गए सदस्यों के भर में {metric} के औसत के आधार पर रैंक्ड, न्यूनतम 50 सदस्य, जिनके पास कम से कम 100 युद्ध हैं।",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "{metric} के अनुसार शीर्ष {count} क्लान",
-    "language": "{metric} के अनुसार शीर्ष {count} क्लान ({language})",
-    "strict": "{metric} के अनुसार शीर्ष {count} क्लान (केवल {language})"
+    "language": "{metric} के आधार पर शीर्ष {count} {clans}",
+    "strict": "{metric} के आधार पर शीर्ष {count} {clans} (सख्त)"
   },
   "members": "सदस्य",
   "strict-toggle": "कठोर",

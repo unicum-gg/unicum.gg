@@ -1,6 +1,6 @@
 {
-  "title": "Най-добрите кланове на World of Tanks на език {language} ({region})",
+  "title": "Най-добрите {clans} в World of Tanks ({region})",
   "description": "Класация на клановете в {region} на {name}, за кланове, посочили {language} като един от езиците си, подредени по WNX.",
-  "og-title": "Най-добрите кланове на {language}",
+  "og-title": "Най-добрите {clans}",
   "og-subtitle": "{region} класация"
 }

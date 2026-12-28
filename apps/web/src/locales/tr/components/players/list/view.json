@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "En iyi <accent>oyuncular</accent>",
-    "language": "<accent>{language}</accent> oyuncuları arasındaki en iyiler"
+    "language": "En iyi <accent>{players}</accent>"
   },
   "intro": {
     "all": "Tüm zamanlardaki {metric} değerine göre sıralanan {region} liderlik tablosu, minimum 20.000 savaş.",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "{metric} değerine göre en iyi {count} oyuncu",
-    "language": "{metric} değerine göre en iyi {count} oyuncu ({language})",
-    "strict": "{metric} değerine göre en iyi {count} oyuncu (yalnızca {language})"
+    "language": "{metric} ölçütüne göre en iyi {count} {players}",
+    "strict": "{metric} ölçütüne göre en iyi {count} {players} (katı)"
   },
   "modes": {
     "overall": "Genel"

@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Кландар <accent>жоғары</accent>",
-    "language": "Ең жақсы <accent>{language}</accent> кландар"
+    "language": "Үздік <accent>{clans}</accent>"
   },
   "intro": {
     "all": "{region} жетекші таблицасы, әр кланның бақыланатын мүшелері бойынша орташа есептелген {metric} көрсеткіші негізінде рейтингтік ретпен (ең аз 50 мүше, әрқайсысында кемінде 100 ұрыс бар).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "{metric} бойынша үздік {count} клан",
-    "language": "{metric} бойынша үздік {count} клан ({language})",
-    "strict": "{metric} бойынша үздік {count} клан (тек {language})"
+    "language": "{metric} бойынша үздік {count} {clans}",
+    "strict": "Қатаң, {metric} бойынша үздік {count} {clans}"
   },
   "members": "Мүшелері",
   "strict-toggle": "Қатаң",

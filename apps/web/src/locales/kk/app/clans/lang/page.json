@@ -1,6 +1,6 @@
 {
-  "title": "Үздік {language} World of Tanks кландары ({region})",
+  "title": "{region} аймағындағы World of Tanks ойынының үздік {clans}",
   "description": "{language} тілін тілдерінің бірі ретінде жариялаған кландарға арналған {name} {region} клан жетекші таблицасы, WNX бойынша рейтингтік.",
-  "og-title": "Үздік {language} кландары",
+  "og-title": "Үздік {clans}",
   "og-subtitle": "{region} кландарының рейтингі"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "Klany World of Tanks používající výhradně jazyk {language} ({region})",
+  "title": "Nejlepší {clans} ve World of Tanks ({region}), přísný žebříček",
   "description": "Žebříček klanů {name} pro region {region} určený klanům, které uvedly, že používají výhradně jazyk {language}, řazený podle WNX.",
-  "og-title": "Klany používající výhradně jazyk {language}",
+  "og-title": "Nejlepší {clans}, přísný žebříček",
   "og-subtitle": "Žebříček {region}"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "Parhaat {language}-kieliset World of Tanks -klaanit alueella {region}",
+  "title": "Parhaat {clans} World of Tanksissa ({region})",
   "description": "{name} {region} -klaanitulostaulukko klaaneille, jotka ovat ilmoittaneet {language}n yhdeksi kielistään, rankattuna WNX:n mukaan.",
-  "og-title": "Parhaat {language}-klaanit",
+  "og-title": "Parhaat {clans}",
   "og-subtitle": "{region} Tuloslista"
 }
