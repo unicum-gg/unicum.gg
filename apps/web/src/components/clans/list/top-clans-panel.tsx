@@ -60,7 +60,12 @@ export function TopClansPanel({
   initialMetric: RatingMetric;
   /** The heading template's key in `components/clans/list/view`, and the
    * language's display name that fills it. */
-  title: { key: "board.all" | "board.language" | "board.strict"; language?: string };
+  title: {
+    key: "board.all" | "board.language" | "board.strict";
+    language?: string;
+    /** "French players", the board's subject (`languagePeople`). */
+    people?: string;
+  };
   language: string | null;
   strict: boolean;
   /** The lifetime pool's language counts, from the page. */
@@ -147,6 +152,7 @@ export function TopClansPanel({
             template={t(title.key, {
               count: numberFormat(locale).format(rows.length),
               language: title.language ?? "",
+              clans: title.people ?? "",
             })}
             values={{
               metric: (

@@ -11,6 +11,11 @@ import {
 import { LeaderboardTabs } from "@/components/leaderboard-tabs";
 import { Interpolate } from "@/components/interpolate";
 import { getTranslation } from "@/lib/translations.server";
+import {
+  LANGUAGE_PEOPLE_NAMESPACE,
+  LanguagePeople,
+  languagePeople,
+} from "@/lib/language-people";
 import { TopPlayersIntro } from "@/components/players/list/top-players-intro";
 import { TopPlayersPanel } from "@/components/players/list/top-players-panel";
 import {
@@ -75,7 +80,10 @@ export async function PlayersLandingView({
   // The landing consumes its own public API through the SDK: the lifetime
   // by-language boards (rows carry their inferred languages) + the language
   // populations for the chips.
-  const { t } = await getTranslation("components/players/list/view", locale);
+  const [{ t }, { t: tPeople }] = await Promise.all([
+    getTranslation("components/players/list/view", locale),
+    getTranslation(LANGUAGE_PEOPLE_NAMESPACE, locale),
+  ]);
   const api = unicum.region(region).players;
   // A caller that names a page has a `/page/[n]` route serving every page this
   // board offers, so the server cuts the page and ships a hundred rows instead
@@ -112,6 +120,9 @@ export async function PlayersLandingView({
   assertPageInRange(page, pagedRows, PAGINATION.SIZE.LEADERBOARD);
   const stats = languageStats.results;
   const langName = language ? languageDisplayName(language, locale) : null;
+  const people = language
+    ? languagePeople(tPeople, LanguagePeople.Players, language, locale)
+    : null;
   const langCountry = language ? languageToCountryCode(language, region) : null;
 
   return (
@@ -148,7 +159,10 @@ export async function PlayersLandingView({
           <h1 className="font-heading text-4xl font-bold tracking-tight md:text-5xl">
             {language ? (
               <Interpolate
-                template={t("heading.language", { language: langName ?? "" })}
+                template={t("heading.language", {
+                  language: langName ?? "",
+                  players: people ?? "",
+                })}
                 wrap={{
                   accent: (text) => (
                     <span className="text-brand">{text}</span>
@@ -194,6 +208,7 @@ export async function PlayersLandingView({
         title={{
           key: language ? (strict ? "board.strict" : "board.language") : "board.all",
           language: langName ?? undefined,
+          people: people ?? undefined,
         }}
         language={language}
         strict={strict}

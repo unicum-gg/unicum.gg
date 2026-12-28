@@ -108,7 +108,10 @@ export function MyPositionRow({
   const notice = player
     ? undefined
     : language
-      ? t("not-on-language-board", { language: languageDisplayName(language, locale) })
+      ? t("not-on-language-board", {
+          language: languageDisplayName(language, locale),
+          min: format.format(minBattles),
+        })
       : period !== StrongholdPeriod.Overall
         ? t("unranked-window", { min: format.format(minBattles), tier: toRoman(tier) })
         : t("untracked");

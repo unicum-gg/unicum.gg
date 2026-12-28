@@ -6,6 +6,11 @@ import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { Region, REGION_LABEL } from "@unicum.gg/wargaming";
 import { languageDisplayName } from "@/lib/language-name";
+import {
+  LANGUAGE_PEOPLE_NAMESPACE,
+  LanguagePeople,
+  languagePeople,
+} from "@/lib/language-people";
 import { withDictionaries } from "@/components/dictionaries";
 
 export async function generateMetadata({
@@ -15,20 +20,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, language } = await params;
   const name = languageDisplayName(language, locale);
+  const { t: tPeople } = await getTranslation(LANGUAGE_PEOPLE_NAMESPACE, locale);
+  const people = languagePeople(tPeople, LanguagePeople.Players, language, locale);
   const label = REGION_LABEL[Region.EU];
   const { t } = await getTranslation("app/players/marks/lang/page", locale);
   const { t: tGame } = await getTranslation("game/vocabulary", locale);
   const marks = tGame("marks.3");
   return constructMetadata({
     locale,
-    title: t("title", { language: name, region: label, marks }),
+    title: t("title", { language: name, players: people, region: label, marks }),
     description: t("description", {
       name: APP.NAME,
       region: label,
       language: name,
       marks,
     }),
-    ogTitle: t("og-title", { language: name, marks }),
+    ogTitle: t("og-title", { language: name, players: people, marks }),
     ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.PLAYERS_MARKS_BY_LANGUAGE(Region.EU, language),
   });

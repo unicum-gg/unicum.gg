@@ -1,6 +1,6 @@
 {
-  "title": "Most {marks}: {language} players ({region})",
+  "title": "Most {marks}: {players} ({region})",
   "description": "{name} {region} leaderboard of the {language}-speaking players holding the most guns at {marks}, broken down by tier.",
-  "og-title": "Most {marks} among {language} players",
+  "og-title": "Most {marks} among {players}",
   "og-subtitle": "{region} leaderboard"
 }

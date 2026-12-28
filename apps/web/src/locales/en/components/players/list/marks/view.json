@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Most <accent>{marks}</accent>",
-    "language": "Most <accent>{marks}</accent> among {language} players"
+    "language": "Most <accent>{marks}</accent> among {players}"
   },
   "intro": {
     "all": "{region} players with the most guns at {marks}, broken down by tier (minimum {battles} battles).",
@@ -10,8 +10,8 @@
   },
   "board": {
     "all": "Top {count} players by {marks}",
-    "language": "Top {count} {language} players by {marks}",
-    "strict": "Top {count} strictly {language} players by {marks}"
+    "language": "Top {count} {players} by {marks}",
+    "strict": "Top {count} {players} (strict) by {marks}"
   },
   "coverage": {
     "title": "What this board covers",

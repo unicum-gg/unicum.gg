@@ -23,6 +23,11 @@ import {
 } from "@unicum.gg/wargaming";
 import { Interpolate } from "@/components/interpolate";
 import { getTranslation } from "@/lib/translations.server";
+import {
+  LANGUAGE_PEOPLE_NAMESPACE,
+  LanguagePeople,
+  languagePeople,
+} from "@/lib/language-people";
 import { languageDisplayName } from "@/lib/language-name";
 
 const LIMIT = 100;
@@ -48,7 +53,10 @@ export async function ClansLandingView({
   locale: string;
   strict?: boolean;
 }) {
-  const { t } = await getTranslation("components/clans/list/view", locale);
+  const [{ t }, { t: tPeople }] = await Promise.all([
+    getTranslation("components/clans/list/view", locale),
+    getTranslation(LANGUAGE_PEOPLE_NAMESPACE, locale),
+  ]);
   // The landing consumes its own public API through the SDK (see the players
   // landing for the same pattern).
   const api = unicum.region(region).clans;
@@ -69,6 +77,9 @@ export async function ClansLandingView({
   const results = top.results as unknown as TopClanByLanguageResult[];
   const stats = languageStats.results;
   const langName = language ? languageDisplayName(language, locale) : null;
+  const people = language
+    ? languagePeople(tPeople, LanguagePeople.Clans, language, locale)
+    : null;
   const langCountry = language ? languageToCountryCode(language, region) : null;
   const variant = language ? (strict ? "strict" : "language") : "all";
 
@@ -97,7 +108,10 @@ export async function ClansLandingView({
           <h1 className="font-heading text-4xl font-bold tracking-tight md:text-5xl">
             {language ? (
               <Interpolate
-                template={t("heading.language", { language: langName ?? "" })}
+                template={t("heading.language", {
+                  language: langName ?? "",
+                  clans: people ?? "",
+                })}
                 wrap={{
                   accent: (text) => (
                     <span className="text-brand">{text}</span>
@@ -146,7 +160,11 @@ export async function ClansLandingView({
           region={region}
           initial={results}
           initialMetric={DEFAULT_RATING_METRIC}
-          title={{ key: `board.${variant}`, language: langName ?? undefined }}
+          title={{
+            key: `board.${variant}`,
+            language: langName ?? undefined,
+            people: people ?? undefined,
+          }}
           language={language}
           strict={strict}
           languageStats={stats}

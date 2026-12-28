@@ -24,6 +24,11 @@ import {
 import Image from "next/image";
 import { buildSafe, unicum } from "@/services/sdk";
 import { getTranslation } from "@/lib/translations.server";
+import {
+  LANGUAGE_PEOPLE_NAMESPACE,
+  LanguagePeople,
+  languagePeople,
+} from "@/lib/language-people";
 import { languageDisplayName } from "@/lib/language-name";
 import { languageToCountryCode } from "@unicum.gg/shared";
 import { Region, REGION_EMOJI, REGION_LABEL } from "@unicum.gg/wargaming";
@@ -78,9 +83,10 @@ export async function MarksLandingView({
   // language, so the heading composes them from the catalogue rather than
   // spelling them out: a string that is mostly a catalogued name has one right
   // answer and is right in all thirty-six languages by construction.
-  const [{ t }, { t: tGame }] = await Promise.all([
+  const [{ t }, { t: tGame }, { t: tPeople }] = await Promise.all([
     getTranslation("components/players/list/marks/view", locale),
     getTranslation("game/vocabulary", locale),
+    getTranslation(LANGUAGE_PEOPLE_NAMESPACE, locale),
   ]);
   const marks = tGame("marks.3");
   const marksName = tGame("marks.name");
@@ -103,6 +109,9 @@ export async function MarksLandingView({
     ? languages.find((l) => l.code === language)
     : null;
   const langName = language ? languageDisplayName(language, locale) : null;
+  const people = language
+    ? languagePeople(tPeople, LanguagePeople.Players, language, locale)
+    : null;
   const langCountry = language ? languageToCountryCode(language, region) : null;
 
   return (
@@ -141,6 +150,7 @@ export async function MarksLandingView({
               template={t(language ? "heading.language" : "heading.plain", {
                 marks,
                 language: langName ?? "",
+                players: people ?? "",
               })}
               wrap={{
                 accent: (text) => <span className="text-brand">{text}</span>,
@@ -173,6 +183,7 @@ export async function MarksLandingView({
               {
                 count: num.format(rows.length),
                 language: langName ?? "",
+                players: people ?? "",
                 marks,
               },
             )}

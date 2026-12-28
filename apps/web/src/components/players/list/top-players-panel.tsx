@@ -107,7 +107,12 @@ export function TopPlayersPanel({
    */
   total?: number;
   /** The heading template's key in `components/players/list/view`, and what fills it. */
-  title: { key: "board.all" | "board.language" | "board.strict"; language?: string };
+  title: {
+    key: "board.all" | "board.language" | "board.strict";
+    language?: string;
+    /** "French players", the board's subject (`languagePeople`). */
+    people?: string;
+  };
   /** The language this landing is filtered to, null for the whole region. */
   language: string | null;
   strict: boolean;
@@ -235,6 +240,7 @@ export function TopPlayersPanel({
             template={t(title.key, {
               count: numberFormat(locale).format(count),
               language: title.language ?? "",
+              players: title.people ?? "",
             })}
             values={{
               metric: (

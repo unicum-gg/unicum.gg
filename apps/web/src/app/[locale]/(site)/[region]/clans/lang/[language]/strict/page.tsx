@@ -8,6 +8,11 @@ import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { isRegion, Region, REGION_LABEL } from "@unicum.gg/wargaming";
 import { languageDisplayName } from "@/lib/language-name";
+import {
+  LANGUAGE_PEOPLE_NAMESPACE,
+  LanguagePeople,
+  languagePeople,
+} from "@/lib/language-people";
 import { withDictionaries } from "@/components/dictionaries";
 
 export async function generateMetadata({
@@ -18,17 +23,19 @@ export async function generateMetadata({
   const { locale, region, language } = await params;
   if (!isRegion(region)) return {};
   const name = languageDisplayName(language, locale);
+  const { t: tPeople } = await getTranslation(LANGUAGE_PEOPLE_NAMESPACE, locale);
+  const people = languagePeople(tPeople, LanguagePeople.Clans, language, locale);
   const label = REGION_LABEL[region];
   const { t } = await getTranslation("app/clans/lang/strict/page", locale);
   return constructMetadata({
     locale,
-    title: t("title", { language: name, region: label }),
+    title: t("title", { language: name, clans: people, region: label }),
     description: t("description", {
       name: APP.NAME,
       region: label,
       language: name,
     }),
-    ogTitle: t("og-title", { language: name }),
+    ogTitle: t("og-title", { language: name, clans: people }),
     ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.CLANS_BY_LANGUAGE(region, language, true),
   });

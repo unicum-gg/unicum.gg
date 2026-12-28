@@ -1,7 +1,7 @@
 {
   "heading": {
     "plain": "Top <accent>players</accent>",
-    "language": "Top <accent>{language}</accent> players"
+    "language": "Top <accent>{players}</accent>"
   },
   "intro": {
     "all": "{region} leaderboard, ranked by all-time {metric} (minimum 20,000 battles).",
@@ -20,8 +20,8 @@
   },
   "board": {
     "all": "Top {count} players by {metric}",
-    "language": "Top {count} {language} players by {metric}",
-    "strict": "Top {count} strictly {language} players by {metric}"
+    "language": "Top {count} {players} by {metric}",
+    "strict": "Top {count} {players} (strict) by {metric}"
   },
   "modes": {
     "overall": "Overall"

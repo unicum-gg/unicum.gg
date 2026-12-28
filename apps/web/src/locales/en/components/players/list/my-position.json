@@ -2,5 +2,5 @@
   "untracked": "We have not read your account yet. Open your profile once and your place will show here.",
   "unranked": "Not ranked yet: {battles} of the {min} battles the board asks for",
   "unranked-window": "Not on this board yet: it ranks players with {min} battles at tier {tier} and above over this window.",
-  "not-on-language-board": "You are not on this board: it ranks the strongest players we infer to speak {language}, from the clans they have played in."
+  "not-on-language-board": "You are not on this board: it ranks the players with {min} battles or more we infer to speak {language}, from the clans they have played in."
 }
