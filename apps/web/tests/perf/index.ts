@@ -15,9 +15,9 @@ import { after } from "node:test";
 
 import { closeDbPools } from "@unicum.gg/core/db";
 
-import { queryBudgetTests } from "./queries";
+import { criticalPathTests } from "./critical-path";
 
-queryBudgetTests();
+criticalPathTests();
 
 // The pool holds the process open otherwise, and a suite that never exits reads
 // as a hung test rather than a passing one. In `after` rather than a `finally`

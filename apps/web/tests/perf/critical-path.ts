@@ -8,8 +8,17 @@ import { tallyQueries } from "@unicum.gg/core/db/query-tally";
 import { loadPlayerInitialData } from "@unicum.gg/core/players/initial-data";
 import { Region } from "@unicum.gg/wargaming";
 
+import {
+  describeNet,
+  measureLatency,
+  net,
+  type Latency,
+} from "../utils/latency";
+import { LATENCY } from "../utils/measure";
+
 /**
- * How many SQL statements each loader on the critical path may issue.
+ * What each loader on the critical path costs: how many statements it issues,
+ * and how long it takes once the round trips are taken out of that time.
  *
  * **This is the half a duration cannot measure.** A statement count does not
  * move with the machine, the network, the cache or the database's load: the
@@ -24,10 +33,43 @@ import { Region } from "@unicum.gg/wargaming";
  * fast enough to pass) and is the difference between 100ms and a second on a
  * saturated host.
  *
+ * **The duration is measured NET of the network**, which is what lets it be
+ * asserted at all. The connection is probed at the start of the run and the
+ * median round trip is multiplied by the statements the tally counted, so a
+ * machine 32ms from the database and one on the same host report the same
+ * figure for the same code. Without that subtraction a timing here is mostly a
+ * reading of where the test is sitting: `scripts/bench-budgets.ts` says as
+ * much, and it is why nothing doing more than two sequential reads can show
+ * under the 100ms target in that bench.
+ *
  * Each ceiling is a debt with its amount written down, never a permission.
  * Lower one whenever a change earns it. Raising one is allowed exactly when the
- * extra statements buy something the commit explains.
+ * extra cost buys something the commit explains.
  */
+
+/**
+ * What each path may cost in NET milliseconds, with what it measured beside it.
+ *
+ * Half again the measurement rather than the measurement itself, which is the
+ * one place a ceiling here is deliberately loose: subtracting the round trips
+ * removes the geography but not the garbage collector or whatever else the
+ * machine is doing, so a net duration still has a few percent of swing where a
+ * statement count has none. The figure to read is the measurement in the
+ * comment; the ceiling is only there to catch a change that doubles it.
+ *
+ * Measured 2026-12-28 from a developer's machine, 35.8ms from the database.
+ * `LATENCY.INSTANT` is the project's target and two of the three already clear
+ * it, which is the thing this table is here to keep true.
+ */
+const NET_BUDGET_MS = {
+  // 79ms, under the 100ms target. One query with its CTEs since `1d7a6e4db`.
+  player: 120,
+  // 260ms, the only one of the three over the target, and therefore the only
+  // algorithmic debt the critical path currently carries.
+  battles: 400,
+  // 91ms, under the target, reading a stored roster.
+  members: 140,
+} as const;
 
 /** Who the cases are measured on: an account and a clan this database holds. */
 const PLAYER = process.env.TEST_PLAYER ?? "Straik";
@@ -42,11 +84,19 @@ const REGION = (process.env.TEST_REGION ?? "eu") as Region;
  * and it hangs rather than failing. Measured here: the first version of this
  * file sat for over 400 seconds printing nothing at all.
  */
-export function queryBudgetTests(): void {
+export function criticalPathTests(): void {
   let accountId: number | null = null;
   let clanId: number | null = null;
+  let latency: Latency | null = null;
 
   before(async () => {
+    // Probed once per run, before anything else: every net figure below is
+    // this number times the statements that case issued.
+    latency = await measureLatency();
+    console.log(
+      `  round trip to the database: ${latency.medianMs.toFixed(1)}ms median of ${latency.samplesMs.length}`,
+    );
+
     // Resolved outside every tally: finding the account is the profile's own
     // first read and is counted in its case below, so paying for it again here
     // would double-count it everywhere.
@@ -68,12 +118,16 @@ export function queryBudgetTests(): void {
   });
 
   test("Statements: player initial data is ONE query", async () => {
+    const start = performance.now();
     const { tally } = await tallyQueries(() =>
       loadPlayerInitialData(REGION, { nickname: PLAYER }),
     );
-    console.log(
-      `  player initial data: ${tally.statements.length} statement(s)`,
+    const timing = net(
+      performance.now() - start,
+      tally.statements.length,
+      latency as Latency,
     );
+    console.log(describeNet("player initial data", timing));
     // One, because `1d7a6e4db` folded the whole profile into a single query
     // with its CTEs. It was several reads in series before, each paying its own
     // round trip, and that is the property this guards: a second statement here
@@ -83,14 +137,29 @@ export function queryBudgetTests(): void {
       1,
       `the profile's initial read issued ${tally.statements.length} statements instead of one. Each extra one is a round trip on the busiest endpoint of the site.`,
     );
+    assert.ok(
+      timing.netMs <= NET_BUDGET_MS.player,
+      `player initial data cost ${timing.netMs}ms net, over its ceiling of ${NET_BUDGET_MS.player}ms. That is time spent computing, with the ${timing.statements} round trip(s) already subtracted, so it is the code rather than the distance to the database.`,
+    );
+    if (timing.netMs > LATENCY.INSTANT) {
+      console.log(
+        `      ${timing.netMs - LATENCY.INSTANT}ms over the ${LATENCY.INSTANT}ms target`,
+      );
+    }
   });
 
   test("Statements: recent battles does not read per battle", async () => {
     assert.ok(accountId, "subject not resolved");
+    const start = performance.now();
     const { tally } = await tallyQueries(() =>
       recentBattlesOf(REGION, accountId as number),
     );
-    console.log(`  recent battles: ${tally.statements.length} statement(s)`);
+    const timing = net(
+      performance.now() - start,
+      tally.statements.length,
+      latency as Latency,
+    );
+    console.log(describeNet("recent battles", timing));
     // One, measured 2026-12-28: the rows and their participants come back
     // together. Set on the measurement rather than above it, because a ceiling
     // with invisible headroom guards nothing: a read per battle is the shape
@@ -100,14 +169,29 @@ export function queryBudgetTests(): void {
       tally.statements.length <= 1,
       `recent battles issued ${tally.statements.length} statements where one was measured. Anything more is a read per battle rather than one for the set.`,
     );
+    assert.ok(
+      timing.netMs <= NET_BUDGET_MS.battles,
+      `recent battles cost ${timing.netMs}ms net, over its ceiling of ${NET_BUDGET_MS.battles}ms. That is time spent computing, with the ${timing.statements} round trip(s) already subtracted, so it is the code rather than the distance to the database.`,
+    );
+    if (timing.netMs > LATENCY.INSTANT) {
+      console.log(
+        `      ${timing.netMs - LATENCY.INSTANT}ms over the ${LATENCY.INSTANT}ms target`,
+      );
+    }
   });
 
   test("Statements: clan members does not read per member", async () => {
     assert.ok(clanId, "subject not resolved");
+    const start = performance.now();
     const { tally } = await tallyQueries(() =>
       getClanMembersCached(REGION, clanId as number),
     );
-    console.log(`  clan members: ${tally.statements.length} statement(s)`);
+    const timing = net(
+      performance.now() - start,
+      tally.statements.length,
+      latency as Latency,
+    );
+    console.log(describeNet("clan members", timing));
     // One, measured 2026-12-28, on the path a reader takes: the roster is
     // stored, so this is the single read of it. A cold roster goes to
     // Wargaming and is a different question, which `before` keeps out of here
@@ -116,5 +200,14 @@ export function queryBudgetTests(): void {
       tally.statements.length <= 1,
       `clan members issued ${tally.statements.length} statements where one was measured. Anything more is a read per member, on the roster behind the slowest page on the site.`,
     );
+    assert.ok(
+      timing.netMs <= NET_BUDGET_MS.members,
+      `clan members cost ${timing.netMs}ms net, over its ceiling of ${NET_BUDGET_MS.members}ms. That is time spent computing, with the ${timing.statements} round trip(s) already subtracted, so it is the code rather than the distance to the database.`,
+    );
+    if (timing.netMs > LATENCY.INSTANT) {
+      console.log(
+        `      ${timing.netMs - LATENCY.INSTANT}ms over the ${LATENCY.INSTANT}ms target`,
+      );
+    }
   });
 }
