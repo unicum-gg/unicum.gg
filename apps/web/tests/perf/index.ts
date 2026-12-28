@@ -14,14 +14,28 @@
 import { after } from "node:test";
 
 import { closeDbPools } from "@unicum.gg/core/db";
+import { closeRedis } from "@unicum.gg/core/redis";
 
 import { criticalPathTests } from "./critical-path";
 
 criticalPathTests();
 
-// The pool holds the process open otherwise, and a suite that never exits reads
-// as a hung test rather than a passing one. In `after` rather than a `finally`
-// on a promise, so the runner closes it once every case has had its turn.
+/**
+ * Hand the process back once every case has had its turn.
+ *
+ * **Both halves are needed, and only one of them was here.** A Postgres pool
+ * holds the event loop open, which this already drained; so does an idle Redis
+ * connection, which it did not, and the loaders under test reach Redis through
+ * their own caches. The suite therefore printed all three results, passed all
+ * three assertions, and then sat there: measured on 2026-12-28, one run was
+ * still alive **two hours and forty minutes** after its last line, and a second
+ * was found beside it from an earlier session. A suite that never exits reads
+ * as a hung test rather than a passing one, and cannot run in CI at all.
+ *
+ * In `after` rather than a `finally` on a promise, so nothing is closed while a
+ * later case still needs it.
+ */
 after(async () => {
   await closeDbPools().catch(() => {});
+  await closeRedis().catch(() => {});
 });

@@ -30,6 +30,16 @@ export function installShutdownHandler() {
     } catch (err) {
       console.error("[shutdown] failed to drain db pools:", err);
     }
+    // Last, since a queued LiveSync publish should go out before its connection
+    // does. Nothing depended on this while the platform killed the container
+    // anyway; it is here so a process that is meant to EXIT can.
+    try {
+      const { closeRedis } = await import("@unicum.gg/core/redis");
+      await closeRedis();
+      console.log("[shutdown] redis connections closed");
+    } catch (err) {
+      console.error("[shutdown] failed to close redis:", err);
+    }
   };
 
   process.once("SIGTERM", () => void shutdown("SIGTERM"));

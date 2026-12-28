@@ -135,3 +135,33 @@ export function getRedisPubSub(): RedisPubSub | null {
   globalThis.__redisPubSub = { publisher, subscriber };
   return globalThis.__redisPubSub;
 }
+
+/**
+ * Close every Redis connection this process opened, so it can exit.
+ *
+ * **It exists because a connection with nothing to do still holds the event
+ * loop open.** Nothing needed that in production, where the container is killed
+ * and the sockets go with it, so `cron/shutdown` drained the Postgres pools and
+ * left these; `tests/perf` is what made it visible, sitting for over two hours
+ * after its last assertion had passed, with every figure printed and the
+ * process alive. A suite that never ends reads as a hung test rather than a
+ * passing one, and cannot run in CI at all.
+ *
+ * `quit()` rather than `disconnect()`: it lets the commands already queued
+ * finish, which matters for the publisher (a LiveSync notification in flight)
+ * and costs nothing for the rest. It is awaited per connection and a failure is
+ * swallowed, since a Redis that is already gone must not keep the process alive
+ * any more than one that is still answering. The globals are reset to
+ * `undefined` rather than null, so a later call opens a fresh connection
+ * instead of reading "no Redis configured".
+ */
+export async function closeRedis(): Promise<void> {
+  const open: Redis[] = [];
+  if (globalThis.__redisClient) open.push(globalThis.__redisClient);
+  if (globalThis.__redisPubSub) {
+    open.push(globalThis.__redisPubSub.publisher, globalThis.__redisPubSub.subscriber);
+  }
+  globalThis.__redisClient = undefined;
+  globalThis.__redisPubSub = undefined;
+  await Promise.all(open.map((client) => client.quit().catch(() => {})));
+}
