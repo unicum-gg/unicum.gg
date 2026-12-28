@@ -29,10 +29,13 @@ import test, { before } from "node:test";
  * compiles on demand and optimises nothing, so the absolute milliseconds are
  * inflated and are NOT production's. What survives is the ratio and the
  * direction: a page spending more inside React than on all of its data is the
- * same shape on any build, and a change that doubles it shows here. The
- * standalone build would be truer and cannot serve a page on this machine
- * (every path answers 308 on its own address, cause unestablished), which is
- * why this had gone unmeasured.
+ * same shape on any build, and a change that doubles it shows here.
+ *
+ * The standalone build is truer and CAN be measured against: the 308 that kept
+ * it out of reach was a launch mistake, not a bug (see AGENTS.md, "The
+ * standalone build DOES serve pages"). Point `TEST_BASE_URL` at one to read
+ * production-shaped figures; the budgets below are the dev server's and would
+ * all pass with room to spare.
  */
 
 const PAGES = [
