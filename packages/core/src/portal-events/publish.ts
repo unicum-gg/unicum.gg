@@ -16,6 +16,7 @@ import {
   eventHash,
 } from "./discord";
 import { DISCORD_REGIONS, readOpenPortalEventGroups, type PortalEventGroup } from "./group";
+import { findUnrecordedCard, findUnrecordedEvent, firstSeen } from "./orphans";
 
 /** Discord's scheduled event status for one already running. */
 export const EVENT_ACTIVE = 2;
@@ -111,6 +112,14 @@ async function syncEvent(
       log.push(`create event: ${body.name}\n  ${body.scheduled_start_time} → ${body.scheduled_end_time}\n  ${body.description.replaceAll("\n", "\n  ")}`);
       return unchanged;
     }
+    // Made by a tick stopped before it could record it: taken over, and
+    // rewritten on the next tick since its hash is not stored.
+    const orphan = await findUnrecordedEvent(guild!, body.name, firstSeen(group.rows));
+    if (orphan) {
+      await updateRows(group, { discordEventId: orphan });
+      log.push(`took over unrecorded event ${orphan}: ${body.name}`);
+      return { eventId: orphan, rewritten: false };
+    }
     const created = await botFetch<{ id: string }>(`/guilds/${guild}/scheduled-events`, {
       method: "POST",
       body: JSON.stringify(eventBody(group, now, { image: await bannerImage(group.lead.banner) })),
@@ -201,6 +210,15 @@ async function syncCard(
   });
   if (dry) {
     log.push(describeAnnouncement(card));
+    return;
+  }
+  // Posted by a tick stopped before it could record it: taken over and
+  // brought up to date rather than posted a second time.
+  const orphan = await findUnrecordedCard(channel, card.embeds[0].title ?? "", firstSeen(group.rows));
+  if (orphan) {
+    await updateRows(group, { discordMessageId: orphan });
+    await editAnnouncement(channel, orphan, card);
+    log.push(`took over unrecorded card ${orphan}: ${group.lead.title}`);
     return;
   }
   const messageId = await postAnnouncement(channel, card);

@@ -21,6 +21,7 @@ import {
 } from "./discord";
 import { bannerImage, EVENT_ACTIVE } from "./publish";
 import { sameEntry, titleKey } from "./article-slug";
+import { findUnrecordedEvent, firstSeen } from "./orphans";
 
 /**
  * The monthly articles' entries as Discord scheduled events, all-day.
@@ -269,6 +270,12 @@ export async function publishMonthlyEvents({ dry = false }: { dry?: boolean } = 
         continue;
       }
       if (!existing) {
+        const orphan = await findUnrecordedEvent(guild!, body.name, firstSeen(group.rows));
+        if (orphan) {
+          await updateRows(group, { discordEventId: orphan });
+          log.push(`took over unrecorded monthly event ${orphan}: ${body.name}`);
+          continue;
+        }
         const created = await botFetch<{ id: string }>(`/guilds/${guild}/scheduled-events`, {
           method: "POST",
           body: JSON.stringify(eventBody(group, now, { image: await bannerImage(group.lead.image) })),
