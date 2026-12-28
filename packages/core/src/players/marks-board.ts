@@ -294,8 +294,8 @@ async function loadMarksBoardMeta(region: Region): Promise<MarksBoardMeta> {
  * Counted over the very population the board ranks (the same three predicates),
  * so a chip saying 240 and a board showing 240 rows agree by construction. That
  * is why this does not reuse `getPlayerLanguageStats`: that one counts over
- * `*_player_ratings`, a different and much narrower pool (ten thousand battles
- * and a place in a metric's top ten thousand), and its numbers would be
+ * `*_player_ratings`, a different pool (ten thousand battles, which marking
+ * guns does not require), and its numbers would be
  * describing a set this board never shows.
  */
 async function loadMarksLanguageStats(

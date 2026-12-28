@@ -116,9 +116,9 @@ async function resolveClanLanguages(
  * Three chained sources, because neither of the first two covers a real roster
  * on its own, and because the answer has to be the one the site already gives.
  *
- * `player_ratings` holds the inference precomputed hourly, but only for the top
- * pool (10,000 battles and a place in a metric's top ten thousand), so most
- * accounts in a random skirmish room are not in it. Their answer is the SAME
+ * `player_ratings` holds the inference precomputed hourly, but only for the
+ * accounts with 10,000 battles, so many accounts in a random skirmish room are
+ * not in it. Their answer is the SAME
  * inference run on the spot over their stored clan history, through the very
  * function the player page renders from, not the current clan's declared set:
  * that set is a snapshot with no duration weighting, and an "international"

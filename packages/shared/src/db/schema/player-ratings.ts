@@ -9,13 +9,12 @@ import {
 } from "drizzle-orm/pg-core";
 import { Region } from "@unicum.gg/wargaming";
 
-// Materialized language-inferred ratings for the top players of a region, one
-// row per account (only accounts with at least one inferred language, since
-// this table is read exclusively by the by-language board). Recomputed hourly
-// by the top-players cron: it pays the ~5s two-phase inference (top candidates
-// per metric x clan-history language scoring) once in the background so the
-// by-language board is a cheap indexed read (filter on `languages`, order by
-// the metric column) instead of re-running the CTE per (language, metric).
+// Materialized language board of a region: every account with the lifetime
+// board's battle floor and at least one language, one row each (the table is
+// read exclusively with a language filter). Rebuilt hourly by the top-players
+// cron from `*_player_languages`, so the by-language board is a cheap indexed
+// read (filter on `languages`, order by the metric column) instead of joining
+// the players to their languages per (language, metric).
 export function makePlayerRatingsTable(region: string) {
   return pgTable(
     `${region}_player_ratings`,
@@ -46,6 +45,9 @@ export function makePlayerRatingsTable(region: string) {
       // `$lang = ANY(languages)` (= `languages @> ARRAY[$lang]`) containment.
       index(`${region}_player_ratings_languages_idx`)
         .using("gin", t.languages),
+      // The board's freshness is the newest row: a pass rewrites only the
+      // rows that changed.
+      index(`${region}_player_ratings_computed_at_idx`).on(t.computedAt),
     ],
   );
 }

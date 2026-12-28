@@ -127,11 +127,10 @@ async function getTopPlayersGlobal(
 
 /**
  * Region-scoped top players, optionally filtered by inferred language. With a
- * language filter this reads the materialized `player_ratings` table (refreshed
- * hourly by the top-players cron, which runs the top-candidates x clan-history
- * language inference once in the background), so the board is a cheap indexed
- * read on the GIN `languages` index instead of the ~5s two-phase CTE per
- * request. `strict` requires the inferred set to be exactly {language}. Without
+ * language filter this reads the materialized `player_ratings` table (every
+ * account with the battle floor and a language, rebuilt hourly by the
+ * top-players cron from `*_player_languages`), so the board is an indexed read
+ * on the GIN `languages` index. `strict` requires the inferred set to be exactly {language}. Without
  * a language it ranks straight off the players table (already indexed + cheap).
  */
 export async function getTopPlayersByLanguage(
@@ -207,11 +206,14 @@ export async function getTopPlayersByLanguage(
       LIMIT ${depth}
     ) t
   `)) as unknown as Array<{ n: number }>;
-  // One cron pass rewrites the whole table in one transaction, so every row
-  // carries the same stamp.
+  // A pass only rewrites the rows that changed, so the board is as fresh as
+  // the newest of them (one step down the computed_at index).
+  const [stamp] = (await db.execute(sql`
+    SELECT max(computed_at) AS at FROM ${table}
+  `)) as unknown as Array<{ at: Date | string | null }>;
   return {
     results,
-    computedAt: rows[0] ? new Date(rows[0].computed_at) : null,
+    computedAt: stamp?.at ? new Date(stamp.at) : null,
     total: counted[0]?.n ?? results.length,
   };
 }

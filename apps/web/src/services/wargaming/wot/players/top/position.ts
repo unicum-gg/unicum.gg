@@ -185,9 +185,10 @@ function languageScope(language: string | null, strict: boolean) {
 
 /**
  * The lifetime board narrowed to a language, read off `*_player_ratings`
- * exactly as `getTopPlayersByLanguage` reads it. That table is the hourly
- * candidate pool (~16,000 accounts on EU), so counting it is cheap and needs no
- * cache, and an account outside it is not on the board at any depth.
+ * exactly as `getTopPlayersByLanguage` reads it. That table holds every
+ * account with the board's battle floor and a language, rebuilt hourly, and an
+ * account outside it is not on the board at any depth. The count runs on the
+ * GIN language index, so it is the language's own population that is read.
  */
 async function getLanguagePosition(
   region: Region,

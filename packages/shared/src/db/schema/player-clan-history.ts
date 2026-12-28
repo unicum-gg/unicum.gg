@@ -1,5 +1,6 @@
 import {
   bigint,
+  index,
   jsonb,
   pgTable,
   serial,
@@ -23,6 +24,8 @@ export function makePlayerClanHistoryTable(region: string) {
       uniqueIndex(`${region}_player_clan_history_account_id_idx`).on(
         t.accountId,
       ),
+      // What the hourly language pass reads the new histories by.
+      index(`${region}_player_clan_history_fetched_at_idx`).on(t.fetchedAt),
     ],
   );
 }

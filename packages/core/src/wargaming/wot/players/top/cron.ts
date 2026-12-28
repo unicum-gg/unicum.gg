@@ -9,6 +9,7 @@ import {
 } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
 import { recomputeMarksLanguages } from "@unicum.gg/core/players/mark-languages";
+import { refreshPlayerLanguages } from "@unicum.gg/core/languages/player-languages";
 import { recomputeClanlessPlayers } from "@unicum.gg/core/recruitment/clanless-pool";
 import { seedIfEmpty } from "@unicum.gg/core/recruitment/seed";
 import { db } from "@unicum.gg/core/db";
@@ -65,8 +66,11 @@ async function runInitialIfEmpty(): Promise<void> {
       if (hasRatings.length === 0) {
         console.log(`[top-players cron] ${region} ratings empty, seeding`);
         try {
-          const n = await recomputePlayerRatings(region);
-          console.log(`[top-players cron] ${region}/ratings seeded: ${n} rows`);
+          await refreshLanguages(region);
+          const sync = await recomputePlayerRatings(region);
+          console.log(
+            `[top-players cron] ${region}/ratings seeded: ${sync?.changed ?? 0} rows`,
+          );
         } catch (err) {
           console.error(
             `[top-players cron] ${region}/ratings seed failed:`,
@@ -149,6 +153,20 @@ export async function recomputeTopPlayersPeriod(
   return counts;
 }
 
+async function refreshLanguages(region: Region): Promise<void> {
+  try {
+    const start = Date.now();
+    const pass = await refreshPlayerLanguages(region);
+    console.log(
+      `[top-players cron] ${region}/languages (${pass.full ? "full" : "incremental"}): ${
+        pass.written
+      } written, ${pass.dropped} dropped in ${Date.now() - start}ms`,
+    );
+  } catch (err) {
+    console.error(`[top-players cron] ${region}/languages failed:`, err);
+  }
+}
+
 async function refreshRegion(region: Region): Promise<void> {
   for (const period of PERIODS) {
     try {
@@ -163,13 +181,22 @@ async function refreshRegion(region: Region): Promise<void> {
       console.error(`[top-players cron] ${region}/${period} failed:`, err);
     }
   }
-  // Materialize the language-inferred ratings so the by-language board reads a
-  // cheap indexed table instead of re-running the ~5s inference per request.
+  // Every account's languages first, which the lifetime board below is built
+  // from: the histories rewritten since the last tick, or everything once a
+  // day. A failure is logged and the board is rebuilt from the languages as
+  // they stood, which is the previous hour's answer rather than none.
+  await refreshLanguages(region);
+  // Materialize the lifetime language board so it reads a cheap indexed table
+  // instead of joining a million players to their languages per request.
   try {
     const start = Date.now();
-    const n = await recomputePlayerRatings(region);
+    const sync = await recomputePlayerRatings(region);
     console.log(
-      `[top-players cron] ${region}/ratings: ${n} rows in ${Date.now() - start}ms`,
+      sync
+        ? `[top-players cron] ${region}/ratings (${sync.full ? "full" : "incremental"}): ${
+            sync.changed
+          } changed, ${sync.dropped} dropped in ${Date.now() - start}ms`
+        : `[top-players cron] ${region}/ratings: languages not filled yet, kept`,
     );
   } catch (err) {
     console.error(`[top-players cron] ${region}/ratings failed:`, err);
@@ -188,9 +215,8 @@ async function refreshRegion(region: Region): Promise<void> {
     console.error(`[top-players cron] ${region}/period-ratings failed:`, err);
   }
   // The same inference for the Marks of Excellence board, which the table above
-  // cannot serve: it only holds accounts with ten thousand battles that place in
-  // a metric's top ten thousand, and three-marking half a garage obliges a
-  // player to be neither. It rides this tick rather than a cron of its own
+  // cannot serve: it only holds accounts with ten thousand battles, and
+  // three-marking half a garage does not oblige a player to have them. It rides this tick rather than a cron of its own
   // because it answers the same question about the same accounts, from the same
   // clan history, and two leases would learn it twice.
   try {

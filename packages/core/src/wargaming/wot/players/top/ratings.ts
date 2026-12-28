@@ -1,126 +1,164 @@
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import {
-  type PlayerRatingsTable,
   clansByRegion,
+  playerLanguagesByRegion,
+  playerLanguagesState,
   playerRatingsByRegion,
   playersByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { type Region } from "@unicum.gg/wargaming";
-import { languageInferenceCtes } from "./language-inference";
+import { PLAYER_LANGUAGES_MIN_BATTLES } from "@unicum.gg/core/languages/player-languages";
 
-// Candidate pool per metric, unioned across all five so a player who ranks in
-// wn7 but not wnx is still present for the wn7 board. Mirrors CANDIDATE_OVERSHOOT
-// in the by-language service.
-const CANDIDATE_OVERSHOOT = 10000;
-// Minimum battles to enter the pool (matches MIN_BATTLES in the by-language
-// service). Below this WNX is statistical noise.
-const MIN_BATTLES = 10000;
-// Postgres caps a statement at 65535 bind params; ~9 cols/row stays well under.
-const INSERT_CHUNK = 2000;
-
-type MaterializedRow = {
-  account_id: string | number;
-  nickname: string;
-  battles: number;
-  winrate: number | null;
-  wn7: number | null;
-  wn8: number | null;
-  wnx: number | null;
-  pr: number | null;
-  wtr: number | null;
-  languages: string[] | null;
-  clan_tag: string | null;
-  clan_color: string | null;
-};
-
-type InsertValue = PlayerRatingsTable["$inferInsert"];
+// Minimum battles to be ranked (matches LIFETIME_BOARD_MIN_BATTLES, which the
+// board and its intro quote). Below this WNX is statistical noise. The
+// languages table keeps exactly this population, so the two are one constant.
+const MIN_BATTLES = PLAYER_LANGUAGES_MIN_BATTLES;
 
 /**
- * Recompute the materialized language-inferred player ratings for a region and
- * replace the region's `player_ratings` table. This pays the expensive
- * two-phase work once per hour in the background: pull the top candidates by
- * each metric (indexed), then infer each candidate's languages from their clan
- * history (time-weighted stint scoring), so the by-language board can serve a
- * cheap indexed read. Inference logic mirrors exactly `getTopPlayersByLanguage`
- * and `inferPlayerLanguages`; only accounts with at least one inferred language
- * are stored (the table is read solely with a language filter).
+ * A full sync reads every eligible account (about 20 seconds on EU) and is the
+ * only one that removes the rows of accounts that left the pool, so it runs
+ * once a night, and at any hour once it is two days late.
  */
-export async function recomputePlayerRatings(region: Region): Promise<number> {
+const FULL_SYNC_EVERY_MS = 24 * 60 * 60 * 1000;
+const FULL_SYNC_OVERDUE_MS = 2 * FULL_SYNC_EVERY_MS;
+const FULL_SYNC_HOURS_UTC = { from: 2, to: 5 };
+/** Read back past the last sync, for a write that committed just behind it. */
+const SYNC_OVERLAP_MS = 10 * 60 * 1000;
+
+export type PlayerRatingsSync = { full: boolean; changed: number; dropped: number };
+
+/**
+ * Bring the region's `player_ratings` in line with every account holding the
+ * board's battle floor and at least one language, with the figures the
+ * by-language board ranks by, so that board stays one indexed read per
+ * (language, metric).
+ *
+ * It used to be cut from the union of the region's top 10,000 per metric,
+ * because the languages were inferred here and inferring a million clan
+ * histories an hour was out of the question. That made the language boards
+ * neither complete nor consistent: a French player 23,000th on EU was absent
+ * from a board of 454, while players with a lower WNX sat on the WNX board for
+ * having entered the pool through their WN8 or their WTR. The languages now
+ * come precomputed from `*_player_languages`, so the pool is simply everybody.
+ *
+ * Everybody is 895,000 rows on EU, and rewriting them took 70 seconds an hour
+ * to change the twenty thousand the hour actually moved. So the hourly sync
+ * reads only the accounts written since the last one (`last_seen_at`, bumped
+ * by every write of a player row) and the ones whose languages moved, and
+ * upserts a row only where something differs. A nightly full sync catches what
+ * that misses: a renamed clan tag, an account that left the pool or lost its
+ * last language. `computed_at` dates each row's last change, and the board
+ * reads its freshness as the newest of them.
+ */
+export async function recomputePlayerRatings(
+  region: Region,
+  now: Date = new Date(),
+): Promise<PlayerRatingsSync | null> {
   const players = playersByRegion[region];
   const clans = clansByRegion[region];
+  const languages = playerLanguagesByRegion[region];
   const table = playerRatingsByRegion[region];
 
-  // One top-N per metric rather than a single pass ranking all five with
-  // window functions, which reads the table once but sorts the 880k eligible EU
-  // rows five times and spills each sort to disk: measured 4.3s against 1.4s
-  // for three of these, each a heap top-N that never sorts more than it keeps.
-  const candFor = (col: string) =>
-    sql`(
-      SELECT p.account_id, p.nickname, p.clan_id, p.battles, p.winrate,
-        p."wn7" AS wn7, p."wn8" AS wn8, p."wnx" AS wnx,
-        p."pr" AS pr, p."wtr" AS wtr
-      FROM ${players} p
-      WHERE p.${sql.raw(`"${col}"`)} IS NOT NULL
-        AND p.battles >= ${MIN_BATTLES}
-        AND p.soft_deleted_at IS NULL
-      ORDER BY p.${sql.raw(`"${col}"`)} DESC
-      LIMIT ${CANDIDATE_OVERSHOOT}
-    )`;
+  const [state] = await db
+    .select({
+      fullPassAt: playerLanguagesState.fullPassAt,
+      ratingsSyncedAt: playerLanguagesState.ratingsSyncedAt,
+    })
+    .from(playerLanguagesState)
+    .where(eq(playerLanguagesState.region, region));
+  // Until the languages table has been filled once, it holds only the accounts
+  // the first pass has reached, and syncing against it would empty the boards
+  // for the half hour that pass takes. Keep what the board holds.
+  if (!state?.fullPassAt) return null;
 
-  // JIT off (matches the by-language service): the compile overhead dwarfs the
-  // single execution's runtime for this shape. SET LOCAL needs a transaction.
-  const rows = (await db.transaction(async (tx) => {
-    await tx.execute(sql`SET LOCAL jit = off`);
-    return tx.execute(sql`
-      WITH cands AS (
-        SELECT DISTINCT ON (account_id)
-          account_id, nickname, clan_id, battles, winrate, wn7, wn8, wnx, pr, wtr
-        FROM (
-          ${candFor("wnx")}
-          UNION ALL
-          ${candFor("wn8")}
-          UNION ALL
-          ${candFor("wn7")}
-          UNION ALL
-          ${candFor("pr")}
-          UNION ALL
-          ${candFor("wtr")}
-        ) u
-      ),
-      ${languageInferenceCtes(region, sql`SELECT account_id FROM cands`)}
-      SELECT c.account_id, c.nickname, c.battles, c.winrate, c.wn7, c.wn8, c.wnx,
-        c.pr, c.wtr, l.languages,
-        cl.tag AS clan_tag, cl.color AS clan_color
-      FROM cands c
-      INNER JOIN langs l USING (account_id)
-      LEFT JOIN ${clans} cl ON cl.id = c.clan_id
-    `);
-  })) as unknown as MaterializedRow[];
+  const synced = state.ratingsSyncedAt;
+  const age = synced ? now.getTime() - synced.getTime() : Infinity;
+  const hour = now.getUTCHours();
+  const full =
+    synced == null ||
+    state.fullPassAt > synced ||
+    age > FULL_SYNC_OVERDUE_MS ||
+    (age > FULL_SYNC_EVERY_MS &&
+      hour >= FULL_SYNC_HOURS_UTC.from &&
+      hour < FULL_SYNC_HOURS_UTC.to);
+  const since = synced
+    ? new Date(synced.getTime() - SYNC_OVERLAP_MS).toISOString()
+    : null;
+  // The accounts worth reading again, each branch on its own index.
+  const scope =
+    full || since == null
+      ? sql``
+      : sql`AND l.account_id IN (
+          SELECT account_id FROM ${players} WHERE last_seen_at >= ${since}::timestamptz
+          UNION
+          SELECT account_id FROM ${languages} WHERE computed_at >= ${since}::timestamptz
+        )`;
 
-  const values: InsertValue[] = rows
-    .filter((r) => (r.languages?.length ?? 0) > 0)
-    .map((r) => ({
-      accountId: Number(r.account_id),
-      nickname: r.nickname,
-      battles: r.battles,
-      winrate: r.winrate,
-      wn7: r.wn7,
-      wn8: r.wn8,
-      wnx: r.wnx,
-      pr: r.pr,
-      wtr: r.wtr,
-      languages: r.languages ?? [],
-      clanTag: r.clan_tag,
-      clanColor: r.clan_color,
-    }));
+  const [result] = (await db.transaction(async (tx) => {
+    const dropped = full
+      ? ((await tx.execute(sql`
+          WITH gone AS (
+            DELETE FROM ${table} r
+            WHERE NOT EXISTS (
+              SELECT 1
+              FROM ${languages} l
+              INNER JOIN ${players} p ON p.account_id = l.account_id
+              WHERE l.account_id = r.account_id
+                AND p.battles >= ${MIN_BATTLES}
+                AND p.soft_deleted_at IS NULL
+            )
+            RETURNING 1
+          )
+          SELECT count(*)::int AS n FROM gone
+        `)) as unknown as Array<{ n: number }>)[0]?.n ?? 0
+      : 0;
+    const written = (await tx.execute(sql`
+      WITH written AS (
+        INSERT INTO ${table} AS r (
+          account_id, nickname, battles, winrate, wn7, wn8, wnx, pr, wtr,
+          languages, clan_tag, clan_color, computed_at
+        )
+        SELECT p.account_id, p.nickname, p.battles, p.winrate,
+          p."wn7", p."wn8", p."wnx", p."pr", p."wtr",
+          l.languages, cl.tag, cl.color, now()
+        FROM ${languages} l
+        INNER JOIN ${players} p ON p.account_id = l.account_id
+        LEFT JOIN ${clans} cl ON cl.id = p.clan_id
+        WHERE p.battles >= ${MIN_BATTLES}
+          AND p.soft_deleted_at IS NULL
+          ${scope}
+        ON CONFLICT (account_id) DO UPDATE SET
+          nickname = EXCLUDED.nickname,
+          battles = EXCLUDED.battles,
+          winrate = EXCLUDED.winrate,
+          wn7 = EXCLUDED.wn7,
+          wn8 = EXCLUDED.wn8,
+          wnx = EXCLUDED.wnx,
+          pr = EXCLUDED.pr,
+          wtr = EXCLUDED.wtr,
+          languages = EXCLUDED.languages,
+          clan_tag = EXCLUDED.clan_tag,
+          clan_color = EXCLUDED.clan_color,
+          computed_at = EXCLUDED.computed_at
+        WHERE (r.nickname, r.battles, r.winrate, r.wn7, r.wn8, r.wnx, r.pr,
+            r.wtr, r.languages, r.clan_tag, r.clan_color)
+          IS DISTINCT FROM (EXCLUDED.nickname, EXCLUDED.battles,
+            EXCLUDED.winrate, EXCLUDED.wn7, EXCLUDED.wn8, EXCLUDED.wnx,
+            EXCLUDED.pr, EXCLUDED.wtr, EXCLUDED.languages, EXCLUDED.clan_tag,
+            EXCLUDED.clan_color)
+        RETURNING 1
+      )
+      SELECT count(*)::int AS n FROM written
+    `)) as unknown as Array<{ n: number }>;
+    // Stamped with the time the sync STARTED reading, so a write landing
+    // during it is read again next time rather than skipped.
+    await tx
+      .update(playerLanguagesState)
+      .set({ ratingsSyncedAt: now, updatedAt: new Date() })
+      .where(eq(playerLanguagesState.region, region));
+    return [{ changed: written[0]?.n ?? 0, dropped }];
+  })) as Array<{ changed: number; dropped: number }>;
 
-  await db.transaction(async (tx) => {
-    await tx.delete(table);
-    for (let i = 0; i < values.length; i += INSERT_CHUNK) {
-      await tx.insert(table).values(values.slice(i, i + INSERT_CHUNK));
-    }
-  });
-
-  return values.length;
+  return { full, changed: result.changed, dropped: result.dropped };
 }
