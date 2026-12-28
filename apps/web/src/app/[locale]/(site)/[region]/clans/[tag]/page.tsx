@@ -49,8 +49,9 @@ const INT_FORMAT = { maximumFractionDigits: 0 } as const;
 
 // The page consumes its own public API through the SDK: the overview (profile +
 // aggregate ratings) plus the per-section endpoints the client refetches on
-// LiveSync. Next memoizes identical fetches within one render pass, so
-// generateMetadata and the page body share the overview request. The overview
+// LiveSync. Identical calls are executed once per render pass (the loopback's
+// own `cache()`, see `services/sdk/loopback`), so generateMetadata and the page
+// body share the overview request. The overview
 // endpoint owns the cold-cache path (resolve tag on WG + fetch live).
 async function loadOverview(region: Region, tag: string) {
   try {

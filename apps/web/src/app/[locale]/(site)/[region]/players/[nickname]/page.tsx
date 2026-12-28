@@ -69,7 +69,8 @@ const GOOGLE_MAX_IDLE_MS = 365 * 24 * 60 * 60 * 1000;
 // `GET /{region}/players/{nickname}` the client refetches on LiveSync. The
 // endpoint owns the stale-while-revalidate flow (cached data immediately; a cold
 // cache resolves the account on WG, fetches live and records a snapshot). Next
-// memoizes identical fetches within one render pass, so generateMetadata and the
+// executes identical calls once per render pass (see `services/sdk/loopback`),
+// so generateMetadata and the
 // page body share a single request.
 type LockedAccount = { locked: true; nickname: string };
 

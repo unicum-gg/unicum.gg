@@ -20,7 +20,8 @@ import { buildSafe, unicum } from "@/services/sdk";
 
 // The page consumes its own public API through the SDK: one composite
 // `GET /{region}/tanks/{slug}/detail` payload carries everything the layout and
-// its tabs render. Next memoizes identical fetches within one render pass, so
+// its tabs render. Identical calls run once per render pass (see
+// `services/sdk/loopback`), so
 // the layout, the page and generateMetadata share a single request.
 export async function loadTankDetail(region: Region, slug: string) {
   try {

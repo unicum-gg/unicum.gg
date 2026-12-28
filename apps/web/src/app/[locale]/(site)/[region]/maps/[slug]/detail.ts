@@ -17,7 +17,7 @@ import type { TankVideoCardData } from "@/components/tanks/detail/videos/card";
 import { EMPTY_MAP_RATING_SUMMARY } from "@/components/maps/detail/community/empty";
 import { buildSafe, unicum } from "@/services/sdk";
 
-// The page consumes its own public API through the SDK. Next memoizes identical
+// The page consumes its own public API through the SDK, which executes identical
 // fetches within one render pass, so the layout, the tab and
 // `generateMetadata` share a single request for each of these.
 

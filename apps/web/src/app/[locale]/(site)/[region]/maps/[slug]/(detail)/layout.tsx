@@ -44,7 +44,7 @@ export default async function MapLayout({
   // All three are read for the tab bar: `tracked` decides whether this map has
   // a History tab at all, the recorded battles whether it has a Statistics
   // one, and the payloads carry the numbers beside the tab names. The tabs
-  // themselves read the same calls, and Next memoizes them within a render
+  // themselves read the same calls, which run once per render
   // pass, so on the tab that needs one it is the same request.
   const [history, videos, statistics] = await Promise.all([
     loadMapHistory(region, detail.slug),
