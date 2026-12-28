@@ -40,7 +40,9 @@ The root `package.json` holds workspace config + thin scripts that delegate to `
 | `pnpm dev` | Next.js dev server (delegates to `apps/web`). Runs the cron loop in-process via `src/instrumentation.ts` unless `RUN_CRONS=0`/`SKIP_CRONS=true`. In prod the crons run in `apps/worker` instead, `pnpm --filter @unicum.gg/worker dev` runs that standalone. |
 | `pnpm build` / `pnpm start` | Production build / start. |
 | `pnpm lint` | ESLint. |
-| `pnpm --filter @unicum.gg/web test` | The locale suite (`tests/validation/locales/`), the project's only tests. See [Interface languages](#interface-languages). |
+| `pnpm --filter @unicum.gg/web test` | The suite that needs nothing: the locale tree (`tests/validation/locales/`) and the crests. See [Interface languages](#interface-languages). |
+| `pnpm --filter @unicum.gg/web test:perf` | What one request COSTS, in statements rather than seconds (`tests/perf/`). Needs a database; reads only. |
+| `pnpm --filter @unicum.gg/web test:load` | Sustained requests a second under concurrency (`tests/load/`). Needs a local server, and refuses a remote host without `TEST_ALLOW_REMOTE=1`. |
 | `pnpm --filter @unicum.gg/web translate [locale]` | **The workflow's command. Never run it yourself.** It fills in the missing translations from the English files, and `.github/workflows/translations.yml` is what runs it. See [Interface languages](#interface-languages) for why a local run is the wrong thing even when it would work. |
 | `pnpm --filter @unicum.gg/web vocabulary` | Read the game's own words back from Wargaming's API, per language. Needs `WARGAMING_APPLICATION_ID_EU`. |
 | `pnpm env:init` | Generate `.env.local` from `env.ts`. Backs up any existing file to `.env.local.<timestamp>.bak`. |
@@ -48,7 +50,13 @@ The root `package.json` holds workspace config + thin scripts that delegate to `
 | `pnpm db:migrate` | Often a no-op: the journal is out of sync with disk, so apply migrations manually via `psql "$DATABASE_URL" -f apps/web/drizzle/000N_*.sql` instead. |
 | `npx tsc --noEmit --skipLibCheck` | Type-check the project. Use this rather than `pnpm build` when iterating on types. |
 
-Validation is type checking plus ESLint plus manual smoke in the browser. The one automated suite is the locale tree's, which is the one thing neither of the other two can see.
+Validation is type checking plus ESLint plus manual smoke in the browser, plus three suites, each of which exists because nothing else can see what it checks.
+
+**`test` needs nothing** and must stay that way, which is what keeps it runnable in CI: the locale tree is 27 folders of generated JSON no reviewer reads, and the crests are copied field by field where a forgotten one compiles.
+
+**`test:perf` and `test:load` are the two halves of "is it instant", and they are split on what their figures are worth elsewhere.** A duration is not portable: `scripts/bench-budgets.ts` records that two clean runs of the same build disagreed by up to 37%, because it times warm wall-clock against the production database from a developer's machine, 32ms of round trip per sequential statement. A statement count is portable, so `test:perf` asserts how many statements a loader issues (via the `logger` on `db`, see `db/query-tally`) and holds it to the measurement with no slack. `test:load` asserts the other half, sustained successful requests a second, because the slowness this project has is a QUEUE rather than a slow query: measured in production on 2026-12-28, every endpoint averaged 1,291 to 3,800ms while its best reading was 1 to 24ms, with the machine at 2.2% CPU idle. A latency test cannot see that, since the request it times is the one with nothing in front of it.
+
+**A ceiling in either suite is set ON the measurement, never above it.** One with invisible headroom guards nothing. Lower one whenever a change earns it; raising one is allowed exactly when the extra cost buys something the commit explains.
 
 # Database migrations
 
