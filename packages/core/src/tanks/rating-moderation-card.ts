@@ -57,10 +57,21 @@ function stars(value: number): string {
   return "★".repeat(value) + "☆".repeat(Math.max(0, MAX_STARS - value));
 }
 
+/**
+ * Put one queued review in front of a moderator. Whether it got there.
+ *
+ * The answer is returned because the only way a pending review is ever settled
+ * is this card: there is no queue page, so a row whose card never went out is
+ * saved, unpublished and in front of nobody, while its author is told it is
+ * with a moderator. The caller cannot mend that, but it can say so in a line
+ * that names the row (`ratings.ts`), which is the difference between a review
+ * that can be found and one that is simply lost. `false` covers both ways of
+ * not getting there: no channel configured, and a channel that refused.
+ */
 export async function postRatingModerationCard(
   card: RatingModerationCard,
-): Promise<void> {
-  if (!env.DISCORD_REVIEW_CHANNEL_ID) return;
+): Promise<boolean> {
+  if (!env.DISCORD_REVIEW_CHANNEL_ID) return false;
 
   const fields: { name: string; value: string; inline: boolean }[] = [
     { name: "Overall", value: stars(card.overall), inline: true },
@@ -139,4 +150,5 @@ export async function postRatingModerationCard(
       },
     ],
   );
+  return true;
 }
