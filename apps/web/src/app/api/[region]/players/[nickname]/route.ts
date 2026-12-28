@@ -18,7 +18,28 @@ import {
   STILL_LOADING_RETRY_SECONDS,
 } from "@/lib/still-loading";
 
-const JSON_HEADERS = { "content-type": "application/json" } as const;
+/**
+ * What a successful answer carries. The three 200 paths share it; the 403, 404,
+ * 502 and the two 503s do not, so nothing short-lived is ever cached.
+ *
+ * **`s-maxage` is the whole point of this constant.** Without it Cloudflare
+ * answers `cf-cache-status: DYNAMIC` and every single call reaches the origin,
+ * which on the busiest endpoint we have (measured 2026-12-28: 11,193 calls in
+ * eight minutes, 23 a second) is 23 renders a second of a payload that is
+ * identical for everybody. It is public (`access-control-allow-origin: *`),
+ * varies on nothing about the reader, and eight other endpoints already set
+ * this, so its absence here was an omission rather than a decision.
+ *
+ * Sixty seconds is FRESHER than what the endpoint already serves, which is the
+ * reason it is safe: the assembled payload is held in Redis for an hour, so a
+ * reader was already being handed something up to an hour old. The browser
+ * itself is told not to cache (`max-age=0`) because `LiveSync` pushes it the
+ * refreshed figures over SSE, which is a better answer than a stale tab.
+ */
+const JSON_HEADERS = {
+  "content-type": "application/json",
+  "cache-control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+} as const;
 
 // How long this handler will WAIT for a cold assembly. The work is not
 // cancelled: it keeps running and records what it fetched, so the retry this

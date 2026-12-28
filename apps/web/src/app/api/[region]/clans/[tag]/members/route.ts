@@ -16,7 +16,9 @@ export const dynamic = "force-dynamic";
  * @openapi
  */
 export async function GET(...args: Parameters<typeof GET__perf>) {
-  return measured("GET /{region}/clans/{tag}/members", () => GET__perf(...args));
+  return measured("GET /{region}/clans/{tag}/members", () =>
+    GET__perf(...args),
+  );
 }
 async function GET__perf(
   _req: Request,
@@ -31,5 +33,19 @@ async function GET__perf(
     return Response.json({ error: "not_found" }, { status: 404 });
   }
   const members = await attachPlayerCrests(region, detail.members);
-  return jsonResponse(ClanMembersResponse, { members });
+  // Cached at the edge for the reason the player endpoint's JSON_HEADERS
+  // documents: without `s-maxage` Cloudflare answers DYNAMIC and every call
+  // reaches the origin. A roster moves slowly and this is the third busiest
+  // page on the site, so two minutes is generous and still fresher than the
+  // hourly recompute behind it.
+  return jsonResponse(
+    ClanMembersResponse,
+    { members },
+    {
+      headers: {
+        "cache-control":
+          "public, max-age=0, s-maxage=120, stale-while-revalidate=600",
+      },
+    },
+  );
 }

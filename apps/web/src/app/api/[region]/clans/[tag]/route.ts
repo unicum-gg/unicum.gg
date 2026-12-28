@@ -58,9 +58,9 @@ export async function GET(
       return Response.json(
         { error: "still_loading" },
         {
-        status: 503,
-        headers: { "retry-after": String(STILL_LOADING_RETRY_SECONDS) },
-      },
+          status: 503,
+          headers: { "retry-after": String(STILL_LOADING_RETRY_SECONDS) },
+        },
       );
     }
     const clanCached = resolved.clan;
@@ -77,64 +77,74 @@ export async function GET(
       tournamentCount,
       maneuversEditions,
       onslaughtSeasons,
-    ] =
-      await traced("clan batch", () =>
-        Promise.all([
-          getClanMembersCached(
-            region,
-            clanCached.info.id,
-            clanCached.info.isDisbanded,
-          ).catch(() => null),
-          getClanNameHistory(region, clanCached.info.id),
-          db
-            .select({
-              vehiclesCount: clans.vehiclesCount,
-              // The winner's crest, off the same row the vehicle count is on, so it
-              // costs nothing extra.
-              tournamentWins: clans.tournamentWins,
-              tournamentFeaturedWins: clans.tournamentFeaturedWins,
-              tournamentBestTitle: clans.tournamentBestTitle,
-            })
-            .from(clans)
-            .where(eq(clans.id, clanCached.info.id))
-            .limit(1)
-            .then((rows) => rows[0] ?? null)
-            .catch(() => null),
-          // Podium positions, read from the ranks the hourly cron materialised. Two
-          // indexed lookups, so this rides in the batch rather than costing a round
-          // trip of its own.
-          resolveClanBadges(region, [clanCached.info.id]).catch(
-            () => new Map(),
-          ),
-          // Tournaments entered, for the "Tournaments (N)" tab label. An index scan
-          // on the attribution denormalised onto the team row, so it rides this
-          // batch rather than making the tab's own read happen on every section.
-          countClanTournaments(region, clanCached.info.id).catch(() => 0),
-          // Whether the clan ever placed in Maneuvers or Onslaught, so the page
-          // offers those tabs only to the clans with something on them. Null on
-          // a failed read, which the page takes as "played" rather than hiding
-          // a tab it cannot judge.
-          countClanManeuversEditions(region, clanCached.info.id).catch(
-            () => null,
-          ),
-          countClanOnslaughtSeasons(region, clanCached.info.tag).catch(
-            () => null,
-          ),
-        ]),
-      );
+    ] = await traced("clan batch", () =>
+      Promise.all([
+        getClanMembersCached(
+          region,
+          clanCached.info.id,
+          clanCached.info.isDisbanded,
+        ).catch(() => null),
+        getClanNameHistory(region, clanCached.info.id),
+        db
+          .select({
+            vehiclesCount: clans.vehiclesCount,
+            // The winner's crest, off the same row the vehicle count is on, so it
+            // costs nothing extra.
+            tournamentWins: clans.tournamentWins,
+            tournamentFeaturedWins: clans.tournamentFeaturedWins,
+            tournamentBestTitle: clans.tournamentBestTitle,
+          })
+          .from(clans)
+          .where(eq(clans.id, clanCached.info.id))
+          .limit(1)
+          .then((rows) => rows[0] ?? null)
+          .catch(() => null),
+        // Podium positions, read from the ranks the hourly cron materialised. Two
+        // indexed lookups, so this rides in the batch rather than costing a round
+        // trip of its own.
+        resolveClanBadges(region, [clanCached.info.id]).catch(() => new Map()),
+        // Tournaments entered, for the "Tournaments (N)" tab label. An index scan
+        // on the attribution denormalised onto the team row, so it rides this
+        // batch rather than making the tab's own read happen on every section.
+        countClanTournaments(region, clanCached.info.id).catch(() => 0),
+        // Whether the clan ever placed in Maneuvers or Onslaught, so the page
+        // offers those tabs only to the clans with something on them. Null on
+        // a failed read, which the page takes as "played" rather than hiding
+        // a tab it cannot judge.
+        countClanManeuversEditions(region, clanCached.info.id).catch(
+          () => null,
+        ),
+        countClanOnslaughtSeasons(region, clanCached.info.tag).catch(
+          () => null,
+        ),
+      ]),
+    );
     const ratings = computeClanRatings(cached?.members ?? []);
-    return jsonResponse(ClanOverviewResponse, {
-      clan: clanCached.info,
-      ratings,
-      nameHistory,
-      vehiclesCount: countRow?.vehiclesCount ?? null,
-      badges: badges.get(clanCached.info.id) ?? [],
-      tournamentWins: countRow?.tournamentWins ?? 0,
-      tournamentFeaturedWins: countRow?.tournamentFeaturedWins ?? 0,
-      tournamentBestTitle: countRow?.tournamentBestTitle ?? null,
-      tournamentCount,
-      maneuversEditions,
-      onslaughtSeasons,
-    });
+    return jsonResponse(
+      ClanOverviewResponse,
+      {
+        clan: clanCached.info,
+        ratings,
+        nameHistory,
+        vehiclesCount: countRow?.vehiclesCount ?? null,
+        badges: badges.get(clanCached.info.id) ?? [],
+        tournamentWins: countRow?.tournamentWins ?? 0,
+        tournamentFeaturedWins: countRow?.tournamentFeaturedWins ?? 0,
+        tournamentBestTitle: countRow?.tournamentBestTitle ?? null,
+        tournamentCount,
+        maneuversEditions,
+        onslaughtSeasons,
+      },
+      {
+        // Edge-cached: see the player endpoint's JSON_HEADERS for why an
+        // absent `s-maxage` means every call reaches the origin. This payload
+        // is assembled from rows a cron refreshes, so two minutes is well
+        // inside what the reader was already being served.
+        headers: {
+          "cache-control":
+            "public, max-age=0, s-maxage=120, stale-while-revalidate=600",
+        },
+      },
+    );
   });
 }

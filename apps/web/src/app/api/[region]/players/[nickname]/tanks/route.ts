@@ -16,7 +16,9 @@ import { statWindowOf } from "@/services/players/stat-window";
  * @openapi
  */
 export async function GET(...args: Parameters<typeof GET__perf>) {
-  return measured("GET /{region}/players/{nickname}/tanks", () => GET__perf(...args));
+  return measured("GET /{region}/players/{nickname}/tanks", () =>
+    GET__perf(...args),
+  );
 }
 async function GET__perf(
   req: Request,
@@ -45,7 +47,15 @@ async function GET__perf(
     // Transposed on the way out: the rows are built and folded over here, and
     // one array per field is how they cross the wire (see `playerTankColumns`,
     // which measured 2.69x on a 972-vehicle garage).
-    return jsonResponse(PlayerTanksResponse, playerTanksColumns(data));
+    // Edge-cached like the player payload it is read beside: the garage only
+    // moves when a snapshot lands, and the reader gets the fresh figures over
+    // SSE rather than from a revalidated tab.
+    return jsonResponse(PlayerTanksResponse, playerTanksColumns(data), {
+      headers: {
+        "cache-control":
+          "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+      },
+    });
   } catch (err) {
     console.error(`[api/${region}/players/${decoded}/tanks] failed:`, err);
     return Response.json({ error: "upstream_failure" }, { status: 502 });
