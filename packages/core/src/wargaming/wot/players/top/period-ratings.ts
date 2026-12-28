@@ -7,10 +7,6 @@ import {
   playersByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
-import {
-  createRebuildTable,
-  swapRebuiltTable,
-} from "@unicum.gg/core/db/swap-rebuild";
 import { type Region } from "@unicum.gg/wargaming";
 import { PERIOD_WINDOW, TopPlayersPeriod } from ".";
 import { languageInferenceCtes } from "./language-inference";
@@ -98,26 +94,47 @@ export async function recomputePlayerPeriodRatings(
   const clans = clansByRegion[region];
   const limit = Number.isFinite(inferCap) ? sql`LIMIT ${inferCap}` : sql``;
 
-  // Built, swapped and counted entirely inside Postgres. Shipping ~135,000 EU
-  // rows to Node and back was most of the pass (35s against a 4s write), and
-  // nothing here needs them in JS. One transaction, so a reader sees the
-  // previous hour or this one and never half of each.
+  // Built and counted entirely inside Postgres. Shipping ~135,000 EU rows to
+  // Node and back was most of the pass (35s against a 4s write), and nothing
+  // here needs them in JS. One transaction, so a reader sees the previous hour
+  // or this one and never half of each.
   //
-  // The pool is written to a replacement table that is indexed in bulk and
-  // swapped in, rather than over the live rows: see `createRebuildTable` for
-  // the measurement, which is the whole reason this pass went from 932s to
-  // ~45s. It is also what lets `prev` read the previous languages straight
-  // from the live table, which the `DELETE` this replaces took away from
-  // under it, so the temp table that existed to work around that is gone.
+  // It writes what MOVED rather than the whole pool, which is the difference
+  // between this pass costing minutes and costing seconds. Measured on EU,
+  // 2026-12-28: 38,575 of 897,663 source rows change in an hour, 4.3%, so
+  // rewriting every row spent 95.7% of the work restating what was already
+  // there. Worse, `DELETE` everything plus `INSERT` everything inside one
+  // transaction can reuse no space at all, since the deleted rows are not
+  // vacuumable while the transaction that deleted them is open, and a B-tree
+  // marks a half-empty page reusable without ever merging it: hourly, the
+  // seven indexes had grown to 2,790 MB over a 133 MB heap, which is the whole
+  // of `shared_buffers`, so maintaining them evicted themselves and the insert
+  // read 19.7 GB off disk a pass. 6,703 autovacuums recovered none of it.
+  //
+  // So the pool goes to a temp table, the accounts that left it are deleted,
+  // and the rest is upserted with a `WHERE` that skips a row identical to the
+  // one already stored, which touches no index and leaves no dead row. The
+  // transaction commits in seconds, so what it does leave is vacuumable at
+  // once, which is the part that makes this hold rather than creep.
+  //
+  // Deliberately NOT a rebuild-and-swap, which was tried and measured faster
+  // still on its own (14.5s, indexes rebuilt to 120 MB): `DROP`/`RENAME` needs
+  // an AccessExclusiveLock, and the nightly `pg_dump` holds an AccessShareLock
+  // on every table for the hours it spends on `*_tank_snapshots` (4h14 and
+  // counting when this was measured). An hourly pass cannot depend on a lock
+  // the machine refuses for a third of the day, and a pending exclusive lock
+  // queues AHEAD of every reader that arrives behind it, so each attempt would
+  // also stall the board for its whole timeout. Migration `0129` documents
+  // exactly this. The bloat already in the indexes is cleared once with
+  // `REINDEX INDEX CONCURRENTLY`, which takes a ShareUpdateExclusiveLock and
+  // so runs during a backup; the write above is what stops it coming back.
   return db.transaction(async (tx) => {
     // JIT off, like the lifetime pass: compiling dwarfs one execution here.
     await tx.execute(sql`SET LOCAL jit = off`);
-    const target = await createRebuildTable(tx, table);
-    const inserted = await tx.execute(sql`
-      INSERT INTO ${target} (
-        period, min_tier, account_id, nickname, battles, wins, wn7, wn8, wnx,
-        pr, wtr, languages, languages_at, clan_tag, clan_color
-      )
+    // The pool is read twice below, so it is materialized rather than run
+    // twice. No index on it: both readers scan it whole.
+    await tx.execute(sql`
+      CREATE TEMP TABLE next_period_ratings ON COMMIT DROP AS
       WITH pool AS (
         ${sql.join(
           RECENT_PERIODS.map((period) => sql`(${poolFor(region, period)})`),
@@ -153,7 +170,66 @@ export async function recomputePlayerPeriodRatings(
       LEFT JOIN prev USING (account_id)
       LEFT JOIN ${clans} cl ON cl.id = p.clan_id
     `);
-    await swapRebuiltTable(tx, table);
-    return inserted.count;
+    // The accounts that have left the pool: a window they were ranked in has
+    // moved past their last battle, or they fell under its battle floor.
+    await tx.execute(sql`
+      DELETE FROM ${table} cur
+      WHERE NOT EXISTS (
+        SELECT 1 FROM next_period_ratings n
+        WHERE n.period = cur.period
+          AND n.min_tier = cur.min_tier
+          AND n.account_id = cur.account_id
+      )
+    `);
+    // Which rows moved is decided by JOINING the two, rather than by letting
+    // `ON CONFLICT` find out one key at a time: measured on EU, 2026-12-28,
+    // the same 100 changed rows cost 2,939ms this way against 43,366ms with
+    // the condition on `DO UPDATE`, because a hash join reads the table once
+    // where the upsert probes 637,167 keys at random through a primary key
+    // too big to stay in cache. The row comparison is a whole-row
+    // `IS DISTINCT FROM` rather than a column-by-column `OR`, since every one
+    // of these is nullable and `=` would answer NULL instead of false.
+    await tx.execute(sql`
+      INSERT INTO ${table} (
+        period, min_tier, account_id, nickname, battles, wins, wn7, wn8, wnx,
+        pr, wtr, languages, languages_at, clan_tag, clan_color
+      )
+      SELECT n.period, n.min_tier, n.account_id, n.nickname, n.battles, n.wins,
+        n.wn7, n.wn8, n.wnx, n.pr, n.wtr, n.languages, n.languages_at,
+        n.clan_tag, n.clan_color
+      FROM next_period_ratings n
+      LEFT JOIN ${table} old
+        ON old.period = n.period
+       AND old.min_tier = n.min_tier
+       AND old.account_id = n.account_id
+      WHERE old.account_id IS NULL
+         OR (
+           old.nickname, old.battles, old.wins, old.wn7, old.wn8, old.wnx,
+           old.pr, old.wtr, old.languages, old.languages_at,
+           old.clan_tag, old.clan_color
+         ) IS DISTINCT FROM (
+           n.nickname, n.battles, n.wins, n.wn7, n.wn8, n.wnx,
+           n.pr, n.wtr, n.languages, n.languages_at, n.clan_tag, n.clan_color
+         )
+      ON CONFLICT (period, min_tier, account_id) DO UPDATE SET
+        nickname = excluded.nickname,
+        battles = excluded.battles,
+        wins = excluded.wins,
+        wn7 = excluded.wn7,
+        wn8 = excluded.wn8,
+        wnx = excluded.wnx,
+        pr = excluded.pr,
+        wtr = excluded.wtr,
+        languages = excluded.languages,
+        languages_at = excluded.languages_at,
+        clan_tag = excluded.clan_tag,
+        clan_color = excluded.clan_color
+    `);
+    // The pool's own size, which is what the table now holds and what the
+    // caller logs, rather than the number of rows this pass had to write.
+    const pool = (await tx.execute(
+      sql`SELECT count(*)::int AS n FROM next_period_ratings`,
+    )) as unknown as Array<{ n: number }>;
+    return Number(pool[0]?.n ?? 0);
   });
 }
