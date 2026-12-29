@@ -19,6 +19,12 @@ import { fingerprint, modPost, packPost, type ModsCatalogue, type ShowcasePost }
  * conversation under it, which is not ours to throw away. Tags are only ever
  * added, for the same reason: a tag in use labels posts players wrote.
  *
+ * Every post is a step of its own and a refusal is said once on `#alerts`
+ * (`DISCORD_ALERTS_CHANNEL_ID`), then once more when it clears: the bot needs
+ * Send Messages on a forum whose members may not open posts, and the day that
+ * was taken away the new Statistics post failed every hour with only the
+ * container log to say so.
+ *
  * Off unless `DISCORD_MODS_SHOWCASE_CHANNEL_ID` is set, which only the
  * production bot has, so a bot started locally with the same token leaves the
  * real forum alone.
@@ -105,36 +111,84 @@ async function ensureTags(channel: ForumChannel | null, catalogue: ModsCatalogue
   return added.map((name) => `tagged #${channel.name} "${name}"`);
 }
 
+/** Run one step of the sync, turning a refusal into a line rather than an abort. */
+async function attempt(
+  what: string,
+  step: () => Promise<string | string[] | null>,
+  done: string[],
+  failed: string[],
+): Promise<void> {
+  try {
+    const outcome = await step();
+    if (outcome) done.push(...(Array.isArray(outcome) ? outcome : [outcome]));
+  } catch (error) {
+    console.error(`[mods-showcase] ${what} failed:`, error);
+    failed.push(`${what}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+/**
+ * What was last said on `#alerts`, so a failure that repeats every hour is said
+ * once, and its end is said once. In memory: a restart costs one repeated
+ * warning, never a silent one.
+ */
+let announced: string | null = null;
+
+async function report(client: Client, failed: string[]): Promise<void> {
+  const summary = failed.length > 0 ? failed.join("\n") : null;
+  if (summary === announced) return;
+  const message = summary
+    ? `⚠️ **#mods-showcase** is out of step with the site. What failed:\n${summary}`
+    : "✅ **#mods-showcase** is in step with the site again.";
+  const previous = announced;
+  announced = summary;
+  // Nothing was ever announced, so there is nothing to call recovered.
+  if (!summary && previous === null) return;
+  const channel = env.DISCORD_ALERTS_CHANNEL_ID
+    ? await client.channels.fetch(env.DISCORD_ALERTS_CHANNEL_ID).catch(() => null)
+    : null;
+  if (!channel?.isSendable()) return;
+  await channel
+    .send({ content: message.slice(0, 2000), allowedMentions: { parse: [] } })
+    .catch((error: unknown) => console.error("[mods-showcase] could not alert:", error));
+}
+
 export async function syncModsShowcase(client: Client): Promise<void> {
   if (running) return;
   running = true;
+  const done: string[] = [];
+  const failed: string[] = [];
   try {
     const showcase = await forum(client, env.DISCORD_MODS_SHOWCASE_CHANNEL_ID);
-    if (!showcase) return;
+    if (!showcase) throw new Error("the forum cannot be read (deleted, or the bot cannot see it)");
     const catalogue = await unicum.mods();
     const channels = { bugs: env.DISCORD_MODS_BUGS_CHANNEL_ID, ideas: env.DISCORD_MODS_IDEAS_CHANNEL_ID };
     const posts = await readPosts(client, showcase);
-    const done: string[] = [];
 
+    // Each post is its own step: one Discord refuses (a permission taken away,
+    // a post it cannot edit) must not hold back every post after it, which is
+    // how a mod added to the catalogue once went missing from the forum while
+    // the hourly pass failed in silence.
     // Created last first: a forum sorted by creation date lists the newest on
     // top, so the catalogue's first mod ends up first under the pinned pack.
     const pack = packPost(catalogue);
-    const outcome = await writePost(showcase, posts.get(pack.url), pack, true);
-    if (outcome) done.push(outcome);
+    await attempt(`the pack post`, () => writePost(showcase, posts.get(pack.url), pack, true), done, failed);
     for (const mod of [...catalogue.mods].reverse()) {
       const post = modPost(mod, catalogue, channels);
-      const result = await writePost(showcase, posts.get(post.url), post, false);
-      if (result) done.push(result);
+      await attempt(`"${post.name}"`, () => writePost(showcase, posts.get(post.url), post, false), done, failed);
     }
 
     const [bugs, ideas] = await Promise.all([forum(client, channels.bugs), forum(client, channels.ideas)]);
-    done.push(...(await ensureTags(bugs, catalogue)), ...(await ensureTags(ideas, catalogue)));
+    await attempt("the bugs forum's tags", () => ensureTags(bugs, catalogue), done, failed);
+    await attempt("the ideas forum's tags", () => ensureTags(ideas, catalogue), done, failed);
     if (done.length > 0) console.log(`[mods-showcase] ${done.join(", ")}`);
   } catch (error) {
     console.error("[mods-showcase] sync failed:", error);
+    failed.push(`the sync: ${error instanceof Error ? error.message : String(error)}`);
   } finally {
     running = false;
   }
+  await report(client, failed);
 }
 
 export function startModsShowcase(client: Client): void {
