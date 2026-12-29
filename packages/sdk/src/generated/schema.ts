@@ -139,6 +139,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Player coverage
+         * @description How much of the realm's player base has actually been read: accounts held, how many of those hold a career record, and whether the realm is still on its first pass. Read straight off the materialized coverage row and never recomputed, so it is cheap enough to sit in the chrome of every page; the counters are null until that row carries the figure.
+         */
+        get: operations["get-{region}-players-coverage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/distribution": {
         parameters: {
             query?: never;
@@ -4816,6 +4836,8 @@ export interface components {
              */
             computedAt: Date;
             players: number;
+            /** @description Accounts holding a career record (a battle count), as against merely discovered. Absent on a realm whose materialized row predates the field, which is why it is optional rather than zero: nothing measured is never published as a measurement of zero. */
+            playersWithCareer?: number;
             clans: number;
             playerSnapshots: number;
             tankSnapshots: number;
@@ -4905,6 +4927,8 @@ export interface components {
              */
             computedAt: Date;
             players: number;
+            /** @description Accounts holding a career record (a battle count), as against merely discovered. Absent on a realm whose materialized row predates the field, which is why it is optional rather than zero: nothing measured is never published as a measurement of zero. */
+            playersWithCareer?: number;
             clans: number;
             playerSnapshots: number;
             tankSnapshots: number;
@@ -7277,6 +7301,20 @@ export interface components {
             name: string;
             /** @description Clan display color as a hex string. */
             color: string;
+        };
+        /** @description How much of a realm's player base has actually been read. Taken off the materialized coverage row and never recomputed, so it is cheap enough to sit in the chrome of every page. */
+        PlayerCoverageResponse: {
+            /**
+             * @description Game server region.
+             * @enum {string}
+             */
+            region: "eu" | "na" | "asia" | "cn";
+            /** @description Accounts we hold on this realm. Null while nothing has been measured yet. */
+            held: number | null;
+            /** @description Of those, how many hold a career record (a battle count). Null while nothing has been measured yet, never zero: nothing measured is not a measurement of none. */
+            withCareer: number | null;
+            /** @description Whether this realm's player base is still on its first pass. Declared rather than inferred from the figures, since a realm reads at its own cadence and a thin share only means something beside that declaration. */
+            firstPass: boolean;
         };
         /** @description Per-tank-breakdown derivations: average tier, assistance damages, WN7/WN8/WNX and the vehicles played per column. */
         PlayerDerivedStats: {
@@ -11151,6 +11189,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlayersCompare"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerCoverageResponse"];
                 };
             };
         };

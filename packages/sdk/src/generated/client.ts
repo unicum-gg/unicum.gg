@@ -726,6 +726,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   clanless(query?: QueryOf<"/{region}/players/clanless">): RequestHandle<Data<"/{region}/players/clanless">>;
   /** Compare players */
   compare(names: NonNullable<QueryOf<"/{region}/players/compare">>["names"]): RequestHandle<Data<"/{region}/players/compare">>;
+  /** Player coverage */
+  coverage(): RequestHandle<Data<"/{region}/players/coverage">>;
   /** Player distribution */
   distribution(): RequestHandle<Data<"/{region}/players/distribution">>;
   /** Player languages */
@@ -892,6 +894,14 @@ class RegionClient {
         () =>
           this.api.GET("/{region}/players/compare", {
             params: { path: { region: this.region as ServedRegion }, query: { names } },
+          }),
+      );
+    ns.coverage = () =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/coverage", { region: this.region as ServedRegion }),
+        () =>
+          this.api.GET("/{region}/players/coverage", {
+            params: { path: { region: this.region as ServedRegion } },
           }),
       );
     ns.distribution = () =>

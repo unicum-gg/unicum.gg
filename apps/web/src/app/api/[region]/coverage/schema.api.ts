@@ -88,6 +88,13 @@ export const CoverageResponse = z
       example: "2026-11-12T13:57:13.851Z",
     }),
     players: z.number(),
+    playersWithCareer: z
+      .number()
+      .optional()
+      .meta({
+        description:
+          "Accounts holding a career record (a battle count), as against merely discovered. Absent on a realm whose materialized row predates the field, which is why it is optional rather than zero: nothing measured is never published as a measurement of zero.",
+      }),
     clans: z.number(),
     playerSnapshots: z.number(),
     tankSnapshots: z.number(),

@@ -266,3 +266,37 @@ export async function getCoverageStats(region: Region): Promise<CoverageStats> {
   const stats = reviveCoverageStats(stored, row.computedAt);
   return withLiveReadings(stats, await readLiveReadings(region));
 }
+
+/**
+ * How much of a realm's player base we have actually READ, taken off the
+ * materialized row as it stands.
+ *
+ * **It never recomputes, and that is the whole reason it exists beside
+ * `getCoverageStats`.** That one awaits a full scan when it finds no row of
+ * this shape, which is correct for `/coverage`, a destination page whose
+ * reader came for exactly these figures and where one reader per deploy paying
+ * for it is the documented trade. This feeds the first-pass notice in the
+ * chrome of EVERY page of the realm, so the same behaviour would put a ~20s
+ * scan in the render path of a player profile, and the live endpoint was
+ * measured at 6.1s and 9.4 KB on 2026-12-25 even warm. A notice about thin
+ * data must not be the slowest thing on the page.
+ *
+ * So an absent or older row yields null, the notice renders its sentence
+ * without the figure, and the number appears once the hourly refresh that
+ * `/coverage` triggers anyway has landed. Absent rather than wrong, and absent
+ * rather than expensive.
+ */
+export async function peekPlayerCoverage(
+  region: Region,
+): Promise<{ withCareer: number; held: number } | null> {
+  const table = coverageStatsByRegion[region];
+  const [row] = await db
+    .select({ payload: table.payload })
+    .from(table)
+    .where(eq(table.id, 1))
+    .limit(1);
+  const stored = row?.payload as StoredCoverageScan | undefined;
+  if (!stored || typeof stored.playersWithCareer !== "number") return null;
+  if (!stored.players) return null;
+  return { withCareer: stored.playersWithCareer, held: stored.players };
+}

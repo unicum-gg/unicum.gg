@@ -58,6 +58,22 @@ export type ClanRefreshPolicyBucket = {
 export type CoverageScan = {
   region: Region;
   players: number;
+  /**
+   * Accounts holding a career record (a battle count), as against merely
+   * discovered. The realm's own completeness, and the one figure that
+   * separates a realm we have read from one we have only enumerated: China
+   * sits at 4% of what it holds where Europe sits at 96%.
+   *
+   * **Optional on purpose, and that is what keeps the deploy cheap.** The
+   * `SHAPE_VERSION` note below says to bump on any new field, which is right
+   * for a REQUIRED one: `jsonResponse` refuses a stored row that lacks it and
+   * the page 500s. An optional field is accepted as absent, so the version
+   * stays put, no realm's row is read as absent, and nobody pays the awaited
+   * rescan that a bump makes the first reader of each realm pay. The figure
+   * simply arrives when the row next rolls over, within the hour, which is
+   * nothing against a notice that has been missing for weeks.
+   */
+  playersWithCareer?: number;
   clans: number;
   playerSnapshots: number;
   tankSnapshots: number;
@@ -183,11 +199,26 @@ export async function getCoverageStatsUncached(
     tableSizeRows,
     discordServers,
   ] = await Promise.all([
+    // Both counts in ONE pass, deliberately. `COUNT(battles)` is the accounts
+    // holding a career record, which is the realm's own completeness and is
+    // NOT what `awaitingFirstSnapshot` or `snapshotFreshness.fetched` report:
+    // both of those are keyed on `last_battle_at`, and the CN activity survey
+    // filled that column for 99.8% of the realm while deliberately leaving
+    // `battles` null (writing it would have erased the difference the
+    // pipeline's own change check reads). Measured 2026-12-25: China answers
+    // 4.48% here against 99.84% on `last_battle_at`, so reading either of the
+    // existing fields as coverage overstates it by a factor of twenty.
+    // Folded into the existing scan rather than added beside it: this is a
+    // parallel seq scan either way (286ms on CN), so the second counter is
+    // free and a query of its own would double it.
     db
-      .execute<{ count: string }>(
-        sql`SELECT COUNT(*)::text AS count FROM ${playersTable}`,
+      .execute<{ count: string; on_file: string }>(
+        sql`SELECT COUNT(*)::text AS count, COUNT(battles)::text AS on_file FROM ${playersTable}`,
       )
-      .then((r) => Number(r[0]?.count ?? 0)),
+      .then((r) => ({
+        total: Number(r[0]?.count ?? 0),
+        withCareer: Number(r[0]?.on_file ?? 0),
+      })),
     db
       .execute<{ count: string }>(
         sql`SELECT COUNT(*)::text AS count FROM ${clansTable}`,
@@ -424,7 +455,8 @@ export async function getCoverageStatsUncached(
 
   return {
     region,
-    players,
+    players: players.total,
+    playersWithCareer: players.withCareer,
     clans,
     playerSnapshots,
     tankSnapshots,

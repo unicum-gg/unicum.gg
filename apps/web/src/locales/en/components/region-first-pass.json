@@ -1,0 +1,6 @@
+{
+  "headline": "First pass on this server: {share} of its accounts have a career on file.",
+  "headline-unmeasured": "First pass on this server.",
+  "body": "A figure we have not measured yet is left empty rather than shown as a zero. {coverage}",
+  "coverage-link": "What is covered"
+}
