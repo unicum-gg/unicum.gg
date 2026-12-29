@@ -77,32 +77,79 @@ function score(sort: BattleCatalogSort): SQL {
   }
 }
 
-/** The recording-level conditions: this region, and the filter's mode, map and update. */
-function battleWhere(region: Region, filter: PlayerBattleFilter): SQL {
-  const table = battlesByRegion[region];
-  return sql.join(
-    [sql`rr.region = ${region}`, ...battleLevelParts(table, filter)],
-    sql` AND `,
-  );
-}
-
 /**
- * The recorder's own line of the current battle, when a row may be drawn from
- * it: a tracked account that does not hide its battles, matching the filter's
- * vehicle and result. Written as the FROM of a subquery over the outer battle's
- * `vehicles`, so it yields one line or none.
+ * What is decided by the RECORDING alone, never by a vehicle line.
+ *
+ * All three used to sit inside `eligibleLines`, which is the FROM of a subquery
+ * over the battle's `vehicles`, so none of them could be evaluated before that
+ * unpacking: the planner ran them in a correlated subplan, once per replay.
+ * Measured on EU, 2026-12-29, over 2,234 replays: the joins cost 29ms and
+ * adding the `EXISTS` over `jsonb_array_elements` took the count to 338ms,
+ * because proving the recorder has a line meant unpacking all 27 vehicles of
+ * every battle in the catalogue.
+ *
+ * **`player_ids` already holds that fact and already carries a GIN index**
+ * (`<region>_battles_players_idx`), so the test is a lookup instead of a scan.
+ * The two were checked against each other over the whole EU catalogue before
+ * the swap rather than assumed equivalent: 2,234 rows either way and ZERO
+ * disagreements. The count went from 310-746ms to 59-97ms for the same answer.
+ *
+ * Keep them here rather than in `eligibleLines`: a condition that does not read
+ * `v` belongs where it can be applied first.
  */
-function eligibleLines(region: Region, filter: PlayerBattleFilter): SQL {
+function recorderConditions(region: Region): SQL[] {
   const table = battlesByRegion[region];
   const players = playersByRegion[region];
-  const conditions = [
-    sql`(${line}->>'account')::bigint = ${recorder}`,
+  return [
+    sql`${recorder} = ANY(${table.playerIds})`,
     sql`EXISTS (SELECT 1 FROM ${players} p WHERE p.account_id = ${recorder})`,
     sql`NOT EXISTS (
       SELECT 1 FROM ${loadoutPrivacy} lp
       WHERE lp.wargaming_account = ${region} || '-' || ${recorder}::text
         AND lp.battles_hidden
     )`,
+  ];
+}
+
+/** The recording-level conditions: this region, whether the recording may be
+ * listed at all, and the filter's mode, map and update. */
+function battleWhere(region: Region, filter: PlayerBattleFilter): SQL {
+  const table = battlesByRegion[region];
+  return sql.join(
+    [
+      sql`rr.region = ${region}`,
+      ...recorderConditions(region),
+      ...battleLevelParts(table, filter),
+    ],
+    sql` AND `,
+  );
+}
+
+/**
+ * Whether a filter narrows on a vehicle LINE, so the battle's `vehicles` has to
+ * be unpacked for it.
+ *
+ * Without one, `battleWhere` already decides whether a recording belongs in the
+ * answer and the unpacking proves nothing: it is the 309ms above, paid to
+ * rediscover what `player_ids` just said. The catalogue's own first page and
+ * every call that only wants the newest replays land here.
+ */
+function needsLines(region: Region, filter: PlayerBattleFilter): boolean {
+  return lineFilterParts(battlesByRegion[region], line, filter).length > 0;
+}
+
+/**
+ * The recorder's own line of the current battle, matching the filter's vehicle
+ * and result. Written as the FROM of a subquery over the outer battle's
+ * `vehicles`, so it yields one line or none.
+ *
+ * It carries only what reads `v`. Whether the recording may be listed at all is
+ * `recorderConditions`, which `battleWhere` applies before any of this runs.
+ */
+function eligibleLines(region: Region, filter: PlayerBattleFilter): SQL {
+  const table = battlesByRegion[region];
+  const conditions = [
+    sql`(${line}->>'account')::bigint = ${recorder}`,
     ...lineFilterParts(table, line, filter),
   ];
   return sql`jsonb_array_elements(${table.vehicles}) AS v
@@ -131,6 +178,12 @@ export async function catalogBattles(
   const table = battlesByRegion[region];
   const players = playersByRegion[region];
   const clans = clansByRegion[region];
+  // Three of the orders rank the RECORDING (its date, its views, its
+  // downloads), and the other four rank the recorder's line.
+  const ranksRecording =
+    sort === BattleCatalogSort.Recent ||
+    sort === BattleCatalogSort.Views ||
+    sort === BattleCatalogSort.Downloads;
   const order =
     sort === BattleCatalogSort.Recent
       ? sql`${table.startedAt}`
@@ -139,19 +192,49 @@ export async function catalogBattles(
         : sort === BattleCatalogSort.Downloads
           ? sql`rr.downloads`
           : sql`lead.score`;
-  const rows = (await db.execute(sql`
-    SELECT ${table.arenaUniqueId} AS arena_unique_id,
-           ${table.startedAt} AS started_at,
-           lead.account_id, p.nickname, c.tag AS clan_tag, c.color AS clan_color,
-           rr.views, rr.downloads
-    FROM ${recordings(region)}
+  /**
+   * The lateral is dropped when nothing in the answer depends on WHICH line the
+   * recorder played, and that covers the catalogue's own default.
+   *
+   * Every column selected here belongs to the recording, the battle or the
+   * player: not one of them is read off `lead`, and `lead.account_id` cannot
+   * differ from `rr.account_id` because the subquery matches on exactly that.
+   * So the lateral earns its place for two reasons only, the score an order may
+   * rank on and a filter that narrows on the line, and with neither it unpacks
+   * all 27 vehicles of every battle that passed the WHERE to compute a number
+   * the ORDER BY then ignores.
+   *
+   * Measured on EU, 2026-12-29: 1,198ms median for the five newest replays
+   * against 133ms for the count beside it, on the same 1,848 rows, because the
+   * unpacking runs BEFORE the LIMIT and the ordering only needed `started_at`.
+   * A recorder with several lines (Frontline respawns) still picks the best one
+   * wherever that choice is visible, which is every order that ranks a line.
+   */
+  const lead =
+    ranksRecording && !needsLines(region, filter)
+      ? {
+          join: sql.empty(),
+          account: sql`${recorder} AS account_id`,
+          on: recorder,
+        }
+      : {
+          join: sql`
     CROSS JOIN LATERAL (
       SELECT (${line}->>'account')::bigint AS account_id, ${score(sort)} AS score
       FROM ${eligibleLines(region, filter)}
       ORDER BY 2 DESC
       LIMIT 1
-    ) lead
-    JOIN ${players} p ON p.account_id = lead.account_id
+    ) lead`,
+          account: sql`lead.account_id`,
+          on: sql`lead.account_id`,
+        };
+  const rows = (await db.execute(sql`
+    SELECT ${table.arenaUniqueId} AS arena_unique_id,
+           ${table.startedAt} AS started_at,
+           ${lead.account}, p.nickname, c.tag AS clan_tag, c.color AS clan_color,
+           rr.views, rr.downloads
+    FROM ${recordings(region)}${lead.join}
+    JOIN ${players} p ON p.account_id = ${lead.on}
     LEFT JOIN ${clans} c ON c.id = p.clan_id
     WHERE ${battleWhere(region, filter)}
     ORDER BY ${order} DESC, ${table.startedAt} DESC
@@ -193,11 +276,12 @@ export async function countCatalogBattles(
   region: Region,
   filter: PlayerBattleFilter,
 ): Promise<number> {
-  const table = battlesByRegion[region];
+  const lineScope = needsLines(region, filter)
+    ? sql` AND EXISTS (SELECT 1 FROM ${eligibleLines(region, filter)})`
+    : sql.empty();
   const [row] = (await db.execute(sql`
     SELECT count(*)::int AS count FROM ${recordings(region)}
-    WHERE ${battleWhere(region, filter)}
-      AND EXISTS (SELECT 1 FROM ${eligibleLines(region, filter)})
+    WHERE ${battleWhere(region, filter)}${lineScope}
   `)) as unknown as { count: number }[];
   return row?.count ?? 0;
 }
@@ -207,7 +291,9 @@ export async function countCatalogBattles(
  * the modes and maps of the replays, the vehicles they were recorded in, and
  * how those battles ended for them.
  */
-export async function catalogFacets(region: Region): Promise<PlayerBattleFacets> {
+export async function catalogFacets(
+  region: Region,
+): Promise<PlayerBattleFacets> {
   const table = battlesByRegion[region];
   const own = sql`(SELECT ${line} FROM ${eligibleLines(region, {})} LIMIT 1)`;
   const rows = (await db.execute(sql`
@@ -252,15 +338,19 @@ export async function catalogVersions(
 ): Promise<BattleFacet<string>[]> {
   const table = battlesByRegion[region];
   const scope: PlayerBattleFilter = { ...filter, version: undefined };
+  const lineScope = needsLines(region, scope)
+    ? sql` AND EXISTS (SELECT 1 FROM ${eligibleLines(region, scope)})`
+    : sql.empty();
   const rows = (await db.execute(sql`
     SELECT ${battleUpdate(table)} AS version, count(*)::int AS count
     FROM ${recordings(region)}
-    WHERE ${battleWhere(region, scope)}
-      AND EXISTS (SELECT 1 FROM ${eligibleLines(region, scope)})
+    WHERE ${battleWhere(region, scope)}${lineScope}
     GROUP BY 1
   `)) as unknown as { version: string | null; count: number }[];
   return rows
-    .filter((row): row is { version: string; count: number } => row.version !== null)
+    .filter(
+      (row): row is { version: string; count: number } => row.version !== null,
+    )
     .map((row) => ({ value: row.version, count: row.count }))
     .sort((a, b) => newestFirst(a.value, b.value));
 }
