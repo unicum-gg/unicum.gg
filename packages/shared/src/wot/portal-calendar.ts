@@ -50,6 +50,25 @@ const PORTAL_ALIASES: Record<string, readonly string[]> = {
   zh: ["zh-sg", "zh-cn", "zh-tw"],
 };
 
+/** The language every portal publishes, and what `calendarTitle` falls back to. */
+export const DEFAULT_CALENDAR_LANGUAGE = "en";
+
+/**
+ * The portal codes `calendarTitle` reads for one of our locales, in the order
+ * it reads them: whatever can stand for it, then English.
+ *
+ * Published so a reader can be served only what they will be shown. A calendar
+ * entry carries its title and its text in every language its portal publishes
+ * (eleven on Europe), and nothing renders more than one of them, so the other
+ * ten are the bulk of a payload nobody reads: measured on Europe, 2026-12-29,
+ * 199 entries came to 844 KB of which 82% was `descriptions`.
+ */
+export function calendarLanguageCodes(locale: string): string[] {
+  const codes = [...(PORTAL_ALIASES[locale] ?? [locale])];
+  if (!codes.includes(DEFAULT_CALENDAR_LANGUAGE)) codes.push(DEFAULT_CALENDAR_LANGUAGE);
+  return codes;
+}
+
 /** The entry's title (or text) in the reader's language, English when the
  * portal did not publish it in theirs. */
 export function calendarTitle(

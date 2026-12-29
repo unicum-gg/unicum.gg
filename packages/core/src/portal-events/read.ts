@@ -4,7 +4,8 @@ import {
   type PortalMonthlyEventRow,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
-import { asc, isNull, min } from "drizzle-orm";
+import { asc, getTableColumns, isNull, min, sql, type SQL } from "drizzle-orm";
+import type { PgColumn } from "drizzle-orm/pg-core";
 import { db } from "@unicum.gg/core/db";
 import { sameEntry } from "./article-slug";
 
@@ -79,19 +80,65 @@ function distinctMonthly(rows: PortalMonthlyEventRow[]): PortalMonthlyEventRow[]
 }
 
 /**
+ * Narrow a jsonb map of translations down to the codes a caller will read.
+ *
+ * In SQL rather than after the read, which is the whole point: an entry's text
+ * in eleven languages is fetched, decoded and then thrown away one language
+ * short of being rendered, and it is the bulk of the payload (844 KB over 199
+ * entries on Europe, 82% of it `descriptions`). Postgres keeps the two or three
+ * keys that will be read and nothing crosses the wire that nobody renders.
+ *
+ * `jsonb_each` rather than `jsonb_build_object` of each code, because the codes
+ * are the caller's and a key the entry does not hold must be absent rather than
+ * null: `calendarTitle` walks them in order and reads the first one present.
+ */
+function onlyLanguages(column: PgColumn, codes: string[]): SQL<Record<string, string>> {
+  return sql<Record<string, string>>`(
+    SELECT coalesce(jsonb_object_agg(t.key, t.value), '{}'::jsonb)
+    FROM jsonb_each(${column}) AS t
+    WHERE t.key = ANY(ARRAY[${sql.join(
+      codes.map((code) => sql`${code}`),
+      sql`, `,
+    )}]::text[])
+  )`;
+}
+
+/**
  * Every entry the region's calendar has held, both sources, oldest first.
- * Whole rather than windowed: both publish a handful of entries a week.
+ * Whole rather than windowed: both publish a handful of entries a week, and the
+ * page draws a month grid over the whole record.
  *
  * An entry both sources carry (same article slug, overlapping dates) is drawn once:
  * the widget's, which knows the time of day, with the monthly article's text.
+ *
+ * `languages` narrows the titles and texts to the portal codes the caller will
+ * read (`calendarLanguageCodes`); absent, every language the portal published is
+ * returned, which is what a caller who named none asked for.
  */
-export async function readPortalCalendar(region: Region): Promise<PortalCalendar> {
+export async function readPortalCalendar(
+  region: Region,
+  languages?: string[],
+): Promise<PortalCalendar> {
   const widget = portalEventsByRegion[region];
   const monthly = portalMonthlyEventsByRegion[region];
+  const widgetColumns = languages
+    ? { ...getTableColumns(widget), titles: onlyLanguages(widget.titles, languages) }
+    : getTableColumns(widget);
+  const monthlyColumns = languages
+    ? {
+        ...getTableColumns(monthly),
+        titles: onlyLanguages(monthly.titles, languages),
+        descriptions: onlyLanguages(monthly.descriptions, languages),
+      }
+    : getTableColumns(monthly);
   const [rows, monthlyRows, [since]] = await Promise.all([
-    db.select().from(widget).where(isNull(widget.supersededAt)).orderBy(asc(widget.startAt)),
     db
-      .select()
+      .select(widgetColumns)
+      .from(widget)
+      .where(isNull(widget.supersededAt))
+      .orderBy(asc(widget.startAt)),
+    db
+      .select(monthlyColumns)
       .from(monthly)
       .where(isNull(monthly.removedAt))
       .orderBy(asc(monthly.startDate), asc(monthly.position)),

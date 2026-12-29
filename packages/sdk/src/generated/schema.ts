@@ -4095,7 +4095,7 @@ export interface components {
             source: "widget" | "monthly";
             /** @description The English title. */
             title: string;
-            /** @description Every title read, keyed by the portal's own language code (`en`, `fr`, `pt-br`, `zh-tw`...). Only the languages the region's portal publishes the calendar in. */
+            /** @description Every title read, keyed by the portal's own language code (`en`, `fr`, `pt-br`, `zh-tw`...). Only the languages the region's portal publishes the calendar in, or, with `language` named, the codes that can stand for it plus English. */
             titles: {
                 [key: string]: string;
             };
@@ -14624,7 +14624,9 @@ export interface operations {
     };
     "get-{region}-calendar": {
         parameters: {
-            query?: never;
+            query?: {
+                language?: components["schemas"]["answerLanguageField"];
+            };
             header?: never;
             path: {
                 /** @example eu */

@@ -75,7 +75,9 @@ export async function CalendarView({
   locale: string;
 }) {
   const { t } = await getTranslation("components/calendar/index", locale);
-  const calendar = (await buildSafe(() => unicum.region(region).calendar(), {
+  // In the reader's language alone: every entry carries its title and its text
+  // in each of its portal's languages, and this page renders one of them.
+  const calendar = (await buildSafe(() => unicum.region(region).calendar(locale), {
     region,
     recordedSince: null,
     entries: [],

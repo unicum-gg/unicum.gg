@@ -1,7 +1,15 @@
 // Co-located response schema (`.api.ts` so next-openapi-gen scans it). Client-
 // safe: the calendar page parses the response with it to revive the dates.
 import { z } from "zod";
+import { answerLanguageField } from "@/services/openapi/locale";
 import { regionPath } from "@/services/openapi/schemas";
+
+/** Query of `GET /{region}/calendar`. */
+export const calendarQuery = z.object({
+  // Written out and `.optional()` at the use site, never `.default()`, for the
+  // reasons `answerLanguageField` gives: the generator reads this off the AST.
+  language: answerLanguageField.optional(),
+});
 
 const calendarEntry = z
   .object({
@@ -15,7 +23,7 @@ const calendarEntry = z
     title: z.string().meta({ description: "The English title." }),
     titles: z.record(z.string(), z.string()).meta({
       description:
-        "Every title read, keyed by the portal's own language code (`en`, `fr`, `pt-br`, `zh-tw`...). Only the languages the region's portal publishes the calendar in.",
+        "Every title read, keyed by the portal's own language code (`en`, `fr`, `pt-br`, `zh-tw`...). Only the languages the region's portal publishes the calendar in, or, with `language` named, the codes that can stand for it plus English.",
     }),
     descriptions: z.record(z.string(), z.string()).meta({
       description:
