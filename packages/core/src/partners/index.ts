@@ -73,7 +73,6 @@ export type Partner = {
 export const PARTNERS: Partner[] = [
   { slug: "remi", region: "eu", nickname: "Remi_iD", destination: "/fr" },
   { slug: "ophacker", region: "na", nickname: "O_P_Hacker" },
-  { slug: "orzanel", region: "eu", nickname: "Orzanel" },
   { slug: "kajzoo", region: "eu", nickname: "_kajzoo_" },
   {
     slug: "kajzoo-yt",
