@@ -16,12 +16,20 @@ export const images: NextConfig["images"] = {
     // on an unconfigured host instead of simply missing a picture.
     { protocol: "https", hostname: "wgn.wggames.cn", pathname: "/clans/**" },
     // Tournament logos. The tournament system's CDN names its regions
-    // inconsistently (`tmswot-eu-` against `tms-static-na`), so all three are
+    // inconsistently (`tmswot-eu-` against `tms-static-na`), so all four are
     // listed as they actually appear in the mirrored rows rather than guessed
-    // from a pattern.
+    // from a pattern. China is not even on `gcdn.co`: its tournaments are run
+    // by the realm's operator, so the logos sit on a 360 CDN of its own, which
+    // is how 1,146 of its 1,310 tournaments came to render a broken logo on a
+    // URL that was perfectly good.
     { protocol: "https", hostname: "tmswot-eu-static.gcdn.co", pathname: "/**" },
     { protocol: "https", hostname: "tms-static-na.gcdn.co", pathname: "/**" },
     { protocol: "https", hostname: "tms-static-asia.gcdn.co", pathname: "/**" },
+    {
+      protocol: "https",
+      hostname: "tms-static-cn360-cdn.wggames.cn",
+      pathname: "/**",
+    },
     { protocol: "https", hostname: "eu-wotp.wgcdn.co", pathname: "/**" },
     { protocol: "https", hostname: "na-wotp.wgcdn.co", pathname: "/**" },
     { protocol: "https", hostname: "sg-wotp.wgcdn.co", pathname: "/**" },
