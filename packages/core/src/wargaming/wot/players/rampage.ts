@@ -35,12 +35,21 @@ export type TopRampageResult = {
 // per-battle metrics (winrate/survival/damage) sort within the same gated set
 // (sh_battles >= MR_MIN_BATTLES, so the divisor is always positive), a small
 // bitmap-then-sort over a few thousand rows.
+//
+// **`NULLS LAST` on MR is what makes it ride that index rather than merely use
+// it to find the rows.** The index is `hr DESC NULLS LAST` and `desc()` emits a
+// bare `DESC`, which Postgres reads as `DESC NULLS FIRST`, so the two orderings
+// disagree and the planner bitmap-scans the gated set and then sorts it. This
+// comment asserted the opposite for as long as it has existed. Measured on
+// Europe, 2026-12-29: 560ms over 12,280 gated rows against 1.0ms as a plain
+// `Index Scan` once they agree. Same reading as the lifetime player board's,
+// whose own comment tells the longer version.
 function orderExpr(sort: RampageSort, players: (typeof playersByRegion)[Region]): SQL {
   switch (sort) {
     case RampageSort.Battles:
       return desc(players.shBattles);
     case RampageSort.Mr:
-      return desc(players.hr);
+      return sql`${players.hr} DESC NULLS LAST`;
     default:
       return sql`${sortValue(sort, players)} DESC`;
   }
