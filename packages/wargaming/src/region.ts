@@ -128,6 +128,38 @@ export const REGION_WOT_HOST: Record<Region, string> = {
   [Region.RU]: "tanki.su",
 };
 
+/**
+ * The language code a realm's WoT portal will accept on its SPA endpoints.
+ *
+ * Not cosmetic, and not a preference: `/wotup/profile/vehicles/list/` VALIDATES
+ * it and answers `400 {"language": "value is not allowed"}` for a code the
+ * realm does not publish in. Wargaming's three realms publish in English and
+ * take `en`; China's portal does not, and takes `zh-cn`, the code in its own
+ * URLs.
+ *
+ * It cost four weeks of Marks of Excellence. The marks read is the only source
+ * we have for them (the documented API publishes none), it fails open by
+ * design, and it was sending `en` to China, so every profile view since the
+ * realm came up on 2026-12-01 read zero marks and said nothing: 0 rows in
+ * `cn_player_marks` against 756,646 accounts, and not one of 13,941,341 stored
+ * CN vehicle snapshots carrying a value. A board reading "nobody here has three
+ * marks" over a realm nobody had ever asked.
+ *
+ * Only this endpoint is known to validate it. The premium shop catalogue on the
+ * same host accepts `en` and answers in Chinese regardless, and the clan calls
+ * send no language at all, which is why the Chinese clan rotation was never
+ * affected. Russia's value is NOT measured, the realm being unserved: `en` is
+ * what it was being sent before this record existed, so it changes nothing, and
+ * the record being total is what obliges the next realm to say.
+ */
+export const REGION_PORTAL_LANGUAGE: Record<Region, string> = {
+  [Region.EU]: "en",
+  [Region.NA]: "en",
+  [Region.ASIA]: "en",
+  [Region.CN]: "zh-cn",
+  [Region.RU]: "en",
+};
+
 export const REGION_LABEL: Record<Region, string> = {
   [Region.EU]: "EU",
   [Region.NA]: "NA",

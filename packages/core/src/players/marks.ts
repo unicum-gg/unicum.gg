@@ -55,7 +55,15 @@ export async function fetchPlayerMarkReadings(
       map.set(r.tankId, { marks: r.marksOnGun, battles: r.battles });
     }
     return map;
-  } catch {
+  } catch (err) {
+    // Said out loud rather than swallowed. Failing open is right here, a portal
+    // blip must cost this cycle's marks and never the snapshot, but silence
+    // makes a realm that is BROKEN indistinguishable from one nobody has looked
+    // up yet, and the two want opposite responses. China sent `en` to a portal
+    // that refuses it and answered 400 on every single call for four weeks,
+    // which this line would have reported on the first one instead of leaving
+    // the three-marks board to say that nobody there had ever marked a gun.
+    console.warn(`[marks] ${region}/${accountId} portal read failed:`, err);
     return new Map();
   }
 }

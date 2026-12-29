@@ -1,4 +1,4 @@
-import { Region, REGION_WOT_HOST } from "../../region";
+import { Region, REGION_PORTAL_LANGUAGE, REGION_WOT_HOST } from "../../region";
 import type { Transport } from "../../client/transport";
 import { RateLimit } from "../../client/rate-limiter";
 
@@ -44,7 +44,9 @@ export class PortalProfileResource {
    */
   async vehicleMarks({
     accountId,
-    language = "en",
+    // The realm's own, never a flat `en`: this endpoint validates the code and
+    // refuses one the realm does not publish in (see `REGION_PORTAL_LANGUAGE`).
+    language = REGION_PORTAL_LANGUAGE[this.region],
   }: {
     accountId: number;
     language?: string;
