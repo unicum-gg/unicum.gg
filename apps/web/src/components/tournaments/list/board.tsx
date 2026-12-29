@@ -103,7 +103,29 @@ const FILTERS = [
   TournamentFilter.All,
 ];
 
-const DEFAULT_FILTER = TournamentFilter.Open;
+/**
+ * The tab a realm opens on, read from what it actually holds.
+ *
+ * Open is the right answer wherever something is on, which is every realm
+ * Wargaming runs itself: it is the question the page gets opened with. It is
+ * the wrong answer on a realm whose tournaments have all settled, and China is
+ * where that stopped being hypothetical: its catalogue holds 1,310 tournaments
+ * and NOT ONE in any of the five live statuses, so a constant default opened
+ * the board on a tab matching nothing and the section read as empty over a
+ * full archive sitting one click away.
+ *
+ * Derived from the rows the server already handed down rather than fetched, so
+ * it costs nothing and is known at the first render on both sides, which is
+ * what keeps the tab from flipping under the reader after hydration. The empty
+ * Open tab is still offered: "nothing is on right now" is a true answer, and a
+ * tab bar that changes shape from one realm to the next is harder to read than
+ * one empty view.
+ */
+function defaultFilter(rows: TournamentListRow[]): TournamentFilter {
+  return rows.some((r) => matches(r, TournamentFilter.Open))
+    ? TournamentFilter.Open
+    : TournamentFilter.All;
+}
 
 function isFilter(value: string): value is TournamentFilter {
   return (Object.values(TournamentFilter) as string[]).includes(value);
@@ -118,10 +140,16 @@ function matches(row: TournamentListRow, filter: TournamentFilter): boolean {
 }
 
 /** Which tab is showing, as `?show=`, so a shared link opens on the same slice.
- * The default writes nothing, keeping the plain catalogue URL clean. */
-function writeFilterToUrl(filter: TournamentFilter): void {
+ * The default writes nothing, keeping the plain catalogue URL clean, and it is
+ * passed in rather than read from a constant because it is now the realm's own
+ * (see {@link defaultFilter}): compared against the constant, a reader on a
+ * settled realm would carry `?show=all` on the very view the page opens with. */
+function writeFilterToUrl(
+  filter: TournamentFilter,
+  fallback: TournamentFilter,
+): void {
   const params = new URLSearchParams(window.location.search);
-  if (filter === DEFAULT_FILTER) params.delete("show");
+  if (filter === fallback) params.delete("show");
   else params.set("show", filter);
   const qs = params.toString();
   window.history.replaceState(
@@ -148,7 +176,11 @@ export function TournamentsBoard({
   const { date } = useFormat();
   const { t } = useTranslation("components/tournaments/list/board");
   const { t: tGame } = useTranslation("game/vocabulary");
-  const [filter, setFilter] = useState(DEFAULT_FILTER);
+  // Memoized rather than recomputed: `useState` reads it on the first render
+  // alone, but `changeFilter` compares against it on every tab press, and a
+  // scan of the page's hundred rows per press is a scan nobody asked for.
+  const opensOn = useMemo(() => defaultFilter(rows), [rows]);
+  const [filter, setFilter] = useState(opensOn);
   const [sort, setSort] = useState<TournamentSortState>(null);
 
   // Memoized because `usePagination` treats a new array identity as a new list
@@ -218,7 +250,7 @@ export function TournamentsBoard({
 
   function changeFilter(next: TournamentFilter) {
     setFilter(next);
-    writeFilterToUrl(next);
+    writeFilterToUrl(next, opensOn);
   }
 
   function toggleSort(column: TournamentSortColumn) {
