@@ -1,0 +1,6 @@
+{
+  "headline": "此服务器的初步统计：其账号中有{share}的账号已有生涯文件记录。",
+  "headline-unmeasured": "此服务器的初步统计。",
+  "body": "尚未测量的数值宁愿留空，也不会显示为零。{coverage}",
+  "coverage-link": "哪些内容已覆盖"
+}

@@ -1,0 +1,6 @@
+{
+  "headline": "Első felmérés ezen a szerveren: a fiókok közül {share} esetében szerepel karrier a fájlban.",
+  "headline-unmeasured": "Első felmérés ezen a szerveren.",
+  "body": "A még nem mért ábra inkább üresen marad, mintsem nullaként legyen megjelenítve. {coverage}",
+  "coverage-link": "Mi van lefedve"
+}

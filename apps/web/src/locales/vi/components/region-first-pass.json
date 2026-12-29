@@ -1,0 +1,6 @@
+{
+  "headline": "Thống kê đầu tiên trên máy chủ này: {share} số tài khoản của máy chủ đã có thông tin sự nghiệp.",
+  "headline-unmeasured": "Thống kê đầu tiên trên máy chủ này.",
+  "body": "Hình chúng tôi chưa đo lường sẽ để trống thay vì hiển thị là số 0. {coverage}",
+  "coverage-link": "Những gì được thống kê"
+}

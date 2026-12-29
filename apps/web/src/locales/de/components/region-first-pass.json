@@ -1,0 +1,6 @@
+{
+  "headline": "Erste Erfassung auf diesem Server: {share} der Konten haben eine Karriere verzeichnet.",
+  "headline-unmeasured": "Erste Erfassung auf diesem Server.",
+  "body": "Eine noch nicht gemessene Zahl bleibt leer, statt als Null angezeigt zu werden. {coverage}",
+  "coverage-link": "Was ist abgedeckt?"
+}

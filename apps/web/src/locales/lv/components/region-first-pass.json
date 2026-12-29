@@ -1,0 +1,6 @@
+{
+  "headline": "Pirmā pārbaude šajā serverī: {share} servera konti ir ar karjeras failu.",
+  "headline-unmeasured": "Pirmā pārbaude šajā serverī.",
+  "body": "Skaitlis, ko vēl neesam izmērījuši, tiek atstāts tukšs, nevis parādīts kā nulle. {coverage}",
+  "coverage-link": "Kas ir aptverts"
+}

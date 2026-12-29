@@ -1,0 +1,6 @@
+{
+  "headline": "Bu sunucudaki ilk inceleme: hesapların {share} kadarının kariyer kaydı var.",
+  "headline-unmeasured": "Bu sunucudaki ilk inceleme.",
+  "body": "Henüz ölçmediğimiz bir sayı, sıfır olarak gösterilmek yerine boş bırakılır. {coverage}",
+  "coverage-link": "Nelerin kapsandığı"
+}

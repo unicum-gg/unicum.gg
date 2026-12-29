@@ -1,0 +1,6 @@
+{
+  "headline": "Første gennemgang af denne server: {share} af dens konti har en registreret karriere.",
+  "headline-unmeasured": "Første gennemgang af denne server.",
+  "body": "Et tal, som vi endnu ikke har målt, efterlades tomt i stedet for at blive vist som nul. {coverage}",
+  "coverage-link": "Hvad er dækket"
+}

@@ -1087,7 +1087,9 @@
     "reviews": "المراجعات",
     "send": "إرسال",
     "tells": "يخبر",
-    "strict": "صارم"
+    "strict": "صارم",
+    "covered": "مشمول",
+    "file": "ملف"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2178,7 +2180,9 @@
     "reviews": "водгукі",
     "send": "адправіць",
     "tells": "паведамленні",
-    "strict": "строгі"
+    "strict": "строгі",
+    "covered": "ахоплены",
+    "file": "файл"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3491,7 +3495,9 @@
     "reviews": "отзиви",
     "send": "изпрати",
     "tells": "казва",
-    "strict": "строг"
+    "strict": "строг",
+    "covered": "покрити",
+    "file": "файл"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4590,7 +4596,9 @@
     "reviews": "recenzije",
     "send": "pošalji",
     "tells": "poruke",
-    "strict": "strogo"
+    "strict": "strogo",
+    "covered": "pokriveno",
+    "file": "datoteka"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5915,7 +5923,9 @@
     "reviews": "recenze",
     "send": "odeslat",
     "tells": "sděluje",
-    "strict": "přísný"
+    "strict": "přísný",
+    "covered": "pokryto",
+    "file": "soubor"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7246,7 +7256,9 @@
     "reviews": "anmeldelser",
     "send": "send",
     "tells": "fortæller",
-    "strict": "streng"
+    "strict": "streng",
+    "covered": "dækket",
+    "file": "fil"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8570,7 +8582,9 @@
     "reviews": "Bewertungen",
     "send": "senden",
     "tells": "sagt",
-    "strict": "streng"
+    "strict": "streng",
+    "covered": "abgedeckt",
+    "file": "Datei"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9900,7 +9914,9 @@
     "reviews": "κριτικές",
     "send": "αποστολή",
     "tells": "λέει",
-    "strict": "αυστηρό"
+    "strict": "αυστηρό",
+    "covered": "καλυπτόμενοι",
+    "file": "αρχείο"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11211,7 +11227,9 @@
     "reviews": "reseñas",
     "send": "enviar",
     "tells": "dice",
-    "strict": "estricto"
+    "strict": "estricto",
+    "covered": "cubierto",
+    "file": "archivo"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12546,7 +12564,9 @@
     "reviews": "arvostelut",
     "send": "lähetä",
     "tells": "kertoo",
-    "strict": "tiukka"
+    "strict": "tiukka",
+    "covered": "katettu",
+    "file": "tiedosto"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13859,7 +13879,9 @@
     "reviews": "avis",
     "send": "envoyer",
     "tells": "messages",
-    "strict": "strict"
+    "strict": "strict",
+    "covered": "couvert",
+    "file": "fichier"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14951,7 +14973,9 @@
     "reviews": "समीक्षाएँ",
     "send": "भेजें",
     "tells": "संदेश",
-    "strict": "सख्त"
+    "strict": "सख्त",
+    "covered": "कवर किए गए",
+    "file": "फ़ाइल"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16279,7 +16303,9 @@
     "reviews": "recenzije",
     "send": "pošalji",
     "tells": "poruke",
-    "strict": "strogo"
+    "strict": "strogo",
+    "covered": "pokriveno",
+    "file": "datoteka"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17609,7 +17635,9 @@
     "reviews": "értékelések",
     "send": "küldés",
     "tells": "üzenetek",
-    "strict": "szigorú"
+    "strict": "szigorú",
+    "covered": "lefedett",
+    "file": "fájl"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18935,7 +18963,9 @@
     "reviews": "recensioni",
     "send": "invia",
     "tells": "dice",
-    "strict": "rigoroso"
+    "strict": "rigoroso",
+    "covered": "coperti",
+    "file": "file"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20268,7 +20298,9 @@
     "reviews": "レビュー",
     "send": "送信",
     "tells": "メッセージ",
-    "strict": "厳密"
+    "strict": "厳密",
+    "covered": "カバー済み",
+    "file": "ファイル"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21360,7 +21392,9 @@
     "reviews": "пікірлер",
     "send": "жіберу",
     "tells": "айтады",
-    "strict": "қатаң"
+    "strict": "қатаң",
+    "covered": "қамтылған",
+    "file": "файл"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22697,7 +22731,9 @@
     "reviews": "리뷰",
     "send": "전송",
     "tells": "귓속말",
-    "strict": "엄격"
+    "strict": "엄격",
+    "covered": "포함됨",
+    "file": "파일"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24030,7 +24066,9 @@
     "reviews": "apžvalgos",
     "send": "siųsti",
     "tells": "žinutės",
-    "strict": "griežtas"
+    "strict": "griežtas",
+    "covered": "aprėpta",
+    "file": "failas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25350,7 +25388,9 @@
     "reviews": "atsauksmes",
     "send": "nosūtīt",
     "tells": "privātās ziņas",
-    "strict": "stingrs"
+    "strict": "stingrs",
+    "covered": "aptverti",
+    "file": "fails"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26685,7 +26725,9 @@
     "reviews": "recensies",
     "send": "verzenden",
     "tells": "vertelt",
-    "strict": "strikt"
+    "strict": "strikt",
+    "covered": "gedekt",
+    "file": "bestand"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28011,7 +28053,9 @@
     "reviews": "anmeldelser",
     "send": "send",
     "tells": "privatmeldinger",
-    "strict": "strengt"
+    "strict": "strengt",
+    "covered": "dekket",
+    "file": "fil"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29334,7 +29378,9 @@
     "reviews": "opinie",
     "send": "wyślij",
     "tells": "wiadomości",
-    "strict": "ścisłe"
+    "strict": "ścisłe",
+    "covered": "objętych",
+    "file": "plik"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30650,7 +30696,9 @@
     "reviews": "avaliações",
     "send": "enviar",
     "tells": "diz",
-    "strict": "rigoroso"
+    "strict": "rigoroso",
+    "covered": "abrangido",
+    "file": "ficheiro"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -31967,7 +32015,9 @@
     "reviews": "recenzii",
     "send": "trimite",
     "tells": "spune",
-    "strict": "strict"
+    "strict": "strict",
+    "covered": "acoperiți",
+    "file": "fișier"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33272,7 +33322,9 @@
     "reviews": "отзывы",
     "send": "отправить",
     "tells": "сообщает",
-    "strict": "строгий"
+    "strict": "строгий",
+    "covered": "охвачено",
+    "file": "файл"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34367,7 +34419,9 @@
     "reviews": "ocene",
     "send": "pošlji",
     "tells": "zasebna sporočila",
-    "strict": "strogo"
+    "strict": "strogo",
+    "covered": "pokrito",
+    "file": "datoteka"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35697,7 +35751,9 @@
     "reviews": "recenzije",
     "send": "pošalji",
     "tells": "govori",
-    "strict": "strogo"
+    "strict": "strogo",
+    "covered": "покривено",
+    "file": "фајл"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37033,7 +37089,9 @@
     "reviews": "recensioner",
     "send": "skicka",
     "tells": "berättar",
-    "strict": "strikt"
+    "strict": "strikt",
+    "covered": "täckt",
+    "file": "fil"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38364,7 +38422,9 @@
     "reviews": "รีวิว",
     "send": "ส่ง",
     "tells": "บอก",
-    "strict": "เข้มงวด"
+    "strict": "เข้มงวด",
+    "covered": "ครอบคลุม",
+    "file": "ไฟล์"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39457,7 +39517,9 @@
     "reviews": "mga review",
     "send": "Ipadala",
     "tells": "mga mensahe",
-    "strict": "mahigpit"
+    "strict": "mahigpit",
+    "covered": "nasasaklaw",
+    "file": "file"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40785,7 +40847,9 @@
     "reviews": "incelemeler",
     "send": "gönder",
     "tells": "fısıltılar",
-    "strict": "katı"
+    "strict": "katı",
+    "covered": "kapsanan",
+    "file": "dosya"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42105,7 +42169,9 @@
     "reviews": "відгуки",
     "send": "надіслати",
     "tells": "повідомлення",
-    "strict": "суворий"
+    "strict": "суворий",
+    "covered": "охоплено",
+    "file": "файл"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43414,7 +43480,9 @@
     "reviews": "đánh giá",
     "send": "gửi",
     "tells": "báo",
-    "strict": "nghiêm ngặt"
+    "strict": "nghiêm ngặt",
+    "covered": "được thống kê",
+    "file": "tệp"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44745,6 +44813,8 @@
     "reviews": "评价",
     "send": "发送",
     "tells": "私聊",
-    "strict": "严格"
+    "strict": "严格",
+    "covered": "已覆盖",
+    "file": "文件"
   }
 }

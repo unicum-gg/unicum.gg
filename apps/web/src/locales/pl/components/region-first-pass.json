@@ -1,0 +1,6 @@
+{
+  "headline": "Pierwszy przegląd na tym serwerze: {share} jego kont ma karierę w pliku.",
+  "headline-unmeasured": "Pierwszy przegląd na tym serwerze.",
+  "body": "A jeśli liczba nie została jeszcze zmierzona, wyszedł pusty wynik zamiast wyniku, w którym wyświetlono zero. {coverage}",
+  "coverage-link": "Zakres objętych danych"
+}

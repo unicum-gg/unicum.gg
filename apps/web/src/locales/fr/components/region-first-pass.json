@@ -1,0 +1,6 @@
+{
+  "headline": "Première analyse de ce serveur : {share} de ses comptes ont une carrière enregistrée.",
+  "headline-unmeasured": "Première analyse de ce serveur.",
+  "body": "Un chiffre que nous n’avons pas encore mesuré reste vide plutôt que d’être affiché comme zéro. {coverage}",
+  "coverage-link": "Ce qui est couvert"
+}

@@ -1,0 +1,6 @@
+{
+  "headline": "이 서버의 첫 번째 점검: 계정 중 {share}에 전적 파일이 있습니다.",
+  "headline-unmeasured": "이 서버의 첫 번째 점검입니다.",
+  "body": "아직 측정하지 않은 수치는 0으로 표시하는 대신 비워 둡니다. {coverage}",
+  "coverage-link": "포함 범위"
+}

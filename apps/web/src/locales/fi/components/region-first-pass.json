@@ -1,0 +1,6 @@
+{
+  "headline": "Ensimmäinen katsaus tähän palvelimeen: {share} sen tileistä sisältää uran tiedostossa.",
+  "headline-unmeasured": "Ensimmäinen katsaus tähän palvelimeen.",
+  "body": "Luku, jota emme ole vielä mitanneet, jätetään tyhjäksi sen sijaan, että se näytettäisiin nollana. {coverage}",
+  "coverage-link": "Mitä on katettu"
+}
