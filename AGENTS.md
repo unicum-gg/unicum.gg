@@ -62,9 +62,11 @@ Validation is type checking plus ESLint plus manual smoke in the browser, plus t
 
 ```
 cd apps/web/.next/standalone/apps/web
-set -a; . ../../../.env.local; set +a
+set -a; . ../../../../.env.local; set +a
 PORT=3621 RUN_CRONS=0 NEXT_ISR_REDIS_URL="redis://127.0.0.1:1" node server.js
 ```
+
+**Four levels of `..`, not three**, because the standalone tree nests `apps/web` under itself: from `apps/web/.next/standalone/apps/web` the env file is `../../../../.env.local`. Three resolves to `.next/.env.local`, which does not exist, and `.` on a missing file does not stop the line, so the server starts with whatever Next loaded on its own and dies on the first page with `Invalid environment variables` naming `CRON_SECRET`, several frames deep in a Turbopack chunk. That reads as a build problem and is a typo (it cost this document a wrong path for a day).
 
 `NEXT_ISR_REDIS_URL` is pointed at a dead port on purpose: unset it falls back to `REDIS_URL`, which is production's. The cache handler already keys its namespace on a build fingerprint so a local run cannot overwrite a deployed entry, but there is no reason to spend production's memory either. What that build measures, 2026-12-28, is worth knowing before optimising anything: a page already in the ISR cache is served in **6 to 33ms**, and a first render costs **327 to 846ms**, from a machine 34ms away from the database. The per-page cost is not the problem; the number of first renders is.
 
