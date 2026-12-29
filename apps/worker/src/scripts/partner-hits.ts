@@ -10,7 +10,6 @@
 // person and the question is asked once a month.
 import { PARTNERS } from "@unicum.gg/core/partners";
 import { readPartnerHits } from "@unicum.gg/core/partners/hits";
-import { getRedisClient } from "@unicum.gg/core/redis";
 
 const DEFAULT_DAYS = 30;
 
@@ -20,13 +19,11 @@ async function main(): Promise<void> {
   const slugs = args.filter((a) => !/^\d+$/.test(a));
   const wanted = slugs.length ? slugs : PARTNERS.map((p) => p.slug);
 
-  // Refuses rather than printing a table of zeroes: without Redis there is no
-  // counter at all, and a run that says "0 hits" would read as an answer.
-  if (!getRedisClient()) {
-    console.error("partner-hits: REDIS_URL is not set, nothing was counted");
-    process.exit(1);
-  }
-
+  // No guard on the store any more. The tally used to live in Redis, which can
+  // be absent or can have evicted the series, and a run that printed zeroes
+  // then read as an answer rather than as a missing counter. It is in
+  // `usage_daily` now, so a zero is a day nobody clicked and nothing else: a
+  // database the worker cannot reach throws rather than answering quietly.
   const rows = await readPartnerHits(wanted, days);
   const byDay = new Map<string, Map<string, number>>();
   const totals = new Map<string, number>();

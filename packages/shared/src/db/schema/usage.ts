@@ -37,6 +37,11 @@ export enum UsageMetric {
   /** Slash commands the bot answered, keyed by the command's name. A counter:
    * every invocation adds one to the day's row. */
   BotCommands = "bot-commands",
+  /** People who followed a creator's vanity link, keyed by the partner's slug.
+   * A counter: every arrival on `/<slug>` adds one to the day's row. It is the
+   * one number a partnership is renewed on, so it is a record rather than an
+   * estimate, which is why it lives here and no longer in Redis. */
+  PartnerHits = "partner-hits",
 }
 
 /**
