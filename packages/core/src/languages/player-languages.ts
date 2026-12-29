@@ -1,5 +1,6 @@
 import { eq, sql, type SQL } from "drizzle-orm";
 import {
+  LIFETIME_BOARD_MIN_BATTLES,
   playerClanHistoryByRegion,
   playerLanguagesByRegion,
   playerLanguagesState,
@@ -14,8 +15,13 @@ import { spokenLanguagesSql } from "./spoken";
  * The accounts kept: the lifetime language board's own floor, since it is the
  * only reader today. Lowering it widens the table (and the full pass) to
  * whatever a future reader needs, with no other change.
+ *
+ * Read from shared rather than written again, because the board's partial
+ * indexes carry the same figure in their predicate and a copy that drifted
+ * would silently take the board back to a full table scan (see
+ * `LIFETIME_BOARD_MIN_BATTLES`). Kept under this name for its own callers.
  */
-export const PLAYER_LANGUAGES_MIN_BATTLES = 10000;
+export const PLAYER_LANGUAGES_MIN_BATTLES = LIFETIME_BOARD_MIN_BATTLES;
 
 /**
  * Accounts per statement in the full pass. Measured on EU: 25,000 histories

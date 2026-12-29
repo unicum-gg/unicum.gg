@@ -11,6 +11,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { Region } from "@unicum.gg/wargaming";
+import { LIFETIME_BOARD_MIN_BATTLES } from "../../constants/rating";
 
 // One physical table per region (eu_players, na_players, asia_players).
 // Callers index by region via `playersByRegion[region]`. No `region` column —
@@ -218,13 +219,40 @@ export function makePlayersTable(region: string) {
       // subset via the two indexes above.
       index(`${region}_players_due_at_idx`).on(sql`${t.dueAt} ASC`),
       // Serves the Rampage (MR) leaderboard:
-      // `WHERE sh_battles >= 100 ORDER BY hr DESC LIMIT 100`. Partial (only
-      // ranked SH players, a small fraction of the ~2M rows) + DESC so Postgres
-      // walks it in board order instead of sorting the whole table. The 100
-      // matches MR_MIN_BATTLES.
+      // `WHERE sh_battles >= 100 ORDER BY hr DESC NULLS LAST LIMIT 100`.
+      // Partial (only ranked SH players, a small fraction of the ~2M rows) so
+      // Postgres walks it in board order instead of sorting the whole table.
+      // The 100 matches MR_MIN_BATTLES.
+      //
+      // **`NULLS LAST` is part of the ordering, not a detail of it**: the board
+      // has to ask for it too, or the two disagree and the index is used to
+      // find the rows and not to order them. It said `ORDER BY hr DESC` for as
+      // long as this index existed, which Postgres reads as `NULLS FIRST`, and
+      // the board paid 560ms over 12,280 gated rows against 1.0ms once they
+      // agreed (measured on Europe, 2026-12-29). Same reading as the five
+      // below.
       index(`${region}_players_hr_idx`)
         .on(sql`${t.hr} DESC NULLS LAST`)
         .where(sql`${t.shBattles} >= 100`),
+      // Serves the lifetime player board, one per rating the selector offers:
+      // `WHERE <metric> IS NOT NULL AND battles >= 10000 AND soft_deleted_at IS
+      // NULL ORDER BY <metric> DESC NULLS LAST`. Partial on that floor, which
+      // is 1.03M of Europe's 2.56M rows and 22MB an index. The predicate has to
+      // be spelled the same way in the query for the planner to match it, which
+      // is why the floor is read from one place rather than written out here.
+      //
+      // Measured on Europe, 2026-12-29, on a quiet database: the board was a
+      // `Parallel Seq Scan` over the whole table plus a top-N heapsort at
+      // 4,870ms, and is an `Index Scan` at 4.7ms. Nothing had ever indexed a
+      // rating here, while `hr` above has carried one since 0075 for a mode
+      // that ended in May 2016.
+      ...[t.wn7, t.wn8, t.wnx, t.pr, t.wtr].map((column) =>
+        index(`${region}_players_${column.name}_idx`)
+          .on(sql`${column} DESC NULLS LAST`)
+          .where(
+            sql`${t.battles} >= ${LIFETIME_BOARD_MIN_BATTLES} AND ${t.softDeletedAt} IS NULL`,
+          ),
+      ),
     ],
   );
 }

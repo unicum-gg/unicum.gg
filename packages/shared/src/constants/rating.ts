@@ -81,6 +81,26 @@ export function ratingMetricFromCookie(
 }
 
 /**
+ * Battles a player needs to be ranked on a board that reads a LANGUAGE.
+ *
+ * Distinct from `TOP_PLAYERS_MIN_BATTLES[Overall]` and deliberately lower: that
+ * one gates the lifetime board every reader lands on, this one gates the
+ * per-language boards and the "All" view beside them, whose whole point is that
+ * a French player ranked 23,000th on Europe is still on their own board.
+ *
+ * It lives here rather than beside either reader because **the partial indexes
+ * that make those boards an index scan carry it in their predicate**
+ * (`<region>_players_<metric>_idx`, migration 0179), and Postgres only matches a
+ * partial index when the query's predicate implies the index's. So the figure
+ * is one value read by the schema, the board and the language pass alike: a
+ * second copy that drifted would not break a query, it would silently take it
+ * back to reading every row of the table, which is 4,870ms against 4.7ms on
+ * Europe (measured 2026-12-29). It was three copies when the indexes were
+ * written.
+ */
+export const LIFETIME_BOARD_MIN_BATTLES = 10000;
+
+/**
  * Battles a player needs inside a leaderboard's window to be ranked on it.
  *
  * Keyed by the site's four-window axis (named for the stronghold boards that

@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
-import { RatingMetric, clansByRegion, playerRatingsByRegion, playersByRegion, type PlayerBadgeFlags } from "@unicum.gg/shared";
+import { LIFETIME_BOARD_MIN_BATTLES, RatingMetric, clansByRegion, playerRatingsByRegion, playersByRegion, type PlayerBadgeFlags } from "@unicum.gg/shared";
 import { type Region } from "@unicum.gg/wargaming";
 import {
   recentBattlesSql,
@@ -53,9 +53,11 @@ export type TopPlayersByLanguage = {
 
 // Lower than the global Overall leaderboard floor (20k) because the
 // language-filtered pool is smaller — a 10k floor surfaces enough candidates
-// per language for niche communities to produce a useful leaderboard. Matches
-// the materialization pool floor in `players/top/ratings.ts`.
-export const LIFETIME_BOARD_MIN_BATTLES = 10000;
+// per language for niche communities to produce a useful leaderboard. It is
+// shared's now rather than declared here, because the partial indexes this
+// board rides carry it in their predicate (see `LIFETIME_BOARD_MIN_BATTLES`);
+// re-exported so the callers that import it from here still resolve.
+export { LIFETIME_BOARD_MIN_BATTLES };
 const MIN_BATTLES = LIFETIME_BOARD_MIN_BATTLES;
 
 const VALID_METRIC_COLUMNS: Record<string, RatingMetric> = {
@@ -73,8 +75,23 @@ async function getTopPlayersGlobal(
   offset: number,
   depth: number,
 ): Promise<TopPlayersByLanguage> {
-  // No language filter: just the top N by metric straight off the players
-  // table (indexed, cheap) — no inference needed. Mirrors the "All" tab.
+  // No language filter: the top N by metric straight off the players table, no
+  // inference needed. Mirrors the "All" tab.
+  //
+  // **`NULLS LAST` is what makes this an index scan rather than a scan of the
+  // whole table**, and the comment here claimed it was "indexed, cheap" while it
+  // was neither. Postgres reads a bare `DESC` as `DESC NULLS FIRST`, so an
+  // ordering written that way cannot be served by a `DESC NULLS LAST` index and
+  // the planner falls back to reading every row and sorting. Measured on
+  // Europe's 2.56M rows, 2026-12-29, on a quiet database: 4,870ms as a
+  // `Parallel Seq Scan` plus a top-N heapsort, against 4.7ms as an `Index Scan`
+  // once the two orderings agree. It is also the right ordering on its own
+  // terms: an account with no rating must never lead a ranking, which is what
+  // `NULLS FIRST` would do the day the `IS NOT NULL` filter moved.
+  //
+  // The index is `<region>_players_<metric>_idx`, partial on this board's own
+  // floor (`battles >= 10000 AND soft_deleted_at IS NULL`), which is why the
+  // predicate below has to keep saying it literally for the planner to match.
   const players = playersByRegion[region];
   const clans = clansByRegion[region];
   const metricCol = sql.raw(`p."${col}"`);
@@ -88,7 +105,7 @@ async function getTopPlayersGlobal(
     WHERE ${metricCol} IS NOT NULL
       AND p.battles >= ${MIN_BATTLES}
       AND p.soft_deleted_at IS NULL
-    ORDER BY ${metricCol} DESC
+    ORDER BY ${metricCol} DESC NULLS LAST
     LIMIT ${limit} OFFSET ${offset}
   `)) as unknown as Array<{
     account_id: number | string;
@@ -167,11 +184,11 @@ export async function getTopPlayersByLanguage(
       WHERE ${metricCol} IS NOT NULL
         AND r.battles >= ${MIN_BATTLES}
         ${langClause}
-      ORDER BY ${metricCol} DESC
+      ORDER BY ${metricCol} DESC NULLS LAST
       LIMIT ${limit} OFFSET ${offset}
     ) r
     LEFT JOIN ${players} p ON p.account_id = r.account_id
-    ORDER BY ${metricCol} DESC
+    ORDER BY ${metricCol} DESC NULLS LAST
   `)) as unknown as Array<{
     account_id: number | string;
     nickname: string;
