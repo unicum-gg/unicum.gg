@@ -60,6 +60,16 @@ async function GET__perf(
   const withLanguages = url.searchParams.get("languages") === "true";
   const strict = url.searchParams.get("strict") === "true";
 
+  // The same window the player board carries, for the same reason and against
+  // the same cron: both rankings are rewritten once an hour. This one carried no
+  // cache header at all, which is the hole the player board's own comment
+  // describes: the pages reading it are ISR, so a reader never reached the
+  // endpoint, but paging does, and so does every caller of the public API, each
+  // paying for an uncached aggregate over the region's clans.
+  const CACHE = {
+    "cache-control": "public, max-age=60, s-maxage=600, stale-while-revalidate=300",
+  };
+
   try {
     if (lang || withLanguages) {
       // Language boards scope either window to the clans declaring the
@@ -72,10 +82,14 @@ async function GET__perf(
         strict,
         period,
       );
-      return jsonResponse(TopClansResponse, {
-        results: withRating(await attachClanBadges(region, results), metric, "avg_wnx"),
-        computed_at: computedAt?.toISOString() ?? null,
-      });
+      return jsonResponse(
+        TopClansResponse,
+        {
+          results: withRating(await attachClanBadges(region, results), metric, "avg_wnx"),
+          computed_at: computedAt?.toISOString() ?? null,
+        },
+        { headers: CACHE },
+      );
     }
     const { results, computedAt } = await getTopClansByMetric(
       region,
@@ -83,10 +97,14 @@ async function GET__perf(
       period,
       limit,
     );
-    return jsonResponse(TopClansResponse, {
-      results: withRating(await attachClanBadges(region, results), metric, "avg_wnx"),
-      computed_at: computedAt?.toISOString() ?? null,
-    });
+    return jsonResponse(
+      TopClansResponse,
+      {
+        results: withRating(await attachClanBadges(region, results), metric, "avg_wnx"),
+        computed_at: computedAt?.toISOString() ?? null,
+      },
+      { headers: CACHE },
+    );
   } catch (err) {
     console.error(`[api/${region}/clans/top] failed:`, err);
     return Response.json({ error: "upstream_failure" }, { status: 502 });
