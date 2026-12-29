@@ -22,10 +22,17 @@ import {
   RatingScaleTitle,
 } from "@/components/home/rating-scale";
 import { TopClansOverallPanel } from "@/components/home/top-clans-overall-panel";
+import type { TopClansSlice } from "@/components/home/top-clans";
 import { LiveSection } from "@/components/home/live-section";
-import { LatestReplays } from "@/components/home/latest-replays";
+import {
+  LatestReplays,
+  type LatestReplaysSlice,
+} from "@/components/home/latest-replays";
 import type { BattlesCatalogPayload } from "@/components/battles/list/catalog";
-import { TopPlayers } from "@/components/home/top-players";
+import {
+  TopPlayers,
+  type TopPlayersSlice,
+} from "@/components/home/top-players";
 import { TopPlayersOverallPanel } from "@/components/home/top-players-overall-panel";
 import { CalendarNow } from "@/components/calendar/now";
 import { featuredCalendarEntries } from "@/components/calendar/featured";
@@ -53,14 +60,8 @@ import {
 } from "@unicum.gg/shared";
 import { HomeWindow } from "@/components/home/ranked-by";
 import { getTranslation } from "@/lib/translations.server";
-import type {
-  TopClansPeriod,
-  TopClansSnapshot,
-} from "@unicum.gg/core/wargaming/wot/clans/top";
-import type {
-  TopPlayersPeriod,
-  TopPlayersSnapshot,
-} from "@unicum.gg/core/wargaming/wot/players/top";
+import type { TopClansPeriod } from "@unicum.gg/core/wargaming/wot/clans/top";
+import type { TopPlayersPeriod } from "@unicum.gg/core/wargaming/wot/players/top";
 import { buildSafe, optional, unicum } from "@/services/sdk";
 import { Region, REGIONS, type ServedRegion } from "@unicum.gg/wargaming";
 
@@ -73,93 +74,75 @@ import { Region, REGIONS, type ServedRegion } from "@unicum.gg/wargaming";
 // many for four boards CSS then hid: thirty leaderboard reads a render to
 // publish six, and two thirds of the page's DOM built for nobody. The boards
 // fetch another metric themselves when the reader picked one.
-async function playersTopByRegions(
+async function playersTop(
+  region: ServedRegion,
   metric: RatingMetric,
   period: `${TopPlayersPeriod}`,
-): Promise<Record<Region, TopPlayersSnapshot>> {
-  const entries = await Promise.all(
-    REGIONS.map(async (region) => {
-      // A region that does not serve this section has no board to show. The
-      // entry is kept so the record stays total for every consumer indexing it
-      // by region, and the request is simply never made.
-      const { results, computed_at } = !regionHas(
-        region,
-        RegionCapability.Players,
-      )
-        ? { results: [], computed_at: null }
-        : await buildSafe(
-            () =>
-              unicum
-                .region(region)
-                .players.top({ metric, period, limit: PAGINATION.SIZE.PREVIEW }),
-            { results: [], computed_at: null },
-          );
-      return [
-        region,
-        {
-          results,
-          computedAt: computed_at ? new Date(computed_at) : null,
-        } as unknown as TopPlayersSnapshot,
-      ] as const;
-    }),
-  );
-  return Object.fromEntries(entries) as Record<Region, TopPlayersSnapshot>;
-}
-
-/** The newest replays of each server, which the reader's region picks from. */
-async function latestReplaysByRegions(
-  locale: string,
-): Promise<Record<Region, BattlesCatalogPayload | null>> {
-  const entries = await Promise.all(
-    REGIONS.map(async (region) => {
-      const payload = await buildSafe(
+): Promise<TopPlayersSlice> {
+  // A region that does not serve this section has no board to show, and the
+  // request is simply never made.
+  const { results, computed_at } = !regionHas(region, RegionCapability.Players)
+    ? { results: [], computed_at: null }
+    : await buildSafe(
         () =>
           unicum
             .region(region)
-            .battles.list({ sort: BattleCatalogSort.Recent, limit: LATEST_REPLAYS, language: locale })
+            .players.top({ metric, period, limit: PAGINATION.SIZE.PREVIEW }),
+        { results: [], computed_at: null },
+      );
+  return {
+    region,
+    results,
+    computedAt: computed_at ? new Date(computed_at) : null,
+  } as unknown as TopPlayersSlice;
+}
+
+/** The newest replays of the page's own server. */
+async function latestReplays(
+  region: ServedRegion,
+  locale: string,
+): Promise<LatestReplaysSlice> {
+  const payload = !regionHas(region, RegionCapability.Battles)
+    ? null
+    : await buildSafe(
+        () =>
+          unicum
+            .region(region)
+            .battles.list({
+              sort: BattleCatalogSort.Recent,
+              limit: LATEST_REPLAYS,
+              language: locale,
+            })
             .then((r) => r as unknown as BattlesCatalogPayload),
         null,
       );
-      return [region, payload] as const;
-    }),
-  );
-  return Object.fromEntries(entries) as Record<Region, BattlesCatalogPayload | null>;
+  return { region, payload };
 }
 
 /** How many replays the home page lists. */
 const LATEST_REPLAYS = 5;
 
-async function clansTopByRegions(
+async function clansTop(
+  region: ServedRegion,
   metric: RatingMetric,
   period: `${TopClansPeriod}`,
-): Promise<Record<Region, TopClansSnapshot>> {
-  const entries = await Promise.all(
-    REGIONS.map(async (region) => {
-      // A region that does not serve this section has no board to show. The
-      // entry is kept so the record stays total for every consumer indexing it
-      // by region, and the request is simply never made.
-      const { results, computed_at } = !regionHas(
-        region,
-        RegionCapability.Clans,
-      )
-        ? { results: [], computed_at: null }
-        : await buildSafe(
-            () =>
-              unicum
-                .region(region)
-                .clans.top({ metric, period, limit: PAGINATION.SIZE.PREVIEW }),
-            { results: [], computed_at: null },
-          );
-      return [
-        region,
-        {
-          results,
-          computedAt: computed_at ? new Date(computed_at) : null,
-        } as unknown as TopClansSnapshot,
-      ] as const;
-    }),
-  );
-  return Object.fromEntries(entries) as Record<Region, TopClansSnapshot>;
+): Promise<TopClansSlice> {
+  // A region that does not serve this section has no board to show, and the
+  // request is simply never made.
+  const { results, computed_at } = !regionHas(region, RegionCapability.Clans)
+    ? { results: [], computed_at: null }
+    : await buildSafe(
+        () =>
+          unicum
+            .region(region)
+            .clans.top({ metric, period, limit: PAGINATION.SIZE.PREVIEW }),
+        { results: [], computed_at: null },
+      );
+  return {
+    region,
+    results,
+    computedAt: computed_at ? new Date(computed_at) : null,
+  } as unknown as TopClansSlice;
 }
 
 /**
@@ -203,18 +186,18 @@ export async function HomePage({
     topPlayersMonth,
     liveStreamers,
     spotlight,
-    latestReplays,
+    replays,
     calendar,
   ] = await Promise.all([
-    // The default metric only. PR and WTR have no value over a window (see
-    // `RatingMetric`), so a recent board ranks the accounts active inside it by
-    // their current figure, and says so.
-    clansTopByRegions(metric, "overall"),
-    clansTopByRegions(metric, "30d"),
-    playersTopByRegions(metric, "24h"),
-    playersTopByRegions(metric, "7d"),
-    playersTopByRegions(metric, "overall"),
-    playersTopByRegions(metric, "30d"),
+    // The default metric only, and the page's own region only. PR and WTR have
+    // no value over a window (see `RatingMetric`), so a recent board ranks the
+    // accounts active inside it by their current figure, and says so.
+    clansTop(spotlightRegion, metric, "overall"),
+    clansTop(spotlightRegion, metric, "30d"),
+    playersTop(spotlightRegion, metric, "24h"),
+    playersTop(spotlightRegion, metric, "7d"),
+    playersTop(spotlightRegion, metric, "overall"),
+    playersTop(spotlightRegion, metric, "30d"),
     optional(() => unicum.streamers.list(), { results: [] }).then(
       (r) => r.results as unknown as LiveStreamer[],
     ),
@@ -228,10 +211,12 @@ export async function HomePage({
           .then((r) => r.tanks as unknown as SpotlightTankRow[]),
       [] as SpotlightTankRow[],
     ),
-    latestReplaysByRegions(locale),
+    latestReplays(spotlightRegion, locale),
     // The region being read, EU on the region-less home: unlike a vehicle, an
-    // event is dated per server (an update reaches NA a day before EU).
-    optional(() => unicum.region(spotlightRegion).calendar(), {
+    // event is dated per server (an update reaches NA a day before EU). In the
+    // reader's language alone: an entry carries its title in every language its
+    // portal publishes and the row renders one of them.
+    optional(() => unicum.region(spotlightRegion).calendar(locale), {
       region: spotlightRegion,
       recordedSince: null,
       entries: [],
@@ -259,15 +244,11 @@ export async function HomePage({
               initial={topPlayersDay}
               initialMetric={metric}
               period={HomeWindow.Day}
-              regionOverride={regionOverride}
             />
           </PanelContent>
         </Panel>
 
-        <Panel
-          className="flex flex-col lg:border-r-0"
-          screenLines={false}
-        >
+        <Panel className="flex flex-col lg:border-r-0" screenLines={false}>
           <PanelHeader screenLines={false}>
             <PanelTitle>{t("top-players.week.title")}</PanelTitle>
           </PanelHeader>
@@ -276,7 +257,6 @@ export async function HomePage({
               initial={topPlayersWeek}
               initialMetric={metric}
               period={HomeWindow.Week}
-              regionOverride={regionOverride}
             />
           </PanelContent>
         </Panel>
@@ -307,8 +287,8 @@ export async function HomePage({
         <Panel className="flex flex-col lg:border-l-0" screenLines={false}>
           <PanelHeader screenLines={false}>
             <PanelTitle>
-            <RatingScaleTitle />
-          </PanelTitle>
+              <RatingScaleTitle />
+            </PanelTitle>
           </PanelHeader>
           <PanelContent className="flex-1 p-0">
             <RatingScale />
@@ -322,7 +302,11 @@ export async function HomePage({
       {happening.length > 0 ? (
         <>
           <PanelSeparator />
-          <CalendarNow region={spotlightRegion} entries={happening} renderedAt={renderedAt} />
+          <CalendarNow
+            region={spotlightRegion}
+            entries={happening}
+            renderedAt={renderedAt}
+          />
         </>
       ) : null}
 
@@ -348,10 +332,7 @@ export async function HomePage({
       {showBattles ? (
         <>
           <PanelSeparator />
-          <LatestReplays
-            initial={latestReplays}
-            regionOverride={regionOverride}
-          />
+          <LatestReplays initial={replays} />
         </>
       ) : null}
 
@@ -367,30 +348,33 @@ export async function HomePage({
         }
       >
         {showBattles ? (
-        <Panel className="flex flex-col lg:border-r-0">
-          <PanelHeader>
-            <PanelTitle>{t("replays.title")}</PanelTitle>
-          </PanelHeader>
-          <PanelContent className="flex-1">
-            <CtaCard
-              className="grid h-full content-center"
-              heading={t("replays.heading")}
-              description={t("replays.description")}
-            >
-              <Link
-                href={ROUTES.BATTLES(linkRegion)}
-                className={buttonVariants({ variant: "primary" })}
+          <Panel className="flex flex-col lg:border-r-0">
+            <PanelHeader>
+              <PanelTitle>{t("replays.title")}</PanelTitle>
+            </PanelHeader>
+            <PanelContent className="flex-1">
+              <CtaCard
+                className="grid h-full content-center"
+                heading={t("replays.heading")}
+                description={t("replays.description")}
               >
-                <FilmSlateIcon weight="fill" className="mr-2 size-4" />
-                {t("replays.browse")}
-              </Link>
-              <Link href={ROUTES.MODS} className={buttonVariants({ variant: "outline" })}>
-                <PuzzlePieceIcon weight="fill" className="mr-2 size-4" />
-                {t("replays.mod")}
-              </Link>
-            </CtaCard>
-          </PanelContent>
-        </Panel>
+                <Link
+                  href={ROUTES.BATTLES(linkRegion)}
+                  className={buttonVariants({ variant: "primary" })}
+                >
+                  <FilmSlateIcon weight="fill" className="mr-2 size-4" />
+                  {t("replays.browse")}
+                </Link>
+                <Link
+                  href={ROUTES.MODS}
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  <PuzzlePieceIcon weight="fill" className="mr-2 size-4" />
+                  {t("replays.mod")}
+                </Link>
+              </CtaCard>
+            </PanelContent>
+          </Panel>
         ) : null}
 
         {/* The rules are the neighbour's when there is one: `screen-line-*`
@@ -457,8 +441,6 @@ export async function HomePage({
       <PanelSeparator />
 
       <FeaturedOn title={t("featured-on")} locale={locale} />
-
     </div>
   );
 }
-

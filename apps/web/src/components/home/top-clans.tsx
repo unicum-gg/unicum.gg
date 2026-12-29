@@ -12,8 +12,6 @@ import { RATING_METRIC_LABEL, RatingMetric, ratingColorClass } from "@unicum.gg/
 import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-select";
 import { rankedByKey } from "@/components/home/ranked-by";
 import PAGINATION from "@/constants/pagination";
-import STORAGE from "@/constants/storage";
-import { useCookie } from "@/hooks/use-cookie";
 import { usePaintedRatingMetric } from "@/hooks/use-rating-metric";
 import { useTranslation } from "@/hooks/use-translation";
 import useSWR from "swr";
@@ -30,19 +28,17 @@ import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import type { TopClanResult } from "@unicum.gg/core/wargaming/wot/clans/top";
 
-import {
-  isRegion,
-  Region,
-  REGION_EMOJI,
-  REGION_LABEL,
-} from "@unicum.gg/wargaming";
+import { Region, REGION_EMOJI, REGION_LABEL } from "@unicum.gg/wargaming";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
 
-export type TopClansInitial = Record<
-  Region,
-  { results: TopClanResult[]; computedAt: Date | null }
->;
+export type TopClansSlice = {
+  /** The region these rows rank. The panel prints it in its own description, so
+   * it travels with the rows rather than being read off the reader. */
+  region: Region;
+  results: TopClanResult[];
+  computedAt: Date | null;
+};
 
 /**
  * The home page's clan board: nine rows of whichever clans lead the window.
@@ -50,43 +46,43 @@ export type TopClansInitial = Record<
  * Metric-aware for the reason `TopPlayers` is, and measured the same way: the
  * home rendered one of these per metric with CSS showing one, which put two
  * thirds of the page's DOM in boards nobody can see.
+ *
+ * One region per page for the reason given there too, and it matters more here
+ * than on the player board, because this panel prints the region in its own
+ * description: the rows and that name come out of one object, so they cannot
+ * disagree.
  */
 export function TopClans({
   initial,
   initialMetric,
   period = Period.Overall,
-  regionOverride,
 }: {
-  initial: TopClansInitial;
+  initial: TopClansSlice;
   /** The metric the page's rows rank by, which is the default one. */
   initialMetric: RatingMetric;
   period?: Period;
-  regionOverride?: Region;
 }) {
-  const [storedRegion] = useCookie(STORAGE.COOKIES.REGION, Region.EU);
   const { t } = useTranslation("components/home/top-clans");
-  const region: Region =
-    regionOverride ?? (isRegion(storedRegion) ? storedRegion : Region.EU);
   const metric = usePaintedRatingMetric(initialMetric);
   const metricLabel = RATING_METRIC_LABEL[metric];
 
   const { data } = useSWR(
     metric === initialMetric
       ? null
-      : (["home-top-clans", region, metric, period] as const),
+      : (["home-top-clans", initial.region, metric, period] as const),
     ([, r, m, p]) =>
       unicum
         .region(r)
         .clans.top({ metric: m, period: p, limit: PAGINATION.SIZE.PREVIEW })
         .then((res) => ({
+          region: r,
           results: res.results,
           computedAt: res.computed_at ? new Date(res.computed_at) : null,
         })),
     { keepPreviousData: true },
   );
 
-  const { results, computedAt } = (data ??
-    initial[region]) as TopClansInitial[Region];
+  const { region, results, computedAt } = (data ?? initial) as TopClansSlice;
 
   return (
     <div className="flex h-full flex-col">

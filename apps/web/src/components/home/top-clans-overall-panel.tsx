@@ -3,7 +3,7 @@
 import { Period, usePeriod } from "@/hooks/use-period";
 import { useTranslation } from "@/hooks/use-translation";
 import { PeriodSelect } from "@/components/home/period-select";
-import { TopClans, type TopClansInitial } from "@/components/home/top-clans";
+import { TopClans, type TopClansSlice } from "@/components/home/top-clans";
 import { TopClansLeaderboardLink } from "@/components/home/top-clans-leaderboard-link";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/panel";
 import type { RatingMetric } from "@unicum.gg/shared";
@@ -27,8 +27,8 @@ export function TopClansOverallPanel({
   initialMetric,
   regionOverride,
 }: {
-  overall: TopClansInitial;
-  month: TopClansInitial;
+  overall: TopClansSlice;
+  month: TopClansSlice;
   /** The metric the page's rows rank by, which is the default one. */
   initialMetric: RatingMetric;
   regionOverride?: Region;
@@ -53,7 +53,6 @@ export function TopClansOverallPanel({
           initial={isOverall ? overall : month}
           initialMetric={initialMetric}
           period={period}
-          regionOverride={regionOverride}
         />
       </PanelContent>
     </Panel>

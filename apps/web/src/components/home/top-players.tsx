@@ -9,8 +9,6 @@ import { RankMedal } from "@/components/rank-medal";
 import { RelativeTime } from "@/components/relative-time";
 import { RATING_METRIC_LABEL, RatingMetric, ratingColorClass } from "@unicum.gg/shared";
 import PAGINATION from "@/constants/pagination";
-import STORAGE from "@/constants/storage";
-import { useCookie } from "@/hooks/use-cookie";
 import { usePaintedRatingMetric } from "@/hooks/use-rating-metric";
 import { useTranslation } from "@/hooks/use-translation";
 import useSWR from "swr";
@@ -28,14 +26,22 @@ import {
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import type { TopPlayerResult } from "@unicum.gg/core/wargaming/wot/players/top";
-import { isRegion, Region } from "@unicum.gg/wargaming";
+import type { Region } from "@unicum.gg/wargaming";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
 
-export type TopPlayersInitial = Record<
-  Region,
-  { results: TopPlayerResult[]; computedAt: Date | null }
->;
+export type TopPlayersSlice = {
+  /**
+   * The region these rows rank, which is what they are drawn as.
+   *
+   * Carried rather than read off the reader's cookie, which is what this board
+   * used to do: rows must never be drawn under a region that did not produce
+   * them, since the names link into their own server.
+   */
+  region: Region;
+  results: TopPlayerResult[];
+  computedAt: Date | null;
+};
 
 /**
  * One of the home page's player boards: nine rows of whoever leads the window.
@@ -50,37 +56,49 @@ export type TopPlayersInitial = Record<
  * It writes its own `ranked-by` line rather than taking one, because the metric
  * is decided here: a line built by the caller would have to be built five times
  * over, for the four nobody reads.
+ *
+ * **One region comes with the page, not four.** The home used to fetch every
+ * server's board and hand all four over for the reader's cookie to pick from,
+ * which is four calls a panel where three are thrown away: measured on the
+ * standalone build, 2026-12-29, the region-less home made 31 endpoint calls to
+ * render 10 panels and now makes 10.
+ *
+ * Nothing is lost and no fetch replaces them, which took reading `proxy.ts` to
+ * be sure of: a reader whose region cookie is not Europe is redirected onto
+ * that region's own URL before anything renders (`perVisitorRedirect`, served
+ * `private, no-store` so no CDN can cache one reader's region onto another's),
+ * and the region selector pushes the same URL. So the page is always rendered
+ * for the region being read, and the cookie this board used to consult could
+ * only ever agree with it. What makes that safe is that `region` travels with
+ * the rows rather than being read off the reader: the names link into the
+ * server whose board they came from, by construction.
  */
 export function TopPlayers({
   initial,
   initialMetric,
   period,
-  regionOverride,
 }: {
-  initial: TopPlayersInitial;
+  initial: TopPlayersSlice;
   /** The metric the page's rows rank by, which is the default one. */
   initialMetric: RatingMetric;
   /** The window these rows cover, which is also what a fetch asks for. */
   period: HomeWindow;
-  regionOverride?: Region;
 }) {
-  const [storedRegion] = useCookie(STORAGE.COOKIES.REGION, Region.EU);
   const { t } = useTranslation("components/home/top-players");
   const { t: tRanked } = useTranslation("components/home/ranked-by");
-  const region: Region =
-    regionOverride ?? (isRegion(storedRegion) ? storedRegion : Region.EU);
   const metric = usePaintedRatingMetric(initialMetric);
   const metricLabel = RATING_METRIC_LABEL[metric];
 
   const { data } = useSWR(
     metric === initialMetric
       ? null
-      : (["home-top-players", region, metric, period] as const),
+      : (["home-top-players", initial.region, metric, period] as const),
     ([, r, m, p]) =>
       unicum
         .region(r)
         .players.top({ metric: m, period: p, limit: PAGINATION.SIZE.PREVIEW })
         .then((res) => ({
+          region: r,
           results: res.results,
           computedAt: res.computed_at ? new Date(res.computed_at) : null,
         })),
@@ -89,9 +107,9 @@ export function TopPlayers({
 
   // The page's own rows until the fetched ones land, which is the same trade
   // the leaderboard panels make: nine rows about to be replaced read better
-  // than an empty panel.
-  const { results, computedAt } = (data ??
-    initial[region]) as TopPlayersInitial[Region];
+  // than an empty panel. Their own region comes with them, so what is drawn is
+  // never one server's rows under another server's name.
+  const { region, results, computedAt } = (data ?? initial) as TopPlayersSlice;
   const description = (
     <Interpolate
       template={tRanked(homeRankedByKey(period, metric))}

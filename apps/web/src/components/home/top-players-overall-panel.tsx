@@ -5,7 +5,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { PeriodSelect } from "@/components/home/period-select";
 import {
   TopPlayers,
-  type TopPlayersInitial,
+  type TopPlayersSlice,
 } from "@/components/home/top-players";
 import { TopPlayersLeaderboardLink } from "@/components/home/top-players-leaderboard-link";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/panel";
@@ -31,8 +31,8 @@ export function TopPlayersOverallPanel({
   initialMetric,
   regionOverride,
 }: {
-  overall: TopPlayersInitial;
-  month: TopPlayersInitial;
+  overall: TopPlayersSlice;
+  month: TopPlayersSlice;
   /** The metric the page's rows rank by, which is the default one. */
   initialMetric: RatingMetric;
   regionOverride?: Region;
@@ -60,7 +60,6 @@ export function TopPlayersOverallPanel({
           initial={isOverall ? overall : month}
           initialMetric={initialMetric}
           period={isOverall ? HomeWindow.Overall : HomeWindow.Month}
-          regionOverride={regionOverride}
         />
       </PanelContent>
     </Panel>
