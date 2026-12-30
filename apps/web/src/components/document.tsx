@@ -7,6 +7,7 @@ import { Figtree } from "next/font/google";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { NavigationProgress } from "@/components/navigation-progress";
+import { PaidVisit } from "@/components/paid-visit";
 import { Provider } from "@/components/provider";
 import { WebMcp } from "@/components/script/webmcp";
 import { Snowfall } from "@/components/season/snowfall";
@@ -160,6 +161,10 @@ export async function Document({
         >
           <WebMcp />
           <Snowfall />
+          {/* Counts what a visit arriving from a Google Ads click does. Renders
+              nothing, reads no identity, and is mounted here because the visit
+              it follows crosses pages. */}
+          <PaidVisit />
           {children}
           <Toaster />
         </Provider>

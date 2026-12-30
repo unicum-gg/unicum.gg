@@ -37,6 +37,14 @@ const STORAGE = {
     // the minutes after creating an account does not report it twice.
     ANALYTICS_SIGN_UP_REPORTED: "unicum.analytics-sign-up-reported",
   },
+  // Kept for the length of one visit rather than one device: what they hold is
+  // about this arrival, so a second tab tomorrow must not inherit it.
+  SESSION_STORAGE: {
+    // How far a visit that arrived from a Google Ads click has been counted:
+    // "pending" once the arrival is in, "spent" once a player profile was
+    // opened. See `components/paid-visit`.
+    PAID_VISIT: "unicum.paid-visit",
+  },
   // BroadcastChannel names. Same `unicum.*` namespace as the rest: a channel
   // name is shared with every other script on the origin exactly like a storage
   // key is.

@@ -42,6 +42,20 @@ export enum UsageMetric {
    * one number a partnership is renewed on, so it is a record rather than an
    * estimate, which is why it lives here and no longer in Redis. */
   PartnerHits = "partner-hits",
+  /** Visits that arrived carrying one of Google's click ids. A counter, one per
+   * visit rather than per page view. Google already reports the CLICKS it
+   * billed; what nobody holds is how many of them became a visit here, so the
+   * gap between the two is the first thing this says. */
+  AdArrivals = "ad-arrivals",
+  /** Of those visits, the ones that went on to open a player's profile. A
+   * counter, at most one per visit.
+   *
+   * This pair is the whole point: a paid visitor who looks up a player did the
+   * thing the ad promised, and one who never does is a landing page that
+   * answers a question nobody asked. Until these two numbers existed, every
+   * argument about that was taste, which is what made the first attempt at it
+   * a redesign nobody had evidence for. */
+  AdProfileViews = "ad-profile-views",
 }
 
 /**
