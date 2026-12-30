@@ -65,6 +65,33 @@ export const battleReplays = pgTable(
     details: jsonb("details").$type<BattleEnemyDetail[] | null>(),
     /** The game's mastery badge this battle earned, 0 for none. */
     markOfMastery: integer("mark_of_mastery"),
+    /**
+     * What the recorder did in this battle, for the catalogue to rank on.
+     *
+     * Copied off the battle's `vehicles` when the recording is written, because
+     * the catalogue cannot afford to read it: ranking on the recorder's line
+     * meant a lateral `jsonb_array_elements` per candidate battle, and with no
+     * filter that is every battle the realm holds. Measured on EU 2026-12-30,
+     * one page of twenty: the lateral unpacked 2,294 battles to return 20 and
+     * the query took 349ms, against 111ms reading these columns and 40ms once
+     * the page is also cut before the names are joined on.
+     *
+     * Safe to copy once because the battle's own row never rewrites them: the
+     * ingest upserts `reported_by` and nothing else, on the grounds that two
+     * senders of one battle report the same server-side results. Null means a
+     * recording written before its battle, which the catalogue never lists
+     * anyway (it joins the battle) and which the backfill fills in.
+     *
+     * No index on them, deliberately: the realm holds a few thousand recordings
+     * and the top-N sort over them is about a millisecond, so an index would
+     * only cost every upload a write. Revisit if a realm ever reaches a size
+     * where that stops being true.
+     */
+    leadDamage: integer("lead_damage"),
+    leadXp: integer("lead_xp"),
+    leadKills: integer("lead_kills"),
+    /** Spotting, tracking and stunning together, as the battle panel shows it. */
+    leadAssist: integer("lead_assist"),
     /** Readers who opened this replay's page. */
     views: integer("views").notNull().default(0),
     /** Times the file was downloaded. */

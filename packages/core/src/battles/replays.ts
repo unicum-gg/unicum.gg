@@ -463,6 +463,52 @@ export async function replayBattle(
 }
 
 /**
+ * What the recorder scored in this battle, read off the battle's own row.
+ *
+ * Copied onto the recording so the catalogue can rank on it without unpacking
+ * every battle's `vehicles` per page (see `battleReplays.leadDamage`). One read
+ * on the battle's primary key, beside the two writes this function already
+ * makes and the header it already parses. Absent when the battle is not stored
+ * yet, which leaves the columns null for the backfill to fill in.
+ */
+async function recorderLine(
+  region: Region,
+  arenaUniqueId: string,
+  startedAt: Date,
+  recorder: number,
+): Promise<{ damage: number; xp: number; kills: number; assist: number } | null> {
+  const table = battlesByRegion[region];
+  const num = (name: string) => sql`coalesce((v->>${name})::int, 0)`;
+  // The BEST of the recorder's lines per column, which is what the catalogue's
+  // lateral used to compute per order: a respawn mode (Frontline) gives one
+  // account several lines, and each order ranks on its own maximum, so the
+  // columns need not name the same line.
+  const [row] = (await db.execute(sql`
+    SELECT max(${num("damage")}) AS damage, max(${num("xp")}) AS xp,
+           max(${num("kills")}) AS kills,
+           max(${num("radio")} + ${num("track")} + ${num("stun")}) AS assist
+    FROM ${table}, LATERAL jsonb_array_elements(${table.vehicles}) v
+    WHERE ${table.startedAt} = ${startedAt}
+      AND ${table.arenaUniqueId} = ${arenaUniqueId}
+      AND (v->>'account')::bigint = ${recorder}
+  `)) as unknown as Array<{
+    damage: number | null;
+    xp: number | null;
+    kills: number | null;
+    assist: number | null;
+  }>;
+  // An aggregate always answers one row, so "no line" reads as a null max
+  // rather than as no row at all.
+  if (row?.damage == null) return null;
+  return {
+    damage: Number(row.damage),
+    xp: Number(row.xp ?? 0),
+    kills: Number(row.kills ?? 0),
+    assist: Number(row.assist ?? 0),
+  };
+}
+
+/**
  * Write down a stored recording: its recorder, its key, and what its own
  * results say about the recorder (economy, per-enemy performance, mastery).
  *
@@ -486,6 +532,8 @@ export async function recordReplay(input: {
   } catch {
     // An unreadable header still names a stored file; the panel shows less.
   }
+  const table = battlesByRegion[input.region];
+  const lead = await recorderLine(input.region, input.arenaUniqueId, input.startedAt, input.recorder);
   await db
     .insert(battleReplays)
     .values({
@@ -497,6 +545,10 @@ export async function recordReplay(input: {
       personal: input.personal ?? null,
       details: performance?.details ?? null,
       markOfMastery: performance?.markOfMastery ?? null,
+      leadDamage: lead?.damage ?? null,
+      leadXp: lead?.xp ?? null,
+      leadKills: lead?.kills ?? null,
+      leadAssist: lead?.assist ?? null,
     })
     .onConflictDoUpdate({
       target: [battleReplays.region, battleReplays.arenaUniqueId, battleReplays.accountId],
@@ -505,9 +557,12 @@ export async function recordReplay(input: {
         personal: sql`coalesce(excluded.personal, ${battleReplays.personal})`,
         details: sql`coalesce(excluded.details, ${battleReplays.details})`,
         markOfMastery: sql`coalesce(excluded.mark_of_mastery, ${battleReplays.markOfMastery})`,
+        leadDamage: sql`coalesce(excluded.lead_damage, ${battleReplays.leadDamage})`,
+        leadXp: sql`coalesce(excluded.lead_xp, ${battleReplays.leadXp})`,
+        leadKills: sql`coalesce(excluded.lead_kills, ${battleReplays.leadKills})`,
+        leadAssist: sql`coalesce(excluded.lead_assist, ${battleReplays.leadAssist})`,
       },
     });
-  const table = battlesByRegion[input.region];
   await db
     .update(table)
     .set({ replayKey: input.key, replayStoredAt: new Date(), replayBy: input.recorder })

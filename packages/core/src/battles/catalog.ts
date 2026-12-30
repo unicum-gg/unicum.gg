@@ -178,12 +178,33 @@ export async function catalogBattles(
   const table = battlesByRegion[region];
   const players = playersByRegion[region];
   const clans = clansByRegion[region];
-  // Three of the orders rank the RECORDING (its date, its views, its
-  // downloads), and the other four rank the recorder's line.
-  const ranksRecording =
-    sort === BattleCatalogSort.Recent ||
-    sort === BattleCatalogSort.Views ||
-    sort === BattleCatalogSort.Downloads;
+  // Three of the orders rank the RECORDING (its date, its views, its downloads)
+  // and the other four rank the recorder's line, which used to decide whether
+  // the lateral opened. It no longer does: a line's score is stored on the
+  // recording now, so only a filter that narrows ON a line still needs it.
+  const lines = needsLines(region, filter);
+  /**
+   * The recorder's own score for this order, off the recording's stored columns
+   * unless a line filter forces the lateral open anyway.
+   *
+   * `coalesce` rather than a bare column, and it is not cosmetic: `ORDER BY x
+   * DESC` is `DESC NULLS FIRST` in Postgres, so a recording written before its
+   * battle, whose columns are null until the backfill reaches it, would lead
+   * every score-ranked page instead of trailing it.
+   */
+  const storedScore = (): SQL => {
+    const column = (name: string) => sql`coalesce(rr.${sql.raw(name)}, 0)`;
+    switch (sort) {
+      case BattleCatalogSort.Xp:
+        return column("lead_xp");
+      case BattleCatalogSort.Kills:
+        return column("lead_kills");
+      case BattleCatalogSort.Assist:
+        return column("lead_assist");
+      default:
+        return column("lead_damage");
+    }
+  };
   const order =
     sort === BattleCatalogSort.Recent
       ? sql`${table.startedAt}`
@@ -191,7 +212,9 @@ export async function catalogBattles(
         ? sql`rr.views`
         : sort === BattleCatalogSort.Downloads
           ? sql`rr.downloads`
-          : sql`lead.score`;
+          : lines
+            ? sql`lead.score`
+            : storedScore();
   /**
    * The lateral is dropped when nothing in the answer depends on WHICH line the
    * recorder played, and that covers the catalogue's own default.
@@ -199,10 +222,11 @@ export async function catalogBattles(
    * Every column selected here belongs to the recording, the battle or the
    * player: not one of them is read off `lead`, and `lead.account_id` cannot
    * differ from `rr.account_id` because the subquery matches on exactly that.
-   * So the lateral earns its place for two reasons only, the score an order may
-   * rank on and a filter that narrows on the line, and with neither it unpacks
-   * all 27 vehicles of every battle that passed the WHERE to compute a number
-   * the ORDER BY then ignores.
+   * So the lateral earned its place for two reasons, the score an order ranks on
+   * and a filter that narrows on the line, and the first of those is now a
+   * column on the recording (see `battleReplays.leadDamage`), which leaves the
+   * filter alone. With neither it unpacks all 27 vehicles of every battle that
+   * passed the WHERE to compute a number the ORDER BY then ignores.
    *
    * Measured on EU, 2026-12-29: 1,198ms median for the five newest replays
    * against 133ms for the count beside it, on the same 1,848 rows, because the
@@ -211,7 +235,7 @@ export async function catalogBattles(
    * wherever that choice is visible, which is every order that ranks a line.
    */
   const lead =
-    ranksRecording && !needsLines(region, filter)
+    !lines
       ? {
           join: sql.empty(),
           account: sql`${recorder} AS account_id`,
@@ -228,17 +252,35 @@ export async function catalogBattles(
           account: sql`lead.account_id`,
           on: sql`lead.account_id`,
         };
+  // The page is cut BEFORE the nickname and the clan are joined on, which is
+  // the other half of the saving. Those two joins answered for every candidate
+  // recording and the LIMIT then threw nearly all of it away: measured on EU
+  // 2026-12-30, one page of twenty over 2,294 candidates touched 22,516 pages
+  // in `eu_players` and `eu_clans` to decorate 20 rows. Nothing is lost by
+  // cutting first, because `recorderConditions` already requires the recorder
+  // to have a player row, so the join can only match what the page holds.
+  //
+  // The order travels as `sort_key` because the outer query cannot see `rr` or
+  // `lead` any more, and the two orderings have to agree exactly or the page
+  // comes back shuffled.
   const rows = (await db.execute(sql`
-    SELECT ${table.arenaUniqueId} AS arena_unique_id,
-           ${table.startedAt} AS started_at,
-           ${lead.account}, p.nickname, c.tag AS clan_tag, c.color AS clan_color,
-           rr.views, rr.downloads
-    FROM ${recordings(region)}${lead.join}
-    JOIN ${players} p ON p.account_id = ${lead.on}
+    WITH page AS (
+      SELECT ${table.arenaUniqueId} AS arena_unique_id,
+             ${table.startedAt} AS started_at,
+             ${lead.account}, rr.views, rr.downloads,
+             ${order} AS sort_key
+      FROM ${recordings(region)}${lead.join}
+      WHERE ${battleWhere(region, filter)}
+      ORDER BY ${order} DESC, ${table.startedAt} DESC
+      LIMIT ${limit} OFFSET ${offset}
+    )
+    SELECT page.arena_unique_id, page.started_at, page.account_id,
+           p.nickname, c.tag AS clan_tag, c.color AS clan_color,
+           page.views, page.downloads
+    FROM page
+    JOIN ${players} p ON p.account_id = page.account_id
     LEFT JOIN ${clans} c ON c.id = p.clan_id
-    WHERE ${battleWhere(region, filter)}
-    ORDER BY ${order} DESC, ${table.startedAt} DESC
-    LIMIT ${limit} OFFSET ${offset}
+    ORDER BY page.sort_key DESC, page.started_at DESC
   `)) as unknown as CatalogRow[];
   if (rows.length === 0) return [];
 
