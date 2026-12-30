@@ -31,11 +31,11 @@
       "description": "Rated by the players sent there"
     },
     "players-marks": {
-      "label": "Most {marks}",
+      "label": "Most {marks} players",
       "description": "Who holds the most three-mark guns"
     },
     "players-tanks": {
-      "label": "Most tanks",
+      "label": "Most tanks players",
       "description": "Who has played the most tanks, tier by tier"
     },
     "players-maneuvers": {
