@@ -51,6 +51,7 @@ describe("the generated route lists the proxy reads", () => {
       "/players/rampage",
       "/players/onslaught",
       "/players/marks",
+      "/players/tanks",
       "/tanks/community",
       "/tanks/changes",
       "/maps/changes",

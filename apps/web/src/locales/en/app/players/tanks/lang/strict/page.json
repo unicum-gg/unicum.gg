@@ -1,0 +1,6 @@
+{
+  "title": "Most tanks played: {players} (strict) ({region})",
+  "description": "{name} {region} leaderboard of the players whose inferred clan-history language is exclusively {language}, with the most tanks played.",
+  "og-title": "Most tanks played among {players} (strict)",
+  "og-subtitle": "{region} leaderboard"
+}

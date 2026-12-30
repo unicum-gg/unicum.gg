@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Most <accent>tanks</accent> played",
+    "language": "Most <accent>tanks</accent> played among {players}"
+  },
+  "intro": {
+    "all": "{region} players who have played the most tanks, broken down by tier (minimum {battles} battles).",
+    "language": "{region} players whose inferred clan-history language set includes {language}, with the most tanks played.",
+    "strict": "{region} players whose inferred clan-history language is exclusively {language}, with the most tanks played."
+  },
+  "board": {
+    "all": "Top {count} players by tanks played",
+    "language": "Top {count} {players} by tanks played",
+    "strict": "Top {count} {players} (strict) by tanks played"
+  },
+  "coverage": {
+    "title": "What this board covers",
+    "body": "A tank counts once the account has played a battle in it, which is what Wargaming publishes about any player, so a tank sold since still counts. This board ranks the {ranked} accounts whose tanks we have read, out of {tracked} that clear the battle floor.",
+    "garage": "What an account holds today, never-played tanks included, is only readable from a verified garage: {verified} players have one, by signing in with Wargaming or running the unicum.gg mod. Where it exists it is shown in the Garage column.",
+    "freshness": "The newest reading behind these counts is from {newest}, the oldest from {oldest}. Hover a count to see when it was read."
+  }
+}

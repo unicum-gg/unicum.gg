@@ -847,6 +847,25 @@ export const playerMarksQuery = z.object({
   strict: strictField.optional(),
 });
 
+export const tanksBoardMeQuery = z.object({
+  sort: z.string().optional().meta({
+    description:
+      "Ranking column, as the board takes it: `total`, or `tier-<n>` for one tier.",
+  }),
+  lang: langField.optional(),
+  strict: strictField.optional(),
+});
+
+export const tanksBoardQuery = z.object({
+  limit: limitField(PLAYERS_TOP_MAX_LIMIT).optional(),
+  sort: z.string().optional().meta({
+    description:
+      "Ranking column: `total` for tanks played across every tier, or `tier-<n>` for one tier (`tier-10`). Default `total`, which is also what an unrecognised value falls back to. Not an enum: which tiers the game has is Wargaming's to decide, and the response's `tiers` names the ones this region has a column for.",
+  }),
+  lang: langField.optional(),
+  strict: strictField.optional(),
+});
+
 /**
  * What every board's `/me` endpoint answers with beside its own row: who is
  * asking, and where they stand. Each response `.extend`s it with its `player`,

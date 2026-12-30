@@ -339,6 +339,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/tanks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tanks leaderboard
+         * @description Players ranked by how many tanks they have played, in total or at one tier, with their verified garage beside it where one exists. `tiers` names the tier columns, `coverage` says which accounts the ranking is drawn from.
+         */
+        get: operations["get-{region}-players-tanks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/players/tanks/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My place on the tanks board
+         * @description The signed-in player's row and rank on the region's tanks board, under the same sort and language as the board, however deep it is. The subject is the session. Signed out, or signed in on another server, answers with no position rather than an error.
+         */
+        get: operations["get-{region}-players-tanks-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/top/me": {
         parameters: {
             query?: never;
@@ -9967,6 +10007,93 @@ export interface components {
          * @enum {string}
          */
         tankReviewStatusField: "none" | "pending" | "approved" | "rejected";
+        TanksBoardCoverage: {
+            /** @description Accounts the board ranks: those whose tanks we have read. */
+            ranked: number;
+            /** @description Accounts that clear the board's battle floor at all. */
+            tracked: number;
+            /** @description Accounts with a verified garage, the ones a `garage` figure exists for. */
+            verified: number;
+            /** @description Battles an account needs before it is ranked here. */
+            min_battles: number;
+            /** Format: date-time */
+            newest: Date | null;
+            /** Format: date-time */
+            oldest: Date | null;
+        };
+        TanksBoardLanguageStats: {
+            code: string;
+            total: number;
+            /** @description Accounts whose inferred set is exactly this language, with no co-dominant second one. */
+            strict: number;
+        };
+        TanksBoardMeResponse: {
+            signed_in: boolean;
+            /** @description The server the signed-in account lives on. A position exists only when it is the region in the path. */
+            account_region: string | null;
+            /** @description The signed-in player's place on the board asked for, ties sharing a place. Null when they are not on it. */
+            rank: number | null;
+            /** @description How many rows that board ranks. */
+            ranked: number;
+            /** @description The signed-in player as a board row, null when signed out, on another server, or not on this board. */
+            player: components["schemas"]["TanksBoardSummary"] | null;
+        };
+        TanksBoardResponse: {
+            results: components["schemas"]["TanksBoardSummary"][];
+            tiers: number[];
+            languages: components["schemas"]["TanksBoardLanguageStats"][];
+            coverage: components["schemas"]["TanksBoardCoverage"];
+        };
+        /** @description Tanks leaderboard row. */
+        TanksBoardSummary: {
+            account_id: number;
+            nickname: string;
+            clan_tag: string | null;
+            clan_color: string | null;
+            battles: number;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            /** @description Personal Rating, Wargaming's own account figure. */
+            pr: number | null;
+            /** @description World of Tanks Rating, Wargaming's own account figure. */
+            wtr: number | null;
+            /** @description WN7 over the last 30 days. Null for an account with no battle inside that window. */
+            wn7_30d: number | null;
+            /** @description WN8 over the last 30 days. Null for an account with no battle inside that window. */
+            wn8_30d: number | null;
+            /** @description WNX over the last 30 days. Null for an account with no battle inside that window. */
+            wnx_30d: number | null;
+            /** @description Battles played over the last 30 days, behind the three ratings above. */
+            battles_30d: number | null;
+            /** @description Tanks the account has played at least one battle in, every tier, sold ones included: what Wargaming publishes about any account. */
+            tanks: number;
+            /** @description Tanks played per tier, index 0 holding tier 1. Every tier column the board draws is read out of this. */
+            tanks_by_tier: number[];
+            /** @description Tanks the account holds today, from its verified garage (a Wargaming sign-in or the unicum.gg mod), never-played ones included. Null for an account with no verified garage. Not what the board ranks on. */
+            garage: number | null;
+            /**
+             * Format: date-time
+             * @description The newest confirmation behind `garage`.
+             */
+            garage_verified_at: Date | null;
+            /**
+             * Format: date-time
+             * @description When the account's tanks were last read.
+             */
+            measured_at: Date;
+            /** @description Languages inferred from the account's clan history, dominant first. Empty for an account we hold no inference for. */
+            languages: string[];
+            is_verified?: boolean;
+            is_supporter?: boolean;
+            twitch_login?: string | null;
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+            onslaught_best_tier?: string | null;
+            onslaught_best_rank?: number | null;
+            onslaught_seasons?: number;
+        };
         /** @description Everything a side-by-side vehicle comparison renders: each vehicle's configurable data, the mountable catalogues they share, and the catalogue-wide spread of every characteristic. */
         TanksCompare: {
             /** @description The compared columns, in the requested order. A slug the catalogue doesn't know is dropped rather than failing the request, so the array can be shorter than the query. It is one entry per column rather than per vehicle, so a vehicle asked for twice appears twice, told apart by `occurrence`. */
@@ -11475,6 +11602,64 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RampageMeResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-tanks": {
+        parameters: {
+            query?: {
+                /** @description Maximum number of rows to return. Out-of-range values are clamped. */
+                limit?: number;
+                /** @description Ranking column: `total` for tanks played across every tier, or `tier-<n>` for one tier (`tier-10`). Default `total`, which is also what an unrecognised value falls back to. Not an enum: which tiers the game has is Wargaming's to decide, and the response's `tiers` names the ones this region has a column for. */
+                sort?: string;
+                lang?: components["schemas"]["langField"];
+                strict?: components["schemas"]["strictField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TanksBoardResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-tanks-me": {
+        parameters: {
+            query?: {
+                /** @description Ranking column, as the board takes it: `total`, or `tier-<n>` for one tier. */
+                sort?: string;
+                lang?: components["schemas"]["langField"];
+                strict?: components["schemas"]["strictField"];
+            };
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TanksBoardMeResponse"];
                 };
             };
         };

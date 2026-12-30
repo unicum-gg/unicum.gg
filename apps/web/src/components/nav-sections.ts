@@ -105,13 +105,20 @@ export function navSections(
           description: t("links.battles.description"),
         },
         {
-          // Wargaming's own name for the mark level, like the mode names below
-          // it: a label that is nothing but a name is already written down per
-          // language, so it is looked up rather than written here.
+          // Wargaming's own name for the mark level plus the board's subject,
+          // like "Most tanks" beside it: the bare name read as a feature
+          // rather than as a ranking. The name is looked up from the catalogue,
+          // so it stays the game's word in every language.
           id: "players-marks",
-          label: tGame("marks.3"),
+          label: t("links.players-marks.label", { marks: tGame("marks.3") }),
           href: ROUTES.PLAYERS_MARKS(region),
           description: t("links.players-marks.description"),
+        },
+        {
+          id: "players-tanks",
+          label: t("links.players-tanks.label"),
+          href: ROUTES.PLAYERS_TANKS(region),
+          description: t("links.players-tanks.description"),
         },
         {
           // The mode's name plus the board's subject, like Maneuvers below:
@@ -136,8 +143,12 @@ export function navSections(
           description: t("links.players-maneuvers.description"),
         },
         {
+          // The mode's name plus the board's subject, like Onslaught and
+          // Maneuvers above it.
           id: "players-rampage",
-          label: tGame("player-modes.rampage"),
+          label: t("links.players-rampage.label", {
+            rampage: tGame("player-modes.rampage"),
+          }),
           href: ROUTES.PLAYERS_RAMPAGE(region),
           description: t("links.players-rampage.description"),
         },

@@ -90,6 +90,20 @@ export type MarksRow = {
   onslaught_seasons?: number;
 };
 
+/** The rating fields a board row carries, which is all `RatingCells` reads. */
+export type BoardRatingRow = Pick<
+  MarksRow,
+  | "wn7"
+  | "wn8"
+  | "wnx"
+  | "pr"
+  | "wtr"
+  | "wn7_30d"
+  | "wn8_30d"
+  | "wnx_30d"
+  | "battles_30d"
+>;
+
 /**
  * The reader's rating, as one cell per metric of which CSS shows one.
  *
@@ -111,7 +125,7 @@ export type MarksRow = {
  * Hiding is `display: none`, so the two cells that are not shown leave the row
  * entirely and the one that is lines up with the one heading drawn above it.
  */
-function RatingCells({ row }: { row: MarksRow }) {
+export function RatingCells({ row }: { row: BoardRatingRow }) {
   const { num } = useFormat();
   return (
     <>
@@ -148,6 +162,34 @@ function RatingCells({ row }: { row: MarksRow }) {
           value={row[`${metric}_30d`]}
           battles={row.battles_30d}
           className="hidden pr-4! sm:table-cell"
+        />
+      ))}
+    </>
+  );
+}
+
+/** The headings over `RatingCells`, one per metric and hidden by the same rule
+ * as the cells under them, so the column that shows always has its own name
+ * above it. */
+export function RatingHeads() {
+  const { t: tView } = useTranslation("components/players/list/view");
+  return (
+    <>
+      {RATING_METRICS.map((metric) => (
+        <TableHead
+          key={metric}
+          data-rating-col={metric}
+          className="w-20 text-right! max-sm:pr-4!"
+        >
+          {tView(metric)}
+        </TableHead>
+      ))}
+      {WN_RATING_METRICS.map((metric) => (
+        <RecentRatingHead
+          key={metric}
+          wnCol
+          metric={metric}
+          className="hidden w-20 pr-4! sm:table-cell"
         />
       ))}
     </>
@@ -213,26 +255,7 @@ export function MarksBoardHead({
             {toRoman(tier)}
           </RankingColumnHead>
         ))}
-        {/* One heading per metric, hidden by the same rule as the cells
-            under it, so the column that shows always has its own name
-            above it. */}
-        {RATING_METRICS.map((metric) => (
-          <TableHead
-            key={metric}
-            data-rating-col={metric}
-            className="w-20 text-right! max-sm:pr-4!"
-          >
-            {tView(metric)}
-          </TableHead>
-        ))}
-        {WN_RATING_METRICS.map((metric) => (
-          <RecentRatingHead
-            key={metric}
-            wnCol
-            metric={metric}
-            className="hidden w-20 pr-4! sm:table-cell"
-          />
-        ))}
+        <RatingHeads />
       </TableRow>
     </TableHeader>
   );

@@ -24,6 +24,7 @@ export * from "./player-achievements";
 export * from "./player-tank-achievements";
 export * from "./player-garage";
 export * from "./player-marks";
+export * from "./player-tanks";
 export * from "./player-ratings";
 export * from "./player-languages";
 export * from "./player-period-ratings";

@@ -19,6 +19,7 @@ import {
   CoinsIcon,
   FilmSlateIcon,
   FlagBannerIcon,
+  GarageIcon,
   GaugeIcon,
   HandshakeIcon,
   MapTrifoldIcon,
@@ -46,6 +47,7 @@ export const NAV_LINK_ICON: Record<string, ReactNode> = {
   // The same glyph the vehicles' own Marks of Excellence page carries: one
   // subject, one icon, whichever section a reader comes at it from.
   "players-marks": <MarksOfExcellenceIcon />,
+  "players-tanks": <GarageIcon />,
   "players-onslaught": <OnslaughtIcon />,
   "players-rampage": <RampageIcon />,
   // One glyph for the event on both boards, like the marks above.
