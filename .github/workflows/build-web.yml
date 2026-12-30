@@ -106,6 +106,14 @@ env:
   CI_TUNNEL_HOST: ${{ secrets.CI_TUNNEL_HOST }}
 
 jobs:
+  # The type check, the lint and the tests, run beside the image build rather
+  # than before it: the build takes 11 to 22 minutes and these about three, so
+  # gating `deploy` on both costs no time, and a red suite still stops the
+  # image from reaching production. Before this the two were unrelated, and a
+  # regression CI had caught shipped anyway.
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   build:
     runs-on: ubuntu-latest
     permissions:
@@ -299,7 +307,7 @@ jobs:
   # Environments tab answered with a deployment from 2026-06-03, the last one
   # anything recorded before the move to Coolify.
   deploy:
-    needs: build
+    needs: [build, ci]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -442,7 +450,7 @@ jobs:
   #
   # A push needs none of this: its own check runs already show.
   status:
-    needs: [build, deploy]
+    needs: [ci, build, deploy]
     if: always() && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
@@ -452,6 +460,7 @@ jobs:
       - name: Publish the outcome on the commit
         env:
           GH_TOKEN: ${{ github.token }}
+          CI: ${{ needs.ci.result }}
           BUILD: ${{ needs.build.result }}
           DEPLOY: ${{ needs.deploy.result }}
         run: |
@@ -460,12 +469,16 @@ jobs:
           # The deploy is skipped off main, where a green build is the whole
           # answer. A cancelled run was superseded by a newer one, which is
           # `error` rather than `failure`: nothing about this commit broke.
-          if [ "$BUILD" = "success" ] && { [ "$DEPLOY" = "success" ] || [ "$DEPLOY" = "skipped" ]; }; then
+          # CI is read first because a red suite SKIPS the deploy, which the
+          # second branch would otherwise read as "off main" and call a success.
+          if [ "$CI" = "failure" ]; then
+            state=failure; description="Checks failed, not deployed"
+          elif [ "$BUILD" = "success" ] && { [ "$DEPLOY" = "success" ] || [ "$DEPLOY" = "skipped" ]; }; then
             state=success; description="Built and deployed"
-          elif [ "$BUILD" = "cancelled" ] || [ "$DEPLOY" = "cancelled" ]; then
+          elif [ "$CI" = "cancelled" ] || [ "$BUILD" = "cancelled" ] || [ "$DEPLOY" = "cancelled" ]; then
             state=error; description="Cancelled by a newer build"
           else
-            state=failure; description="build: $BUILD, deploy: $DEPLOY"
+            state=failure; description="ci: $CI, build: $BUILD, deploy: $DEPLOY"
           fi
 
           gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \

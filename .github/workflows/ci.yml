@@ -6,14 +6,28 @@ name: CI
 # only type check was `next build`, which sees apps/web alone and only once the
 # change was already on main and being deployed.
 
+# A push touching the web app runs this through `build-web.yml` instead, which
+# calls it and holds the deploy until it is green. The ignored paths are that
+# workflow's own trigger, so a commit is checked once rather than twice.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "apps/web/**"
+      - "packages/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/build-web.yml"
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
+# Keyed on the workflow too: called from `build-web.yml`, `github.workflow` is
+# the caller's, so that run and a direct one on the same branch never cancel
+# each other.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -23,8 +37,10 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     # The translations workflow's own commit touches generated locale files
-    # only, and that workflow already runs the strict locale suite on it.
-    if: github.actor != 'github-actions[bot]'
+    # only, and that workflow already runs the strict locale suite on it. When
+    # `build-web.yml` calls this (`github.workflow` is then the caller's name)
+    # it always runs, since that deploy waits on it.
+    if: github.workflow != 'CI' || github.actor != 'github-actions[bot]'
     steps:
       - uses: actions/checkout@v4
 
