@@ -31,11 +31,11 @@
       "description": "そこへ送られたプレイヤーによる評価"
     },
     "players-marks": {
-      "label": "最も多くの{marks}",
+      "label": "最も多くの{marks}を取得したプレイヤー",
       "description": "3マークの砲を最も多く保有しているプレイヤー"
     },
     "players-tanks": {
-      "label": "最も多くの戦車",
+      "label": "最も多くの戦車を保有するプレイヤー",
       "description": "Tierごとに最も多くの戦車をプレイ済みのプレイヤー"
     },
     "players-maneuvers": {

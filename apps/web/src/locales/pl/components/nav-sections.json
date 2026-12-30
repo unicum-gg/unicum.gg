@@ -31,11 +31,11 @@
       "description": "Ocenione przez graczy, których tam wysłano"
     },
     "players-marks": {
-      "label": "Najwięcej {marks}",
+      "label": "Gracze z największą liczbą {marks}",
       "description": "Kto posiada najwięcej dział z trzema odznakami"
     },
     "players-tanks": {
-      "label": "Najwięcej czołgów",
+      "label": "Gracze z największą liczbą czołgów",
       "description": "Kto rozegrał najwięcej czołgów, poziom po poziomie"
     },
     "players-maneuvers": {

@@ -31,11 +31,11 @@
       "description": "Bedømt af spillerne, der bliver sendt dertil"
     },
     "players-marks": {
-      "label": "Flest {marks}",
+      "label": "Spillere med flest {marks}",
       "description": "Hvem har flest kanoner med tre mærker"
     },
     "players-tanks": {
-      "label": "Flest kampvogne",
+      "label": "Spillere med flest kampvogne",
       "description": "Hvem har spillet flest kampvogne, niveau for niveau"
     },
     "players-maneuvers": {

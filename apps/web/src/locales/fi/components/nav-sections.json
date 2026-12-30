@@ -31,11 +31,11 @@
       "description": "Sinne lähetettyjen pelaajien arvioima"
     },
     "players-marks": {
-      "label": "Eniten {marks}",
+      "label": "Pelaajat, joilla on eniten {marks}",
       "description": "Kenellä on hallussaan eniten kolmen merkin tykkejä"
     },
     "players-tanks": {
-      "label": "Eniten panssarivaunuja",
+      "label": "Pelaajat, joilla on eniten panssarivaunuja",
       "description": "Kuka on pelannut eniten panssarivaunuja tasoittain"
     },
     "players-maneuvers": {

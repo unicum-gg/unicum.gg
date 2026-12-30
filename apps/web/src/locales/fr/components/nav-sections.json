@@ -31,11 +31,11 @@
       "description": "Noté par les joueurs qui y sont envoyés"
     },
     "players-marks": {
-      "label": "Meilleures {marks}",
+      "label": "Joueurs ayant le plus de {marks}",
       "description": "Qui détient le plus de canons avec trois marques"
     },
     "players-tanks": {
-      "label": "Plus de chars",
+      "label": "Joueurs possédant le plus de chars",
       "description": "Qui a joué le plus de chars, rang par rang"
     },
     "players-maneuvers": {

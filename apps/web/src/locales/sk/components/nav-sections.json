@@ -31,11 +31,11 @@
       "description": "Hodnotené hráčmi, ktorí tam boli poslano"
     },
     "players-marks": {
-      "label": "Najviac {marks}",
+      "label": "Igralci z največ {marks}",
       "description": "Kto drží najviac topov s tromi značkami"
     },
     "players-tanks": {
-      "label": "Najviac tanky",
+      "label": "Igralci z največ tanki",
       "description": "Kto odohral najviac tanky, úroveň po úrovni"
     },
     "players-maneuvers": {

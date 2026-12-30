@@ -31,11 +31,11 @@
       "description": "Beoordeeld door de spelers die erheen worden verzonden"
     },
     "players-marks": {
-      "label": "Meeste {marks}",
+      "label": "Spelers met de meeste {marks}",
       "description": "Wie de meeste kanonnen met drie markeringen in bezit heeft"
     },
     "players-tanks": {
-      "label": "Meeste tanks",
+      "label": "Spelers met de meeste tanks",
       "description": "Wie heeft de meeste tanks gespeeld, per niveau"
     },
     "players-maneuvers": {

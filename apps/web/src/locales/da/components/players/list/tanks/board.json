@@ -1,6 +1,6 @@
 {
   "tier": "Niveau {tier}",
-  "played": "Kampvogne",
+  "played": "Tanks",
   "played-hint": "Kampvogne, som denne konto har spillet mindst én kamp i, inklusive solgte kampvogne, baseret på det, Wargaming udgiver om enhver konto.",
   "garage": "Garage",
   "garage-hint": "Kampvogne, kontoen har i dag, inklusive dem, der aldrig er spillet i, læst fra dens verificerede garage. Kun for spillere, der er logget ind med Wargaming eller kører unicum.gg-moddet.",

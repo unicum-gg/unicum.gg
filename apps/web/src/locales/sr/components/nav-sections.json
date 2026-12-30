@@ -31,11 +31,11 @@
       "description": "Оценили igrači poslato тамо"
     },
     "players-marks": {
-      "label": "Највише {marks}",
+      "label": "Igrači sa najviše {marks}",
       "description": "Ко има највише topova са три ознаке"
     },
     "players-tanks": {
-      "label": "Највише тенкови",
+      "label": "Igrači sa najviše тенкови",
       "description": "Ко је одиграо највише тенкови, ниво по ниво"
     },
     "players-maneuvers": {

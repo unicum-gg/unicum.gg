@@ -31,11 +31,11 @@
       "description": "Hodnoceno hráči odeslanými na dané místo"
     },
     "players-marks": {
-      "label": "Nejvíce {marks}",
+      "label": "Hráči s nejvíce {marks}",
       "description": "Kdo drží nejvíce děl se třemi známkami"
     },
     "players-tanks": {
-      "label": "Nejvíce tanků",
+      "label": "Hráči s nejvíce tanky",
       "description": "Kdo odehrál nejvíce tanků, úroveň po úrovni"
     },
     "players-maneuvers": {

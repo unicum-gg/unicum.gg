@@ -31,11 +31,11 @@
       "description": "Valorado por los jugadores enviados allí"
     },
     "players-marks": {
-      "label": "Más {marks}",
+      "label": "Jugadores con más {marks}",
       "description": "Quién tiene más cañones con tres marcas"
     },
     "players-tanks": {
-      "label": "Más tanques",
+      "label": "Jugadores con más tanques",
       "description": "Quién ha jugado más tanques, nivel por nivel"
     },
     "players-maneuvers": {

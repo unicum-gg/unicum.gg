@@ -31,11 +31,11 @@
       "description": "Betygsatt av spelarna som skickas dit"
     },
     "players-marks": {
-      "label": "Flest {marks}",
+      "label": "Spelare med flest {marks}",
       "description": "Vem håller flest kanoner med tre märken"
     },
     "players-tanks": {
-      "label": "Flest vagnar",
+      "label": "Spelare med flest vagnar",
       "description": "Vem har spelat flest vagnar, nivå för nivå"
     },
     "players-maneuvers": {

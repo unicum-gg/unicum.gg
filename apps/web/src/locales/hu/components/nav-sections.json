@@ -31,11 +31,11 @@
       "description": "Az oda küldött játékosok értékelései alapján"
     },
     "players-marks": {
-      "label": "A legtöbb {marks}",
+      "label": "A legtöbb {marks} játékos",
       "description": "Kinél van a legtöbb háromjeles ágyú"
     },
     "players-tanks": {
-      "label": "A legtöbb tank",
+      "label": "A legtöbb tankkal rendelkező játékosok",
       "description": "Kik játszottak a legtöbb tankkal, szintenként"
     },
     "players-maneuvers": {

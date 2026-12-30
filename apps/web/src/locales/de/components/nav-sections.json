@@ -31,11 +31,11 @@
       "description": "Bewertet von den dorthin gesendeten Spielern"
     },
     "players-marks": {
-      "label": "Meiste {marks}",
+      "label": "Spieler mit den meisten {marks}",
       "description": "Wer die meisten Geschütze mit 3 Marks hält"
     },
     "players-tanks": {
-      "label": "Meiste Panzer",
+      "label": "Spieler mit den meisten Panzern",
       "description": "Wer die meisten Panzer gespielt hat, Stufe für Stufe"
     },
     "players-maneuvers": {

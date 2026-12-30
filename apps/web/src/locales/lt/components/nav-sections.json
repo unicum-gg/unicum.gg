@@ -31,11 +31,11 @@
       "description": "Įvertinta ten išsiųstų žaidėjų"
     },
     "players-marks": {
-      "label": "Daugiausia {marks}",
+      "label": "Žaidėjai, turintys daugiausia {marks}",
       "description": "Kas turi daugiausia pabūklų su trimis ženklais"
     },
     "players-tanks": {
-      "label": "Daugiausia tankų",
+      "label": "Žaidėjai, turintys daugiausia tankų",
       "description": "Kas žaidė daugiausia tankų, pagal lygį"
     },
     "players-maneuvers": {

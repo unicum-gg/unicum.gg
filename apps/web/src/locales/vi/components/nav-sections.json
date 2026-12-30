@@ -31,11 +31,11 @@
       "description": "Được những người chơi đã được gửi đến đó đánh giá"
     },
     "players-marks": {
-      "label": "Nhiều {marks} nhất",
+      "label": "Người chơi có nhiều {marks} nhất",
       "description": "Ai sở hữu nhiều pháo có ba dấu nhất"
     },
     "players-tanks": {
-      "label": "Chơi nhiều xe tăng nhất",
+      "label": "Người chơi có nhiều xe tăng nhất",
       "description": "Ai đã chơi nhiều xe tăng nhất, theo từng cấp"
     },
     "players-maneuvers": {

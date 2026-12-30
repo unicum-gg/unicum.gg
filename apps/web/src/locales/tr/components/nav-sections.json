@@ -31,11 +31,11 @@
       "description": "Oraya gönderilen oyuncular tarafından puanlanan"
     },
     "players-marks": {
-      "label": "En çok {marks}",
+      "label": "En çok {marks} olan oyuncular",
       "description": "En çok üç işaretli topu kim tutuyor"
     },
     "players-tanks": {
-      "label": "En çok tanklar",
+      "label": "En çok tanka sahip oyuncular",
       "description": "Seviye seviye en çok tankı kim oynadı"
     },
     "players-maneuvers": {

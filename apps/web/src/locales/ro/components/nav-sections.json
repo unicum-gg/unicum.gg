@@ -31,11 +31,11 @@
       "description": "Evaluat de jucătorii trimiși acolo"
     },
     "players-marks": {
-      "label": "Cele mai multe {marks}",
+      "label": "Jucători cu cele mai multe {marks}",
       "description": "Cine deține cele mai multe tunuri cu trei semne"
     },
     "players-tanks": {
-      "label": "Cele mai multe tancuri",
+      "label": "Jucători cu cele mai multe tancuri",
       "description": "Cine a jucat cele mai multe tancuri, nivel cu nivel"
     },
     "players-maneuvers": {

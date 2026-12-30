@@ -31,11 +31,11 @@
       "description": "Vurdert av spillerne som blir sendt dit"
     },
     "players-marks": {
-      "label": "Flest {marks}",
+      "label": "Spillere med flest {marks}",
       "description": "Hvem holder flest kanoner med tre merker"
     },
     "players-tanks": {
-      "label": "Flest stridsvogner",
+      "label": "Spillere med flest stridsvogner",
       "description": "Hvem har spilt med flest stridsvogner, nivå for nivå"
     },
     "players-maneuvers": {

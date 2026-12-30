@@ -31,11 +31,11 @@
       "description": "Namarkahan ng mga manlalarong ipinadala roon"
     },
     "players-marks": {
-      "label": "Pinakamaraming {marks}",
+      "label": "Mga manlalarong may pinakamaraming {marks}",
       "description": "Sino ang may hawak ng pinakamaraming baril na may tatlong marka"
     },
     "players-tanks": {
-      "label": "Pinakamaraming mga tangke",
+      "label": "Mga manlalaro na may pinakamaraming mga tangke",
       "description": "Sino ang nakapaglaro ng pinakamaraming mga tangke, bawat tier"
     },
     "players-maneuvers": {
