@@ -11,6 +11,7 @@ export * from "./detail";
 export * from "./lift-drag";
 export * from "./mark-counts";
 export * from "./mark-progress";
+export * from "./mark-sweep-policy";
 export * from "./rating-history";
 export * from "./sessions";
 export * from "./stats";

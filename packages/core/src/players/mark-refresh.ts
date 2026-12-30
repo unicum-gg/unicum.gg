@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { sql, type SQL } from "drizzle-orm";
 import {
   MARKS_MIN_BATTLES,
   playerMarksByRegion,
@@ -146,12 +146,41 @@ const DISCOVERY_ACTIVE_DAYS = 90;
  * `RETRY_AFTER_MS` like a board account. One scan of the players table a pass
  * (1.1s on EU, 0.24s on Asia).
  */
+/**
+ * Who counts as never-read, as one expression.
+ *
+ * Shared by the claim below and {@link countUnreadMarkCandidates}, because a
+ * pass that reports "N left" off a second, separately written predicate is
+ * reporting a different population than the one it is about to read, and the
+ * two only have to drift by a clause for the figure to be quietly wrong.
+ */
+function unreadCandidateWhere(region: Region): SQL {
+  const marks = playerMarksByRegion[region];
+  const players = playersByRegion[region];
+  return sql`${players.battles} >= ${MARKS_MIN_BATTLES}
+      AND ${players.softDeletedAt} IS NULL
+      AND ${players.lastBattleAt} > now() - make_interval(days => ${DISCOVERY_ACTIVE_DAYS})
+      AND NOT EXISTS (
+        SELECT 1 FROM ${marks} m WHERE m.account_id = ${players.accountId}
+      )`;
+}
+
+/** How many accounts the claim below still has to offer, for a deliberate pass
+ * to report how far through a realm it is. */
+export async function countUnreadMarkCandidates(region: Region): Promise<number> {
+  const players = playersByRegion[region];
+  const [row] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(players)
+    .where(unreadCandidateWhere(region));
+  return row?.n ?? 0;
+}
+
 export async function findUnreadMarkCandidates(
   region: Region,
   limit: number,
 ): Promise<StaleMarkHolder[]> {
   if (limit <= 0) return [];
-  const marks = playerMarksByRegion[region];
   const players = playersByRegion[region];
   const now = Date.now();
   // Over-fetch by the accounts sitting out a retry, so a run of refusals at the
@@ -160,15 +189,11 @@ export async function findUnreadMarkCandidates(
     ([key, until]) => until > now && key.startsWith(`${region}:`),
   ).length;
   const rows = (await db.execute(sql`
-    SELECT p.account_id, p.id AS player_id, p.nickname, p.battles
-    FROM ${players} p
-    WHERE p.battles >= ${MARKS_MIN_BATTLES}
-      AND p.soft_deleted_at IS NULL
-      AND p.last_battle_at > now() - make_interval(days => ${DISCOVERY_ACTIVE_DAYS})
-      AND NOT EXISTS (
-        SELECT 1 FROM ${marks} m WHERE m.account_id = p.account_id
-      )
-    ORDER BY p.battles::float8 * COALESCE(p.wn8, 0) DESC
+    SELECT ${players.accountId} AS account_id, ${players.id} AS player_id,
+           ${players.nickname} AS nickname, ${players.battles} AS battles
+    FROM ${players}
+    WHERE ${unreadCandidateWhere(region)}
+    ORDER BY ${players.battles}::float8 * COALESCE(${players.wn8}, 0) DESC
     LIMIT ${limit + skipped}
   `)) as unknown as Array<{
     account_id: number | string;
