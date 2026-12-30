@@ -13,6 +13,7 @@ import {
   parseTournamentQuery,
   TOURNAMENTS_PAGE_SIZE,
   tournamentApiQuery,
+  tournamentRangeBound,
   writeTournamentQuery,
 } from "./query";
 
@@ -186,5 +187,33 @@ describe("tournamentApiQuery", () => {
     });
     assert.equal(api.range_max, 0);
     assert.equal(api.range_column, TournamentRangeColumn.Teams);
+  });
+});
+
+describe("tournamentRangeBound", () => {
+  test("bounds the pages on the catalogue, not on the slice rendered", () => {
+    // Europe, 2026-12-30: 259 open tournaments against 13,556 held. Judged on
+    // the slice, the server knew six pages and answered 404 to page 7 of the
+    // archive, which a reader reaches from the All tab and from any link
+    // anybody shares of it.
+    assert.equal(
+      tournamentRangeBound({ totalCount: 259, catalogueCount: 13_556 }),
+      13_556,
+    );
+  });
+
+  test("is the same number when the slice IS the catalogue", () => {
+    // China, where every tournament has settled, so the realm opens on All.
+    assert.equal(
+      tournamentRangeBound({ totalCount: 1308, catalogueCount: 1308 }),
+      1308,
+    );
+  });
+
+  test("errs towards a page that renders if the two are passed the wrong way round", () => {
+    assert.equal(
+      tournamentRangeBound({ totalCount: 13_556, catalogueCount: 259 }),
+      13_556,
+    );
   });
 });

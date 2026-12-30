@@ -162,6 +162,31 @@ export function isDefaultTournamentQuery(
   return writeTournamentQuery("", query, opensOn) === "";
 }
 
+/**
+ * The count the server's page-range guard is judged against.
+ *
+ * The CATALOGUE's, never the slice's, and the difference is a live 404 rather
+ * than a nicety. The server can only prerender one slice, since the page is
+ * ISR and cannot read `searchParams`, while a reader changes slice from the
+ * browser: so the addresses that EXIST are bounded by everything the realm
+ * holds, and the rows a given one shows are the browser's business. Judged on
+ * the slice instead, Europe knew six pages of open tournaments and answered
+ * 404 to page 7 of its own archive, which is where the whole feature lives.
+ *
+ * It is still a bound: a page past the catalogue is a 404, so no number anybody
+ * tries is a live URL and the section still has a last page.
+ */
+export function tournamentRangeBound(payload: {
+  totalCount: number;
+  catalogueCount: number;
+}): number {
+  // A slice cannot be larger than the catalogue it is cut from, so this only
+  // ever reads the catalogue. It takes the larger of the two anyway, because
+  // the one way to get this wrong again is a caller passing them the wrong way
+  // round, and erring towards a page that renders beats erring towards a 404.
+  return Math.max(payload.catalogueCount, payload.totalCount);
+}
+
 /** The query as the API's own parameter names, for the SDK call. */
 export function tournamentApiQuery(query: TournamentQuery): Record<
   string,

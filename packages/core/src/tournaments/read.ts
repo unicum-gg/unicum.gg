@@ -93,6 +93,17 @@ export type TournamentList = {
    * options derived from fifty rows would change under them as they page. */
   facets: TournamentFacetOptions;
   /**
+   * Every tournament the realm holds, whatever is being filtered.
+   *
+   * It is what the page-range guard has to be judged against, and getting that
+   * wrong shipped a live 404: the guard was reading `totalCount`, which is the
+   * SLICE, so on Europe the server knew six pages of open tournaments and
+   * answered 404 to `?show=all&page=7` before the browser could fetch the
+   * other 266. The slice a reader is in is theirs to change from the browser;
+   * what bounds the addresses that exist is the catalogue.
+   */
+  catalogueCount: number;
+  /**
    * The slice the realm should open on, which is not a constant.
    *
    * China holds 1,308 tournaments and not one in any of the five live statuses,
@@ -257,7 +268,7 @@ export async function listTournaments(
     ? sql`${sortValue[sort]} ${sql.raw(dir === TournamentSortDir.Asc ? "ASC" : "DESC")} NULLS LAST, ${t.startAt} DESC`
     : sql`${t.startAt} DESC`;
 
-  const [rows, [total], [facetRow]] = await Promise.all([
+  const [rows, [total], [whole], [facetRow]] = await Promise.all([
     db
       .select(LIST_COLUMNS(region))
       .from(t)
@@ -266,6 +277,7 @@ export async function listTournaments(
       .limit(limit)
       .offset(offset),
     db.select({ n: sql<number>`count(*)::int` }).from(t).where(where),
+    db.select({ n: sql<number>`count(*)::int` }).from(t),
     db.execute(sql`
       WITH scoped AS (
         SELECT ${t.gameModes} AS game_modes,
@@ -301,6 +313,7 @@ export async function listTournaments(
       gameModes: (r.gameModes ?? []) as TournamentGameMode[],
     })),
     totalCount: total?.n ?? 0,
+    catalogueCount: whole?.n ?? 0,
     facets: {
       modes: (facetRow?.modes ?? []) as TournamentGameMode[],
       sizes: facetRow?.sizes ?? [],

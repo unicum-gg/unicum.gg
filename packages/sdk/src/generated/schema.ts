@@ -10659,6 +10659,8 @@ export interface components {
             /** @description Tournaments matching the filter, across every page. */
             totalCount: number;
             facets: components["schemas"]["TournamentFacetOptions"];
+            /** @description Every tournament the realm holds, whatever is being filtered. What bounds the pages that exist, where `totalCount` is only the slice in hand. */
+            catalogueCount: number;
             /** @description Which slice is worth opening on for this realm: Open where anything is on, All where the whole catalogue has settled. Not a constant: a realm whose tournaments have all finished would otherwise open on an empty tab. */
             opensOn: components["schemas"]["tournamentShowField"];
         };

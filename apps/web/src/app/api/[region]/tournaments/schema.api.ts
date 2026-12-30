@@ -57,6 +57,10 @@ export const TournamentsListResponse = z.object({
     description: "Tournaments matching the filter, across every page.",
   }),
   facets: tournamentFacetOptions,
+  catalogueCount: z.number().meta({
+    description:
+      "Every tournament the realm holds, whatever is being filtered. What bounds the pages that exist, where `totalCount` is only the slice in hand.",
+  }),
   opensOn: tournamentShowField.meta({
     description:
       "Which slice is worth opening on for this realm: Open where anything is on, All where the whole catalogue has settled. Not a constant: a realm whose tournaments have all finished would otherwise open on an empty tab.",

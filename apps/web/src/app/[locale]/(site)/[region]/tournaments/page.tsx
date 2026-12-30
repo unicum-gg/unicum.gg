@@ -12,7 +12,10 @@ import {
   TournamentsBoard,
   type TournamentListRow,
 } from "@/components/tournaments/list/board";
-import { TOURNAMENTS_PAGE_SIZE } from "@/components/tournaments/list/query";
+import {
+  TOURNAMENTS_PAGE_SIZE,
+  tournamentRangeBound,
+} from "@/components/tournaments/list/query";
 import { assertPageInRange } from "@/lib/pagination";
 import { PaginationRelLinks } from "@/components/pagination-rel-links";
 import { Panel, PanelContent, PanelSeparator } from "@/components/panel";
@@ -59,6 +62,7 @@ async function loadPage(region: Region, page: number) {
       results: [],
       totalCount: 0,
       facets: { modes: [], sizes: [], tiers: [], hasFeatured: false },
+      catalogueCount: 0,
       opensOn: TournamentShow.All,
     },
   );
@@ -134,8 +138,9 @@ export async function renderTournaments(
   const opensOn = payload.opensOn as TournamentShow;
   // A page past the end is a 404 rather than an empty board: rendering nothing
   // would make every number anybody tries a live URL, and the catalogue would
-  // have no last page.
-  assertPageInRange(page, totalCount, TOURNAMENTS_PAGE_SIZE);
+  // have no last page. Judged on the catalogue rather than on the slice this
+  // render happens to be of (see `tournamentRangeBound`).
+  assertPageInRange(page, tournamentRangeBound(payload), TOURNAMENTS_PAGE_SIZE);
   // What a reader can act on right now. It is the slice's own total and not a
   // count of the rows on screen, which is what it used to be: the endpoint
   // answers with the open slice wherever anything is on, so this is every open
