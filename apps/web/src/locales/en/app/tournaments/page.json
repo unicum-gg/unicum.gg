@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks {tournaments} ({region})",
   "og-subtitle": "{region} brackets, rosters and results",
   "intro-live": "{count, plural, one {# tournament is} other {# tournaments are}} open or being played on {region} right now, from 1v1 ladders playing for gold to clan championships playing for cash. Full brackets and scores, every team with its roster, and the side each one started on, map by map.",
-  "intro-quiet": "Tournaments run on {region} every day, from 1v1 ladders playing for gold to clan championships playing for cash. Full brackets and scores, every team with its roster, and the side each one started on, map by map."
+  "intro-quiet": "The whole tournament archive on {region}, from 1v1 ladders playing for gold to clan championships playing for cash. Full brackets and scores, every team with its roster, and the side each one started on, map by map."
 }
