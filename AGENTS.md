@@ -90,6 +90,24 @@ PORT=3621 RUN_CRONS=0 NEXT_ISR_REDIS_URL="redis://127.0.0.1:1" node server.js
 
 **How a test is written here.** Node's built-in runner through tsx, no framework: `import { describe, test } from "node:test"` and `import assert from "node:assert/strict"`. The file is **co-located**, `foo.ts` gets `foo.test.ts` beside it, in any package: every `package.json` has `test: tsx --test "src/**/*.test.ts"` (the web adds `scripts/**/*.test.ts` and its `tests/` suite), so a new file is picked up with nothing to register. A unit test needs no env, no database and no network: import the module under test by **relative path**, never through `@unicum.gg/shared`, `@unicum.gg/core` or a barrel, because those pull `env.ts`, whose validation throws without variables (do not set `SKIP_ENV_VALIDATION` to get around it, import narrower). Mock `fetch` or a transport rather than calling Wargaming. Assert values derived from the intent (the doc, the measurement, the game's rule), not values copied from whatever the function returns today, or the test only freezes the bug.
 
+**Where a test lives, and nowhere else.** Two kinds exist and `tests/validation/layout` fails the suite on anything that is neither, over every file git knows:
+
+```
+packages/<pkg>/src/                      (same in apps/<app>/src/, apps/web/scripts/, apps/web/config/)
+  foo.ts
+  foo.test.ts                            unit test, beside the file it tests
+  __fixtures__/foo-response.json         recorded payloads, beside the test reading them
+  testing/fake-transport.ts              helpers shared by several tests of this package,
+                                         never re-exported by a barrel
+apps/web/tests/                          suites needing more than code
+  index.ts + validation/                 `test`: locale tree, crests, this layout check
+  perf/                                  `test:perf`: statement counts, needs a database
+  load/                                  `test:load`: render cost and throughput, needs a server
+  utils/                                 helpers of the perf and load suites
+```
+
+What it refuses: `*.spec.*`, `__tests__/`, any other `test/` or `tests/` folder, a `*.test.tsx` or `*.test.js` (the scripts only pick up `*.test.ts`, so it would never run), a unit test outside `src/`, `scripts/` or the web's `config/`, one not written with `node:test`, one declaring no test, one calling `process.exit`, one importing another framework (Vitest, Jest, Mocha, Chai, Sinon, Testing Library...), such a framework in any `package.json`, a `test` script other than the standard one, a `test:<name>` script outside `apps/web`, and a folder of `apps/web/tests/` with no `test:<folder>` script. **A new suite is three things together**: the folder, its `test:<folder>` script, and a row in the Commands table. **A script is not a test**: a one-shot that prints a reading (`scripts/check-onslaught-capture.ts`, `scripts/bench-endpoints.ts`) is a tool for a person and never stands in for an assertion CI runs. If a reading is worth keeping true, it becomes a test in one of the places above.
+
 **Which kind of test for which change:**
 
 | Change | Test |

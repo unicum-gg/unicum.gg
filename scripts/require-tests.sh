@@ -33,9 +33,10 @@ messages="$messages
 ${PR_BODY:-}"
 
 # Source a test could cover: TypeScript and JavaScript under a package's src or
-# scripts. Generated files, type declarations and the tests themselves are not.
+# scripts, and the web's config. Generated files, type declarations and the
+# tests themselves are not.
 source_files=$(printf '%s\n' "$changed" \
-  | grep -E '^(apps|packages)/[^/]+/(src|scripts)/.*\.(ts|tsx|mts|js|mjs)$' \
+  | grep -E '^((apps|packages)/[^/]+/(src|scripts)|apps/web/config)/.*\.(ts|tsx|mts|js|mjs)$' \
   | grep -vE '\.test\.(ts|tsx)$' \
   | grep -vE '(\.generated\.|/generated/|\.d\.ts$)' \
   || true)

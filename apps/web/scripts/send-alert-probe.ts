@@ -1,7 +1,7 @@
 // One-shot: prove the bot can actually post to DISCORD_ALERTS_CHANNEL_ID.
 // Worth running once after wiring the channel, since a watchdog that cannot
 // reach its channel is indistinguishable from one with nothing to report.
-//   pnpm --filter @unicum.gg/web exec tsx --env-file=.env.local scripts/test-alerts-channel.ts
+//   pnpm --filter @unicum.gg/web exec tsx --env-file=.env.local scripts/send-alert-probe.ts
 import { env } from "@unicum.gg/shared";
 import { postChannelMessage } from "@unicum.gg/core/discord";
 
