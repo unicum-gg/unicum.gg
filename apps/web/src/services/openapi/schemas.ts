@@ -26,6 +26,10 @@ import {
   TankRatingAxis,
   TankReviewStatus,
   TankVideoStatus,
+  TournamentRangeColumn,
+  TournamentShow,
+  TournamentSortBy,
+  TournamentSortDir,
   VoterBracket,
 } from "@unicum.gg/shared";
 import {
@@ -344,10 +348,56 @@ export const tournamentTeamStatusField = z.enum(TournamentTeamStatus).meta({
  * stop accepting a bare call. The defaults live in the handler, and are
  * advertised through `QUERY_PARAM_DEFAULTS` like every other documented default.
  */
+export const tournamentShowField = z.enum(TournamentShow).meta({
+  description: "Which slice of the tournament catalogue.",
+  "x-enum-source": "TOURNAMENT_SHOW",
+} as EnumMeta);
+
 export const tournamentsQuery = z.object({
+  show: z.enum(TournamentShow).optional().meta({
+    description:
+      "Which slice of the catalogue: what can still be entered or watched, what has been played, or everything.",
+    "x-enum-source": "TOURNAMENT_SHOW",
+  } as EnumMeta),
   status: z.enum(TournamentStatus).optional().meta({
     description: "Only tournaments in this lifecycle state.",
     "x-enum-source": "TOURNAMENT_STATUS",
+  } as EnumMeta),
+  q: z.string().optional().meta({
+    description:
+      "Free text over the title and the prize. Battle types are not searched: they are named in the reader's own language from a catalogue the database never sees, so use `modes` for those.",
+  }),
+  modes: z.array(tournamentGameModeField).optional().meta({
+    description: "Only tournaments played in at least one of these battle types.",
+  }),
+  sizes: z.array(z.coerce.number().int()).optional().meta({
+    description: "Only these team sizes, as the battle is played (7 for a 7v7).",
+  }),
+  tiers: z.array(z.coerce.number().int()).optional().meta({
+    description:
+      "Only tournaments admitting one of these vehicle tiers. A band of VIII-X answers to all three.",
+  }),
+  featured: z.coerce.boolean().optional().meta({
+    description: "Only the events Wargaming itself flags, never the numbered dailies.",
+  }),
+  range_column: z.enum(TournamentRangeColumn).optional().meta({
+    description:
+      "Which column `range_min`/`range_max` band. Ignored when neither bound is given.",
+    "x-enum-source": "TOURNAMENT_RANGE_COLUMN",
+  } as EnumMeta),
+  range_min: z.coerce.number().optional().meta({
+    description: "Lower bound on `range_column`, inclusive.",
+  }),
+  range_max: z.coerce.number().optional().meta({
+    description: "Upper bound on `range_column`, inclusive.",
+  }),
+  sort: z.enum(TournamentSortBy).optional().meta({
+    description: "Which column to order by. Newest first when absent.",
+    "x-enum-source": "TOURNAMENT_SORT_BY",
+  } as EnumMeta),
+  dir: z.enum(TournamentSortDir).optional().meta({
+    description: "Which way `sort` runs.",
+    "x-enum-source": "TOURNAMENT_SORT_DIR",
   } as EnumMeta),
   limit: z.coerce.number().int().min(1).max(100).optional().meta({
     description: "How many tournaments to return.",

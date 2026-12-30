@@ -132,4 +132,24 @@ export function readSearch(): string {
   return window.location.search;
 }
 
+/**
+ * Replace the whole query string at once, and tell every reader.
+ *
+ * For a surface whose controls move several params together: the tournament
+ * catalogue's filter row writes a slice, a chip set, a search and a page in one
+ * press, and doing that through the per-param stores would notify once per name
+ * and re-render the board a dozen times for one click. `replaceState` for the
+ * reason the stores give: this reflects state rather than a new page, so Back
+ * must leave the page rather than undo a chip.
+ */
+export function writeSearch(qs: string): void {
+  if (qs === window.location.search.replace(/^\?/, "")) return;
+  window.history.replaceState(
+    null,
+    "",
+    `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`,
+  );
+  notify();
+}
+
 export { subscribe as subscribeToParams };

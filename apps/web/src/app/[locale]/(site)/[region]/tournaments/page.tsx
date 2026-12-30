@@ -12,10 +12,14 @@ import {
   TournamentsBoard,
   type TournamentListRow,
 } from "@/components/tournaments/list/board";
+import { TOURNAMENTS_PAGE_SIZE } from "@/components/tournaments/list/query";
+import { assertPageInRange } from "@/lib/pagination";
+import { PaginationRelLinks } from "@/components/pagination-rel-links";
 import { Panel, PanelContent, PanelSeparator } from "@/components/panel";
 import { MyTournaments } from "@/components/tournaments/list/mine";
 import { TournamentSchedule } from "@/components/tournaments/list/schedule";
-import { isTournamentLive, isTournamentOpen } from "@unicum.gg/shared";
+import { TournamentShow } from "@unicum.gg/shared";
+import type { TournamentFacetOptions } from "@unicum.gg/core/tournaments/read";
 import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
@@ -30,17 +34,34 @@ import { CalendarCrossLink } from "@/components/calendar/cross-link";
 export const dynamic = "force-static";
 export const revalidate = 900;
 
-// One page of the catalogue, deep enough to cover a season of dailies plus every
-// open tournament, without shipping the whole 2018-onwards archive to a browser
-// that only wanted to know what is on tonight.
-const PAGE_SIZE = 100;
-
-async function loadRows(region: Region): Promise<TournamentListRow[]> {
-  const res = await buildSafe(
-    () => unicum.region(region).tournaments.list({ limit: PAGE_SIZE }),
-    { results: [], totalCount: 0 },
+/**
+ * One page of the catalogue, as the server cuts it.
+ *
+ * It used to be a window of a hundred rows that the browser filtered, sorted
+ * and paginated, which meant page 2 was the last page any reader could reach:
+ * 100 of China's 1,308 tournaments and 100 of Europe's 13,548. Everything is
+ * reachable now because the server answers each view, and the catch is that
+ * this page is ISR, so the only view it can prerender is the one with no
+ * filters on it. That is the view a crawler indexes and the one nearly every
+ * reader opens; the board fetches anything else in the browser.
+ *
+ * `show` is left unset deliberately: the endpoint answers with the slice the
+ * realm is worth opening on, and says which it picked in `opensOn`.
+ */
+async function loadPage(region: Region, page: number) {
+  return buildSafe(
+    () =>
+      unicum.region(region).tournaments.list({
+        limit: TOURNAMENTS_PAGE_SIZE,
+        offset: (page - 1) * TOURNAMENTS_PAGE_SIZE,
+      }),
+    {
+      results: [],
+      totalCount: 0,
+      facets: { modes: [], sizes: [], tiers: [], hasFeatured: false },
+      opensOn: TournamentShow.All,
+    },
   );
-  return res.results as unknown as TournamentListRow[];
 }
 
 /**
@@ -94,20 +115,45 @@ async function TournamentsPage({
   return renderTournaments(region, locale);
 }
 
-/** The catalogue itself, shared by the regional route and the EU shortcut. */
-export async function renderTournaments(region: Region, locale: string) {
+/** The catalogue itself, shared by the regional route, the EU shortcut and
+ * both of their `/page/<n>` twins. */
+export async function renderTournaments(
+  region: Region,
+  locale: string,
+  page = 1,
+) {
   const { t } = await getTranslation("app/tournaments/page", locale);
   const { t: tGame } = await getTranslation("game/vocabulary", locale);
-  const rows = await loadRows(region);
-  // What a reader can act on right now, which is the one number worth putting
-  // in the intro: the page holds a window of the archive, so a total would say
-  // how much we fetched rather than how much there is.
-  const live = rows.filter(
-    (r) => isTournamentOpen(r.status) || isTournamentLive(r.status),
-  ).length;
+  const payload = await loadPage(region, page);
+  const { totalCount } = payload;
+  // The spec types these as the string unions it documents; our own enums are
+  // the same values, and the board reads them as enums like the rest of the
+  // site does.
+  const rows = payload.results as unknown as TournamentListRow[];
+  const facets = payload.facets as unknown as TournamentFacetOptions;
+  const opensOn = payload.opensOn as TournamentShow;
+  // A page past the end is a 404 rather than an empty board: rendering nothing
+  // would make every number anybody tries a live URL, and the catalogue would
+  // have no last page.
+  assertPageInRange(page, totalCount, TOURNAMENTS_PAGE_SIZE);
+  // What a reader can act on right now. It is the slice's own total and not a
+  // count of the rows on screen, which is what it used to be: the endpoint
+  // answers with the open slice wherever anything is on, so this is every open
+  // tournament on the realm rather than however many of them fitted in the
+  // window we had fetched.
+  const live = opensOn === TournamentShow.Open ? totalCount : 0;
 
   return (
     <div className="mx-auto w-full max-w-7xl">
+      {/* Read by Bing rather than by Google, which dropped them in 2019: the
+          crawlable links in the pager are what carries the chain. */}
+      <PaginationRelLinks
+        path={ROUTES.TOURNAMENTS(region)}
+        page={page}
+        total={totalCount}
+        size={TOURNAMENTS_PAGE_SIZE}
+        locale={locale}
+      />
       {/* The site's listing hero, the same one /maps, /tanks and /clans open
           with, so this section reads as a sibling rather than its own design. */}
       <Panel>
@@ -146,7 +192,14 @@ export async function renderTournaments(region: Region, locale: string) {
 
       <PanelSeparator />
 
-      <TournamentsBoard region={region} rows={rows} />
+      <TournamentsBoard
+        region={region}
+        rows={rows}
+        totalCount={totalCount}
+        facets={facets}
+        opensOn={opensOn}
+        page={page}
+      />
 
       <PanelSeparator />
       <CalendarCrossLink region={region} locale={locale} />

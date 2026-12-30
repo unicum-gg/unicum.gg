@@ -17,6 +17,12 @@ import { GlossaryLinkTarget } from "@unicum.gg/shared/glossary/links";
 import { MapGameMode } from "@unicum.gg/shared/wot/maps/game-modes";
 import { MapCamouflage } from "@unicum.gg/shared/wot/maps/camouflage";
 import { BattleType } from "@unicum.gg/shared/wot/maps/battle-types";
+import {
+  TournamentRangeColumn,
+  TournamentShow,
+  TournamentSortBy,
+  TournamentSortDir,
+} from "@unicum.gg/shared/wot/tournaments";
 import { ClanBoard } from "@unicum.gg/shared/clans/badges";
 import {
   ManeuversBoardKind,
@@ -147,6 +153,10 @@ export const OPENAPI_ENUM_SOURCES = {
   GLOSSARY_CATEGORY: Object.values(GlossaryCategory),
   GLOSSARY_LINK_TARGET: Object.values(GlossaryLinkTarget),
   TOURNAMENT_STATUS: Object.values(TournamentStatus),
+  TOURNAMENT_SHOW: Object.values(TournamentShow),
+  TOURNAMENT_SORT_BY: Object.values(TournamentSortBy),
+  TOURNAMENT_SORT_DIR: Object.values(TournamentSortDir),
+  TOURNAMENT_RANGE_COLUMN: Object.values(TournamentRangeColumn),
   TOURNAMENT_GAME_MODE: Object.values(TournamentGameMode),
   TOURNAMENT_BRACKET_TYPE: Object.values(BracketType),
   TOURNAMENT_TEAM_STATUS: Object.values(TournamentTeamStatus),

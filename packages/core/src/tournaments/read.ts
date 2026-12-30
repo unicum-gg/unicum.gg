@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import { resolveArenaRefs } from "@unicum.gg/core/wargaming/wot/maps";
 import { getClanIdByAddress } from "@unicum.gg/core/clans/address";
@@ -10,6 +10,19 @@ import {
 } from "./clans";
 import { sanitizeTournamentHtml } from "./sanitize";
 import { isArchived } from "./archived";
+import {
+  TournamentRangeColumn,
+  TournamentShow,
+  TournamentSortBy,
+  TournamentSortDir,
+  tournamentStatusesFor,
+} from "@unicum.gg/shared";
+export {
+  TournamentRangeColumn,
+  TournamentShow,
+  TournamentSortBy,
+  TournamentSortDir,
+} from "@unicum.gg/shared";
 import {
   clanMembersByRegion,
   clansByRegion,
@@ -61,9 +74,58 @@ export type TournamentListItem = {
   isFeatured: boolean;
 };
 
+/** The discrete values the catalogue holds, for the chip rows to offer. Derived
+ * from what the realm actually has rather than listed, so a battle type
+ * Wargaming adds appears on its own and one that stops running stops being
+ * offered. */
+export type TournamentFacetOptions = {
+  modes: TournamentGameMode[];
+  sizes: number[];
+  tiers: number[];
+  hasFeatured: boolean;
+};
+
 export type TournamentList = {
   results: TournamentListItem[];
   totalCount: number;
+  /** The chip options, counted over the SLICE rather than over the page: a
+   * reader on page 7 must be offered the same battle types as on page 1, and
+   * options derived from fifty rows would change under them as they page. */
+  facets: TournamentFacetOptions;
+  /**
+   * The slice the realm should open on, which is not a constant.
+   *
+   * China holds 1,308 tournaments and not one in any of the five live statuses,
+   * so a board defaulting to Open opened on a tab matching nothing over a full
+   * archive sitting one click away. The browser used to work this out from the
+   * rows it had been handed; once the server pages the list, the rows on screen
+   * no longer answer it.
+   */
+  opensOn: TournamentShow;
+};
+
+export type TournamentListQuery = {
+  show?: TournamentShow;
+  /** One exact lifecycle status, for a caller that wants precisely one. Applied
+   * on top of `show`, so the two narrow rather than fight. */
+  status?: string;
+  /** Free text over the title and the prize. NOT over the battle type names:
+   * those are rendered in the reader's own language from a catalogue the
+   * database has never seen, so a `WHERE` could only ever match English. The
+   * mode chips are what answers that question, and they answer it in every
+   * language. */
+  q?: string;
+  modes?: TournamentGameMode[];
+  sizes?: number[];
+  tiers?: number[];
+  featured?: boolean;
+  rangeColumn?: TournamentRangeColumn;
+  rangeMin?: number;
+  rangeMax?: number;
+  sort?: TournamentSortBy;
+  dir?: TournamentSortDir;
+  limit?: number;
+  offset?: number;
 };
 
 const LIST_COLUMNS = (region: Region) => {
@@ -87,33 +149,151 @@ const LIST_COLUMNS = (region: Region) => {
   };
 };
 
-/**
- * The catalogue, newest first.
- *
- * `status` filters to one lifecycle bucket, which is what separates the two
- * things a reader wants: what can still be entered, and what has already been
- * played. Without it the list is the whole archive by date.
- */
+/** A literal array for a parameterised `ARRAY[...]`, so a selection reaches
+ * Postgres as bound values rather than as interpolated text. */
+function arrayOf(values: readonly (string | number)[], type: string): SQL {
+  return sql`ARRAY[${sql.join(
+    values.map((v) => sql`${v}`),
+    sql`, `,
+  )}]::${sql.raw(type)}`;
+}
+
 export async function listTournaments(
   region: Region,
-  {
-    status,
-    limit = 50,
-    offset = 0,
-  }: { status?: string; limit?: number; offset?: number } = {},
+  query: TournamentListQuery = {},
 ): Promise<TournamentList> {
   const t = tournamentsByRegion[region];
-  const where = status ? eq(t.status, status) : undefined;
-  const [rows, [total]] = await Promise.all([
+
+  // Which slice this realm is worth opening on, asked of the whole catalogue
+  // and asked FIRST, because it is also the default slice. A caller naming no
+  // slice wants the useful one rather than the whole archive by date, and on a
+  // realm whose tournaments have all settled "the useful one" is not Open:
+  // China holds 1,308 and not a single one in any live status, so a constant
+  // default answered with an empty list over a full archive. One EXISTS on an
+  // indexed column, so the serialisation it costs is nothing.
+  const [openRow] = (await db.execute(sql`
+    SELECT EXISTS (
+      SELECT 1 FROM ${t}
+      WHERE ${inArray(t.status, tournamentStatusesFor(TournamentShow.Open) ?? [])}
+    ) AS any_open
+  `)) as unknown as Array<{ any_open: boolean }>;
+  const opensOn = openRow?.any_open ? TournamentShow.Open : TournamentShow.All;
+
+  const {
+    show = opensOn,
+    status,
+    q,
+    modes,
+    sizes,
+    tiers,
+    featured,
+    rangeColumn,
+    rangeMin,
+    rangeMax,
+    sort,
+    dir = TournamentSortDir.Desc,
+    limit = 50,
+    offset = 0,
+  } = query;
+
+  // A one-sided band names a single tier, which is how the catalogue stores a
+  // one-tier tournament; a band with neither end is null here and so matches no
+  // tier at all, exactly as `tournamentTiers` returns an empty list for it.
+  const lo = sql`LEAST(COALESCE(${t.tierFrom}, ${t.tierTo}), COALESCE(${t.tierTo}, ${t.tierFrom}))`;
+  const hi = sql`GREATEST(COALESCE(${t.tierFrom}, ${t.tierTo}), COALESCE(${t.tierTo}, ${t.tierFrom}))`;
+
+  // The slice alone, which is what the chip options are counted over: a reader
+  // picking a battle type must not make the other battle types disappear from
+  // the row they are picking in.
+  const statuses = tournamentStatusesFor(show);
+  const sliceParts: SQL[] = [];
+  if (statuses) sliceParts.push(inArray(t.status, statuses));
+  if (status) sliceParts.push(sql`${t.status} = ${status}`);
+  const slice = sliceParts.length ? and(...sliceParts) : undefined;
+
+  const parts: SQL[] = [...sliceParts];
+  if (q?.trim()) {
+    const like = `%${q.trim()}%`;
+    parts.push(sql`(${t.title} ILIKE ${like} OR ${t.prize} ILIKE ${like})`);
+  }
+  if (modes?.length) {
+    parts.push(sql`${t.gameModes} && ${arrayOf(modes, "text[]")}`);
+  }
+  if (sizes?.length) {
+    parts.push(sql`${t.minPlayersInTeam} = ANY(${arrayOf(sizes, "int[]")})`);
+  }
+  if (tiers?.length) {
+    parts.push(
+      sql`EXISTS (SELECT 1 FROM unnest(${arrayOf(tiers, "int[]")}) AS tier
+                  WHERE tier BETWEEN ${lo} AND ${hi})`,
+    );
+  }
+  if (featured) parts.push(sql`${t.isFeatured} = true`);
+  if (rangeColumn && (rangeMin !== undefined || rangeMax !== undefined)) {
+    const column = {
+      [TournamentRangeColumn.Teams]: sql`${t.confirmedTeams}`,
+      // The band's floor, which is what decides whether a tournament is within
+      // reach, and the value the board's own column sorts on.
+      [TournamentRangeColumn.Tier]: sql`COALESCE(${t.tierFrom}, ${t.tierTo})`,
+      [TournamentRangeColumn.Format]: sql`${t.minPlayersInTeam}`,
+    }[rangeColumn];
+    if (rangeMin !== undefined) parts.push(sql`${column} >= ${rangeMin}`);
+    if (rangeMax !== undefined) parts.push(sql`${column} <= ${rangeMax}`);
+  }
+  const where = parts.length ? and(...parts) : undefined;
+
+  const sortValue = {
+    [TournamentSortBy.Date]: sql`${t.startAt}`,
+    [TournamentSortBy.Title]: sql`LOWER(${t.title})`,
+    [TournamentSortBy.Tier]: sql`COALESCE(${t.tierFrom}, ${t.tierTo}, -1)`,
+    [TournamentSortBy.Format]: sql`${t.minPlayersInTeam}`,
+    [TournamentSortBy.Teams]: sql`${t.confirmedTeams}`,
+  };
+  // Ties fall back to newest first, so sorting by a coarse column (tier,
+  // format) still reads chronologically inside each band, and so that a page
+  // boundary lands in the same place on every request: an ORDER BY that does
+  // not fully determine the order can hand the same row to two pages.
+  const order = sort
+    ? sql`${sortValue[sort]} ${sql.raw(dir === TournamentSortDir.Asc ? "ASC" : "DESC")} NULLS LAST, ${t.startAt} DESC`
+    : sql`${t.startAt} DESC`;
+
+  const [rows, [total], [facetRow]] = await Promise.all([
     db
       .select(LIST_COLUMNS(region))
       .from(t)
       .where(where)
-      .orderBy(desc(t.startAt))
+      .orderBy(order)
       .limit(limit)
       .offset(offset),
     db.select({ n: sql<number>`count(*)::int` }).from(t).where(where),
+    db.execute(sql`
+      WITH scoped AS (
+        SELECT ${t.gameModes} AS game_modes,
+               ${t.minPlayersInTeam} AS size,
+               ${lo} AS lo,
+               ${hi} AS hi,
+               ${t.isFeatured} AS is_featured
+        FROM ${t}
+        ${slice ? sql`WHERE ${slice}` : sql``}
+      )
+      SELECT
+        (SELECT COALESCE(array_agg(DISTINCT m ORDER BY m), '{}')
+           FROM scoped, unnest(scoped.game_modes) AS m) AS modes,
+        (SELECT COALESCE(array_agg(DISTINCT size ORDER BY size), '{}')
+           FROM scoped) AS sizes,
+        (SELECT COALESCE(array_agg(DISTINCT tier ORDER BY tier), '{}')
+           FROM scoped, generate_series(scoped.lo, scoped.hi) AS tier) AS tiers,
+        (SELECT COALESCE(bool_or(is_featured), false) FROM scoped) AS has_featured
+    `) as unknown as Promise<
+      Array<{
+        modes: string[];
+        sizes: number[];
+        tiers: number[];
+        has_featured: boolean;
+      }>
+    >,
   ]);
+
   return {
     results: rows.map((r) => ({
       ...r,
@@ -121,6 +301,13 @@ export async function listTournaments(
       gameModes: (r.gameModes ?? []) as TournamentGameMode[],
     })),
     totalCount: total?.n ?? 0,
+    facets: {
+      modes: (facetRow?.modes ?? []) as TournamentGameMode[],
+      sizes: facetRow?.sizes ?? [],
+      tiers: facetRow?.tiers ?? [],
+      hasFeatured: facetRow?.has_featured ?? false,
+    },
+    opensOn,
   };
 }
 

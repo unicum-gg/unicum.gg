@@ -5,19 +5,19 @@ import { useTranslation } from "@/hooks/use-translation";
 import { StarIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "@/components/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
+import useSWR from "swr";
 import { tierBand } from "@/components/tournaments/tier-label";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/panel";
 import { LeaderboardFilterBar } from "@/components/players/list/filter-bar";
 import { TournamentFacetBar } from "./facet-bar";
-import { useTournamentFacets } from "./facets";
+import type { TournamentFacets } from "./facets";
 import { SegmentedControl } from "@/components/segmented-control";
 import { TablePager, usePagination } from "@/components/table-pager";
 import {
   nextSort,
-  readSortFromUrl,
+  SortDirection,
   SortHead,
-  writeSortToUrl,
 } from "@/components/tournaments/sort-head";
 import {
   Table,
@@ -29,29 +29,39 @@ import {
 } from "@/components/ui/table";
 import ROUTES from "@/constants/routes";
 import { TournamentStatusBadge } from "@/components/tournaments/status-badge";
-import {
-  type RangeColumn,
-  useLeaderboardFilter,
+import type {
+  LeaderboardFilters,
+  RangeColumn,
 } from "@/hooks/use-leaderboard-filter";
+import {
+  readSearch,
+  subscribeToParams,
+  writeSearch,
+} from "@/lib/url-param-store";
+import { unicum } from "@/services/sdk";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import {
-  isTournamentLive,
-  isTournamentOpen,
   teamFormat,
+  TournamentShow,
+  TournamentSortDir,
 } from "@unicum.gg/shared";
+import type { TournamentFacetOptions } from "@unicum.gg/core/tournaments/read";
 import {
   REGION_LABEL,
   TournamentStatus,
   type Region,
   type TournamentGameMode,
 } from "@unicum.gg/wargaming";
+import { TournamentSortColumn, type TournamentSortState } from "./sorting";
 import {
-  compareTournaments,
-  isTournamentSortColumn,
-  TournamentSortColumn,
-  type TournamentSortState,
-} from "./sorting";
+  isDefaultTournamentQuery,
+  parseTournamentQuery,
+  TOURNAMENTS_PAGE_SIZE,
+  tournamentApiQuery,
+  type TournamentQuery,
+  writeTournamentQuery,
+} from "./query";
 import { FilterSubject } from "@/components/filter-subject";
 
 /** The band as this table shows it: the numeral, or its own placeholder. */
@@ -61,6 +71,35 @@ const tierBandOrDash = (from: number | null, to: number | null) =>
 const DASH = "—";
 
 const DATE_PATTERN = "d MMM yyyy" /* UTC */;
+
+/** The three views, in the order they are offered. Open and settled are the two
+ * real questions ("can I still enter" / "what happened"), and All is what a
+ * realm whose tournaments have all finished opens on. */
+const FILTERS = [
+  TournamentShow.Open,
+  TournamentShow.Completed,
+  TournamentShow.All,
+];
+
+/** The columns a reader may band, named for the filter bar. The server applies
+ * the band, so these carry no `value` reader: nothing here narrows rows in the
+ * browser any more. */
+const RANGE_COLUMNS: RangeColumn<TournamentListRow>[] = [
+  { key: "teams", label: "Teams", value: (r) => r.confirmedTeams },
+  { key: "tier", label: "Tier", value: (r) => r.tierFrom ?? r.tierTo },
+  { key: "format", label: "Team size", value: (r) => r.minPlayersInTeam },
+];
+
+/** Add or drop one value of a chip set. */
+function toggled<T>(values: T[], value: T): T[] {
+  return values.includes(value)
+    ? values.filter((v) => v !== value)
+    : [...values, value];
+}
+
+/** No URL to read before hydration, which is also exactly the view the server
+ * rendered. */
+const emptySearch = () => "";
 
 export type TournamentListRow = {
   id: number;
@@ -83,183 +122,190 @@ export type TournamentListRow = {
   logoUrl: string | null;
 };
 
-/** Which slice a reader is looking at. Open and settled are the two real
- * questions ("can I still enter" / "what happened"), so they are the tabs. */
-export enum TournamentFilter {
-  Open = "open",
-  Completed = "completed",
-  All = "all",
-}
-
 /**
- * The three views, in the order they are offered.
+ * The catalogue's own page size.
  *
- * Ids only. A segment's label is prose the reader reads, and prose cannot
- * be written at module scope where there is no translator to hand.
+ * Fifty, as it has always drawn, except that the fifty are now cut by the
+ * server: the board used to be handed a window of a hundred rows and paginate
+ * it in the browser, which made page 2 the last page a reader could reach on
+ * every realm. China is where that stopped being theoretical, holding 1,308
+ * tournaments of which 100 were reachable, but Europe's 13,548 were just as
+ * walled off and nobody had noticed because its first page is what anyone
+ * wanted.
  */
-const FILTERS = [
-  TournamentFilter.Open,
-  TournamentFilter.Completed,
-  TournamentFilter.All,
-];
+const PAGE_SIZE = TOURNAMENTS_PAGE_SIZE;
 
 /**
- * The tab a realm opens on, read from what it actually holds.
+ * The tournament catalogue for a region, paged and filtered by the server.
  *
- * Open is the right answer wherever something is on, which is every realm
- * Wargaming runs itself: it is the question the page gets opened with. It is
- * the wrong answer on a realm whose tournaments have all settled, and China is
- * where that stopped being hypothetical: its catalogue holds 1,310 tournaments
- * and NOT ONE in any of the five live statuses, so a constant default opened
- * the board on a tab matching nothing and the section read as empty over a
- * full archive sitting one click away.
+ * Every control writes to the URL and the URL is what the fetch is keyed on, so
+ * a filtered view is a link someone can send, Back leaves the page as it found
+ * it, and a reader on page 27 of the Chinese archive is looking at rows nobody
+ * had to ship to them.
  *
- * Derived from the rows the server already handed down rather than fetched, so
- * it costs nothing and is known at the first render on both sides, which is
- * what keeps the tab from flipping under the reader after hydration. The empty
- * Open tab is still offered: "nothing is on right now" is a true answer, and a
- * tab bar that changes shape from one realm to the next is harder to read than
- * one empty view.
- */
-function defaultFilter(rows: TournamentListRow[]): TournamentFilter {
-  return rows.some((r) => matches(r, TournamentFilter.Open))
-    ? TournamentFilter.Open
-    : TournamentFilter.All;
-}
-
-function isFilter(value: string): value is TournamentFilter {
-  return (Object.values(TournamentFilter) as string[]).includes(value);
-}
-
-function matches(row: TournamentListRow, filter: TournamentFilter): boolean {
-  if (filter === TournamentFilter.All) return true;
-  if (filter === TournamentFilter.Completed) {
-    return row.status === TournamentStatus.Complete;
-  }
-  return isTournamentOpen(row.status) || isTournamentLive(row.status);
-}
-
-/** Which tab is showing, as `?show=`, so a shared link opens on the same slice.
- * The default writes nothing, keeping the plain catalogue URL clean, and it is
- * passed in rather than read from a constant because it is now the realm's own
- * (see {@link defaultFilter}): compared against the constant, a reader on a
- * settled realm would carry `?show=all` on the very view the page opens with. */
-function writeFilterToUrl(
-  filter: TournamentFilter,
-  fallback: TournamentFilter,
-): void {
-  const params = new URLSearchParams(window.location.search);
-  if (filter === fallback) params.delete("show");
-  else params.set("show", filter);
-  const qs = params.toString();
-  window.history.replaceState(
-    null,
-    "",
-    qs ? `${window.location.pathname}?${qs}` : window.location.pathname,
-  );
-}
-
-/**
- * The tournament catalogue for a region.
- *
- * Filtered and sorted client-side over the slice the server handed down rather
- * than by refetching: the endpoint returns the whole set in one read, and every
- * control here is a view of it, not another dataset.
+ * The server renders ONE view, the realm's own opening slice at page one, and
+ * the page stays ISR for it: that is the view a crawler indexes and the one
+ * almost every reader opens. Anything else is fetched in the browser, which is
+ * the trade this takes over reading `searchParams` on the server. Reading them
+ * would turn the whole section dynamic, first visit included, on one of the
+ * most opened pages on the site, to prerender views that are explicitly not
+ * worth indexing.
  */
 export function TournamentsBoard({
   region,
   rows,
+  totalCount,
+  facets: facetOptions,
+  opensOn,
+  page: serverPage,
 }: {
   region: Region;
+  /** One page of the catalogue, as the server cut it. */
   rows: TournamentListRow[];
+  /** Tournaments in the slice, across every page. */
+  totalCount: number;
+  /** The values the slice holds, for the chip rows to offer. */
+  facets: TournamentFacetOptions;
+  /** Which slice this realm is worth opening on. */
+  opensOn: TournamentShow;
+  /** The page the route named, which the URL takes over at hydration. */
+  page: number;
 }) {
   const { date } = useFormat();
   const { t } = useTranslation("components/tournaments/list/board");
   const { t: tGame } = useTranslation("game/vocabulary");
-  // Memoized rather than recomputed: `useState` reads it on the first render
-  // alone, but `changeFilter` compares against it on every tab press, and a
-  // scan of the page's hundred rows per press is a scan nobody asked for.
-  const opensOn = useMemo(() => defaultFilter(rows), [rows]);
-  const [filter, setFilter] = useState(opensOn);
-  const [sort, setSort] = useState<TournamentSortState>(null);
 
-  // Memoized because `usePagination` treats a new array identity as a new list
-  // and resets its page DURING render, so an inline `.filter()` would hand it a
-  // fresh array every time and loop. Changing the tab SHOULD reset the page,
-  // and depending on it here is what makes that happen exactly once.
-  const visible = useMemo(
-    () => rows.filter((r) => matches(r, filter)),
-    [rows, filter],
+  // The whole query string rather than a param at a time: every control here
+  // reads several of them, and a store per name would wake this component once
+  // per param on a single change.
+  const search = useSyncExternalStore(
+    subscribeToParams,
+    readSearch,
+    emptySearch,
+  );
+  const query = useMemo(
+    () => ({
+      ...parseTournamentQuery(search, opensOn),
+      // Before hydration there is no URL to read, so the page is the route's.
+      page: search === "" ? serverPage : parseTournamentQuery(search, opensOn).page,
+    }),
+    [search, opensOn, serverPage],
+  );
+  const isServerView =
+    isDefaultTournamentQuery(query, opensOn) && serverPage === query.page;
+
+  const update = useCallback(
+    (patch: Partial<TournamentQuery>) => {
+      const next = { ...query, ...patch };
+      // Any filter resets to the first page, which is what a reader expects and
+      // what stops a narrowed list opening past its own end. Paging is the one
+      // change that keeps the page it names.
+      if (!("page" in patch)) next.page = 1;
+      writeSearch(writeTournamentQuery(window.location.search, next, opensOn));
+    },
+    [query, opensOn],
   );
 
-  // Facets before search: the tab picks the era, the chips pick the kind, and
-  // the search narrows what is left. Each stage hands the next a smaller list,
-  // which is also the order the controls read down the page.
-  const { facets, filtered: byFacet } = useTournamentFacets(visible);
+  // The server's own answer stands in for the view it rendered, so the opening
+  // page costs no request and every other view is one.
+  const { data } = useSWR(
+    ["tournaments", region, search, serverPage] as const,
+    () =>
+      unicum
+        .region(region)
+        .tournaments.list(
+          tournamentApiQuery(query) as Parameters<
+            ReturnType<typeof unicum.region>["tournaments"]["list"]
+          >[0],
+        ),
+    {
+      fallbackData: isServerView
+        ? ({ results: rows, totalCount, facets: facetOptions, opensOn } as never)
+        : undefined,
+      // The rows already on screen stay there while the next page is read, so
+      // paging does not empty the table under the reader.
+      keepPreviousData: true,
+      revalidateOnFocus: false,
+    },
+  );
 
-  const searchFields = useCallback(
-    (r: TournamentListRow) => [
-      r.title,
-      r.prize,
-      ...r.gameModes.map((m) => tGame(`tournament-modes.${m}`)),
-    ],
-    [tGame],
-  );
-  const rangeCols = useMemo<RangeColumn<TournamentListRow>[]>(
-    () => [
-      { key: "teams", label: "Teams", value: (r) => r.confirmedTeams },
-      { key: "tier", label: "Tier", value: (r) => r.tierFrom ?? r.tierTo },
-      {
-        key: "format",
-        label: "Team size",
-        value: (r) => r.minPlayersInTeam,
-      },
-    ],
-    [],
-  );
-  const { filtered, filters } = useLeaderboardFilter(byFacet, {
-    searchFields,
-    rangeCols,
-    initialRangeCol: "teams",
-    syncUrl: true,
+  const shown = (data?.results ?? rows) as TournamentListRow[];
+  const shownTotal = data?.totalCount ?? totalCount;
+  const options = (data?.facets ?? facetOptions) as TournamentFacetOptions;
+
+  const { paged, pager } = usePagination(shown, PAGE_SIZE, {
+    serverTotal: shownTotal,
+    initialPage: serverPage,
+    // Links rather than buttons, since this board IS the page's subject and a
+    // crawler would otherwise never see past page one. The filtered views are
+    // deliberately not offered that way: `?page=` still works on them, and
+    // their deep pages are not worth a crawl budget.
+    crawlable: isDefaultTournamentQuery(
+      { ...query, page: 1 },
+      opensOn,
+    ),
   });
 
-  const ordered = useMemo(
-    () => filtered.slice().sort((a, b) => compareTournaments(a, b, sort)),
-    [filtered, sort],
-  );
-  const { paged, pager } = usePagination(ordered, 50);
+  const facets: TournamentFacets = {
+    modes: options.modes,
+    modesSel: new Set(query.modes),
+    toggleMode: (mode) => update({ modes: toggled(query.modes, mode) }),
+    sizes: options.sizes,
+    sizesSel: new Set(query.sizes),
+    toggleSize: (size) => update({ sizes: toggled(query.sizes, size) }),
+    tiers: options.tiers,
+    tiersSel: new Set(query.tiers),
+    toggleTier: (tier) => update({ tiers: toggled(query.tiers, tier) }),
+    featuredOnly: query.featured,
+    toggleFeatured: () => update({ featured: !query.featured }),
+    hasFeatured: options.hasFeatured,
+    active:
+      query.featured ||
+      query.modes.length > 0 ||
+      query.sizes.length > 0 ||
+      query.tiers.length > 0,
+    clear: () =>
+      update({ modes: [], sizes: [], tiers: [], featured: false }),
+  };
 
-  // Adopt `?show=` / `?sort=` deep links once on mount. Client-only, since the
-  // page is static and `window.location` is not readable while rendering it.
-  const seeded = useRef(false);
-  useEffect(() => {
-    if (seeded.current) return;
-    seeded.current = true;
-    const params = new URLSearchParams(window.location.search);
-    const show = params.get("show");
-    /* eslint-disable react-hooks/set-state-in-effect -- deep links are only readable client-side after mount (the page is static) */
-    if (show && isFilter(show)) setFilter(show);
-    const fromUrl = readSortFromUrl(
-      window.location.search,
-      isTournamentSortColumn,
-    );
-    if (fromUrl) setSort(fromUrl);
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, [, tGame]);
+  const filters: LeaderboardFilters<TournamentListRow> = {
+    query: query.q,
+    setQuery: (v) => update({ q: v }),
+    rangeCol: query.rangeColumn,
+    setRangeCol: (k) =>
+      update({ rangeColumn: k as TournamentQuery["rangeColumn"] }),
+    minVal: query.rangeMin,
+    setMinVal: (v) => update({ rangeMin: v }),
+    maxVal: query.rangeMax,
+    setMaxVal: (v) => update({ rangeMax: v }),
+    rangeCols: RANGE_COLUMNS,
+    activeRangeCol: RANGE_COLUMNS.find((c) => c.key === query.rangeColumn),
+    resultCount: shownTotal,
+    totalCount: shownTotal,
+    active:
+      query.q.trim() !== "" ||
+      query.rangeMin.trim() !== "" ||
+      query.rangeMax.trim() !== "",
+    clear: () => update({ q: "", rangeMin: "", rangeMax: "" }),
+  };
 
-  function changeFilter(next: TournamentFilter) {
-    setFilter(next);
-    writeFilterToUrl(next, opensOn);
-  }
+  const sort: TournamentSortState = query.sort
+    ? {
+        column: query.sort as unknown as TournamentSortColumn,
+        direction: query.dir as unknown as SortDirection,
+      }
+    : null;
 
   function toggleSort(column: TournamentSortColumn) {
-    setSort((prev) => {
-      const next = nextSort(prev, column);
-      writeSortToUrl(next);
-      return next;
+    const next = nextSort(sort, column);
+    update({
+      sort: (next?.column ?? null) as TournamentQuery["sort"],
+      dir: (next?.direction ?? TournamentSortDir.Desc) as TournamentQuery["dir"],
     });
   }
+
+  const filter = query.show;
+  const changeFilter = (next: TournamentShow) => update({ show: next });
 
   return (
     <Panel>
@@ -270,7 +316,7 @@ export function TournamentsBoard({
         <PanelTitle>
           {t("region-tournaments", {
             region: REGION_LABEL[region],
-            count: visible.length,
+            count: shownTotal,
           })}
         </PanelTitle>
         <SegmentedControl
@@ -280,7 +326,7 @@ export function TournamentsBoard({
         />
       </PanelHeader>
       <PanelContent className="p-0">
-        {visible.length === 0 ? (
+        {shownTotal === 0 && !facets.active && !filters.active ? (
           <p className={cn(styles.mutedDescription, "p-4")}>
             {t("nothing-here-right-now-wargaming")}</p>
         ) : (
@@ -289,7 +335,7 @@ export function TournamentsBoard({
               <LeaderboardFilterBar filters={filters} searchNoun={FilterSubject.Tournaments} />
               <TournamentFacetBar facets={facets} />
             </div>
-            {filtered.length === 0 ? (
+            {shownTotal === 0 ? (
               <div className="px-4 py-12 text-center text-sm text-muted-foreground">
                 {t("no-tournament-matches-the-current")}</div>
             ) : (

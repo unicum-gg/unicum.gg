@@ -2788,7 +2788,7 @@ export interface paths {
         };
         /**
          * Tournaments
-         * @description Wargaming's own tournaments on a region, newest first: the nightly gold ladders, the seasonal clan championships, and the whole settled archive back to 2018. Filter by status to separate what can still be entered from what has already been played. Mirrored from the tournament system, which publishes none of this through the public game API.
+         * @description Wargaming's own tournaments on a region, newest first: the nightly gold ladders, the seasonal clan championships, and the whole settled archive back to 2018. Filter by slice, battle type, team size, tier, title or team count, sort by any column, and page through all of it. Mirrored from the tournament system, which publishes none of this through the public game API.
          */
         get: operations["get-{region}-tournaments"];
         put?: never;
@@ -4126,6 +4126,9 @@ export interface components {
             thumbnail: string | null;
             /** @description The scheduled event this entry is published as on the unicum.gg community server, when it is. */
             discordEventId: string | null;
+        };
+        calendarQueryOutput: {
+            language?: Record<string, never>;
         };
         CalendarResponse: {
             /**
@@ -10506,6 +10509,13 @@ export interface components {
              */
             mirroredAt: Date;
         };
+        /** @description The discrete values the slice holds, for a filter row to offer. Counted over the whole slice rather than over the page, so they do not change as a reader pages. */
+        TournamentFacetOptions: {
+            modes: components["schemas"]["tournamentGameModeField"][];
+            sizes: number[];
+            tiers: number[];
+            hasFeatured: boolean;
+        };
         /**
          * @description Battle type a tournament is played in.
          * @enum {string}
@@ -10639,10 +10649,18 @@ export interface components {
             description: string;
             order: number;
         };
+        /**
+         * @description Which slice of the tournament catalogue.
+         * @enum {string}
+         */
+        tournamentShowField: "open" | "completed" | "all";
         TournamentsListResponse: {
             results: components["schemas"]["TournamentListItem"][];
             /** @description Tournaments matching the filter, across every page. */
             totalCount: number;
+            facets: components["schemas"]["TournamentFacetOptions"];
+            /** @description Which slice is worth opening on for this realm: Open where anything is on, All where the whole catalogue has settled. Not a constant: a realm whose tournaments have all finished would otherwise open on an empty tab. */
+            opensOn: components["schemas"]["tournamentShowField"];
         };
         /** @description One phase of a tournament (a qualifier, a group stage, the playoffs). */
         TournamentStage: {
@@ -14742,8 +14760,33 @@ export interface operations {
     "get-{region}-tournaments": {
         parameters: {
             query?: {
+                /** @description Which slice of the catalogue: what can still be entered or watched, what has been played, or everything. */
+                show?: "open" | "completed" | "all";
                 /** @description Only tournaments in this lifecycle state. */
                 status?: "upcoming" | "registration_started" | "registration_finished" | "running" | "finished" | "complete";
+                /**
+                 * @description Free text over the title and the prize. Battle types are not searched: they are named in the reader's own language from a catalogue the database never sees, so use `modes` for those.
+                 * @example uni
+                 */
+                q?: string;
+                /** @description Only tournaments played in at least one of these battle types. */
+                modes?: components["schemas"]["tournamentGameModeField"][];
+                /** @description Only these team sizes, as the battle is played (7 for a 7v7). */
+                sizes?: number[];
+                /** @description Only tournaments admitting one of these vehicle tiers. A band of VIII-X answers to all three. */
+                tiers?: number[];
+                /** @description Only the events Wargaming itself flags, never the numbered dailies. */
+                featured?: boolean;
+                /** @description Which column `range_min`/`range_max` band. Ignored when neither bound is given. */
+                range_column?: "teams" | "tier" | "format";
+                /** @description Lower bound on `range_column`, inclusive. */
+                range_min?: number;
+                /** @description Upper bound on `range_column`, inclusive. */
+                range_max?: number;
+                /** @description Which column to order by. Newest first when absent. */
+                sort?: "date" | "title" | "tier" | "format" | "teams";
+                /** @description Which way `sort` runs. */
+                dir?: "asc" | "desc";
                 /** @description How many tournaments to return. */
                 limit?: number;
                 /** @description How many tournaments to skip. */

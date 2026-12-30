@@ -2,6 +2,7 @@
 import { z } from "zod";
 import {
   tournamentGameModeField,
+  tournamentShowField,
   tournamentStatusField,
 } from "@/services/openapi/schemas";
 
@@ -36,10 +37,28 @@ export const tournamentListItem = z
     description: "A tournament as the catalogue lists it.",
   });
 
+const tournamentFacetOptions = z
+  .object({
+    modes: z.array(tournamentGameModeField),
+    sizes: z.array(z.number()),
+    tiers: z.array(z.number()),
+    hasFeatured: z.boolean(),
+  })
+  .meta({
+    id: "TournamentFacetOptions",
+    description:
+      "The discrete values the slice holds, for a filter row to offer. Counted over the whole slice rather than over the page, so they do not change as a reader pages.",
+  });
+
 /** Response of `GET /{region}/tournaments`. */
 export const TournamentsListResponse = z.object({
   results: z.array(tournamentListItem),
   totalCount: z.number().meta({
     description: "Tournaments matching the filter, across every page.",
+  }),
+  facets: tournamentFacetOptions,
+  opensOn: tournamentShowField.meta({
+    description:
+      "Which slice is worth opening on for this realm: Open where anything is on, All where the whole catalogue has settled. Not a constant: a realm whose tournaments have all finished would otherwise open on an empty tab.",
   }),
 });
