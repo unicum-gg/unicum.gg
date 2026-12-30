@@ -15,9 +15,9 @@ export enum ChatModel {
    * 2026-12-16 when Muse Ember left the free list overnight: right on all ten
    * questions, every rating tagged, every answer finished. */
   GlyphCluster = "glyph-cluster",
-  /** NVIDIA's free trial endpoint, its prompts logged by NVIDIA. The last
-   * resort: on the same bench it ran out of output on four answers of ten,
-   * its hidden reasoning counting against the cap. */
+  /** NVIDIA's free trial endpoint, its prompts logged by NVIDIA. No longer
+   * offered (see `CHAT_FREE_MODELS`), kept so the usage rows it answered still
+   * name a model. */
   NemotronLightningFree = "nemotron-3.5-lightning-free",
   /** The supporters' default. */
   ClaudeHaiku = "claude-haiku-5.5",
@@ -102,11 +102,18 @@ export const CHAT_MODEL_SPECS: Record<ChatModel, ChatModelSpec> = {
   },
 };
 
-/** The free tier's models, in the order they are tried. */
+/**
+ * The free tier's models, in the order they are tried.
+ *
+ * Nemotron was the last resort and was taken out on 2026-12-30: it answered
+ * one free request in 59 that week and that one was wrong, a WN8 effect
+ * presented as WTR, and on a bench of the week's real questions it still
+ * invented figures and skipped the glossary with the corrected prompt. A
+ * paused free tier says so; a wrong answer says nothing.
+ */
 export const CHAT_FREE_MODELS: readonly ChatModel[] = [
   ChatModel.MuseEmber,
   ChatModel.GlyphCluster,
-  ChatModel.NemotronLightningFree,
 ];
 
 /** The model a supporter's choice resolves to. */
