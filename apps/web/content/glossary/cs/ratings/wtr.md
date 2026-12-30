@@ -22,7 +22,7 @@ WTR hodnotí každé vozidlo zvlášť a poté tato hodnocení spojí do jednoho
 
 Hodnocení každého vozidla má dvě části. Čtvrtina vyjadřuje, jak si hráč stojí mezi všemi hráči na serveru, kteří hrají stejné vozidlo, a to u každého kritéria zvlášť, přičemž každé kritérium má váhu podle daného vozidla. Zbývající tři čtvrtiny vyjadřují, o kolik hráč překonává průměr serveru pro dané vozidlo, přičemž přežití se nezapočítává. V obou případech se porovnává s vlastní populací vozidla, nikoli s pevně stanoveným cílem, proto silná hra s vozidlem, se kterým si dobře poradí jen málokdo, zvýší hodnocení více než stejná hra s oblíbeným vozidlem.
 
-Hodnocení účtu je průměrem hodnocení vozidel, váženým podle počtu bitev odehraných s každým z nich, úrovně a role. Kromě toho účet, který má alespoň na jednom vozidle při dostatečném počtu bitev velmi vysoké hodnocení, přibližně 5,300 a více, získá bonus k celkovému hodnocení.
+Hodnocení účtu je průměrem hodnocení vozidel, váženým podle počtu bitev odehraných s každým z nich, úrovně a role. Kromě toho účet, který má alespoň na jednom vozidle při dostatečném počtu bitev velmi vysoké hodnocení, přibližně 5 300 a více, získá bonus k celkovému hodnocení.
 
 Z toho plynou dva praktické důsledky. Vozidlo s tisícem bitev se už téměř nehýbe: sto vynikajících her na slabém dosavadním výsledku zvýší jeho hodnocení nejvýše o několik set bodů. Vozidla s méně než několika stovkami bitev jsou naopak místem, kde se slabé hodnocení napravuje nejlevněji.
 

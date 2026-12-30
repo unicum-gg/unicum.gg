@@ -22,7 +22,7 @@ WTR katram transportlīdzeklim piešķir atsevišķu rezultātu un pēc tam apvi
 
 Katra transportlīdzekļa rezultātam ir divas daļas. Ceturtā daļa parāda, kā spēlētājs atrodas starp visiem servera spēlētājiem, kuri spēlē ar šo pašu transportlīdzekli, kritēriju pēc kritērija, katram kritērijam piemērojot transportlīdzekļa svaru. Pārējās trīs ceturtdaļas parāda, cik daudz labāk viņš spēlē par šī transportlīdzekļa servera vidējo rādītāju, neņemot vērā izdzīvošanu. Abos gadījumos mēraukla ir paša transportlīdzekļa spēlētāju kopums, nevis fiksēts mērķis, tāpēc laba spēle ar transportlīdzekli, ar kuru reti kurš spēlē labi, reitingu palielina vairāk nekā tāda pati spēle ar populāru transportlīdzekli.
 
-Konta rādītājs ir transportlīdzekļu rezultātu vidējais, kas svērts pēc ar katru transportlīdzekli aizvadīto kauju skaita, līmeņa un lomas. Turklāt konts, kuram ar vismaz vienu transportlīdzekli pietiekamā kauju skaitā ir ļoti augsts rezultāts, aptuveni 5,300 vai vairāk, saņem bonusu visam savam reitingam.
+Konta rādītājs ir transportlīdzekļu rezultātu vidējais, kas svērts pēc ar katru transportlīdzekli aizvadīto kauju skaita, līmeņa un lomas. Turklāt konts, kuram ar vismaz vienu transportlīdzekli pietiekamā kauju skaitā ir ļoti augsts rezultāts, aptuveni 5300 vai vairāk, saņem bonusu visam savam reitingam.
 
 No tā izriet divas praktiskas sekas. Transportlīdzeklis, ar kuru aizvadītas tūkstoš kaujas, vairs gandrīz neietekmē rezultātu: simts izcilas spēles virs vāja iepriekšējā rezultāta šo transportlīdzekļa rādītāju palielina ne vairāk kā par dažiem simtiem punktu. Savukārt transportlīdzekļi, ar kuriem vēl aizvadītas tikai dažas simts kaujas, ir vieta, kur vāju rezultātu visvieglāk uzlabot.
 

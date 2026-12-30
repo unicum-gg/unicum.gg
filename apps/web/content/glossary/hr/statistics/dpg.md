@@ -27,4 +27,4 @@ DPG je ukupna šteta podijeljena s bitkama. Na jednom vozilu to je izravno uspor
 
 Na računu ne uspoređuje ništa samo po sebi. Težak Tier X nanosi dva do tri puta veću štetu od Tiera V, pa prosjek računa većinom izvještava o tome koje Tiers igrač voli. Ocjene po vozilu postoje kako bi se to točno ispravilo.
 
-Također ignorira sve što nije šteta. Izviđač koji otkrije za 4,000 štete i nanese 800 smatra se lošom igrom osim ako se pomoć ne računa zajedno s njom.
+Također ignorira sve što nije šteta. Izviđač koji otkrije za 4.000 štete i nanese 800 smatra se lošom igrom osim ako se pomoć ne računa zajedno s njom.

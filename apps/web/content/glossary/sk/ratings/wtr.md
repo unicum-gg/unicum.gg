@@ -22,7 +22,7 @@ WTR hodnotí každé vozidlo samostatne a potom tieto hodnotenia spojí do jedn�
 
 Skóre každého vozidla má dve polovice. Štvrtina vyjadruje, kde sa hráč nachádza medzi všetkými hráčmi na serveri, ktorí hrajú to isté vozidlo, a to pre každé kritérium zvlášť, pričom každé kritérium je vážené podľa vozidla. Ďalšie tri štvrtiny vyjadrujú, o koľko lepší je hráč než serverový priemer daného vozidla, pričom prežitie sa nezapočítava. V oboch prípadoch je meradlom vlastná skupina hráčov daného vozidla, nikdy nie pevný cieľ, preto dobrá bitka na vozidle, ktoré vie dobre hrať len málokto, zvýši skóre viac než rovnaká bitka na obľúbenom vozidle.
 
-Hodnota účtu je priemerom skóre vozidiel, váženým podľa počtu odohraných bitiek na každom z nich, podľa úrovne a úlohy. Okrem toho účet, ktorý má na aspoň jednom vozidle veľmi vysoké skóre, približne 5,300 alebo viac, a dosiahol ho za dostatočný počet bitiek, získa bonus k celkovému hodnoteniu.
+Hodnota účtu je priemerom skóre vozidiel, váženým podľa počtu odohraných bitiek na každom z nich, podľa úrovne a úlohy. Okrem toho účet, ktorý má na aspoň jednom vozidle veľmi vysoké skóre, približne 5 300 alebo viac, a dosiahol ho za dostatočný počet bitiek, získa bonus k celkovému hodnoteniu.
 
 Z toho vyplývajú dva praktické dôsledky. Vozidlo s tisíckou bitiek už skóre takmer neposúva: sto vynikajúcich bitiek navyše k slabým výsledkom ho zvýši nanajvýš o niekoľko stoviek bodov. A vozidlá, ktoré majú stále menej než niekoľko stoviek bitiek, sú miestom, kde sa nízke skóre najľahšie napravuje.
 

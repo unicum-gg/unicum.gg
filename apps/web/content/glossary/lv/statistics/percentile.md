@@ -11,7 +11,7 @@ related:
 
 Rezultāta pārspēto spēlētāju daļa, kas pārvērš neapstrādātu skaitli par pozīciju populācijā.
 
-Kvātrants atbild uz vienīgo jautājumu, ko atstāj neapstrādāta statistika: salīdzinājumā ar ko? 2,400 kopējā bojājumā uz konkrēta transportlīdzekļa nedod nekādu nozīmi, līdz tas tiek salīdzināts ar citu spēlētāju sniegumu, kur tas var būt 65. vai 99. kvadrants atkarībā no tanka.
+Kvātrants atbild uz vienīgo jautājumu, ko atstāj neapstrādāta statistika: salīdzinājumā ar ko? 2400 kopējā bojājumā uz konkrēta transportlīdzekļa nedod nekādu nozīmi, līdz tas tiek salīdzināts ar citu spēlētāju sniegumu, kur tas var būt 65. vai 99. kvadrants atkarībā no tanka.
 
 ```formula
 kvadrants = pārspēto populācijas daļa, kurai šis rezultāts ir labāks

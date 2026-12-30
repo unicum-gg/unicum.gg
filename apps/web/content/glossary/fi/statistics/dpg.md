@@ -27,4 +27,4 @@ DPG on kokonaisvaurio jaettuna taisteluiden määrällä. Yhdellä ajoneuvolla s
 
 Tilille verrattuna se ei vertaa mitään omana itsenään. Tier X raskas tekee kahdesta kolmeen kertaan enemmän vaurioita kuin Tier V, joten tilin keskiarvo raportoi pääasiassa, mitkä tierit kyseinen pelaaja pitää. Ajoneuvoittain arvioinnit olemassa korjaamaan juuri tätä.
 
-Se jättää myös huomiotta kaiken, mikä ei ole vahinkoa. Skoutti, joka havaitsisi 4,000 vahinkoa ja tekisi 800, näyttää huonolta peliltä, ellei apua lasketa mukaan.
+Se jättää myös huomiotta kaiken, mikä ei ole vahinkoa. Skoutti, joka havaitsisi 4 000 vahinkoa ja tekisi 800, näyttää huonolta peliltä, ellei apua lasketa mukaan.

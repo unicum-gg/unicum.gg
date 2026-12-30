@@ -19,7 +19,7 @@ anchors:
 
 Komunitní hodnocení výkonu, které posuzuje hráče podle poškození, zničených vozidel, odhalení a obrany základny očekávaných u vozidel, která skutečně hraje, a navíc zohledňuje míru vítězství.
 
-WN8 odpovídá na otázku, kterou prostý průměr zodpovědět nedokáže. Je 1,800 poškození za bitvu dobrý výsledek? U těžkého tanku X. úrovně není nijak výjimečný, u středního tanku V. úrovně je mimořádný. WN8 porovnává každé vozidlo na účtu se serverovým průměrem stejného vozidla, takže hráč, který většinou jezdí s vozidly VI. úrovně, je poměřován s VI. úrovní, nikoli s celou hráčskou populací.
+WN8 odpovídá na otázku, kterou prostý průměr zodpovědět nedokáže. Je 1 800 poškození za bitvu dobrý výsledek? U těžkého tanku X. úrovně není nijak výjimečný, u středního tanku V. úrovně je mimořádný. WN8 porovnává každé vozidlo na účtu se serverovým průměrem stejného vozidla, takže hráč, který většinou jezdí s vozidly VI. úrovně, je poměřován s VI. úrovní, nikoli s celou hráčskou populací.
 
 Hodnocení bylo zveřejněno v roce 2013 týmem WN jako nástupce WN7, s nímž bylo kvůli penalizaci za úroveň snadné manipulovat. Vstupuje do něj pět poměrů: poškození, zničená vozidla, odhalení, snížené body obsazování a míra vítězství. Každý se dělí očekávanou hodnotou pro hraná vozidla, zdola se omezuje nulou a shora podle ukazatele poškození, aby jediná silná oblast nemohla vyvážit všechny ostatní.
 

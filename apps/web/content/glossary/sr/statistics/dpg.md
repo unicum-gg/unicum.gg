@@ -27,4 +27,4 @@ DPG je ukupna šteta podeljena brojem bitaka. Na jednom vozilu je direktno upore
 
 Na nalogu ne upoređuje ništa samo za sebe. Težak tenk Tiera X nanosi dva do tri puta veću štetu nego tenk Tiera V, tako da prosečna vrednost naloga uglavnom izveštava koje tiare taj igrač preferira. Ocene po vozilima postoje da bi se upravo ovo ispravilo.
 
-Takođe ignoriše sve što nije šteta. Izviđač koji otkriva za 4,000 štete i nanese 800 se čita kao loša igra osim ako se pomoć ne računa zajedno s tim.
+Takođe ignoriše sve što nije šteta. Izviđač koji otkriva za 4.000 štete i nanese 800 se čita kao loša igra osim ako se pomoć ne računa zajedno s tim.

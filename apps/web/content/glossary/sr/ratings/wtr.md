@@ -22,7 +22,7 @@ WTR računa rezultat svakog vozila zasebno, a zatim te rezultate objedinjuje u j
 
 Rezultat svakog vozila ima dve polovine. Četvrtina predstavlja mesto igrača među svima na serveru koji igraju to isto vozilo, kriterijum po kriterijum, pri čemu je svaki kriterijum ponderisan za to vozilo. Preostale tri četvrtine predstavljaju koliko njihov rezultat premašuje prosečni rezultat tog vozila na serveru, pri čemu se preživljavanje izostavlja. U oba slučaja merilo je populacija tog vozila, a nikada fiksni cilj, zbog čega dobra igra na vozilu koje malo ljudi dobro igra više pomera rezultat nego ista takva igra na popularnom vozilu.
 
-Vrednost za nalog predstavlja prosek rezultata vozila, ponderisan brojem odigranih bitaka na svakom vozilu, prema nivou i ulozi. Pored toga, nalog koji ima veoma visok rezultat, oko 5,300 ili više, na najmanje jednom vozilu i uz dovoljan broj bitaka dobija bonus na ceo svoj rejting.
+Vrednost za nalog predstavlja prosek rezultata vozila, ponderisan brojem odigranih bitaka na svakom vozilu, prema nivou i ulozi. Pored toga, nalog koji ima veoma visok rezultat, oko 5.300 ili više, na najmanje jednom vozilu i uz dovoljan broj bitaka dobija bonus na ceo svoj rejting.
 
 Iz toga slede dve praktične posledice. Vozilo sa hiljadu odigranih bitaka jedva da se više pomera: sto odličnih igara povrh slabog rezultata podiže rezultat tog vozila za najviše nekoliko stotina poena. Vozila sa manje od nekoliko stotina bitaka zato su mesto na kojem se slab rezultat najjeftinije popravlja.
 

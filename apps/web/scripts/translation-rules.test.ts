@@ -13,11 +13,56 @@ import {
   gameNames,
   isGameNamespace,
   isIdentifier,
+  localizedNumbers,
   matchedEdges,
   missingGameName,
   shouts,
   typographic,
 } from "./translation-rules";
+
+describe("localizedNumbers", () => {
+  const en = "Is 1,800 damage per battle good? An account with 10,000 battles.";
+
+  test("regroups a copied number the way the language does", () => {
+    // French reads "1,800" as one point eight.
+    assert.equal(
+      localizedNumbers("Est-ce que 1,800 dégâts, sur 10,000 batailles ?", en, "fr"),
+      "Est-ce que 1 800 dégâts, sur 10 000 batailles ?",
+    );
+    assert.equal(
+      localizedNumbers("Ein Konto mit 10,000 Gefechten und 1,800 Schaden.", en, "de"),
+      "Ein Konto mit 10.000 Gefechten und 1.800 Schaden.",
+    );
+  });
+
+  test("reads a comma of punctuation after the number as punctuation", () => {
+    // "from 3,300 ranked accounts to 9,110, purely because..."
+    assert.equal(
+      localizedNumbers("3,300 tilistä 9,110 tiliin, koska", "from 3,300 to 9,110, purely", "fi"),
+      "3 300 tilistä 9 110 tiliin, koska",
+    );
+  });
+
+  test("leaves the languages that group with a comma alone", () => {
+    const ja = "1,800ダメージ、10,000戦";
+    assert.equal(localizedNumbers(ja, en, "ja"), ja);
+  });
+
+  test("never touches a number the source does not write", () => {
+    // A correct French decimal looks exactly like a grouped thousand.
+    const fr = "Un délai de 0,125 s et 1,800 dégâts.";
+    assert.equal(localizedNumbers(fr, en, "fr"), "Un délai de 0,125 s et 1 800 dégâts.");
+  });
+
+  test("leaves formulas and code spans as written", () => {
+    const source = "Above 5,300.\n\n```formula\nx = 5,300\n```\n\nSee `5,300`.";
+    const fr = "Au-delà de 5,300.\n\n```formula\nx = 5,300\n```\n\nVoir `5,300`.";
+    assert.equal(
+      localizedNumbers(fr, source, "fr"),
+      "Au-delà de 5 300.\n\n```formula\nx = 5,300\n```\n\nVoir `5,300`.",
+    );
+  });
+});
 
 describe("matchedEdges", () => {
   test("drops edge spaces the source does not lean on", () => {

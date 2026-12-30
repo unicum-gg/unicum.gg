@@ -19,7 +19,7 @@ anchors:
 
 Una clasificación de rendimiento de la comunidad que evalúa a un jugador en función del daño, asesinatos, detección y defensa base que se espera de los vehículos que realmente juega, con un término de tasa de victorias adicional.
 
-El WN8 responde a una pregunta que un promedio bruto no puede. ¿Es 1,800 de daño por batalla bueno? En un pesado de Tier X es insignificante, en un medio de Tier V es excepcional. WN8 compara cada vehículo en una cuenta contra el promedio del servidor para ese mismo vehículo, por lo que un jugador que conduce principalmente Tier VI se mide contra Tier VI en lugar de contra toda la población.
+El WN8 responde a una pregunta que un promedio bruto no puede. ¿Es 1800 de daño por batalla bueno? En un pesado de Tier X es insignificante, en un medio de Tier V es excepcional. WN8 compara cada vehículo en una cuenta contra el promedio del servidor para ese mismo vehículo, por lo que un jugador que conduce principalmente Tier VI se mide contra Tier VI en lugar de contra toda la población.
 
 Fue publicado en 2013 por el equipo WN como el sucesor del WN7, cuya penalización de tiers lo hacía fácil de manipular. Cinco ratios alimentan: daño, frags, detección, puntos de captura perdidos y tasa de victorias, cada uno dividido por el valor esperado para los vehículos jugados, redondeado a cero y limitado en relación con el término de daño de modo que un solo eje fuerte no pueda arrastrar al resto.
 

@@ -13,7 +13,7 @@ related:
 
 La parte de jugadores que un resultado supera, lo que convierte un número bruto en una posición en la población.
 
-Un percentil responde a la única pregunta que deja abierta una estadística cruda: ¿en comparación con quién? 2,400 de daño combinado en un vehículo dado no significa nada hasta que se coloca frente a los de todos los demás, donde podría ser el 65º o el 99º percentil dependiendo del tanque.
+Un percentil responde a la única pregunta que deja abierta una estadística cruda: ¿en comparación con quién? 2400 de daño combinado en un vehículo dado no significa nada hasta que se coloca frente a los de todos los demás, donde podría ser el 65º o el 99º percentil dependiendo del tanque.
 
 ```formula
 percentile = share of the tracked population this result is better than

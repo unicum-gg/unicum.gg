@@ -11,7 +11,7 @@ related:
 
 Žaidėjų dalis, kurią rezultatas įveikia, paverčia žalią skaičių į vietą populiacijoje.
 
-Percentilis atsako į vienintelį klausimą, kurį palieka žali statistiniai duomenys: palyginti su kuo? 2,400 bendroji žala tam tikruose tankuose nieko nereiškia, kol ji nėra lyginama su visų kitų, kur ji gali būti 65-asis arba 99-asis percentilis, priklausomai nuo tanko.
+Percentilis atsako į vienintelį klausimą, kurį palieka žali statistiniai duomenys: palyginti su kuo? 2 400 bendroji žala tam tikruose tankuose nieko nereiškia, kol ji nėra lyginama su visų kitų, kur ji gali būti 65-asis arba 99-asis percentilis, priklausomai nuo tanko.
 
 ```formula
 percentile = share of the tracked population this result is better than

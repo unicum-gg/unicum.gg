@@ -11,7 +11,7 @@ related:
 
 Andelen av spillere et resultat slår, som gjør et rått tall til en posisjon i befolkningen.
 
-Et percentil svarer på det eneste spørsmålet en rå statistikk lar stå åpent: sammenlignet med hvem? 2,400 kombinert skade på et gitt kjøretøy betyr ingenting før det settes opp mot alles, hvor det kanskje er det 65. eller det 99. percentil avhengig av tanken.
+Et percentil svarer på det eneste spørsmålet en rå statistikk lar stå åpent: sammenlignet med hvem? 2 400 kombinert skade på et gitt kjøretøy betyr ingenting før det settes opp mot alles, hvor det kanskje er det 65. eller det 99. percentil avhengig av tanken.
 
 ```formula
 percentil = andel av den sporede befolkningen dette resultatet er bedre enn

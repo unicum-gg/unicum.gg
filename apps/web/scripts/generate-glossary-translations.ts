@@ -45,7 +45,7 @@ import {
   type Locale,
 } from "../src/lib/translations";
 import { GAME_CLIENT_LANGUAGE } from "../src/lib/game-vocabulary";
-import { cataloguedNames } from "./translation-rules";
+import { cataloguedNames, localizedNumbers } from "./translation-rules";
 import { KNOWN_CATALOGUE_ERRORS } from "./glossary-terms";
 
 // The English tree, which is a SIBLING of the translations rather than their
@@ -323,9 +323,12 @@ function normalizeBody(body: string): string {
     .join("\n\n");
 }
 
-/** Re-emit an entry, the translated fields swapped in and the rest verbatim. */
+/** Re-emit an entry, the translated fields swapped in and the rest verbatim.
+ * The numbers the model copied from the English are regrouped for the language
+ * (`localizedNumbers`), since the prompt asks it to leave them as written. */
 function render(
   entry: Entry,
+  locale: string,
   translated: { term: string; aliases: string[]; body: string },
 ): string {
   const { data } = frontmatter(entry.source);
@@ -336,7 +339,9 @@ function render(
     ...(translated.aliases.length ? { aliases: translated.aliases } : {}),
   };
   if (!translated.aliases.length) delete next.aliases;
-  return `---\n${toYaml(next)}---\n\n${normalizeBody(translated.body.trim())}\n`;
+  const { content } = frontmatter(entry.source);
+  const body = localizedNumbers(normalizeBody(translated.body.trim()), content, locale);
+  return `---\n${toYaml(next)}---\n\n${body}\n`;
 }
 
 /** The subset of YAML these entries use: strings, string lists, booleans and a
@@ -446,7 +451,7 @@ async function main(): Promise<void> {
     const translated = await translate(entry, locale);
     const out = join(OUT_DIR, locale, entry.category, `${entry.slug}.md`);
     mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, render(entry, translated));
+    writeFileSync(out, render(entry, locale, translated));
     wrote.add(`${locale}:${entry.category}/${entry.slug}`);
     console.log(`[glossary-translate] ${locale}/${entry.category}/${entry.slug}`);
     return true;

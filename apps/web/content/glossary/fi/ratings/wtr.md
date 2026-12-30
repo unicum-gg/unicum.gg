@@ -22,7 +22,7 @@ WTR pisteyttää jokaisen ajoneuvon erikseen ja yhdistää pisteet sitten yhdeks
 
 Jokaisen ajoneuvon pisteissä on kaksi puoliskoa. Neljännes niistä määräytyy sen perusteella, missä pelaaja sijoittuu kaikkien palvelimella kyseisellä ajoneuvolla pelaavien joukossa kriteeri kerrallaan, ja jokainen kriteeri painotetaan ajoneuvon mukaan. Loput kolme neljännestä määräytyvät sen mukaan, kuinka paljon pelaaja suoriutuu kyseisen ajoneuvon palvelinkeskiarvoa paremmin, selviytymistä lukuun ottamatta. Kummassakin tapauksessa mittapuuna on ajoneuvon oma pelaajajoukko, ei koskaan kiinteä tavoite. Siksi vahva peli ajoneuvolla, jolla harvat pelaavat hyvin, nostaa pistemäärää enemmän kuin sama peli suositulla ajoneuvolla.
 
-Tilin pistemäärä on ajoneuvopisteiden keskiarvo, joka painotetaan kullakin ajoneuvolla pelattujen taisteluiden, tason ja roolin mukaan. Lisäksi tili, jolla on vähintään yhdellä ajoneuvolla riittävän monen taistelun jälkeen erittäin korkea pistemäärä, noin 5,300 tai enemmän, saa bonuksen koko luokitukseensa.
+Tilin pistemäärä on ajoneuvopisteiden keskiarvo, joka painotetaan kullakin ajoneuvolla pelattujen taisteluiden, tason ja roolin mukaan. Lisäksi tili, jolla on vähintään yhdellä ajoneuvolla riittävän monen taistelun jälkeen erittäin korkea pistemäärä, noin 5 300 tai enemmän, saa bonuksen koko luokitukseensa.
 
 Tästä seuraa kaksi käytännön vaikutusta. Ajoneuvo, jolla on tuhat taistelua, ei juuri enää muutu: sata erinomaista peliä heikon tuloshistorian päälle nostaa kyseisen ajoneuvon arvoa korkeintaan muutamalla sadalla pisteellä. Ajoneuvot, joilla on vielä alle muutama sata taistelua, ovat puolestaan paikka, jossa heikon pistemäärän korjaaminen on edullisinta.
 

@@ -22,7 +22,7 @@ A WTR pontua cada veículo separadamente e depois reúne essas pontuações em u
 
 A pontuação de cada veículo tem duas metades. Um quarto dela corresponde à posição do jogador entre todos no servidor que jogam com aquele mesmo veículo, critério por critério, cada um ponderado de acordo com o veículo. Os outros três quartos representam o quanto seu desempenho fica acima da média do servidor para aquele veículo, sem considerar a sobrevivência. Em ambos os casos, a referência é a população do próprio veículo, nunca um alvo fixo, por isso uma boa partida com um veículo que poucas pessoas jogam bem aumenta mais a pontuação do que a mesma partida com um veículo popular.
 
-O valor da conta é uma média das pontuações dos veículos, ponderada pelo número de batalhas jogadas com cada um, pelo nível e pela função. Além disso, uma conta que mantém uma pontuação muito alta, cerca de 5,300 ou mais, em pelo menos um veículo, ao longo de batalhas suficientes, recebe um bônus em sua classificação geral.
+O valor da conta é uma média das pontuações dos veículos, ponderada pelo número de batalhas jogadas com cada um, pelo nível e pela função. Além disso, uma conta que mantém uma pontuação muito alta, cerca de 5.300 ou mais, em pelo menos um veículo, ao longo de batalhas suficientes, recebe um bônus em sua classificação geral.
 
 Duas consequências práticas decorrem disso. Um veículo com mil batalhas jogadas quase não muda mais: cem partidas excelentes sobre um histórico fraco elevam esse veículo em no máximo algumas centenas de pontos. Já os veículos que ainda têm menos de algumas centenas de batalhas são aqueles em que uma pontuação baixa é mais fácil de corrigir.
 

@@ -22,7 +22,7 @@ WTR zasebno ocjenjuje svako vozilo, a zatim te ocjene objedinjuje u jednu vrijed
 
 Ocjena svakog vozila ima dvije polovice. Četvrtina ocjene pokazuje gdje se igrač nalazi među svim igračima na poslužitelju koji igraju isto vozilo, kriterij po kriterij, pri čemu je svaki kriterij ponderiran za to vozilo. Preostale tri četvrtine pokazuju koliko je igrač iznad prosjeka poslužitelja za to vozilo, bez uračunavanja preživljavanja. U oba slučaja mjerilo je populacija tog vozila, a ne fiksni cilj, zbog čega dobra igra s vozilom koje malo igrača dobro koristi više povećava rezultat nego ista takva igra s popularnim vozilom.
 
-Vrijednost za račun prosjek je ocjena vozila, ponderiran prema broju odigranih bitaka na svakom vozilu, razini i ulozi. Osim toga, račun koji na barem jednom vozilu, kroz dovoljan broj bitaka, ostvaruje vrlo visoku ocjenu, oko 5,300 ili više, dobiva bonus na svoj ukupni rejting.
+Vrijednost za račun prosjek je ocjena vozila, ponderiran prema broju odigranih bitaka na svakom vozilu, razini i ulozi. Osim toga, račun koji na barem jednom vozilu, kroz dovoljan broj bitaka, ostvaruje vrlo visoku ocjenu, oko 5.300 ili više, dobiva bonus na svoj ukupni rejting.
 
 Iz toga slijede dvije praktične posljedice. Vozilo s tisuću odigranih bitaka više se gotovo i ne pomiče: stotinu izvrsnih bitaka povrh slabog rezultata povećava ocjenu tog vozila za najviše nekoliko stotina bodova. Vozila s manje od nekoliko stotina odigranih bitaka mjesto su na kojemu je najjeftinije popraviti slab rezultat.
 

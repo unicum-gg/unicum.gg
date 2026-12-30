@@ -18,7 +18,7 @@ anchors:
 
 Topluluğun değerlendirmeleri okuduğu dokuz adımlı renk skalası, alttan yukarıya doğru siyah ile koyu mor arasında değişir.
 
-Kimse 1,845'in ne anlama geldiğini hatırlamaz, bu yüzden değerlendirmeler renkler olarak gösterilir. Ölçek, XVM'in popüler hale getirdiği ve her istatistik sitesinin takip ettiği aynı skaladır. Bantlar, nüfusun ortalamasının sarı renkte yer alacak şekilde ayarlanmıştır.
+Kimse 1.845'in ne anlama geldiğini hatırlamaz, bu yüzden değerlendirmeler renkler olarak gösterilir. Ölçek, XVM'in popüler hale getirdiği ve her istatistik sitesinin takip ettiği aynı skaladır. Bantlar, nüfusun ortalamasının sarı renkte yer alacak şekilde ayarlanmıştır.
 
 - Siyah ve kırmızı: ortalamanın çok altında
 - Turuncu: ortalamanın altında
@@ -27,4 +27,4 @@ Kimse 1,845'in ne anlama geldiğini hatırlamaz, bu yüzden değerlendirmeler re
 - Mavi: iyi
 - Mor ve koyu mor: en üstteki birkaç yüzde, unicum aralığı
 
-Eşikler her değerlendirme için farklıdır. 2,000 WN8 ve 2,000 WNX aynı renkte değildir, çünkü her ölçek kendi dağılımına göre kalibre edilir, bu yüzden bir değerlendirme adı ile birlikte belirtilir.
+Eşikler her değerlendirme için farklıdır. 2.000 WN8 ve 2.000 WNX aynı renkte değildir, çünkü her ölçek kendi dağılımına göre kalibre edilir, bu yüzden bir değerlendirme adı ile birlikte belirtilir.

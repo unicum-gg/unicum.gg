@@ -11,7 +11,7 @@ related:
 
 A játékosok azon hányada, amelyet egy eredmény túllép, ami átalakít egy nyers számot a populáció egy pozíciójává.
 
-A percentilis választja meg azt az egyetlen kérdést, amit egy nyers statisztika nyitva hagy: kivel összehasonlítva? A 2,400 összesített sebzés egy adott járműn semmit sem jelent addig, amíg nem hasonlítjuk mások eredményeihez, ahol az 65. vagy 99. percentilis lehet a tanktól függően.
+A percentilis választja meg azt az egyetlen kérdést, amit egy nyers statisztika nyitva hagy: kivel összehasonlítva? A 2400 összesített sebzés egy adott járműn semmit sem jelent addig, amíg nem hasonlítjuk mások eredményeihez, ahol az 65. vagy 99. percentilis lehet a tanktól függően.
 
 ```formula
 percentilis = a nyomon követett populáció azon része, amelynél ez az eredmény jobb

@@ -19,7 +19,7 @@ anchors:
 
 Yhteisön suorituskykytaso, joka arvioi pelaajaa vastaan niiden vaurioiden, tappojen, havainnoinnin ja peruspuolustuksen, joita heiltä odotetaan pelaamaan ajamiensa ajoneuvojen osalta, voittoprosentin lisäksi.
 
-WN8 vastaa kysymykseen, johon pelkkä keskiarvo ei pysty. Onko 1,800 vauriota per taistelu hyvä? Tier X raskaalle se on huomaamaton, Tier V keskiraskaalle se on poikkeuksellinen. WN8 vertaa jokaista ajoneuvoa tiliä vastaan sen ajoneuvon palvelinensisäiseen keskiarvoon, joten pelaajaa, joka pääasiassa ajaa Tier VI:ta, mitataan Tier VI:n mukaan sen sijaan, että häntä verrattaisiin koko väestöön.
+WN8 vastaa kysymykseen, johon pelkkä keskiarvo ei pysty. Onko 1 800 vauriota per taistelu hyvä? Tier X raskaalle se on huomaamaton, Tier V keskiraskaalle se on poikkeuksellinen. WN8 vertaa jokaista ajoneuvoa tiliä vastaan sen ajoneuvon palvelinensisäiseen keskiarvoon, joten pelaajaa, joka pääasiassa ajaa Tier VI:ta, mitataan Tier VI:n mukaan sen sijaan, että häntä verrattaisiin koko väestöön.
 
 Se julkaistiin vuonna 2013 WN-tiimin toimesta WN7:n seuraajana, jonka tier-raportointirangaistus teki sen helposti pelattavaksi. Viisi suhdetta syöttää sen: vauriot, tappot, havainnot, pudotetut vallankäyttö-pisteet ja voittoprosentti, jokainen jaettuna pelattujen ajoneuvojen odotettuihin arvoihin, minimissään nollaan ja rajattuna vaurio-suhteeseen, jotta yksi vahva akseli ei voi kantaa loput.
 

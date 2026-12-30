@@ -27,4 +27,4 @@ DPG är total skada dividerad med strider. På ett enskilt fordon är det direkt
 
 Över ett konto jämför det ingenting på egen hand. En Tier X tung tank gör två till tre gånger så mycket skada som en Tier V, så ett kontogenomsnitt rapporterar mestadels vilka nivåer den spelaren föredrar. Betyg per fordon finns för att korrigera just detta.
 
-Det ignorerar också allt som inte är skada. En scout som upptäcker för 4,000 skada och gör 800 läses som ett dåligt spel om inte assistans räknas med.
+Det ignorerar också allt som inte är skada. En scout som upptäcker för 4 000 skada och gör 800 läses som ett dåligt spel om inte assistans räknas med.

@@ -27,4 +27,4 @@ A DPG a teljes sebzés osztva a csatákkal. Egyetlen járműnél ez közvetlenü
 
 Egy fiókon belül önmagában nem hasonlít össze semmit. Egy Tier X nehéz jármű két-háromszor akkora sebzést okoz, mint egy Tier V, így egy fiók átlagosan leginkább azt jelenti, hogy a játékos melyik réteket kedveli. Járművönkénti értékelések léteznek ennek pontos korrekciójára.
 
-Ez figyelmen kívül hagy mindent, ami nem sebzés. Egy felderítő, aki 4,000 sebzést észlel és 800 sebzést okoz, rossz játéknak számít, hacsak a segítséget nem számolják össze vele.
+Ez figyelmen kívül hagy mindent, ami nem sebzés. Egy felderítő, aki 4000 sebzést észlel és 800 sebzést okoz, rossz játéknak számít, hacsak a segítséget nem számolják össze vele.

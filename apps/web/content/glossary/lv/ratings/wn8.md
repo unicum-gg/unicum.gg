@@ -19,7 +19,7 @@ anchors:
 
 Kopienas snieguma vērtējums, kas izvērtē spēlētāju, salīdzinot ar bojājumiem, nogalināšanām, novērošanu un bāzes aizsardzību, kas tiek gaidīta no tiem transportlīdzekļiem, ar kuriem viņi patiesībā spēlē, pievienojot uzvaru procentu.
 
-WN8 atbild uz jautājumu, ko neizdodas atrisināt neapstrādātajam vidējam rādītājam. Vai 1,800 bojājumi cīņā ir labi? Tier X smagajā tas ir neizteiksmīgi, bet Tier V vidējā tas ir izcili. WN8 salīdzina katru transportlīdzekli kontā ar servera vidējo rādītāju tajā pašā transportlīdzeklī, tāpēc spēlētājs, kurš galvenokārt spēlē Tier VI, tiek vērtēts pret Tier VI, nevis pret visu populāciju.
+WN8 atbild uz jautājumu, ko neizdodas atrisināt neapstrādātajam vidējam rādītājam. Vai 1800 bojājumi cīņā ir labi? Tier X smagajā tas ir neizteiksmīgi, bet Tier V vidējā tas ir izcili. WN8 salīdzina katru transportlīdzekli kontā ar servera vidējo rādītāju tajā pašā transportlīdzeklī, tāpēc spēlētājs, kurš galvenokārt spēlē Tier VI, tiek vērtēts pret Tier VI, nevis pret visu populāciju.
 
 Tā tika publicēta 2013. gadā WN komandas kā WN7 pēctece, kuras līmeņa sods padarīja to viegli manipulējamu. Pieci rādītāji to baro: bojājumi, nogalināšanas, novērošana, pamestie ieņemšanas punkti un uzvaru procents, katrs dalīts ar gaidīto vērtību spēlētajiem transportlīdzekļiem, nolaižot līdz nullei un ierobežojot pret bojājumu rādītāju, lai viens spēcīgs ass nevarētu nesāt pārējos.
 

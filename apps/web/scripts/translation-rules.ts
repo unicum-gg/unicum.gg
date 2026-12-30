@@ -83,6 +83,57 @@ export function matchedEdges(value: string, source: string): string {
   return source !== source.trimEnd() ? lead : lead.trimEnd();
 }
 
+/** A number grouped the English way: "1,800", "10,000", "1,234,567". */
+const ENGLISH_GROUPED = /(?<!\d|\d[.,])\d{1,3}(?:,\d{3})+(?!\d|[.,]\d)/g;
+
+/** Applies `rewrite` to the prose of a markdown text, leaving its code fences
+ * and code spans exactly as they are. */
+function inProse(text: string, rewrite: (prose: string) => string): string {
+  return text
+    .split(/(```[\s\S]*?```|`[^`\n]*`)/)
+    .map((part, i) => (i % 2 === 1 ? part : rewrite(part)))
+    .join("");
+}
+
+/**
+ * Rewrites the English-grouped numbers a translation copied from its source
+ * the way the translation's language groups them.
+ *
+ * The glossary translator is told to leave numbers as written, so the model
+ * copied "1,800" into every language, and where the comma is the decimal mark
+ * that is not a different style but a different number: the French WN8 entry
+ * asked whether "1,800 points de dégâts" was a good result, which a French
+ * reader reads as one point eight. 226 such numbers sat in 33 languages.
+ *
+ * Only the numbers the SOURCE writes are touched, because "0,125" is a correct
+ * French decimal and the pattern alone cannot tell it from a grouped thousand.
+ * Formulas and code spans are left alone, since `min(1.8, rWIN)` is code in
+ * every language. The narrow and no-break spaces `Intl` produces are written as
+ * plain spaces, which is how the hand-written entries already spell them.
+ */
+export function localizedNumbers(
+  translated: string,
+  source: string,
+  locale: string,
+): string {
+  const format = new Intl.NumberFormat(locale);
+  if (format.formatToParts(1000).find((p) => p.type === "group")?.value === ",")
+    return translated;
+  const copied = new Set<string>();
+  inProse(source, (prose) => {
+    for (const match of prose.matchAll(ENGLISH_GROUPED)) copied.add(match[0]);
+    return prose;
+  });
+  if (copied.size === 0) return translated;
+  return inProse(translated, (prose) =>
+    prose.replace(ENGLISH_GROUPED, (match) =>
+      copied.has(match)
+        ? format.format(Number(match.replace(/,/g, ""))).replace(/[  ]/g, " ")
+        : match,
+    ),
+  );
+}
+
 /** Whether a string is written entirely in capitals, on its own terms. */
 function allCaps(value: string): boolean {
   const cased = [...value].filter((c) => c.toLowerCase() !== c.toUpperCase());

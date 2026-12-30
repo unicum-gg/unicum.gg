@@ -27,4 +27,4 @@ DPG to łączne uszkodzenia podzielone przez liczbę bitew. Dla jednego pojazdu 
 
 W skali całego konta samo w sobie nie pozwala niczego porównać. Czołg ciężki X poziomu zadaje od dwóch do trzech razy więcej uszkodzeń niż pojazd V poziomu, więc średnia dla konta odzwierciedla głównie to, na jakich poziomach dany gracz lubi grać. Oceny dla poszczególnych pojazdów powstały właśnie po to, aby to skorygować.
 
-Wskaźnik ten pomija również wszystko, co nie jest uszkodzeniem. Czołg zwiadowczy, który wykryje cele, umożliwiając zadanie 4,000 uszkodzeń, a sam zada 800, będzie wyglądał na słabą bitwę, chyba że uwzględni się także uszkodzenia z pomocą.
+Wskaźnik ten pomija również wszystko, co nie jest uszkodzeniem. Czołg zwiadowczy, który wykryje cele, umożliwiając zadanie 4000 uszkodzeń, a sam zada 800, będzie wyglądał na słabą bitwę, chyba że uwzględni się także uszkodzenia z pomocą.

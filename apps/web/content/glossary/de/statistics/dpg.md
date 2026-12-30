@@ -27,4 +27,4 @@ Der DPG ergibt sich aus dem Gesamtschaden geteilt durch die Anzahl der Gefechte.
 
 Für ein gesamtes Konto ist er für sich genommen nicht aussagekräftig. Ein schwerer Panzer der Stufe X verursacht zwei- bis dreimal so viel Schaden wie einer der Stufe V, daher zeigt der Kontodurchschnitt hauptsächlich, welche Stufen dieser Spieler bevorzugt. Fahrzeugbezogene Wertungen sollen genau dies korrigieren.
 
-Außerdem ignoriert er alles, was kein Schaden ist. Ein Aufklärer, der 4,000 Schaden aufklärt und 800 Schaden verursacht, erscheint als schlechtes Gefecht, sofern der Unterstützungsschaden nicht ebenfalls berücksichtigt wird.
+Außerdem ignoriert er alles, was kein Schaden ist. Ein Aufklärer, der 4.000 Schaden aufklärt und 800 Schaden verursacht, erscheint als schlechtes Gefecht, sofern der Unterstützungsschaden nicht ebenfalls berücksichtigt wird.

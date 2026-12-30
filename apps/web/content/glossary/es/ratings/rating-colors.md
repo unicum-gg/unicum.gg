@@ -18,7 +18,7 @@ anchors:
 
 La escala de color de nueve pasos a través de la cual la comunidad lee las calificaciones, que va desde el negro en la parte inferior hasta el púrpura oscuro en la parte superior.
 
-Nadie recuerda qué significa 1,845, por lo que las calificaciones se muestran como colores. La escala es la misma que popularizó XVM y que sigue cada sitio de estadísticas, con las bandas establecidas para que la mitad de la población se encuentre en amarillo.
+Nadie recuerda qué significa 1845, por lo que las calificaciones se muestran como colores. La escala es la misma que popularizó XVM y que sigue cada sitio de estadísticas, con las bandas establecidas para que la mitad de la población se encuentre en amarillo.
 
 - Negro y rojo: muy por debajo de la media  
 - Naranja: por debajo de la media  
@@ -27,4 +27,4 @@ Nadie recuerda qué significa 1,845, por lo que las calificaciones se muestran c
 - Azul: bueno  
 - Púrpura y púrpura oscuro: el top de los pocos porcentajes, el rango unicum
 
-Los umbrales difieren según la calificación. Un 2,000 WN8 y un 2,000 WNX no son del mismo color, porque cada escala está calibrada según su propia distribución, razón por la cual se cita una calificación con su nombre adjunto.
+Los umbrales difieren según la calificación. Un 2000 WN8 y un 2000 WNX no son del mismo color, porque cada escala está calibrada según su propia distribución, razón por la cual se cita una calificación con su nombre adjunto.

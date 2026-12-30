@@ -27,4 +27,4 @@ DPG je skupna škoda deljena z bitkami. Pri enem vozilu je to neposredno primerl
 
 Čez račun ne primerja ničesar sama. Tier X težki tank doseže dve do tri krat večjo škodo kot Tier V, zato povprečje računa večinoma poroča, katerih tieri so igralcu všeč. Ocene po vozilih obstajajo, da to natančno popravijo.
 
-Prav tako ignorira vse, kar ni škoda. Izvidnik, ki izpostavi za 4,000 škode in doseže 800, se šteje za slabo igro, razen če se pomoč šteje skupaj z njo.
+Prav tako ignorira vse, kar ni škoda. Izvidnik, ki izpostavi za 4 000 škode in doseže 800, se šteje za slabo igro, razen če se pomoč šteje skupaj z njo.

@@ -27,4 +27,4 @@ DPG je ukupno oštećenje podijeljeno s bitkama. Na jednom vozilu je izravno usp
 
 Kroz jedan račun ne uspoređuje ništa samo po sebi. Težak Tiers X nanosi dva do tri puta više oštećenja od Tiers V, pa prosjek računa uglavnom pokazuje koji su nivoi tim igračima dragi. Ocjene po vozilu postoje da bi se točno ispravilo ovo.
 
-Također ignorira sve što nije oštećenje. Izviđač koji otkriva 4,000 oštećenja i nanosi 800 čini se kao loša igra osim ako se pomoć ne računa uz to.
+Također ignorira sve što nije oštećenje. Izviđač koji otkriva 4.000 oštećenja i nanosi 800 čini se kao loša igra osim ako se pomoć ne računa uz to.

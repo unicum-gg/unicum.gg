@@ -22,7 +22,7 @@ WTR puntúa cada vehículo por separado y después combina esas puntuaciones en 
 
 La puntuación de cada vehículo tiene dos partes. Una cuarta parte indica la posición del jugador entre todos los jugadores del servidor que juegan con ese mismo vehículo, criterio por criterio, con una ponderación para el vehículo. Las otras tres cuartas partes indican cuánto supera el rendimiento del jugador la media del servidor para ese vehículo, sin tener en cuenta la supervivencia. En ambos casos, la referencia es la población del propio vehículo, nunca un objetivo fijo, por lo que una buena partida con un vehículo que pocos jugadores dominan bien aumenta más la puntuación que la misma partida con uno popular.
 
-La cifra de la cuenta es una media de las puntuaciones de los vehículos, ponderada por las batallas libradas con cada uno, por nivel y por rol. Además, una cuenta que mantiene una puntuación muy alta, de aproximadamente 5,300 o más, con al menos un vehículo y durante un número suficiente de batallas, obtiene una bonificación en su clasificación total.
+La cifra de la cuenta es una media de las puntuaciones de los vehículos, ponderada por las batallas libradas con cada uno, por nivel y por rol. Además, una cuenta que mantiene una puntuación muy alta, de aproximadamente 5300 o más, con al menos un vehículo y durante un número suficiente de batallas, obtiene una bonificación en su clasificación total.
 
 De esto se desprenden dos consecuencias prácticas. Un vehículo con mil batallas apenas cambia ya: cien partidas excelentes sobre un historial débil aumentan ese vehículo como máximo unos cientos de puntos. Y los vehículos que todavía tienen menos de unos cientos de batallas son aquellos en los que resulta más barato reparar una puntuación baja.
 

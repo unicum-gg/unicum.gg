@@ -19,7 +19,7 @@ anchors:
 
 Une cote de performance créée par la communauté qui évalue un joueur selon les dégâts, les destructions, la détection et la défense de la base attendus pour les véhicules qu’il joue réellement, avec en plus un facteur lié au taux de victoires.
 
-Le WN8 répond à une question à laquelle une moyenne brute ne peut pas répondre. Est-ce que 1,800 points de dégâts par bataille est un bon résultat ? Sur un char lourd de rang X, ce résultat est quelconque, tandis que sur un char moyen de rang V, il est exceptionnel. Le WN8 compare chaque véhicule d’un compte à la moyenne du serveur pour ce même véhicule, de sorte qu’un joueur qui conduit principalement des véhicules de rang VI est évalué par rapport au rang VI plutôt que par rapport à l’ensemble des joueurs.
+Le WN8 répond à une question à laquelle une moyenne brute ne peut pas répondre. Est-ce que 1 800 points de dégâts par bataille est un bon résultat ? Sur un char lourd de rang X, ce résultat est quelconque, tandis que sur un char moyen de rang V, il est exceptionnel. Le WN8 compare chaque véhicule d’un compte à la moyenne du serveur pour ce même véhicule, de sorte qu’un joueur qui conduit principalement des véhicules de rang VI est évalué par rapport au rang VI plutôt que par rapport à l’ensemble des joueurs.
 
 Il a été publié en 2013 par l’équipe WN pour succéder au WN7, dont la pénalité liée au rang était facile à exploiter. Il repose sur cinq ratios : les dégâts, les destructions, la détection, les points de capture annulés et le taux de victoires, chacun étant divisé par la valeur attendue pour les véhicules joués, avec un minimum fixé à zéro et un plafonnement par rapport au facteur de dégâts afin qu’un seul domaine performant ne puisse pas compenser tous les autres.
 

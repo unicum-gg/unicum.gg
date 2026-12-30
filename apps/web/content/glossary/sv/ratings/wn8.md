@@ -19,7 +19,7 @@ anchors:
 
 En community-prestandabetyg som värderar en spelare mot den skada, dödar, upptäckter och basförsvar som förväntas av de fordon de faktiskt spelar, med en vinstfrekvens term ovanpå.
 
-WN8 besvarar en fråga som ett rått genomsnitt inte kan. Är 1,800 skada per strid bra? På en Tier X tung är det obetydligt, på en Tier V medium är det exceptionellt. WN8 jämför varje fordon på ett konto mot servergenomsnittet för just det fordonet, så en spelare som mest kör Tier VI mäts mot Tier VI snarare än mot hela populationen.
+WN8 besvarar en fråga som ett rått genomsnitt inte kan. Är 1 800 skada per strid bra? På en Tier X tung är det obetydligt, på en Tier V medium är det exceptionellt. WN8 jämför varje fordon på ett konto mot servergenomsnittet för just det fordonet, så en spelare som mest kör Tier VI mäts mot Tier VI snarare än mot hela populationen.
 
 Det publicerades 2013 av WN-teamet som efterträdare till WN7, vars nivåstraff gjorde det lätt att manipulera. Fem förhållanden matar det: skada, frags, upptäckter, tappade fångstpunkter och vinstfrekvens, var och en dividerad med det förväntade värdet för de spelade fordonen, golvad till noll och begränsad mot skadetermen så att en enda stark axel inte kan bära resten.
 

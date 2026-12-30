@@ -18,7 +18,7 @@ anchors:
 
 Devetostupanjska shema boja kroz koju zajednica čita ocjene, od crne na dnu do tamno ljubičaste na vrhu.
 
-Nitko se ne sjeća što znači 1,845, tako da se ocjene prikazuju kao boje. Shema je ista kao ona koju je popularizirao XVM i koju slijede sve stranice statistike, s tim da su pojasevi postavljeni tako da sredina populacije bude žuta.
+Nitko se ne sjeća što znači 1.845, tako da se ocjene prikazuju kao boje. Shema je ista kao ona koju je popularizirao XVM i koju slijede sve stranice statistike, s tim da su pojasevi postavljeni tako da sredina populacije bude žuta.
 
 - Crna i crvena: dobro ispod prosjeka  
 - Narančasta: ispod prosjeka  
@@ -27,4 +27,4 @@ Nitko se ne sjeća što znači 1,845, tako da se ocjene prikazuju kao boje. Shem
 - Plava: dobra  
 - Ljubičasta i tamno ljubičasta: najviših nekoliko posto, unicum raspon  
 
-Pragovi se razlikuju po ocjeni. 2,000 WN8 i 2,000 WNX nisu iste boje jer je svaka shema kalibrirana prema vlastitoj distribuciji, što je razlog zašto se ocjena navodi s pridruženim imenom.
+Pragovi se razlikuju po ocjeni. 2.000 WN8 i 2.000 WNX nisu iste boje jer je svaka shema kalibrirana prema vlastitoj distribuciji, što je razlog zašto se ocjena navodi s pridruženim imenom.

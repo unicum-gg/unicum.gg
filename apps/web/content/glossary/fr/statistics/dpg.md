@@ -27,4 +27,4 @@ Le DPG correspond au total des dégâts divisé par le nombre de batailles. Pour
 
 À l'échelle d'un compte, il ne permet à lui seul aucune comparaison. Un char lourd de rang X inflige deux à trois fois plus de dégâts qu'un char de rang V, la moyenne d'un compte indique donc principalement les rangs que le joueur préfère. Les évaluations par véhicule servent précisément à corriger ce biais.
 
-Il ne tient pas non plus compte de tout ce qui ne relève pas des dégâts. Un éclaireur qui permet d'infliger 4,000 dégâts grâce à sa détection et en inflige 800 donne l'impression d'avoir livré une mauvaise bataille, sauf si les dégâts par assistance sont également pris en compte.
+Il ne tient pas non plus compte de tout ce qui ne relève pas des dégâts. Un éclaireur qui permet d'infliger 4 000 dégâts grâce à sa détection et en inflige 800 donne l'impression d'avoir livré une mauvaise bataille, sauf si les dégâts par assistance sont également pris en compte.

@@ -19,7 +19,7 @@ anchors:
 
 En fellesskaps ytelsesvurdering som poengsetter en spiller mot skaden, drapene, oppdagelsen og basesikringen som forventes av de kjøretøyene de faktisk spiller, med en seierprosent på toppen.
 
-WN8 svarer på et spørsmål som et rått gjennomsnitt ikke kan. Er 1,800 skade per kamp bra? På et Tier X tungt kjøretøy er det ubetydelig, på et Tier V medium er det eksepsjonelt. WN8 sammenligner hvert kjøretøy på en konto mot servergjennomsnittet for det samme kjøretøyet, så en spiller som hovedsakelig kjører Tier VI blir målt mot Tier VI snarere enn mot hele befolkningen.
+WN8 svarer på et spørsmål som et rått gjennomsnitt ikke kan. Er 1 800 skade per kamp bra? På et Tier X tungt kjøretøy er det ubetydelig, på et Tier V medium er det eksepsjonelt. WN8 sammenligner hvert kjøretøy på en konto mot servergjennomsnittet for det samme kjøretøyet, så en spiller som hovedsakelig kjører Tier VI blir målt mot Tier VI snarere enn mot hele befolkningen.
 
 Det ble publisert i 2013 av WN-teamet som etterfølgeren til WN7, hvis nivåstraff gjorde det lett å manipulere. Fem forhold mater det: skade, drap, oppdagelse, tapte innfangingspoeng og seierprosent, hver delt på den forventede verdien for de spilte kjøretøyene, avrundet ned til null og begrenset mot skadeverdien, så en enkelt sterk akse ikke kan bære resten.
 

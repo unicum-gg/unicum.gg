@@ -16,7 +16,7 @@ anchors:
 
 Iesniegums, kuru kopiena lasa, izmantojot deviņu posmu krāsu skalu, kur krāsas sākas no melnas apakšā un beidzas ar tumši violetu augšā.
 
-Neviens neatceras, ko nozīmē 1,845, tāpēc reitingi tiek rādīti kā krāsas. Šī skala ir tāda pati, ko popularizēja XVM, un kuru seko visi statistiku vietnes, ar grupām, kas noteiktas tā, lai lielākā daļa populācijas ierindotos dzeltenajā.
+Neviens neatceras, ko nozīmē 1845, tāpēc reitingi tiek rādīti kā krāsas. Šī skala ir tāda pati, ko popularizēja XVM, un kuru seko visi statistiku vietnes, ar grupām, kas noteiktas tā, lai lielākā daļa populācijas ierindotos dzeltenajā.
 
 - Melns un sarkans: krietni zem vidējā
 - Oranžs: zem vidējā
@@ -25,4 +25,4 @@ Neviens neatceras, ko nozīmē 1,845, tāpēc reitingi tiek rādīti kā krāsas
 - Zils: labs
 - Violets un tumši violets: augstākie daži procenti, unikumu diapazons
 
-Sliekšņi atšķiras atkarībā no reitinga. 2,000 WN8 un 2,000 WNX nav tās pašas krāsas, jo katra skala ir kalibrēta pret savu sadalījumu, tāpēc reitings tiek norādīts ar tā nosaukumu blakus.
+Sliekšņi atšķiras atkarībā no reitinga. 2000 WN8 un 2000 WNX nav tās pašas krāsas, jo katra skala ir kalibrēta pret savu sadalījumu, tāpēc reitings tiek norādīts ar tā nosaukumu blakus.

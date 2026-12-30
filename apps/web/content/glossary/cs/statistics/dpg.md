@@ -27,4 +27,4 @@ DPG je celkové poškození vydělené počtem bitev. U jednoho konkrétního vo
 
 V rámci celého účtu samo o sobě nic neporovnává. Těžký tank X. úrovně způsobí dva až třikrát větší poškození než tank V. úrovně, takže průměr účtu většinou ukazuje, které úrovně daný hráč preferuje. Hodnocení pro jednotlivá vozidla existují právě proto, aby tento rozdíl zohlednila.
 
-Také nezohledňuje nic jiného než poškození. Průzkumník, který nasvítí poškození za 4,000 a sám způsobí 800, bude vypadat, že odehrál špatnou bitvu, pokud se zároveň nezapočítá asistované poškození.
+Také nezohledňuje nic jiného než poškození. Průzkumník, který nasvítí poškození za 4 000 a sám způsobí 800, bude vypadat, že odehrál špatnou bitvu, pokud se zároveň nezapočítá asistované poškození.

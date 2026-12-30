@@ -19,7 +19,7 @@ anchors:
 
 A közösségi teljesítményértékelés, amely az aktuális járművek által elvárt sebzés, gyilkosság, észlelés és bázisvédelem ellenében pontozza a játékost, plusz a győzelmi ráta szempontjából.
 
-A WN8 válaszol egy olyan kérdésre, amelyre a nyers átlag nem tud. Jó a 1,800 sebzés csatánként? Egy Tier X nehéz tanknál ez jelentéktelen, egy Tier V közepesnél pedig kiváló. A WN8 az adott fiók minden járművét a szerver átlagához viszonyítja az adott járműre, így aki főleg Tier VI tankokkal játszik, az Tier VI-ot mérik, nem a teljes populáció ellen.
+A WN8 válaszol egy olyan kérdésre, amelyre a nyers átlag nem tud. Jó a 1800 sebzés csatánként? Egy Tier X nehéz tanknál ez jelentéktelen, egy Tier V közepesnél pedig kiváló. A WN8 az adott fiók minden járművét a szerver átlagához viszonyítja az adott járműre, így aki főleg Tier VI tankokkal játszik, az Tier VI-ot mérik, nem a teljes populáció ellen.
 
 2013-ban tették közzé a WN csapat által a WN7 utódjaként, amelynek tier büntetése lehetővé tette a manipulációt. Öt arány táplálja: sebzés, gyilkosságok, észlelések, leadott bázispontok és győzelmi ráta, mindegyik elosztva az adott járművek elvárt értékével, nullánál nem kevesebb és a sebzés kifejezéshez rögzítve, hogy egy erős tengely ne tudja a többit elvinni.
 

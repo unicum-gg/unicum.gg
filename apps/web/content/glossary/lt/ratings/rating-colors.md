@@ -18,7 +18,7 @@ anchors:
 
 Devyniaspalvė skalė, kurią bendruomenė skaito reitingams, pradedant juoda apačioje ir baigiant tamsiai violetine viršuje.
 
-Niekas nepamena, ką reiškia 1,845, todėl reitingai rodomi spalvomis. Skalė yra ta pati, kurią populiarino XVM ir ją seka kiekviena statistikos svetainė, o juostos nustatytos taip, kad vidurinėje populiacijos dalyje būtų geltona.
+Niekas nepamena, ką reiškia 1 845, todėl reitingai rodomi spalvomis. Skalė yra ta pati, kurią populiarino XVM ir ją seka kiekviena statistikos svetainė, o juostos nustatytos taip, kad vidurinėje populiacijos dalyje būtų geltona.
 
 - Juoda ir raudona: gerokai žemiau vidurkio
 - Oranžinė: žemiau vidurkio
@@ -27,4 +27,4 @@ Niekas nepamena, ką reiškia 1,845, todėl reitingai rodomi spalvomis. Skalė y
 - Mėlyna: gera
 - Violetinė ir tamsiai violetinė: viršutinis keli procentai, unicum diapazonas
 
-Slenkstai skiriasi priklausomai nuo reitingo. 2,000 WN8 ir 2,000 WNX nėra ta pati spalva, nes kiekviena skalė kalibruojama pagal savo pasiskirstymą, todėl reitingas pateikiamas su jo pavadinimu.
+Slenkstai skiriasi priklausomai nuo reitingo. 2 000 WN8 ir 2 000 WNX nėra ta pati spalva, nes kiekviena skalė kalibruojama pagal savo pasiskirstymą, todėl reitingas pateikiamas su jo pavadinimu.

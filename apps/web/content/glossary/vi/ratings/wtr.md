@@ -22,7 +22,7 @@ WTR chấm điểm riêng cho từng xe tăng, sau đó gộp các điểm đó 
 
 Điểm của mỗi xe tăng có hai phần. Một phần tư điểm là vị trí của người chơi so với tất cả mọi người trên máy chủ đang chơi cùng xe tăng đó, xét theo từng tiêu chí và có trọng số riêng cho xe tăng. Ba phần tư còn lại cho biết người chơi thực hiện tốt hơn mức trung bình của xe tăng đó trên máy chủ bao nhiêu, không tính khả năng sống sót. Dù theo cách nào, thước đo vẫn là cộng đồng người chơi của chính xe tăng đó, chứ không phải một mục tiêu cố định, vì vậy một trận đấu xuất sắc trên một xe tăng ít người chơi tốt sẽ làm điểm tăng nhiều hơn cùng một trận đấu trên một xe tăng phổ biến.
 
-Chỉ số của tài khoản là trung bình điểm của các xe tăng, có trọng số theo số trận đã chơi trên từng xe, theo cấp xe và vai trò. Ngoài ra, tài khoản đạt điểm rất cao, khoảng 5,300 trở lên, trên ít nhất một xe tăng và qua đủ số trận, sẽ nhận thêm điểm thưởng cho toàn bộ chỉ số.
+Chỉ số của tài khoản là trung bình điểm của các xe tăng, có trọng số theo số trận đã chơi trên từng xe, theo cấp xe và vai trò. Ngoài ra, tài khoản đạt điểm rất cao, khoảng 5.300 trở lên, trên ít nhất một xe tăng và qua đủ số trận, sẽ nhận thêm điểm thưởng cho toàn bộ chỉ số.
 
 Có hai hệ quả thực tế. Một xe tăng đã có một nghìn trận gần như không còn thay đổi nhiều nữa: một trăm trận đấu xuất sắc bổ sung trên một thành tích yếu chỉ nâng xe tăng đó lên nhiều nhất vài trăm điểm. Còn những xe tăng vẫn có dưới vài trăm trận là nơi điểm thấp dễ được cải thiện nhất.
 

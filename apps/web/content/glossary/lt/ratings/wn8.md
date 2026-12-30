@@ -19,7 +19,7 @@ anchors:
 
 Bendruomenės našumo reitingas, kuris vertina žaidėją pagal žalą, nužudymus, pastebėjimus ir bazinę gynybą, kurių tikimasi iš žaidžiamų transporto priemonių, su laimėjimų rodikliu viršuje.
 
-WN8 atsako į klausimą, į kurį žali vidurkiai negali atsakyti. Ar 1,800 žalų per mūšį yra gerai? Ant Tier X sunkiojo tai nėra nieko ypatingo, ant Tier V vidutinio tai yra išskirtinė vertė. WN8 lygina kiekvieną transporto priemonę, esančią sąskaitoje, su serverio vidurkiu už tą pačią transporto priemonę, todėl žaidėjas, kuris daugiausia vairuoja Tier VI, yra vertinamas pagal Tier VI, o ne visą populiaciją.
+WN8 atsako į klausimą, į kurį žali vidurkiai negali atsakyti. Ar 1 800 žalų per mūšį yra gerai? Ant Tier X sunkiojo tai nėra nieko ypatingo, ant Tier V vidutinio tai yra išskirtinė vertė. WN8 lygina kiekvieną transporto priemonę, esančią sąskaitoje, su serverio vidurkiu už tą pačią transporto priemonę, todėl žaidėjas, kuris daugiausia vairuoja Tier VI, yra vertinamas pagal Tier VI, o ne visą populiaciją.
 
 Jis buvo paskelbtas 2013 metais WN komandos kaip WN7 įpėdinis, kurio lygio bauda leido lengvai manipuliuoti. Penki santykiai prisideda: žala, nužudymai, pastebėjimai, prarasti užėmimo taškai ir laimėjimų rodiklis, kiekvienas padalintas iš tikėtinos vertės už žaidžiamas transporto priemones, minima nulinė verte ir apribojama pagal žalos rodiklį, kad viena stipri ašis negalėtų nešti kitų. 
 

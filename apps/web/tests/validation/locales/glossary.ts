@@ -9,7 +9,7 @@ import {
   glossaryTerms,
   glossaryTitle,
 } from "../../../scripts/glossary-terms";
-import { cataloguedNames } from "../../../scripts/translation-rules";
+import { cataloguedNames, localizedNumbers } from "../../../scripts/translation-rules";
 import {
   GENERATED_DIR,
   jsonFiles,
@@ -142,6 +142,28 @@ export function glossaryTests() {
         [],
       );
     });
+
+    /**
+     * A number an entry copied from the English is written the way its own
+     * language groups thousands. The translator was told to leave numbers as
+     * written, and 226 of them sat in 33 languages as "1,800", which a French,
+     * German or Russian reader takes for one point eight. The writer regroups
+     * them now (`localizedNumbers`), and this holds the tree to it, including
+     * the entries written before it did.
+     */
+    test("a glossary entry groups its numbers the way its language does", () => {
+      const english = glossaryEntries(SOURCE_LOCALE);
+      const offenders: string[] = [];
+      for (const locale of targetLocales) {
+        for (const [entry, file] of glossaryEntries(locale)) {
+          const source = english.get(entry);
+          if (!source) continue;
+          const text = fs.readFileSync(file, "utf8");
+          if (localizedNumbers(text, fs.readFileSync(source, "utf8"), locale) !== text)
+            offenders.push(`${locale}/${entry}`);
+        }
+      }
+      assert.deepStrictEqual(offenders, []);
+    });
   });
 }
-

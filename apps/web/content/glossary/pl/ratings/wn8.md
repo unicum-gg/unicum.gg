@@ -19,7 +19,7 @@ anchors:
 
 Społecznościowy wskaźnik skuteczności, który ocenia gracza na podstawie uszkodzeń, zniszczeń, wykryć i obrony bazy oczekiwanych dla pojazdów, którymi faktycznie gra, z dodatkowym uwzględnieniem współczynnika zwycięstw.
 
-WN8 odpowiada na pytanie, na które nie odpowie zwykła średnia. Czy 1,800 uszkodzeń na bitwę to dobry wynik? Dla pojazdu ciężkiego X poziomu nie jest to nic niezwykłego, ale dla pojazdu średniego V poziomu jest to wynik wyjątkowy. WN8 porównuje każdy pojazd na koncie ze średnią serwera dla tego samego pojazdu, dzięki czemu gracz jeżdżący głównie pojazdami VI poziomu jest porównywany z innymi graczami na VI poziomie, a nie z całą populacją.
+WN8 odpowiada na pytanie, na które nie odpowie zwykła średnia. Czy 1800 uszkodzeń na bitwę to dobry wynik? Dla pojazdu ciężkiego X poziomu nie jest to nic niezwykłego, ale dla pojazdu średniego V poziomu jest to wynik wyjątkowy. WN8 porównuje każdy pojazd na koncie ze średnią serwera dla tego samego pojazdu, dzięki czemu gracz jeżdżący głównie pojazdami VI poziomu jest porównywany z innymi graczami na VI poziomie, a nie z całą populacją.
 
 WN8 został opublikowany w 2013 roku przez zespół WN jako następca WN7, którego kara za poziom pojazdu ułatwiała manipulowanie wynikiem. Uwzględnia pięć współczynników: uszkodzenia, zniszczenia, wykrycia, punkty obrony bazy i współczynnik zwycięstw. Każdy z nich jest dzielony przez wartość oczekiwaną dla używanych pojazdów, ograniczany od dołu do zera i od góry względem współczynnika uszkodzeń, aby jeden bardzo dobry parametr nie mógł zrekompensować pozostałych.
 

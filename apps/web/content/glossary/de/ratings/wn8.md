@@ -19,7 +19,7 @@ anchors:
 
 Eine Leistungswertung der Community, die einen Spieler anhand des Schadens, der Abschüsse, der Aufklärung und der Basisverteidigung bewertet, die für die von ihm tatsächlich gespielten Fahrzeuge erwartet werden, und zusätzlich die Siegrate einbezieht.
 
-WN8 beantwortet eine Frage, die ein einfacher Durchschnittswert nicht beantworten kann. Sind 1,800 Schaden pro Gefecht gut? Bei einem schweren Panzer der Stufe X ist das nichts Besonderes, bei einem mittleren Panzer der Stufe V ist es außergewöhnlich. WN8 vergleicht jedes Fahrzeug eines Kontos mit dem Serverdurchschnitt für genau dieses Fahrzeug, sodass ein Spieler, der überwiegend Stufe VI fährt, mit Stufe VI statt mit der gesamten Spielerschaft verglichen wird.
+WN8 beantwortet eine Frage, die ein einfacher Durchschnittswert nicht beantworten kann. Sind 1.800 Schaden pro Gefecht gut? Bei einem schweren Panzer der Stufe X ist das nichts Besonderes, bei einem mittleren Panzer der Stufe V ist es außergewöhnlich. WN8 vergleicht jedes Fahrzeug eines Kontos mit dem Serverdurchschnitt für genau dieses Fahrzeug, sodass ein Spieler, der überwiegend Stufe VI fährt, mit Stufe VI statt mit der gesamten Spielerschaft verglichen wird.
 
 WN8 wurde 2013 vom WN-Team als Nachfolger von WN7 veröffentlicht, dessen Stufenabzug leicht zu manipulieren war. Fünf Verhältnisse fließen ein: Schaden, Abschüsse, Aufklärung, zurückgesetzte Eroberungspunkte und Siegrate, jeweils geteilt durch den Erwartungswert für die gespielten Fahrzeuge, mit einer Untergrenze von null und einer Begrenzung anhand des Schadensterms, damit ein einzelner starker Bereich nicht den Rest ausgleichen kann.
 

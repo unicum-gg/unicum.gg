@@ -19,7 +19,7 @@ anchors:
 
 Ocjena performansi zajednice koja boduje igrača prema šteti, ubistvima, otkrivanju i osnovnoj odbrani koje se očekuju od vozila koja zapravo igraju, sa terminom o stopi pobjeda na vrhu.
 
-WN8 odgovara na pitanje na koje sirovi prosjek ne može. Da li je 1,800 štete po bitci dobro? Na Tier X teškom je to prosječno, na Tier V srednjem je to izvanredno. WN8 uspoređuje svako vozilo na računu s prosjekom na serveru za to isto vozilo, tako da se igrač koji uglavnom vozi Tier VI mjeri protiv Tier VI umjesto protiv cjelokupne populacije.
+WN8 odgovara na pitanje na koje sirovi prosjek ne može. Da li je 1.800 štete po bitci dobro? Na Tier X teškom je to prosječno, na Tier V srednjem je to izvanredno. WN8 uspoređuje svako vozilo na računu s prosjekom na serveru za to isto vozilo, tako da se igrač koji uglavnom vozi Tier VI mjeri protiv Tier VI umjesto protiv cjelokupne populacije.
 
 Objavljen je 2013. od strane WN tima kao nasljednik WN7, čija je kazna za tier olakšala manipulaciju. Pet omjera ga čini: šteta, ubistva, otkrivanje, kaputni bodovi i stopa pobjeda, svaki podijeljen s očekivanom vrijednošću za vozila koja se igraju, srušeno na nulu i ograničeno prema terminu štete tako da jedan jak faktor ne može nositi ostatak.
 

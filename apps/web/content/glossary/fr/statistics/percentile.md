@@ -13,7 +13,7 @@ related:
 
 La part des joueurs qu'un résultat dépasse, ce qui transforme une valeur brute en une position au sein de la population.
 
-Un percentile répond à la seule question qu'une statistique brute laisse en suspens : par rapport à qui ? 2,400 points de dégâts combinés avec un véhicule donné ne signifient rien tant qu'ils ne sont pas comparés aux résultats de tous les autres joueurs, auquel cas ils peuvent correspondre au 65e ou au 99e percentile selon le char.
+Un percentile répond à la seule question qu'une statistique brute laisse en suspens : par rapport à qui ? 2 400 points de dégâts combinés avec un véhicule donné ne signifient rien tant qu'ils ne sont pas comparés aux résultats de tous les autres joueurs, auquel cas ils peuvent correspondre au 65e ou au 99e percentile selon le char.
 
 ```formula
 percentile = share of the tracked population this result is better than

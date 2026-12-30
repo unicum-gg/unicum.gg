@@ -22,7 +22,7 @@ WTR giver hvert køretøj en separat score og samler derefter disse scorer til �
 
 Hvert køretøjs score har to halvdele. En fjerdedel af den viser, hvor spilleren placerer sig blandt alle på serveren, der spiller det samme køretøj, kriterium for kriterium, hvor hvert kriterium vægtes efter køretøjet. De andre tre fjerdedele viser, hvor langt over køretøjets servergennemsnit spilleren præsterer, uden at medregne overlevelse. I begge tilfælde er målestokken køretøjets egen spillergruppe og aldrig et fast mål, hvilket er grunden til, at en stærk kamp på et køretøj, som få spiller godt, flytter scoren mere end den samme kamp på et populært køretøj.
 
-Kontotallet er et gennemsnit af køretøjsscorerne, vægtet efter antallet af kampe på hvert køretøj samt efter niveau og rolle. Derudover får en konto, som har en meget høj score, omkring 5,300 eller derover, på mindst ét køretøj og over tilstrækkeligt mange kampe, en bonus til sin samlede bedømmelse.
+Kontotallet er et gennemsnit af køretøjsscorerne, vægtet efter antallet af kampe på hvert køretøj samt efter niveau og rolle. Derudover får en konto, som har en meget høj score, omkring 5.300 eller derover, på mindst ét køretøj og over tilstrækkeligt mange kampe, en bonus til sin samlede bedømmelse.
 
 To praktiske konsekvenser følger. Et køretøj med tusind kampe på bagen flytter sig næsten ikke længere. Hundrede fremragende kampe oven på en svag historik løfter højst køretøjet med nogle få hundrede point. Og køretøjer, der stadig har under nogle få hundrede kampe, er det sted, hvor en svag score er billigst at forbedre.
 

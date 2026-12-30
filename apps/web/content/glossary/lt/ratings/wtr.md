@@ -23,7 +23,7 @@ WTR kiekvieną transporto priemonę vertina atskirai, o tada šiuos įverčius s
 
 Kiekvienos transporto priemonės įvertį sudaro dvi dalys. Ketvirtadalis jo priklauso nuo žaidėjo vietos tarp visų serveryje esančių žaidėjų, žaidžiančių ta pačia transporto priemone, pagal kiekvieną kriterijų, pritaikius transporto priemonei skirtą svorį. Kiti trys ketvirtadaliai parodo, kiek žaidėjo rezultatai viršija tos transporto priemonės serverio vidurkį, neįtraukiant išgyvenimo. Abiem atvejais matas yra pačios transporto priemonės žaidėjų populiacija, o ne nekintantis tikslas, todėl geras žaidimas su transporto priemone, kuria mažai žaidėjų žaidžia gerai, padidina rezultatą labiau nei toks pats žaidimas su populiaria transporto priemone.
 
-Paskyros rodiklis yra transporto priemonių įverčių vidurkis, įvertinus su kiekviena jų sužaistų mūšių skaičių, lygį ir vaidmenį. Be to, paskyra, kurios bent vienos transporto priemonės įvertis per pakankamą mūšių skaičių yra labai aukštas, apie 5,300 ir daugiau, gauna priedą prie viso savo reitingo.
+Paskyros rodiklis yra transporto priemonių įverčių vidurkis, įvertinus su kiekviena jų sužaistų mūšių skaičių, lygį ir vaidmenį. Be to, paskyra, kurios bent vienos transporto priemonės įvertis per pakankamą mūšių skaičių yra labai aukštas, apie 5 300 ir daugiau, gauna priedą prie viso savo reitingo.
 
 Iš to kyla dvi praktinės pasekmės. Transporto priemonė, su kuria sužaista tūkstantis mūšių, vėliau beveik nebejuda, nes šimtas puikių žaidimų, papildančių silpnų rezultatų istoriją, šios transporto priemonės įvertį daugiausia padidina keliais šimtais taškų. O transporto priemonės, su kuriomis dar sužaista mažiau nei keli šimtai mūšių, yra ta vieta, kur silpną rezultatą pataisyti pigiausia.
 

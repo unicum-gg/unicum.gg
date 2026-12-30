@@ -22,7 +22,7 @@ WTR boduje svako vozilo zasebno, a zatim te rezultate objedinjuje u jednu vrijed
 
 Rezultat svakog vozila ima dvije polovine. Četvrtina rezultata pokazuje gdje se igrač nalazi među svima na serveru koji igraju to isto vozilo, kriterij po kriterij, pri čemu je svaki kriterij ponderisan prema vozilu. Preostale tri četvrtine pokazuju koliko iznad prosjeka tog vozila na serveru igrač igra, bez uračunavanja preživljavanja. U oba slučaja mjerilo je populacija tog vozila, a nikad fiksni cilj, zbog čega dobra partija na vozilu koje malo ljudi igra dobro više pomjera rezultat nego ista takva partija na popularnom vozilu.
 
-Rezultat naloga je prosjek rezultata vozila, ponderisan brojem odigranih bitaka na svakom vozilu, nivoom i ulogom. Pored toga, nalog koji ima veoma visok rezultat, oko 5,300 ili više, na najmanje jednom vozilu i kroz dovoljan broj bitaka dobija bonus na cijeli rejting.
+Rezultat naloga je prosjek rezultata vozila, ponderisan brojem odigranih bitaka na svakom vozilu, nivoom i ulogom. Pored toga, nalog koji ima veoma visok rezultat, oko 5.300 ili više, na najmanje jednom vozilu i kroz dovoljan broj bitaka dobija bonus na cijeli rejting.
 
 Iz toga slijede dvije praktične posljedice. Vozilo sa hiljadu bitaka jedva da se više pomjera: stotinu odličnih partija nad slabim dosadašnjim rezultatom podižu to vozilo za najviše nekoliko stotina bodova. Vozila koja su još uvijek na manje od nekoliko stotina bitaka zato su mjesto gdje je najjeftinije popraviti slab rezultat.
 

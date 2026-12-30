@@ -27,4 +27,4 @@ DPG yra bendras pažeidimas padalintas iš mūšių. Vienam tankui jis tiesiogia
 
 Kitoje sąskaitoje jis nieko nesulygina savarankiškai. Tier X sunkusis tankas padaro du ar tris kartus didesnį pažeidimą nei Tier V, todėl sąskaitos vidurkis daugiausia rodo, kokius lygius tas žaidėjas mėgsta. Įvertinimai pagal tankus egzistuoja, kad tai tiksliai ištaisyti.
 
-Taip pat jis ignoruoja viską, kas nėra pažeidimas. Skautas, kuris aptinka 4,000 pažeidimą ir padaro 800, skaitomas kaip prastas žaidimas, nebent pagalba būtų skaičiuojama kartu su juo.
+Taip pat jis ignoruoja viską, kas nėra pažeidimas. Skautas, kuris aptinka 4 000 pažeidimą ir padaro 800, skaitomas kaip prastas žaidimas, nebent pagalba būtų skaičiuojama kartu su juo.

@@ -18,7 +18,7 @@ anchors:
 
 Scara de culori în nouă trepte prin care comunitatea citește ratingurile, de la negru în partea de jos la mov închis în partea de sus.
 
-Nimeni nu își amintește ce înseamnă 1,845, așa că ratingurile sunt prezentate ca culori. Scara este aceeași pe care XVM a popularizat-o și fiecare site de statistici o respectă, cu benzile stabilite astfel încât mijlocul populației să fie pe galben.
+Nimeni nu își amintește ce înseamnă 1.845, așa că ratingurile sunt prezentate ca culori. Scara este aceeași pe care XVM a popularizat-o și fiecare site de statistici o respectă, cu benzile stabilite astfel încât mijlocul populației să fie pe galben.
 
 - Negru și roșu: mult sub medie
 - Portocaliu: sub medie
@@ -27,4 +27,4 @@ Nimeni nu își amintește ce înseamnă 1,845, așa că ratingurile sunt prezen
 - Albastru: bun
 - Mov și mov închis: cei mai buni câțiva procente, gama unicum
 
-Pragurile diferă în funcție de rating. Un WN8 de 2,000 și un WNX de 2,000 nu sunt de aceeași culoare, deoarece fiecare scară este calibrată în raport cu propria distribuție, motiv pentru care un rating este citat cu numele său atașat.
+Pragurile diferă în funcție de rating. Un WN8 de 2.000 și un WNX de 2.000 nu sunt de aceeași culoare, deoarece fiecare scară este calibrată în raport cu propria distribuție, motiv pentru care un rating este citat cu numele său atașat.
