@@ -80,6 +80,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      # The rule is TypeScript run by Node's own type stripping, so the job
+      # needs Node and no install.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: Source changes come with a test
         env:
           EVENT: ${{ github.event_name }}
