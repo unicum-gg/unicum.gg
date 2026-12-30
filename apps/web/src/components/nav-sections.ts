@@ -121,6 +121,12 @@ export function navSections(
           description: t("links.players-tanks.description"),
         },
         {
+          id: "players-streamers",
+          label: t("links.players-streamers.label"),
+          href: ROUTES.PLAYERS_STREAMERS(region),
+          description: t("links.players-streamers.description"),
+        },
+        {
           // The mode's name plus the board's subject, like Maneuvers below:
           // the clan half sits under Clans, and two bare "Onslaught" entries
           // would read as one listed twice.

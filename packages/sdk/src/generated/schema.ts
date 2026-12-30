@@ -339,6 +339,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/streamers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Streamers leaderboard
+         * @description Every Twitch streamer linked to an account of the region, with that account's ratings and the channel's followers. Unranked and whole, at most a couple of hundred rows: sort it however you need.
+         */
+        get: operations["get-{region}-players-streamers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/tanks": {
         parameters: {
             query?: never;
@@ -9057,6 +9077,48 @@ export interface components {
             share: number;
         };
         stars: number;
+        StreamersBoardResponse: {
+            results: components["schemas"]["StreamersBoardRow"][];
+        };
+        /** @description Streamers leaderboard row. */
+        StreamersBoardRow: {
+            account_id: number;
+            nickname: string;
+            clan_tag: string | null;
+            clan_color: string | null;
+            battles: number;
+            wn7: number | null;
+            wn8: number | null;
+            wnx: number | null;
+            /** @description Personal Rating, Wargaming's own account figure. */
+            pr: number | null;
+            /** @description World of Tanks Rating, Wargaming's own account figure. */
+            wtr: number | null;
+            /** @description WN7 over the last 30 days. Null for an account with no battle inside that window. */
+            wn7_30d: number | null;
+            /** @description WN8 over the last 30 days. Null for an account with no battle inside that window. */
+            wn8_30d: number | null;
+            /** @description WNX over the last 30 days. Null for an account with no battle inside that window. */
+            wnx_30d: number | null;
+            /** @description Battles played over the last 30 days, behind the three ratings above. */
+            battles_30d: number | null;
+            /** Format: date-time */
+            last_battle_at: Date | null;
+            /** @description The Twitch channel, as its login. */
+            twitch_login: string;
+            /** @description True when the streamer confirmed the link through Twitch, false for one we added. */
+            twitch_verified: boolean;
+            /** @description The channel's Twitch followers, read daily. Null until first read. */
+            followers: number | null;
+            is_verified?: boolean;
+            is_supporter?: boolean;
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+            onslaught_best_tier?: string | null;
+            onslaught_best_rank?: number | null;
+            onslaught_seasons?: number;
+        };
         /**
          * @description With `lang`: only count clans that declare exactly this one language.
          * @enum {string}
@@ -11602,6 +11664,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RampageMeResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-streamers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StreamersBoardResponse"];
                 };
             };
         };

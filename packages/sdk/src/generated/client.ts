@@ -740,6 +740,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   rampage(query?: QueryOf<"/{region}/players/rampage">): RequestHandle<Data<"/{region}/players/rampage">>;
   /** Search players */
   search(q: NonNullable<QueryOf<"/{region}/players/search">>["q"]): RequestHandle<Data<"/{region}/players/search">>;
+  /** Streamers leaderboard */
+  streamers(): RequestHandle<Data<"/{region}/players/streamers">>;
   /** Tanks leaderboard */
   tanks(query?: QueryOf<"/{region}/players/tanks">): RequestHandle<Data<"/{region}/players/tanks">>;
   /** Top players */
@@ -954,6 +956,14 @@ class RegionClient {
         () =>
           this.api.GET("/{region}/players/search", {
             params: { path: { region: this.region as ServedRegion }, query: { q } },
+          }),
+      );
+    ns.streamers = () =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/streamers", { region: this.region as ServedRegion }),
+        () =>
+          this.api.GET("/{region}/players/streamers", {
+            params: { path: { region: this.region as ServedRegion } },
           }),
       );
     ns.tanks = (query) =>

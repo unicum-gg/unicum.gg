@@ -161,6 +161,11 @@ const ROUTES = {
         : pathcat("/:region/players/tanks/lang/:language", { region, language });
     return strict ? `${base}/strict` : base;
   },
+  // The streamers board: every Twitch streamer linked to an account.
+  PLAYERS_STREAMERS: (region: Region) =>
+    region === Region.EU
+      ? "/players/streamers"
+      : pathcat("/:region/players/streamers", { region }),
   // Active players with no clan, the clanless board. A signed-in member of a
   // clan sees it ranked for that clan, in the browser, so the address stays
   // one static page.

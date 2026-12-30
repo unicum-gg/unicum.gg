@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streamers</accent>",
+  "intro": "{region} players who stream World of Tanks on Twitch, with their ratings and their channel’s followers. A LIVE badge marks who is on air right now.",
+  "board": "{count} streamers",
+  "coverage": {
+    "title": "Who is on this board",
+    "body": "Every Twitch channel linked to an account of this server: {count} accounts, {verified} of them confirmed by the streamer through Twitch, the rest added by us.",
+    "followers": "Followers are read from Twitch once a day. Stream on Twitch? Link your channel from your settings to appear here."
+  }
+}

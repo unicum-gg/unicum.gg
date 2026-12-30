@@ -7,6 +7,7 @@ import {
   getTwitchUsersByLogin,
   isTwitchEnabled,
 } from "./index";
+import { refreshStreamerFollowers } from "./followers";
 
 /**
  * Keeps every tracked channel's `twitch_login` pointing at the channel we meant.
@@ -252,6 +253,12 @@ export function startStreamerReconcileCron(): void {
     reportProblems(r);
     console.log(
       `[streamer-reconcile] ${r.backfilled} row(s) backfilled, ${r.renamed} renamed, ${r.normalised} normalised`,
+    );
+    // After the ids are realigned, so a renamed channel is read under the id
+    // it still has.
+    const f = await refreshStreamerFollowers();
+    console.log(
+      `[streamer-followers] ${f.read} channel(s) read${f.failed.length > 0 ? `, ${f.failed.length} failed` : ""}`,
     );
   });
 }

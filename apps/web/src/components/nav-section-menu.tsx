@@ -29,6 +29,7 @@ import {
   ScalesIcon,
   StarIcon,
   TrophyIcon,
+  TwitchLogoIcon,
   UserPlusIcon,
   UsersThreeIcon,
   VideoCameraIcon,
@@ -48,6 +49,7 @@ export const NAV_LINK_ICON: Record<string, ReactNode> = {
   // subject, one icon, whichever section a reader comes at it from.
   "players-marks": <MarksOfExcellenceIcon />,
   "players-tanks": <GarageIcon />,
+  "players-streamers": <TwitchLogoIcon />,
   "players-onslaught": <OnslaughtIcon />,
   "players-rampage": <RampageIcon />,
   // One glyph for the event on both boards, like the marks above.

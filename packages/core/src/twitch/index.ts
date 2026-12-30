@@ -1,5 +1,5 @@
 import { chunkArray } from "@unicum.gg/wargaming";
-import { env } from "@unicum.gg/shared";
+import { env, followerTotal } from "@unicum.gg/shared";
 
 /**
  * Minimal Twitch Helix client for the "top players streaming now" feature. Uses
@@ -280,6 +280,19 @@ export function getTwitchUsersById(ids: string[]): Promise<TwitchUser[]> {
  */
 export function getTwitchUsersByLogin(logins: string[]): Promise<TwitchUser[]> {
   return getTwitchUsers(UserLookup.Login, logins);
+}
+
+/**
+ * A channel's follower count. Helix serves the total to an app token and keeps
+ * the follower list for the broadcaster's own (measured 2026-12-31), so this
+ * asks for one row and reads the total. Null when the answer carries none.
+ */
+export async function getChannelFollowerTotal(
+  broadcasterId: string,
+): Promise<number | null> {
+  if (!isTwitchEnabled()) return null;
+  const params = new URLSearchParams({ broadcaster_id: broadcasterId, first: "1" });
+  return followerTotal(await helix<unknown>("/channels/followers", params));
 }
 
 /** Like {@link getStreamsByLogin} but only streams live in the WoT category. */

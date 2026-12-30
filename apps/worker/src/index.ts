@@ -104,6 +104,11 @@ async function startCrons(): Promise<void> {
   );
   startStreamerReconcileCron();
 
+  const { startStreamerLiveSampleCron } = await import(
+    "@unicum.gg/core/twitch/live-sample-cron"
+  );
+  startStreamerLiveSampleCron();
+
   const { startSupporterRoleCron } = await import(
     "@unicum.gg/core/discord/supporter-role-cron"
   );

@@ -38,6 +38,10 @@
       "label": "Most tanks players",
       "description": "Who has played the most tanks, tier by tier"
     },
+    "players-streamers": {
+      "label": "Streamers players",
+      "description": "WoT streamers on Twitch, by rating or followers"
+    },
     "players-maneuvers": {
       "label": "{maneuvers} players",
       "description": "Fame Points standings of the Stronghold event"
