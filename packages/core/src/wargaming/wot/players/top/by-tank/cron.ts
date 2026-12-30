@@ -1,5 +1,6 @@
 import { tankStatsByRegion, buildWN8Fallback, computeWN7, computeWN8, computeWNX, topPlayersByTankByRegion, RATING_METRICS, RatingMetric, RegionCapability, regionsWith } from "@unicum.gg/shared";
 import { scheduleCron } from "@unicum.gg/core/cron/scheduler";
+import { createRunReducer, type RunRow } from "./runs";
 import {
   createTierWinrateAccumulator,
   writeTierWinrate,
@@ -322,8 +323,12 @@ export async function recomputeTopPlayersByTank(
     ORDER BY s.player_id, s.tank_id, s.battles
   `;
 
-  let pending: Record<string, unknown> | null = null;
-  let pendingKey = "";
+  // Which snapshot of a run counts, and the flush that makes the slicing safe,
+  // both in `runs.ts` so they can be unit tested away from this file's database
+  // imports.
+  const runs = createRunReducer<Record<string, unknown> & RunRow>((row) =>
+    process(row),
+  );
   // Reserve a dedicated connection so the planner hints stick for the cursor.
   // Disabling seqscan AND bitmapscan forces an ordered Index Scan on the
   // (player_id, tank_id, battles) index, which already yields the ORDER BY, so
@@ -348,21 +353,10 @@ export async function recomputeTopPlayersByTank(
       await conn
         .unsafe(sliceQuery(upto != null), upto != null ? [after, upto] : [after])
         .cursor(CURSOR_BATCH, async (rows) => {
-          for (const row of rows) {
-            const key = `${row.player_id}:${row.tank_id}`;
-            if (key !== pendingKey) {
-              if (pending) process(pending);
-              pendingKey = key;
-            }
-            pending = row; // ascending battles -> last row of the run is latest
-          }
+          runs.take(rows as unknown as (Record<string, unknown> & RunRow)[]);
         });
       // The slice stopped on an account boundary, so its last run is whole.
-      if (pending) {
-        process(pending);
-        pending = null;
-        pendingKey = "";
-      }
+      runs.flush();
       if (upto == null) break;
       after = upto;
     }
