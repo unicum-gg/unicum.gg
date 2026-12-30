@@ -38,6 +38,10 @@
       "label": "Joueurs possédant le plus de chars",
       "description": "Qui a joué le plus de chars, rang par rang"
     },
+    "players-streamers": {
+      "label": "Joueurs streamers",
+      "description": "Streamers WoT sur Twitch, par notation ou par nombre d’abonnés"
+    },
     "players-maneuvers": {
       "label": "Joueurs de {maneuvers}",
       "description": "Classement des Points de renommée de l’événement Bastion"

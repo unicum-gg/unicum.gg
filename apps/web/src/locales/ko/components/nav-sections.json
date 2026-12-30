@@ -38,6 +38,10 @@
       "label": "전차가 가장 많은 플레이어들",
       "description": "단계별로 가장 많은 전차를 플레이한 플레이어는 누구인가요"
     },
+    "players-streamers": {
+      "label": "스트리머 플레이어들",
+      "description": "평점 또는 팔로워 수 기준 WoT Twitch 스트리머"
+    },
     "players-maneuvers": {
       "label": "{maneuvers} 플레이어들",
       "description": "요새 이벤트의 명예 점수 순위"

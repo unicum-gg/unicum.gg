@@ -38,6 +38,10 @@
       "label": "En çok tanka sahip oyuncular",
       "description": "Seviye seviye en çok tankı kim oynadı"
     },
+    "players-streamers": {
+      "label": "Yayıncı oyuncular",
+      "description": "Twitch’teki WoT yayıncıları, puana veya takipçilere göre"
+    },
     "players-maneuvers": {
       "label": "{maneuvers} oyuncuları",
       "description": "Tahkimat etkinliğinin Şöhret Puanları sıralamaları"

@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streameri</accent>",
+  "intro": "Jucători din {region} care transmit World of Tanks pe Twitch, cu ratingurile lor și urmăritorii canalului lor. O insignă LIVE indică cine este live chiar acum.",
+  "board": "{count} streameri",
+  "coverage": {
+    "title": "Cine se află în acest clasament",
+    "body": "Fiecare canal Twitch asociat unui cont de pe acest server: {count} conturi, dintre care {verified} confirmate de streamer prin Twitch, restul adăugate de noi.",
+    "followers": "Urmăritorii sunt citiți de pe Twitch o dată pe zi. Transmiți pe Twitch? Asociază-ți canalul din setări pentru a apărea aici."
+  }
+}

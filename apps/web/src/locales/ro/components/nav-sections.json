@@ -38,6 +38,10 @@
       "label": "Jucători cu cele mai multe tancuri",
       "description": "Cine a jucat cele mai multe tancuri, nivel cu nivel"
     },
+    "players-streamers": {
+      "label": "Jucători streameri",
+      "description": "Streameri WoT pe Twitch, după rating sau urmăritori"
+    },
     "players-maneuvers": {
       "label": "Jucători de {maneuvers}",
       "description": "Clasamente cu Puncte de faimă ale evenimentului Fortăreață"

@@ -38,6 +38,10 @@
       "label": "Igrači s najviše tenkova",
       "description": "Ko je odigrao najviše tenkova, nivo po nivo"
     },
+    "players-streamers": {
+      "label": "Igrači streameri",
+      "description": "WoT streameri na Twitchu, prema rejtingu ili broju pratilaca"
+    },
     "players-maneuvers": {
       "label": "Igrači za {maneuvers}",
       "description": "Poredak Bodova slave u događaju Utvrda"

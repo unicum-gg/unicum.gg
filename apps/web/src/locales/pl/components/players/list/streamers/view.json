@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streamerzy</accent>",
+  "intro": "Gracze z regionu {region}, którzy streamują World of Tanks na Twitchu, wraz z ich ocenami i liczbą obserwujących ich kanał. Odznaka „na żywo” oznacza, kto jest teraz na antenie.",
+  "board": "{count} streamerów",
+  "coverage": {
+    "title": "Kto znajduje się w tej tabeli",
+    "body": "Każdy kanał Twitch powiązany z kontem na tym serwerze: {count} kont, {verified} z nich zweryfikowanych przez streamera za pośrednictwem Twitch, a resztę dodano przez nas.",
+    "followers": "Liczba obserwujących jest odczytywana z Twitcha raz dziennie. Streamujesz na Twitchu? Linkuj swój kanał w ustawieniach, aby pojawić się tutaj."
+  }
+}

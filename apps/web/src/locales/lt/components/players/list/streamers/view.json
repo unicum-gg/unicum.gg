@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streameriai</accent>",
+  "intro": "{region} žaidėjai, kurie Twitch platformoje transliuoja World of Tanks, su jų reitingais ir jų kanalo sekėjais. Ženklelis „Tiesiogiai“ rodo, kas šiuo metu transliuoja.",
+  "board": "Streamerių skaičius: {count}",
+  "coverage": {
+    "title": "Kas yra šioje lentelėje",
+    "body": "Visi Twitch kanalai, susieti su šio serverio paskyromis: {count} paskyros, {verified} iš jų streamerių patvirtintos per Twitch, o likusią dalį pridėjome mes.",
+    "followers": "Sekėjai iš Twitch nuskaitomi kartą per dieną. Transliuojate Twitch? Nustatymuose susiekite savo kanalą, kad čia pasirodytumėte."
+  }
+}

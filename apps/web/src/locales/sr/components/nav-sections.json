@@ -38,6 +38,10 @@
       "label": "Igrači sa najviše тенкови",
       "description": "Ко је одиграо највише тенкови, ниво по ниво"
     },
+    "players-streamers": {
+      "label": "Igrači strimeri",
+      "description": "WoT strimeri na Twitchu, prema rejtingu ili broju pratilaca"
+    },
     "players-maneuvers": {
       "label": "Igrači za {maneuvers}",
       "description": "Пласман Poena slave у догађају Утврђење"

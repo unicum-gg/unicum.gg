@@ -38,6 +38,10 @@
       "label": "Spieler mit den meisten Panzern",
       "description": "Wer die meisten Panzer gespielt hat, Stufe für Stufe"
     },
+    "players-streamers": {
+      "label": "streamer-Spieler",
+      "description": "WoT-streamer auf Twitch, nach Wertung oder Followern"
+    },
     "players-maneuvers": {
       "label": "{maneuvers}-Spieler",
       "description": "Rangliste der Ruhmpunkte im Festungsereignis"

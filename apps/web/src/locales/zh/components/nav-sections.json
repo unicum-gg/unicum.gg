@@ -38,6 +38,10 @@
       "label": "坦克最多的玩家",
       "description": "按等级查看进行过对战的坦克数量最多的玩家"
     },
+    "players-streamers": {
+      "label": "主播玩家",
+      "description": "按评分或粉丝数查看 Twitch 上的 WoT 主播"
+    },
     "players-maneuvers": {
       "label": "{maneuvers}玩家",
       "description": "要塞活动的名望点数排名"

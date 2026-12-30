@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>striimaajat</accent>",
+  "intro": "{region} pelaajat, jotka striimaavat World of Tanksia Twitchissä, sekä heidän arvosanansa ja kanavansa seuraajat. LIVE-merkki osoittaa, kuka on parhaillaan lähetyksessä.",
+  "board": "{count} striimaajaa",
+  "coverage": {
+    "title": "Ketkä ovat tässä tulostaulukossa",
+    "body": "Kaikki Twitch-kanavat, jotka on linkitetty tämän palvelimen tileihin: {count} tiliä, joista {verified} on striimaajan Twitchin kautta vahvistamia, ja loput meidän lisäämiämme.",
+    "followers": "Seuraajat luetaan Twitchistä kerran päivässä. Striimaatko Twitchissä? Linkitä kanavasi asetuksista, jotta se näkyy täällä."
+  }
+}

@@ -38,6 +38,10 @@
       "label": "Hráči s nejvíce tanky",
       "description": "Kdo odehrál nejvíce tanků, úroveň po úrovni"
     },
+    "players-streamers": {
+      "label": "Hráči, streameři",
+      "description": "WoT streameři na Twitchi podle hodnocení nebo počtu sledujících"
+    },
     "players-maneuvers": {
       "label": "{maneuvers} hráči",
       "description": "Pořadí podle Bodů slávy v události Pevnost"

@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>主播</accent>",
+  "intro": "在 Twitch 直播 World of Tanks 的 {region} 玩家，包含他们的评分和频道的粉丝数。LIVE 徽章标记当前正在直播的主播。",
+  "board": "{count} 位主播",
+  "coverage": {
+    "title": "此榜单收录的主播",
+    "body": "此服务器中与账号关联的每个 Twitch 频道：{count} 个账号，其中 {verified} 个已由主播通过 Twitch 确认，其余由我们添加。",
+    "followers": "粉丝数每天从 Twitch 读取一次。在 Twitch 直播吗？从设置中链接你的频道，即可在此出现。"
+  }
+}

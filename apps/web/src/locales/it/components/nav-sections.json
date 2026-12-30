@@ -38,6 +38,10 @@
       "label": "Giocatori con più carri armati",
       "description": "Chi ha giocato più carri armati, livello per livello"
     },
+    "players-streamers": {
+      "label": "Giocatori streamer",
+      "description": "Streamer di WoT su Twitch, per valutazione o follower"
+    },
     "players-maneuvers": {
       "label": "Giocatori di {maneuvers}",
       "description": "Classifiche dei Punti fama dell’evento Roccaforte"

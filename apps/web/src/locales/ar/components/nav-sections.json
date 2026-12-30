@@ -38,6 +38,10 @@
       "label": "أكثر اللاعبين لعبًا بالدبابات",
       "description": "من لعب أكبر عدد من الدبابات، مستوى بعد مستوى"
     },
+    "players-streamers": {
+      "label": "ستريمرز اللاعبين",
+      "description": "ستريمرز WoT على Twitch حسب التقييم أو عدد المتابعين"
+    },
     "players-maneuvers": {
       "label": "لاعبو {maneuvers}",
       "description": "ترتيب نقاط الشهرة في حدث المعقل"

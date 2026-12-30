@@ -1,0 +1,10 @@
+{
+  "heading": "<accent>Streameři</accent> World of Tanks",
+  "intro": "Hráči z regionu {region}, kteří streamují World of Tanks na Twitchi, s jejich hodnocením a počtem sledujících na jejich kanálu. Odznak LIVE označuje, kdo je právě živě.",
+  "board": "{count} streamerů",
+  "coverage": {
+    "title": "Kdo je v tomto žebříčku",
+    "body": "Každý kanál na Twitchi propojený s účtem z tohoto serveru: {count} účtů, {verified} z nich ověřeno streamerem přes Twitch, zbytek jsme přidali my.",
+    "followers": "Sledující se z Twitchi načítají jednou denně. Streamujete na Twitchi? Propojte svůj kanál v nastavení, aby se zde zobrazil."
+  }
+}

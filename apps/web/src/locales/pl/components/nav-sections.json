@@ -38,6 +38,10 @@
       "label": "Gracze z największą liczbą czołgów",
       "description": "Kto rozegrał najwięcej czołgów, poziom po poziomie"
     },
+    "players-streamers": {
+      "label": "Streamerzy graczy",
+      "description": "Streamerzy WoT na Twitchu według oceny lub liczby obserwujących"
+    },
     "players-maneuvers": {
       "label": "Gracze {maneuvers}",
       "description": "Klasyfikacja Punktów sławy w wydarzeniu Twierdza"

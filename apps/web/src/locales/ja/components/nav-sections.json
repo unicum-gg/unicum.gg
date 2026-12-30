@@ -38,6 +38,10 @@
       "label": "最も多くの戦車を保有するプレイヤー",
       "description": "Tierごとに最も多くの戦車をプレイ済みのプレイヤー"
     },
+    "players-streamers": {
+      "label": "ストリーマープレイヤー",
+      "description": "レーティングまたはフォロワー数別のTwitchのWoTストリーマー"
+    },
     "players-maneuvers": {
       "label": "{maneuvers}のプレイヤー",
       "description": "拠点イベントの名声ポイント順位"

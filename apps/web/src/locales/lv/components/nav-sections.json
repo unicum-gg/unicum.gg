@@ -38,6 +38,10 @@
       "label": "Spēlētāji ar visvairāk tanku",
       "description": "Kas ir spēlējis visvairāk tanku, pa līmeņiem"
     },
+    "players-streamers": {
+      "label": "Spēlētāji straumētāji",
+      "description": "WoT straumētāji Twitch platformā pēc vērtējuma vai sekotāju skaita"
+    },
     "players-maneuvers": {
       "label": "{maneuvers} spēlētāji",
       "description": "Slavas punktu klasifikācija Stronghold notikumā"

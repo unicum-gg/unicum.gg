@@ -1095,7 +1095,9 @@
     "exists": "موجود",
     "newest": "الأحدث",
     "sold": "مباع",
-    "verified": "موثّق"
+    "verified": "موثّق",
+    "streamer": "ستريمر",
+    "streamers": "ستريمرز"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2194,7 +2196,9 @@
     "exists": "існуе",
     "newest": "найноўшы",
     "sold": "прададзены",
-    "verified": "правераны"
+    "verified": "правераны",
+    "streamer": "стрымер",
+    "streamers": "стрымеры"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3515,7 +3519,9 @@
     "exists": "наличен",
     "newest": "най-нов",
     "sold": "продаден",
-    "verified": "потвърден"
+    "verified": "потвърден",
+    "streamer": "стриймър",
+    "streamers": "стриймъри"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4622,7 +4628,9 @@
     "exists": "postoji",
     "newest": "najnovije",
     "sold": "prodato",
-    "verified": "provjereno"
+    "verified": "provjereno",
+    "streamer": "streamer",
+    "streamers": "streameri"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5955,7 +5963,9 @@
     "exists": "existuje",
     "newest": "nejnovější",
     "sold": "prodáno",
-    "verified": "ověřeno"
+    "verified": "ověřeno",
+    "streamer": "streamer",
+    "streamers": "streameři"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7294,7 +7304,9 @@
     "exists": "findes",
     "newest": "nyeste",
     "sold": "solgt",
-    "verified": "verificeret"
+    "verified": "verificeret",
+    "streamer": "streamer",
+    "streamers": "streamere"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8626,7 +8638,9 @@
     "exists": "vorhanden",
     "newest": "neueste",
     "sold": "verkauft",
-    "verified": "verifiziert"
+    "verified": "verifiziert",
+    "streamer": "streamer",
+    "streamers": "streamer"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9964,7 +9978,9 @@
     "exists": "υπάρχει",
     "newest": "νεότερο",
     "sold": "πουλημένο",
-    "verified": "επαληθευμένο"
+    "verified": "επαληθευμένο",
+    "streamer": "streamer",
+    "streamers": "streamers"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11283,7 +11299,9 @@
     "exists": "existe",
     "newest": "más reciente",
     "sold": "vendido",
-    "verified": "verificado"
+    "verified": "verificado",
+    "streamer": "streamer",
+    "streamers": "streamers"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12626,7 +12644,9 @@
     "exists": "olemassa",
     "newest": "uusin",
     "sold": "myyty",
-    "verified": "vahvistettu"
+    "verified": "vahvistettu",
+    "streamer": "striimaaja",
+    "streamers": "striimaajat"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13947,7 +13967,9 @@
     "exists": "existe",
     "newest": "plus récent",
     "sold": "vendu",
-    "verified": "vérifié"
+    "verified": "vérifié",
+    "streamer": "streamer",
+    "streamers": "streamers"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15047,7 +15069,9 @@
     "exists": "मौजूद",
     "newest": "नवीनतम",
     "sold": "बेचा गया",
-    "verified": "सत्यापित"
+    "verified": "सत्यापित",
+    "streamer": "स्ट्रीमर",
+    "streamers": "स्ट्रीमर्स"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16383,7 +16407,9 @@
     "exists": "postoji",
     "newest": "najnovije",
     "sold": "prodano",
-    "verified": "verificirano"
+    "verified": "verificirano",
+    "streamer": "streamer",
+    "streamers": "streameri"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17721,7 +17747,9 @@
     "exists": "létezik",
     "newest": "legújabb",
     "sold": "eladott",
-    "verified": "ellenőrzött"
+    "verified": "ellenőrzött",
+    "streamer": "streamer",
+    "streamers": "streamerek"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19055,7 +19083,9 @@
     "exists": "esiste",
     "newest": "più recenti",
     "sold": "venduto",
-    "verified": "verificato"
+    "verified": "verificato",
+    "streamer": "streamer",
+    "streamers": "streamer"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20396,7 +20426,9 @@
     "exists": "存在する",
     "newest": "最新",
     "sold": "売却済み",
-    "verified": "認証済み"
+    "verified": "認証済み",
+    "streamer": "ストリーマー",
+    "streamers": "ストリーマー"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21496,7 +21528,9 @@
     "exists": "бар",
     "newest": "ең жаңа",
     "sold": "сатылған",
-    "verified": "расталған"
+    "verified": "расталған",
+    "streamer": "стример",
+    "streamers": "стримерлер"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22841,7 +22875,9 @@
     "exists": "있음",
     "newest": "최신",
     "sold": "판매됨",
-    "verified": "인증됨"
+    "verified": "인증됨",
+    "streamer": "스트리머",
+    "streamers": "스트리머"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24182,7 +24218,9 @@
     "exists": "egzistuoja",
     "newest": "naujausias",
     "sold": "parduotas",
-    "verified": "patvirtintas"
+    "verified": "patvirtintas",
+    "streamer": "streameris",
+    "streamers": "streameriai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25510,7 +25548,9 @@
     "exists": "ir",
     "newest": "jaunākais",
     "sold": "pārdots",
-    "verified": "verificēts"
+    "verified": "verificēts",
+    "streamer": "straumētājs",
+    "streamers": "straumētāji"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26853,7 +26893,9 @@
     "exists": "bestaat",
     "newest": "nieuwste",
     "sold": "verkocht",
-    "verified": "geverifieerd"
+    "verified": "geverifieerd",
+    "streamer": "streamer",
+    "streamers": "streamers"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28187,7 +28229,9 @@
     "exists": "finnes",
     "newest": "nyeste",
     "sold": "solgt",
-    "verified": "verifisert"
+    "verified": "verifisert",
+    "streamer": "streamer",
+    "streamers": "streamere"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29518,7 +29562,9 @@
     "exists": "istnieje",
     "newest": "najnowszy",
     "sold": "sprzedany",
-    "verified": "zweryfikowany"
+    "verified": "zweryfikowany",
+    "streamer": "streamer",
+    "streamers": "streamerzy"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30842,7 +30888,9 @@
     "exists": "existe",
     "newest": "mais recente",
     "sold": "vendido",
-    "verified": "verificado"
+    "verified": "verificado",
+    "streamer": "streamer",
+    "streamers": "streamers"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32167,7 +32215,9 @@
     "exists": "existent",
     "newest": "cele mai noi",
     "sold": "vândut",
-    "verified": "verificat"
+    "verified": "verificat",
+    "streamer": "streamer",
+    "streamers": "streameri"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33480,7 +33530,9 @@
     "exists": "существует",
     "newest": "новейший",
     "sold": "проданный",
-    "verified": "подтверждённый"
+    "verified": "подтверждённый",
+    "streamer": "стример",
+    "streamers": "стримеры"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34583,7 +34635,9 @@
     "exists": "obstaja",
     "newest": "najnovejše",
     "sold": "prodano",
-    "verified": "preverjeno"
+    "verified": "preverjeno",
+    "streamer": "streamer",
+    "streamers": "streamerji"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35921,7 +35975,9 @@
     "exists": "postoji",
     "newest": "najnoviji",
     "sold": "prodat",
-    "verified": "verifikovan"
+    "verified": "verifikovan",
+    "streamer": "strimer",
+    "streamers": "strimeri"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37265,7 +37321,9 @@
     "exists": "finns",
     "newest": "nyast",
     "sold": "såld",
-    "verified": "verifierad"
+    "verified": "verifierad",
+    "streamer": "streamer",
+    "streamers": "streamers"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38604,7 +38662,9 @@
     "exists": "มีอยู่",
     "newest": "ล่าสุด",
     "sold": "ขายแล้ว",
-    "verified": "ยืนยันแล้ว"
+    "verified": "ยืนยันแล้ว",
+    "streamer": "สตรีมเมอร์",
+    "streamers": "สตรีมเมอร์"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39705,7 +39765,9 @@
     "exists": "mayroon",
     "newest": "pinakabago",
     "sold": "naibenta",
-    "verified": "na-verify"
+    "verified": "na-verify",
+    "streamer": "streamer",
+    "streamers": "mga streamer"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41041,7 +41103,9 @@
     "exists": "mevcut",
     "newest": "en yeni",
     "sold": "satıldı",
-    "verified": "doğrulanmış"
+    "verified": "doğrulanmış",
+    "streamer": "yayıncı",
+    "streamers": "yayıncılar"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42369,7 +42433,9 @@
     "exists": "існує",
     "newest": "найновіші",
     "sold": "продані",
-    "verified": "підтверджені"
+    "verified": "підтверджені",
+    "streamer": "стример",
+    "streamers": "стримери"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43686,7 +43752,9 @@
     "exists": "tồn tại",
     "newest": "mới nhất",
     "sold": "đã bán",
-    "verified": "đã xác minh"
+    "verified": "đã xác minh",
+    "streamer": "streamer",
+    "streamers": "các streamer"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45025,6 +45093,8 @@
     "exists": "存在",
     "newest": "最新",
     "sold": "已售出",
-    "verified": "已验证"
+    "verified": "已验证",
+    "streamer": "主播",
+    "streamers": "主播"
   }
 }

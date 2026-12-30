@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streamere</accent>",
+  "intro": "{region}-spillere som strømmer World of Tanks på Twitch, med vurderingene sine og følgerne på kanalen sin. Et direkte-merke viser hvem som er direkte akkurat nå.",
+  "board": "{count} streamere",
+  "coverage": {
+    "title": "Hvem er på denne tavlen",
+    "body": "Alle Twitch-kanaler som er koblet til en konto på denne serveren: {count} kontoer, {verified} av dem bekreftet av streameren via Twitch, resten lagt til av oss.",
+    "followers": "Følgere leses fra Twitch én gang om dagen. Strømmer du på Twitch? Lenk kanalen din fra innstillingene dine for å vises her."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>straumētāji</accent>",
+  "intro": "{region} spēlētāji, kuri straumē World of Tanks Twitch platformā, ar viņu vērtējumiem un kanāla sekotājiem. LIVE nozīmīte parāda, kurš pašlaik ir tiešraidē.",
+  "board": "{count} straumētāji",
+  "coverage": {
+    "title": "Kas ir šajā tabulā",
+    "body": "Katrs Twitch kanāls, kas saistīts ar šī servera kontu: {count} konti, no tiem {verified} ir straumētāja apstiprināti, izmantojot Twitch, bet pārējos pievienojām mēs.",
+    "followers": "Sekotāji tiek nolasīti no Twitch reizi dienā. Straumē Twitch? Saistiet savu kanālu iestatījumos, lai tas parādītos šeit."
+  }
+}

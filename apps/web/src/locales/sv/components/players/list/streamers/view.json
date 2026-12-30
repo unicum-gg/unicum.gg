@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streamers</accent>",
+  "intro": "{region}-spelare som streamar World of Tanks på Twitch, med deras betyg och kanalens följare. Ett live-märke visar vem som är live just nu.",
+  "board": "{count} streamers",
+  "coverage": {
+    "title": "Vilka finns på den här topplistan",
+    "body": "Varje Twitch-kanal som är länkad till ett konto på den här servern: {count} konton, {verified} av dem bekräftade av streamern via Twitch, resten tillagda av oss.",
+    "followers": "Följare läses från Twitch en gång om dagen. Streamar du på Twitch? Länka din kanal via dina inställningar för att visas här."
+  }
+}

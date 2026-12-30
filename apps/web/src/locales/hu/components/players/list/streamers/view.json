@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streamerek</accent>",
+  "intro": "{region} játékosai, akik a World of Tanks játékról közvetítenek a Twitch-en, értékeléseikkel és csatornájuk követőivel. Az élő jelvény jelzi, ki közvetít éppen.",
+  "board": "{count} streamerek",
+  "coverage": {
+    "title": "Kik szerepelnek ezen a ranglistán",
+    "body": "A szerveren lévő fiókokhoz összekapcsolt minden Twitch-csatorna: {count} fiók, közülük {verified} a streamer által a Twitch-en keresztül ellenőrzött, a többit mi adtuk hozzá.",
+    "followers": "A követők számát naponta egyszer olvassuk ki a Twitch-ről. Közvetítesz a Twitch-en? A beállításokban add meg a csatornád hivatkozását, hogy megjelenj itt."
+  }
+}

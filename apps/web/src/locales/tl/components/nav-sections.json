@@ -38,6 +38,10 @@
       "label": "Mga manlalaro na may pinakamaraming mga tangke",
       "description": "Sino ang nakapaglaro ng pinakamaraming mga tangke, bawat tier"
     },
+    "players-streamers": {
+      "label": "Mga manlalarong streamer",
+      "description": "Mga streamer ng World of Tanks sa Twitch ayon sa rating o mga tagasubaybay"
+    },
     "players-maneuvers": {
       "label": "Mga manlalaro ng {maneuvers}",
       "description": "Mga ranggo ng Mga puntos ng katanyagan sa kaganapang Stronghold"

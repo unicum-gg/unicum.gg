@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>strimeri</accent>",
+  "intro": "Igrači iz региона {region} koji strimuju World of Tanks na Twitchu, sa svojim rejtinzima i pratiocima kanala. Značka уживо označava ko je trenutno na programu.",
+  "board": "{count} strimera",
+  "coverage": {
+    "title": "Ko je na ovoj tabli",
+    "body": "Svaki Twitch kanal povezan sa nalogom sa ovog сервера: {count} naloga, od kojih je strimer putem Twitcha verifikovao {verified}, a ostale smo dodali mi.",
+    "followers": "Broj pratilaca očitava se sa Twitcha jednom dnevno. Strimuješ na Twitchu? Poveži svoj kanal iz podešavanja da bi se ovde pojavio."
+  }
+}

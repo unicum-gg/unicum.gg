@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streamerji</accent>",
+  "intro": "Igralci iz {region}, ki prenašajo World of Tanks na Twitchu, z njihovimi hodnotenji in številom sledilcev njihovih kanalov. Značka NAŽIVO označuje, kdo je trenutno naživo.",
+  "board": "{count} streamerjev",
+  "coverage": {
+    "title": "Kdo je na tej lestvici",
+    "body": "Vsak kanal Twitch, povezan z računom na tem strežniku: {count} računov, {verified} jih je streamer potrdil prek Twitcha, preostale smo dodali mi.",
+    "followers": "Sledilci se s Twitcha preberejo enkrat na dan. Prenosite na Twitchu? Povežite svoj kanal v nastavitvah, da se pojavite tukaj."
+  }
+}

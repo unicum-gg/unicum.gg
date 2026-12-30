@@ -1,0 +1,10 @@
+{
+  "heading": "Các <accent>streamer</accent> World of Tanks",
+  "intro": "Người chơi {region} phát trực tiếp World of Tanks trên Twitch, với các chỉ số đánh giá và số người theo dõi kênh của họ. Huy hiệu TRỰC TIẾP đánh dấu những ai đang phát trực tiếp.",
+  "board": "{count} streamer",
+  "coverage": {
+    "title": "Ai có mặt trên bảng xếp hạng này",
+    "body": "Mọi kênh Twitch được liên kết với một tài khoản trên máy chủ này: {count} tài khoản, {verified} trong số đó đã được streamer xác nhận thông qua Twitch, phần còn lại do chúng tôi thêm vào.",
+    "followers": "Số người theo dõi được đọc từ Twitch mỗi ngày một lần. Bạn phát trực tiếp trên Twitch? Hãy liên kết kênh của bạn từ phần cài đặt để xuất hiện tại đây."
+  }
+}

@@ -38,6 +38,10 @@
       "label": "Spelare med flest vagnar",
       "description": "Vem har spelat flest vagnar, nivå för nivå"
     },
+    "players-streamers": {
+      "label": "Spelarstreamers",
+      "description": "WoT-streamers på Twitch, efter betyg eller följare"
+    },
     "players-maneuvers": {
       "label": "{maneuvers}-spelare",
       "description": "Ärepoängsställningar för evenemanget Befästning"

@@ -38,6 +38,10 @@
       "label": "Spillere med flest stridsvogner",
       "description": "Hvem har spilt med flest stridsvogner, nivå for nivå"
     },
+    "players-streamers": {
+      "label": "Spillerstreamere",
+      "description": "WoT-streamere på Twitch, etter vurdering eller følgere"
+    },
     "players-maneuvers": {
       "label": "Spillere i {maneuvers}",
       "description": "Rangering for Berømmelsespoeng i Festning-hendelsen"

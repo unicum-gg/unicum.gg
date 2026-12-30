@@ -38,6 +38,10 @@
       "label": "A legtöbb tankkal rendelkező játékosok",
       "description": "Kik játszottak a legtöbb tankkal, szintenként"
     },
+    "players-streamers": {
+      "label": "Játékos streamerek",
+      "description": "WoT streamerek a Twitch-en, értékelés vagy követők szerint"
+    },
     "players-maneuvers": {
       "label": "{maneuvers} játékos",
       "description": "Az Erődítmény eseményének Dicsőségpontok szerinti ranglistája"

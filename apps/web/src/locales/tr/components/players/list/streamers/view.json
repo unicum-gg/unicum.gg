@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>yayıncıları</accent>",
+  "intro": "World of Tanks’i Twitch’te akış yapan {region} oyuncuları, puanları ve kanallarının takipçileriyle birlikte. LIVE rozeti şu anda yayında olanları gösterir.",
+  "board": "{count} yayıncı",
+  "coverage": {
+    "title": "Bu tabloda kimler var",
+    "body": "Bu sunucudaki bir hesaba bağlantılı her Twitch kanalı: {count} hesap, bunların {verified} tanesi yayıncı tarafından Twitch üzerinden doğrulanmış, geri kalanı bizim tarafımızdan eklendi.",
+    "followers": "Takipçi sayıları Twitch’ten günde bir kez okunur. Twitch’te akış yapıyor musun? Burada görünmek için ayarlardan kanalını bağla."
+  }
+}

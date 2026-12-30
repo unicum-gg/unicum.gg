@@ -1,0 +1,7 @@
+{
+  "channel": "Kanal",
+  "followers": "Follower",
+  "verified": "Vom streamer über Twitch bestätigt",
+  "empty": "Noch kein streamer auf diesem Server.",
+  "no-match": "Kein streamer entspricht dem aktuellen Filter."
+}

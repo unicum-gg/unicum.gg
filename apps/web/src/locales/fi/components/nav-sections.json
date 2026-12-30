@@ -38,6 +38,10 @@
       "label": "Pelaajat, joilla on eniten panssarivaunuja",
       "description": "Kuka on pelannut eniten panssarivaunuja tasoittain"
     },
+    "players-streamers": {
+      "label": "Striimaajat",
+      "description": "WoT-striimaajat Twitchissä arvosanan tai seuraajien mukaan"
+    },
     "players-maneuvers": {
       "label": "Pelaajat tilassa {maneuvers}",
       "description": "Linnoitus-tapahtuman Mainepisteiden sijoitukset"

@@ -38,6 +38,10 @@
       "label": "Jogadores com mais tanques",
       "description": "Quem jogou mais tanques, nível por nível"
     },
+    "players-streamers": {
+      "label": "Jogadores streamers",
+      "description": "Streamers de WoT na Twitch, por classificação ou seguidores"
+    },
     "players-maneuvers": {
       "label": "Jogadores de {maneuvers}",
       "description": "Classificação de Pontos de fama do evento Fortaleza"

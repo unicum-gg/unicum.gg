@@ -38,6 +38,10 @@
       "label": "सबसे अधिक टैंक वाले खिलाड़ी",
       "description": "टियर के अनुसार सबसे अधिक टैंक किसने खेले हैं"
     },
+    "players-streamers": {
+      "label": "स्ट्रीमर खिलाड़ी",
+      "description": "रेटिंग या फ़ॉलोअर्स के अनुसार Twitch पर WoT स्ट्रीमर्स"
+    },
     "players-maneuvers": {
       "label": "{maneuvers} के खिलाड़ी",
       "description": "गढ़ इवेंट की प्रसिद्धि अंक रैंकिंग"

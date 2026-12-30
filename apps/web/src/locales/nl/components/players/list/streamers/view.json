@@ -1,0 +1,10 @@
+{
+  "heading": "World of Tanks <accent>streamers</accent>",
+  "intro": "Spelers uit {region} die World of Tanks streamen op Twitch, met hun beoordelingen en het aantal volgers van hun kanaal. Een LIVE-badge markeert wie er nu live is.",
+  "board": "{count} streamers",
+  "coverage": {
+    "title": "Wie staat er in dit klassement",
+    "body": "Elk Twitch-kanaal dat aan een account op deze server is gekoppeld: {count} accounts, waarvan {verified} door de streamer via Twitch zijn bevestigd, de rest is door ons toegevoegd.",
+    "followers": "Het aantal volgers wordt eenmaal per dag van Twitch gelezen. Stream je op Twitch? Koppel je kanaal via je instellingen om hier te verschijnen."
+  }
+}

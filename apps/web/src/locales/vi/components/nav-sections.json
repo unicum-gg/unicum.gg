@@ -38,6 +38,10 @@
       "label": "Người chơi có nhiều xe tăng nhất",
       "description": "Ai đã chơi nhiều xe tăng nhất, theo từng cấp"
     },
+    "players-streamers": {
+      "label": "Streamer người chơi",
+      "description": "Các streamer WoT trên Twitch, theo chỉ số đánh giá hoặc số người theo dõi"
+    },
     "players-maneuvers": {
       "label": "Người chơi {maneuvers}",
       "description": "Bảng xếp hạng Điểm Danh tiếng của sự kiện Pháo đài"

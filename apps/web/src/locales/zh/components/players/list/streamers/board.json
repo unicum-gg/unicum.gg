@@ -1,0 +1,7 @@
+{
+  "channel": "频道",
+  "followers": "粉丝数",
+  "verified": "已由主播通过 Twitch 确认",
+  "empty": "此服务器暂无主播。",
+  "no-match": "当前筛选条件下没有匹配的主播。"
+}

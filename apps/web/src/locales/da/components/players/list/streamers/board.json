@@ -1,0 +1,7 @@
+{
+  "channel": "Kanal",
+  "followers": "Følgere",
+  "verified": "Bekræftet af streameren via Twitch",
+  "empty": "Ingen streamere på denne server endnu.",
+  "no-match": "Ingen streamere matcher det nuværende filter."
+}

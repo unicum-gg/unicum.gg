@@ -38,6 +38,10 @@
       "label": "Spelers met de meeste tanks",
       "description": "Wie heeft de meeste tanks gespeeld, per niveau"
     },
+    "players-streamers": {
+      "label": "Speler-streamers",
+      "description": "WoT-streamers op Twitch, op beoordeling of aantal volgers"
+    },
     "players-maneuvers": {
       "label": "Spelers van {maneuvers}",
       "description": "Klassementen op basis van Roempunten van het Bolwerk-evenement"

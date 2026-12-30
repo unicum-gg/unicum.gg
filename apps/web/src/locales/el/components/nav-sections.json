@@ -38,6 +38,10 @@
       "label": "Παίκτες με τα περισσότερα άρματα",
       "description": "Ποιοι έχουν παίξει τα περισσότερα άρματα, επίπεδο προς επίπεδο"
     },
+    "players-streamers": {
+      "label": "Παίκτες streamers",
+      "description": "Streamers του WoT στο Twitch, κατά βαθμολογία ή ακολούθους"
+    },
     "players-maneuvers": {
       "label": "Παίκτες της {maneuvers}",
       "description": "Κατάταξη Πόντων Φήμης στην εκδήλωση Οχυρώσεις"

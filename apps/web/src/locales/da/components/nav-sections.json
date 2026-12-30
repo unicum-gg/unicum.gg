@@ -38,6 +38,10 @@
       "label": "Spillere med flest kampvogne",
       "description": "Hvem har spillet flest kampvogne, niveau for niveau"
     },
+    "players-streamers": {
+      "label": "Spillerstreamere",
+      "description": "WoT-streamere på Twitch efter vurdering eller følgere"
+    },
     "players-maneuvers": {
       "label": "{maneuvers}-spillere",
       "description": "Placeringer i Berømmelsespoint for Højborg-begivenheden"

@@ -1,0 +1,10 @@
+{
+  "heading": "Mga <accent>streamer</accent> ng World of Tanks",
+  "intro": "Mga manlalaro sa {region} na nag-i-stream ng World of Tanks sa Twitch, kasama ang kanilang mga rating at mga tagasubaybay ng kanilang channel. Ipinapakita ng insignia na LIVE kung sino ang live ngayon.",
+  "board": "{count} mga streamer",
+  "coverage": {
+    "title": "Sino ang nasa talahanayan ng ranggo na ito",
+    "body": "Bawat Twitch channel na naka-link sa account sa server na ito: {count} mga account, {verified} sa mga ito ang na-verify ng streamer sa pamamagitan ng Twitch, at ang iba pa ay idinagdag namin.",
+    "followers": "Binabasa ang mga tagasubaybay mula sa Twitch isang beses bawat araw. Nag-i-stream ka ba sa Twitch? I-link ang iyong channel mula sa mga setting mo para lumitaw dito."
+  }
+}

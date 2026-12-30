@@ -38,6 +38,10 @@
       "label": "Žaidėjai, turintys daugiausia tankų",
       "description": "Kas žaidė daugiausia tankų, pagal lygį"
     },
+    "players-streamers": {
+      "label": "Žaidėjai streameriai",
+      "description": "WoT streameriai Twitch platformoje pagal reitingą arba sekėjų skaičių"
+    },
     "players-maneuvers": {
       "label": "{maneuvers} žaidėjai",
       "description": "Tvirtovės įvykio Šlovės taškų įskaita"
