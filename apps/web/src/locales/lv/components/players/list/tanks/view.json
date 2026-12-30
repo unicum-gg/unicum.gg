@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Visvairāk <accent>spēlēto tanku</accent>",
+    "language": "Visvairāk <accent>spēlēto tanku</accent> starp {players}"
+  },
+  "intro": {
+    "all": "{region} spēlētāji, kuri ir spēlējuši visvairāk tanku, sadalīti pa līmeņiem, minimums {battles} kaujas.",
+    "language": "{region} spēlētāji, kuru secināto klana vēstures valodu kopa ietver {language} un kuri ir spēlējuši visvairāk tanku.",
+    "strict": "{region} spēlētāji, kuru secinātā klana vēstures valoda ir tikai {language} un kuri ir spēlējuši visvairāk tanku."
+  },
+  "board": {
+    "all": "Labākie {count} spēlētāji pēc spēlēto tanku skaita",
+    "language": "Labākie {count} {players} pēc spēlēto tanku skaita",
+    "strict": "Labākie {count} {players} (stingri) pēc spēlēto tanku skaita"
+  },
+  "coverage": {
+    "title": "Ko aptver šī tabula",
+    "body": "Tanks tiek skaitīts vienu reizi, kad konts tajā ir aizvadījis kauju, ko Wargaming publicē par jebkuru spēlētāju, tāpēc arī kopš tā laika pārdots tanks tiek skaitīts. Šī tabula ranžē {ranked} kontus, kuru tankus esam lasījuši, no {tracked} kontiem, kas sasniedz kauju minimumu.",
+    "garage": "To, ko konts tur šodien, tostarp tankus, kuros nekad nav spēlēts, var nolasīt tikai no verificēta angāra. Tiem ir verificēts angārs {verified} spēlētājiem, kuri ir pieteikušies ar Wargaming vai izmanto unicum.gg mod. Ja tas pastāv, tas ir parādīts Angāra kolonnā.",
+    "freshness": "Jaunākā lasīšana aiz šiem skaitiem ir no {newest}, vecākā no {oldest}. Novietojiet kursoru virs skaita, lai redzētu, kad tas tika nolasīts."
+  }
+}

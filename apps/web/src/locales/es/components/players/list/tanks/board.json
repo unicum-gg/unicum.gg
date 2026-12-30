@@ -1,0 +1,11 @@
+{
+  "tier": "Nivel {tier}",
+  "played": "Tanques",
+  "played-hint": "Tanques en los que esta cuenta ha jugado al menos una batalla, incluidos los vendidos: lo que Wargaming publica sobre cualquier cuenta.",
+  "garage": "Garaje",
+  "garage-hint": "Tanques que la cuenta tiene hoy, incluidos los que nunca se han jugado, leídos de su garaje verificado. Solo para jugadores que han iniciado sesión con Wargaming o ejecutan el mod de unicum.gg.",
+  "garage-at": "Garaje verificado {when}",
+  "empty": "Todavía no hay ningún jugador en esta clasificación.",
+  "no-match": "Ningún jugador coincide con el filtro actual.",
+  "read-at": "Tanques leídos {when}"
+}

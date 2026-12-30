@@ -31,7 +31,12 @@
       "description": "Evaluat de jucătorii trimiși acolo"
     },
     "players-marks": {
+      "label": "Cele mai multe {marks}",
       "description": "Cine deține cele mai multe tunuri cu trei semne"
+    },
+    "players-tanks": {
+      "label": "Cele mai multe tancuri",
+      "description": "Cine a jucat cele mai multe tancuri, nivel cu nivel"
     },
     "players-maneuvers": {
       "label": "Jucători de {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Lupte și reluări partajate de jucători"
     },
     "players-rampage": {
+      "label": "Jucători de {rampage}",
       "description": "Cine s-a clasat cel mai sus în Exterminare."
     },
     "players-clanless": {

@@ -31,7 +31,12 @@
       "description": "そこへ送られたプレイヤーによる評価"
     },
     "players-marks": {
+      "label": "最も多くの{marks}",
       "description": "3マークの砲を最も多く保有しているプレイヤー"
+    },
+    "players-tanks": {
+      "label": "最も多くの戦車",
+      "description": "Tierごとに最も多くの戦車をプレイ済みのプレイヤー"
     },
     "players-maneuvers": {
       "label": "{maneuvers}のプレイヤー",
@@ -99,6 +104,7 @@
       "description": "プレイヤーが共有した戦闘とリプレイ"
     },
     "players-rampage": {
+      "label": "{rampage}プレイヤー",
       "description": "乱戦で最も高い順位のプレイヤー。"
     },
     "players-clanless": {

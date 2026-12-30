@@ -1,0 +1,11 @@
+{
+  "tier": "Nivo {tier}",
+  "played": "Oklopna vozila",
+  "played-hint": "Tenkovi u kojima je ovaj račun odigrao najmanje jednu bitku, uključujući prodate tenkove: ono što Wargaming objavljuje o svakom računu.",
+  "garage": "Garaža",
+  "garage-hint": "Tenkovi koje račun danas drži, uključujući one u kojima nikad nije odigrana bitka, pročitani iz njegove provjerene garaže. Samo za igrače koji su se prijavili putem Wargaminga ili koriste mod unicum.gg.",
+  "garage-at": "Garaža provjerena {when}",
+  "empty": "Na ovoj rang-listi još nema igrača.",
+  "no-match": "Nijedan igrač ne odgovara trenutnom filteru.",
+  "read-at": "Tenkovi pročitani {when}"
+}

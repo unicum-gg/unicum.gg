@@ -1,0 +1,6 @@
+{
+  "title": "Mais tanques jogados no World of Tanks ({region})",
+  "description": "Classificação de {name} na {region} dos jogadores que jogaram mais tanques, discriminados por nível e filtráveis pelo idioma inferido do histórico do clã.",
+  "og-title": "Mais tanques jogados",
+  "og-subtitle": "Classificação da {region}"
+}

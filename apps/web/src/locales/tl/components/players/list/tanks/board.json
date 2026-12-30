@@ -1,0 +1,11 @@
+{
+  "tier": "Antas {tier}",
+  "played": "MMga tangke",
+  "played-hint": "Mga tangke kung saan nakapaglaro ang account ng kahit isang labanan, kasama ang mga naibenta: ito ang pino-publish ng Wargaming tungkol sa anumang account.",
+  "garage": "Garahe",
+  "garage-hint": "Mga tangke na hawak ng account ngayon, kasama ang mga hindi kailanman nilaro, na binasa mula sa na-verify nitong garahe. Para lamang ito sa mga manlalarong nag-sign in gamit ang Wargaming o nagpapatakbo ng mod ng unicum.gg.",
+  "garage-at": "Na-verify ang garahe {when}",
+  "empty": "Wala pang manlalaro sa talahanayan ng ranggo na ito.",
+  "no-match": "Walang manlalarong tumutugma sa kasalukuyang salaan.",
+  "read-at": "Mga tangkeng binasa {when}"
+}

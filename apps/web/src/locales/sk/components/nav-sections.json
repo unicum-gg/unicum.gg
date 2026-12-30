@@ -31,7 +31,12 @@
       "description": "Hodnotené hráčmi, ktorí tam boli poslano"
     },
     "players-marks": {
+      "label": "Najviac {marks}",
       "description": "Kto drží najviac topov s tromi značkami"
+    },
+    "players-tanks": {
+      "label": "Najviac tanky",
+      "description": "Kto odohral najviac tanky, úroveň po úrovni"
     },
     "players-maneuvers": {
       "label": "Igralci {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Bitky a záznamy zdieľané hráčmi"
     },
     "players-rampage": {
+      "label": "Hráči {rampage}",
       "description": "Ktorí hráči boli najvyššie hodnotení v režime Rampage."
     },
     "players-clanless": {

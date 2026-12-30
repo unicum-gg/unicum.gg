@@ -1,0 +1,6 @@
+{
+  "title": "Più carri armati giocati: {players} (rigoroso) ({region})",
+  "description": "Classifica {region} di {name} dei giocatori la cui lingua dedotta dalla cronologia del clan è esclusivamente {language}, che hanno giocato più carri armati.",
+  "og-title": "Più carri armati giocati tra {players} (rigoroso)",
+  "og-subtitle": "Classifica {region}"
+}

@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Eniten <accent>pelattuja panssarivaunuja</accent>",
+    "language": "Eniten <accent>pelattuja panssarivaunuja</accent> {players} joukossa"
+  },
+  "intro": {
+    "all": "Alueen {region} pelaajat, jotka ovat pelanneet eniten panssarivaunuja tasoittain, vähintään {battles} taistelua.",
+    "language": "Alueen {region} pelaajat, joiden päätelty klaanihistorian kielijoukko sisältää kielen {language} ja jotka ovat pelanneet eniten panssarivaunuja.",
+    "strict": "Alueen {region} pelaajat, joiden päätelty klaanihistorian kieli on yksinomaan {language} ja jotka ovat pelanneet eniten panssarivaunuja."
+  },
+  "board": {
+    "all": "Pelattujen panssarivaunujen perusteella parhaat {count} pelaajaa",
+    "language": "{players} joukosta pelattujen panssarivaunujen perusteella parhaat {count} pelaajaa",
+    "strict": "{players} joukosta pelattujen panssarivaunujen perusteella parhaat {count} pelaajaa (tiukka)"
+  },
+  "coverage": {
+    "title": "Mitä tämä tulostaulukko kattaa",
+    "body": "Panssarivaunu lasketaan, kun tili on pelannut sillä taistelun, mikä on se, mitä Wargaming julkaisee mistä tahansa pelaajasta, joten sittemmin myyty panssarivaunu lasketaan edelleen. Tämä tulostaulukko sijoittaa {ranked} tiliä, joiden panssarivaunut olemme lukeneet, kaikista {tracked} tilistä, jotka ylittävät taistelujen vähimmäismäärän.",
+    "garage": "Se, mitä tili pitää nykyään hallussaan, myös ei koskaan pelatut panssarivaunut, voidaan lukea vain vahvistetusta tallista: {verified} pelaajalla on sellainen, kun he kirjautuvat sisään Wargamingilla tai käyttävät unicum.gg-modia. Kun se on olemassa, se näytetään Talli-sarakkeessa.",
+    "freshness": "Näiden määrien uusin lukeminen on ajalta {newest}, vanhin ajalta {oldest}. Vie hiiri määrän päälle nähdäksesi, milloin se luettiin."
+  }
+}

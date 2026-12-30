@@ -31,7 +31,12 @@
       "description": "Bedømt af spillerne, der bliver sendt dertil"
     },
     "players-marks": {
+      "label": "Flest {marks}",
       "description": "Hvem har flest kanoner med tre mærker"
+    },
+    "players-tanks": {
+      "label": "Flest kampvogne",
+      "description": "Hvem har spillet flest kampvogne, niveau for niveau"
     },
     "players-maneuvers": {
       "label": "{maneuvers}-spillere",
@@ -99,6 +104,7 @@
       "description": "Kampe og replays delt af spillere"
     },
     "players-rampage": {
+      "label": "{rampage}-spillere",
       "description": "Hvem der blev rangeret højest i Raseri."
     },
     "players-clanless": {

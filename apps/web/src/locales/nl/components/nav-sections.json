@@ -31,7 +31,12 @@
       "description": "Beoordeeld door de spelers die erheen worden verzonden"
     },
     "players-marks": {
+      "label": "Meeste {marks}",
       "description": "Wie de meeste kanonnen met drie markeringen in bezit heeft"
+    },
+    "players-tanks": {
+      "label": "Meeste tanks",
+      "description": "Wie heeft de meeste tanks gespeeld, per niveau"
     },
     "players-maneuvers": {
       "label": "Spelers van {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Gevechten en herhalingen gedeeld door spelers"
     },
     "players-rampage": {
+      "label": "Spelers van {rampage}",
       "description": "Wie het hoogst gerangschikt is in Razernij."
     },
     "players-clanless": {

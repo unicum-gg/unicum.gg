@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks 中进行过对战的坦克数量最多（{region}）",
+  "description": "{name} {region} 玩家进行过对战的坦克数量排行榜，按等级细分，并可按推断的军团历史语言筛选。",
+  "og-title": "进行过对战的坦克数量最多",
+  "og-subtitle": "{region}排行榜"
+}

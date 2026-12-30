@@ -1,0 +1,6 @@
+{
+  "title": "Cele mai multe tancuri jucate: {players} ({region})",
+  "description": "Clasamentul {name} din {region} al jucătorilor vorbitori de {language} care au jucat cele mai multe tancuri, împărțit pe niveluri.",
+  "og-title": "Cele mai multe tancuri jucate printre {players}",
+  "og-subtitle": "Clasament din {region}"
+}

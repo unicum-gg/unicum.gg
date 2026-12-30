@@ -1,0 +1,6 @@
+{
+  "title": "Najwięcej rozegranych czołgów: {players} ({region})",
+  "description": "Ranking {name} dla {region} graczy mówiących w języku {language}, którzy rozegrali najwięcej czołgów, według poziomu.",
+  "og-title": "Najwięcej rozegranych czołgów wśród {players}",
+  "og-subtitle": "Ranking dla {region}"
+}

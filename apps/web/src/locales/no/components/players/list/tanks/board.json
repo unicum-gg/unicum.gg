@@ -1,0 +1,11 @@
+{
+  "tier": "Nivå {tier}",
+  "played": "Kjøretøy",
+  "played-hint": "Stridsvogner denne kontoen har spilt minst én kamp med, inkludert solgte, basert på det Wargaming publiserer om enhver konto.",
+  "garage": "Garasje",
+  "garage-hint": "Stridsvogner kontoen har i dag, inkludert de som aldri er spilt med, lest fra den verifiserte garasjen. Gjelder bare spillere som har logget inn med Wargaming eller kjører unicum.gg-modden.",
+  "garage-at": "Garasje verifisert {when}",
+  "empty": "Ingen spillere på denne tavlen ennå.",
+  "no-match": "Ingen spillere samsvarer med det nåværende filteret.",
+  "read-at": "Stridsvogner lest {when}"
+}

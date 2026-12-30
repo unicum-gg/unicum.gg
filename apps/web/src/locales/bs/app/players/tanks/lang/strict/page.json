@@ -1,0 +1,6 @@
+{
+  "title": "Najviše odigranih tenkova: {players} (strogo) ({region})",
+  "description": "{name} ljestvica igrača iz regije {region} čiji jezik zaključен iz historije klana isključivo jeste {language}, a koji su odigrali najviše tenkova.",
+  "og-title": "Najviše odigranih tenkova među {players} (strogo)",
+  "og-subtitle": "Ljestvica regije {region}"
+}

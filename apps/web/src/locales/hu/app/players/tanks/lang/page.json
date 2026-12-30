@@ -1,0 +1,6 @@
+{
+  "title": "A legtöbbet játszott tankok: {players} ({region})",
+  "description": "{name} {region} ranglistája a {language} nyelvű játékosokról, akik a legtöbb tankkal játszottak, szintenként bontva.",
+  "og-title": "A legtöbbet játszott tankok {players} között",
+  "og-subtitle": "{region} ranglista"
+}

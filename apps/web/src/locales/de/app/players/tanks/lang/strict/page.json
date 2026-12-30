@@ -1,0 +1,6 @@
+{
+  "title": "Meiste gespielte Panzer: {players} (streng) ({region})",
+  "description": "{name}-Rangliste für {region} der Spieler, deren abgeleitete Clanverlauf-Sprache ausschließlich {language} ist und die die meisten Panzer gespielt haben.",
+  "og-title": "Meiste gespielte Panzer unter {players} (streng)",
+  "og-subtitle": "Rangliste für {region}"
+}

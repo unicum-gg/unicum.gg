@@ -1,0 +1,6 @@
+{
+  "title": "Meiste gespielte Panzer: {players} ({region})",
+  "description": "{name}-Rangliste für {region} der {language}-sprachigen Spieler, die die meisten Panzer gespielt haben, aufgeschlüsselt nach Stufe.",
+  "og-title": "Meiste gespielte Panzer unter {players}",
+  "og-subtitle": "Rangliste für {region}"
+}

@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Najwięcej rozegranych <accent>czołgów</accent>",
+    "language": "Najwięcej rozegranych <accent>czołgów</accent> wśród {players}"
+  },
+  "intro": {
+    "all": "Gracze z {region}, którzy rozegrali najwięcej czołgów, według poziomu, minimum {battles} bitew.",
+    "language": "Gracze z {region}, których wywnioskowany zestaw języków historii klanu zawiera {language}, z największą liczbą rozegranych czołgów.",
+    "strict": "Gracze z {region}, których wywnioskowany język historii klanu to wyłącznie {language}, z największą liczbą rozegranych czołgów."
+  },
+  "board": {
+    "all": "Najlepszych {count} graczy według liczby rozegranych czołgów",
+    "language": "Najlepszych {count} graczy {players} według liczby rozegranych czołgów",
+    "strict": "Najlepszych {count} graczy {players} (ścisłe) według liczby rozegranych czołgów"
+  },
+  "coverage": {
+    "title": "Co obejmuje ta tabela",
+    "body": "Czołg jest uwzględniany, gdy konto rozegrało w nim bitwę, ponieważ to właśnie Wargaming publikuje o każdym graczu, więc czołg sprzedany później nadal się liczy. Ta tabela szereguje {ranked} kont, których czołgi przeczytaliśmy, spośród {tracked}, które spełniają minimum bitew.",
+    "garage": "To, co konto posiada obecnie, w tym czołgi, w których nigdy nie rozegrano bitwy, można odczytać tylko ze zweryfikowanego garażu. Ma go {verified} graczy, którzy zalogowali się przez Wargaming lub uruchomili mod unicum.gg. Jeśli istnieje, jest wyświetlany w kolumnie Garaż.",
+    "freshness": "Najnowsze odczytanie użyte w tych liczbach pochodzi z {newest}, a najstarsze z {oldest}. Najedź kursorem na liczbę, aby zobaczyć, kiedy ją przeczytano."
+  }
+}

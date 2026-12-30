@@ -1090,7 +1090,12 @@
     "strict": "صارم",
     "covered": "مشمول",
     "file": "ملف",
-    "archive": "الأرشيف"
+    "archive": "الأرشيف",
+    "broken": "معطّل",
+    "exists": "موجود",
+    "newest": "الأحدث",
+    "sold": "مباع",
+    "verified": "موثّق"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2184,7 +2189,12 @@
     "strict": "строгі",
     "covered": "ахоплены",
     "file": "файл",
-    "archive": "архіў"
+    "archive": "архіў",
+    "broken": "зламаны",
+    "exists": "існуе",
+    "newest": "найноўшы",
+    "sold": "прададзены",
+    "verified": "правераны"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3500,7 +3510,12 @@
     "strict": "строг",
     "covered": "покрити",
     "file": "файл",
-    "archive": "архив"
+    "archive": "архив",
+    "broken": "счупен",
+    "exists": "наличен",
+    "newest": "най-нов",
+    "sold": "продаден",
+    "verified": "потвърден"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4602,7 +4617,12 @@
     "strict": "strogo",
     "covered": "pokriveno",
     "file": "datoteka",
-    "archive": "arhiva"
+    "archive": "arhiva",
+    "broken": "neispravan",
+    "exists": "postoji",
+    "newest": "najnovije",
+    "sold": "prodato",
+    "verified": "provjereno"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5930,7 +5950,12 @@
     "strict": "přísný",
     "covered": "pokryto",
     "file": "soubor",
-    "archive": "archiv"
+    "archive": "archiv",
+    "broken": "nefunkční",
+    "exists": "existuje",
+    "newest": "nejnovější",
+    "sold": "prodáno",
+    "verified": "ověřeno"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7264,7 +7289,12 @@
     "strict": "streng",
     "covered": "dækket",
     "file": "fil",
-    "archive": "arkiv"
+    "archive": "arkiv",
+    "broken": "ødelagt",
+    "exists": "findes",
+    "newest": "nyeste",
+    "sold": "solgt",
+    "verified": "verificeret"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8591,7 +8621,12 @@
     "strict": "streng",
     "covered": "abgedeckt",
     "file": "Datei",
-    "archive": "Archiv"
+    "archive": "Archiv",
+    "broken": "kaputt",
+    "exists": "vorhanden",
+    "newest": "neueste",
+    "sold": "verkauft",
+    "verified": "verifiziert"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9924,7 +9959,12 @@
     "strict": "αυστηρό",
     "covered": "καλυπτόμενοι",
     "file": "αρχείο",
-    "archive": "αρχείο"
+    "archive": "αρχείο",
+    "broken": "κατεστραμμένο",
+    "exists": "υπάρχει",
+    "newest": "νεότερο",
+    "sold": "πουλημένο",
+    "verified": "επαληθευμένο"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11238,7 +11278,12 @@
     "strict": "estricto",
     "covered": "cubierto",
     "file": "archivo",
-    "archive": "archivo"
+    "archive": "archivo",
+    "broken": "roto",
+    "exists": "existe",
+    "newest": "más reciente",
+    "sold": "vendido",
+    "verified": "verificado"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12576,7 +12621,12 @@
     "strict": "tiukka",
     "covered": "katettu",
     "file": "tiedosto",
-    "archive": "arkisto"
+    "archive": "arkisto",
+    "broken": "rikki",
+    "exists": "olemassa",
+    "newest": "uusin",
+    "sold": "myyty",
+    "verified": "vahvistettu"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13892,7 +13942,12 @@
     "strict": "strict",
     "covered": "couvert",
     "file": "fichier",
-    "archive": "archives"
+    "archive": "archives",
+    "broken": "cassé",
+    "exists": "existe",
+    "newest": "plus récent",
+    "sold": "vendu",
+    "verified": "vérifié"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14987,7 +15042,12 @@
     "strict": "सख्त",
     "covered": "कवर किए गए",
     "file": "फ़ाइल",
-    "archive": "संग्रह"
+    "archive": "संग्रह",
+    "broken": "टूटा हुआ",
+    "exists": "मौजूद",
+    "newest": "नवीनतम",
+    "sold": "बेचा गया",
+    "verified": "सत्यापित"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16318,7 +16378,12 @@
     "strict": "strogo",
     "covered": "pokriveno",
     "file": "datoteka",
-    "archive": "arhiva"
+    "archive": "arhiva",
+    "broken": "neispravno",
+    "exists": "postoji",
+    "newest": "najnovije",
+    "sold": "prodano",
+    "verified": "verificirano"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17651,7 +17716,12 @@
     "strict": "szigorú",
     "covered": "lefedett",
     "file": "fájl",
-    "archive": "archívum"
+    "archive": "archívum",
+    "broken": "hibás",
+    "exists": "létezik",
+    "newest": "legújabb",
+    "sold": "eladott",
+    "verified": "ellenőrzött"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18980,7 +19050,12 @@
     "strict": "rigoroso",
     "covered": "coperti",
     "file": "file",
-    "archive": "archivio"
+    "archive": "archivio",
+    "broken": "danneggiato",
+    "exists": "esiste",
+    "newest": "più recenti",
+    "sold": "venduto",
+    "verified": "verificato"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20316,7 +20391,12 @@
     "strict": "厳密",
     "covered": "カバー済み",
     "file": "ファイル",
-    "archive": "アーカイブ"
+    "archive": "アーカイブ",
+    "broken": "壊れた",
+    "exists": "存在する",
+    "newest": "最新",
+    "sold": "売却済み",
+    "verified": "認証済み"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21411,7 +21491,12 @@
     "strict": "қатаң",
     "covered": "қамтылған",
     "file": "файл",
-    "archive": "архив"
+    "archive": "архив",
+    "broken": "бұзылған",
+    "exists": "бар",
+    "newest": "ең жаңа",
+    "sold": "сатылған",
+    "verified": "расталған"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22751,7 +22836,12 @@
     "strict": "엄격",
     "covered": "포함됨",
     "file": "파일",
-    "archive": "아카이브"
+    "archive": "아카이브",
+    "broken": "고장남",
+    "exists": "있음",
+    "newest": "최신",
+    "sold": "판매됨",
+    "verified": "인증됨"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24087,7 +24177,12 @@
     "strict": "griežtas",
     "covered": "aprėpta",
     "file": "failas",
-    "archive": "archyvas"
+    "archive": "archyvas",
+    "broken": "sugadintas",
+    "exists": "egzistuoja",
+    "newest": "naujausias",
+    "sold": "parduotas",
+    "verified": "patvirtintas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25410,7 +25505,12 @@
     "strict": "stingrs",
     "covered": "aptverti",
     "file": "fails",
-    "archive": "arhīvs"
+    "archive": "arhīvs",
+    "broken": "salauzts",
+    "exists": "ir",
+    "newest": "jaunākais",
+    "sold": "pārdots",
+    "verified": "verificēts"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26748,7 +26848,12 @@
     "strict": "strikt",
     "covered": "gedekt",
     "file": "bestand",
-    "archive": "archief"
+    "archive": "archief",
+    "broken": "kapot",
+    "exists": "bestaat",
+    "newest": "nieuwste",
+    "sold": "verkocht",
+    "verified": "geverifieerd"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28077,7 +28182,12 @@
     "strict": "strengt",
     "covered": "dekket",
     "file": "fil",
-    "archive": "arkiv"
+    "archive": "arkiv",
+    "broken": "ødelagt",
+    "exists": "finnes",
+    "newest": "nyeste",
+    "sold": "solgt",
+    "verified": "verifisert"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29403,7 +29513,12 @@
     "strict": "ścisłe",
     "covered": "objętych",
     "file": "plik",
-    "archive": "archiwum"
+    "archive": "archiwum",
+    "broken": "zepsuty",
+    "exists": "istnieje",
+    "newest": "najnowszy",
+    "sold": "sprzedany",
+    "verified": "zweryfikowany"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30722,7 +30837,12 @@
     "strict": "rigoroso",
     "covered": "abrangido",
     "file": "ficheiro",
-    "archive": "arquivo"
+    "archive": "arquivo",
+    "broken": "quebrado",
+    "exists": "existe",
+    "newest": "mais recente",
+    "sold": "vendido",
+    "verified": "verificado"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32042,7 +32162,12 @@
     "strict": "strict",
     "covered": "acoperiți",
     "file": "fișier",
-    "archive": "arhivă"
+    "archive": "arhivă",
+    "broken": "stricat",
+    "exists": "existent",
+    "newest": "cele mai noi",
+    "sold": "vândut",
+    "verified": "verificat"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33350,7 +33475,12 @@
     "strict": "строгий",
     "covered": "охвачено",
     "file": "файл",
-    "archive": "архив"
+    "archive": "архив",
+    "broken": "сломанный",
+    "exists": "существует",
+    "newest": "новейший",
+    "sold": "проданный",
+    "verified": "подтверждённый"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34448,7 +34578,12 @@
     "strict": "strogo",
     "covered": "pokrito",
     "file": "datoteka",
-    "archive": "arhiv"
+    "archive": "arhiv",
+    "broken": "pokvarjeno",
+    "exists": "obstaja",
+    "newest": "najnovejše",
+    "sold": "prodano",
+    "verified": "preverjeno"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35781,7 +35916,12 @@
     "strict": "strogo",
     "covered": "покривено",
     "file": "фајл",
-    "archive": "arhiva"
+    "archive": "arhiva",
+    "broken": "pokvaren",
+    "exists": "postoji",
+    "newest": "najnoviji",
+    "sold": "prodat",
+    "verified": "verifikovan"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37120,7 +37260,12 @@
     "strict": "strikt",
     "covered": "täckt",
     "file": "fil",
-    "archive": "arkiv"
+    "archive": "arkiv",
+    "broken": "trasig",
+    "exists": "finns",
+    "newest": "nyast",
+    "sold": "såld",
+    "verified": "verifierad"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38454,7 +38599,12 @@
     "strict": "เข้มงวด",
     "covered": "ครอบคลุม",
     "file": "ไฟล์",
-    "archive": "คลังเก็บ"
+    "archive": "คลังเก็บ",
+    "broken": "เสีย",
+    "exists": "มีอยู่",
+    "newest": "ล่าสุด",
+    "sold": "ขายแล้ว",
+    "verified": "ยืนยันแล้ว"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39550,7 +39700,12 @@
     "strict": "mahigpit",
     "covered": "nasasaklaw",
     "file": "file",
-    "archive": "arkibo"
+    "archive": "arkibo",
+    "broken": "sira",
+    "exists": "mayroon",
+    "newest": "pinakabago",
+    "sold": "naibenta",
+    "verified": "na-verify"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40881,7 +41036,12 @@
     "strict": "katı",
     "covered": "kapsanan",
     "file": "dosya",
-    "archive": "arşiv"
+    "archive": "arşiv",
+    "broken": "bozuk",
+    "exists": "mevcut",
+    "newest": "en yeni",
+    "sold": "satıldı",
+    "verified": "doğrulanmış"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42204,7 +42364,12 @@
     "strict": "суворий",
     "covered": "охоплено",
     "file": "файл",
-    "archive": "архів"
+    "archive": "архів",
+    "broken": "зламані",
+    "exists": "існує",
+    "newest": "найновіші",
+    "sold": "продані",
+    "verified": "підтверджені"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43516,7 +43681,12 @@
     "strict": "nghiêm ngặt",
     "covered": "được thống kê",
     "file": "tệp",
-    "archive": "Kho lưu trữ"
+    "archive": "Kho lưu trữ",
+    "broken": "bị hỏng",
+    "exists": "tồn tại",
+    "newest": "mới nhất",
+    "sold": "đã bán",
+    "verified": "đã xác minh"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44850,6 +45020,11 @@
     "strict": "严格",
     "covered": "已覆盖",
     "file": "文件",
-    "archive": "归档"
+    "archive": "归档",
+    "broken": "损坏",
+    "exists": "存在",
+    "newest": "最新",
+    "sold": "已售出",
+    "verified": "已验证"
   }
 }

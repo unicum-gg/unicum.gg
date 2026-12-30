@@ -31,7 +31,12 @@
       "description": "由被送到这些地图的玩家评分"
     },
     "players-marks": {
+      "label": "{marks}数量最多的玩家",
       "description": "谁持有最多三标炮管"
+    },
+    "players-tanks": {
+      "label": "进行过对战的坦克数量最多",
+      "description": "按等级查看进行过对战的坦克数量最多的玩家"
     },
     "players-maneuvers": {
       "label": "{maneuvers}玩家",
@@ -99,6 +104,7 @@
       "description": "玩家分享的战斗场次和战斗录像"
     },
     "players-rampage": {
+      "label": "{rampage}玩家",
       "description": "巅峰战中排名最高的玩家。"
     },
     "players-clanless": {

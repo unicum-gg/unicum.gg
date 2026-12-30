@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Najviac <accent>tankov</accent> odohraných",
+    "language": "Najviac <accent>tankov</accent> odohraných med {players}"
+  },
+  "intro": {
+    "all": "Hráči z regiónu {region}, ktorí odohrali najviac tankov, rozdelení podľa úrovne, minimum {battles} bitiek.",
+    "language": "Hráči z regiónu {region}, ktorého množina odvodených jazykov histórie klanu zahŕňa {language}, s najväčším počtom odohraných tankov.",
+    "strict": "Hráči z regiónu {region}, ktorého odvodený jazyk histórie klanu je výhradne {language}, s najväčším počtom odohraných tankov."
+  },
+  "board": {
+    "all": "Najlepší {count} hráči podľa odohraných tankov",
+    "language": "Najlepší {count} {players} podľa odohraných tankov",
+    "strict": "Najlepší {count} {players} (strogo) podľa odohraných tankov"
+  },
+  "coverage": {
+    "title": "Čo táto lestvica zajema",
+    "body": "Tank sa započíta, keď v ňom účet odohrá bitku, čo Wargaming zverejňuje o každom hráčovi, takže tank predaný neskôr sa stále počíta. Táto lestvica hodnotí {ranked} účtov, ktorých tanky sme načítali, z {tracked}, ktoré spĺňajú minimum bitiek.",
+    "garage": "To, čo účet dnes má, vrátane tankov, v ktorých nikdy nehral, možno čítať iba z preverenej garáže. Má ju {verified} hráčov po prihlásení cez Wargaming alebo spustení mod unicum.gg. Ak existuje, zobrazuje sa v stĺpci Garáž.",
+    "freshness": "Najnovšie čítanie za týmito počtami je z {newest}, najstaršie z {oldest}. Prejdite kurzorom na počet a zistite, kedy bol načítaný."
+  }
+}

@@ -31,7 +31,12 @@
       "description": "Ocijenjeno od igrača koji su tamo poslani"
     },
     "players-marks": {
+      "label": "Najviše {marks}",
       "description": "Ko posjeduje najviše topova sa tri oznake"
+    },
+    "players-tanks": {
+      "label": "Najviše tenkova",
+      "description": "Ko je odigrao najviše tenkova, nivo po nivo"
     },
     "players-maneuvers": {
       "label": "Igrači za {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Bitke i snimci koje su podijelili igrači"
     },
     "players-rampage": {
+      "label": "{rampage} igrači",
       "description": "Ko je imao najvišu poziciju u režimu Rampage."
     },
     "players-clanless": {

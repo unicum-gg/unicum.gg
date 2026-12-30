@@ -1,0 +1,6 @@
+{
+  "title": "Flest spelade vagnar: {players} (strikt) ({region})",
+  "description": "{name} {region}-topplista över de spelare vars härledda språk från klanhistoriken endast är {language}, och som har spelat flest vagnar.",
+  "og-title": "Flest spelade vagnar bland {players} (strikt)",
+  "og-subtitle": "{region}-topplista"
+}

@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "A legtöbbet játszott <accent>tankok</accent>",
+    "language": "A legtöbbet játszott <accent>tankok</accent> {players} között"
+  },
+  "intro": {
+    "all": "{region} játékosai, akik a legtöbb tankkal játszottak, szintenként bontva, minimum {battles} csata alapján.",
+    "language": "{region} játékosai, akiknek a következtetett klántörténet-nyelvkészletében szerepel {language} nyelv, és a legtöbb tankkal játszottak.",
+    "strict": "{region} játékosai, akiknek a következtetett klántörténet-nyelve kizárólag {language}, és a legtöbb tankkal játszottak."
+  },
+  "board": {
+    "all": "A legtöbb tankkal játszó {count} játékos",
+    "language": "A legtöbb tankkal játszó {count} {players}",
+    "strict": "A legtöbb tankkal játszó {count} {players}, szigorú"
+  },
+  "coverage": {
+    "title": "Mit fed le ez a ranglista?",
+    "body": "Egy tank akkor számít, ha a fiók játszott vele egy csatát, ahogy azt a Wargaming minden játékosról közzéteszi, így a közben eladott tank is számít. Ez a ranglista azt a {ranked} fiókot rangsorolja, amelyeknek a tankjait olvastuk, a csataküszöböt teljesítő {tracked} fiók közül.",
+    "garage": "Az, hogy egy fiók ma mivel rendelkezik, a soha nem játszott tankokat is beleértve, csak ellenőrzött garázsból olvasható: {verified} játékosnak van ilyenje, a Wargamingbe való bejelentkezéssel vagy az unicum.gg mod futtatásával. Ahol létezik, a Garázs oszlopban jelenik meg.",
+    "freshness": "A darabszámok mögötti legújabb olvasás ekkor történt: {newest}, a legrégebbi pedig ekkor: {oldest}. Mutass rá egy darabszámra, hogy lásd, mikor lett olvasva."
+  }
+}

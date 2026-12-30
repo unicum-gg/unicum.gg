@@ -1,0 +1,11 @@
+{
+  "tier": "Seviye {tier}",
+  "played": "Tanklar",
+  "played-hint": "Bu hesabın en az bir savaşta oynadığı tanklar, satılanlar dahil: Wargaming’in herhangi bir hesap hakkında yayınladığı bilgiler.",
+  "garage": "Garaj",
+  "garage-hint": "Hesabın bugün sahip olduğu tanklar, hiç oynanmamış olanlar dahil, doğrulanmış garajından okunur. Yalnızca Wargaming ile giriş yapan veya unicum.gg modunu çalıştıran oyuncular için.",
+  "garage-at": "Garaj {when} doğrulandı",
+  "empty": "Bu tabloda henüz oyuncu yok.",
+  "no-match": "Mevcut filtreyle eşleşen oyuncu yok.",
+  "read-at": "Tanklar {when} okundu"
+}

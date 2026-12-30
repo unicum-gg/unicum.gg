@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Flest <accent>stridsvogner</accent> spilt med",
+    "language": "Flest <accent>stridsvogner</accent> spilt med blant {players}"
+  },
+  "intro": {
+    "all": "{region}-spillere som har spilt med flest stridsvogner, fordelt etter nivå, med minimum {battles} kamper.",
+    "language": "{region}-spillere hvis utledede språksett fra klanhistorikken inkluderer {language}, og som har spilt med flest stridsvogner.",
+    "strict": "{region}-spillere hvis utledede språk fra klanhistorikken utelukkende er {language}, og som har spilt med flest stridsvogner."
+  },
+  "board": {
+    "all": "De {count} beste spillerne etter antall stridsvogner spilt med",
+    "language": "De {count} beste {players} etter antall stridsvogner spilt med",
+    "strict": "De {count} beste {players} (strengt) etter antall stridsvogner spilt med"
+  },
+  "coverage": {
+    "title": "Hva denne tavlen dekker",
+    "body": "En stridsvogn teller når kontoen har spilt en kamp med den, som er det Wargaming publiserer om enhver spiller, så en stridsvogn som er solgt siden, teller fortsatt. Denne tavlen rangerer de {ranked} kontoene vi har lest stridsvognene til, av {tracked} som oppfyller minimumskravet til kamper.",
+    "garage": "Hva en konto har i dag, inkludert stridsvogner det aldri er spilt med, kan bare leses fra en verifisert garasje. {verified} spillere har en slik, ved å logge inn med Wargaming eller kjøre unicum.gg-modden. Der den finnes, vises den i kolonnen Garasje.",
+    "freshness": "Den nyeste avlesningen bak disse antallene er fra {newest}, den eldste fra {oldest}. Hold markøren over et antall for å se når det ble lest."
+  }
+}

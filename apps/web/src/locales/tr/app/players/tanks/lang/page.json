@@ -1,0 +1,6 @@
+{
+  "title": "En çok oynanan tanklar: {players} ({region})",
+  "description": "{name} {region} liderlik tablosu, seviyelere göre ayrılmış, en çok tank oynayan {language} konuşan oyuncuları gösterir.",
+  "og-title": "{players} arasında en çok oynanan tanklar",
+  "og-subtitle": "{region} liderlik tablosu"
+}

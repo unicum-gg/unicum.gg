@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Chơi nhiều <accent>xe tăng</accent> nhất",
+    "language": "Chơi nhiều <accent>xe tăng</accent> nhất trong số {players}"
+  },
+  "intro": {
+    "all": "Người chơi thuộc {region} đã chơi nhiều xe tăng nhất, phân theo cấp, tối thiểu {battles} trận đấu.",
+    "language": "Người chơi thuộc {region} có tập ngôn ngữ lịch sử Clan được suy đoán bao gồm {language}, với số xe tăng đã chơi nhiều nhất.",
+    "strict": "Người chơi thuộc {region} có ngôn ngữ lịch sử Clan được suy đoán chỉ là {language}, với số xe tăng đã chơi nhiều nhất."
+  },
+  "board": {
+    "all": "{count} người chơi hàng đầu theo số xe tăng đã chơi",
+    "language": "{count} người chơi {players} hàng đầu theo số xe tăng đã chơi",
+    "strict": "{count} người chơi {players} hàng đầu, nghiêm ngặt, theo số xe tăng đã chơi"
+  },
+  "coverage": {
+    "title": "Bảng xếp hạng này bao phủ những gì",
+    "body": "Một xe tăng được tính khi tài khoản đã chơi một trận đấu bằng xe đó, đây là thông tin Wargaming đăng về mọi người chơi, vì vậy xe đã bán vẫn được tính. Bảng xếp hạng này xếp hạng {ranked} tài khoản có xe tăng đã được chúng tôi đọc, trong số {tracked} tài khoản vượt qua ngưỡng trận đấu.",
+    "garage": "Những gì một tài khoản đang sở hữu hôm nay, bao gồm cả xe tăng chưa bao giờ chơi, chỉ có thể đọc từ nhà chứa xe đã xác minh: {verified} người chơi có nhà chứa xe như vậy, bằng cách đăng nhập với Wargaming hoặc chạy mod unicum.gg. Khi tồn tại, thông tin này được hiển thị trong cột Ga-ra.",
+    "freshness": "Dữ liệu mới nhất phía sau các số lượng này là từ {newest}, còn dữ liệu cũ nhất là từ {oldest}. Di chuột lên một số lượng để xem thời điểm dữ liệu được đọc."
+  }
+}

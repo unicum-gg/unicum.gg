@@ -31,7 +31,12 @@
       "description": "Оценено игроками, которых туда отправляют"
     },
     "players-marks": {
+      "label": "Больше всего {marks}",
       "description": "Кто владеет наибольшим количеством орудий с тремя отметками"
+    },
+    "players-tanks": {
+      "label": "Больше всего танков",
+      "description": "Кто сыграл больше всего танков, уровень за уровнем"
     },
     "players-maneuvers": {
       "label": "Игроки режима {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Бои и реплеи, которыми поделились игроки"
     },
     "players-rampage": {
+      "label": "Игроки {rampage}",
       "description": "Кто занял самые высокие места в Rampage."
     },
     "players-clanless": {

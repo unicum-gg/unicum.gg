@@ -1,0 +1,6 @@
+{
+  "title": "Eniten pelattuja panssarivaunuja: {players} (tiukka) ({region})",
+  "description": "{name} alueen {region} tulostaulukko pelaajista, joiden päätelty klaanihistorian kieli on yksinomaan {language} ja jotka ovat pelanneet eniten panssarivaunuja.",
+  "og-title": "Eniten pelattuja panssarivaunuja {players} joukossa (tiukka)",
+  "og-subtitle": "Alueen {region} tulostaulukko"
+}

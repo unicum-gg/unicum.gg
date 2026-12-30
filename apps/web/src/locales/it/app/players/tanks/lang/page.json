@@ -1,0 +1,6 @@
+{
+  "title": "Più carri armati giocati: {players} ({region})",
+  "description": "Classifica {region} di {name} dei giocatori di lingua {language} che hanno giocato più carri armati, suddivisi per livello.",
+  "og-title": "Più carri armati giocati tra {players}",
+  "og-subtitle": "Classifica {region}"
+}

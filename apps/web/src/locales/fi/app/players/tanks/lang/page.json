@@ -1,0 +1,6 @@
+{
+  "title": "Eniten pelattuja panssarivaunuja: {players} ({region})",
+  "description": "{name} alueen {region} tulostaulukko {language}-kielisistä pelaajista, jotka ovat pelanneet eniten panssarivaunuja tasoittain.",
+  "og-title": "Eniten pelattuja panssarivaunuja {players} joukossa",
+  "og-subtitle": "Alueen {region} tulostaulukko"
+}

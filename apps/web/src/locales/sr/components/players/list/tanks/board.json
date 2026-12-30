@@ -1,0 +1,11 @@
+{
+  "tier": "Ниво {tier}",
+  "played": "Tenkovi",
+  "played-hint": "Тенкови у којима је овај nalog одиграо бар једну bitka, укључујући prodat ones: оно што Wargaming objavljuje о сваком nalog.",
+  "garage": "Garaža",
+  "garage-hint": "Тенкови које nalog drži данас, укључујући и оне који никад нису играни, прочитано из његове verifikovan гараже. Само за igrači који су се prijavili у Wargaming или користе unicum.gg mod.",
+  "garage-at": "Garaža verifikovan {when}",
+  "empty": "Још нема играча на овој табели.",
+  "no-match": "Ниједан играч не одговара тренутном филтеру.",
+  "read-at": "Тенкови прочитано {when}"
+}

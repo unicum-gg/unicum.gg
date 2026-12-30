@@ -31,7 +31,12 @@
       "description": "해당 지도로 전송된 플레이어들이 평가"
     },
     "players-marks": {
+      "label": "가장 많은 {marks}",
       "description": "증표 3개 주포를 가장 많이 보유한 플레이어는 누구인가"
+    },
+    "players-tanks": {
+      "label": "가장 많은 전차",
+      "description": "단계별로 가장 많은 전차를 플레이한 플레이어는 누구인가요"
     },
     "players-maneuvers": {
       "label": "{maneuvers} 플레이어들",
@@ -99,6 +104,7 @@
       "description": "플레이어들이 공유한 전투 및 리플레이"
     },
     "players-rampage": {
+      "label": "{rampage} 플레이어들",
       "description": "무한 결사전에서 가장 높게 랭크된 플레이어들"
     },
     "players-clanless": {

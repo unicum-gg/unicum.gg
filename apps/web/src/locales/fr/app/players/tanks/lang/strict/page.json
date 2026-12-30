@@ -1,0 +1,6 @@
+{
+  "title": "Plus grand nombre de chars joués : {players} (strict) ({region})",
+  "description": "{name}, classement {region} des joueurs dont la langue de l’historique de clan déduite est exclusivement {language}, ayant joué le plus de chars.",
+  "og-title": "Plus grand nombre de chars joués parmi les {players} (strict)",
+  "og-subtitle": "Classement {region}"
+}

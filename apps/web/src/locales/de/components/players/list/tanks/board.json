@@ -1,0 +1,11 @@
+{
+  "tier": "Stufe {tier}",
+  "played": "Panzer",
+  "played-hint": "Panzer, in denen dieses Konto mindestens ein Gefecht gespielt hat, einschließlich verkaufter Panzer: das, was Wargaming über jedes Konto veröffentlicht.",
+  "garage": "Garage",
+  "garage-hint": "Panzer, die das Konto heute hält, einschließlich nie gespielter Panzer, aus seiner verifizierten Garage gelesen. Nur für Spieler, die sich bei Wargaming angemeldet haben oder den unicum.gg-Mod ausführen.",
+  "garage-at": "Garage verifiziert: {when}",
+  "empty": "Noch kein Spieler in dieser Rangliste.",
+  "no-match": "Kein Spieler entspricht dem aktuellen Filter.",
+  "read-at": "Panzer gelesen: {when}"
+}

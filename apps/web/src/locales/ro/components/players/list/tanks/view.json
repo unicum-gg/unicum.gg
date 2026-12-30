@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Cele mai multe <accent>tancuri</accent> jucate",
+    "language": "Cele mai multe <accent>tancuri</accent> jucate printre {players}"
+  },
+  "intro": {
+    "all": "Jucători din {region} care au jucat cele mai multe tancuri, împărțiți pe niveluri, minimum {battles} bătălii.",
+    "language": "Jucători din {region} al căror set de limbi dedus din istoricul clanului include {language}, cu cele mai multe tancuri jucate.",
+    "strict": "Jucători din {region} a căror limbă dedusă din istoricul clanului este exclusiv {language}, cu cele mai multe tancuri jucate."
+  },
+  "board": {
+    "all": "Primii {count} jucători după numărul de tancuri jucate",
+    "language": "Primii {count} {players} după numărul de tancuri jucate",
+    "strict": "Primii {count} {players} (strict) după numărul de tancuri jucate"
+  },
+  "coverage": {
+    "title": "Ce acoperă acest clasament",
+    "body": "Un tanc este contabilizat după ce contul a jucat o bătălie cu el, ceea ce publică Wargaming despre orice jucător, așadar un tanc vândut ulterior este în continuare contabilizat. Acest clasament ordonează cele {ranked} conturi ale căror tancuri le-am citit, din totalul de {tracked} care depășesc pragul de bătălii.",
+    "garage": "Ceea ce deține un cont astăzi, inclusiv tancurile cu care nu s-a jucat niciodată, poate fi citit doar dintr-un garaj verificat: {verified} jucători au unul, conectându-se cu Wargaming sau rulând modul unicum.gg. Dacă există, acesta este afișat în coloana Garaj.",
+    "freshness": "Cea mai recentă citire folosită pentru aceste numărări este din {newest}, iar cea mai veche din {oldest}. Treci cu cursorul peste o numărare pentru a vedea când a fost citită."
+  }
+}

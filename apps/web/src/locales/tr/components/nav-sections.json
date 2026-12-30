@@ -31,7 +31,12 @@
       "description": "Oraya gönderilen oyuncular tarafından puanlanan"
     },
     "players-marks": {
+      "label": "En çok {marks}",
       "description": "En çok üç işaretli topu kim tutuyor"
+    },
+    "players-tanks": {
+      "label": "En çok tanklar",
+      "description": "Seviye seviye en çok tankı kim oynadı"
     },
     "players-maneuvers": {
       "label": "{maneuvers} oyuncuları",
@@ -99,6 +104,7 @@
       "description": "Oyuncular tarafından paylaşılan savaşlar ve tekrarlar"
     },
     "players-rampage": {
+      "label": "{rampage} oyuncular",
       "description": "Hücum’da en üst sırada yer alan oyuncular."
     },
     "players-clanless": {

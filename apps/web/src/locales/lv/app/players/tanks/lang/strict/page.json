@@ -1,0 +1,6 @@
+{
+  "title": "Visvairāk spēlētie tanki: {players} (stingri) ({region})",
+  "description": "{name} {region} līderu saraksts ar spēlētājiem, kuru secinātā klana vēstures valoda ir tikai {language} un kuri ir spēlējuši visvairāk tanku.",
+  "og-title": "Visvairāk spēlētie tanki starp {players} (stingri)",
+  "og-subtitle": "{region} līderu saraksts"
+}

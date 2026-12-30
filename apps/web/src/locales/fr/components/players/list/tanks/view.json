@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Le plus de <accent>chars</accent> joués",
+    "language": "Le plus de <accent>chars</accent> joués parmi les {players}"
+  },
+  "intro": {
+    "all": "Joueurs de {region} ayant joué le plus de chars, classés par rang, minimum {battles} batailles.",
+    "language": "Joueurs de {region} dont l’ensemble des langues de l’historique de clan déduit comprend {language}, ayant joué le plus de chars.",
+    "strict": "Joueurs de {region} dont la langue de l’historique de clan déduite est exclusivement {language}, ayant joué le plus de chars."
+  },
+  "board": {
+    "all": "Les {count} meilleurs joueurs selon le nombre de chars joués",
+    "language": "Les {count} meilleurs {players} selon le nombre de chars joués",
+    "strict": "Les {count} meilleurs {players} (strict) selon le nombre de chars joués"
+  },
+  "coverage": {
+    "title": "Ce que couvre ce classement",
+    "body": "Un char est compté une fois que le compte y a joué une bataille, ce que Wargaming publie pour tout joueur, donc un char vendu depuis compte toujours. Ce classement répertorie les {ranked} comptes dont nous avons lu les chars, parmi les {tracked} comptes qui atteignent le seuil de batailles.",
+    "garage": "Ce qu’un compte possède aujourd’hui, y compris les chars jamais joués, n’est lisible que depuis un garage vérifié : {verified} joueurs en ont un, en se connectant avec Wargaming ou en exécutant le mod unicum.gg. Lorsqu’il existe, il est affiché dans la colonne Garage.",
+    "freshness": "La lecture la plus récente derrière ces comptages remonte au {newest}, la plus ancienne au {oldest}. Survolez un comptage pour voir quand il a été lu."
+  }
+}

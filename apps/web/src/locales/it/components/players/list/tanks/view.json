@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Più <accent>carri armati</accent> giocati",
+    "language": "Più <accent>carri armati</accent> giocati tra {players}"
+  },
+  "intro": {
+    "all": "Giocatori di {region} che hanno giocato più carri armati, suddivisi per livello, con un minimo di {battles} battaglie.",
+    "language": "Giocatori di {region} nel cui insieme di lingue dedotte dalla cronologia del clan è inclusa {language}, che hanno giocato più carri armati.",
+    "strict": "Giocatori di {region} la cui lingua dedotta dalla cronologia del clan è esclusivamente {language}, che hanno giocato più carri armati."
+  },
+  "board": {
+    "all": "I primi {count} giocatori per numero di carri armati giocati",
+    "language": "I primi {count} {players} per numero di carri armati giocati",
+    "strict": "I primi {count} {players} (rigoroso) per numero di carri armati giocati"
+  },
+  "coverage": {
+    "title": "Cosa copre questa classifica",
+    "body": "Un carro armato viene conteggiato quando l’account vi ha giocato una battaglia, cioè ciò che Wargaming pubblica su ogni account, quindi conta anche un carro armato venduto in seguito. Questa classifica ordina i {ranked} account di cui abbiamo letto i carri armati, su {tracked} che superano il numero minimo di battaglie.",
+    "garage": "Ciò che un account detiene oggi, inclusi i carri armati mai giocati, è leggibile solo da un’officina verificata: {verified} giocatori ne hanno una, effettuando l’accesso con Wargaming o eseguendo la mod di unicum.gg. Quando disponibile, viene mostrata nella colonna Officina.",
+    "freshness": "La lettura più recente alla base di questi conteggi risale a {newest}, quella più vecchia a {oldest}. Passa il cursore su un conteggio per vedere quando è stato letto."
+  }
+}

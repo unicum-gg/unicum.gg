@@ -31,7 +31,12 @@
       "description": "Оценени от играчите, изпратени там"
     },
     "players-marks": {
+      "label": "Най-много {marks}",
       "description": "Кой притежава най-много оръдия с три знака"
+    },
+    "players-tanks": {
+      "label": "Най-много танкове",
+      "description": "Кои са изиграли най-много танкове, ниво по ниво"
     },
     "players-maneuvers": {
       "label": "Игачи на {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Битки и реплеи, споделени от играчи"
     },
     "players-rampage": {
+      "label": "Играчи на {rampage}",
       "description": "Кои игачи са класирани най-високо в Буйство."
     },
     "players-clanless": {

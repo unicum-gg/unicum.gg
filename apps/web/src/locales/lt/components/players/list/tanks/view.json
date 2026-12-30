@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Daugiausia žaistų <accent>tankų</accent>",
+    "language": "Daugiausia žaistų <accent>tankų</accent> tarp {players}"
+  },
+  "intro": {
+    "all": "{region} žaidėjai, žaidę daugiausia tankų, suskirstyti pagal lygį (minimumas {battles} mūšių).",
+    "language": "{region} žaidėjai, kurių numanomos klano istorijos kalbos apima {language}, žaidę daugiausia tankų.",
+    "strict": "{region} žaidėjai, kurių numanoma klano istorijos kalba yra išskirtinai {language}, žaidę daugiausia tankų."
+  },
+  "board": {
+    "all": "{count} geriausių žaidėjų pagal žaistų tankų skaičių",
+    "language": "{count} geriausių {players} pagal žaistų tankų skaičių",
+    "strict": "{count} geriausių {players} (griežtas) pagal žaistų tankų skaičių"
+  },
+  "coverage": {
+    "title": "Ką apima ši lentelė",
+    "body": "Tankas įskaičiuojamas, kai paskyra jame žaidė mūšį, nes tai yra tai, ką Wargaming skelbia apie bet kurį žaidėją, todėl ir vėliau parduotas tankas vis tiek įskaičiuojamas. Ši lentelė reitinguoja {ranked} paskyras, kurių tankus perskaitėme, iš {tracked} paskyrų, atitinkančių mūšių minimumą.",
+    "garage": "Tai, ką paskyra turi šiandien, įskaitant tankus, kuriuose niekada nežaista, galima perskaityti tik iš patvirtinto garažo. Tokį garažą turi {verified} žaidėjai, prisijungę per Wargaming arba naudodami unicum.gg modą. Kai jis egzistuoja, tai rodoma Garažo stulpelyje.",
+    "freshness": "Naujausias skaitymas, pagal kurį gauti šie skaičiai, atliktas {newest}, o seniausias – {oldest}. Užveskite žymeklį ant skaičiaus, kad pamatytumėte, kada jis buvo perskaitytas."
+  }
+}

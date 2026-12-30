@@ -31,7 +31,12 @@
       "description": "Sinne lähetettyjen pelaajien arvioima"
     },
     "players-marks": {
+      "label": "Eniten {marks}",
       "description": "Kenellä on hallussaan eniten kolmen merkin tykkejä"
+    },
+    "players-tanks": {
+      "label": "Eniten panssarivaunuja",
+      "description": "Kuka on pelannut eniten panssarivaunuja tasoittain"
     },
     "players-maneuvers": {
       "label": "Pelaajat tilassa {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Taisteluita ja pelaajien jakamia uusintoja"
     },
     "players-rampage": {
+      "label": "{rampage}-pelaajat",
       "description": "Ketkä saavuttivat korkeimman sijoituksen Teräsmyrskyssä."
     },
     "players-clanless": {

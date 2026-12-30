@@ -1,0 +1,11 @@
+{
+  "tier": "Taso {tier}",
+  "played": "Panssarivaunut",
+  "played-hint": "Panssarivaunut, joilla tämä tili on pelannut vähintään yhden taistelun, myös myydyt kappaleet: mitä Wargaming julkaisee mistä tahansa tilistä.",
+  "garage": "Talli",
+  "garage-hint": "Panssarivaunut, jotka tili pitää nykyään hallussaan, myös ei koskaan pelatut kappaleet, luetaan sen vahvistetusta tallista. Vain pelaajille, jotka ovat kirjautuneet sisään Wargamingilla tai käyttävät unicum.gg-modia.",
+  "garage-at": "Talli vahvistettu {when}",
+  "empty": "Tässä tulostaulukossa ei ole vielä pelaajia.",
+  "no-match": "Yksikään pelaaja ei vastaa nykyistä suodatinta.",
+  "read-at": "Panssarivaunut luettu {when}"
+}

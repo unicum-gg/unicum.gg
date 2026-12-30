@@ -31,7 +31,12 @@
       "description": "Оценили igrači poslato тамо"
     },
     "players-marks": {
+      "label": "Највише {marks}",
       "description": "Ко има највише topova са три ознаке"
+    },
+    "players-tanks": {
+      "label": "Највише тенкови",
+      "description": "Ко је одиграо највише тенкови, ниво по ниво"
     },
     "players-maneuvers": {
       "label": "Igrači za {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Bitke i snimci bitaka koje dele igrači"
     },
     "players-rampage": {
+      "label": "{rampage} igrači",
       "description": "Ko ima najviši rang u režimu Boj do poslednjeg."
     },
     "players-clanless": {

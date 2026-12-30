@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Meiste <accent>Panzer</accent> gespielt",
+    "language": "Meiste <accent>Panzer</accent> gespielt unter {players}"
+  },
+  "intro": {
+    "all": "Spieler aus {region}, die die meisten Panzer gespielt haben, aufgeschlüsselt nach Stufe, mindestens {battles} Gefechte.",
+    "language": "Spieler aus {region}, deren abgeleitete Clanverlauf-Sprachmenge {language} enthält und die die meisten Panzer gespielt haben.",
+    "strict": "Spieler aus {region}, deren abgeleitete Clanverlauf-Sprache ausschließlich {language} ist und die die meisten Panzer gespielt haben."
+  },
+  "board": {
+    "all": "Top {count} Spieler nach gespielten Panzern",
+    "language": "Top {count} {players} nach gespielten Panzern",
+    "strict": "Top {count} {players} (streng) nach gespielten Panzern"
+  },
+  "coverage": {
+    "title": "Was diese Rangliste umfasst",
+    "body": "Ein Panzer zählt, sobald das Konto darin ein Gefecht gespielt hat, was Wargaming über jeden Spieler veröffentlicht, daher zählt ein inzwischen verkaufter Panzer weiterhin. Diese Rangliste führt die {ranked} Konten auf, deren Panzer wir gelesen haben, von {tracked}, die die Mindestzahl an Gefechten erreichen.",
+    "garage": "Was ein Konto heute hält, einschließlich nie gespielter Panzer, ist nur aus einer verifizierten Garage lesbar: Bei {verified} Spielern ist eine vorhanden, weil sie sich bei Wargaming angemeldet haben oder den unicum.gg-Mod ausführen. Wo sie vorhanden ist, wird sie in der Spalte Garage angezeigt.",
+    "freshness": "Die neueste Lesung hinter diesen Anzahlen stammt von {newest}, die älteste von {oldest}. Bewege den Mauszeiger über eine Anzahl, um zu sehen, wann sie gelesen wurde."
+  }
+}

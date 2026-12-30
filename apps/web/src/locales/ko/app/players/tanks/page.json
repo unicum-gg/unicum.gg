@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks에서 가장 많은 전차를 플레이함 ({region})",
+  "description": "{name} {region}의 가장 많은 전차를 플레이한 플레이어 순위표입니다. 단계별로 나뉘며 추정된 클랜 기록 언어로 필터링할 수 있습니다.",
+  "og-title": "가장 많은 전차를 플레이함",
+  "og-subtitle": "{region} 순위표"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Visvairāk spēlētie tanki: {players} ({region})",
+  "description": "{name} {region} līderu saraksts ar spēlētājiem, kuri runā {language} un ir spēlējuši visvairāk tanku, sadalītu pa līmeņiem.",
+  "og-title": "Visvairāk spēlētie tanki starp {players}",
+  "og-subtitle": "{region} līderu saraksts"
+}

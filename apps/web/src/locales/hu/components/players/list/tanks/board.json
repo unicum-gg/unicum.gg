@@ -1,0 +1,11 @@
+{
+  "tier": "{tier}. szint",
+  "played": "Tankok",
+  "played-hint": "Azok a tankok, amelyekkel ez a fiók legalább egy csatát játszott, az eladottakat is beleértve. Ezt teszi közzé a Wargaming minden fiókról.",
+  "garage": "Garázs",
+  "garage-hint": "Azok a tankok, amelyekkel a fiók ma rendelkezik, a soha nem játszottakat is beleértve, az ellenőrzött garázsból olvasva. Csak a Wargamingbe bejelentkezett vagy az unicum.gg modot futtató játékosoknál érhető el.",
+  "garage-at": "Garázs ellenőrizve: {when}",
+  "empty": "Ezen a ranglistán még nincs játékos.",
+  "no-match": "Egy játékos sem felel meg a jelenlegi szűrőnek.",
+  "read-at": "Tankok olvasásának ideje: {when}"
+}

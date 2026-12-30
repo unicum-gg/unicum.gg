@@ -1,0 +1,6 @@
+{
+  "title": "最も多くの戦車をプレイ済み: {players}（厳密、{region}）",
+  "description": "{name}の{region}ランキング。クラン履歴から推定された言語が{language}のみで、最も多くの戦車をプレイ済みのプレイヤーを掲載します。",
+  "og-title": "{players}の中で最も多くプレイ済みの戦車（厳密）",
+  "og-subtitle": "{region}ランキング"
+}

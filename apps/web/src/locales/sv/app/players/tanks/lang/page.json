@@ -1,0 +1,6 @@
+{
+  "title": "Flest spelade vagnar: {players} ({region})",
+  "description": "{name} {region}-topplista över de {language}-talande spelare som har spelat flest vagnar, uppdelat efter nivå.",
+  "og-title": "Flest spelade vagnar bland {players}",
+  "og-subtitle": "{region}-topplista"
+}

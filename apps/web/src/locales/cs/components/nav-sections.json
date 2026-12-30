@@ -31,7 +31,12 @@
       "description": "Hodnoceno hráči odeslanými na dané místo"
     },
     "players-marks": {
+      "label": "Nejvíce {marks}",
       "description": "Kdo drží nejvíce děl se třemi známkami"
+    },
+    "players-tanks": {
+      "label": "Nejvíce tanků",
+      "description": "Kdo odehrál nejvíce tanků, úroveň po úrovni"
     },
     "players-maneuvers": {
       "label": "{maneuvers} hráči",
@@ -99,6 +104,7 @@
       "description": "Bitvy a záznamy sdílené hráči"
     },
     "players-rampage": {
+      "label": "Hráči {rampage}",
       "description": "Kdo se umístil nejvýše v režimu Běsnění."
     },
     "players-clanless": {

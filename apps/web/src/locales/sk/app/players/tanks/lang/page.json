@@ -1,0 +1,6 @@
+{
+  "title": "Najviac odohraných tanky: {players} ({region})",
+  "description": "{name}, {region} rebríček hráčov hovoriacich po {language}, ktorí odohrali najviac tanky, rozdelené podľa úrovne.",
+  "og-title": "Najviac odohraných tanky med {players}",
+  "og-subtitle": "Rebríček regiónu {region}"
+}

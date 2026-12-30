@@ -1,0 +1,6 @@
+{
+  "title": "A legtöbbet játszott tankok: {players}, szigorú ({region})",
+  "description": "{name} {region} ranglistája azoknak a játékosoknak, akiknek a következtetett klántörténet-nyelve kizárólag {language}, és a legtöbb tankkal játszottak.",
+  "og-title": "A legtöbbet játszott tankok {players} között, szigorú",
+  "og-subtitle": "{region} ranglista"
+}

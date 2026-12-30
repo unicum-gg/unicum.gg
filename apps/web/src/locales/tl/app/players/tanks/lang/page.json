@@ -1,0 +1,6 @@
+{
+  "title": "Pinakamaraming mga tangke na nilaro: {players} ({region})",
+  "description": "Talaan ng ranggo ng {name} sa {region} ng mga manlalarong nagsasalita ng {language} na nakapaglaro ng pinakamaraming mga tangke, ayon sa tier.",
+  "og-title": "Pinakamaraming mga tangke na nilaro sa mga {players}",
+  "og-subtitle": "Talaan ng ranggo sa {region}"
+}

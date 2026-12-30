@@ -31,7 +31,12 @@
       "description": "Được những người chơi đã được gửi đến đó đánh giá"
     },
     "players-marks": {
+      "label": "Nhiều {marks} nhất",
       "description": "Ai sở hữu nhiều pháo có ba dấu nhất"
+    },
+    "players-tanks": {
+      "label": "Chơi nhiều xe tăng nhất",
+      "description": "Ai đã chơi nhiều xe tăng nhất, theo từng cấp"
     },
     "players-maneuvers": {
       "label": "Người chơi {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Các trận đấu và bản phát lại được người chơi chia sẻ"
     },
     "players-rampage": {
+      "label": "Người chơi {rampage}",
       "description": "Ai được xếp hạng cao nhất trong Chiến đấu Tới cùng."
     },
     "players-clanless": {

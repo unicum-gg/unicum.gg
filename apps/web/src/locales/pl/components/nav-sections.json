@@ -31,7 +31,12 @@
       "description": "Ocenione przez graczy, których tam wysłano"
     },
     "players-marks": {
+      "label": "Najwięcej {marks}",
       "description": "Kto posiada najwięcej dział z trzema odznakami"
+    },
+    "players-tanks": {
+      "label": "Najwięcej czołgów",
+      "description": "Kto rozegrał najwięcej czołgów, poziom po poziomie"
     },
     "players-maneuvers": {
       "label": "Gracze {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Bitwy i powtórki udostępnione przez graczy"
     },
     "players-rampage": {
+      "label": "Gracze {rampage}",
       "description": "Kto zajął najwyższe miejsce w Rozwałce."
     },
     "players-clanless": {

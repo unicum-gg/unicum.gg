@@ -1,0 +1,11 @@
+{
+  "tier": "Rang {tier}",
+  "played": "Chars",
+  "played-hint": "Chars dans lesquels ce compte a livré au moins une bataille, y compris ceux qui ont été vendus : ce que Wargaming publie sur chaque compte.",
+  "garage": "Garage",
+  "garage-hint": "Chars que le compte possède aujourd’hui, y compris ceux qui n’ont jamais été joués, d’après son garage vérifié. Uniquement pour les joueurs qui se sont connectés avec Wargaming ou qui utilisent le mod unicum.gg.",
+  "garage-at": "Garage vérifié {when}",
+  "empty": "Aucun joueur dans ce classement pour le moment.",
+  "no-match": "Aucun joueur ne correspond au filtre actuel.",
+  "read-at": "Chars lus {when}"
+}

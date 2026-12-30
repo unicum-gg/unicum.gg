@@ -31,7 +31,12 @@
       "description": "مُقيّمة من قِبل اللاعبين المُرسَلين إليها"
     },
     "players-marks": {
+      "label": "أكثر {marks}",
       "description": "من يملك أكبر عدد من المدافع ذات علامات التميز الثلاث"
+    },
+    "players-tanks": {
+      "label": "أكثر الدبابات",
+      "description": "من لعب أكبر عدد من الدبابات، مستوى بعد مستوى"
     },
     "players-maneuvers": {
       "label": "لاعبو {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "معارك وإعادات معارك يشاركها اللاعبون"
     },
     "players-rampage": {
+      "label": "لاعبو {rampage}",
       "description": "من حقق أعلى ترتيب في Rampage."
     },
     "players-clanless": {

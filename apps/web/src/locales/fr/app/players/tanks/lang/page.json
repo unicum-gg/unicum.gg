@@ -1,0 +1,6 @@
+{
+  "title": "Plus grand nombre de chars joués : {players} ({region})",
+  "description": "{name}, classement {region} des joueurs parlant {language} qui ont joué le plus de chars, classés par rang.",
+  "og-title": "Plus grand nombre de chars joués parmi les {players}",
+  "og-subtitle": "Classement {region}"
+}

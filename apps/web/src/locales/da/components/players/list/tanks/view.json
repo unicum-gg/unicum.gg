@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Flest <accent>kampvogne</accent> spillet",
+    "language": "Flest <accent>kampvogne</accent> spillet blandt {players}"
+  },
+  "intro": {
+    "all": "{region}-spillere, der har spillet flest kampvogne, opdelt efter niveau, med minimum {battles} kampe.",
+    "language": "{region}-spillere, hvis udledte klanhistorik-sprogsæt inkluderer {language}, og som har spillet flest kampvogne.",
+    "strict": "{region}-spillere, hvis udledte klanhistorik-sprog udelukkende er {language}, og som har spillet flest kampvogne."
+  },
+  "board": {
+    "all": "De {count} bedste spillere efter antal spillede kampvogne",
+    "language": "De {count} bedste {players} efter antal spillede kampvogne",
+    "strict": "De {count} bedste {players} (streng) efter antal spillede kampvogne"
+  },
+  "coverage": {
+    "title": "Hvad denne rangliste dækker",
+    "body": "En kampvogn tæller, når kontoen har spillet en kamp i den, hvilket er det, Wargaming udgiver om enhver spiller, så en kampvogn, der siden er solgt, stadig tæller. Denne rangliste rangerer de {ranked} konti, hvis kampvogne vi har læst, ud af {tracked}, der opfylder minimumsantallet af kampe.",
+    "garage": "Hvad en konto har i dag, inklusive kampvogne, der aldrig er spillet i, kan kun læses fra en verificeret garage. {verified} spillere har en, fordi de er logget ind med Wargaming eller kører unicum.gg-moddet. Hvor den findes, vises den i kolonnen Garage.",
+    "freshness": "Den nyeste læsning bag disse antal er fra {newest}, den ældste fra {oldest}. Hold markøren over et antal for at se, hvornår det blev læst."
+  }
+}

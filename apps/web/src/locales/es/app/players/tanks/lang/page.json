@@ -1,0 +1,6 @@
+{
+  "title": "Más tanques jugados: {players} ({region})",
+  "description": "{name}, clasificación de {region} de jugadores de habla {language} que han jugado más tanques, desglosada por nivel.",
+  "og-title": "Más tanques jugados entre {players}",
+  "og-subtitle": "Clasificación de {region}"
+}

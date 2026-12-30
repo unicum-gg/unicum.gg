@@ -1,0 +1,6 @@
+{
+  "title": "Nejvíce odehraných tanků: {players} ({region})",
+  "description": "Žebříček {name} {region} hráčů hovořících jazykem {language}, kteří odehráli nejvíce tanků, rozdělený podle úrovně.",
+  "og-title": "Nejvíce odehraných tanků mezi {players}",
+  "og-subtitle": "Žebříček regionu {region}"
+}

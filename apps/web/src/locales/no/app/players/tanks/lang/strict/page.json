@@ -1,0 +1,6 @@
+{
+  "title": "Flest stridsvogner spilt med: {players} (strengt) ({region})",
+  "description": "{name} {region}-rangering over spillere hvis utledede språk fra klanhistorikken utelukkende er {language}, og som har spilt med flest stridsvogner.",
+  "og-title": "Flest stridsvogner spilt med blant {players} (strengt)",
+  "og-subtitle": "Rangering for {region}"
+}

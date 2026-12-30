@@ -1,0 +1,6 @@
+{
+  "title": "Cele mai multe tancuri jucate: {players} (strict) ({region})",
+  "description": "Clasamentul {name} din {region} al jucătorilor a căror limbă dedusă din istoricul clanului este exclusiv {language}, cu cele mai multe tancuri jucate.",
+  "og-title": "Cele mai multe tancuri jucate printre {players} (strict)",
+  "og-subtitle": "Clasament din {region}"
+}

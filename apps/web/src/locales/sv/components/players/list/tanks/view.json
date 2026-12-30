@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Flest spelade <accent>vagnar</accent>",
+    "language": "Flest spelade <accent>vagnar</accent> bland {players}"
+  },
+  "intro": {
+    "all": "{region}-spelare som har spelat flest vagnar, uppdelat efter nivå, med minst {battles} strider.",
+    "language": "{region}-spelare vars härledda uppsättning av språk från klanhistoriken inkluderar {language}, och som har spelat flest vagnar.",
+    "strict": "{region}-spelare vars härledda språk från klanhistoriken endast är {language}, och som har spelat flest vagnar."
+  },
+  "board": {
+    "all": "De {count} bästa spelarna efter antal spelade vagnar",
+    "language": "De {count} bästa {players} efter antal spelade vagnar",
+    "strict": "De {count} bästa {players} (strikt) efter antal spelade vagnar"
+  },
+  "coverage": {
+    "title": "Vad den här topplistan täcker",
+    "body": "En vagn räknas när kontot har spelat en strid med den, vilket är vad Wargaming publicerar om alla spelare, så en vagn som sålts sedan räknas fortfarande. Den här topplistan rankar de {ranked} konton vars vagnar vi har läst, av {tracked} som klarar stridsminimumet.",
+    "garage": "Vad ett konto har idag, inklusive vagnar som aldrig spelats, kan bara läsas från ett verifierat garage. {verified} spelare har ett genom att logga in med Wargaming eller köra unicum.gg-modden. Där det finns visas det i kolumnen Garage.",
+    "freshness": "Den nyaste läsningen bakom dessa antal är från {newest}, den äldsta från {oldest}. Håll muspekaren över ett antal för att se när det lästes."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Najviše odigranih <accent>tenkova</accent>",
+    "language": "Najviše odigranih <accent>tenkova</accent> među {players}"
+  },
+  "intro": {
+    "all": "Igrači iz regije {region} koji su odigrali najviše tenkova, razvrstano po nivou, uz minimum od {battles} bitki.",
+    "language": "Igrači iz regije {region} čiji skup zaključених jezika historije klana uključuje {language}, a koji su odigrali najviše tenkova.",
+    "strict": "Igrači iz regije {region} čiji jezik zaključен iz historije klana isključivo jeste {language}, a koji su odigrali najviše tenkova."
+  },
+  "board": {
+    "all": "Najboljih {count} igrača prema broju odigranih tenkova",
+    "language": "Najboljih {count} igrača među {players} prema broju odigranih tenkova",
+    "strict": "Najboljih {count} igrača među {players} (strogo) prema broju odigranih tenkova"
+  },
+  "coverage": {
+    "title": "Šta ova rang-lista pokriva",
+    "body": "Tenk se računa čim račun odigra bitku u njemu, što Wargaming objavljuje o svakom igraču, pa se računa i tenk prodat u međuvremenu. Ova rang-lista obuhvata {ranked} naloga čije smo tenkove pročitali, od ukupno {tracked} naloga koji prelaze minimum bitki.",
+    "garage": "Ono što račun danas drži, uključujući tenkove u kojima nikad nije odigrana bitka, može se pročitati samo iz provjerene garaže. Ima je {verified} igrača, nakon prijave putem Wargaminga ili pokretanja moda unicum.gg. Gdje postoji, prikazana je u koloni Garaža.",
+    "freshness": "Najnovije čitanje iza ovih brojeva je od {newest}, a najstarije od {oldest}. Zadržite pokazivač iznad broja da vidite kada je pročitan."
+  }
+}

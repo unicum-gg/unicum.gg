@@ -1,0 +1,11 @@
+{
+  "tier": "Niveau {tier}",
+  "played": "Tanks",
+  "played-hint": "Tanks waarin dit account minstens één gevecht heeft gespeeld, ook verkochte exemplaren: wat Wargaming over elk account publiceert.",
+  "garage": "Garage",
+  "garage-hint": "Tanks die het account vandaag heeft, ook nooit gespeelde exemplaren, gelezen uit de geverifieerde garage. Alleen voor spelers die zich bij Wargaming hebben aangemeld of de unicum.gg-mod gebruiken.",
+  "garage-at": "Garage geverifieerd op {when}",
+  "empty": "Nog geen speler op dit klassement.",
+  "no-match": "Geen speler komt overeen met het huidige filter.",
+  "read-at": "Tanks gelezen op {when}"
+}

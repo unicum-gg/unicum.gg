@@ -1,0 +1,6 @@
+{
+  "title": "Nejvíce odehraných tanků: {players} (přísný) ({region})",
+  "description": "Žebříček {name} {region} hráčů, jejichž odvozený jazyk historie klanu je výhradně {language} a kteří odehráli nejvíce tanků.",
+  "og-title": "Nejvíce odehraných tanků mezi {players} (přísný)",
+  "og-subtitle": "Žebříček regionu {region}"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "En çok oynanan tanklar: {players} (katı) ({region})",
+  "description": "{name} {region} liderlik tablosu, çıkarılan klan geçmişi dili sadece {language} olan ve en çok tank oynayan oyuncuları gösterir.",
+  "og-title": "{players} arasında en çok oynanan tanklar (katı)",
+  "og-subtitle": "{region} liderlik tablosu"
+}

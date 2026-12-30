@@ -1,0 +1,6 @@
+{
+  "title": "Nejvíce odehraných tanků ve World of Tanks ({region})",
+  "description": "Žebříček {name} {region} hráčů, kteří odehráli nejvíce tanků, rozdělený podle úrovně a filtrovatelný podle odvozeného jazyka historie klanu.",
+  "og-title": "Nejvíce odehraných tanků",
+  "og-subtitle": "Žebříček regionu {region}"
+}

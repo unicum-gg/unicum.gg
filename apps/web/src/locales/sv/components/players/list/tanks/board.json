@@ -1,0 +1,11 @@
+{
+  "tier": "Nivå {tier}",
+  "played": "Vagnar",
+  "played-hint": "Vagnar som kontot har spelat minst en strid med, inklusive sålda vagnar, baserat på vad Wargaming publicerar om alla konton.",
+  "garage": "Garage",
+  "garage-hint": "Vagnar som kontot har idag, inklusive vagnar som aldrig spelats, lästa från det verifierade garaget. Gäller bara spelare som har loggat in med Wargaming eller kör unicum.gg-modden.",
+  "garage-at": "Garage verifierat {when}",
+  "empty": "Ingen spelare finns på den här topplistan än.",
+  "no-match": "Ingen spelare matchar det aktuella filtret.",
+  "read-at": "Vagnar lästa {when}"
+}

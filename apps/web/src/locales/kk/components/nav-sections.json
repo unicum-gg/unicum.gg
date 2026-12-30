@@ -31,7 +31,12 @@
       "description": "Ол жерге жіберілген ойыншылардың бағалауы"
     },
     "players-marks": {
+      "label": "Ең көп {marks}",
       "description": "Үш белгісі бар ең көп зеңбіректерді кім иеленеді"
+    },
+    "players-tanks": {
+      "label": "Ең көп танктер",
+      "description": "Деңгейлер бойынша ең көп танк ойнаған ойыншылар"
     },
     "players-maneuvers": {
       "label": "{maneuvers} ойыншылары",
@@ -99,6 +104,7 @@
       "description": "Ойыншылар бөліскен соғыстар мен реплейлер"
     },
     "players-rampage": {
+      "label": "{rampage} ойыншылары",
       "description": "Rampage режимінде ең жоғары орын алғандар."
     },
     "players-clanless": {

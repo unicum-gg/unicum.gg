@@ -1,0 +1,6 @@
+{
+  "title": "Najviše odigranih tenkova: {players} ({region})",
+  "description": "{name} {region} ljestvica igrača koji govore {language} i koji su odigrali najviše tenkova, razvrstano po razinama.",
+  "og-title": "Najviše odigranih tenkova među {players}",
+  "og-subtitle": "Ljestvica za {region}"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Daugiausia žaistų tankų: {players} ({region})",
+  "description": "{name} {region} lyderių lentelė, kurioje pateikiami {language} kalba kalbančių žaidėjų, žaidusių daugiausia tankų, rezultatai, suskirstyti pagal lygį.",
+  "og-title": "Daugiausia žaistų tankų tarp {players}",
+  "og-subtitle": "{region} lyderių lentelė"
+}

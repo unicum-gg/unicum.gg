@@ -1,0 +1,6 @@
+{
+  "title": "Najwięcej rozegranych czołgów: {players} (ścisłe) ({region})",
+  "description": "Ranking {name} dla {region} graczy, których wywnioskowany język historii klanu to wyłącznie {language}, z największą liczbą rozegranych czołgów.",
+  "og-title": "Najwięcej rozegranych czołgów wśród {players} (ścisłe)",
+  "og-subtitle": "Ranking dla {region}"
+}

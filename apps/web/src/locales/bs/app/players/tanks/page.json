@@ -1,0 +1,6 @@
+{
+  "title": "Najviše odigranih tenkova u igri World of Tanks ({region})",
+  "description": "{name} ljestvica igrača iz regije {region} koji su odigrali najviše tenkova, razvrstano po nivou i filtrabilno prema zaključенom jeziku historije klana.",
+  "og-title": "Najviše odigranih tenkova",
+  "og-subtitle": "Ljestvica regije {region}"
+}

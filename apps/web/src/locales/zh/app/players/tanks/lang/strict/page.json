@@ -1,0 +1,6 @@
+{
+  "title": "进行过对战的坦克数量最多：{players}（严格）（{region}）",
+  "description": "{name} {region} 军团历史语言被推断为仅{language}语言的玩家排行榜，这些玩家进行过对战的坦克数量最多。",
+  "og-title": "{players}其中进行过对战的坦克数量最多（严格）",
+  "og-subtitle": "{region}排行榜"
+}

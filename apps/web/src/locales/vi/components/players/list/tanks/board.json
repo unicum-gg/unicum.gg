@@ -1,0 +1,11 @@
+{
+  "tier": "Cấp {tier}",
+  "played": "Xe tăng",
+  "played-hint": "Các xe tăng mà tài khoản này đã chơi ít nhất một trận đấu, bao gồm cả xe đã bán, theo dữ liệu Wargaming đăng về mọi tài khoản.",
+  "garage": "Ga-ra",
+  "garage-hint": "Các xe tăng mà tài khoản đang sở hữu, bao gồm cả xe chưa bao giờ chơi, được đọc từ nhà chứa xe đã xác minh. Chỉ dành cho người chơi đã đăng nhập bằng Wargaming hoặc đang chạy mod unicum.gg.",
+  "garage-at": "Ga-ra được xác minh {when}",
+  "empty": "Chưa có người chơi nào trên bảng xếp hạng này.",
+  "no-match": "Không có người chơi nào phù hợp với bộ lọc hiện tại.",
+  "read-at": "Xe tăng được đọc {when}"
+}

@@ -1,0 +1,11 @@
+{
+  "tier": "{tier} lygis",
+  "played": "Tankai",
+  "played-hint": "Tankai, kuriuose ši paskyra žaidė bent vieną mūšį, įskaitant parduotus tankus, tai, ką Wargaming skelbia apie bet kurią paskyrą.",
+  "garage": "Garažas",
+  "garage-hint": "Tankai, kuriuos paskyra turi šiandien, įskaitant tuos, kuriuose niekada nežaista, nuskaityti iš patvirtinto garažo. Tik žaidėjams, kurie prisijungė per Wargaming arba naudoja unicum.gg modą.",
+  "garage-at": "Garažas patvirtintas {when}",
+  "empty": "Šioje lentelėje dar nėra nė vieno žaidėjo.",
+  "no-match": "Nė vienas žaidėjas neatitinka dabartinio filtro.",
+  "read-at": "Tankai skaityti {when}"
+}

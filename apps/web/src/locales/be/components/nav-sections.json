@@ -31,7 +31,12 @@
       "description": "Ацэнена гульцамі, адпраўленымі туды"
     },
     "players-marks": {
+      "label": "Найбольш {marks}",
       "description": "Хто валодае найбольшай колькасцю гармат з трыма знакамі"
+    },
+    "players-tanks": {
+      "label": "Найбольш танкаў",
+      "description": "Хто згуляў найбольш танкаў, узровень за ўзроўнем"
     },
     "players-maneuvers": {
       "label": "Гульцы рэжыму {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Біты і рэплэі, якімі падзяліліся гульцы"
     },
     "players-rampage": {
+      "label": "Гульцы {rampage}",
       "description": "Хто заняў найвышэйшае месца ў Rampage."
     },
     "players-clanless": {

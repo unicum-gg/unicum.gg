@@ -31,7 +31,12 @@
       "description": "Az oda küldött játékosok értékelései alapján"
     },
     "players-marks": {
+      "label": "A legtöbb {marks}",
       "description": "Kinél van a legtöbb háromjeles ágyú"
+    },
+    "players-tanks": {
+      "label": "A legtöbb tank",
+      "description": "Kik játszottak a legtöbb tankkal, szintenként"
     },
     "players-maneuvers": {
       "label": "{maneuvers} játékos",
@@ -99,6 +104,7 @@
       "description": "Játékosok által megosztott csaták és visszajátszások"
     },
     "players-rampage": {
+      "label": "{rampage} játékosai",
       "description": "Kik értek el legmagasabb helyezést a Dühöngésben?"
     },
     "players-clanless": {

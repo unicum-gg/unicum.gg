@@ -1,0 +1,6 @@
+{
+  "title": "Flest spillede kampvogne: {players} ({region})",
+  "description": "{name} {region}-rangliste over de {language}-talende spillere, der har spillet flest kampvogne, opdelt efter niveau.",
+  "og-title": "Flest spillede kampvogne blandt {players}",
+  "og-subtitle": "{region}-rangliste"
+}

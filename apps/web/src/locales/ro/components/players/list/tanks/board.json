@@ -1,0 +1,11 @@
+{
+  "tier": "Nivel {tier}",
+  "played": "Tancuri",
+  "played-hint": "Tancuri cu care acest cont a jucat cel puțin o bătălie, inclusiv cele vândute: ceea ce publică Wargaming despre orice cont.",
+  "garage": "Garaj",
+  "garage-hint": "Tancuri deținute astăzi de cont, inclusiv cele cu care nu s-a jucat niciodată, citite din garajul său verificat. Disponibil doar pentru jucătorii care s-au conectat cu Wargaming sau rulează modul unicum.gg.",
+  "garage-at": "Garaj verificat {when}",
+  "empty": "Niciun jucător nu se află încă în acest clasament.",
+  "no-match": "Niciun jucător nu corespunde filtrului curent.",
+  "read-at": "Tancuri citite {when}"
+}

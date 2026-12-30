@@ -1,0 +1,6 @@
+{
+  "title": "Chơi nhiều xe tăng nhất: {players} (nghiêm ngặt) ({region})",
+  "description": "{name} {region} bảng xếp hạng những người chơi có ngôn ngữ lịch sử Clan được suy đoán chỉ là {language}, với số xe tăng đã chơi nhiều nhất.",
+  "og-title": "Chơi nhiều xe tăng nhất trong số {players} (nghiêm ngặt)",
+  "og-subtitle": "Bảng xếp hạng {region}"
+}

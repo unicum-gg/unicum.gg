@@ -31,7 +31,12 @@
       "description": "Betygsatt av spelarna som skickas dit"
     },
     "players-marks": {
+      "label": "Flest {marks}",
       "description": "Vem håller flest kanoner med tre märken"
+    },
+    "players-tanks": {
+      "label": "Flest vagnar",
+      "description": "Vem har spelat flest vagnar, nivå för nivå"
     },
     "players-maneuvers": {
       "label": "{maneuvers}-spelare",
@@ -99,6 +104,7 @@
       "description": "Strider och repriser som delats av spelare"
     },
     "players-rampage": {
+      "label": "{rampage}-spelare",
       "description": "Spelare med högst placering i Härjning."
     },
     "players-clanless": {

@@ -1,0 +1,6 @@
+{
+  "title": "Eniten pelattuja panssarivaunuja World of Tanksissa ({region})",
+  "description": "{name} alueen {region} tulostaulukko pelaajista, jotka ovat pelanneet eniten panssarivaunuja tasoittain ja joita voi suodattaa päätellyn klaanihistorian kielen perusteella.",
+  "og-title": "Eniten pelattuja panssarivaunuja",
+  "og-subtitle": "Alueen {region} tulostaulukko"
+}

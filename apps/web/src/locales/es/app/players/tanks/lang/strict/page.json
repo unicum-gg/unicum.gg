@@ -1,0 +1,6 @@
+{
+  "title": "Más tanques jugados: {players} (estricto) ({region})",
+  "description": "{name}, clasificación de {region} de los jugadores cuyo idioma inferido del historial del clan es exclusivamente {language}, con más tanques jugados.",
+  "og-title": "Más tanques jugados entre {players} (estricto)",
+  "og-subtitle": "Clasificación de {region}"
+}

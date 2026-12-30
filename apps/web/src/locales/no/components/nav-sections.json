@@ -31,7 +31,12 @@
       "description": "Vurdert av spillerne som blir sendt dit"
     },
     "players-marks": {
+      "label": "Flest {marks}",
       "description": "Hvem holder flest kanoner med tre merker"
+    },
+    "players-tanks": {
+      "label": "Flest stridsvogner",
+      "description": "Hvem har spilt med flest stridsvogner, nivå for nivå"
     },
     "players-maneuvers": {
       "label": "Spillere i {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Kamper og replays delt av spillere"
     },
     "players-rampage": {
+      "label": "{rampage}-spillere",
       "description": "Hvem som er høyest rangert i Ødeleggelse."
     },
     "players-clanless": {

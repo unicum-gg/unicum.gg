@@ -1,0 +1,11 @@
+{
+  "tier": "Úroveň {tier}",
+  "played": "Tanky",
+  "played-hint": "Tanky, ve kterých tento účet odehrál alespoň jednu bitvu, včetně prodaných. To zveřejňuje Wargaming o každém účtu.",
+  "garage": "Garáž",
+  "garage-hint": "Tanky, které účet drží dnes, včetně nikdy neodehraných, přečtené z jeho ověřené garáže. Pouze pro hráče, kteří se přihlásili přes Wargaming nebo používají mod unicum.gg.",
+  "garage-at": "Garáž ověřena {when}",
+  "empty": "V tomto žebříčku zatím není žádný hráč.",
+  "no-match": "Aktuálnímu filtru neodpovídá žádný hráč.",
+  "read-at": "Tanky přečteny {when}"
+}

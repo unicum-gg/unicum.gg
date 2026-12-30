@@ -1,0 +1,6 @@
+{
+  "title": "Najviac odohraných tanky: {players} (strogo) ({region})",
+  "description": "{name}, {region} rebríček hráčov, ktorého odvodený jazyk histórie klanu je výhradne {language} a ktorí odohrali najviac tanky.",
+  "og-title": "Najviac odohraných tanky med {players} (strogo)",
+  "og-subtitle": "Rebríček regiónu {region}"
+}

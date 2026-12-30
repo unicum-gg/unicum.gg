@@ -31,7 +31,12 @@
       "description": "Оцінено гравцями, яких надіслано туди"
     },
     "players-marks": {
+      "label": "Найбільше {marks}",
       "description": "Хто утримує найбільше гармат із трьома відмітками"
+    },
+    "players-tanks": {
+      "label": "Найбільше танків",
+      "description": "Хто зіграв найбільше танків, рівень за рівнем"
     },
     "players-maneuvers": {
       "label": "Гравці {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Бої та спільні реплеї гравців"
     },
     "players-rampage": {
+      "label": "Гравці {rampage}",
       "description": "Хто посів найвище місце в Rampage."
     },
     "players-clanless": {

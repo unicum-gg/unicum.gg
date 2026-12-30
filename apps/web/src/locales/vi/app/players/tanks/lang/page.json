@@ -1,0 +1,6 @@
+{
+  "title": "Chơi nhiều xe tăng nhất: {players} ({region})",
+  "description": "{name} {region} bảng xếp hạng người chơi nói tiếng {language} đã chơi nhiều xe tăng nhất, phân theo cấp.",
+  "og-title": "Chơi nhiều xe tăng nhất trong số {players}",
+  "og-subtitle": "Bảng xếp hạng {region}"
+}

@@ -1,0 +1,11 @@
+{
+  "tier": "Livello {tier}",
+  "played": "Carri",
+  "played-hint": "Carri armati con cui questo account ha giocato almeno una battaglia, inclusi quelli venduti: ciò che Wargaming pubblica su ogni account.",
+  "garage": "Officina",
+  "garage-hint": "Carri armati che l’account detiene oggi, inclusi quelli mai giocati, rilevati dalla sua officina verificata. Solo per i giocatori che hanno effettuato l’accesso con Wargaming o eseguono la mod di unicum.gg.",
+  "garage-at": "Officina verificata {when}",
+  "empty": "Nessun giocatore è ancora presente in questa classifica.",
+  "no-match": "Nessun giocatore corrisponde al filtro attuale.",
+  "read-at": "Carri armati letti {when}"
+}

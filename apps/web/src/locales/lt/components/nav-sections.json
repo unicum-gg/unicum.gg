@@ -31,7 +31,12 @@
       "description": "Įvertinta ten išsiųstų žaidėjų"
     },
     "players-marks": {
+      "label": "Daugiausia {marks}",
       "description": "Kas turi daugiausia pabūklų su trimis ženklais"
+    },
+    "players-tanks": {
+      "label": "Daugiausia tankų",
+      "description": "Kas žaidė daugiausia tankų, pagal lygį"
     },
     "players-maneuvers": {
       "label": "{maneuvers} žaidėjai",
@@ -99,6 +104,7 @@
       "description": "Mūšiai ir bendri žaidėjų pakartojimai"
     },
     "players-rampage": {
+      "label": "{rampage} žaidėjai",
       "description": "Kas užėmė aukščiausią vietą Siautėjime."
     },
     "players-clanless": {

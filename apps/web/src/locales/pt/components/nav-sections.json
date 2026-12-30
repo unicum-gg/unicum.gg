@@ -31,7 +31,12 @@
       "description": "Avaliado pelos jogadores enviados para lá"
     },
     "players-marks": {
+      "label": "Mais {marks}",
       "description": "Quem mantém mais canhões com três marcas"
+    },
+    "players-tanks": {
+      "label": "Mais tanques",
+      "description": "Quem jogou mais tanques, nível por nível"
     },
     "players-maneuvers": {
       "label": "Jogadores de {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Batalhas e replays compartilhados por jogadores"
     },
     "players-rampage": {
+      "label": "{rampage} jogadores",
       "description": "Quem alcançou a melhor posição em Fúria."
     },
     "players-clanless": {

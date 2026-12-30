@@ -1,0 +1,11 @@
+{
+  "tier": "Niveau {tier}",
+  "played": "Kampvogne",
+  "played-hint": "Kampvogne, som denne konto har spillet mindst én kamp i, inklusive solgte kampvogne, baseret på det, Wargaming udgiver om enhver konto.",
+  "garage": "Garage",
+  "garage-hint": "Kampvogne, kontoen har i dag, inklusive dem, der aldrig er spillet i, læst fra dens verificerede garage. Kun for spillere, der er logget ind med Wargaming eller kører unicum.gg-moddet.",
+  "garage-at": "Garage verificeret {when}",
+  "empty": "Ingen spiller på denne rangliste endnu.",
+  "no-match": "Ingen spiller matcher det nuværende filter.",
+  "read-at": "Kampvogne læst {when}"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Meest gespeelde tanks: {players} (strikt) ({region})",
+  "description": "{name} {region}-klassement van spelers van wie de afgeleide taal uit de clangeschiedenis uitsluitend {language} is en die de meeste tanks hebben gespeeld.",
+  "og-title": "Meest gespeelde tanks onder {players} (strikt)",
+  "og-subtitle": "{region}-klassement"
+}

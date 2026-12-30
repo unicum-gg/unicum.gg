@@ -1,0 +1,11 @@
+{
+  "tier": "Poziom {tier}",
+  "played": "Czołgi",
+  "played-hint": "Czołgi, w których to konto rozegrało co najmniej jedną bitwę, w tym sprzedane czołgi, zgodnie z tym, co Wargaming publikuje o każdym koncie.",
+  "garage": "Garaż",
+  "garage-hint": "Czołgi, które konto posiada obecnie, w tym te, w których nigdy nie rozegrano bitwy, odczytane ze zweryfikowanego garażu. Dotyczy tylko graczy, którzy zalogowali się przez Wargaming lub uruchomili mod unicum.gg.",
+  "garage-at": "Garaż zweryfikowany {when}",
+  "empty": "Na tej tabeli nie ma jeszcze żadnego gracza.",
+  "no-match": "Żaden gracz nie pasuje do obecnego filtra.",
+  "read-at": "Czołgi odczytane {when}"
+}

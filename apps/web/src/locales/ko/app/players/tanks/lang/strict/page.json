@@ -1,0 +1,6 @@
+{
+  "title": "가장 많은 전차를 플레이함: {players} (엄격) ({region})",
+  "description": "{name} {region}의 추정된 클랜 기록 언어가 {language}만 전용인 플레이어들 중 가장 많은 전차를 플레이한 플레이어 순위표입니다.",
+  "og-title": "{players} 중 가장 많은 전차를 플레이함 (엄격)",
+  "og-subtitle": "{region} 순위표"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Meest gespeelde tanks: {players} ({region})",
+  "description": "{name} {region}-klassement van spelers die {language} spreken en de meeste tanks hebben gespeeld, uitgesplitst per niveau.",
+  "og-title": "Meest gespeelde tanks onder {players}",
+  "og-subtitle": "{region}-klassement"
+}

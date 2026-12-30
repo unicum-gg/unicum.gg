@@ -1,0 +1,6 @@
+{
+  "title": "가장 많은 전차를 플레이함: {players} ({region})",
+  "description": "{name} {region}의 {language} 언어권 플레이어들 중 가장 많은 전차를 플레이한 플레이어 순위표입니다. 단계별로 나뉩니다.",
+  "og-title": "{players} 중 가장 많은 전차를 플레이함",
+  "og-subtitle": "{region} 순위표"
+}

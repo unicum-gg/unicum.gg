@@ -31,7 +31,12 @@
       "description": "वहाँ भेजे गए खिलाड़ियों द्वारा रेटेड"
     },
     "players-marks": {
+      "label": "सबसे अधिक {marks}",
       "description": "सबसे अधिक तीन-निशान वाली तोपें किसके पास हैं"
+    },
+    "players-tanks": {
+      "label": "सबसे अधिक टैंक",
+      "description": "टियर के अनुसार सबसे अधिक टैंक किसने खेले हैं"
     },
     "players-maneuvers": {
       "label": "{maneuvers} के खिलाड़ी",
@@ -99,6 +104,7 @@
       "description": "खिलाड़ियों द्वारा साझा किए गए युद्ध और रिप्ले"
     },
     "players-rampage": {
+      "label": "{rampage} खिलाड़ी",
       "description": "Rampage में सबसे ऊँची रैंक वाले खिलाड़ी।"
     },
     "players-clanless": {

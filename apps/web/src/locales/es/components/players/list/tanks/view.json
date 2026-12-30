@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Más <accent>tanques</accent> jugados",
+    "language": "Más <accent>tanques</accent> jugados entre {players}"
+  },
+  "intro": {
+    "all": "Jugadores de {region} que han jugado más tanques, desglosados por nivel, con un mínimo de {battles} batallas.",
+    "language": "Jugadores de {region} cuyo conjunto de idiomas inferidos del historial del clan incluye {language}, con más tanques jugados.",
+    "strict": "Jugadores de {region} cuyo idioma inferido del historial del clan es exclusivamente {language}, con más tanques jugados."
+  },
+  "board": {
+    "all": "Los {count} mejores jugadores por tanques jugados",
+    "language": "Los {count} mejores {players} por tanques jugados",
+    "strict": "Los {count} mejores {players} (estricto) por tanques jugados"
+  },
+  "coverage": {
+    "title": "Qué cubre esta clasificación",
+    "body": "Un tanque cuenta una vez que la cuenta ha jugado una batalla en él, que es lo que Wargaming publica sobre cualquier jugador, así que un tanque vendido desde entonces sigue contando. Esta clasificación ordena las {ranked} cuentas cuyos tanques hemos leído, de las {tracked} que superan el mínimo de batallas.",
+    "garage": "Lo que una cuenta tiene hoy, incluidos los tanques que nunca se han jugado, solo se puede leer desde un garaje verificado: {verified} jugadores tienen uno al iniciar sesión con Wargaming o ejecutar el mod de unicum.gg. Cuando existe, se muestra en la columna Garaje.",
+    "freshness": "La lectura más reciente detrás de estos recuentos es de {newest}, y la más antigua, de {oldest}. Pasa el cursor sobre un recuento para ver cuándo se leyó."
+  }
+}

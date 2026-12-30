@@ -1,0 +1,6 @@
+{
+  "title": "Plus grand nombre de chars joués dans World of Tanks ({region})",
+  "description": "{name}, classement {region} des joueurs qui ont joué le plus de chars, classés par rang et filtrables selon la langue de l’historique de clan déduite.",
+  "og-title": "Plus grand nombre de chars joués",
+  "og-subtitle": "Classement {region}"
+}

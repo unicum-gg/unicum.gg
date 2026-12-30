@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Pinakamaraming <accent>mga tangke</accent> na nilaro",
+    "language": "Pinakamaraming <accent>mga tangke</accent> na nilaro sa mga {players}"
+  },
+  "intro": {
+    "all": "Mga manlalaro sa {region} na nakapaglaro ng pinakamaraming mga tangke, ayon sa tier, na may pinakamababang bilang na {battles} mga laban.",
+    "language": "Mga manlalaro sa {region} na ang nahinuhang hanay ng wika ng kasaysayan ng clan ay kasama ang {language}, at nakapaglaro ng pinakamaraming mga tangke.",
+    "strict": "Mga manlalaro sa {region} na ang nahinuhang wika ng kasaysayan ng clan ay eksklusibong {language}, at nakapaglaro ng pinakamaraming mga tangke."
+  },
+  "board": {
+    "all": "Nangungunang {count} mga manlalaro ayon sa mga tangke na nilaro",
+    "language": "Nangungunang {count} mga {players} ayon sa mga tangke na nilaro",
+    "strict": "Nangungunang {count} mga {players} (mahigpit) ayon sa mga tangke na nilaro"
+  },
+  "coverage": {
+    "title": "Ano ang sinasaklaw ng talahanayan ng ranggo na ito",
+    "body": "Nabibilang ang isang tank kapag nakapaglaro na ang account ng isang labanan dito, na siyang pino-publish ng Wargaming tungkol sa anumang manlalaro, kaya kasama pa rin ang tank na naibenta na. Niraranggo ng talahanayan ng ranggo na ito ang {ranked} mga account na nabasa na ang mga tangke, mula sa {tracked} na lumampas sa pinakamababang bilang ng mga laban.",
+    "garage": "Ang mga hawak ng isang account ngayon, kasama ang mga tangkeng hindi kailanman nilaro, ay mababasa lamang mula sa na-verify na garahe: may ganoon ang {verified} mga manlalaro sa pamamagitan ng pag-sign in gamit ang Wargaming o pagpapatakbo ng mod ng unicum.gg. Kapag mayroon nito, ipinapakita ito sa kolum na Garahe.",
+    "freshness": "Ang pinakabagong pagbabasa sa likod ng mga bilang na ito ay mula {newest}, at ang pinakaluma ay mula {oldest}. Mag-hover sa isang bilang para makita kung kailan ito binasa."
+  }
+}

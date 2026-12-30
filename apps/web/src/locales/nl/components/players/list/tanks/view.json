@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "Meest gespeelde <accent>tanks</accent>",
+    "language": "Meest gespeelde <accent>tanks</accent> onder {players}"
+  },
+  "intro": {
+    "all": "{region}-spelers die de meeste tanks hebben gespeeld, uitgesplitst per niveau, met minimaal {battles} gevechten.",
+    "language": "{region}-spelers bij wie de afgeleide taalset uit de clangeschiedenis {language} bevat en die de meeste tanks hebben gespeeld.",
+    "strict": "{region}-spelers van wie de afgeleide taal uit de clangeschiedenis uitsluitend {language} is en die de meeste tanks hebben gespeeld."
+  },
+  "board": {
+    "all": "Top {count} spelers op basis van gespeelde tanks",
+    "language": "Top {count} {players} op basis van gespeelde tanks",
+    "strict": "Top {count} {players} (strikt) op basis van gespeelde tanks"
+  },
+  "coverage": {
+    "title": "Wat dit klassement dekt",
+    "body": "Een tank telt mee zodra het account er een gevecht in heeft gespeeld, wat Wargaming over elk account publiceert, dus een tank die sindsdien is verkocht telt nog steeds mee. Dit klassement rangschikt de {ranked} accounts waarvan we de tanks hebben gelezen, van de {tracked} die de ondergrens voor gevechten halen.",
+    "garage": "Wat een account vandaag heeft, ook nooit gespeelde tanks, is alleen leesbaar uit een geverifieerde garage: {verified} spelers hebben er een, door zich bij Wargaming aan te melden of de unicum.gg-mod te gebruiken. Waar die bestaat, wordt deze in de kolom Garage weergegeven.",
+    "freshness": "De nieuwste lezing achter deze aantallen is van {newest}, de oudste van {oldest}. Beweeg over een aantal om te zien wanneer het is gelezen."
+  }
+}

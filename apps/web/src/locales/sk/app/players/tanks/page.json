@@ -1,0 +1,6 @@
+{
+  "title": "Najviac odohraných tanky vo World of Tanks ({region})",
+  "description": "{name}, {region} rebríček hráčov, ktorí odohrali najviac tanky, rozdelené podľa úrovne, s možnosťou filtrovania podľa odvodeného jazyka histórie klanu.",
+  "og-title": "Najviac odohraných tanky",
+  "og-subtitle": "Rebríček regiónu {region}"
+}

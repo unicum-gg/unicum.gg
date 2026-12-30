@@ -1,0 +1,22 @@
+{
+  "heading": {
+    "plain": "En çok oynanan <accent>tanklar</accent>",
+    "language": "{players} arasında en çok oynanan <accent>tanklar</accent>"
+  },
+  "intro": {
+    "all": "Seviyelere göre ayrılmış, en çok tank oynayan {region} oyuncuları, minimum {battles} savaş.",
+    "language": "Çıkarılan klan geçmişi dil setinde {language} bulunan ve en çok tank oynayan {region} oyuncuları.",
+    "strict": "Çıkarılan klan geçmişi dili sadece {language} olan ve en çok tank oynayan {region} oyuncuları."
+  },
+  "board": {
+    "all": "Oynanan tank sayısına göre en iyi {count} oyuncu",
+    "language": "Oynanan tank sayısına göre en iyi {count} {players}",
+    "strict": "Oynanan tank sayısına göre en iyi {count} {players} (katı)"
+  },
+  "coverage": {
+    "title": "Bu tablo neyi kapsıyor",
+    "body": "Bir tank, hesap o tankla bir savaş oynadığında bir kez sayılır. Wargaming’in herhangi bir oyuncu hakkında yayınladığı bilgi budur, bu nedenle sonradan satılan bir tank da sayılır. Bu tablo, tanklarını okuduğumuz {ranked} hesabı, savaş alt sınırını geçen {tracked} hesap arasından sıralar.",
+    "garage": "Bir hesabın bugün sahip olduğu, hiç oynanmamış tanklar dahil, yalnızca doğrulanmış bir garajdan okunabilir. Wargaming ile giriş yapan veya unicum.gg modunu çalıştıran {verified} oyuncunun böyle bir garajı vardır. Mevcut olduğunda Garaj sütununda gösterilir.",
+    "freshness": "Bu sayıların arkasındaki en yeni okuma {newest}, en eski okuma ise {oldest} tarihindendir. Ne zaman okunduğunu görmek için bir sayının üzerine gelin."
+  }
+}

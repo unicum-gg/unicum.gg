@@ -31,7 +31,12 @@
       "description": "Valorado por los jugadores enviados allí"
     },
     "players-marks": {
+      "label": "Más {marks}",
       "description": "Quién tiene más cañones con tres marcas"
+    },
+    "players-tanks": {
+      "label": "Más tanques",
+      "description": "Quién ha jugado más tanques, nivel por nivel"
     },
     "players-maneuvers": {
       "label": "Jugadores de {maneuvers}",
@@ -99,6 +104,7 @@
       "description": "Batallas y repeticiones compartidas por jugadores"
     },
     "players-rampage": {
+      "label": "Jugadores de {rampage}",
       "description": "Quién obtuvo el puesto más alto en Devastación."
     },
     "players-clanless": {

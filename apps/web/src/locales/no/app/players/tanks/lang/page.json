@@ -1,0 +1,6 @@
+{
+  "title": "Flest stridsvogner spilt med: {players} ({region})",
+  "description": "{name} {region}-rangering over {language}-språklige spillere som har spilt med flest stridsvogner, fordelt etter nivå.",
+  "og-title": "Flest stridsvogner spilt med blant {players}",
+  "og-subtitle": "Rangering for {region}"
+}

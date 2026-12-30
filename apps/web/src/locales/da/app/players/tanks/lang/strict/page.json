@@ -1,0 +1,6 @@
+{
+  "title": "Flest spillede kampvogne: {players} (streng) ({region})",
+  "description": "{name} {region}-rangliste over de spillere, hvis udledte klanhistorik-sprog udelukkende er {language}, og som har spillet flest kampvogne.",
+  "og-title": "Flest spillede kampvogne blandt {players} (streng)",
+  "og-subtitle": "{region}-rangliste"
+}
