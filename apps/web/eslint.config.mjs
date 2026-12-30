@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     // Next server runtime and by PM2), so they legitimately use
     // `require`/`module.exports`.
     "config/cache-handler.js",
+    "config/cache-entry-codec.js",
     "config/isr-tiers.js",
     "config/isr-hot-tier.js",
     "ecosystem.config.cjs",

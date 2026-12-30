@@ -28,6 +28,9 @@
 
 const crypto = require("node:crypto");
 const fs = require("node:fs");
+// Pure, and its own module so a unit test can reach it without opening the
+// Redis connection this file makes on import.
+const { deflateEntry, inflateEntry } = require("./cache-entry-codec.js");
 const path = require("node:path");
 const v8 = require("node:v8");
 const Redis = require("ioredis");
@@ -301,15 +304,17 @@ module.exports = class CacheHandler {
     if (DEV) return null;
     if (redis && ready) {
       try {
-        const buf = await withTimeout(redis.getBuffer(CACHE_PREFIX + key));
-        if (buf) {
+        const raw = await withTimeout(redis.getBuffer(CACHE_PREFIX + key));
+        if (raw) {
+          const buf = await inflateEntry(raw);
           const entry = v8.deserialize(buf);
           // bump access time in this key's OWN tier, populate the hot tier
           redis
             .zadd(indexFor(key), Date.now(), key)
             .catch(() => {});
-          // `buf.length` is what the entry costs, already in hand here, so the
-          // hot tier is weighed without serialising anything a second time.
+          // The DECOMPRESSED length, which is what the hot tier costs: that tier
+          // holds the entry in this process's memory, where it is not gzipped.
+          // Redis's own occupancy is the compressed length, which `set` records.
           lruSet(key, entry, buf.length);
           return entry;
         }
@@ -357,17 +362,21 @@ module.exports = class CacheHandler {
     }
     lruSet(key, entry, buf ? buf.length : ASSUMED_ENTRY_BYTES);
     if (!buf) return; // no Redis, or unserialisable: the hot tier has it
+    // What Redis holds, and therefore what the tier is charged: every byte
+    // counted from here on is the compressed one, or the budgets would be spent
+    // on a size the store does not actually carry.
+    const stored = await deflateEntry(buf);
     try {
       const pipe = redis.pipeline();
-      pipe.set(CACHE_PREFIX + key, buf, "EX", TTL_SECONDS);
+      pipe.set(CACHE_PREFIX + key, stored, "EX", TTL_SECONDS);
       pipe.zadd(index, Date.now(), key);
-      pipe.hset(SIZES, key, buf.length);
+      pipe.hset(SIZES, key, stored.length);
       // What the tier's gate reads. Folded into this pipeline so a write pays
       // no extra round trip for it, and deliberately blind to whether this key
       // is new or an overwrite: reading the old size first would be a
       // read-modify-write across five workers, and the one error that costs is
       // an overstatement, which `tierNeedsTrim` is built to absorb.
-      pipe.incrby(tierBytesKey(index), buf.length);
+      pipe.incrby(tierBytesKey(index), stored.length);
       pipe.expire(index, TTL_SECONDS); // don't let the index outlive its entries
       pipe.expire(SIZES, TTL_SECONDS);
       pipe.expire(tierBytesKey(index), TTL_SECONDS);
