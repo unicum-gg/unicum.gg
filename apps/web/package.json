@@ -23,7 +23,7 @@
     "glossary:generate": "tsx scripts/generate-glossary.ts",
     "translate": "tsx scripts/generate-translations.ts",
     "vocabulary": "tsx scripts/generate-game-vocabulary.ts",
-    "test": "tsx --test tests/index.ts",
+    "test": "tsx --test tests/index.ts \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "test:perf": "tsx --test --env-file=.env.local tests/perf/index.ts",
     "test:load": "tsx --test tests/load/index.ts",
     "game-locales": "tsx scripts/generate-game-locales.ts",
@@ -31,7 +31,8 @@
     "legal:generate": "tsx scripts/generate-legal.ts",
     "legal:translate": "tsx scripts/generate-legal-translations.ts",
     "locale-scopes": "tsx scripts/generate-locale-scopes.ts",
-    "bench": "tsx scripts/bench-endpoints.ts"
+    "bench": "tsx scripts/bench-endpoints.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@ai-sdk/react": "4.0.58",

@@ -23,6 +23,23 @@ export const SOURCE_LOCALE = DEFAULT_LOCALE;
 /** The languages this suite checks against English: every one but English. */
 export const targetLocales = LOCALES.filter((l) => l !== SOURCE_LOCALE);
 
+/**
+ * Set by the code CI (`TRANSLATIONS_PENDING=1`) to leave out the checks that
+ * only a translation run can satisfy: that every English file, key and
+ * glossary entry exists in the other 35 languages.
+ *
+ * Those languages are written by `.github/workflows/translations.yml` AFTER a
+ * change lands on main, so a commit adding an English string is incomplete by
+ * design until that run's own commit follows it. Held to completeness there,
+ * every such commit would go red and the red would teach everyone to ignore
+ * the job. The checks are not dropped: the translations workflow runs this
+ * suite without the flag on the tree it has just written, which is the one
+ * place completeness can be judged. Everything else in the suite still runs.
+ */
+export const pendingTranslations: string | false =
+  process.env.TRANSLATIONS_PENDING === "1" &&
+  "translations are written by the translations workflow on main";
+
 /** The per-locale modules the bundler reads. Generated, not authored, so the
  * folder is not a locale and every check has to skip it. */
 export const GENERATED_DIR = "generated";

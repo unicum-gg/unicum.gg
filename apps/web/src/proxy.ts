@@ -23,7 +23,13 @@ import {
   partnerDestination,
 } from "@unicum.gg/core/partners";
 import { isRegion, Region, regionFromPathname } from "@unicum.gg/wargaming";
-import { capabilityForPath, looksLikeTankId, regionHas } from "@unicum.gg/shared";
+// Narrow subpaths rather than the barrel, which is the one exception to the
+// barrel rule: the barrel pulls `env.ts`, whose validation throws without the
+// server's variables, and that made this file impossible to load in a unit
+// test (`proxy.test.ts`), which is where every URL rule below is pinned.
+import { regionHas } from "@unicum.gg/shared/regions/capabilities";
+import { capabilityForPath } from "@unicum.gg/shared/regions/sections";
+import { looksLikeTankId } from "@unicum.gg/shared/wot/tanks/slug";
 
 const PATHNAME_HEADER = "x-pathname";
 const LOCALE_HEADER = "x-locale";

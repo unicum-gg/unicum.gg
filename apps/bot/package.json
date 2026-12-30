@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "start": "tsx src/index.ts",
-    "dev": "node --env-file-if-exists=../web/.env.local --env-file-if-exists=.env.local node_modules/.bin/dixt dev"
+    "dev": "node --env-file-if-exists=../web/.env.local --env-file-if-exists=.env.local node_modules/.bin/dixt dev",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@t3-oss/env-core": "^0.13.11",

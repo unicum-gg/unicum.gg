@@ -15,5 +15,9 @@
     "@unicum.gg/wargaming": "workspace:*",
     "drizzle-orm": "^0.45.2",
     "zod": "^4.4.3"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"src/**/*.test.ts\""
   }
 }

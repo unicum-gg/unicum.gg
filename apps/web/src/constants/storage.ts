@@ -1,4 +1,6 @@
-import { AUTH_REGION_COOKIE } from "@unicum.gg/shared";
+// A subpath rather than the barrel: the proxy reads this file, and the barrel
+// pulls `env.ts`, which would stop `proxy.test.ts` from loading the proxy.
+import { AUTH_REGION_COOKIE } from "@unicum.gg/shared/constants/auth";
 import { LOCALE_COOKIE } from "@/lib/translations";
 
 const STORAGE = {

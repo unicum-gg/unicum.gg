@@ -7,6 +7,7 @@ import {
   keysOf,
   LOCALES_DIR,
   readLocale,
+  pendingTranslations,
   SOURCE_LOCALE,
   targetLocales,
 } from ".";
@@ -20,7 +21,7 @@ import {
 export function completenessTests() {
   const sourceFiles = jsonFiles(path.join(LOCALES_DIR, SOURCE_LOCALE));
 
-  describe("Locales completeness", () => {
+  describe("Locales completeness", { skip: pendingTranslations }, () => {
     test("every English file exists in every locale", () => {
       const missing: string[] = [];
       for (const locale of targetLocales)

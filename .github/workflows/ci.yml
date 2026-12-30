@@ -1,0 +1,82 @@
+name: CI
+
+# Type checking, ESLint and the test suites, on every push to main and every
+# pull request. Before this file nothing ran any of them: `pnpm test` was built
+# to need nothing precisely so it could run here, and nobody ran it, and the
+# only type check was `next build`, which sees apps/web alone and only once the
+# change was already on main and being deployed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    # The translations workflow's own commit touches generated locale files
+    # only, and that workflow already runs the strict locale suite on it.
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      # The version the production image runs (`NODE_VERSION` in
+      # apps/web/Dockerfile).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+          cache: "pnpm"
+
+      # postinstall runs the generators (OpenAPI, routes, locale bundles) the
+      # type check and the tests read. No database and no secret needed.
+      - run: pnpm install --frozen-lockfile
+
+      - name: Type check every package
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      # TRANSLATIONS_PENDING leaves out the two checks only a translation run can
+      # satisfy (every English key present in the other 35 languages), since
+      # those languages are written by the translations workflow after a change
+      # lands. That workflow runs the suite strictly. See tests/validation/locales.
+      - name: Tests
+        run: pnpm test
+        env:
+          TRANSLATIONS_PENDING: "1"
+
+  tests-required:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]' && github.event_name != 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Source changes come with a test
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            scripts/require-tests.sh "$PR_BASE" "$PR_HEAD"
+          elif [ -z "$PUSH_BEFORE" ] || [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "No previous commit to compare with, nothing to require."
+          else
+            scripts/require-tests.sh "$PUSH_BEFORE" "$PUSH_AFTER"
+          fi
