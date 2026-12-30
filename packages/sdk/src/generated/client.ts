@@ -740,6 +740,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   rampage(query?: QueryOf<"/{region}/players/rampage">): RequestHandle<Data<"/{region}/players/rampage">>;
   /** Search players */
   search(q: NonNullable<QueryOf<"/{region}/players/search">>["q"]): RequestHandle<Data<"/{region}/players/search">>;
+  /** Tanks leaderboard */
+  tanks(query?: QueryOf<"/{region}/players/tanks">): RequestHandle<Data<"/{region}/players/tanks">>;
   /** Top players */
   top(query?: QueryOf<"/{region}/players/top">): RequestHandle<Data<"/{region}/players/top">>;
   /** Win rate by tier and rating band */
@@ -754,6 +756,8 @@ type PlayersNamespace = ((nickname: string) => PlayerClient) & {
   onslaughtMe(season?: NonNullable<QueryOf<"/{region}/players/onslaught/me">>["season"]): RequestHandle<Data<"/{region}/players/onslaught/me">>;
   /** My place on the Rampage board */
   rampageMe(sort?: NonNullable<QueryOf<"/{region}/players/rampage/me">>["sort"]): RequestHandle<Data<"/{region}/players/rampage/me">>;
+  /** My place on the tanks board */
+  tanksMe(query?: QueryOf<"/{region}/players/tanks/me">): RequestHandle<Data<"/{region}/players/tanks/me">>;
   /** My place on the player leaderboard */
   topMe(query?: QueryOf<"/{region}/players/top/me">): RequestHandle<Data<"/{region}/players/top/me">>;
   /** Streamed player search: NDJSON chunks (local DB first, then Wargaming). */
@@ -952,6 +956,14 @@ class RegionClient {
             params: { path: { region: this.region as ServedRegion }, query: { q } },
           }),
       );
+    ns.tanks = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/tanks", { region: this.region as ServedRegion }, query),
+        () =>
+          this.api.GET("/{region}/players/tanks", {
+            params: { path: { region: this.region as ServedRegion }, query },
+          }),
+      );
     ns.top = (query) =>
       handle(
         buildUrl(this.baseUrl, "/{region}/players/top", { region: this.region as ServedRegion }, query),
@@ -1006,6 +1018,14 @@ class RegionClient {
         () =>
           this.api.GET("/{region}/players/rampage/me", {
             params: { path: { region: this.region as ServedRegion }, query: { sort } },
+          }),
+      );
+    ns.tanksMe = (query) =>
+      handle(
+        buildUrl(this.baseUrl, "/{region}/players/tanks/me", { region: this.region as ServedRegion }, query),
+        () =>
+          this.api.GET("/{region}/players/tanks/me", {
+            params: { path: { region: this.region as ServedRegion }, query },
           }),
       );
     ns.topMe = (query) =>

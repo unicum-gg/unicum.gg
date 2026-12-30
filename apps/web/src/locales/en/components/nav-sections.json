@@ -31,7 +31,12 @@
       "description": "Rated by the players sent there"
     },
     "players-marks": {
+      "label": "Most {marks}",
       "description": "Who holds the most three-mark guns"
+    },
+    "players-tanks": {
+      "label": "Most tanks",
+      "description": "Who has played the most tanks, tier by tier"
     },
     "players-maneuvers": {
       "label": "{maneuvers} players",
@@ -99,6 +104,7 @@
       "description": "Battles and replays shared by players"
     },
     "players-rampage": {
+      "label": "{rampage} players",
       "description": "Who ranked highest in Rampage."
     },
     "players-clanless": {

@@ -145,6 +145,22 @@ const ROUTES = {
         : pathcat("/:region/players/marks/lang/:language", { region, language });
     return strict ? `${base}/strict` : base;
   },
+  // The tanks board: who has played the most tanks, in total and per tier.
+  PLAYERS_TANKS: (region: Region) =>
+    region === Region.EU
+      ? "/players/tanks"
+      : pathcat("/:region/players/tanks", { region }),
+  PLAYERS_TANKS_BY_LANGUAGE: (
+    region: Region,
+    language: string,
+    strict: boolean = false,
+  ) => {
+    const base =
+      region === Region.EU
+        ? pathcat("/players/tanks/lang/:language", { language })
+        : pathcat("/:region/players/tanks/lang/:language", { region, language });
+    return strict ? `${base}/strict` : base;
+  },
   // Active players with no clan, the clanless board. A signed-in member of a
   // clan sees it ranked for that clan, in the browser, so the address stays
   // one static page.

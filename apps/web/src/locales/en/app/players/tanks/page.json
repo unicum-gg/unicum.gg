@@ -1,0 +1,6 @@
+{
+  "title": "Most tanks played in World of Tanks ({region})",
+  "description": "{name} {region} leaderboard of the players who have played the most tanks, broken down by tier and filterable by inferred clan-history language.",
+  "og-title": "Most tanks played",
+  "og-subtitle": "{region} leaderboard"
+}

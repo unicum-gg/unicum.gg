@@ -1,0 +1,11 @@
+{
+  "tier": "Tier {tier}",
+  "played": "Tanks",
+  "played-hint": "Tanks this account has played at least one battle in, sold ones included: what Wargaming publishes about any account.",
+  "garage": "Garage",
+  "garage-hint": "Tanks the account holds today, never-played ones included, read from its verified garage. Only for players who signed in with Wargaming or run the unicum.gg mod.",
+  "garage-at": "Garage verified {when}",
+  "empty": "No player on this board yet.",
+  "no-match": "No player matches the current filter.",
+  "read-at": "Tanks read {when}"
+}

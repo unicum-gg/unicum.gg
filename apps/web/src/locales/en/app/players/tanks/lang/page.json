@@ -1,0 +1,6 @@
+{
+  "title": "Most tanks played: {players} ({region})",
+  "description": "{name} {region} leaderboard of the {language}-speaking players who have played the most tanks, broken down by tier.",
+  "og-title": "Most tanks played among {players}",
+  "og-subtitle": "{region} leaderboard"
+}

@@ -20,6 +20,7 @@ import { writePlayerMarkCounts } from "./mark-counts";
 import { fetchPlayerMarkReadings, type MarkReading, marksOf } from "./marks";
 import { storeMarkHolders } from "./mark-holders";
 import { bulkInsertTankSnapshots } from "./tanks";
+import { writePlayerTankCounts } from "./tank-counts";
 import { bulkUpsertTankModes } from "./tank-modes";
 import { upsertPlayerArchivedModes } from "./archived-modes";
 import { computeDueAt } from "./refresh-policy";
@@ -459,6 +460,29 @@ export async function markPlayerSeen(
   return player;
 }
 
+/**
+ * The tanks board's count, off the list this snapshot already holds.
+ *
+ * Failing open for the reason the mark counts do: the count is derived
+ * convenience and must never fail a snapshot that arrived intact.
+ */
+async function recordTankCounts(
+  region: Region,
+  info: PlayerInfo,
+  tanks: TankStatsWithModes[],
+): Promise<void> {
+  try {
+    await writePlayerTankCounts(
+      region,
+      info.account_id,
+      tanks.map((t) => ({ tankId: t.tank_id, battles: t.all.battles })),
+      info.statistics.all.battles,
+    );
+  } catch (err) {
+    console.error(`[players] ${region}/${info.account_id} tank counts failed:`, err);
+  }
+}
+
 export async function recordCurrentSnapshot(
   region: Region,
   info: PlayerInfo,
@@ -537,6 +561,7 @@ export async function recordCurrentSnapshot(
       await bulkInsertTankSnapshots(region, player.id, tanks);
       await bulkUpsertTankModes(region, player.id, tanks);
       await updatePlayerRatings(region, player.id, info, tanks);
+      await recordTankCounts(region, info, tanks);
     }
     await upsertPlayerArchivedModes(region, player.id, info);
     return { player, latest: await backfillWtr(region, latest, wtr) };
@@ -706,6 +731,7 @@ export async function recordCurrentSnapshot(
     await bulkInsertTankSnapshots(region, player.id, tanks);
     await bulkUpsertTankModes(region, player.id, tanks);
     await updatePlayerRatings(region, player.id, info, tanks);
+    await recordTankCounts(region, info, tanks);
     await storeMarkHolders(
       region,
       { accountId: info.account_id, playerId: player.id },

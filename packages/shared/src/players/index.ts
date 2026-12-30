@@ -10,6 +10,7 @@ export * from "./last-battle";
 export * from "./detail";
 export * from "./lift-drag";
 export * from "./mark-counts";
+export * from "./tank-counts";
 export * from "./mark-progress";
 export * from "./mark-sweep-policy";
 export * from "./rating-history";
