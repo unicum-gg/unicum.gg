@@ -9,6 +9,7 @@ import {
   playersByRegion,
   type TopBattle,
 } from "@unicum.gg/shared";
+import { storedScoreColumn } from "./catalog-score";
 import { db } from "@unicum.gg/core/db";
 import { resolvePlayerBadges } from "@unicum.gg/core/players/badges";
 import {
@@ -183,28 +184,6 @@ export async function catalogBattles(
   // the lateral opened. It no longer does: a line's score is stored on the
   // recording now, so only a filter that narrows ON a line still needs it.
   const lines = needsLines(region, filter);
-  /**
-   * The recorder's own score for this order, off the recording's stored columns
-   * unless a line filter forces the lateral open anyway.
-   *
-   * `coalesce` rather than a bare column, and it is not cosmetic: `ORDER BY x
-   * DESC` is `DESC NULLS FIRST` in Postgres, so a recording written before its
-   * battle, whose columns are null until the backfill reaches it, would lead
-   * every score-ranked page instead of trailing it.
-   */
-  const storedScore = (): SQL => {
-    const column = (name: string) => sql`coalesce(rr.${sql.raw(name)}, 0)`;
-    switch (sort) {
-      case BattleCatalogSort.Xp:
-        return column("lead_xp");
-      case BattleCatalogSort.Kills:
-        return column("lead_kills");
-      case BattleCatalogSort.Assist:
-        return column("lead_assist");
-      default:
-        return column("lead_damage");
-    }
-  };
   const order =
     sort === BattleCatalogSort.Recent
       ? sql`${table.startedAt}`
@@ -214,7 +193,7 @@ export async function catalogBattles(
           ? sql`rr.downloads`
           : lines
             ? sql`lead.score`
-            : storedScore();
+            : storedScoreColumn(sort);
   /**
    * The lateral is dropped when nothing in the answer depends on WHICH line the
    * recorder played, and that covers the catalogue's own default.

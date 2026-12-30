@@ -8,6 +8,7 @@ import {
   recorderPerformance,
   type BattleEconomy,
 } from "@unicum.gg/shared";
+import { recorderScoreAggregates } from "./catalog-score";
 import { db } from "@unicum.gg/core/db";
 import { s3Error, s3Request, type S3Target } from "@unicum.gg/core/storage/s3";
 
@@ -478,15 +479,10 @@ async function recorderLine(
   recorder: number,
 ): Promise<{ damage: number; xp: number; kills: number; assist: number } | null> {
   const table = battlesByRegion[region];
-  const num = (name: string) => sql`coalesce((v->>${name})::int, 0)`;
-  // The BEST of the recorder's lines per column, which is what the catalogue's
-  // lateral used to compute per order: a respawn mode (Frontline) gives one
-  // account several lines, and each order ranks on its own maximum, so the
-  // columns need not name the same line.
+  // The aggregates sit beside the catalogue's own reader, which ranks on what
+  // this writes (see `recorderScoreAggregates`).
   const [row] = (await db.execute(sql`
-    SELECT max(${num("damage")}) AS damage, max(${num("xp")}) AS xp,
-           max(${num("kills")}) AS kills,
-           max(${num("radio")} + ${num("track")} + ${num("stun")}) AS assist
+    SELECT ${recorderScoreAggregates()}
     FROM ${table}, LATERAL jsonb_array_elements(${table.vehicles}) v
     WHERE ${table.startedAt} = ${startedAt}
       AND ${table.arenaUniqueId} = ${arenaUniqueId}
