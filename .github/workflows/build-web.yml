@@ -17,17 +17,24 @@
 # with an identical lockfile, took 13m42 and 13m36, a difference of 0.7%.
 name: Build web image
 
-# Manual only, until the last problem is solved.
+# This is how production is served: a push to main builds the image here and the
+# `deploy` job below tells Coolify to pull it. Nothing is manual.
 #
-# WHERE THIS STANDS
-# The image builds: dependencies install, the app compiles and typechecks, and
-# most pages prerender with real data. What does not hold is the long queries.
-# `/coverage` and the `clans/top` leaderboards run for minutes (the build
-# deliberately disables Postgres parallel workers, which roughly doubles them),
-# and those connections come back ECONNRESET across the tunnel while short ones
-# are fine. `buildSafe` catches it and prerenders empty shells, so the image
-# would ship with holes in it. That is worse than a slow build, hence no
-# automatic trigger yet.
+# The header said "Manual only, until the last problem is solved" until
+# 2026-12-30, and had been wrong twice over since: the push trigger went on on
+# 2026-10-26 and the deploy job landed on 2026-11-11, both recorded a few
+# paragraphs down while the first line of the file still said neither had
+# happened. It cost a reader the conclusion that a push deploys nothing and that
+# the host still builds, which has not been true for seven weeks.
+#
+# WHAT THE PROBLEM WAS
+# The long queries. `/coverage` and the `clans/top` leaderboards run for minutes
+# (the build deliberately disables Postgres parallel workers, which roughly
+# doubles them), and those connections came back ECONNRESET across the tunnel
+# while short ones were fine. `buildSafe` catches it and prerenders empty shells,
+# so the image would have shipped with holes in it, which is worse than a slow
+# build. That is what kept the trigger off, and what two consecutive clean runs
+# closed.
 #
 # Not the cause, ruled out by measurement: concurrency (four workers and two give
 # 37 and 35 resets), volume (four concurrent bulk streams over the direct port
@@ -42,12 +49,13 @@ name: Build web image
 # with zero "prerendering empty": 482/482 pages, no ECONNRESET, 18 min on a cold
 # layer cache and 9 on a warm one. It had been dispatch-only since 2026-08-22.
 #
-# It BUILDS on every push and deploys nothing. The host still builds and still
-# deploys, exactly as before, so this changes nothing about how production is
-# served: it publishes an image beside it and makes the pipeline visible on real
-# commits rather than on the dispatches of whoever remembers to run one. That is
-# the whole point of turning it on before the switch, because the failure this
-# pipeline actually had was nobody noticing it was broken for two months.
+# It built on every push and deployed nothing at first, the host still building
+# and deploying exactly as before, which is what made it safe to turn the trigger
+# on before the switch: it published an image beside the real one and made the
+# pipeline visible on real commits rather than on the dispatches of whoever
+# remembered to run one. That mattered because the failure this pipeline actually
+# had was nobody noticing it was broken for two months. The switch itself came on
+# 2026-11-11, with the `deploy` job.
 #
 # The paths mirror the Coolify app's own `watch_paths`, so the two cannot
 # disagree about what counts as a change to the web app.
