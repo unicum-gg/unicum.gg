@@ -21,6 +21,12 @@ const TOP_N = 30;
 // and (applied in SQL) keeps the streamed candidate set small.
 const MIN_BATTLES = 100;
 const CURSOR_BATCH = 5000;
+// Accounts per walked slice. Each slice is one transaction, so this is really
+// "how long a vacuum horizon this job may hold" (see the walk below). Measured
+// on EU 2026-12-30: 1,000 accounts is 192,393 rows and 73s at the oldest ids and
+// 50,031 rows at the middle of the id space, so 2,000 is about 40s of horizon
+// typically and 2.5 minutes at the dense end.
+const PLAYER_SLICE = 2000;
 
 type MetricKey = "wn7" | "wn8" | "wnx";
 const METRIC_KEYS: MetricKey[] = ["wn7", "wn8", "wnx"];
@@ -277,7 +283,24 @@ export async function recomputeTopPlayersByTank(
   // EU's 291M rows). Because battles grows monotonically, the LAST row of each
   // (player_id, tank_id) run is the latest snapshot, so we keep the pending row
   // and flush it when the run changes.
-  const query = `
+  //
+  // Walked in slices of PLAYER_SLICE accounts rather than in one pass, keyset on
+  // the account id like the language full pass. That is not about this job's own
+  // speed: `.cursor()` holds ONE transaction open for as long as it streams, and
+  // on EU it streams for over ten hours (measured 2026-12-30, still going at
+  // 10h04). A transaction that old pins the vacuum horizon for the WHOLE
+  // database, so autovacuum runs and removes nothing: 96.5M dead tuples over 222
+  // tables that day, 9.5% of a 204GB database, with `eu_onslaught_ratings` 98%
+  // dead under 1.19M sequential scans and `cron_leader` holding 421,946 dead
+  // rows for its one live row, both vacuumed minutes earlier. A slice holds its
+  // horizon for under a minute typically instead of ten hours, for a bound query
+  // per slice that is a rounding error against the walk's own 36,000s.
+  //
+  // A (player_id, tank_id) run can never cross an account boundary, so the
+  // pending row is flushed at the end of each slice and no run is split. What is
+  // given up is one snapshot across the whole table, which this never usefully
+  // had: by the tenth hour the rows read first are ten hours stale.
+  const sliceQuery = (bounded: boolean) => `
     SELECT s.player_id AS player_id, p.account_id AS account_id,
            p.nickname AS nickname, s.tank_id AS tank_id, s.battles AS battles,
            s.wins AS wins, s.damage_dealt AS damage_dealt, s.spotted AS spotted,
@@ -295,6 +318,7 @@ export async function recomputeTopPlayersByTank(
     FROM ${snapshots} s
     INNER JOIN ${players} p ON p.id = s.player_id
     WHERE s.battles >= ${MIN_BATTLES}
+      AND s.player_id > $1${bounded ? " AND s.player_id <= $2" : ""}
     ORDER BY s.player_id, s.tank_id, s.battles
   `;
 
@@ -310,16 +334,38 @@ export async function recomputeTopPlayersByTank(
   try {
     await conn`SET enable_seqscan = off`;
     await conn`SET enable_bitmapscan = off`;
-    await conn.unsafe(query).cursor(CURSOR_BATCH, async (rows) => {
-      for (const row of rows) {
-        const key = `${row.player_id}:${row.tank_id}`;
-        if (key !== pendingKey) {
-          if (pending) process(pending);
-          pendingKey = key;
-        }
-        pending = row; // ascending battles -> last row of the run is latest
+    let after = 0;
+    for (;;) {
+      // The account PLAYER_SLICE ids further on, which bounds this slice. Read
+      // off the player table's own primary key, so the boundaries fall on real
+      // ids however sparse they are (EU: 2.59M accounts over ids 1 to 220.6M, so
+      // a fixed-width range would walk mostly empty space).
+      const bound = (await conn.unsafe(
+        `SELECT id FROM ${players} WHERE id > $1 ORDER BY id LIMIT 1 OFFSET ${PLAYER_SLICE}`,
+        [after],
+      )) as unknown as Array<{ id: number | string }>;
+      const upto = bound.length > 0 ? Number(bound[0].id) : null;
+      await conn
+        .unsafe(sliceQuery(upto != null), upto != null ? [after, upto] : [after])
+        .cursor(CURSOR_BATCH, async (rows) => {
+          for (const row of rows) {
+            const key = `${row.player_id}:${row.tank_id}`;
+            if (key !== pendingKey) {
+              if (pending) process(pending);
+              pendingKey = key;
+            }
+            pending = row; // ascending battles -> last row of the run is latest
+          }
+        });
+      // The slice stopped on an account boundary, so its last run is whole.
+      if (pending) {
+        process(pending);
+        pending = null;
+        pendingKey = "";
       }
-    });
+      if (upto == null) break;
+      after = upto;
+    }
   } finally {
     // Undo the planner hints before handing the connection back. postgres.js's
     // `release()` issues no DISCARD/RESET, so without this the connection
@@ -337,7 +383,6 @@ export async function recomputeTopPlayersByTank(
       conn.release();
     }
   }
-  if (pending) process(pending);
 
   // Enrich the union of ranked players with clan tag/color in one batch.
   const uniqueIds = new Set<number>();
