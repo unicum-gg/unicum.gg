@@ -51,6 +51,7 @@ import {
   type StoredPlayerLoadout,
 } from "@unicum.gg/shared";
 import { type Region, isRegion } from "@unicum.gg/wargaming";
+import { measuredRender } from "@/services/perf";
 import { withDictionaries } from "@/components/dictionaries";
 import { isStillLoading, throwStillLoading } from "@/lib/still-loading";
 
@@ -355,13 +356,7 @@ export function renderPlayerPage(
 
 /** The data-dependent half of the page. Its `loadDetail` await blocks the render
  * so the static prerender captures the full profile (see the note above). */
-async function PlayerProfileServer({
-  region,
-  decoded,
-  view,
-  locale,
-  tankSlug,
-}: {
+type PlayerProfileProps = {
   region: Region;
   decoded: string;
   view: PlayerView;
@@ -369,7 +364,32 @@ async function PlayerProfileServer({
    * reader's language: a bare path would leave the proxy to guess it back. */
   locale: string;
   tankSlug?: string;
-}) {
+};
+
+/**
+ * The profile, measured.
+ *
+ * Wrapped here rather than at the page's export, for the reason the clan page
+ * gives: `withDictionaries` returns the page as a child, and a child renders
+ * after its parent has resolved, so a trace opened at the export would close
+ * before this component had made a call. The view's segment and the vehicle are
+ * in the label, since each is a route of its own and the point of measuring is
+ * to see which one costs what.
+ */
+async function PlayerProfileServer(props: PlayerProfileProps) {
+  const parts = ["/{region}/players/{nickname}"];
+  if (props.view.segment) parts.push(props.view.segment);
+  if (props.tankSlug) parts.push("tanks/{slug}");
+  return measuredRender(parts.join("/"), () => playerProfileBody(props));
+}
+
+async function playerProfileBody({
+  region,
+  decoded,
+  view,
+  locale,
+  tankSlug,
+}: PlayerProfileProps) {
   const { section, mode } = view;
   // The battles shared through the mod, under the two views that draw them:
   // the overview's last ten, and the Battles tab's first page at the size it

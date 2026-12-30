@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { traced } from "@unicum.gg/core/lib/perf-trace";
 
 import { LOCAL_ROUTES, type LocalRouteModule } from "./local-routes.generated";
 
@@ -189,7 +190,19 @@ async function dispatchInProcess(
       params: Promise.resolve(match.params),
     });
   }
-  const snapshot = await dispatchOnce(url.href, headerKey(init, input));
+  // Recorded as a span of whatever trace is open, which is how a PAGE learns
+  // what it called. A handler reached through here opens a trace of its own
+  // (`measured`), and that replaces the page's for the duration, so the
+  // handler's spans land in the handler's line and the page would otherwise see
+  // a total with nothing under it. Outside a trace `traced` is a no-op, so an
+  // un-instrumented caller pays one branch.
+  //
+  // The raw path rather than the route pattern, because what a diagnosis needs
+  // is which clan or which player was being assembled, and the pattern is
+  // already the label of the handler's own line.
+  const snapshot = await traced(`sdk ${url.pathname}`, () =>
+    dispatchOnce(url.href, headerKey(init, input)),
+  );
   if (!snapshot) return null;
   // A fresh Response per caller: a body can only be read once, so the shared
   // entry holds the bytes and each caller reads its own copy of them.

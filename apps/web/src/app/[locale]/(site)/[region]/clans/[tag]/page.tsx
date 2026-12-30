@@ -42,6 +42,7 @@ import type {
 import type { ClanFullInfo } from "@unicum.gg/core/wargaming/wot/clans/info";
 import type { ClanNameHistoryEntry } from "@unicum.gg/core/clans/name-history";
 import { isRegion, type Region } from "@unicum.gg/wargaming";
+import { measuredRender } from "@/services/perf";
 import { withDictionaries } from "@/components/dictionaries";
 import { isStillLoading, throwStillLoading } from "@/lib/still-loading";
 
@@ -322,7 +323,33 @@ export function renderClanPage(
 
 /** The data-dependent half of the page. Its overview + section fetches block the
  * render so the static prerender captures the full profile (see the note above). */
-async function ClanProfileServer({
+/**
+ * The profile, measured.
+ *
+ * Wrapped here rather than at the page's export, because `withDictionaries`
+ * returns the page as a child and React renders a child after its parent has
+ * resolved: a trace opened at the export would close before this component had
+ * made a single call. The view's own segment is in the label, since the six
+ * tabs are six routes and the whole point of measuring is to see which of them
+ * costs what.
+ */
+async function ClanProfileServer(props: ClanProfileProps) {
+  const segment = props.view.section
+    ? `/{region}/clans/{tag}/${props.view.segment ?? ""}`.replace(/\/$/, "")
+    : "/{region}/clans/{tag}";
+  return measuredRender(segment, () => clanProfileBody(props));
+}
+
+type ClanProfileProps = {
+  region: Region;
+  decoded: string;
+  view: ClanView;
+  /** Carried down only to keep the canonical-tag redirect in the reader's
+   * language: a bare path would leave the proxy to guess it back. */
+  locale: string;
+};
+
+async function clanProfileBody({
   region,
   decoded,
   view,

@@ -32,3 +32,37 @@ export async function measured(
     headers,
   });
 }
+
+/**
+ * Run a page's data-loading server component inside a `PerfTrace`, so a render
+ * costs a `{perf}` line like an endpoint does.
+ *
+ * **Applied to the component that LOADS, never to the page's export.** A page
+ * exports through `withDictionaries`, which returns the page as a CHILD, and a
+ * component's children are rendered by React after it has resolved: a trace
+ * opened at the export closes before any of the work it meant to measure has
+ * started, and records a few hundred microseconds of nothing. The clan page is
+ * the clearest case, its export resolving instantly and `ClanProfileServer`
+ * underneath it making seven calls.
+ *
+ * What it therefore measures is the loading half, which is the same half
+ * `measured` captures for a handler: everything up to the JSX being returned.
+ * React's own work turning that JSX into a flight payload is not in it, and
+ * saying so matters, because this project has already measured that the render
+ * is 0.7x to 1.8x the data rather than the multiple an early reading claimed.
+ *
+ * Labels open on `render ` rather than a method, which is not cosmetic. The
+ * handlers' own labels are inconsistent about the `/api` prefix (`measured("GET
+ * /{region}/battles")` is an endpoint), so a page and an endpoint of the same
+ * path were indistinguishable in the log, and reading them as pages is exactly
+ * the mistake this was built to stop making.
+ */
+export async function measuredRender<T>(
+  label: string,
+  run: () => Promise<T>,
+): Promise<T> {
+  const trace = new PerfTrace(`render ${label}`);
+  const result = await runWithTrace(trace, run);
+  trace.endRender();
+  return result;
+}
