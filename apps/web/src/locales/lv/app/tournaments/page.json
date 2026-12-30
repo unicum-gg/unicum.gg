@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks {tournaments} ({region})",
   "og-subtitle": "Reģiona {region} grupas, sastāvi un rezultāti",
   "intro-live": "{count, plural, one {# turnīrs ir atvērts vai tiek spēlēts reģionā {region} šobrīd, no 1v1 reitingu tabulām par zeltu līdz klanu čempionātiem par naudu. Pilns turnīru izspēles tīkls un rezultāti, katra komanda ar sastāvu un pusi, no kuras tā sāka, karte pa kartei.} other {# turnīri ir atvērti vai tiek spēlēti reģionā {region} šobrīd, no 1v1 reitingu tabulām par zeltu līdz klanu čempionātiem par naudu. Pilns turnīru izspēles tīkls un rezultāti, katra komanda ar sastāvu un pusi, no kuras tā sāka, karte pa kartei.}}",
-  "intro-quiet": "Turnīri reģionā {region} notiek katru dienu, no 1v1 reitingu tabulām par zeltu līdz klanu čempionātiem par naudu. Pilns turnīru izspēles tīkls un rezultāti, katra komanda ar sastāvu un pusi, no kuras tā sāka, karte pa kartei."
+  "intro-quiet": "Viss turnīru arhīvs reģionā {region}, sākot no 1 pret 1 reitingu tabulām, kurās spēlē par zeltu, līdz klanu čempionātiem, kuros spēlē par naudu. Pilns pārskats par turnīru tabulām un rezultātiem, katras komandas sastāvs un puse, kurā tā sāka spēli, karte pēc kartes."
 }

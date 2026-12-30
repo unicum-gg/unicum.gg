@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks {tournaments} ({region})",
   "og-subtitle": "Tabelloni, formazioni e risultati di {region}",
   "intro-live": "{count, plural, one {# torneo è} other {# tornei sono}} aperto o in gioco su {region} in questo momento, dalle classifiche 1v1 con oro in palio ai campionati tra clan con premi in denaro. Tabelloni e punteggi completi, ogni squadra con il proprio elenco e il lato da cui è partita, mappa per mappa.",
-  "intro-quiet": "I tornei si svolgono ogni giorno su {region}, dalle classifiche 1v1 con oro in palio ai campionati tra clan con premi in denaro. Tabelloni e punteggi completi, ogni squadra con il proprio elenco e il lato da cui è partita, mappa per mappa."
+  "intro-quiet": "L’intero archivio dei tornei di {region}, dalle classifiche 1v1 con oro in palio ai campionati tra clan con premi in denaro. Tabelloni e punteggi completi, ogni squadra con il proprio elenco e il lato da cui è partita, mappa per mappa."
 }

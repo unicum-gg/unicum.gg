@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks: {tournaments} ({region})",
   "og-subtitle": "{region}: lottningar, laguppställningar och resultat",
   "intro-live": "{count, plural, one {# turnering är öppen eller spelas på {region} just nu, från 1 mot 1-stegar där man spelar om guld till klanmästerskap där man spelar om pengar. Fullständiga slutspelsträd och poäng, varje lag med sin laguppställning och vilken sida varje lag startade på, karta för karta.} other {# turneringar är öppna eller spelas på {region} just nu, från 1 mot 1-stegar där man spelar om guld till klanmästerskap där man spelar om pengar. Fullständiga slutspelsträd och poäng, varje lag med sin laguppställning och vilken sida varje lag startade på, karta för karta.}}",
-  "intro-quiet": "Turneringar körs på {region} varje dag, från 1 mot 1-stegar där man spelar om guld till klanmästerskap där man spelar om pengar. Fullständiga slutspelsträd och poäng, varje lag med sin laguppställning och vilken sida varje lag startade på, karta för karta."
+  "intro-quiet": "Hela turneringsarkivet på {region}, från 1v1-stegar där man spelar om guld till klanmästerskap där man spelar om pengar. Full översikt över slutspel och poäng, varje lag med sin laguppställning och vilken sida det startade på, karta för karta."
 }

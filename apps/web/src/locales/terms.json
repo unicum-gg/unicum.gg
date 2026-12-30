@@ -1089,7 +1089,8 @@
     "tells": "يخبر",
     "strict": "صارم",
     "covered": "مشمول",
-    "file": "ملف"
+    "file": "ملف",
+    "archive": "الأرشيف"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2182,7 +2183,8 @@
     "tells": "паведамленні",
     "strict": "строгі",
     "covered": "ахоплены",
-    "file": "файл"
+    "file": "файл",
+    "archive": "архіў"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3497,7 +3499,8 @@
     "tells": "казва",
     "strict": "строг",
     "covered": "покрити",
-    "file": "файл"
+    "file": "файл",
+    "archive": "архив"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4598,7 +4601,8 @@
     "tells": "poruke",
     "strict": "strogo",
     "covered": "pokriveno",
-    "file": "datoteka"
+    "file": "datoteka",
+    "archive": "arhiva"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5925,7 +5929,8 @@
     "tells": "sděluje",
     "strict": "přísný",
     "covered": "pokryto",
-    "file": "soubor"
+    "file": "soubor",
+    "archive": "archiv"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7258,7 +7263,8 @@
     "tells": "fortæller",
     "strict": "streng",
     "covered": "dækket",
-    "file": "fil"
+    "file": "fil",
+    "archive": "arkiv"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8584,7 +8590,8 @@
     "tells": "sagt",
     "strict": "streng",
     "covered": "abgedeckt",
-    "file": "Datei"
+    "file": "Datei",
+    "archive": "Archiv"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9916,7 +9923,8 @@
     "tells": "λέει",
     "strict": "αυστηρό",
     "covered": "καλυπτόμενοι",
-    "file": "αρχείο"
+    "file": "αρχείο",
+    "archive": "αρχείο"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11229,7 +11237,8 @@
     "tells": "dice",
     "strict": "estricto",
     "covered": "cubierto",
-    "file": "archivo"
+    "file": "archivo",
+    "archive": "archivo"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12566,7 +12575,8 @@
     "tells": "kertoo",
     "strict": "tiukka",
     "covered": "katettu",
-    "file": "tiedosto"
+    "file": "tiedosto",
+    "archive": "arkisto"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13881,7 +13891,8 @@
     "tells": "messages",
     "strict": "strict",
     "covered": "couvert",
-    "file": "fichier"
+    "file": "fichier",
+    "archive": "archives"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -14975,7 +14986,8 @@
     "tells": "संदेश",
     "strict": "सख्त",
     "covered": "कवर किए गए",
-    "file": "फ़ाइल"
+    "file": "फ़ाइल",
+    "archive": "संग्रह"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16305,7 +16317,8 @@
     "tells": "poruke",
     "strict": "strogo",
     "covered": "pokriveno",
-    "file": "datoteka"
+    "file": "datoteka",
+    "archive": "arhiva"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17637,7 +17650,8 @@
     "tells": "üzenetek",
     "strict": "szigorú",
     "covered": "lefedett",
-    "file": "fájl"
+    "file": "fájl",
+    "archive": "archívum"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -18965,7 +18979,8 @@
     "tells": "dice",
     "strict": "rigoroso",
     "covered": "coperti",
-    "file": "file"
+    "file": "file",
+    "archive": "archivio"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20300,7 +20315,8 @@
     "tells": "メッセージ",
     "strict": "厳密",
     "covered": "カバー済み",
-    "file": "ファイル"
+    "file": "ファイル",
+    "archive": "アーカイブ"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21394,7 +21410,8 @@
     "tells": "айтады",
     "strict": "қатаң",
     "covered": "қамтылған",
-    "file": "файл"
+    "file": "файл",
+    "archive": "архив"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22733,7 +22750,8 @@
     "tells": "귓속말",
     "strict": "엄격",
     "covered": "포함됨",
-    "file": "파일"
+    "file": "파일",
+    "archive": "아카이브"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24068,7 +24086,8 @@
     "tells": "žinutės",
     "strict": "griežtas",
     "covered": "aprėpta",
-    "file": "failas"
+    "file": "failas",
+    "archive": "archyvas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25390,7 +25409,8 @@
     "tells": "privātās ziņas",
     "strict": "stingrs",
     "covered": "aptverti",
-    "file": "fails"
+    "file": "fails",
+    "archive": "arhīvs"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26727,7 +26747,8 @@
     "tells": "vertelt",
     "strict": "strikt",
     "covered": "gedekt",
-    "file": "bestand"
+    "file": "bestand",
+    "archive": "archief"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28055,7 +28076,8 @@
     "tells": "privatmeldinger",
     "strict": "strengt",
     "covered": "dekket",
-    "file": "fil"
+    "file": "fil",
+    "archive": "arkiv"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29380,7 +29402,8 @@
     "tells": "wiadomości",
     "strict": "ścisłe",
     "covered": "objętych",
-    "file": "plik"
+    "file": "plik",
+    "archive": "archiwum"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30698,7 +30721,8 @@
     "tells": "diz",
     "strict": "rigoroso",
     "covered": "abrangido",
-    "file": "ficheiro"
+    "file": "ficheiro",
+    "archive": "arquivo"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32017,7 +32041,8 @@
     "tells": "spune",
     "strict": "strict",
     "covered": "acoperiți",
-    "file": "fișier"
+    "file": "fișier",
+    "archive": "arhivă"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33324,7 +33349,8 @@
     "tells": "сообщает",
     "strict": "строгий",
     "covered": "охвачено",
-    "file": "файл"
+    "file": "файл",
+    "archive": "архив"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34421,7 +34447,8 @@
     "tells": "zasebna sporočila",
     "strict": "strogo",
     "covered": "pokrito",
-    "file": "datoteka"
+    "file": "datoteka",
+    "archive": "arhiv"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35753,7 +35780,8 @@
     "tells": "govori",
     "strict": "strogo",
     "covered": "покривено",
-    "file": "фајл"
+    "file": "фајл",
+    "archive": "arhiva"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37091,7 +37119,8 @@
     "tells": "berättar",
     "strict": "strikt",
     "covered": "täckt",
-    "file": "fil"
+    "file": "fil",
+    "archive": "arkiv"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38424,7 +38453,8 @@
     "tells": "บอก",
     "strict": "เข้มงวด",
     "covered": "ครอบคลุม",
-    "file": "ไฟล์"
+    "file": "ไฟล์",
+    "archive": "คลังเก็บ"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39519,7 +39549,8 @@
     "tells": "mga mensahe",
     "strict": "mahigpit",
     "covered": "nasasaklaw",
-    "file": "file"
+    "file": "file",
+    "archive": "arkibo"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -40849,7 +40880,8 @@
     "tells": "fısıltılar",
     "strict": "katı",
     "covered": "kapsanan",
-    "file": "dosya"
+    "file": "dosya",
+    "archive": "arşiv"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42171,7 +42203,8 @@
     "tells": "повідомлення",
     "strict": "суворий",
     "covered": "охоплено",
-    "file": "файл"
+    "file": "файл",
+    "archive": "архів"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43482,7 +43515,8 @@
     "tells": "báo",
     "strict": "nghiêm ngặt",
     "covered": "được thống kê",
-    "file": "tệp"
+    "file": "tệp",
+    "archive": "Kho lưu trữ"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -44815,6 +44849,7 @@
     "tells": "私聊",
     "strict": "严格",
     "covered": "已覆盖",
-    "file": "文件"
+    "file": "文件",
+    "archive": "归档"
   }
 }

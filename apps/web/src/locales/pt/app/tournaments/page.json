@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks {tournaments} ({region})",
   "og-subtitle": "Chaves, elencos e resultados da região {region}",
   "intro-live": "{count, plural, one {# torneio está} other {# torneios estão}} aberto ou a ser jogado em {region} neste momento, desde classificações 1v1 a jogar por ouro até campeonatos de clãs a jogar por dinheiro. Completo, com chaves e pontuações, cada equipe com a sua lista e o lado em que começou, mapa a mapa.",
-  "intro-quiet": "Os Torneios acontecem em {region} todos os dias, desde classificações 1v1 a jogar por ouro até campeonatos de clãs a jogar por dinheiro. Completo, com chaves e pontuações, cada equipe com a sua lista e o lado em que começou, mapa a mapa."
+  "intro-quiet": "O arquivo inteiro de torneios na {region}, desde classificações de 1 contra 1 a jogar por ouro até campeonatos de clãs a jogar por dinheiro. Completo, com chaves e pontuações, cada equipe com a sua lista e o lado em que cada uma começou, mapa a mapa."
 }

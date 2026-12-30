@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks {tournaments} ({region})",
   "og-subtitle": "Bảng đấu, đội hình và kết quả của khu vực {region}",
   "intro-live": "{count, plural, other {# giải đấu đang mở hoặc đang được chơi trên {region} ngay bây giờ, từ các bảng xếp hạng 1v1 đang chơi để giành vàng đến các giải vô địch Clan thi đấu vì tiền mặt. Đầy đủ nhánh đấu và điểm số, mọi đội cùng danh sách của mình và bên mà mỗi đội đã bắt đầu, theo từng bản đồ.}}",
-  "intro-quiet": "Các Tour đấu diễn ra trên {region} mỗi ngày, từ các bảng xếp hạng 1v1 đang chơi để giành vàng đến các giải vô địch Clan thi đấu vì tiền mặt. Đầy đủ nhánh đấu và điểm số, mọi đội cùng danh sách của mình và bên mà mỗi đội đã bắt đầu, theo từng bản đồ."
+  "intro-quiet": "Kho lưu trữ toàn bộ giải đấu tại {region}, từ các bảng xếp hạng 1v1 tranh vàng đến các giải vô địch Clan tranh tiền mặt. Đầy đủ nhánh đấu và điểm số, danh sách của từng đội cùng bên mà mỗi đội đã bắt đầu, theo từng bản đồ."
 }

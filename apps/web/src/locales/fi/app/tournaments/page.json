@@ -4,5 +4,5 @@
   "meta-title": "World of Tanksin {tournaments} ({region})",
   "og-subtitle": "{region}-alueen kaaviot, kokoonpanot ja tulokset",
   "intro-live": "{count, plural, one {# turnaus on avoinna tai käynnissä alueella {region} juuri nyt, aina kultaa tavoittelevista 1v1-tulostaulukoista rahasta pelaaviin klaanimestaruuksiin. Täydet kaaviot ja tulokset, jokainen joukkue kokoonpanoineen sekä puoli, jolta se aloitti, kartta kerrallaan.} other {# turnausta on avoinna tai käynnissä alueella {region} juuri nyt, aina kultaa tavoittelevista 1v1-tulostaulukoista rahasta pelaaviin klaanimestaruuksiin. Täydet kaaviot ja tulokset, jokainen joukkue kokoonpanoineen sekä puoli, jolta se aloitti, kartta kerrallaan.}}",
-  "intro-quiet": "Turnauksia järjestetään alueella {region} joka päivä, aina kultaa tavoittelevista 1v1-tulostaulukoista rahasta pelaaviin klaanimestaruuksiin. Täydet kaaviot ja tulokset, jokainen joukkue kokoonpanoineen sekä puoli, jolta se aloitti, kartta kerrallaan."
+  "intro-quiet": "Koko turnausarkisto alueella {region}, kultaa varten pelaavista 1v1-tulostaulukoista rahasta pelaaviin klaanimestaruuskilpailuihin. Täydet kaaviot ja tulokset, jokaisen joukkueen kokoonpano sekä puoli, jolta kukin joukkue aloitti, kartta kerrallaan."
 }

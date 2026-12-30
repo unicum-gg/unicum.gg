@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks {tournaments} ({region})",
   "og-subtitle": "Turnierbäume, Aufstellungen und Ergebnisse in {region}",
   "intro-live": "{count, plural, one {# Turnier ist} other {# Turniere sind}} in {region} gerade offen oder werden gespielt, von Ranglisten für 1 gegen 1, bei denen es um Gold geht, bis zu Clan-Meisterschaften, bei denen um Geld gespielt wird. Vollständige Turnierbäume und Punktzahlen, jedes Team mit seiner Aufstellung und der Seite, auf der es gestartet ist, für jede Karte.",
-  "intro-quiet": "In {region} finden täglich Turniere statt, von Ranglisten für 1 gegen 1, bei denen es um Gold geht, bis zu Clan-Meisterschaften, bei denen um Geld gespielt wird. Vollständige Turnierbäume und Punktzahlen, jedes Team mit seiner Aufstellung und der Seite, auf der es gestartet ist, für jede Karte."
+  "intro-quiet": "Das gesamte Turnierarchiv für {region}, von 1v1-Ranglisten, in denen um Gold gespielt wird, bis zu Clan-Meisterschaften, bei denen um Geld gespielt wird. Vollständige Turnierbäume und Punktzahlen, jedes Team mit seiner Aufstellung und der Seite, auf der es gestartet ist, Karte für Karte."
 }

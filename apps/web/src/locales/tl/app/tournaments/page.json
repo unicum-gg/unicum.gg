@@ -4,5 +4,5 @@
   "meta-title": "{tournaments} ng World of Tanks ({region})",
   "og-subtitle": "Mga bracket, roster at mga resulta sa {region}",
   "intro-live": "{count, plural, one {# torneo ay} other {# mga torneo ay}} bukas o nilalaro sa {region} ngayon, mula sa mga 1v1 leaderboard na naglalaro para sa gold hanggang sa mga kampeonato ng klano na naglalaro para sa cash. Buo ang mga bracket at score, bawat koponan kasama ang talaan nito, at ang panig kung saan nagsimula ang bawat isa, sa bawat mapa.",
-  "intro-quiet": "Ang mga torneo ay ginaganap sa {region} araw-araw, mula sa mga 1v1 leaderboard na naglalaro para sa gold hanggang sa mga kampeonato ng klano na naglalaro para sa cash. Buo ang mga bracket at score, bawat koponan kasama ang talaan nito, at ang panig kung saan nagsimula ang bawat isa, sa bawat mapa."
+  "intro-quiet": "Ang arkibo ng buong torneo sa {region}, mula sa mga 1v1 leaderboard na naglalaro para sa gold hanggang sa mga kampeonato ng klano na naglalaro para sa salapi. Buo ang mga bracket at mga score, kasama ang talaan ng bawat koponan at ang panig kung saan nagsimula ang bawat isa, bawat mapa."
 }

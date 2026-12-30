@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks: {tournaments} ({region})",
   "og-subtitle": "Drabinki, składy i wyniki w regionie {region}",
   "intro-live": "{count, plural, one {# turniej jest otwarty lub rozgrywany} few {# turnieje są otwarte lub rozgrywane} many {# turniejów jest otwartych lub rozgrywanych} other {# turniejów jest otwartych lub rozgrywanych}} w regionie {region} właśnie teraz, od rankingów 1 na 1 grających o złota po mistrzostwa klanów grające o gotówkę. Pełne drabinki i wyniki, każda drużyna ze swoim składem oraz stroną, po której rozpoczęła grę, mapa po mapie.",
-  "intro-quiet": "Turnieje odbywają się codziennie w regionie {region}, od rankingów 1 na 1 grających o złota po mistrzostwa klanów grające o gotówkę. Pełne drabinki i wyniki, każda drużyna ze swoim składem oraz stroną, po której rozpoczęła grę, mapa po mapie."
+  "intro-quiet": "Całe archiwum turniejów w regionie {region}, od rankingów 1 na 1, w których gracze grają o złoto, po mistrzostwa klanów, w których grają o pieniądze. Pełne drabinki i wyniki, każda drużyna ze swoim składem oraz stroną, po której rozpoczęła rozgrywkę, mapa po mapie."
 }

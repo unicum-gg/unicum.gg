@@ -4,5 +4,5 @@
   "meta-title": "World of Tanks {tournaments} ({region})",
   "og-subtitle": "Sastavi grupa, sastavi ekipa i rezultati za {region}",
   "intro-live": "{count, plural, one {# turnir je otvoren ili se trenutno igra} few {# turnira su otvorena ili se trenutno igraju} other {# turnira je otvoreno ili se trenutno igra}} na području {region}, od lestvica 1 na 1 koje se igraju za zlata do klanskih prvenstava koja se igraju za novac. Pun prikaz žreba i rezultata, svaki tim sa svojim sastavom i stranom na kojoj je započeo, mapa po mapa.",
-  "intro-quiet": "Turniri se svakog dana održavaju na području {region}, od lestvica 1 na 1 koje se igraju za zlata do klanskih prvenstava koja se igraju za novac. Pun prikaz žreba i rezultata, svaki tim sa svojim sastavom i stranom na kojoj je započeo, mapa po mapa."
+  "intro-quiet": "Cela arhiva turnira na {region}, od 1v1 lestvica na kojima se igra za zlata do prvenstava кланова na kojima se igra za novac. Pun žrebovi i rezultati, svaki tim sa svojim sastavom i stranom na kojoj je započeto, mapa po mapa."
 }
