@@ -71,9 +71,39 @@ async function GET__perf(
     // A private list is answered per reader, so neither of its two answers may
     // sit in a shared cache: the owner's would be served to the next visitor,
     // and the refusal would be served to the owner.
-    const hidden = await traced("battles: privacy", () =>
-      isBattlesHidden(`${region}-${account.accountId}`),
-    );
+    // The privacy flag and the list are read TOGETHER, both of them needing
+    // nothing but the account id. They were one after the other, and measured on
+    // 400 calls in production, 2026-12-31, that cost 19ms at the median and
+    // 437ms at the 90th for a question answered by a table of seventeen rows.
+    //
+    // What it trades is reading a list that a refusal then throws away, and the
+    // trade is only worth making because of how rare that is: `loadout_privacy`
+    // holds 17 rows, 13 of them hidden, against millions of accounts, so the
+    // wasted read happens for thirteen players and the saving for everybody
+    // else. The answer itself does not move: a refused reader still gets the
+    // same empty, uncached payload, from the same flag.
+    const [hidden, read] = await Promise.all([
+      traced("battles: privacy", () =>
+        isBattlesHidden(`${region}-${account.accountId}`),
+      ),
+      traced("battles: reads", () =>
+        Promise.all([
+          recentBattlesOf(
+            region,
+            account.accountId,
+            limit,
+            (page - 1) * limit,
+            filter,
+          ),
+          countPlayerBattles(region, account.accountId, filter),
+          // Only for a page that draws the filters: the overview's ten battles
+          // have no use for them and are read on every profile view.
+          query.get("facets") === "true"
+            ? playerBattleFacets(region, account.accountId)
+            : Promise.resolve(undefined),
+        ]),
+      ),
+    ]);
     const owner =
       hidden && (await traced("battles: owner", () => isOwner(region, account.accountId)));
     if (hidden && !owner) {
@@ -90,29 +120,7 @@ async function GET__perf(
       );
     }
 
-    // Split three ways because the endpoint's own line says 359ms at the median
-    // with 327ms of it CPU, and nothing said where: measured 2026-12-31, this is
-    // the single call the player profile waits on (479ms of its 480ms) and the
-    // profile is 21.5% of all page-render CPU. Two guesses were already wrong
-    // before these went in: the count is read (the overview offers "see all N")
-    // and the resolve and the privacy check are two cheap round trips.
-    const [battles, total, facets] = await traced("battles: reads", () =>
-      Promise.all([
-      recentBattlesOf(
-        region,
-        account.accountId,
-        limit,
-        (page - 1) * limit,
-        filter,
-      ),
-      countPlayerBattles(region, account.accountId, filter),
-      // Only for a page that draws the filters: the overview's ten battles
-      // have no use for them and are read on every profile view.
-      query.get("facets") === "true"
-        ? playerBattleFacets(region, account.accountId)
-        : Promise.resolve(undefined),
-      ]),
-    );
+    const [battles, total, facets] = read;
     const served = interfaceLanguage(req);
     const pictured = await traced("battles: picture rows", () =>
       pictureBattleRows(region, battles, served),
