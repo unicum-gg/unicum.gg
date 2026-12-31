@@ -8,7 +8,11 @@ import {
   DEFAULT_BATTLE_CATALOG_SORT,
   LATEST_BATTLE_VERSION,
 } from "@unicum.gg/shared";
-import { REGIONS, type ServedRegion } from "@unicum.gg/wargaming";
+import {
+  REGION_LABEL,
+  REGIONS,
+  type ServedRegion,
+} from "@unicum.gg/wargaming";
 import {
   Panel,
   PanelContent,
@@ -39,7 +43,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ALL, useCatalogFilter, VERSION_PARAM } from "./use-catalog-filter";
+import {
+  ALL,
+  REGION_PARAM,
+  useCatalogFilter,
+  VERSION_PARAM,
+} from "./use-catalog-filter";
+import { Chip, ChipRow } from "@/components/ui/chip";
 import { topBattleRows } from "@/components/tanks/detail/loadouts/build-views";
 import ROUTES from "@/constants/routes";
 import { BattleParam, BattleTab } from "@/components/players/detail/overview/battle-types";
@@ -59,6 +69,10 @@ export type BattlesCatalogPayload = {
   version: string | null;
   /** The updates the catalogue holds, newest first. */
   versions?: { value: string; count: number }[];
+  /** The server the list is narrowed to, or null for every one it holds. */
+  region?: string | null;
+  /** How many recordings each server holds under the other filters. */
+  regions?: { value: string; count: number }[];
 };
 
 /** The orders offered, the default first. */
@@ -156,6 +170,9 @@ export function BattlesCatalog({
   const total = data?.total ?? knownTotal;
   const facets = data?.facets ?? initial?.facets;
   const versions = data?.versions ?? initial?.versions ?? [];
+  // Offered on the pooled list alone: a regional page already names its server
+  // in its own address and its own heading.
+  const servers = region ? [] : (data?.regions ?? initial?.regions ?? []);
   const newest = versions[0]?.value;
   // The select names a real update even when the URL says `latest`.
   const pickedVersion =
@@ -198,6 +215,26 @@ export function BattlesCatalog({
             onChange={set}
             onClear={clear}
             clearable={changed}
+            before={
+              servers.length > 1 ? (
+                <ChipRow>
+                  {servers.map(({ value, count }) => (
+                    <Chip
+                      key={value}
+                      active={filter.region === value}
+                      // Counted, because a server chip with no number invites a
+                      // click onto an empty list: Asia holds 58 recordings
+                      // against Europe's 1,896.
+                      onClick={() =>
+                        set(REGION_PARAM, filter.region === value ? null : value)
+                      }
+                    >
+                      {`${REGION_LABEL[value as ServedRegion] ?? value.toUpperCase()} (${numberFormat(locale).format(count)})`}
+                    </Chip>
+                  ))}
+                </ChipRow>
+              ) : null
+            }
           >
             {versions.length > 0 ? (
               <div className={SELECT_FRAME}>

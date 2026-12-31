@@ -17,6 +17,16 @@ import {
 export const VERSION_PARAM = "version";
 
 /**
+ * The query param the server rides in.
+ *
+ * A filter on the pooled catalogue rather than a second address for one realm:
+ * `/{region}/battles` is the page FOR a server, `?region=` is the pooled page
+ * showing one, and the canonical of the pooled page names neither, like every
+ * other filter here.
+ */
+export const REGION_PARAM = "region";
+
+/**
  * What a param holds to mean "every value" where its absence means the default.
  * The catalogue opens on random battles of the current update, so an empty URL
  * already filters, and taking a filter off has to be written down.
@@ -31,6 +41,9 @@ const DEFAULT_MODE = BattleMode.Random;
 export type CatalogFilterState = BattleFilterState & {
   /** `2.4.1`, `latest` for the newest the catalogue holds, or absent for all. */
   version?: string;
+  /** One server, or absent for every server the list holds. Only ever set on
+   * the pooled catalogue. */
+  region?: string;
 };
 
 const nullSnapshot = () => null;
@@ -52,7 +65,10 @@ export function useCatalogFilter(): {
   filter: CatalogFilterState;
   /** Whether anything differs from the defaults, which is what "clear" undoes. */
   changed: boolean;
-  set: (key: BattleFilterKey | typeof VERSION_PARAM, value: string | null) => void;
+  set: (
+    key: BattleFilterKey | typeof VERSION_PARAM | typeof REGION_PARAM,
+    value: string | null,
+  ) => void;
   clear: () => void;
 } {
   const stores = {
@@ -61,6 +77,7 @@ export function useCatalogFilter(): {
     [BattleFilterKey.Map]: sharedParamStore(BattleFilterKey.Map),
     [BattleFilterKey.Result]: sharedParamStore(BattleFilterKey.Result),
     [VERSION_PARAM]: sharedParamStore(VERSION_PARAM),
+    [REGION_PARAM]: sharedParamStore(REGION_PARAM),
   };
   const page = sharedParamStore(PAGINATION.PARAM);
   const modeStore = stores[BattleFilterKey.Mode];
@@ -68,11 +85,13 @@ export function useCatalogFilter(): {
   const mapStore = stores[BattleFilterKey.Map];
   const resultStore = stores[BattleFilterKey.Result];
   const versionStore = stores[VERSION_PARAM];
+  const regionStore = stores[REGION_PARAM];
   const mode = useSyncExternalStore(modeStore.subscribe, modeStore.read, nullSnapshot);
   const tank = useSyncExternalStore(tankStore.subscribe, tankStore.read, nullSnapshot);
   const map = useSyncExternalStore(mapStore.subscribe, mapStore.read, nullSnapshot);
   const result = useSyncExternalStore(resultStore.subscribe, resultStore.read, nullSnapshot);
   const version = useSyncExternalStore(versionStore.subscribe, versionStore.read, nullSnapshot);
+  const region = useSyncExternalStore(regionStore.subscribe, regionStore.read, nullSnapshot);
 
   return {
     filter: {
@@ -84,8 +103,9 @@ export function useCatalogFilter(): {
         : undefined,
       version:
         version === null ? LATEST_BATTLE_VERSION : version === ALL ? undefined : version,
+      region: region || undefined,
     },
-    changed: [mode, tank, map, result, version].some((raw) => raw !== null),
+    changed: [mode, tank, map, result, version, region].some((raw) => raw !== null),
     set: (key, value) => {
       if (key === BattleFilterKey.Mode) {
         // Off is written as "all", the default as nothing.

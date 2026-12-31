@@ -22,7 +22,7 @@ import {
   RatingMetric,
   ratingColorClass,
 } from "@unicum.gg/shared";
-import type { Region } from "@unicum.gg/wargaming";
+import { REGION_LABEL, type Region } from "@unicum.gg/wargaming";
 import Link from "@/components/link";
 import { mapName } from "@/components/game-name";
 import type { LoadoutSlotView } from "@/components/players/detail/tanks/loadout-boxes";
@@ -471,6 +471,18 @@ export function PlayerBattlesTable({
                     Encounter or Assault depending on the arena, and the card
                     said neither. Unnamed modes show nothing rather than a
                     number, which would be the site showing its plumbing. */}
+                {/* Which server it was played on, where the list holds more
+                    than one. A reader browsing the pooled replay catalogue had
+                    to open a battle to find out, and the realm decides who the
+                    player is and which catalogue the tank comes from, so it is
+                    a fact about the row rather than a decoration. Absent on a
+                    list that is already one server's, where it would be the
+                    same word on every line. */}
+                {battle.region ? (
+                  <span className="border-border rounded-xs border px-1 py-px text-[10px] font-medium tracking-wide uppercase">
+                    {REGION_LABEL[battle.region]}
+                  </span>
+                ) : null}
                 {mode ? (
                   <span className="text-foreground font-medium">{mode}</span>
                 ) : null}

@@ -1,5 +1,6 @@
 import {
   BattleCatalogSort,
+  catalogTotalFor,
   DEFAULT_BATTLE_CATALOG_SORT,
   LATEST_BATTLE_VERSION,
 } from "@unicum.gg/shared";
@@ -9,7 +10,7 @@ import {
   catalogBattlesPooled,
   catalogFacetsPooled,
   catalogVersionsPooled,
-  countCatalogBattlesPooled,
+  countCatalogBattlesByRegion,
 } from "@unicum.gg/core/battles/catalog-pool";
 import { pictureBattleRows } from "@/services/battles/rows";
 import { battleFilterFrom } from "@/services/battles/filter";
@@ -30,7 +31,18 @@ const MAX_LIMIT = 100;
  */
 export async function battlesCatalogPayload(
   req: Request,
+  /** Every realm the list may hold, which is one realm on a regional route and
+   * all of them that serve the section on the pooled one. */
   regions: readonly Region[],
+  /**
+   * The realm a reader narrowed to from inside the pooled list, if any.
+   *
+   * Applied after `regions` rather than instead of it, so the server counts
+   * below still describe every realm the list COULD hold: a chip row whose
+   * other three options read zero the moment one is picked is a dead end
+   * rather than a filter.
+   */
+  only?: Region,
 ) {
   const query = new URL(req.url).searchParams;
   const askedLimit = Number(query.get("limit"));
@@ -65,11 +77,13 @@ export async function battlesCatalogPayload(
   ]);
   if (latest?.[0]) filter.version = latest[0].value;
 
-  const [entries, total, facets] = await Promise.all([
-    catalogBattlesPooled(regions, filter, sort, limit, (page - 1) * limit),
-    countCatalogBattlesPooled(regions, filter),
+  const shown = only ? [only] : regions;
+  const [entries, byRegion, facets] = await Promise.all([
+    catalogBattlesPooled(shown, filter, sort, limit, (page - 1) * limit),
+    countCatalogBattlesByRegion(regions, filter),
     wantsFacets ? catalogFacetsPooled(regions) : Promise.resolve(undefined),
   ]);
+  const total = catalogTotalFor(byRegion, only);
 
   // Drawn as a player's own Battles tab draws them, through the same reader and
   // the same picturing service, like the vehicle and map pages' best battles. A
@@ -133,6 +147,11 @@ export async function battlesCatalogPayload(
       battles,
       total,
       version: filter.version ?? null,
+      region: only ?? null,
+      // Always, not only with `facets=true`: the chips are the one filter a
+      // pooled list cannot do without, since nothing else on the page says
+      // which servers it is holding.
+      regions: byRegion.map((row) => ({ value: row.region, count: row.count })),
       ...(facets ? { facets } : {}),
       ...(wantsFacets && versions ? { versions } : {}),
     },

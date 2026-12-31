@@ -57,6 +57,26 @@ export async function catalogBattlesPooled(
   return mergeRankedBattlePages(pages, limit, offset);
 }
 
+/**
+ * How many recordings each realm holds under a filter.
+ *
+ * Published as well as summed, because it is what the server chips are drawn
+ * from: a reader looking at a pooled list cannot otherwise tell that Asia has
+ * 58 recordings against Europe's 1,896, and a chip with no count invites a
+ * click onto an empty list. Counted under the OTHER filters but never under
+ * the server one, for the reason the facet options are: picking Europe must
+ * not make the other three read as empty.
+ */
+export async function countCatalogBattlesByRegion(
+  regions: readonly Region[],
+  filter: PlayerBattleFilter,
+): Promise<{ region: Region; count: number }[]> {
+  const counts = await Promise.all(
+    regions.map((region) => countCatalogBattles(region, filter)),
+  );
+  return regions.map((region, at) => ({ region, count: counts[at]! }));
+}
+
 /** How many recordings the pooled catalogue holds under a filter. The realms
  * hold disjoint sets, an account belonging to one realm, so the counts add. */
 export async function countCatalogBattlesPooled(

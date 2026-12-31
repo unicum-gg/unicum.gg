@@ -1,4 +1,5 @@
 import { RegionCapability, regionsWith } from "@unicum.gg/shared";
+import { isRegion } from "@unicum.gg/wargaming";
 import { jsonResponse } from "@/services/openapi/json-response";
 import { battlesCatalogPayload } from "@/services/battles/catalog-response";
 import { contentLanguage } from "@/services/openapi/locale";
@@ -19,11 +20,16 @@ export async function GET(...args: Parameters<typeof GET__perf>) {
   return measured("GET /battles", () => GET__perf(...args));
 }
 async function GET__perf(req: Request) {
+  // The realm a reader narrowed to from the chips, which is a filter on this
+  // list rather than another address for it: `/{region}/battles` is the page
+  // for one server, this is the pooled page showing one.
+  const asked = new URL(req.url).searchParams.get("region");
   // Only the realms that serve the section, so a realm whose readers cannot
   // feed it is not silently pooled into a list it has no part in.
   const { payload, served } = await battlesCatalogPayload(
     req,
     regionsWith(RegionCapability.Battles),
+    asked && isRegion(asked) ? asked : undefined,
   );
   return jsonResponse(
     BattlesCatalogResponse,

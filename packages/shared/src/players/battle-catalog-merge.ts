@@ -77,3 +77,23 @@ export function mergeCountedFacets<T>(
   }
   return [...merged.values()].sort((a, b) => b.count - a.count);
 }
+
+/**
+ * How many recordings a pooled list holds, given each realm's own count and
+ * the realm a reader narrowed to.
+ *
+ * Its own function because the two numbers it sits between are easy to swap
+ * and nothing downstream would notice: the per-realm counts are deliberately
+ * taken WITHOUT the realm filter, so that picking one does not make the other
+ * chips read as empty, and summing them under a filter would put "3,187
+ * battles" above a list of Asia's 58. The pager divides by this, so it would
+ * also offer pages that do not exist.
+ */
+export function catalogTotalFor(
+  byRegion: readonly { region: string; count: number }[],
+  only?: string,
+): number {
+  return byRegion
+    .filter((row) => only === undefined || row.region === only)
+    .reduce((total, row) => total + row.count, 0);
+}

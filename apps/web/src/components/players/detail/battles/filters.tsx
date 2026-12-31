@@ -63,6 +63,7 @@ export function BattleFilters({
   onChange,
   onClear,
   clearable,
+  before,
   children,
 }: {
   facets: BattleFacets;
@@ -74,6 +75,10 @@ export function BattleFilters({
    * replay catalogue opens on random battles), so such a list says. */
   clearable?: boolean;
   /** More controls of the same kind, drawn in the row before "clear". */
+  /** Drawn before every chip row, for a cut coarser than the ones here. The
+   * replay catalogue puts its servers there: last, a control a reader is
+   * looking for reads as one they could not find. */
+  before?: ReactNode;
   children?: ReactNode;
 }) {
   const { t } = useTranslation(
@@ -100,6 +105,7 @@ export function BattleFilters({
   return (
     <TooltipProvider delayDuration={100}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs">
+        {before}
         {/* Only a choice when there is one to make. */}
         {modes.length > 1 ? (
           <ChipRow>

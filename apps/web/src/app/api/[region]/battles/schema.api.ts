@@ -72,6 +72,13 @@ export const battlesCatalogQuery = z.object({
       description:
         "Only battles of this game update, as `2.4.1` (any hotfix of it), or `latest` for the newest update the catalogue holds. `versions` lists the ones it has.",
     }),
+  region: z
+    .string()
+    .optional()
+    .meta({
+      description:
+        "Only recordings from this server. Read on `/battles` alone, where the list spans all of them; `/{region}/battles` already names one in its path.",
+    }),
   facets: z
     .enum(["true", "false"])
     .optional()
@@ -133,6 +140,16 @@ export const BattlesCatalogResponse = z
     version: z.string().nullable().meta({
       description: "The game update the list is narrowed to, `latest` resolved, or null for every update.",
     }),
+    region: z.string().nullable().meta({
+      description:
+        "The server the list is narrowed to, or null for every server it holds. Always null on `/{region}/battles`, whose path already names one.",
+    }),
+    regions: z
+      .array(z.object({ value: z.string(), count: z.number().int() }))
+      .meta({
+        description:
+          "How many recordings each server holds under the other filters, for a server chip row. Counted without the server filter applied, so picking one does not make the rest read as empty.",
+      }),
     versions: z
       .array(z.object({ value: z.string(), count: z.number().int() }))
       .optional()

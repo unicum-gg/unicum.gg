@@ -1,6 +1,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  catalogTotalFor,
   mergeCountedFacets,
   mergeRankedBattlePages,
 } from "./battle-catalog-merge";
@@ -133,5 +134,36 @@ describe("mergeCountedFacets", () => {
 
   test("answers an empty list for no realms", () => {
     assert.deepEqual(mergeCountedFacets([], byValue), []);
+  });
+});
+
+describe("catalogTotalFor", () => {
+  // The realms as they stood on 2026-12-31.
+  const byRegion = [
+    { region: "eu", count: 1896 },
+    { region: "na", count: 1233 },
+    { region: "asia", count: 58 },
+    { region: "cn", count: 0 },
+  ];
+
+  test("adds every realm when a reader has narrowed to none", () => {
+    assert.equal(catalogTotalFor(byRegion), 3187);
+  });
+
+  test("answers the chosen realm's own count, not the sum", () => {
+    // The counts are taken without the realm filter so the other chips keep
+    // their numbers, which is exactly what makes summing them here wrong:
+    // "3,187 battles" over a list of Asia's 58, and a pager offering 63 pages
+    // of which 2 exist.
+    assert.equal(catalogTotalFor(byRegion, "asia"), 58);
+    assert.equal(catalogTotalFor(byRegion, "eu"), 1896);
+  });
+
+  test("answers zero for a realm holding nothing, rather than everything", () => {
+    assert.equal(catalogTotalFor(byRegion, "cn"), 0);
+  });
+
+  test("answers zero for a realm the list does not hold", () => {
+    assert.equal(catalogTotalFor(byRegion, "ru"), 0);
   });
 });
