@@ -378,8 +378,18 @@ type PlayerProfileProps = {
  */
 async function PlayerProfileServer(props: PlayerProfileProps) {
   const parts = ["/{region}/players/{nickname}"];
-  if (props.view.segment) parts.push(props.view.segment);
-  if (props.tankSlug) parts.push("tanks/{slug}");
+  if (props.tankSlug) {
+    // The vehicle lives UNDER the Tanks section, whose own segment is `tanks`,
+    // so pushing both spelled `tanks/tanks/{slug}` in every trace of the
+    // busiest route on the site. Any segment other than that one is a view
+    // below the vehicle and still belongs in the label.
+    parts.push("tanks/{slug}");
+    if (props.view.segment && props.view.segment !== "tanks") {
+      parts.push(props.view.segment);
+    }
+  } else if (props.view.segment) {
+    parts.push(props.view.segment);
+  }
   return measuredRender(parts.join("/"), () => playerProfileBody(props));
 }
 
