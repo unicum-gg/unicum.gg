@@ -24,20 +24,9 @@ type OpenApiSpec = {
   components?: { schemas?: Record<string, OpenApiSchema> };
 };
 
-const COMPONENT_PREFIX = "#/components/schemas/";
+import { deriveToolNames } from "./tool-names";
 
-function deriveToolName(operationId: string): string {
-  return operationId
-    .replace(/^get-/, "")
-    // `{region}` is on every route: drop it as noise. Other path params are
-    // kept as `by-<name>` so distinct routes never collapse to the same tool
-    // name (e.g. `/tanks` vs `/tanks/{slug}` must stay distinct, or the MCP
-    // server throws "already registered" on the second registerTool).
-    .replace(/\{region\}-?/g, "")
-    .replace(/\{([^}]+)\}/g, "by-$1")
-    .replace(/-+/g, "_")
-    .replace(/^_+|_+$/g, "");
-}
+const COMPONENT_PREFIX = "#/components/schemas/";
 
 /**
  * A parameter's schema with every `$ref` replaced by the component it names.
@@ -105,20 +94,24 @@ export type ToolDef = {
 // Every documented GET, derived once at module load from the generated
 // OpenAPI spec, the SSE streams included: the site's AI chat reads one by
 // taking what it says in its first seconds (`services/chat/stream-read`).
-export const ALL_TOOL_DEFS: ToolDef[] = Object.entries(
-  (spec as OpenApiSpec).paths ?? {},
-)
-  .filter(([, item]) => !!item.get?.operationId)
-  .map(([path, item]) => {
-    const op = item.get!;
-    return {
-      name: deriveToolName(op.operationId),
-      description: op.summary ?? op.description ?? `GET /api${path}`,
-      details: op.summary ? op.description : undefined,
-      inputSchema: buildJsonSchema(op.parameters ?? []),
-      path,
-    };
-  });
+const DOCUMENTED = Object.entries((spec as OpenApiSpec).paths ?? {}).filter(
+  ([, item]) => !!item.get?.operationId,
+);
+
+// Named over the whole set at once rather than one at a time, so a route whose
+// bare name another route also wants keeps what tells them apart.
+const TOOL_NAMES = deriveToolNames(DOCUMENTED.map(([, item]) => item.get!.operationId));
+
+export const ALL_TOOL_DEFS: ToolDef[] = DOCUMENTED.map(([path, item], at) => {
+  const op = item.get!;
+  return {
+    name: TOOL_NAMES[at]!,
+    description: op.summary ?? op.description ?? `GET /api${path}`,
+    details: op.summary ? op.description : undefined,
+    inputSchema: buildJsonSchema(op.parameters ?? []),
+    path,
+  };
+});
 
 // The MCP server's tools: SSE endpoints (/sse) are excluded, since an MCP
 // call waits for a response and a stream never ends.
