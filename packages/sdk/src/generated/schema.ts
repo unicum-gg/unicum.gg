@@ -699,6 +699,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/{nickname}/boards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Player's place on the boards
+         * @description Where the player stands on the region's tanks board (by tanks played, within its published top 1,000) and, if they stream, among its streamers (by followers). Null for a board they are not on. 404 when the player is unknown.
+         */
+        get: operations["get-{region}-players-{nickname}-boards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/{nickname}/clan": {
         parameters: {
             query?: never;
@@ -7343,6 +7363,27 @@ export interface components {
             /** @description The player keeps their battle list to themselves. Anyone else then gets an empty list and a zero total; the player, signed in, gets their own battles as usual. */
             hidden?: boolean;
         };
+        PlayerBoardsResponse: {
+            /** @description Null when the player is not within the tanks board's published top 1,000. */
+            tanks: components["schemas"]["PlayerBoardsTanksRank"] | null;
+            /** @description Null when the player streams no channel we track. */
+            streamer: components["schemas"]["PlayerBoardsStreamerRank"] | null;
+        };
+        PlayerBoardsStreamerRank: {
+            /** @description 1-based place by followers, ties sharing one. */
+            rank: number;
+            /** @description How many channels the region's streamers board holds. */
+            ranked: number;
+            followers: number;
+        };
+        PlayerBoardsTanksRank: {
+            /** @description 1-based place, ties sharing one. */
+            rank: number;
+            /** @description How many accounts the board ranks. */
+            ranked: number;
+            /** @description Tanks the player has played. */
+            tanks: number;
+        };
         /** @description A player's current clan, from cached data only (no live Wargaming call). `clan` is null when the player is not in a clan or is not yet cached. */
         PlayerClan: {
             clan: components["schemas"]["PlayerClanTag"] | null;
@@ -12214,6 +12255,34 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PlayerBattleEncountersResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-{nickname}-boards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+                /**
+                 * @description Player nickname.
+                 * @example Animal
+                 */
+                nickname: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlayerBoardsResponse"];
                 };
             };
         };

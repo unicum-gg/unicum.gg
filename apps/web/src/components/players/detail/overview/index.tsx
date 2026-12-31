@@ -27,6 +27,7 @@ import {
 } from "@/components/players/detail/overview/battles";
 import { PlayerStatsTable } from "@/components/players/detail/overview/stats-table";
 import { PlayerPercentile } from "@/components/players/detail/overview/percentile";
+import { PlayerBoardRanks } from "@/components/players/detail/overview/board-ranks";
 import { RatingMetricInlineSelect } from "@/components/rating-metric-inline-select";
 import { StatWindowPeriodSelect } from "@/components/stat-window/period-select";
 import { TanksLiftDrag } from "@/components/players/detail/overview/tanks-lift-drag";
@@ -181,6 +182,7 @@ export function OverallTab({
               },
             }}
           />
+          <PlayerBoardRanks region={region} nickname={nickname} />
         </PanelContent>
       </Panel>
 

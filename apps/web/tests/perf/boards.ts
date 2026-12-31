@@ -3,7 +3,10 @@ import test from "node:test";
 
 import { tallyQueries } from "@unicum.gg/core/db/query-tally";
 import { readTanksBoard } from "@unicum.gg/core/players/tanks-board";
-import { getStreamersBoard } from "@unicum.gg/core/twitch/streamers-board";
+import {
+  getStreamerFollowerRank,
+  getStreamersBoard,
+} from "@unicum.gg/core/twitch/streamers-board";
 import { Region } from "@unicum.gg/wargaming";
 
 const REGION = (process.env.TEST_REGION ?? "eu") as Region;
@@ -27,6 +30,22 @@ export function boardsTests(): void {
       tally.statements.length,
       1,
       `the streamers board issued ${tally.statements.length} statements instead of one`,
+    );
+  });
+
+  test("Statements: a streamer's rank by followers is ONE query", async () => {
+    const [first] = await getStreamersBoard(REGION);
+    assert.ok(first, `no streamer on ${REGION}`);
+    const { value, tally } = await tallyQueries(() =>
+      getStreamerFollowerRank(REGION, first.account_id),
+    );
+    assert.ok(value?.rank != null, "a streamer with read followers came back unranked");
+    // One: the account's channel, the channel count and the channels ahead, in
+    // a single statement with its CTEs.
+    assert.equal(
+      tally.statements.length,
+      1,
+      `the streamer rank issued ${tally.statements.length} statements instead of one`,
     );
   });
 

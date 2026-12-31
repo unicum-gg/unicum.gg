@@ -64,6 +64,15 @@ class PlayerClient {
     );
   }
 
+  /** Player's place on the boards */
+  boards() {
+    const path = { region: this.region as ServedRegion, nickname: this.nickname };
+    return handle(
+      buildUrl(this.baseUrl, "/{region}/players/{nickname}/boards", path),
+      () => this.api.GET("/{region}/players/{nickname}/boards", { params: { path } }),
+    );
+  }
+
   /** Player current clan */
   clan() {
     const path = { region: this.region as ServedRegion, nickname: this.nickname };

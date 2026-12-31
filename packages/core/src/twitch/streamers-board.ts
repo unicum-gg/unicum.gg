@@ -77,3 +77,38 @@ export async function getStreamerSamplingSince(): Promise<Date | null> {
   `)) as unknown as Array<{ since: Date | string | null }>;
   return row?.since ? new Date(row.since) : null;
 }
+
+/**
+ * One account's place among the region's streamers by followers, counted per
+ * CHANNEL (a streamer on two accounts is one channel), ties sharing a place.
+ * Null when the account streams no channel we track. One statement.
+ */
+export async function getStreamerFollowerRank(
+  region: Region,
+  accountId: number,
+): Promise<{ rank: number | null; ranked: number; followers: number | null } | null> {
+  const [row] = (await db.execute(sql`
+    WITH mine AS (
+      SELECT MAX(${streamers.followers}) AS followers
+      FROM ${streamers}
+      WHERE ${streamers.region} = ${region} AND ${streamers.accountId} = ${accountId}
+      HAVING COUNT(*) > 0
+    ),
+    channels AS (
+      SELECT ${streamers.twitchLogin} AS login, MAX(${streamers.followers}) AS followers
+      FROM ${streamers}
+      WHERE ${streamers.region} = ${region} AND ${streamers.followers} IS NOT NULL
+      GROUP BY 1
+    )
+    SELECT mine.followers,
+      (SELECT COUNT(*)::int FROM channels) AS ranked,
+      (SELECT COUNT(*)::int FROM channels WHERE channels.followers > mine.followers) AS ahead
+    FROM mine
+  `)) as unknown as Array<{ followers: number | null; ranked: number; ahead: number | null }>;
+  if (!row) return null;
+  return {
+    followers: row.followers,
+    ranked: row.ranked,
+    rank: row.followers == null ? null : (row.ahead ?? 0) + 1,
+  };
+}
