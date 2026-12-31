@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { tallyQueries } from "@unicum.gg/core/db/query-tally";
-import { getTanksBoard } from "@unicum.gg/core/players/tanks-board";
+import { readTanksBoard } from "@unicum.gg/core/players/tanks-board";
 import { getStreamersBoard } from "@unicum.gg/core/twitch/streamers-board";
 import { Region } from "@unicum.gg/wargaming";
 
@@ -28,7 +28,7 @@ export function boardsTests(): void {
 
   test("Statements: the tanks board is the ranking plus one garage read", async () => {
     const { value: result, tally } = await tallyQueries(() =>
-      getTanksBoard(REGION, { limit: 100 }),
+      readTanksBoard(REGION, { limit: 100 }),
     );
     assert.ok(result.length > 0, `no ranked account on ${REGION}: this measured an empty read`);
     // Two: the ranking, then the verified garages of the rows kept, by key.

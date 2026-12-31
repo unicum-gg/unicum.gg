@@ -14,8 +14,10 @@ import {
 import { db } from "@unicum.gg/core/db";
 import { recentBattlesSql, recentRatingSql } from "@unicum.gg/core/players/recent-rating";
 import type { Region } from "@unicum.gg/wargaming";
+import { cachedInRedis } from "@unicum.gg/core/redis";
 import {
   garagesByAccount,
+  tanksBoardCacheKey,
   type RawGarageRow,
   type RawTanksBoardRow,
   toTanksBoardRow,
@@ -92,7 +94,55 @@ function orderBy(region: Region, sort: string) {
   return sql`${tankTierCount(tanks.tanksByTier, tier)} DESC, ${tanks.tanksTotal} DESC, ${tanks.accountId}`;
 }
 
+type TanksBoardQuery = {
+  sort?: string;
+  limit: number;
+  language?: string | null;
+  strict?: boolean;
+  /** One account's row, if it is on this board (`getTanksBoardPosition`). */
+  accountId?: number;
+};
+
+/** What the two statements answer, kept raw (and JSON-safe) so it can be held
+ * in Redis and converted after. */
+type TanksBoardRaw = { rows: RawTanksBoardRow[]; found: RawGarageRow[] };
+
+/** How long one board is held: a tier sort is a sort of the whole table
+ * (about 0.9s on 577,000 EU accounts, measured 2026-12-31), and the counts
+ * move by whoever played since. */
+const BOARD_TTL_S = 600;
+
+/**
+ * The board, held in Redis per sort, language and size so a header click pays
+ * the sort once per ten minutes across every instance rather than once per
+ * reader. One account's row (the reader's own position) is never cached: it
+ * is keyed on a person and read once.
+ */
 export async function getTanksBoard(
+  region: Region,
+  query: TanksBoardQuery,
+): Promise<TanksBoardRow[]> {
+  const raw =
+    query.accountId == null
+      ? await cachedInRedis(tanksBoardCacheKey(region, query), BOARD_TTL_S, () =>
+          readTanksBoardRaw(region, query),
+        )
+      : await readTanksBoardRaw(region, query);
+  const garages = garagesByAccount(raw.found);
+  return raw.rows.map((r) => toTanksBoardRow(r, garages));
+}
+
+/** The board straight from the database, uncached: what the perf suite counts. */
+export async function readTanksBoard(
+  region: Region,
+  query: TanksBoardQuery,
+): Promise<TanksBoardRow[]> {
+  const raw = await readTanksBoardRaw(region, query);
+  const garages = garagesByAccount(raw.found);
+  return raw.rows.map((r) => toTanksBoardRow(r, garages));
+}
+
+async function readTanksBoardRaw(
   region: Region,
   {
     sort = DEFAULT_TANKS_BOARD_SORT,
@@ -100,15 +150,8 @@ export async function getTanksBoard(
     language = null,
     strict = false,
     accountId,
-  }: {
-    sort?: string;
-    limit: number;
-    language?: string | null;
-    strict?: boolean;
-    /** One account's row, if it is on this board (`getTanksBoardPosition`). */
-    accountId?: number;
-  },
-): Promise<TanksBoardRow[]> {
+  }: TanksBoardQuery,
+): Promise<TanksBoardRaw> {
   const tanks = playerTanksByRegion[region];
   const clans = clansByRegion[region];
   const garage = playerGarageByRegion[region];
@@ -153,6 +196,5 @@ export async function getTanksBoard(
           WHERE ${inArray(garage.accountId, ids)}
           GROUP BY ${garage.accountId}
         `)) as unknown as RawGarageRow[]);
-  const garages = garagesByAccount(found);
-  return rows.map((r) => toTanksBoardRow(r, garages));
+  return { rows, found };
 }

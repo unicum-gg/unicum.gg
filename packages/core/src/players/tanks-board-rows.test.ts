@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   garagesByAccount,
   type RawTanksBoardRow,
+  reviveTanksCoverageDates,
+  tanksBoardCacheKey,
   toTanksBoardRow,
 } from "./tanks-board-rows";
 
@@ -58,5 +60,41 @@ describe("toTanksBoardRow", () => {
   test("an empty tier tally stays an array", () => {
     const row = toTanksBoardRow({ ...raw, tanks_by_tier: null }, new Map());
     assert.deepEqual(row.tanks_by_tier, []);
+  });
+});
+
+describe("tanksBoardCacheKey", () => {
+  test("every parameter that changes the rows changes the key", () => {
+    const base = { sort: "total", language: null, strict: false, limit: 1000 };
+    const keys = new Set([
+      tanksBoardCacheKey("eu", base),
+      tanksBoardCacheKey("na", base),
+      tanksBoardCacheKey("eu", { ...base, sort: "tier-10" }),
+      tanksBoardCacheKey("eu", { ...base, language: "fr" }),
+      tanksBoardCacheKey("eu", { ...base, language: "fr", strict: true }),
+      tanksBoardCacheKey("eu", { ...base, limit: 100 }),
+    ]);
+    assert.equal(keys.size, 6);
+  });
+
+  test("a default and its spelled-out value are the same board", () => {
+    assert.equal(
+      tanksBoardCacheKey("eu", { limit: 1000 }),
+      tanksBoardCacheKey("eu", { sort: "total", language: null, strict: false, limit: 1000 }),
+    );
+  });
+});
+
+describe("reviveTanksCoverageDates", () => {
+  test("dates that travelled through JSON come back as dates, absent ones as null", () => {
+    const revived = reviveTanksCoverageDates({
+      ranked: 1,
+      newest: "2026-12-31T10:00:00.000Z",
+      oldest: null,
+    });
+    assert.ok(revived.newest instanceof Date);
+    assert.equal(revived.newest?.toISOString(), "2026-12-31T10:00:00.000Z");
+    assert.equal(revived.oldest, null);
+    assert.equal(revived.ranked, 1);
   });
 });

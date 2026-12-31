@@ -7,7 +7,9 @@ import {
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { createRegionCache } from "@unicum.gg/core/lib/region-cache";
+import { cachedInRedis } from "@unicum.gg/core/redis";
 import { tanksBoardFrom } from "@unicum.gg/core/players/tanks-board";
+import { reviveTanksCoverageDates } from "./tanks-board-rows";
 import type { Region } from "@unicum.gg/wargaming";
 
 export type TanksLanguageStats = {
@@ -59,13 +61,22 @@ export function getTanksBoardMeta(region: Region): Promise<TanksBoardMeta> {
   return metaCache.get(region);
 }
 
+/**
+ * Held in Redis under the in-process cache, so the cold read (the language
+ * count is about 4s on EU's 577,000 ranked accounts, measured 2026-12-31, and
+ * grows with the backfill) is paid once an hour across every instance and
+ * every restart rather than once per process.
+ */
 async function loadTanksBoardMeta(region: Region): Promise<TanksBoardMeta> {
-  const [languages, tiers, coverage] = await Promise.all([
-    loadLanguageStats(region),
-    loadTiers(region),
-    loadCoverage(region),
-  ]);
-  return { languages, tiers, coverage };
+  const meta = await cachedInRedis(`tanks-board:meta:v1:${region}`, META_TTL_MS / 1000, async () => {
+    const [languages, tiers, coverage] = await Promise.all([
+      loadLanguageStats(region),
+      loadTiers(region),
+      loadCoverage(region),
+    ]);
+    return { languages, tiers, coverage };
+  });
+  return { ...meta, coverage: reviveTanksCoverageDates(meta.coverage) };
 }
 
 /** The language chips, counted over the very population the board ranks. */

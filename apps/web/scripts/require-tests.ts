@@ -255,8 +255,18 @@ function readRange(base: string, head: string | undefined): { changed: ChangedFi
 }
 
 function main(): void {
-  const [base = "origin/main", head] = process.argv.slice(2);
+  const [target = "origin/main", head] = process.argv.slice(2);
   process.chdir(git(["rev-parse", "--show-toplevel"]).trim());
+  // Measured from where the work FORKED, never from the target's tip: once
+  // main has moved on, diffing against its tip charges this work with every
+  // change landed upstream since, as though it had reverted them (found by the
+  // hook itself, refusing a commit over a module nobody here had touched).
+  let base = target;
+  try {
+    base = git(["merge-base", target, head ?? "HEAD"]).trim() || target;
+  } catch {
+    // Unrelated histories or a missing ref: fall back to the target itself.
+  }
   const range = readRange(base, head);
   const verdict = decide(range.changed, `${range.messages}\n${process.env.PR_BODY ?? ""}`);
 

@@ -107,3 +107,29 @@ export function toTanksBoardRow(
     languages: r.languages ?? [],
   };
 }
+
+/**
+ * The Redis key one board is held under: every parameter that changes its
+ * rows, plus a version to bump when the row shape changes, since a cached
+ * payload of another shape would be served as-is.
+ */
+export function tanksBoardCacheKey(
+  region: string,
+  {
+    sort = "total",
+    language = null,
+    strict = false,
+    limit,
+  }: { sort?: string; language?: string | null; strict?: boolean; limit: number },
+): string {
+  return `tanks-board:v1:${region}:${sort}:${language ?? "all"}${strict ? "!" : ""}:${limit}`;
+}
+
+/** The board's surroundings once read back from Redis, where its two dates
+ * travelled as strings. */
+export function reviveTanksCoverageDates<T extends { newest: unknown; oldest: unknown }>(
+  coverage: T,
+): Omit<T, "newest" | "oldest"> & { newest: Date | null; oldest: Date | null } {
+  const at = (v: unknown) => (v == null ? null : new Date(v as string | Date));
+  return { ...coverage, newest: at(coverage.newest), oldest: at(coverage.oldest) };
+}
