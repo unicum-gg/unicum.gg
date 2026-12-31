@@ -64,10 +64,16 @@ export enum RegionCapability {
   /**
    * Battle reports, their loadouts and the economy panels built on them.
    *
-   * These come from our own mod, uploaded by the players who run it, so this
-   * one does not depend on Wargaming at all: it depends on having readers on
-   * that realm who installed it. A realm can therefore serve every player
-   * page and hold not one battle.
+   * These come from our readers rather than from Wargaming: the mod uploads a
+   * battle as it ends, and anyone signed in can upload a replay by hand. So a
+   * realm can serve every player page and hold not one battle.
+   *
+   * Which is a reason to serve the section rather than to withhold it, and
+   * that took a realm to learn. Holding none is the state this capability is
+   * the cure for: the upload endpoint carries no region, so a realm without it
+   * could be GIVEN a battle and could not open one, and the emptiness it was
+   * withheld for was the withholding's own doing. Withhold it where a realm's
+   * readers cannot feed it at all, never where they merely have not yet.
    */
   Battles = "battles",
   /**
@@ -207,6 +213,29 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       RegionCapability.Stronghold,
       RegionCapability.Tournaments,
       RegionCapability.Login,
+      // Fed by our own readers rather than by the realm, which is what makes
+      // this one different from `Servers` or `Onslaught`: nothing is asked of
+      // Wargaming for it, so it costs this realm's measured request budget
+      // nothing at all.
+      //
+      // It was withheld on the reading that China holds not one battle, and
+      // that reading had closed on itself. `/api/replays/upload` carries no
+      // region in its path, so the proxy's section gate never sees it and a
+      // Chinese player signed in could upload a replay, have it written to
+      // `cn_battles` and the file stored, and then find every link out of it
+      // answering 404: the catalogue, the battle page and the whole
+      // `/{region}/battles` API. They published something nobody could open,
+      // themselves included. And the only door that could ever make the realm
+      // hold a battle is that one, since the mod cannot be linked there, so
+      // the section was empty because it was off and off because it was empty.
+      //
+      // What the realm serves on it today is an invitation rather than an
+      // archive: the catalogue's hero IS the upload form, the home page's
+      // replay strip hides itself while there is nothing to list, and the mod
+      // usage panel now drops a realm with no mod battles rather than a realm
+      // without the capability, so none of them claims a figure it does not
+      // have.
+      RegionCapability.Battles,
       // `PlayerSweep` is carried from 2026-12-23, at cadences of its own
       // (`refreshCadenceMs`, which is what a realm reading through a shared
       // credential needs and what the three failed attempts below were missing).
@@ -314,10 +343,13 @@ export const REGION_CAPABILITIES: Record<Region, readonly RegionCapability[]> =
       // holding 1,524. It cleared overnight on its own. Two earlier answers read
       // ONE hour's surplus as a rate and got eleven hours and then days.
       //
-      // Not `Maneuvers` and not `Battles`: both are fed by something we run
-      // rather than by the realm, and neither runs there. Measured 2026-12-01,
-      // zero rows against EU's 1,778 and 1,814. A page of dashes is exactly
-      // what the November encyclopedia lesson says not to serve.
+      // Not `Maneuvers`, which is fed by a feeder we run and which does not
+      // run there: measured 2026-12-01, zero rows against EU's 1,778. A page
+      // of dashes is exactly what the November encyclopedia lesson says not to
+      // serve. `Battles` was withheld on the same reading and came back on
+      // 2026-12-31, because the two are not alike after all: a reader can feed
+      // that one by hand and was already being allowed to, so the dashes were
+      // of our own making (see the comment on it above).
       RegionCapability.PlayerSweep,
     ],
     // Russia serves nothing: it is not in `REGIONS` either, for the two

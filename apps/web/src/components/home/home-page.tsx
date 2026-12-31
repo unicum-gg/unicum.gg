@@ -325,10 +325,13 @@ export async function HomePage({
         </>
       ) : null}
 
-      {/* Both of these are the mod's output, so they are dropped whole on a
-          realm nobody runs it on: the panel would be an empty table and the
-          call to action a button onto a section that answers 404 there. The
-          Discord card beside it is not regional and stays. */}
+      {/* Dropped whole on a realm that does not serve the section at all, or
+          the call to action is a button onto a 404. Serving it with nothing in
+          it yet is a different case and is kept: `LatestReplays` hides itself
+          while there is nothing to list, and what is left is the invitation,
+          which is the only thing that can ever fill the section on a realm
+          whose readers are its only feed. The Discord card beside it is not
+          regional and stays. */}
       {showBattles ? (
         <>
           <PanelSeparator />

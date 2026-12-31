@@ -17,6 +17,7 @@ export * from "./db";
 export * from "./clans";
 export * from "./players";
 export * from "./twitch";
+export * from "./usage";
 export * from "./feedback";
 export * from "./glossary";
 export * from "./wot";

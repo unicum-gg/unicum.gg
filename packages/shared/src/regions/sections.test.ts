@@ -48,8 +48,16 @@ describe("what China serves", () => {
       assert.equal(serves(Region.CN, path), true, path);
   });
 
-  test("does not serve the sections fed by something we run, nor the counter", () => {
-    for (const path of ["/players/onslaught", "/clans/onslaught", "/clans/maneuvers", "/battles", "/server/stats"])
+  test("serves the battles its own readers upload, link and all", () => {
+    // The upload endpoint carries no region, so this realm could always be
+    // given a battle and could never open one: every path below answered 404
+    // to the player who had just published it.
+    for (const path of ["/battles", "/battles/123"])
+      assert.equal(serves(Region.CN, path), true, path);
+  });
+
+  test("does not serve Onslaught, Maneuvers, nor the counter", () => {
+    for (const path of ["/players/onslaught", "/clans/onslaught", "/clans/maneuvers", "/server/stats"])
       assert.equal(serves(Region.CN, path), false, path);
   });
 

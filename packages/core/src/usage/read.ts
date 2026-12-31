@@ -3,6 +3,7 @@ import { db } from "@unicum.gg/core/db";
 import {
   account,
   battlesByRegion,
+  publishedModRegions,
   RegionCapability,
   regionsWith,
   subscription,
@@ -153,9 +154,15 @@ async function readRegionModUsage(region: ServedRegion) {
 
 /**
  * The mod across the servers it feeds. An account id belongs to one region,
- * so summing the regions' distinct counts counts nobody twice. Only the
- * regions holding mod battles are read: China is served without them (its
- * players cannot link the mod), and a row of zeros there said nothing true.
+ * so summing the regions' distinct counts counts nobody twice.
+ *
+ * A realm with no mod battles is left OUT of the per-region rows, because a
+ * row of zeros says nothing true. Judged on what the realm holds rather than
+ * on whether it carries `Battles`, which is what this used to read: China
+ * carries the section from 2026-12-31 so its own readers can upload by hand,
+ * and it still runs no mod (its players cannot link one), so the capability
+ * had stopped answering the question this panel asks. The sums are unaffected
+ * either way, a realm of zeros adding nothing to them.
  */
 export async function readModUsage() {
   const regions = await Promise.all(regionsWith(RegionCapability.Battles).map(readRegionModUsage));
@@ -175,12 +182,14 @@ export async function readModUsage() {
     activeMonth: sum("activeMonth"),
     battlesDaily: sumByDay("battles"),
     uploadersDaily: sumByDay("reporters"),
-    regions: regions.map(({ region, users, battles, activeMonth }) => ({
-      region,
-      users,
-      battles,
-      activeMonth,
-    })),
+    regions: publishedModRegions(
+      regions.map(({ region, users, battles, activeMonth }) => ({
+        region,
+        users,
+        battles,
+        activeMonth,
+      })),
+    ),
   };
 }
 
