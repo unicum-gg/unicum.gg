@@ -439,6 +439,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/battles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Battles and replays
+         * @description Every archived `.wotreplay` across every server at once, whether the unicum.gg mod sent it or a player uploaded it on the site, each drawn from the player who recorded it, which is the one point of view a replay holds: the map, the mode, their vehicle, what they did and what they had fitted, and a 2D replay on the battle's own page. Region-less because a replay is not a rating: a map, a vehicle and a damage figure mean the same thing on every server, so there is nothing to compare within a realm. `/{region}/battles` is the same catalogue narrowed to one, and every row says which realm it came from. Ranked by the recorder's damage by default, or their assisted damage, experience or kills, or by date (`recent`). Filtered by mode, map and game update on the battle, and by vehicle and result on the recorder (`version=latest` for the newest update the catalogue holds). A recorder who keeps their battle list private is left out, with their replays.
+         */
+        get: operations["get-battles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/replays/upload": {
         parameters: {
             query?: never;
@@ -3979,6 +3999,8 @@ export interface components {
         battleResultField: "victory" | "defeat" | "draw";
         /** @description One archived replay, drawn from the player who recorded it. */
         BattlesCatalogEntry: {
+            /** @description Which server the recording came from. Carried on every row because the catalogue is read across all of them at once, and a battle is opened, drawn and linked through its own. */
+            region: string;
             player: components["schemas"]["BattlesCatalogPlayer"];
             /** @description How often this recording's page was opened and its file downloaded, each counted at most once an hour per address. */
             stats: {
@@ -11853,6 +11875,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TierWinrate"];
+                };
+            };
+        };
+    };
+    "get-battles": {
+        parameters: {
+            query?: {
+                language?: components["schemas"]["answerLanguageField"];
+                /** @description Which page of `limit` battles, counted from one. The first by default; `total` in the answer says how many there are. */
+                page?: number;
+                /** @description Battles per page, 20 by default, 100 at most. */
+                limit?: number;
+                /** @description What the replays are ranked by: the damage their recorder dealt (`damage`, the default), their assisted damage, experience or kills, the newest first (`recent`), or the most opened (`views`) or downloaded (`downloads`). */
+                sort?: "recent" | "damage" | "assist" | "xp" | "kills" | "views" | "downloads";
+                /** @description Only battles of this mode, by the game's own `bonusType` (1 is random battles). `facets.modes` lists the ones the catalogue has. */
+                mode?: number;
+                /** @description Only replays recorded in this vehicle, by its tank id. `facets.tanks` lists the ones the catalogue has. */
+                tank?: number;
+                /** @description Only battles on this arena, by the game's own map id (`05_prohorovka`). `facets.maps` lists the ones the catalogue has. */
+                map?: string;
+                /** @description Only replays whose recorder won, lost or drew. */
+                result?: "win" | "loss" | "draw";
+                /** @description Only battles of this game update, as `2.4.1` (any hotfix of it), or `latest` for the newest update the catalogue holds. `versions` lists the ones it has. */
+                version?: string;
+                /** @description `true` to also answer what each filter can take, counted. */
+                facets?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BattlesCatalogResponse"];
                 };
             };
         };

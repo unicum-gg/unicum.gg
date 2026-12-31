@@ -2,6 +2,7 @@ export * from "./archived-modes";
 export * from "./achievements";
 export * from "./badge-flags";
 export * from "./crests";
+export * from "./battle-catalog-merge";
 export * from "./battle-filters";
 export * from "./derived-stats";
 export * from "./refresh-policy";

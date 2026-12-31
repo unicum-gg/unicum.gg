@@ -59,6 +59,16 @@ const DATE_PATTERN = "d MMM, HH:mm";
 /** What the endpoint hands over, as these cards read it. */
 export type PlayerBattleRow = {
   id: string;
+  /**
+   * Which server the battle was fought on, when the list holds more than one.
+   *
+   * The replay catalogue is read across every realm at once, so a row has to
+   * carry its own: the battle's page, its vehicle, its map and its player all
+   * live under that realm, and a link built from the list's region would send
+   * a reader to a Chinese battle's id on the European server. Absent on every
+   * list that is already one realm's, where the prop stands.
+   */
+  region?: Region;
   startedAt: string;
   map: string;
   /** The minimap the arena is played on, resolved server-side. */
@@ -273,6 +283,9 @@ export function PlayerBattlesTable({
     <TooltipProvider delayDuration={150}>
     <ul className="divide-border divide-y">
       {battles.map((battle) => {
+        // The row's own realm where it names one, the list's otherwise: a
+        // pooled catalogue mixes four, a player's own list is one.
+        const rowRegion = battle.region ?? region;
         const assisted = battle.own.radio + battle.own.track + battle.own.stun;
         const survived = battle.own.deathReason === SURVIVED;
         const rating = battle.rating[metric];
@@ -335,7 +348,7 @@ export function PlayerBattlesTable({
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3">
             {/* The map as the ground and the vehicle on it. */}
             <BattleThumbnail
-              region={region}
+              region={rowRegion}
               mapImage={battle.mapImage ?? minimapUrl(battle.map)}
               arenaId={battle.map}
               title={title}
@@ -357,7 +370,7 @@ export function PlayerBattlesTable({
                 {battle.player ? (
                   <>
                     <PlayerName
-                      region={region}
+                      region={rowRegion}
                       player={battle.player.identity}
                       href={battle.player.href}
                     />
@@ -365,7 +378,7 @@ export function PlayerBattlesTable({
                       <span className="text-fd-muted-foreground flex min-w-0 items-center gap-1.5 text-xs">
                         <span className="shrink-0">{toRoman(battle.tank.tier)}</span>
                         <TankIcon
-                          region={region}
+                          region={rowRegion}
                           tag={battle.tank.tag}
                           type={battle.tank.type}
                           nation={battle.tank.nation}
@@ -375,9 +388,9 @@ export function PlayerBattlesTable({
                           <Link
                             href={
                               battle.tank.isEvent
-                                ? ROUTES.TANK(region, battle.tank.slug)
+                                ? ROUTES.TANK(rowRegion, battle.tank.slug)
                                 : ROUTES.PLAYER_TANK(
-                                    region,
+                                    rowRegion,
                                     battle.player.identity.nickname,
                                     battle.tank.slug,
                                   )
@@ -392,7 +405,7 @@ export function PlayerBattlesTable({
                           </span>
                         )}
                         <LineupMore
-                          region={region}
+                          region={rowRegion}
                           lineup={battle.lineup}
                           t={t}
                           count={count}
@@ -407,7 +420,7 @@ export function PlayerBattlesTable({
                       {toRoman(battle.tank.tier)}
                     </span>
                     <TankIcon
-                      region={region}
+                      region={rowRegion}
                       tag={battle.tank.tag}
                       type={battle.tank.type}
                       nation={battle.tank.nation}
@@ -420,8 +433,8 @@ export function PlayerBattlesTable({
                         // An event vehicle has no record, so the vehicle itself.
                         href={
                           battle.tank.isEvent
-                            ? ROUTES.TANK(region, battle.tank.slug)
-                            : ROUTES.PLAYER_TANK(region, nickname, battle.tank.slug)
+                            ? ROUTES.TANK(rowRegion, battle.tank.slug)
+                            : ROUTES.PLAYER_TANK(rowRegion, nickname, battle.tank.slug)
                         }
                         className="truncate font-medium hover:underline"
                       >
@@ -433,7 +446,7 @@ export function PlayerBattlesTable({
                       </span>
                     )}
                     <LineupMore
-                      region={region}
+                      region={rowRegion}
                       lineup={battle.lineup}
                       t={t}
                       count={count}
@@ -610,7 +623,7 @@ export function PlayerBattlesTable({
               are never opened. */}
           {expanded ? (
             <BattleDetail
-              region={region}
+              region={rowRegion}
               battleId={battle.id}
               startedAt={battle.startedAt}
               duration={battle.duration}

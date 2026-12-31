@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
-import { isRegion, Region } from "@unicum.gg/wargaming";
+import { notFound } from "next/navigation";
+import { isRegion, type ServedRegion } from "@unicum.gg/wargaming";
 import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
-import { localizePath } from "@/lib/translations";
 import { getTranslation } from "@/lib/translations.server";
 import { withDictionaries } from "@/components/dictionaries";
 import { BattlesView } from "@/components/battles/list/view";
@@ -14,12 +13,22 @@ import { BattlesView } from "@/components/battles/list/view";
 export const dynamic = "force-static";
 export const revalidate = 300;
 
-/** The page's metadata, shared by the regional route and the EU shortcut. */
+/** The page's metadata, for one server or for all of them. */
 export async function battlesMetadata(
-  region: Region,
+  region: ServedRegion | null,
   locale: string,
 ): Promise<Metadata> {
   const { t } = await getTranslation("app/battles/page", locale);
+  if (region === null) {
+    return constructMetadata({
+      locale,
+      title: t("meta-title-all"),
+      description: t("meta-description-all"),
+      ogTitle: t("og-title"),
+      ogSubtitle: t("og-subtitle-all"),
+      canonical: ROUTES.BATTLES(null),
+    });
+  }
   const label = region.toUpperCase();
   return constructMetadata({
     locale,
@@ -48,9 +57,9 @@ async function BattlesPage({
 }) {
   const { locale, region } = await params;
   if (!isRegion(region)) notFound();
-  // EU lives at /battles, like every section's shortcut. The redirect belongs
-  // to this route and not to the render, which the shortcut also calls.
-  if (region === Region.EU) redirect(localizePath(ROUTES.BATTLES(Region.EU), locale));
+  // Europe is NOT redirected to `/battles` here, unlike every other section's
+  // shortcut: that address is the catalogue across every server now, so
+  // `/eu/battles` is a view of its own rather than the same page twice.
   return <BattlesView region={region} locale={locale} />;
 }
 

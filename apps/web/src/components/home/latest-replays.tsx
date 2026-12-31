@@ -48,7 +48,7 @@ export function LatestReplays({ initial }: { initial: LatestReplaysSlice }) {
     <Panel>
       <PanelHeader className="flex flex-wrap items-center justify-between gap-2">
         <PanelTitle>{t("title")}</PanelTitle>
-        <PanelHeaderLink href={ROUTES.BATTLES(region)}>{t("all")}</PanelHeaderLink>
+        <PanelHeaderLink href={ROUTES.BATTLES(null)}>{t("all")}</PanelHeaderLink>
       </PanelHeader>
       <PanelContent className="p-0">
         <PlayerBattlesTable

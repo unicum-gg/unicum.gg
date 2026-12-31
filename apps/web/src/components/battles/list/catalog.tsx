@@ -8,7 +8,7 @@ import {
   DEFAULT_BATTLE_CATALOG_SORT,
   LATEST_BATTLE_VERSION,
 } from "@unicum.gg/shared";
-import type { Region } from "@unicum.gg/wargaming";
+import { REGIONS, type ServedRegion } from "@unicum.gg/wargaming";
 import {
   Panel,
   PanelContent,
@@ -49,6 +49,9 @@ export type BattlesCatalogPayload = {
   battles: (Parameters<typeof topBattleRows>[0]["topBattles"][number] & {
     /** How often the recording was opened and downloaded. */
     stats?: { views: number; downloads: number };
+    /** Which server it was fought on. Every row carries it, because the
+     * catalogue is read across all of them at once. */
+    region?: string;
   })[];
   total: number;
   facets?: BattleFacets;
@@ -91,7 +94,15 @@ export function BattlesCatalog({
   region,
   initial,
 }: {
-  region: Region;
+  /**
+   * The realm to narrow to, or null for the catalogue across all of them.
+   *
+   * Null is the section's own address: a replay is not a rating, so a map, a
+   * vehicle and a damage figure mean the same thing on every server and there
+   * is nothing to compare within a realm. `/{region}/battles` passes one and
+   * is the same list narrowed.
+   */
+  region: ServedRegion | null;
   initial: BattlesCatalogPayload | null;
 }) {
   const { t } = useTranslation("components/battles/list/catalog");
@@ -113,15 +124,16 @@ export function BattlesCatalog({
     { sizes: PAGE_SIZES },
   );
   const { filter, changed, set, clear } = useCatalogFilter();
+  const query = {
+    language: locale,
+    limit: pageSize,
+    page,
+    facets: "true" as const,
+    ...(sort === DEFAULT_BATTLE_CATALOG_SORT ? {} : { sort }),
+    ...filter,
+  };
   const request = () =>
-    unicum.region(region).battles.list({
-      language: locale,
-      limit: pageSize,
-      page,
-      facets: "true",
-      ...(sort === DEFAULT_BATTLE_CATALOG_SORT ? {} : { sort }),
-      ...filter,
-    });
+    region ? unicum.region(region).battles.list(query) : unicum.battles(query);
   // The server renders the page as it opens: random battles of the newest
   // update, by damage. Anything else is asked for here.
   const firstPage =
@@ -154,6 +166,9 @@ export function BattlesCatalog({
     ? topBattleRows({ topBattles: data.battles }).map((row, index) => ({
         ...row,
         replayStats: data.battles[index]?.stats,
+        // Its own realm, which is what every link out of the row is built
+        // from: on the pooled catalogue the list has none of its own.
+        region: data.battles[index]?.region as ServedRegion | undefined,
       }))
     : [];
 
@@ -229,18 +244,22 @@ export function BattlesCatalog({
       ) : (
         <PanelContent className="p-0">
           <PlayerBattlesTable
-            region={region}
+            // A fallback the rows never read: each carries its own realm, and
+            // the table prefers it. It is only here because the prop is what a
+            // single-realm list passes.
+            region={region ?? REGIONS[0]}
             metric={metric}
             battles={rows}
             withVehicle
             // Each row opens its recorder's side of the battle, on the replay,
             // which is what a reader browsing replays came for and gives a
             // crawler a link to every one.
-            battleHref={(battle) =>
-              battle.player
-                ? ROUTES.BATTLE_PLAYER(region, battle.id, battle.player.accountId)
-                : `${ROUTES.BATTLE(region, battle.id)}?${BattleParam.Tab}=${BattleTab.Replay}`
-            }
+            battleHref={(battle) => {
+              const at = battle.region ?? region ?? REGIONS[0];
+              return battle.player
+                ? ROUTES.BATTLE_PLAYER(at, battle.id, battle.player.accountId)
+                : `${ROUTES.BATTLE(at, battle.id)}?${BattleParam.Tab}=${BattleTab.Replay}`;
+            }}
           />
           <TablePager pager={pager} />
         </PanelContent>

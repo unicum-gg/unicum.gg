@@ -1,9 +1,9 @@
-import {
-  BattleType,
-  StrongholdTier,
-  capabilityForPath,
-  regionHas,
-} from "@unicum.gg/shared";
+// Narrow paths rather than the barrel: it reaches `env.ts`, whose validation
+// throws without variables, and this module is pure enough to unit test.
+import { BattleType } from "@unicum.gg/shared/wot/maps/battle-types";
+import { StrongholdTier } from "@unicum.gg/shared/constants/stronghold";
+import { capabilityForPath } from "@unicum.gg/shared/regions/sections";
+import { regionHas } from "@unicum.gg/shared/regions/capabilities";
 import type { TranslateFunction } from "@onruntime/translations";
 import type { Region } from "@unicum.gg/wargaming";
 import ROUTES from "@/constants/routes";
@@ -101,7 +101,9 @@ export function navSections(
         {
           id: "battles",
           label: t("links.battles.label"),
-          href: ROUTES.BATTLES(region),
+          // Every server, because that is what the section is. The region
+          // selector narrows it once a reader is on the page.
+          href: ROUTES.BATTLES(null),
           description: t("links.battles.description"),
         },
         {

@@ -362,7 +362,7 @@ export async function HomePage({
                 description={t("replays.description")}
               >
                 <Link
-                  href={ROUTES.BATTLES(linkRegion)}
+                  href={ROUTES.BATTLES(null)}
                   className={buttonVariants({ variant: "primary" })}
                 >
                   <FilmSlateIcon weight="fill" className="mr-2 size-4" />

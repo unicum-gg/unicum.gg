@@ -98,6 +98,10 @@ const battlesCatalogPlayer = z
 
 const battlesCatalogEntry = z
   .object({
+    region: z.string().meta({
+      description:
+        "Which server the recording came from. Carried on every row because the catalogue is read across all of them at once, and a battle is opened, drawn and linked through its own.",
+    }),
     player: battlesCatalogPlayer,
     stats: z
       .object({ views: z.number().int(), downloads: z.number().int() })

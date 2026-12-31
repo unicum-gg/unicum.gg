@@ -1,28 +1,11 @@
 import { isRegion } from "@unicum.gg/wargaming";
-import {
-  BattleCatalogSort,
-  DEFAULT_BATTLE_CATALOG_SORT,
-  LATEST_BATTLE_VERSION,
-} from "@unicum.gg/shared";
-import { battleOfAccount } from "@unicum.gg/core/battles/read";
-import {
-  catalogBattles,
-  catalogFacets,
-  catalogVersions,
-  countCatalogBattles,
-} from "@unicum.gg/core/battles/catalog";
 import { jsonResponse } from "@/services/openapi/json-response";
-import { pictureBattleRows } from "@/services/battles/rows";
-import { battleFilterFrom } from "@/services/battles/filter";
-import { contentLanguage, interfaceLanguage } from "@/services/openapi/locale";
+import { battlesCatalogPayload } from "@/services/battles/catalog-response";
+import { contentLanguage } from "@/services/openapi/locale";
 import { measured } from "@/services/perf";
-import PAGINATION from "@/constants/pagination";
 import { BattlesCatalogResponse } from "./schema.api";
 
 export const dynamic = "force-dynamic";
-
-/** The most battles one page may ask for. */
-const MAX_LIMIT = 100;
 
 /**
  * Battles and replays
@@ -44,88 +27,10 @@ async function GET__perf(
   if (!isRegion(region)) {
     return Response.json({ error: "invalid_region" }, { status: 400 });
   }
-  const query = new URL(req.url).searchParams;
-  const askedLimit = Number(query.get("limit"));
-  const limit = Math.min(
-    Number.isInteger(askedLimit) && askedLimit > 0
-      ? askedLimit
-      : PAGINATION.SIZE.FEED,
-    MAX_LIMIT,
-  );
-  const askedPage = Number(query.get("page"));
-  const page = Number.isInteger(askedPage) && askedPage > 0 ? askedPage : 1;
-  // An unknown sort reads as the default rather than a 400: it only picks an
-  // order, like the filters beside it.
-  const askedSort = query.get("sort");
-  const sort = Object.values(BattleCatalogSort).includes(askedSort as BattleCatalogSort)
-    ? (askedSort as BattleCatalogSort)
-    : DEFAULT_BATTLE_CATALOG_SORT;
-  const filter = battleFilterFrom(query);
-  // The versions the filter bar lists, over the whole catalogue.
-  const wantsFacets = query.get("facets") === "true";
-  const wantsLatest = query.get("version") === LATEST_BATTLE_VERSION;
-  // `latest` is the newest update holding battles THIS request can show, so
-  // the other filters scope it: resolved over the whole catalogue, a single
-  // training-room battle of a new update emptied the Random view until a
-  // random battle of that update arrived.
-  const [versions, latest] = await Promise.all([
-    wantsFacets ? catalogVersions(region) : Promise.resolve(undefined),
-    wantsLatest ? catalogVersions(region, filter) : Promise.resolve(undefined),
-  ]);
-  if (latest?.[0]) filter.version = latest[0].value;
-
-  const [entries, total, facets] = await Promise.all([
-    catalogBattles(region, filter, sort, limit, (page - 1) * limit),
-    countCatalogBattles(region, filter),
-    wantsFacets ? catalogFacets(region) : Promise.resolve(undefined),
-  ]);
-
-  // Drawn as a player's own Battles tab draws them, through the same reader and
-  // the same picturing service, like the vehicle and map pages' best battles. A
-  // battle that vanished between the two reads is dropped rather than drawn half.
-  const found = await Promise.all(
-    entries.map((entry) =>
-      battleOfAccount(region, entry.accountId, entry.arenaUniqueId, entry.startedAt),
-    ),
-  );
-  const kept = entries.flatMap((entry, index) =>
-    found[index] ? [{ entry, battle: found[index]! }] : [],
-  );
-  const served = interfaceLanguage(req);
-  const pictured = await pictureBattleRows(
-    region,
-    kept.map((each) => each.battle),
-    served,
-  );
-  const battles = kept.map(({ entry }, index) => ({
-    player: {
-      nickname: entry.nickname,
-      accountId: entry.accountId,
-      clanTag: entry.clanTag,
-      clanColor: entry.clanColor,
-      isVerified: entry.isVerified,
-      isSupporter: entry.isSupporter,
-      twitchLogin: entry.twitchLogin,
-      tournamentWins: entry.tournamentWins,
-      tournamentFeaturedWins: entry.tournamentFeaturedWins,
-      tournamentBestTitle: entry.tournamentBestTitle,
-      onslaughtBestTier: entry.onslaughtBestTier,
-      onslaughtBestRank: entry.onslaughtBestRank,
-      onslaughtSeasons: entry.onslaughtSeasons,
-    },
-    stats: { views: entry.views ?? 0, downloads: entry.downloads ?? 0 },
-    battle: pictured[index]!,
-  }));
-
+  const { payload, served } = await battlesCatalogPayload(req, [region]);
   return jsonResponse(
     BattlesCatalogResponse,
-    {
-      battles,
-      total,
-      version: filter.version ?? null,
-      ...(facets ? { facets } : {}),
-      ...(wantsFacets && versions ? { versions } : {}),
-    },
+    payload,
     contentLanguage(served, {
       headers: {
         // A replay lands whenever a client uploads one, and a reader refreshing

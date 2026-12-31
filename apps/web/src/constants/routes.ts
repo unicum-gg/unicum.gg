@@ -1,5 +1,8 @@
 import { pathcat } from "pathcat";
-import { StrongholdTier } from "@unicum.gg/shared";
+// The narrow path rather than the barrel: the barrel reaches `env.ts`, whose
+// validation throws without variables, and this module is pure path building
+// that a unit test has to be able to import.
+import { StrongholdTier } from "@unicum.gg/shared/constants/stronghold";
 import { Region } from "@unicum.gg/wargaming";
 
 /**
@@ -338,8 +341,20 @@ const ROUTES = {
   // Every battle whose replay was archived, the catalogue a reader browses
   // replays in. Region-less on EU like the other sections; one battle keeps its
   // own regional page (`BATTLE`).
-  BATTLES: (region: Region) =>
-    region === Region.EU ? "/battles" : pathcat("/:region/battles", { region }),
+  /**
+   * The replay catalogue: every server at once with no region, one server with
+   * one.
+   *
+   * The one section whose region-less address is NOT Europe's, and it is a
+   * consequence of what a replay is rather than an inconsistency left lying
+   * around. A rating only compares within its own realm, so `/players` has to
+   * mean one; a map, a vehicle and a damage figure mean the same thing on
+   * every server, so there is nothing to compare within a realm and cutting
+   * the catalogue four ways left one list and three pages that looked broken.
+   * The page says which it is showing rather than leaving the address to.
+   */
+  BATTLES: (region: Region | null) =>
+    region === null ? "/battles" : pathcat("/:region/battles", { region }),
   // `team` singular, mirroring the path Wargaming addresses a tournament team
   // on, so a habit from their site lands somewhere familiar.
   TOURNAMENT_TEAM: (region: Region, id: number | string, teamId: number | string) =>

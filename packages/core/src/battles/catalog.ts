@@ -166,6 +166,30 @@ type CatalogRow = {
   clan_color: string | null;
   views: number | null;
   downloads: number | null;
+  sort_rank: number | string | null;
+};
+
+/**
+ * A catalogue row with what a POOLED catalogue needs on top of what a reader
+ * sees: which realm it came from, and the figure it was ranked on.
+ *
+ * Both are carried because the pooled catalogue merges four realms' pages in
+ * memory rather than in SQL: a battle lives in its own realm's table and is
+ * read, linked and drawn through it, and the merge cannot put the four orders
+ * back together without the number each row was ordered by. Neither reaches a
+ * reader; the endpoint maps them away.
+ */
+export type CatalogBattle = TopBattle & {
+  region: Region;
+  /**
+   * The order's own value, as a number whatever the order is.
+   *
+   * `recent` orders by a timestamp and the other five by a count, so this is
+   * seconds since the epoch in the first case: a merge comparing a Date to a
+   * damage figure would be comparing nothing, and a NaN sorts a realm's whole
+   * page to one end in silence.
+   */
+  sortRank: number;
 };
 
 /** One page of the catalogue, as battle keys and the recorder of each. */
@@ -175,7 +199,7 @@ export async function catalogBattles(
   sort: BattleCatalogSort,
   limit: number,
   offset: number,
-): Promise<TopBattle[]> {
+): Promise<CatalogBattle[]> {
   const table = battlesByRegion[region];
   const players = playersByRegion[region];
   const clans = clansByRegion[region];
@@ -213,6 +237,13 @@ export async function catalogBattles(
    * A recorder with several lines (Frontline respawns) still picks the best one
    * wherever that choice is visible, which is every order that ranks a line.
    */
+  // The same order as a plain number, for a pooled catalogue to merge four
+  // realms' pages on. `recent` orders by a timestamp, so it travels as epoch
+  // seconds rather than as a date.
+  const rank =
+    sort === BattleCatalogSort.Recent
+      ? sql`EXTRACT(epoch FROM ${table.startedAt})`
+      : order;
   const lead =
     !lines
       ? {
@@ -247,7 +278,8 @@ export async function catalogBattles(
       SELECT ${table.arenaUniqueId} AS arena_unique_id,
              ${table.startedAt} AS started_at,
              ${lead.account}, rr.views, rr.downloads,
-             ${order} AS sort_key
+             ${order} AS sort_key,
+             ${rank} AS sort_rank
       FROM ${recordings(region)}${lead.join}
       WHERE ${battleWhere(region, filter)}
       ORDER BY ${order} DESC, ${table.startedAt} DESC
@@ -255,7 +287,7 @@ export async function catalogBattles(
     )
     SELECT page.arena_unique_id, page.started_at, page.account_id,
            p.nickname, c.tag AS clan_tag, c.color AS clan_color,
-           page.views, page.downloads
+           page.views, page.downloads, page.sort_rank
     FROM page
     JOIN ${players} p ON p.account_id = page.account_id
     LEFT JOIN ${clans} c ON c.id = p.clan_id
@@ -288,7 +320,9 @@ export async function catalogBattles(
       onslaughtSeasons: badge?.onslaughtSeasons ?? 0,
       views: Number(row.views ?? 0),
       downloads: Number(row.downloads ?? 0),
-    } satisfies TopBattle;
+      region,
+      sortRank: Number(row.sort_rank ?? 0),
+    } satisfies CatalogBattle;
   });
 }
 
@@ -329,7 +363,7 @@ export async function catalogFacets(
 }
 
 /** `2.4.1` against `2.3.10`, component by component, newest first. */
-function newestFirst(a: string, b: string): number {
+export function newestFirst(a: string, b: string): number {
   const pa = a.split(".").map(Number);
   const pb = b.split(".").map(Number);
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {

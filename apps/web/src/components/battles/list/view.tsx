@@ -1,4 +1,8 @@
-import { REGION_EMOJI, REGION_LABEL, type Region } from "@unicum.gg/wargaming";
+import {
+  REGION_EMOJI,
+  REGION_LABEL,
+  type ServedRegion,
+} from "@unicum.gg/wargaming";
 import { BattleMode, LATEST_BATTLE_VERSION } from "@unicum.gg/shared";
 import { Interpolate } from "@/components/interpolate";
 import Link from "@/components/link";
@@ -30,23 +34,36 @@ export async function BattlesView({
   region,
   locale,
 }: {
-  region: Region;
+  /**
+   * The realm to narrow to, or null for every server at once.
+   *
+   * Null is this section's own address, which is the one place on the site
+   * where the region-less URL is not Europe's. That is a consequence of what a
+   * replay is rather than an oversight: a player board only compares within a
+   * realm, so `/players` has to mean one, while a map, a vehicle and a damage
+   * figure mean the same thing everywhere and a catalogue of recordings cut
+   * four ways is three pages that look broken (3,777 recordings on Europe,
+   * 1,679 on North America, 66 on Asia, none on China). The hero says which it
+   * is showing rather than leaving a reader to infer it from the address.
+   */
+  region: ServedRegion | null;
   locale: string;
 }) {
   const { t } = await getTranslation("app/battles/page", locale);
+  // What the page opens on, which the client keeps as its defaults: random
+  // battles of the newest update, by damage.
+  const opening = {
+    facets: "true" as const,
+    language: locale,
+    mode: BattleMode.Random,
+    version: LATEST_BATTLE_VERSION,
+  };
   const initial = await buildSafe(
     () =>
-      unicum
-        .region(region)
-        // What the page opens on, which the client keeps as its defaults:
-        // random battles of the newest update, by damage.
-        .battles.list({
-          facets: "true",
-          language: locale,
-          mode: BattleMode.Random,
-          version: LATEST_BATTLE_VERSION,
-        })
-        .then((r) => r as unknown as BattlesCatalogPayload),
+      (region
+        ? unicum.region(region).battles.list(opening)
+        : unicum.battles(opening)
+      ).then((r) => r as unknown as BattlesCatalogPayload),
     null,
   );
 
@@ -58,7 +75,13 @@ export async function BattlesView({
       <Panel>
         <PanelContent className="px-4 py-12 text-center">
           <div className="mb-2 text-sm tracking-wide text-fd-muted-foreground uppercase">
-            {REGION_EMOJI[region]} {REGION_LABEL[region]}
+            {region ? (
+              <>
+                {REGION_EMOJI[region]} {REGION_LABEL[region]}
+              </>
+            ) : (
+              t("every-server")
+            )}
           </div>
           <h1 className="font-heading text-4xl font-bold tracking-tight md:text-5xl">
             <Interpolate
@@ -69,7 +92,7 @@ export async function BattlesView({
             />
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-fd-muted-foreground">
-            {t("intro")}
+            {region ? t("intro") : t("intro-all")}
           </p>
           <div className="mt-6 flex flex-col items-center gap-2">
             <UploadReplayButton prominent />

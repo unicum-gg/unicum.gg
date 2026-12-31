@@ -1737,6 +1737,14 @@ export class Unicum {
     return this.region(Region.CN);
   }
 
+  /** Battles and replays */
+  battles(query?: QueryOf<"/battles">) {
+    return handle(
+      buildUrl(this.baseUrl, "/battles", undefined, query),
+      () => this.api.GET("/battles", { params: { query } }),
+    );
+  }
+
   /** Send feedback */
   feedback(body: BodyOf<"/feedback">) {
     return handle(

@@ -19,3 +19,34 @@ describe("the player boards' addresses", () => {
     );
   });
 });
+
+describe("ROUTES.BATTLES", () => {
+  test("the region-less address is every server, not Europe's", () => {
+    // The one section on the site where that is true, and it is the whole
+    // point of the catalogue being pooled: a map, a vehicle and a damage
+    // figure mean the same thing on every server, so there is nothing to
+    // compare within a realm.
+    assert.equal(ROUTES.BATTLES(null), "/battles");
+  });
+
+  test("Europe has an address of its own rather than the bare one", () => {
+    // Every other section shortcuts Europe to the region-less path. This one
+    // cannot: that path is taken by the pooled catalogue, so `/eu/battles` is
+    // a view in its own right and no longer redirects.
+    assert.equal(ROUTES.BATTLES(Region.EU), "/eu/battles");
+  });
+
+  test("every other realm reads under its own prefix", () => {
+    assert.equal(ROUTES.BATTLES(Region.NA), "/na/battles");
+    assert.equal(ROUTES.BATTLES(Region.ASIA), "/asia/battles");
+    assert.equal(ROUTES.BATTLES(Region.CN), "/cn/battles");
+  });
+
+  test("the sections that compare within a realm still shortcut Europe", () => {
+    // The inconsistency above is deliberate and bounded: a rating only means
+    // something inside its own server, so these have to name one.
+    assert.equal(ROUTES.PLAYERS(Region.EU), "/players");
+    assert.equal(ROUTES.TOURNAMENTS(Region.EU), "/tournaments");
+    assert.equal(ROUTES.PLAYERS(Region.CN), "/cn/players");
+  });
+});
