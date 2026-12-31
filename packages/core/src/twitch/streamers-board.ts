@@ -1,5 +1,12 @@
 import { sql } from "drizzle-orm";
-import { clansByRegion, playersByRegion, RatingMetric, streamers } from "@unicum.gg/shared";
+import {
+  clansByRegion,
+  playersByRegion,
+  RatingMetric,
+  STREAMER_STATS_DAYS,
+  streamerLiveSamples,
+  streamers,
+} from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { recentBattlesSql, recentRatingSql } from "@unicum.gg/core/players/recent-rating";
 import type { Region } from "@unicum.gg/wargaming";
@@ -22,6 +29,9 @@ export type { StreamersBoardRow } from "./streamers-board-rows";
  * region appears twice, each with its own figures and the channel's followers.
  * An account we hold no player row for is left out, since it has nothing to
  * show.
+ *
+ * The viewer columns aggregate `streamer_live_samples` over the last
+ * `STREAMER_STATS_DAYS` in the same statement, so the board stays one read.
  */
 export async function getStreamersBoard(region: Region): Promise<StreamersBoardRow[]> {
   const players = playersByRegion[region];
@@ -37,12 +47,33 @@ export async function getStreamersBoard(region: Region): Promise<StreamersBoardR
       c.tag AS clan_tag, c.color AS clan_color,
       ${streamers.twitchLogin} AS twitch_login,
       ${streamers.verified} AS twitch_verified,
-      ${streamers.followers} AS followers
+      ${streamers.followers} AS followers,
+      v.samples AS samples_7d, v.avg_viewers AS avg_viewers_7d, v.peak AS peak_viewers_7d
     FROM ${streamers}
     INNER JOIN ${players} p ON p.account_id = ${streamers.accountId}
     LEFT JOIN ${clans} c ON c.id = p.clan_id
+    LEFT JOIN (
+      SELECT ${streamerLiveSamples.twitchUserId} AS twitch_user_id,
+        COUNT(*)::int AS samples,
+        AVG(${streamerLiveSamples.viewers}) AS avg_viewers,
+        MAX(${streamerLiveSamples.viewers})::int AS peak
+      FROM ${streamerLiveSamples}
+      WHERE ${streamerLiveSamples.sampledAt} > now() - make_interval(days => ${STREAMER_STATS_DAYS})
+      GROUP BY 1
+    ) v ON v.twitch_user_id = ${streamers.twitchUserId}
     WHERE ${streamers.region} = ${region}
       AND p.soft_deleted_at IS NULL
   `)) as unknown as RawStreamersBoardRow[];
   return rows.map(toStreamersBoardRow);
+}
+
+/**
+ * When viewer sampling began, so the board can say its seven-day columns
+ * cover less than that while the history is younger than the window.
+ */
+export async function getStreamerSamplingSince(): Promise<Date | null> {
+  const [row] = (await db.execute(sql`
+    SELECT MIN(${streamerLiveSamples.sampledAt}) AS since FROM ${streamerLiveSamples}
+  `)) as unknown as Array<{ since: Date | string | null }>;
+  return row?.since ? new Date(row.since) : null;
 }

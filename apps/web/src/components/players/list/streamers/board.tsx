@@ -52,6 +52,9 @@ export type StreamersRow = {
   twitch_login: string;
   twitch_verified: boolean;
   followers: number | null;
+  hours_7d: number;
+  avg_viewers_7d: number | null;
+  peak_viewers_7d: number | null;
   is_verified?: boolean;
   is_supporter?: boolean;
   tournament_wins?: number;
@@ -94,6 +97,8 @@ export function StreamersBoard({ region, rows }: { region: Region; rows: Streame
   const rangeCols = useMemo<RangeColumn<StreamersRow>[]>(
     () => [
       { key: "followers", label: t("followers"), value: (r) => r.followers },
+      { key: "hours", label: t("hours"), value: (r) => r.hours_7d },
+      { key: "avg-viewers", label: t("avg-viewers"), value: (r) => r.avg_viewers_7d },
       { key: "battles", label: tView("battles"), value: (r) => r.battles },
     ],
     [t, tView],
@@ -128,6 +133,15 @@ export function StreamersBoard({ region, rows }: { region: Region; rows: Streame
               <TableHead className="hidden w-44 md:table-cell">{t("channel")}</TableHead>
               <SortableHead col={StreamersSortKey.Followers} state={state} onToggle={toggle} align="end" headClassName="w-28">
                 {t("followers")}
+              </SortableHead>
+              <SortableHead col={StreamersSortKey.Hours} state={state} onToggle={toggle} align="end" headClassName="hidden w-24 lg:table-cell" tooltip={t("hours-hint")}>
+                {t("hours")}
+              </SortableHead>
+              <SortableHead col={StreamersSortKey.AvgViewers} state={state} onToggle={toggle} align="end" headClassName="hidden w-28 lg:table-cell" tooltip={t("avg-viewers-hint")}>
+                {t("avg-viewers")}
+              </SortableHead>
+              <SortableHead col={StreamersSortKey.PeakViewers} state={state} onToggle={toggle} align="end" headClassName="hidden w-24 xl:table-cell" tooltip={t("peak-viewers-hint")}>
+                {t("peak-viewers")}
               </SortableHead>
               <SortableHead col={StreamersSortKey.Battles} state={state} onToggle={toggle} align="end" hideOnMobile headClassName="w-24">
                 {tView("battles")}
@@ -177,6 +191,15 @@ export function StreamersBoard({ region, rows }: { region: Region; rows: Streame
                   </TableCell>
                   <TableCell className={cn("text-right font-semibold tabular-nums", r.followers == null && "text-muted-foreground")}>
                     {r.followers == null ? "—" : num(INT_FORMAT).format(r.followers)}
+                  </TableCell>
+                  <TableCell className={cn("hidden text-right tabular-nums lg:table-cell", r.hours_7d === 0 && "text-muted-foreground/40")}>
+                    {r.hours_7d === 0 ? "—" : num({ maximumFractionDigits: 1 }).format(r.hours_7d)}
+                  </TableCell>
+                  <TableCell className="hidden text-right tabular-nums lg:table-cell">
+                    {r.avg_viewers_7d == null ? <span className="text-muted-foreground/40">—</span> : num(INT_FORMAT).format(r.avg_viewers_7d)}
+                  </TableCell>
+                  <TableCell className="hidden text-right text-muted-foreground tabular-nums xl:table-cell">
+                    {r.peak_viewers_7d == null ? <span className="text-muted-foreground/40">—</span> : num(INT_FORMAT).format(r.peak_viewers_7d)}
                   </TableCell>
                   <TableCell className="hidden text-right text-muted-foreground tabular-nums sm:table-cell">
                     {num(INT_FORMAT).format(r.battles)}

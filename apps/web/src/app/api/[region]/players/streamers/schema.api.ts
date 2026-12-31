@@ -36,6 +36,15 @@ export const streamersBoardRow = z
     followers: z.number().nullable().meta({
       description: "The channel's Twitch followers, read daily. Null until first read.",
     }),
+    hours_7d: z.number().meta({
+      description: "Hours the channel was live on World of Tanks over the last 7 days, to the 5-minute sample.",
+    }),
+    avg_viewers_7d: z.number().nullable().meta({
+      description: "Average viewers over those hours. Null for a channel not live in the window.",
+    }),
+    peak_viewers_7d: z.number().nullable().meta({
+      description: "Most viewers seen at one sample over the window. Null for a channel not live in it.",
+    }),
     is_verified: z.boolean().optional(),
     is_supporter: z.boolean().optional(),
     tournament_wins: z.number().optional(),
@@ -50,4 +59,12 @@ export const streamersBoardRow = z
 /** Response of `GET /{region}/players/streamers`. */
 export const StreamersBoardResponse = z.object({
   results: z.array(streamersBoardRow),
+  stats_days: z.number().meta({ description: "The window the viewer columns cover, in days." }),
+  viewers_since: z.string().datetime().nullable().meta({
+    description:
+      "When viewer sampling began. While it is more recent than `stats_days` ago, the viewer columns cover less than the window.",
+  }),
+  viewers_window_full: z.boolean().meta({
+    description: "True once sampling has run for the whole `stats_days` window.",
+  }),
 });

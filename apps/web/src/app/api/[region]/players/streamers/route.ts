@@ -1,13 +1,17 @@
 import { jsonResponse } from "@/services/openapi/json-response";
 import { attachPlayerBadges } from "@/services/players/attach-badges";
-import { getStreamersBoard } from "@unicum.gg/core/twitch/streamers-board";
+import {
+  getStreamerSamplingSince,
+  getStreamersBoard,
+} from "@unicum.gg/core/twitch/streamers-board";
+import { samplingCoversWindow, STREAMER_STATS_DAYS } from "@unicum.gg/shared";
 import { isRegion } from "@unicum.gg/wargaming";
 import { StreamersBoardResponse } from "./schema.api";
 import { measured } from "@/services/perf";
 
 /**
  * Streamers leaderboard
- * @description Every Twitch streamer linked to an account of the region, with that account's ratings and the channel's followers. Unranked and whole, at most a couple of hundred rows: sort it however you need.
+ * @description Every Twitch streamer linked to an account of the region, with that account's ratings, the channel's followers and its hours and viewers over the last 7 days. Unranked and whole, at most a couple of hundred rows: sort it however you need.
  * @pathParams regionParams
  * @response StreamersBoardResponse
  * @tag Players
@@ -25,12 +29,18 @@ async function GET__perf(
     return Response.json({ error: "invalid_region" }, { status: 400 });
   }
   try {
-    const rows = await getStreamersBoard(region);
+    const [rows, since] = await Promise.all([
+      getStreamersBoard(region),
+      getStreamerSamplingSince(),
+    ]);
     return jsonResponse(StreamersBoardResponse, {
       results: (await attachPlayerBadges(region, rows)).map((row) => ({
         ...row,
         last_battle_at: row.last_battle_at?.toISOString() ?? null,
       })),
+      stats_days: STREAMER_STATS_DAYS,
+      viewers_since: since?.toISOString() ?? null,
+      viewers_window_full: samplingCoversWindow(since),
     });
   } catch (err) {
     console.error(`[api/${region}/players/streamers] failed:`, err);

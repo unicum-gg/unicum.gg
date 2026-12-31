@@ -1,5 +1,7 @@
 import { numberFormat } from "@/lib/format";
 import { Interpolate } from "@/components/interpolate";
+import { LocalDate } from "@/components/local-date";
+import { DateShape } from "@/lib/date-shapes";
 import {
   StreamersBoard,
   type StreamersRow,
@@ -28,10 +30,17 @@ export async function StreamersLandingView({
   locale: string;
 }) {
   const { t } = await getTranslation("components/players/list/streamers/view", locale);
-  const { results } = await buildSafe(
-    () => unicum.region(region).players.streamers(),
-    { results: [] },
-  );
+  const {
+    results,
+    stats_days: days,
+    viewers_since: since,
+    viewers_window_full: windowFull,
+  } = await buildSafe(() => unicum.region(region).players.streamers(), {
+    results: [],
+    stats_days: 7,
+    viewers_since: null as Date | null,
+    viewers_window_full: false,
+  });
   const rows = results as unknown as StreamersRow[];
   const num = numberFormat(locale);
   const verified = rows.filter((r) => r.twitch_verified).length;
@@ -80,6 +89,18 @@ export async function StreamersLandingView({
             })}
           </p>
           <p>{t("coverage.followers")}</p>
+          <p>
+            {windowFull ? (
+              t("coverage.viewers-steady", { days: num.format(days) })
+            ) : since ? (
+              <Interpolate
+                template={t("coverage.viewers", { days: num.format(days) })}
+                values={{ since: <LocalDate date={since} shape={DateShape.Day} /> }}
+              />
+            ) : (
+              t("coverage.viewers-none", { days: num.format(days) })
+            )}
+          </p>
         </PanelContent>
       </Panel>
     </div>

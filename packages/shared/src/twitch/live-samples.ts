@@ -6,6 +6,34 @@
 /** One sample every five minutes, the server population's own interval. */
 export const STREAMER_SAMPLE_INTERVAL_MS = 5 * 60 * 1000;
 
+/** The window the streamers board's viewer columns cover. */
+export const STREAMER_STATS_DAYS = 7;
+
+/**
+ * Whether sampling has run for the whole window yet: until it has, the
+ * board's seven-day columns cover less than seven days and the page says so.
+ */
+export function samplingCoversWindow(
+  since: Date | null,
+  days: number = STREAMER_STATS_DAYS,
+  now: number = Date.now(),
+): boolean {
+  return since != null && now - since.getTime() >= days * 86_400_000;
+}
+
+/**
+ * Hours on air, from how many samples found the channel live: each sample
+ * stands for one interval, so the figure is exact to the interval and no
+ * finer, which is why it is rounded to a tenth of an hour.
+ */
+export function streamedHours(
+  samples: number,
+  intervalMs: number = STREAMER_SAMPLE_INTERVAL_MS,
+): number {
+  if (!(samples > 0)) return 0;
+  return Math.round((samples * intervalMs) / 360_000) / 10;
+}
+
 /**
  * The instant a reading belongs to, floored to the interval so a tick that
  * runs twice, or a few seconds late, rewrites the same row instead of adding

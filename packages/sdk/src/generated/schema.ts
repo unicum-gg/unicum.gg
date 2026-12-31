@@ -348,7 +348,7 @@ export interface paths {
         };
         /**
          * Streamers leaderboard
-         * @description Every Twitch streamer linked to an account of the region, with that account's ratings and the channel's followers. Unranked and whole, at most a couple of hundred rows: sort it however you need.
+         * @description Every Twitch streamer linked to an account of the region, with that account's ratings, the channel's followers and its hours and viewers over the last 7 days. Unranked and whole, at most a couple of hundred rows: sort it however you need.
          */
         get: operations["get-{region}-players-streamers"];
         put?: never;
@@ -9079,6 +9079,15 @@ export interface components {
         stars: number;
         StreamersBoardResponse: {
             results: components["schemas"]["StreamersBoardRow"][];
+            /** @description The window the viewer columns cover, in days. */
+            stats_days: number;
+            /**
+             * Format: date-time
+             * @description When viewer sampling began. While it is more recent than `stats_days` ago, the viewer columns cover less than the window.
+             */
+            viewers_since: Date | null;
+            /** @description True once sampling has run for the whole `stats_days` window. */
+            viewers_window_full: boolean;
         };
         /** @description Streamers leaderboard row. */
         StreamersBoardRow: {
@@ -9110,6 +9119,12 @@ export interface components {
             twitch_verified: boolean;
             /** @description The channel's Twitch followers, read daily. Null until first read. */
             followers: number | null;
+            /** @description Hours the channel was live on World of Tanks over the last 7 days, to the 5-minute sample. */
+            hours_7d: number;
+            /** @description Average viewers over those hours. Null for a channel not live in the window. */
+            avg_viewers_7d: number | null;
+            /** @description Most viewers seen at one sample over the window. Null for a channel not live in it. */
+            peak_viewers_7d: number | null;
             is_verified?: boolean;
             is_supporter?: boolean;
             tournament_wins?: number;

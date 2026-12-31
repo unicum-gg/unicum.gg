@@ -1,3 +1,5 @@
+import { streamedHours } from "@unicum.gg/shared/twitch/live-samples";
+
 /**
  * The streamers board's rows as the API hands them over, from what Postgres
  * answered: pure, so the conversion is tested without a database.
@@ -25,6 +27,11 @@ export type StreamersBoardRow = {
   twitch_verified: boolean;
   /** Null until the daily cron has read the channel once. */
   followers: number | null;
+  /** Hours the channel was live on WoT over the last seven days. */
+  hours_7d: number;
+  /** Average and peak viewers over those hours, null for a channel not live. */
+  avg_viewers_7d: number | null;
+  peak_viewers_7d: number | null;
 };
 
 export type RawStreamersBoardRow = {
@@ -46,6 +53,9 @@ export type RawStreamersBoardRow = {
   twitch_login: string;
   twitch_verified: boolean;
   followers: number | string | null;
+  samples_7d: number | string | null;
+  avg_viewers_7d: number | string | null;
+  peak_viewers_7d: number | string | null;
 };
 
 function numberOrNull(value: number | string | null): number | null {
@@ -72,5 +82,8 @@ export function toStreamersBoardRow(r: RawStreamersBoardRow): StreamersBoardRow 
     twitch_login: r.twitch_login,
     twitch_verified: r.twitch_verified,
     followers: numberOrNull(r.followers),
+    hours_7d: streamedHours(Number(r.samples_7d ?? 0)),
+    avg_viewers_7d: r.avg_viewers_7d == null ? null : Math.round(Number(r.avg_viewers_7d)),
+    peak_viewers_7d: numberOrNull(r.peak_viewers_7d),
   };
 }

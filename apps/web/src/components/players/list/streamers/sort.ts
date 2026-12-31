@@ -6,6 +6,9 @@ export enum StreamersSortKey {
   Rating30d = "rating-30d",
   Followers = "followers",
   Battles = "battles",
+  Hours = "hours",
+  AvgViewers = "avg-viewers",
+  PeakViewers = "peak-viewers",
 }
 
 export enum StreamersSortDirection {
@@ -26,6 +29,9 @@ export type SortableStreamer = {
   account_id: number;
   battles: number;
   followers: number | null;
+  hours_7d: number;
+  avg_viewers_7d: number | null;
+  peak_viewers_7d: number | null;
   wn7: number | null;
   wn8: number | null;
   wnx: number | null;
@@ -47,6 +53,12 @@ function valueOf(row: SortableStreamer, key: StreamersSortKey, metric: RatingMet
       return row.followers;
     case StreamersSortKey.Battles:
       return row.battles;
+    case StreamersSortKey.Hours:
+      return row.hours_7d;
+    case StreamersSortKey.AvgViewers:
+      return row.avg_viewers_7d;
+    case StreamersSortKey.PeakViewers:
+      return row.peak_viewers_7d;
   }
 }
 

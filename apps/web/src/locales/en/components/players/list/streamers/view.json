@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Who is on this board",
     "body": "Every Twitch channel linked to an account of this server: {count} accounts, {verified} of them confirmed by the streamer through Twitch, the rest added by us.",
-    "followers": "Followers are read from Twitch once a day. Stream on Twitch? Link your channel from your settings to appear here."
+    "followers": "Followers are read from Twitch once a day. Stream on Twitch? Link your channel from your settings to appear here.",
+    "viewers": "Hours and viewers cover the last {days} days and are read from Twitch every 5 minutes. We started measuring on {since}, so until {days} days have passed they cover less.",
+    "viewers-none": "Hours and viewers cover the last {days} days, read from Twitch every 5 minutes. Nothing has been measured yet.",
+    "viewers-steady": "Hours and viewers cover the last {days} days, read from Twitch every 5 minutes."
   }
 }

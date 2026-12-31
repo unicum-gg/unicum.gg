@@ -17,8 +17,12 @@ export function boardsTests(): void {
   test("Statements: the streamers board is ONE query", async () => {
     const { value: result, tally } = await tallyQueries(() => getStreamersBoard(REGION));
     assert.ok(result.length > 0, `no streamer on ${REGION}: this measured an empty read`);
-    // One: the streamers, their player rows and clans in a single join. A
-    // second statement would be a read per streamer.
+    // One: the streamers, their player rows, clans and seven days of viewer
+    // samples in a single statement. A second would be a read per streamer.
+    assert.ok(
+      result.every((r) => typeof r.hours_7d === "number"),
+      "the viewer columns are missing: the samples are no longer joined in the board's read",
+    );
     assert.equal(
       tally.statements.length,
       1,

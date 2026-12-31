@@ -13,6 +13,9 @@ const row = (id: number, over: Record<string, number | null>) => ({
   account_id: id,
   battles: 1000,
   followers: null,
+  hours_7d: 0,
+  avg_viewers_7d: null,
+  peak_viewers_7d: null,
   wn7: null,
   wn8: null,
   wnx: null,
@@ -52,6 +55,20 @@ describe("sortStreamers", () => {
   test("ties keep a stable order", () => {
     const tied = [row(9, { wn8: 2000 }), row(4, { wn8: 2000 })];
     assert.deepEqual(ids(sortStreamers(tied, DEFAULT_STREAMERS_SORT, RatingMetric.Wn8)), [4, 9]);
+  });
+});
+
+describe("the viewer columns", () => {
+  test("rank by time on air, a channel never live last on its viewers", () => {
+    const rows = [
+      row(1, { hours_7d: 2, avg_viewers_7d: 40 }),
+      row(2, { hours_7d: 10, avg_viewers_7d: null }),
+      row(3, { hours_7d: 0, avg_viewers_7d: 900 }),
+    ];
+    const byHours = { key: StreamersSortKey.Hours, direction: StreamersSortDirection.Desc };
+    const byViewers = { key: StreamersSortKey.AvgViewers, direction: StreamersSortDirection.Asc };
+    assert.deepEqual(ids(sortStreamers(rows, byHours, RatingMetric.Wn8)), [2, 1, 3]);
+    assert.deepEqual(ids(sortStreamers(rows, byViewers, RatingMetric.Wn8)), [1, 3, 2]);
   });
 });
 

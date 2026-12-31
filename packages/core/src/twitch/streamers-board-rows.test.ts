@@ -21,6 +21,9 @@ const raw: RawStreamersBoardRow = {
   twitch_login: "streamer",
   twitch_verified: true,
   followers: null,
+  samples_7d: null,
+  avg_viewers_7d: null,
+  peak_viewers_7d: null,
 };
 
 describe("toStreamersBoardRow", () => {
@@ -39,5 +42,26 @@ describe("toStreamersBoardRow", () => {
 
   test("an account never snapshotted has no battles rather than failing", () => {
     assert.equal(toStreamersBoardRow({ ...raw, battles: null }).battles, 0);
+  });
+});
+
+describe("the viewer columns", () => {
+  test("a channel not live in the window streamed nothing and has no viewers", () => {
+    const row = toStreamersBoardRow(raw);
+    assert.equal(row.hours_7d, 0);
+    assert.equal(row.avg_viewers_7d, null);
+    assert.equal(row.peak_viewers_7d, null);
+  });
+
+  test("samples become hours and the average a whole viewer count", () => {
+    const row = toStreamersBoardRow({
+      ...raw,
+      samples_7d: "36",
+      avg_viewers_7d: "152.6666",
+      peak_viewers_7d: 301,
+    });
+    assert.equal(row.hours_7d, 3);
+    assert.equal(row.avg_viewers_7d, 153);
+    assert.equal(row.peak_viewers_7d, 301);
   });
 });
