@@ -37,7 +37,7 @@ export function readsTests(): void {
     // Two statements, and the slowest read in this file (2.2s on EU): the
     // facets group the whole catalogue. Not a statement problem, written down
     // so it is not mistaken for one.
-    assert.equal(await count(() => catalogFacets(REGION, {})), 2);
+    assert.equal(await count(() => catalogFacets(REGION)), 2);
   });
 
   test("Statements: the tournament list, one tournament, and a player's record", async () => {
