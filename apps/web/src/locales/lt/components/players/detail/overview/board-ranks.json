@@ -1,0 +1,4 @@
+{
+  "tanks": "#{rank} vieta iš {ranked} <board>tankų lentelėje</board>, žaista {tanks} tankų",
+  "streamer": "#{rank} vieta iš {ranked} <board>streamerių lentelėje</board> pagal sekėjų skaičių, iš viso {followers} sekėjų"
+}

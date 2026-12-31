@@ -2678,6 +2678,8 @@
   "components/players/detail/overview/battles:destroyed-list-label": "1cb376f80482",
   "components/players/detail/overview/battles:replay-views": "552fecae8e32",
   "components/players/detail/overview/battles:replay-downloads": "b96a72f0142c",
+  "components/players/detail/overview/board-ranks:tanks": "33f6ea2384d8",
+  "components/players/detail/overview/board-ranks:streamer": "7791090f6f29",
   "components/players/detail/overview/clans-history:clans-history": "fdc3bcb18aef",
   "components/players/detail/overview/clans-history:clans-in-clans": "649bff42d1ef",
   "components/players/detail/overview/clans-history:current": "405ab5d2b930",

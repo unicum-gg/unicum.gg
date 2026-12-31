@@ -1,0 +1,4 @@
+{
+  "tanks": "#{rank} av {ranked} på <board>tavlen for stridsvogner</board>, med {tanks} stridsvogner spilt",
+  "streamer": "#{rank} av {ranked} <board>streamere</board> etter følgere, med {followers}"
+}

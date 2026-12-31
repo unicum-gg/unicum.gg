@@ -1,0 +1,4 @@
+{
+  "tanks": "#{rank} av {ranked} på <board>topplistan för Tanken</board>, med {tanks} spelade vagnar",
+  "streamer": "#{rank} av {ranked} <board>streamers på topplistan</board> efter följare, med {followers}"
+}

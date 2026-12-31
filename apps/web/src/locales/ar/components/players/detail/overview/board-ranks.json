@@ -1,0 +1,4 @@
+{
+  "tanks": "#{rank} من أصل {ranked} على <board>لوحة المتصدرين للدبابات</board>، مع {tanks} دبابة تم لعبها",
+  "streamer": "#{rank} من أصل {ranked} من <board>ستريمرز</board> حسب عدد المتابعين، بعدد متابعين يبلغ {followers}"
+}

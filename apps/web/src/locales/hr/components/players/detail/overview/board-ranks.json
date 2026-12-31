@@ -1,0 +1,4 @@
+{
+  "tanks": "#{rank} od {ranked} na <board>ljestvici tenkova</board>, s {tanks} odigranih tenkova",
+  "streamer": "#{rank} od {ranked} na <board>ljestvici streamera</board> prema broju pratitelja, s {followers}"
+}

@@ -1,0 +1,4 @@
+{
+  "tanks": "#{rank} од {ranked} на <board>табели тенкова</board>, са {tanks} одиграних тенкова",
+  "streamer": "#{rank} од {ranked} на <board>табели strimera</board> по броју пратилаца, са {followers} пратилаца"
+}

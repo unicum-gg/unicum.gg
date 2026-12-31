@@ -1,0 +1,4 @@
+{
+  "tanks": "A <board>tankok ranglistáján</board> #{rank}. helyezés, {ranked} rangsorolt között, {tanks} tankkal játszva",
+  "streamer": "A követők száma alapján a <board>streamerek</board> között #{rank}. helyezés, {ranked} rangsorolt között, {followers} követővel"
+}

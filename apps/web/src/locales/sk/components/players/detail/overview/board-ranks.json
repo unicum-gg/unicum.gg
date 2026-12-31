@@ -1,0 +1,4 @@
+{
+  "tanks": "Uvrstitev #{rank} z {ranked} na <board>lestvici tankov</board>, s {tanks} odohranými tankami",
+  "streamer": "Uvrstitev #{rank} z {ranked} <board>streamerov</board> podľa počtu sledovateľov, s {followers} sledovateľmi"
+}

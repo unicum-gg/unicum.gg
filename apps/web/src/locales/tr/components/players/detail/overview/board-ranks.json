@@ -1,0 +1,4 @@
+{
+  "tanks": "#{rank}. sıra, <board>tanklar tablosunda</board> {ranked} dereceli oyuncu arasında, {tanks} tank oynandı",
+  "streamer": "#{rank}. sıra, takipçi sayısına göre {ranked} <board>yayıncılar</board> arasında, {followers} takipçiyle"
+}

@@ -1,0 +1,4 @@
+{
+  "tanks": "Месца #{rank} з {ranked} у <board>табліцы танкаў</board>, {tanks} згуляных танкаў",
+  "streamer": "Месца #{rank} з {ranked} <board>стрымераў</board> паводле колькасці падпісчыкаў, {followers} падпісчыкаў"
+}

@@ -1,0 +1,4 @@
+{
+  "tanks": "랭크 {ranked}명 중 #{rank}순위, <board>전차 리더보드</board>에서 전차 {tanks}대 플레이함",
+  "streamer": "팔로우 수 기준 랭크 {ranked}명 중 #{rank}순위, <board>스트리머 리더보드</board>, 팔로워 {followers}명"
+}

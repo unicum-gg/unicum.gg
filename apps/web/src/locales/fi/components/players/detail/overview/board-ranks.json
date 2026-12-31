@@ -1,0 +1,4 @@
+{
+  "tanks": "Sijoitus #{rank} / {ranked} rankatun joukossa <board>panssarivaunujen tulostaulukossa</board>, {tanks} pelattua panssarivaunua",
+  "streamer": "Sijoitus #{rank} / {ranked} rankatun striimaajan joukossa <board>striimaajien tulostaulukossa</board> seuraajamäärän perusteella, seuraajia {followers}"
+}

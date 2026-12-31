@@ -1,0 +1,4 @@
+{
+  "tanks": "रैंक #{rank}, {ranked} रैंक्ड में से, <board>टैंक लीडरबोर्ड</board> पर, {tanks} टैंक खेले गए",
+  "streamer": "रैंक #{rank}, {ranked} रैंक्ड <board>स्ट्रीमर्स</board> में से, फ़ॉलोअर्स के आधार पर, {followers} फ़ॉलोअर्स के साथ"
+}

@@ -1,0 +1,4 @@
+{
+  "tanks": "#{rank} de {ranked} na <board>classificação de tanques</board>, com {tanks} tanques jogados",
+  "streamer": "#{rank} de {ranked} <board>streamers</board> na classificação por seguidores, com {followers} seguidores"
+}

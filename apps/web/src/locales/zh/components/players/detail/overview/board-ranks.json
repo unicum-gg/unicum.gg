@@ -1,0 +1,4 @@
+{
+  "tanks": "在<board>坦克榜单</board>中排名 #{rank}，共 {ranked} 名，进行过 {tanks} 场坦克对战",
+  "streamer": "按粉丝数在<board>主播榜单</board>中排名 #{rank}，共 {ranked} 名，粉丝数为 {followers}"
+}

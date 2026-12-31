@@ -1,0 +1,4 @@
+{
+  "tanks": "Vieta #{rank} no {ranked} ranžētajiem <board>tanku tabulā</board>, ar {tanks} spēlētiem tankiem",
+  "streamer": "Vieta #{rank} no {ranked} ranžētajiem <board>straumētājiem</board> pēc sekotāju skaita, ar {followers} sekotājiem"
+}

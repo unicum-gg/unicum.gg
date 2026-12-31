@@ -1,0 +1,4 @@
+{
+  "tanks": "Hạng #{rank} trong số {ranked} người được xếp hạng trên <board>bảng xếp hạng xe tăng</board>, với {tanks} xe tăng đã chơi",
+  "streamer": "Hạng #{rank} trong số {ranked} <board>các streamer</board> theo số người theo dõi, với {followers}"
+}

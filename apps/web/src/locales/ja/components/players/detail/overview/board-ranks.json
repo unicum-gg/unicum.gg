@@ -1,0 +1,4 @@
+{
+  "tanks": "<board>戦車ランキング</board>で、{ranked}人中{rank}位、戦車を{tanks}両プレイ済み",
+  "streamer": "フォロー数による<board>ストリーマーランキング</board>で、{ranked}人中{rank}位、{followers}フォロー"
+}

@@ -1,0 +1,4 @@
+{
+  "tanks": "Θέση {rank} από {ranked} στην <board>κατάταξη αρμάτων</board>, με {tanks} παιγμένα άρματα",
+  "streamer": "Θέση {rank} από {ranked} <board>streamers</board> με βάση τους ακολούθους, με {followers} ακολούθους"
+}
