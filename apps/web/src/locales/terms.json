@@ -1100,7 +1100,8 @@
     "streamers": "ستريمرز",
     "cover": "الغلاف",
     "measured": "المقاس",
-    "viewers": "المشاهدون"
+    "viewers": "المشاهدون",
+    "loadout": "التجهيزات"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2204,7 +2205,8 @@
     "streamers": "стрымеры",
     "cover": "пакрыццё",
     "measured": "вымераны",
-    "viewers": "гледачы"
+    "viewers": "гледачы",
+    "loadout": "камплектацыя"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3530,7 +3532,8 @@
     "streamers": "стриймъри",
     "cover": "покритие",
     "measured": "измерени",
-    "viewers": "зрители"
+    "viewers": "зрители",
+    "loadout": "конфигурация"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4642,7 +4645,8 @@
     "streamers": "streameri",
     "cover": "naslovna slika",
     "measured": "izmjereno",
-    "viewers": "gledaoci"
+    "viewers": "gledaoci",
+    "loadout": "postava"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5980,7 +5984,8 @@
     "streamers": "streameři",
     "cover": "pokrytí",
     "measured": "měřeno",
-    "viewers": "diváci"
+    "viewers": "diváci",
+    "loadout": "výbava"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7324,7 +7329,8 @@
     "streamers": "streamere",
     "cover": "dækning",
     "measured": "målt",
-    "viewers": "seere"
+    "viewers": "seere",
+    "loadout": "udstyr"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8661,7 +8667,8 @@
     "streamers": "streamer",
     "cover": "Abdeckung",
     "measured": "gemessen",
-    "viewers": "Zuschauer"
+    "viewers": "Zuschauer",
+    "loadout": "Ausstattung"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -10004,7 +10011,8 @@
     "streamers": "streamers",
     "cover": "κάλυψη",
     "measured": "μετρημένοι",
-    "viewers": "θεατές"
+    "viewers": "θεατές",
+    "loadout": "διαμόρφωση"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11328,7 +11336,8 @@
     "streamers": "streamers",
     "cover": "cobertura",
     "measured": "medido",
-    "viewers": "espectadores"
+    "viewers": "espectadores",
+    "loadout": "equipamiento"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12676,7 +12685,8 @@
     "streamers": "striimaajat",
     "cover": "kattavuus",
     "measured": "mitattu",
-    "viewers": "katsojat"
+    "viewers": "katsojat",
+    "loadout": "varustus"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -14002,7 +14012,8 @@
     "streamers": "streamers",
     "cover": "couverture",
     "measured": "mesuré",
-    "viewers": "spectateurs"
+    "viewers": "spectateurs",
+    "loadout": "configuration"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15107,7 +15118,8 @@
     "streamers": "स्ट्रीमर्स",
     "cover": "कवरेज",
     "measured": "मापे गए",
-    "viewers": "दर्शक"
+    "viewers": "दर्शक",
+    "loadout": "लोडआउट"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16448,7 +16460,8 @@
     "streamers": "streameri",
     "cover": "pokrivenost",
     "measured": "mjereno",
-    "viewers": "gledatelji"
+    "viewers": "gledatelji",
+    "loadout": "konfiguracija"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17791,7 +17804,8 @@
     "streamers": "streamerek",
     "cover": "fedezet",
     "measured": "mért",
-    "viewers": "nézők"
+    "viewers": "nézők",
+    "loadout": "felszerelés"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19130,7 +19144,8 @@
     "streamers": "streamer",
     "cover": "copertura",
     "measured": "misurati",
-    "viewers": "spettatori"
+    "viewers": "spettatori",
+    "loadout": "equipaggiamento"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20476,7 +20491,8 @@
     "streamers": "ストリーマー",
     "cover": "カバー",
     "measured": "計測済み",
-    "viewers": "視聴者"
+    "viewers": "視聴者",
+    "loadout": "装備"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21581,7 +21597,8 @@
     "streamers": "стримерлер",
     "cover": "қамту",
     "measured": "өлшенген",
-    "viewers": "көрермендер"
+    "viewers": "көрермендер",
+    "loadout": "жабдықтама"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22931,7 +22948,8 @@
     "streamers": "스트리머",
     "cover": "커버",
     "measured": "측정값",
-    "viewers": "시청자"
+    "viewers": "시청자",
+    "loadout": "장비 구성"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24277,7 +24295,8 @@
     "streamers": "streameriai",
     "cover": "viršelis",
     "measured": "išmatuota",
-    "viewers": "žiūrovai"
+    "viewers": "žiūrovai",
+    "loadout": "komplektacija"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25610,7 +25629,8 @@
     "streamers": "straumētāji",
     "cover": "segums",
     "measured": "mērīts",
-    "viewers": "skatītāji"
+    "viewers": "skatītāji",
+    "loadout": "komplektācija"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26958,7 +26978,8 @@
     "streamers": "streamers",
     "cover": "banner",
     "measured": "gemeten",
-    "viewers": "kijkers"
+    "viewers": "kijkers",
+    "loadout": "uitrusting"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28297,7 +28318,8 @@
     "streamers": "streamere",
     "cover": "dekning",
     "measured": "målt",
-    "viewers": "seere"
+    "viewers": "seere",
+    "loadout": "oppsett"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29633,7 +29655,8 @@
     "streamers": "streamerzy",
     "cover": "okładka",
     "measured": "zmierzony",
-    "viewers": "widzowie"
+    "viewers": "widzowie",
+    "loadout": "wyposażenie"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30962,7 +30985,8 @@
     "streamers": "streamers",
     "cover": "cobertura",
     "measured": "medido",
-    "viewers": "espectadores"
+    "viewers": "espectadores",
+    "loadout": "configuração"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32292,7 +32316,8 @@
     "streamers": "streameri",
     "cover": "acoperire",
     "measured": "măsurat",
-    "viewers": "spectatori"
+    "viewers": "spectatori",
+    "loadout": "echipare"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33610,7 +33635,8 @@
     "streamers": "стримеры",
     "cover": "обложка",
     "measured": "измерено",
-    "viewers": "зрители"
+    "viewers": "зрители",
+    "loadout": "комплектация"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34718,7 +34744,8 @@
     "streamers": "streamerji",
     "cover": "naslovna slika",
     "measured": "izmerjeno",
-    "viewers": "gledalci"
+    "viewers": "gledalci",
+    "loadout": "postavitev"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -36061,7 +36088,8 @@
     "streamers": "strimeri",
     "cover": "naslovna slika",
     "measured": "izmereno",
-    "viewers": "gledaoci"
+    "viewers": "gledaoci",
+    "loadout": "konfiguracija"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37410,7 +37438,8 @@
     "streamers": "streamers",
     "cover": "täckning",
     "measured": "mätt",
-    "viewers": "tittare"
+    "viewers": "tittare",
+    "loadout": "utrustning"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38754,7 +38783,8 @@
     "streamers": "สตรีมเมอร์",
     "cover": "ภาพปก",
     "measured": "วัดผลแล้ว",
-    "viewers": "ผู้ชม"
+    "viewers": "ผู้ชม",
+    "loadout": "ชุดอุปกรณ์"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39860,7 +39890,8 @@
     "streamers": "mga streamer",
     "cover": "saklaw",
     "measured": "nasukat",
-    "viewers": "manonood"
+    "viewers": "manonood",
+    "loadout": "kagamitan"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41201,7 +41232,8 @@
     "streamers": "yayıncılar",
     "cover": "kapak",
     "measured": "ölçülen",
-    "viewers": "izleyiciler"
+    "viewers": "izleyiciler",
+    "loadout": "Donanım"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42534,7 +42566,8 @@
     "streamers": "стримери",
     "cover": "покриття",
     "measured": "виміряно",
-    "viewers": "глядачі"
+    "viewers": "глядачі",
+    "loadout": "комплектація"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43856,7 +43889,8 @@
     "streamers": "các streamer",
     "cover": "phủ sóng",
     "measured": "được đo lường",
-    "viewers": "người xem"
+    "viewers": "người xem",
+    "loadout": "trang bị"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45200,6 +45234,7 @@
     "streamers": "主播",
     "cover": "覆盖",
     "measured": "实测",
-    "viewers": "观众"
+    "viewers": "观众",
+    "loadout": "配置"
   }
 }
