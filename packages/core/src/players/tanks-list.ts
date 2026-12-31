@@ -77,9 +77,6 @@ export async function loadPlayerTanks(
   // the site renders (43% of all page-render CPU, through the vehicle page that
   // draws this table beside one vehicle's record). The spans are here to find
   // out which of these steps holds the other 213ms before anything is moved.
-  await traced("tanks: garage marks", () =>
-    applyGarageMarks(region, accountId, overall),
-  );
   const [
     encyclopedia,
     wn8Expected,
@@ -106,6 +103,16 @@ export async function loadPlayerTanks(
       console.error("[player tanks] getPlayerModeRows failed:", err);
       return [];
     }),
+    // Joined to the reads rather than awaited in front of them, which is what
+    // the spans were put in to settle: measured on 300 calls in production,
+    // 2026-12-31, this was 32ms at the median and 174ms at the 90th on its own,
+    // ahead of reads it shares nothing with. It only needs `overall`, which is
+    // already in hand, and nothing in this block reads the marks it writes, so
+    // the two were only ever ordered by the `await` between them.
+    //
+    // It mutates `overall` in place and returns nothing of use, hence the void:
+    // every reader of the marks is below this block.
+    applyGarageMarks(region, accountId, overall).then(() => undefined),
     ]),
   );
   const economics = new Map<number, TankEconomics>();

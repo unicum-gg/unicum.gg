@@ -6,6 +6,8 @@ import { getClanByTagCached } from "@unicum.gg/core/clans/repository";
 import { getClanMembersCached } from "@unicum.gg/core/clans/repository/members";
 import { tallyQueries } from "@unicum.gg/core/db/query-tally";
 import { loadPlayerInitialData } from "@unicum.gg/core/players/initial-data";
+import { loadPlayerTanks } from "@unicum.gg/core/players/tanks-list";
+import { TankBattleMode } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
 
 import {
@@ -69,6 +71,11 @@ const NET_BUDGET_MS = {
   battles: 400,
   // 91ms, under the target, reading a stored roster.
   members: 140,
+  // The heaviest endpoint the site renders: 43.4% of all page-render CPU on
+  // 2026-12-31, through the vehicle page, which draws this table beside the
+  // open vehicle's record. 228ms at the median in production that day, of which
+  // 98ms was the initial read.
+  garage: 400,
 } as const;
 
 /** Who the cases are measured on: an account and a clan this database holds. */
@@ -146,6 +153,37 @@ export function criticalPathTests(): void {
         `      ${timing.netMs - LATENCY.INSTANT}ms over the ${LATENCY.INSTANT}ms target`,
       );
     }
+  });
+
+  test("Statements: the garage reads for the set, not per vehicle", async () => {
+    assert.ok(accountId, "subject not resolved");
+    // Warmed first: this loader reads the vehicle encyclopedia, the expected
+    // values and the region's mark bars through caches a running server already
+    // holds, and counting their first fill would measure the process's age.
+    await loadPlayerTanks(REGION, PLAYER, TankBattleMode.Random, null);
+    const start = performance.now();
+    const { tally } = await tallyQueries(() =>
+      loadPlayerTanks(REGION, PLAYER, TankBattleMode.Random, null),
+    );
+    const timing = net(
+      performance.now() - start,
+      tally.statements.length,
+      latency as Latency,
+    );
+    console.log(describeNet("garage", timing));
+    // Four, measured 2026-12-31 on a 611-vehicle garage: the player's own row
+    // with its snapshots, the garage, the per-mode rows and the loadouts the
+    // marks are read from. Set ON the measurement: a garage is the one list
+    // where a read per row would be invisible on a small account and ruinous on
+    // a large one, and 611 is what the heaviest ones hold.
+    assert.ok(
+      tally.statements.length <= 4,
+      `the garage issued ${tally.statements.length} statements where four were measured. Anything more is a read per vehicle rather than one for the set.`,
+    );
+    assert.ok(
+      timing.netMs <= NET_BUDGET_MS.garage,
+      `the garage cost ${timing.netMs}ms net, over its ceiling of ${NET_BUDGET_MS.garage}ms. That is time spent computing, with the ${timing.statements} round trip(s) already subtracted.`,
+    );
   });
 
   test("Statements: recent battles does not read per battle", async () => {
