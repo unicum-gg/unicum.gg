@@ -51,7 +51,15 @@ async function GET__perf(
   const filter = battleFilterFrom(query);
 
   try {
-    const account = await resolveAccountIdByNickname(region, decoded);
+    // Instrumented after the first two spans accounted for only 42% of the
+    // request: measured on 222 calls in production, 2026-12-31, the reads are
+    // 320ms at the median and the picturing is 0ms, against a total of 868ms,
+    // so 546ms was happening somewhere these did not look. This resolve can
+    // reach Wargaming for a nickname our tables do not hold, which one trace in
+    // that sample shows at 630ms, and nothing said how often.
+    const account = await traced("battles: resolve account", () =>
+      resolveAccountIdByNickname(region, decoded),
+    );
     if (!account) {
       return Response.json({ error: "not_found" }, { status: 404 });
     }
@@ -63,8 +71,12 @@ async function GET__perf(
     // A private list is answered per reader, so neither of its two answers may
     // sit in a shared cache: the owner's would be served to the next visitor,
     // and the refusal would be served to the owner.
-    const hidden = await isBattlesHidden(`${region}-${account.accountId}`);
-    if (hidden && !(await isOwner(region, account.accountId))) {
+    const hidden = await traced("battles: privacy", () =>
+      isBattlesHidden(`${region}-${account.accountId}`),
+    );
+    const owner =
+      hidden && (await traced("battles: owner", () => isOwner(region, account.accountId)));
+    if (hidden && !owner) {
       return jsonResponse(
         PlayerBattlesResponse,
         {
