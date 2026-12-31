@@ -16,6 +16,7 @@ import {
   type TankStats,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
+import { traced, tracedSync } from "@unicum.gg/core/lib/perf-trace";
 import { loadPlayerInitialData } from "@unicum.gg/core/players/initial-data";
 import { tankSnapshotsToTankStats } from "@unicum.gg/core/players/tanks";
 import { applyGarageMarks } from "@unicum.gg/core/players";
@@ -63,9 +64,22 @@ export async function loadPlayerTanks(
   const initial = await loadPlayerInitialData(region, { nickname });
   if (!initial.player) return null;
   const playerId = initial.player.id;
+  // Captured, because the reads below run inside closures (for their spans) and
+  // the narrowing from the guard above does not reach into one.
+  const accountId = initial.player.accountId;
 
-  const overall = tankSnapshotsToTankStats(initial.latestTankSnapshots);
-  await applyGarageMarks(region, initial.player.accountId, overall);
+  const overall = tracedSync("tanks: snapshots to stats", () =>
+    tankSnapshotsToTankStats(initial.latestTankSnapshots),
+  );
+  // Awaited on its own, between two reads it could have joined: measured in
+  // production on 2026-12-31, this endpoint costs 361ms at the median with only
+  // 148ms of it in `loadPlayerInitialData`, and it is the single heaviest thing
+  // the site renders (43% of all page-render CPU, through the vehicle page that
+  // draws this table beside one vehicle's record). The spans are here to find
+  // out which of these steps holds the other 213ms before anything is moved.
+  await traced("tanks: garage marks", () =>
+    applyGarageMarks(region, accountId, overall),
+  );
   const [
     encyclopedia,
     wn8Expected,
@@ -74,12 +88,13 @@ export async function loadPlayerTanks(
     garage,
     moeThresholds,
     modeRows,
-  ] = await Promise.all([
+  ] = await traced("tanks: parallel reads", () =>
+    Promise.all([
     getVehicleEncyclopedia(region),
     getWN8ExpectedValues(),
     getWNXExpectedValues(),
     getAllTankSpecs(),
-    loadPlayerGarage(region, initial.player.accountId),
+    loadPlayerGarage(region, accountId),
     // The region's mark bars, for the mark column. A cached catalogue read
     // like the detail endpoint's, so the heaviest list we serve pays nothing
     // for it, and the table is where the reader asks "which of these could I
@@ -91,7 +106,8 @@ export async function loadPlayerTanks(
       console.error("[player tanks] getPlayerModeRows failed:", err);
       return [];
     }),
-  ]);
+    ]),
+  );
   const economics = new Map<number, TankEconomics>();
   for (const [tankId, s] of specs) {
     economics.set(tankId, {
