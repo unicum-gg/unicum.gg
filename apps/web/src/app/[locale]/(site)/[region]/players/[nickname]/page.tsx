@@ -34,6 +34,7 @@ import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { breadcrumbSchema, personSchema } from "@/lib/schema-org";
 import { styles } from "@/lib/styles";
+import { settle, startEarly } from "@/lib/early-fetch";
 import {
   PlayerTankLoadoutEmpty,
   PlayerTankLoadoutPanel,
@@ -451,6 +452,137 @@ async function playerProfileBody({
           .then((r) => r as unknown as PlayerModeEconomy)
           .catch(() => null)
       : Promise.resolve(null);
+  // The section's and the mode's own calls, started HERE rather than under the
+  // detail below. None of them reads it, so awaited in turn beneath it the
+  // render pays their SUM, which is exactly what moving the battles above this
+  // line was for. Measured on a vehicle record before this moved: the detail
+  // (125ms), the garage (657ms) and the loadout (239ms) one after another,
+  // 1,021ms of calls under a 1,027ms render, each waiting on the one before it.
+  //
+  // Started before the guards that can end the render (a locked account, a 404,
+  // the canonical-nickname redirect), which is the trade the battles already
+  // make: those paths waste the call, and every link on the site names the
+  // canonical nickname, so they are the rare ones. What a guard must never do
+  // is strand a rejection with nobody listening, so a call whose failure is
+  // still a failure is held by `startEarly` and judged at its own await below,
+  // while one that answers `null` on a failure needs none of that. See
+  // `lib/early-fetch`.
+  //
+  // The per-tank list is ~92% of the former detail payload but only the Tanks
+  // section renders it, so it lives on its own endpoint and is fetched on
+  // demand. Server-render it only for a `?section=tanks` deep-link (SEO /
+  // crawlers); with the static section default it is normally null, so the
+  // client loads it lazily when the section is first opened.
+  const tanksPromise =
+    section === PlayerSection.Tanks
+      ? startEarly(
+          unicum
+            .region(region)
+            .players(decoded)
+            // The mode the tab opens on, so the server renders the table the
+            // client is about to want rather than one it would immediately
+            // refetch. There is no overall view; see `DEFAULT_TANK_BATTLE_MODE`.
+            .tanks({ mode: DEFAULT_TANK_BATTLE_MODE }),
+        )
+      : null;
+  // Same treatment for the medal cabinet: server-rendered when the visitor
+  // landed straight on `/achievements`, so a crawler (and the first paint) get
+  // the grid rather than a placeholder. Null on every other section, and the
+  // client fetches it when the tab is first opened.
+  const achievementsPromise =
+    section === PlayerSection.Achievements
+      ? startEarly(unicum.region(region).players(decoded).achievements(locale))
+      : null;
+  // Same treatment for the tournament record: server-rendered on a direct
+  // landing so a crawler and the `.md` twin read the table rather than its
+  // skeleton.
+  //
+  // Caught rather than awaited bare, because the endpoint DOES 404: it resolves
+  // the nickname against our own players table, while the profile around it
+  // resolves live through Wargaming, so a player renamed since our last refresh
+  // has a working page and no row under that name. Letting that throw took the
+  // whole profile down over a tab. An absent record is a good answer anyway
+  // (most accounts have never entered one) and the browser re-fetches on mount.
+  const tournamentsPromise: Promise<PlayerTournamentRecord | null> =
+    section === PlayerSection.Tournaments
+      ? unicum
+          .region(region)
+          .players(decoded)
+          .tournaments()
+          .then((r) => r as unknown as PlayerTournamentRecord)
+          .catch(() => null)
+      : Promise.resolve(null);
+  // Same again for the Onslaught record, and it is a MODE rather than a
+  // section, so it keys off the mode row instead. Caught for the same reason as
+  // the tournaments above.
+  const onslaughtPromise: Promise<PlayerOnslaughtData | null> =
+    mode === PlayerMode.Onslaught
+      ? unicum
+          .region(region)
+          .players(decoded)
+          .onslaught()
+          .then((r) => r as unknown as PlayerOnslaughtData)
+          .catch(() => null)
+      : Promise.resolve(null);
+  // Same again for the Maneuvers record, and caught for the same reason.
+  const maneuversPromise: Promise<PlayerManeuversData | null> =
+    mode === PlayerMode.Maneuvers
+      ? unicum
+          .region(region)
+          .players(decoded)
+          .maneuvers()
+          .then((r) => r as unknown as PlayerManeuversData)
+          .catch(() => null)
+      : Promise.resolve(null);
+  // And for the Skirmishes by tier, caught for the same reason.
+  const skirmishPromise: Promise<PlayerSkirmishData | null> =
+    mode === PlayerMode.Skirmish
+      ? unicum
+          .region(region)
+          .players(decoded)
+          .skirmish()
+          .catch(() => null)
+      : Promise.resolve(null);
+  // Same treatment again for the sessions list: server-rendered on a direct
+  // landing so a crawler and the `.md` twin read the table rather than its
+  // skeleton, and only in the bucket size the tab opens on.
+  const sessionsPromise =
+    section === PlayerSection.Sessions
+      ? startEarly(
+          unicum
+            .region(region)
+            .players(decoded)
+            .sessions(SessionGranularity.Daily),
+        )
+      : null;
+  // The open vehicle record, rendered on the server like the list beside it: it
+  // is the subject of its own URL, so it belongs in the HTML a crawler and the
+  // `.md` twin read, not in a fetch after hydration. `buildSafe` is not wanted
+  // here: a slug the player has never played is a 404, not an empty shell, and
+  // that verdict is passed at the await below rather than in this line.
+  const tankDetailPromise = tankSlug
+    ? startEarly(unicum.region(region).players(decoded).tank(tankSlug, locale))
+    : null;
+  // How this player set the open vehicle up, drawn under its record. Its own
+  // endpoint rather than a field of the record above, because it comes from a
+  // different source entirely: Wargaming publishes none of this, so what is
+  // here was sent by that player's own client running the unicum.gg mod. Most
+  // players have no loadout and never will, which is why a failure is caught
+  // and answered with nothing rather than taken to mean the page is broken.
+  //
+  // The panel is built HERE, on the server, and handed down through the client
+  // tree as a node: it names equipment and crew perks out of `game/equipment`
+  // and `game/crew-perks`, the two catalogues that are stripped before the
+  // dictionaries cross the wire (`SERVER_ONLY_NAMESPACES`).
+  const loadoutPromise: Promise<StoredPlayerLoadout | null> = tankSlug
+    ? unicum
+        .region(region)
+        .players(decoded)
+        .tankLoadout(tankSlug)
+        .then((r) => (r.loadout as unknown as StoredPlayerLoadout) ?? null)
+        .catch(() => null)
+    : Promise.resolve(null);
+
   const detail = await loadDetail(region, decoded);
   if (detail && "locked" in detail) {
     return <AccountLockedView
@@ -492,132 +624,35 @@ async function playerProfileBody({
     );
   }
 
-  // The per-tank list is ~92% of the former detail payload but only the Tanks
-  // section renders it, so it lives on its own endpoint and is fetched on
-  // demand. Server-render it only for a `?section=tanks` deep-link (SEO /
-  // crawlers); with the static section default it is normally null, so the
-  // client loads it lazily when the section is first opened.
-  const initialTanks: PlayerTanksColumnsPayload | null =
-    section === PlayerSection.Tanks
-      ? ((await unicum
-          .region(region)
-          .players(decoded)
-          // The mode the tab opens on, so the server renders the table the
-          // client is about to want rather than one it would immediately
-          // refetch. There is no overall view; see `DEFAULT_TANK_BATTLE_MODE`.
-          .tanks({ mode: DEFAULT_TANK_BATTLE_MODE })) as unknown as PlayerTanksColumnsPayload)
-      : null;
-  // Same treatment for the medal cabinet: server-rendered when the visitor
-  // landed straight on `/achievements`, so a crawler (and the first paint) get
-  // the grid rather than a placeholder. Null on every other section, and the
-  // client fetches it when the tab is first opened.
-  const initialAchievements: PlayerAchievements | null =
-    section === PlayerSection.Achievements
-      ? ((await unicum
-          .region(region)
-          .players(decoded)
-          .achievements(locale)) as unknown as PlayerAchievements)
-      : null;
-  // The open vehicle record, rendered on the server like the list beside it: it
-  // is the subject of its own URL, so it belongs in the HTML a crawler and the
-  // `.md` twin read, not in a fetch after hydration. `buildSafe` is not wanted
-  // here: a slug the player has never played is a 404, not an empty shell.
-  // Same treatment again for the sessions list: server-rendered on a direct
-  // landing so a crawler and the `.md` twin read the table rather than its
-  // skeleton, and only in the bucket size the tab opens on.
-  // Same treatment for the tournament record: server-rendered on a direct
-  // landing so a crawler and the `.md` twin read the table rather than its
-  // skeleton.
-  //
-  // Caught rather than awaited bare, because the endpoint DOES 404: it resolves
-  // the nickname against our own players table, while the profile around it
-  // resolves live through Wargaming, so a player renamed since our last refresh
-  // has a working page and no row under that name. Letting that throw took the
-  // whole profile down over a tab. An absent record is a good answer anyway
-  // (most accounts have never entered one) and the browser re-fetches on mount.
-  const initialTournaments: PlayerTournamentRecord | null =
-    section === PlayerSection.Tournaments
-      ? await unicum
-          .region(region)
-          .players(decoded)
-          .tournaments()
-          .then((r) => r as unknown as PlayerTournamentRecord)
-          .catch(() => null)
-      : null;
-  // Same treatment for the Onslaught record, and it is a MODE rather than a
-  // section, so it keys off the mode row instead. Caught for the same reason as
-  // the tournaments above: this endpoint resolves the nickname against our own
-  // players table while the profile around it resolves live through Wargaming,
-  // so a player renamed since our last refresh has a working page and no row
-  // under that name, and letting that throw would take the profile down over a
-  // mode.
-  const initialOnslaught: PlayerOnslaughtData | null =
-    mode === PlayerMode.Onslaught
-      ? await unicum
-          .region(region)
-          .players(decoded)
-          .onslaught()
-          .then((r) => r as unknown as PlayerOnslaughtData)
-          .catch(() => null)
-      : null;
-  // Same again for the Maneuvers record, and caught for the same reason.
-  const initialManeuvers: PlayerManeuversData | null =
-    mode === PlayerMode.Maneuvers
-      ? await unicum
-          .region(region)
-          .players(decoded)
-          .maneuvers()
-          .then((r) => r as unknown as PlayerManeuversData)
-          .catch(() => null)
-      : null;
-  // And for the Skirmishes by tier, caught for the same reason.
-  const initialSkirmish: PlayerSkirmishData | null =
-    mode === PlayerMode.Skirmish
-      ? await unicum
-          .region(region)
-          .players(decoded)
-          .skirmish()
-          .catch(() => null)
-      : null;
-  const initialSessions: PlayerSession[] | null =
-    section === PlayerSection.Sessions
-      ? ((
-          await unicum
-            .region(region)
-            .players(decoded)
-            .sessions(SessionGranularity.Daily)
-        ).sessions as unknown as PlayerSession[])
-      : null;
-  const tankDetail: PlayerTankRecord | null = tankSlug
-    ? await unicum
-        .region(region)
-        .players(decoded)
-        .tank(tankSlug, locale)
-        .then((d) => d as unknown as PlayerTankRecord)
-        .catch((err) => {
-          if (err instanceof UnicumError && err.status === 404) notFound();
-          throw err;
-        })
+  // What those calls answered. They have been in flight since above the guards,
+  // so each of these is the wait that is left rather than the whole of it.
+  const initialTanks: PlayerTanksColumnsPayload | null = tanksPromise
+    ? (settle(await tanksPromise) as unknown as PlayerTanksColumnsPayload)
     : null;
-  // How this player set the open vehicle up, drawn under its record. Its own
-  // endpoint rather than a field of the record above, because it comes from a
-  // different source entirely: Wargaming publishes none of this, so what is
-  // here was sent by that player's own client running the unicum.gg mod. Most
-  // players have no loadout and never will, which is why a failure is caught
-  // and answered with nothing rather than taken to mean the page is broken.
-  //
-  // The panel is built HERE, on the server, and handed down through the client
-  // tree as a node: it names equipment and crew perks out of `game/equipment`
-  // and `game/crew-perks`, the two catalogues that are stripped before the
-  // dictionaries cross the wire (`SERVER_ONLY_NAMESPACES`).
-  const loadout: StoredPlayerLoadout | null = tankSlug
-    ? await unicum
-        .region(region)
-        .players(decoded)
-        .tankLoadout(tankSlug)
-        .then((r) => (r.loadout as unknown as StoredPlayerLoadout) ?? null)
-        .catch(() => null)
+  const initialAchievements: PlayerAchievements | null = achievementsPromise
+    ? (settle(await achievementsPromise) as unknown as PlayerAchievements)
     : null;
+  const initialTournaments = await tournamentsPromise;
+  const initialOnslaught = await onslaughtPromise;
+  const initialManeuvers = await maneuversPromise;
+  const initialSkirmish = await skirmishPromise;
+  const initialSessions: PlayerSession[] | null = sessionsPromise
+    ? (settle(await sessionsPromise).sessions as unknown as PlayerSession[])
+    : null;
+  // A slug the player has never played is a 404, and this is where that is
+  // decided: the call was started above the guards, so `startEarly` held its
+  // failure instead of throwing it at a render that may already have ended.
+  let tankDetail: PlayerTankRecord | null = null;
+  if (tankDetailPromise) {
+    const held = await tankDetailPromise;
+    try {
+      tankDetail = settle(held) as unknown as PlayerTankRecord;
+    } catch (err) {
+      if (err instanceof UnicumError && err.status === 404) notFound();
+      throw err;
+    }
+  }
+  const loadout = await loadoutPromise;
 
   // The panel names everything on the server (the catalogues that do it never
   // cross the wire) and hands finished text to the client boxes that draw it.
