@@ -12,6 +12,7 @@ import { PlayerBattlesResponse } from "./schema.api";
 import { contentLanguage, interfaceLanguage } from "@/services/openapi/locale";
 import { pictureBattleRows } from "@/services/battles/rows";
 import { measured } from "@/services/perf";
+import { traced } from "@unicum.gg/core/lib/perf-trace";
 import { playerBattleFacets } from "@unicum.gg/core/battles/filters";
 import { battleFilterFrom } from "@/services/battles/filter";
 import { isOwner } from "@/services/battles/owner";
@@ -77,7 +78,14 @@ async function GET__perf(
       );
     }
 
-    const [battles, total, facets] = await Promise.all([
+    // Split three ways because the endpoint's own line says 359ms at the median
+    // with 327ms of it CPU, and nothing said where: measured 2026-12-31, this is
+    // the single call the player profile waits on (479ms of its 480ms) and the
+    // profile is 21.5% of all page-render CPU. Two guesses were already wrong
+    // before these went in: the count is read (the overview offers "see all N")
+    // and the resolve and the privacy check are two cheap round trips.
+    const [battles, total, facets] = await traced("battles: reads", () =>
+      Promise.all([
       recentBattlesOf(
         region,
         account.accountId,
@@ -91,9 +99,12 @@ async function GET__perf(
       query.get("facets") === "true"
         ? playerBattleFacets(region, account.accountId)
         : Promise.resolve(undefined),
-    ]);
+      ]),
+    );
     const served = interfaceLanguage(req);
-    const pictured = await pictureBattleRows(region, battles, served);
+    const pictured = await traced("battles: picture rows", () =>
+      pictureBattleRows(region, battles, served),
+    );
 
     // Short, because the next battle is minutes away and a stale list is the
     // one thing a player checking their own page will notice. Short rather
