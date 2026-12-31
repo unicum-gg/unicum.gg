@@ -5,6 +5,9 @@
   "coverage": {
     "title": "此榜单收录的主播",
     "body": "此服务器中与账号关联的每个 Twitch 频道：{count} 个账号，其中 {verified} 个已由主播通过 Twitch 确认，其余由我们添加。",
-    "followers": "粉丝数每天从 Twitch 读取一次。在 Twitch 直播吗？从设置中链接你的频道，即可在此出现。"
+    "followers": "粉丝数每天从 Twitch 读取一次。在 Twitch 直播吗？从设置中链接你的频道，即可在此出现。",
+    "viewers": "小时和观众覆盖最近{days}天，每5分钟从 Twitch 阅读一次。我们于{since}开始实测，因此在经过{days}天之前，覆盖范围会更小。",
+    "viewers-none": "小时和观众覆盖最近{days}天，每5分钟从 Twitch 阅读一次。目前无实测数据。",
+    "viewers-steady": "小时和观众覆盖最近{days}天，每5分钟从 Twitch 阅读一次。"
   }
 }

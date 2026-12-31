@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Vilka finns på den här topplistan",
     "body": "Varje Twitch-kanal som är länkad till ett konto på den här servern: {count} konton, {verified} av dem bekräftade av streamern via Twitch, resten tillagda av oss.",
-    "followers": "Följare läses från Twitch en gång om dagen. Streamar du på Twitch? Länka din kanal via dina inställningar för att visas här."
+    "followers": "Följare läses från Twitch en gång om dagen. Streamar du på Twitch? Länka din kanal via dina inställningar för att visas här.",
+    "viewers": "Timmar och tittare täcker de senaste {days} dagarna och läses från Twitch var 5:e minut. Vi startade mätningen {since}, så innan {days} dagar har gått täcker de mindre.",
+    "viewers-none": "Timmar och tittare täcker de senaste {days} dagarna och läses från Twitch var 5:e minut. Inget har mätts ännu.",
+    "viewers-steady": "Timmar och tittare täcker de senaste {days} dagarna och läses från Twitch var 5:e minut."
   }
 }

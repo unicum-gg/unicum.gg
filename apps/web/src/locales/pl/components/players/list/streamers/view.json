@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Kto znajduje się w tej tabeli",
     "body": "Każdy kanał Twitch powiązany z kontem na tym serwerze: {count} kont, {verified} z nich zweryfikowanych przez streamera za pośrednictwem Twitch, a resztę dodano przez nas.",
-    "followers": "Liczba obserwujących jest odczytywana z Twitcha raz dziennie. Streamujesz na Twitchu? Linkuj swój kanał w ustawieniach, aby pojawić się tutaj."
+    "followers": "Liczba obserwujących jest odczytywana z Twitcha raz dziennie. Streamujesz na Twitchu? Linkuj swój kanał w ustawieniach, aby pojawić się tutaj.",
+    "viewers": "Godziny i widzowie to okładka ostatnich {days} dni, dane z Twitch przeczytaj co 5 minut. Rozpoczęto pomiary dnia {since}, więc do upływu {days} dni obejmują krótszy okres.",
+    "viewers-none": "Godziny i widzowie to okładka ostatnich {days} dni, dane z Twitch przeczytaj co 5 minut. Nic nie zostało jeszcze zmierzony.",
+    "viewers-steady": "Godziny i widzowie to okładka ostatnich {days} dni, dane z Twitch przeczytaj co 5 minut."
   }
 }

@@ -3,5 +3,11 @@
   "followers": "Pratitelji",
   "verified": "Streamer potvrdio putem Twitcha",
   "empty": "Na ovom poslužitelju još nema streamera.",
-  "no-match": "Nijedan streamer ne odgovara trenutnom filtru."
+  "no-match": "Nijedan streamer ne odgovara trenutnom filtru.",
+  "hours": "Sati (7 dana)",
+  "hours-hint": "Sati uživo na World of Tanks tijekom posljednjih 7 dana, pročitano svakih 5 minuta.",
+  "avg-viewers": "Prosjek gledatelja (7 dana)",
+  "avg-viewers-hint": "Prosjek gledatelja tijekom sati uživo u posljednjih 7 dana.",
+  "peak-viewers": "Maksimum (7 dana)",
+  "peak-viewers-hint": "Istodobno je tijekom posljednjih 7 dana viđeno najviše gledatelja."
 }

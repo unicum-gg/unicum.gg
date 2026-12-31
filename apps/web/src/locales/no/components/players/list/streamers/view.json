@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Hvem er på denne tavlen",
     "body": "Alle Twitch-kanaler som er koblet til en konto på denne serveren: {count} kontoer, {verified} av dem bekreftet av streameren via Twitch, resten lagt til av oss.",
-    "followers": "Følgere leses fra Twitch én gang om dagen. Strømmer du på Twitch? Lenk kanalen din fra innstillingene dine for å vises her."
+    "followers": "Følgere leses fra Twitch én gang om dagen. Strømmer du på Twitch? Lenk kanalen din fra innstillingene dine for å vises her.",
+    "viewers": "Dekningen for timer og seere gjelder de siste {days} dagene og leses fra Twitch hvert 5. minutt. Vi startet målingen {since}, så dekningen er mindre enn {days} dager frem til det har gått {days} dager.",
+    "viewers-none": "Dekningen for timer og seere gjelder de siste {days} dagene og leses fra Twitch hvert 5. minutt. Ingenting er målt ennå.",
+    "viewers-steady": "Dekningen for timer og seere gjelder de siste {days} dagene og leses fra Twitch hvert 5. minutt."
   }
 }

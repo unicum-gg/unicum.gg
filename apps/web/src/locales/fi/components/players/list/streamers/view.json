@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Ketkä ovat tässä tulostaulukossa",
     "body": "Kaikki Twitch-kanavat, jotka on linkitetty tämän palvelimen tileihin: {count} tiliä, joista {verified} on striimaajan Twitchin kautta vahvistamia, ja loput meidän lisäämiämme.",
-    "followers": "Seuraajat luetaan Twitchistä kerran päivässä. Striimaatko Twitchissä? Linkitä kanavasi asetuksista, jotta se näkyy täällä."
+    "followers": "Seuraajat luetaan Twitchistä kerran päivässä. Striimaatko Twitchissä? Linkitä kanavasi asetuksista, jotta se näkyy täällä.",
+    "viewers": "Tuntien ja katsojien kattavuus koskee viimeisiä {days} päivää, ja tiedot on luettu Twitchistä 5 minuutin välein. Mittaus on aloitettu {since}, joten ennen kuin {days} päivää on kulunut kattavuus on suppeampi.",
+    "viewers-none": "Tuntien ja katsojien kattavuus koskee viimeisiä {days} päivää, ja tiedot on luettu Twitchistä 5 minuutin välein. Ei mitään ole vielä mitattu.",
+    "viewers-steady": "Tuntien ja katsojien kattavuus koskee viimeisiä {days} päivää, ja tiedot on luettu Twitchistä 5 minuutin välein."
   }
 }

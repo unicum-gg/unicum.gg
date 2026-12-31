@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Wer auf dieser Rangliste steht",
     "body": "Jeder Twitch-kanal, der mit einem Konto dieses Servers verknüpft ist: {count} Konten, {verified} davon vom streamer über Twitch bestätigt, der Rest von uns hinzugefügt.",
-    "followers": "Follower werden einmal täglich von Twitch gelesen. Streamst du auf Twitch? Verknüpfe deinen kanal über deine Einstellungen, um hier zu erscheinen."
+    "followers": "Follower werden einmal täglich von Twitch gelesen. Streamst du auf Twitch? Verknüpfe deinen kanal über deine Einstellungen, um hier zu erscheinen.",
+    "viewers": "Die Abdeckung von Stunden und Zuschauern erstreckt sich über die letzten {days} Tage und wird alle 5 Minuten aus Twitch gelesen. Wir haben die Messung am {since} gestartet, daher erstreckt sie sich über weniger Tage, bis {days} Tage vergangen sind.",
+    "viewers-none": "Die Abdeckung von Stunden und Zuschauern erstreckt sich über die letzten {days} Tage und wird alle 5 Minuten aus Twitch gelesen. Bisher wurde noch nichts gemessen.",
+    "viewers-steady": "Die Abdeckung von Stunden und Zuschauern erstreckt sich über die letzten {days} Tage und wird alle 5 Minuten aus Twitch gelesen."
   }
 }

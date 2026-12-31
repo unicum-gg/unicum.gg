@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Kik szerepelnek ezen a ranglistán",
     "body": "A szerveren lévő fiókokhoz összekapcsolt minden Twitch-csatorna: {count} fiók, közülük {verified} a streamer által a Twitch-en keresztül ellenőrzött, a többit mi adtuk hozzá.",
-    "followers": "A követők számát naponta egyszer olvassuk ki a Twitch-ről. Közvetítesz a Twitch-en? A beállításokban add meg a csatornád hivatkozását, hogy megjelenj itt."
+    "followers": "A követők számát naponta egyszer olvassuk ki a Twitch-ről. Közvetítesz a Twitch-en? A beállításokban add meg a csatornád hivatkozását, hogy megjelenj itt.",
+    "viewers": "Az óra és a nézők az elmúlt {days} napra nyújtanak fedezetet, az adatokat a Twitchről 5 percenként olvassuk. A mérés {since} kezdődött, ezért amíg el nem telik {days} nap, kisebb időszakra nyújtanak fedezetet.",
+    "viewers-none": "Az óra és a nézők az elmúlt {days} napra nyújtanak fedezetet, az adatokat a Twitchről 5 percenként olvassuk. Még nincs mért adat.",
+    "viewers-steady": "Az óra és a nézők az elmúlt {days} napra nyújtanak fedezetet, az adatokat a Twitchről 5 percenként olvassuk."
   }
 }

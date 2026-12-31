@@ -3,5 +3,11 @@
   "followers": "Følgere",
   "verified": "Bekreftet av streameren via Twitch",
   "empty": "Ingen streamere på denne serveren ennå.",
-  "no-match": "Ingen streamere passer med nåværende filter."
+  "no-match": "Ingen streamere passer med nåværende filter.",
+  "hours": "Timer (7d)",
+  "hours-hint": "Timer direkte på World of Tanks de siste 7 dager, lest hvert 5. minutt.",
+  "avg-viewers": "Gjennomsnittlige seere (7d)",
+  "avg-viewers-hint": "Gjennomsnittlig antall seere i løpet av timene direkte de siste 7 dagene.",
+  "peak-viewers": "Flest seere (7d)",
+  "peak-viewers-hint": "Flest seere sett samtidig i løpet av de siste 7 dagene."
 }

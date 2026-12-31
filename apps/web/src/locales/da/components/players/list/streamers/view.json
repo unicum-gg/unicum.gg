@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Hvem er på denne rangliste",
     "body": "Alle Twitch-kanaler, der er tilknyttet en konto på denne server: {count} konti, {verified} af dem bekræftet af streameren via Twitch, resten tilføjet af os.",
-    "followers": "Følgere læses fra Twitch én gang om dagen. Streamer du på Twitch? Link din kanal fra dine indstillinger for at blive vist her."
+    "followers": "Følgere læses fra Twitch én gang om dagen. Streamer du på Twitch? Link din kanal fra dine indstillinger for at blive vist her.",
+    "viewers": "Dækningen af timer og seere omfatter de seneste {days} dage og er læst fra Twitch hvert 5. minut. Vi startede målingerne den {since}, så indtil der er gået {days} dage, er dækningen mindre.",
+    "viewers-none": "Dækningen af timer og seere omfatter de seneste {days} dage og er læst fra Twitch hvert 5. minut. Intet er målt endnu.",
+    "viewers-steady": "Dækningen af timer og seere omfatter de seneste {days} dage og er læst fra Twitch hvert 5. minut."
   }
 }

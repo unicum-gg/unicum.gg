@@ -3,5 +3,11 @@
   "followers": "Follower",
   "verified": "Confermato dallo streamer tramite Twitch",
   "empty": "Nessuno streamer su questo server per ora.",
-  "no-match": "Nessuno streamer corrisponde al filtro attuale."
+  "no-match": "Nessuno streamer corrisponde al filtro attuale.",
+  "hours": "Ore (7g)",
+  "hours-hint": "Ore in diretta su World of Tanks negli ultimi 7 giorni, lette ogni 5 minuti.",
+  "avg-viewers": "Media spettatori (7g)",
+  "avg-viewers-hint": "Media degli spettatori durante le ore in diretta negli ultimi 7 giorni.",
+  "peak-viewers": "Picco (7g)",
+  "peak-viewers-hint": "Il maggior numero di spettatori visti contemporaneamente negli ultimi 7 giorni."
 }

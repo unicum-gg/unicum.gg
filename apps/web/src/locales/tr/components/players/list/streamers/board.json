@@ -3,5 +3,11 @@
   "followers": "Takipçiler",
   "verified": "Yayıncı tarafından Twitch üzerinden doğrulandı",
   "empty": "Bu sunucuda henüz yayıncı yok.",
-  "no-match": "Mevcut filtreyle eşleşen yayıncı yok."
+  "no-match": "Mevcut filtreyle eşleşen yayıncı yok.",
+  "hours": "Saat (7 gün)",
+  "hours-hint": "Son 7 gün içinde World of Tanks’ta canlı geçirilen saatler, 5 dakikada bir okunur.",
+  "avg-viewers": "Ortalama izleyiciler (7 gün)",
+  "avg-viewers-hint": "Son 7 gündeki canlı saatler boyunca ortalama izleyici sayısı.",
+  "peak-viewers": "Zirve (7 gün)",
+  "peak-viewers-hint": "Son 7 gün içinde aynı anda görülen en yüksek izleyici sayısı."
 }

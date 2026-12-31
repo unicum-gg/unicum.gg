@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Kas yra šioje lentelėje",
     "body": "Visi Twitch kanalai, susieti su šio serverio paskyromis: {count} paskyros, {verified} iš jų streamerių patvirtintos per Twitch, o likusią dalį pridėjome mes.",
-    "followers": "Sekėjai iš Twitch nuskaitomi kartą per dieną. Transliuojate Twitch? Nustatymuose susiekite savo kanalą, kad čia pasirodytumėte."
+    "followers": "Sekėjai iš Twitch nuskaitomi kartą per dieną. Transliuojate Twitch? Nustatymuose susiekite savo kanalą, kad čia pasirodytumėte.",
+    "viewers": "Valandos ir žiūrovai apima pastarąsias {days} dienas, duomenys skaitomi iš Twitch kas 5 minutes. Matuoti pradėjome {since}, todėl, kol nepraėjo {days} dienų, jie apima trumpesnį laikotarpį.",
+    "viewers-none": "Valandos ir žiūrovai apima pastarąsias {days} dienas, duomenys skaitomi iš Twitch kas 5 minutes. Nieko dar neišmatuota.",
+    "viewers-steady": "Valandos ir žiūrovai apima pastarąsias {days} dienas, duomenys skaitomi iš Twitch kas 5 minutes."
   }
 }

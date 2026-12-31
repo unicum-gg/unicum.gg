@@ -1097,7 +1097,10 @@
     "sold": "مباع",
     "verified": "موثّق",
     "streamer": "ستريمر",
-    "streamers": "ستريمرز"
+    "streamers": "ستريمرز",
+    "cover": "الغلاف",
+    "measured": "المقاس",
+    "viewers": "المشاهدون"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2198,7 +2201,10 @@
     "sold": "прададзены",
     "verified": "правераны",
     "streamer": "стрымер",
-    "streamers": "стрымеры"
+    "streamers": "стрымеры",
+    "cover": "пакрыццё",
+    "measured": "вымераны",
+    "viewers": "гледачы"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3521,7 +3527,10 @@
     "sold": "продаден",
     "verified": "потвърден",
     "streamer": "стриймър",
-    "streamers": "стриймъри"
+    "streamers": "стриймъри",
+    "cover": "покритие",
+    "measured": "измерени",
+    "viewers": "зрители"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4630,7 +4639,10 @@
     "sold": "prodato",
     "verified": "provjereno",
     "streamer": "streamer",
-    "streamers": "streameri"
+    "streamers": "streameri",
+    "cover": "naslovna slika",
+    "measured": "izmjereno",
+    "viewers": "gledaoci"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5965,7 +5977,10 @@
     "sold": "prodáno",
     "verified": "ověřeno",
     "streamer": "streamer",
-    "streamers": "streameři"
+    "streamers": "streameři",
+    "cover": "pokrytí",
+    "measured": "měřeno",
+    "viewers": "diváci"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7306,7 +7321,10 @@
     "sold": "solgt",
     "verified": "verificeret",
     "streamer": "streamer",
-    "streamers": "streamere"
+    "streamers": "streamere",
+    "cover": "dækning",
+    "measured": "målt",
+    "viewers": "seere"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8640,7 +8658,10 @@
     "sold": "verkauft",
     "verified": "verifiziert",
     "streamer": "streamer",
-    "streamers": "streamer"
+    "streamers": "streamer",
+    "cover": "Abdeckung",
+    "measured": "gemessen",
+    "viewers": "Zuschauer"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -9980,7 +10001,10 @@
     "sold": "πουλημένο",
     "verified": "επαληθευμένο",
     "streamer": "streamer",
-    "streamers": "streamers"
+    "streamers": "streamers",
+    "cover": "κάλυψη",
+    "measured": "μετρημένοι",
+    "viewers": "θεατές"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11301,7 +11325,10 @@
     "sold": "vendido",
     "verified": "verificado",
     "streamer": "streamer",
-    "streamers": "streamers"
+    "streamers": "streamers",
+    "cover": "cobertura",
+    "measured": "medido",
+    "viewers": "espectadores"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12646,7 +12673,10 @@
     "sold": "myyty",
     "verified": "vahvistettu",
     "streamer": "striimaaja",
-    "streamers": "striimaajat"
+    "streamers": "striimaajat",
+    "cover": "kattavuus",
+    "measured": "mitattu",
+    "viewers": "katsojat"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -13969,7 +13999,10 @@
     "sold": "vendu",
     "verified": "vérifié",
     "streamer": "streamer",
-    "streamers": "streamers"
+    "streamers": "streamers",
+    "cover": "couverture",
+    "measured": "mesuré",
+    "viewers": "spectateurs"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15071,7 +15104,10 @@
     "sold": "बेचा गया",
     "verified": "सत्यापित",
     "streamer": "स्ट्रीमर",
-    "streamers": "स्ट्रीमर्स"
+    "streamers": "स्ट्रीमर्स",
+    "cover": "कवरेज",
+    "measured": "मापे गए",
+    "viewers": "दर्शक"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16409,7 +16445,10 @@
     "sold": "prodano",
     "verified": "verificirano",
     "streamer": "streamer",
-    "streamers": "streameri"
+    "streamers": "streameri",
+    "cover": "pokrivenost",
+    "measured": "mjereno",
+    "viewers": "gledatelji"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17749,7 +17788,10 @@
     "sold": "eladott",
     "verified": "ellenőrzött",
     "streamer": "streamer",
-    "streamers": "streamerek"
+    "streamers": "streamerek",
+    "cover": "fedezet",
+    "measured": "mért",
+    "viewers": "nézők"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19085,7 +19127,10 @@
     "sold": "venduto",
     "verified": "verificato",
     "streamer": "streamer",
-    "streamers": "streamer"
+    "streamers": "streamer",
+    "cover": "copertura",
+    "measured": "misurati",
+    "viewers": "spettatori"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20428,7 +20473,10 @@
     "sold": "売却済み",
     "verified": "認証済み",
     "streamer": "ストリーマー",
-    "streamers": "ストリーマー"
+    "streamers": "ストリーマー",
+    "cover": "カバー",
+    "measured": "計測済み",
+    "viewers": "視聴者"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21530,7 +21578,10 @@
     "sold": "сатылған",
     "verified": "расталған",
     "streamer": "стример",
-    "streamers": "стримерлер"
+    "streamers": "стримерлер",
+    "cover": "қамту",
+    "measured": "өлшенген",
+    "viewers": "көрермендер"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22877,7 +22928,10 @@
     "sold": "판매됨",
     "verified": "인증됨",
     "streamer": "스트리머",
-    "streamers": "스트리머"
+    "streamers": "스트리머",
+    "cover": "커버",
+    "measured": "측정값",
+    "viewers": "시청자"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24220,7 +24274,10 @@
     "sold": "parduotas",
     "verified": "patvirtintas",
     "streamer": "streameris",
-    "streamers": "streameriai"
+    "streamers": "streameriai",
+    "cover": "viršelis",
+    "measured": "išmatuota",
+    "viewers": "žiūrovai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25550,7 +25607,10 @@
     "sold": "pārdots",
     "verified": "verificēts",
     "streamer": "straumētājs",
-    "streamers": "straumētāji"
+    "streamers": "straumētāji",
+    "cover": "segums",
+    "measured": "mērīts",
+    "viewers": "skatītāji"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26895,7 +26955,10 @@
     "sold": "verkocht",
     "verified": "geverifieerd",
     "streamer": "streamer",
-    "streamers": "streamers"
+    "streamers": "streamers",
+    "cover": "banner",
+    "measured": "gemeten",
+    "viewers": "kijkers"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28231,7 +28294,10 @@
     "sold": "solgt",
     "verified": "verifisert",
     "streamer": "streamer",
-    "streamers": "streamere"
+    "streamers": "streamere",
+    "cover": "dekning",
+    "measured": "målt",
+    "viewers": "seere"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29564,7 +29630,10 @@
     "sold": "sprzedany",
     "verified": "zweryfikowany",
     "streamer": "streamer",
-    "streamers": "streamerzy"
+    "streamers": "streamerzy",
+    "cover": "okładka",
+    "measured": "zmierzony",
+    "viewers": "widzowie"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30890,7 +30959,10 @@
     "sold": "vendido",
     "verified": "verificado",
     "streamer": "streamer",
-    "streamers": "streamers"
+    "streamers": "streamers",
+    "cover": "cobertura",
+    "measured": "medido",
+    "viewers": "espectadores"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32217,7 +32289,10 @@
     "sold": "vândut",
     "verified": "verificat",
     "streamer": "streamer",
-    "streamers": "streameri"
+    "streamers": "streameri",
+    "cover": "acoperire",
+    "measured": "măsurat",
+    "viewers": "spectatori"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33532,7 +33607,10 @@
     "sold": "проданный",
     "verified": "подтверждённый",
     "streamer": "стример",
-    "streamers": "стримеры"
+    "streamers": "стримеры",
+    "cover": "обложка",
+    "measured": "измерено",
+    "viewers": "зрители"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34637,7 +34715,10 @@
     "sold": "prodano",
     "verified": "preverjeno",
     "streamer": "streamer",
-    "streamers": "streamerji"
+    "streamers": "streamerji",
+    "cover": "naslovna slika",
+    "measured": "izmerjeno",
+    "viewers": "gledalci"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -35977,7 +36058,10 @@
     "sold": "prodat",
     "verified": "verifikovan",
     "streamer": "strimer",
-    "streamers": "strimeri"
+    "streamers": "strimeri",
+    "cover": "naslovna slika",
+    "measured": "izmereno",
+    "viewers": "gledaoci"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37323,7 +37407,10 @@
     "sold": "såld",
     "verified": "verifierad",
     "streamer": "streamer",
-    "streamers": "streamers"
+    "streamers": "streamers",
+    "cover": "täckning",
+    "measured": "mätt",
+    "viewers": "tittare"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38664,7 +38751,10 @@
     "sold": "ขายแล้ว",
     "verified": "ยืนยันแล้ว",
     "streamer": "สตรีมเมอร์",
-    "streamers": "สตรีมเมอร์"
+    "streamers": "สตรีมเมอร์",
+    "cover": "ภาพปก",
+    "measured": "วัดผลแล้ว",
+    "viewers": "ผู้ชม"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39767,7 +39857,10 @@
     "sold": "naibenta",
     "verified": "na-verify",
     "streamer": "streamer",
-    "streamers": "mga streamer"
+    "streamers": "mga streamer",
+    "cover": "saklaw",
+    "measured": "nasukat",
+    "viewers": "manonood"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41105,7 +41198,10 @@
     "sold": "satıldı",
     "verified": "doğrulanmış",
     "streamer": "yayıncı",
-    "streamers": "yayıncılar"
+    "streamers": "yayıncılar",
+    "cover": "kapak",
+    "measured": "ölçülen",
+    "viewers": "izleyiciler"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42435,7 +42531,10 @@
     "sold": "продані",
     "verified": "підтверджені",
     "streamer": "стример",
-    "streamers": "стримери"
+    "streamers": "стримери",
+    "cover": "покриття",
+    "measured": "виміряно",
+    "viewers": "глядачі"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43754,7 +43853,10 @@
     "sold": "đã bán",
     "verified": "đã xác minh",
     "streamer": "streamer",
-    "streamers": "các streamer"
+    "streamers": "các streamer",
+    "cover": "phủ sóng",
+    "measured": "được đo lường",
+    "viewers": "người xem"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45095,6 +45197,9 @@
     "sold": "已售出",
     "verified": "已验证",
     "streamer": "主播",
-    "streamers": "主播"
+    "streamers": "主播",
+    "cover": "覆盖",
+    "measured": "实测",
+    "viewers": "观众"
   }
 }

@@ -3,5 +3,11 @@
   "followers": "Sekėjai",
   "verified": "Streamerio patvirtintas per Twitch",
   "empty": "Šiame serveryje dar nėra streamerių.",
-  "no-match": "Nė vienas streameris neatitinka dabartinio filtro."
+  "no-match": "Nė vienas streameris neatitinka dabartinio filtro.",
+  "hours": "Valandos (7 d.)",
+  "hours-hint": "Tiesioginio žaidimo World of Tanks valandos per pastarąsias 7 dienas, skaitomos kas 5 minutes.",
+  "avg-viewers": "Žiūrovų vidurkis (7 d.)",
+  "avg-viewers-hint": "Žiūrovų vidurkis per tiesioginio žaidimo valandas per pastarąsias 7 dienas.",
+  "peak-viewers": "Didžiausias žiūrovų skaičius (7 d.)",
+  "peak-viewers-hint": "Daugiausia vienu metu matytų žiūrovų per pastarąsias 7 dienas."
 }

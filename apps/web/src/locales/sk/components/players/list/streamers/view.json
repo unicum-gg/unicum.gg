@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Kdo je na tej lestvici",
     "body": "Vsak kanal Twitch, povezan z računom na tem strežniku: {count} računov, {verified} jih je streamer potrdil prek Twitcha, preostale smo dodali mi.",
-    "followers": "Sledilci se s Twitcha preberejo enkrat na dan. Prenosite na Twitchu? Povežite svoj kanal v nastavitvah, da se pojavite tukaj."
+    "followers": "Sledilci se s Twitcha preberejo enkrat na dan. Prenosite na Twitchu? Povežite svoj kanal v nastavitvah, da se pojavite tukaj.",
+    "viewers": "Naslovna slika ur in gledalcev zajema zadnjih {days} dni, podatki pa se čitajo iz Twitcha vsakih 5 minút. Merjenje se je začelo {since}, zato do preteka {days} dni zajemajo krajše obdobje.",
+    "viewers-none": "Naslovna slika ur in gledalcev zajema zadnjih {days} dni, podatki pa se čitajo iz Twitcha vsakih 5 minút. Nič še ni bilo izmerjeno.",
+    "viewers-steady": "Naslovna slika ur in gledalcev zajema zadnjih {days} dni, podatki pa se čitajo iz Twitcha vsakih 5 minút."
   }
 }

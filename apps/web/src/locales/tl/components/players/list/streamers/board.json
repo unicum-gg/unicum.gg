@@ -3,5 +3,11 @@
   "followers": "Mga tagasubaybay",
   "verified": "Na-verify ng streamer sa pamamagitan ng Twitch",
   "empty": "Wala pang streamer sa server na ito.",
-  "no-match": "Walang streamer na tumutugma sa kasalukuyang salain."
+  "no-match": "Walang streamer na tumutugma sa kasalukuyang salain.",
+  "hours": "Mga oras (7 araw)",
+  "hours-hint": "Mga oras na live sa World of Tanks sa nakalipas na 7 araw, binabasa bawat 5 minuto.",
+  "avg-viewers": "Pangkaraniwang manonood (7 araw)",
+  "avg-viewers-hint": "Pangkaraniwang manonood sa mga oras na live sa nakalipas na 7 araw.",
+  "peak-viewers": "Pinakamataas (7 araw)",
+  "peak-viewers-hint": "Pinakamaraming manonood na nakita nang sabay-sabay sa nakalipas na 7 araw."
 }

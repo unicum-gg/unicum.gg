@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Qui figure dans ce classement",
     "body": "Chaque chaîne Twitch liée à un compte de ce serveur : {count} comptes, dont {verified} sont confirmés par le streamer via Twitch, les autres étant ajoutés par nos soins.",
-    "followers": "Les abonnés sont récupérés sur Twitch une fois par jour. Vous streamez sur Twitch ? Liez votre chaîne depuis vos paramètres pour apparaître ici."
+    "followers": "Les abonnés sont récupérés sur Twitch une fois par jour. Vous streamez sur Twitch ? Liez votre chaîne depuis vos paramètres pour apparaître ici.",
+    "viewers": "La couverture des heures et des spectateurs porte sur les {days} derniers jours et provient de Twitch avec une lecture toutes les 5 minutes. Nous avons commencé à mesurer le {since}, donc la couverture est moindre jusqu’à ce que {days} jours se soient écoulés.",
+    "viewers-none": "La couverture des heures et des spectateurs porte sur les {days} derniers jours, avec une lecture depuis Twitch toutes les 5 minutes. Rien n’a encore été mesuré.",
+    "viewers-steady": "La couverture des heures et des spectateurs porte sur les {days} derniers jours, avec une lecture depuis Twitch toutes les 5 minutes."
   }
 }

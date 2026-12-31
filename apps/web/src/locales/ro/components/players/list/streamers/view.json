@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Cine se află în acest clasament",
     "body": "Fiecare canal Twitch asociat unui cont de pe acest server: {count} conturi, dintre care {verified} confirmate de streamer prin Twitch, restul adăugate de noi.",
-    "followers": "Urmăritorii sunt citiți de pe Twitch o dată pe zi. Transmiți pe Twitch? Asociază-ți canalul din setări pentru a apărea aici."
+    "followers": "Urmăritorii sunt citiți de pe Twitch o dată pe zi. Transmiți pe Twitch? Asociază-ți canalul din setări pentru a apărea aici.",
+    "viewers": "Acoperirea orelor și a spectatorilor se referă la ultimele {days} zile și este citită de pe Twitch la fiecare 5 minute. Am început măsurarea pe {since}, deci, până când au trecut {days} zile, acoperirea este mai redusă.",
+    "viewers-none": "Acoperirea orelor și a spectatorilor se referă la ultimele {days} zile, fiind citită de pe Twitch la fiecare 5 minute. Nimic nu a fost măsurat încă.",
+    "viewers-steady": "Acoperirea orelor și a spectatorilor se referă la ultimele {days} zile, fiind citită de pe Twitch la fiecare 5 minute."
   }
 }

@@ -3,5 +3,11 @@
   "followers": "粉丝数",
   "verified": "已由主播通过 Twitch 确认",
   "empty": "此服务器暂无主播。",
-  "no-match": "当前筛选条件下没有匹配的主播。"
+  "no-match": "当前筛选条件下没有匹配的主播。",
+  "hours": "小时（7天）",
+  "hours-hint": "过去7天在 World of Tanks 上直播的小时数，每5分钟阅读一次。",
+  "avg-viewers": "观众平均值（7天）",
+  "avg-viewers-hint": "过去7天直播期间的观众平均值。",
+  "peak-viewers": "峰值（7天）",
+  "peak-viewers-hint": "过去7天内同时已见的最多观众数。"
 }

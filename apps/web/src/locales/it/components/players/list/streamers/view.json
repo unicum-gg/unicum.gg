@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Chi è incluso in questa classifica",
     "body": "Tutti i canali Twitch collegati a un account di questo server: {count} account, {verified} dei quali confermati dallo streamer tramite Twitch, il resto aggiunto da noi.",
-    "followers": "I follower vengono letti da Twitch una volta al giorno. Fai stream su Twitch? Collega il tuo canale dalle impostazioni per comparire qui."
+    "followers": "I follower vengono letti da Twitch una volta al giorno. Fai stream su Twitch? Collega il tuo canale dalle impostazioni per comparire qui.",
+    "viewers": "La copertura di ore e spettatori riguarda gli ultimi {days} giorni e i dati vengono letti da Twitch ogni 5 minuti. Abbiamo iniziato a misurare il {since}, quindi finché non saranno trascorsi {days} giorni la copertura sarà inferiore.",
+    "viewers-none": "La copertura di ore e spettatori riguarda gli ultimi {days} giorni, con dati letti da Twitch ogni 5 minuti. Niente è stato ancora misurato.",
+    "viewers-steady": "La copertura di ore e spettatori riguarda gli ultimi {days} giorni, con dati letti da Twitch ogni 5 minuti."
   }
 }

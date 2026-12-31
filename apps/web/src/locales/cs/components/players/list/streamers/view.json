@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Kdo je v tomto žebříčku",
     "body": "Každý kanál na Twitchi propojený s účtem z tohoto serveru: {count} účtů, {verified} z nich ověřeno streamerem přes Twitch, zbytek jsme přidali my.",
-    "followers": "Sledující se z Twitchi načítají jednou denně. Streamujete na Twitchi? Propojte svůj kanál v nastavení, aby se zde zobrazil."
+    "followers": "Sledující se z Twitchi načítají jednou denně. Streamujete na Twitchi? Propojte svůj kanál v nastavení, aby se zde zobrazil.",
+    "viewers": "Pokrytí hodin a diváků zahrnuje posledních {days} dní a údaje se z Twitch načítají každých 5 minut. Měření bylo zahájeno {since}, takže do uplynutí {days} dní zahrnuje méně údajů.",
+    "viewers-none": "Pokrytí hodin a diváků zahrnuje posledních {days} dní, údaje se z Twitch načítají každých 5 minut. Nic zatím nebylo měřeno.",
+    "viewers-steady": "Pokrytí hodin a diváků zahrnuje posledních {days} dní, údaje se z Twitch načítají každých 5 minut."
   }
 }

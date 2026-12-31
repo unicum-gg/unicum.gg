@@ -3,5 +3,11 @@
   "followers": "Követők",
   "verified": "A streamer által a Twitch-en keresztül ellenőrizve",
   "empty": "Ezen a szerveren még nincs streamer.",
-  "no-match": "Nincs a jelenlegi szűrőnek megfelelő streamer."
+  "no-match": "Nincs a jelenlegi szűrőnek megfelelő streamer.",
+  "hours": "Óra (7 nap)",
+  "hours-hint": "A World of Tanksban az elmúlt 7 nap során élőben töltött óra, 5 percenként olvasott adatok alapján.",
+  "avg-viewers": "Átlag nézők (7 nap)",
+  "avg-viewers-hint": "Az elmúlt 7 napban élőben töltött órák alatti átlagos nézőszám.",
+  "peak-viewers": "Csúcs (7 nap)",
+  "peak-viewers-hint": "Az elmúlt 7 nap során egyszerre látott legtöbb néző."
 }

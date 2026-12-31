@@ -5,6 +5,9 @@
   "coverage": {
     "title": "이 리더보드에 표시되는 대상",
     "body": "이 서버의 계정에 연결된 모든 Twitch 채널입니다. 계정 {count}개 중 {verified}개는 Twitch를 통해 스트리머가 인증했으며, 나머지는 저희가 추가했습니다.",
-    "followers": "팔로워 수는 Twitch에서 하루에 한 번 읽어옵니다. Twitch에서 방송하시나요? 여기에 표시되려면 설정에서 채널을 연결하세요."
+    "followers": "팔로워 수는 Twitch에서 하루에 한 번 읽어옵니다. Twitch에서 방송하시나요? 여기에 표시되려면 설정에서 채널을 연결하세요.",
+    "viewers": "최근 {days}일을 커버하며, Twitch에서 5분마다 읽기됩니다. 측정은 {since}에 시작됨, 따라서 {days}일이 지나기 전까지는 커버 범위가 더 짧습니다.",
+    "viewers-none": "최근 {days}일을 커버하며, Twitch에서 5분마다 읽기됩니다. 아직 측정값이 없음.",
+    "viewers-steady": "최근 {days}일을 커버하며, Twitch에서 5분마다 읽기됩니다."
   }
 }

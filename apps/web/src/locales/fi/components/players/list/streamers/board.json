@@ -3,5 +3,11 @@
   "followers": "Seuraajat",
   "verified": "Striimaajan vahvistama Twitchin kautta",
   "empty": "Tällä palvelimella ei ole vielä striimaajia.",
-  "no-match": "Yksikään striimaaja ei vastaa nykyistä suodatinta."
+  "no-match": "Yksikään striimaaja ei vastaa nykyistä suodatinta.",
+  "hours": "Tuntia (7 p)",
+  "hours-hint": "World of Tanksissa live-tilassa oltuja tuntia viimeisten 7 päivän aikana, luettu 5 minuutin välein.",
+  "avg-viewers": "Keskimääräiset katsojat (7 p)",
+  "avg-viewers-hint": "Keskimääräiset katsojat viimeisten 7 päivän live-tuntien aikana.",
+  "peak-viewers": "Huippu (7 p)",
+  "peak-viewers-hint": "Samanaikaisesti nähtyjen katsojien enimmäismäärä viimeisten 7 päivän aikana."
 }

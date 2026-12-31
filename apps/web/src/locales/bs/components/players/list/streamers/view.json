@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Ko se nalazi na ovoj rang-listi",
     "body": "Svaki Twitch kanal povezan s računom na ovom serveru: {count} naloga, od kojih je {verified} potvrđeno od strane streamera putem Twitcha, a ostatak smo dodali mi.",
-    "followers": "Pratioci se jednom dnevno preuzimaju s Twitcha. Imate prijenos uživo na Twitchu? Povežite svoj kanal u postavkama da bi se ovdje pojavio."
+    "followers": "Pratioci se jednom dnevno preuzimaju s Twitcha. Imate prijenos uživo na Twitchu? Povežite svoj kanal u postavkama da bi se ovdje pojavio.",
+    "viewers": "Naslovna slika sati i gledalaca obuhvata posljednjih {days} dana, pročitano sa Twitcha svakih 5 minuta. Mjerenje je započeto {since}, pa dok ne prođe {days} dana obuhvata kraći period.",
+    "viewers-none": "Naslovna slika sati i gledalaca obuhvata posljednjih {days} dana, pročitano sa Twitcha svakih 5 minuta. Ništa još nije izmjereno.",
+    "viewers-steady": "Naslovna slika sati i gledalaca obuhvata posljednjih {days} dana, pročitano sa Twitcha svakih 5 minuta."
   }
 }

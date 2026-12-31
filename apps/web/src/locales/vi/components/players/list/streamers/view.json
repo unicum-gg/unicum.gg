@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Ai có mặt trên bảng xếp hạng này",
     "body": "Mọi kênh Twitch được liên kết với một tài khoản trên máy chủ này: {count} tài khoản, {verified} trong số đó đã được streamer xác nhận thông qua Twitch, phần còn lại do chúng tôi thêm vào.",
-    "followers": "Số người theo dõi được đọc từ Twitch mỗi ngày một lần. Bạn phát trực tiếp trên Twitch? Hãy liên kết kênh của bạn từ phần cài đặt để xuất hiện tại đây."
+    "followers": "Số người theo dõi được đọc từ Twitch mỗi ngày một lần. Bạn phát trực tiếp trên Twitch? Hãy liên kết kênh của bạn từ phần cài đặt để xuất hiện tại đây.",
+    "viewers": "Giờ và người xem phủ sóng {days} ngày qua và được đọc từ Twitch mỗi 5 phút. Chúng tôi đã bắt đầu đo lường từ {since}, vì vậy cho đến khi đủ {days} ngày, dữ liệu sẽ phủ sóng khoảng thời gian ngắn hơn.",
+    "viewers-none": "Giờ và người xem phủ sóng {days} ngày qua, được đọc từ Twitch mỗi 5 phút. Không có gì được đo lường cho đến nay.",
+    "viewers-steady": "Giờ và người xem phủ sóng {days} ngày qua, được đọc từ Twitch mỗi 5 phút."
   }
 }

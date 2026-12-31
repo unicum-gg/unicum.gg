@@ -3,5 +3,11 @@
   "followers": "Volgers",
   "verified": "Bevestigd door de streamer via Twitch",
   "empty": "Er zijn nog geen streamers op deze server.",
-  "no-match": "Geen streamer voldoet aan het huidige filter."
+  "no-match": "Geen streamer voldoet aan het huidige filter.",
+  "hours": "Uren (7 dagen)",
+  "hours-hint": "Uren live op World of Tanks gedurende de afgelopen 7 dagen, elke 5 minuten gelezen.",
+  "avg-viewers": "Gemiddeld aantal kijkers (7 dagen)",
+  "avg-viewers-hint": "Gemiddeld aantal kijkers gedurende de uren dat de stream de afgelopen 7 dagen live was.",
+  "peak-viewers": "Piek (7 dagen)",
+  "peak-viewers-hint": "Het hoogste aantal kijkers dat tegelijk is gezien gedurende de afgelopen 7 dagen."
 }

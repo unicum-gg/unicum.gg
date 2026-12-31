@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Kas ir šajā tabulā",
     "body": "Katrs Twitch kanāls, kas saistīts ar šī servera kontu: {count} konti, no tiem {verified} ir straumētāja apstiprināti, izmantojot Twitch, bet pārējos pievienojām mēs.",
-    "followers": "Sekotāji tiek nolasīti no Twitch reizi dienā. Straumē Twitch? Saistiet savu kanālu iestatījumos, lai tas parādītos šeit."
+    "followers": "Sekotāji tiek nolasīti no Twitch reizi dienā. Straumē Twitch? Saistiet savu kanālu iestatījumos, lai tas parādītos šeit.",
+    "viewers": "Stundu un skatītāju segums ietver pēdējās {days} dienas, dati tiek lasīti no Twitch ik pēc 5 minūtēm. Mērīšanu sākām {since}, tāpēc, kamēr nav pagājušas {days} dienas, segums ir mazāks.",
+    "viewers-none": "Stundu un skatītāju segums ietver pēdējās {days} dienas, dati tiek lasīti no Twitch ik pēc 5 minūtēm. Nekas vēl nav mērīts.",
+    "viewers-steady": "Stundu un skatītāju segums ietver pēdējās {days} dienas, dati tiek lasīti no Twitch ik pēc 5 minūtēm."
   }
 }

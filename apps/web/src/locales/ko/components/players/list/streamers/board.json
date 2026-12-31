@@ -3,5 +3,11 @@
   "followers": "팔로워",
   "verified": "Twitch를 통해 스트리머가 확인함",
   "empty": "이 서버에는 아직 스트리머가 없습니다.",
-  "no-match": "현재 필터와 일치하는 스트리머가 없습니다."
+  "no-match": "현재 필터와 일치하는 스트리머가 없습니다.",
+  "hours": "시간 (7일)",
+  "hours-hint": "최근 7일 동안 World of Tanks에서 실시간으로 방송한 시간이며, 5분마다 읽기됩니다.",
+  "avg-viewers": "평균 시청자 (7일)",
+  "avg-viewers-hint": "최근 7일 동안 실시간 방송 시간의 평균 시청자 수입니다.",
+  "peak-viewers": "최고 시청자 수 (7일)",
+  "peak-viewers-hint": "최근 7일 동안 한 번에 확인된 최대 시청자 수입니다."
 }

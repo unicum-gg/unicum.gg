@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Wie staat er in dit klassement",
     "body": "Elk Twitch-kanaal dat aan een account op deze server is gekoppeld: {count} accounts, waarvan {verified} door de streamer via Twitch zijn bevestigd, de rest is door ons toegevoegd.",
-    "followers": "Het aantal volgers wordt eenmaal per dag van Twitch gelezen. Stream je op Twitch? Koppel je kanaal via je instellingen om hier te verschijnen."
+    "followers": "Het aantal volgers wordt eenmaal per dag van Twitch gelezen. Stream je op Twitch? Koppel je kanaal via je instellingen om hier te verschijnen.",
+    "viewers": "De banner voor uren en kijkers omvat de afgelopen {days} dagen en wordt elke 5 minuten van Twitch gelezen. We zijn begonnen met meten op {since}, dus totdat er {days} dagen zijn verstreken, omvat de banner minder.",
+    "viewers-none": "De banner voor uren en kijkers omvat de afgelopen {days} dagen en wordt elke 5 minuten van Twitch gelezen. Er is nog niets gemeten.",
+    "viewers-steady": "De banner voor uren en kijkers omvat de afgelopen {days} dagen en wordt elke 5 minuten van Twitch gelezen."
   }
 }

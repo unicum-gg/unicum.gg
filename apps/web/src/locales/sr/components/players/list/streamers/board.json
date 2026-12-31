@@ -3,5 +3,11 @@
   "followers": "Pratioci",
   "verified": "Potvrdio strimer putem Twitcha",
   "empty": "Na ovom серверу još nema strimera.",
-  "no-match": "Nijedan strimer ne odgovara trenutnom filteru."
+  "no-match": "Nijedan strimer ne odgovara trenutnom filteru.",
+  "hours": "сати (7d)",
+  "hours-hint": "сати uživo na World of Tanks tokom poslednjih 7 dana, прочитано svakih 5 minuti.",
+  "avg-viewers": "Prosek gledaoca (7d)",
+  "avg-viewers-hint": "Prosek gledaoca tokom сати uživo u poslednjih 7 dana.",
+  "peak-viewers": "Najviše gledaoca (7d)",
+  "peak-viewers-hint": "Najviše gledaoca viđeno odjednom tokom poslednjih 7 dana."
 }

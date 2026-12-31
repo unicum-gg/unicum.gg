@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Ko je na ovoj tabli",
     "body": "Svaki Twitch kanal povezan sa nalogom sa ovog сервера: {count} naloga, od kojih je strimer putem Twitcha verifikovao {verified}, a ostale smo dodali mi.",
-    "followers": "Broj pratilaca očitava se sa Twitcha jednom dnevno. Strimuješ na Twitchu? Poveži svoj kanal iz podešavanja da bi se ovde pojavio."
+    "followers": "Broj pratilaca očitava se sa Twitcha jednom dnevno. Strimuješ na Twitchu? Poveži svoj kanal iz podešavanja da bi se ovde pojavio.",
+    "viewers": "Naslovna slika za сати i gledaoci obuhvata poslednjih {days} dana i pročitanо je sa Twitcha svakih 5 minuti. Merenje je започето {since}, pa dok ne prođe {days} дана obuhvata manji period.",
+    "viewers-none": "Naslovna slika za сати i gledaoci obuhvata poslednjih {days} dana, pročitanо sa Twitcha svakih 5 minuti. Ništa još nije izmereno.",
+    "viewers-steady": "Naslovna slika za сати i gledaoci obuhvata poslednjih {days} dana, pročitanо sa Twitcha svakih 5 minuti."
   }
 }

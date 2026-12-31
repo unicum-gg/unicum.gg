@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Sino ang nasa talahanayan ng ranggo na ito",
     "body": "Bawat Twitch channel na naka-link sa account sa server na ito: {count} mga account, {verified} sa mga ito ang na-verify ng streamer sa pamamagitan ng Twitch, at ang iba pa ay idinagdag namin.",
-    "followers": "Binabasa ang mga tagasubaybay mula sa Twitch isang beses bawat araw. Nag-i-stream ka ba sa Twitch? I-link ang iyong channel mula sa mga setting mo para lumitaw dito."
+    "followers": "Binabasa ang mga tagasubaybay mula sa Twitch isang beses bawat araw. Nag-i-stream ka ba sa Twitch? I-link ang iyong channel mula sa mga setting mo para lumitaw dito.",
+    "viewers": "Saklaw ng mga oras at manonood ang nakalipas na {days} mga araw at binabasa mula sa Twitch bawat 5 minuto. Nagsimula kaming magsukat noong {since}, kaya hanggang sa lumipas ang {days} mga araw, mas maikli ang saklaw ng mga ito.",
+    "viewers-none": "Saklaw ng mga oras at manonood ang nakalipas na {days} mga araw at binabasa mula sa Twitch bawat 5 minuto. Wala pang nasukat.",
+    "viewers-steady": "Saklaw ng mga oras at manonood ang nakalipas na {days} mga araw at binabasa mula sa Twitch bawat 5 minuto."
   }
 }

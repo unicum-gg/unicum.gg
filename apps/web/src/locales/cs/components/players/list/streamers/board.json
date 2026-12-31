@@ -3,5 +3,11 @@
   "followers": "Sledující",
   "verified": "Ověřeno streamerem přes Twitch",
   "empty": "Na tomto serveru zatím není žádný streamer.",
-  "no-match": "Žádný streamer neodpovídá aktuálnímu filtru."
+  "no-match": "Žádný streamer neodpovídá aktuálnímu filtru.",
+  "hours": "Hodiny (7 d)",
+  "hours-hint": "Hodiny živě ve hře World of Tanks za posledních 7 dní, načítané každých 5 minut.",
+  "avg-viewers": "Průměr diváků (7 d)",
+  "avg-viewers-hint": "Průměrný počet diváků během hodin živě za posledních 7 dní.",
+  "peak-viewers": "Maximum (7 d)",
+  "peak-viewers-hint": "Nejvíce diváků viděno najednou za posledních 7 dní."
 }

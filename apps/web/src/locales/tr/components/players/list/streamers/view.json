@@ -5,6 +5,9 @@
   "coverage": {
     "title": "Bu tabloda kimler var",
     "body": "Bu sunucudaki bir hesaba bağlantılı her Twitch kanalı: {count} hesap, bunların {verified} tanesi yayıncı tarafından Twitch üzerinden doğrulanmış, geri kalanı bizim tarafımızdan eklendi.",
-    "followers": "Takipçi sayıları Twitch’ten günde bir kez okunur. Twitch’te akış yapıyor musun? Burada görünmek için ayarlardan kanalını bağla."
+    "followers": "Takipçi sayıları Twitch’ten günde bir kez okunur. Twitch’te akış yapıyor musun? Burada görünmek için ayarlardan kanalını bağla.",
+    "viewers": "Saat ve izleyici verileri son {days} günü kapsar ve Twitch’ten 5 dakikada bir okunur. {since} tarihinde ölçmeye başladık, bu nedenle {days} gün geçene kadar daha azını kapsar.",
+    "viewers-none": "Saat ve izleyici verileri son {days} günü kapsar, Twitch’ten 5 dakikada bir okunur. Henüz hiçbir şey ölçülmedi.",
+    "viewers-steady": "Saat ve izleyici verileri son {days} günü kapsar, Twitch’ten 5 dakikada bir okunur."
   }
 }

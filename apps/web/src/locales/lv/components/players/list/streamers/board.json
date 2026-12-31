@@ -3,5 +3,11 @@
   "followers": "Sekotāji",
   "verified": "Straumētāja apstiprināts, izmantojot Twitch",
   "empty": "Šajā serverī vēl nav neviena straumētāja.",
-  "no-match": "Neviens straumētājs neatbilst pašreizējam filtram."
+  "no-match": "Neviens straumētājs neatbilst pašreizējam filtram.",
+  "hours": "Stundas (7 d)",
+  "hours-hint": "World of Tanks tiešraidē pavadītās stundas pēdējo 7 dienu laikā, lasīt ik pēc 5 minūtēm.",
+  "avg-viewers": "Vidējais skatītāju skaits (7 d)",
+  "avg-viewers-hint": "Vidējais skatītāju skaits tiešraidē pavadīto stundu laikā pēdējo 7 dienu laikā.",
+  "peak-viewers": "Maksimālais skatītāju skaits (7 d)",
+  "peak-viewers-hint": "Lielākais vienlaikus redzēto skatītāju skaits pēdējo 7 dienu laikā."
 }
