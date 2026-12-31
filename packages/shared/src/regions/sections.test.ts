@@ -2,7 +2,7 @@ import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { Region } from "@unicum.gg/wargaming";
 import { RegionCapability, regionHas } from "./capabilities";
-import { capabilityForPath } from "./sections";
+import { isCrossRegionPage, capabilityForPath } from "./sections";
 
 describe("capabilityForPath", () => {
   test("the longest prefix wins over the section around it", () => {
@@ -65,5 +65,30 @@ describe("what China serves", () => {
     for (const region of [Region.EU, Region.NA, Region.ASIA])
       for (const capability of Object.values(RegionCapability))
         assert.equal(regionHas(region, capability), true, `${region} ${capability}`);
+  });
+});
+
+describe("isCrossRegionPage", () => {
+  test("the replay catalogue is nobody's regional twin", () => {
+    // A rating only compares within its own realm; a map, a vehicle and a
+    // damage figure do not, so the recordings are read across every server at
+    // once and `/battles` is that list rather than Europe's view of it.
+    assert.equal(isCrossRegionPage("/battles"), true);
+  });
+
+  test("every other section's region-less address is Europe's", () => {
+    // Read as cross-region, the proxy would stop sending a reader on another
+    // server to their own twin and `/eu/players` would lose its canonical.
+    for (const path of ["/players", "/clans", "/tanks", "/maps", "/tournaments"]) {
+      assert.equal(isCrossRegionPage(path), false, path);
+    }
+  });
+
+  test("matches the page itself and nothing under it", () => {
+    // A battle lives in one realm's table, so its page is regional and must
+    // not be read as pooled.
+    assert.equal(isCrossRegionPage("/battles/123"), false);
+    assert.equal(isCrossRegionPage("/battlesomething"), false);
+    assert.equal(isCrossRegionPage("/"), false);
   });
 });

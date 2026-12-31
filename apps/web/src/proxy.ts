@@ -28,7 +28,10 @@ import { isRegion, Region, regionFromPathname } from "@unicum.gg/wargaming";
 // server's variables, and that made this file impossible to load in a unit
 // test (`proxy.test.ts`), which is where every URL rule below is pinned.
 import { regionHas } from "@unicum.gg/shared/regions/capabilities";
-import { capabilityForPath } from "@unicum.gg/shared/regions/sections";
+import {
+  capabilityForPath,
+  isCrossRegionPage,
+} from "@unicum.gg/shared/regions/sections";
 import { looksLikeTankId } from "@unicum.gg/shared/wot/tanks/slug";
 
 const PATHNAME_HEADER = "x-pathname";
@@ -80,7 +83,12 @@ function servesSection(path: string): boolean {
  * so a section added or a shortcut removed changes this behaviour by existing.
  * Nothing below enumerates a path by hand.
  */
-function regionlessKind(pathname: string): "served" | "needs-region" | "other" {
+function regionlessKind(
+  pathname: string,
+): "served" | "needs-region" | "cross-region" | "other" {
+  // A page that pools every realm is nobody's regional twin: it is neither
+  // redirected to one nor read as Europe's (see `CROSS_REGION_PAGES`).
+  if (isCrossRegionPage(pathname)) return "cross-region";
   // A sitemap or a text file is not a page: leave it where it is, even when a
   // sibling `[slug]` pattern would match it (`/maps/sitemap.xml`).
   if (matchesAnyRoute(pathname, REGIONLESS_HANDLERS)) return "other";
@@ -106,6 +114,9 @@ function euCanonicalPath(path: string): string | null {
   if (regionFromPathname(path) !== Region.EU) return null;
   const sub = path.slice(`/${Region.EU}`.length);
   if (!sub || sub === "/") return null;
+  // `/eu/battles` is not `/battles`: that address is every server at once, so
+  // Europe's view of the catalogue is a page in its own right.
+  if (isCrossRegionPage(sub)) return null;
   return matchesAnyRoute(sub, REGIONLESS_PAGES) ? sub : null;
 }
 

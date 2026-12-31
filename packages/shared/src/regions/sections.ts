@@ -49,6 +49,33 @@ const SECTION_CAPABILITIES: readonly (readonly [string, RegionCapability])[] = [
 ];
 
 /**
+ * The region-less pages that are NOT Europe's shortcut.
+ *
+ * Every other page without a region in its path is the European view of a
+ * section (`/players` is `/eu/players`, which 308s onto it), and the proxy
+ * leans on that twice: it sends a reader who is not on Europe to their own
+ * region's twin, and it resolves `/eu/<section>` back onto the bare path.
+ *
+ * The replay catalogue broke that, and it is the data rather than a whim. A
+ * rating only compares within its own realm, so a board has to name one; a
+ * map, a vehicle and a damage figure mean the same thing on every server, so
+ * the recordings are read across all of them at once and `/battles` is that
+ * list rather than Europe's. Left to the rule above, a reader on North America
+ * was redirected off it to `/na/battles` and `/eu/battles` had no address of
+ * its own at all.
+ *
+ * Declared rather than derived, because the filesystem cannot tell the two
+ * apart: both are a page that exists without a region. Keep it short, and add
+ * to it only for a section that genuinely pools realms.
+ */
+export const CROSS_REGION_PAGES: readonly string[] = ["/battles"];
+
+/** Whether a region-less path is one of those, rather than Europe's view. */
+export function isCrossRegionPage(pathname: string): boolean {
+  return CROSS_REGION_PAGES.includes(pathname);
+}
+
+/**
  * The capability a regional route pattern needs, or null when it needs none.
  *
  * Null is the region's own landing page, which every region has by definition:

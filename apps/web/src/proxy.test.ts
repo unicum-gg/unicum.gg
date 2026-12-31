@@ -31,6 +31,27 @@ const ORIGIN = "https://unicum.gg";
 
 const ROWS: Row[] = [
   {
+    url: "/eu/battles",
+    expected: { rewrite: "/en/eu/battles" },
+    why: "the replay catalogue pools every server, so /battles is not Europe's shortcut and /eu/battles is a view of its own rather than a redirect onto it",
+  },
+  {
+    url: "/battles",
+    headers: { cookie: "unicum.region=na" },
+    expected: { rewrite: "/en/battles" },
+    why: "a reader on another server stays on the pooled catalogue instead of being sent to their own region's twin",
+  },
+  {
+    url: "/eu/players.md",
+    expected: { redirect: 308, location: "/players.md" },
+    why: "every other section's region-less address IS Europe's, and its Markdown twin is resolved onto it",
+  },
+  {
+    url: "/eu/battles.md",
+    expected: { rewrite: "/api/md/eu/battles" },
+    why: "this one is not, so Europe's view of the pooled catalogue keeps its own Markdown twin instead of folding onto the pooled one",
+  },
+  {
     url: "/en/tanks",
     expected: { redirect: 308, location: "/tanks" },
     why: "English is served with no prefix, so /en/... folds onto its twin",
