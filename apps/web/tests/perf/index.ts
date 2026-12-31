@@ -18,9 +18,11 @@ import { closeRedis } from "@unicum.gg/core/redis";
 
 import { boardsTests } from "./boards";
 import { criticalPathTests } from "./critical-path";
+import { readsTests } from "./reads";
 
 criticalPathTests();
 boardsTests();
+readsTests();
 
 /**
  * Hand the process back once every case has had its turn.
