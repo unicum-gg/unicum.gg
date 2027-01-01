@@ -50,3 +50,12 @@ describe("ROUTES.BATTLES", () => {
     assert.equal(ROUTES.PLAYERS(Region.CN), "/cn/players");
   });
 });
+
+describe("the tournament rating boards' addresses", () => {
+  test("filed under /players and /clans, EU at the region-less address", () => {
+    assert.equal(ROUTES.PLAYERS_TOURNAMENTS(Region.EU), "/players/tournaments");
+    assert.equal(ROUTES.PLAYERS_TOURNAMENTS(Region.NA), "/na/players/tournaments");
+    assert.equal(ROUTES.CLANS_TOURNAMENTS(Region.EU), "/clans/tournaments");
+    assert.equal(ROUTES.CLANS_TOURNAMENTS(Region.NA), "/na/clans/tournaments");
+  });
+});

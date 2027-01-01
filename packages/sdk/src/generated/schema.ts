@@ -419,6 +419,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/{region}/players/tournaments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Competitive rating leaderboard
+         * @description Players ranked by a skill rating learned from every 7v7 Onslaught tournament match we mirror, rated per player from the rosters rather than per team. Ranked: ten matches or more, the last inside 180 days. Rebuilt nightly.
+         */
+        get: operations["get-{region}-players-tournaments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/{region}/players/winrate-by-tier": {
         parameters: {
             query?: never;
@@ -1211,6 +1231,26 @@ export interface paths {
          * @description The signed-in player's clan as a row of the region's clan leaderboard, with its rank under the same metric, window and language as the board, however deep it is. The subject is the session. Signed out, on another server or clanless answers with no position rather than an error.
          */
         get: operations["get-{region}-clans-top-me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/{region}/clans/tournaments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Competitive rating clan leaderboard
+         * @description Clans ranked by the mean competitive rating of their seven best ranked players, each player counted for the clan they entered the most 7v7 Onslaught tournament matches under. Rebuilt nightly.
+         */
+        get: operations["get-{region}-clans-tournaments"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3248,7 +3288,7 @@ export interface paths {
         };
         /**
          * Tournament
-         * @description One tournament in full: its rules and prize breakdown, its map pool with each map's per-side spawns, every registered team with its roster of account ids, and the whole bracket with per-match scores, maps and placements. 404 when the id is unknown on this region.
+         * @description One tournament in full: its rules and prize breakdown, its map pool with each map's per-side spawns, every registered team with its roster of account ids, and the whole bracket with per-match scores, maps and placements. On a 7v7 Onslaught tournament still to be decided, also who the tournament rating favours: each team against its field and each tie still to be played. 404 when the id is unknown on this region.
          */
         get: operations["get-{region}-tournaments-{id}"];
         put?: never;
@@ -4962,6 +5002,91 @@ export interface components {
             latest: string | null;
             /** @description Raw per-tank stats (WN8/WNX inputs). */
             tanks: string[];
+        };
+        /** @description A player of a clan's ranked lineup. */
+        CompetitiveClanLineupEntry: {
+            account_id: number;
+            nickname: string;
+            rating: number;
+            /** @description The player's place on the player board. */
+            rank: number;
+        };
+        /** @description A clan of the competitive rating board. */
+        CompetitiveClanRow: {
+            rank: number;
+            clan_id: number;
+            tag: string;
+            name: string;
+            color: string;
+            emblem: string;
+            /** @description The mean rating of the clan's seven best ranked players. */
+            rating: number;
+            /** @description Ranked players the clan holds, the lineup being the best seven. */
+            players: number;
+            lineup: components["schemas"]["CompetitiveClanLineupEntry"][];
+            badges?: components["schemas"]["ClanRankBadge"][];
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+        };
+        CompetitiveClansResponse: {
+            /** @description The tournament format rated, `onslaught` (7v7 Onslaught, tiers X and XI). */
+            format: string;
+            /** @description Whether a rating is published for this server. False on Asia. */
+            published: boolean;
+            /** @description ISO time of the nightly rebuild the board comes from. */
+            computed_at: string | null;
+            /** @description Ranked players a clan needs, and is rated on. */
+            lineup_size: number;
+            clans: components["schemas"]["CompetitiveClanRow"][];
+        };
+        /** @description A player of the competitive rating board. */
+        CompetitivePlayerRow: {
+            /** @description Board position (1-based). */
+            rank: number;
+            account_id: number;
+            /** @description Current nickname when we track the account, else the one on their newest roster. */
+            nickname: string;
+            /** @description The clan the player entered the most rated matches under, not their clan today. */
+            clan_id: number | null;
+            clan_tag: string | null;
+            clan_color: string | null;
+            /** @description The conservative skill estimate, decayed to the board's computation for the days not played. */
+            rating: number;
+            /** @description The best rating the player has held since being ranked. */
+            peak: number;
+            /** @description Rated tournament matches played. */
+            matches: number;
+            wins: number;
+            /** @description How far the rating can be trusted, from the match count: 1 under 30 matches, 2 under 100, 3 from 100. */
+            reliability: number;
+            /** @description ISO time of the player's last rated match. */
+            last_match_at: string;
+            last_tournament_id: number;
+            /** @description The team name the player last played under. */
+            last_team_title: string;
+            is_verified?: boolean;
+            is_supporter?: boolean;
+            twitch_login?: string | null;
+            tournament_wins?: number;
+            tournament_featured_wins?: number;
+            tournament_best_title?: string | null;
+            onslaught_best_tier?: string | null;
+            onslaught_best_rank?: number | null;
+            onslaught_seasons?: number;
+        };
+        CompetitivePlayersResponse: {
+            /** @description The tournament format rated, `onslaught` (7v7 Onslaught, tiers X and XI). */
+            format: string;
+            /** @description Whether a rating is published for this server. False on Asia, whose archive is too thin to rank anybody honestly. */
+            published: boolean;
+            /** @description ISO time of the nightly rebuild the board comes from. */
+            computed_at: string | null;
+            /** @description Rated matches a player needs to be ranked. */
+            min_matches: number;
+            /** @description A player stays ranked while their last match is this many days old or less. */
+            active_days: number;
+            players: components["schemas"]["CompetitivePlayerRow"][];
         };
         /** @description Tracker coverage for one region: row counts, refresh-policy health, 30-day discovery/snapshot trends and infrastructure size/cost. */
         Coverage: {
@@ -10831,6 +10956,8 @@ export interface components {
             logoUrl: string | null;
             teams: components["schemas"]["TournamentTeam"][];
             stages: components["schemas"]["TournamentStage"][];
+            /** @description Null for a settled tournament, another format, or a server without the tournament rating. */
+            forecast?: components["schemas"]["TournamentForecast"] | null;
             /**
              * Format: date-time
              * @description When this copy was last read from Wargaming. It is the bracket's own stamp, from the pass that rewrites the tree, the rosters and the standings, and falls back to the catalogue sweep in the window where a status change has cleared it pending a re-read. Wargaming publishes no such date, so it describes our mirror rather than the tournament.
@@ -10843,6 +10970,29 @@ export interface components {
             sizes: number[];
             tiers: number[];
             hasFeatured: boolean;
+        };
+        /** @description Who the tournament rating favours, for a 7v7 Onslaught tournament still to be decided on a server that publishes the rating. Rates players, not teams: each roster is the seat-weighted sum of its players' estimates. */
+        TournamentForecast: {
+            /**
+             * Format: date-time
+             * @description When the skill estimates behind it were computed, by the nightly tournament rating pass. Matches played since then are not in them.
+             */
+            computedAt: Date;
+            /** @description One entry per team whose roster reaches seven. A team still short of that has no entry and is not counted in the field. Empty when fewer than two qualify. */
+            teams: {
+                teamId: number;
+                /** @description The chance of beating an average team of this field, as a fraction (0.62, not 62). The field is the confirmed teams with a full roster, or every full roster while none is confirmed. */
+                chance: number;
+                /** @description Roster accounts the rating has seen in a decided match. The rest stand at the model's prior, as a debut does. */
+                known: number;
+                players: number;
+            }[];
+            /** @description Every tie still to be played whose two sides are drawn. A tie with a winner or a score is never forecast. */
+            matches: {
+                uuid: string;
+                /** @description The chance team 1 wins the tie, as a fraction. Team 2's is the rest. */
+                team1Chance: number;
+            }[];
         };
         /**
          * @description Battle type a tournament is played in.
@@ -11915,6 +12065,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TopPlayersMeResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-players-tournaments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompetitivePlayersResponse"];
                 };
             };
         };
@@ -13110,6 +13283,29 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TopClansMeResponse"];
+                };
+            };
+        };
+    };
+    "get-{region}-clans-tournaments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @example eu */
+                region: "eu" | "na" | "asia" | "cn";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompetitiveClansResponse"];
                 };
             };
         };

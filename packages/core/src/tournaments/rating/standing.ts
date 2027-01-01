@@ -12,27 +12,14 @@ import {
 import type { Region } from "@unicum.gg/wargaming";
 import { db } from "../../db";
 import { formatFilter } from "./history";
+import {
+  clanStanding,
+  playerStanding,
+  type ClanCompetitiveStanding,
+  type PlayerCompetitiveStanding,
+} from "./standing-shape";
 
-export type PlayerCompetitiveStanding = {
-  /** The published row, null while the player is not ranked. */
-  board: {
-    rating: number;
-    rank: number;
-    /** Players on the board, so a rank can be read as a share of it. */
-    of: number;
-    peak: number;
-    matches: number;
-    wins: number;
-    computedAt: Date;
-  } | null;
-  /**
-   * Decided matches of the format the player was on a roster for, and the
-   * latest one. Read from the mirror when the player is unranked, which is
-   * what lets the page say WHY (too few matches, or none recent).
-   */
-  matches: number;
-  lastMatchAt: Date | null;
-};
+export type { ClanCompetitiveStanding, PlayerCompetitiveStanding } from "./standing-shape";
 
 /**
  * Where one player stands on the tournament rating. Null where no rating is
@@ -59,14 +46,8 @@ export async function readPlayerCompetitiveStanding(
     })
     .from(t)
     .where(and(eq(t.format, format), eq(t.accountId, accountId)));
-  if (row) {
-    const { lastMatchAt, ...board } = row;
-    return { board, matches: row.matches, lastMatchAt };
-  }
-
-  const played = await countPlayedMatches(region, accountId, format);
-  if (played.matches === 0) return null;
-  return { board: null, ...played };
+  if (row) return playerStanding(row, { matches: row.matches, lastMatchAt: row.lastMatchAt });
+  return playerStanding(undefined, await countPlayedMatches(region, accountId, format));
 }
 
 /**
@@ -103,19 +84,6 @@ async function countPlayedMatches(
   };
 }
 
-export type ClanCompetitiveStanding = {
-  /** The published row, null while the clan is not ranked. */
-  board: {
-    rating: number;
-    rank: number;
-    of: number;
-    lineup: { accountId: number; nickname: string; rating: number; rank: number }[];
-    computedAt: Date;
-  } | null;
-  /** The clan's players on the player board, the lineup being its best. */
-  rankedPlayers: number;
-};
-
 /**
  * Where one clan stands. Null where no rating is published for the region and
  * for a clan with no ranked player at all; a clan with a few but short of a
@@ -146,23 +114,5 @@ export async function readClanCompetitiveStanding(
       .from(p)
       .where(and(eq(p.format, format), eq(p.clanId, clanId))),
   ]);
-  const rankedPlayers = row?.players ?? ranked?.n ?? 0;
-  if (!row && rankedPlayers === 0) return null;
-  return {
-    board: row
-      ? {
-          rating: row.rating,
-          rank: row.rank,
-          of: row.of,
-          lineup: row.lineup.map((e) => ({
-            accountId: e.accountId,
-            nickname: e.nickname,
-            rating: e.rating,
-            rank: e.rank,
-          })),
-          computedAt: row.computedAt,
-        }
-      : null,
-    rankedPlayers,
-  };
+  return clanStanding(row, ranked?.n ?? 0);
 }

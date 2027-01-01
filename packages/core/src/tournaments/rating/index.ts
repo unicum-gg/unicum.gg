@@ -8,7 +8,7 @@ import {
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { db } from "../../db";
-import { computeRatings, type RankedPlayer } from "./compute";
+import { applyCurrentNicknames, computeRatings } from "./compute";
 import { readRatingHistory } from "./history";
 
 /** Rows per INSERT, well under Postgres' 65,535 bound parameters. */
@@ -33,14 +33,7 @@ export async function rebuildCompetitiveRatings(
 ): Promise<RatingRebuild> {
   const history = await readRatingHistory(region, format);
   const { players, clans, skills } = computeRatings(history, now);
-  await useCurrentNicknames(region, players);
-
-  // The clan lineups are built from the player rows, so they take the
-  // corrected names too.
-  const names = new Map(players.map((p) => [p.accountId, p.nickname]));
-  for (const c of clans) {
-    for (const entry of c.lineup) entry.nickname = names.get(entry.accountId) ?? entry.nickname;
-  }
+  applyCurrentNicknames(players, clans, await currentNicknames(region, players));
 
   const playerTable = tournamentPlayerRatingsByRegion[region];
   const clanTable = tournamentClanRatingsByRegion[region];
@@ -75,19 +68,16 @@ export async function rebuildCompetitiveRatings(
   };
 }
 
-/**
- * A roster keeps the name an account carried when it was read, which is right
- * for a bracket and wrong for a board: a player who renamed would be listed
- * under a name their profile no longer answers to. So the board takes the
- * current name wherever we track the account.
- */
-async function useCurrentNicknames(region: Region, players: RankedPlayer[]): Promise<void> {
-  if (players.length === 0) return;
+/** The current name of every ranked account we track, by account id. */
+async function currentNicknames(
+  region: Region,
+  players: { accountId: number }[],
+): Promise<Map<number, string>> {
+  if (players.length === 0) return new Map();
   const table = playersByRegion[region];
   const rows = await db
     .select({ accountId: table.accountId, nickname: table.nickname })
     .from(table)
     .where(inArray(table.accountId, players.map((p) => p.accountId)));
-  const current = new Map(rows.map((r) => [r.accountId, r.nickname]));
-  for (const p of players) p.nickname = current.get(p.accountId) ?? p.nickname;
+  return new Map(rows.map((r) => [r.accountId, r.nickname]));
 }

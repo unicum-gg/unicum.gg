@@ -2,7 +2,7 @@ import {
   compareValues,
   SortDirection,
   type SortState,
-} from "@/components/tournaments/sort-head";
+} from "@/components/tournaments/sort-state";
 import type { PlaceSpan } from "./placements";
 import type { TeamForecast, TournamentTeam } from "./record";
 

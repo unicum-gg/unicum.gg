@@ -1,3 +1,4 @@
+import type { TournamentClanLineupEntry } from "@unicum.gg/shared/db/schema/tournament-ratings";
 import {
   COMPETITIVE_ACTIVE_DAYS,
   COMPETITIVE_CLAN_LINEUP,
@@ -9,9 +10,8 @@ import {
   recordMatch,
   skillOrdinal,
   type PlayerSkill,
-  type TournamentClanLineupEntry,
-} from "@unicum.gg/shared";
-import type { RatingHistory } from "./history";
+} from "@unicum.gg/shared/wot/competitive-rating";
+import type { RatingHistory } from "./history-rows";
 
 const DAY_MS = 86_400_000;
 
@@ -207,4 +207,23 @@ function rankClans(players: RankedPlayer[]): RankedClan[] {
     })
     .sort((a, b) => b.rating - a.rating || a.clanId - b.clanId)
     .map((c, i) => ({ rank: i + 1, ...c }));
+}
+
+/**
+ * A roster keeps the name an account carried when it was read, which is right
+ * for a bracket and wrong for a board: a player who renamed would be listed
+ * under a name their profile no longer answers to. So the board takes the
+ * current name wherever we track the account, and the clan lineups, built from
+ * the player rows, take it too. In place.
+ */
+export function applyCurrentNicknames(
+  players: RankedPlayer[],
+  clans: RankedClan[],
+  current: ReadonlyMap<number, string>,
+): void {
+  for (const p of players) p.nickname = current.get(p.accountId) ?? p.nickname;
+  const names = new Map(players.map((p) => [p.accountId, p.nickname]));
+  for (const c of clans) {
+    for (const entry of c.lineup) entry.nickname = names.get(entry.accountId) ?? entry.nickname;
+  }
 }
