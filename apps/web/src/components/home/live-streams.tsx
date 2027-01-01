@@ -342,7 +342,12 @@ export function LiveStreams({
                 // last column on Windows. The rail hides it and offers the
                 // caret only while there is more of the list to reach, which is
                 // the same affordance the tech tree and the header strips use.
+                // Below `lg` nothing bounds it (the absolute box is desktop
+                // only), so every live streamer stacked under the player and
+                // pushed the page a screen down on a phone. Capped at the chat's
+                // own `h-96`, so toggling the chat keeps the panel's height.
                 containerClassName={cn(
+                  "max-lg:max-h-96",
                   theater ? "min-w-0 flex-1" : "lg:absolute lg:inset-0",
                   !theater && chatOpen && "hidden",
                 )}
