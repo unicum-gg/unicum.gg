@@ -31,6 +31,9 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   "players-clanless": "2026-12-23",
   "players-tanks": "2026-12-30",
   "players-streamers": "2026-12-31",
+  // The tournament rating: the player board and the clan board built on it.
+  "players-tournaments": "2027-01-01",
+  "clans-tournaments": "2027-01-01",
   chat: "2026-12-11",
   // The mod became mods: a catalogue and one page per mod.
   mod: "2026-12-14",
