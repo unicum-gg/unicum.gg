@@ -16,8 +16,10 @@ import {
   getWNXExpectedValues,
 } from "@unicum.gg/core/wargaming/wot/wn-expected";
 import type { TankStats, TankStatsWithModes } from "@unicum.gg/core/wargaming/wot/tanks";
-import { writePlayerMarkCounts } from "./mark-counts";
+import { hasReadMarks, writePlayerMarkCounts } from "./mark-counts";
 import { fetchPlayerMarkReadings, type MarkReading, marksOf } from "./marks";
+import { readsUnreadMarks } from "./mark-readings";
+import { refreshPlayerMarks } from "./mark-refresh";
 import { storeMarkHolders } from "./mark-holders";
 import { bulkInsertTankSnapshots } from "./tanks";
 import { writePlayerTankCounts } from "./tank-counts";
@@ -562,6 +564,22 @@ export async function recordCurrentSnapshot(
       await bulkUpsertTankModes(region, player.id, tanks);
       await updatePlayerRatings(region, player.id, info, tanks);
       await recordTankCounts(region, info, tanks);
+      // No new battles means no mark can have moved, EXCEPT that we may never
+      // have read them: the pipeline records the battles without the portal,
+      // so a page view right after it lands here. See `readsUnreadMarks`.
+      if (
+        readsUnreadMarks({
+          fetchMarks,
+          everRead: await hasReadMarks(region, info.account_id),
+        })
+      ) {
+        await refreshPlayerMarks(region, {
+          accountId: info.account_id,
+          playerId: player.id,
+          nickname: info.nickname,
+          battles: info.statistics.all.battles,
+        });
+      }
     }
     await upsertPlayerArchivedModes(region, player.id, info);
     return { player, latest: await backfillWtr(region, latest, wtr) };
@@ -682,7 +700,7 @@ export async function recordCurrentSnapshot(
       // before writing. Only here (not the no-new-battles fast path) since marks
       // can't change without battles. Fail-open: no marks this cycle on a blip.
       const readings = await fetchPlayerMarkReadings(region, info.account_id);
-      if (readings.size > 0) {
+      if (readings) {
         portalMarks = readings;
         for (const t of tanks) {
           const r = readings.get(t.tank_id);

@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import {
   buildPlayerMarkCounts,
   type PlayerMarkCounts,
@@ -29,13 +29,11 @@ export async function writePlayerMarkCounts(
   marksByTank: Map<number, number>,
   /** The account's lifetime battles, which the board filters on locally. */
   battles: number,
-): Promise<PlayerMarkCounts | null> {
-  // An empty map is the portal failing open (`fetchPlayerMarkReadings` swallows a
-  // blip and answers nothing), not a player with an empty garage. Writing it
-  // would zero a good row on every portal hiccup, so it is left alone and the
-  // stored counts keep saying when they were last measured.
-  if (marksByTank.size === 0) return null;
-
+): Promise<PlayerMarkCounts> {
+  // An empty map is a garage the portal DID read, holding no gun that can carry
+  // a mark, and it is stored as zeros: that row is what marks the account read.
+  // A portal that answered nothing arrives as null from `fetchPlayerMarkReadings`
+  // and never reaches this function, so a blip still cannot zero a good row.
   const encyclopedia = await getVehicleEncyclopedia(region);
   const counts = buildPlayerMarkCounts(marksByTank, (tankId) => {
     const meta = encyclopedia[String(tankId)];
@@ -60,6 +58,23 @@ export async function writePlayerMarkCounts(
     .values(row)
     .onConflictDoUpdate({ target: table.accountId, set: row });
   return counts;
+}
+
+/**
+ * Whether the portal has ever read this account's marks: a row exists as soon
+ * as it has, zero marks included. One primary key lookup.
+ */
+export async function hasReadMarks(
+  region: Region,
+  accountId: number,
+): Promise<boolean> {
+  const table = playerMarksByRegion[region];
+  const rows = await db
+    .select({ accountId: table.accountId })
+    .from(table)
+    .where(eq(table.accountId, accountId))
+    .limit(1);
+  return rows.length > 0;
 }
 
 /**

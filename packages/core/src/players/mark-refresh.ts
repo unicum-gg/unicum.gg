@@ -141,8 +141,15 @@ const DISCOVERY_ACTIVE_DAYS = 90;
  *
  * Ranked by battles times WN8, because a three-mark gun takes both volume and
  * damage: of the Asia board's top thousand, 90% have over 14,500 battles and a
- * WN8 over 1,950. An account the portal answers for gets a row, zero marks
- * included, so it is never a candidate again; one it refuses waits out
+ * WN8 over 1,950. That ranking is the whole of the priority, and there is no
+ * battle floor on top of it: the board's `MARKS_MIN_BATTLES` used to double as
+ * one here, so a player under a thousand battles was never read at all, however
+ * good (razboem, EU, 2027-01-01: 514 battles, a WN8 of 4,000 and a three-mark
+ * Bélier we had never seen). A floor only changes who may be read, never how
+ * much the pass spends, so it bought nothing but the blind spot. An account the
+ * portal answers for gets a row, zero marks included (a garage with no gun from
+ * tier V up is stored as zeros, see `foldPortalMarks`), so it is never a
+ * candidate again; one it refuses waits out
  * `RETRY_AFTER_MS` like a board account. One scan of the players table a pass
  * (1.1s on EU, 0.24s on Asia).
  */
@@ -157,7 +164,7 @@ const DISCOVERY_ACTIVE_DAYS = 90;
 function unreadCandidateWhere(region: Region): SQL {
   const marks = playerMarksByRegion[region];
   const players = playersByRegion[region];
-  return sql`${players.battles} >= ${MARKS_MIN_BATTLES}
+  return sql`${players.battles} > 0
       AND ${players.softDeletedAt} IS NULL
       AND ${players.lastBattleAt} > now() - make_interval(days => ${DISCOVERY_ACTIVE_DAYS})
       AND NOT EXISTS (
@@ -237,16 +244,16 @@ export async function refreshPlayerMarks(
   holder: StaleMarkHolder,
 ): Promise<boolean> {
   const readings = await fetchPlayerMarkReadings(region, holder.accountId);
-  const counts = await writePlayerMarkCounts(
+  if (!readings) {
+    failedUntil.set(`${region}:${holder.accountId}`, Date.now() + RETRY_AFTER_MS);
+    return false;
+  }
+  await writePlayerMarkCounts(
     region,
     holder.accountId,
     marksOf(readings),
     holder.battles,
   );
-  if (!counts) {
-    failedUntil.set(`${region}:${holder.accountId}`, Date.now() + RETRY_AFTER_MS);
-    return false;
-  }
   failedUntil.delete(`${region}:${holder.accountId}`);
 
   const patched = await patchLatestSnapshotMarks(region, holder, readings);
