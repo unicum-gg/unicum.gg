@@ -3,7 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import test, { describe } from "node:test";
 import { isGameClientNamespace } from "../../../src/lib/game-vocabulary";
-import { matchedEdges, shouts } from "../../../scripts/translation-rules";
+import {
+  matchedEdges,
+  MID_SENTENCE_NAMESPACES,
+  midSentence,
+  shouts,
+} from "../../../scripts/translation-rules";
 import {
   jsonFiles,
   keysOf,
@@ -197,6 +202,37 @@ export function qualityTests() {
         offenders,
         [],
         "The JSX already supplies the space, so a translation that adds one prints two.",
+      );
+    });
+
+    /**
+     * A phrase spliced into the middle of a sentence opens on the case its
+     * language writes there, not on the capital the English source carries.
+     *
+     * "French players" fills "among {players}", and English capitalises a
+     * nationality where French, Spanish, Polish and most of the tree do not, so
+     * the model copied the capital and the French board read "parmi les Joueurs
+     * français". The writer now applies `midSentence` as it writes; this holds
+     * the tree to it, including a value corrected by hand.
+     */
+    test("no mid-sentence phrase opens on a capital its language would not write", () => {
+      const offenders: string[] = [];
+      for (const namespace of MID_SENTENCE_NAMESPACES) {
+        const file = `${namespace}.json`;
+        for (const locale of targetLocales) {
+          if (!fs.existsSync(path.join(LOCALES_DIR, locale, file))) continue;
+          const target = readLocale(locale, file);
+          for (const key of keysOf(target)) {
+            const value = valueAt(target, key);
+            if (value && value !== midSentence(value, namespace, locale))
+              offenders.push(`${locale}/${file}: ${key} = ${JSON.stringify(value)}`);
+          }
+        }
+      }
+      assert.deepStrictEqual(
+        offenders,
+        [],
+        "These phrases are only ever read mid-sentence, where this language writes them lowercase.",
       );
     });
 

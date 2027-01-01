@@ -28,6 +28,7 @@ import {
   gameNames,
   isGameNamespace,
   matchedEdges,
+  midSentence,
   missingGameName,
   shouts,
   isIdentifier,
@@ -236,12 +237,15 @@ function merge(
   target: Json,
   translated: Record<string, string>,
   namespace: string,
+  locale: string,
   prefix = "",
 ): Json {
   // The game's own catalogues are copied as they come, and one of them really
   // does end in a space, so only our own prose is held to the source's edges.
   const edges = (value: string, source: string): string =>
-    isGameNamespace(namespace) ? value : matchedEdges(value, source);
+    isGameNamespace(namespace)
+      ? value
+      : midSentence(matchedEdges(value, source), namespace, locale);
 
   const out: Json = {};
   for (const [key, child] of Object.entries(source)) {
@@ -259,6 +263,7 @@ function merge(
         typeof existing === "object" && existing ? existing : {},
         translated,
         namespace,
+        locale,
         path,
       );
     }
@@ -2141,7 +2146,7 @@ async function main(): Promise<void> {
       const targetPath = join(localesRoot, locale, `${namespace}.json`);
       const next =
         JSON.stringify(
-          merge(entry.source, entry.target, entry.translated, namespace),
+          merge(entry.source, entry.target, entry.translated, namespace, locale),
           null,
           2,
         ) +

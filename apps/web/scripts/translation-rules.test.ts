@@ -15,6 +15,7 @@ import {
   isIdentifier,
   localizedNumbers,
   matchedEdges,
+  midSentence,
   missingGameName,
   shouts,
   typographic,
@@ -61,6 +62,32 @@ describe("localizedNumbers", () => {
       localizedNumbers(fr, source, "fr"),
       "Au-delà de 5 300.\n\n```formula\nx = 5,300\n```\n\nVoir `5,300`.",
     );
+  });
+});
+
+describe("midSentence", () => {
+  const ns = "lib/language-people";
+
+  test("lowers the capital the English source leaked", () => {
+    // "parmi les Joueurs français" was on the French board.
+    assert.equal(midSentence("Joueurs français", ns, "fr"), "joueurs français");
+    assert.equal(midSentence("Jugadores franceses", ns, "es"), "jugadores franceses");
+    assert.equal(midSentence("Франкомовні гравці", ns, "uk"), "франкомовні гравці");
+  });
+
+  test("keeps every capital past the first letter", () => {
+    assert.equal(midSentence("Người chơi Pháp", ns, "vi"), "người chơi Pháp");
+  });
+
+  test("leaves the languages that capitalise the phrase themselves", () => {
+    assert.equal(midSentence("French players", ns, "en"), "French players");
+    assert.equal(midSentence("Fransız oyuncular", ns, "tr"), "Fransız oyuncular");
+    assert.equal(midSentence("Clans, die {language} sprechen", ns, "de"), "Clans, die {language} sprechen");
+  });
+
+  test("leaves a phrase opening on a placeholder, and other namespaces", () => {
+    assert.equal(midSentence("{language} konuşan", ns, "fr"), "{language} konuşan");
+    assert.equal(midSentence("Joueurs", "components/footer", "fr"), "Joueurs");
   });
 });
 

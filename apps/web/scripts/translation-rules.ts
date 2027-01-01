@@ -662,3 +662,43 @@ export function cataloguedCopy(
 ): string | undefined {
   return names.get(source.trim());
 }
+
+/**
+ * The namespaces whose every value is spliced into the MIDDLE of a sentence,
+ * so no translation of them may open with a capital its language would not
+ * write there.
+ *
+ * `lib/language-people` is the one today: "French players" fills "Top
+ * {players}", "among {players}" and "Most tanks played: {players}", and never
+ * opens a sentence in any template. English writes it with a capital because
+ * English capitalises a nationality, and the model copied that capital into the
+ * languages that do not: French read "parmi les Joueurs français", and 26 of
+ * the 29 languages with case carried the same defect, in half their values or
+ * in all of them.
+ */
+export const MID_SENTENCE_NAMESPACES: readonly string[] = ["lib/language-people"];
+
+/**
+ * The languages whose own rules put a capital at the head of such a phrase, so
+ * their first letter is left as written: English and Turkish capitalise a
+ * nationality or a language ("French players", "Fransız oyuncular"), and German
+ * capitalises every noun, so a phrase opening on one ("Spieler aus Frankreich")
+ * is correct with its capital.
+ */
+export const CAPITALISED_PHRASE_LOCALES: readonly string[] = ["en", "de", "tr"];
+
+/**
+ * A mid-sentence phrase with the capital its source leaked into it taken back
+ * out: only the first letter, only in a namespace spliced mid-sentence, only in
+ * a language that writes it lowercase there. The rest is the language's own
+ * (Vietnamese "người chơi Pháp" keeps the capital of the country's name), and a
+ * phrase opening on a placeholder is left alone, since the value filled in
+ * decides its own case.
+ */
+export function midSentence(value: string, namespace: string, locale: string): string {
+  if (!MID_SENTENCE_NAMESPACES.includes(namespace)) return value;
+  if (CAPITALISED_PHRASE_LOCALES.includes(locale)) return value;
+  const [first] = value;
+  if (!first) return value;
+  return first.toLocaleLowerCase(locale) + value.slice(first.length);
+}
