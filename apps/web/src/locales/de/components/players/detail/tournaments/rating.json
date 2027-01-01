@@ -6,7 +6,7 @@
   "rank-of": "#{rank} von {of}",
   "peak": "Bestwert",
   "matches": "Gefechte",
-  "win-rate": "Siegrate",
+  "win-rate": "Siegquote",
   "updated": "Aus jeder Begegnung der Aufstellungen für jeden Spieler einzeln erzielt. Aktualisiert jede Nacht, zuletzt am {date}.",
   "unranked-matches": "Noch nicht gewertet: {matches} von mindestens {min} entschiedenen 7v7-{mode}-Turniergefechten, die für eine Rangliste benötigt werden.",
   "unranked-inactive": "Nicht gewertet: Das letzte Gefecht fand am {date} statt, und ein Spieler bleibt in der Rangliste, solange sein letztes Gefecht weniger als {days} Tage zurückliegt.",

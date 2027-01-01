@@ -6,7 +6,7 @@
   "rank-of": "#{rank} sur {of}",
   "peak": "Record",
   "matches": "Batailles",
-  "win-rate": "Taux de victoire",
+  "win-rate": "Taux de victoires",
   "updated": "Notation calculée joueur par joueur à partir de chaque effectif. Mise à jour chaque nuit, la dernière fois le {date}.",
   "unranked-matches": "Pas encore classé : {matches} des {min} batailles de tournoi en {mode} 7 contre 7 terminées, nécessaires au classement.",
   "unranked-inactive": "Non classé : la dernière bataille a eu lieu le {date}, et un joueur reste dans le classement tant que sa dernière bataille date de moins de {days} jours.",
