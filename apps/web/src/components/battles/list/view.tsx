@@ -23,6 +23,36 @@ import {
 } from "./catalog";
 
 /**
+ * The page the catalogue opens on: random battles of the newest update, by
+ * damage, which is what the client keeps as its defaults.
+ *
+ * Read here rather than at each caller so the page's metadata asks for exactly
+ * the URL the list asks for, which is what makes the two share one request per
+ * render (`services/sdk/loopback` caches on the call, not on the component).
+ * Null for a read that failed, never an empty page: the difference decides
+ * whether the address goes to the index.
+ */
+export async function loadBattlesOpening(
+  region: ServedRegion | null,
+  locale: string,
+): Promise<BattlesCatalogPayload | null> {
+  const opening = {
+    facets: "true" as const,
+    language: locale,
+    mode: BattleMode.Random,
+    version: LATEST_BATTLE_VERSION,
+  };
+  return buildSafe(
+    () =>
+      (region
+        ? unicum.region(region).battles.list(opening)
+        : unicum.battles(opening)
+      ).then((r) => r as unknown as BattlesCatalogPayload),
+    null,
+  );
+}
+
+/**
  * The battles section: every battle whose replay was archived, shared by
  * players running the mod or uploaded as a file here.
  *
@@ -50,22 +80,7 @@ export async function BattlesView({
   locale: string;
 }) {
   const { t } = await getTranslation("app/battles/page", locale);
-  // What the page opens on, which the client keeps as its defaults: random
-  // battles of the newest update, by damage.
-  const opening = {
-    facets: "true" as const,
-    language: locale,
-    mode: BattleMode.Random,
-    version: LATEST_BATTLE_VERSION,
-  };
-  const initial = await buildSafe(
-    () =>
-      (region
-        ? unicum.region(region).battles.list(opening)
-        : unicum.battles(opening)
-      ).then((r) => r as unknown as BattlesCatalogPayload),
-    null,
-  );
+  const initial = await loadBattlesOpening(region, locale);
 
   return (
     <div className="mx-auto w-full max-w-7xl">

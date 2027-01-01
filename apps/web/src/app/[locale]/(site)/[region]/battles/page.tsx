@@ -5,7 +5,7 @@ import ROUTES from "@/constants/routes";
 import { constructMetadata } from "@/lib/metadata";
 import { getTranslation } from "@/lib/translations.server";
 import { withDictionaries } from "@/components/dictionaries";
-import { BattlesView } from "@/components/battles/list/view";
+import { BattlesView, loadBattlesOpening } from "@/components/battles/list/view";
 
 // ISR like the other catalogue pages: the first page in the default order is
 // prerendered so a navigation serves HTML, and everything a reader changes
@@ -19,6 +19,18 @@ export async function battlesMetadata(
   locale: string,
 ): Promise<Metadata> {
   const { t } = await getTranslation("app/battles/page", locale);
+  // The catalogue is offered on every server, China included, because its
+  // players can fill it themselves: the upload form in the hero is the whole
+  // reason the section was opened there. An address that lists NOTHING is still
+  // thin content though, so it is kept out of the index until it holds a
+  // battle, the way an empty clan Videos tab is. Judged on the view the page
+  // serves rather than on what the realm holds anywhere, since that view is
+  // what a crawler is shown, and only when the read answered: withholding a
+  // full catalogue over a failed fetch is the worse of the two mistakes, and
+  // the slower one to undo. Same call the list makes, so it is deduped within
+  // this render.
+  const opening = await loadBattlesOpening(region, locale);
+  const noIndex = opening !== null && opening.total === 0;
   if (region === null) {
     return constructMetadata({
       locale,
@@ -27,6 +39,7 @@ export async function battlesMetadata(
       ogTitle: t("og-title"),
       ogSubtitle: t("og-subtitle-all"),
       canonical: ROUTES.BATTLES(null),
+      noIndex,
     });
   }
   const label = region.toUpperCase();
@@ -37,6 +50,7 @@ export async function battlesMetadata(
     ogTitle: t("og-title"),
     ogSubtitle: t("og-subtitle", { region: label }),
     canonical: ROUTES.BATTLES(region),
+    noIndex,
   });
 }
 
