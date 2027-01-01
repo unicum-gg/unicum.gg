@@ -78,6 +78,45 @@ export const EMPTY_TANK_OVERALL: TankRecordBlock = {
 };
 
 /**
+ * A vehicle's mode rows, keyed by mode, with the ones we cannot name dropped.
+ *
+ * Wargaming's token list is not ours to publish, so a mode it adds arrives as a
+ * row `tankBattleMode` answers null for. Dropped here rather than in each
+ * reader, so every reader drops the same rows.
+ */
+function rowsByMode(rows: TankModeRow[]): Map<TankBattleMode, TankModeRow> {
+  const byMode = new Map<TankBattleMode, TankModeRow>();
+  for (const row of rows) {
+    const mode = tankBattleMode(row.mode);
+    if (mode) byMode.set(mode, row);
+  }
+  return byMode;
+}
+
+/**
+ * The battles left to Random once the other parts of `all` are subtracted.
+ *
+ * Its own function because that subtraction is the whole of what decides
+ * whether a vehicle has a Random record, and two readers need the verdict while
+ * only one of them needs the record behind it: `deriveRandomBlock` goes on to
+ * subtract eighteen more counters, where the garage's mode list only has to
+ * know whether anything is left at all. Written twice, the list and the table
+ * it heads would eventually disagree about which modes a vehicle was played in.
+ */
+export function randomBattlesLeft(
+  all: TankRecordBlock,
+  byMode: Map<TankBattleMode, TankModeRow>,
+): number {
+  let taken = 0;
+  for (const mode of TANK_MODES_IN_OVERALL) {
+    taken += byMode.get(mode)?.battles ?? 0;
+  }
+  // A counter cannot go negative, so `Math.max` guards the identity above
+  // ceasing to hold upstream rather than an expected case.
+  return Math.max(0, all.battles - taken);
+}
+
+/**
  * Random Battles, worked out from the overall block and the two other parts of
  * it.
  *
@@ -104,6 +143,9 @@ export function deriveRandomBlock(
   overall: OverallRecordScores,
   byMode: Map<TankBattleMode, TankModeRow>,
 ): TankRecordBlock | null {
+  const battles = randomBattlesLeft(all, byMode);
+  if (battles <= 0) return null;
+
   const parts = TANK_MODES_IN_OVERALL.map((mode) => byMode.get(mode)).filter(
     (row): row is TankModeRow => row != null,
   );
@@ -116,8 +158,6 @@ export function deriveRandomBlock(
   const less = (base: number, pick: (row: TankModeRow) => number): number =>
     Math.max(0, base - taken(pick));
 
-  const battles = less(all.battles, (row) => row.battles);
-  if (battles <= 0) return null;
   const sharedByBoth = taken((row) => row.battles) > 0;
 
   return {
@@ -195,11 +235,7 @@ export function tankModeBlocks(
   overall: OverallRecordScores,
   rows: TankModeRow[],
 ): TankModeBlock[] {
-  const byMode = new Map<TankBattleMode, TankModeRow>();
-  for (const row of rows) {
-    const mode = tankBattleMode(row.mode);
-    if (mode) byMode.set(mode, row);
-  }
+  const byMode = rowsByMode(rows);
 
   const out: TankModeBlock[] = [];
   for (const mode of TANK_BATTLE_MODES) {
@@ -222,21 +258,34 @@ export function tankModeBlocks(
 }
 
 /**
- * Every mode's block for one vehicle, keyed by mode.
+ * One named mode's block for one vehicle, or null when it was never played in
+ * it.
  *
- * The same derivation as `tankModeBlocks`, as a lookup rather than a list, for
- * the garage table: it needs one named mode across every vehicle where the
- * vehicle record needs every mode on one vehicle.
+ * The same derivation as `tankModeBlocks`, for the garage table, which needs
+ * ONE mode across every vehicle where the vehicle record needs every mode on
+ * one vehicle. It replaced a map of EVERY mode's block per vehicle, and the
+ * difference is the whole reason this exists: a 611-vehicle garage derived
+ * around 6,700 blocks of some twenty counters each to read one of them.
  */
-export function tankModeBlockMap(
+export function tankModeBlockOf(
   all: TankRecordBlock,
   overall: OverallRecordScores,
   rows: TankModeRow[],
-): Map<TankBattleMode, TankRecordBlock> {
-  return new Map(
-    tankModeBlocks(all, overall, rows).map((block) => [block.mode, block.stats]),
-  );
+  mode: TankBattleMode,
+): TankRecordBlock | null {
+  const byMode = rowsByMode(rows);
+  if (mode === TankBattleMode.Random) {
+    return deriveRandomBlock(all, overall, byMode);
+  }
+  const row = byMode.get(mode);
+  return row ? tankModeBlockFromRow(row) : null;
 }
+
+/** What counting a garage's modes needs of a vehicle. */
+export type TankModeSubject = {
+  tank_id: number;
+  all: TankRecordBlock;
+};
 
 /**
  * A mode a player has a record in, and how much of one.
@@ -265,15 +314,25 @@ export type TankModeAvailability = {
  * for it.
  */
 export function availableTankModes(
-  /** Each vehicle's blocks, as `tankModeBlockMap` built them. Taken already
-   * derived rather than derived here, so the caller's mode filter and this
-   * count read one pass instead of two. */
-  blocksByTank: Map<number, Map<TankBattleMode, TankRecordBlock>>,
+  /** The vehicles to count, each with the overall block Random is derived
+   * from. */
+  tanks: Iterable<TankModeSubject>,
+  /** Their mode rows, as `groupModeRowsByTank` grouped them. */
+  rowsByTank: ReadonlyMap<number, TankModeRow[]>,
 ): TankModeAvailability[] {
   const counts = new Map<TankBattleMode, number>();
-  for (const blocks of blocksByTank.values()) {
-    for (const mode of blocks.keys()) {
-      counts.set(mode, (counts.get(mode) ?? 0) + 1);
+  const bump = (mode: TankBattleMode): void => {
+    counts.set(mode, (counts.get(mode) ?? 0) + 1);
+  };
+  for (const tank of tanks) {
+    const byMode = rowsByMode(rowsByTank.get(tank.tank_id) ?? []);
+    // Derived like everywhere else rather than stored, so a vehicle only ever
+    // taken into Clan battles grows no phantom Random row.
+    if (randomBattlesLeft(tank.all, byMode) > 0) bump(TankBattleMode.Random);
+    for (const mode of byMode.keys()) {
+      // Random has no row of its own and is counted above; a stored one could
+      // only ever be counted twice.
+      if (mode !== TankBattleMode.Random) bump(mode);
     }
   }
   return TANK_BATTLE_MODES.filter((mode) => (counts.get(mode) ?? 0) > 0).map(
