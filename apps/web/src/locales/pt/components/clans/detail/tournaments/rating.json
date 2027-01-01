@@ -1,0 +1,11 @@
+{
+  "title": "Classificação do torneio de {mode} 7v7",
+  "see-board": "Ver a classificação",
+  "rating": "Classificação",
+  "rank": "Posto",
+  "rank-of": "#{rank} de {of}",
+  "ranked-players": "Jogadores classificados",
+  "lineup": "Melhores {count} jogadores",
+  "updated": "A classificação do clã é a média dos seus {count} melhores jogadores classificados. Atualizado todas as noites, pela última vez em {date}.",
+  "unranked": "[{tag}] ainda não está classificado: {count} dos seus jogadores estão na classificação de {mode} 7v7, e um clã é classificado pelos seus {lineup} melhores jogadores."
+}

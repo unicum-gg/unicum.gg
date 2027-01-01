@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Medie peste {rated} din {size} jucători",
   "average-over-recent": "Medie peste {rated} din {size} jucători care au jucat în ultimele 30 de zile",
+  "forecast": "Pronostic",
+  "forecast-cell": "Șansa de a învinge o echipă medie din acest câmp, pe baza ratingului turneului. {rated} din {size} jucători au unul, iar restul sunt considerați nou-veniți.",
   "metric-over-last-30-days": "{metric} în ultimele 30 de zile",
   "n-confirmed": "{count} confirmați",
   "no-team-matches-the-current": "Nicio echipă nu corespunde filtrelor curente.",

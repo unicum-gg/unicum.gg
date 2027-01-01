@@ -1,0 +1,15 @@
+{
+  "heading": "Clanuri de <accent>turneu</accent>",
+  "intro": "Fiecare clan din {region} este clasat pe baza ratingului de turneu al celor mai buni {count} jucători ai săi, fiecare jucător fiind contabilizat pentru clanul pentru care a jucat cele mai multe meciuri 7v7 de {mode}.",
+  "board": "{count} clanuri clasate",
+  "empty": "Niciun clan nu are încă {count} jucători clasați.",
+  "unpublished": "Acest server nu are încă suficiente meciuri de turneu pentru a clasifica pe cineva în mod satisfăcător.",
+  "no-match": "Niciun clan din clasament nu corespunde acestor filtre.",
+  "rank": "#",
+  "clan": "Clan",
+  "rating": "Rating",
+  "rating-hint": "Ratingul mediu al celor mai buni {count} jucători clasați ai clanului.",
+  "lineup": "Cei mai buni {count}",
+  "players": "Jucători clasați",
+  "players-hint": "Fiecare jucător clasat este contabilizat pentru clan. Un clan necesită cel puțin {count}."
+}

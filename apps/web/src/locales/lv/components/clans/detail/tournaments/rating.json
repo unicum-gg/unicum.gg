@@ -1,0 +1,11 @@
+{
+  "title": "7 pret 7 {mode} turnīru vērtējums",
+  "see-board": "Skatīt līderu tabulu",
+  "rating": "Reitings",
+  "rank": "Rangs",
+  "rank-of": "#{rank} no {of}",
+  "ranked-players": "Ranga spēlētāji",
+  "lineup": "Labākie {count} spēlētāji",
+  "updated": "Klana vērtējums ir tā {count} labāko ranžēto spēlētāju vidējais vērtējums. Atjaunots katru nakti, pēdējo reizi {date}.",
+  "unranked": "[{tag}] vēl nav ranžēts: {count} tā spēlētāji ir 7 pret 7 {mode} tabulā, un klans tiek ranžēts pēc saviem labākajiem {lineup} spēlētājiem."
+}

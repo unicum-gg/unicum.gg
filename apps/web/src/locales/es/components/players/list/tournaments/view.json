@@ -1,0 +1,20 @@
+{
+  "heading": "<accent>Valoración</accent> del torneo",
+  "intro": "Cada batalla de torneo de {mode} 7 contra 7 de {region}, puntuada jugador por jugador a partir de las alineaciones. Un equipo es un nombre que escribió su capitán, por lo que la valoración sigue a los jugadores en su lugar: superar a un equipo fuerte tiene más valor que superar a uno débil.",
+  "ranked-rule": "Clasificado a partir de {matches} batallas, mientras la última tenga menos de {days} días. Actualizado cada noche.",
+  "board": "{count} jugadores clasificados",
+  "empty": "Nadie ha jugado la cantidad suficiente de batallas de torneo para estar clasificado todavía.",
+  "unpublished": "Este servidor todavía no tiene la cantidad suficiente de batallas de torneo para clasificar a cualquiera de forma normal.",
+  "no-match": "Ningún jugador de la clasificación coincide con estos filtros.",
+  "rank": "#",
+  "player": "Jugador",
+  "rating": "Clasificación",
+  "rating-hint": "Una estimación cautelosa de la habilidad del jugador: aumenta con las victorias contra equipos fuertes y cae lentamente por cada día sin una batalla.",
+  "reliability": "Fiabilidad",
+  "peak": "Máximo",
+  "peak-hint": "La valoración máxima que el jugador ha tenido desde que fue clasificado.",
+  "matches": "Partidas",
+  "win-rate": "Tasa de victorias",
+  "last-team": "Último equipo",
+  "last-match": "Última batalla"
+}

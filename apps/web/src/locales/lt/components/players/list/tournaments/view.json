@@ -1,0 +1,20 @@
+{
+  "heading": "Turnyro <accent>reitingas</accent>",
+  "intro": "Kiekvienas 7v7 {mode} turnyro mūšis {region} regione, žaidėjai įvertinami po vieną pagal sąrašus. Komanda yra vardas, kurį įvedė jos kapitonas, todėl reitingas seka žaidėjus: įveikti stiprią komandą verta daugiau nei įveikti silpną.",
+  "ranked-rule": "Reitingas sudarytas pagal {matches} mūšius, o paskutinis įvyko ne seniau nei prieš {days} dienas. Atnaujinta kas naktį.",
+  "board": "{count} reitinguojamų žaidėjų",
+  "empty": "Niekas dar nežaidė pakankamai turnyro mūšių, kad būtų reitinguojamas.",
+  "unpublished": "Šiame serveryje dar nėra pakankamai turnyro mūšių, kad būtų galima ką nors teisingai reitinguoti.",
+  "no-match": "Nė vienas lentelės žaidėjas neatitinka šių filtrų.",
+  "rank": "#",
+  "player": "Žaidėjas",
+  "rating": "Reitingas",
+  "rating-hint": "Atsargus žaidėjo įgūdžio įvertinimas: jis didėja laimint prieš stiprias komandas ir lėtai mažėja kiekvieną dieną be mūšio.",
+  "reliability": "Patikimumas",
+  "peak": "Maksimumas",
+  "peak-hint": "Aukščiausias reitingas, kurį žaidėjas turėjo nuo tada, kai buvo reitinguojamas.",
+  "matches": "Mūšiai",
+  "win-rate": "Pergalės rodiklis",
+  "last-team": "Paskutinė komanda",
+  "last-match": "Paskutinis mūšis"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Klasyfikacja graczy w turniejach World of Tanks, tryb {mode} ({region})",
+  "description": "Klasyfikacja turniejowa {name} {region}: każda bitwa turniejowa 7 na 7 w trybie {mode} jest oceniana osobno dla każdego gracza na podstawie składów, więc ocena gracza podąża za nim z drużyny do drużyny.",
+  "og-title": "Klasyfikacja turniejowa w trybie {mode}",
+  "og-subtitle": "Gracze {region} sklasyfikowani na podstawie bitew 7 na 7"
+}

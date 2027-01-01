@@ -1,4 +1,6 @@
 {
+  "forecast": "Dự đoán",
+  "forecast-hint": "Xác suất của mỗi bên trong giải đấu, dựa trên những người chơi trong cả hai đội hình",
   "group": "Nhóm {order}",
   "n-teams": "{count} đội",
   "pts": "Điểm",

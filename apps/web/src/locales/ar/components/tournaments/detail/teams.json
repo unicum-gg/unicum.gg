@@ -1,6 +1,8 @@
 {
   "average-over-rated": "المتوسط لأفضل {rated} من أصل {size} لاعبين",
   "average-over-recent": "المتوسط لأفضل {rated} من أصل {size} لاعبين لعبوا خلال آخر 30 يومًا",
+  "forecast": "التوقعات",
+  "forecast-cell": "فرصة تجاوز فريق متوسط في هذا الحقل، وفقًا لتقييم البطولة. من بين {size} من اللاعبين، لدى {rated} منهم تقييم، ويُحتسب الباقي كوافدين جدد.",
   "metric-over-last-30-days": "{metric} خلال آخر 30 يومًا",
   "n-confirmed": "تم تأكيد {count}",
   "no-team-matches-the-current": "لا يوجد فريق يطابق المرشحات الحالية.",

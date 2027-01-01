@@ -1,0 +1,11 @@
+{
+  "title": "7v7-es {mode}-verseny értékelése",
+  "see-board": "Ranglista megtekintése",
+  "rating": "Értékelés",
+  "rank": "Rang",
+  "rank-of": "#{rank} / {of}",
+  "ranked-players": "Rangsorolt játékosok",
+  "lineup": "A legjobb {count} játékos",
+  "updated": "A klán értékelése a legjobb {count} rangsorolt játékosának átlaga. Frissítve minden éjjel, legutóbb: {date}.",
+  "unranked": "[{tag}] még nincs rangsorolva: a játékosai közül {count} szerepel a 7v7-es {mode}-ranglistán, a klán pedig a legjobb {lineup} alapján van rangsorolva."
+}

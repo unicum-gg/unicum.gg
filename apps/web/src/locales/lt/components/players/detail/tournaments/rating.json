@@ -1,0 +1,14 @@
+{
+  "title": "7v7 {mode} turnyro reitingas",
+  "see-board": "Peržiūrėti lyderių lentelę",
+  "rating": "Reitingas",
+  "rank": "Vieta",
+  "rank-of": "#{rank} iš {of}",
+  "peak": "Maksimumas",
+  "matches": "Mūšiai",
+  "win-rate": "Pergalės rodiklis",
+  "updated": "Įvertinta pagal žaidėjus kiekviename sąrašų mūšyje. Atnaujinta kiekvieną naktį, paskutinį kartą {date}.",
+  "unranked-matches": "Dar nereitinguojamas: {matches} iš {min} įvykusių 7v7 {mode} turnyro mūšių, kurių reikia reitingui.",
+  "unranked-inactive": "Nereitinguojamas: paskutinis mūšis buvo {date}, o žaidėjas lieka lentelėje, kol nuo paskutinio mūšio nepraėjo {days} dienos.",
+  "unranked-pending": "Mūšių pakanka, kad žaidėjas būtų reitinguojamas. Lentelė atkuriama kiekvieną naktį, o šis žaidėjas joje bus nuo kito atnaujinimo."
+}

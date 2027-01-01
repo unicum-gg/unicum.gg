@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Pretraga klanova",
       "description": "Klanovi s mjestom za vas, rangirani prema tome koliko vam dobro odgovaraju"
+    },
+    "players-tournaments": {
+      "label": "Rejting na turniru",
+      "description": "Rejting vještine iz 7v7 turnira u režimu Ofenziva"
+    },
+    "clans-tournaments": {
+      "label": "Rejting na turniru",
+      "description": "Klanovi rangirani prema svojih sedam najboljih igrača na turniru"
     }
   }
 }

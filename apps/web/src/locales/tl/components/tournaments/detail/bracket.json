@@ -1,4 +1,6 @@
 {
+  "forecast": "Pagtataya",
+  "forecast-hint": "Ang pagkakataon ng bawat panig ayon sa rating ng torneo, batay sa mga manlalaro sa dalawang roster",
   "group": "Pangkat {order}",
   "n-teams": "{count} koponan",
   "pts": "Pts",

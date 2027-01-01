@@ -1,4 +1,6 @@
 {
+  "forecast": "Prognoze",
+  "forecast-hint": "Turnīra vērtējuma noteiktā iespēja katrai pusei, balstoties uz spēlētājiem abos sastāvos",
   "group": "Grupa {order}",
   "n-teams": "{count} komandas",
   "pts": "Pti",

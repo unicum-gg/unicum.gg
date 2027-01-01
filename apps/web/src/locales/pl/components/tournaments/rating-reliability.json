@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Niski",
+    "2": "Seniorska",
+    "3": "Wysoki"
+  },
+  "hint": "Niezawodność: {level}, na podstawie {matches} bitew. Poziom Seniorska obowiązuje od 30 bitew, a wysoki od 100."
+}

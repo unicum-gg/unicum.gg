@@ -1,0 +1,15 @@
+{
+  "heading": "Turnirski <accent>klanovi</accent>",
+  "intro": "Svaki klan u regiji {region} rangiran je prema turnirskoj ocjeni svojih {count} najboljih igrača, pri čemu se svaki igrač računa klanu za koji je odigrao najviše bitaka 7 na 7 načina {mode}.",
+  "board": "{count} rangiranih klanova",
+  "empty": "Nijedan klan još nema {count} rangiranih igrača.",
+  "unpublished": "Ovaj poslužitelj još nema dovoljno turnirskih bitaka za osrednje rangiranje bilo koga.",
+  "no-match": "Nijedan klan na ljestvici ne odgovara ovim filtrima.",
+  "rank": "#",
+  "clan": "Klan",
+  "rating": "Ocjena",
+  "rating-hint": "Prosječna ocjena {count} najboljih rangiranih igrača klana.",
+  "lineup": "Najboljih {count}",
+  "players": "Rangirani igrači",
+  "players-hint": "Svaki rangirani igrač uračunat je klanu. Klanu je potrebno najmanje {count} igrača."
+}

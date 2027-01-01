@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Bassa",
+    "2": "Medium",
+    "3": "Alta"
+  },
+  "hint": "Affidabilità: {level}, in base a {matches} partite. Diventa Medium a partire da 30 partite e Alta a partire da 100."
+}

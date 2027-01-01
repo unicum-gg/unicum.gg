@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks турнирски рејтинг кланова у режиму {mode} ({region})",
+  "description": "{name} пласман кланова у региону {region} из 7v7 турнира у режиму {mode}: сваки клан рангиран је на основу турнирског рејтинга својих sedam najbolje igrači.",
+  "og-title": "Турнирски рејтинг кланова у режиму {mode}",
+  "og-subtitle": "Кланови у региону {region}, рангирани на основу својих sedam najbolje igrači"
+}

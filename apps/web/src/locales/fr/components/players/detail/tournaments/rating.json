@@ -1,0 +1,14 @@
+{
+  "title": "Notation des tournois de {mode} en 7 contre 7",
+  "see-board": "Voir le classement",
+  "rating": "Cote",
+  "rank": "Rang",
+  "rank-of": "#{rank} sur {of}",
+  "peak": "Record",
+  "matches": "Batailles",
+  "win-rate": "Taux de victoire",
+  "updated": "Notation calculée joueur par joueur à partir de chaque effectif. Mise à jour chaque nuit, la dernière fois le {date}.",
+  "unranked-matches": "Pas encore classé : {matches} des {min} batailles de tournoi en {mode} 7 contre 7 terminées, nécessaires au classement.",
+  "unranked-inactive": "Non classé : la dernière bataille a eu lieu le {date}, et un joueur reste dans le classement tant que sa dernière bataille date de moins de {days} jours.",
+  "unranked-pending": "Assez de batailles pour être classé. Le classement est reconstruit chaque nuit et ajoute ce joueur lors de sa prochaine mise à jour."
+}

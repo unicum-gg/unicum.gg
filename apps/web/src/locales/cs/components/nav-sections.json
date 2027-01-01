@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Vyhledávač klanů",
       "description": "Klany s místem pro vás, hodnocené podle toho, jak dobře se hodí"
+    },
+    "players-tournaments": {
+      "label": "Turnajové hodnocení",
+      "description": "Hodnocení dovedností z turnajů Náporu 7v7"
+    },
+    "clans-tournaments": {
+      "label": "Turnajové hodnocení",
+      "description": "Klany hodnocené podle svých sedmi nejlepších hráčů turnajů"
     }
   }
 }

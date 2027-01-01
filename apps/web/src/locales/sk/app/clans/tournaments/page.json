@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks, turnajové hodnotenie klanov v režime {mode} ({region})",
+  "description": "Poradie klanov pre {name} v regióne {region} z turnajov 7v7 v režime {mode}: každý klan je zoradený podľa turnajového hodnotenia svojich siedmich najlepších hráčov.",
+  "og-title": "Turnajové hodnotenie klanov v režime {mode}",
+  "og-subtitle": "Klany v regióne {region} zoradené podľa svojich siedmich najlepších hráčov"
+}

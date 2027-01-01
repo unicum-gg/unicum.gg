@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Klanu meklētājs",
       "description": "Klani, kuros ir vieta tev, ranžēti pēc tā, cik labi tie atbilst"
+    },
+    "players-tournaments": {
+      "label": "Turnīru vērtējums",
+      "description": "Prasmju vērtējums no 7 pret 7 Uzbrukuma turnīriem"
+    },
+    "clans-tournaments": {
+      "label": "Turnīru vērtējums",
+      "description": "Klani ranžēti pēc saviem septiņiem labākajiem turnīru spēlētājiem"
     }
   }
 }

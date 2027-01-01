@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Căutare clan",
       "description": "Clanuri cu loc pentru tine, clasate în funcție de cât de bine se potrivesc"
+    },
+    "players-tournaments": {
+      "label": "Rating la turnee",
+      "description": "Rating de abilitate din turneele 7v7 de Violență"
+    },
+    "clans-tournaments": {
+      "label": "Rating la turnee",
+      "description": "Clanuri clasate pe baza celor mai buni șapte jucători ai lor la turnee"
     }
   }
 }

@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Zema",
+    "2": "Vidējā",
+    "3": "Augsta"
+  },
+  "hint": "Uzticamība: {level}, balstīta uz {matches} mačiem. Tā kļūst vidēja pēc 30 mačiem un augsta pēc 100."
+}

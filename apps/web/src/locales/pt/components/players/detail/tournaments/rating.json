@@ -1,0 +1,14 @@
+{
+  "title": "Classificação do torneio de {mode} 7v7",
+  "see-board": "Ver a classificação",
+  "rating": "Classificação",
+  "rank": "Posto",
+  "rank-of": "#{rank} de {of}",
+  "peak": "Pico",
+  "matches": "Batalhas",
+  "win-rate": "Taxa de vitórias",
+  "updated": "Pontuado jogador a jogador a partir de cada batalha nos elencos. Atualizado todas as noites, pela última vez em {date}.",
+  "unranked-matches": "Ainda não classificado: {matches} das {min} batalhas de torneio de {mode} 7v7 decididas necessárias para uma classificação.",
+  "unranked-inactive": "Não classificado: a última batalha foi em {date}, e um jogador permanece na classificação enquanto a sua última batalha tiver menos de {days} dias.",
+  "unranked-pending": "Batalhas suficientes para ser classificado. A classificação é reconstruída todas as noites e lista este jogador na próxima atualização."
+}

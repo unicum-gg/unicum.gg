@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Bajo",
+    "2": "Medio",
+    "3": "Alto"
+  },
+  "hint": "Fiabilidad: {level}, a partir de {matches} batallas. El nivel se vuelve medio a partir de 30 batallas y alto a partir de 100."
+}

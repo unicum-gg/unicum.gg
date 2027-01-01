@@ -1,0 +1,11 @@
+{
+  "title": "Turneringsbetyg för 7 mot 7 {mode}",
+  "see-board": "Se topplistan",
+  "rating": "Rankning",
+  "rank": "Placering",
+  "rank-of": "#{rank} av {of}",
+  "ranked-players": "Rankade spelare",
+  "lineup": "Bästa {count} spelare",
+  "updated": "Klanens betyg är genomsnittet av dess {count} bästa rankade spelare. Uppdaterad varje natt, senast {date}.",
+  "unranked": "[{tag}] är inte rankad ännu: {count} av klanens spelare finns på topplistan för 7 mot 7 {mode}, och en klan rankas efter sin bästa {lineup}."
+}

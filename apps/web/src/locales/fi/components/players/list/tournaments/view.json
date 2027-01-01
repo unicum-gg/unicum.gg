@@ -1,0 +1,20 @@
+{
+  "heading": "Turnauksen <accent>arvosana</accent>",
+  "intro": "Jokainen {region}-alueen 7v7 {mode}-turnauksen taistelu pisteytetään pelaajakohtaisesti kokoonpanojen perusteella. Joukkue on nimi, jonka sen kapteeni kirjoitti, joten arvosana seuraa pelaajia sijaan. Vahvan joukkueen päihittämisestä saa enemmän arvoa kuin heikon joukkueen päihittämisestä.",
+  "ranked-rule": "Rankattu {matches} taistelun perusteella, kun viimeisestä taistelusta on alle {days} päivää. Päivitetty joka yö.",
+  "board": "{count} rankattua pelaajaa",
+  "empty": "Ei kukaan ole vielä pelannut riittävästi turnauksen taisteluita ollakseen rankattu.",
+  "unpublished": "Tällä palvelimella ei ole vielä pelattu riittävästi turnauksen taisteluita, jotta ketään voitaisiin rankata tyydyttävästi.",
+  "no-match": "Yksikään tulostaulukon pelaaja ei vastaa näitä suodattimia.",
+  "rank": "#",
+  "player": "Pelaaja",
+  "rating": "Luokitus",
+  "rating-hint": "Varovainen arvio pelaajan taidosta: se nousee vahvoja joukkueita vastaan saatujen voittojen myötä ja laskee hitaasti jokaisena päivänä ilman taistelua.",
+  "reliability": "Luotettavuus",
+  "peak": "Huippu",
+  "peak-hint": "Korkein arvosana, joka on ollut pelaajan hallussa sen jälkeen, kun hänet rankattiin.",
+  "matches": "Ottelut",
+  "win-rate": "Voittoaste",
+  "last-team": "Viimeisin joukkue",
+  "last-match": "Viimeisin taistelu"
+}

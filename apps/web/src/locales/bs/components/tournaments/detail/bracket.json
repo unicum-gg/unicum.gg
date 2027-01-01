@@ -1,4 +1,6 @@
 {
+  "forecast": "Prognoza",
+  "forecast-hint": "Šansa svake strane prema rejtingu turnira, na osnovu igrača iz oba sastava",
   "group": "Grupa {order}",
   "n-teams": "{count} timova",
   "pts": "Bodovi",

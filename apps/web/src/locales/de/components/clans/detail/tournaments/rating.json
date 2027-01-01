@@ -1,0 +1,11 @@
+{
+  "title": "7v7-{mode}-Turnierwertung",
+  "see-board": "Rangliste anzeigen",
+  "rating": "Wertung",
+  "rank": "Rang",
+  "rank-of": "#{rank} von {of}",
+  "ranked-players": "Ranglistenspieler",
+  "lineup": "Beste {count} Spieler",
+  "updated": "Die Wertung des Clans ist der Durchschnitt seiner {count} besten gewerteten Spieler. Aktualisiert jede Nacht, zuletzt am {date}.",
+  "unranked": "[{tag}] ist noch nicht gewertet: {count} seiner Spieler stehen in der 7v7-{mode}-Rangliste, und ein Clan wird nach seiner besten Aufstellung von {lineup} gewertet."
+}

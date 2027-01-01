@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Vidurkis pagal {rated} iš {size} žaidėjų",
   "average-over-recent": "Vidurkis pagal {rated} iš {size} žaidėjų, žaidusių per pastarąsias 30 dienų",
+  "forecast": "Prognozė",
+  "forecast-cell": "Tikimybė įveikti vidutinę šio lauko komandą, nustatyta pagal turnyro reitingą. Reitingą turi {rated} iš {size} žaidėjų, likusi dalis laikomi naujokais.",
   "metric-over-last-30-days": "{metric} per pastarąsias 30 dienų",
   "n-confirmed": "Patvirtinta: {count}",
   "no-team-matches-the-current": "Nė viena komanda neatitinka dabartinių filtrų.",

@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Gemiddeld over {rated} van {size} spelers",
   "average-over-recent": "Gemiddeld over de {rated} van {size} spelers die in de afgelopen 30 dagen hebben gespeeld",
+  "forecast": "Voorspelling",
+  "forecast-cell": "Kans om een gemiddeld team in dit veld te verslaan, volgens de toernooibeoordeling. {rated} van de {size} spelers hebben er een, de rest telt als nieuwkomers.",
   "metric-over-last-30-days": "{metric} over de afgelopen 30 dagen",
   "n-confirmed": "{count} bevestigd",
   "no-team-matches-the-current": "Geen enkel team voldoet aan de huidige filters.",

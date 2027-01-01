@@ -1,0 +1,11 @@
+{
+  "title": "Rating sa torneo ng {mode} na 7v7",
+  "see-board": "Tingnan ang leaderboard",
+  "rating": "Marka",
+  "rank": "Ranggo",
+  "rank-of": "#{rank} sa {of}",
+  "ranked-players": "Mga manlalaro ayon sa ranggo",
+  "lineup": "Pinakamahusay na {count} manlalaro",
+  "updated": "Ang rating ng klano ay average ng {count} nitong pinakamahusay na manlalaro ayon sa ranggo. Na-update gabi-gabi, huling na-update noong {date}.",
+  "unranked": "Hindi pa niranggo ang [{tag}]: {count} sa mga manlalaro nito ay nasa talahanayan ng ranggo ng 7v7 {mode}, at ang klano ay niranggo batay sa pinakamahusay nitong {lineup}."
+}

@@ -1,0 +1,15 @@
+{
+  "heading": "Các <accent>Clan giải đấu</accent>",
+  "intro": "Mỗi Clan trong {region} được xếp hạng dựa trên chỉ số đánh giá giải đấu của {count} người chơi tốt nhất, mỗi người chơi được tính cho Clan mà họ đã chơi nhiều trận đấu {mode} 7v7 nhất.",
+  "board": "{count} Clan được xếp hạng",
+  "empty": "Chưa có Clan nào có {count} người chơi được xếp hạng.",
+  "unpublished": "Máy chủ này chưa có đủ trận đấu giải đấu để xếp hạng công bằng cho bất kỳ ai.",
+  "no-match": "Không có Clan nào trên bảng xếp hạng phù hợp với các bộ lọc này.",
+  "rank": "#",
+  "clan": "Clan",
+  "rating": "Chỉ số đánh giá",
+  "rating-hint": "Chỉ số đánh giá trung bình của {count} người chơi được xếp hạng tốt nhất trong Clan.",
+  "lineup": "Tốt nhất {count}",
+  "players": "Người chơi xếp hạng",
+  "players-hint": "Mỗi người chơi được xếp hạng đều được tính cho Clan. Một Clan cần ít nhất {count} người chơi."
+}

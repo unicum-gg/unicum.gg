@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Niedrig",
+    "2": "Senior",
+    "3": "Hoch"
+  },
+  "hint": "Zuverlässigkeit: {level}, basierend auf {matches} Gefechten. Sie wechselt ab 30 Gefechten auf Senior und ab 100 auf Hoch."
+}

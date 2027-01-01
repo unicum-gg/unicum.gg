@@ -1,0 +1,6 @@
+{
+  "title": "Ocjena klanova na turnirima načina {mode} u igri World of Tanks ({region})",
+  "description": "Poredak klanova {name} za regiju {region} na turnirima načina {mode} 7 na 7: svaki je klan rangiran prema turnirskoj ocjeni svojih sedam najboljih igrača.",
+  "og-title": "Ocjena klanova na turnirima načina {mode}",
+  "og-subtitle": "Klanovi iz regije {region} rangirani prema svojih sedam najboljih igrača"
+}

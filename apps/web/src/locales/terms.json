@@ -1101,7 +1101,16 @@
     "cover": "الغلاف",
     "measured": "المقاس",
     "viewers": "المشاهدون",
-    "loadout": "التجهيزات"
+    "loadout": "التجهيزات",
+    "Forecast": "التوقعات",
+    "Matches": "المباريات",
+    "Medium": "متوسط",
+    "Peak": "الذروة",
+    "See the board": "عرض لوحة المتصدرين",
+    "anybody": "أي شخص",
+    "scored": "أحرز",
+    "seven": "سبعة",
+    "turns": "دورات"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2206,7 +2215,16 @@
     "cover": "пакрыццё",
     "measured": "вымераны",
     "viewers": "гледачы",
-    "loadout": "камплектацыя"
+    "loadout": "камплектацыя",
+    "Forecast": "Прагноз",
+    "Matches": "Матчы",
+    "Medium": "Сярэдні",
+    "Peak": "Пік",
+    "See the board": "Глядзець табліцу",
+    "anybody": "любы",
+    "scored": "набраў",
+    "seven": "сем",
+    "turns": "ходы"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3533,7 +3551,15 @@
     "cover": "покритие",
     "measured": "измерени",
     "viewers": "зрители",
-    "loadout": "конфигурация"
+    "loadout": "конфигурация",
+    "Forecast": "Прогноза",
+    "Matches": "Мачове",
+    "Peak": "Пик",
+    "See the board": "Виж класацията",
+    "anybody": "всеки",
+    "scored": "отбелязани",
+    "seven": "седем",
+    "turns": "ходове"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4646,7 +4672,16 @@
     "cover": "naslovna slika",
     "measured": "izmjereno",
     "viewers": "gledaoci",
-    "loadout": "postava"
+    "loadout": "postava",
+    "Forecast": "Prognoza",
+    "Matches": "Mečevi",
+    "Medium": "Srednji",
+    "Peak": "Maksimum",
+    "See the board": "Pogledaj tabelu",
+    "anybody": "bilo ko",
+    "scored": "bodovani",
+    "seven": "sedam",
+    "turns": "potezi"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -5985,7 +6020,15 @@
     "cover": "pokrytí",
     "measured": "měřeno",
     "viewers": "diváci",
-    "loadout": "výbava"
+    "loadout": "výbava",
+    "Forecast": "Předpověď",
+    "Matches": "Zápasy",
+    "Peak": "Maximum",
+    "See the board": "Zobrazit žebříček",
+    "anybody": "kdokoli",
+    "scored": "bodovalo",
+    "seven": "sedm",
+    "turns": "kola"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7330,7 +7373,15 @@
     "cover": "dækning",
     "measured": "målt",
     "viewers": "seere",
-    "loadout": "udstyr"
+    "loadout": "udstyr",
+    "Forecast": "Forudsigelse",
+    "Matches": "Kampe",
+    "Peak": "Topplacering",
+    "See the board": "Se ranglisten",
+    "anybody": "hvem som helst",
+    "scored": "scorede",
+    "seven": "syv",
+    "turns": "omgange"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8668,7 +8719,15 @@
     "cover": "Abdeckung",
     "measured": "gemessen",
     "viewers": "Zuschauer",
-    "loadout": "Ausstattung"
+    "loadout": "Ausstattung",
+    "Forecast": "Prognose",
+    "Matches": "Übereinstimmungen",
+    "Peak": "Bestwert",
+    "See the board": "Rangliste ansehen",
+    "anybody": "jeder",
+    "scored": "erzielt",
+    "seven": "sieben",
+    "turns": "Runden"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -10012,7 +10071,15 @@
     "cover": "κάλυψη",
     "measured": "μετρημένοι",
     "viewers": "θεατές",
-    "loadout": "διαμόρφωση"
+    "loadout": "διαμόρφωση",
+    "Forecast": "Πρόβλεψη",
+    "Matches": "Αγώνες",
+    "Peak": "Μέγιστο",
+    "See the board": "Δείτε την κατάταξη",
+    "anybody": "οποιοσδήποτε",
+    "scored": "βαθμολογήθηκε",
+    "seven": "επτά",
+    "turns": "γύροι"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11337,7 +11404,15 @@
     "cover": "cobertura",
     "measured": "medido",
     "viewers": "espectadores",
-    "loadout": "equipamiento"
+    "loadout": "equipamiento",
+    "Forecast": "Pronóstico",
+    "Matches": "Partidas",
+    "Peak": "Máximo",
+    "See the board": "Ver la clasificación",
+    "anybody": "cualquiera",
+    "scored": "puntuó",
+    "seven": "siete",
+    "turns": "turnos"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12686,7 +12761,15 @@
     "cover": "kattavuus",
     "measured": "mitattu",
     "viewers": "katsojat",
-    "loadout": "varustus"
+    "loadout": "varustus",
+    "Forecast": "Ennuste",
+    "Matches": "Ottelut",
+    "Peak": "Huippu",
+    "See the board": "Katso tulostaulukkoa",
+    "anybody": "kuka tahansa",
+    "scored": "pisteytetty",
+    "seven": "seitsemän",
+    "turns": "vuorot"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -14013,7 +14096,15 @@
     "cover": "couverture",
     "measured": "mesuré",
     "viewers": "spectateurs",
-    "loadout": "configuration"
+    "loadout": "configuration",
+    "Forecast": "Pronostic",
+    "Matches": "Correspondances",
+    "Peak": "Record",
+    "See the board": "Voir le classement",
+    "anybody": "n'importe qui",
+    "scored": "a marqué",
+    "seven": "sept",
+    "turns": "tours"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15119,7 +15210,16 @@
     "cover": "कवरेज",
     "measured": "मापे गए",
     "viewers": "दर्शक",
-    "loadout": "लोडआउट"
+    "loadout": "लोडआउट",
+    "Forecast": "पूर्वानुमान",
+    "Matches": "मैच",
+    "Medium": "मध्यम",
+    "Peak": "उच्चतम",
+    "See the board": "लीडरबोर्ड देखें",
+    "anybody": "कोई भी",
+    "scored": "स्कोर किया",
+    "seven": "सात",
+    "turns": "बार"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16461,7 +16561,15 @@
     "cover": "pokrivenost",
     "measured": "mjereno",
     "viewers": "gledatelji",
-    "loadout": "konfiguracija"
+    "loadout": "konfiguracija",
+    "Forecast": "Prognoza",
+    "Matches": "Mečevi",
+    "Peak": "Rekord",
+    "See the board": "Pogledaj ljestvicu",
+    "anybody": "bilo tko",
+    "scored": "postigao",
+    "seven": "sedam",
+    "turns": "krugovi"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17805,7 +17913,15 @@
     "cover": "fedezet",
     "measured": "mért",
     "viewers": "nézők",
-    "loadout": "felszerelés"
+    "loadout": "felszerelés",
+    "Forecast": "Előrejelzés",
+    "Matches": "Mérkőzések",
+    "Peak": "Csúcs",
+    "See the board": "Ranglista megtekintése",
+    "anybody": "bárki",
+    "scored": "pontot szerzett",
+    "seven": "hét",
+    "turns": "körök"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19145,7 +19261,15 @@
     "cover": "copertura",
     "measured": "misurati",
     "viewers": "spettatori",
-    "loadout": "equipaggiamento"
+    "loadout": "equipaggiamento",
+    "Forecast": "Pronostico",
+    "Matches": "Partite",
+    "Peak": "Picco",
+    "See the board": "Vedi la classifica",
+    "anybody": "chiunque",
+    "scored": "segnato",
+    "seven": "sette",
+    "turns": "turni"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20492,7 +20616,15 @@
     "cover": "カバー",
     "measured": "計測済み",
     "viewers": "視聴者",
-    "loadout": "装備"
+    "loadout": "装備",
+    "Forecast": "予測",
+    "Matches": "試合",
+    "Peak": "最高値",
+    "See the board": "ランキングを見る",
+    "anybody": "誰でも",
+    "scored": "獲得",
+    "seven": "7",
+    "turns": "ターン"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21598,7 +21730,16 @@
     "cover": "қамту",
     "measured": "өлшенген",
     "viewers": "көрермендер",
-    "loadout": "жабдықтама"
+    "loadout": "жабдықтама",
+    "Forecast": "Болжам",
+    "Matches": "Матчтар",
+    "Medium": "Орташа",
+    "Peak": "Шарықтау шегі",
+    "See the board": "Көшбасшылар кестесін көру",
+    "anybody": "кез келгені",
+    "scored": "ұпай жинаған",
+    "seven": "жеті",
+    "turns": "кезеңдер"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -22949,7 +23090,15 @@
     "cover": "커버",
     "measured": "측정값",
     "viewers": "시청자",
-    "loadout": "장비 구성"
+    "loadout": "장비 구성",
+    "Forecast": "예측",
+    "Matches": "경기",
+    "Peak": "최고 기록",
+    "See the board": "순위표 보기",
+    "anybody": "누구나",
+    "scored": "득점",
+    "seven": "7",
+    "turns": "턴"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24296,7 +24445,15 @@
     "cover": "viršelis",
     "measured": "išmatuota",
     "viewers": "žiūrovai",
-    "loadout": "komplektacija"
+    "loadout": "komplektacija",
+    "Forecast": "Prognozė",
+    "Matches": "Mūšiai",
+    "Peak": "Maksimumas",
+    "See the board": "Peržiūrėti lyderių lentelę",
+    "anybody": "bet kas",
+    "scored": "įvertinta",
+    "seven": "septyni",
+    "turns": "posūkiai"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25630,7 +25787,15 @@
     "cover": "segums",
     "measured": "mērīts",
     "viewers": "skatītāji",
-    "loadout": "komplektācija"
+    "loadout": "komplektācija",
+    "Forecast": "Prognoze",
+    "Matches": "Mači",
+    "Peak": "Maksimums",
+    "See the board": "Skatīt līderu tabulu",
+    "anybody": "jebkurš",
+    "scored": "ieguva punktus",
+    "seven": "septiņi",
+    "turns": "gājieni"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -26979,7 +27144,15 @@
     "cover": "banner",
     "measured": "gemeten",
     "viewers": "kijkers",
-    "loadout": "uitrusting"
+    "loadout": "uitrusting",
+    "Forecast": "Voorspelling",
+    "Matches": "Wedstrijden",
+    "Peak": "Piek",
+    "See the board": "Bekijk het klassement",
+    "anybody": "iedereen",
+    "scored": "gescoord",
+    "seven": "zeven",
+    "turns": "beurten"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28319,7 +28492,15 @@
     "cover": "dekning",
     "measured": "målt",
     "viewers": "seere",
-    "loadout": "oppsett"
+    "loadout": "oppsett",
+    "Forecast": "Prognose",
+    "Matches": "Likheter",
+    "Peak": "Topp",
+    "See the board": "Se resultattavlen",
+    "anybody": "hvem som helst",
+    "scored": "scoret",
+    "seven": "sju",
+    "turns": "omganger"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29656,7 +29837,15 @@
     "cover": "okładka",
     "measured": "zmierzony",
     "viewers": "widzowie",
-    "loadout": "wyposażenie"
+    "loadout": "wyposażenie",
+    "Forecast": "Prognoza",
+    "Matches": "Mecze",
+    "Peak": "Szczyt",
+    "See the board": "Zobacz ranking",
+    "anybody": "ktokolwiek",
+    "scored": "zdobytych",
+    "seven": "siedem",
+    "turns": "tury"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -30986,7 +31175,15 @@
     "cover": "cobertura",
     "measured": "medido",
     "viewers": "espectadores",
-    "loadout": "configuração"
+    "loadout": "configuração",
+    "Forecast": "Previsão",
+    "Matches": "Partidas",
+    "Peak": "Pico",
+    "See the board": "Ver a classificação",
+    "anybody": "qualquer um",
+    "scored": "pontuados",
+    "seven": "sete",
+    "turns": "turnos"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32317,7 +32514,15 @@
     "cover": "acoperire",
     "measured": "măsurat",
     "viewers": "spectatori",
-    "loadout": "echipare"
+    "loadout": "echipare",
+    "Forecast": "Pronostic",
+    "Matches": "Meciuri",
+    "Peak": "Maxim",
+    "See the board": "Vezi clasamentul",
+    "anybody": "oricine",
+    "scored": "a obținut",
+    "seven": "șapte",
+    "turns": "runde"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33636,7 +33841,15 @@
     "cover": "обложка",
     "measured": "измерено",
     "viewers": "зрители",
-    "loadout": "комплектация"
+    "loadout": "комплектация",
+    "Forecast": "Прогноз",
+    "Matches": "Матчи",
+    "Peak": "Пик",
+    "See the board": "Смотреть таблицу",
+    "anybody": "любой",
+    "scored": "набрал",
+    "seven": "семь",
+    "turns": "ходы"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34745,7 +34958,16 @@
     "cover": "naslovna slika",
     "measured": "izmerjeno",
     "viewers": "gledalci",
-    "loadout": "postavitev"
+    "loadout": "postavitev",
+    "Forecast": "Napoved",
+    "Matches": "Tekme",
+    "Medium": "Srednji",
+    "Peak": "Rekord",
+    "See the board": "Oglejte si lestvico",
+    "anybody": "kdorkoli",
+    "scored": "dosegel",
+    "seven": "sedem",
+    "turns": "obrati"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -36089,7 +36311,15 @@
     "cover": "naslovna slika",
     "measured": "izmereno",
     "viewers": "gledaoci",
-    "loadout": "konfiguracija"
+    "loadout": "konfiguracija",
+    "Forecast": "Prognoza",
+    "Matches": "Mečevi",
+    "Peak": "Maksimum",
+    "See the board": "Pogledaj rang-listu",
+    "anybody": "bilo ko",
+    "scored": "bodovano",
+    "seven": "sedam",
+    "turns": "runde"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37439,7 +37669,15 @@
     "cover": "täckning",
     "measured": "mätt",
     "viewers": "tittare",
-    "loadout": "utrustning"
+    "loadout": "utrustning",
+    "Forecast": "Prognos",
+    "Matches": "Matchningar",
+    "Peak": "Topp",
+    "See the board": "Se topplistan",
+    "anybody": "vem som helst",
+    "scored": "poängsatta",
+    "seven": "sju",
+    "turns": "turer"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -38784,7 +39022,15 @@
     "cover": "ภาพปก",
     "measured": "วัดผลแล้ว",
     "viewers": "ผู้ชม",
-    "loadout": "ชุดอุปกรณ์"
+    "loadout": "ชุดอุปกรณ์",
+    "Forecast": "การคาดการณ์",
+    "Matches": "แมตช์",
+    "Peak": "สูงสุด",
+    "See the board": "ดูตารางอันดับ",
+    "anybody": "ใครก็ได้",
+    "scored": "ทำคะแนน",
+    "seven": "เจ็ด",
+    "turns": "เทิร์น"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -39891,7 +40137,16 @@
     "cover": "saklaw",
     "measured": "nasukat",
     "viewers": "manonood",
-    "loadout": "kagamitan"
+    "loadout": "kagamitan",
+    "Forecast": "Pagtataya",
+    "Matches": "Mga laban",
+    "Medium": "Katamtaman",
+    "Peak": "Pinakamataas",
+    "See the board": "Tingnan ang leaderboard",
+    "anybody": "sinuman",
+    "scored": "nakapuntos",
+    "seven": "pito",
+    "turns": "mga pagliko"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41233,7 +41488,15 @@
     "cover": "kapak",
     "measured": "ölçülen",
     "viewers": "izleyiciler",
-    "loadout": "Donanım"
+    "loadout": "Donanım",
+    "Forecast": "Tahmin",
+    "Matches": "Maçlar",
+    "Peak": "Zirve",
+    "See the board": "Sıralamayı gör",
+    "anybody": "herhangi biri",
+    "scored": "puan aldı",
+    "seven": "yedi",
+    "turns": "turlar"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42567,7 +42830,15 @@
     "cover": "покриття",
     "measured": "виміряно",
     "viewers": "глядачі",
-    "loadout": "комплектація"
+    "loadout": "комплектація",
+    "Forecast": "Прогноз",
+    "Matches": "Матчі",
+    "Peak": "Пік",
+    "See the board": "Переглянути таблицю",
+    "anybody": "будь-хто",
+    "scored": "набрав",
+    "seven": "сім",
+    "turns": "ходи"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -43890,7 +44161,15 @@
     "cover": "phủ sóng",
     "measured": "được đo lường",
     "viewers": "người xem",
-    "loadout": "trang bị"
+    "loadout": "trang bị",
+    "Forecast": "Dự đoán",
+    "Matches": "Trận đấu",
+    "Peak": "Cao nhất",
+    "See the board": "Xem bảng xếp hạng",
+    "anybody": "bất kỳ ai",
+    "scored": "đã ghi điểm",
+    "seven": "bảy",
+    "turns": "lượt"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45235,6 +45514,14 @@
     "cover": "覆盖",
     "measured": "实测",
     "viewers": "观众",
-    "loadout": "配置"
+    "loadout": "配置",
+    "Forecast": "预测",
+    "Matches": "比赛",
+    "Peak": "峰值",
+    "See the board": "查看排行榜",
+    "anybody": "任何人",
+    "scored": "得分",
+    "seven": "七",
+    "turns": "回合"
   }
 }

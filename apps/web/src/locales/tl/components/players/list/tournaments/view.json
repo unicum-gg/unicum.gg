@@ -1,0 +1,20 @@
+{
+  "heading": "<accent>Sukatin ng rating</accent> sa torneo",
+  "intro": "Bawat 7v7 na laban sa torneo ng {mode} sa {region}, na may score para sa bawat manlalaro batay sa mga roster. Ang koponan ay pangalang itinaip ng kapitan nito, kaya ang rating ay sumusunod sa mga manlalaro sa halip: mas maraming halaga ang pagtalo sa isang malakas na koponan kaysa sa pagtalo sa isang mahinang koponan.",
+  "ranked-rule": "Niranggo batay sa {matches} mga laban, habang ang pinakahuli ay wala pang {days} mga araw. Ina-update gabi-gabi.",
+  "board": "{count} mga manlalarong ranked",
+  "empty": "Wala pang sinumang nakapaglaro ng sapat na mga laban sa torneo para ma-ranggo.",
+  "unpublished": "Wala pang sapat na mga laban sa torneo ang server na ito para patas na ma-ranggo ang sinuman.",
+  "no-match": "Walang manlalaro sa talahanayan ng ranggo ang tumutugma sa mga filter na ito.",
+  "rank": "Ranggo",
+  "player": "Manlalaro",
+  "rating": "Rating",
+  "rating-hint": "Isang maingat na pagtatantiya sa husay ng manlalaro: tumataas ito kapag nananalo laban sa malalakas na koponan, at dahan-dahang bumababa sa bawat araw na walang laban.",
+  "reliability": "Pagiging maaasahan",
+  "peak": "Pinakamataas",
+  "peak-hint": "Ang pinakamataas na rating na taglay ng manlalaro mula nang ma-ranggo.",
+  "matches": "Mga laban",
+  "win-rate": "Antas ng panalo",
+  "last-team": "Huling koponan",
+  "last-match": "Huling laban"
+}

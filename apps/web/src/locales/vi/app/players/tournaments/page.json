@@ -1,0 +1,6 @@
+{
+  "title": "Chỉ số đánh giá giải đấu {mode} của World of Tanks ({region})",
+  "description": "Chỉ số đánh giá giải đấu {name} {region}: mọi trận đấu giải đấu {mode} 7v7 đều được chấm điểm theo từng người chơi từ đội hình, vì vậy chỉ số đánh giá của người chơi theo họ từ đội này sang đội khác.",
+  "og-title": "Chỉ số đánh giá giải đấu {mode}",
+  "og-subtitle": "Người chơi {region} được xếp hạng từ các trận đấu 7v7"
+}

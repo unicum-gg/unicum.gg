@@ -1,4 +1,6 @@
 {
+  "forecast": "Prognos",
+  "forecast-hint": "Turneringsbetygets chans för varje sida, baserat på spelarna i båda laguppställningarna",
   "group": "Grupp {order}",
   "n-teams": "{count} lag",
   "pts": "Pts",

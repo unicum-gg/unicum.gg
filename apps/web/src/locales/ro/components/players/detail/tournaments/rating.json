@@ -1,0 +1,14 @@
+{
+  "title": "Ratingul la turneele 7v7 de {mode}",
+  "see-board": "Vezi clasamentul",
+  "rating": "Rating",
+  "rank": "Poziție",
+  "rank-of": "#{rank} din {of}",
+  "peak": "Maxim",
+  "matches": "Meciuri",
+  "win-rate": "Rată de victorii",
+  "updated": "Evaluat jucător cu jucător din fiecare meci din loturi. Actualizat în fiecare noapte, ultima dată pe {date}.",
+  "unranked-matches": "Nu este clasat încă: {matches} dintre cele {min} meciuri de turneu 7v7 de {mode} finalizate necesare pentru un clasament.",
+  "unranked-inactive": "Nu este clasat: ultimul meci a avut loc pe {date}, iar un jucător rămâne în clasament cât timp ultimul său meci are mai puțin de {days} zile.",
+  "unranked-pending": "Are suficiente meciuri pentru a fi clasat. Clasamentul este reconstruit în fiecare noapte și va include acest jucător la următoarea actualizare."
+}

@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Recherche de clans",
       "description": "Clans ayant une place pour vous, classés selon leur compatibilité"
+    },
+    "players-tournaments": {
+      "label": "Notation des tournois",
+      "description": "Notation de compétence des tournois Offensive en 7 contre 7"
+    },
+    "clans-tournaments": {
+      "label": "Notation des tournois",
+      "description": "Clans classés selon leurs sept meilleurs joueurs de tournoi"
     }
   }
 }

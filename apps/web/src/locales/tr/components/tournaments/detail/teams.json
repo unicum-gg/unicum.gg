@@ -1,6 +1,8 @@
 {
   "average-over-rated": "{size} oyuncunun {rated} puanlanan oyuncusu üzerinden ortalama",
   "average-over-recent": "Son 30 gün içinde oynayan {size} oyuncunun {rated} oyuncusu üzerinden ortalama",
+  "forecast": "Tahmin",
+  "forecast-cell": "Turnuva puanına göre, bu alandaki ortalama bir takımı aşma şansı. {size} oyuncunun {rated} tanesinin puanı var, geri kalanı yeni gelen sayılır.",
   "metric-over-last-30-days": "Son 30 gün içindeki {metric}",
   "n-confirmed": "{count} onaylandı",
   "no-team-matches-the-current": "Mevcut filtrelerle eşleşen takım yok.",

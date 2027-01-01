@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Prosjek za {rated} od {size} igrača",
   "average-over-recent": "Prosjek za {rated} od {size} igrača koji su igrali u posljednjih 30 dana",
+  "forecast": "Prognoza",
+  "forecast-cell": "Šansa za nadmašivanje prosječnog tima u ovom polju, prema rejtingu turnira. {rated} od {size} igrača imaju rejting, ostatak se računa kao novajlije.",
   "metric-over-last-30-days": "{metric} u posljednjih 30 dana",
   "n-confirmed": "{count} potvrđenih",
   "no-team-matches-the-current": "Nijedan tim ne odgovara trenutnim filterima.",

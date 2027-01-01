@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Moyenne sur {rated} des {size} joueurs",
   "average-over-recent": "Moyenne sur les {rated} des {size} joueurs ayant joué au cours des 30 derniers jours",
+  "forecast": "Pronostic",
+  "forecast-cell": "Chance de battre une équipe moyenne de ce champ, selon la notation du tournoi. {rated} joueurs notés sur {size} en ont une, le reste est compté comme nouveaux venus.",
   "metric-over-last-30-days": "{metric} au cours des 30 derniers jours",
   "n-confirmed": "{count} confirmés",
   "no-team-matches-the-current": "Aucune équipe ne correspond aux filtres actuels.",

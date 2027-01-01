@@ -1,0 +1,15 @@
+{
+  "heading": "<accent>Klany</accent> turniejowe",
+  "intro": "Każdy klan w regionie {region} jest sklasyfikowany według oceny turniejowej swoich {count} najlepszych graczy, a każdego gracza uwzględniono w klanie, dla którego rozegrał najwięcej bitew 7 na 7 w trybie {mode}.",
+  "board": "{count} klanów w rankingu",
+  "empty": "Żaden klan nie ma jeszcze {count} graczy w rankingu.",
+  "unpublished": "Na tym serwerze nie rozegrano jeszcze wystarczającej liczby turniejowych bitew, aby uczciwie sklasyfikować kogokolwiek.",
+  "no-match": "Żaden klan w tabeli nie pasuje do tych filtrów.",
+  "rank": "#",
+  "clan": "Klan",
+  "rating": "Klasyfikacja",
+  "rating-hint": "Średnia ocena {count} najlepszych graczy klanu w rankingu.",
+  "lineup": "Najlepszych: {count}",
+  "players": "Gracze w rankingu",
+  "players-hint": "Każdy gracz w rankingu jest uwzględniony w klanie. Klan potrzebuje co najmniej {count} graczy."
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Klasyfikacja klanów w turniejach World of Tanks, tryb {mode} ({region})",
+  "description": "Klasyfikacja klanów {name} {region} z turniejów 7 na 7 w trybie {mode}: każdy klan sklasyfikowany według oceny turniejowej swoich siedmiu najlepszych graczy.",
+  "og-title": "Klasyfikacja klanów w turniejach w trybie {mode}",
+  "og-subtitle": "Klany {region} sklasyfikowane według siedmiu najlepszych graczy"
+}

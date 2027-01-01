@@ -1,0 +1,20 @@
+{
+  "heading": "Turnuva <accent>reytingi</accent>",
+  "intro": "{region} bölgesindeki her 7’ye 7 {mode} turnuva maçı, kadrolardan oyuncu bazında puanlandı. Bir takım, kaptanının yazdığı bir addan ibarettir, bu yüzden puan oyuncuları takip eder: güçlü bir takımı aşmak, zayıf bir takımı aşmaktan daha değerlidir.",
+  "ranked-rule": "Son maçın üzerinden {days} günden az süre geçmişken {matches} maç üzerinden derecelendirildi. Her gece güncellenir.",
+  "board": "{count} dereceli oyuncu",
+  "empty": "Henüz yeterli turnuva maçı oynayarak derecelendirilen kimse yok.",
+  "unpublished": "Bu sunucuda henüz kimseyi adil bir şekilde derecelendirmeye yetecek kadar turnuva maçı yok.",
+  "no-match": "Bu filtrelerle eşleşen hiçbir oyuncu tabloda yok.",
+  "rank": "#",
+  "player": "Oyuncu",
+  "rating": "Reyting",
+  "rating-hint": "Oyuncunun becerisine dair temkinli bir tahmin: güçlü takımlara karşı kazanılan galibiyetlerle yükselir ve maç oynanmayan her gün yavaşça düşer.",
+  "reliability": "Güvenilirlik",
+  "peak": "Zirve",
+  "peak-hint": "Oyuncunun derecelendirilmeye başlamasından bu yana sahip olduğu en yüksek puan.",
+  "matches": "Maçlar",
+  "win-rate": "Kazanma değerlendirmesi",
+  "last-team": "Son takım",
+  "last-match": "Son maç"
+}

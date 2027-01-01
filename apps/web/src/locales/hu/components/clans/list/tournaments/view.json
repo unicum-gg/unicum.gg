@@ -1,0 +1,15 @@
+{
+  "heading": "Verseny-<accent>klánok</accent>",
+  "intro": "{region} minden klánja a legjobb {count} játékosának versenyértékelése alapján rangsorolva, minden játékos annál a klánnál számítva, amelynek színeiben a legtöbb 7v7-es {mode}-csatát játszotta.",
+  "board": "{count} rangsorolt klán",
+  "empty": "Még egy klánnak sincs {count} rangsorolt játékosa.",
+  "unpublished": "Ezen a szerveren még nincs elegendő versenycsata ahhoz, hogy bárkit elfogadhatóan rangsoroljunk.",
+  "no-match": "A ranglistán nincs a szűrőknek megfelelő klán.",
+  "rank": "#",
+  "clan": "Klán",
+  "rating": "Értékelés",
+  "rating-hint": "A klán legjobb {count} rangsorolt játékosának átlagos értékelése.",
+  "lineup": "A legjobb {count}",
+  "players": "Rangsorolt játékosok",
+  "players-hint": "Minden rangsorolt játékos annál a klánnál számít, amelyért játszott. Egy klánnak legalább {count} játékosra van szüksége."
+}

@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Pangkaraniwan sa {rated} sa {size} mga manlalaro",
   "average-over-recent": "Pangkaraniwan sa {rated} sa {size} mga manlalarong naglaro sa nakalipas na 30 mga araw",
+  "forecast": "Pagtataya",
+  "forecast-cell": "Pagkakataong talunin ang isang karaniwang koponan sa patlang na ito, batay sa rating ng torneo. {rated} sa {size} na mga manlalaro ang may rating, at ang iba pa ay itinuturing na mga bagong dating.",
   "metric-over-last-30-days": "{metric} sa nakalipas na 30 mga araw",
   "n-confirmed": "{count} nakumpirma",
   "no-team-matches-the-current": "Walang koponang tumutugma sa kasalukuyang mga filter.",

@@ -1,0 +1,15 @@
+{
+  "heading": "赛事<accent>军团</accent>",
+  "intro": "{region} 的每个军团都根据其 {count} 名最佳玩家的锦标赛评分进行排名，每名玩家均计入其进行过最多 7v7 {mode} 对局的军团。",
+  "board": "{count} 个排名军团",
+  "empty": "还没有军团拥有 {count} 名排名玩家。",
+  "unpublished": "此服务器的锦标赛对局数量还不足，无法公平地为任何人排名。",
+  "no-match": "榜单上没有军团符合这些筛选条件。",
+  "rank": "#",
+  "clan": "军团",
+  "rating": "评分",
+  "rating-hint": "军团 {count} 名最佳排名玩家的平均评分。",
+  "lineup": "最佳 {count} 名",
+  "players": "排名玩家",
+  "players-hint": "每名排名玩家都会计入该军团。军团至少需要 {count} 名。"
+}

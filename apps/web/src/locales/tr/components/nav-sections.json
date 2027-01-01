@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Klan bulucu",
       "description": "Sizin için odası bulunan, uyumlarına göre sıralanan klanlar"
+    },
+    "players-tournaments": {
+      "label": "Turnuva puanı",
+      "description": "7v7 Hücum turnuvalarından beceri puanı"
+    },
+    "clans-tournaments": {
+      "label": "Turnuva puanı",
+      "description": "Klanlar en iyi yedi turnuva oyuncusuna göre sıralanır"
     }
   }
 }

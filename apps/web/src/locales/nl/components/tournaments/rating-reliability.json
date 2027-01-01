@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Laag",
+    "2": "Medium",
+    "3": "Hoog"
+  },
+  "hint": "Betrouwbaarheid: {level}, op basis van {matches} wedstrijden. Medium wordt bereikt vanaf 30 wedstrijden en Hoog vanaf 100."
+}

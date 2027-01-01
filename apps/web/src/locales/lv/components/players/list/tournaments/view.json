@@ -1,0 +1,20 @@
+{
+  "heading": "Turnīru <accent>vērtējums</accent>",
+  "intro": "Katrs 7 pret 7 {mode} turnīra mačs {region} tika novērtēts spēlētājiem individuāli no sastāviem. Komanda ir nosaukums, ko ievadīja tās kapteinis, tāpēc vērtējums seko spēlētājiem tā vietā: spēcīgas komandas pārspēšana ir vērtīgāka nekā vājas komandas pārspēšana.",
+  "ranked-rule": "Ranžēts pēc {matches} mačiem, kamēr kopš pēdējā mača nav pagājušas {days} dienas. Atjaunots katru nakti.",
+  "board": "{count} ranžēti spēlētāji",
+  "empty": "Neviens vēl nav spēlējis pietiekami daudz turnīra maču, lai tiktu ranžēts.",
+  "unpublished": "Šajā serverī vēl nav pietiekami daudz turnīra maču, lai jebkurš tiktu ranžēts ar viduvēja līmeņa precizitāti.",
+  "no-match": "Neviens spēlētājs tabulā neatbilst šiem filtriem.",
+  "rank": "#",
+  "player": "Spēlētājs",
+  "rating": "Reitings",
+  "rating-hint": "Piesardzīgs spēlētāja prasmes vērtējums: tas pieaug ar uzvarām pret spēcīgām komandām un lēnām samazinās par katru dienu bez mača.",
+  "reliability": "Uzticamība",
+  "peak": "Maksimums",
+  "peak-hint": "Augstākais vērtējums, ko spēlētājs ir ieguvis kopš tā ranžēšanas.",
+  "matches": "Mači",
+  "win-rate": "Uzvaru procents",
+  "last-team": "Pēdējā komanda",
+  "last-match": "Pēdējais mačs"
+}

@@ -1,4 +1,6 @@
 {
+  "forecast": "Előrejelzés",
+  "forecast-hint": "Az egyes oldalak esélye a verseny értékelése alapján, a két keret játékosai szerint",
   "group": "{order}. csoport",
   "n-teams": "{count} csapat",
   "pts": "Pontok",

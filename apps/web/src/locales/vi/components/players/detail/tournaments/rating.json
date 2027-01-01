@@ -1,0 +1,14 @@
+{
+  "title": "Chỉ số đánh giá giải đấu {mode} 7v7",
+  "see-board": "Xem bảng xếp hạng",
+  "rating": "Chỉ số đánh giá",
+  "rank": "Bậc",
+  "rank-of": "Hạng #{rank} trên {of}",
+  "peak": "Cao nhất",
+  "matches": "Các trận đấu",
+  "win-rate": "Tỷ lệ thắng",
+  "updated": "Được chấm điểm theo từng người chơi từ mọi trận đấu trong đội hình. Được cập nhật mỗi đêm, lần gần nhất vào {date}.",
+  "unranked-matches": "Chưa được xếp hạng: cần {matches} trong số {min} trận đấu giải đấu {mode} 7v7 đã phân định để được xếp hạng.",
+  "unranked-inactive": "Không được xếp hạng: trận đấu gần nhất diễn ra vào {date}, và người chơi vẫn ở trên bảng xếp hạng khi trận đấu gần nhất chưa quá {days} ngày.",
+  "unranked-pending": "Đủ số trận đấu để được xếp hạng. Bảng xếp hạng được xây dựng lại mỗi đêm và sẽ liệt kê người chơi này từ lần cập nhật tiếp theo."
+}

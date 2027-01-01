@@ -1,0 +1,14 @@
+{
+  "title": "7v7 {mode} 锦标赛评分",
+  "see-board": "查看排行榜",
+  "rating": "评分",
+  "rank": "排名",
+  "rank-of": "排名 #{rank}，共 {of} 名",
+  "peak": "峰值",
+  "matches": "对局",
+  "win-rate": "胜率",
+  "updated": "根据名单中的每场对局逐一为玩家评分。每晚更新，最近一次更新于 {date}。",
+  "unranked-matches": "尚未排名：已完成 {matches} 场对局，而排名需要至少完成 {min} 场已确定结果的 7v7 {mode} 锦标赛对局。",
+  "unranked-inactive": "未排名：最近一场对局日期为 {date}，玩家在最近一场对局未超过 {days} 天时会保持在榜单上。",
+  "unranked-pending": "对局数量已足够进行排名。榜单每晚重建，该玩家将在下一次更新时列入列表。"
+}

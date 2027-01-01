@@ -1,0 +1,6 @@
+{
+  "title": "Valoración del torneo de {mode} de World of Tanks ({region})",
+  "description": "Valoración del torneo de {name} {region}: cada batalla de torneo de {mode} 7 contra 7 se puntúa jugador por jugador a partir de las alineaciones, por lo que la valoración de un jugador lo sigue de un equipo a otro.",
+  "og-title": "Valoración del torneo de {mode}",
+  "og-subtitle": "Jugadores de {region} clasificados a partir de batallas 7 contra 7"
+}

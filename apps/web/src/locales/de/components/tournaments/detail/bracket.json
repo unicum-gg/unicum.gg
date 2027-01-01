@@ -1,4 +1,6 @@
 {
+  "forecast": "Prognose",
+  "forecast-hint": "Die Chance jeder Seite, basierend auf den Spielern beider Aufstellungen",
   "group": "Gruppe {order}",
   "n-teams": "{count} Teams",
   "pts": "Pkt",

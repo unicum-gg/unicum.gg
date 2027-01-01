@@ -1,0 +1,20 @@
+{
+  "heading": "Turnerings<accent>vurdering</accent>",
+  "intro": "Alle 7v7 {mode}-turneringskampe på {region}, scorede spiller for spiller ud fra holdopstillingerne. Et hold er blot et navn, som kaptajnen har skrevet, så vurderingen følger i stedet spillerne. Det er mere værd at slå et stærkt hold end et svagt hold.",
+  "ranked-rule": "Rangeret ud fra {matches} kampe, hvor den seneste er under {days} dage gammel. Opdateres hver nat.",
+  "board": "{count} Rangerede spillere",
+  "empty": "Ingen har spillet nok turneringskampe til at blive rangeret endnu.",
+  "unpublished": "Denne server har endnu ikke nok turneringskampe til at rangere hvem som helst på en okay måde.",
+  "no-match": "Ingen spiller på ranglisten matcher disse filtre.",
+  "rank": "Rang",
+  "player": "Spiller",
+  "rating": "Vurdering",
+  "rating-hint": "En forsigtig vurdering af spillerens færdighed: den stiger med sejre mod stærke hold og falder langsomt for hver dag uden en kamp.",
+  "reliability": "Pålidelighed",
+  "peak": "Topplacering",
+  "peak-hint": "Den højeste vurdering, spilleren har haft, siden vedkommende blev rangeret.",
+  "matches": "Kampe",
+  "win-rate": "Vindrate",
+  "last-team": "Sidste hold",
+  "last-match": "Sidste kamp"
+}

@@ -1,0 +1,20 @@
+{
+  "heading": "Turnier-<accent>wertung</accent>",
+  "intro": "Jedes 7v7-{mode}-Turniergefecht in {region} wird anhand der Aufstellungen für jeden Spieler einzeln bewertet. Ein Team ist nur ein Name, den sein Kapitän eingegeben hat, daher folgt die Wertung stattdessen den Spielern: Einen starken Gegner zu besiegen ist mehr wert, als einen schwachen zu besiegen.",
+  "ranked-rule": "Anhand von {matches} Gefechten gewertet, solange das letzte weniger als {days} Tage zurückliegt. Aktualisiert jede Nacht.",
+  "board": "{count} Ranglistenspieler",
+  "empty": "Niemand hat bisher genug Turnier-Gefechte gespielt, um gewertet zu werden.",
+  "unpublished": "Auf diesem Server gibt es noch nicht genug Turnier-Gefechte, um jemanden mittel zu werten.",
+  "no-match": "Kein Spieler in der Rangliste entspricht diesen Filtern.",
+  "rank": "#",
+  "player": "Spieler",
+  "rating": "Wertung",
+  "rating-hint": "Eine vorsichtige Schätzung der Spielstärke des Spielers: Sie steigt mit Siegen gegen starke Teams und sinkt für jeden Tag ohne Gefecht langsam.",
+  "reliability": "Zuverlässigkeit",
+  "peak": "Bestwert",
+  "peak-hint": "Die höchste Wertung, die der Spieler seit seiner Aufnahme in die Rangliste hatte.",
+  "matches": "Übereinstimmungen",
+  "win-rate": "Siegquote",
+  "last-team": "Letztes Team",
+  "last-match": "Letztes Gefecht"
+}

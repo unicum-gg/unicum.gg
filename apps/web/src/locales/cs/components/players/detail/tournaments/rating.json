@@ -1,0 +1,14 @@
+{
+  "title": "Hodnocení hráčů v turnajích režimu {mode} 7v7",
+  "see-board": "Zobrazit žebříček",
+  "rating": "Hodnocení",
+  "rank": "Pořadí",
+  "rank-of": "#{rank} z {of}",
+  "peak": "Maximum",
+  "matches": "Bitvy",
+  "win-rate": "Procento vítězství",
+  "updated": "Boduje se každý hráč podle každé bitvy v soupiskách. Aktualizováno každou noc, naposledy {date}.",
+  "unranked-matches": "Zatím není v žebříčku: {matches} z {min} rozhodnutých turnajových bitev 7v7 režimu {mode}, které jsou potřeba pro hodnocení.",
+  "unranked-inactive": "Není v žebříčku: poslední bitva byla {date} a hráč zůstává v žebříčku, dokud od jeho poslední bitvy neuplyne méně než {days} dny.",
+  "unranked-pending": "Dostatek bitev pro zařazení do žebříčku. Žebříček se aktualizuje každou noc a tohoto hráče uvede při další aktualizaci."
+}

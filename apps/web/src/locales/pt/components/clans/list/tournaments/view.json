@@ -1,0 +1,15 @@
+{
+  "heading": "Clãs de <accent>torneio</accent>",
+  "intro": "Todos os clãs da região {region} classificados pela classificação do torneio dos seus {count} melhores jogadores, cada jogador contabilizado para o clã pelo qual jogou mais batalhas de {mode} 7v7.",
+  "board": "{count} clãs classificados",
+  "empty": "Nenhum clã tem ainda {count} jogadores classificados.",
+  "unpublished": "Este servidor ainda não tem batalhas de torneio suficientes para classificar qualquer um de forma razoável.",
+  "no-match": "Nenhum clã da classificação corresponde a estes filtros.",
+  "rank": "#",
+  "clan": "Clã",
+  "rating": "Classificação",
+  "rating-hint": "A classificação média dos {count} melhores jogadores classificados do clã.",
+  "lineup": "Melhores {count}",
+  "players": "Jogadores classificados",
+  "players-hint": "Todos os jogadores classificados contabilizados para o clã. Um clã precisa de pelo menos {count}."
+}

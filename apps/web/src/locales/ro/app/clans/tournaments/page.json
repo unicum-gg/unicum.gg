@@ -1,0 +1,6 @@
+{
+  "title": "Ratingul clanurilor la turneele de {mode} din World of Tanks ({region})",
+  "description": "Clasamentul clanurilor {name} din {region}, la turneele de {mode} 7v7: fiecare clan este clasat pe baza ratingului de turneu al celor mai buni șapte jucători ai săi.",
+  "og-title": "Ratingul clanurilor la turneele de {mode}",
+  "og-subtitle": "Clanuri din {region}, clasate după cei mai buni șapte jucători"
+}

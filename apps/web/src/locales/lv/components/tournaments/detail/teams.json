@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Vidējais rādītājs {rated} no {size} spēlētājiem",
   "average-over-recent": "Vidējais rādītājs {rated} no {size} spēlētājiem, kuri spēlēja pēdējo 30 dienu laikā",
+  "forecast": "Prognoze",
+  "forecast-cell": "Iespēja pārspēt vidējo šī lauka komandu, ko nosaka turnīra vērtējums. {rated} no {size} spēlētājiem ir šāds vērtējums, pārējie tiek skaitīti kā jaunpienācēji.",
   "metric-over-last-30-days": "{metric} pēdējo 30 dienu laikā",
   "n-confirmed": "Apstiprināti: {count}",
   "no-team-matches-the-current": "Neviena komanda neatbilst pašreizējiem filtriem.",

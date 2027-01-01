@@ -1,0 +1,15 @@
+{
+  "heading": "Turnier-<accent>Clans</accent>",
+  "intro": "Jeder Clan in {region} wird nach der Turnierwertung seiner {count} besten Spieler eingestuft, wobei jeder Spieler für den Clan gezählt wird, für den er die meisten 7v7-Gefechte im Modus {mode} bestritten hat.",
+  "board": "{count} gewertete Clans",
+  "empty": "Noch kein Clan hat {count} gewertete Spieler.",
+  "unpublished": "Dieser Server hat noch nicht genug Turniergefechte, um jemanden fair zu werten.",
+  "no-match": "Kein Clan in der Rangliste entspricht diesen Filtern.",
+  "rank": "#",
+  "clan": "Clan",
+  "rating": "Wertung",
+  "rating-hint": "Die Durchschnittswertung der {count} besten gewerteten Spieler des Clans.",
+  "lineup": "Beste {count}",
+  "players": "Ranglistenspieler",
+  "players-hint": "Jeder gewertete Spieler wird für den Clan gezählt. Ein Clan benötigt mindestens {count}."
+}

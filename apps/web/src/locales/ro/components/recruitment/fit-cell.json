@@ -5,7 +5,7 @@
     "fair": "Compatibilitate acceptabilă",
     "poor": "Compatibilitate slabă"
   },
-  "level": "Rating: {value}",
+  "level": "Clasament: {value}",
   "activity": "Ritm: {value}",
   "language": "Limbă: {value}"
 }

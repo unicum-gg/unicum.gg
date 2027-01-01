@@ -1,0 +1,11 @@
+{
+  "title": "Notation des tournois de {mode} en 7 contre 7",
+  "see-board": "Voir le classement",
+  "rating": "Cote",
+  "rank": "Rang",
+  "rank-of": "#{rank} sur {of}",
+  "ranked-players": "Joueurs classés",
+  "lineup": "Meilleurs {count} joueurs",
+  "updated": "La notation du clan est la moyenne de ses {count} meilleurs joueurs classés. Mise à jour chaque nuit, la dernière a eu lieu le {date}.",
+  "unranked": "[{tag}] n’est pas encore classé, {count} de ses joueurs figurent au classement de {mode} en 7 contre 7, et un clan est classé selon ses meilleurs {lineup}."
+}

@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "军团查找器",
       "description": "有空间招募你的军团，并按与你的匹配度排名"
+    },
+    "players-tournaments": {
+      "label": "锦标赛评分",
+      "description": "来自 7v7 天梯战锦标赛的技能评分"
+    },
+    "clans-tournaments": {
+      "label": "锦标赛评分",
+      "description": "军团根据其最佳七名锦标赛玩家排名"
     }
   }
 }

@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks, turnajové hodnotenie v režime {mode} ({region})",
+  "description": "Turnajové hodnotenie pre {name} v regióne {region}: každá bitka z turnaja 7v7 v režime {mode} je hodnotená hráč po hráčovi podľa postáv, takže hodnotenie hráča s ním prechádza z tímu do tímu.",
+  "og-title": "Turnajové hodnotenie v režime {mode}",
+  "og-subtitle": "Hráči v regióne {region} zoradení podľa bitiek 7v7"
+}

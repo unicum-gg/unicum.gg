@@ -1,0 +1,20 @@
+{
+  "heading": "Rating <accent>de turneu</accent>",
+  "intro": "Fiecare meci de turneu 7v7 de {mode} din {region}, evaluat jucător cu jucător din loturi. O echipă este un nume introdus de căpitanul său, astfel că ratingul îi urmărește în schimb pe jucători: depășirea unei echipe puternice valorează mai mult decât depășirea uneia slabe.",
+  "ranked-rule": "Clasat pe baza a {matches} meciuri, cât timp ultimul meci are mai puțin de {days} zile. Actualizat în fiecare noapte.",
+  "board": "{count} jucători clasați",
+  "empty": "Nimeni nu a jucat suficiente meciuri de turneu pentru a fi clasat încă.",
+  "unpublished": "Acest server nu are încă suficiente meciuri de turneu pentru a clasifica pe oricine în mod satisfăcător.",
+  "no-match": "Niciun jucător din clasament nu corespunde acestor filtre.",
+  "rank": "#",
+  "player": "Jucător",
+  "rating": "Rating",
+  "rating-hint": "O estimare prudentă a abilității jucătorului, care crește odată cu victoriile împotriva echipelor puternice și scade lent pentru fiecare zi fără un meci.",
+  "reliability": "Fiabilitate",
+  "peak": "Maxim",
+  "peak-hint": "Cel mai mare rating deținut vreodată de jucător de când a fost clasat.",
+  "matches": "Meciuri",
+  "win-rate": "Rată de câștig",
+  "last-team": "Ultima echipă",
+  "last-match": "Ultimul meci"
+}

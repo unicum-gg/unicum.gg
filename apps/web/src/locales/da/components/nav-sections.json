@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Klanfinder",
       "description": "Klaner med plads til dig, rangeret efter hvor godt de passer"
+    },
+    "players-tournaments": {
+      "label": "Turneringsvurdering",
+      "description": "Færdighedsvurdering fra 7v7 Onslaught-turneringer"
+    },
+    "clans-tournaments": {
+      "label": "Turneringsvurdering",
+      "description": "Klaner rangeret efter deres syv bedste turneringsspillere"
     }
   }
 }

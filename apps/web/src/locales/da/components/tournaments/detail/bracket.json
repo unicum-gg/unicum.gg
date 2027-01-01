@@ -1,4 +1,6 @@
 {
+  "forecast": "Forudsigelse",
+  "forecast-hint": "Turneringsvurderingens chance for hver side baseret på spillerne i begge holdopstillinger",
   "group": "Gruppe {order}",
   "n-teams": "{count} hold",
   "pts": "Pts",

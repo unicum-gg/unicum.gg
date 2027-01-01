@@ -1,4 +1,6 @@
 {
+  "forecast": "Pronostic",
+  "forecast-hint": "La chance de victoire de chaque camp selon les joueurs des deux effectifs",
   "group": "— Groupe {order}",
   "n-teams": "{count} équipes",
   "pts": "Pts",

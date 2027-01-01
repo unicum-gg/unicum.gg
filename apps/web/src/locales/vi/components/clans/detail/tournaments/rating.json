@@ -1,0 +1,11 @@
+{
+  "title": "Chỉ số đánh giá giải đấu {mode} 7v7",
+  "see-board": "Xem bảng xếp hạng",
+  "rating": "Chỉ số đánh giá",
+  "rank": "Bậc",
+  "rank-of": "Hạng #{rank} trên {of}",
+  "ranked-players": "Người chơi xếp hạng",
+  "lineup": "{count} người chơi tốt nhất",
+  "updated": "Chỉ số đánh giá của Clan là mức trung bình của {count} người chơi được xếp hạng tốt nhất. Được cập nhật mỗi đêm, lần gần nhất vào {date}.",
+  "unranked": "[{tag}] chưa được xếp hạng: {count} người chơi của Clan đang có tên trên bảng xếp hạng {mode} 7v7, và Clan được xếp hạng dựa trên {lineup} người chơi tốt nhất."
+}

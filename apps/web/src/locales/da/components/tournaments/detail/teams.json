@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Gennemsnit for {rated} af {size} spillere",
   "average-over-recent": "Gennemsnit for {rated} af de {size} spillere, der spillede i de seneste 30 dage",
+  "forecast": "Forudsigelse",
+  "forecast-cell": "Chance for at slå et gennemsnitligt hold i dette felt ifølge turneringsvurderingen. {rated} af {size} spillere har en vurdering, resten tæller som nykommere.",
   "metric-over-last-30-days": "{metric} i de seneste 30 dage",
   "n-confirmed": "{count} bekræftet",
   "no-team-matches-the-current": "Intet hold matcher de nuværende filtre.",

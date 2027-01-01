@@ -1,0 +1,15 @@
+{
+  "heading": "Turnīru <accent>klani</accent>",
+  "intro": "Katrs klans {region} ir ranžēts pēc tā {count} labāko spēlētāju turnīru vērtējuma, un katrs spēlētājs tiek uzskaitīts klanam, kura labā viņš spēlēja visvairāk 7 pret 7 {mode} maču.",
+  "board": "{count} ranžēti klani",
+  "empty": "Nevienam klanam vēl nav {count} ranžētu spēlētāju.",
+  "unpublished": "Šim serverim vēl nav pietiekami daudz turnīru maču, lai kādu ranžētu godīgi.",
+  "no-match": "Nevienam klanam tabulā neatbilst šie filtri.",
+  "rank": "#",
+  "clan": "Klans",
+  "rating": "Reitings",
+  "rating-hint": "Klana {count} labāko ranžēto spēlētāju vidējais vērtējums.",
+  "lineup": "Labākie {count}",
+  "players": "Ranga spēlētāji",
+  "players-hint": "Katrs ranžētais spēlētājs tiek uzskaitīts klanam. Klanam nepieciešami vismaz {count}."
+}

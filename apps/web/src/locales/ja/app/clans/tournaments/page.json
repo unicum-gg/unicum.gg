@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks {mode}トーナメントのクランレーティング（{region}）",
+  "description": "{name} {region}のクラン順位。7v7 {mode}トーナメントで、各クランを最高7人のプレイヤーのトーナメントレーティングで順位付けします。",
+  "og-title": "{mode}トーナメントのクランレーティング",
+  "og-subtitle": "{region}のクランを最高7人の成績で順位付け"
+}

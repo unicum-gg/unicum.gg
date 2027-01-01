@@ -1,0 +1,15 @@
+{
+  "heading": "<accent>Clans</accent> de tournoi",
+  "intro": "Tous les clans de {region} classés selon la notation de leurs {count} meilleurs joueurs, chaque joueur étant comptabilisé pour le clan pour lequel il a joué le plus de batailles de {mode} en 7 contre 7.",
+  "board": "{count} clans classés",
+  "empty": "Aucun clan n’a encore {count} joueurs classés.",
+  "unpublished": "Ce serveur n’a pas encore assez de batailles de tournoi pour classer qui que ce soit normalement.",
+  "no-match": "Aucun clan du classement ne correspond à ces filtres.",
+  "rank": "#",
+  "clan": "Clan",
+  "rating": "Notation",
+  "rating-hint": "La notation moyenne des {count} meilleurs joueurs classés du clan.",
+  "lineup": "Meilleur {count}",
+  "players": "Joueurs classés",
+  "players-hint": "Chaque joueur classé est comptabilisé pour le clan. Un clan en a besoin d’au moins {count}."
+}

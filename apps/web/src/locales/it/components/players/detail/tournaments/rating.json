@@ -1,0 +1,14 @@
+{
+  "title": "Valutazione nei tornei 7v7 di {mode}",
+  "see-board": "Vedi la classifica",
+  "rating": "Valutazione",
+  "rank": "Rango",
+  "rank-of": "#{rank} di {of}",
+  "peak": "Picco",
+  "matches": "Partite",
+  "win-rate": "Tasso di vittorie",
+  "updated": "Valutato giocatore per giocatore in base a ogni partita delle formazioni. Aggiornato ogni notte, l’ultimo il {date}.",
+  "unranked-matches": "Non ancora classificato: {matches} delle {min} partite di torneo 7v7 di {mode} decisive necessarie per una classificazione.",
+  "unranked-inactive": "Non classificato: l’ultima partita è stata il {date} e un giocatore rimane in classifica finché la sua ultima partita risale a meno di {days} giorni fa.",
+  "unranked-pending": "Partite sufficienti per essere classificato. La classifica viene ricostruita ogni notte e inserisce questo giocatore dal prossimo aggiornamento."
+}

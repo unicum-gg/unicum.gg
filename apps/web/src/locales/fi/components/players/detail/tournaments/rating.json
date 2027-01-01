@@ -1,0 +1,14 @@
+{
+  "title": "7v7 {mode}-turnauksen arvosana",
+  "see-board": "Katso tulostaulukkoa",
+  "rating": "Luokitus",
+  "rank": "Sijoitusluokka",
+  "rank-of": "#{rank}/{of}",
+  "peak": "Huippu",
+  "matches": "Ottelut",
+  "win-rate": "Voittoaste",
+  "updated": "Pisteytetty pelaajakohtaisesti kaikista kokoonpanojen taisteluista. Päivitetty joka yö, viimeksi {date}.",
+  "unranked-matches": "Ei vielä rankattu: {matches} vaaditusta {min} ratkaistusta 7v7 {mode}-turnauksen taistelusta tarvitaan sijoitukseen.",
+  "unranked-inactive": "Ei rankattu: viimeinen taistelu oli {date}, ja pelaaja pysyy tulostaulukossa, kunnes viimeisestä taistelusta on kulunut {days} päivää.",
+  "unranked-pending": "Riittävästi taisteluita rankkaamiseen. Tulostaulukko rakennetaan uudelleen joka yö, ja tämä pelaaja lisätään siihen seuraavassa päivityksessä."
+}

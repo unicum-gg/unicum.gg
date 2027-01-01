@@ -1,6 +1,8 @@
 {
   "average-over-rated": "{size} खिलाड़ियों में से {rated} का औसत",
   "average-over-recent": "पिछले 30 दिनों में खेले गए {size} खिलाड़ियों में से {rated} का औसत",
+  "forecast": "पूर्वानुमान",
+  "forecast-cell": "टूर्नामेंट रेटिंग के आधार पर इस फ़ील्ड की औसत टीम को हराने की संभावना। {size} में से {rated} खिलाड़ी रेटेड हैं, शेष नए खिलाड़ी माने जाते हैं।",
   "metric-over-last-30-days": "पिछले 30 दिनों में {metric}",
   "n-confirmed": "{count} पुष्ट",
   "no-team-matches-the-current": "वर्तमान फ़िल्टर से कोई टीम मेल नहीं खाती।",

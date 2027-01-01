@@ -1,0 +1,14 @@
+{
+  "title": "Rating sa torneo ng {mode} na 7v7",
+  "see-board": "Tingnan ang leaderboard",
+  "rating": "Marka",
+  "rank": "Ranggo",
+  "rank-of": "#{rank} sa {of}",
+  "peak": "Pinakamataas",
+  "matches": "Mga laban",
+  "win-rate": "Win rate",
+  "updated": "Binigyan ng score ang bawat manlalaro mula sa bawat laban sa mga roster. Na-update gabi-gabi, huling na-update noong {date}.",
+  "unranked-matches": "Hindi pa niranggo: {matches} sa {min} napagpasiyahang laban sa torneo ng {mode} na 7v7 na kailangan para sa ranggo.",
+  "unranked-inactive": "Hindi niranggo: noong {date} ang huling laban, at nananatili ang manlalaro sa talahanayan ng ranggo habang wala pang {days} araw mula sa huli niyang laban.",
+  "unranked-pending": "Sapat na ang mga laban para mairanggo. Binubuo muli ang talahanayan ng ranggo gabi-gabi at ililista ang manlalarong ito sa susunod na update nito."
+}

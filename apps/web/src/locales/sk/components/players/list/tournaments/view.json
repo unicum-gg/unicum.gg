@@ -1,0 +1,20 @@
+{
+  "heading": "Turnajové <accent>hodnotenie</accent>",
+  "intro": "Každá bitka turnaja 7v7 v režime {mode} v regióne {region}, hodnotená hráč po hráčovi podľa postáv. Tím je názov, ktorý zadal jeho kapitán, preto hodnotenie sleduje hráčov: prekonať silný tím má väčšiu hodnotu než prekonať slabý.",
+  "ranked-rule": "Hodnotené podľa {matches} bitiek, pričom posledná z nich bola odohraná pred menej ako {days} dňami. Aktualizované každú noc.",
+  "board": "{count} hodnotených hráčov",
+  "empty": "Nihče ešte neodohral dosť turnajových bitiek, aby bol hodnotený.",
+  "unpublished": "Na tomto serveri ešte nie je dosť turnajových bitiek na spravodlivé hodnotenie kohokoľvek.",
+  "no-match": "Žiadny hráč na lestvici nevyhovuje týmto filtrom.",
+  "rank": "#",
+  "player": "Hráč",
+  "rating": "Ocena",
+  "rating-hint": "Opatrný odhad zručnosti hráča: rastie pri zmagách proti silným tímom a pomaly klesá za každý deň bez bitky.",
+  "reliability": "Spoľahlivosť",
+  "peak": "Rekord",
+  "peak-hint": "Najvyššie hodnotenie, ktoré hráč dosiahol od svojho zaradenia medzi hodnotených.",
+  "matches": "Tekme",
+  "win-rate": "Miera výhier",
+  "last-team": "Posledný tím",
+  "last-match": "Posledná bitka"
+}

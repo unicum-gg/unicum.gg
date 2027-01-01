@@ -1,4 +1,6 @@
 {
+  "forecast": "Prognozė",
+  "forecast-hint": "Turnyro reitingo tikimybė kiekvienai pusei, nustatyta pagal abiejų sąrašų žaidėjus",
   "group": "Grupė {order}",
   "n-teams": "{count} komandų",
   "pts": "Taškai",

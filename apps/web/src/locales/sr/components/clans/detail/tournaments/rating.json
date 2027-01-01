@@ -1,0 +1,11 @@
+{
+  "title": "Турнирски рејтинг у режиму {mode} за 7v7",
+  "see-board": "Pogledaj rang-listu",
+  "rating": "Rejting",
+  "rank": "Rang",
+  "rank-of": "#{rank} од {of}",
+  "ranked-players": "Rangirani igrači",
+  "lineup": "Najbolje {count} igrača",
+  "updated": "Рејтинг клана је prosek његових {count} најбоље рангираних играча. Ažurirano сваке ноћи, последњи пут {date}.",
+  "unranked": "[{tag}] још није рангиран: {count} његових играча налази се на 7v7 табели у режиму {mode}, а клан се рангира на основу својих најбољих {lineup}."
+}

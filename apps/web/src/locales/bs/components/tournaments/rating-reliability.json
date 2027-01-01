@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Nizak",
+    "2": "Srednji",
+    "3": "Visok"
+  },
+  "hint": "Pouzdanost: {level}, na osnovu {matches} bitki. Srednji nivo počinje od 30 bitki, a visoki od 100."
+}

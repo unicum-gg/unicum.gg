@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Tagahanap ng clan",
       "description": "Mga clan na may puwang para sa iyo, na niranggo ayon sa pagkakatugma"
+    },
+    "players-tournaments": {
+      "label": "Rating sa torneo",
+      "description": "Rating ng kasanayan mula sa mga torneo ng Sugod na 7v7"
+    },
+    "clans-tournaments": {
+      "label": "Rating sa torneo",
+      "description": "Mga clan na niranggo batay sa kanilang pitong pinakamahusay na manlalaro sa torneo"
     }
   }
 }

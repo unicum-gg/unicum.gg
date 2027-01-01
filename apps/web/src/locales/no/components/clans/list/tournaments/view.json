@@ -1,0 +1,15 @@
+{
+  "heading": "Turnerings-<accent>klaner</accent>",
+  "intro": "Alle klaner i {region}, rangert etter turneringsvurderingen til sine {count} beste spillere, der hver spiller telles for klanen de spilte flest 7v7 {mode}-kamper for.",
+  "board": "{count} rangerte klaner",
+  "empty": "Ingen klan har {count} rangerte spillere ennå.",
+  "unpublished": "Denne serveren har ennå ikke nok turneringskamper til å rangere noen på en grei måte.",
+  "no-match": "Ingen klan på tavlen samsvarer med disse filtrene.",
+  "rank": "#",
+  "clan": "Klan",
+  "rating": "Vurdering",
+  "rating-hint": "Gjennomsnittsvurderingen til klanens {count} beste rangerte spillere.",
+  "lineup": "Beste {count}",
+  "players": "Rangerte spillere",
+  "players-hint": "Hver rangert spiller telles for klanen. En klan trenger minst {count}."
+}

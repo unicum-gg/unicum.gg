@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks {mode} turnuvası puanı ({region})",
+  "description": "{name} {region} turnuva puanı: her 7v7 {mode} turnuvası maçı, kadrolara göre oyuncu bazında puanlanır, böylece oyuncunun puanı takımdan takıma onu takip eder.",
+  "og-title": "{mode} turnuva puanı",
+  "og-subtitle": "{region} oyuncuları 7v7 maçlarına göre sıralandı"
+}

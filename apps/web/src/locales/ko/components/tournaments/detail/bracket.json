@@ -1,4 +1,6 @@
 {
+  "forecast": "예측",
+  "forecast-hint": "양쪽 명단의 플레이어를 기준으로 계산한 토너먼트 평점상의 각 측면 승리 확률입니다.",
   "group": "그룹 {order}",
   "n-teams": "{count}개 팀",
   "pts": "점수",

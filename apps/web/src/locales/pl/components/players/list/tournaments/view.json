@@ -1,0 +1,20 @@
+{
+  "heading": "<accent>Klasyfikacja</accent> turniejowa",
+  "intro": "Każda bitwa turniejowa 7 na 7 w trybie {mode} w regionie {region}, z wynikiem obliczonym osobno dla każdego gracza na podstawie składów. Drużyna to nazwa wpisana przez jej kapitana, więc ocena podąża za graczami zamiast za drużynami: pokonanie silnej drużyny ma większą wartość niż pokonanie słabej.",
+  "ranked-rule": "Miejsce w rankingu na podstawie {matches} bitew, przy czym od ostatniej nie minęło {days} dni. Zaktualizowane każdej nocy.",
+  "board": "{count} graczy w rankingu",
+  "empty": "Nikt nie rozegrał wystarczająco dużo bitew turniejowych, aby otrzymać miejsce rankingowe.",
+  "unpublished": "Ten serwer nie ma jeszcze wystarczająco dużo bitew turniejowych, aby przyznać komukolwiek miejsce według średniej.",
+  "no-match": "Żaden gracz w tabeli nie pasuje do tych filtrów.",
+  "rank": "#",
+  "player": "Gracz",
+  "rating": "Klasyfikacja",
+  "rating-hint": "Ostrożna ocena umiejętności gracza: rośnie dzięki zwycięstwom przeciwko silnym drużynom i powoli spada za każdy dzień bez bitwy.",
+  "reliability": "Niezawodność",
+  "peak": "Szczyt",
+  "peak-hint": "Najwyższa posiadana przez gracza ocena od momentu uzyskania miejsca rankingowego.",
+  "matches": "Mecze",
+  "win-rate": "Współczynnik zwycięstw",
+  "last-team": "Ostatnia drużyna",
+  "last-match": "Ostatnia bitwa"
+}

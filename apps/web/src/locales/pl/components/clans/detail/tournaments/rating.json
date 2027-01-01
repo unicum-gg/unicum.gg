@@ -1,0 +1,11 @@
+{
+  "title": "Klasyfikacja turniejowa 7 na 7 w trybie {mode}",
+  "see-board": "Zobacz ranking",
+  "rating": "Klasyfikacja",
+  "rank": "Miejsce",
+  "rank-of": "#{rank} z {of}",
+  "ranked-players": "Gracze w rankingu",
+  "lineup": "Najlepszych graczy: {count}",
+  "updated": "Ocena klanu to średnia ocen jego {count} najlepszych graczy w rankingu. Zaktualizowane każdej nocy, ostatnio {date}.",
+  "unranked": "[{tag}] nie ma jeszcze miejsca w rankingu: {count} graczy tego klanu znajduje się w tabeli 7 na 7 w trybie {mode}, a klan jest klasyfikowany na podstawie swoich najlepszych {lineup}."
+}

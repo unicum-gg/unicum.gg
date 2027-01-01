@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Klánkereső",
       "description": "Klánok, ahol van számodra hely, az illeszkedés alapján rangsorolva"
+    },
+    "players-tournaments": {
+      "label": "Versenyértékelés",
+      "description": "Képességértékelés 7v7-es Roham-versenyekből"
+    },
+    "clans-tournaments": {
+      "label": "Versenyértékelés",
+      "description": "A klánok a hét legjobb versenyjátékosuk alapján rangsorolva"
     }
   }
 }

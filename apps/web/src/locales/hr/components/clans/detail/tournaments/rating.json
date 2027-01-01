@@ -1,0 +1,11 @@
+{
+  "title": "Turnirska ocjena za način {mode} 7 na 7",
+  "see-board": "Prikaži ljestvicu",
+  "rating": "Ocjena",
+  "rank": "Rang",
+  "rank-of": "#{rank} od {of}",
+  "ranked-players": "Rangirani igrači",
+  "lineup": "Najboljih {count} igrača",
+  "updated": "Ocjena klana prosjek je ocjena njegovih {count} najboljih rangiranih igrača. Ažurira se svake noći, posljednji put {date}.",
+  "unranked": "[{tag}] još nije rangiran: {count} njegovih igrača nalazi se na ljestvici bitaka 7 na 7 načina {mode}, a klan se rangira prema {lineup} najboljih igrača."
+}

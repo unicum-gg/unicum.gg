@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Lav",
+    "2": "Medium",
+    "3": "Høj"
+  },
+  "hint": "Pålidelighed: {level}, baseret på {matches} kampe. Den er Medium fra 30 kampe og Høj fra 100."
+}

@@ -1,0 +1,11 @@
+{
+  "title": "7v7 {mode} turnuva puanı",
+  "see-board": "Sıralamayı gör",
+  "rating": "Reyting",
+  "rank": "Kademe",
+  "rank-of": "#{rank} / {of}",
+  "ranked-players": "Sıralamadaki oyuncular",
+  "lineup": "En iyi {count} oyuncu",
+  "updated": "Klan puanı, en iyi {count} dereceli oyuncusunun ortalamasıdır. Her gece güncellenir, son güncelleme {date} tarihinde yapıldı.",
+  "unranked": "[{tag}] henüz dereceli değil: oyuncularının {count} kadarı 7v7 {mode} tablosunda ve bir klan en iyi {lineup} oyuncusuna göre sıralanır."
+}

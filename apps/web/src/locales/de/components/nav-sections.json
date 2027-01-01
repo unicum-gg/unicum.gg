@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Clansuche",
       "description": "Clans mit Platz für dich, gewertet danach, wie gut sie passen"
+    },
+    "players-tournaments": {
+      "label": "Turnierwertung",
+      "description": "Fertigkeitswertung aus 7v7-Ansturm-Turnieren"
+    },
+    "clans-tournaments": {
+      "label": "Turnierwertung",
+      "description": "Clans, eingestuft nach ihren sieben besten Turnierspielern"
     }
   }
 }

@@ -1,0 +1,15 @@
+{
+  "heading": "Turnuva <accent>klanları</accent>",
+  "intro": "{region} bölgesindeki her klan, en iyi {count} oyuncusunun turnuva puanına göre sıralanır. Her oyuncu, en çok 7v7 {mode} maçı oynadığı klan için sayılır.",
+  "board": "{count} dereceli klan",
+  "empty": "Henüz {count} dereceli oyuncusu olan bir klan yok.",
+  "unpublished": "Bu sunucuda henüz kimseyi adil bir şekilde sıralamak için yeterli turnuva maçı yok.",
+  "no-match": "Tablodaki hiçbir klan bu filtrelerle eşleşmiyor.",
+  "rank": "#",
+  "clan": "Klan",
+  "rating": "Reyting",
+  "rating-hint": "Klanın en iyi {count} dereceli oyuncusunun ortalama puanı.",
+  "lineup": "En iyi {count}",
+  "players": "Sıralamadaki oyuncular",
+  "players-hint": "Klan için sayılmış her dereceli oyuncu. Bir klanın en az {count} oyuncuya ihtiyacı var."
+}

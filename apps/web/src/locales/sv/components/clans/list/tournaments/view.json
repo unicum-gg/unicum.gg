@@ -1,0 +1,15 @@
+{
+  "heading": "Turnerings<accent>klaner</accent>",
+  "intro": "Varje klan i {region} rankas efter turneringsbetyget för sina {count} bästa spelare. Varje spelare räknas för den klan som de spelade flest 7 mot 7 {mode}-matcher för.",
+  "board": "{count} rankade klaner",
+  "empty": "Ingen klan har {count} rankade spelare ännu.",
+  "unpublished": "Den här servern har ännu inte tillräckligt många turneringsmatcher för att ranka någon på ett rättvist sätt.",
+  "no-match": "Ingen klan på topplistan matchar dessa filter.",
+  "rank": "#",
+  "clan": "Klan",
+  "rating": "Rankning",
+  "rating-hint": "Klanens genomsnittliga betyg för dess {count} bästa rankade spelare.",
+  "lineup": "Bästa {count}",
+  "players": "Rankade spelare",
+  "players-hint": "Varje rankad spelare räknas för klanen. En klan behöver minst {count}."
+}

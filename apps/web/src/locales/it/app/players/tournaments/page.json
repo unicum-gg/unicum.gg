@@ -1,0 +1,6 @@
+{
+  "title": "Valutazione nei tornei di World of Tanks {mode} ({region})",
+  "description": "Valutazione dei tornei di {name} {region}: ogni partita di torneo 7v7 di {mode} viene valutata giocatore per giocatore in base alle formazioni, quindi la valutazione di un giocatore lo segue da una squadra all’altra.",
+  "og-title": "Valutazione nei tornei di {mode}",
+  "og-subtitle": "Giocatori di {region} classificati in base alle partite 7v7"
+}

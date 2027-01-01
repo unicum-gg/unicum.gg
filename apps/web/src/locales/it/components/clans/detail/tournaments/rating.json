@@ -1,0 +1,11 @@
+{
+  "title": "Valutazione nei tornei 7v7 di {mode}",
+  "see-board": "Vedi la classifica",
+  "rating": "Valutazione",
+  "rank": "Rango",
+  "rank-of": "#{rank} di {of}",
+  "ranked-players": "Giocatori classificati",
+  "lineup": "Migliori {count} giocatori",
+  "updated": "La valutazione del clan è la media dei suoi {count} migliori giocatori classificati. Aggiornato ogni notte, l’ultimo il {date}.",
+  "unranked": "[{tag}] non è ancora classificato: {count} dei suoi giocatori sono presenti nella classifica 7v7 di {mode} e un clan viene classificato in base ai suoi migliori {lineup}."
+}

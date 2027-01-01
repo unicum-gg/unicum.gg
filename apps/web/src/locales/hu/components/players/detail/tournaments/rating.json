@@ -1,0 +1,14 @@
+{
+  "title": "7v7-es {mode}-verseny értékelése",
+  "see-board": "Ranglista megtekintése",
+  "rating": "Értékelés",
+  "rank": "Rang",
+  "rank-of": "#{rank} / {of}",
+  "peak": "Csúcs",
+  "matches": "Mérkőzések",
+  "win-rate": "Győzelmi arány",
+  "updated": "Minden csata a névsorok alapján, játékosonként kapott pontszámmal kerül értékelésre. Frissítve minden éjjel, legutóbb: {date}.",
+  "unranked-matches": "Még nincs rangsorolva: {matches} csatája van meg a helyezéshez szükséges {min} eldöntött 7v7-es {mode}-versenycsatából.",
+  "unranked-inactive": "Nem rangsorolt: az utolsó csata {date} volt, és egy játékos addig marad a ranglistán, amíg az utolsó csatája óta kevesebb mint {days} nap telt el.",
+  "unranked-pending": "Elegendő csata a helyezéshez. A ranglista minden éjjel újraépül, és a következő frissítéstől listázza ezt a játékost."
+}

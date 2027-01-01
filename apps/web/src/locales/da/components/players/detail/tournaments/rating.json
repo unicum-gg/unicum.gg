@@ -1,0 +1,14 @@
+{
+  "title": "7v7 {mode}-turneringsvurdering",
+  "see-board": "Se ranglisten",
+  "rating": "Rangering",
+  "rank": "Rang",
+  "rank-of": "#{rank} af {of}",
+  "peak": "Topplacering",
+  "matches": "Kampe",
+  "win-rate": "Sejrsrate",
+  "updated": "Scorede spiller for spiller ud fra alle kampe i holdopstillingerne. Opdateret hver nat, senest {date}.",
+  "unranked-matches": "Endnu ikke rangeret: {matches} af de {min} afgørende 7v7 {mode}-turneringskampe, som en rangliste kræver.",
+  "unranked-inactive": "Ikke rangeret: Den seneste kamp var {date}, og en spiller bliver på ranglisten, så længe den seneste kamp er under {days} dage gammel.",
+  "unranked-pending": "Nok kampe til at blive rangeret. Ranglisten genopbygges hver nat og viser denne spiller fra næste opdatering."
+}

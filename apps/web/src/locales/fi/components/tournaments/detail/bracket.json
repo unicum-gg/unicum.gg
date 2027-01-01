@@ -1,4 +1,6 @@
 {
+  "forecast": "Ennuste",
+  "forecast-hint": "Turnauksen arvosanaan perustuva mahdollisuus kummallekin puolelle, molempien kokoonpanojen pelaajien perusteella",
   "group": "Ryhmä {order}",
   "n-teams": "{count} joukkuetta",
   "pts": "Pts",

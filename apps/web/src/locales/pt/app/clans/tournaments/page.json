@@ -1,0 +1,6 @@
+{
+  "title": "Classificação de clãs do torneio de {mode} de World of Tanks ({region})",
+  "description": "Classificação de clãs de {name} na região {region}, em torneios de {mode} 7v7, cada clã classificado pela classificação dos seus sete melhores jogadores.",
+  "og-title": "Classificação de clãs do torneio de {mode}",
+  "og-subtitle": "Clãs da região {region} classificados pelos seus sete melhores jogadores"
+}

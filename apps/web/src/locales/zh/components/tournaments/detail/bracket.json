@@ -1,4 +1,6 @@
 {
+  "forecast": "预测",
+  "forecast-hint": "根据双方名单中的玩家及其锦标赛评分，预测双方各自的概率",
   "group": "第 {order} 组",
   "n-teams": "{count} 支队伍",
   "pts": "分数",

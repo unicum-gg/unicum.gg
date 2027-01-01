@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Matala",
+    "2": "Keskitaso",
+    "3": "Korkea"
+  },
+  "hint": "Luotettavuus: {level}, taistelut: {matches}. Keskitaso alkaa 30 taistelun jälkeen ja korkea 100 taistelun jälkeen."
+}

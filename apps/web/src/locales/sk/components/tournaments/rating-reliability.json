@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Nízka",
+    "2": "Srednji",
+    "3": "Vysoká"
+  },
+  "hint": "Spoľahlivosť: {level}, na základe {matches} bitiek. Stredná úroveň sa dosahuje od 30 bitiek a vysoká od 100."
+}

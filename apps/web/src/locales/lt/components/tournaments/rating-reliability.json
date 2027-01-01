@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Žemas",
+    "2": "Vidutiniokai",
+    "3": "Aukštas"
+  },
+  "hint": "Patikimumas: {level}, pagal {matches} mūšius. Vidutiniokai lygis pasiekiamas nuo 30 mūšių, o aukštas nuo 100."
+}

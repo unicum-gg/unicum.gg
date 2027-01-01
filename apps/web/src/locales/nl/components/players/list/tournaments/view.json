@@ -1,0 +1,20 @@
+{
+  "heading": "Toernooi-<accent>beoordeling</accent>",
+  "intro": "Elke 7v7 {mode}-toernooiwedstrijd in {region}, per speler gescoord op basis van de opstellingen. Een team is slechts een naam die de aanvoerder heeft ingevoerd, dus de beoordeling volgt de spelers in plaats daarvan: een sterk team verslaan is meer waard dan een zwak team verslaan.",
+  "ranked-rule": "Gerangschikt op basis van {matches} wedstrijden, zolang de laatste minder dan {days} dagen geleden is. Elke nacht bijgewerkt.",
+  "board": "{count} gerangschikte spelers",
+  "empty": "Niemand heeft genoeg toernooiwedstrijden gespeeld om al gerangschikt te worden.",
+  "unpublished": "Deze server heeft nog niet genoeg toernooiwedstrijden om iemand eerlijk te rangschikken.",
+  "no-match": "Geen speler in het klassement voldoet aan deze filters.",
+  "rank": "#",
+  "player": "Speler",
+  "rating": "Beoordeling",
+  "rating-hint": "Een voorzichtige schatting van de vaardigheid van de speler: deze stijgt door overwinningen tegen sterke teams en daalt langzaam voor elke dag zonder wedstrijd.",
+  "reliability": "Betrouwbaarheid",
+  "peak": "Piek",
+  "peak-hint": "De hoogste beoordeling die de speler heeft gehad sinds die gerangschikt werd.",
+  "matches": "Wedstrijden",
+  "win-rate": "Winstpercentage",
+  "last-team": "Laatste team",
+  "last-match": "Laatste wedstrijd"
+}

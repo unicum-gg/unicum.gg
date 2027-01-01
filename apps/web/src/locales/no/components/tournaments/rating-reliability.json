@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Lav",
+    "2": "Medium",
+    "3": "Høy"
+  },
+  "hint": "Pålitelighet: {level}, basert på {matches} kamper. Den blir Medium fra 30 kamper og Høy fra 100."
+}

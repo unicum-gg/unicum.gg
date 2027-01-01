@@ -1,0 +1,20 @@
+{
+  "heading": "Classificação de <accent>torneio</accent>",
+  "intro": "Cada batalha de torneio de {mode} 7v7 na região {region}, pontuada jogador a jogador a partir dos elencos. Uma equipe é um nome que o seu capitão escreveu, por isso a classificação segue os jogadores em vez da equipe: superar uma equipe forte tem mais valor do que superar uma fraca.",
+  "ranked-rule": "Classificado a partir de {matches} batalhas, enquanto a última tiver menos de {days} dias. Atualizado todas as noites.",
+  "board": "{count} jogadores classificados",
+  "empty": "Ninguém jogou batalhas de torneio suficientes para obter uma posição ainda.",
+  "unpublished": "Este servidor ainda não tem batalhas de torneio suficientes para classificar qualquer um de forma razoável.",
+  "no-match": "Nenhum jogador na classificação corresponde a estes filtros.",
+  "rank": "#",
+  "player": "Jogador",
+  "rating": "Classificação",
+  "rating-hint": "Uma estimativa cautelosa da habilidade do jogador: aumenta com vitórias contra equipas fortes e diminui lentamente a cada dia sem uma batalha.",
+  "reliability": "Fiabilidade",
+  "peak": "Pico",
+  "peak-hint": "A classificação mais alta alguma vez conquistada pelo jogador desde que obteve uma posição.",
+  "matches": "Partidas",
+  "win-rate": "Taxa de vitórias",
+  "last-team": "Última equipa",
+  "last-match": "Última batalha"
+}

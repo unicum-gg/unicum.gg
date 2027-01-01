@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks {mode} 锦标赛军团评分（{region}）",
+  "description": "{name} {region} 军团排名，来自 7v7 {mode} 锦标赛：每个军团均根据其七名最佳玩家的锦标赛评分进行排名。",
+  "og-title": "{mode} 锦标赛军团评分",
+  "og-subtitle": "{region} 军团按最佳七名玩家排名"
+}

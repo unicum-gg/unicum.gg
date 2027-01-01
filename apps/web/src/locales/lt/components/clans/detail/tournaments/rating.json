@@ -1,0 +1,11 @@
+{
+  "title": "7v7 {mode} turnyro reitingas",
+  "see-board": "Peržiūrėti lyderių lentelę",
+  "rating": "Reitingas",
+  "rank": "Vieta",
+  "rank-of": "#{rank} iš {of}",
+  "ranked-players": "Reitinguojami žaidėjai",
+  "lineup": "Geriausi {count} žaidėjai",
+  "updated": "Klano reitingas yra jo {count} geriausių reitinguojamų žaidėjų vidurkis. Atnaujinama kiekvieną naktį, paskutinį kartą {date}.",
+  "unranked": "[{tag}] dar nereitinguojamas: {count} jo žaidėjų yra 7v7 {mode} lentelėje, o klanas reitinguojamas pagal geriausią jo {lineup}."
+}

@@ -1,0 +1,20 @@
+{
+  "heading": "Turnerings<accent>betyg</accent>",
+  "intro": "Varje 7 mot 7 {mode}-turneringsmatch i {region} poängsätts spelare för spelare från laguppställningarna. Ett lag är ett namn som dess kapten skrev in, så betyget följer i stället spelarna: att slå ett starkt lag är värt mer än att slå ett svagt.",
+  "ranked-rule": "Rankad baserat på {matches} matcher, där den senaste är mindre än {days} dagar gammal. Uppdaterad varje natt.",
+  "board": "{count} rankade spelare",
+  "empty": "Ingen har spelat tillräckligt många turneringsmatcher för att bli rankad ännu.",
+  "unpublished": "Den här servern har ännu inte tillräckligt många turneringsmatcher för att ranka vem som helst på ett ganska bra sätt.",
+  "no-match": "Ingen spelare på topplistan matchar dessa filter.",
+  "rank": "#",
+  "player": "Spelare",
+  "rating": "Rankning",
+  "rating-hint": "En försiktig uppskattning av spelarens skicklighet: den ökar vid vinster mot starka lag och minskar långsamt för varje dag utan en match.",
+  "reliability": "Tillförlitlighet",
+  "peak": "Topp",
+  "peak-hint": "Det högsta betyg spelaren har haft sedan hen blev rankad.",
+  "matches": "Matchningar",
+  "win-rate": "Vinnande hastighet",
+  "last-team": "Senaste laget",
+  "last-match": "Senaste matchen"
+}

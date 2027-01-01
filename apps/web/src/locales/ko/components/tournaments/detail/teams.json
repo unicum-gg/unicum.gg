@@ -1,6 +1,8 @@
 {
   "average-over-rated": "플레이어 {size}명 중 평가됨 {rated}명의 평균",
   "average-over-recent": "최근 30일 동안 플레이한 플레이어 {size}명 중 {rated}명의 평균",
+  "forecast": "예측",
+  "forecast-cell": "토너먼트 평점으로 계산한 이 항목의 평균 팀을 격파할 확률입니다. 플레이어 {size}명 중 {rated}명이 평점을 보유하고 있으며, 나머지는 신규 플레이어로 계산됩니다.",
   "metric-over-last-30-days": "최근 30일 동안의 {metric}",
   "n-confirmed": "{count}명 확인됨",
   "no-team-matches-the-current": "현재 필터와 일치하는 팀이 없습니다.",

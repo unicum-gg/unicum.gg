@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "클랜 찾기",
       "description": "여러분을 위한 자리가 있는 클랜을 적합도 순으로 표시"
+    },
+    "players-tournaments": {
+      "label": "토너먼트 평점",
+      "description": "7v7 격전 토너먼트의 실력 평점"
+    },
+    "clans-tournaments": {
+      "label": "토너먼트 평점",
+      "description": "최고 기록의 토너먼트 플레이어 7명을 기준으로 순위가 매겨진 클랜"
     }
   }
 }

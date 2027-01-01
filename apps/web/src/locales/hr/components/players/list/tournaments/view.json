@@ -1,0 +1,20 @@
+{
+  "heading": "Turnirska <accent>ocjena</accent>",
+  "intro": "Svaka bitka na turniru načina {mode} 7 na 7 u regiji {region}, bodovana igrač po igrač iz sastava. Tim je ime koje je upisao njegov kapetan, pa ocjena umjesto toga prati igrače: nadmašiti jak tim vrijedi više nego nadmašiti slab.",
+  "ranked-rule": "Rangirano prema {matches} bitaka, dok od posljednje nije prošlo {days} dana. Ažurira se svake noći.",
+  "board": "{count} rangiranih igrača",
+  "empty": "Nitko još nije odigrao dovoljno turnirskih bitki da bude rangiran.",
+  "unpublished": "Ovaj poslužitelj još nema dovoljno turnirskih bitki da bi ikoga osrednje rangirao.",
+  "no-match": "Nitko od igrača na ljestvici ne odgovara ovim filtrima.",
+  "rank": "#",
+  "player": "Igrač",
+  "rating": "Rejting",
+  "rating-hint": "Oprezna procjena vještine igrača: raste s pobjedama protiv jakih timova i polako pada za svaki dan bez bitke.",
+  "reliability": "Pouzdanost",
+  "peak": "Rekord",
+  "peak-hint": "Najviša ocjena koju je igrač imao otkad je rangiran.",
+  "matches": "Bitke",
+  "win-rate": "Postotak pobjeda",
+  "last-team": "Posljednji tim",
+  "last-match": "Posljednja bitka"
+}

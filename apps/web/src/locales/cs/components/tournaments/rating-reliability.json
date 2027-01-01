@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Nízká",
+    "2": "Standardní panel",
+    "3": "Vysoká"
+  },
+  "hint": "Spolehlivost: {level}, z {matches} bitev. Standardní panel začíná od 30 bitev a vysoká od 100."
+}

@@ -1,6 +1,8 @@
 {
   "average-over-rated": "{size}人のプレイヤーのうち評価済み{rated}人の平均",
   "average-over-recent": "過去30日間にプレイした{size}人のプレイヤーのうち{rated}人の平均",
+  "forecast": "予測",
+  "forecast-cell": "トーナメントレーティングに基づく、この項目の平均チームを上回る確率。{size}人のプレイヤーのうち{rated}人はレーティングを持っており、残りは新規参加者として数えます。",
   "metric-over-last-30-days": "過去30日間の{metric}",
   "n-confirmed": "{count}人が確認済み",
   "no-team-matches-the-current": "現在のフィルターに一致するチームはありません。",

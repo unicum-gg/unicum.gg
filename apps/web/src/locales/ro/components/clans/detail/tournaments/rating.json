@@ -1,0 +1,11 @@
+{
+  "title": "Ratingul la turneele 7v7 de {mode}",
+  "see-board": "Vezi clasamentul",
+  "rating": "Rating",
+  "rank": "Poziție",
+  "rank-of": "#{rank} din {of}",
+  "ranked-players": "Jucători clasați",
+  "lineup": "Cei mai buni {count} jucători",
+  "updated": "Ratingul clanului este media ratingurilor celor mai buni {count} jucători clasați ai săi. Actualizat în fiecare noapte, ultima dată pe {date}.",
+  "unranked": "[{tag}] nu este clasat încă: {count} dintre jucătorii săi se află în clasamentul 7v7 de {mode}, iar un clan este clasat pe baza celor mai buni {lineup}."
+}

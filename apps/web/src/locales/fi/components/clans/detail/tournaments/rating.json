@@ -1,0 +1,11 @@
+{
+  "title": "7v7 {mode}-turnauksen arvosana",
+  "see-board": "Katso tulostaulukkoa",
+  "rating": "Luokitus",
+  "rank": "Sijoitusluokka",
+  "rank-of": "#{rank}/{of}",
+  "ranked-players": "Sijoittuneet pelaajat",
+  "lineup": "Parhaat {count} pelaajaa",
+  "updated": "Klaanin arvosana on sen {count} parhaan rankatun pelaajan keskiarvo. Päivitetty joka yö, viimeksi {date}.",
+  "unranked": "[{tag}] ei ole vielä rankattu: {count} sen pelaajista on 7v7 {mode}-pelimuodon tulostaulukossa, ja klaani rankataan sen parhaan {lineup} perusteella."
+}

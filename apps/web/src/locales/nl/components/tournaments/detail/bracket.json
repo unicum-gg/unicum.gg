@@ -1,4 +1,6 @@
 {
+  "forecast": "Voorspelling",
+  "forecast-hint": "De kans voor elke kant volgens de toernooibeoordeling, op basis van de spelers in beide opstellingen",
   "group": "Groep {order}",
   "n-teams": "{count} teams",
   "pts": "Pts",

@@ -1,0 +1,11 @@
+{
+  "title": "7-tegen-7-{mode}-toernooibeoordeling",
+  "see-board": "Bekijk het klassement",
+  "rating": "Beoordeling",
+  "rank": "Rang",
+  "rank-of": "#{rank} van {of}",
+  "ranked-players": "Gerangschikte spelers",
+  "lineup": "Beste {count} spelers",
+  "updated": "De beoordeling van de clan is het gemiddelde van de {count} beste gerangschikte spelers. Bijgewerkt elke nacht, voor het laatst op {date}.",
+  "unranked": "[{tag}] is nog niet gerangschikt: {count} van zijn spelers staan in het 7-tegen-7-{mode}-klassement en een clan wordt gerangschikt op basis van zijn beste {lineup}."
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Rejting na 7v7 turniru u režimu {mode}",
+  "see-board": "Pogledaj tabelu",
+  "rating": "Rejting",
+  "rank": "Rang",
+  "rank-of": "#{rank} od {of}",
+  "peak": "Maksimum",
+  "matches": "Bitke",
+  "win-rate": "Postotak pobjeda",
+  "updated": "Bodovano igrač po igrač prema svakom meču u sastavima. Ažurirano svake noći, posljednji put {date}.",
+  "unranked-matches": "Još nije rangiran: {matches} od potrebnih {min} odlučujućih 7v7 bitki na turniru u režimu {mode} za rangiranje.",
+  "unranked-inactive": "Nije rangiran: posljednja bitka odigrana je {date}, a igrač ostaje na rang-listi dok je njegova posljednja bitka mlađa od {days} dana.",
+  "unranked-pending": "Ima dovoljno bitki za rangiranje. Rang-lista se ponovo izgrađuje svake noći i prikazat će ovog igrača od sljedećeg ažuriranja."
+}

@@ -1,0 +1,15 @@
+{
+  "heading": "<accent>Clan</accent> del torneo",
+  "intro": "Ogni clan di {region} classificato in base alla valutazione del torneo dei suoi {count} migliori giocatori, con ogni giocatore conteggiato per il clan per cui ha giocato il maggior numero di partite 7v7 di {mode}.",
+  "board": "{count} clan classificati",
+  "empty": "Nessun clan ha ancora {count} giocatori classificati.",
+  "unpublished": "Questo server non ha ancora un numero sufficiente di partite di torneo per classificare chiunque in modo corretto.",
+  "no-match": "Nessun clan in classifica corrisponde a questi filtri.",
+  "rank": "#",
+  "clan": "Clan",
+  "rating": "Valutazione",
+  "rating-hint": "La valutazione media dei {count} migliori giocatori classificati del clan.",
+  "lineup": "Migliori {count}",
+  "players": "Giocatori classificati",
+  "players-hint": "Ogni giocatore classificato conteggiato per il clan. Un clan ha necessità di almeno {count}."
+}

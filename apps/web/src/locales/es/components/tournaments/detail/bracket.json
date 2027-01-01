@@ -1,4 +1,6 @@
 {
+  "forecast": "Pronóstico",
+  "forecast-hint": "La probabilidad de cada lado según la valoración del torneo, a partir de los jugadores de ambas alineaciones",
   "group": "Grupo {order}",
   "n-teams": "{count} equipos",
   "pts": "Pts",

@@ -1,0 +1,6 @@
+{
+  "title": "Classificação do torneio de {mode} de World of Tanks ({region})",
+  "description": "Classificação do torneio de {name} na região {region}, cada batalha de torneio de {mode} 7v7 pontuada jogador a jogador a partir dos elencos, para que a classificação de um jogador o siga de equipe em equipe.",
+  "og-title": "Classificação do torneio de {mode}",
+  "og-subtitle": "Jogadores da região {region} classificados a partir de batalhas 7v7"
+}

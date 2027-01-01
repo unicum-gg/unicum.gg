@@ -1,0 +1,14 @@
+{
+  "title": "Klasyfikacja turniejowa 7 na 7 w trybie {mode}",
+  "see-board": "Zobacz ranking",
+  "rating": "Klasyfikacja",
+  "rank": "Miejsce",
+  "rank-of": "#{rank} z {of}",
+  "peak": "Szczyt",
+  "matches": "Bitwy",
+  "win-rate": "Współczynnik zwycięstw",
+  "updated": "Wynik każdej bitwy ze składów jest obliczany osobno dla każdego gracza. Zaktualizowane każdej nocy, ostatnio {date}.",
+  "unranked-matches": "Jeszcze bez miejsca w rankingu: {matches} z {min} rozstrzygniętych bitew turniejowych 7 na 7 w trybie {mode}, wymaganych do uzyskania miejsca w rankingu.",
+  "unranked-inactive": "Brak miejsca w rankingu: ostatnia bitwa odbyła się {date}, a gracz pozostaje w tabeli, dopóki od jego ostatniej bitwy nie minie {days} dni.",
+  "unranked-pending": "Wystarczająca liczba bitew do uzyskania miejsca w rankingu. Tabela jest tworzona ponownie każdej nocy, a ten gracz pojawi się w niej przy następnej aktualizacji."
+}

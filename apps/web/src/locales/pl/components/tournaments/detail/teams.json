@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Średnia z {rated} ocenianych z {size} graczy",
   "average-over-recent": "Średnia z {rated} z {size} graczy, którzy rozegrali bitwy w ciągu ostatnich 30 dni",
+  "forecast": "Prognoza",
+  "forecast-cell": "Szansa na pokonanie średniej drużyny z tego pola, wynikająca z oceny turniejowej. Ocenę ma {rated} z {size} graczy, a reszta jest liczona jako nowicjusze.",
   "metric-over-last-30-days": "{metric} w ciągu ostatnich 30 dni",
   "n-confirmed": "Potwierdzono: {count}",
   "no-team-matches-the-current": "Żadna drużyna nie pasuje do aktualnych filtrów.",

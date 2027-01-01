@@ -1,0 +1,15 @@
+{
+  "heading": "Mga <accent>clan</accent> sa torneo",
+  "intro": "Bawat klano sa {region} ay niranggo batay sa rating ng {count} nitong pinakamahusay na manlalaro, kung saan ang bawat manlalaro ay nabilang para sa klanong pinaglulinan niya ng pinakamaraming laban sa {mode} na 7v7.",
+  "board": "{count} na klanong niranggo",
+  "empty": "Wala pang klanong may {count} na manlalaro ayon sa ranggo.",
+  "unpublished": "Wala pang sapat na laban sa torneo ang server na ito para patas na magranggo ng sinuman.",
+  "no-match": "Walang klano sa talahanayan ng ranggo na tumutugma sa mga filter na ito.",
+  "rank": "#",
+  "clan": "Klan",
+  "rating": "Rating",
+  "rating-hint": "Ang average na rating ng {count} pinakamahusay na manlalaro ng klano ayon sa ranggo.",
+  "lineup": "Pinakamahusay na {count}",
+  "players": "Mga manlalaro ayon sa ranggo",
+  "players-hint": "Bawat manlalaro ayon sa ranggo ay nabilang para sa klano. Kailangan ng klano ng hindi bababa sa {count}."
+}

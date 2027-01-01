@@ -1,0 +1,20 @@
+{
+  "heading": "Turnajové <accent>hodnocení</accent>",
+  "intro": "Každá bitva turnaje 7v7 režimu {mode} v regionu {region} se boduje podle hráčů ze soupisek. Tým je pouze název, který zadal jeho kapitán, takže hodnocení místo toho sleduje hráče. Porazit silný tým má větší hodnotu než porazit slabý.",
+  "ranked-rule": "Hodnoceno podle {matches} bitev, přičemž od poslední neuplynulo více než {days} dny. Aktualizováno každou noc.",
+  "board": "{count} hráčů v žebříčku",
+  "empty": "Nikdo zatím neodehrál dostatek turnajových bitev, aby byl hodnocený.",
+  "unpublished": "Na tomto serveru zatím není dostatek turnajových bitev, aby bylo možné kohokoli hodnotit spravedlivě.",
+  "no-match": "V žebříčku není žádný hráč, který by odpovídal těmto filtrům.",
+  "rank": "#",
+  "player": "Hráč",
+  "rating": "Hodnocení",
+  "rating-hint": "Opatrný odhad dovednosti hráče: zvyšuje se po vítězstvích proti silným týmům a pomalu klesá za každý den bez bitvy.",
+  "reliability": "Spolehlivost",
+  "peak": "Maximum",
+  "peak-hint": "Nejvyšší hodnocení, které hráč od zařazení do žebříčku někdy měl.",
+  "matches": "Zápasy",
+  "win-rate": "Procento vítězství",
+  "last-team": "Poslední tým",
+  "last-match": "Poslední bitva"
+}

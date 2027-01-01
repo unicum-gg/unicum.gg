@@ -1,4 +1,6 @@
 {
+  "forecast": "Předpověď",
+  "forecast-hint": "Šance podle hodnocení turnaje pro každou stranu, vycházející z hráčů na obou soupiskách",
   "group": "Skupina {order}",
   "n-teams": "{count} týmů",
   "pts": "b.{",

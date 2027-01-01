@@ -1,0 +1,14 @@
+{
+  "title": "Turnajové hodnotenie 7v7 v režime {mode}",
+  "see-board": "Oglejte si lestvico",
+  "rating": "Ocena",
+  "rank": "Uvrstitev",
+  "rank-of": "#{rank} z {of}",
+  "peak": "Rekord",
+  "matches": "Bitky",
+  "win-rate": "Miera víťazstiev",
+  "updated": "Hodnotenie sa vypočítava hráč po hráčovi z každej bitky v postavách. Aktualizované každú noc, naposledy {date}.",
+  "unranked-matches": "Ešte nie je hodnotený: {matches} z {min} rozhodnutých bitiek turnaja 7v7 v režime {mode}, ktoré hodnotenie potrebuje.",
+  "unranked-inactive": "Nie je hodnotený: posledná bitka bola {date} a hráč zostáva na lestvici, kým od jeho poslednej bitky neuplynie menej ako {days} dní.",
+  "unranked-pending": "Dostatok bitiek na hodnotenie. Lestvica sa obnovuje každú noc a tohto hráča zobrazí pri najbližšej aktualizácii."
+}

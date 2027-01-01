@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "クラン検索",
       "description": "空きがあるクランを、適合度でランクして表示"
+    },
+    "players-tournaments": {
+      "label": "トーナメントのレーティング",
+      "description": "7v7 オンスロートのトーナメントから算出されるスキルレーティング"
+    },
+    "clans-tournaments": {
+      "label": "トーナメントのレーティング",
+      "description": "最高7人のトーナメントプレイヤーの成績でクランを順位付け"
     }
   }
 }

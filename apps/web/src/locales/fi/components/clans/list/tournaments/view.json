@@ -1,0 +1,15 @@
+{
+  "heading": "Turnauksen <accent>klaanit</accent>",
+  "intro": "Jokainen {region}-alueen klaani rankataan sen {count} parhaan pelaajan turnausarvosanan perusteella. Jokainen pelaaja lasketaan siihen klaaniin, jonka puolesta hän pelasi eniten 7v7 {mode}-taisteluita.",
+  "board": "{count} rankattua klaania",
+  "empty": "Millään klaanilla ei ole vielä {count} rankattua pelaajaa.",
+  "unpublished": "Tällä palvelimella ei ole vielä riittävästi turnaustaisteluita kenenkään tyydyttävään rankkaamiseen.",
+  "no-match": "Mikään tulostaulukon klaani ei vastaa näitä suodattimia.",
+  "rank": "#",
+  "clan": "Klaani",
+  "rating": "Luokitus",
+  "rating-hint": "Klaanin {count} parhaan rankatun pelaajan keskiarvoarvosana.",
+  "lineup": "Parhaat {count}",
+  "players": "Sijoittuneet pelaajat",
+  "players-hint": "Jokainen rankattu pelaaja lasketaan klaanille. Klaani tarvitsee vähintään {count} pelaajaa."
+}

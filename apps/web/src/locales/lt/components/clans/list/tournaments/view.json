@@ -1,0 +1,15 @@
+{
+  "heading": "Turnyro <accent>klanai</accent>",
+  "intro": "Kiekvienas {region} klanas reitinguojamas pagal {count} geriausių žaidėjų turnyro reitingą, o kiekvienas žaidėjas įskaičiuojamas tam klanui, kuriame jis žaidė daugiausia 7v7 {mode} mūšių.",
+  "board": "{count} reitinguojamų klanų",
+  "empty": "Nė vienas klanas dar neturi {count} reitinguojamų žaidėjų.",
+  "unpublished": "Šiame serveryje dar nepakanka turnyrų mūšių, kad bet kas būtų reitinguojamas vidutiniškai.",
+  "no-match": "Nė vienas lentelės klanas neatitinka šių filtrų.",
+  "rank": "#",
+  "clan": "Klanas",
+  "rating": "Reitingas",
+  "rating-hint": "Klano {count} geriausių reitinguojamų žaidėjų reitingo vidurkis.",
+  "lineup": "Geriausi {count}",
+  "players": "Reitinguojami žaidėjai",
+  "players-hint": "Kiekvienas reitinguojamas žaidėjas įskaičiuotas klanui. Klanui reikia bent {count}."
+}

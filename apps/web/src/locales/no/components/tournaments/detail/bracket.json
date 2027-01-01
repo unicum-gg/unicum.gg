@@ -1,4 +1,6 @@
 {
+  "forecast": "Prognose",
+  "forecast-hint": "Sjansene for hver side, basert på turneringsvurderingen til spillerne i begge lagoppstillingene",
   "group": "Gruppe {order}",
   "n-teams": "{count} lag",
   "pts": "Pts",

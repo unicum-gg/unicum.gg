@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Låg",
+    "2": "Mellanklass",
+    "3": "Hög"
+  },
+  "hint": "Tillförlitlighet: {level}, baserat på {matches} matcher. Den blir Mellanklass från 30 matcher och Hög från 100."
+}

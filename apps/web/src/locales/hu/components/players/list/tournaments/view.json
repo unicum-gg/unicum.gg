@@ -1,0 +1,20 @@
+{
+  "heading": "Verseny-<accent>értékelés</accent>",
+  "intro": "Minden {region} területén játszott 7v7-es {mode}-versenycsata játékosonként kapott pontszám alapján kerül értékelésre a névsorokból. A csapat a kapitány által beírt név, ezért az értékelés helyette a játékosokat követi: egy erős csapat felülmúlása többet ér, mint egy gyenge csapaté.",
+  "ranked-rule": "{matches} csata alapján rangsorolva, ha az utolsó csata óta kevesebb mint {days} nap telt el. Frissítve minden éjjel.",
+  "board": "{count} rangsorolt játékos",
+  "empty": "Senki sem játszott még elegendő versenycsatát ahhoz, hogy rangsorolt legyen.",
+  "unpublished": "Ezen a szerveren még nincs elegendő versenycsata ahhoz, hogy bárkit elfogadhatóan rangsoroljunk.",
+  "no-match": "A ranglistán egyetlen játékos sem felel meg ezeknek a szűrőknek.",
+  "rank": "#",
+  "player": "Játékos",
+  "rating": "Értékelés",
+  "rating-hint": "A játékos képességének óvatos becslése: erős csapatok elleni győzelmekkel emelkedik, és minden csata nélküli nappal lassan csökken.",
+  "reliability": "Megbízhatóság",
+  "peak": "Csúcs",
+  "peak-hint": "A legmagasabb értékelés, amelyet a játékos a rangsorolása óta megszerzett.",
+  "matches": "Mérkőzések",
+  "win-rate": "Győzelmi arány",
+  "last-team": "Utolsó csapat",
+  "last-match": "Utolsó csata"
+}

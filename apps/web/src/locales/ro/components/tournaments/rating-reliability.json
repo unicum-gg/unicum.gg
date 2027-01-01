@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Scăzut",
+    "2": "Mediu",
+    "3": "Ridicat"
+  },
+  "hint": "Fiabilitate: {level}, pe baza a {matches} meciuri. Devine medie de la 30 de meciuri și ridicată de la 100."
+}

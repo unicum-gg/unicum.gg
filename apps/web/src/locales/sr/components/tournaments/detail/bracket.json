@@ -1,4 +1,6 @@
 {
+  "forecast": "Prognoza",
+  "forecast-hint": "Шанса за сваку страну на основу турнирског рејтинга играча из оба sastavi",
   "group": "Група {order}",
   "n-teams": "{count} тимова",
   "pts": "Poeni",

@@ -1,0 +1,20 @@
+{
+  "heading": "<accent>Chỉ số đánh giá</accent> giải đấu",
+  "intro": "Mỗi trận đấu giải đấu {mode} 7v7 trong {region} đều được chấm điểm theo từng người chơi từ đội hình. Một đội chỉ là tên do đội trưởng nhập, vì vậy chỉ số đánh giá theo dõi người chơi thay vì đội, vượt qua một đội mạnh có giá trị hơn vượt qua một đội yếu.",
+  "ranked-rule": "Được xếp hạng từ {matches} trận đấu, khi trận đấu gần nhất chưa quá {days} ngày. Được cập nhật mỗi đêm.",
+  "board": "{count} người chơi xếp hạng",
+  "empty": "Chưa có ai chơi đủ trận đấu giải đấu để được xếp hạng.",
+  "unpublished": "Máy chủ này chưa có đủ trận đấu giải đấu để xếp hạng bất kỳ ai một cách tạm được.",
+  "no-match": "Không có người chơi nào trên bảng xếp hạng phù hợp với các bộ lọc này.",
+  "rank": "#",
+  "player": "Người chơi",
+  "rating": "Chỉ số",
+  "rating-hint": "Ước tính thận trọng về kỹ năng của người chơi: chỉ số này tăng khi có trận thắng đối đầu với các đội mạnh, và giảm chậm sau mỗi ngày không có trận đấu.",
+  "reliability": "Độ tin cậy",
+  "peak": "Cao nhất",
+  "peak-hint": "Chỉ số đánh giá cao nhất người chơi từng sở hữu kể từ khi được xếp hạng.",
+  "matches": "Trận đấu",
+  "win-rate": "Tỷ lệ thắng",
+  "last-team": "Đội gần nhất",
+  "last-match": "Trận đấu gần nhất"
+}

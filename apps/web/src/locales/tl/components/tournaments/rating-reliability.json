@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Mababa",
+    "2": "Katamtaman",
+    "3": "Mataas"
+  },
+  "hint": "Pagiging maaasahan: {level}, mula sa {matches} mga laban. Nagiging Katamtaman ito mula sa 30 mga laban at Mataas mula sa 100."
+}

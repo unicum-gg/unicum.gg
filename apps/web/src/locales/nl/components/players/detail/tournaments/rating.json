@@ -1,0 +1,14 @@
+{
+  "title": "7-tegen-7-{mode}-toernooibeoordeling",
+  "see-board": "Bekijk het klassement",
+  "rating": "Beoordeling",
+  "rank": "Rang",
+  "rank-of": "#{rank} van {of}",
+  "peak": "Piek",
+  "matches": "Wedstrijden",
+  "win-rate": "Winstpercentage",
+  "updated": "Speler voor speler gescoord vanuit elke wedstrijd in de opstellingen. Bijgewerkt elke nacht, voor het laatst op {date}.",
+  "unranked-matches": "Nog niet gerangschikt: {matches} van de {min} besliste 7-tegen-7-{mode}-toernooiewedstrijden die nodig zijn voor een rangschikking.",
+  "unranked-inactive": "Niet gerangschikt: de laatste wedstrijd was op {date}, en een speler blijft in het klassement zolang de laatste wedstrijd minder dan {days} dagen geleden is.",
+  "unranked-pending": "Genoeg wedstrijden om gerangschikt te worden. Het klassement wordt elke nacht opnieuw opgebouwd en vermeldt deze speler vanaf de volgende update."
+}

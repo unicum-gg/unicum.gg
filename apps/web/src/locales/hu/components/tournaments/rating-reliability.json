@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Alacsony",
+    "2": "Közepes",
+    "3": "Magas"
+  },
+  "hint": "Megbízhatóság: {level}, {matches} csata alapján. Közepes megbízhatóság 30 csatától, magas 100 csatától jár."
+}

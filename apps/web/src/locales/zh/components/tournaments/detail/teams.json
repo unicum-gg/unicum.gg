@@ -1,6 +1,8 @@
 {
   "average-over-rated": "{size}名玩家中{rated}名已评级玩家的平均值",
   "average-over-recent": "过去30天进行过对战的{size}名玩家中{rated}名玩家的平均值",
+  "forecast": "预测",
+  "forecast-cell": "根据锦标赛评分，击败该字段平均队伍的概率。{size} 名玩家中有 {rated} 名拥有评分，其余按新玩家计算。",
   "metric-over-last-30-days": "过去30天的{metric}",
   "n-confirmed": "{count}人已确认",
   "no-team-matches-the-current": "没有队伍符合当前筛选条件。",

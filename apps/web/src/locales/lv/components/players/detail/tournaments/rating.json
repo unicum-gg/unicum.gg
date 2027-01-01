@@ -1,0 +1,14 @@
+{
+  "title": "7 pret 7 {mode} turnīru vērtējums",
+  "see-board": "Skatīt līderu tabulu",
+  "rating": "Reitings",
+  "rank": "Rangs",
+  "rank-of": "#{rank} no {of}",
+  "peak": "Maksimums",
+  "matches": "Mači",
+  "win-rate": "Uzvaru procents",
+  "updated": "Spēlētāji ieguva punktus individuāli no katra mača sastāviem. Atjaunots katru nakti, pēdējo reizi {date}.",
+  "unranked-matches": "Vēl nav ranžēts: {matches} no {min} izšķirtajiem 7 pret 7 {mode} turnīru mačiem, kas nepieciešami reitingam.",
+  "unranked-inactive": "Nav ranžēts: pēdējais mačs bija {date}, un spēlētājs paliek tabulā, kamēr kopš viņa pēdējā mača nav pagājušas {days} dienas.",
+  "unranked-pending": "Pietiekami daudz maču, lai tiktu ranžēts. Tabula tiek atjaunota katru nakti, un šis spēlētājs tajā tiks iekļauts nākamajā atjauninājumā."
+}

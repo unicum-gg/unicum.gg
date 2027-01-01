@@ -1,0 +1,11 @@
+{
+  "title": "Turnajové hodnotenie 7v7 v režime {mode}",
+  "see-board": "Oglejte si lestvico",
+  "rating": "Ocena",
+  "rank": "Uvrstitev",
+  "rank-of": "#{rank} z {of}",
+  "ranked-players": "Hodnotení hráči",
+  "lineup": "Najboljši {count} igralci",
+  "updated": "Hodnotenie klanu je priemer jeho {count} najlepšie hodnotených hráčov. Aktualizované každú noc, naposledy {date}.",
+  "unranked": "[{tag}] ešte nie je hodnotený: {count} jeho hráčov je na lestvici 7v7 v režime {mode} a klan sa hodnotí podľa svojich {lineup} najlepších hráčov."
+}

@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Düşük",
+    "2": "Orta",
+    "3": "Yüksek"
+  },
+  "hint": "Güvenilirlik: {level}, {matches} maçtan. 30 maçtan itibaren orta, 100 maçtan itibaren yüksek olur."
+}

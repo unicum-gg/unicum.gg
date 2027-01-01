@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Trung bình trên {rated} trong số {size} người chơi",
   "average-over-recent": "Trung bình trên {rated} trong số {size} người chơi đã chơi trong 30 ngày gần nhất",
+  "forecast": "Dự đoán",
+  "forecast-cell": "Xác suất vượt qua một đội trung bình trong trường này, dựa trên chỉ số đánh giá giải đấu. Có {rated} trong số {size} người chơi được đánh giá, còn lại được tính là người mới.",
   "metric-over-last-30-days": "{metric} trong 30 ngày gần nhất",
   "n-confirmed": "{count} đã xác nhận",
   "no-team-matches-the-current": "Không có đội nào phù hợp với các bộ lọc hiện tại.",

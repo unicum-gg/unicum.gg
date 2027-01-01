@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Průměr z {rated} hodnocených hráčů z {size}",
   "average-over-recent": "Průměr z {rated} z {size} hráčů, kteří hráli během posledních 30 dní",
+  "forecast": "Předpověď",
+  "forecast-cell": "Šance na překonání průměrného týmu z tohoto pole podle hodnocení turnaje. Hodnocení má {rated} z {size} hráčů, zbytek se počítá jako nováčci.",
   "metric-over-last-30-days": "{metric} za posledních 30 dní",
   "n-confirmed": "{count} potvrzených",
   "no-team-matches-the-current": "Aktuálním filtrům neodpovídá žádný tým.",

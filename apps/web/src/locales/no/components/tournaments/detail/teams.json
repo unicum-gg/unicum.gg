@@ -1,6 +1,8 @@
 {
   "average-over-rated": "Gjennomsnitt for {rated} av {size} spillere",
   "average-over-recent": "Gjennomsnitt for {rated} av {size} spillere som spilte de siste 30 dager",
+  "forecast": "Prognose",
+  "forecast-cell": "Sjanse for å slå et gjennomsnittlig lag i dette feltet, basert på turneringsvurderingen. {rated} av {size} spillere har en vurdering, resten regnes som nykommere.",
   "metric-over-last-30-days": "{metric} de siste 30 dager",
   "n-confirmed": "{count} bekreftet",
   "no-team-matches-the-current": "Ingen lag samsvarer med de nåværende filtrene.",

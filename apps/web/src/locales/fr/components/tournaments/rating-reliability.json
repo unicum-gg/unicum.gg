@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Faible",
+    "2": "Moyen",
+    "3": "Élevé"
+  },
+  "hint": "Niveau de fiabilité : {level}, calculé sur {matches} batailles. Le niveau devient Moyen à partir de 30 batailles et Élevé à partir de 100."
+}

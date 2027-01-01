@@ -1,0 +1,11 @@
+{
+  "title": "Hodnocení klanů v turnajích režimu {mode} 7v7",
+  "see-board": "Zobrazit žebříček",
+  "rating": "Hodnocení",
+  "rank": "Pořadí",
+  "rank-of": "#{rank} z {of}",
+  "ranked-players": "Hráči v žebříčku",
+  "lineup": "Nejlepších {count} hráčů",
+  "updated": "Hodnocení klanu je průměrem hodnocení jeho {count} nejlepších hráčů v žebříčku. Aktualizováno každou noc, naposledy {date}.",
+  "unranked": "[{tag}] zatím není v žebříčku: {count} jeho hráčů je v žebříčku 7v7 režimu {mode} a klan je hodnocen podle svých {lineup}."
+}

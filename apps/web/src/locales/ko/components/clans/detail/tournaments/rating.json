@@ -1,0 +1,11 @@
+{
+  "title": "7v7 {mode} 토너먼트 평점",
+  "see-board": "순위표 보기",
+  "rating": "순위",
+  "rank": "순위",
+  "rank-of": "전체 {of}명 중 {rank}위",
+  "ranked-players": "순위권 플레이어",
+  "lineup": "최고 {count}명 플레이어",
+  "updated": "클랜 평점은 최고 순위권 플레이어 {count}명의 평균입니다. 매일 밤 업데이트되며, 마지막 업데이트는 {date}입니다.",
+  "unranked": "[{tag}]은(는) 아직 랭크되지 않았습니다. 해당 클랜의 플레이어 {count}명이 7v7 {mode} 리더보드에 있으며, 클랜은 최고 {lineup} 기준으로 순위가 매겨집니다."
+}

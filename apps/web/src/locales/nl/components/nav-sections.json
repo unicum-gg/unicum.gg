@@ -118,6 +118,14 @@
     "clan-finder": {
       "label": "Clanzoeker",
       "description": "Clans met ruimte voor jou, gerangschikt op hoe goed ze bij je passen"
+    },
+    "players-tournaments": {
+      "label": "Toernooibeoordeling",
+      "description": "Beoordeling van vaardigheden uit 7-tegen-7-Bestormingstoernooien"
+    },
+    "clans-tournaments": {
+      "label": "Toernooibeoordeling",
+      "description": "Clans gerangschikt op hun zeven beste spelers in toernooien"
     }
   }
 }

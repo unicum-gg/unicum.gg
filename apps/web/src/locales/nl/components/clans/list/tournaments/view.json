@@ -1,0 +1,15 @@
+{
+  "heading": "<accent>Clans</accent> voor toernooien",
+  "intro": "Elke clan in {region}, gerangschikt op basis van de toernooibeoordeling van zijn {count} beste spelers, waarbij elke speler wordt geteld voor de clan waarvoor de speler de meeste 7-tegen-7-{mode}-wedstrijden heeft gespeeld.",
+  "board": "{count} gerangschikte clans",
+  "empty": "Geen enkele clan heeft al {count} gerangschikte spelers.",
+  "unpublished": "Deze server heeft nog niet genoeg toernooiewedstrijden om iemand eerlijk te rangschikken.",
+  "no-match": "Geen enkele clan in het klassement komt overeen met deze filters.",
+  "rank": "#",
+  "clan": "Clan",
+  "rating": "Beoordeling",
+  "rating-hint": "De gemiddelde beoordeling van de {count} beste gerangschikte spelers van de clan.",
+  "lineup": "Beste {count}",
+  "players": "Gerangschikte spelers",
+  "players-hint": "Elke gerangschikte speler die voor de clan wordt geteld. Een clan heeft er minstens {count} nodig."
+}

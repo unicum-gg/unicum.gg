@@ -1,0 +1,15 @@
+{
+  "heading": "Turnajové <accent>klany</accent>",
+  "intro": "Každý klan v regionu {region} je hodnocen podle hodnocení svých {count} nejlepších hráčů. Každý hráč se započítává klanu, za který odehrál nejvíce bitev 7v7 režimu {mode}.",
+  "board": "{count} klanů v žebříčku",
+  "empty": "Žádný klan zatím nemá {count} hráčů v žebříčku.",
+  "unpublished": "Na tomto serveru zatím není dostatek turnajových bitev, aby bylo možné kohokoli spravedlivě zařadit do žebříčku.",
+  "no-match": "Žádný klan v žebříčku neodpovídá těmto filtrům.",
+  "rank": "#",
+  "clan": "Klan",
+  "rating": "Hodnocení",
+  "rating-hint": "Průměrné hodnocení {count} nejlepších hráčů klanu v žebříčku.",
+  "lineup": "Nejlepší {count}",
+  "players": "Hráči v žebříčku",
+  "players-hint": "Každý hráč v žebříčku se započítává klanu. Klan potřebuje alespoň {count} hráčů."
+}

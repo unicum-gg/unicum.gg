@@ -1,0 +1,20 @@
+{
+  "heading": "<accent>Valutazione</accent> del torneo",
+  "intro": "Ogni partita del torneo 7v7 nella modalità {mode} su {region}, con punteggio per ogni giocatore a partire dalle formazioni. Una squadra ha il nome digitato dal suo capitano, quindi la valutazione segue invece i giocatori: superare una squadra forte vale più che superare una squadra debole.",
+  "ranked-rule": "Classificato in base a {matches} partite, mentre l’ultima risale a meno di {days} giorni fa. Aggiornato ogni notte.",
+  "board": "{count} giocatori classificati",
+  "empty": "Nessuno ha ancora giocato partite sufficienti del torneo per essere classificato.",
+  "unpublished": "Questo server non ha ancora un numero sufficiente di partite del torneo per classificare chiunque in modo equo.",
+  "no-match": "Nessun giocatore della classifica corrisponde a questi filtri.",
+  "rank": "#",
+  "player": "Giocatore",
+  "rating": "Valutazione",
+  "rating-hint": "Una stima prudente dell’abilità del giocatore: aumenta con le vittorie contro squadre forti e diminuisce lentamente per ogni giorno senza una partita.",
+  "reliability": "Affidabilità",
+  "peak": "Picco",
+  "peak-hint": "La valutazione più alta posseduta dal giocatore da quando è stato classificato.",
+  "matches": "Partite",
+  "win-rate": "Tasso di vittorie",
+  "last-team": "Ultima squadra",
+  "last-match": "Ultima partita"
+}

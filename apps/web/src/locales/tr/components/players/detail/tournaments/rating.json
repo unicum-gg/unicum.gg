@@ -1,0 +1,14 @@
+{
+  "title": "7v7 {mode} turnuva puanı",
+  "see-board": "Sıralamayı gör",
+  "rating": "Reyting",
+  "rank": "Kademe",
+  "rank-of": "#{rank} / {of}",
+  "peak": "Zirve",
+  "matches": "Maçlar",
+  "win-rate": "Kazanma değerlendirmesi",
+  "updated": "Kadrolardaki her maçta oyuncu bazında puanlandı. Her gece güncellenir, son güncelleme {date} tarihinde yapıldı.",
+  "unranked-matches": "Henüz dereceli değil: sıralamanın ihtiyaç duyduğu {min} sonuçlanan 7’ye 7 {mode} turnuva maçının {matches} tanesi.",
+  "unranked-inactive": "Dereceli değil: son maç {date} tarihinde oynandı ve oyuncu, son maçının üzerinden {days} günden az süre geçtiği sürece tabloda kalır.",
+  "unranked-pending": "Derecelendirilmek için yeterli maç var. Tablo her gece yeniden oluşturulur ve bu oyuncu bir sonraki güncellemeden itibaren listelenir."
+}

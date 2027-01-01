@@ -1,0 +1,20 @@
+{
+  "heading": "Notation de <accent>tournoi</accent>",
+  "intro": "Chaque bataille de tournoi 7 contre 7 en {mode} sur {region} est notée joueur par joueur à partir des effectifs. Une équipe est un nom saisi par son capitaine, donc la notation suit les joueurs, à la place des équipes : battre une équipe forte a plus de valeur que battre une équipe faible.",
+  "ranked-rule": "Classé à partir de {matches} batailles, tant que la dernière date de moins de {days} jours. Mise à jour chaque nuit.",
+  "board": "{count} joueurs classés",
+  "empty": "Personne n’a encore joué assez de batailles de tournoi pour être classé.",
+  "unpublished": "Ce serveur n’a pas encore assez de batailles de tournoi pour classer qui que ce soit normalement.",
+  "no-match": "Aucun joueur du classement ne correspond à ces filtres.",
+  "rank": "#",
+  "player": "Joueur",
+  "rating": "Notation",
+  "rating-hint": "Une estimation prudente de la compétence du joueur : elle augmente avec les victoires contre des équipes fortes et diminue lentement chaque jour sans bataille.",
+  "reliability": "Fiabilité",
+  "peak": "Record",
+  "peak-hint": "La notation la plus élevée obtenue par le joueur depuis son classement.",
+  "matches": "Correspondances",
+  "win-rate": "Taux de victoire",
+  "last-team": "Dernière équipe",
+  "last-match": "Dernière bataille"
+}

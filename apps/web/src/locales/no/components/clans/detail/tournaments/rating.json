@@ -1,0 +1,11 @@
+{
+  "title": "7v7 {mode}-turneringsvurdering",
+  "see-board": "Se tavlen",
+  "rating": "Vurdering",
+  "rank": "Plassering",
+  "rank-of": "#{rank} av {of}",
+  "ranked-players": "Rangerte spillere",
+  "lineup": "Beste {count} spillere",
+  "updated": "Klanens vurdering er gjennomsnittet av dens {count} beste rangerte spillere. Oppdatert hver natt, sist {date}.",
+  "unranked": "[{tag}] er ikke rangert ennå: {count} av spillerne er på 7v7 {mode}-tavlen, og en klan rangeres etter sin beste {lineup}."
+}

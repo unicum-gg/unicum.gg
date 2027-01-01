@@ -1,0 +1,8 @@
+{
+  "level": {
+    "1": "Thấp",
+    "2": "Medium",
+    "3": "Cao"
+  },
+  "hint": "Độ tin cậy: {level}, dựa trên {matches} trận đấu. Mức này đạt Medium từ 30 trận đấu và Cao từ 100 trận đấu."
+}
