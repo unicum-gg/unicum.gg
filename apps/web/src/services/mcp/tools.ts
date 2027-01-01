@@ -1,12 +1,6 @@
 import spec from "@/services/openapi/openapi.generated.json";
+import { type OpenApiSchema, resolveRefs as resolveComponentRefs } from "./resolve-refs";
 
-type OpenApiSchema = Record<string, unknown> & {
-  allOf?: OpenApiSchema[];
-  enum?: unknown[];
-  description?: string;
-  deprecated?: boolean;
-  $ref?: string;
-};
 type OpenApiParam = {
   name: string;
   required?: boolean;
@@ -26,29 +20,10 @@ type OpenApiSpec = {
 
 import { deriveToolNames } from "./tool-names";
 
-const COMPONENT_PREFIX = "#/components/schemas/";
-
-/**
- * A parameter's schema with every `$ref` replaced by the component it names.
- * A tool's input schema travels alone, with no `components` beside it, so a
- * reference left in it points at nothing: the agent then sees a parameter
- * with no description and no enum and guesses what it means (the chat read
- * `languages`, a "true"/"false" flag, as the filter `lang` is, and passed it a
- * list of codes).
- */
-function resolveRefs(schema: OpenApiSchema, depth = 0): OpenApiSchema {
-  if (depth > 8) return schema;
-  const ref = schema.$ref;
-  if (typeof ref === "string" && ref.startsWith(COMPONENT_PREFIX)) {
-    const target = (spec as OpenApiSpec).components?.schemas?.[ref.slice(COMPONENT_PREFIX.length)];
-    const rest = { ...schema };
-    delete rest.$ref;
-    return target ? { ...resolveRefs(target, depth + 1), ...rest } : rest;
-  }
-  if (Array.isArray(schema.allOf)) {
-    return { ...schema, allOf: schema.allOf.map((branch) => resolveRefs(branch, depth + 1)) };
-  }
-  return schema;
+/** A parameter's schema with its references resolved against the spec's own
+ * components (`resolve-refs`). */
+function resolveRefs(schema: OpenApiSchema): OpenApiSchema {
+  return resolveComponentRefs(schema, (spec as OpenApiSpec).components?.schemas ?? {});
 }
 
 function flattenAllOf(schema: OpenApiSchema): OpenApiSchema {

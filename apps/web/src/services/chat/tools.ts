@@ -218,7 +218,15 @@ export function chatTools(
   const refresh = refreshPlayers();
   for (const def of ALL_TOOL_DEFS) {
     if (NEVER_PATHS.some((re) => re.test(def.path))) continue;
-    tools[def.name] = apiTool(def, locale, once, refresh, opts.cookie);
+    // A tool whose schema cannot be built costs that tool, not the chat: one
+    // unresolved reference in the tournament catalogue's parameters failed
+    // every question for two days when this loop let it throw.
+    try {
+      tools[def.name] = apiTool(def, locale, once, refresh, opts.cookie);
+    } catch (err) {
+      console.error(`[chat] tool ${def.path} left out:`, err);
+      continue;
+    }
     if (CHAT_CORE_TOOL_PATHS.includes(def.path)) core.push(def.name);
     else catalogue.set(def.name, [def.description, def.details].filter(Boolean).join(". "));
   }
