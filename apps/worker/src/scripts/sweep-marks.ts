@@ -17,10 +17,18 @@
 // that was done by hand the two previous times a sweep was tried here.
 //
 // Resumable with no cursor: the claim is "accounts holding no marks row", and
-// every account the portal answers for gets one, zero marks included.
+// every account the portal answers for gets one, zero marks included. It waits
+// out a database that stops answering rather than ending, and says how often it
+// had to: the first run here died on one read timing out after 25,383 accounts.
 import { numberArg, regionArgs } from "./args";
 import { RegionCapability } from "@unicum.gg/shared";
 import { sweepPlayerMarks } from "@unicum.gg/core/players/mark-sweep";
+
+/** How many times the database had to be waited out, when it ever did. Left
+ * off an untroubled pass rather than printed as a zero, so the line a reader
+ * watches for hours stays the same width. */
+const stalls = (recovered: number): string =>
+  recovered > 0 ? `, ${recovered} stalls waited out` : "";
 
 async function main(): Promise<void> {
   const limit = numberArg("--limit");
@@ -38,7 +46,7 @@ async function main(): Promise<void> {
         lastLog = Date.now();
         console.log(
           `[sweep-marks-${region}] ${p.read} read, ${p.refused} refused, ` +
-            `${p.remaining} left`,
+            `${p.remaining} left${stalls(p.recovered)}`,
         );
       },
     });
@@ -47,7 +55,7 @@ async function main(): Promise<void> {
       `[sweep-marks-${region}] ${
         result.stoodDown ? "stood down on the clan rotation" : "done"
       } in ${seconds.toFixed(0)}s: ${result.read} read, ${result.refused} refused, ` +
-        `${result.remaining} left`,
+        `${result.remaining} left${stalls(result.recovered)}`,
     );
   }
 }

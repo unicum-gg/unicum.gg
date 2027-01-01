@@ -8,6 +8,7 @@ import {
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import type { Region } from "@unicum.gg/wargaming";
+import { retryOnTransientDb } from "../db/transient";
 import {
   countUnreadMarkCandidates,
   findUnreadMarkCandidates,
@@ -34,6 +35,12 @@ import {
  * realm's rotation, run by hand and paced rather than fast. Resumable with no
  * cursor to keep, since the claim it walks is "accounts holding no marks row"
  * and every answered account gets one, zero marks included.
+ *
+ * Everything it asks the database for waits out a connection that stops
+ * answering (`retryOnTransientDb`), which is the one thing a pass of this
+ * length needs and a cron tick does not: the first run on China ended after
+ * 25,383 accounts on a single `read ETIMEDOUT` and then sat dead for nineteen
+ * hours, where a tick that dies is absorbed by the next one.
  */
 export type MarkSweepProgress = {
   /** Accounts the portal answered for, each of which now holds a row. */
@@ -45,6 +52,11 @@ export type MarkSweepProgress = {
   remaining: number;
   /** Whether the pass stood down on the clan rotation rather than finishing. */
   stoodDown: boolean;
+  /** Statements the database refused and then answered. Reported rather than
+   * swallowed: over several hours it is the difference between a pass that ran
+   * clean and one that spent a minute of every hour waiting for the network,
+   * which is a reading about this machine that nothing else would give. */
+  recovered: number;
 };
 
 /**
@@ -96,29 +108,52 @@ export async function sweepPlayerMarks(
     refused: 0,
     remaining: 0,
     stoodDown: false,
+    recovered: 0,
   };
   let consecutiveRefusals = 0;
   let sinceGuard = 0;
 
+  /**
+   * Anything that touches the database, waited out rather than thrown.
+   *
+   * Around the whole of `refreshPlayerMarks` rather than its three writes one
+   * by one, which costs a second portal request when a write times out after
+   * the read: the writes are upserts, so repeating them changes nothing, and
+   * one extra request per blip against one lost pass of several days is not a
+   * trade worth thinking about twice. Said on the console as well as counted,
+   * because the minute it waits is otherwise a silent gap between two log
+   * lines that each look healthy.
+   */
+  const waited = <T>(run: () => Promise<T>): Promise<T> =>
+    retryOnTransientDb(run, {
+      onRetry: (attempt, delayMs, err) => {
+        progress.recovered += 1;
+        console.warn(
+          `[sweep-marks-${region}] database not answering (attempt ${attempt}), ` +
+            `waiting ${delayMs / 1000}s: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      },
+    });
+
   while (opts.limit === undefined || progress.read + progress.refused < opts.limit) {
     const left = markSweepClaimSize(opts.limit, progress.read + progress.refused);
-    const candidates = await findUnreadMarkCandidates(region, left);
+    const candidates = await waited(() => findUnreadMarkCandidates(region, left));
     if (candidates.length === 0) break;
     // Once per round rather than per account: it is a scan of the players table
     // (0.2 to 1.1s), and what it answers moves by fifty at most between two
     // rounds, so paying for it every two seconds would buy nothing.
-    progress.remaining = await countUnreadMarkCandidates(region);
+    progress.remaining = await waited(() => countUnreadMarkCandidates(region));
 
     for (const candidate of candidates) {
       if (sinceGuard >= GUARD_EVERY) {
         sinceGuard = 0;
-        const { overdue, tracked } = await clanBacklog(region);
+        const { overdue, tracked } = await waited(() => clanBacklog(region));
         if (shouldStandDown(overdue, tracked)) {
           progress.stoodDown = true;
           return progress;
         }
       }
-      if (await refreshPlayerMarks(region, candidate)) {
+      if (await waited(() => refreshPlayerMarks(region, candidate))) {
         progress.read += 1;
         consecutiveRefusals = 0;
       } else {
