@@ -1,13 +1,19 @@
 import { and, asc, eq, inArray, isNotNull, isNull, lte, sql } from "drizzle-orm";
 import type { Region } from "@unicum.gg/wargaming";
-import { accountErasures, ErasureReason, playersByRegion } from "@unicum.gg/shared";
+import { accountErasures, ErasureReason, playerNameHistoryByRegion, playersByRegion } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
 import { deleteReplay } from "@unicum.gg/core/battles/replays";
 import { replayObjectKeys } from "@unicum.gg/core/battles/replay-objects";
 import { bustPlayerDetailCache } from "@unicum.gg/core/players/detail-cache";
 import { CONFIRMATION_DELAY_MS } from "./detect";
 import { REGIONAL_TARGETS } from "./plan";
-import { globalStatements, idArray, regionalStatement, signedInAccountsQuery } from "./statements";
+import {
+  globalStatements,
+  idArray,
+  profileNames,
+  regionalStatement,
+  signedInAccountsQuery,
+} from "./statements";
 
 /**
  * The registry of erased accounts, and the erasure itself.
@@ -180,7 +186,8 @@ export type ErasureOutcome = {
   /** Signed-in accounts linked to one of them, `<region>-<id>`: not erased
    * here (see `EXEMPT_COLUMNS`), reported for a person to handle. */
   signedIn: string[];
-  /** The nicknames the erased player rows carried, whose cached pages go. */
+  /** The nicknames the erased accounts carried, current and former, whose
+   * cached pages go. */
   nicknames: string[];
 };
 
@@ -232,12 +239,20 @@ export async function eraseAccounts(
           });
       }
 
+      const history = playerNameHistoryByRegion[region];
       const held = await tx
-        .select({ id: players.id, nickname: players.nickname })
+        .select({
+          id: players.id,
+          nickname: players.nickname,
+          // Read here because the history goes with the account: a page opened
+          // under a former name is cached under it (`profileNames`).
+          former: sql<string[] | null>`(SELECT array_agg(${history.nickname}) FROM ${history}
+            WHERE ${history.accountId} = ${players.accountId})`,
+        })
         .from(players)
         .where(inArray(players.accountId, ids));
       outcome.held = held.length;
-      nicknames = held.map((p) => p.nickname).filter(Boolean);
+      nicknames = profileNames(held);
       outcome.nicknames = nicknames;
       const playerIds = held.map((p) => p.id);
 

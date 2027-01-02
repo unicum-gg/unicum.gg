@@ -6,6 +6,7 @@ import {
   globalStatements,
   identityArray,
   idArray,
+  profileNames,
   regionalStatement,
   signedInAccountsQuery,
 } from "./statements";
@@ -96,5 +97,17 @@ describe("signedInAccountsQuery", () => {
   test("looks signed-in accounts up by their Wargaming link", () => {
     const q = render(signedInAccountsQuery("na", [9])).sql;
     assert.match(q, /provider_id = 'wargaming' AND account_id = ANY\(ARRAY\['na-9'\]::text\[\]\)/);
+  });
+});
+
+describe("profileNames", () => {
+  test("names every page an erased profile can be cached under, former nicknames included", () => {
+    assert.deepEqual(
+      profileNames([
+        { nickname: "NewName", former: ["OldName", "newname", " ", "Older"] },
+        { nickname: "", former: null },
+      ]),
+      ["NewName", "OldName", "Older"],
+    );
   });
 });

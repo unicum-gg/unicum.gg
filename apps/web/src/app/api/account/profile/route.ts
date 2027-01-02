@@ -66,8 +66,8 @@ export async function POST(req: Request): Promise<Response> {
   if (!confirmsRemoval(body?.confirm, nickname)) {
     return NextResponse.json({ error: "confirmation_mismatch" }, { status: 400 });
   }
-  // The stored nickname is the current one; the session's is the one signed in
-  // with, older after a rename. Both pages go.
+  // The stored nicknames are the current one and every former one its name
+  // history held; the session's is the one signed in with. Every page goes.
   const stored = await removeProfile(account.region, account.accountId);
   for (const name of new Set([nickname, ...stored])) revalidatePlayerProfile(account.region, name);
   return NextResponse.json({ profileRemoved: true });

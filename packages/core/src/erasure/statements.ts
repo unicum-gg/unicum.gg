@@ -100,3 +100,27 @@ export function signedInAccountsQuery(region: string, accountIds: readonly numbe
   return sql`SELECT account_id, user_id FROM account
     WHERE provider_id = 'wargaming' AND account_id = ANY(${identities})`;
 }
+
+/**
+ * Every nickname an erased account's cached profile can sit under: the one the
+ * player row carries and each one its name history recorded.
+ *
+ * The profile payload is cached per nickname AS ASKED, and a former nickname
+ * still resolves to the account through its name history, so a page opened
+ * under an old name is cached under that name. Busting only the current one
+ * left such a page up for the cache's hour after the account was erased. The
+ * names are read in the erasure's own player read, since the history rows go
+ * with the account, and compared case-folded like the cache key.
+ */
+export function profileNames(
+  held: readonly { nickname: string | null; former: readonly string[] | null }[],
+): string[] {
+  const seen = new Map<string, string>();
+  for (const row of held) {
+    for (const raw of [row.nickname ?? "", ...(row.former ?? [])]) {
+      const name = raw.trim();
+      if (name && !seen.has(name.toLowerCase())) seen.set(name.toLowerCase(), name);
+    }
+  }
+  return [...seen.values()];
+}
