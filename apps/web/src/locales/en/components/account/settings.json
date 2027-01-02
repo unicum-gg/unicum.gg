@@ -27,7 +27,7 @@
   "billing-total": "Given so far",
   "billing-total-description": "Everything you have given, one-off gifts included. Thank you.",
   "payments-title": "Payments",
-  "payments-description": "Every payment you made, with its receipt and, where there is one, its invoice.",
+  "payments-description": "All your payments, each with its receipt and, where there is one, its invoice.",
   "payments-date": "Date",
   "payments-amount": "Amount",
   "payments-status": "Status",
