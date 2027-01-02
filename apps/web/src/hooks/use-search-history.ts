@@ -2,56 +2,21 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { resolveHistoryItems } from "./search-history-resolve";
-import type { SearchPlayerResult } from "@/app/api/[region]/players/search/route";
 import STORAGE from "@/constants/storage";
-import type { Region } from "@unicum.gg/wargaming";
-import type { ClanSearchResult, GlossarySummary } from "@unicum.gg/shared";
-import type { TankSearchResult } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
-import type { MapSearchResult } from "@unicum.gg/core/wargaming/wot/maps";
+import {
+  itemKey,
+  withResolved,
+  type SearchHistory,
+  type SearchHistoryItem,
+} from "./search-history-state";
 import { DEFAULT_LOCALE } from "@/lib/translations";
 
-export type SearchHistoryItem =
-  | { kind: "player"; region: Region; player: SearchPlayerResult }
-  | { kind: "clan"; region: Region; clan: ClanSearchResult }
-  | { kind: "tank"; region: Region; tank: TankSearchResult }
-  | { kind: "map"; region: Region; map: MapSearchResult }
-  // Region-less, like the term's own page: a definition reads the same on every
-  // server, so a pinned term is one entry and not three.
-  | { kind: "glossary"; term: GlossarySummary };
-
-type SearchHistory = {
-  recent: SearchHistoryItem[];
-  favorites: SearchHistoryItem[];
-};
+export { itemKey, type SearchHistoryItem } from "./search-history-state";
 
 const STORAGE_KEY = STORAGE.LOCAL_STORAGE.SEARCH_HISTORY;
 const MAX_RECENT = 5;
 
 const EMPTY: SearchHistory = { recent: [], favorites: [] };
-
-/**
- * What identifies an entry, and the only part of it worth trusting over time.
- *
- * A stored entry carries the row it was pinned from (nickname, clan tag, colors)
- * so the list paints instantly and still reads offline, but that copy is a
- * photograph: players change clan, clans rename. `refresh()` asks the API for
- * the current row of each of these ids and swaps the copy, so the key has to
- * survive everything the display can change.
- */
-export function itemKey(item: SearchHistoryItem): string {
-  switch (item.kind) {
-    case "player":
-      return `p:${item.region}:${item.player.account_id}`;
-    case "clan":
-      return `c:${item.region}:${item.clan.clan_id}`;
-    case "tank":
-      return `t:${item.region}:${item.tank.tank_id}`;
-    case "map":
-      return `m:${item.region}:${item.map.arena_id}`;
-    case "glossary":
-      return `g:${item.term.slug}`;
-  }
-}
 
 function loadFromStorage(): SearchHistory {
   if (typeof window === "undefined") return EMPTY;
@@ -174,12 +139,11 @@ async function refreshFromApi(): Promise<void> {
   if (now - lastRefreshAt < REFRESH_INTERVAL_MS) return;
   lastRefreshAt = now;
 
-  const before = sharedState;
   // The document's own language, not a hook: this runs from a module-level
   // refresh with no React context, and `<html lang>` is what the page already
   // states it is.
   const fresh = await resolveHistoryItems(
-    [...before.recent, ...before.favorites],
+    [...sharedState.recent, ...sharedState.favorites],
     document.documentElement.lang || DEFAULT_LOCALE,
   );
   if (fresh.size === 0) {
@@ -189,16 +153,16 @@ async function refreshFromApi(): Promise<void> {
     return;
   }
 
-  const apply = (list: SearchHistoryItem[]) =>
-    list.map((item) => fresh.get(itemKey(item)) ?? item);
-  const next: SearchHistory = {
-    recent: apply(before.recent),
-    favorites: apply(before.favorites),
-  };
-  // A toggle may have landed while the request was in flight, and the lists are
-  // rewritten wholesale here, so a stale write would resurrect what it removed.
-  if (sharedState !== before) return;
-  if (JSON.stringify(next) === JSON.stringify(before)) return;
+  // Applied to the lists as they stand NOW rather than as they stood when the
+  // request left. Every mount of this hook rebroadcasts the store as a new
+  // object, so a guard on identity threw the answer away whenever anything
+  // subscribed during the round trip (the dialog's own double mount in
+  // development did it every time), and the entries kept a copy with no crests
+  // for another minute. Mapping the current lists keeps what that guard was
+  // for: an entry removed while the request was in flight stays removed.
+  const current = sharedState;
+  const next = withResolved(current, fresh);
+  if (JSON.stringify(next) === JSON.stringify(current)) return;
   broadcast(next);
   persist(next);
 }

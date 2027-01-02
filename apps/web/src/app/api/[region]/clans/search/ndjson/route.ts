@@ -1,6 +1,7 @@
 import { SearchSource, type ClanSearchResult } from "@unicum.gg/shared";
 import * as S from "@/services/openapi/schemas";
 import { isRegion } from "@unicum.gg/wargaming";
+import { attachClanBadges } from "@/services/clans/attach-badges";
 import {
   discoverClans,
   searchClansLocalPart,
@@ -55,11 +56,17 @@ export async function GET(
       const remoteP = searchClansRemotePart(region, query);
 
       const local = await localP;
-      send({ source: SearchSource.Local, results: local });
+      send({
+        source: SearchSource.Local,
+        results: await attachClanBadges(region, local),
+      });
 
       const seen = new Set(local.map((r) => r.clan_id));
       const remote = (await remoteP).filter((r) => !seen.has(r.clan_id));
-      send({ source: SearchSource.Remote, results: remote });
+      send({
+        source: SearchSource.Remote,
+        results: await attachClanBadges(region, remote),
+      });
 
       discoverClans(region, [...local, ...remote]);
       controller.close();

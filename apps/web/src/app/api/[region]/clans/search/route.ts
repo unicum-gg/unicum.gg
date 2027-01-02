@@ -1,6 +1,7 @@
 import { jsonResponse } from "@/services/openapi/json-response";
 import * as S from "@/services/openapi/schemas";
 import { isRegion } from "@unicum.gg/wargaming";
+import { attachClanBadges } from "@/services/clans/attach-badges";
 import { ClanSearchResponse } from "./schema.api";
 import {
   discoverClans,
@@ -53,7 +54,7 @@ async function GET__perf(
   discoverClans(region, results);
   return jsonResponse(
     ClanSearchResponse,
-    { results },
+    { results: await attachClanBadges(region, results) },
     { headers: { "cache-control": "no-store" } },
   );
 }

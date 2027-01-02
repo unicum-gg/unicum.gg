@@ -4,6 +4,8 @@ import { jsonResponse } from "@/services/openapi/json-response";
 import { idList, numericIds } from "@/services/openapi/id-list";
 import { SearchResolveResponse } from "./schema.api";
 import { measured } from "@/services/perf";
+import { attachClanBadges } from "@/services/clans/attach-badges";
+import { attachPlayerBadges } from "@/services/players/attach-badges";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +38,16 @@ async function GET__perf(
     maps: idList(query, "maps"),
   });
 
-  return jsonResponse(SearchResolveResponse, resolved, {
+  // The crests the search endpoints attach, attached here too. This answer
+  // REPLACES the copy a saved entry was stored with, so without them every
+  // recent and favorite lost its crests on the next open of the dialog, and
+  // only searching the player again brought them back.
+  const [players, clans] = await Promise.all([
+    attachPlayerBadges(region, resolved.players),
+    attachClanBadges(region, resolved.clans),
+  ]);
+
+  return jsonResponse(SearchResolveResponse, { ...resolved, players, clans }, {
     // A pinned row is per-reader, and the whole point is that it is current, so
     // this is never worth a shared cache. It is two indexed reads.
     headers: { "cache-control": "no-store" },

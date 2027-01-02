@@ -6,7 +6,7 @@ import type { SearchPlayerResult } from "@/app/api/[region]/players/search/route
 import type { TankSearchResult } from "@unicum.gg/core/wargaming/wot/tanks/resolve";
 import type { MapSearchResult } from "@unicum.gg/core/wargaming/wot/maps";
 import { unicum } from "@/services/sdk";
-import { itemKey, type SearchHistoryItem } from "./use-search-history";
+import { itemKey, type SearchHistoryItem } from "./search-history-state";
 
 /** The ids one region's call asks about, in the order the endpoint takes them. */
 type RegionIds = {
