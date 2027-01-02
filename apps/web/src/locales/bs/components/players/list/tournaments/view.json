@@ -1,5 +1,5 @@
 {
-  "heading": "Turnirski <accent>rejting</accent>",
+  "heading": "<accent>Igrači</accent> turnira",
   "intro": "Svaka 7v7 bitka na turniru u režimu {mode} iz regije {region}, bodovana igrač po igrač prema sastavima. Tim je ime koje je unio kapetan, pa rejting umjesto toga prati igrače: nadmašiti jak tim vrijedi više nego nadmašiti slab tim.",
   "ranked-rule": "Rangirano na osnovu {matches} bitki, dok od posljednje nije prošlo {days} dana. Ažurirano svake noći.",
   "board": "{count} rangiranih igrača",

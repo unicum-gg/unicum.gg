@@ -6,7 +6,7 @@
   "last-year": "12 tháng qua",
   "last-year-line": "trong số {matches} trận hòa của giải đấu Cường kích được dự đoán phải",
   "method": "Mỗi trận hòa đã được quyết định đều được ghi điểm đối đầu với dự đoán mà nó có trước khi giải đấu bắt đầu, dựa trên các chỉ số đánh giá được cố định ở trận đấu đầu tiên, vì vậy không có kết quả nào từng đạt được dự đoán của chính nó.",
-  "rating-link": "Chỉ số đánh giá của giải đấu",
+  "rating-link": "Xem người chơi giải đấu",
   "this-tournament": "Giải đấu này",
   "this-tournament-line": "các trận hòa được dự đoán phải trước trận đấu đầu tiên ({share})",
   "ties": "Các trận hòa",

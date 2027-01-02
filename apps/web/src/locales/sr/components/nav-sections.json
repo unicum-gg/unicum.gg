@@ -120,12 +120,12 @@
       "description": "Кланови са местом за вас, рангиране према томе колико одговарају"
     },
     "players-tournaments": {
-      "label": "Турнирски рејтинг",
-      "description": "Рејтинг вештине из 7v7 турнира у режиму Juriš"
+      "label": "Igrači турнира",
+      "description": "Rangirano u svakom meču Juriša 7 na 7"
     },
     "clans-tournaments": {
-      "label": "Турнирски рејтинг",
-      "description": "Кланови рангирани на основу својих sedam најбољих турнирских играча"
+      "label": "кланови турнира",
+      "description": "Rangirano prema sedam njihovih najbolje rangiranih igrača турнира"
     }
   }
 }

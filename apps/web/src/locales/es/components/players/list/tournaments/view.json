@@ -1,5 +1,5 @@
 {
-  "heading": "<accent>Valoración</accent> del torneo",
+  "heading": "<accent>Jugadores</accent> de torneo",
   "intro": "Cada batalla de torneo de {mode} 7 contra 7 de {region}, puntuada jugador por jugador a partir de las alineaciones. Un equipo es un nombre que escribió su capitán, por lo que la valoración sigue a los jugadores en su lugar: superar a un equipo fuerte tiene más valor que superar a uno débil.",
   "ranked-rule": "Clasificado a partir de {matches} batallas, mientras la última tenga menos de {days} días. Actualizado cada noche.",
   "board": "{count} jugadores clasificados",

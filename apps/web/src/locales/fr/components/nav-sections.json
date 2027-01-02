@@ -120,12 +120,12 @@
       "description": "Clans ayant une place pour vous, classés selon leur compatibilité"
     },
     "players-tournaments": {
-      "label": "Notation des tournois",
-      "description": "Notation de compétence des tournois Offensive en 7 contre 7"
+      "label": "Joueurs de tournoi",
+      "description": "Classés lors de chaque bataille de tournoi Offensive en 7v7"
     },
     "clans-tournaments": {
-      "label": "Notation des tournois",
-      "description": "Clans classés selon leurs sept meilleurs joueurs de tournoi"
+      "label": "Clans de tournoi",
+      "description": "Classés selon leurs sept meilleurs joueurs de tournoi"
     }
   }
 }

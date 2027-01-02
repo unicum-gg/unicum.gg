@@ -6,7 +6,7 @@
   "last-year": "Az elmúlt 12 hónap",
   "last-year-line": "a {matches} Roham-versenydöntetlen közül jobb előrejelzéssel eltalált",
   "method": "Minden eldöntött döntetlent a verseny kezdete előtt, az első csatánál rögzített értékelések alapján készült előrejelzés ellen pontozunk, így egyetlen eredmény sem éri el valaha a saját előrejelzését.",
-  "rating-link": "A verseny értékelése",
+  "rating-link": "A versenyjátékosok megtekintése",
   "this-tournament": "Ez a verseny",
   "this-tournament-line": "az első csata előtt jobb előrejelzéssel eltalált döntetlenek ({share})",
   "ties": "Döntetlenek",

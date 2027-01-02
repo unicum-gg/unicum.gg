@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks, rating sa torneo ng {mode} ({region})",
+  "title": "Pinakamahusay na mga manlalaro ng torneo sa {mode} ng World of Tanks ({region})",
   "description": "Rating sa torneo ng {name} {region}: bawat laban sa torneo ng {mode} na 7v7 ay binibigyan ng score sa bawat manlalaro mula sa mga roster, kaya sinusundan ng rating ng manlalaro ang kanilang paglipat sa bawat koponan.",
-  "og-title": "Rating sa torneo ng {mode}",
+  "og-title": "Pinakamahusay na mga manlalaro ng torneo sa {mode}",
   "og-subtitle": "Mga manlalaro sa {region}, niranggo mula sa mga laban na 7v7"
 }

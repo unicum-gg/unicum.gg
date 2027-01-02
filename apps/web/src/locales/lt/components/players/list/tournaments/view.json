@@ -1,5 +1,5 @@
 {
-  "heading": "Turnyro <accent>reitingas</accent>",
+  "heading": "Turnyrų <accent>žaidėjai</accent>",
   "intro": "Kiekvienas 7v7 {mode} turnyro mūšis {region} regione, žaidėjai įvertinami po vieną pagal sąrašus. Komanda yra vardas, kurį įvedė jos kapitonas, todėl reitingas seka žaidėjus: įveikti stiprią komandą verta daugiau nei įveikti silpną.",
   "ranked-rule": "Reitingas sudarytas pagal {matches} mūšius, o paskutinis įvyko ne seniau nei prieš {days} dienas. Atnaujinta kas naktį.",
   "board": "{count} reitinguojamų žaidėjų",

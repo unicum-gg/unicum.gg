@@ -1,5 +1,5 @@
 {
-  "heading": "Verseny-<accent>értékelés</accent>",
+  "heading": "Torna<accent>játékosok</accent>",
   "intro": "Minden {region} területén játszott 7v7-es {mode}-versenycsata játékosonként kapott pontszám alapján kerül értékelésre a névsorokból. A csapat a kapitány által beírt név, ezért az értékelés helyette a játékosokat követi: egy erős csapat felülmúlása többet ér, mint egy gyenge csapaté.",
   "ranked-rule": "{matches} csata alapján rangsorolva, ha az utolsó csata óta kevesebb mint {days} nap telt el. Frissítve minden éjjel.",
   "board": "{count} rangsorolt játékos",

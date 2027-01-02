@@ -1,5 +1,5 @@
 {
-  "heading": "<accent>Valutazione</accent> del torneo",
+  "heading": "Giocatori del torneo <accent>giocatori</accent>",
   "intro": "Ogni partita del torneo 7v7 nella modalità {mode} su {region}, con punteggio per ogni giocatore a partire dalle formazioni. Una squadra ha il nome digitato dal suo capitano, quindi la valutazione segue invece i giocatori: superare una squadra forte vale più che superare una squadra debole.",
   "ranked-rule": "Classificato in base a {matches} partite, mentre l’ultima risale a meno di {days} giorni fa. Aggiornato ogni notte.",
   "board": "{count} giocatori classificati",

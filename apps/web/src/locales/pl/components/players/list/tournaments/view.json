@@ -1,5 +1,5 @@
 {
-  "heading": "<accent>Klasyfikacja</accent> turniejowa",
+  "heading": "Turniejowi <accent>gracze</accent>",
   "intro": "Każda bitwa turniejowa 7 na 7 w trybie {mode} w regionie {region}, z wynikiem obliczonym osobno dla każdego gracza na podstawie składów. Drużyna to nazwa wpisana przez jej kapitana, więc ocena podąża za graczami zamiast za drużynami: pokonanie silnej drużyny ma większą wartość niż pokonanie słabej.",
   "ranked-rule": "Miejsce w rankingu na podstawie {matches} bitew, przy czym od ostatniej nie minęło {days} dni. Zaktualizowane każdej nocy.",
   "board": "{count} graczy w rankingu",

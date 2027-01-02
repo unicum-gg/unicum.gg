@@ -6,7 +6,7 @@
   "last-year": "过去 12 个月",
   "last-year-line": "在 {matches} 场天梯战锦标赛平局中预测为右侧",
   "method": "每场已确定结果的平局都会以锦标赛开始之前的预测为对抗对象进行得分，使用第一场对战时冻结的评分，因此没有结果曾经达到自身的预测。",
-  "rating-link": "锦标赛评分",
+  "rating-link": "查看锦标赛玩家",
   "this-tournament": "本次锦标赛",
   "this-tournament-line": "在第一场对战之前预测为右侧的平局（{share}）",
   "ties": "平局",

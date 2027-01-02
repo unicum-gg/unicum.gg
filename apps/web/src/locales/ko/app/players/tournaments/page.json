@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode} 토너먼트 평점 ({region})",
+  "title": "World of Tanks {mode} 토너먼트 최고 플레이어들 ({region})",
   "description": "{name} {region} 토너먼트 평점, 모든 7v7 {mode} 토너먼트 전투에서 명단을 바탕으로 플레이어별로 점수를 산정하므로 플레이어의 평점은 팀이 바뀌어도 팔로우됩니다.",
-  "og-title": "{mode} 토너먼트 평점",
+  "og-title": "{mode} 토너먼트 최고 플레이어들",
   "og-subtitle": "7v7 전투를 바탕으로 순위가 매겨진 {region} 플레이어"
 }

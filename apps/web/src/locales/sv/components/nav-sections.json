@@ -120,12 +120,12 @@
       "description": "Klaner med plats för dig, rankade efter hur väl de passar"
     },
     "players-tournaments": {
-      "label": "Turneringsbetyg",
-      "description": "Skicklighetsbetyg från 7 mot 7 Pansarstorm-turneringar"
+      "label": "Turneringsspelare",
+      "description": "Rankad i varje 7v7-turneringsmatch i Pansarstorm"
     },
     "clans-tournaments": {
-      "label": "Turneringsbetyg",
-      "description": "Klaner rankade efter sina sju bästa turneringsspelare"
+      "label": "Turneringsklaner",
+      "description": "Rankade utifrån sina sju bästa turneringsspelare"
     }
   }
 }

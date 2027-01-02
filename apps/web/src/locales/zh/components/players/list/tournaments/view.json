@@ -1,5 +1,5 @@
 {
-  "heading": "锦标赛<accent>评分</accent>",
+  "heading": "赛事<accent>玩家</accent>",
   "intro": "{region} 的每场 7v7 {mode} 锦标赛对局都会根据名单逐一为玩家评分。队伍名称由队长输入，因此评分会关注玩家，而不是队伍：击败强队比击败弱队获得的分数更多。",
   "ranked-rule": "根据 {matches} 场对局排名，且最近一场对局距今不足 {days} 天。每晚更新。",
   "board": "{count} 名排名玩家",

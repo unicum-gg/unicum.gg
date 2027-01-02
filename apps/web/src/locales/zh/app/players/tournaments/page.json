@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode} 锦标赛评分（{region}）",
+  "title": "World of Tanks {mode} 锦标赛最佳玩家（{region}）",
   "description": "{name} {region} 锦标赛评分：每场 7v7 {mode} 锦标赛对局都会根据名单逐一为玩家评分，因此玩家的评分会关注其在不同队伍中的表现。",
-  "og-title": "{mode} 锦标赛评分",
+  "og-title": "{mode} 锦标赛最佳玩家",
   "og-subtitle": "{region} 玩家根据 7v7 对局排名"
 }

@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode}-turnauksen arvosana ({region})",
+  "title": "World of Tanksin parhaat turnauspelaajat pelimuodossa {mode} ({region})",
   "description": "{name} {region}-alueen turnausarvosana: jokainen 7v7 {mode}-turnauksen taistelu pisteytetään pelaajakohtaisesti kokoonpanojen perusteella, joten pelaajan arvosana seuraa häntä joukkueesta toiseen.",
-  "og-title": "{mode}-turnauksen arvosana",
+  "og-title": "Parhaat turnauspelaajat pelimuodossa {mode}",
   "og-subtitle": "{region}-alueen pelaajat rankattuna 7v7-taistelujen perusteella"
 }

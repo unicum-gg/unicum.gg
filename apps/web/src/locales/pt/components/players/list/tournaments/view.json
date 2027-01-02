@@ -1,5 +1,5 @@
 {
-  "heading": "Classificação de <accent>torneio</accent>",
+  "heading": "Jogadores de <accent>torneio</accent>",
   "intro": "Cada batalha de torneio de {mode} 7v7 na região {region}, pontuada jogador a jogador a partir dos elencos. Uma equipe é um nome que o seu capitão escreveu, por isso a classificação segue os jogadores em vez da equipe: superar uma equipe forte tem mais valor do que superar uma fraca.",
   "ranked-rule": "Classificado a partir de {matches} batalhas, enquanto a última tiver menos de {days} dias. Atualizado todas as noites.",
   "board": "{count} jogadores classificados",

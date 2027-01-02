@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode}-turneringsvurdering ({region})",
+  "title": "Bedste turneringsspillere i World of Tanks {mode} ({region})",
   "description": "{name} {region}-turneringsvurdering: hver kamp i en 7v7 {mode}-turnering scorede spillerne fra holdopstillingerne individuelt, så en spillers vurdering følger spilleren fra hold til hold.",
-  "og-title": "{mode}-turneringsvurdering",
+  "og-title": "Bedste {mode}-turneringsspillere",
   "og-subtitle": "{region}-spillere rangeret ud fra 7v7-kampe"
 }

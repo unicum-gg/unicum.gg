@@ -1,5 +1,5 @@
 {
-  "heading": "Notation de <accent>tournoi</accent>",
+  "heading": "<accent>Joueurs</accent> de tournoi",
   "intro": "Chaque bataille de tournoi 7 contre 7 en {mode} sur {region} est notée joueur par joueur à partir des effectifs. Une équipe est un nom saisi par son capitaine, donc la notation suit les joueurs, à la place des équipes : battre une équipe forte a plus de valeur que battre une équipe faible.",
   "ranked-rule": "Classé à partir de {matches} batailles, tant que la dernière date de moins de {days} jours. Mise à jour chaque nuit.",
   "board": "{count} joueurs classés",

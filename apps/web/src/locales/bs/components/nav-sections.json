@@ -120,12 +120,12 @@
       "description": "Klanovi s mjestom za vas, rangirani prema tome koliko vam dobro odgovaraju"
     },
     "players-tournaments": {
-      "label": "Rejting na turniru",
-      "description": "Rejting vještine iz 7v7 turnira u režimu Ofenziva"
+      "label": "Igrači turnira",
+      "description": "Rangirano prema svakoj 7v7 bitci turnira u Ofenzivi"
     },
     "clans-tournaments": {
-      "label": "Rejting na turniru",
-      "description": "Klanovi rangirani prema svojih sedam najboljih igrača na turniru"
+      "label": "Klanovi turnira",
+      "description": "Rangirano prema njihovih sedam najboljih igrača turnira"
     }
   }
 }

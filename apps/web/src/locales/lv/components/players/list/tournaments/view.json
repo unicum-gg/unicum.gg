@@ -1,5 +1,5 @@
 {
-  "heading": "Turnīru <accent>vērtējums</accent>",
+  "heading": "Turnīru <accent>spēlētāji</accent>",
   "intro": "Katrs 7 pret 7 {mode} turnīra mačs {region} tika novērtēts spēlētājiem individuāli no sastāviem. Komanda ir nosaukums, ko ievadīja tās kapteinis, tāpēc vērtējums seko spēlētājiem tā vietā: spēcīgas komandas pārspēšana ir vērtīgāka nekā vājas komandas pārspēšana.",
   "ranked-rule": "Ranžēts pēc {matches} mačiem, kamēr kopš pēdējā mača nav pagājušas {days} dienas. Atjaunots katru nakti.",
   "board": "{count} ranžēti spēlētāji",

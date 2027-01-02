@@ -120,12 +120,12 @@
       "description": "Clans met ruimte voor jou, gerangschikt op hoe goed ze bij je passen"
     },
     "players-tournaments": {
-      "label": "Toernooibeoordeling",
-      "description": "Beoordeling van vaardigheden uit 7-tegen-7-Bestormingstoernooien"
+      "label": "Toernooispelers",
+      "description": "Gerangschikt op elke 7v7-wedstrijd in het Bestorming-toernooi"
     },
     "clans-tournaments": {
-      "label": "Toernooibeoordeling",
-      "description": "Clans gerangschikt op hun zeven beste spelers in toernooien"
+      "label": "Toernooiclans",
+      "description": "Gerangschikt op hun zeven beste toernooispelers"
     }
   }
 }

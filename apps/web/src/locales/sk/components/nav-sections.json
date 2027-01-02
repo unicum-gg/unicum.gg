@@ -120,12 +120,12 @@
       "description": "Klany s priestorom pre vás, hodnotené podľa toho, ako dobre sa hodia"
     },
     "players-tournaments": {
-      "label": "Turnajové hodnotenie",
-      "description": "Hodnotenie zručnosti z turnajov 7v7 v režime Ofenzíva"
+      "label": "Turnajoví hráči",
+      "description": "Uvrščeno v každej turnajovej bitke 7 na 7 v režime Ofenzíva"
     },
     "clans-tournaments": {
-      "label": "Turnajové hodnotenie",
-      "description": "Klany zoradené podľa svojich siedmich najlepších hráčov turnajov"
+      "label": "Turnajové klany",
+      "description": "Uvrščované podľa svojich siedmich najlepších turnajových hráčov"
     }
   }
 }

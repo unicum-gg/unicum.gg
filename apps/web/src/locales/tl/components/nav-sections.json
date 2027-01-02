@@ -120,12 +120,12 @@
       "description": "Mga clan na may puwang para sa iyo, na niranggo ayon sa pagkakatugma"
     },
     "players-tournaments": {
-      "label": "Rating sa torneo",
-      "description": "Rating ng kasanayan mula sa mga torneo ng Sugod na 7v7"
+      "label": "Mga manlalaro ng torneo",
+      "description": "Niranggo sa bawat laban ng torneo ng 7v7 Sugod"
     },
     "clans-tournaments": {
-      "label": "Rating sa torneo",
-      "description": "Mga clan na niranggo batay sa kanilang pitong pinakamahusay na manlalaro sa torneo"
+      "label": "Mga clan ng torneo",
+      "description": "Niranggo batay sa pito nilang pinakamahusay na manlalaro ng torneo"
     }
   }
 }

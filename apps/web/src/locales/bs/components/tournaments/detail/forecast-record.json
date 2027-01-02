@@ -6,7 +6,7 @@
   "last-year": "Posljednjih 12 mjeseci",
   "last-year-line": "od {matches} bitki turnira Ofenzive u kojima je prognoza bila desno",
   "method": "Svaki odlučeni susret dobija skor protiv prognoze koju je imao prije početka turnira, na osnovu rejtingzi zamrznutih pri prvoj bitki, tako da nijedan rezultat ikad ne doseže vlastitu prognozu.",
-  "rating-link": "Rejting turnira",
+  "rating-link": "Pogledajte igrače turnira",
   "this-tournament": "Ovaj turnir",
   "this-tournament-line": "susreti prognozirani desno prije prve bitke ({share})",
   "ties": "Susreti",

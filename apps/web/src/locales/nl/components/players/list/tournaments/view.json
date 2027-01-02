@@ -1,5 +1,5 @@
 {
-  "heading": "Toernooi-<accent>beoordeling</accent>",
+  "heading": "Toernooi <accent>spelers</accent>",
   "intro": "Elke 7v7 {mode}-toernooiwedstrijd in {region}, per speler gescoord op basis van de opstellingen. Een team is slechts een naam die de aanvoerder heeft ingevoerd, dus de beoordeling volgt de spelers in plaats daarvan: een sterk team verslaan is meer waard dan een zwak team verslaan.",
   "ranked-rule": "Gerangschikt op basis van {matches} wedstrijden, zolang de laatste minder dan {days} dagen geleden is. Elke nacht bijgewerkt.",
   "board": "{count} gerangschikte spelers",

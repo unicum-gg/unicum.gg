@@ -1,5 +1,5 @@
 {
-  "heading": "Rating <accent>de turneu</accent>",
+  "heading": "Jucători de <accent>turneu</accent>",
   "intro": "Fiecare meci de turneu 7v7 de {mode} din {region}, evaluat jucător cu jucător din loturi. O echipă este un nume introdus de căpitanul său, astfel că ratingul îi urmărește în schimb pe jucători: depășirea unei echipe puternice valorează mai mult decât depășirea uneia slabe.",
   "ranked-rule": "Clasat pe baza a {matches} meciuri, cât timp ultimul meci are mai puțin de {days} zile. Actualizat în fiecare noapte.",
   "board": "{count} jucători clasați",

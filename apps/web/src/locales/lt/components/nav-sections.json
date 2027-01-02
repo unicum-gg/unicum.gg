@@ -120,12 +120,12 @@
       "description": "Klanai, turintys jums vietos, reitinguojami pagal tai, kaip gerai jums tinka"
     },
     "players-tournaments": {
-      "label": "Turnyro reitingas",
-      "description": "Įgūdžių reitingas iš 7v7 Prasiveržimo turnyrų"
+      "label": "Turnyrų žaidėjai",
+      "description": "Reitinguojami pagal kiekvieną 7 prieš 7 Prasiveržimo turnyro mūšį"
     },
     "clans-tournaments": {
-      "label": "Turnyro reitingas",
-      "description": "Klanai reitinguojami pagal septynis geriausius turnyro žaidėjus"
+      "label": "Turnyrų klanai",
+      "description": "Reitinguojami pagal septynis geriausius turnyrų žaidėjus"
     }
   }
 }

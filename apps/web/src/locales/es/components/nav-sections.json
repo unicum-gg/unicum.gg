@@ -120,12 +120,12 @@
       "description": "Clanes con espacio para ti, clasificados según lo bien que encajan"
     },
     "players-tournaments": {
-      "label": "Valoración del torneo",
-      "description": "Valoración de habilidad de los torneos de Asedio 7 contra 7"
+      "label": "Jugadores de torneo",
+      "description": "Clasificados en cada batalla de torneo de Asedio 7 contra 7"
     },
     "clans-tournaments": {
-      "label": "Valoración del torneo",
-      "description": "Clanes clasificados según sus siete mejores jugadores de torneo"
+      "label": "Clanes de torneo",
+      "description": "Clasificados según sus siete mejores jugadores de torneo"
     }
   }
 }

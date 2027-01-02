@@ -1,5 +1,5 @@
 {
-  "heading": "<accent>Sukatin ng rating</accent> sa torneo",
+  "heading": "Mga <accent>manlalaro</accent> ng torneo",
   "intro": "Bawat 7v7 na laban sa torneo ng {mode} sa {region}, na may score para sa bawat manlalaro batay sa mga roster. Ang koponan ay pangalang itinaip ng kapitan nito, kaya ang rating ay sumusunod sa mga manlalaro sa halip: mas maraming halaga ang pagtalo sa isang malakas na koponan kaysa sa pagtalo sa isang mahinang koponan.",
   "ranked-rule": "Niranggo batay sa {matches} mga laban, habang ang pinakahuli ay wala pang {days} mga araw. Ina-update gabi-gabi.",
   "board": "{count} mga manlalarong ranked",

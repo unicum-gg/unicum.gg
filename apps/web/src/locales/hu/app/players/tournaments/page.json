@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode}-verseny értékelése ({region})",
+  "title": "A World of Tanks {mode} versenyeinek legjobb játékosai ({region})",
   "description": "{name} {region} versenyértékelése: minden 7v7-es {mode}-versenycsata a névsorok alapján, játékosonként kap pontszámot, így a játékos értékelése csapatról csapatra követi őt.",
-  "og-title": "{mode}-verseny értékelése",
+  "og-title": "{mode} versenyeinek legjobb játékosai",
   "og-subtitle": "{region} játékosai 7v7-es csaták alapján rangsorolva"
 }

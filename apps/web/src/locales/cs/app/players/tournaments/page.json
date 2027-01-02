@@ -1,6 +1,6 @@
 {
-  "title": "Hodnocení hráčů v turnajích režimu World of Tanks {mode} ({region})",
+  "title": "Nejlepší turnajoví hráči režimu {mode} ve hře World of Tanks ({region})",
   "description": "Hodnocení hráčů {name} v regionu {region} z turnajů: v každé bitvě turnaje 7v7 režimu {mode} se boduje každý hráč podle soupisek, takže hodnocení hráče sleduje hráče z týmu do týmu.",
-  "og-title": "Hodnocení hráčů v turnajích režimu {mode}",
+  "og-title": "Nejlepší turnajoví hráči režimu {mode}",
   "og-subtitle": "Hráči v regionu {region} seřazení podle bitev 7v7"
 }

@@ -1,5 +1,5 @@
 {
-  "heading": "Turnier-<accent>wertung</accent>",
+  "heading": "Turnier-<accent>Spieler</accent>",
   "intro": "Jedes 7v7-{mode}-Turniergefecht in {region} wird anhand der Aufstellungen für jeden Spieler einzeln bewertet. Ein Team ist nur ein Name, den sein Kapitän eingegeben hat, daher folgt die Wertung stattdessen den Spielern: Einen starken Gegner zu besiegen ist mehr wert, als einen schwachen zu besiegen.",
   "ranked-rule": "Anhand von {matches} Gefechten gewertet, solange das letzte weniger als {days} Tage zurückliegt. Aktualisiert jede Nacht.",
   "board": "{count} Ranglistenspieler",

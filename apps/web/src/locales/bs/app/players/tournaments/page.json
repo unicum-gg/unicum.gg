@@ -1,6 +1,6 @@
 {
-  "title": "Rejting igrača na turnirima World of Tanks u režimu {mode} ({region})",
+  "title": "Najbolji igrači turnira u režimu {mode} igre World of Tanks ({region})",
   "description": "Rejting turnira za {name} {region}: svaka bitka na 7v7 turniru u režimu {mode} boduje se igrač po igrač prema sastavima, pa rejting prati igrača iz tima u tim.",
-  "og-title": "Rejting na turniru u režimu {mode}",
+  "og-title": "Najbolji igrači turnira u režimu {mode}",
   "og-subtitle": "Igrači iz regije {region}, rangirani na osnovu 7v7 bitki"
 }

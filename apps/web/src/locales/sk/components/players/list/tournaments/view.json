@@ -1,5 +1,5 @@
 {
-  "heading": "Turnajové <accent>hodnotenie</accent>",
+  "heading": "Turnajoví <accent>hráči</accent>",
   "intro": "Každá bitka turnaja 7v7 v režime {mode} v regióne {region}, hodnotená hráč po hráčovi podľa postáv. Tím je názov, ktorý zadal jeho kapitán, preto hodnotenie sleduje hráčov: prekonať silný tím má väčšiu hodnotu než prekonať slabý.",
   "ranked-rule": "Hodnotené podľa {matches} bitiek, pričom posledná z nich bola odohraná pred menej ako {days} dňami. Aktualizované každú noc.",
   "board": "{count} hodnotených hráčov",

@@ -1,6 +1,6 @@
 {
-  "title": "Ocjena igrača na turnirima načina {mode} u igri World of Tanks ({region})",
+  "title": "Najbolji igrači turnira World of Tanks u načinu {mode} ({region})",
   "description": "Turnirska ocjena za {name}, regija {region}: svaka bitka na turniru načina {mode} 7 na 7 boduje se igrač po igrač iz sastava, pa ocjena prati igrača od tima do tima.",
-  "og-title": "Turnirska ocjena za način {mode}",
+  "og-title": "Najbolji igrači turnira u načinu {mode}",
   "og-subtitle": "Igrači iz regije {region} rangirani prema bitkama 7 na 7"
 }

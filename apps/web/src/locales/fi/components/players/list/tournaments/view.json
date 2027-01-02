@@ -1,5 +1,5 @@
 {
-  "heading": "Turnauksen <accent>arvosana</accent>",
+  "heading": "Turnaus<accent>pelaajat</accent>",
   "intro": "Jokainen {region}-alueen 7v7 {mode}-turnauksen taistelu pisteytetään pelaajakohtaisesti kokoonpanojen perusteella. Joukkue on nimi, jonka sen kapteeni kirjoitti, joten arvosana seuraa pelaajia sijaan. Vahvan joukkueen päihittämisestä saa enemmän arvoa kuin heikon joukkueen päihittämisestä.",
   "ranked-rule": "Rankattu {matches} taistelun perusteella, kun viimeisestä taistelusta on alle {days} päivää. Päivitetty joka yö.",
   "board": "{count} rankattua pelaajaa",

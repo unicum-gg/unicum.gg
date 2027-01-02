@@ -120,12 +120,12 @@
       "description": "Clanuri cu loc pentru tine, clasate în funcție de cât de bine se potrivesc"
     },
     "players-tournaments": {
-      "label": "Rating la turnee",
-      "description": "Rating de abilitate din turneele 7v7 de Violență"
+      "label": "Jucători de turneu",
+      "description": "Clasat în funcție de fiecare meci de turneu Violență 7v7"
     },
     "clans-tournaments": {
-      "label": "Rating la turnee",
-      "description": "Clanuri clasate pe baza celor mai buni șapte jucători ai lor la turnee"
+      "label": "Clanuri de turneu",
+      "description": "Clasat în funcție de cei mai buni șapte jucători de turneu ai lor"
     }
   }
 }

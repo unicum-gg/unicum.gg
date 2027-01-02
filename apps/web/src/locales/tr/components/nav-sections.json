@@ -120,12 +120,12 @@
       "description": "Sizin için odası bulunan, uyumlarına göre sıralanan klanlar"
     },
     "players-tournaments": {
-      "label": "Turnuva puanı",
-      "description": "7v7 Hücum turnuvalarından beceri puanı"
+      "label": "Turnuva oyuncuları",
+      "description": "Her 7’ye 7 Hücum turnuva maçında sıralanır"
     },
     "clans-tournaments": {
-      "label": "Turnuva puanı",
-      "description": "Klanlar en iyi yedi turnuva oyuncusuna göre sıralanır"
+      "label": "Turnuva klanları",
+      "description": "En iyi yedi turnuva oyuncusuna göre sıralanır"
     }
   }
 }

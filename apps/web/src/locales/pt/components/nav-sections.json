@@ -120,12 +120,12 @@
       "description": "Clãs com espaço para você, classificados por compatibilidade"
     },
     "players-tournaments": {
-      "label": "Classificação do torneio",
-      "description": "Classificação de habilidade dos torneios de Massacre 7v7"
+      "label": "Jogadores de torneio",
+      "description": "Classificados em todas as batalhas de torneio de Massacre 7x7"
     },
     "clans-tournaments": {
-      "label": "Classificação do torneio",
-      "description": "Clãs classificados pelos seus sete melhores jogadores de torneio"
+      "label": "Clãs de torneio",
+      "description": "Classificados com base nos seus sete melhores jogadores de torneio"
     }
   }
 }

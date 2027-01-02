@@ -1,5 +1,5 @@
 {
-  "heading": "Turnerings-<accent>vurdering</accent>",
+  "heading": "Turnerings<accent>spillere</accent>",
   "intro": "Hver kamp i 7v7 {mode}-turneringer i {region}, scoret spiller for spiller fra spillerlistene. Et lag er et navn kapteinen skrev inn, så vurderingen følger spillerne i stedet: å slå et sterkt lag er mer verdt enn å slå et svakt lag.",
   "ranked-rule": "Rangert basert på {matches} kamper, mens den siste kampen er mindre enn {days} dager gammel. Oppdatert hver natt.",
   "board": "{count} rangerte spillere",

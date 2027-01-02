@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode}トーナメントのレーティング（{region}）",
+  "title": "World of Tanksの{mode}トーナメントで最高のプレイヤー（{region}）",
   "description": "{name} {region}のトーナメントレーティング。すべての7v7 {mode}トーナメント戦をロスターのプレイヤーごとにスコア化するため、プレイヤーのレーティングはチームを移ってもフォローします。",
-  "og-title": "{mode}トーナメントのレーティング",
+  "og-title": "最高の{mode}トーナメントプレイヤー",
   "og-subtitle": "{region}のプレイヤーを7v7戦闘の成績で順位付け"
 }

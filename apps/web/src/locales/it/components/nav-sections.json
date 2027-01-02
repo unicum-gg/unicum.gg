@@ -120,12 +120,12 @@
       "description": "Clan con spazio per te, classificati in base a quanto si adattano a te"
     },
     "players-tournaments": {
-      "label": "Valutazione nei tornei",
-      "description": "Valutazione dell’abilità nei tornei 7v7 di Aggressione"
+      "label": "Giocatori del torneo",
+      "description": "Classificati in ogni partita del torneo Aggressione 7v7"
     },
     "clans-tournaments": {
-      "label": "Valutazione nei tornei",
-      "description": "Clan classificati in base ai loro sette migliori giocatori nei tornei"
+      "label": "Clan del torneo",
+      "description": "Classificati in base ai loro sette migliori giocatori del torneo"
     }
   }
 }

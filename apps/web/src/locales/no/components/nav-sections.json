@@ -120,12 +120,12 @@
       "description": "Klaner med rom for deg, rangert etter hvor godt de passer"
     },
     "players-tournaments": {
-      "label": "Turneringsvurdering",
-      "description": "Ferdighetsvurdering fra 7v7 Onslaught-turneringer"
+      "label": "Turneringsspillere",
+      "description": "Rangert etter hver 7v7-kamp i Onslaught-turneringen"
     },
     "clans-tournaments": {
-      "label": "Turneringsvurdering",
-      "description": "Klaner rangert etter sine sju beste turneringsspillere"
+      "label": "Turneringsklan(er)",
+      "description": "Rangert etter sine sju beste turneringsspillere"
     }
   }
 }

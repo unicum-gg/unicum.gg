@@ -1,5 +1,5 @@
 {
-  "heading": "Turnuva <accent>reytingi</accent>",
+  "heading": "Turnuva <accent>oyuncuları</accent>",
   "intro": "{region} bölgesindeki her 7’ye 7 {mode} turnuva maçı, kadrolardan oyuncu bazında puanlandı. Bir takım, kaptanının yazdığı bir addan ibarettir, bu yüzden puan oyuncuları takip eder: güçlü bir takımı aşmak, zayıf bir takımı aşmaktan daha değerlidir.",
   "ranked-rule": "Son maçın üzerinden {days} günden az süre geçmişken {matches} maç üzerinden derecelendirildi. Her gece güncellenir.",
   "board": "{count} dereceli oyuncu",

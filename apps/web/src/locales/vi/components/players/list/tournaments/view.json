@@ -1,5 +1,5 @@
 {
-  "heading": "<accent>Chỉ số đánh giá</accent> giải đấu",
+  "heading": "<accent>Người chơi</accent> giải đấu",
   "intro": "Mỗi trận đấu giải đấu {mode} 7v7 trong {region} đều được chấm điểm theo từng người chơi từ đội hình. Một đội chỉ là tên do đội trưởng nhập, vì vậy chỉ số đánh giá theo dõi người chơi thay vì đội, vượt qua một đội mạnh có giá trị hơn vượt qua một đội yếu.",
   "ranked-rule": "Được xếp hạng từ {matches} trận đấu, khi trận đấu gần nhất chưa quá {days} ngày. Được cập nhật mỗi đêm.",
   "board": "{count} người chơi xếp hạng",

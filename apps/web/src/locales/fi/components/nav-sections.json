@@ -120,12 +120,12 @@
       "description": "Klaanit, joissa on tilaa sinulle, rankattuna sopivuuden perusteella"
     },
     "players-tournaments": {
-      "label": "Turnauksen arvosana",
-      "description": "Taitoarvosana 7v7 Rynnistys-turnauksista"
+      "label": "Turnauspelaajat",
+      "description": "Rankattu jokaisen 7v7 Rynnistys-turnauksen taistelun perusteella"
     },
     "clans-tournaments": {
-      "label": "Turnauksen arvosana",
-      "description": "Klaanit rankattuna niiden seitsemän parhaan turnauspelaajan perusteella"
+      "label": "Turnausklaanit",
+      "description": "Rankattu niiden seitsemän parhaan turnauspelaajan perusteella"
     }
   }
 }

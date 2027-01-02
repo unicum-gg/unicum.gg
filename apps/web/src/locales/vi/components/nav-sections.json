@@ -120,12 +120,12 @@
       "description": "Các Clan còn chỗ trống cho bạn, được xếp hạng dựa trên mức độ phù hợp"
     },
     "players-tournaments": {
-      "label": "Chỉ số đánh giá giải đấu",
-      "description": "Chỉ số đánh giá kỹ năng từ các giải đấu Cường kích 7v7"
+      "label": "Người chơi giải đấu",
+      "description": "Xếp hạng dựa trên mọi trận đấu giải đấu Cường kích 7v7"
     },
     "clans-tournaments": {
-      "label": "Chỉ số đánh giá giải đấu",
-      "description": "Các Clan được xếp hạng dựa trên bảy người chơi giải đấu tốt nhất"
+      "label": "Các Clan giải đấu",
+      "description": "Xếp hạng dựa trên bảy người chơi giải đấu tốt nhất của họ"
     }
   }
 }

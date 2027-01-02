@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode}-turneringarnas spelar­betyg ({region})",
+  "title": "Bäst bland World of Tanks-turneringsspelare i {mode} ({region})",
   "description": "{name} {region} turneringsbetyg: varje match i en 7 mot 7 {mode}-turnering poängsätts spelare för spelare från laguppställningarna, så att en spelares betyg följer med från lag till lag.",
-  "og-title": "Turneringsbetyg för {mode}",
+  "og-title": "Bäst bland {mode}-turneringsspelare",
   "og-subtitle": "{region}-spelare rankade efter 7 mot 7-matcher"
 }

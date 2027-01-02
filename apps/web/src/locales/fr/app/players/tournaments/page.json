@@ -1,6 +1,6 @@
 {
-  "title": "Notation des joueurs aux tournois de {mode} de World of Tanks ({region})",
+  "title": "Meilleurs joueurs de tournoi {mode} de World of Tanks ({region})",
   "description": "Notation des joueurs {region} de {name} dans les tournois, chaque bataille de tournoi en 7 contre 7 de {mode} étant évaluée joueur par joueur à partir des effectifs, la notation d’un joueur le suivant d’une équipe à l’autre.",
-  "og-title": "Notation des joueurs aux tournois de {mode}",
+  "og-title": "Meilleurs joueurs de tournoi {mode}",
   "og-subtitle": "Joueurs {region} classés selon les batailles en 7 contre 7"
 }

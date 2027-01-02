@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode} turnīru vērtējums ({region})",
+  "title": "Labākie World of Tanks {mode} turnīru spēlētāji ({region})",
   "description": "{name} {region} turnīru vērtējums: katrā 7 pret 7 {mode} turnīra mačā spēlētāji ieguva punktus individuāli no sastāviem, tāpēc spēlētāja vērtējums seko viņam no vienas komandas uz citu.",
-  "og-title": "{mode} turnīru vērtējums",
+  "og-title": "Labākie {mode} turnīru spēlētāji",
   "og-subtitle": "{region} spēlētāji ranžēti pēc 7 pret 7 mačiem"
 }

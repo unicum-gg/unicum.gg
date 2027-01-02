@@ -6,7 +6,7 @@
   "last-year": "Ultimele 12 luni",
   "last-year-line": "din {matches} meciuri de turneu Violență, egalități prezise la dreapta",
   "method": "Fiecare egalitate decisă este evaluată împotriva predicției pe care a avut-o înainte de începerea turneului, folosind ratingurile înghețate la primul meci, astfel încât niciun rezultat să nu-și atingă vreodată propria predicție.",
-  "rating-link": "Ratingul turneului",
+  "rating-link": "Vezi jucătorii de turneu",
   "this-tournament": "Acest turneu",
   "this-tournament-line": "egalități pentru care predicția a indicat dreapta înainte de primul meci ({share})",
   "ties": "Egalități",

@@ -6,7 +6,7 @@
   "last-year": "Viimeiset 12 kuukautta",
   "last-year-line": "{matches} Rynnistyksen turnaustasapelistä ennuste osui oikeaan",
   "method": "Jokainen ratkaistu tasapeli pisteytetään ennustetta vastaan sen turnauksen alkamista edeltäneen ennusteen perusteella. Ennuste perustuu ensimmäisen taistelun aikaan jäädytettyihin arvosanoihin, joten mikään tulos ei koskaan saavuta omaa ennustettaan.",
-  "rating-link": "Turnauksen arvosana",
+  "rating-link": "Katso turnauspelaajat",
   "this-tournament": "Tämä turnaus",
   "this-tournament-line": "Ennen ensimmäistä taistelua oikeaan osuneet tasapelit ({share})",
   "ties": "Tasapelit",

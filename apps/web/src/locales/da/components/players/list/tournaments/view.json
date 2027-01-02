@@ -1,5 +1,5 @@
 {
-  "heading": "Turnerings<accent>vurdering</accent>",
+  "heading": "Turnerings<accent>spillere</accent>",
   "intro": "Alle 7v7 {mode}-turneringskampe på {region}, scorede spiller for spiller ud fra holdopstillingerne. Et hold er blot et navn, som kaptajnen har skrevet, så vurderingen følger i stedet spillerne. Det er mere værd at slå et stærkt hold end et svagt hold.",
   "ranked-rule": "Rangeret ud fra {matches} kampe, hvor den seneste er under {days} dage gammel. Opdateres hver nat.",
   "board": "{count} Rangerede spillere",

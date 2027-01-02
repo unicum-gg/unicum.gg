@@ -6,7 +6,7 @@
   "last-year": "Letzte 12 Monate",
   "last-year-line": "von {matches} Ansturm-Turniergefechten richtig vorhergesagt",
   "method": "Jede entschiedene Begegnung wird anhand der Prognose bewertet, die sie vor Beginn ihres Turniers hatte, basierend auf den beim ersten Gefecht eingefrorenen Wertungen, sodass kein Ergebnis je seine eigene Prognose erreicht.",
-  "rating-link": "Die Turnierwertung",
+  "rating-link": "Turnierspieler anzeigen",
   "this-tournament": "Dieses Turnier",
   "this-tournament-line": "vor dem ersten Gefecht richtig vorhergesagte Begegnungen ({share})",
   "ties": "Begegnungen",

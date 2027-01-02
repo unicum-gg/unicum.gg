@@ -6,7 +6,7 @@
   "last-year": "Posledních 12 měsíců",
   "last-year-line": "z {matches} bitev turnaje Nápor s pravým odhadem",
   "method": "Každá rozhodnutá bitva se boduje proti predikci, kterou měla před začátkem turnaje, z hodnocení zmrazených při první bitvě, takže žádný výsledek nikdy nedosáhne vlastní predikce.",
-  "rating-link": "Hodnocení turnaje",
+  "rating-link": "Zobrazit turnajové hráče",
   "this-tournament": "Tento turnaj",
   "this-tournament-line": "bitvy s pravým odhadem před první bitvou ({share})",
   "ties": "Bitvy",

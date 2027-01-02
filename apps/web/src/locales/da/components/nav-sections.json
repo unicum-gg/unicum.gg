@@ -120,12 +120,12 @@
       "description": "Klaner med plads til dig, rangeret efter hvor godt de passer"
     },
     "players-tournaments": {
-      "label": "Turneringsvurdering",
-      "description": "Færdighedsvurdering fra 7v7 Onslaught-turneringer"
+      "label": "Turneringsspillere",
+      "description": "Rangliste i alle 7v7 Onslaught-turneringskampe"
     },
     "clans-tournaments": {
-      "label": "Turneringsvurdering",
-      "description": "Klaner rangeret efter deres syv bedste turneringsspillere"
+      "label": "Turneringsklaner",
+      "description": "Rangliste efter deres syv bedste turneringsspillere"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "heading": "Turnerings<accent>betyg</accent>",
+  "heading": "Turnerings<accent>spelare</accent>",
   "intro": "Varje 7 mot 7 {mode}-turneringsmatch i {region} poängsätts spelare för spelare från laguppställningarna. Ett lag är ett namn som dess kapten skrev in, så betyget följer i stället spelarna: att slå ett starkt lag är värt mer än att slå ett svagt.",
   "ranked-rule": "Rankad baserat på {matches} matcher, där den senaste är mindre än {days} dagar gammal. Uppdaterad varje natt.",
   "board": "{count} rankade spelare",

@@ -120,12 +120,12 @@
       "description": "Klanovi koji imaju prostora za vas, rangirani prema tome koliko vam odgovaraju"
     },
     "players-tournaments": {
-      "label": "Turnirska ocjena",
-      "description": "Ocjena vještine iz turnirskih bitaka 7 na 7 u Navali"
+      "label": "Igrači turnira",
+      "description": "Rangirano u svakoj turnirskoj bitci Navale 7 na 7"
     },
     "clans-tournaments": {
-      "label": "Turnirska ocjena",
-      "description": "Klanovi rangirani prema svojih sedam najboljih turnirskih igrača"
+      "label": "Klanovi turnira",
+      "description": "Rangirano na temelju njihovih sedam najboljih igrača turnira"
     }
   }
 }

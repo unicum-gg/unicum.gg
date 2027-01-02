@@ -1,6 +1,6 @@
 {
-  "title": "Ratingul jucătorilor la turneele de {mode} din World of Tanks ({region})",
+  "title": "Cei mai buni jucători de turneu în mod {mode} din World of Tanks ({region})",
   "description": "Ratingul jucătorilor {name} din {region} la turnee: fiecare meci de turneu 7v7 de {mode} este evaluat jucător cu jucător din loturi, astfel încât ratingul unui jucător îl urmărește de la o echipă la alta.",
-  "og-title": "Ratingul jucătorilor la turneele de {mode}",
+  "og-title": "Cei mai buni jucători de turneu în mod {mode}",
   "og-subtitle": "Jucători din {region}, clasificați după meciurile 7v7"
 }
