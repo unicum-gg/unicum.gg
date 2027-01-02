@@ -702,3 +702,48 @@ export function midSentence(value: string, namespace: string, locale: string): s
   if (!first) return value;
   return first.toLocaleLowerCase(locale) + value.slice(first.length);
 }
+
+/**
+ * The sibling keys that explain a label: a key holding one of these suffixes
+ * after a label's own name is prose about that label (`marked` and
+ * `marked-tip`), read as context and never returned.
+ */
+export const NOTE_SUFFIXES: readonly string[] = [
+  "-tip",
+  "-hint",
+  "-description",
+  "-help",
+  ".tip",
+  ".hint",
+  ".description",
+];
+
+/**
+ * The key whose English explains `key`, or undefined when none does.
+ *
+ * The label's own note first (`marked-tip` for `marked`). Failing that, the
+ * description of the group it sits in, found by cutting the key back one
+ * segment at a time (`payments-status-paid`, then `payments-status`, then
+ * `payments`) and asking for that prefix's `-description` or `.description`.
+ * That second half is what a table's cells needed: "Receipt" was batched with
+ * unrelated short labels and came back as the French for taking delivery of a
+ * parcel, in Japanese and Chinese as "obtained", while
+ * `payments-description` two lines above it said "every payment you made,
+ * with its receipt and its invoice". A key is never its own note.
+ */
+export function noteKeyFor(key: string, english: Record<string, string>): string | undefined {
+  const own = NOTE_SUFFIXES.map((suffix) => key + suffix).find(
+    (candidate) => english[candidate] !== undefined,
+  );
+  if (own) return own;
+  let prefix = key;
+  for (;;) {
+    const cut = Math.max(prefix.lastIndexOf("-"), prefix.lastIndexOf("."));
+    if (cut <= 0) return undefined;
+    prefix = prefix.slice(0, cut);
+    const group = [`${prefix}-description`, `${prefix}.description`].find(
+      (candidate) => candidate !== key && english[candidate] !== undefined,
+    );
+    if (group) return group;
+  }
+}

@@ -30,6 +30,7 @@ import {
   matchedEdges,
   midSentence,
   missingGameName,
+  noteKeyFor,
   shouts,
   isIdentifier,
   typographic,
@@ -1210,9 +1211,9 @@ function gameNameBlock(
  * the same file, in `marked-tip`, and never in the same request: a heading is a
  * label and its tip is prose, so the two are batched for different models and
  * cannot meet. So whenever a key carries a note like that, the note travels
- * with it as context, read and never returned.
+ * with it as context, read and never returned, and a label with no note of its
+ * own borrows its group's description (`noteKeyFor`).
  */
-const NOTE_SUFFIXES = ["-tip", "-hint", "-description", "-help", ".tip", ".hint", ".description"];
 
 const englishCache = new Map<string, Record<string, string>>();
 
@@ -1233,9 +1234,7 @@ function noteBlock(entries: Record<string, string>): string {
     const namespace = address.slice(0, cut);
     const key = address.slice(cut + 1);
     const english = englishOf(namespace);
-    const note = NOTE_SUFFIXES.map((suffix) => key + suffix).find(
-      (candidate) => english[candidate] !== undefined,
-    );
+    const note = noteKeyFor(key, english);
     if (!note || Object.hasOwn(entries, `${namespace}:${note}`)) continue;
     lines.push(`- ${JSON.stringify(address)}: ${english[note]}`);
   }

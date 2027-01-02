@@ -17,6 +17,7 @@ import {
   matchedEdges,
   midSentence,
   missingGameName,
+  noteKeyFor,
   shouts,
   typographic,
 } from "./translation-rules";
@@ -456,5 +457,37 @@ describe("cataloguedLabelKeys", () => {
     assert.equal(keys.has("random"), false);
     assert.equal(keys.has("battles"), false);
     assert.equal([...keys.values()].some((path) => path.endsWith(".night")), false);
+  });
+});
+
+describe("noteKeyFor", () => {
+  const english = {
+    marked: "Marked in",
+    "marked-tip": "Battles it took",
+    "payments-description": "Every payment you made, with its receipt and its invoice.",
+    "payments-receipt": "Receipt",
+    "payments-status-paid": "Paid",
+    "section.title": "Title",
+    "section.description": "What the section is for",
+  };
+
+  test("prefers the label's own note", () => {
+    assert.equal(noteKeyFor("marked", english), "marked-tip");
+  });
+
+  test("falls back to the description of the label's group", () => {
+    // "Receipt" alone came back as the French for taking delivery of a parcel.
+    assert.equal(noteKeyFor("payments-receipt", english), "payments-description");
+    assert.equal(noteKeyFor("payments-status-paid", english), "payments-description");
+    assert.equal(noteKeyFor("section.title", english), "section.description");
+  });
+
+  test("never answers a key with itself", () => {
+    assert.equal(noteKeyFor("payments-description", english), undefined);
+  });
+
+  test("is undefined when nothing explains the key", () => {
+    assert.equal(noteKeyFor("orphan", english), undefined);
+    assert.equal(noteKeyFor("billing-total", english), undefined);
   });
 });
