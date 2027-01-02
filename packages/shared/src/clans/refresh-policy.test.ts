@@ -5,14 +5,17 @@ import { PgDialect } from "drizzle-orm/pg-core";
 import {
   CLAN_CADENCE_MS,
   CLAN_EVENTS_CADENCE_MS,
+  CLAN_GLOBAL_MAP_CADENCE_MS,
   CLAN_PORTAL_CADENCE_MS,
   ClanSizeBucket,
   clanCadenceSecsSql,
   clanDueAtSql,
   clanRefreshDueAt,
   clanSizeBucket,
+  clanGlobalMapDueAt,
   clanSizeBucketSql,
   isClanEventsDue,
+  isOnGlobalMap,
   isClanPortalDue,
 } from "./refresh-policy";
 
@@ -185,6 +188,86 @@ describe("the events pull Europe's population really asks for", () => {
       return total + held / (everyMs / DAY_MS);
     }, 0);
     assert.equal(Math.round(perDay), 19_327);
+  });
+});
+
+describe("isOnGlobalMap", () => {
+  const empty = { battlesT10: 0, battlesT8: 0, battlesT6: 0, provinces: 0 };
+
+  test("a clan with no battle and no province is off the map", () => {
+    assert.equal(isOnGlobalMap(empty), false);
+  });
+
+  // Any one of the four is enough: a clan holding a province has fought for it,
+  // and a clan with battles at one tier alone is on the map.
+  test("any single counter puts a clan on the map", () => {
+    for (const key of [
+      "battlesT10",
+      "battlesT8",
+      "battlesT6",
+      "provinces",
+    ] as const) {
+      assert.equal(isOnGlobalMap({ ...empty, [key]: 1 }), true, key);
+    }
+  });
+});
+
+describe("clanGlobalMapDueAt", () => {
+  const from = Date.UTC(2027, 0, 2, 11);
+  const empty = { battlesT10: 0, battlesT8: 0, battlesT6: 0, provinces: 0 };
+
+  // THE case this function exists for. `fetchClanGlobalMap` answers null for a
+  // clan with nothing, for a realm whose Global Map is out, and for any thrown
+  // error alike. Banking a fortnight on that would put a whole catalogue to
+  // sleep on one outage, and the rotation would report nothing wrong.
+  test("does not move the due date when the realm did not answer", () => {
+    assert.equal(clanGlobalMapDueAt(null, from), null);
+  });
+
+  test("keeps a clan on the map due at once, so it is read every cycle", () => {
+    const due = clanGlobalMapDueAt({ ...empty, provinces: 2 }, from);
+    assert.equal(due?.getTime(), from);
+  });
+
+  test("stands a clan off the map down for the cadence", () => {
+    const due = clanGlobalMapDueAt(empty, from);
+    assert.equal(due?.getTime(), from + CLAN_GLOBAL_MAP_CADENCE_MS);
+  });
+
+  test("waits a fortnight rather than writing a clan off", () => {
+    assert.equal(CLAN_GLOBAL_MAP_CADENCE_MS, 14 * DAY_MS);
+  });
+
+  // A clan that LEFT the map (battles it once had, now answering zero) cannot
+  // happen, the counters being cumulative, but a clan whose record we read as
+  // empty after reading it full would be stood down, and that is right: the
+  // realm is what we believe, not our own history of it.
+  test("reads the answer rather than the history", () => {
+    assert.equal(clanGlobalMapDueAt(empty, from)?.getTime(), from + CLAN_GLOBAL_MAP_CADENCE_MS);
+    assert.equal(clanGlobalMapDueAt({ ...empty, battlesT6: 9 }, from)?.getTime(), from);
+  });
+});
+
+// What the change is worth on the realm it was measured on, pinned so the
+// header's arithmetic cannot drift from the record.
+describe("the global map calls Europe's population really asks for", () => {
+  test("comes to 18,627 a day rather than 41,452", () => {
+    const onMap: [ClanSizeBucket, number, number][] = [
+      // bucket, clans on the map, clans off it
+      [ClanSizeBucket.Large, 4_234, 13_986 - 4_234],
+      [ClanSizeBucket.Medium, 3_053, 28_384 - 3_053],
+      [ClanSizeBucket.Small, 2_589, 104_539 - 2_589],
+      [ClanSizeBucket.Solo, 747, 84_600 - 747],
+    ];
+    const perDay = onMap.reduce((total, [bucket, on, off]) => {
+      const sizeDays = CLAN_CADENCE_MS[bucket] / DAY_MS;
+      const offDays = Math.max(
+        sizeDays,
+        CLAN_GLOBAL_MAP_CADENCE_MS / DAY_MS,
+      );
+      return total + on / sizeDays + off / offDays;
+    }, 0);
+    assert.equal(Math.round(perDay), 18_627);
   });
 });
 

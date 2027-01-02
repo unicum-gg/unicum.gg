@@ -5,6 +5,7 @@ import {
   clanCadenceSecsSql,
   clanDueAtSql,
   clansByRegion,
+  clanGlobalMapDueAt,
   isClanEventsDue,
   isClanPortalDue,
   RegionCapability,
@@ -55,6 +56,7 @@ async function pickStaleForRegion(
   clanIds: number[];
   portalDueIds: number[];
   eventsDueIds: number[];
+  globalMapDueIds: number[];
   staleCount: number;
   headOverdueCycles: number;
 }> {
@@ -80,6 +82,7 @@ async function pickStaleForRegion(
         // the row, so deciding the two portal halves costs the rotation nothing.
         portalRefreshedAt: clans.portalRefreshedAt,
         eventsRefreshedAt: clans.eventsRefreshedAt,
+        globalMapDueAt: clans.globalMapDueAt,
         // How far past its own due date this clan is, as a multiple of its own
         // cadence. Free here, because the claim is already ordered by due date,
         // so the head row answers for the front of the queue with no second
@@ -116,6 +119,9 @@ async function pickStaleForRegion(
     eventsDueIds: rows
       .filter((r) => isClanEventsDue(r.eventsRefreshedAt))
       .map((r) => Number(r.id)),
+    globalMapDueIds: rows
+      .filter((r) => r.globalMapDueAt.getTime() <= Date.now())
+      .map((r) => Number(r.id)),
     staleCount: Number(staleCount),
     headOverdueCycles: rows.length > 0 ? Number(rows[0].headOverdueCycles) : 0,
   };
@@ -124,8 +130,14 @@ async function pickStaleForRegion(
 export async function refreshDueClansForRegion(
   region: Region,
 ): Promise<ClanBackfillResult> {
-  const { clanIds, portalDueIds, eventsDueIds, staleCount, headOverdueCycles } =
-    await pickStaleForRegion(region, BATCH_SIZE_PER_REGION);
+  const {
+    clanIds,
+    portalDueIds,
+    eventsDueIds,
+    globalMapDueIds,
+    staleCount,
+    headOverdueCycles,
+  } = await pickStaleForRegion(region, BATCH_SIZE_PER_REGION);
   if (clanIds.length === 0) return { processed: 0, succeeded: 0, failed: 0 };
 
   // `staleCount` is clans past their OWN due date and nothing else, which is
@@ -138,7 +150,8 @@ export async function refreshDueClansForRegion(
   // age.
   console.log(
     `[clan-backfill-cron-${region}] refreshing ${clanIds.length}/${staleCount}, ` +
-      `${portalDueIds.length} on the portal and ${eventsDueIds.length} on events, ` +
+      `${portalDueIds.length} on the portal, ${eventsDueIds.length} on events and ` +
+      `${globalMapDueIds.length} on the global map, ` +
       `head ${headOverdueCycles.toFixed(2)}x its own cadence`,
   );
 
@@ -185,6 +198,7 @@ export async function refreshDueClansForRegion(
   });
 
   const eventsDue = new Set(eventsDueIds);
+  const globalMapDue = new Set(globalMapDueIds);
   let succeeded = 0;
   let failed = 0;
 
@@ -226,16 +240,34 @@ export async function refreshDueClansForRegion(
           : Promise.resolve(),
         // Global Map only. The Stronghold half moved to its own per-region cron
         // (`clans/stronghold-cron`): it lives on a different host with its own
-        // budget, and riding here meant it inherited this loop's pace, which is
-        // set by the 1 rps clan portal that members + events go through.
-        fetchClanGlobalMap(region, clanId)
-          .then((gm) => gm && recordClanGlobalMapSnapshot(region, clanId, gm))
-          .catch((err) =>
-            console.error(
-              `[clan-backfill-cron-${region}] global map ${clanId} failed:`,
-              err,
-            ),
-          ),
+        // budget, and riding here meant it inherited this loop's pace.
+        //
+        // On its own due date, because 95.4% of these calls came back empty
+        // (see `CLAN_GLOBAL_MAP_CADENCE_MS`) on the documented-API bucket the
+        // snapshot pipeline holds continuously. A clan that answers WITH a
+        // record is stamped due at once and so keeps its call every cycle; one
+        // that answers with nothing waits a fortnight; one that does not answer
+        // at all does not move, because a realm-wide outage reads exactly like
+        // an empty record from here and must never bank a fortnight's silence.
+        globalMapDue.has(clanId)
+          ? fetchClanGlobalMap(region, clanId)
+              .then(async (gm) => {
+                if (gm) await recordClanGlobalMapSnapshot(region, clanId, gm);
+                const dueAt = clanGlobalMapDueAt(gm);
+                if (dueAt) {
+                  await db
+                    .update(clans)
+                    .set({ globalMapDueAt: dueAt })
+                    .where(eq(clans.id, clanId));
+                }
+              })
+              .catch((err) =>
+                console.error(
+                  `[clan-backfill-cron-${region}] global map ${clanId} failed:`,
+                  err,
+                ),
+              )
+          : Promise.resolve(),
       ]);
       succeeded += 1;
     } catch (err) {

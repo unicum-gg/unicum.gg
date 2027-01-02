@@ -90,6 +90,27 @@ export function makeClansTable(region: string) {
       portalRefreshedAt: timestamp("portal_refreshed_at", {
         withTimezone: true,
       }),
+      // When the rotation should next ask about this clan's Clan Wars.
+      //
+      // A queue in a column like `stronghold_due_at` below, and for the same
+      // reason. Measured on Europe 2027-01-02, 95.4% of the rotation's
+      // `globalmap/claninfo` calls came back empty: 10,623 of 231,509 living
+      // clans carry a Clan Wars battle or a province at all, from 30.3% at 30+
+      // members down to 0.9% of one-man clans. A clan ON the map is stamped due
+      // at once and keeps its call every cycle, since its Elo and provinces
+      // move between any two reads; one off it waits a fortnight. Never written
+      // from a null answer, because `fetchClanGlobalMap` returns null for a
+      // realm-wide outage as well as for a clan with nothing, and pushing the
+      // date out on an outage would put a whole catalogue to sleep (see
+      // `clanGlobalMapDueAt`).
+      //
+      // Epoch so every existing row is immediately due, which IS today's
+      // behaviour: this gates a call inside the rotation's loop rather than
+      // claiming clans of its own, so it can never ask for more work than the
+      // rotation was already doing.
+      globalMapDueAt: timestamp("global_map_due_at", { withTimezone: true })
+        .notNull()
+        .default(sql`'epoch'`),
       // When this clan's Stronghold record is next due for a sample. Written by
       // whoever last recorded a snapshot, from the activity cadence in
       // `clans/stronghold-policy`. This column IS the stronghold cron's queue
@@ -139,6 +160,7 @@ export function makeClansTable(region: string) {
       // The rotation claims the portal half on its own column, so it needs the
       // same index the full-refresh stamp has.
       index(`${region}_clans_portal_refreshed_at_idx`).on(t.portalRefreshedAt),
+      index(`${region}_clans_global_map_due_at_idx`).on(t.globalMapDueAt),
       // The stronghold cron's claim: `WHERE stronghold_due_at <= NOW() ORDER BY
       // stronghold_due_at LIMIT n`. Partial on live clans only, a disbanded
       // clan has nothing left to sample, and they are a large enough share to be

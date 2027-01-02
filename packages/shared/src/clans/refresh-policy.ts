@@ -150,6 +150,78 @@ export const CLAN_PORTAL_CADENCE_MS = 30 * DAY_MS;
 export const CLAN_EVENTS_CADENCE_MS = 7 * DAY_MS;
 
 /**
+ * How long a clan with NO Global Map record waits before the rotation asks
+ * about its Clan Wars again.
+ *
+ * The rotation's last per-clan call, and the one that buys least: one
+ * `globalmap/claninfo` per clan per cycle, on the documented-API bucket the
+ * snapshot pipeline holds continuously, which is the starving pattern this
+ * project has already paid for twice. Measured on Europe 2027-01-02, clans
+ * whose newest snapshot carries a Clan Wars battle or a province: 4,234 of
+ * 13,986 at 30+ members (30.3%), 3,053 of 28,384 (10.8%), 2,589 of 104,539
+ * (2.5%) and 747 of 84,600 (0.9%). **10,623 of 231,509, so 95.4% of those calls
+ * come back empty.**
+ *
+ * A clan cannot be written off, which is why this is a cadence and not a flag:
+ * a clan that has never fought on the map may start tomorrow. But one that has
+ * never fought is overwhelmingly unlikely to have started since yesterday,
+ * where one that HAS fought moves between any two reads, so the split is
+ * between asking every cycle and asking every fortnight rather than between
+ * asking and not.
+ *
+ * Steady state on Europe, with the size cadences capping it from below: about
+ * 6,044 calls a day for the clans on the map and 12,583 for those off it, so
+ * 18,627 against 41,452. That last figure is asserted rather than written here
+ * alone, and the assertion earned its place immediately: this paragraph said
+ * 18,628 until the test computed it.
+ */
+export const CLAN_GLOBAL_MAP_CADENCE_MS = 14 * DAY_MS;
+
+/** The counters that say whether a clan has ever been on the Global Map. A
+ * structural type, so this module stays free of every import. */
+export type ClanGlobalMapRecord = {
+  battlesT10: number;
+  battlesT8: number;
+  battlesT6: number;
+  provinces: number;
+};
+
+/** Whether this record shows a clan that has fought on the map at all. */
+export function isOnGlobalMap(record: ClanGlobalMapRecord): boolean {
+  return (
+    record.battlesT10 > 0 ||
+    record.battlesT8 > 0 ||
+    record.battlesT6 > 0 ||
+    record.provinces > 0
+  );
+}
+
+/**
+ * When to ask about this clan's Clan Wars next, given what the realm just
+ * answered, or NULL for "do not move the due date".
+ *
+ * Null in, null out, and that is the whole of why this function exists rather
+ * than a ternary at the call site. `fetchClanGlobalMap` answers null for three
+ * different things: a clan the endpoint has nothing for, a realm whose Global
+ * Map is out (`callUnlessSourceDown` gates exactly that, since it answers
+ * `SOURCE_NOT_AVAILABLE` realm-wide), and any thrown error. Reading that as "no
+ * record" and pushing the due date out a fortnight would put a realm's ENTIRE
+ * catalogue to sleep for two weeks on one outage, and the rotation would report
+ * nothing wrong while doing it. An answer is required before the clock moves.
+ *
+ * A clan that IS on the map comes back due at once, so it keeps being read
+ * every cycle: its Elo and its provinces move between any two reads, and it is
+ * the 4.6% the call was always for.
+ */
+export function clanGlobalMapDueAt(
+  record: ClanGlobalMapRecord | null,
+  from = Date.now(),
+): Date | null {
+  if (record === null) return null;
+  return new Date(from + (isOnGlobalMap(record) ? 0 : CLAN_GLOBAL_MAP_CADENCE_MS));
+}
+
+/**
  * Whether this clan's recent-events feed is due, given when it was last pulled.
  *
  * Null means never, which is due. That is 80,414 Europe rows, nearly all of
