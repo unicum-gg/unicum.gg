@@ -34,6 +34,16 @@ export type Collision = {
   spaced?: Record<string, string[]>;
   hullPosition?: number[];
   /**
+   * Where each wheel wears its shell, for a vehicle on wheels.
+   *
+   * A `Wheel_*` part is modelled around its own axle and shared between
+   * wheels: the Executor's eight wheels wear four parts. One entry per wheel,
+   * its axle in the vehicle's own space. Absent on a tracked vehicle, and on a
+   * mirror published before wheels were placed, where the parts are left out
+   * rather than stacked on the origin.
+   */
+  wheels?: { name: string; part: string; at: number[] }[];
+  /**
    * Which piece each module draws, under the game's own name for it.
    *
    * The same map the visual model carries, published here too because the
@@ -231,6 +241,31 @@ export function shownParts(collision: Collision, shown?: string[]): string[] {
   return [...first.values()].sort();
 }
 
+/** A wheel's shell, which is only ever drawn where a wheel wears it. */
+const WHEEL = /^Wheel_/;
+
+/**
+ * Every part to draw, and where, for the ones that are not where they hang.
+ *
+ * The parts `shownParts` picks hang off their mount as modelled. A wheel's does
+ * not: it is drawn once per wheel wearing it, at that wheel's axle, whatever
+ * family rule would have kept only the first. Drawn as published, the four
+ * shells of the Executor were one disc sunk into the ground under its hull, and
+ * the two numbered `_02` were dropped as though they were an upgrade.
+ */
+export function placedParts(
+  collision: Collision,
+  shown?: string[],
+): { part: string; at: number[] | null }[] {
+  const placed: { part: string; at: number[] | null }[] = shownParts(collision, shown)
+    .filter((part) => !WHEEL.test(part))
+    .map((part) => ({ part, at: null }));
+  for (const wheel of collision.wheels ?? []) {
+    if (collision.parts[wheel.part]) placed.push({ part: wheel.part, at: wheel.at });
+  }
+  return placed;
+}
+
 export function buildPlates(
   three: typeof import("three"),
   collision: Collision,
@@ -240,7 +275,7 @@ export function buildPlates(
 ): Plates {
   const meshes: Three.Mesh[] = [];
   const hit: Three.Mesh[] = [];
-  for (const part of shownParts(collision, shown)) {
+  for (const { part, at } of placedParts(collision, shown)) {
     const mesh = collision.parts[part]!;
     const table = collision.armor?.[part] ?? {};
     const screens = new Set(collision.spaced?.[part] ?? []);
@@ -288,6 +323,7 @@ export function buildPlates(
       });
 
       const plate = new three.Mesh(geometry, material);
+      if (at) plate.position.fromArray(at);
       plate.layers.set(spaced ? LAYER.screen : LAYER.solid);
       plate.userData = {
         part,
@@ -316,6 +352,7 @@ export function buildPlates(
           }),
         );
         shape.layers.set(LAYER.shape);
+        if (at) shape.position.fromArray(at);
         parent.add(shape);
         meshes.push(shape);
       }

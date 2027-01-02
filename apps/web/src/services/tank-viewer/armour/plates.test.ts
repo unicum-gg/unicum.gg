@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { type Collision, armourRange, shownParts, withoutTracks } from "./plates";
+import { type Collision, armourRange, placedParts, shownParts, withoutTracks } from "./plates";
 
 const part = { positions: [], indices: [], groups: [] };
 const collision = (names: string[], extra: Partial<Collision> = {}): Collision => ({
@@ -50,5 +50,56 @@ describe("armourRange", () => {
 
   test("falls back to a unit span on a vehicle with no armour table", () => {
     assert.deepEqual(armourRange(collision(["Hull_1"])), [0, 1]);
+  });
+});
+
+describe("placedParts", () => {
+  // The Executor as its script declares it: eight wheels wearing four shells.
+  const executor = collision(["Chassis", "Hull", "Wheel_L_01", "Wheel_L_02", "Wheel_R_01", "Wheel_R_02"], {
+    wheels: [
+      { name: "WD_R0", part: "Wheel_R_01", at: [-1.28, 0.572, 1.65] },
+      { name: "W_R0", part: "Wheel_R_01", at: [-1.28, 0.572, 0.35] },
+      { name: "W_R1", part: "Wheel_R_02", at: [-1.28, 0.572, -1.35] },
+      { name: "WD_R1", part: "Wheel_R_02", at: [-1.28, 0.572, -2.65] },
+      { name: "WD_L0", part: "Wheel_L_01", at: [1.28, 0.572, 1.65] },
+      { name: "W_L0", part: "Wheel_L_01", at: [1.28, 0.572, 0.35] },
+      { name: "W_L1", part: "Wheel_L_02", at: [1.28, 0.572, -1.35] },
+      { name: "WD_L1", part: "Wheel_L_02", at: [1.28, 0.572, -2.65] },
+    ],
+  });
+
+  test("draws a shell once per wheel wearing it, at that wheel's axle", () => {
+    const wheels = placedParts(executor).filter((p) => p.at);
+    assert.equal(wheels.length, 8);
+    assert.deepEqual(
+      wheels.filter((p) => p.part === "Wheel_R_02").map((p) => p.at),
+      [
+        [-1.28, 0.572, -1.35],
+        [-1.28, 0.572, -2.65],
+      ],
+    );
+  });
+
+  test("keeps the numbered _02 shells, which are wheels rather than upgrades", () => {
+    const parts = new Set(placedParts(executor).map((p) => p.part));
+    assert.ok(parts.has("Wheel_L_02") && parts.has("Wheel_R_02"));
+  });
+
+  test("leaves the other parts where they hang", () => {
+    assert.deepEqual(
+      placedParts(executor).filter((p) => !p.at).map((p) => p.part),
+      ["Chassis", "Hull"],
+    );
+  });
+
+  test("draws no wheel at all rather than stacking them on the origin", () => {
+    // A mirror published before wheels were placed: every shell centred on 0.
+    const unplaced = collision(["Hull", "Wheel_L_01", "Wheel_R_01"]);
+    assert.deepEqual(placedParts(unplaced), [{ part: "Hull", at: null }]);
+  });
+
+  test("skips a wheel whose shell the mirror does not carry", () => {
+    const missing = collision(["Hull"], { wheels: [{ name: "W_L0", part: "Wheel_L_01", at: [1, 0, 0] }] });
+    assert.deepEqual(placedParts(missing), [{ part: "Hull", at: null }]);
   });
 });
