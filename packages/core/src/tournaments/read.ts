@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
+import { perRegion } from "@unicum.gg/core/db/prepared";
 import { resolveArenaRefs } from "@unicum.gg/core/wargaming/wot/maps";
 import { getClanIdByAddress } from "@unicum.gg/core/clans/address";
 import type { MapMarker, MapPoi } from "@unicum.gg/shared";
@@ -877,17 +878,25 @@ function groupPlaceReadable(row: {
  * Counted DISTINCT on the tournament rather than on the roster line: a player
  * who re-registered with a second team in one tournament has entered it once.
  */
-export async function countPlayerTournaments(
-  region: Region,
-  accountId: number,
-): Promise<number> {
+/** Prepared per region: see `db/prepared`. The profile's tab label reads it on
+ * every render, and almost no account has entered one, so it is a near-empty
+ * index probe paid by everybody. */
+const tournamentsEntered = perRegion((region) => {
   const rosters = tournamentTeamPlayersByRegion[region];
-  const [row] = await db
+  return db
     .select({
       count: sql<number>`count(DISTINCT ${rosters.tournamentId})::int`,
     })
     .from(rosters)
-    .where(eq(rosters.accountId, accountId));
+    .where(eq(rosters.accountId, sql.placeholder("accountId")))
+    .prepare(`tournaments_entered_${region}`);
+});
+
+export async function countPlayerTournaments(
+  region: Region,
+  accountId: number,
+): Promise<number> {
+  const [row] = await tournamentsEntered(region).execute({ accountId });
   return row?.count ?? 0;
 }
 

@@ -14,6 +14,12 @@ import {
 import { loadPlayerGarage } from "@unicum.gg/core/players/garage";
 import { countPlayerManeuversEditions } from "@unicum.gg/core/maneuvers/count";
 import { isBattlesHidden } from "@unicum.gg/core/battles/privacy";
+import { countEarnedAchievements } from "@unicum.gg/core/players/achievements";
+import { countPlayerTournaments } from "@unicum.gg/core/tournaments/read";
+import {
+  getAccountTwitchLogin,
+  isAccountBooster,
+} from "@unicum.gg/core/players/badges";
 import { loadPlayerTanks } from "@unicum.gg/core/players/tanks-list";
 import { TankBattleMode } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
@@ -238,12 +244,13 @@ export function criticalPathTests(): void {
     }
   });
 
-  test("Statements: the profile's three small reads are ONE query each", async () => {
+  test("Statements: the profile's small reads are ONE query each", async () => {
     assert.ok(accountId, "subject not resolved");
-    // Three reads a profile render issues, each a single indexed lookup and
-    // each now a PREPARED statement (see `db/prepared`): the stored garage, the
-    // Maneuvers edition count that decides whether the mode row carries that
-    // tab, and the battle-list privacy flag. Preparing them changes what they
+    // The small reads a profile render issues, each a single lookup and each now
+    // a PREPARED statement (see `db/prepared`): the stored garage, the Maneuvers
+    // edition count and the tournament count that decide whether those tabs
+    // exist, the battle-list privacy flag, the medal count the tab label shows,
+    // the linked Twitch channel, and the booster crest. Preparing them changes what they
     // cost, never what they answer, which was checked against the inline
     // queries they replace over five accounts on 2027-01-02.
     //
@@ -257,6 +264,19 @@ export function criticalPathTests(): void {
         () => countPlayerManeuversEditions(REGION, accountId as number),
       ],
       ["battles privacy", () => isBattlesHidden(`${REGION}-${accountId as number}`)],
+      [
+        "earned medals",
+        () => countEarnedAchievements(REGION, playerId as number),
+      ],
+      [
+        "tournaments entered",
+        () => countPlayerTournaments(REGION, accountId as number),
+      ],
+      ["twitch login", () => getAccountTwitchLogin(REGION, accountId as number)],
+      // Three tables joined, and still one statement: that is the assertion.
+      // Split in two it would be a second round trip on a crest almost nobody
+      // carries, paid by every profile render.
+      ["booster crest", () => isAccountBooster(REGION, accountId as number)],
     ];
     for (const [name, read] of reads) {
       await read(); // warm: the first call of a prepared statement builds it

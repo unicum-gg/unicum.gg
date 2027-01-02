@@ -1,5 +1,6 @@
-import { and, eq, gt, inArray, isNotNull, isNull, or } from "drizzle-orm";
+import { and, eq, gt, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
+import { prepared } from "@unicum.gg/core/db/prepared";
 import {
   account,
   discordBoosters,
@@ -188,30 +189,58 @@ export async function isAccountVerified(
  * list: it rewards a few people for something they chose to do for the
  * community, and the profile is where they will look for it.
  */
+/** Prepared once: every table in this join is global, so there is no region to
+ * key on. A three-table join paid on every profile render, for a crest almost
+ * nobody carries. */
+const boosterFor = prepared(() =>
+  db
+    .select({ id: discordBoosters.discordUserId })
+    .from(user)
+    .innerJoin(
+      account,
+      and(eq(account.userId, user.id), eq(account.providerId, "discord")),
+    )
+    .innerJoin(
+      discordBoosters,
+      eq(discordBoosters.discordUserId, account.accountId),
+    )
+    .where(eq(user.email, sql.placeholder("email")))
+    .limit(1)
+    .prepare("account_booster"),
+);
+
 export async function isAccountBooster(
   region: string,
   accountId: number,
 ): Promise<boolean> {
-  const [row] = await db
-    .select({ id: discordBoosters.discordUserId })
-    .from(user)
-    .innerJoin(account, and(eq(account.userId, user.id), eq(account.providerId, "discord")))
-    .innerJoin(discordBoosters, eq(discordBoosters.discordUserId, account.accountId))
-    .where(eq(user.email, synthEmail(region, accountId)))
-    .limit(1);
+  const [row] = await boosterFor().execute({
+    email: synthEmail(region, accountId),
+  });
   return !!row;
 }
 
 /** The Twitch login linked to a single WoT account, or null if not a streamer.
  * Used by the player detail payload to link the streamer crest to the channel. */
+/** Prepared once: `streamers` is global and carries the region as a column, so
+ * the region is a parameter rather than a key. */
+const twitchLoginFor = prepared(() =>
+  db
+    .select({ twitchLogin: streamers.twitchLogin })
+    .from(streamers)
+    .where(
+      and(
+        eq(streamers.region, sql.placeholder("region")),
+        eq(streamers.accountId, sql.placeholder("accountId")),
+      ),
+    )
+    .limit(1)
+    .prepare("account_twitch_login"),
+);
+
 export async function getAccountTwitchLogin(
   region: string,
   accountId: number,
 ): Promise<string | null> {
-  const [row] = await db
-    .select({ twitchLogin: streamers.twitchLogin })
-    .from(streamers)
-    .where(and(eq(streamers.region, region), eq(streamers.accountId, accountId)))
-    .limit(1);
+  const [row] = await twitchLoginFor().execute({ region, accountId });
   return row?.twitchLogin ?? null;
 }

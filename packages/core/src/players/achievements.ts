@@ -8,6 +8,7 @@ import {
 } from "@unicum.gg/shared";
 import { WgLanguage, type Region } from "@unicum.gg/wargaming";
 import { db } from "@unicum.gg/core/db";
+import { perRegion } from "@unicum.gg/core/db/prepared";
 import { cachedInRedis } from "@unicum.gg/core/redis";
 import { wg } from "@unicum.gg/core/wargaming/client";
 
@@ -236,18 +237,25 @@ export async function recordAchievements(
     });
 }
 
+/** Prepared per region: see `db/prepared`. The profile's tab label reads it on
+ * every render, whichever section is open. */
+const earnedCount = perRegion((region) => {
+  const table = playerAchievementsByRegion[region];
+  return db
+    .select({ earned: table.earned })
+    .from(table)
+    .where(eq(table.playerId, sql.placeholder("playerId")))
+    .limit(1)
+    .prepare(`player_achievements_earned_${region}`);
+});
+
 /** Distinct medals this player has earned, 0 when we hold no cabinet for them
  * yet. Reads the denormalised column, so it never touches the jsonb map. */
 export async function countEarnedAchievements(
   region: Region,
   playerId: number,
 ): Promise<number> {
-  const table = playerAchievementsByRegion[region];
-  const [row] = await db
-    .select({ earned: table.earned })
-    .from(table)
-    .where(eq(table.playerId, playerId))
-    .limit(1);
+  const [row] = await earnedCount(region).execute({ playerId });
   return row?.earned ?? 0;
 }
 
