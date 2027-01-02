@@ -34,5 +34,9 @@
   "empty": {
     "title": "World of Tanks-spelersstatistieken van {name} ({region})",
     "description": "World of Tanks-spelersstatistieken van {name} ({region}): WN8, WNX-beoordelingen, winstpercentage, overzicht per Tank en volledige clanhistorie."
+  },
+  "removed": {
+    "title": "{name} heeft het profiel verwijderd ({region})",
+    "description": "{name} ({region}) heeft het World of Tanks-profiel verwijderd van unicum.gg."
   }
 }

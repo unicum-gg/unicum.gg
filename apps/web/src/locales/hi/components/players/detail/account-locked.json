@@ -1,5 +1,7 @@
 {
   "title": "खाता लॉक किया गया",
   "body": "{nickname} {region} पर मौजूद है, लेकिन Wargaming ने इस खाते को लॉक कर दिया है, इसलिए इसके आँकड़े उपलब्ध नहीं हैं।",
-  "back-to-home": "मुख página पर वापस जाएं"
+  "back-to-home": "मुख página पर वापस जाएं",
+  "removed-title": "प्रोफ़ाइल हटाया गया",
+  "removed-body": "{nickname} ने {region} पर अपनी प्रोफ़ाइल unicum.gg से हटाया गया है। उनके World of Tanks खाते पर कोई प्रभाव नहीं पड़ता।"
 }

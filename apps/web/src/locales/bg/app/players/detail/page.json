@@ -34,5 +34,9 @@
   "empty": {
     "title": "Статистики за играча {name} в World of Tanks ({region})",
     "description": "Статистики за играча {name} в World of Tanks ({region}): рейтинги WN8 и WNX, процент победи, разбивка по танкове и пълна история на клановете."
+  },
+  "removed": {
+    "title": "{name} премахна профила си ({region})",
+    "description": "{name} ({region}) премахна своя профил в World of Tanks от уникум.gg."
   }
 }

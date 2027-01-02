@@ -1,5 +1,7 @@
 {
   "title": "Račun zaključan",
   "body": "{nickname} postoji na regiji {region}, ali Wargaming je zaključao ovaj račun pa njegova statistika nije dostupna.",
-  "back-to-home": "Natrag na početnu"
+  "back-to-home": "Natrag na početnu",
+  "removed-title": "Profil uklonjen",
+  "removed-body": "{nickname} uklonio/la je svoj profil s web-mjesta unicum.gg u regiji {region}. To ne utječe na račun za World of Tanks."
 }

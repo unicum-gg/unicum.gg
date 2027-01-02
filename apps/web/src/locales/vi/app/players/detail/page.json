@@ -34,5 +34,9 @@
   "empty": {
     "title": "Thống kê người chơi World of Tanks {name} ({region})",
     "description": "Thống kê người chơi World of Tanks {name} ({region}): chỉ số đánh giá WN8, WNX, tỷ lệ thắng, phân tích chi tiết từng xe tăng và lịch sử Clan đầy đủ."
+  },
+  "removed": {
+    "title": "{name} đã xóa hồ sơ của họ ({region})",
+    "description": "{name} ({region}) đã xóa hồ sơ World of Tanks của họ khỏi unicum.gg."
   }
 }

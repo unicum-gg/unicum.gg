@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name} World of Tanks oyuncu istatistikleri ({region})",
     "description": "{name} ({region}) World of Tanks oyuncu istatistikleri: WN8, WNX puanları, galibiyet oranı, tank tank ayrıntıları ve tam klan geçmişi."
+  },
+  "removed": {
+    "title": "{name} profilini kaldırdı ({region})",
+    "description": "{name} ({region}), World of Tanks profilini unicum.gg’den kaldırdı."
   }
 }

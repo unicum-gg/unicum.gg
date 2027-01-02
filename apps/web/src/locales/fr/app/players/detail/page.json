@@ -34,5 +34,9 @@
   "empty": {
     "title": "Statistiques World of Tanks du joueur {name} ({region})",
     "description": "Statistiques World of Tanks, {name} ({region}) : cotes WN8 et WNX, taux de victoires, détail char par char et historique complet des clans."
+  },
+  "removed": {
+    "title": "{name} a supprimé son profil ({region})",
+    "description": "{name} ({region}) a supprimé son profil World of Tanks de unicum.gg."
   }
 }

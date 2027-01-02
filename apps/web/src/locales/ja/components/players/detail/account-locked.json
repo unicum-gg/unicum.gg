@@ -1,5 +1,7 @@
 {
   "title": "アカウントがロックされました",
   "body": "{nickname}は{region}に存在しますが、Wargamingがこのアカウントをロックしているため、戦績は利用できません。",
-  "back-to-home": "ホームに戻る"
+  "back-to-home": "ホームに戻る",
+  "removed-title": "プロフィール削除済み",
+  "removed-body": "{nickname}は{region}でプロフィールをunicum.ggから削除しました。World of Tanksのアカウントには影響しません。"
 }

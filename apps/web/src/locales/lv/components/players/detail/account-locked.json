@@ -1,5 +1,7 @@
 {
   "title": "Konts ir bloķēts",
   "body": "{nickname} pastāv vietnē {region}, bet Wargaming ir bloķējis šo kontu, tāpēc tā statistika nav pieejama.",
-  "back-to-home": "Atgriezties sākumā"
+  "back-to-home": "Atgriezties sākumā",
+  "removed-title": "Profils noņemts",
+  "removed-body": "Profils {nickname} ir noņemts no unicum.gg reģionā {region}. {nickname} World of Tanks konts nav ietekmēts."
 }

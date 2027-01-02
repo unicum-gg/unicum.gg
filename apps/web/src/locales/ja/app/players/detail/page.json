@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name}のWorld of Tanksプレイヤー戦績（{region}地域）",
     "description": "{name}（{region}地域）のWorld of Tanksプレイヤー戦績。WN8、WNXレーティング、勝率、戦車ごとの詳細、クランの完全な履歴を表示します。"
+  },
+  "removed": {
+    "title": "{name}のプロフィールは削除済みです（{region}）",
+    "description": "{name}（{region}）のWorld of Tanksプロフィールはunicum.ggから削除済みです。"
   }
 }

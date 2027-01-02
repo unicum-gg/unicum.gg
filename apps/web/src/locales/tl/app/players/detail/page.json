@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name} World of Tanks istatistika ng manlalaro ({region})",
     "description": "World of Tanks istatistika ng manlalaro na si {name} ({region}): WN8, WNX mga rating, rate ng panalo, pagkakahati ayon sa tank at kumpletong kasaysayan ng mga clan."
+  },
+  "removed": {
+    "title": "Inalis ni {name} ang kanilang profile ({region})",
+    "description": "Inalis ni {name} ({region}) ang kanilang profile sa World of Tanks mula sa unicum.gg."
   }
 }

@@ -1,5 +1,7 @@
 {
   "title": "Naka-lock ang account",
   "body": "Umiiral si {nickname} sa {region}, pero ni-lock ng Wargaming ang account na ito kaya hindi magagamit ang istatistika nito.",
-  "back-to-home": "Bumalik sa bahay"
+  "back-to-home": "Bumalik sa bahay",
+  "removed-title": "Inalis ang profile",
+  "removed-body": "Inalis ni {nickname} ang kanilang profile mula sa unicum.gg, sa {region}. Hindi maaapektuhan ang kanilang account sa World of Tanks."
 }

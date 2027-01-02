@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name}: World of Tanks статистика играча ({region})",
     "description": "World of Tanks статистика играча {name} ({region}): WN8, WNX рејтинзи, проценат победа, raščlanjivanje за сваки тенк и потпуна историја клана."
+  },
+  "removed": {
+    "title": "Profil igrača {name} je uklonjen ({region})",
+    "description": "Igrač {name} ({region}) uklonio je svoj профил za World of Tanks sa sajta unicum.gg."
   }
 }

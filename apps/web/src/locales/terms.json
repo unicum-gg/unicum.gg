@@ -1119,7 +1119,9 @@
     "made": "أُجريت",
     "ties": "التعادلات",
     "lower": "الأدنى",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Showing": "عرض",
+    "opened": "مفتوح"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2242,7 +2244,9 @@
     "made": "зроблены",
     "ties": "нічыі",
     "lower": "ніжэй",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Showing": "Паказана",
+    "opened": "адкрыты"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3587,7 +3591,10 @@
     "ties": "равенства",
     "lower": "долен",
     "Receipt": "Квитанция",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Потвърди",
+    "Showing": "Показване",
+    "opened": "отворен"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4718,7 +4725,9 @@
     "made": "napravljeno",
     "ties": "remiji",
     "lower": "niže",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Showing": "Prikazuje",
+    "opened": "otvoreno"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -6075,7 +6084,10 @@
     "ties": "remízy",
     "lower": "nižší",
     "Receipt": "Účtenka",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Potvrdit",
+    "Showing": "Zobrazeno",
+    "opened": "otevřeno"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7438,7 +7450,10 @@
     "ties": "uafgjorte",
     "lower": "lavere",
     "Receipt": "Kvittering",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Bekræft",
+    "Showing": "Viser",
+    "opened": "åbnet"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8794,7 +8809,10 @@
     "ties": "Unentschieden",
     "lower": "untere",
     "Receipt": "Quittung",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Bestätigen",
+    "Showing": "Angezeigt",
+    "opened": "geöffnet"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -10156,7 +10174,10 @@
     "ties": "ισοπαλίες",
     "lower": "χαμηλότερο",
     "Receipt": "Απόδειξη",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Επικύρωση",
+    "Showing": "Εμφάνιση",
+    "opened": "ανοιχτά"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11499,7 +11520,10 @@
     "ties": "empates",
     "lower": "inferior",
     "Receipt": "Recibo",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Confirmar",
+    "Showing": "Mostrando",
+    "opened": "abierto"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12866,7 +12890,10 @@
     "ties": "tasapelit",
     "lower": "alempi",
     "Receipt": "Kuitti",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Vahvista",
+    "Showing": "Näytetään",
+    "opened": "avattu"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -14212,7 +14239,10 @@
     "ties": "égalités",
     "lower": "inférieur",
     "Receipt": "Réception",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Confirmer",
+    "Showing": "Affichage",
+    "opened": "ouvert"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15336,7 +15366,9 @@
     "made": "बनाए गए",
     "ties": "टाई",
     "lower": "निचला",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Showing": "दिखाया जा रहा है",
+    "opened": "खोला गया"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16696,7 +16728,10 @@
     "ties": "neriješene",
     "lower": "niže",
     "Receipt": "Potvrda",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Potvrdi",
+    "Showing": "Prikazuje se",
+    "opened": "otvoreno"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -18058,7 +18093,10 @@
     "ties": "döntetlenek",
     "lower": "alsó",
     "Receipt": "Nyugta",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Megerősít",
+    "Showing": "Megjelenítve",
+    "opened": "megnyitva"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19416,7 +19454,10 @@
     "ties": "pareggi",
     "lower": "inferiore",
     "Receipt": "Ricevuta",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Conferma",
+    "Showing": "Visualizzazione",
+    "opened": "aperto"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20781,7 +20822,10 @@
     "ties": "引き分け",
     "lower": "下位",
     "Receipt": "取得",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "確定",
+    "Showing": "表示中",
+    "opened": "開封済み"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21905,7 +21949,9 @@
     "made": "жасалған",
     "ties": "тең ойындар",
     "lower": "төменгі",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Showing": "Көрсетілуде",
+    "opened": "ашылған"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -23274,7 +23320,10 @@
     "ties": "무승부",
     "lower": "하위",
     "Receipt": "수령 확인",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "확인",
+    "Showing": "표시",
+    "opened": "열림"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24639,7 +24688,10 @@
     "ties": "lygiosios",
     "lower": "žemesnis",
     "Receipt": "Kvitas",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Patvirtinti",
+    "Showing": "Rodoma",
+    "opened": "atidaryta"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25991,7 +26043,10 @@
     "ties": "neizšķirti",
     "lower": "zemāks",
     "Receipt": "Kvīts",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Apstiprināt",
+    "Showing": "Rāda",
+    "opened": "atvērts"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -27358,7 +27413,10 @@
     "ties": "gelijkspelen",
     "lower": "lager",
     "Receipt": "Ontvangstbewijs",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Bevestigen",
+    "Showing": "Weergegeven",
+    "opened": "geopend"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28716,7 +28774,10 @@
     "ties": "uavgjorte",
     "lower": "lavere",
     "Receipt": "Kvittering",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Bekreftet",
+    "Showing": "Viser",
+    "opened": "åpnet"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -30071,7 +30132,10 @@
     "ties": "remisy",
     "lower": "niższy",
     "Receipt": "Pokwitowanie",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Potwierdź",
+    "Showing": "Wyświetlanie",
+    "opened": "otwarte"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -31419,7 +31483,10 @@
     "ties": "empates",
     "lower": "inferior",
     "Receipt": "Recibo",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Confirmar",
+    "Showing": "Exibindo",
+    "opened": "aberto"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32768,7 +32835,10 @@
     "ties": "egaluri",
     "lower": "inferior",
     "Receipt": "Chitanţă",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Confirmă",
+    "Showing": "Se afișează",
+    "opened": "deschis"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -34105,7 +34175,10 @@
     "ties": "ничьи",
     "lower": "ниже",
     "Receipt": "Квитанция",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Подтвердить",
+    "Showing": "Показано",
+    "opened": "открыто"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -35232,7 +35305,9 @@
     "made": "vytvorené",
     "ties": "remízy",
     "lower": "spodnji",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Showing": "Prikazano",
+    "opened": "odprto"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -36594,7 +36669,10 @@
     "ties": "nerešeno",
     "lower": "niže",
     "Receipt": "Račun",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Potvrdi",
+    "Showing": "Приказано",
+    "opened": "отворено"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37962,7 +38040,10 @@
     "ties": "oavgjorda",
     "lower": "lägre",
     "Receipt": "Kvitto",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Bekräfta",
+    "Showing": "Visar",
+    "opened": "öppnad"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -39325,7 +39406,10 @@
     "ties": "เสมอ",
     "lower": "ต่ำกว่า",
     "Receipt": "ใบเสร็จ",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "ยืนยัน",
+    "Showing": "กำลังแสดง",
+    "opened": "เปิดแล้ว"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -40450,7 +40534,9 @@
     "made": "ginawa",
     "ties": "tabla",
     "lower": "mas mababa",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Showing": "Ipinapakita",
+    "opened": "binuksan"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41810,7 +41896,10 @@
     "ties": "beraberlikler",
     "lower": "alt",
     "Receipt": "Makbuz",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Onaylayın",
+    "Showing": "Gösteriliyor",
+    "opened": "açıldı"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -43162,7 +43251,10 @@
     "ties": "нічиї",
     "lower": "нижня",
     "Receipt": "Квитанція",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Підтвердити",
+    "Showing": "Показано",
+    "opened": "відкрито"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -44503,7 +44595,10 @@
     "ties": "hòa",
     "lower": "thấp hơn",
     "Receipt": "Biên nhận",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "Xác nhận",
+    "Showing": "Hiển thị",
+    "opened": "đã mở"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45866,6 +45961,9 @@
     "ties": "平局",
     "lower": "较低",
     "Receipt": "收到",
-    "Stripe": "Stripe"
+    "Stripe": "Stripe",
+    "Confirm": "确认",
+    "Showing": "显示中",
+    "opened": "已打开"
   }
 }

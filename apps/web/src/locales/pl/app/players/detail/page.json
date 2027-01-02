@@ -34,5 +34,9 @@
   "empty": {
     "title": "Statystyki gracza World of Tanks: {name} ({region})",
     "description": "Statystyki gracza World of Tanks: {name} ({region}), WN8, WNX, współczynnik zwycięstw, statystyki każdego czołgu i pełna historia przynależności do klanów."
+  },
+  "removed": {
+    "title": "Profil użytkownika {name} usunięto ({region})",
+    "description": "Profil użytkownika {name} ({region}) usunięto z unicum.gg."
   }
 }

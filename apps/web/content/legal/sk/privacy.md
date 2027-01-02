@@ -1,123 +1,127 @@
 ---
-title: "Politika zasebnosti"
-description: "Kaj {name} zbira, zakaj, kdo drug to vidi in kako lahko dosežete, da to pozabimo."
+title: "Zásady ochrany osobných údajov"
+description: "Čo {name} zhromažďuje, prečo, kto ďalší to vidí a ako nás požiadať, aby sme na to zabudli."
 ---
 
-## Kdo je odgovoren
+## Kto je prevádzkovateľom
 
-Upravljavec podatkov je {publisher}, izdajatelj spletnega mesta {name}, katerega podatki so navedeni v [pravnem obvestilu]({company-page}). Vsa vprašanja o svojih podatkih pošljite na [{email}](mailto:{email}).
+Prevádzkovateľom osobných údajov je {publisher}, vydavateľ {name}, ktorého údaje nájdete v [právnom oznámení]({company-page}). Všetky otázky týkajúce sa vašich údajov smerujte na [{email}](mailto:{email}).
 
-## Podatki igre World of Tanks
+## Údaje zo hry World of Tanks
 
-Večina tega, kar prikazuje {name}, ni zbranega od vas. Gre za javne podatke, ki jih Wargaming objavlja o vsakem računu in klanu prek svojega uradnega API-ja ter jih mi beremo, shranjujemo in obdelujemo:
+Väčšinu toho, čo {name} zobrazuje, od vás nezískavame. Ide o verejné údaje, ktoré Wargaming zverejňuje o každom účte a klane prostredníctvom svojho oficiálneho rozhrania API a ktoré čítame, uchovávame a spracúvame:
 
-- vzdevek računa, klan, statistiko bitk, vozila, medalje in ocene ter ime klana, oznako, člane, opis in rezultate;
-- kako se ti podatki sčasoma spreminjajo, vključno s preteklimi vzdevki in preteklimi klani, kar spletnemu mestu omogoča prikaz napredovanja in zgodovine;
-- pri igralcih, ki povežejo kanal Twitch, ali je ta kanal trenutno v živo.
+- prezývku účtu, klan, bojové štatistiky, vozidlá, medaily a hodnotenia, ako aj názov, značku, členov, opis a výsledky klanu;
+- spôsob, akým sa tieto údaje v priebehu času menia, vrátane predchádzajúcich prezývok a klanov, vďaka čomu môže stránka zobrazovať vývoj a históriu;
+- pri hráčoch, ktorí prepoja kanál Twitch, informáciu, či je tento kanál naživo.
 
-Obdelujemo jih na podlagi svojega **zakonitega interesa** za objavljanje statistike o javni igri, in sicer istih podatkov, ki jih prikazuje tudi Wargaming. Wargamingovo lastno ravnanje z vašim računom je opisano v [njegovi politiki zasebnosti]({wargaming-policy}).
+Spracúvame ich na základe nášho **oprávneného záujmu** zverejňovať štatistiky o verejnej hre, teda tie isté údaje, ktoré zobrazuje aj samotný Wargaming. Spôsob, akým Wargaming spracúva váš účet, opisujú [jeho zásady ochrany osobných údajov]({wargaming-policy}).
 
-## Vaš račun
+Keď je účet vo Wargamingu vymazaný, vymažeme ho aj tu. Každý účet, ktorý uchovávame, priebežne kontrolujeme voči API Wargamingu a postupujeme podľa žiadostí o vymazanie, ktoré Wargaming odovzdá vývojárom svojho API. Vymazaním účtu sa odstránia jeho štatistiky, história, umiestnenia a vozidlá a účet sa odpojí od bitiek, klanov a turnajov, na ktorých sa zúčastnil, pričom ich výsledky zostanú bez jeho uvedenia. Kópie v našich zálohách zmiznú po vyradení príslušných záloh.
 
-Prijava ni obvezna in je mogoča samo prek Wargaming.net ID. Geslo vnesete na lastni strani Wargaminga in nikoli ne pride do nas. Ko se prijavite, hranimo:
+## Váš účet
 
-- ID vašega računa Wargaming, vzdevek in regijo ter žeton za dostop, ki ga vrne Wargaming, je šifriran pri shranjevanju in nam omogoča branje podatkov o vašem računu ter ukrepanje v vašem imenu samo tam, kjer to nastavite;
-- sejni piškotek z naslovom IP in brskalnikom, ki ga je odprl, da seja ostane vaša;
-- račune Twitch ali Discord, ki jih izberete za povezavo, določene z njihovim ID-jem in uporabniškim imenom, pri čemer jih lahko kadar koli prekinete povezavo v svojih nastavitvah.
+Prihlásenie je nepovinné a možné iba prostredníctvom Wargaming.net ID. Heslo zadávate na vlastnej stránke Wargamingu a nikdy sa k nám nedostane. Po prihlásení uchovávame:
 
-To obdelujemo zato, da vam **zagotovimo storitev, ki ste jo zahtevali**: račun, njegove nastavitve in povezave.
+- ID vášho účtu vo Wargamingu, prezývku a región a prístupový token, ktorý Wargaming vráti a ktorý je pri uložení zašifrovaný a umožňuje nám čítať údaje o vašom účte a konať vo vašom mene iba tam, kde ste to nastavili;
+- súbor cookie relácie s IP adresou a prehliadačom, ktorý ju otvoril, aby relácia zostala vaša;
+- účty Twitch alebo Discord, ktoré sa rozhodnete prepojiť, identifikované ich ID a používateľským menom; odpojiť ich môžete kedykoľvek v nastaveniach.
 
-## Modifikacija igre
+Tieto údaje spracúvame s cieľom **poskytnúť službu, o ktorú ste požiadali**: účet, jeho nastavenia a prepojenia.
 
-Izbirna [modifikacija igre]({mod-page}) nam pošilja podatke o tem, kar se zgodi v bitkah, ki jih igrate z nameščeno modifikacijo:
+## Herný mod
 
-- rezultate bitke, ki jih igra sama prikaže po bitki in v katerih so imenovani vsi udeleženci, zato se lahko bitka prikaže na profilih igralcev, ki modifikacije nikoli niso namestili;
-- opremo, potrošni material, granate, terenske predelave in veščine posadke, nameščene za posamezno bitko;
-- žeton, ki povezuje modifikacijo z vašim računom in je shranjen samo kot zgoščena vrednost.
+Voliteľný [herný mod]({mod-page}) nám odosiela údaje o tom, čo sa deje v bitkách, ktoré hráte s jeho nainštalovaním:
 
-V svojih nastavitvah lahko seznam svojih bitk skrijete pred vsemi razen pred sabo ter svoje konfiguracije odstranite iz tabel, v katerih so navedeni igralci. Skrite konfiguracije se še vedno anonimno upoštevajo pri podatkih za posamezno vozilo.
+- výsledky bitky, ktoré hra sama zobrazí po bitke a v ktorých sú uvedení všetci účastníci, takže bitka sa môže zobraziť na profiloch hráčov, ktorí si mod nikdy nenainštalovali;
+- vybavenie, spotrebné predmety, granáty, úpravy v teréne a schopnosti posádky nastavené pre každú bitku;
+- token prepájajúci mod s vaším účtom, uložený iba ako hash.
 
-## Kaj objavite
+V nastaveniach môžete svoj zoznam bitiek skryť pred všetkými okrem seba a odstrániť svoje zostavy z tabuliek, v ktorých sú uvedení hráči. Skryté zostavy sa do štatistík jednotlivých vozidiel naďalej započítavajú anonymne.
 
-Nekatere funkcije so namenjene objavi vaših zapisov, ki jih najprej prebere moderator:
+## Čo zverejňujete
 
-- vaše ocene in pisne recenzije vozil in zemljevidov, ki se po odobritvi prikažejo z vašim vzdevkom;
-- videoposnetki, ki jih pošljete, skupaj s podrobnostmi o bitki, ki jih navedete;
-- sporočila, poslana prek obrazca za povratne informacije, z vašim vzdevkom, ko ste prijavljeni, dostavljena v zasebni kanal Discord.
+Niektoré funkcie slúžia na zverejňovanie toho, čo napíšete, pričom váš obsah najprv prečíta moderátor:
 
-## Pomočnik AI
+- vaše hodnotenia a písomné recenzie vozidiel a máp, ktoré sa po schválení zobrazia s vašou prezývkou;
+- videá, ktoré odošlete, spolu s podrobnosťami o bitke, ktoré uvediete;
+- správy odoslané prostredníctvom formulára spätnej väzby, s vašou prezývkou, keď ste prihlásení, doručené do súkromného kanála Discord.
 
-[Pomočnik]({chat-page}) je na voljo prijavljenim računom. Ko ga uporabljate, hranimo:
+## Asistent s umelou inteligenciou
 
-- vaše pogovore: vaša vprašanja, odgovore in podatke spletnega mesta, ki jih je prebral posamezen odgovor, da se lahko k njim vrnete. Pogovor lahko kadar koli izbrišete, s čimer izbrišete njegovo besedilo;
-- evidenco uporabe za vsak odgovor: kdaj je bil podan, model, število žetonov in strošek. Ne vsebuje nobenega besedila in na njeni podlagi se obračunavata vaš mesečni limit in dobroimetje, zato ostane tudi po izbrisu pogovora;
-- dobroimetje za klepet, ki ga prejmete s plačili za podporo in paketi uporabe, ter njegov preostanek.
+[Asistent]({chat-page}) je dostupný pre prihlásené účty. Keď ho používate, uchovávame:
 
-Pomočnik pod našimi imeni ponuja tri modele: **Scout**, ki je brezplačen za vsak prijavljen račun, ter **Gunner** in **Commander** za podpornike. Vsako ime predstavlja model, ki ga je izdelalo drugo podjetje; to podjetje je navedeno v informacijskem gumbu ob vnosnem polju pomočnika, ime pa se lahko spremeni, ko je na voljo boljši model.
+- vaše konverzácie: vaše otázky, odpovede a informáciu o tom, ktoré údaje stránky si každá odpoveď prečítala, aby ste sa k nim mohli vrátiť. Konverzáciu môžete kedykoľvek vymazať, čím sa vymaže jej text;
+- záznam používania pre každú odpoveď: kedy bola poskytnutá, použitý model, počet tokenov a náklady. Neobsahuje žiadny text a práve z neho sa odpočítava váš mesačný limit a kredit, preto zostáva aj po vymazaní konverzácie;
+- váš kredit na chat, pridelený na základe vašich podporných platieb a balíkov používania, a jeho zostávajúcu hodnotu.
 
-Za pripravo odgovora se vaše vprašanje in dosedanji pogovor pošljeta podjetju **CheaperInference**, ki ju posreduje podjetju, ki upravlja model za izbranim imenom, skupaj z vašim vzdevkom Wargaming in strežnikom, da je mogoče odgovoriti na vprašanje o »moji statistiki«, ter psevdonimiziranim identifikatorjem, ki ni ID vašega računa. Do modelov Gunner in Commander ter do modela, ki ga Scout uporablja privzeto, dostopamo samo prek poti, ki ne ohranijo ne vprašanja ne odgovora in na njiju ne izvajajo učenja. Ko ta model ni na voljo, lahko Scout odgovori z drugim brezplačnim modelom, katerega ponudnik zahteve hrani: z anonimnim modelom, ki ga ponudnik preizkuša, ali z modelom podjetja NVIDIA, ki jih beleži za izboljšanje svojih izdelkov. Pomočnik to pove na strani, dokler eden od njiju pripravlja odgovor. V pomočnika ne pišite ničesar osebnega.
+Asistent ponúka tri modely pod našimi vlastnými názvami: **Scout**, bezplatný pre každý prihlásený účet, a **Gunner** a **Commander** pre podporovateľov. Každý názov označuje model vytvorený inou spoločnosťou, ktorej názov uvádza informačné tlačidlo vedľa vstupu asistenta, a ktorý sa môže zmeniť, keď bude dostupný lepší model.
 
-Gunner in Commander lahko tudi **iščeta po spletu**, kadar vprašanje zahteva več, kot vsebuje spletno mesto (opombe ob popravkih, objave, dogodki). Iskanje izvaja podjetje, ki stoji za modelom, ta pa v svoj iskalnik pošlje iskalne izraze, ki jih napiše model, ne vašega pogovora, ter prebere najdene strani; strani, na katere se je oprl, so povezane pod odgovorom.
+Na zodpovedanie otázky sa vaša otázka a doterajšia konverzácia odošlú spoločnosti **CheaperInference**, ktorá ich spolu s vašou prezývkou vo Wargamingu a serverom, aby bolo možné odpovedať na otázku o „mojich štatistikách“, a s pseudonymným identifikátorom, ktorý nie je ID vášho účtu, prepošle spoločnosti prevádzkujúcej model za vami zvoleným názvom. K modelom Gunner a Commander a k modelu, ktorý Scout používa predvolene, sa pristupuje iba prostredníctvom trás, ktoré neuchovávajú otázku ani odpoveď a nepoužívajú ich na trénovanie. Keď tento model nie je dostupný, Scout môže namiesto neho odpovedať iným bezplatným modelom, ktorého poskytovateľ požiadavky uchováva: anonymným modelom, ktorý poskytovateľ testuje, alebo modelom spoločnosti NVIDIA, ktorá požiadavky zaznamenáva na zlepšovanie svojich produktov. Asistent to počas odpovedania jedného z nich uvedie na stránke. Do asistenta nepíšte nič osobné.
 
-**Pogovore beremo.** Vsako vprašanje in njegov odgovor skupaj z vašim vzdevkom in strežnikom, modelom, podatki, ki jih je prebral, ter stroškom objavimo v zasebnem kanalu Discord, ki ga lahko vidijo samo osebe, ki upravljajo spletno mesto. Tako ugotovimo, pri čem se pomočnik moti, in ga izboljšujemo.
+Gunner a Commander môžu tiež **vyhľadávať na webe**, keď otázka vyžaduje viac než údaje, ktoré obsahuje stránka (poznámky k aktualizáciám, oznámenia, udalosti). Vyhľadávanie spúšťa spoločnosť stojaca za modelom. Tá odošle do svojho vyhľadávača vyhľadávacie výrazy vytvorené modelom, nie vašu konverzáciu, a prečíta nájdené stránky. Stránky, o ktoré sa odpoveď opierala, sú pod ňou prepojené.
 
-To obdelujemo zato, da vam **zagotovimo storitev, ki ste jo zahtevali**, in da jo izboljšujemo na podlagi svojega **zakonitega interesa** za pomočnika, ki pravilno odgovarja.
+**Konverzácie čítame.** Každá otázka a jej odpoveď spolu s vašou prezývkou a serverom, modelom, údajmi, ktoré prečítal, a nákladmi sa uverejní v súkromnom kanáli Discord, ktorý môžu vidieť iba ľudia prevádzkujúci stránku. Tak zisťujeme, v čom sa asistent mýli, a zlepšujeme ho.
 
-**Če želite, da vaša vprašanja ostanejo zasebna,** namesto tega uporabite naš [strežnik MCP]({mcp-page}): povežite ga s svojim pomočnikom AI (Claude, ChatGPT ali katerim koli odjemalcem MCP), ta pa bo odgovarjal na podlagi istih podatkov. Vaši pogovori bodo nato ostali pri tem pomočniku. Nikoli ne bodo šli prek našega pomočnika in jih niti ne shranjujemo niti ne beremo: vidimo samo zahteve za podatke, ki jih pošlje, tako kot pri kateri koli drugi uporabi našega javnega API-ja.
+Tieto údaje spracúvame s cieľom **poskytnúť službu, o ktorú ste požiadali**, a zlepšovať ju na základe nášho **oprávneného záujmu** na asistentovi, ktorý odpovedá správne.
 
-## Plačila podpornikov
+**Ak chcete, aby vaše otázky zostali súkromné,** použite namiesto toho náš [MCP server]({mcp-page}): pripojte ho k vlastnému asistentovi s umelou inteligenciou (Claude, ChatGPT alebo akémukoľvek klientovi MCP) a bude odpovedať z rovnakých údajov. Vaše konverzácie potom zostanú v tomto asistentovi. Nikdy neprechádzajú cez nášho asistenta a my ich ani neuchovávame, ani nečítame. Vidíme iba požiadavky na údaje, ktoré odosiela, rovnako ako pri akomkoľvek inom používaní nášho verejného API.
 
-Plačila na [strani za podporo]({support-page}) v celoti obdeluje Stripe. Podatke o kartici vnesete na strani Stripe in nikoli ne pridejo do nas. Oglejte si [politiko zasebnosti družbe Stripe]({stripe-policy}).
+## Platby podporovateľov
 
-Hranimo identifikator vaše stranke Stripe, znesek, valuto, datum in stanje vsakega plačila ter podatek, ali je mesečna podpora aktivna, da se vaša značka podpornika in vloga v Discordu ustrezno posodabljata. Računovodske evidence se hranijo toliko časa, kot zahteva francoska zakonodaja.
+Platby na [stránke podpory]({support-page}) spracúva výlučne Stripe. Údaje o karte zadávate na stránke Stripe a nikdy sa k nám nedostanú. Pozrite si [zásady ochrany osobných údajov Stripe]({stripe-policy}).
 
-Podporniki so na javni lestvici podpornikov prikazani s svojim vzdevkom in skupnim zneskom. V svojih nastavitvah lahko izberete, da ste na njej skriti.
+Uchovávame identifikátor vášho zákazníka v Stripe, sumu, menu, dátum a stav každej platby a informáciu, či je aktívny mesačný príspevok, aby sa podľa toho riadil váš odznak podporovateľa a rola v Discorde. Účtovné záznamy uchovávame počas obdobia, ktoré vyžaduje francúzske právo.
 
-## Piškotki in lokalna shramba
+Podporovatelia sa na verejnej nástenke podporovateľov zobrazujú s prezývkou a celkovou sumou. V nastaveniach môžete zvoliť, aby ste na nej boli skrytí.
 
-{name} v vašem brskalniku shranjuje nekaj podatkov:
+## Súbory cookie a lokálne úložisko
 
-- **Nujno:** sejni piškotek in kratkotrajne piškotke, ki ščitijo prijavo in povezave z računi, brez katerih ti funkciji ne moreta delovati.
-- **Nastavitve:** vašo regijo, jezik, metriko ocenjevanja, možnosti prikaza in nedavna iskanja, da se spletno mesto odpre tako, kot ste ga zapustili.
-- **Merjenje obiskanosti:** Umami, ki šteje obiske brez piškotkov in brez vaše identifikacije.
-- **Analitika:** Google Analytics 4, ki nastavi piškotke in se **naloži samo, če ga sprejmete** v pasici o piškotkih.
+{name} ukladá vo vašom prehliadači niekoľko údajov:
 
-Svojo izbiro lahko kadar koli spremenite z možnostjo »Upravljanje piškotkov« na dnu vsake strani.
+- **Nevyhnutné:** súbor cookie relácie a krátkodobé súbory cookie, ktoré chránia prihlásenie a prepojenia účtov a bez ktorých tieto funkcie nemôžu fungovať.
+- **Predvoľby:** váš región, jazyk, metrika hodnotenia, nastavenia zobrazenia a posledné vyhľadávania, aby sa stránka otvorila tak, ako ste ju opustili.
+- **Meranie návštevnosti:** Umami, ktoré počíta návštevy bez akéhokoľvek súboru cookie a bez vašej identifikácie.
+- **Analytika:** Google Analytics 4, ktorý nastavuje súbory cookie a **načíta sa iba vtedy, ak s tým súhlasíte** v banneri so súbormi cookie.
 
-## Kdo še ravna s podatki
+Svoj výber môžete kedykoľvek zmeniť prostredníctvom možnosti „Spravovať súbory cookie“ v dolnej časti každej stránky.
 
-Vaših podatkov ne prodajamo in ni oglasov. Ti ponudniki del podatkov obdelujejo za nas, vsak v skladu s svojo politiko:
+## Kto ďalší ich spracúva
 
-- **netcup** (Nemčija): gostovanje spletnega mesta, podatkovne zbirke in API-ja.
-- **Cloudflare**: dostava in zaščita spletnega mesta, ki vidi vsako zahtevo. [Politika]({cloudflare-policy})
-- **Wargaming**: prijava in podatki igre. [Politika]({wargaming-policy})
-- **Stripe**: plačila. [Politika]({stripe-policy})
-- **CheaperInference**: odgovori pomočnika AI, posredovani podjetju, ki upravlja izbrani model. [Politika]({cheaperinference-policy})
-- **Discord**: moderiranje recenzij in videoposnetkov, povratne informacije, vloga podpornika in zasebni dnevnik pogovorov s pomočnikom. [Politika]({discord-policy})
-- **Twitch**: stanje v živo povezanih kanalov. [Politika]({twitch-policy})
-- **Umami** (gostovanje v EU): merjenje obiskanosti. [Politika]({umami-policy})
-- **Google**: Google Analytics 4, samo z vašim soglasjem. [Politika]({google-policy})
+Vaše údaje nepredávame a na stránke nie sú žiadne reklamy. Časť údajov pre nás spracúvajú títo poskytovatelia, pričom každý z nich sa riadi vlastnými zásadami:
 
-Nekateri od teh ponudnikov imajo sedež v Združenih državah Amerike. Prenosi tja temeljijo na zaščitnih ukrepih, ki jih zagotavlja GDPR, kot sta okvir EU-ZDA za varstvo podatkov ali standardna pogodbena določila Evropske komisije.
+- **netcup** (Nemecko): hosting stránky, databázy a API.
+- **Cloudflare**: doručovanie a ochrana stránky, ktoré zahŕňajú spracovanie každej požiadavky. [Zásady]({cloudflare-policy})
+- **Wargaming**: prihlásenie a údaje o hre. [Zásady]({wargaming-policy})
+- **Stripe**: platby. [Zásady]({stripe-policy})
+- **CheaperInference**: odpovede asistenta s umelou inteligenciou, smerované spoločnosti prevádzkujúcej zvolený model. [Zásady]({cheaperinference-policy})
+- **Discord**: moderovanie recenzií a videí, spätná väzba, rola podporovateľa a súkromný záznam konverzácií s asistentom. [Zásady]({discord-policy})
+- **Twitch**: stav prepojených kanálov naživo. [Zásady]({twitch-policy})
+- **Umami** (hostované v EÚ): meranie návštevnosti. [Zásady]({umami-policy})
+- **Google**: Google Analytics 4, iba s vaším súhlasom. [Zásady]({google-policy})
 
-## Kako dolgo jih hranimo
+Niektorí z týchto poskytovateľov sídlia v Spojených štátoch. Prenosy tam sa opierajú o záruky, ktoré poskytuje GDPR, napríklad rámec EÚ a USA na ochranu osobných údajov alebo štandardné zmluvné doložky Európskej komisie.
 
-- **Podatki igre World of Tanks:** kot del zgodovine statistike toliko časa, kolikor jih spletno mesto objavlja.
-- **Račun in povezave:** dokler od nas ne zahtevate izbrisa računa.
-- **Seje:** dokler se ne odjavite ali seja ne poteče.
-- **Evidence plačil:** toliko časa, kot zahteva francoska računovodska zakonodaja.
-- **Ocene, recenzije in videoposnetki:** dokler so objavljeni ali dokler jih ne umaknete.
-- **Pogovori s pomočnikom:** dokler jih ne izbrišete ali izbrišete računa. Njihove kopije v našem zasebnem kanalu Discord se na zahtevo izbrišejo. **Evidence uporabe in dobroimetje:** dokler vaš račun obstaja.
-- **Dnevniški zapisi strežnika:** največ nekaj dni.
+## Ako dlho ich uchovávame
 
-## Vaše pravice
+- **Údaje zo hry World of Tanks:** ako súčasť histórie štatistík tak dlho, ako ich stránka zverejňuje, a až do vymazania účtu vo Wargamingu.
+- **Účet a prepojenia:** až do chvíle, keď nás požiadate o vymazanie účtu.
+- **Relácie:** kým sa neodhlásite alebo kým relácia nevyprší.
+- **Záznamy o platbách:** počas obdobia, ktoré vyžaduje francúzske účtovné právo.
+- **Hodnotenia, recenzie a videá:** tak dlho, ako sú zverejnené, alebo kým ich nestiahnete.
+- **Konverzácie s asistentom:** kým ich nevymažete vy alebo váš účet. Ich kópie v našom súkromnom kanáli Discord sa na požiadanie vymažú. **Záznamy používania a kredit:** počas existencie vášho účtu.
+- **Protokoly servera:** najviac niekoľko dní.
 
-V skladu z GDPR lahko zahtevate dostop do podatkov, ki jih hranimo o vas, njihov popravek, izbris, omejitev ali ugovor zoper njihovo obdelavo ter prejem podatkov v prenosljivi obliki. Kadar obdelava temelji na vašem soglasju, ga lahko kadar koli prekličete.
+## Vaše práva
 
-Pišite na [{email}](mailto:{email}) z naslova, na katerega vam lahko odgovorimo, in navedite, na kateri račun se zahteva nanaša. Odgovorimo v enem mesecu.
+Podľa GDPR môžete požiadať o prístup k údajom, ktoré o vás uchovávame, o ich opravu, vymazanie, obmedzenie alebo namietať proti ich spracúvaniu a môžete požiadať o ich prijatie v prenosnom formáte. Ak je spracúvanie založené na vašom súhlase, môžete ho kedykoľvek odvolať.
 
-Veseli bomo, če bomo katero koli vprašanje o vaših podatkih rešili neposredno. Prav tako imate pravico, da se obrnete na francoski organ za varstvo podatkov, [CNIL]({cnil}).
+Ak chcete odstrániť svoj profil zo stránky {name}, nemusíte nám písať: po prihlásení otvorte Nastavenia, potom Súkromie a odstráňte ho sami. Vymaže sa okamžite, váš účet vo World of Tanks tým nebude ovplyvnený a kedykoľvek ho môžete znova zobraziť, pričom jeho história sa začne odznova.
 
-## Spremembe
+Napíšte na [{email}](mailto:{email}) z adresy, na ktorú vám môžeme odpovedať, a uveďte, ktorého účtu sa to týka. Odpovieme do jedného mesiaca.
 
-Ta politika se spremeni, ko se spremeni spletno mesto. Datum na vrhu strani pove, kdaj je bila nazadnje spremenjena.
+Radi s vami vyriešime akúkoľvek otázku týkajúcu sa vašich údajov priamo. Máte tiež právo obrátiť sa na francúzsky orgán na ochranu osobných údajov, [CNIL]({cnil}).
+
+## Zmeny
+
+Tieto zásady sa menia spolu so stránkou. Dátum v hornej časti stránky uvádza, kedy sa naposledy zmenili.

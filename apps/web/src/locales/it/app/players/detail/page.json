@@ -34,5 +34,9 @@
   "empty": {
     "title": "Statistiche di {name} su World of Tanks ({region})",
     "description": "Statistiche World of Tanks di {name} ({region}): valutazioni WN8 e WNX, percentuale di vittorie, analisi carro per carro e cronologia completa delle affiliazioni ai clan."
+  },
+  "removed": {
+    "title": "{name} ha rimosso il proprio profilo ({region})",
+    "description": "{name} ({region}) ha rimosso il proprio profilo di World of Tanks da unicum.gg."
   }
 }

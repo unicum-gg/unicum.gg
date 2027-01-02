@@ -1,5 +1,7 @@
 {
   "title": "Hesap kilitlendi",
   "body": "{nickname}, {region} üzerinde mevcut ancak Wargaming bu hesabı kilitlediği için istatistikleri mevcut değil.",
-  "back-to-home": "Ana sayfaya dön"
+  "back-to-home": "Ana sayfaya dön",
+  "removed-title": "Profil kaldırıldı",
+  "removed-body": "{nickname}, unicum.gg’de {region} bölgesindeki profilini kaldırdı. World of Tanks hesabı etkilenmedi."
 }

@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name}的 World of Tanks 玩家数据（{region}）",
     "description": "{name}（{region}）的 World of Tanks 玩家数据：WN8、WNX 评分、胜率、逐坦克分析和完整军团历史。"
+  },
+  "removed": {
+    "title": "{name}已移除其个人资料（{region}）",
+    "description": "{name}（{region}）已从unicum.gg移除其World of Tanks个人资料。"
   }
 }

@@ -34,5 +34,9 @@
   "empty": {
     "title": "Statistiky hráče World of Tanks: {name} ({region})",
     "description": "Statistiky hráče World of Tanks: {name} ({region}), hodnocení WN8 a WNX, míra vítězství, podrobný přehled jednotlivých vozidel a kompletní historie členství v klanech."
+  },
+  "removed": {
+    "title": "{name} odstranil(a) svůj profil ({region})",
+    "description": "{name} ({region}) odstranil(a) svůj profil World of Tanks z webu unicum.gg."
   }
 }

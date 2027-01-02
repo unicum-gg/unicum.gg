@@ -1,5 +1,7 @@
 {
   "title": "Konto låst",
   "body": "{nickname} finns på {region}, men Wargaming har låst det här kontot, så kontots statistik är inte tillgänglig.",
-  "back-to-home": "Tillbaka till hem"
+  "back-to-home": "Tillbaka till hem",
+  "removed-title": "Profil borttagen",
+  "removed-body": "{nickname} har tagit bort sin profil från unicum.gg i {region}. World of Tanks-kontot påverkas inte."
 }

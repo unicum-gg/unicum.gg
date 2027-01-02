@@ -34,5 +34,9 @@
   "empty": {
     "title": "Στατιστικά παίκτη World of Tanks για {name} ({region})",
     "description": "Στατιστικά παίκτη World of Tanks για {name} ({region}): WN8, βαθμολογίες WNX, ποσοστό νικών, ανάλυση ανά άρμα και πλήρες ιστορικό κλαν."
+  },
+  "removed": {
+    "title": "Το προφίλ του {name} αφαιρέθηκε ({region})",
+    "description": "Το προφίλ του {name} ({region}) αφαιρέθηκε από το unicum.gg."
   }
 }

@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name} के World of Tanks खिलाड़ी आँकड़े ({region})",
     "description": "{name} ({region}) के World of Tanks खिलाड़ी आँकड़े: WN8, WNX रेटिंग, जीत दर, टैंक-दर-टैंक विवरण और पूर्ण क्लान इतिहास।"
+  },
+  "removed": {
+    "title": "{name} की प्रोफ़ाइल हटाया गया है ({region})",
+    "description": "{name} ({region}) ने अपनी World of Tanks प्रोफ़ाइल unicum.gg से हटाया गया है।"
   }
 }

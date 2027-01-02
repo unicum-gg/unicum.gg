@@ -1,5 +1,7 @@
 {
   "title": "Paskyra užblokuota",
   "body": "{nickname} egzistuoja regione {region}, bet Wargaming užrakino šią paskyrą, todėl jos statistika neprieinama.",
-  "back-to-home": "Atgal į namus"
+  "back-to-home": "Atgal į namus",
+  "removed-title": "Profilis pašalintas",
+  "removed-body": "{nickname} pašalino savo profilį iš unicum.gg, {region} regione. Jo World of Tanks paskyrai tai neturi įtakos."
 }

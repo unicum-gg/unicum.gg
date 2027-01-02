@@ -1,5 +1,7 @@
 {
   "title": "Tili lukittu",
   "body": "Nimimerkki {nickname} on olemassa alueella {region}, mutta Wargaming on lukinnut tämän tilin, joten sen tilastot eivät ole saatavilla.",
-  "back-to-home": "Takaisin kotiin"
+  "back-to-home": "Takaisin kotiin",
+  "removed-title": "Profiili poistettu",
+  "removed-body": "{nickname} on poistanut profiilinsa unicum.gg:stä alueella {region}. Tämä ei vaikuta hänen World of Tanks -tiliinsä."
 }

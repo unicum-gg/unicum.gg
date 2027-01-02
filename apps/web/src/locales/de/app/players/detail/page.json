@@ -34,5 +34,9 @@
   "empty": {
     "title": "World of Tanks-Spielerstatistiken von {name} ({region})",
     "description": "World of Tanks-Spielerstatistiken für {name} ({region}): WN8- und WNX-Wertungen, Siegrate, Aufschlüsselung nach Panzern und vollständige Clanhistorie."
+  },
+  "removed": {
+    "title": "{name} hat das eigene Profil entfernt ({region})",
+    "description": "{name} ({region}) hat das eigene World of Tanks-Profil von unicum.gg entfernt."
   }
 }

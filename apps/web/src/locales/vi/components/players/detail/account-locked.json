@@ -1,5 +1,7 @@
 {
   "title": "Tài khoản đã bị khóa",
   "body": "{nickname} tồn tại trên {region}, nhưng Wargaming đã khóa tài khoản này nên không có thống kê.",
-  "back-to-home": "Quay về trang chủ"
+  "back-to-home": "Quay về trang chủ",
+  "removed-title": "Hồ sơ đã bị xóa",
+  "removed-body": "{nickname} đã xóa hồ sơ của họ khỏi unicum.gg, tại {region}. Tài khoản World of Tanks của họ không bị ảnh hưởng."
 }

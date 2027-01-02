@@ -34,5 +34,9 @@
   "empty": {
     "title": "Статыстыка гульца World of Tanks {name} ({region})",
     "description": "Статыстыка гульца World of Tanks {name} ({region}): рэйтынгі WN8 і WNX, працэнт перамог, разбор па танках і поўная гісторыя кланаў."
+  },
+  "removed": {
+    "title": "{name}: профіль выдалены ({region})",
+    "description": "Профіль {name} ({region}) выдалены з World of Tanks на unicum.gg."
   }
 }

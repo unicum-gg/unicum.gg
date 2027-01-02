@@ -1,5 +1,7 @@
 {
   "title": "Konto gesperrt",
   "body": "{nickname} ist auf {region} registriert, aber Wargaming hat dieses Konto gesperrt, weshalb die Statistiken nicht verfügbar sind.",
-  "back-to-home": "Zurück zur Startseite"
+  "back-to-home": "Zurück zur Startseite",
+  "removed-title": "Profil entfernt",
+  "removed-body": "{nickname} hat das Profil auf unicum.gg für {region} entfernt. Das World of Tanks-Konto ist nicht betroffen."
 }

@@ -1,5 +1,7 @@
 {
   "title": "账户已锁定",
   "body": "{nickname}存在于{region}，但 Wargaming 已锁定此账号，因此其数据不可用。",
-  "back-to-home": "返回首页"
+  "back-to-home": "返回首页",
+  "removed-title": "个人资料已移除",
+  "removed-body": "{nickname}已从unicum.gg移除其在{region}地区的个人资料，其World of Tanks账号不受影响。"
 }

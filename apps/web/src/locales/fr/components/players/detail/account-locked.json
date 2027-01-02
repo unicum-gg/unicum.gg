@@ -1,5 +1,7 @@
 {
   "title": "Compte verrouillé",
   "body": "Le compte de {nickname} existe sur {region}, mais Wargaming l’a verrouillé. Ses statistiques ne sont donc pas disponibles.",
-  "back-to-home": "Retour à l’accueil"
+  "back-to-home": "Retour à l’accueil",
+  "removed-title": "Profil supprimé",
+  "removed-body": "{nickname} a supprimé son profil de unicum.gg pour {region}. Son compte World of Tanks n’est pas affecté."
 }

@@ -34,5 +34,9 @@
   "empty": {
     "title": "Statisticile jucătorului World of Tanks {name} ({region})",
     "description": "Statisticile jucătorului World of Tanks {name} ({region}): ratinguri WN8 și WNX, rată de victorii, analiză tanc cu tanc și istoricul complet al clanurilor."
+  },
+  "removed": {
+    "title": "Profilul lui {name} a fost eliminat ({region})",
+    "description": "{name} ({region}) și-a eliminat profilul World of Tanks de pe unicum.gg."
   }
 }

@@ -34,5 +34,9 @@
   "empty": {
     "title": "إحصائيات لاعب World of Tanks {name} ({region})",
     "description": "إحصائيات لاعب World of Tanks {name} ({region}): تقييمات WN8 وWNX، ونسبة الفوز، وتفصيل لكل دبابة، وتاريخ العشائر الكامل."
+  },
+  "removed": {
+    "title": "تمت إزالة الملف الشخصي الخاص بـ {name} ({region})",
+    "description": "تمت إزالة الملف الشخصي الخاص بـ {name} ({region}) من unicum.gg."
   }
 }

@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name} World of Tanks 플레이어 통계 ({region})",
     "description": "{name} ({region}) World of Tanks 플레이어 통계: WN8, WNX 평점, 승률, 전차별 분류 및 전체 클랜 기록입니다."
+  },
+  "removed": {
+    "title": "{name}님이 프로필을 삭제했습니다({region})",
+    "description": "{name}님이 ({region}) World of Tanks 프로필을 unicum.gg에서 삭제했습니다."
   }
 }

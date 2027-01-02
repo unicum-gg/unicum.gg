@@ -1,5 +1,7 @@
 {
   "title": "Account bloccato",
   "body": "{nickname} è presente su {region}, ma Wargaming ha bloccato questo account, quindi le sue statistiche non sono disponibili.",
-  "back-to-home": "Torna alla home"
+  "back-to-home": "Torna alla home",
+  "removed-title": "Profilo rimosso",
+  "removed-body": "{nickname} ha rimosso il proprio profilo da unicum.gg, nella regione {region}. Il suo account di World of Tanks non subisce modifiche."
 }

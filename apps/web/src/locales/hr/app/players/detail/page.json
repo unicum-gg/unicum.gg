@@ -34,5 +34,9 @@
   "empty": {
     "title": "Statistika igrača {name} igre World of Tanks ({region})",
     "description": "Statistika igrača {name} igre World of Tanks na regiji {region}: ocjene WN8 i WNX, postotak pobjeda, pregled po tenku i potpuna povijest klana."
+  },
+  "removed": {
+    "title": "{name} uklonio/la je svoj profil ({region})",
+    "description": "{name} ({region}) uklonio/la je svoj World of Tanks profil s web-mjesta unicum.gg."
   }
 }

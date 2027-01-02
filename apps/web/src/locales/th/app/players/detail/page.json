@@ -34,5 +34,9 @@
   "empty": {
     "title": "สถิติผู้เล่น World of Tanks ของ {name} ({region})",
     "description": "สถิติผู้เล่น World of Tanks ของ {name} ({region}): คะแนนประเมิน WN8 และ WNX, อัตราชนะ, รายละเอียดแยกย่อยทีละรถถัง และประวัติแคลนฉบับเต็ม"
+  },
+  "removed": {
+    "title": "โปรไฟล์ของ {name} ถูกนำออกแล้ว ({region})",
+    "description": "โปรไฟล์ World of Tanks ของ {name} ({region}) ถูกนำออกจาก unicum.gg แล้ว"
   }
 }

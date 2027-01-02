@@ -1,5 +1,7 @@
 {
   "title": "Konto zablokowane",
   "body": "Konto gracza {nickname} istnieje w regionie {region}, ale zostało zablokowane przez Wargaming, więc jego statystyki są niedostępne.",
-  "back-to-home": "Powrót do domu"
+  "back-to-home": "Powrót do domu",
+  "removed-title": "Profil usunięto",
+  "removed-body": "Profil użytkownika {nickname} usunięto z unicum.gg w regionie {region}. Nie ma to wpływu na jego konto w World of Tanks."
 }

@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name} World of Tanks spēlētāja statistika ({region})",
     "description": "{name} ({region}) World of Tanks spēlētāja statistika: WN8, WNX vērtējumi, uzvaru procents, sadalījums pa tankiem un pilna klana vēsture."
+  },
+  "removed": {
+    "title": "Profils {name} ir noņemts ({region})",
+    "description": "Profils {name} ({region}) ir noņemts no World of Tanks vietnē unicum.gg."
   }
 }

@@ -34,5 +34,9 @@
   "empty": {
     "title": "World of Tanks-játékosstatisztikák: {name} ({region})",
     "description": "{name} ({region}) World of Tanks-játékosstatisztikái: WN8- és WNX-értékelések, győzelmi arány, tankonkénti bontás és teljes klántörténet."
+  },
+  "removed": {
+    "title": "{name} profilja eltávolítva ({region})",
+    "description": "{name} ({region}) World of Tanks-profilja eltávolítva az unicum.gg-ről."
   }
 }

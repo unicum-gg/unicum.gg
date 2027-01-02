@@ -34,5 +34,9 @@
   "empty": {
     "title": "Estadísticas del jugador de World of Tanks: {name} ({region})",
     "description": "Estadísticas del jugador de World of Tanks {name} ({region}): puntuaciones WN8 y WNX, porcentaje de victorias, desglose por tanque e historial completo de clanes."
+  },
+  "removed": {
+    "title": "{name} ha eliminado su perfil ({region})",
+    "description": "{name} ({region}) ha eliminado su perfil de World of Tanks de unicum.gg."
   }
 }

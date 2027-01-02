@@ -1,5 +1,7 @@
 {
   "title": "บัญชีถูกล็อค",
   "body": "มี {nickname} อยู่ใน {region} แต่ Wargaming ล็อกบัญชีนี้ไว้ จึงไม่มีสถิติพร้อมใช้งาน",
-  "back-to-home": "กลับไปที่หน้าแรก"
+  "back-to-home": "กลับไปที่หน้าแรก",
+  "removed-title": "โปรไฟล์ถูกนำออกแล้ว",
+  "removed-body": "{nickname} ได้นำโปรไฟล์ออกจาก unicum.gg ใน{region} แล้ว บัญชี World of Tanks ของพวกเขาไม่ได้รับผลกระทบ"
 }

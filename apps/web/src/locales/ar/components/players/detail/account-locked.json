@@ -1,5 +1,7 @@
 {
   "title": "تم قفل الحساب",
   "body": "يوجد {nickname} في {region}، لكن Wargaming قفل هذا الحساب، لذلك لا تتوفر إحصائياته.",
-  "back-to-home": "العودة إلى الصفحة الرئيسية"
+  "back-to-home": "العودة إلى الصفحة الرئيسية",
+  "removed-title": "تمت إزالة الملف الشخصي",
+  "removed-body": "تمت إزالة الملف الشخصي الخاص بـ {nickname} من unicum.gg في {region}. لم يتأثر حساب World of Tanks الخاص بـ {nickname}."
 }

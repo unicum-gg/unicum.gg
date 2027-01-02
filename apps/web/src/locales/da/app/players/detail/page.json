@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name} World of Tanks-spillerstatistik ({region})",
     "description": "{name} ({region}) World of Tanks-spillerstatistik: WN8-, WNX-vurderinger, sejrsrate, kampvognsvis opdeling og fuld klanhistorik."
+  },
+  "removed": {
+    "title": "{name} har fjernet sin profil ({region})",
+    "description": "{name} ({region}) har fjernet sin World of Tanks-profil fra unicum.gg."
   }
 }
