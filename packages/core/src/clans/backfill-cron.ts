@@ -5,12 +5,14 @@ import {
   clanCadenceSecsSql,
   clanDueAtSql,
   clansByRegion,
+  isClanPortalDue,
   RegionCapability,
   regionsWith,
 } from "@unicum.gg/shared";
 import { type Region } from "@unicum.gg/wargaming";
 import { recordClanGlobalMapSnapshot } from "./snapshots";
 import { refreshClansByIdsBatch } from "./repository";
+import { readClanHalves } from "./portal-halves";
 import { getClanMembersBatch } from "@unicum.gg/core/clans/members";
 import { refreshClanEvents } from "./repository/events";
 import { refreshClanMembers } from "./repository/members";
@@ -50,6 +52,7 @@ async function pickStaleForRegion(
   limit: number,
 ): Promise<{
   clanIds: number[];
+  portalDueIds: number[];
   staleCount: number;
   headOverdueCycles: number;
 }> {
@@ -71,6 +74,9 @@ async function pickStaleForRegion(
     db
       .select({
         id: clans.id,
+        // Read here rather than asked for per clan: the claim already touches
+        // the row, so deciding the portal half costs the rotation nothing.
+        portalRefreshedAt: clans.portalRefreshedAt,
         // How far past its own due date this clan is, as a multiple of its own
         // cadence. Free here, because the claim is already ordered by due date,
         // so the head row answers for the front of the queue with no second
@@ -101,6 +107,9 @@ async function pickStaleForRegion(
   ]);
   return {
     clanIds: rows.map((r) => Number(r.id)),
+    portalDueIds: rows
+      .filter((r) => isClanPortalDue(r.portalRefreshedAt))
+      .map((r) => Number(r.id)),
     staleCount: Number(staleCount),
     headOverdueCycles: rows.length > 0 ? Number(rows[0].headOverdueCycles) : 0,
   };
@@ -109,10 +118,8 @@ async function pickStaleForRegion(
 export async function refreshDueClansForRegion(
   region: Region,
 ): Promise<ClanBackfillResult> {
-  const { clanIds, staleCount, headOverdueCycles } = await pickStaleForRegion(
-    region,
-    BATCH_SIZE_PER_REGION,
-  );
+  const { clanIds, portalDueIds, staleCount, headOverdueCycles } =
+    await pickStaleForRegion(region, BATCH_SIZE_PER_REGION);
   if (clanIds.length === 0) return { processed: 0, succeeded: 0, failed: 0 };
 
   // `staleCount` is clans past their OWN due date and nothing else, which is
@@ -124,24 +131,27 @@ export async function refreshDueClansForRegion(
   // flat. Judge a change to this realm's load on these two and never on a bare
   // age.
   console.log(
-    `[clan-backfill-cron-${region}] refreshing ${clanIds.length}/${staleCount}, head ${headOverdueCycles.toFixed(2)}x its own cadence`,
+    `[clan-backfill-cron-${region}] refreshing ${clanIds.length}/${staleCount}, ` +
+      `${portalDueIds.length} of them on the portal, head ${headOverdueCycles.toFixed(2)}x its own cadence`,
   );
 
   const clans = clansByRegion[region];
-  // `null` when the CALL failed, a Map when it answered, and the two must not
-  // be conflated, which is the distinction `clan-refresh-cron` beside this one
-  // already draws. A clan the call did not return is a ghost and belongs at the
-  // back of the rotation; a call that never answered says nothing about any of
-  // them, and stamping them spends their one slot of the day on a refusal that
-  // had nothing to do with them. Measured on China, 2026-12-05: the shared
-  // `demo` id refuses this batch once the realm's own traffic saturates it,
-  // every tick reported `done: 0 ok, 20 failed`, and the stale pool fell
-  // 82 -> 62 -> 42 as the cron ate its own work twenty clans at a time.
-  const infos = await refreshClansByIdsBatch(region, clanIds).catch((err) => {
-    console.error(`[clan-backfill-cron-${region}] batch info failed:`, err);
-    return null;
-  });
-  if (!infos) {
+  // The split itself lives in `clans/portal-halves`, pure and transport-free so
+  // its cases can be proved without a database: which half pays the portal, and
+  // the distinction between a clan that answered absent and a clan whose call
+  // was refused.
+  const { infos, read } = await readClanHalves(
+    clanIds,
+    portalDueIds,
+    (ids, skipPortal) => refreshClansByIdsBatch(region, ids, { skipPortal }),
+    (ids, skipPortal, err) =>
+      console.error(
+        `[clan-backfill-cron-${region}] batch info failed for ${ids.length} ` +
+          `clans (portal ${skipPortal ? "skipped" : "read"}):`,
+        err,
+      ),
+  );
+  if (read.length === 0) {
     console.warn(
       `[clan-backfill-cron-${region}] batch info failed, leaving ${clanIds.length} clans due`,
     );
@@ -170,7 +180,7 @@ export async function refreshDueClansForRegion(
   let succeeded = 0;
   let failed = 0;
 
-  for (const clanId of clanIds) {
+  for (const clanId of read) {
     const info = infos.get(clanId);
     if (!info) {
       failed += 1;
@@ -223,5 +233,5 @@ export async function refreshDueClansForRegion(
   console.log(
     `[clan-backfill-cron-${region}] done: ${succeeded} ok, ${failed} failed`,
   );
-  return { processed: clanIds.length, succeeded, failed };
+  return { processed: read.length, succeeded, failed };
 }

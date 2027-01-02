@@ -23,13 +23,32 @@
  * clans have no fort at all, so it would bucket most of the realm on an
  * absence.
  *
- * Steady-state cost on Europe once the id space is enumerated (224,235 living
- * clans, the 139,636 held plus the ~84,600 the walk adds, extrapolated from
- * the 874-clan size sample): 60,364 clans a day, 2,515 an hour. The flat floor
- * over that same population would ask for 9,343 an hour, so the cadence is a
- * 3.7x reduction and brings the demand within 18% of today's measured drain
- * instead of 4.4x over it. And it spends that budget where it changes
- * something: a 30+ clan gains a true 24h where it had 2.7 days.
+ * The tail was then stretched again, because the first tiering was sized
+ * against a projection and Europe has since been walked in full. Measured on
+ * the realm itself, 2027-01-02, against 231,509 living clans: the cadences of
+ * 24h/2d/4d/14d ask for 60,357 reads a day, 2,515 an hour, and the rotation was
+ * serving 588 an hour, so the realm answered for 1,521 of its 13,987 clans at
+ * 30+ members inside their own day. One in nine. A cadence a realm cannot keep
+ * is not a cadence, it is a column promising something nobody measured, which
+ * is the same defect the flat floor had one design earlier and is why the
+ * figures above had to be re-read rather than trusted.
+ *
+ * So the two longest tiers carry the cut, since they are where the reads buy
+ * least: a 2-to-9 clan moves to ten days from four and a one-man clan to thirty
+ * from a fortnight, which takes the demand to 41,453 a day, 1,727 an hour, a
+ * 31% reduction that falls entirely on clans whose roster can barely move. The
+ * two tiers a reader actually opens are untouched at 24h and 2d, deliberately:
+ * the point of tiering was never to read less, it was to read the clans that
+ * change, and trading a large clan's day away to buy a solo clan's fortnight
+ * would undo the whole design.
+ *
+ * What that alone does NOT do is bring the demand under the drain, and saying
+ * so is the honest half: 1,727 an hour against 588 served is still a rotation
+ * losing ground, and the rest of the gap is the per-clan PORTAL cost rather
+ * than the cadence (see `CLAN_PORTAL_CADENCE_MS`, which takes the realm from
+ * 120,714 portal requests a day to 49,170, or 1.40 rps of a ~1 rps bucket to
+ * 0.57). Judge the pair of them on clans past their own due date, never on a
+ * bare age.
  */
 import { type AnyColumn, type SQL, sql } from "drizzle-orm";
 
@@ -61,10 +80,52 @@ const DAY_MS = 24 * HOUR_MS;
 export const CLAN_CADENCE_MS: Record<ClanSizeBucket, number> = {
   [ClanSizeBucket.Large]: 24 * HOUR_MS,
   [ClanSizeBucket.Medium]: 2 * DAY_MS,
-  [ClanSizeBucket.Small]: 4 * DAY_MS,
-  [ClanSizeBucket.Solo]: 14 * DAY_MS,
-  [ClanSizeBucket.Empty]: 30 * DAY_MS,
+  [ClanSizeBucket.Small]: 10 * DAY_MS,
+  [ClanSizeBucket.Solo]: 30 * DAY_MS,
+  [ClanSizeBucket.Empty]: 60 * DAY_MS,
 };
+
+/**
+ * How often the PORTAL half of a clan read is worth repeating, whatever the
+ * clan's size.
+ *
+ * The rotation pays the portal twice per clan: `clanPortalLookup` inside
+ * `getClansFullInfoBatch`, one request per clan, and `refreshClanEvents`, one
+ * more. What the first of those buys is `languages` and the recruiting record,
+ * which exist on the portal and nowhere else, and NEITHER is a figure with a
+ * window: the clan page draws the language flags and the recruiting policy as
+ * facts, with no date beside them, because neither moves. Re-reading them every
+ * time the clan comes due was never justified by anything but the two calls
+ * sitting in one function.
+ *
+ * Thirty days rather than "once and never again", which was the first shape of
+ * this change and is the worse one: a clan that changes the language it
+ * declares would have kept the old flag for the life of the row, and a flag
+ * that can never be corrected is exactly the kind of quiet wrongness the
+ * cadence is being repaired to avoid. A month is the longest gap that still
+ * heals.
+ */
+export const CLAN_PORTAL_CADENCE_MS = 30 * DAY_MS;
+
+/**
+ * Whether this clan's portal half is due, given when it was last read.
+ *
+ * Null means never, which is due: a clan the id-space walk wrote carries no
+ * portal read at all (`refreshClansByIdsBatch` with `skipPortal` leaves both
+ * columns untouched on purpose), and 83,380 clans landed that way on Europe in
+ * the walk of 2027-01-02. Those have to reach the portal once or their flags
+ * stay empty for good, which is why this cannot be keyed on the size bucket:
+ * "large clans only" would leave the realm's whole tail language-less for ever.
+ */
+export function isClanPortalDue(
+  portalRefreshedAt: Date | null,
+  now = Date.now(),
+): boolean {
+  return (
+    portalRefreshedAt === null ||
+    now - portalRefreshedAt.getTime() >= CLAN_PORTAL_CADENCE_MS
+  );
+}
 
 export const CLAN_BUCKET_LABEL: Record<ClanSizeBucket, string> = {
   [ClanSizeBucket.Large]: "30 or more members",

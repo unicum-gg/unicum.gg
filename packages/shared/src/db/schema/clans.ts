@@ -65,6 +65,31 @@ export function makeClansTable(region: string) {
       eventsRefreshedAt: timestamp("events_refreshed_at", {
         withTimezone: true,
       }),
+      // When the PORTAL half of a clan read last answered: `languages` and the
+      // recruiting policy, which live on the portal and nowhere else.
+      //
+      // Its own column for `events_refreshed_at`'s reason one line up, and the
+      // arithmetic is the point. The rotation paid the portal twice per clan,
+      // one `clanPortalLookup` and one events pull, and measured on Europe
+      // 2027-01-02 that is 120,714 requests a day against a bucket of about one
+      // a second, so the realm answered for 1,521 of its 13,987 clans at 30+
+      // members inside their own day. Neither field the lookup buys has a
+      // window anywhere on the site: the clan page draws the language flags and
+      // the recruiting policy as facts with no date beside them, because
+      // neither moves. So it is read on `CLAN_PORTAL_CADENCE_MS` (30 days)
+      // rather than on every cycle, which is 7,717 requests a day for the same
+      // two columns.
+      //
+      // Null is "never", which is due, and that is what it is for: a clan the
+      // id-space walk wrote reached the table through `skipPortal`, which
+      // leaves both columns untouched on purpose, so 83,380 Europe rows hold no
+      // portal read at all and would otherwise keep an empty language list for
+      // the life of the row. Deliberately not derived from `languages` being
+      // empty, which is ALSO what a clan declaring no language looks like: a
+      // condition that cannot tell an absence from an answer is not a check.
+      portalRefreshedAt: timestamp("portal_refreshed_at", {
+        withTimezone: true,
+      }),
       // When this clan's Stronghold record is next due for a sample. Written by
       // whoever last recorded a snapshot, from the activity cadence in
       // `clans/stronghold-policy`. This column IS the stronghold cron's queue
@@ -111,6 +136,9 @@ export function makeClansTable(region: string) {
         .on(t.tagLower)
         .where(sql`${t.isDisbanded} = false`),
       index(`${region}_clans_last_refreshed_at_idx`).on(t.lastRefreshedAt),
+      // The rotation claims the portal half on its own column, so it needs the
+      // same index the full-refresh stamp has.
+      index(`${region}_clans_portal_refreshed_at_idx`).on(t.portalRefreshedAt),
       // The stronghold cron's claim: `WHERE stronghold_due_at <= NOW() ORDER BY
       // stronghold_due_at LIMIT n`. Partial on live clans only, a disbanded
       // clan has nothing left to sample, and they are a large enough share to be

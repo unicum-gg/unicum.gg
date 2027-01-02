@@ -369,6 +369,15 @@ function liveClanConflictSet(clans: ClansTable, skipPortal: boolean) {
     languages: skipPortal ? sql`${clans.languages}` : sql`excluded.languages`,
     ...keepRecruitingOnMiss(clans),
     lastRefreshedAt: sql`excluded.last_refreshed_at`,
+    // Stamped only by a read that really went to the portal, which is what lets
+    // the rotation read that half on its own thirty-day cadence instead of once
+    // per cycle. A `skipPortal` read keeps whatever is stored, exactly as
+    // `languages` does one line up and for the same reason: it learned nothing
+    // about this column, and writing `now` would claim a portal read that never
+    // happened, which is the one thing that would make the cadence lie.
+    portalRefreshedAt: skipPortal
+      ? sql`${clans.portalRefreshedAt}`
+      : sql`excluded.portal_refreshed_at`,
   };
 }
 
@@ -539,6 +548,10 @@ export async function refreshClansByIdsBatch(
     languages: info.languages,
     ...recruitingValues(info),
     lastRefreshedAt: now,
+    // Null on a portal-free read, which is the honest value for a clan the
+    // id-space walk has just written: `isClanPortalDue` reads null as "never",
+    // so its first portal read is scheduled rather than skipped for ever.
+    portalRefreshedAt: options.skipPortal ? null : now,
   }));
 
   // A row we could not write is dropped from the answer rather than reported as
