@@ -186,6 +186,83 @@ export function DiscordOffer({
       />
     );
 
+  const card = (
+    <CtaCard
+      className="bg-fd-background/90 backdrop-blur-sm"
+      heading={t(`${kind}.heading`, { tank: name, name: tag })}
+      description={
+        isChangesKind(kind) ? (
+          <Interpolate
+            template={t(`${kind}.description`)}
+            values={{
+              channel: (
+                <span className="font-medium text-fd-foreground">
+                  {CHANGES_FEED[kind].channel}
+                </span>
+              ),
+              role: (
+                <span className="font-medium text-fd-foreground">
+                  {CHANGES_FEED[kind].role}
+                </span>
+              ),
+            }}
+          />
+        ) : (
+          t(`${kind}.description`, { tank: name })
+        )
+      }
+    >
+      {kind === DiscordOfferKind.OwnProfile ? (
+        // A plain anchor: the route hands off to Discord's OAuth, and
+        // `return` is narrowed to a same-origin path server-side.
+        <a
+          href={`/api/link/discord?return=${encodeURIComponent(back)}`}
+          className={buttonVariants({ variant: "primary" })}
+        >
+          <DiscordLogoIcon weight="fill" className="mr-2 size-4" />
+          {t("link")}
+        </a>
+      ) : (
+        <a
+          href={APP.EXTERNAL.DISCORD}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ variant: "primary" })}
+        >
+          <DiscordLogoIcon weight="fill" className="mr-2 size-4" />
+          {t("join")}
+        </a>
+      )}
+      {/* The bot answers lookups; it has nothing to do with the calendar
+          or the changes feeds, which reach other servers by following the
+          channel, so that is their second ask. */}
+      {isChangesKind(kind) ? (
+        <a
+          href={CHANGES_FEED[kind].href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ color: "secondary" })}
+        >
+          {t("follow", { channel: CHANGES_FEED[kind].channel })}
+        </a>
+      ) : kind === DiscordOfferKind.Events ? null : (
+        <Link href={ROUTES.BOT} className={buttonVariants({ color: "secondary" })}>
+          {t("add-bot")}
+        </Link>
+      )}
+    </CtaCard>
+  );
+
+  // The calendar of a realm or month with no entry has nothing to preview, and
+  // an empty 14rem band above the card reads as a broken image.
+  if (preview === null) {
+    return (
+      <PanelContent className="p-0">
+        <div className="px-4 py-4">{card}</div>
+      </PanelContent>
+    );
+  }
+
   return (
     <PanelContent className="p-0">
       <div className="relative h-56 overflow-hidden">
@@ -205,70 +282,7 @@ export function DiscordOffer({
         ) : null}
       </div>
       <div className="relative -mt-14 px-4 pb-4">
-        <CtaCard
-          className="bg-fd-background/90 backdrop-blur-sm"
-          heading={t(`${kind}.heading`, { tank: name, name: tag })}
-          description={
-            isChangesKind(kind) ? (
-              <Interpolate
-                template={t(`${kind}.description`)}
-                values={{
-                  channel: (
-                    <span className="font-medium text-fd-foreground">
-                      {CHANGES_FEED[kind].channel}
-                    </span>
-                  ),
-                  role: (
-                    <span className="font-medium text-fd-foreground">
-                      {CHANGES_FEED[kind].role}
-                    </span>
-                  ),
-                }}
-              />
-            ) : (
-              t(`${kind}.description`, { tank: name })
-            )
-          }
-        >
-          {kind === DiscordOfferKind.OwnProfile ? (
-            // A plain anchor: the route hands off to Discord's OAuth, and
-            // `return` is narrowed to a same-origin path server-side.
-            <a
-              href={`/api/link/discord?return=${encodeURIComponent(back)}`}
-              className={buttonVariants({ variant: "primary" })}
-            >
-              <DiscordLogoIcon weight="fill" className="mr-2 size-4" />
-              {t("link")}
-            </a>
-          ) : (
-            <a
-              href={APP.EXTERNAL.DISCORD}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ variant: "primary" })}
-            >
-              <DiscordLogoIcon weight="fill" className="mr-2 size-4" />
-              {t("join")}
-            </a>
-          )}
-          {/* The bot answers lookups; it has nothing to do with the calendar
-              or the changes feeds, which reach other servers by following the
-              channel, so that is their second ask. */}
-          {isChangesKind(kind) ? (
-            <a
-              href={CHANGES_FEED[kind].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({ color: "secondary" })}
-            >
-              {t("follow", { channel: CHANGES_FEED[kind].channel })}
-            </a>
-          ) : kind === DiscordOfferKind.Events ? null : (
-            <Link href={ROUTES.BOT} className={buttonVariants({ color: "secondary" })}>
-              {t("add-bot")}
-            </Link>
-          )}
-        </CtaCard>
+        {card}
       </div>
     </PanelContent>
   );
