@@ -47,7 +47,7 @@ export function MatchForecast({ chance }: { chance: number }) {
 export type ForecastCall = { uuid: string; team1Chance: number; team1Won: boolean };
 
 /** A hover that explains, in place, a figure the card has no room to label. */
-function Hint({ children, content }: { children: ReactNode; content: ReactNode }) {
+export function Hint({ children, content }: { children: ReactNode; content: ReactNode }) {
   return (
     <TooltipProvider delayDuration={150}>
       <Tooltip>

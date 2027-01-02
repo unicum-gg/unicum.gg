@@ -72,6 +72,32 @@ export type ForecastRecord = {
 };
 
 /**
+ * The trailing year of scored ties, as the tournament page and the board both
+ * publish it. Null where no rating is published, or while too few are scored.
+ */
+export async function readForecastTrackRecord(
+  region: Region,
+  format: CompetitiveFormat = CompetitiveFormat.Onslaught,
+  now: number = Date.now(),
+): Promise<ForecastTrackRecord | null> {
+  if (!hasCompetitiveRating(region)) return null;
+  const table = tournamentForecastCallsByRegion[region];
+  const since = trackRecordSince(now);
+  const favourite = sql`greatest(${table.team1Chance}, 1 - ${table.team1Chance})`;
+  const rows = await db
+    .select({
+      band: sql<number>`least(9, floor(${favourite} * 10))::int`,
+      matches: sql<number>`count(*)::int`,
+      chanceSum: sql<number>`sum(${favourite})::float8`,
+      favouriteWon: sql<number>`(count(*) filter (where (${table.team1Chance} >= 0.5) = ${table.team1Won}))::int`,
+    })
+    .from(table)
+    .where(and(eq(table.format, format), gte(table.playedAt, since)))
+    .groupBy(sql`1`);
+  return foldTrackRecord(rows as TrackRecordRow[], since);
+}
+
+/**
  * How often the forecast is right, on the tournament's own ties and over the
  * trailing year. Offered on every tournament of the format, settled or not: a
  * forecast is only worth reading beside its record, and a settled tournament
@@ -85,20 +111,8 @@ export async function readForecastRecord(
 ): Promise<ForecastRecord | null> {
   if (!hasCompetitiveRating(region) || !isFormatTournament(format, tournament)) return null;
   const table = tournamentForecastCallsByRegion[region];
-  const since = trackRecordSince(now);
-  const favourite = sql`greatest(${table.team1Chance}, 1 - ${table.team1Chance})`;
-
-  const [rows, own] = await Promise.all([
-    db
-      .select({
-        band: sql<number>`least(9, floor(${favourite} * 10))::int`,
-        matches: sql<number>`count(*)::int`,
-        chanceSum: sql<number>`sum(${favourite})::float8`,
-        favouriteWon: sql<number>`(count(*) filter (where (${table.team1Chance} >= 0.5) = ${table.team1Won}))::int`,
-      })
-      .from(table)
-      .where(and(eq(table.format, format), gte(table.playedAt, since)))
-      .groupBy(sql`1`),
+  const [overall, own] = await Promise.all([
+    readForecastTrackRecord(region, format, now),
     db
       .select({ uuid: table.matchUuid, team1Chance: table.team1Chance, team1Won: table.team1Won })
       .from(table)
@@ -107,7 +121,7 @@ export async function readForecastRecord(
   ]);
 
   return {
-    overall: foldTrackRecord(rows as TrackRecordRow[], since),
+    overall,
     tournament:
       own.length === 0
         ? null

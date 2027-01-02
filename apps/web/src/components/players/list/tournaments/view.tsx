@@ -2,6 +2,7 @@ import { BoardUpdated } from "@/components/board-updated";
 import { battleTypeName } from "@/components/game-name";
 import { Interpolate } from "@/components/interpolate";
 import { Panel, PanelContent, PanelSeparator } from "@/components/panel";
+import { numberFormat } from "@/lib/format";
 import { PlayersClansSwitch } from "@/components/players-clans-switch";
 import {
   CompetitivePlayersBoard,
@@ -22,6 +23,8 @@ import { Region, REGION_EMOJI, REGION_LABEL } from "@unicum.gg/wargaming";
 // Shared body for /players/tournaments (EU default) and
 // /<region>/players/tournaments: the competitive rating read by player, linked
 // across to the clan board built from it.
+const PCT_FORMAT = { style: "percent", maximumFractionDigits: 0 } as const;
+
 export async function CompetitivePlayersView({
   region,
   locale,
@@ -66,6 +69,21 @@ export async function CompetitivePlayersView({
           <p className="mx-auto mt-2 max-w-2xl text-sm text-fd-muted-foreground">
             {t("ranked-rule", { matches: data.min_matches, days: data.active_days })}
           </p>
+          {/* The forecast's record is the rating's best credential: a figure
+              anybody can check on every settled tournament page. */}
+          {data.forecast_record && (
+            <p className="mx-auto mt-4 max-w-2xl font-medium">
+              <Interpolate
+                template={t("forecast-record", {
+                  share: numberFormat(locale, PCT_FORMAT).format(
+                    data.forecast_record.correct / data.forecast_record.matches,
+                  ),
+                  matches: numberFormat(locale).format(data.forecast_record.matches),
+                })}
+                wrap={{ accent: (text) => <span className="font-bold text-brand">{text}</span> }}
+              />
+            </p>
+          )}
           <div className="mt-6 flex justify-center">
             <PlayersClansSwitch
               current="players"

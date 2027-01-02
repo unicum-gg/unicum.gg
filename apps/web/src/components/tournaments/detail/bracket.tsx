@@ -27,7 +27,7 @@ import type {
   TournamentStage,
   TournamentTeam,
 } from "./record";
-import { MatchCall, MatchForecast, MatchNoCall, type ForecastCall } from "./match-forecast";
+import { Hint, MatchCall, MatchForecast, MatchNoCall, type ForecastCall } from "./match-forecast";
 import { ClanTag } from "@/components/entity/clan-tag";
 import { useTournamentMetric } from "@/hooks/use-tournament-metric";
 import {
@@ -160,15 +160,19 @@ function Side({
           who was favoured, and the answer is already mirrored per roster.
           `leading-none` keeps it inside the row's own height, which CARD_H is
           measured from. */}
+      {/* The hover says which figure this is, since the forecast under the
+          card reads another one: a side can be favoured with the lower chip. */}
       {rating !== null && (
-        <span
-          className={cn(
-            "ml-auto shrink-0 rounded-xs px-1 py-0.5 text-[10px] leading-none font-semibold tabular-nums",
-            ratingColor(rating, metric),
-          )}
-        >
-          {num(INT_FORMAT).format(rating)}
-        </span>
+        <Hint content={t("rating-chip", { metric: metric.toUpperCase() })}>
+          <span
+            className={cn(
+              "ml-auto shrink-0 cursor-help rounded-xs px-1 py-0.5 text-[10px] leading-none font-semibold tabular-nums",
+              ratingColor(rating, metric),
+            )}
+          >
+            {num(INT_FORMAT).format(rating)}
+          </span>
+        </Hint>
       )}
       <span
         className={cn(

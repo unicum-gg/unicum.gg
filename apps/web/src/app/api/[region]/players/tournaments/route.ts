@@ -2,6 +2,7 @@ import { jsonResponse } from "@/services/openapi/json-response";
 import { measured } from "@/services/perf";
 import { attachPlayerBadges } from "@/services/players/attach-badges";
 import { readCompetitivePlayers } from "@unicum.gg/core/tournaments/rating/board";
+import { readForecastTrackRecord } from "@unicum.gg/core/tournaments/rating/forecast";
 import {
   COMPETITIVE_ACTIVE_DAYS,
   COMPETITIVE_MIN_MATCHES,
@@ -14,7 +15,7 @@ import { CompetitivePlayersResponse } from "./schema.api";
 
 /**
  * Competitive rating leaderboard
- * @description Players ranked by a skill rating learned from every 7v7 Onslaught tournament match we mirror, rated per player from the rosters rather than per team. Ranked: ten matches or more, the last inside 180 days. Rebuilt nightly.
+ * @description Players ranked by a skill rating learned from every 7v7 Onslaught tournament match we mirror, rated per player from the rosters rather than per team. Ranked: ten matches or more, the last inside 180 days. Rebuilt nightly. Also carries how often the rating's tournament forecast picks the winner over the trailing year.
  * @pathParams regionParams
  * @response CompetitivePlayersResponse
  * @tag Players
@@ -35,9 +36,12 @@ async function GET__perf(
   const published = hasCompetitiveRating(region);
 
   try {
-    const board = published
-      ? await readCompetitivePlayers(region, format)
-      : { rows: [], computedAt: null };
+    const [board, record] = published
+      ? await Promise.all([
+          readCompetitivePlayers(region, format),
+          readForecastTrackRecord(region, format),
+        ])
+      : [{ rows: [], computedAt: null }, null];
     const rows = await attachPlayerBadges(region, board.rows);
     return jsonResponse(CompetitivePlayersResponse, {
       format,
@@ -50,6 +54,11 @@ async function GET__perf(
         reliability: ratingReliability(r.matches),
         last_match_at: r.last_match_at.toISOString(),
       })),
+      forecast_record: record && {
+        since: record.since.toISOString(),
+        matches: record.matches,
+        correct: record.correct,
+      },
     });
   } catch (err) {
     console.error(`[api/${region}/players/tournaments] failed:`, err);

@@ -16,5 +16,6 @@
   "matches": "Matches",
   "win-rate": "Win rate",
   "last-team": "Last team",
-  "last-match": "Last match"
+  "last-match": "Last match",
+  "forecast-record": "Its forecasts picked the winner in <accent>{share}</accent> of {matches} tournament ties over the last 12 months, each called before its tournament began."
 }

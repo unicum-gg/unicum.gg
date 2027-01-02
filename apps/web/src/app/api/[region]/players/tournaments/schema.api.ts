@@ -49,4 +49,16 @@ export const CompetitivePlayersResponse = z.object({
   min_matches: z.number().int().meta({ description: "Rated matches a player needs to be ranked." }),
   active_days: z.number().int().meta({ description: "A player stays ranked while their last match is this many days old or less." }),
   players: z.array(competitivePlayerRow),
+  forecast_record: z
+    .object({
+      since: z.string().meta({ description: "ISO start of the trailing year the record covers." }),
+      matches: z.number().int().meta({ description: "Decided 7v7 Onslaught ties scored over that year." }),
+      correct: z.number().int().meta({ description: "Of them, the ties the forecast's favourite won." }),
+    })
+    .nullable()
+    .optional()
+    .meta({
+      description:
+        "How often the rating's tournament forecast picks the winner: every decided tie scored against the forecast it had before its tournament began. Null where no rating is published or while fewer than 50 ties are scored.",
+    }),
 });

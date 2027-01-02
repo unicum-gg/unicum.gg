@@ -8,6 +8,7 @@
   "n-teams": "{count} teams",
   "no-call": "No forecast on this tie: a roster under seven players, or two sides the tournament rating had never seen play.",
   "pts": "Pts",
+  "rating-chip": "The roster’s average {metric} in random battles. The forecast reads the tournament rating instead, built from tournament matches only, so a side can be the favourite with the lower figure here.",
   "tbd": "TBD",
   "team": "Team",
   "top-n-advance": ", top {count} advance"

@@ -428,7 +428,7 @@ export interface paths {
         };
         /**
          * Competitive rating leaderboard
-         * @description Players ranked by a skill rating learned from every 7v7 Onslaught tournament match we mirror, rated per player from the rosters rather than per team. Ranked: ten matches or more, the last inside 180 days. Rebuilt nightly.
+         * @description Players ranked by a skill rating learned from every 7v7 Onslaught tournament match we mirror, rated per player from the rosters rather than per team. Ranked: ten matches or more, the last inside 180 days. Rebuilt nightly. Also carries how often the rating's tournament forecast picks the winner over the trailing year.
          */
         get: operations["get-{region}-players-tournaments"];
         put?: never;
@@ -3288,7 +3288,7 @@ export interface paths {
         };
         /**
          * Tournament
-         * @description One tournament in full: its rules and prize breakdown, its map pool with each map's per-side spawns, every registered team with its roster of account ids, and the whole bracket with per-match scores, maps and placements. On a 7v7 Onslaught tournament still to be decided, also who the tournament rating favours: each team against its field and each tie still to be played. 404 when the id is unknown on this region.
+         * @description One tournament in full: its rules and prize breakdown, its map pool with each map's per-side spawns, every registered team with its roster of account ids, and the whole bracket with per-match scores, maps and placements. On a 7v7 Onslaught tournament still to be decided, also who the tournament rating favours: each team against its field and each tie still to be played. On every 7v7 Onslaught tournament, how often that forecast is right: this tournament's decided ties as it called them before play, and the trailing year's record with its calibration. 404 when the id is unknown on this region.
          */
         get: operations["get-{region}-tournaments-{id}"];
         put?: never;
@@ -5087,6 +5087,15 @@ export interface components {
             /** @description A player stays ranked while their last match is this many days old or less. */
             active_days: number;
             players: components["schemas"]["CompetitivePlayerRow"][];
+            /** @description How often the rating's tournament forecast picks the winner: every decided tie scored against the forecast it had before its tournament began. Null where no rating is published or while fewer than 50 ties are scored. */
+            forecast_record?: {
+                /** @description ISO start of the trailing year the record covers. */
+                since: string;
+                /** @description Decided 7v7 Onslaught ties scored over that year. */
+                matches: number;
+                /** @description Of them, the ties the forecast's favourite won. */
+                correct: number;
+            } | null;
         };
         /** @description Tracker coverage for one region: row counts, refresh-policy health, 30-day discovery/snapshot trends and infrastructure size/cost. */
         Coverage: {
@@ -10958,6 +10967,8 @@ export interface components {
             stages: components["schemas"]["TournamentStage"][];
             /** @description Null for a settled tournament, another format, or a server without the tournament rating. */
             forecast?: components["schemas"]["TournamentForecast"] | null;
+            /** @description Null on another format or a server without the tournament rating. Present on settled tournaments too, which is where the forecast is checked. */
+            forecastRecord?: components["schemas"]["TournamentForecastRecord"] | null;
             /**
              * Format: date-time
              * @description When this copy was last read from Wargaming. It is the bracket's own stamp, from the pass that rewrites the tree, the rosters and the standings, and falls back to the catalogue sweep in the window where a status change has cleared it pending a re-read. Wargaming publishes no such date, so it describes our mirror rather than the tournament.
@@ -10993,6 +11004,43 @@ export interface components {
                 /** @description The chance team 1 wins the tie, as a fraction. Team 2's is the rest. */
                 team1Chance: number;
             }[];
+        };
+        /** @description How often the tournament rating's forecast is right. Every decided 7v7 Onslaught tie is scored against the forecast it would have had before its tournament began, from the skills frozen at the tournament's first match, so no result reaches its own forecast. */
+        TournamentForecastRecord: {
+            /** @description Null while fewer than 50 ties are scored. */
+            overall: {
+                /**
+                 * Format: date-time
+                 * @description Start of the trailing year the record covers.
+                 */
+                since: Date;
+                /** @description Decided ties scored over that year. */
+                matches: number;
+                /** @description Of them, the ties the favourite won. */
+                correct: number;
+                /** @description The calibration: ties grouped by the favourite's chance, a tenth wide, with what was said and what happened. */
+                bands: {
+                    /** @description Lower bound of the favourite's chance, as a fraction. */
+                    from: number;
+                    to: number;
+                    matches: number;
+                    /** @description Mean chance the forecast gave the favourite, as a fraction. */
+                    predicted: number;
+                    /** @description Share of those ties the favourite won, as a fraction. */
+                    won: number;
+                }[];
+            } | null;
+            /** @description This tournament's decided ties as the forecast called them before its first match. Null until one is decided and scored by the nightly pass. */
+            tournament: {
+                matches: number;
+                correct: number;
+                calls: {
+                    uuid: string;
+                    /** @description Team 1's chance before the tournament began, as a fraction. */
+                    team1Chance: number;
+                    team1Won: boolean;
+                }[];
+            } | null;
         };
         /**
          * @description Battle type a tournament is played in.
