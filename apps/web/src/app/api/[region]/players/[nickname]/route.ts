@@ -55,7 +55,7 @@ const COLD_DEADLINE_MS = 30_000;
 
 /**
  * Player detail
- * @description Full player detail for a region: profile, random-battles totals with 24h/7d/30d period diffs, derived per-tank-breakdown stats (average tier, assistance damages, WN7/WN8/WNX), the tank-by-tank table with all three ratings, the tanks lifting or dragging the overall rating, rating history, clan history, and every non-random game mode's totals. Works for ANY player: cached data is served immediately; on a cold cache the account is resolved on Wargaming, fetched live and recorded (which also starts tracking it). 403 with error "account_locked" when the account exists but Wargaming has locked it (no stats available), 404 only when Wargaming doesn't know the nickname either. Dates are ISO 8601 strings.
+ * @description Full player detail for a region: profile, random-battles totals with 24h/7d/30d period diffs, derived per-tank-breakdown stats (average tier, assistance damages, WN7/WN8/WNX), the tank-by-tank table with all three ratings, the tanks lifting or dragging the overall rating, rating history, clan history, and every non-random game mode's totals. Works for ANY player: cached data is served immediately; on a cold cache the account is resolved on Wargaming, fetched live and recorded (which also starts tracking it). 403 with error "account_locked" when the account exists but Wargaming has locked it (no stats available), 410 with error "profile_removed" when its owner removed their profile from unicum.gg, 404 only when Wargaming doesn't know the nickname either. Dates are ISO 8601 strings.
  * @pathParams playerLiveParams
  * @response PlayerDetailResponse
  * @tag Players
@@ -157,6 +157,16 @@ export async function GET(
       }
       if (result.status === PlayerDetailLiveStatus.Unknown) {
         return Response.json({ error: "not_found" }, { status: 404 });
+      }
+      // Its owner removed this profile from the site (or Wargaming deleted the
+      // account while its name still resolves). 410 rather than 404: the
+      // name is real and the absence is deliberate, which a client should be
+      // able to say rather than read as a typo.
+      if (result.status === PlayerDetailLiveStatus.Removed) {
+        return Response.json(
+          { error: "profile_removed", nickname: result.nickname },
+          { status: 410 },
+        );
       }
       if (result.status === PlayerDetailLiveStatus.Locked) {
         return Response.json(

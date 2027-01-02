@@ -6,8 +6,9 @@
  *
  * Its own suite rather than a member of `pnpm test` because it needs a
  * database, and this repository's rule is that a test which skips when its
- * dependency is absent is a test that never runs. It reads and never writes,
- * so it is safe against the production database the local `.env.local` points
+ * dependency is absent is a test that never runs. It reads and never writes
+ * (the erasure case runs as a dry run, whose transaction is rolled back), so
+ * it is safe against the production database the local `.env.local` points
  * at, and it asserts counts rather than durations so that being 32ms away from
  * that database changes none of its figures.
  */
@@ -18,11 +19,13 @@ import { closeRedis } from "@unicum.gg/core/redis";
 
 import { boardsTests } from "./boards";
 import { criticalPathTests } from "./critical-path";
+import { erasureTests } from "./erasure";
 import { readsTests } from "./reads";
 
 criticalPathTests();
 boardsTests();
 readsTests();
+erasureTests();
 
 /**
  * Hand the process back once every case has had its turn.

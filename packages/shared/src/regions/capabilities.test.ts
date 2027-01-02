@@ -90,6 +90,14 @@ describe("regionsWith", () => {
     assert.deepEqual(regionsWith(RegionCapability.Maneuvers), withoutChina);
   });
 
+  test("erases only on Wargaming's three realms, which its deletion requests cover", () => {
+    assert.deepEqual(regionsWith(RegionCapability.AccountErasure), [
+      Region.EU,
+      Region.NA,
+      Region.ASIA,
+    ]);
+  });
+
   test("keeps China in the documented-API sweep it carries again", () => {
     assert.ok(regionsWith(RegionCapability.PlayerSweep).includes(Region.CN));
   });

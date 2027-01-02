@@ -75,11 +75,13 @@ const GOOGLE_MAX_IDLE_MS = 365 * 24 * 60 * 60 * 1000;
 // so generateMetadata and the
 // page body share a single request.
 type LockedAccount = { locked: true; nickname: string };
+/** The owner removed this profile from the site (the endpoint's 410). */
+type RemovedProfile = { removed: true; nickname: string };
 
 async function loadDetail(
   region: Region,
   nickname: string,
-): Promise<PlayerDetailData | LockedAccount | null> {
+): Promise<PlayerDetailData | LockedAccount | RemovedProfile | null> {
   try {
     const detail = await unicum.region(region).players(nickname).detail();
     // A nickname that collides with a sibling route under
@@ -119,6 +121,12 @@ async function loadDetail(
       if (body?.error === "account_locked") {
         return { locked: true, nickname: body.nickname ?? nickname };
       }
+    }
+    // 410 "profile_removed": the name is real and its owner took the profile
+    // off the site. Not a 404, so the page can say so rather than "not found".
+    if (error instanceof UnicumError && error.status === 410) {
+      const body = error.body as { nickname?: string } | null;
+      return { removed: true, nickname: body?.nickname ?? nickname };
     }
     // Not a failure: the endpoint is assembling this entity and asked us to
     // come back (see `lib/still-loading`). Marked rather than rendered, since
@@ -200,6 +208,20 @@ export async function playerMetadata(
   const { t } = await getTranslation("app/players/detail/page", locale);
   const { t: tGame } = await getTranslation("game/vocabulary", locale);
   const result = await loadDetail(region, decoded).catch(() => null);
+
+  if (result && "removed" in result) {
+    return constructMetadata({
+      locale,
+      title: t("removed.title", { name: result.nickname, region: regionLabel }),
+      description: t("removed.description", {
+        name: result.nickname,
+        region: regionLabel,
+      }),
+      ogImage: `/api/og/${region}/players/${encodeURIComponent(decoded)}`,
+      canonical: playerViewHref(ROUTES.PLAYER(region, decoded), view),
+      googleNoIndex: true,
+    });
+  }
 
   if (result && "locked" in result) {
     return constructMetadata({
@@ -584,6 +606,14 @@ async function playerProfileBody({
     : Promise.resolve(null);
 
   const detail = await loadDetail(region, decoded);
+  if (detail && "removed" in detail) {
+    return <AccountLockedView
+        nickname={detail.nickname}
+        region={region}
+        locale={locale}
+        removed
+      />;
+  }
   if (detail && "locked" in detail) {
     return <AccountLockedView
         nickname={detail.nickname}

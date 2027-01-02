@@ -1,5 +1,7 @@
 {
   "title": "Account locked",
   "body": "{nickname} exists on {region}, but Wargaming has locked this account, so its stats are not available.",
-  "back-to-home": "Back to home"
+  "back-to-home": "Back to home",
+  "removed-title": "Profile removed",
+  "removed-body": "{nickname} has removed their profile from unicum.gg, on {region}. Their World of Tanks account is not affected."
 }

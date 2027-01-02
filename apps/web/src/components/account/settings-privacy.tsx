@@ -11,6 +11,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { ACCOUNT_KEY, useAccount, type AccountState } from "@/hooks/use-account";
 import { wgIdentityFromEmail } from "@/lib/wg-session";
 import { applyBattlesPrivacy } from "@/services/swr/battles-privacy";
+import { SettingsProfileRemoval } from "./settings-profile-removal";
 import { SettingsRow } from "./settings-row";
 import { SettingsSkeleton } from "./settings-skeleton";
 
@@ -140,6 +141,8 @@ export function SettingsPrivacy() {
           />
         </SettingsRow>
       ) : null}
+      {/* Last, where a player looking for the way out will look for it. */}
+      <SettingsProfileRemoval />
     </div>
   );
 }

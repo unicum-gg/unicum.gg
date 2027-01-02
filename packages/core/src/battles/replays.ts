@@ -9,6 +9,7 @@ import {
   type BattleEconomy,
 } from "@unicum.gg/shared";
 import { recorderScoreAggregates } from "./catalog-score";
+import { replayViewKey } from "./replay-objects";
 import { db } from "@unicum.gg/core/db";
 import { s3Error, s3Request, type S3Target } from "@unicum.gg/core/storage/s3";
 
@@ -160,24 +161,7 @@ export async function fetchReplay(key: string): Promise<Uint8Array | null> {
   return response.body;
 }
 
-/**
- * Where the viewer's answer for one replay is kept once it has been decoded.
- *
- * Decoding is a megabyte of Blowfish, an inflate and a walk over ~3 MB of
- * packets, all on the web's event loop, and the endpoint used to pay it on
- * every view of a battle that can never change. Measured in production: 0.3 to
- * 2 s on a quiet process and 15 s on a busy one, during which nothing else that
- * process serves gets a turn. So it is paid once and the answer is kept beside
- * the file, gzipped (~70 KB against the replay's 1 MB, under a tenth of the
- * quota the file already takes).
- *
- * The answer's FORMAT is in the key, so a change of shape is a cache miss by
- * construction rather than something to purge: the old objects are simply
- * never asked for again.
- */
-export function replayViewKey(key: string, format: number): string {
-  return `${key}.view${format}.json.gz`;
-}
+export { replayViewKey } from "./replay-objects";
 
 /** The kept answer, or null when it has not been decoded yet (or no bucket). */
 export async function fetchReplayView(key: string): Promise<Uint8Array | null> {

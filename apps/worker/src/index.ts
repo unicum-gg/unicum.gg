@@ -129,6 +129,9 @@ async function startCrons(): Promise<void> {
   );
   startWindowRatingsRefreshCron();
 
+  const { startAccountErasureCron } = await import("@unicum.gg/core/erasure/sweep");
+  startAccountErasureCron();
+
   const { startChangelogCron } = await import("@unicum.gg/core/changelog/cron");
   startChangelogCron();
 

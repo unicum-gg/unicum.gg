@@ -1,5 +1,6 @@
 import { readSpokenLanguages } from "@unicum.gg/core/languages/spoken";
 import { discoverPlayersBackground } from "@unicum.gg/core/discovery/players";
+import { erasureReasonOf } from "@unicum.gg/core/erasure/erase";
 import { allowsColdAssembly } from "@unicum.gg/core/wargaming/client";
 import {
   RatingMetric,
@@ -471,12 +472,24 @@ export enum PlayerDetailLiveStatus {
    * 404 a client would cache against a player who is real.
    */
   Pending = "pending",
+  /**
+   * The account is in `account_erasures`: its owner removed their profile
+   * from the site, or Wargaming deleted it while its name still resolves.
+   * Never assembled, since reading it afresh is exactly what was objected to
+   * (and the database would refuse the row anyway).
+   */
+  Removed = "removed",
 }
 
 export type PlayerDetailLiveResult =
   | { status: PlayerDetailLiveStatus.Found; detail: PlayerDetailData }
   | {
       status: PlayerDetailLiveStatus.Locked;
+      accountId: number;
+      nickname: string;
+    }
+  | {
+      status: PlayerDetailLiveStatus.Removed;
       accountId: number;
       nickname: string;
     }
@@ -533,6 +546,16 @@ export async function loadPlayerDetailLive(
         clanHistory: initial.clanHistory?.data ?? EMPTY_CLAN_HISTORY,
         initial,
       }),
+    };
+  }
+
+  // An erased account has no row, so it always arrives here rather than at
+  // the cache hit above, and the check costs the common path nothing.
+  if ((await erasureReasonOf(region, accountId)) !== null) {
+    return {
+      status: PlayerDetailLiveStatus.Removed,
+      accountId,
+      nickname: resolvedNickname ?? nickname,
     };
   }
 

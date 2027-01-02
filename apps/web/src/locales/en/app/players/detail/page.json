@@ -34,5 +34,9 @@
   "empty": {
     "title": "{name} World of Tanks player stats ({region})",
     "description": "{name} ({region}) World of Tanks player stats: WN8, WNX ratings, winrate, tank-by-tank breakdown and full clan history."
+  },
+  "removed": {
+    "title": "{name} removed their profile ({region})",
+    "description": "{name} ({region}) has removed their World of Tanks profile from unicum.gg."
   }
 }

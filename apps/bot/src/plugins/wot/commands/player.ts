@@ -111,6 +111,11 @@ export const playerCommand: DixtSlashCommandBuilder = {
         await interaction.editReply(
           `**${nickname}** exists on ${region.toUpperCase()}, but Wargaming has locked this account, so its stats are not available.`,
         );
+      } else if (error instanceof UnicumError && error.status === 410) {
+        // 410 "profile_removed": the player took their profile off unicum.gg.
+        await interaction.editReply(
+          `**${nickname}** has removed their profile from unicum.gg, so it is not shown here.`,
+        );
       } else {
         await interaction.editReply(
           `Couldn't load **${nickname}** from Wargaming right now. Try again shortly: ${url}`,

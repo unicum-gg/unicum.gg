@@ -157,6 +157,16 @@ export enum RegionCapability {
    * its Tankopedia never links to.
    */
   PremiumShop = "premium-shop",
+  /**
+   * Erasing the accounts Wargaming deletes, found by asking the realm rather
+   * than by waiting for the monthly mail (`@unicum.gg/core/erasure`).
+   *
+   * Wargaming's three realms only: the deletion requests come under the
+   * Wargaming API terms and data protection agreement, and China's accounts
+   * are its operator's, reached through a shared key whose every request is
+   * already spoken for (see `PlayerSweep`).
+   */
+  AccountErasure = "account-erasure",
 }
 
 const EVERYTHING = Object.freeze(

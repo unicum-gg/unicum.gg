@@ -28,6 +28,9 @@ export type AccountState = {
   /** The languages the player added to the ones we infer (a supporter's
    * option). Absent from an answer served before the field existed. */
   spokenLanguages?: string[];
+  /** The player removed their profile from the site and may show it again.
+   * Absent from an answer served before the field existed. */
+  profileRemoved?: boolean;
   /** Null when the site takes no payments at all. */
   billing: {
     /** Everything this account has given, one-off gifts included. */

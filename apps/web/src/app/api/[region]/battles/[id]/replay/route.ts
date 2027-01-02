@@ -10,6 +10,7 @@ import {
   replayViewKey,
   storeReplayView,
 } from "@unicum.gg/core/battles/replays";
+import { REPLAY_VIEW_FORMAT } from "@unicum.gg/core/battles/replay-objects";
 import { drawing } from "@unicum.gg/core/battles/read";
 import { minimapsByArena } from "@unicum.gg/core/wargaming/wot/maps/index";
 import { measured } from "@/services/perf";
@@ -34,9 +35,11 @@ export const dynamic = "force-dynamic";
  * (`replayViewKey`), so **bump it for any change to what the answer holds,
  * not only its shape**: a fix to the replay parser in `@unicum.gg/shared`
  * changes no field and still changes the values, and every kept answer would
- * go on serving the old ones until this moves.
+ * go on serving the old ones until this moves. The number itself lives in
+ * core (`REPLAY_VIEW_FORMAT`) so the account erasure can find every answer
+ * kept beside a replay it deletes.
  */
-const FORMAT = 23;
+const FORMAT = REPLAY_VIEW_FORMAT;
 
 /**
  * Always revalidate, and the ETag decides.

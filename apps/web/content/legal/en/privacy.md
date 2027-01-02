@@ -17,6 +17,8 @@ Most of what {name} shows is not collected from you. It is the public data Warga
 
 We process it on the basis of our **legitimate interest** in publishing statistics about a public game, the same figures Wargaming itself shows. Wargaming’s own handling of your account is described in [its privacy policy]({wargaming-policy}).
 
+When a Wargaming account is deleted, we erase it here too. We check every account we hold against Wargaming’s API, continuously, and we act on the deletion requests Wargaming forwards to its API developers. Erasing an account removes its statistics, history, rankings and vehicles, and detaches it from the battles, clans and tournaments it took part in, which keep their results without naming it. Copies in our backups disappear as the backups are rotated out.
+
 ## Your account
 
 Signing in is optional, and only possible through Wargaming.net ID. Your password is typed on Wargaming’s own page and never reaches us. When you sign in, we keep:
@@ -102,7 +104,7 @@ Some of these providers are based in the United States. Transfers there rely on 
 
 ## How long we keep it
 
-- **World of Tanks data:** as part of the statistics history, for as long as the site publishes it.
+- **World of Tanks data:** as part of the statistics history, for as long as the site publishes it, and until the account is deleted at Wargaming.
 - **Account and connections:** until you ask us to delete your account.
 - **Sessions:** until you sign out or the session expires.
 - **Payment records:** for the period French accounting law requires.
@@ -113,6 +115,8 @@ Some of these providers are based in the United States. Transfers there rely on 
 ## Your rights
 
 Under the GDPR you can ask to access the data we hold about you, to correct it, to erase it, to restrict or object to its processing, and to receive it in a portable format. Where processing relies on your consent, you can withdraw it at any time.
+
+To take your profile off {name}, you do not need to write: once signed in, open Settings, then Privacy, and remove it yourself. It is erased at once, your World of Tanks account is not affected, and you can show it again at any time, with its history starting afresh.
 
 Write to [{email}](mailto:{email}) from an address we can reply to, and tell us which account it concerns. We answer within one month.
 

@@ -340,6 +340,9 @@ importers:
       '@unicum.gg/wargaming':
         specifier: workspace:*
         version: link:../../packages/wargaming
+      fflate:
+        specifier: 0.8.3
+        version: 0.8.3
       pm2:
         specifier: ^5.4.3
         version: 5.4.3

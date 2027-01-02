@@ -15,7 +15,7 @@ import APP from "@/constants/app";
 const LEGAL = {
   /** When the three documents last changed. Bump it with any change to their
    * English, since it is what a reader is told they agreed to. */
-  LAST_UPDATED: "2026-11-18",
+  LAST_UPDATED: "2027-01-02",
   PUBLISHER: {
     NAME: "Antoine Kingue EI",
     DIRECTOR: "Antoine Kingue",
