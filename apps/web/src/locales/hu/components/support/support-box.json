@@ -24,5 +24,6 @@
   "name-style-hint": "Válassz egy betűtípust, egy hatást és egy színt a becenevedhez mindenhol {NAME} webhelyén.",
   "name-style-open": "Válassz stílust",
   "pack-prompt": "Csak az AI-asszisztensből szeretne többet?",
-  "pack-cta": "Felhasználási csomag vásárlása"
+  "pack-cta": "Felhasználási csomag vásárlása",
+  "receipts-and-invoices": "Nyugták és számlák"
 }

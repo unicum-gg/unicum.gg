@@ -1118,7 +1118,8 @@
     "winner": "الفائز",
     "made": "أُجريت",
     "ties": "التعادلات",
-    "lower": "الأدنى"
+    "lower": "الأدنى",
+    "Stripe": "Stripe"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2240,7 +2241,8 @@
     "winner": "пераможца",
     "made": "зроблены",
     "ties": "нічыі",
-    "lower": "ніжэй"
+    "lower": "ніжэй",
+    "Stripe": "Stripe"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3583,7 +3585,9 @@
     "winner": "победител",
     "made": "създадени",
     "ties": "равенства",
-    "lower": "долен"
+    "lower": "долен",
+    "Receipt": "Квитанция",
+    "Stripe": "Stripe"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4713,7 +4717,8 @@
     "winner": "pobjednik",
     "made": "napravljeno",
     "ties": "remiji",
-    "lower": "niže"
+    "lower": "niže",
+    "Stripe": "Stripe"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -6068,7 +6073,9 @@
     "winner": "vítěz",
     "made": "odehráno",
     "ties": "remízy",
-    "lower": "nižší"
+    "lower": "nižší",
+    "Receipt": "Účtenka",
+    "Stripe": "Stripe"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7429,7 +7436,9 @@
     "winner": "vinder",
     "made": "lavet",
     "ties": "uafgjorte",
-    "lower": "lavere"
+    "lower": "lavere",
+    "Receipt": "Kvittering",
+    "Stripe": "Stripe"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8783,7 +8792,9 @@
     "winner": "Gewinner",
     "made": "erstellt",
     "ties": "Unentschieden",
-    "lower": "untere"
+    "lower": "untere",
+    "Receipt": "Quittung",
+    "Stripe": "Stripe"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -10143,7 +10154,9 @@
     "winner": "νικητής",
     "made": "δημιουργήθηκαν",
     "ties": "ισοπαλίες",
-    "lower": "χαμηλότερο"
+    "lower": "χαμηλότερο",
+    "Receipt": "Απόδειξη",
+    "Stripe": "Stripe"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11484,7 +11497,9 @@
     "winner": "ganador",
     "made": "creado",
     "ties": "empates",
-    "lower": "inferior"
+    "lower": "inferior",
+    "Receipt": "Recibo",
+    "Stripe": "Stripe"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12849,7 +12864,9 @@
     "winner": "voittaja",
     "made": "tehty",
     "ties": "tasapelit",
-    "lower": "alempi"
+    "lower": "alempi",
+    "Receipt": "Kuitti",
+    "Stripe": "Stripe"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -14193,7 +14210,9 @@
     "winner": "vainqueur",
     "made": "réalisé",
     "ties": "égalités",
-    "lower": "inférieur"
+    "lower": "inférieur",
+    "Receipt": "Réception",
+    "Stripe": "Stripe"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15316,7 +15335,8 @@
     "winner": "विजेता",
     "made": "बनाए गए",
     "ties": "टाई",
-    "lower": "निचला"
+    "lower": "निचला",
+    "Stripe": "Stripe"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16674,7 +16694,9 @@
     "winner": "pobjednik",
     "made": "odigrano",
     "ties": "neriješene",
-    "lower": "niže"
+    "lower": "niže",
+    "Receipt": "Potvrda",
+    "Stripe": "Stripe"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -18034,7 +18056,9 @@
     "winner": "győztes",
     "made": "játszott",
     "ties": "döntetlenek",
-    "lower": "alsó"
+    "lower": "alsó",
+    "Receipt": "Nyugta",
+    "Stripe": "Stripe"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19390,7 +19414,9 @@
     "winner": "vincitore",
     "made": "creato",
     "ties": "pareggi",
-    "lower": "inferiore"
+    "lower": "inferiore",
+    "Receipt": "Ricevuta",
+    "Stripe": "Stripe"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20753,7 +20779,9 @@
     "winner": "勝者",
     "made": "作成",
     "ties": "引き分け",
-    "lower": "下位"
+    "lower": "下位",
+    "Receipt": "取得",
+    "Stripe": "Stripe"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21876,7 +21904,8 @@
     "winner": "жеңімпаз",
     "made": "жасалған",
     "ties": "тең ойындар",
-    "lower": "төменгі"
+    "lower": "төменгі",
+    "Stripe": "Stripe"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -23243,7 +23272,9 @@
     "winner": "승자",
     "made": "제작",
     "ties": "무승부",
-    "lower": "하위"
+    "lower": "하위",
+    "Receipt": "수령 확인",
+    "Stripe": "Stripe"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24606,7 +24637,9 @@
     "winner": "nugalėtojas",
     "made": "sukurta",
     "ties": "lygiosios",
-    "lower": "žemesnis"
+    "lower": "žemesnis",
+    "Receipt": "Kvitas",
+    "Stripe": "Stripe"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25956,7 +25989,9 @@
     "winner": "uzvarētājs",
     "made": "izveidots",
     "ties": "neizšķirti",
-    "lower": "zemāks"
+    "lower": "zemāks",
+    "Receipt": "Kvīts",
+    "Stripe": "Stripe"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -27321,7 +27356,9 @@
     "winner": "winnaar",
     "made": "gemaakt",
     "ties": "gelijkspelen",
-    "lower": "lager"
+    "lower": "lager",
+    "Receipt": "Ontvangstbewijs",
+    "Stripe": "Stripe"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28677,7 +28714,9 @@
     "winner": "vinner",
     "made": "laget",
     "ties": "uavgjorte",
-    "lower": "lavere"
+    "lower": "lavere",
+    "Receipt": "Kvittering",
+    "Stripe": "Stripe"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -30030,7 +30069,9 @@
     "winner": "zwycięzca",
     "made": "rozegrane",
     "ties": "remisy",
-    "lower": "niższy"
+    "lower": "niższy",
+    "Receipt": "Pokwitowanie",
+    "Stripe": "Stripe"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -31376,7 +31417,9 @@
     "winner": "vencedor",
     "made": "feitos",
     "ties": "empates",
-    "lower": "inferior"
+    "lower": "inferior",
+    "Receipt": "Recibo",
+    "Stripe": "Stripe"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32723,7 +32766,9 @@
     "winner": "câștigător",
     "made": "realizate",
     "ties": "egaluri",
-    "lower": "inferior"
+    "lower": "inferior",
+    "Receipt": "Chitanţă",
+    "Stripe": "Stripe"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -34058,7 +34103,9 @@
     "winner": "победитель",
     "made": "сделано",
     "ties": "ничьи",
-    "lower": "ниже"
+    "lower": "ниже",
+    "Receipt": "Квитанция",
+    "Stripe": "Stripe"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -35184,7 +35231,8 @@
     "winner": "zmagovalec",
     "made": "vytvorené",
     "ties": "remízy",
-    "lower": "spodnji"
+    "lower": "spodnji",
+    "Stripe": "Stripe"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -36544,7 +36592,9 @@
     "winner": "pobednik",
     "made": "napravljeno",
     "ties": "nerešeno",
-    "lower": "niže"
+    "lower": "niže",
+    "Receipt": "Račun",
+    "Stripe": "Stripe"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37910,7 +37960,9 @@
     "winner": "vinnare",
     "made": "skapad",
     "ties": "oavgjorda",
-    "lower": "lägre"
+    "lower": "lägre",
+    "Receipt": "Kvitto",
+    "Stripe": "Stripe"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -39271,7 +39323,9 @@
     "winner": "ผู้ชนะ",
     "made": "สร้าง",
     "ties": "เสมอ",
-    "lower": "ต่ำกว่า"
+    "lower": "ต่ำกว่า",
+    "Receipt": "ใบเสร็จ",
+    "Stripe": "Stripe"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -40395,7 +40449,8 @@
     "winner": "nagwagi",
     "made": "ginawa",
     "ties": "tabla",
-    "lower": "mas mababa"
+    "lower": "mas mababa",
+    "Stripe": "Stripe"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41753,7 +41808,9 @@
     "winner": "kazanan",
     "made": "yapılan",
     "ties": "beraberlikler",
-    "lower": "alt"
+    "lower": "alt",
+    "Receipt": "Makbuz",
+    "Stripe": "Stripe"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -43103,7 +43160,9 @@
     "winner": "переможець",
     "made": "створено",
     "ties": "нічиї",
-    "lower": "нижня"
+    "lower": "нижня",
+    "Receipt": "Квитанція",
+    "Stripe": "Stripe"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -44442,7 +44501,9 @@
     "winner": "người chiến thắng",
     "made": "đã tạo",
     "ties": "hòa",
-    "lower": "thấp hơn"
+    "lower": "thấp hơn",
+    "Receipt": "Biên nhận",
+    "Stripe": "Stripe"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45803,6 +45864,8 @@
     "winner": "获胜者",
     "made": "制作",
     "ties": "平局",
-    "lower": "较低"
+    "lower": "较低",
+    "Receipt": "收到",
+    "Stripe": "Stripe"
   }
 }
