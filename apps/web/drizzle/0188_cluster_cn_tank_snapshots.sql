@@ -1,0 +1,67 @@
+-- Physically reorder `cn_tank_snapshots` on its primary key, and record what
+-- that buys, because it is the lever migration 0147 named and could not cost.
+--
+-- WHAT 0147 LEFT OPEN
+-- 0147 dropped the EU marks index after measuring it net negative, and closed
+-- by naming the real cause: "What actually costs is PHYSICAL DISPERSION, not row
+-- count. A player's rows are written on the days they played, so they land
+-- anywhere across the 91 GB heap: the profile read touches ~340 pages and
+-- misses cache on ~44 of them." It also said every way to get locality is a
+-- 91 GB rewrite, "so none of it should be started without a measurement of what
+-- it would actually save". This is that measurement, taken on the smallest
+-- region so the answer costs four minutes instead of two hours.
+--
+-- WHAT IT SAVES, measured 2027-01-02 on five accounts picked for row count,
+-- the same five before and after, same query, same session. The figure is
+-- BUFFERS TOUCHED, because that is what decides cache pressure; the durations
+-- move less here only because CN was already largely cached and the table was
+-- cold again right after the rewrite.
+--
+--   rows returned    pages before    pages after    factor
+--        376              353             16        22.1x
+--        186              157             10        15.7x
+--        510              292             25        11.7x
+--        573              220             21        10.5x
+--
+-- Before, a player's rows sat about one per page (299 rows across 280 pages),
+-- which is dispersion at its theoretical worst. After, they are contiguous.
+-- The table also shrank 13% (4,604 MB to 3,995 MB, 6,057 to 4,823 MB with its
+-- indexes) and its heap hit ratio reads 94.5%.
+--
+-- WHY THIS AND NOT AN INDEX
+-- An index that covers these reads is larger than `shared_buffers` (2,816 MB),
+-- which is exactly what made 0146 cost 62% more per insertion than it saved.
+-- Reordering the heap adds no object to maintain on write and no bytes to the
+-- buffer pool: it makes the SAME pages answer the same query, fewer of them.
+--
+-- WHAT THIS DOES NOT SETTLE, and what has to be measured before EU
+--   - HOW LONG IT LASTS. The pipeline writes continuously and disperses again.
+--     EU takes about 2.9M rows a day against 627M held, so 0.46% a day, and the
+--     effect should hold for months; CN is not the region to read that from,
+--     since its sweep came back on 2026-12-23 and it is still filling (2.06M
+--     rows a day into a 22M-row table, about 9% a day). Re-measure these same
+--     five accounts in a week.
+--   - THE COST AT EU's SCALE. 4m11s for 4.6 GB extrapolates to roughly two
+--     hours for 121 GB with the table under ACCESS EXCLUSIVE, which is not an
+--     option: requests would pile onto the web's 60-connection pool and take
+--     the whole site down, not just one region. `pg_repack` is NOT installed
+--     (neither extension nor binary, checked), so the practicable path is to
+--     partition by hash on `player_id` first and reorder one partition at a
+--     time, each holding its lock for about two minutes.
+--   - WHETHER THE FILE EMPTIES. The reader's complaint is navigation, and a
+--     click was measured the same day at 216 to 1,723ms of server wait for the
+--     same 60 KB payload, which is a queue rather than a slow render. Whether
+--     fewer pages read per query actually drains that queue is the figure that
+--     justifies the EU work, and it is taken from a browser, not from here.
+--
+-- ALREADY APPLIED BY HAND on 2027-01-02 against production, in 4m11s, followed
+-- by ANALYZE. Recorded here so the schema history carries it and so the next
+-- person does not re-derive it. CLUSTER takes ACCESS EXCLUSIVE and rewrites the
+-- table, so it cannot run inside a transaction with anything else and must
+-- never be aimed at a served region during traffic.
+
+SET statement_timeout = 0;
+SET maintenance_work_mem = '1GB';
+
+CLUSTER cn_tank_snapshots USING cn_tank_snapshots_pkey;
+ANALYZE cn_tank_snapshots;
