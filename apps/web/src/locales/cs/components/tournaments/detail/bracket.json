@@ -1,4 +1,6 @@
 {
+  "call-right": "Před turnajem predikce označila vítěze podílem {share}: pravý odhad",
+  "call-wrong": "Před turnajem predikce označila poraženého podílem {share}: překvapení",
   "forecast": "Předpověď",
   "forecast-hint": "Šance podle hodnocení turnaje pro každou stranu, vycházející z hráčů na obou soupiskách",
   "group": "Skupina {order}",

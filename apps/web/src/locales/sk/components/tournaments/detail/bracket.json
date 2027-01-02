@@ -1,4 +1,6 @@
 {
+  "call-right": "Pred turnajem je napoved zmagovalcu pripisala {share}: napovedano vpravo",
+  "call-wrong": "Pred turnajem je napoved poražencu pripisala {share}: presenečenje",
   "forecast": "Napoved",
   "forecast-hint": "Šanca každej strany podľa hodnotenia turnaja, vychádzajúca z hráčov v oboch zostavách",
   "group": "Skupina {order}",

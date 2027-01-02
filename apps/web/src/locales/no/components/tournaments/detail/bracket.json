@@ -1,4 +1,6 @@
 {
+  "call-right": "Før turneringen ga prognosen vinneren {share}: spådd riktig",
+  "call-wrong": "Før turneringen ga prognosen taperen {share}: en overraskelse",
   "forecast": "Prognose",
   "forecast-hint": "Sjansene for hver side, basert på turneringsvurderingen til spillerne i begge lagoppstillingene",
   "group": "Gruppe {order}",

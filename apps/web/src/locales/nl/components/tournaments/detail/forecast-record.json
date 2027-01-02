@@ -1,0 +1,14 @@
+{
+  "announced": "Kans van de favoriet",
+  "calibration": "Houdt de kans stand?",
+  "calibration-hint": "Gelijkspelen gegroepeerd op de aan de favoriet gegeven kans. Wanneer de twee kolommen overeenkomen, betekent „70%” echt zeven overwinningen op tien.",
+  "favourite-won": "De favoriet heeft gewonnen",
+  "last-year": "Laatste 12 maanden",
+  "last-year-line": "van {matches} gelijkspelen in Bestorming-toernooien die rechts zijn voorspeld",
+  "method": "Elk beslist gelijkspel wordt beoordeeld tegen de voorspelling die het had voordat het toernooi begon, op basis van de beoordelingen die bij de eerste wedstrijd waren vastgezet, zodat geen enkel resultaat ooit zijn eigen voorspelling bereikt.",
+  "rating-link": "De beoordeling van het toernooi",
+  "this-tournament": "Dit toernooi",
+  "this-tournament-line": "gelijkspelen die vóór de eerste wedstrijd rechts zijn voorspeld ({share})",
+  "ties": "Gelijkspelen",
+  "title": "Hoe betrouwbaar is de voorspelling?"
+}

@@ -1,0 +1,14 @@
+{
+  "announced": "Suosikin mahdollisuus",
+  "calibration": "Pitääkö mahdollisuus paikkansa?",
+  "calibration-hint": "Tasapelit ryhmitellään suosikille annetun mahdollisuuden mukaan. Kun kaksi saraketta täsmäävät, ”70 %” tarkoittaa todella seitsemää voittoa kymmenestä.",
+  "favourite-won": "Suosikki voitti",
+  "last-year": "Viimeiset 12 kuukautta",
+  "last-year-line": "{matches} Rynnistyksen turnaustasapelistä ennuste osui oikeaan",
+  "method": "Jokainen ratkaistu tasapeli pisteytetään ennustetta vastaan sen turnauksen alkamista edeltäneen ennusteen perusteella. Ennuste perustuu ensimmäisen taistelun aikaan jäädytettyihin arvosanoihin, joten mikään tulos ei koskaan saavuta omaa ennustettaan.",
+  "rating-link": "Turnauksen arvosana",
+  "this-tournament": "Tämä turnaus",
+  "this-tournament-line": "Ennen ensimmäistä taistelua oikeaan osuneet tasapelit ({share})",
+  "ties": "Tasapelit",
+  "title": "Kuinka luotettava ennuste on?"
+}

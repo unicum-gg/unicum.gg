@@ -1,0 +1,14 @@
+{
+  "announced": "A favorit esélye",
+  "calibration": "Az esély tartása?",
+  "calibration-hint": "A favoritnak adott esély szerint csoportosított döntetlenek. Amikor a két oszlop megegyezik, a „70%” átlagban valóban hét győzelmet jelent tízből.",
+  "favourite-won": "A favorit nyert",
+  "last-year": "Az elmúlt 12 hónap",
+  "last-year-line": "a {matches} Roham-versenydöntetlen közül jobb előrejelzéssel eltalált",
+  "method": "Minden eldöntött döntetlent a verseny kezdete előtt, az első csatánál rögzített értékelések alapján készült előrejelzés ellen pontozunk, így egyetlen eredmény sem éri el valaha a saját előrejelzését.",
+  "rating-link": "A verseny értékelése",
+  "this-tournament": "Ez a verseny",
+  "this-tournament-line": "az első csata előtt jobb előrejelzéssel eltalált döntetlenek ({share})",
+  "ties": "Döntetlenek",
+  "title": "Mennyire megbízható az előrejelzés?"
+}

@@ -1,4 +1,6 @@
 {
+  "call-right": "赛事之前，预测给出的获胜者 {share}：判断为右侧",
+  "call-wrong": "赛事之前，预测给出的落败者 {share}：爆冷",
   "forecast": "预测",
   "forecast-hint": "根据双方名单中的玩家及其锦标赛评分，预测双方各自的概率",
   "group": "第 {order} 组",

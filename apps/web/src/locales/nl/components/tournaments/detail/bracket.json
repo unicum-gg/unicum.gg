@@ -1,4 +1,6 @@
 {
+  "call-right": "Voor het toernooi gaf de voorspelling de winnaar {share}: rechts voorspeld",
+  "call-wrong": "Voor het toernooi gaf de voorspelling de verliezer {share}: een verrassing",
   "forecast": "Voorspelling",
   "forecast-hint": "De kans voor elke kant volgens de toernooibeoordeling, op basis van de spelers in beide opstellingen",
   "group": "Groep {order}",

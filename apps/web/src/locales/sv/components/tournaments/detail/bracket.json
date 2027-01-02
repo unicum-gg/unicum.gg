@@ -1,4 +1,6 @@
 {
+  "call-right": "Före turneringen gav prognosen vinnaren {share}: höger tippat",
+  "call-wrong": "Före turneringen gav prognosen förloraren {share}: en skräll",
   "forecast": "Prognos",
   "forecast-hint": "Turneringsbetygets chans för varje sida, baserat på spelarna i båda laguppställningarna",
   "group": "Grupp {order}",

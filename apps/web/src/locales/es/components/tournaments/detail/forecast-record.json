@@ -1,0 +1,14 @@
+{
+  "announced": "Probabilidad del favorito",
+  "calibration": "¿Se mantiene la probabilidad?",
+  "calibration-hint": "Enfrentamientos agrupados por la probabilidad dada al favorito. Cuando las dos columnas coinciden, un «70 %» realmente significa siete victorias de cada diez.",
+  "favourite-won": "Ganó el favorito",
+  "last-year": "Últimos 12 meses",
+  "last-year-line": "de {matches} enfrentamientos de torneos de Asedio pronosticados correctamente",
+  "method": "Cada enfrentamiento decidido se puntúa contra el pronóstico que tenía antes de que comenzara su torneo, a partir de las valoraciones congeladas en la primera batalla, para que ningún resultado alcance alguna vez su propio pronóstico.",
+  "rating-link": "La clasificación del torneo",
+  "this-tournament": "Este torneo",
+  "this-tournament-line": "enfrentamientos pronosticados correctamente antes de la primera batalla ({share})",
+  "ties": "Enfrentamientos",
+  "title": "¿Qué fiabilidad tiene el pronóstico?"
+}

@@ -1,0 +1,14 @@
+{
+  "announced": "Favorīta iespēja",
+  "calibration": "Vai iespēja iztur pārbaudi?",
+  "calibration-hint": "Neizšķirtie mači sagrupēti pēc favorītam ziedotās iespējas. Kad abas kolonnas sakrīt, „70%” patiešām nozīmē septiņi uzvaras no desmit.",
+  "favourite-won": "Favorīts uzvarēja",
+  "last-year": "Pēdējie 12 mēneši",
+  "last-year-line": "No {matches} mačiem Uzbrukuma turnīrā prognoze bija labajā pusē",
+  "method": "Katrs izšķirtais mačs tiek vērtēts pret prognozi, kas tam bija pirms tā turnīra sākuma, izmantojot vērtējumus, kas iesaldēti pirmajā mačā, tāpēc neviens rezultāts jebkad nesasniedz savu prognozi.",
+  "rating-link": "Turnīra vērtējums",
+  "this-tournament": "Šis turnīrs",
+  "this-tournament-line": "Neizšķirtie, kas pirms pirmā mača bija prognozes labajā pusē ({share})",
+  "ties": "Neizšķirtie",
+  "title": "Cik uzticama ir prognoze?"
+}

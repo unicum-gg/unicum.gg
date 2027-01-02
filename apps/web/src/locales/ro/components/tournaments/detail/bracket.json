@@ -1,4 +1,6 @@
 {
+  "call-right": "Înainte de turneu, predicția a oferit câștigătorului {share}: a indicat dreapta",
+  "call-wrong": "Înainte de turneu, predicția a oferit perdantului {share}: o surpriză",
   "forecast": "Pronostic",
   "forecast-hint": "Șansa oferită de ratingul turneului pentru fiecare parte, pe baza jucătorilor din ambele loturi",
   "group": "Grupa {order}",

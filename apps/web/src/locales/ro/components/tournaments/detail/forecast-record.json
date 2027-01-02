@@ -1,0 +1,14 @@
+{
+  "announced": "Șansa favoritului",
+  "calibration": "Se menține șansa?",
+  "calibration-hint": "Egalități grupate după șansa oferită favoritului. Când cele două coloane coincid, „70%” chiar înseamnă șapte victorii din zece.",
+  "favourite-won": "Favoritul a câștigat",
+  "last-year": "Ultimele 12 luni",
+  "last-year-line": "din {matches} meciuri de turneu Violență, egalități prezise la dreapta",
+  "method": "Fiecare egalitate decisă este evaluată împotriva predicției pe care a avut-o înainte de începerea turneului, folosind ratingurile înghețate la primul meci, astfel încât niciun rezultat să nu-și atingă vreodată propria predicție.",
+  "rating-link": "Ratingul turneului",
+  "this-tournament": "Acest turneu",
+  "this-tournament-line": "egalități pentru care predicția a indicat dreapta înainte de primul meci ({share})",
+  "ties": "Egalități",
+  "title": "Cât de fiabilă este predicția?"
+}

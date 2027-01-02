@@ -1,0 +1,14 @@
+{
+  "announced": "Pagkakataon ng paborito",
+  "calibration": "Nananatili ba ang hawak na pagkakataon?",
+  "calibration-hint": "Mga tabla na pinangkat ayon sa pagkakataong ibinigay sa paborito. Kapag nagtutugma ang dalawang kolum, ang “70%” ay talagang nangangahulugang pito sa bawat sampung panalo.",
+  "favourite-won": "Nanalo ang paborito",
+  "last-year": "Huling 12 buwan",
+  "last-year-line": "sa {matches} tabla sa torneo ng Sugod na kanan ang tawag",
+  "method": "Ang bawat napagdesisyunang tabla ay nakapuntos laban sa prediksyong mayroon ito bago magsimula ang torneo nito, batay sa mga rating na nagyelo sa unang laban, kaya walang resulta ang kailanman umabot sa sarili nitong prediksyon.",
+  "rating-link": "Ang rating ng torneo",
+  "this-tournament": "Torneo na ito",
+  "this-tournament-line": "mga tabla na kanan ang tawag bago ang unang laban ({share})",
+  "ties": "Mga tabla",
+  "title": "Gaano kaaasahan ang prediksyon?"
+}

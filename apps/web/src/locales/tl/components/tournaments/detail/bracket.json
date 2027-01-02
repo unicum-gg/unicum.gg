@@ -1,4 +1,6 @@
 {
+  "call-right": "Bago ang torneo, ibinigay ng prediksyon ang {share} sa nagwagi: kanan ang tawag",
+  "call-wrong": "Bago ang torneo, ibinigay ng prediksyon ang {share} sa natalo: isang upset",
   "forecast": "Pagtataya",
   "forecast-hint": "Ang pagkakataon ng bawat panig ayon sa rating ng torneo, batay sa mga manlalaro sa dalawang roster",
   "group": "Pangkat {order}",

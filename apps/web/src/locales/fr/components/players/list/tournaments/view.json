@@ -8,7 +8,7 @@
   "no-match": "Aucun joueur du classement ne correspond à ces filtres.",
   "rank": "#",
   "player": "Joueur",
-  "rating": "Estimation de la compétence",
+  "rating": "Cote",
   "rating-hint": "Une estimation prudente de la compétence du joueur : elle augmente avec les victoires contre des équipes fortes et diminue lentement chaque jour sans bataille.",
   "reliability": "Fiabilité",
   "peak": "Record",

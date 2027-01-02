@@ -1110,7 +1110,12 @@
     "anybody": "أي شخص",
     "scored": "أحرز",
     "seven": "سبعة",
-    "turns": "دورات"
+    "turns": "دورات",
+    "forecast": "التوقعات",
+    "months": "أشهر",
+    "reaches": "يصل",
+    "result": "النتيجة",
+    "winner": "الفائز"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2224,7 +2229,12 @@
     "anybody": "любы",
     "scored": "набраў",
     "seven": "сем",
-    "turns": "ходы"
+    "turns": "ходы",
+    "forecast": "прагноз",
+    "months": "месяцы",
+    "reaches": "дасягае",
+    "result": "вынік",
+    "winner": "пераможца"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3559,7 +3569,12 @@
     "anybody": "всеки",
     "scored": "отбелязани",
     "seven": "седем",
-    "turns": "ходове"
+    "turns": "ходове",
+    "forecast": "прогноза",
+    "months": "месеци",
+    "reaches": "достига",
+    "result": "резултат",
+    "winner": "победител"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4681,7 +4696,12 @@
     "anybody": "bilo ko",
     "scored": "bodovani",
     "seven": "sedam",
-    "turns": "potezi"
+    "turns": "potezi",
+    "forecast": "prognoza",
+    "months": "mjeseci",
+    "reaches": "doseže",
+    "result": "rezultat",
+    "winner": "pobjednik"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -6028,7 +6048,12 @@
     "anybody": "kdokoli",
     "scored": "bodovalo",
     "seven": "sedm",
-    "turns": "kola"
+    "turns": "kola",
+    "forecast": "predikce",
+    "months": "měsíců",
+    "reaches": "dosáhne",
+    "result": "výsledek",
+    "winner": "vítěz"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7381,7 +7406,12 @@
     "anybody": "hvem som helst",
     "scored": "scorede",
     "seven": "syv",
-    "turns": "omgange"
+    "turns": "omgange",
+    "forecast": "forudsigelse",
+    "months": "måneder",
+    "reaches": "når",
+    "result": "resultat",
+    "winner": "vinder"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8727,7 +8757,12 @@
     "anybody": "jeder",
     "scored": "erzielt",
     "seven": "sieben",
-    "turns": "Runden"
+    "turns": "Runden",
+    "forecast": "Prognose",
+    "months": "Monate",
+    "reaches": "erreicht",
+    "result": "Ergebnis",
+    "winner": "Gewinner"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -10079,7 +10114,12 @@
     "anybody": "οποιοσδήποτε",
     "scored": "βαθμολογήθηκε",
     "seven": "επτά",
-    "turns": "γύροι"
+    "turns": "γύροι",
+    "forecast": "πρόβλεψη",
+    "months": "μήνες",
+    "reaches": "φτάνει",
+    "result": "αποτέλεσμα",
+    "winner": "νικητής"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11412,7 +11452,12 @@
     "anybody": "cualquiera",
     "scored": "puntuó",
     "seven": "siete",
-    "turns": "turnos"
+    "turns": "turnos",
+    "forecast": "pronóstico",
+    "months": "meses",
+    "reaches": "alcances",
+    "result": "resultado",
+    "winner": "ganador"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12769,7 +12814,12 @@
     "anybody": "kuka tahansa",
     "scored": "pisteytetty",
     "seven": "seitsemän",
-    "turns": "vuorot"
+    "turns": "vuorot",
+    "forecast": "ennuste",
+    "months": "kuukaudet",
+    "reaches": "saavuttaa",
+    "result": "tulos",
+    "winner": "voittaja"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -14105,7 +14155,12 @@
     "anybody": "n'importe qui",
     "scored": "a marqué",
     "seven": "sept",
-    "turns": "tours"
+    "turns": "tours",
+    "forecast": "prévision",
+    "months": "mois",
+    "reaches": "atteint",
+    "result": "résultat",
+    "winner": "vainqueur"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15220,7 +15275,12 @@
     "anybody": "कोई भी",
     "scored": "स्कोर किया",
     "seven": "सात",
-    "turns": "बार"
+    "turns": "बार",
+    "forecast": "पूर्वानुमान",
+    "months": "महीने",
+    "reaches": "पहुँच",
+    "result": "परिणाम",
+    "winner": "विजेता"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16570,7 +16630,12 @@
     "anybody": "bilo tko",
     "scored": "postigao",
     "seven": "sedam",
-    "turns": "krugovi"
+    "turns": "krugovi",
+    "forecast": "prognoza",
+    "months": "mjeseci",
+    "reaches": "doseže",
+    "result": "rezultat",
+    "winner": "pobjednik"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17922,7 +17987,12 @@
     "anybody": "bárki",
     "scored": "pontot szerzett",
     "seven": "hét",
-    "turns": "körök"
+    "turns": "körök",
+    "forecast": "előrejelzés",
+    "months": "hónapok",
+    "reaches": "eléri",
+    "result": "eredmény",
+    "winner": "győztes"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19270,7 +19340,12 @@
     "anybody": "chiunque",
     "scored": "segnato",
     "seven": "sette",
-    "turns": "turni"
+    "turns": "turni",
+    "forecast": "previsione",
+    "months": "mesi",
+    "reaches": "raggiunge",
+    "result": "risultato",
+    "winner": "vincitore"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20625,7 +20700,12 @@
     "anybody": "誰でも",
     "scored": "獲得",
     "seven": "7",
-    "turns": "ターン"
+    "turns": "ターン",
+    "forecast": "予測",
+    "months": "ヶ月",
+    "reaches": "到達",
+    "result": "結果",
+    "winner": "勝者"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21740,7 +21820,12 @@
     "anybody": "кез келгені",
     "scored": "ұпай жинаған",
     "seven": "жеті",
-    "turns": "кезеңдер"
+    "turns": "кезеңдер",
+    "forecast": "болжам",
+    "months": "айлар",
+    "reaches": "жетеді",
+    "result": "нәтиже",
+    "winner": "жеңімпаз"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -23099,7 +23184,12 @@
     "anybody": "누구나",
     "scored": "득점",
     "seven": "7",
-    "turns": "턴"
+    "turns": "턴",
+    "forecast": "예측",
+    "months": "개월",
+    "reaches": "도달",
+    "result": "결과",
+    "winner": "승자"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24454,7 +24544,12 @@
     "anybody": "bet kas",
     "scored": "įvertinta",
     "seven": "septyni",
-    "turns": "posūkiai"
+    "turns": "posūkiai",
+    "forecast": "prognozė",
+    "months": "mėnesiai",
+    "reaches": "pasiekia",
+    "result": "rezultatas",
+    "winner": "nugalėtojas"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25796,7 +25891,12 @@
     "anybody": "jebkurš",
     "scored": "ieguva punktus",
     "seven": "septiņi",
-    "turns": "gājieni"
+    "turns": "gājieni",
+    "forecast": "prognoze",
+    "months": "mēneši",
+    "reaches": "sasniedz",
+    "result": "rezultāts",
+    "winner": "uzvarētājs"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -27153,7 +27253,12 @@
     "anybody": "iedereen",
     "scored": "gescoord",
     "seven": "zeven",
-    "turns": "beurten"
+    "turns": "beurten",
+    "forecast": "voorspelling",
+    "months": "maanden",
+    "reaches": "bereiken",
+    "result": "resultaat",
+    "winner": "winnaar"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28501,7 +28606,12 @@
     "anybody": "hvem som helst",
     "scored": "scoret",
     "seven": "sju",
-    "turns": "omganger"
+    "turns": "omganger",
+    "forecast": "prognose",
+    "months": "måneder",
+    "reaches": "når",
+    "result": "resultat",
+    "winner": "vinner"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29846,7 +29956,12 @@
     "anybody": "ktokolwiek",
     "scored": "zdobytych",
     "seven": "siedem",
-    "turns": "tury"
+    "turns": "tury",
+    "forecast": "prognoza",
+    "months": "miesiące",
+    "reaches": "zasięgi",
+    "result": "wynik",
+    "winner": "zwycięzca"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -31184,7 +31299,12 @@
     "anybody": "qualquer um",
     "scored": "pontuados",
     "seven": "sete",
-    "turns": "turnos"
+    "turns": "turnos",
+    "forecast": "previsão",
+    "months": "meses",
+    "reaches": "alcances",
+    "result": "resultado",
+    "winner": "vencedor"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32523,7 +32643,12 @@
     "anybody": "oricine",
     "scored": "a obținut",
     "seven": "șapte",
-    "turns": "runde"
+    "turns": "runde",
+    "forecast": "predicție",
+    "months": "luni",
+    "reaches": "atinge",
+    "result": "rezultat",
+    "winner": "câștigător"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33850,7 +33975,12 @@
     "anybody": "любой",
     "scored": "набрал",
     "seven": "семь",
-    "turns": "ходы"
+    "turns": "ходы",
+    "forecast": "прогноз",
+    "months": "месяцы",
+    "reaches": "достигает",
+    "result": "результат",
+    "winner": "победитель"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -34968,7 +35098,12 @@
     "anybody": "kdorkoli",
     "scored": "dosegel",
     "seven": "sedem",
-    "turns": "obrati"
+    "turns": "obrati",
+    "forecast": "napoved",
+    "months": "meseci",
+    "reaches": "doseže",
+    "result": "rezultat",
+    "winner": "zmagovalec"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -36320,7 +36455,12 @@
     "anybody": "bilo ko",
     "scored": "bodovano",
     "seven": "sedam",
-    "turns": "runde"
+    "turns": "runde",
+    "forecast": "prognoza",
+    "months": "meseci",
+    "reaches": "doseže",
+    "result": "rezultat",
+    "winner": "pobednik"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37678,7 +37818,12 @@
     "anybody": "vem som helst",
     "scored": "poängsatta",
     "seven": "sju",
-    "turns": "turer"
+    "turns": "turer",
+    "forecast": "prognos",
+    "months": "månader",
+    "reaches": "når",
+    "result": "resultat",
+    "winner": "vinnare"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -39031,7 +39176,12 @@
     "anybody": "ใครก็ได้",
     "scored": "ทำคะแนน",
     "seven": "เจ็ด",
-    "turns": "เทิร์น"
+    "turns": "เทิร์น",
+    "forecast": "การคาดการณ์",
+    "months": "เดือน",
+    "reaches": "การเข้าถึง",
+    "result": "ผลลัพธ์",
+    "winner": "ผู้ชนะ"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -40147,7 +40297,12 @@
     "anybody": "sinuman",
     "scored": "nakapuntos",
     "seven": "pito",
-    "turns": "mga pagliko"
+    "turns": "mga pagliko",
+    "forecast": "prediksyon",
+    "months": "buwan",
+    "reaches": "umabot",
+    "result": "resulta",
+    "winner": "nagwagi"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41497,7 +41652,12 @@
     "anybody": "herhangi biri",
     "scored": "puan aldı",
     "seven": "yedi",
-    "turns": "turlar"
+    "turns": "turlar",
+    "forecast": "tahmin",
+    "months": "aylar",
+    "reaches": "ulaşır",
+    "result": "sonuç",
+    "winner": "kazanan"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -42839,7 +42999,12 @@
     "anybody": "будь-хто",
     "scored": "набрав",
     "seven": "сім",
-    "turns": "ходи"
+    "turns": "ходи",
+    "forecast": "прогноз",
+    "months": "місяці",
+    "reaches": "досягає",
+    "result": "результат",
+    "winner": "переможець"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -44170,7 +44335,12 @@
     "anybody": "bất kỳ ai",
     "scored": "đã ghi điểm",
     "seven": "bảy",
-    "turns": "lượt"
+    "turns": "lượt",
+    "forecast": "dự đoán",
+    "months": "tháng",
+    "reaches": "lượt tiếp cận",
+    "result": "kết quả",
+    "winner": "người chiến thắng"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45523,6 +45693,11 @@
     "anybody": "任何人",
     "scored": "得分",
     "seven": "七",
-    "turns": "回合"
+    "turns": "回合",
+    "forecast": "预测",
+    "months": "月份",
+    "reaches": "达到",
+    "result": "结果",
+    "winner": "获胜者"
   }
 }

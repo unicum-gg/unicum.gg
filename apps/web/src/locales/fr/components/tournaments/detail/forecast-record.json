@@ -1,0 +1,14 @@
+{
+  "announced": "Chance du favori",
+  "calibration": "La chance est-elle confirmée ?",
+  "calibration-hint": "Les égalités sont regroupées selon la chance donnée au favori. Quand les deux colonnes concordent, « 70 % » signifie vraiment sept victoires sur dix.",
+  "favourite-won": "Le favori a gagné",
+  "last-year": "12 derniers mois",
+  "last-year-line": "sur {matches} batailles de tournoi d’Offensive correctement pronostiquées",
+  "method": "Chaque égalité décidée est évaluée contre la prévision établie avant le début de son tournoi, à partir des notations figées lors de la première bataille, afin qu’aucun résultat n’atteigne jamais sa propre prévision.",
+  "rating-link": "La notation du tournoi",
+  "this-tournament": "Ce tournoi",
+  "this-tournament-line": "égalités dont la prévision était correcte avant la première bataille ({share})",
+  "ties": "Égalités",
+  "title": "Quelle est la fiabilité de la prévision ?"
+}

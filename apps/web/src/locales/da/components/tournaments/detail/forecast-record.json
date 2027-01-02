@@ -1,0 +1,14 @@
+{
+  "announced": "Favorittens chance",
+  "calibration": "Holder chancen?",
+  "calibration-hint": "Uafgjorte opgør grupperet efter den chance, der blev givet til favoritten. Når de to kolonner stemmer overens, betyder »70 %« virkelig syv sejre ud af ti.",
+  "favourite-won": "Favoritten vandt",
+  "last-year": "Seneste 12 måneder",
+  "last-year-line": "af {matches} uafgjorte Onslaught-turneringsopgør, hvor højre blev kaldt",
+  "method": "Hvert afgjort opgør scores mod den forudsigelse, det havde, før turneringen begyndte, ud fra vurderingerne, der blev fastfrosset ved den første kamp, så intet resultat nogensinde når sin egen forudsigelse.",
+  "rating-link": "Turneringens vurdering",
+  "this-tournament": "Denne turnering",
+  "this-tournament-line": "opgør, hvor højre blev kaldt før den første kamp ({share})",
+  "ties": "Opgør",
+  "title": "Hvor pålidelig er forudsigelsen?"
+}

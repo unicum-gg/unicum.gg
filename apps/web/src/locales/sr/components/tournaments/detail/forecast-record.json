@@ -1,0 +1,14 @@
+{
+  "announced": "Шанса favorita",
+  "calibration": "Да ли се šansa одржава?",
+  "calibration-hint": "Мечеви су груписани према šansa dato фавориту. Када се две колона слажу, „70%“ заиста значи sedam победе од десет.",
+  "favourite-won": "Победе favorita",
+  "last-year": "Последњих 12 meseci",
+  "last-year-line": "од {matches} турнирских мечева у режиму Juriš, prognoza је била десно",
+  "method": "Сваки одлучени меч је bodovano protiv prognoze коју је имао Пре почетка турнира, на основу замрзнутих рејтинзи на првом мечу, тако да ниједан rezultat ikad ne doseže сопствену prognoza.",
+  "rating-link": "Rejting турнира",
+  "this-tournament": "Овај турнир",
+  "this-tournament-line": "мечева прогнозиранo десно пре првог меча ({share})",
+  "ties": "Мечеви",
+  "title": "Колико је pouzdana prognoza?"
+}

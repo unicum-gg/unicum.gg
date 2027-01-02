@@ -1,4 +1,6 @@
 {
+  "call-right": "Vor dem Turnier gab die Prognose dem Gewinner {share}: richtig vorhergesagt",
+  "call-wrong": "Vor dem Turnier gab die Prognose dem Verlierer {share}: eine Überraschung",
   "forecast": "Prognose",
   "forecast-hint": "Die Chance jeder Seite, basierend auf den Spielern beider Aufstellungen",
   "group": "Gruppe {order}",
