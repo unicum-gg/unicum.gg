@@ -1,7 +1,7 @@
 {
   "effective": "epektibo",
   "impact": "Epekto",
-  "screen": "screen",
+  "screen": "baluti na may pagitan",
   "line": {
     "at": "{thickness} mm sa {angle}°",
     "glances-off": "dumadausdos palayo",
@@ -13,7 +13,7 @@
     "module": "isang module, hindi baluti",
     "overmatch": "overmatched, hindi maaari itong ilihis",
     "ricochet": "dumadausdos palayo, anuman ang bala",
-    "screen": "screen o kadena, wala sa likod",
+    "screen": "baluti na may pagitan o kadena, wala sa likod nito",
     "unknown": "walang nailathalang kapal"
   },
   "verdict": "{percent}% ng mga putok ang tumatagos",

@@ -1,7 +1,7 @@
 {
   "effective": "účinné",
   "impact": "Vpliv",
-  "screen": "obrazovka",
+  "screen": "razmaknjeni pancier",
   "line": {
     "at": "{thickness} mm pri uhle {angle}°",
     "glances-off": "odrazí sa",
@@ -13,7 +13,7 @@
     "module": "modul, nie pancier",
     "overmatch": "prebitie, nie je možné ho odraziť stranou",
     "ricochet": "odrazí sa, nech je granát akýkoľvek",
-    "screen": "obrazovka alebo pás, za nimi nič",
+    "screen": "razmaknjeni pancier ali pás, nič za njim",
     "unknown": "debelina ni objavljena"
   },
   "verdict": "Cez pancier prejde {percent}% streli",

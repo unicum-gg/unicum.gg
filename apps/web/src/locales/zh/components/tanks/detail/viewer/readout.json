@@ -1,7 +1,7 @@
 {
   "effective": "有效",
   "impact": "影响",
-  "screen": "屏幕",
+  "screen": "间隙装甲",
   "line": {
     "at": "{thickness} 毫米，角度为 {angle}°",
     "glances-off": "擦过",
@@ -13,7 +13,7 @@
     "module": "模块，而非装甲",
     "overmatch": "被碾压，无法远离",
     "ricochet": "擦过，无论什么炮弹",
-    "screen": "屏幕或履带，落后无物",
+    "screen": "间隙装甲或履带，后方无任何物体",
     "unknown": "厚度未公布"
   },
   "verdict": "{percent}% 的射击次数穿透",

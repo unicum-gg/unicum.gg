@@ -1,7 +1,7 @@
 {
   "effective": "effettivo",
   "impact": "Impatto",
-  "screen": "schermata",
+  "screen": "corazza spaziata",
   "line": {
     "at": "{thickness} mm a {angle}°",
     "glances-off": "rimbalza",
@@ -13,7 +13,7 @@
     "module": "un modulo, non corazza",
     "overmatch": "sovracalibrato, non può essere deviato",
     "ricochet": "rimbalza, qualunque sia il proiettile",
-    "screen": "una schermata o un cingolo, nulla dietro",
+    "screen": "corazza spaziata o un cingolo, nulla dietro",
     "unknown": "spessore non pubblicato"
   },
   "verdict": "Passa il {percent}% dei colpi",

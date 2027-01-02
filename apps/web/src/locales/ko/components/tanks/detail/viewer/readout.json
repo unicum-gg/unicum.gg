@@ -1,7 +1,7 @@
 {
   "effective": "유효",
   "impact": "충격",
-  "screen": "화면",
+  "screen": "간격 장갑",
   "line": {
     "at": "각도 {angle}°에서 {thickness} mm",
     "glances-off": "빗겨 나감",
@@ -13,7 +13,7 @@
     "module": "모듈, 장갑 아님",
     "overmatch": "오버매치, 튕겨내기 불가",
     "ricochet": "포탄이 무엇이든 도탄됨",
-    "screen": "화면 또는 궤도, 뒤에 없음",
+    "screen": "간격 장갑 또는 궤도, 뒤에는 없음",
     "unknown": "두께 미공개"
   },
   "verdict": "발사 횟수 중 {percent}% 관통",

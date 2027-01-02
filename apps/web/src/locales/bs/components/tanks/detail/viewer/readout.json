@@ -1,7 +1,7 @@
 {
   "effective": "efektivno",
   "impact": "Uticaj",
-  "screen": "ekran",
+  "screen": "razmaknuti oklop",
   "line": {
     "at": "{thickness} mm pri {angle}°",
     "glances-off": "odbija se",
@@ -13,7 +13,7 @@
     "module": "modul, ne oklop",
     "overmatch": "prekomjerno probijen, ne može se odbiti",
     "ricochet": "odbija se, šta god da je granata",
-    "screen": "ekran ili gusjenica, ništa iza",
+    "screen": "razmaknuti oklop ili gusjenica, iza toga nema ništa",
     "unknown": "debljina nije objavljena"
   },
   "verdict": "{percent}% pucnjeva prolazi",

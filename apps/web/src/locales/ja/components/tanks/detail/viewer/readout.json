@@ -1,7 +1,7 @@
 {
   "effective": "実効値",
   "impact": "インパクト",
-  "screen": "画面",
+  "screen": "空間装甲",
   "line": {
     "at": "{thickness} mm、{angle}°で",
     "glances-off": "弾かれる",
@@ -13,7 +13,7 @@
     "module": "モジュール、装甲ではない",
     "overmatch": "口径差で貫通、跳弾不可",
     "ricochet": "跳弾、砲弾が何でも弾かれる",
-    "screen": "画面または履帯、後方にはなし",
+    "screen": "空間装甲または履帯、後方にはなし",
     "unknown": "厚さ未公開"
   },
   "verdict": "発砲数のうち{percent}%が貫通する",

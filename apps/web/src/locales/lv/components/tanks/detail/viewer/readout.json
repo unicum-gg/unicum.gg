@@ -1,7 +1,7 @@
 {
   "effective": "efektīvs",
   "impact": "Ietekme",
-  "screen": "ekrāns",
+  "screen": "atstatītās bruņas",
   "line": {
     "at": "{thickness} mm pie {angle}°",
     "glances-off": "rikošetē",
@@ -13,7 +13,7 @@
     "module": "modulis, nevis bruņas",
     "overmatch": "pārspēts, nevar tikt novirzīts prom",
     "ricochet": "rikošetē neatkarīgi no lādiņa",
-    "screen": "ekrāns vai kāpurķēde, aiz tā nekas nav",
+    "screen": "atstatītās bruņas vai kāpurķēde, aiz tās nav nekas",
     "unknown": "biezums nav norādīts"
   },
   "verdict": "{percent}% šāvienu izkļūst cauri",

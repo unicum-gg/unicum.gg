@@ -1,7 +1,7 @@
 {
   "effective": "tehokas",
   "impact": "Vaikutus",
-  "screen": "näyttö",
+  "screen": "välikerrospanssari",
   "line": {
     "at": "{thickness} mm kulmassa {angle}°",
     "glances-off": "kimpoaa",
@@ -13,7 +13,7 @@
     "module": "moduuli, ei panssaria",
     "overmatch": "yliläpäisy, ei voi kääntää vieraaksi",
     "ricochet": "kimpoaa, mikä tahansa ammus",
-    "screen": "näyttö tai tela, jonka jäljessä ei ole mitään",
+    "screen": "välikerrospanssari tai tela, sen takana ei mitään",
     "unknown": "panssaripaksuutta ei ole ilmoitettu"
   },
   "verdict": "{percent}% laukauksista läpäisee",

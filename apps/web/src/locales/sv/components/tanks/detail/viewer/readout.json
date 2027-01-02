@@ -1,7 +1,7 @@
 {
   "effective": "effektiv",
   "impact": "Påverkan",
-  "screen": "skärm",
+  "screen": "mellanrumspansar",
   "line": {
     "at": "{thickness} mm vid {angle}°",
     "glances-off": "rikoschetterar",
@@ -13,7 +13,7 @@
     "module": "en modul, inte pansar",
     "overmatch": "övermatchad, kan inte avvärjas",
     "ricochet": "rikoschetterar, vilken granat som helst",
-    "screen": "en skärm eller ett band, inget bakom",
+    "screen": "mellanrumspansar eller ett band, inget bakom det",
     "unknown": "ingen tjocklek angiven"
   },
   "verdict": "{percent} % av skotten går igenom",

@@ -1,7 +1,7 @@
 {
   "effective": "skuteczna",
   "impact": "Wpływ",
-  "screen": "ekran",
+  "screen": "pancerz warstwowy",
   "line": {
     "at": "{thickness} mm przy {angle}°",
     "glances-off": "rykoszetuje",
@@ -13,7 +13,7 @@
     "module": "moduł, nie pancerz",
     "overmatch": "nadkalibrowe, nie można odchylić",
     "ricochet": "rykoszetuje, cokolwiek wystrzeli pocisk",
-    "screen": "ekran lub gąsienica, nic za nim",
+    "screen": "pancerz warstwowy lub gąsienica, za nimi nic",
     "unknown": "brak podanej grubości"
   },
   "verdict": "{percent}% Strzałów przebija",

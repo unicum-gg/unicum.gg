@@ -1,7 +1,7 @@
 {
   "effective": "efektyvus",
   "impact": "Poveikis",
-  "screen": "ekranas",
+  "screen": "tarpiniai šarvai",
   "line": {
     "at": "{thickness} mm esant {angle}° kampui",
     "glances-off": "atšoka",
@@ -13,7 +13,7 @@
     "module": "modulis, ne šarvai",
     "overmatch": "persvertas, negali būti nukreiptas nuotoliu",
     "ricochet": "atšoka, nesvarbu, koks sviedinys",
-    "screen": "ekranas arba vikšras, nieko neatsilieka",
+    "screen": "tarpiniai šarvai arba vikšras, už jo nieko neatsilieka",
     "unknown": "šarvų storis neskelbiamas"
   },
   "verdict": "{percent}% šūvių prasiskverbia",

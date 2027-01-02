@@ -1,7 +1,7 @@
 {
   "effective": "efektivní",
   "impact": "Dopad",
-  "screen": "obrazovka",
+  "screen": "pancéřování s mezerou",
   "line": {
     "at": "{thickness} mm při úhlu {angle}°",
     "glances-off": "odrazí se",
@@ -13,7 +13,7 @@
     "module": "modul, ne pancéřování",
     "overmatch": "překalibrováno, nelze odklonit",
     "ricochet": "odrazí se, ať už je granát jakýkoli",
-    "screen": "obrazovka nebo pás, nic za nimi",
+    "screen": "pancéřování s mezerou nebo pás, nic za ním",
     "unknown": "tloušťka není uvedena"
   },
   "verdict": "{percent}% výstřelů projde",

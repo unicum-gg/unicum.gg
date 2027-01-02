@@ -1,7 +1,7 @@
 {
   "effective": "eficaz",
   "impact": "Impacto",
-  "screen": "tela",
+  "screen": "blindagem espaçada",
   "line": {
     "at": "{thickness} mm a {angle}°",
     "glances-off": "ricocheteia",
@@ -13,7 +13,7 @@
     "module": "um módulo, não blindagem",
     "overmatch": "sobrepujado, não pode ser desviado",
     "ricochet": "ricocheteia, qualquer que seja o projétil",
-    "screen": "uma tela ou esteira, nada atrás",
+    "screen": "blindagem espaçada ou uma esteira, nada atrás",
     "unknown": "espessura não publicada"
   },
   "verdict": "{percent}% dos disparos passam",

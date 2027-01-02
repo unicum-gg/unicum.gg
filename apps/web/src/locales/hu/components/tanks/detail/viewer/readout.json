@@ -1,7 +1,7 @@
 {
   "effective": "hatékony",
   "impact": "Hatás",
-  "screen": "képernyő",
+  "screen": "térközös páncélzat",
   "line": {
     "at": "{thickness} mm {angle}°-os szögben",
     "glances-off": "lepattan",
@@ -13,7 +13,7 @@
     "module": "egy modul, nem páncélzat",
     "overmatch": "túlütött, nem lehet távol tartani",
     "ricochet": "lepattan, bármi legyen is a lövedék",
-    "screen": "egy képernyő vagy lánctalp, semmi mögött",
+    "screen": "térközös páncélzat vagy lánctalp, mögötte semmi",
     "unknown": "nincs közzétett vastagság"
   },
   "verdict": "A lövések {percent}%-a átüt",

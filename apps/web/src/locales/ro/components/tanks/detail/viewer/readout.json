@@ -1,7 +1,7 @@
 {
   "effective": "efectiv",
   "impact": "Impact",
-  "screen": "ecran",
+  "screen": "blindaj distanțat",
   "line": {
     "at": "{thickness} mm la {angle}°",
     "glances-off": "ricoșează",
@@ -13,7 +13,7 @@
     "module": "un modul, nu blindaj",
     "overmatch": "supracalibrat, nu poate fi deviat",
     "ricochet": "ricoșează, indiferent de obuz",
-    "screen": "un ecran sau o șenilă, nimic în urma lor",
+    "screen": "blindaj distanțat sau o șenilă, nimic în urma sa",
     "unknown": "grosime nepublicată"
   },
   "verdict": "{percent}% dintre lovituri trec",

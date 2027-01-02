@@ -1,7 +1,7 @@
 {
   "effective": "efectivo",
   "impact": "Impact",
-  "screen": "pantalla",
+  "screen": "blindaje espaciado",
   "line": {
     "at": "{thickness} mm a {angle}°",
     "glances-off": "rebota",
@@ -13,7 +13,7 @@
     "module": "un módulo, no es blindaje",
     "overmatch": "superado por el calibre, no se puede desviar",
     "ricochet": "rebota, lo que sea el proyectil",
-    "screen": "una pantalla o una oruga, nada detrás",
+    "screen": "blindaje espaciado o una oruga, nada detrás",
     "unknown": "espesor no publicado"
   },
   "verdict": "{percent}% de los disparos atraviesan",

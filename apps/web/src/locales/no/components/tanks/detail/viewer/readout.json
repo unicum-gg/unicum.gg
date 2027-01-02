@@ -1,7 +1,7 @@
 {
   "effective": "effektiv",
   "impact": "Innvirkning",
-  "screen": "skjerm",
+  "screen": "panser med mellomrom",
   "line": {
     "at": "{thickness} mm ved {angle}°",
     "glances-off": "preller av",
@@ -13,7 +13,7 @@
     "module": "en modul, ikke panser",
     "overmatch": "overmatchet, kan ikke avledes",
     "ricochet": "preller av, uansett granat",
-    "screen": "en skjerm eller et belte, ingenting bak",
+    "screen": "panser med mellomrom eller et belte, ingenting bak",
     "unknown": "tykkelse ikke oppgitt"
   },
   "verdict": "{percent}% av skuddene trenger gjennom",

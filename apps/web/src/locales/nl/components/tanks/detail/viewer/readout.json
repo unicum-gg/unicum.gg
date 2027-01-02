@@ -1,7 +1,7 @@
 {
   "effective": "effectief",
   "impact": "Impact",
-  "screen": "scherm",
+  "screen": "pantser met tussenruimte",
   "line": {
     "at": "{thickness} mm bij {angle}°",
     "glances-off": "ketst af",
@@ -13,7 +13,7 @@
     "module": "een module, geen pantser",
     "overmatch": "overmatcht, kan niet worden afgeketst",
     "ricochet": "ketst af, wat voor granaat dan ook",
-    "screen": "een scherm of rupsband, niets erachter",
+    "screen": "pantser met tussenruimte of een rupsband, niets achter",
     "unknown": "pantserdikte niet gepubliceerd"
   },
   "verdict": "{percent}% van de schoten dringt door",

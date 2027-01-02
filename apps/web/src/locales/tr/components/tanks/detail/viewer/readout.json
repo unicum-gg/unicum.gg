@@ -1,7 +1,7 @@
 {
   "effective": "etkili",
   "impact": "Etkileme",
-  "screen": "ekran",
+  "screen": "aralıklı zırh",
   "line": {
     "at": "{thickness} mm, {angle}° açıyla",
     "glances-off": "sekiyor",
@@ -13,7 +13,7 @@
     "module": "bir modül, zırh değil",
     "overmatch": "aşırı delme, sektirilme olamaz",
     "ricochet": "sekiyor, mermi ne olursa olsun",
-    "screen": "bir ekran veya palet, geride hiçbir şey yok",
+    "screen": "aralıklı zırh veya bir palet, arkasında hiçbir şey yok",
     "unknown": "kalınlık bilgisi yok"
   },
   "verdict": "Atışların {percent}%’si geçer",
