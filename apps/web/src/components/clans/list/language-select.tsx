@@ -1,19 +1,11 @@
 "use client";
 
 import { numberFormat } from "@/lib/format";
-import { languageToCountryCode } from "@unicum.gg/shared";
 
 import { useLocale } from "@onruntime/translations/react";
 import { languageDisplayName } from "@/lib/language-name";
-import Image from "next/image";
-import { useRouter } from "@/hooks/use-router";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { LanguageOptionLabel } from "@/components/language-option-label";
+import { LinkSelect } from "@/components/link-select";
 import ROUTES from "@/constants/routes";
 import type { Region } from "@unicum.gg/wargaming";
 import { useTranslation } from "@/hooks/use-translation";
@@ -26,9 +18,10 @@ export type ClanLanguageOption = {
 const ALL = "all";
 
 /**
- * Compact language picker for the top-clans board: a single select that
- * navigates to the chosen language leaderboard (or back to the all-languages
- * landing). Mirror of the players board's language select; the `strict` suffix
+ * Compact language picker for the top-clans board: a single select whose
+ * choices are the language leaderboards (and the all-languages landing), as
+ * real links, so the language views are reachable by a crawler too. See
+ * `LinkSelect`. Mirror of the players board's language select; the `strict` suffix
  * is preserved across switches.
  */
 export function ClanLanguageSelect({
@@ -48,55 +41,35 @@ export function ClanLanguageSelect({
 }) {
   const { locale } = useLocale();
   const { t } = useTranslation("components/clans/list/view");
-  const router = useRouter();
-  const onChange = (value: string) => {
+  const hrefFor = (code: string | null): string => {
     if (finder) {
-      router.push(
-        value === ALL
-          ? ROUTES.CLANS_FINDER(region)
-          : ROUTES.CLANS_FINDER_BY_LANGUAGE(region, value),
-      );
-      return;
+      return code === null
+        ? ROUTES.CLANS_FINDER(region)
+        : ROUTES.CLANS_FINDER_BY_LANGUAGE(region, code);
     }
-    router.push(
-      value === ALL
-        ? ROUTES.CLANS(region)
-        : ROUTES.CLANS_BY_LANGUAGE(region, value, strict),
-    );
+    return code === null
+      ? ROUTES.CLANS(region)
+      : ROUTES.CLANS_BY_LANGUAGE(region, code, strict);
   };
   return (
-    <Select value={active ?? ALL} onValueChange={onChange}>
-      <SelectTrigger
-        size="sm"
-        className="w-48 rounded-md bg-transparent py-0 text-xs data-[size=sm]:h-7 dark:bg-transparent"
-      >
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={ALL}>{t("all-languages")}</SelectItem>
-        {available.map((lang) => {
-          const flag = languageToCountryCode(lang.code, region);
-          return (
-            <SelectItem key={lang.code} value={lang.code}>
-              <span className="flex items-center gap-2">
-                {flag && (
-                  <Image
-                    src={`/flags/s/${flag}.svg`}
-                    alt=""
-                    width={16}
-                    height={12}
-                    className="h-3 w-auto"
-                  />
-                )}
-                <span>{languageDisplayName(lang.code, locale, { standalone: true })}</span>
-                <span className="text-fd-muted-foreground/70 tabular-nums">
-                  {numberFormat(locale).format(lang.clansCount)}
-                </span>
-              </span>
-            </SelectItem>
-          );
-        })}
-      </SelectContent>
-    </Select>
+    <LinkSelect
+      value={active ?? ALL}
+      className="w-48 rounded-md bg-transparent py-0 text-xs data-[size=sm]:h-7 dark:bg-transparent"
+      options={[
+        { value: ALL, href: hrefFor(null), label: t("all-languages") },
+        ...available.map((lang) => ({
+          value: lang.code,
+          href: hrefFor(lang.code),
+          label: (
+            <LanguageOptionLabel
+              code={lang.code}
+              region={region}
+              count={numberFormat(locale).format(lang.clansCount)}
+              name={languageDisplayName(lang.code, locale, { standalone: true })}
+            />
+          ),
+        })),
+      ]}
+    />
   );
 }

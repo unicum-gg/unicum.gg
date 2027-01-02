@@ -1,5 +1,6 @@
 "use client";
 
+import { isPlainClick } from "@/lib/link-menu";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
@@ -234,18 +235,6 @@ function slicePage<T>(
 /** Whether two pages hold the same rows, in the same order. */
 function sameRows<T>(a: T[], b: T[]): boolean {
   return a.length === b.length && a.every((row, i) => row === b[i]);
-}
-
-/** Whether a click is the plain one we answer ourselves, rather than the
- * reader asking their browser for a second tab or a download. */
-function isPlainClick(event: React.MouseEvent): boolean {
-  return (
-    event.button === 0 &&
-    !event.metaKey &&
-    !event.ctrlKey &&
-    !event.shiftKey &&
-    !event.altKey
-  );
 }
 
 const CONTROL_CLASS =

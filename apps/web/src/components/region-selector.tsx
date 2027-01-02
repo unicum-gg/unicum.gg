@@ -12,13 +12,7 @@ import { useRegion } from "@/hooks/use-region";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/hooks/use-translation";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { LinkSelect } from "@/components/link-select";
 import {
   isRegion,
   REGION_EMOJI,
@@ -177,51 +171,33 @@ export function RegionSelector() {
     router.push(targetForRegion(pathname, search, next));
   }
 
+  // Each region is a link to where a switch would land, so every realm is
+  // reachable from every page's own markup: the navbar is the only place the
+  // site links `/na`, `/asia` and `/cn` at all. The href carries no query
+  // string, which the server cannot see; a plain click goes through
+  // `selectRegion`, which writes the cookie and keeps the query. Re-picking the
+  // current region navigates too, which is what a region-less path like `/`
+  // needs when the cookie shows a realm the URL does not name.
   return (
-    <Select
+    <LinkSelect
       value={region}
-      onValueChange={(v) => {
-        if (!isRegion(v)) return;
-        selectRegion(v);
+      ariaLabel={t("label")}
+      className={styles.navPill}
+      display={
+        // The globe is decoration next to a label that already names the
+        // realm, and on a phone it is the width that keeps the mobile menu's
+        // control row on one line. The menu keeps it.
+        <RegionItem region={region} emojiClassName="max-sm:hidden" />
+      }
+      onSelect={(v) => {
+        if (isRegion(v)) selectRegion(v);
       }}
-    >
-      <SelectTrigger
-        size="sm"
-        aria-label={t("label")}
-        className={styles.navPill}
-      >
-        <SelectValue>
-          {/* The globe is decoration next to a label that already names the
-              realm, and on a phone it is the width that keeps the mobile
-              menu's control row on one line. The menu keeps it. */}
-          <RegionItem region={region} emojiClassName="max-sm:hidden" />
-        </SelectValue>
-      </SelectTrigger>
-      <SelectContent>
-        {/* `onValueChange` alone is not enough, because the displayed region and
-            the URL can disagree: on a region-less path (`/`, `/coverage`,
-            `/players`) `useRegion` falls back to the cookie, so landing on `/`
-            with an `asia` cookie (a back-navigation out of `/asia`, a link to
-            `/`) shows ASIA in the selector while the URL stays `/`. Picking ASIA
-            there is a no-op for Radix, which only fires on an actual value
-            change, so the user was stuck on `/` — with asia data on screen,
-            since the content follows the cookie. Handling the click as well
-            makes re-picking the current region navigate to its URL. The two
-            paths are disjoint (this only fires when the value is unchanged), so
-            a real switch still navigates once. */}
-        {REGIONS.map((r) => (
-          <SelectItem
-            key={r}
-            value={r}
-            onClick={() => {
-              if (r === region) selectRegion(r);
-            }}
-          >
-            <RegionItem region={r} />
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+      options={REGIONS.map((r) => ({
+        value: r,
+        href: targetForRegion(pathname, "", r),
+        label: <RegionItem region={r} />,
+      }))}
+    />
   );
 }
 
