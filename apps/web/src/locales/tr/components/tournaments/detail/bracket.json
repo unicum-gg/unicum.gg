@@ -1,6 +1,4 @@
 {
-  "call-right": "Turnuvadan önce tahmin kazanana {share} verdi: sağ çıktı",
-  "call-wrong": "Turnuvadan önce tahmin kaybedene {share} verdi: sürpriz",
   "forecast": "Tahmin",
   "forecast-hint": "Her iki kadrodaki oyunculara göre turnuva puanının her taraf için verdiği şans",
   "group": "Grup {order}",

@@ -28,7 +28,11 @@ export function AutoFitText({
       if (!container || !text) return;
       text.style.fontSize = `${maxPx}px`;
       text.style.whiteSpace = "nowrap";
+      // Measured uncapped: the ellipsis below caps the span at its container,
+      // and a capped span reports the container's width as its own.
+      text.style.maxWidth = "none";
       const naturalW = text.scrollWidth;
+      text.style.maxWidth = "";
       text.style.whiteSpace = allowWrap ? "normal" : "nowrap";
       const containerW = container.clientWidth;
       if (naturalW > containerW && naturalW > 0) {
@@ -47,7 +51,12 @@ export function AutoFitText({
     <div ref={containerRef} className={cn("overflow-hidden", className)}>
       <span
         ref={textRef}
-        className={cn("inline-block", !allowWrap && "whitespace-nowrap")}
+        className={cn(
+          "inline-block",
+          // Past minPx a one-line text ends on an ellipsis rather than a hard
+          // clip.
+          !allowWrap && "max-w-full overflow-hidden text-ellipsis whitespace-nowrap align-bottom",
+        )}
         style={{ fontSize: `${maxPx}px` }}
       >
         {children}

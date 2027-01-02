@@ -1,6 +1,4 @@
 {
-  "call-right": "Trước giải đấu, dự đoán cho người chiến thắng là {share}: dự đoán phải",
-  "call-wrong": "Trước giải đấu, dự đoán cho người thua cuộc là {share}: một bất ngờ",
   "forecast": "Dự đoán",
   "forecast-hint": "Xác suất của mỗi bên trong giải đấu, dựa trên những người chơi trong cả hai đội hình",
   "group": "Nhóm {order}",

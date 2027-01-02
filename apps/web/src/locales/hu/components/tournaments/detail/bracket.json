@@ -1,6 +1,4 @@
 {
-  "call-right": "Előtte az előrejelzés {share} megosztást adott a győztesnek: jobb előrejelzés",
-  "call-wrong": "Előtte az előrejelzés {share} megosztást adott a vesztesnek: meglepetés",
   "forecast": "Előrejelzés",
   "forecast-hint": "Az egyes oldalak esélye a verseny értékelése alapján, a két keret játékosai szerint",
   "group": "{order}. csoport",

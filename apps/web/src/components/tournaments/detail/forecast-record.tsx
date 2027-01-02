@@ -1,20 +1,14 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { TargetIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Region } from "@unicum.gg/wargaming";
 import Link from "@/components/link";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/panel";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import ROUTES from "@/constants/routes";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
+import { cn } from "@/lib/utils";
 import type { TournamentForecastRecord } from "./record";
 
 const PCT_FORMAT = { style: "percent", maximumFractionDigits: 0 } as const;
@@ -59,14 +53,13 @@ export function ForecastRecordPanel({
           {t("rating-link")}
         </Link>
       </PanelHeader>
-      <PanelContent className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <div className="flex flex-col gap-5">
+      {/* Cells on one-pixel rules, border against border, as the marks panel
+          draws its columns: no table, no card, the grid is the structure. */}
+      <PanelContent className="p-0">
+        <div className="grid gap-px bg-fd-border sm:grid-cols-2">
           {tournament && (
-            <div>
-              <div className="text-xs uppercase tracking-wide text-fd-muted-foreground">
-                {t("this-tournament")}
-              </div>
-              <div className="mt-1 text-3xl font-semibold tabular-nums">
+            <Cell label={t("this-tournament")}>
+              <div className="text-3xl font-semibold tabular-nums">
                 {count.format(tournament.correct)}
                 <span className="text-fd-muted-foreground">/{count.format(tournament.matches)}</span>
               </div>
@@ -75,52 +68,59 @@ export function ForecastRecordPanel({
                   share: pct.format(tournament.correct / tournament.matches),
                 })}
               </p>
-            </div>
+            </Cell>
           )}
           {overall && (
-            <div>
-              <div className="text-xs uppercase tracking-wide text-fd-muted-foreground">
-                {t("last-year")}
-              </div>
-              <div className="mt-1 text-3xl font-semibold tabular-nums">
+            <Cell label={t("last-year")} className={cn(!tournament && "sm:col-span-2")}>
+              <div className="text-3xl font-semibold tabular-nums">
                 {pct.format(overall.correct / overall.matches)}
               </div>
               <p className="text-sm text-fd-muted-foreground">
                 {t("last-year-line", { matches: count.format(overall.matches) })}
               </p>
-            </div>
+            </Cell>
           )}
-          <p className="text-xs text-fd-muted-foreground">{t("method")}</p>
         </div>
         {overall && overall.bands.length > 0 && (
-          <div className="min-w-0">
-            <div className="mb-2 text-xs uppercase tracking-wide text-fd-muted-foreground">
+          <>
+            <div className="border-y border-fd-border bg-fd-card px-4 py-2 text-sm font-semibold">
               {t("calibration")}
             </div>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("announced")}</TableHead>
-                  <TableHead className="text-right">{t("ties")}</TableHead>
-                  <TableHead className="text-right">{t("favourite-won")}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {overall.bands.map((b) => (
-                  <TableRow key={b.from}>
-                    <TableCell className="tabular-nums">{pct.format(b.predicted)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{count.format(b.matches)}</TableCell>
-                    <TableCell className="text-right font-semibold tabular-nums">
-                      {pct.format(b.won)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            <p className="mt-2 text-xs text-fd-muted-foreground">{t("calibration-hint")}</p>
-          </div>
+            <div className="grid grid-cols-2 gap-px bg-fd-border sm:grid-cols-5 max-sm:[&>:last-child:nth-child(odd)]:col-span-2">
+              {overall.bands.map((b) => (
+                <Cell key={b.from} label={t("announced-at", { share: pct.format(b.predicted) })}>
+                  <div className="text-xl font-semibold tabular-nums">{pct.format(b.won)}</div>
+                  <p className="text-xs text-fd-muted-foreground">
+                    {t("favourite-won-of", { matches: count.format(b.matches) })}
+                  </p>
+                </Cell>
+              ))}
+            </div>
+          </>
         )}
+        <div className="space-y-1 border-t border-fd-border bg-fd-card px-4 py-3 text-xs text-fd-muted-foreground">
+          {overall && overall.bands.length > 0 && <p>{t("calibration-hint")}</p>}
+          <p>{t("method")}</p>
+        </div>
       </PanelContent>
     </Panel>
+  );
+}
+
+/** One labelled figure on the panel's grid, filled so the rules show between. */
+function Cell({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={cn("flex flex-col gap-1 bg-fd-card px-4 py-3", className)}>
+      <div className="text-xs uppercase tracking-wide text-fd-muted-foreground">{label}</div>
+      {children}
+    </div>
   );
 }

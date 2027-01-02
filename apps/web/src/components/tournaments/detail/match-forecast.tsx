@@ -1,6 +1,13 @@
 "use client";
 
 import { ChartBarHorizontalIcon, CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import type { ReactNode } from "react";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
@@ -39,28 +46,70 @@ export function MatchForecast({ chance }: { chance: number }) {
 /** A decided tie as the forecast called it before the tournament began. */
 export type ForecastCall = { uuid: string; team1Chance: number; team1Won: boolean };
 
+/** A hover that explains, in place, a figure the card has no room to label. */
+function Hint({ children, content }: { children: ReactNode; content: ReactNode }) {
+  return (
+    <TooltipProvider delayDuration={150}>
+      <Tooltip>
+        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipContent className="max-w-64">{content}</TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  );
+}
+
 /**
  * The pre-tournament call on a decided tie, at the end of the maps row: the
  * favourite's chance and whether it won. This is the forecast checked in
- * place, so a settled bracket reads as its own track record.
+ * place, so a settled bracket reads as its own track record. The hover says
+ * what the figure is and who it was about, since the card cannot.
  */
-export function MatchCall({ call }: { call: ForecastCall }) {
+export function MatchCall({
+  call,
+  favourite,
+}: {
+  call: ForecastCall;
+  /** The favoured side's name, which the hover names. */
+  favourite: string | null;
+}) {
   const { num } = useFormat();
   const { t } = useTranslation("components/tournaments/detail/bracket");
-  const favourite = Math.max(call.team1Chance, 1 - call.team1Chance);
+  const top = Math.max(call.team1Chance, 1 - call.team1Chance);
   const right = call.team1Chance >= 0.5 === call.team1Won;
-  const share = num(PCT_FORMAT).format(favourite);
+  const share = num(PCT_FORMAT).format(top);
   const Icon = right ? CheckIcon : XIcon;
   return (
-    <span
-      className={cn(
-        "flex shrink-0 items-center gap-0.5 tabular-nums",
-        right ? "text-fd-foreground" : "text-fd-muted-foreground line-through decoration-1",
-      )}
-      title={t(right ? "call-right" : "call-wrong", { share })}
+    <Hint
+      content={
+        <div className="flex flex-col gap-1">
+          <p className="font-medium">
+            {t(right ? "call-right" : "call-wrong", { share, team: favourite ?? t("tbd") })}
+          </p>
+          <p className="opacity-80">{t("call-what")}</p>
+        </div>
+      }
     >
-      <Icon className={cn("size-2.5", right && "text-green-500")} weight="bold" aria-hidden="true" />
-      {share}
-    </span>
+      <span
+        className={cn(
+          "flex shrink-0 cursor-help items-center gap-0.5 tabular-nums",
+          right ? "text-fd-foreground" : "text-fd-muted-foreground line-through decoration-1",
+        )}
+      >
+        <Icon className={cn("size-2.5", right && "text-green-500")} weight="bold" aria-hidden="true" />
+        {share}
+      </span>
+    </Hint>
+  );
+}
+
+/** A decided tie the forecast had nothing to say about, with the reason. */
+export function MatchNoCall() {
+  const { t } = useTranslation("components/tournaments/detail/bracket");
+  return (
+    <Hint content={t("no-call")}>
+      <span className="shrink-0 cursor-help text-fd-muted-foreground" aria-label={t("no-call")}>
+        –
+      </span>
+    </Hint>
   );
 }

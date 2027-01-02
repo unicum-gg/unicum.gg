@@ -1,6 +1,4 @@
 {
-  "call-right": "Ennen turnausta ennuste antoi voittajalle {share}: ennuste oli oikea",
-  "call-wrong": "Ennen turnausta ennuste antoi häviäjälle {share}: yllätysvoitto",
   "forecast": "Ennuste",
   "forecast-hint": "Turnauksen arvosanaan perustuva mahdollisuus kummallekin puolelle, molempien kokoonpanojen pelaajien perusteella",
   "group": "Ryhmä {order}",

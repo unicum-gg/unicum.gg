@@ -1,6 +1,4 @@
 {
-  "call-right": "Prieš turnyrą prognozė nugalėtojui suteikė {share}: dešinė prognozė",
-  "call-wrong": "Prieš turnyrą prognozė pralaimėtojui suteikė {share}: netikėtas rezultatas",
   "forecast": "Prognozė",
   "forecast-hint": "Turnyro reitingo tikimybė kiekvienai pusei, nustatyta pagal abiejų sąrašų žaidėjus",
   "group": "Grupė {order}",

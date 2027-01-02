@@ -60,9 +60,11 @@ export function AskAssistantMenu({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-fd-primary/40 bg-fd-primary/10 px-2 py-1 text-xs font-medium text-fd-primary transition-colors hover:bg-fd-primary/20 focus-visible:outline-none aria-expanded:bg-fd-primary/20">
+      <DropdownMenuTrigger className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-fd-primary/40 bg-fd-primary/10 px-2 py-1 max-sm:px-1.5 max-sm:py-1.5 text-xs font-medium text-fd-primary transition-colors hover:bg-fd-primary/20 focus-visible:outline-none aria-expanded:bg-fd-primary/20">
         <SparkleIcon className="size-3.5" weight="fill" />
-        {own ? t("own-label") : t("label")}
+        {/* The icon alone on a phone: spelled out, the label took a third of
+            the header bar and pushed the page's title onto several lines. */}
+        <span className="max-sm:sr-only">{own ? t("own-label") : t("label")}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-w-80">
         <DropdownMenuLabel className="text-xs text-fd-muted-foreground">

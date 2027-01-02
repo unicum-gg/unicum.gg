@@ -1,6 +1,4 @@
 {
-  "call-right": "Prima del torneo, la previsione ha indicato il vincitore con {share}: pronostico corretto",
-  "call-wrong": "Prima del torneo, la previsione ha indicato il perdente con {share}: una sorpresa",
   "forecast": "Pronostico",
   "forecast-hint": "La probabilità della valutazione del torneo per ciascun lato, in base ai giocatori di entrambe le formazioni",
   "group": "Gruppo {order}",

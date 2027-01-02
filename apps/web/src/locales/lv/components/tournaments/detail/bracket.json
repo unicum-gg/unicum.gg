@@ -1,6 +1,4 @@
 {
-  "call-right": "Pirms turnīra prognoze uzvarētājam piešķīra {share}: labā puse",
-  "call-wrong": "Pirms turnīra prognoze zaudētājam piešķīra {share}: negaidīts pavērsiens",
   "forecast": "Prognoze",
   "forecast-hint": "Turnīra vērtējuma noteiktā iespēja katrai pusei, balstoties uz spēlētājiem abos sastāvos",
   "group": "Grupa {order}",

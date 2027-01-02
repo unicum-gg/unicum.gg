@@ -1,6 +1,4 @@
 {
-  "call-right": "Prije turnira prognoza je pobjedniku dala {share}: točno predviđeno",
-  "call-wrong": "Prije turnira prognoza je gubitniku dala {share}: iznenađenje",
   "forecast": "Prognoza",
   "forecast-hint": "Šansa svake strane prema turnirskoj ocjeni, na temelju igrača u oba sastava",
   "group": "Grupa {order}",

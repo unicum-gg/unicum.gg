@@ -27,7 +27,7 @@ import type {
   TournamentStage,
   TournamentTeam,
 } from "./record";
-import { MatchCall, MatchForecast, type ForecastCall } from "./match-forecast";
+import { MatchCall, MatchForecast, MatchNoCall, type ForecastCall } from "./match-forecast";
 import { ClanTag } from "@/components/entity/clan-tag";
 import { useTournamentMetric } from "@/hooks/use-tournament-metric";
 import {
@@ -235,6 +235,7 @@ function MatchCard({
   mapLinks,
   chance,
   call,
+  scored,
 }: {
   region: Region;
   tournamentId: number;
@@ -248,6 +249,9 @@ function MatchCard({
   chance: number | null;
   /** The forecast it had before the tournament began, once decided. */
   call: ForecastCall | null;
+  /** The tournament has pre-tournament calls at all, so a tie without one
+   * says why rather than looking like a gap. */
+  scored: boolean;
 }) {
   const decided = match.winnerTeamId !== null;
   // Exactly the height the layout placed it at (`h-full` of a CARD_H box), and
@@ -293,7 +297,13 @@ function MatchCard({
             <span className="flex min-w-0 flex-1 items-center gap-1">
               <MatchMaps maps={match.maps} mapLinks={mapLinks} />
             </span>
-            {call && decided && <MatchCall call={call} />}
+            {decided && call && (
+              <MatchCall
+                call={call}
+                favourite={name(teamNames, call.team1Chance >= 0.5 ? match.team1Id : match.team2Id)}
+              />
+            )}
+            {decided && !call && scored && <MatchNoCall />}
           </>
         )}
       </div>
@@ -411,6 +421,7 @@ function KnockoutBracket({
               mapLinks={mapLinks}
               chance={forecasts.get(p.match.uuid) ?? null}
               call={calls.get(p.match.uuid) ?? null}
+              scored={calls.size > 0}
             />
           </div>
         ))}

@@ -1,14 +1,13 @@
 {
-  "announced": "Favourite’s chance",
+  "announced-at": "Favourite at {share}",
   "calibration": "Does the chance hold up?",
-  "calibration-hint": "Ties grouped by the chance given to the favourite. When the two columns agree, a “70%” really does mean seven wins in ten.",
-  "favourite-won": "Favourite won",
+  "calibration-hint": "Each cell groups the ties by the chance given to the favourite, and says how often the favourite really won. When the two agree, a “70%” really does mean seven wins in ten.",
+  "favourite-won-of": "won, over {matches} ties",
   "last-year": "Last 12 months",
   "last-year-line": "of {matches} Onslaught tournament ties called right",
   "method": "Every decided tie is scored against the forecast it had before its tournament began, from the ratings frozen at the first match, so no result ever reaches its own forecast.",
   "rating-link": "See the tournament players",
   "this-tournament": "This tournament",
   "this-tournament-line": "ties called right before the first match ({share})",
-  "ties": "Ties",
   "title": "How reliable is the forecast?"
 }

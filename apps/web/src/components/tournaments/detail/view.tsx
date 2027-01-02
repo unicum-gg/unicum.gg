@@ -9,6 +9,7 @@ import { RelativeTime } from "@/components/relative-time";
 import { DateShape } from "@/lib/date-shapes";
 import { useDateFormat } from "@/components/local-date";
 import { usePassed } from "@/hooks/use-passed";
+import { AutoFitText } from "@/components/auto-fit-text";
 import { RankMedal } from "@/components/rank-medal";
 import { ScrollRail } from "@/components/scroll-rail";
 import Link from "@/components/link";
@@ -188,12 +189,19 @@ export function TournamentView({
               </div>
             ) : null}
             <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex min-w-0 items-center gap-3 px-4 py-3">
+            <div className="flex h-16 min-w-0 items-center gap-3 px-4">
               {!t.logoUrl?.startsWith("http") && (
                 <RankingIcon className="size-7 shrink-0 text-fd-muted-foreground" />
               )}
-              <h1 className="min-w-0 flex-1 font-heading text-2xl font-bold tracking-tight sm:text-4xl">
-                {t.title}
+              {/* One line whatever the width, scaled down first and cut on an
+                  ellipsis last: the bar is a fixed height so the logo beside
+                  it stays square, and an organiser's title runs to forty
+                  characters, which wrapped took four lines beside the
+                  buttons. The full title is on hover. */}
+              <h1 className="min-w-0 flex-1 font-heading font-bold tracking-tight" title={t.title}>
+                <AutoFitText maxPx={36} minPx={14} className="w-full">
+                  {t.title}
+                </AutoFitText>
               </h1>
               <TournamentStatusBadge status={t.status} />
               <TournamentActionsMenu
