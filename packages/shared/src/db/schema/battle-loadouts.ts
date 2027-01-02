@@ -11,6 +11,7 @@ import {
   timestamp,
 } from "drizzle-orm/pg-core";
 import { Region } from "@unicum.gg/wargaming";
+import { slotArray } from "./slot-array";
 import type { LoadoutCrewMember, LoadoutSetups, LoadoutShell } from "../../wot/loadouts";
 
 /**
@@ -138,15 +139,16 @@ export function makeBattleLoadoutsTable(region: string) {
        * grade depend on the slot it sits in, so closing the gaps would quietly
        * renumber everything after them.
        *
-       * The element type is widened to admit null because that is what the
-       * column really holds: Postgres has always allowed a null inside an
-       * array, and drizzle's own type for `text().array()` is simply narrower
-       * than the database. Declaring it is what keeps a free slot a free slot
-       * rather than forcing a sentinel string that every reader would then
-       * have to know about. The three positional columns do this; the two
-       * containment columns below never hold a null and so do not.
+       * The element type admits null because that is what the column really
+       * holds: Postgres has always allowed a null inside an array. That is
+       * what keeps a free slot a free slot rather than forcing a sentinel
+       * string that every reader would then have to know about. Declaring it
+       * on `text().array()` was not enough, since both postgres.js and drizzle
+       * read the null back as the text "NULL", so the three positional columns are
+       * `slotArray`, which parses it (see there); the two containment columns
+       * below never hold a null and so stay plain arrays.
        */
-      optDevices: text("opt_devices").array().$type<(string | null)[]>(),
+      optDevices: slotArray("opt_devices"),
       /**
        * The same three devices, sorted and joined, as one value to group on.
        *
@@ -159,9 +161,9 @@ export function makeBattleLoadoutsTable(region: string) {
        */
       devicesTriple: text("devices_triple"),
       /** Directives, by slot. The client calls them battle boosters. */
-      boosters: text("boosters").array().$type<(string | null)[]>(),
+      boosters: slotArray("boosters"),
       /** Consumables, by slot. */
-      consumables: text("consumables").array().$type<(string | null)[]>(),
+      consumables: slotArray("consumables"),
 
       /**
        * Every skill on this crew, deduplicated, for containment queries.

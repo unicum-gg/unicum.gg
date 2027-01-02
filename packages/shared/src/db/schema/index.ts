@@ -79,3 +79,4 @@ export * from "./notifications";
 export * from "./recruitment";
 export * from "./chat";
 export * from "./account-erasures";
+export * from "./slot-array";
