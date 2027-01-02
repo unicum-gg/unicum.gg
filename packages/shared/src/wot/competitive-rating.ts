@@ -143,9 +143,25 @@ export function teamStrength(
   return { mu, s2 };
 }
 
-/** The chance the first side wins, without touching either roster. */
+/**
+ * How much sharper a published forecast is than the chance the model updates
+ * on. The model is under-confident: out of sample, frozen before each
+ * tournament from 2025-07-01, EU favourites given 65% won 74% and those given
+ * 75% won 83%. Fitted on the tournaments of the year before (2024-07 to
+ * 2025-06) the best factor was 1.5 on EU and 1.85 on NA; 1.3 is the most
+ * conservative value that improved BOTH servers on the year after (log loss
+ * 0.468 to 0.459 on EU, 0.467 to 0.462 on NA, Brier better on both), where
+ * NA's own 1.85 made NA worse. It stretches the chance, never flips it, so the
+ * favourite and the share of matches called right are untouched. The update
+ * itself (`rateMatch`) keeps the raw chance: sharpening what the model learns
+ * from was not measured and is not what is being corrected here.
+ */
+export const FORECAST_SHARPNESS = 1.3;
+
+/** The chance the first side wins, as a forecast publishes it. */
 export function winProbability(first: TeamStrength, second: TeamStrength): number {
-  return winChance(first, second).p;
+  const { p } = winChance(first, second);
+  return 1 / (1 + Math.exp(-FORECAST_SHARPNESS * Math.log(p / (1 - p))));
 }
 
 /**

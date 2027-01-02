@@ -27,7 +27,7 @@ import type {
   TournamentStage,
   TournamentTeam,
 } from "./record";
-import { MatchForecast } from "./match-forecast";
+import { MatchCall, MatchForecast, type ForecastCall } from "./match-forecast";
 import { ClanTag } from "@/components/entity/clan-tag";
 import { useTournamentMetric } from "@/hooks/use-tournament-metric";
 import {
@@ -234,6 +234,7 @@ function MatchCard({
   metric,
   mapLinks,
   chance,
+  call,
 }: {
   region: Region;
   tournamentId: number;
@@ -245,6 +246,8 @@ function MatchCard({
   mapLinks: Map<string, PoolMapRef>;
   /** Team 1's forecast chance, for a tie still to be played. */
   chance: number | null;
+  /** The forecast it had before the tournament began, once decided. */
+  call: ForecastCall | null;
 }) {
   const decided = match.winnerTeamId !== null;
   // Exactly the height the layout placed it at (`h-full` of a CARD_H box), and
@@ -286,7 +289,12 @@ function MatchCard({
         {chance !== null && !decided ? (
           <MatchForecast chance={chance} />
         ) : (
-          <MatchMaps maps={match.maps} mapLinks={mapLinks} />
+          <>
+            <span className="flex min-w-0 flex-1 items-center gap-1">
+              <MatchMaps maps={match.maps} mapLinks={mapLinks} />
+            </span>
+            {call && decided && <MatchCall call={call} />}
+          </>
         )}
       </div>
     </div>
@@ -313,6 +321,7 @@ function KnockoutBracket({
   metric,
   mapLinks,
   forecasts,
+  calls,
 }: {
   region: Region;
   tournamentId: number;
@@ -324,6 +333,7 @@ function KnockoutBracket({
   metric: TournamentMetric;
   mapLinks: Map<string, PoolMapRef>;
   forecasts: Map<string, number>;
+  calls: Map<string, ForecastCall>;
 }) {
   const { t: tLayout } = useTranslation("components/tournaments/detail/layout");
   const layout = useMemo(
@@ -400,6 +410,7 @@ function KnockoutBracket({
               metric={metric}
               mapLinks={mapLinks}
               chance={forecasts.get(p.match.uuid) ?? null}
+              call={calls.get(p.match.uuid) ?? null}
             />
           </div>
         ))}
@@ -503,6 +514,7 @@ export function TournamentBracket({
   teams,
   mapLinks,
   forecast,
+  calls,
 }: {
   region: Region;
   tournamentId: number;
@@ -515,8 +527,14 @@ export function TournamentBracket({
   mapLinks: Map<string, PoolMapRef>;
   /** The tournament rating's forecast, while the tournament is undecided. */
   forecast: TournamentForecast | null;
+  /** How the forecast called each decided tie before the tournament began. */
+  calls: ForecastCall[] | null;
 }) {
   const { t } = useTranslation("components/tournaments/detail/bracket");
+  const callsByUuid = useMemo(
+    () => new Map((calls ?? []).map((c) => [c.uuid, c])),
+    [calls],
+  );
   const metric = useTournamentMetric();
   const forecasts = useMemo(
     () => new Map((forecast?.matches ?? []).map((m) => [m.uuid, m.team1Chance])),
@@ -583,6 +601,7 @@ export function TournamentBracket({
                   metric={metric}
                   mapLinks={mapLinks}
                   forecasts={forecasts}
+                  calls={callsByUuid}
                 />
               )}
             </PanelContent>

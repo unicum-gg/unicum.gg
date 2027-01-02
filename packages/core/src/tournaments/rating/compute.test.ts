@@ -26,6 +26,7 @@ function series(
 ): RatingHistory {
   const matches: RatedMatch[] = Array.from({ length: n }, (_, i) => ({
     tournamentId: 5000000001,
+    uuid: `m${i}`,
     at: NOW - (endsDaysAgo + n - 1 - i) * DAY,
     team1: 1,
     team2: 2,
@@ -111,7 +112,7 @@ describe("computeRatings: clans", () => {
     h.teams.set(3, team(accounts(100), 2));
     h.teams.set(4, team(accounts(300)));
     for (let i = 0; i < 2; i++) {
-      h.matches.push({ tournamentId: 5000000002, at: NOW - DAY / 2, team1: 3, team2: 4, winner: 3 });
+      h.matches.push({ tournamentId: 5000000002, uuid: "x", at: NOW - DAY / 2, team1: 3, team2: 4, winner: 3 });
     }
     const p = computeRatings(h, NOW).players.find((x) => x.accountId === 100);
     assert.equal(p?.clanId, 1);
@@ -122,7 +123,7 @@ describe("computeRatings: clans", () => {
     h.teams.set(3, team(accounts(100), 3));
     h.teams.set(4, team(accounts(300)));
     for (let i = 0; i < 5; i++) {
-      h.matches.push({ tournamentId: 5000000002, at: NOW - DAY / 2, team1: 3, team2: 4, winner: 3 });
+      h.matches.push({ tournamentId: 5000000002, uuid: "x", at: NOW - DAY / 2, team1: 3, team2: 4, winner: 3 });
     }
     const p = computeRatings(h, NOW).players.find((x) => x.accountId === 100);
     assert.equal(p?.clanId, 3);
@@ -154,5 +155,25 @@ describe("applyCurrentNicknames", () => {
     assert.equal(clans[0].lineup.find((e) => e.accountId === 100)?.nickname, "Renamed");
     // An account we do not track keeps its roster name.
     assert.equal(players.find((p) => p.accountId === 101)?.nickname, "p101");
+  });
+});
+
+describe("computeRatings: the beforeTournament hook", () => {
+  test("runs once per tournament, before its first match is rated", () => {
+    const teams = { 1: team(accounts(100)), 2: team(accounts(200)) };
+    const h = series(teams, 3);
+    h.matches.push({ tournamentId: 5000000002, uuid: "y", at: NOW - DAY / 2, team1: 1, team2: 2, winner: 1 });
+    const seen: [number, number][] = [];
+    computeRatings(h, NOW, {
+      beforeTournament: (tournamentId, _at, skills) => {
+        seen.push([tournamentId, skills.get(100)?.matches ?? 0]);
+      },
+    });
+    // The first tournament opens on an empty model, the second on its three
+    // matches and nothing of its own.
+    assert.deepEqual(seen, [
+      [5000000001, 0],
+      [5000000002, 3],
+    ]);
   });
 });

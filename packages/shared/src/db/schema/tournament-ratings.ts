@@ -1,5 +1,6 @@
 import {
   bigint,
+  boolean,
   doublePrecision,
   index,
   integer,
@@ -136,4 +137,42 @@ export const tournamentPlayerSkillsByRegion: Record<Region, TournamentPlayerSkil
   [Region.ASIA]: makeTournamentPlayerSkillsTable(Region.ASIA),
   [Region.CN]: makeTournamentPlayerSkillsTable(Region.CN),
   [Region.RU]: makeTournamentPlayerSkillsTable(Region.RU),
+};
+
+/**
+ * Every decided 7v7 Onslaught tie as the forecast called it BEFORE its
+ * tournament began: the skills frozen at the tournament's first match, scored
+ * against the result. It is what lets the site say how often its forecasts are
+ * right instead of asking to be believed, on the tournament's own page and over
+ * the trailing year. Rebuilt whole with the boards, in the same transaction
+ * (migration `0185`). Only ties the forecast would have shown are stored: a
+ * roster under seven, or two sides nobody has rated, has no row.
+ */
+export function makeTournamentForecastCallsTable(region: string) {
+  return pgTable(
+    `${region}_tournament_forecast_calls`,
+    {
+      format: text("format").notNull(),
+      tournamentId: bigint("tournament_id", { mode: "number" }).notNull(),
+      matchUuid: text("match_uuid").notNull(),
+      team1Chance: doublePrecision("team1_chance").notNull(),
+      team1Won: boolean("team1_won").notNull(),
+      playedAt: timestamp("played_at", { withTimezone: true }).notNull(),
+      computedAt: timestamp("computed_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [
+      primaryKey({ columns: [t.format, t.tournamentId, t.matchUuid] }),
+      index(`${region}_tournament_forecast_calls_played_idx`).on(t.format, t.playedAt),
+    ],
+  );
+}
+
+export type TournamentForecastCallsTable = ReturnType<typeof makeTournamentForecastCallsTable>;
+
+export const tournamentForecastCallsByRegion: Record<Region, TournamentForecastCallsTable> = {
+  [Region.EU]: makeTournamentForecastCallsTable(Region.EU),
+  [Region.NA]: makeTournamentForecastCallsTable(Region.NA),
+  [Region.ASIA]: makeTournamentForecastCallsTable(Region.ASIA),
+  [Region.CN]: makeTournamentForecastCallsTable(Region.CN),
+  [Region.RU]: makeTournamentForecastCallsTable(Region.RU),
 };

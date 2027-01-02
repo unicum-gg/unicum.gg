@@ -3,12 +3,14 @@ import {
   CompetitiveFormat,
   playersByRegion,
   tournamentClanRatingsByRegion,
+  tournamentForecastCallsByRegion,
   tournamentPlayerRatingsByRegion,
   tournamentPlayerSkillsByRegion,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import { db } from "../../db";
 import { applyCurrentNicknames, computeRatings } from "./compute";
+import { createForecastRecorder } from "./forecast-record";
 import { readRatingHistory } from "./history";
 
 /** Rows per INSERT, well under Postgres' 65,535 bound parameters. */
@@ -19,6 +21,8 @@ export type RatingRebuild = {
   tracked: number;
   players: number;
   clans: number;
+  /** Decided ties the forecast record scored. */
+  calls: number;
 };
 
 /**
@@ -32,17 +36,21 @@ export async function rebuildCompetitiveRatings(
   now: number = Date.now(),
 ): Promise<RatingRebuild> {
   const history = await readRatingHistory(region, format);
-  const { players, clans, skills } = computeRatings(history, now);
+  const recorder = createForecastRecorder(history);
+  const { players, clans, skills } = computeRatings(history, now, recorder.hooks);
+  const calls = recorder.calls;
   applyCurrentNicknames(players, clans, await currentNicknames(region, players));
 
   const playerTable = tournamentPlayerRatingsByRegion[region];
   const clanTable = tournamentClanRatingsByRegion[region];
   const skillTable = tournamentPlayerSkillsByRegion[region];
+  const callTable = tournamentForecastCallsByRegion[region];
   const computedAt = new Date(now);
   await db.transaction(async (tx) => {
     await tx.delete(playerTable).where(eq(playerTable.format, format));
     await tx.delete(clanTable).where(eq(clanTable.format, format));
     await tx.delete(skillTable).where(eq(skillTable.format, format));
+    await tx.delete(callTable).where(eq(callTable.format, format));
     for (let i = 0; i < players.length; i += INSERT_CHUNK) {
       await tx
         .insert(playerTable)
@@ -58,6 +66,19 @@ export async function rebuildCompetitiveRatings(
         .insert(skillTable)
         .values(skills.slice(i, i + INSERT_CHUNK).map((k) => ({ ...k, format, computedAt })));
     }
+    for (let i = 0; i < calls.length; i += INSERT_CHUNK) {
+      await tx.insert(callTable).values(
+        calls.slice(i, i + INSERT_CHUNK).map((c) => ({
+          format,
+          tournamentId: c.tournamentId,
+          matchUuid: c.uuid,
+          team1Chance: c.team1Chance,
+          team1Won: c.team1Won,
+          playedAt: new Date(c.at),
+          computedAt,
+        })),
+      );
+    }
   });
 
   return {
@@ -65,6 +86,7 @@ export async function rebuildCompetitiveRatings(
     tracked: skills.length,
     players: players.length,
     clans: clans.length,
+    calls: calls.length,
   };
 }
 

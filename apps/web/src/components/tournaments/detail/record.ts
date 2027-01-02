@@ -121,6 +121,28 @@ export type TournamentForecast = {
   matches: { uuid: string; team1Chance: number }[];
 };
 
+/** One band of the calibration: what the forecast said, and what happened. */
+export type ForecastBand = {
+  from: number;
+  to: number;
+  matches: number;
+  /** Mean chance given to the favourite, a fraction. */
+  predicted: number;
+  /** Share the favourite won, a fraction. */
+  won: number;
+};
+
+/** How often the forecast is right, over the year and on this tournament. */
+export type TournamentForecastRecord = {
+  overall: { since: Date; matches: number; correct: number; bands: ForecastBand[] } | null;
+  tournament: {
+    matches: number;
+    correct: number;
+    /** Team 1's chance before the tournament began, by tie. */
+    calls: { uuid: string; team1Chance: number; team1Won: boolean }[];
+  } | null;
+};
+
 export type TournamentRecord = {
   id: number;
   title: string;
@@ -164,6 +186,9 @@ export type TournamentRecord = {
    * be decided. Optional because the payload is cached across the deploy that
    * added it. */
   forecast?: TournamentForecast | null;
+  /** The forecast's track record, on every 7v7 Onslaught tournament. Optional
+   * for the same reason. */
+  forecastRecord?: TournamentForecastRecord | null;
   /** When this copy was last read from Wargaming, which is what the header
    * dates. Their own system publishes no such stamp, so it describes our
    * mirror. */

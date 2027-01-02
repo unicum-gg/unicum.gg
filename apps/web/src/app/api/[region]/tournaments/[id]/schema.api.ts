@@ -261,6 +261,48 @@ export const tournamentForecast = z
       "Who the tournament rating favours, for a 7v7 Onslaught tournament still to be decided on a server that publishes the rating. Rates players, not teams: each roster is the seat-weighted sum of its players' estimates.",
   });
 
+export const tournamentForecastRecord = z
+  .object({
+    overall: z
+      .object({
+        since: z.date().meta({ description: "Start of the trailing year the record covers." }),
+        matches: z.number().meta({ description: "Decided ties scored over that year." }),
+        correct: z.number().meta({ description: "Of them, the ties the favourite won." }),
+        bands: z
+          .array(
+            z.object({
+              from: z.number().meta({ description: "Lower bound of the favourite's chance, as a fraction." }),
+              to: z.number(),
+              matches: z.number(),
+              predicted: z.number().meta({ description: "Mean chance the forecast gave the favourite, as a fraction." }),
+              won: z.number().meta({ description: "Share of those ties the favourite won, as a fraction." }),
+            }),
+          )
+          .meta({ description: "The calibration: ties grouped by the favourite's chance, a tenth wide, with what was said and what happened." }),
+      })
+      .nullable()
+      .meta({ description: "Null while fewer than 50 ties are scored." }),
+    tournament: z
+      .object({
+        matches: z.number(),
+        correct: z.number(),
+        calls: z.array(
+          z.object({
+            uuid: z.string(),
+            team1Chance: z.number().meta({ description: "Team 1's chance before the tournament began, as a fraction." }),
+            team1Won: z.boolean(),
+          }),
+        ),
+      })
+      .nullable()
+      .meta({ description: "This tournament's decided ties as the forecast called them before its first match. Null until one is decided and scored by the nightly pass." }),
+  })
+  .meta({
+    id: "TournamentForecastRecord",
+    description:
+      "How often the tournament rating's forecast is right. Every decided 7v7 Onslaught tie is scored against the forecast it would have had before its tournament began, from the skills frozen at the tournament's first match, so no result reaches its own forecast.",
+  });
+
 /** Response of `GET /{region}/tournaments/{id}`. */
 export const TournamentDetailResponse = z.object({
   id: z.number(),
@@ -301,6 +343,10 @@ export const TournamentDetailResponse = z.object({
   forecast: tournamentForecast.nullable().optional().meta({
     description:
       "Null for a settled tournament, another format, or a server without the tournament rating.",
+  }),
+  forecastRecord: tournamentForecastRecord.nullable().optional().meta({
+    description:
+      "Null on another format or a server without the tournament rating. Present on settled tournaments too, which is where the forecast is checked.",
   }),
   mirroredAt: z.date().meta({
     description:

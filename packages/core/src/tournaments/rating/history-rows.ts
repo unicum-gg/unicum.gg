@@ -3,6 +3,8 @@ import { CompetitiveFormat } from "@unicum.gg/shared/wot/competitive-rating";
 /** One decided match, in the order the rating has to see it. */
 export type RatedMatch = {
   tournamentId: number;
+  /** The tie's id inside its tournament, which a forecast is keyed by. */
+  uuid: string;
   /** Epoch ms: the match's own start, else its stage's, else the tournament's. */
   at: number;
   team1: number;
@@ -26,6 +28,7 @@ export type RatingHistory = {
 /** A decided match as Postgres answers it: bigints as text. */
 export type RawRatedMatch = {
   tournament_id: string;
+  uuid: string;
   at: string;
   stage_at: string;
   bracket_type: string;
@@ -91,6 +94,7 @@ export function buildRatingHistory(
   const ordered = matchRows
     .map((m) => ({
       tournamentId: Number(m.tournament_id),
+      uuid: m.uuid,
       at: Number(m.at),
       stageAt: Number(m.stage_at),
       key: roundKey(m.bracket_type, m.round),
@@ -110,8 +114,9 @@ export function buildRatingHistory(
     );
 
   return {
-    matches: ordered.map(({ tournamentId, at, team1, team2, winner }) => ({
+    matches: ordered.map(({ tournamentId, uuid, at, team1, team2, winner }) => ({
       tournamentId,
+      uuid,
       at,
       team1,
       team2,

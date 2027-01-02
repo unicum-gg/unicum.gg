@@ -50,6 +50,21 @@ export type TrackedSkill = {
   lastMatchAt: Date;
 };
 
+/**
+ * A look inside the replay. `beforeTournament` runs once per tournament, just
+ * before its first match is rated, with the model as it stood then: exactly
+ * what a reader of the tournament's page saw before play, which is what the
+ * forecast record scores. The skills are the live ones, so a hook reads them
+ * synchronously and never keeps or mutates them.
+ */
+export type RatingHooks = {
+  beforeTournament?: (
+    tournamentId: number,
+    at: number,
+    skills: ReadonlyMap<number, Readonly<PlayerSkill>>,
+  ) => void;
+};
+
 type Tracked = PlayerSkill & {
   nickname: string;
   lastTeam: number;
@@ -68,6 +83,7 @@ type Tracked = PlayerSkill & {
 export function computeRatings(
   history: RatingHistory,
   now: number,
+  hooks: RatingHooks = {},
 ): { players: RankedPlayer[]; clans: RankedClan[]; skills: TrackedSkill[] } {
   const skills = new Map<number, Tracked>();
   const skillOf = (accountId: number, nickname: string, at: number): Tracked => {
@@ -98,7 +114,12 @@ export function computeRatings(
     return out;
   };
 
+  const started = new Set<number>();
   for (const m of history.matches) {
+    if (hooks.beforeTournament && !started.has(m.tournamentId)) {
+      started.add(m.tournamentId);
+      hooks.beforeTournament(m.tournamentId, m.at, skills);
+    }
     const first = roster(m.team1, m.at);
     const second = roster(m.team2, m.at);
     if (first.some((s) => second.includes(s))) continue;

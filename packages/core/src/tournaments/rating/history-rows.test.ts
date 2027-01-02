@@ -20,6 +20,7 @@ const line = (team: number, account: number, over: Partial<RawRosterLine> = {}):
 
 const match = (over: Partial<RawRatedMatch>): RawRatedMatch => ({
   tournament_id: "5000000001",
+  uuid: "m1",
   at: "1000",
   stage_at: "1000",
   bracket_type: "SE",

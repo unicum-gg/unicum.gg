@@ -17,6 +17,7 @@ import {
   skillOrdinal,
   teamStrength,
   winProbability,
+  FORECAST_SHARPNESS,
   type PlayerSkill,
 } from "./competitive-rating";
 
@@ -114,11 +115,13 @@ describe("rateMatch", () => {
     assert.ok(seven[0].mu - RATING_MU > ten[0].mu - RATING_MU);
   });
 
-  test("the chance it returns is the one a forecast computes for the same rosters", () => {
+  test("the chance it returns is the forecast's for the same rosters, before the sharpening", () => {
     const a = roster(8, 27);
     const b = roster(7, 24);
     const forecast = winProbability(teamStrength(a), teamStrength(b));
-    assert.ok(Math.abs(rateMatch(a, b, true) - forecast) < 1e-12);
+    const raw = rateMatch(a, b, true);
+    const logit = Math.log(raw / (1 - raw));
+    assert.ok(Math.abs(1 / (1 + Math.exp(-FORECAST_SHARPNESS * logit)) - forecast) < 1e-12);
   });
 });
 
@@ -127,6 +130,23 @@ describe("winProbability", () => {
     const a = teamStrength(roster(7, 28));
     const b = teamStrength(roster(9, 23));
     assert.ok(Math.abs(winProbability(a, b) + winProbability(b, a) - 1) < 1e-12);
+  });
+
+  test("two equal rosters stay at even odds", () => {
+    const a = teamStrength(roster(7, 26));
+    assert.ok(Math.abs(winProbability(a, a) - 0.5) < 1e-12);
+  });
+
+  test("the published chance is sharper than the model's, and keeps its favourite", () => {
+    // Measured out of sample, the favourites won more often than the raw chance
+    // said, so the forecast must sit further from even odds than the update.
+    const a = roster(7, 28);
+    const b = roster(7, 24);
+    const published = winProbability(teamStrength(a), teamStrength(b));
+    const raw = rateMatch(a.map((s) => ({ ...s })), b.map((s) => ({ ...s })), true);
+    assert.ok(raw > 0.5);
+    assert.ok(published > raw);
+    assert.ok(published < 1);
   });
 });
 

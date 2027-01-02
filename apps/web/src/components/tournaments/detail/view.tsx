@@ -48,6 +48,7 @@ import {
 } from "@unicum.gg/wargaming";
 import { TournamentActionsMenu } from "./actions-menu";
 import { TournamentBracket } from "./bracket";
+import { ForecastRecordPanel } from "./forecast-record";
 import { tournamentOutcome } from "./outcome";
 import { finalPlacements } from "./placements";
 import { TournamentMapPool, mapPoolIndex } from "./map-pool";
@@ -475,7 +476,15 @@ export function TournamentView({
             teams={t.teams}
             mapLinks={mapLinks}
             forecast={t.forecast ?? null}
+            calls={t.forecastRecord?.tournament?.calls ?? null}
           />
+        </>
+      )}
+
+      {t.forecastRecord && (t.forecastRecord.overall || t.forecastRecord.tournament) && (
+        <>
+          <PanelSeparator />
+          <ForecastRecordPanel region={region} record={t.forecastRecord} />
         </>
       )}
 

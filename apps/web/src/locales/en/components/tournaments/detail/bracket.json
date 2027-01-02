@@ -1,4 +1,6 @@
 {
+  "call-right": "Before the tournament, the forecast gave the winner {share}: called right",
+  "call-wrong": "Before the tournament, the forecast gave the loser {share}: an upset",
   "forecast": "Forecast",
   "forecast-hint": "The tournament rating’s chance for each side, from the players on both rosters",
   "group": "Group {order}",

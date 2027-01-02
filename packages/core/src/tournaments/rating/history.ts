@@ -52,7 +52,7 @@ export async function readRatingHistory(
 
   const [matchRows, rosterRows] = await Promise.all([
     db.execute<RawRatedMatch>(sql`
-      SELECT m.tournament_id::text AS tournament_id,
+      SELECT m.tournament_id::text AS tournament_id, m.uuid,
              (extract(epoch FROM coalesce(m.start_at, s.start_at, t.start_at)) * 1000)::bigint::text AS at,
              (extract(epoch FROM coalesce(s.start_at, t.start_at)) * 1000)::bigint::text AS stage_at,
              s.bracket_type, m.round, m.position,

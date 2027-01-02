@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartBarHorizontalIcon } from "@phosphor-icons/react/dist/ssr";
+import { ChartBarHorizontalIcon, CheckIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,35 @@ export function MatchForecast({ chance }: { chance: number }) {
           {pct.format(1 - chance)}
         </span>
       </span>
+    </span>
+  );
+}
+
+/** A decided tie as the forecast called it before the tournament began. */
+export type ForecastCall = { uuid: string; team1Chance: number; team1Won: boolean };
+
+/**
+ * The pre-tournament call on a decided tie, at the end of the maps row: the
+ * favourite's chance and whether it won. This is the forecast checked in
+ * place, so a settled bracket reads as its own track record.
+ */
+export function MatchCall({ call }: { call: ForecastCall }) {
+  const { num } = useFormat();
+  const { t } = useTranslation("components/tournaments/detail/bracket");
+  const favourite = Math.max(call.team1Chance, 1 - call.team1Chance);
+  const right = call.team1Chance >= 0.5 === call.team1Won;
+  const share = num(PCT_FORMAT).format(favourite);
+  const Icon = right ? CheckIcon : XIcon;
+  return (
+    <span
+      className={cn(
+        "flex shrink-0 items-center gap-0.5 tabular-nums",
+        right ? "text-fd-foreground" : "text-fd-muted-foreground line-through decoration-1",
+      )}
+      title={t(right ? "call-right" : "call-wrong", { share })}
+    >
+      <Icon className={cn("size-2.5", right && "text-green-500")} weight="bold" aria-hidden="true" />
+      {share}
     </span>
   );
 }
