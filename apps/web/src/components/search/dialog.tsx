@@ -243,10 +243,10 @@ export default function SearchDialog(props: SharedProps) {
         <div className="relative">
           <SearchDialogHeader>
             <SearchDialogIcon />
-            <SearchDialogInput
-              placeholder={t("placeholder")}
-              onKeyDown={onKeyDown}
-            />
+            {/* No `placeholder`: fumadocs overwrites it with its own
+                "Search(search dialog)" entry, which `components/provider`
+                maps onto this namespace's placeholder. */}
+            <SearchDialogInput onKeyDown={onKeyDown} />
             <SearchDialogClose />
           </SearchDialogHeader>
           <LoadingBar active={anyLoading} />

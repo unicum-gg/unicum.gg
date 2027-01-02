@@ -6,10 +6,8 @@ import {
   GithubLogoIcon,
   ListIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import {
-  FullSearchTrigger,
-  SearchTrigger,
-} from "fumadocs-ui/layouts/shared/slots/search-trigger";
+import { SearchTrigger } from "fumadocs-ui/layouts/shared/slots/search-trigger";
+import { SearchBarTrigger } from "@/components/search/trigger";
 import { ThemeSwitch } from "fumadocs-ui/layouts/shared/slots/theme-switch";
 import { AccountPlacement } from "@/components/account/account-menu";
 import { LoginWidget } from "@/components/login-widget";
@@ -65,7 +63,7 @@ export function SiteHeader() {
         </button>
         <NavLogo className="mr-3 inline-flex items-center gap-2.5 text-[15px] font-semibold" />
       </div>
-      <FullSearchTrigger className="hidden max-w-xl flex-1 rounded-full sm:flex" />
+      <SearchBarTrigger className="hidden max-w-xl flex-1 rounded-full sm:flex" />
       <div className="ml-auto flex items-center gap-2">
         <SearchTrigger className="sm:hidden" />
         <SeasonToggle />

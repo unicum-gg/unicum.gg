@@ -63,11 +63,17 @@ export function Provider({
   const fuma = dictionaries["components/fumadocs"] as
     | Record<string, string>
     | undefined;
+  const search = dictionaries["components/search"] as
+    | Record<string, string>
+    | undefined;
   const fumaTranslations = useMemo(
     () =>
       fuma && {
         "Search(search trigger)": fuma.search,
-        "Search(search dialog)": fuma.search,
+        // The dialog's input, whose placeholder fumadocs overwrites with this
+        // entry whatever the caller passes: mapped onto the sentence saying what
+        // the dialog finds, which otherwise never reached the screen.
+        "Search(search dialog)": search?.placeholder ?? fuma.search,
         "Open Search(search trigger)(aria-label)": fuma["search-open"],
         "Close Search(search dialog)(aria-label)": fuma["search-close"],
         "No results found(search dialog)": fuma["search-empty"],
@@ -84,7 +90,7 @@ export function Provider({
         "Next Page(pagination)": fuma["page-next"],
         "Choose a language(language switcher)": fuma.language,
       },
-    [fuma],
+    [fuma, search],
   );
 
   // The chrome's loader, and the last one a lookup falls through to: a route's

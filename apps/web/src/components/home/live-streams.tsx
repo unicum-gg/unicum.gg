@@ -51,6 +51,7 @@ import { useRatingMetric } from "@/hooks/use-rating-metric";
 import { useLiveStreamers } from "@/hooks/use-live-streamers";
 import { ScrollRail } from "@/components/scroll-rail";
 import { cn } from "@/lib/utils";
+import { SearchBarTrigger } from "@/components/search/trigger";
 import { StreamChat } from "./stream-chat";
 import type { Region } from "@unicum.gg/wargaming";
 import { Hint } from "@/components/hint";
@@ -185,6 +186,11 @@ export function LiveStreams({
           {/* `ms-auto` for the languages where even this wraps: the buttons
               then sit at the right of their own line rather than under the
               title, which reads as a row rather than as an accident. */}
+          {/* The home's search bar when the rail holds the top of the page, on
+              a phone only, for the hero's reason: from `sm` up the navbar has
+              the same bar. Last and full width, so it takes a line of its own
+              under the title rather than squeezing the buttons. */}
+          <SearchBarTrigger className="order-last flex basis-full rounded-full sm:hidden" />
           <div className="ms-auto flex items-center gap-1.5">
             <AddChannelCta />
             {onHide ? (

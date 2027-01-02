@@ -1,6 +1,7 @@
 "use client";
 
 import { HeroVideo } from "@/components/home/hero-video";
+import { SearchBarTrigger } from "@/components/search/trigger";
 import APP from "@/constants/app";
 import { useTranslation } from "@/hooks/use-translation";
 import { styles } from "@/lib/styles";
@@ -37,13 +38,18 @@ export function HomeHero({
           {t("streaming", { count: streamingCount })}
         </button>
       ) : null}
-      <div className="relative z-10 space-y-4 px-4 text-center sm:space-y-6 sm:px-6">
+      <div className="relative z-10 w-full space-y-4 px-4 text-center sm:space-y-6 sm:px-6">
         <h1 className="text-2xl font-bold text-white sm:text-4xl md:text-6xl">
           {APP.NAME}
         </h1>
         <p className="mx-auto max-w-2xl text-base text-white/90 sm:text-lg md:text-xl">
           {t("tagline")}
         </p>
+        {/* A phone only: from `sm` up the navbar carries this same bar, and
+            two of them stacked a few hundred pixels apart read as a mistake.
+            On a phone the navbar shrinks it to a bare magnifier, which says
+            nothing about what the dialog finds. */}
+        <SearchBarTrigger className="mx-auto flex w-full max-w-md rounded-full border-white/20 bg-black/50 py-2.5 text-white/80 backdrop-blur-sm hover:bg-black/70 hover:text-white sm:hidden" />
       </div>
     </div>
   );
