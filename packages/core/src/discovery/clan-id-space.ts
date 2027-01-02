@@ -183,9 +183,10 @@ async function liveIds(
  * already held or queued, so the first full run on China spent 436 requests to
  * learn what 70 would have told it. Asked as gaps instead, China's remainder is
  * about 66 requests, which is also what makes this resumable with no cursor to
- * keep. A re-run does not cost ONLY what is still missing, though: a found id
- * carrying no identity is declined rather than written, so it stays unknown and
- * is asked about again every run, 27,587 of them on Europe as of 2027-01-02.
+ * keep. A re-run does not cost ONLY what is still missing, though: only a clan
+ * carrying an identity is written, so a tombstone and an id that is no clan at
+ * all are both unknown again next run and both are asked again. Measured on
+ * Europe, 2027-01-02: 104,796 ids re-asked to recover 63 clans.
  *
  * Two phases, because the two halves are different questions. Below the highest
  * id we know, the unknown ids are gaps in a space that demonstrably holds

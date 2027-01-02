@@ -34,6 +34,7 @@
 //   asia    5,893 asked   2,614 answered      16 named   (0.6%)
 //   cn        918 asked     318 answered     294 named   (92%)
 //   eu    186,930 asked  109,709 answered  82,122 named   (44%, in 82 minutes)
+//   eu re-run  104,796 asked   27,563 answered      63 named   (52 minutes)
 //
 // What North America and Asia hold in their gaps are TOMBSTONES: the realm
 // confirms the id was issued and answers `is_clan_disbanded: true` with an empty
@@ -76,13 +77,16 @@
 // for.
 //
 // A second run does NOT cost only what is still missing, which this comment
-// claimed and the re-run of 2027-01-02 disproved while it was being written. A
-// tombstone is found and then declined, so it is never written, so it is still
-// unknown on the next run and is asked about again: Europe re-asks about 27,587
-// of them, North America 6,543 and Asia 2,598. Recovering two refused batches
-// therefore costs 27,787 requests rather than 200. Harmless but not free, and
-// the cure would be to record a found id that carried no identity so the walk
-// stops asking the realm to confirm the same absences.
+// claimed and the re-run of 2027-01-02 measured. Nothing found is recorded
+// unless it is WRITTEN, and only a clan carrying an identity is: a tombstone is
+// declined and an id that is no clan at all was never a row, so both are
+// unknown again next run and both are asked again. The re-ask is therefore
+// everything the walk asked minus everything it wrote, not the tombstones
+// alone, which is how the first version of this paragraph got it wrong by a
+// factor of four. Measured on Europe: 104,796 ids re-asked over 52 minutes to
+// recover 63 clans the first run had found and failed to write. The cure is to
+// record a found id that carried no identity, so the walk stops paying the
+// realm to confirm the same absences; it is a schema decision of its own.
 import { numberArg, regionArgs } from "./args";
 import { enumerateClanIdSpace } from "@unicum.gg/core/discovery/clan-id-space";
 import { RegionCapability } from "@unicum.gg/shared";
