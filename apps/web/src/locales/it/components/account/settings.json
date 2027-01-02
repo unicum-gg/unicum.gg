@@ -27,7 +27,7 @@
   "billing-total": "Donato finora",
   "billing-total-description": "Tutto ciò che hai dato, inclusi i regali una tantum. Grazie.",
   "payments-title": "Pagamenti",
-  "payments-description": "Ogni pagamento effettuato, con la relativa ricevuta e, se disponibile, la relativa fattura.",
+  "payments-description": "Tutti i tuoi pagamenti, ciascuno con la relativa ricevuta e, quando presente, la relativa fattura.",
   "payments-date": "Data",
   "payments-amount": "Importo",
   "payments-status": "Stato",

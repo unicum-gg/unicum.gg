@@ -27,7 +27,7 @@
   "billing-total": "अब तक दिया गया",
   "billing-total-description": "आपने अब तक जो कुछ दिया है, उसमें एकमुश्त उपहार भी शामिल हैं। धन्यवाद।",
   "payments-title": "भुगतान",
-  "payments-description": "आपके द्वारा किए गए प्रत्येक भुगतान की रसीद और, जहाँ उपलब्ध हो, उसका चालान।",
+  "payments-description": "आपके सभी भुगतान, प्रत्येक की रसीद और, जहाँ उपलब्ध हो, उसका इनवॉइस।",
   "payments-date": "तारीख",
   "payments-amount": "राशि",
   "payments-status": "स्थिति",

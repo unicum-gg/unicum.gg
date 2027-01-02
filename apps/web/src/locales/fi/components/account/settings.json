@@ -27,7 +27,7 @@
   "billing-total": "Annettu tähän mennessä",
   "billing-total-description": "Kaikki antamasi, kertalahjoitukset sisällytetty. Kiitos.",
   "payments-title": "Maksut",
-  "payments-description": "Jokainen tehty maksu, sen kuitti ja mahdollinen lasku.",
+  "payments-description": "Kaikki maksusi, kukin niistä kuitteineen ja mahdollisine laskuineen.",
   "payments-date": "Päivämäärä",
   "payments-amount": "Määrä",
   "payments-status": "Tila",

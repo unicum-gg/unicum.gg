@@ -27,7 +27,7 @@
   "billing-total": "Līdz šim sniegts",
   "billing-total-description": "Viss, ko esat sniedzis, vienreizējie ziedojumi ir iekļauti. Paldies.",
   "payments-title": "Maksājumi",
-  "payments-description": "Katrs jūsu izveidots maksājums ar tā Kvīti un, ja tāds ir, rēķinu.",
+  "payments-description": "Visi jūsu maksājumi, katrs ar savu kvīti un, ja tāds ir, rēķinu.",
   "payments-date": "Datums",
   "payments-amount": "Summa",
   "payments-status": "Status",

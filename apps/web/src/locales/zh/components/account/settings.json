@@ -27,7 +27,7 @@
   "billing-total": "目前累计支持金额",
   "billing-total-description": "您付费的全部金额，包含一次性赠款。谢谢。",
   "payments-title": "支付",
-  "payments-description": "您进行的每笔支付，以及其收据和发票（如有）。",
+  "payments-description": "您的所有支付，每笔支付都有收据，并在有发票的情况下附上发票。",
   "payments-date": "日期",
   "payments-amount": "金额",
   "payments-status": "状态",

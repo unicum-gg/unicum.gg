@@ -27,7 +27,7 @@
   "billing-total": "Bisher gegeben",
   "billing-total-description": "Alles, was du gegeben hast, einschließlich einmaliger Geschenke. Danke.",
   "payments-title": "Zahlungen",
-  "payments-description": "Jede von dir getätigte Zahlung mit ihrer Quittung und, sofern vorhanden, ihrer Rechnung.",
+  "payments-description": "Alle deine Zahlungen, jede mit ihrem Beleg und, sofern vorhanden, ihrer Rechnung.",
   "payments-date": "Datum",
   "payments-amount": "Betrag",
   "payments-status": "Status",

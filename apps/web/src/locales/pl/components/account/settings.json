@@ -27,7 +27,7 @@
   "billing-total": "Przekazano do tej pory",
   "billing-total-description": "Wszystko, co przekazałeś, w tym jednorazowe prezenty, zostało uwzględnione. Dziękujemy.",
   "payments-title": "Płatności",
-  "payments-description": "Każda płatność rozegrana przez Ciebie, wraz z pokwitowaniem oraz, jeśli zostało wystawione, fakturą.",
+  "payments-description": "Wszystkie płatności, każda z potwierdzeniem oraz, jeśli ją wystawiono, z fakturą.",
   "payments-date": "Data",
   "payments-amount": "Kwota",
   "payments-status": "Status",

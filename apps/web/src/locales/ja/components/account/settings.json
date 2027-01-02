@@ -27,7 +27,7 @@
   "billing-total": "これまでの支援額",
   "billing-total-description": "一度きりのギフトも含む、これまでに提供したすべてです。ありがとうございます。",
   "payments-title": "支払い",
-  "payments-description": "作成したすべての支払いと、その領収書、発行されている場合は請求書。",
+  "payments-description": "すべての支払い、それぞれの領収書と、発行されている場合は請求書。",
   "payments-date": "日付",
   "payments-amount": "金額",
   "payments-status": "ステータス",

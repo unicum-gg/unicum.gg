@@ -27,7 +27,7 @@
   "billing-total": "Total versé jusqu’à présent",
   "billing-total-description": "Tout ce que vous avez donné, dons ponctuels inclus. Merci.",
   "payments-title": "Paiements",
-  "payments-description": "Tous les paiements que vous avez réalisés, avec leur reçu et, le cas échéant, leur facture.",
+  "payments-description": "Tous vos paiements, chacun avec son reçu et, le cas échéant, sa facture.",
   "payments-date": "Date",
   "payments-amount": "Montant",
   "payments-status": "Statut",

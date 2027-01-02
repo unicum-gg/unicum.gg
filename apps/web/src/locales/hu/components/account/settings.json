@@ -27,7 +27,7 @@
   "billing-total": "Eddig adott összeg",
   "billing-total-description": "Minden, amit eddig adtál, az egyszeri ajándékokat is tartalmazta. Köszönjük.",
   "payments-title": "Fizetések",
-  "payments-description": "Minden általad játszott fizetés, a hozzá tartozó Nyugtával és, ha van, a számlájával együtt.",
+  "payments-description": "Minden fizetésed a hozzá tartozó nyugtájával és, ha van, a számlájával.",
   "payments-date": "Dátum",
   "payments-amount": "Összeg",
   "payments-status": "Állapot",

@@ -27,7 +27,7 @@
   "billing-total": "Poskytnuto dosud",
   "billing-total-description": "Vše, co jste poskytli, včetně jednorázových darů, je zahrnuto. Děkujeme.",
   "payments-title": "Platby",
-  "payments-description": "Každá platba, kterou jste provedli, včetně účtenky a případné faktury.",
+  "payments-description": "Všechny vaše platby, každá s účtenkou a případně fakturou.",
   "payments-date": "Datum",
   "payments-amount": "Částka",
   "payments-status": "Stav",

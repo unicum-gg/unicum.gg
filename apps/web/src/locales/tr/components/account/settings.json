@@ -27,7 +27,7 @@
   "billing-total": "Şimdiye kadar verilen",
   "billing-total-description": "Verdiğiniz her şey, tek seferlik hediyeler dahil. Teşekkürler.",
   "payments-title": "Ödemeler",
-  "payments-description": "Yaptığınız her ödeme, makbuzu ve varsa faturasıyla birlikte.",
+  "payments-description": "Tüm ödemeleriniz, her birine ait makbuz ve varsa faturasıyla birlikte.",
   "payments-date": "Tarih",
   "payments-amount": "Tutar",
   "payments-status": "Durum",

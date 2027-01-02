@@ -27,7 +27,7 @@
   "billing-total": "Ukupno dato",
   "billing-total-description": "Sve što ste dali, uključeno je i jednokratno darivanje. Hvala vam.",
   "payments-title": "Plaćanja",
-  "payments-description": "Svako napravljeno plaćanje, s potvrdom i, ako postoji, fakturom.",
+  "payments-description": "Sva vaša plaćanja, svako sa svojom potvrdom i, gdje postoji, svojim računom.",
   "payments-date": "Datum",
   "payments-amount": "Iznos",
   "payments-status": "Status",

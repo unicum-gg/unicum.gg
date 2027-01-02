@@ -27,7 +27,7 @@
   "billing-total": "Gitt så langt",
   "billing-total-description": "Alt du har gitt, inkludert engangsgaver. Takk.",
   "payments-title": "Betalinger",
-  "payments-description": "Alle betalinger du har gjort, med kvittering og eventuell faktura.",
+  "payments-description": "Alle betalingene dine, hver med sin kvittering og, når det finnes en, sin faktura.",
   "payments-date": "Dato",
   "payments-amount": "Beløp",
   "payments-status": "Status",

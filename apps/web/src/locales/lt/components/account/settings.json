@@ -27,7 +27,7 @@
   "billing-total": "Paaukota iki šiol",
   "billing-total-description": "Visa, ką skyrėte, vienkartinės dovanos įtrauktos. Ačiū.",
   "payments-title": "Mokėjimai",
-  "payments-description": "Kiekvienas jūsų atliktas mokėjimas, su jo kvitu ir, jei yra, sąskaita faktūra.",
+  "payments-description": "Visi jūsų mokėjimai, kiekvienas su savo kvitu ir, jei toks yra, sąskaita faktūra.",
   "payments-date": "Data",
   "payments-amount": "Suma",
   "payments-status": "Statusas",

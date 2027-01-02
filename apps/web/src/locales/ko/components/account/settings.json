@@ -27,7 +27,7 @@
   "billing-total": "지금까지 후원한 금액",
   "billing-total-description": "지금까지 제공한 모든 금액이 포함됨, 일회성 선물도 포함됨입니다. 감사합니다.",
   "payments-title": "결제",
-  "payments-description": "제작한 모든 결제 내역과 영수증, 해당하는 경우 청구서입니다.",
+  "payments-description": "모든 결제 내역과 각 결제의 영수증, 해당하는 경우 청구서를 확인할 수 있습니다.",
   "payments-date": "날짜",
   "payments-amount": "금액",
   "payments-status": "상태",

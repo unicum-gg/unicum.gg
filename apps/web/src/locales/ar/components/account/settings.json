@@ -27,7 +27,7 @@
   "billing-total": "ما قُدّم حتى الآن",
   "billing-total-description": "كل ما قدمته، والهدايا لمرة واحدة مشمولة. شكرًا لك.",
   "payments-title": "المدفوعات",
-  "payments-description": "كل عملية من عمليات الدفع التي أُجريت، مع إيصالها وفاتورتها إن وُجدت.",
+  "payments-description": "جميع عمليات الدفع الخاصة بك، ولكل منها إيصالها، وفاتورتها إن وُجدت.",
   "payments-date": "التاريخ",
   "payments-amount": "المبلغ",
   "payments-status": "حالة",

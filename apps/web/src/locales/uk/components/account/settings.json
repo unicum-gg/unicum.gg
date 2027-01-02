@@ -27,7 +27,7 @@
   "billing-total": "Внесено досі",
   "billing-total-description": "Усе, що ви внесли, включно з разовими подарунками. Дякуємо.",
   "payments-title": "Оплати",
-  "payments-description": "Кожна створена вами оплата з квитанцією та, якщо є, рахунком-фактурою.",
+  "payments-description": "Усі ваші оплати, кожна з власним чеком і, якщо він є, рахунком-фактурою.",
   "payments-date": "Дата",
   "payments-amount": "Сума",
   "payments-status": "Статус",

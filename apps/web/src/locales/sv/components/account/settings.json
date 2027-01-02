@@ -27,7 +27,7 @@
   "billing-total": "Givet hittills",
   "billing-total-description": "Allt du har gett, med en engångsgåva inkluderad. Tack.",
   "payments-title": "Betalningar",
-  "payments-description": "Alla betalningar du har gjort, med kvitto och, där det finns ett, faktura.",
+  "payments-description": "Alla dina betalningar, var och en med sitt kvitto och, där det finns en, sin faktura.",
   "payments-date": "Datum",
   "payments-amount": "Belopp",
   "payments-status": "Status",

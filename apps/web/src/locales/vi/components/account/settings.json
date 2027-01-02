@@ -27,7 +27,7 @@
   "billing-total": "Tổng số đã đóng góp",
   "billing-total-description": "Tất cả những gì bạn đã đóng góp, bao gồm cả các khoản tặng một lần. Cảm ơn bạn.",
   "payments-title": "Thanh toán",
-  "payments-description": "Mọi khoản thanh toán bạn đã tạo, kèm theo biên nhận và hóa đơn nếu có.",
+  "payments-description": "Tất cả các khoản thanh toán của bạn, mỗi khoản kèm theo biên lai và, nếu có, hóa đơn.",
   "payments-date": "Ngày",
   "payments-amount": "Số tiền",
   "payments-status": "Trạng thái",

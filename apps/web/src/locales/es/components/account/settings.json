@@ -27,7 +27,7 @@
   "billing-total": "Aportado hasta ahora",
   "billing-total-description": "Todo lo que has aportado, incluido cualquier regalo puntual. Gracias.",
   "payments-title": "Pagos",
-  "payments-description": "Cada pago creado por ti, con su recibo y, cuando exista, su factura.",
+  "payments-description": "Todos tus pagos, cada uno con su recibo y, cuando lo haya, su factura.",
   "payments-date": "Fecha",
   "payments-amount": "Importe",
   "payments-status": "Estado",
