@@ -57,6 +57,10 @@ jobs:
     # Without this the run's own commit retriggers the workflow, which finds
     # nothing to do and commits nothing, but pays for a run every time.
     if: github.actor != 'github-actions[bot]'
+    # Holds WG_CI_VOCABULARY_APP_ID and nothing else, and only `main` may
+    # deploy to it, so no other branch, pull request or workflow can read the
+    # key (see the vocabulary step below).
+    environment: wargaming-vocabulary
     permissions:
       contents: write
       # Dispatching the image build below, which is a write on Actions.
@@ -79,9 +83,18 @@ jobs:
       # Wargaming's half first, so the model never has to guess at a term the
       # game already has a name for: the four namespaces it owns are overwritten
       # from the API, in the twelve languages it answers about.
+      #
+      # Not the site's EU key: that one is a Server application, bound to the
+      # host's IPs, and answered INVALID_IP_ADDRESS to every runner since this
+      # step existed (GitHub's runners leave from ranges no allow-list can
+      # hold). `unicumgg CI` is a Mobile (Standalone) application, which
+      # Wargaming checks by id alone at ~10 requests a second per IP, plenty
+      # for a sequential read of a few dozen calls. It exists for this step
+      # only: it lives in no env file and no deployed service, and is passed
+      # here under the name the script reads, so nothing else picks it up.
       - name: Read the game's own vocabulary from Wargaming
         env:
-          WARGAMING_APPLICATION_ID_EU: ${{ secrets.WARGAMING_APPLICATION_ID_EU }}
+          WARGAMING_APPLICATION_ID_EU: ${{ secrets.WG_CI_VOCABULARY_APP_ID }}
         run: pnpm --filter @unicum.gg/web vocabulary
 
       # Then the client's half, which reaches further: the API serves thirteen

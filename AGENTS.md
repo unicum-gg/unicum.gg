@@ -886,4 +886,5 @@ The modal also carries the reassurance block, which is not decoration: we are ne
 - English only in code, comments, UI strings, and Intl locales.
 - ESLint, not Biome. Never emit `// biome-ignore ...` directives.
 - shadcn-style `src/components/ui/*` for primitives. Local components compose them, never reach into Radix directly.
+- **`WG_CI_VOCABULARY_APP_ID` is the translations workflow's and nobody else's.** It is the `unicumgg CI` Wargaming application, a Mobile (Standalone) one, so unlike the three Server keys it answers from any IP, which is exactly why it must not spread: it lives only in the `wargaming-vocabulary` GitHub environment (deployable from `main` alone) and is read by one step of `.github/workflows/translations.yml`. Never ask for it, copy it into an env file, a Coolify service or code, or use it to get around an `INVALID_IP_ADDRESS`; that error on a Server key means the caller's IP is not allowed, and the answer is the allow-list.
 - WG and G-Core failures are part of normal operation, not exceptions. The fetch and cron layers retry, bisect, and dequeue rather than throwing.
