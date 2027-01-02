@@ -30,6 +30,10 @@ config({ path: webRoot });
 // `env.ts` validates at import, and an import is evaluated before the
 // `config()` below has loaded the file that would satisfy it.
 import { MECHANIC_STATES } from "@unicum.gg/wargaming/source/wot/specs/mechanic";
+import {
+  RateLimiter,
+  STANDALONE_RPS,
+} from "@unicum.gg/wargaming/client/rate-limiter";
 import { CLAN_BOARD_LABEL } from "@unicum.gg/shared/clans/badges";
 import { SHELL_LABEL } from "@unicum.gg/shared/wot/tank-spec-fields";
 import { ACTIVITY_BUCKET_LABEL } from "@unicum.gg/shared/players/refresh-policy";
@@ -85,6 +89,12 @@ const APP_ID = process.env.WARGAMING_APPLICATION_ID_EU;
 // The EU realm serves every language the API knows; the data is the game's, not
 // the region's, so one realm is enough.
 const HOST = "https://api.worldoftanks.eu";
+// In CI the key is `unicumgg CI`, a Mobile (Standalone) application, whose
+// ceiling is counted per IP rather than per key. A bucket of one holds every
+// call, including the three a language asks for at once, under it. On a
+// developer's machine the key is the site's Server one, which this pace sits
+// well inside too.
+const limiter = new RateLimiter(1, STANDALONE_RPS);
 
 type Json = Record<string, unknown>;
 
@@ -98,6 +108,7 @@ async function wg(path: string, language: string, fields?: string, realm = "wot"
   url.searchParams.set("application_id", APP_ID as string);
   url.searchParams.set("language", language);
   if (fields) url.searchParams.set("fields", fields);
+  await limiter.acquire();
   const body = (await (await fetch(url)).json()) as {
     status: string;
     data?: Json;

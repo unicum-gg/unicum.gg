@@ -94,6 +94,18 @@ export class RateLimiter implements WgRateLimiter {
   }
 }
 
+/**
+ * The documented ceiling of a Mobile (Standalone, in the documentation)
+ * application: "the number of requests sent from one IP address at the same
+ * time and in general equal to 10 requests per second"
+ * (developers.wargaming.net/documentation/guide/principles/). Unlike a Server
+ * application's 20 rps per `application_id`, it is counted per source IP, with
+ * no allow-list behind it, plus a concurrency limit the page does not quantify.
+ * A caller on such a key paces at this with a bucket of one
+ * (`new RateLimiter(1, STANDALONE_RPS)`), so no two requests leave together.
+ */
+export const STANDALONE_RPS = 10;
+
 export type RegionRps = Record<Region, number>;
 
 // Per-region sustainable RPS, found empirically. api.worldoftanks.* and the
