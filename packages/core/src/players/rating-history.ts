@@ -16,7 +16,10 @@ import {
   type RatingHistoryPoint,
   type RatingHistoryMetricValues,
 } from "@unicum.gg/shared";
-import { db } from "@unicum.gg/core/db";
+import {
+  readAccountRatings,
+  readTankSnapshots,
+} from "./rating-history-reads";
 import type { Region } from "@unicum.gg/wargaming";
 import { getVehicleEncyclopedia } from "@unicum.gg/core/wargaming/wot/tanks/encyclopedia";
 import {
@@ -71,32 +74,7 @@ export async function getRatingHistory(
   // rather than once the window is known. See `readAccountRatings`.
   const [rows, accountRatings] = await Promise.all([
     traced("rh: read snapshots", () =>
-      db
-        .select({
-          tankId: tankSnapshots.tankId,
-          takenAt: tankSnapshots.takenAt,
-          battles: tankSnapshots.battles,
-          wins: tankSnapshots.wins,
-          damageDealt: tankSnapshots.damageDealt,
-          spotted: tankSnapshots.spotted,
-          frags: tankSnapshots.frags,
-          droppedCapturePoints: tankSnapshots.droppedCapturePoints,
-          radioAssistedDamage: tankSnapshots.radioAssistedDamage,
-          trackAssistedDamage: tankSnapshots.trackAssistedDamage,
-        })
-        .from(tankSnapshots)
-        .where(
-          tankId === undefined
-            ? eq(tankSnapshots.playerId, playerId)
-            : and(
-                eq(tankSnapshots.playerId, playerId),
-                eq(tankSnapshots.tankId, tankId),
-              ),
-        )
-        // Same-`taken_at` tie-break on battles (monotonic per tank), so a
-        // chunk written under one `now()` still replays in the order it
-        // happened.
-        .orderBy(asc(tankSnapshots.takenAt), asc(tankSnapshots.battles)),
+      readTankSnapshots(region, playerId, tankId),
     ),
     tankId === undefined
       ? traced("rh: read account ratings", () =>
@@ -218,42 +196,6 @@ type AccountRatingRow = {
   pr: number | null;
   wtr: number | null;
 };
-
-/**
- * Every PR and WTR reading we hold for the player, ascending. One indexed range
- * read on `(player_id, taken_at)`.
- *
- * Unbounded, and read beside the tank snapshots rather than after them, which
- * is the same answer for one query fewer and one serial step fewer. It used to
- * take the window's first day and ask for two ranges, the readings from that
- * day on plus the single one before it, so the first day could carry the value
- * standing at the time. That day is derived from the tank snapshots, so the
- * pair could only be issued once they had come back: two more connections of
- * the worker's twelve, on the critical path of the site's busiest endpoint,
- * where `ratingHistory` measured 394ms at p50 in production against 179 for the
- * snapshot read and 7 for the rebuild (2026-12-27).
- *
- * The extra rows cost nothing and change nothing. A player holds 56 of these at
- * p50 and 222 at the most (EU, measured on accounts over 5,000 battles seen
- * inside a day), three narrow columns each, and the series only ever asks for
- * the latest reading at or before a given day: over a superset of the same
- * ascending rows, that answer is identical.
- */
-async function readAccountRatings(
-  region: Region,
-  playerId: number,
-): Promise<AccountRatingRow[]> {
-  const snapshots = playerSnapshotsByRegion[region];
-  return db
-    .select({
-      takenAt: snapshots.takenAt,
-      pr: snapshots.globalRating,
-      wtr: snapshots.wtr,
-    })
-    .from(snapshots)
-    .where(eq(snapshots.playerId, playerId))
-    .orderBy(asc(snapshots.takenAt));
-}
 
 // The three WN metrics from one tank set (the DB scan + day bucketing is the
 // expensive part and shared; computing three ratings per day instead of one is

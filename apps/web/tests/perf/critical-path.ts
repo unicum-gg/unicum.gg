@@ -7,6 +7,10 @@ import { getClanMembersCached } from "@unicum.gg/core/clans/repository/members";
 import { tallyQueries } from "@unicum.gg/core/db/query-tally";
 import { loadPlayerInitialData } from "@unicum.gg/core/players/initial-data";
 import { getRatingHistory } from "@unicum.gg/core/players/rating-history";
+import {
+  readAccountRatings,
+  readTankSnapshots,
+} from "@unicum.gg/core/players/rating-history-reads";
 import { loadPlayerTanks } from "@unicum.gg/core/players/tanks-list";
 import { TankBattleMode } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
@@ -202,6 +206,23 @@ export function criticalPathTests(): void {
       tally.statements.length,
       2,
       `the rating history issued ${tally.statements.length} statements instead of two. A third is a read per vehicle or per day, on a loader every section of the profile pays for.`,
+    );
+    // The two reads are PREPARED (one statement per region, built on first use:
+    // see `db/prepared`), and that has to stay invisible here. A prepared
+    // statement answers the same rows as the query it was built from, which was
+    // checked row for row over six accounts from 7 to 1,675 rows on 2027-01-02,
+    // and it saves 1.99ms per loader call, 17.4% over six alternated pairs, five
+    // favourable. What the count below guards is that preparing did not split
+    // either read in two: a placeholder fills a value and cannot add a clause, so
+    // narrowing to one vehicle is its own statement rather than an extra one.
+    const both = await tallyQueries(async () => {
+      await readTankSnapshots(REGION, playerId as number);
+      await readAccountRatings(REGION, playerId as number);
+    });
+    assert.equal(
+      both.tally.statements.length,
+      2,
+      `the two prepared reads issued ${both.tally.statements.length} statements instead of two.`,
     );
     assert.ok(
       timing.netMs <= NET_BUDGET_MS.ratingHistory,
