@@ -209,7 +209,7 @@ export function armourRange(collision: Collision): [number, number] {
  * lowest of each family, whatever number that turns out to be, which is also how
  * the visual side picks its pieces.
  */
-function shownParts(collision: Collision, shown?: string[]): string[] {
+export function shownParts(collision: Collision, shown?: string[]): string[] {
   const rank = (name: string) => Number(name.match(/_(\d+)$/)?.[1] ?? 0);
   const family = (name: string) => name.replace(/_\d+$/, "");
   const first = new Map<string, string>();

@@ -1,7 +1,7 @@
 {
   "effective": "effective",
   "impact": "Impact",
-  "screen": "screen",
+  "screen": "spaced armour",
   "line": {
     "at": "{thickness} mm at {angle}°",
     "glances-off": "glances off",
@@ -13,7 +13,7 @@
     "module": "a module, not armour",
     "overmatch": "overmatched, cannot be turned away",
     "ricochet": "glances off, whatever the shell",
-    "screen": "a screen or track, nothing behind",
+    "screen": "spaced armour or a track, nothing behind it",
     "unknown": "no thickness published"
   },
   "verdict": "{percent}% of shots get through",

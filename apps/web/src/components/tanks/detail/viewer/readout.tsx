@@ -2,37 +2,7 @@
 
 import { useTranslation } from "@/hooks/use-translation";
 import type { Impact } from "@/services/tank-viewer/armour";
-
-/** The colours the armour views paint with, as CSS. */
-const ink = (colour: number) => `#${colour.toString(16).padStart(6, "0")}`;
-
-/**
- * Whether a swatch needs dark text on it.
- *
- * **On the contrast the eye actually gets, not on a weighted average of the
- * channels.** The obvious rule, add the channels up and cut at the middle, put
- * pure green at 149.7 against a threshold of 150 and so asked for white text on
- * it, at a ratio of 1.37 to 1. A third of a unit either way decided whether a
- * badge could be read at all.
- *
- * This is WCAG's relative luminance, and rather than compare it to a number it
- * works out what black and what white would each give and takes the better one.
- * A colour added to the palette later cannot land on the wrong side of a
- * constant nobody remembers choosing.
- */
-const readableOn = (colour: number) => {
-  const channel = (c: number) => {
-    const v = c / 255;
-    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  };
-  const luminance =
-    0.2126 * channel((colour >> 16) & 255) +
-    0.7152 * channel((colour >> 8) & 255) +
-    0.0722 * channel(colour & 255);
-  const onBlack = (luminance + 0.05) / 0.05;
-  const onWhite = 1.05 / (luminance + 0.05);
-  return onBlack > onWhite ? "#101010" : "#ffffff";
-};
+import { ink, readableOn } from "@/services/tank-viewer/armour/colours";
 
 /** How one layer reads, given what the shot made of it. */
 function line(
@@ -125,17 +95,23 @@ export function ArmourReadout({ reading }: { reading: Reading | null }) {
         {t("impact")}</div>
       <ul className="space-y-1">
         {layers.map((layer, i) => (
+          // **It wraps rather than truncates.** The name gave way to the
+          // reading beside it, and a reading is long in most languages: in
+          // French "20 mm à 7° · blindage surclassé → 20 mm" filled the row on
+          // its own, the name shrank to nothing and the reading sat pushed to
+          // the right of an empty gap. Wrapped, the reading drops under the
+          // name and stays on the right, and neither is lost.
           <li
             key={`${layer.part}-${layer.name}-${i}`}
-            className="flex justify-between gap-3"
+            className="flex flex-wrap justify-between gap-x-3"
           >
-            <span className="truncate text-fd-foreground">
+            <span className="min-w-0 break-words text-fd-foreground">
               {layer.name}
               {layer.spaced ? (
                 <span className="text-fd-muted-foreground"> {t("screen")}</span>
               ) : null}
             </span>
-            <span className="shrink-0 text-fd-muted-foreground">
+            <span className="ml-auto text-right text-fd-muted-foreground">
               {line(layer, t)}
             </span>
           </li>

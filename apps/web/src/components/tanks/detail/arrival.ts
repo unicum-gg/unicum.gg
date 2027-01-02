@@ -83,11 +83,22 @@ export function openingVehicle(from: string, to: string): void {
   if (opensItself(to) && !isVehiclePage(from)) opensAtTop = true;
 }
 
+/**
+ * Whether the page now opening was asked to open at the top, answered once.
+ *
+ * Consumed as it is read, so a later render of the same page, or a page reached
+ * by stepping back through history, is not sent to the top a second time.
+ */
+export function takeOpening(): boolean {
+  const asked = opensAtTop;
+  opensAtTop = false;
+  return asked;
+}
+
 /** Read once by the hero as it appears. */
 export function useVehicleArrival(): void {
   useLayoutEffect(() => {
-    if (!opensAtTop) return;
-    opensAtTop = false;
+    if (!takeOpening()) return;
     // In a layout effect, so the page is never painted at the position the one
     // before it was left at, and instant for the same reason: this is where the
     // page opens rather than a movement anyone means to watch.

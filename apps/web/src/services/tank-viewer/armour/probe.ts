@@ -79,10 +79,21 @@ export function probe(
   }
 
   if (layers.length === 0) return null;
+  return settle(layers, byThickness ? null : shot);
+}
 
+/**
+ * What a stack of layers comes to, once the walk has found them.
+ *
+ * Apart from the walk because it is the part with rules in it: the ray only
+ * decides which plates are met and at what angle, while this decides what the
+ * reader is told, and that is worth pinning down without a scene to cast into.
+ * A null shot reads the plates for their thickness alone.
+ */
+export function settle(layers: Layer[], shot: Shot | null): Impact {
   // Reading the plate rather than the shot: no shell comes into it, so there is
   // nothing to add up and nothing to be turned away by.
-  if (byThickness || !shot) {
+  if (!shot) {
     return {
       layers,
       effective: null,
@@ -104,7 +115,7 @@ export function probe(
     }
     if (!layer.spaced) {
       // Only a plate of the vehicle itself settles the shot. A stack that is
-      // nothing but screens has not reached anything to damage.
+      // nothing but spaced armour has not reached anything to damage.
       armour = true;
       overmatched = layer.step.overmatch;
     }

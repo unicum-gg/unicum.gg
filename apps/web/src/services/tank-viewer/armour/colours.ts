@@ -54,3 +54,34 @@ export const OUTCOME = {
 export function swatch(three: typeof import("three"), hex: number) {
   return new three.Color().setHex(hex, three.NoColorSpace);
 }
+
+/** The colours the armour views paint with, as CSS. */
+export const ink = (colour: number) => `#${colour.toString(16).padStart(6, "0")}`;
+
+/**
+ * Whether a swatch needs dark text on it.
+ *
+ * **On the contrast the eye actually gets, not on a weighted average of the
+ * channels.** The obvious rule, add the channels up and cut at the middle, put
+ * pure green at 149.7 against a threshold of 150 and so asked for white text on
+ * it, at a ratio of 1.37 to 1. A third of a unit either way decided whether a
+ * badge could be read at all.
+ *
+ * This is WCAG's relative luminance, and rather than compare it to a number it
+ * works out what black and what white would each give and takes the better one.
+ * A colour added to the palette later cannot land on the wrong side of a
+ * constant nobody remembers choosing.
+ */
+export const readableOn = (colour: number) => {
+  const channel = (c: number) => {
+    const v = c / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance =
+    0.2126 * channel((colour >> 16) & 255) +
+    0.7152 * channel((colour >> 8) & 255) +
+    0.0722 * channel(colour & 255);
+  const onBlack = (luminance + 0.05) / 0.05;
+  const onWhite = 1.05 / (luminance + 0.05);
+  return onBlack > onWhite ? "#101010" : "#ffffff";
+};

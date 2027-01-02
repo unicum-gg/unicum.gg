@@ -11,6 +11,23 @@ import { usePathname } from "@/hooks/use-pathname";
 import { DEFAULT_LOCALE, isLocale, localizePath } from "@/lib/translations";
 
 type NextRouter = ReturnType<typeof useNextRouter>;
+type NavigateOptions = Parameters<NextRouter["push"]>[1];
+
+/**
+ * The options a push or a replace goes out with, once the vehicle page's rule
+ * on where it opens is applied.
+ *
+ * A push is the navigation itself, so this is the moment an anchor says it from
+ * `onNavigate`. A caller that has named a scroll of its own keeps it.
+ */
+export function arrivalOptions(
+  from: string,
+  to: string,
+  options: NavigateOptions,
+): NavigateOptions {
+  openingVehicle(from, to);
+  return { ...options, scroll: options?.scroll ?? mayScrollTo(to) };
+}
 
 /**
  * `next/navigation`'s router with the interface language kept, the way
@@ -39,15 +56,8 @@ export function useRouter(): NextRouter {
       href.startsWith("/") && !href.startsWith("//")
         ? localizePath(href, target)
         : href;
-    // A push is the navigation itself, so this is the moment an anchor says it
-    // from `onNavigate`. A caller that has named a scroll of its own keeps it.
-    const going = (
-      href: string,
-      options: Parameters<NextRouter["push"]>[1],
-    ) => {
-      openingVehicle(here, href);
-      return { ...options, scroll: options?.scroll ?? mayScrollTo(href) };
-    };
+    const going = (href: string, options: NavigateOptions) =>
+      arrivalOptions(here, href, options);
     return {
       ...router,
       push: (href, options) => router.push(localize(href), going(href, options)),
