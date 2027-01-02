@@ -71,6 +71,10 @@ describe("breakerTripped", () => {
     assert.equal(breakerTripped(5_000, 33), false);
   });
 
+  test("lets a purged creation wave through: 9% on Asia's 2016 accounts", () => {
+    assert.equal(breakerTripped(8_051, 725), false);
+  });
+
   test("trips above the ceiling", () => {
     const asked = 10_000;
     assert.equal(breakerTripped(asked, Math.floor(asked * BREAKER_MAX_SHARE) + 1), true);

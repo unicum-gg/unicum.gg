@@ -103,10 +103,20 @@ export const BREAKER_MIN_ASKED = 1_000;
 
 /**
  * The share of asked accounts above which a pass is presumed to be reading a
- * broken answer rather than the realm. Measured at 0.66% on a random EU draw
- * (33 of 5,000), so this is seven times that.
+ * broken answer rather than the realm.
+ *
+ * It was 5%, seven times the 0.66% of a random EU draw (33 of 5,000), and a
+ * random draw is the wrong reference: the walk goes in id order, so it meets
+ * accounts by creation wave, and Wargaming purges by wave. Measured on Asia
+ * on 2027-01-02, the accounts created from January to April 2016 (ids around
+ * 2,011,000,000 to 2,013,000,000, dormant since 2016) read as erased at 6 to
+ * 9% and tripped it on every tick, with every sampled candidate a genuine
+ * erasure (reset or vanished, its name leading nowhere) and the live control
+ * accounts answering normally. A broken answer is what the control accounts
+ * catch from the first request, so this only has to stop a slow drift, and a
+ * real wave must pass.
  */
-export const BREAKER_MAX_SHARE = 0.05;
+export const BREAKER_MAX_SHARE = 0.1;
 
 /**
  * Whether a pass has found implausibly many erased accounts and must stop.
