@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import {
   CLAN_CADENCE_MS,
+  CLAN_EVENTS_CADENCE_MS,
   CLAN_PORTAL_CADENCE_MS,
   ClanSizeBucket,
   clanCadenceSecsSql,
@@ -11,6 +12,7 @@ import {
   clanRefreshDueAt,
   clanSizeBucket,
   clanSizeBucketSql,
+  isClanEventsDue,
   isClanPortalDue,
 } from "./refresh-policy";
 
@@ -121,6 +123,68 @@ describe("isClanPortalDue", () => {
   test("repeats monthly rather than never", () => {
     assert.equal(CLAN_PORTAL_CADENCE_MS, 30 * DAY_MS);
     assert.equal(isClanPortalDue(new Date(now - 31 * DAY_MS), now), true);
+  });
+});
+
+describe("isClanEventsDue", () => {
+  const now = Date.UTC(2027, 0, 2, 10);
+
+  // 80,414 Europe rows, nearly all from the id-space walk. A clan whose feed
+  // was never pulled shows an EMPTY one, which is the state most worth ending,
+  // so it must read as due.
+  test("a clan whose feed was never pulled is due", () => {
+    assert.equal(isClanEventsDue(null, now), true);
+  });
+
+  test("holds a feed pulled inside the cadence", () => {
+    assert.equal(
+      isClanEventsDue(new Date(now - CLAN_EVENTS_CADENCE_MS + 1), now),
+      false,
+    );
+  });
+
+  test("is due again on the cadence exactly", () => {
+    assert.equal(
+      isClanEventsDue(new Date(now - CLAN_EVENTS_CADENCE_MS), now),
+      true,
+    );
+  });
+
+  // Spaced rather than dropped, because unlike the portal lookup this one buys
+  // something a reader sees. A week is the trade; a month would not be.
+  test("spaces the feed weekly rather than dropping or monthly", () => {
+    assert.equal(CLAN_EVENTS_CADENCE_MS, 7 * DAY_MS);
+    assert.ok(CLAN_EVENTS_CADENCE_MS < CLAN_PORTAL_CADENCE_MS);
+  });
+
+  // The feed is pulled by a page view too, through `/enqueue` and the on-demand
+  // drain, which stamps the same column. So a clan somebody opened today is not
+  // due however long the rotation has been away from it.
+  test("treats a page view's own pull as the pull it is", () => {
+    assert.equal(isClanEventsDue(new Date(now - 60_000), now), false);
+  });
+});
+
+// The rotation only claims a clan when its SIZE cadence is up, so the size
+// cadence caps the feed from below and the two cannot be read apart. This is
+// the arithmetic the header publishes, and it is what says the change is worth
+// making at all.
+describe("the events pull Europe's population really asks for", () => {
+  test("comes to 19,327 a day rather than 41,453", () => {
+    const population: [ClanSizeBucket, number][] = [
+      [ClanSizeBucket.Large, 13_986],
+      [ClanSizeBucket.Medium, 28_385],
+      [ClanSizeBucket.Small, 104_538],
+      [ClanSizeBucket.Solo, 84_600],
+    ];
+    const perDay = population.reduce((total, [bucket, held]) => {
+      const everyMs = Math.max(
+        CLAN_CADENCE_MS[bucket],
+        CLAN_EVENTS_CADENCE_MS,
+      );
+      return total + held / (everyMs / DAY_MS);
+    }, 0);
+    assert.equal(Math.round(perDay), 19_327);
   });
 });
 

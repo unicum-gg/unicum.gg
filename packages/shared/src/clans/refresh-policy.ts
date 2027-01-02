@@ -108,6 +108,66 @@ export const CLAN_CADENCE_MS: Record<ClanSizeBucket, number> = {
 export const CLAN_PORTAL_CADENCE_MS = 30 * DAY_MS;
 
 /**
+ * How often the rotation pulls a clan's recent-events feed, whatever its size.
+ *
+ * The second of the two portal requests a clan cost per cycle, and the larger
+ * of them: 41,453 of the 49,170 a day Europe was left with after the lookup
+ * moved to its own cadence. Unlike the lookup this one buys something a reader
+ * SEES, so it is spaced rather than dropped, and three measurements decided the
+ * spacing rather than taste.
+ *
+ * A render pulls nothing. `getClanEventsCached` refreshes on a page view only
+ * through `/enqueue`, which needs a real browser (a crawler runs no JS), and
+ * that path goes through the on-demand drain, which pulls the feed and stamps
+ * this same column. So a clan somebody opens has its feed refreshed by the
+ * opening, and LiveSync pushes it in. What the rotation's pull is for is the
+ * clans nobody opens.
+ *
+ * It is NOT true that the big clans keep themselves warm that way, which is
+ * what this was first reasoned from and what the measurement refuted. On Europe
+ * 2027-01-02, clans whose feed was pulled more recently than their last full
+ * refresh, which only a page view can do: 1,654 of 13,986 at 30+ members
+ * (11.8%), 3,213 of 28,384 (11.3%), 8,815 of 104,539 (8.4%) and 2,951 of 84,600
+ * (3.5%). Size predicts being read, weakly, and nine of ten large clans are
+ * still on the rotation for their feed. So the cadence is a real trade rather
+ * than a free one, and seven days is it: a clan's feed can be a week stale at
+ * the instant somebody opens it, for the ten seconds before their own view
+ * refreshes it.
+ *
+ * And it costs no discovery, which is the thing it looks like it should cost.
+ * The feed's accounts go to `discoverPlayersBackground`, and so does the
+ * ROSTER, which the rotation reads for every clan on the documented API through
+ * `getClanMembersBatch` at no portal cost at all. A roster carries every member
+ * where a feed carries only the movements, so the cheaper call is also the
+ * better one for discovery.
+ *
+ * Steady state on Europe, with the size cadences capping it from below (a
+ * 2-to-9 clan comes due every ten days, so its feed cannot be pulled weekly):
+ * 1,998 a day at 30+ members, 4,055 at 10-29, 10,454 at 2-9 and 2,820 solo, so
+ * 19,327 against 41,453, and 27,044 portal requests a day for the whole
+ * rotation against the 120,714 it began the day with.
+ */
+export const CLAN_EVENTS_CADENCE_MS = 7 * DAY_MS;
+
+/**
+ * Whether this clan's recent-events feed is due, given when it was last pulled.
+ *
+ * Null means never, which is due. That is 80,414 Europe rows, nearly all of
+ * them written by the id-space walk, and a clan whose feed has never been
+ * pulled shows an EMPTY one rather than a stale one, which is the state most
+ * worth ending.
+ */
+export function isClanEventsDue(
+  eventsRefreshedAt: Date | null,
+  now = Date.now(),
+): boolean {
+  return (
+    eventsRefreshedAt === null ||
+    now - eventsRefreshedAt.getTime() >= CLAN_EVENTS_CADENCE_MS
+  );
+}
+
+/**
  * Whether this clan's portal half is due, given when it was last read.
  *
  * Null means never, which is due: a clan the id-space walk wrote carries no

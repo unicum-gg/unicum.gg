@@ -5,6 +5,7 @@ import {
   clanCadenceSecsSql,
   clanDueAtSql,
   clansByRegion,
+  isClanEventsDue,
   isClanPortalDue,
   RegionCapability,
   regionsWith,
@@ -53,6 +54,7 @@ async function pickStaleForRegion(
 ): Promise<{
   clanIds: number[];
   portalDueIds: number[];
+  eventsDueIds: number[];
   staleCount: number;
   headOverdueCycles: number;
 }> {
@@ -75,8 +77,9 @@ async function pickStaleForRegion(
       .select({
         id: clans.id,
         // Read here rather than asked for per clan: the claim already touches
-        // the row, so deciding the portal half costs the rotation nothing.
+        // the row, so deciding the two portal halves costs the rotation nothing.
         portalRefreshedAt: clans.portalRefreshedAt,
+        eventsRefreshedAt: clans.eventsRefreshedAt,
         // How far past its own due date this clan is, as a multiple of its own
         // cadence. Free here, because the claim is already ordered by due date,
         // so the head row answers for the front of the queue with no second
@@ -110,6 +113,9 @@ async function pickStaleForRegion(
     portalDueIds: rows
       .filter((r) => isClanPortalDue(r.portalRefreshedAt))
       .map((r) => Number(r.id)),
+    eventsDueIds: rows
+      .filter((r) => isClanEventsDue(r.eventsRefreshedAt))
+      .map((r) => Number(r.id)),
     staleCount: Number(staleCount),
     headOverdueCycles: rows.length > 0 ? Number(rows[0].headOverdueCycles) : 0,
   };
@@ -118,7 +124,7 @@ async function pickStaleForRegion(
 export async function refreshDueClansForRegion(
   region: Region,
 ): Promise<ClanBackfillResult> {
-  const { clanIds, portalDueIds, staleCount, headOverdueCycles } =
+  const { clanIds, portalDueIds, eventsDueIds, staleCount, headOverdueCycles } =
     await pickStaleForRegion(region, BATCH_SIZE_PER_REGION);
   if (clanIds.length === 0) return { processed: 0, succeeded: 0, failed: 0 };
 
@@ -132,7 +138,8 @@ export async function refreshDueClansForRegion(
   // age.
   console.log(
     `[clan-backfill-cron-${region}] refreshing ${clanIds.length}/${staleCount}, ` +
-      `${portalDueIds.length} of them on the portal, head ${headOverdueCycles.toFixed(2)}x its own cadence`,
+      `${portalDueIds.length} on the portal and ${eventsDueIds.length} on events, ` +
+      `head ${headOverdueCycles.toFixed(2)}x its own cadence`,
   );
 
   const clans = clansByRegion[region];
@@ -177,6 +184,7 @@ export async function refreshDueClansForRegion(
     return null;
   });
 
+  const eventsDue = new Set(eventsDueIds);
   let succeeded = 0;
   let failed = 0;
 
@@ -203,12 +211,19 @@ export async function refreshDueClansForRegion(
             err,
           ),
         ),
-        refreshClanEvents(region, clanId, 30).catch((err) =>
-          console.error(
-            `[clan-backfill-cron-${region}] events ${clanId} failed:`,
-            err,
-          ),
-        ),
+        // The feed is the rotation's dearest portal call, one request per clan
+        // per cycle, so it runs on `CLAN_EVENTS_CADENCE_MS` rather than every
+        // time. A clan somebody opens has it pulled by their own view through
+        // `/enqueue` and the on-demand drain, which stamps the same column, so
+        // what this serves is the clans nobody opens.
+        eventsDue.has(clanId)
+          ? refreshClanEvents(region, clanId, 30).catch((err) =>
+              console.error(
+                `[clan-backfill-cron-${region}] events ${clanId} failed:`,
+                err,
+              ),
+            )
+          : Promise.resolve(),
         // Global Map only. The Stronghold half moved to its own per-region cron
         // (`clans/stronghold-cron`): it lives on a different host with its own
         // budget, and riding here meant it inherited this loop's pace, which is
