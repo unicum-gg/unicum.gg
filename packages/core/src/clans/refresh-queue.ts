@@ -1,4 +1,5 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
+import { perRegion } from "@unicum.gg/core/db/prepared";
 import { db } from "@unicum.gg/core/db";
 import { clanRefreshQueueByRegion, clansByRegion } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
@@ -19,12 +20,33 @@ export type EnqueueClanOptions = {
  * have never seen passes: that is a clan waiting to be discovered, not a dead
  * one.
  */
-async function liveOnly(region: Region, chunk: number[]): Promise<number[]> {
+/**
+ * Prepared per region: see `db/prepared`.
+ *
+ * **`= ANY($1)` rather than `IN (...)`, which is what makes it preparable at
+ * all.** `inArray` writes one placeholder per element, so the statement's text
+ * changed with the length of the batch: fifteen clans and sixteen were two
+ * different queries, each parsed and planned afresh. An array parameter is one
+ * placeholder whatever the batch holds, so there is a single statement to
+ * prepare and Postgres plans it once. The rows are the same either way, checked
+ * against the `IN` form it replaces.
+ */
+const deadAmong = perRegion((region) => {
   const clans = clansByRegion[region];
-  const dead = await db
+  return db
     .select({ id: clans.id })
     .from(clans)
-    .where(and(inArray(clans.id, chunk), eq(clans.isDisbanded, true)));
+    .where(
+      and(
+        sql`${clans.id} = ANY(${sql.placeholder("ids")}::bigint[])`,
+        eq(clans.isDisbanded, true),
+      ),
+    )
+    .prepare(`clans_dead_among_${region}`);
+});
+
+async function liveOnly(region: Region, chunk: number[]): Promise<number[]> {
+  const dead = await deadAmong(region).execute({ ids: chunk });
   if (dead.length === 0) return chunk;
   const deadIds = new Set(dead.map((r) => Number(r.id)));
   return chunk.filter((id) => !deadIds.has(id));
