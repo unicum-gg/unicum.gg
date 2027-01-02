@@ -1,5 +1,5 @@
 {
-  "heading": "Tournament <accent>rating</accent>",
+  "heading": "Tournament <accent>players</accent>",
   "intro": "Every 7v7 {mode} tournament match on {region}, scored player by player from the rosters. A team is a name its captain typed, so the rating follows the players instead: beating a strong team is worth more than beating a weak one.",
   "ranked-rule": "Ranked from {matches} matches, while the last one is under {days} days old. Updated every night.",
   "board": "{count} ranked players",

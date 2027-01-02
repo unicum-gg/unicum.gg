@@ -120,12 +120,12 @@
       "description": "Clans with room for you, ranked by how well they fit"
     },
     "players-tournaments": {
-      "label": "Tournament rating",
-      "description": "Skill rating from 7v7 Onslaught tournaments"
+      "label": "Tournament players",
+      "description": "Ranked on every 7v7 Onslaught tournament match"
     },
     "clans-tournaments": {
-      "label": "Tournament rating",
-      "description": "Clans ranked on their best seven tournament players"
+      "label": "Tournament clans",
+      "description": "Ranked on their seven best tournament players"
     }
   }
 }

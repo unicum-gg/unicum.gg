@@ -1,6 +1,6 @@
 {
-  "title": "World of Tanks {mode} tournament rating ({region})",
+  "title": "Best World of Tanks {mode} tournament players ({region})",
   "description": "{name} {region} tournament rating: every 7v7 {mode} tournament match scored player by player from the rosters, so a player’s rating follows them from team to team.",
-  "og-title": "{mode} tournament rating",
+  "og-title": "Best {mode} tournament players",
   "og-subtitle": "{region} players ranked from 7v7 matches"
 }
