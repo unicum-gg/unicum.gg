@@ -16,5 +16,6 @@
   "matches": "Mga laban",
   "win-rate": "Win rate",
   "last-team": "Huling koponan",
-  "last-match": "Huling laban"
+  "last-match": "Huling laban",
+  "forecast-record": "Tinukoy ng mga prediksyon nito ang nagwagi sa <accent>{share}</accent> ng {matches} tabla sa torneo sa nakalipas na 12 buwan, at tinawag ang bawat isa bago nagsimula ang torneo."
 }

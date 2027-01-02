@@ -16,5 +16,6 @@
   "matches": "Spiele",
   "win-rate": "Siegquote",
   "last-team": "Letztes Team",
-  "last-match": "Letztes Gefecht"
+  "last-match": "Letztes Gefecht",
+  "forecast-record": "Die Prognosen haben in <accent>{share}</accent> der {matches} Turnier-Unentschieden der letzten 12 Monate den Gewinner vorhergesagt, jeweils bevor das Turnier begann."
 }

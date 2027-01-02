@@ -16,5 +16,6 @@
   "matches": "Mecze",
   "win-rate": "Współczynnik zwycięstw",
   "last-team": "Ostatnia drużyna",
-  "last-match": "Ostatnia bitwa"
+  "last-match": "Ostatnia bitwa",
+  "forecast-record": "Jej prognozy wskazały zwycięzcę w <accent>{share}</accent> {matches} bitwach turniejowych w ciągu ostatnich 12 miesięcy, a każda z nich została przygotowana przed rozpoczęciem turnieju."
 }

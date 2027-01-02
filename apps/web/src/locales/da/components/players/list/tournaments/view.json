@@ -16,5 +16,6 @@
   "matches": "Kampe",
   "win-rate": "Vindrate",
   "last-team": "Sidste hold",
-  "last-match": "Sidste kamp"
+  "last-match": "Sidste kamp",
+  "forecast-record": "Dens forudsigelser fandt vinderen i <accent>{share}</accent> af {matches} uafgjorte kampe i turneringer i løbet af de seneste 12 måneder, og hver forudsigelse blev afgivet, før den pågældende turnering begyndte."
 }

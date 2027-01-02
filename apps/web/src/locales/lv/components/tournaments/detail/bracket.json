@@ -8,6 +8,7 @@
   "n-teams": "{count} komandas",
   "no-call": "Šim neizšķirtajam nav prognozes: sastāvā ir mazāk par septiņiem spēlētājiem vai arī divas puses, kuras turnīra vērtējums nekad nebija redzējis spēlējam.",
   "pts": "Pti",
+  "rating-chip": "Sastāva vidējais {metric} nejaušās kaujās. Prognozē tā vietā tiek izmantots turnīru vērtējums, kas aprēķināts tikai no turnīru mačiem, tāpēc puse var būt favorīte, lai gan tās skaitlis šeit ir zemāks.",
   "tbd": "TBD",
   "team": "Komanda",
   "top-n-advance": ", tālāk tiek {count} labākās"

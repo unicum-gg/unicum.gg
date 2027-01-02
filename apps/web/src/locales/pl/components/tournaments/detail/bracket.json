@@ -8,6 +8,7 @@
   "n-teams": "{count} drużyn",
   "no-call": "Brak prognozy dla tego remisu: skład liczący mniej niż siedem graczy lub dwie strony, których ocena turnieju nigdy nie widziała grać.",
   "pts": "Punkty",
+  "rating-chip": "Średnia {metric} składu w bitwach losowych. Prognoza odczytuje zamiast tego ocenę turniejową, opartą wyłącznie na bitwach turniejowych, dlatego strona może być faworytem mimo niższej liczby tutaj.",
   "tbd": "TBD",
   "team": "Drużyna",
   "top-n-advance": ", awansuje {count} najlepszych"

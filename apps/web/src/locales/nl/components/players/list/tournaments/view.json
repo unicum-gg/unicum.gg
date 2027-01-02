@@ -16,5 +16,6 @@
   "matches": "Wedstrijden",
   "win-rate": "Winstpercentage",
   "last-team": "Laatste team",
-  "last-match": "Laatste wedstrijd"
+  "last-match": "Laatste wedstrijd",
+  "forecast-record": "De voorspellingen kozen de winnaar in <accent>{share}</accent> van de {matches} gelijkspelen in toernooien van de afgelopen 12 maanden, waarbij elke voorspelling werd gedaan voordat het toernooi begon."
 }

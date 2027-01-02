@@ -8,6 +8,7 @@
   "n-teams": "{count} équipes",
   "no-call": "Aucune prévision pour cette égalité : un effectif de moins de sept joueurs, ou deux côtés que la notation du tournoi n’avait jamais vus jouer.",
   "pts": "Pts",
+  "rating-chip": "La moyenne de {metric} de l’effectif en batailles aléatoires. La prévision utilise à la place la notation du tournoi, calculée uniquement à partir des batailles de tournoi, de sorte qu’un côté peut être favori avec le chiffre inférieur ici.",
   "tbd": "TBD",
   "team": "Équipe",
   "top-n-advance": ", les {count} meilleurs avancent"

@@ -16,5 +16,6 @@
   "matches": "Mečevi",
   "win-rate": "Postotak pobjeda",
   "last-team": "Posljednji tim",
-  "last-match": "Posljednja bitka"
+  "last-match": "Posljednja bitka",
+  "forecast-record": "Njegove prognoze predvidjele su pobjednika u <accent>{share}</accent> od {matches} turnirskih neriješenih rezultata tijekom posljednjih 12 mjeseci, pri čemu je svaka prognoza napravljena prije početka turnira."
 }

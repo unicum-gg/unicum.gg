@@ -16,5 +16,6 @@
   "matches": "Matchningar",
   "win-rate": "Vinnande hastighet",
   "last-team": "Senaste laget",
-  "last-match": "Senaste matchen"
+  "last-match": "Senaste matchen",
+  "forecast-record": "Dess prognoser utsåg vinnaren i <accent>{share}</accent> av {matches} oavgjorda turneringsmatcher under de senaste 12 månaderna, och varje prognos gjordes innan den tillhörande turneringen började."
 }

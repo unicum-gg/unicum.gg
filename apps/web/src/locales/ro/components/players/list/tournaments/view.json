@@ -16,5 +16,6 @@
   "matches": "Meciuri",
   "win-rate": "Rată de câștig",
   "last-team": "Ultima echipă",
-  "last-match": "Ultimul meci"
+  "last-match": "Ultimul meci",
+  "forecast-record": "Predicțiile sale au ales câștigătorul în <accent>{share}</accent> dintre cele {matches} egaluri de turneu din ultimele 12 luni, fiecare fiind făcută înainte de începerea turneului."
 }

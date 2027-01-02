@@ -16,5 +16,6 @@
   "matches": "試合",
   "win-rate": "勝率",
   "last-team": "最後のチーム",
-  "last-match": "最後の戦闘"
+  "last-match": "最後の戦闘",
+  "forecast-record": "過去12ヶ月間に行われた{matches}戦闘の引き分けのうち、各トーナメント開始前の予測が<accent>{share}</accent>で勝者を的中させました。"
 }

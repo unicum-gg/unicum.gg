@@ -8,6 +8,7 @@
   "n-teams": "{count} equipes",
   "no-call": "Nenhuma previsão para este empate: uma lista com menos de sete jogadores ou dois lados que a classificação do torneio nunca tinha visto jogar.",
   "pts": "Pts",
+  "rating-chip": "O {metric} médio da lista em batalhas aleatórias. A previsão lê, em vez disso, a classificação do torneio, calculada apenas com base nas batalhas do torneio, por isso um lado pode ser o favorito mesmo com o valor inferior aqui.",
   "tbd": "TBD",
   "team": "Equipa",
   "top-n-advance": ", os {count} melhores avançam"

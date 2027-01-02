@@ -8,6 +8,7 @@
   "n-teams": "{count} đội",
   "no-call": "Không có dự đoán cho trận hòa này: danh sách có dưới bảy người chơi hoặc chỉ số đánh giá giải đấu không bao giờ thấy hai bên chơi với nhau.",
   "pts": "Điểm",
+  "rating-chip": "Chỉ số {metric} trung bình của danh sách trong các trận đấu ngẫu nhiên. Dự đoán đọc chỉ số đánh giá giải đấu thay vì chỉ số này, được xây dựng chỉ từ các trận đấu giải đấu, vì vậy một bên có thể là bên được đánh giá cao hơn dù có hình thấp hơn ở đây.",
   "tbd": "TBD",
   "team": "Đội",
   "top-n-advance": ", {count} đội đứng đầu sẽ đi tiếp"

@@ -8,6 +8,7 @@
   "n-teams": "{count} lag",
   "no-call": "Ingen prognose for denne uavgjorte kampen: en lagoppstilling med under sju spillere, eller to sider som turneringsvurderingen aldri hadde sett spille mot hverandre.",
   "pts": "Pts",
+  "rating-chip": "Lagoppstillingens gjennomsnitt for {metric} i tilfeldige kamper. Prognosen leser turneringsvurderingen i stedet, basert utelukkende på turneringskamper, så en side kan være favoritten selv med det lavere tallet her.",
   "tbd": "TBD",
   "team": "Lag",
   "top-n-advance": ", de beste {count} går videre"

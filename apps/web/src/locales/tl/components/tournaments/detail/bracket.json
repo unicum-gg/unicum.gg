@@ -8,6 +8,7 @@
   "n-teams": "{count} koponan",
   "no-call": "Walang prediksyon sa tablang ito, isang talaan na may mas kaunti sa pito na manlalaro, o dalawang panig na hindi kailanman nakita ng rating ng torneo na maglaro.",
   "pts": "Pts",
+  "rating-chip": "Ang karaniwang {metric} ng talaan sa mga random na labanan. Sa halip, binabasa ng prediksyon ang rating ng torneo, na binuo mula lamang sa mga laban sa torneo, kaya maaaring maging paborito ang isang panig kahit mas mababa ang bilang nito rito.",
   "tbd": "TBD",
   "team": "Koponan",
   "top-n-advance": ", uusad ang nangungunang {count}"

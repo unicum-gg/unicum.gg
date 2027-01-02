@@ -16,5 +16,6 @@
   "matches": "Likheter",
   "win-rate": "Seiersrate",
   "last-team": "Siste lag",
-  "last-match": "Siste kamp"
+  "last-match": "Siste kamp",
+  "forecast-record": "Prognosen valgte vinneren i <accent>{share}</accent> av {matches} uavgjorte kamper i turneringer de siste 12 månedene, hver gang før turneringen startet."
 }

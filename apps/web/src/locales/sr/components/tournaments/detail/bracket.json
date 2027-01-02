@@ -8,6 +8,7 @@
   "n-teams": "{count} тимова",
   "no-call": "Нема prognoza за ово nerešeno, састав има мање од sedam igrača или су то две стране које турнирски рејтинг никад није viđeno да igraju.",
   "pts": "Poeni",
+  "rating-chip": "Prosečno {metric} sastava u случајним bitkama. Prognoza umesto toga koristi turnirski рејтинг, izračunat samo na osnovu turnirskih мечеви, pa strana može biti favorit i sa nižom фигуром ovde.",
   "tbd": "TBD",
   "team": "Tim",
   "top-n-advance": ", најбољих {count} пролази даље"

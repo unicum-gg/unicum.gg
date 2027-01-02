@@ -16,5 +16,6 @@
   "matches": "Zápasy",
   "win-rate": "Procento vítězství",
   "last-team": "Poslední tým",
-  "last-match": "Poslední bitva"
+  "last-match": "Poslední bitva",
+  "forecast-record": "Její predikce správně určily vítěze u <accent>{share}</accent> z {matches} turnajových remíz za posledních 12 měsíců, přičemž každá byla určena před začátkem příslušného turnaje."
 }

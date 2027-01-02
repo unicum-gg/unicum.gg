@@ -16,5 +16,6 @@
   "matches": "Tekme",
   "win-rate": "Miera výhier",
   "last-team": "Posledný tím",
-  "last-match": "Posledná bitka"
+  "last-match": "Posledná bitka",
+  "forecast-record": "Njene napovedi so izbrale zmagovalca v <accent>{share}</accent> od {matches} turnirskih bitk v zadnjih 12 mesecih, pri čemer je bila vsaka napoved podana pred začetkom svojega turnaja."
 }

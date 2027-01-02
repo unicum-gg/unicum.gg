@@ -16,5 +16,6 @@
   "matches": "比赛",
   "win-rate": "胜率",
   "last-team": "最近队伍",
-  "last-match": "最近对战"
+  "last-match": "最近对战",
+  "forecast-record": "在过去 12 个月的 {matches} 场锦标赛对局中，其预测在 <accent>{share}</accent> 的平局中选中了获胜者，每次预测都在锦标赛开始前作出。"
 }

@@ -8,6 +8,7 @@
   "n-teams": "{count} echipe",
   "no-call": "Nicio predicție pentru acest egal: o listă cu mai puțin de șapte jucători sau două părți pe care ratingul turneului nu le văzuse niciodată jucând.",
   "pts": "Pts",
+  "rating-chip": "Media {metric} a listei în bătălii aleatorii. În schimb, predicția citește ratingul turneului, calculat doar din meciurile de turneu, astfel încât o parte poate fi favorita cu cifra inferioară de aici.",
   "tbd": "TBD",
   "team": "Echipă",
   "top-n-advance": ", se califică cele mai bune {count}"

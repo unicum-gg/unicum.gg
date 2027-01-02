@@ -8,6 +8,7 @@
   "n-teams": "{count} timova",
   "no-call": "Nema prognoze za ovu neriješenu bitku: postava s manje od sedam igrača ili dvije strane čiju igru ocjena turnira nikad nije vidjela.",
   "pts": "Bodovi",
+  "rating-chip": "Prosjek {metric} za postavu u nasumičnim bitkama. Prognoza umjesto toga čita ocjenu turnira, izgrađenu samo na turnirskim bitkama, pa strana s ovdje nižom brojkom može biti favorit.",
   "tbd": "TBD",
   "team": "Tim",
   "top-n-advance": ", najboljih {count} prolazi dalje"

@@ -8,6 +8,7 @@
   "n-teams": "{count} Teams",
   "no-call": "Keine Prognose für dieses Unentschieden: eine Aufstellung mit weniger als sieben Spielern oder zwei Seiten, bei denen die Turnierwertung noch nie ein Gefecht gesehen hatte.",
   "pts": "Pkt",
+  "rating-chip": "Der Durchschnitt der Aufstellung für {metric} in Zufallsgefechten. Die Prognose verwendet stattdessen die Turnierwertung, die ausschließlich aus Turniergefechten erstellt wird. Daher kann eine Seite mit der hier niedrigeren Zahl Favorit sein.",
   "tbd": "TBD",
   "team": "Team",
   "top-n-advance": ", die besten {count} kommen weiter"

@@ -8,6 +8,7 @@
   "n-teams": "{count} týmů",
   "no-call": "Pro tuto remízu není žádná predikce, protože soupiska má méně než sedm hráčů nebo turnajové hodnocení nikdy nevidělo hrát jednu z těchto dvou stran.",
   "pts": "b.{",
+  "rating-chip": "Průměrný údaj soupisky pro {metric} v náhodných bitvách. Predikce místo toho čte turnajové hodnocení, vytvořené pouze z turnajových bitev, takže strana může být favoritem s nižším údajem zde.",
   "tbd": "TBD",
   "team": "Tým",
   "top-n-advance": ", postupuje nejlepších {count}"

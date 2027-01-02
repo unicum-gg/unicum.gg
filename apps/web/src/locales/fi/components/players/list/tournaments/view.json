@@ -16,5 +16,6 @@
   "matches": "Ottelut",
   "win-rate": "Voittoaste",
   "last-team": "Viimeisin joukkue",
-  "last-match": "Viimeisin taistelu"
+  "last-match": "Viimeisin taistelu",
+  "forecast-record": "Sen ennuste valitsi voittajan <accent>{share}</accent> prosentissa {matches} turnauksen tasapelistä viimeisten 12 kuukauden aikana, ja jokainen ennuste tehtiin ennen turnauksen alkamista."
 }

@@ -8,6 +8,7 @@
   "n-teams": "{count} csapat",
   "no-call": "Nincs előrejelzés ezen a döntetlenen: hét játékosnál kisebb névsor, vagy két olyan oldal, amelyet a verseny értékelése soha nem látva játszani.",
   "pts": "Pontok",
+  "rating-chip": "A névsor véletlenszerű csatákban elért átlagos {metric} értékelése. Az előrejelzés helyette a verseny értékelését olvassa, amely kizárólag versenycsatákból épül fel, ezért egy oldal az itt látható alsóbb ábrával is favorit lehet.",
   "tbd": "TBD",
   "team": "Csapat",
   "top-n-advance": ", a legjobb {count} továbbjut"

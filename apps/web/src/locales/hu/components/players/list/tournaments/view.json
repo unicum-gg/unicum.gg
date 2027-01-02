@@ -16,5 +16,6 @@
   "matches": "Mérkőzések",
   "win-rate": "Győzelmi arány",
   "last-team": "Utolsó csapat",
-  "last-match": "Utolsó csata"
+  "last-match": "Utolsó csata",
+  "forecast-record": "Az előrejelzései az elmúlt 12 hónapban a versenyek {matches} döntetlenje közül <accent>{share}</accent> esetében eltalálták a győztest, minden alkalommal még a verseny kezdete előtt."
 }

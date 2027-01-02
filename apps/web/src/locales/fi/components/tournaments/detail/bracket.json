@@ -8,6 +8,7 @@
   "n-teams": "{count} joukkuetta",
   "no-call": "Ei ennustetta tässä tasapelissä: kokoonpanossa on alle seitsemän pelaajaa tai kyseessä ovat kaksi puolta, joiden pelaamista turnauksen pelaajien arvosana ei ollut koskaan nähnyt.",
   "pts": "Pts",
+  "rating-chip": "Kokoonpanon {metric}-keskiarvo satunnaisissa taisteluissa. Ennuste lukee sen sijaan turnauksen arvosanan, joka on muodostettu ainoastaan turnaustaisteluista, joten puoli voi olla suosikki, vaikka sen luku olisi tässä alempi.",
   "tbd": "TBD",
   "team": "Joukkue",
   "top-n-advance": ", parhaat {count} jatkavat"

@@ -8,6 +8,7 @@
   "n-teams": "{count} hold",
   "no-call": "Ingen forudsigelse for denne uafgjorte kamp: en holdopstilling med under syv spillere eller to sider, som turneringsvurderingen aldrig havde set spille.",
   "pts": "Pts",
+  "rating-chip": "Holdopstillingens gennemsnitlige {metric} i tilfældige kampe. Forudsigelsen læser i stedet turneringens vurdering, som kun er baseret på turneringskampe, så en side kan være favorit med det lavere tal her.",
   "tbd": "TBD",
   "team": "Hold",
   "top-n-advance": ", de bedste {count} går videre"

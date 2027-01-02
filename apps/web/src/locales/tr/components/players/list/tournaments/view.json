@@ -16,5 +16,6 @@
   "matches": "Maçlar",
   "win-rate": "Kazanma oranı",
   "last-team": "Son takım",
-  "last-match": "Son maç"
+  "last-match": "Son maç",
+  "forecast-record": "Son 12 ayda, tahminleri {matches} turnuva maçında <accent>{share}</accent> oranında kazananı doğru bildi ve bunların her biri turnuva başlamadan önce yapıldı."
 }

@@ -16,5 +16,6 @@
   "matches": "Mači",
   "win-rate": "Uzvaru procents",
   "last-team": "Pēdējā komanda",
-  "last-match": "Pēdējais mačs"
+  "last-match": "Pēdējais mačs",
+  "forecast-record": "Tās prognozes noteica uzvarētāju <accent>{share}</accent> no {matches} turnīru mačiem, kas pēdējo 12 mēnešu laikā beidzās neizšķirti, katra prognoze tika izteikta pirms attiecīgā turnīra sākuma."
 }

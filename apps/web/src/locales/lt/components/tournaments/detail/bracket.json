@@ -8,6 +8,7 @@
   "n-teams": "{count} komandų",
   "no-call": "Šiose lygiosiose prognozės nėra: sudėtyje mažiau nei septyni žaidėjai arba dvi pusės, kurių turnyro reitingas niekada nematė žaidžiančių.",
   "pts": "Taškai",
+  "rating-chip": "Sudėties {metric} vidurkis atsitiktiniuose mūšiuose. Prognozė vietoj to skaito turnyro reitingą, sudarytą tik iš turnyro mūšių, todėl pusė gali būti favoritė, nors čia jos skaičius žemesnis.",
   "tbd": "TBD",
   "team": "Komanda",
   "top-n-advance": ", toliau patenka {count} geriausiųjų"

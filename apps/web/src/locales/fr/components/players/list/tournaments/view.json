@@ -16,5 +16,6 @@
   "matches": "Matchs",
   "win-rate": "Taux de victoires",
   "last-team": "Dernière équipe",
-  "last-match": "Dernière bataille"
+  "last-match": "Dernière bataille",
+  "forecast-record": "Ses prévisions ont désigné le vainqueur dans <accent>{share}</accent> des {matches} égalités de tournoi au cours des 12 derniers mois, chacune annoncée avant le début de son tournoi."
 }

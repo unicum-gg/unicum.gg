@@ -8,6 +8,7 @@
   "n-teams": "{count} takım",
   "no-call": "Bu beraberlik için tahmin yok: kadrosunda yedi oyuncudan az bulunan bir kadro veya turnuva puanının şimdiye kadar oynarken görmediği iki taraf.",
   "pts": "Pts",
+  "rating-chip": "Kadro’nun rastgele savaşlardaki ortalama {metric} puanı. Tahmin, bunun yerine yalnızca turnuva maçlarından oluşturulan turnuva puanını okur, bu yüzden buradaki sayısı alt olan taraf favori olabilir.",
   "tbd": "TBD",
   "team": "Ekip",
   "top-n-advance": ", en iyi {count} takım ilerler"

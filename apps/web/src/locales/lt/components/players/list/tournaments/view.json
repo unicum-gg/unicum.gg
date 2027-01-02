@@ -16,5 +16,6 @@
   "matches": "Mūšiai",
   "win-rate": "Pergalės rodiklis",
   "last-team": "Paskutinė komanda",
-  "last-match": "Paskutinis mūšis"
+  "last-match": "Paskutinis mūšis",
+  "forecast-record": "Jo prognozės nugalėtoją atspėjo per <accent>{share}</accent> {matches} turnyro lygiųjų per pastaruosius 12 mėnesių, kiekvieną prognozuodamos prieš prasidedant turnyrui."
 }

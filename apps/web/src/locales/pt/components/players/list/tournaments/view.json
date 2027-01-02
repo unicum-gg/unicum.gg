@@ -16,5 +16,6 @@
   "matches": "Partidas",
   "win-rate": "Taxa de vitórias",
   "last-team": "Última equipa",
-  "last-match": "Última batalha"
+  "last-match": "Última batalha",
+  "forecast-record": "As previsões acertaram o vencedor em <accent>{share}</accent> de {matches} empates do torneio nos últimos 12 meses, cada uma feita antes de o torneio começar."
 }

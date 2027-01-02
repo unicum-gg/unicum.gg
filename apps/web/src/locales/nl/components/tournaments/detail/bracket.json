@@ -8,6 +8,7 @@
   "n-teams": "{count} teams",
   "no-call": "Geen voorspelling voor dit gelijkspel: een selectie met minder dan zeven spelers, of twee kanten die de toernooibeoordeling nog nooit had zien spelen.",
   "pts": "Pts",
+  "rating-chip": "De selectie heeft gemiddeld {metric} in willekeurige gevechten. De voorspelling leest in plaats daarvan de toernooibeoordeling, opgebouwd uit alleen toernooiwedstrijden, dus een kant kan favoriet zijn met een lager cijfer hier.",
   "tbd": "TBD",
   "team": "Team",
   "top-n-advance": ", de beste {count} gaan door"

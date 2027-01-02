@@ -16,5 +16,6 @@
   "matches": "Partite",
   "win-rate": "Percentuale di vittorie",
   "last-team": "Ultima squadra",
-  "last-match": "Ultima partita"
+  "last-match": "Ultima partita",
+  "forecast-record": "Le sue previsioni hanno indicato il vincitore in <accent>{share}</accent> delle {matches} partite del torneo disputate negli ultimi 12 mesi, con una previsione formulata prima dell’inizio del torneo per ciascuna."
 }

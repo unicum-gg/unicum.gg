@@ -16,5 +16,6 @@
   "matches": "경기",
   "win-rate": "승률",
   "last-team": "마지막 팀",
-  "last-match": "마지막 전투"
+  "last-match": "마지막 전투",
+  "forecast-record": "지난 12개월 동안 토너먼트 무승부 {matches}건 중 <accent>{share}</accent>에서 예측이 승자를 맞혔으며, 각 예측은 해당 토너먼트가 시작되기 전에 이루어졌습니다."
 }

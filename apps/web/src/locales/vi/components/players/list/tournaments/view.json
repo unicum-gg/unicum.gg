@@ -16,5 +16,6 @@
   "matches": "Trận đấu",
   "win-rate": "Tỷ lệ thắng",
   "last-team": "Đội gần nhất",
-  "last-match": "Trận đấu gần nhất"
+  "last-match": "Trận đấu gần nhất",
+  "forecast-record": "Các dự đoán của họ đã chọn đúng người chiến thắng trong <accent>{share}</accent> số {matches} hòa của các giải đấu trong 12 tháng qua, mỗi dự đoán đều được đưa ra trước khi giải đấu tương ứng bắt đầu."
 }

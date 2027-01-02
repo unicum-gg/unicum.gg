@@ -8,6 +8,7 @@
   "n-teams": "{count} timova",
   "no-call": "Nema prognoze za ovaj remi: sastav s manje od sedam igrača ili dvije strane čije igranje turnirski rejting nikad nije viđeno.",
   "pts": "Bodovi",
+  "rating-chip": "Prosjek {metric} sastava u nasumičnim bitkama. Prognoza umjesto toga čita rejting turnira, izgrađen samo na osnovu turnirskih bitaka, pa strana može biti favorit s figurom koja je ovdje niže.",
   "tbd": "TBD",
   "team": "Tim",
   "top-n-advance": ", najboljih {count} prolazi dalje"

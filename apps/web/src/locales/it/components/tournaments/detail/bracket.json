@@ -8,6 +8,7 @@
   "n-teams": "{count} Squadre",
   "no-call": "Nessuna previsione per questo pareggio: un elenco con meno di sette giocatori oppure due formazioni che la valutazione del torneo non aveva mai visto giocare.",
   "pts": "Punti",
+  "rating-chip": "La media di {metric} dell’elenco nelle battaglie casuali. La previsione usa invece la valutazione del torneo, calcolata solo sulle partite del torneo, perciò un lato può essere il favorito anche se qui ha il dato inferiore.",
   "tbd": "TBD",
   "team": "Squadra",
   "top-n-advance": ", avanzano i migliori {count}"

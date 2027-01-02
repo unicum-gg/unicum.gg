@@ -1117,7 +1117,8 @@
     "result": "النتيجة",
     "winner": "الفائز",
     "made": "أُجريت",
-    "ties": "التعادلات"
+    "ties": "التعادلات",
+    "lower": "الأدنى"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2238,7 +2239,8 @@
     "result": "вынік",
     "winner": "пераможца",
     "made": "зроблены",
-    "ties": "нічыі"
+    "ties": "нічыі",
+    "lower": "ніжэй"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3580,7 +3582,8 @@
     "result": "резултат",
     "winner": "победител",
     "made": "създадени",
-    "ties": "равенства"
+    "ties": "равенства",
+    "lower": "долен"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4709,7 +4712,8 @@
     "result": "rezultat",
     "winner": "pobjednik",
     "made": "napravljeno",
-    "ties": "remiji"
+    "ties": "remiji",
+    "lower": "niže"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -6063,7 +6067,8 @@
     "result": "výsledek",
     "winner": "vítěz",
     "made": "odehráno",
-    "ties": "remízy"
+    "ties": "remízy",
+    "lower": "nižší"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7423,7 +7428,8 @@
     "result": "resultat",
     "winner": "vinder",
     "made": "lavet",
-    "ties": "uafgjorte"
+    "ties": "uafgjorte",
+    "lower": "lavere"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8776,7 +8782,8 @@
     "result": "Ergebnis",
     "winner": "Gewinner",
     "made": "erstellt",
-    "ties": "Unentschieden"
+    "ties": "Unentschieden",
+    "lower": "untere"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -10135,7 +10142,8 @@
     "result": "αποτέλεσμα",
     "winner": "νικητής",
     "made": "δημιουργήθηκαν",
-    "ties": "ισοπαλίες"
+    "ties": "ισοπαλίες",
+    "lower": "χαμηλότερο"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11475,7 +11483,8 @@
     "result": "resultado",
     "winner": "ganador",
     "made": "creado",
-    "ties": "empates"
+    "ties": "empates",
+    "lower": "inferior"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12839,7 +12848,8 @@
     "result": "tulos",
     "winner": "voittaja",
     "made": "tehty",
-    "ties": "tasapelit"
+    "ties": "tasapelit",
+    "lower": "alempi"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -14182,7 +14192,8 @@
     "result": "résultat",
     "winner": "vainqueur",
     "made": "réalisé",
-    "ties": "égalités"
+    "ties": "égalités",
+    "lower": "inférieur"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15304,7 +15315,8 @@
     "result": "परिणाम",
     "winner": "विजेता",
     "made": "बनाए गए",
-    "ties": "टाई"
+    "ties": "टाई",
+    "lower": "निचला"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16661,7 +16673,8 @@
     "result": "rezultat",
     "winner": "pobjednik",
     "made": "odigrano",
-    "ties": "neriješene"
+    "ties": "neriješene",
+    "lower": "niže"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -18020,7 +18033,8 @@
     "result": "eredmény",
     "winner": "győztes",
     "made": "játszott",
-    "ties": "döntetlenek"
+    "ties": "döntetlenek",
+    "lower": "alsó"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19375,7 +19389,8 @@
     "result": "risultato",
     "winner": "vincitore",
     "made": "creato",
-    "ties": "pareggi"
+    "ties": "pareggi",
+    "lower": "inferiore"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20737,7 +20752,8 @@
     "result": "結果",
     "winner": "勝者",
     "made": "作成",
-    "ties": "引き分け"
+    "ties": "引き分け",
+    "lower": "下位"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21859,7 +21875,8 @@
     "result": "нәтиже",
     "winner": "жеңімпаз",
     "made": "жасалған",
-    "ties": "тең ойындар"
+    "ties": "тең ойындар",
+    "lower": "төменгі"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -23225,7 +23242,8 @@
     "result": "결과",
     "winner": "승자",
     "made": "제작",
-    "ties": "무승부"
+    "ties": "무승부",
+    "lower": "하위"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24587,7 +24605,8 @@
     "result": "rezultatas",
     "winner": "nugalėtojas",
     "made": "sukurta",
-    "ties": "lygiosios"
+    "ties": "lygiosios",
+    "lower": "žemesnis"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25936,7 +25955,8 @@
     "result": "rezultāts",
     "winner": "uzvarētājs",
     "made": "izveidots",
-    "ties": "neizšķirti"
+    "ties": "neizšķirti",
+    "lower": "zemāks"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -27300,7 +27320,8 @@
     "result": "resultaat",
     "winner": "winnaar",
     "made": "gemaakt",
-    "ties": "gelijkspelen"
+    "ties": "gelijkspelen",
+    "lower": "lager"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28655,7 +28676,8 @@
     "result": "resultat",
     "winner": "vinner",
     "made": "laget",
-    "ties": "uavgjorte"
+    "ties": "uavgjorte",
+    "lower": "lavere"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -30007,7 +30029,8 @@
     "result": "wynik",
     "winner": "zwycięzca",
     "made": "rozegrane",
-    "ties": "remisy"
+    "ties": "remisy",
+    "lower": "niższy"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -31352,7 +31375,8 @@
     "result": "resultado",
     "winner": "vencedor",
     "made": "feitos",
-    "ties": "empates"
+    "ties": "empates",
+    "lower": "inferior"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32698,7 +32722,8 @@
     "result": "rezultat",
     "winner": "câștigător",
     "made": "realizate",
-    "ties": "egaluri"
+    "ties": "egaluri",
+    "lower": "inferior"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -34032,7 +34057,8 @@
     "result": "результат",
     "winner": "победитель",
     "made": "сделано",
-    "ties": "ничьи"
+    "ties": "ничьи",
+    "lower": "ниже"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -35157,7 +35183,8 @@
     "result": "rezultat",
     "winner": "zmagovalec",
     "made": "vytvorené",
-    "ties": "remízy"
+    "ties": "remízy",
+    "lower": "spodnji"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -36516,7 +36543,8 @@
     "result": "rezultat",
     "winner": "pobednik",
     "made": "napravljeno",
-    "ties": "nerešeno"
+    "ties": "nerešeno",
+    "lower": "niže"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37881,7 +37909,8 @@
     "result": "resultat",
     "winner": "vinnare",
     "made": "skapad",
-    "ties": "oavgjorda"
+    "ties": "oavgjorda",
+    "lower": "lägre"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -39241,7 +39270,8 @@
     "result": "ผลลัพธ์",
     "winner": "ผู้ชนะ",
     "made": "สร้าง",
-    "ties": "เสมอ"
+    "ties": "เสมอ",
+    "lower": "ต่ำกว่า"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -40364,7 +40394,8 @@
     "result": "resulta",
     "winner": "nagwagi",
     "made": "ginawa",
-    "ties": "tabla"
+    "ties": "tabla",
+    "lower": "mas mababa"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41721,7 +41752,8 @@
     "result": "sonuç",
     "winner": "kazanan",
     "made": "yapılan",
-    "ties": "beraberlikler"
+    "ties": "beraberlikler",
+    "lower": "alt"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -43070,7 +43102,8 @@
     "result": "результат",
     "winner": "переможець",
     "made": "створено",
-    "ties": "нічиї"
+    "ties": "нічиї",
+    "lower": "нижня"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -44408,7 +44441,8 @@
     "result": "kết quả",
     "winner": "người chiến thắng",
     "made": "đã tạo",
-    "ties": "hòa"
+    "ties": "hòa",
+    "lower": "thấp hơn"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45768,6 +45802,7 @@
     "result": "结果",
     "winner": "获胜者",
     "made": "制作",
-    "ties": "平局"
+    "ties": "平局",
+    "lower": "较低"
   }
 }
