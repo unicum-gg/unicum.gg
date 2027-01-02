@@ -46,17 +46,22 @@ export function PlayerTankTableRow({
   selectedRef,
   columns,
   cellCtx,
+  onOpen,
 }: {
   row: PlayerTankRow & { garageState: GarageState | null };
   region: Region;
   nickname: string;
   /** The mode the row is read in, carried onto the record it opens. */
   mode: TankBattleMode;
-  /** Whether this vehicle's record is the one open beside the table. */
+  /** Whether this vehicle's record is the one open beside the table, or the
+   * one the reader just clicked and is waiting for. */
   selected: boolean;
   selectedRef?: Ref<HTMLTableRowElement>;
   columns: PlayerColumn[];
   cellCtx: PlayerCellCtx;
+  /** Runs the navigation the row asks for, so the table can mark the row and
+   * light the progress bar on the frame of the click. */
+  onOpen: (slug: string, navigate: () => void) => void;
 }) {
   const router = useRouter();
   const hasIcon = !!(r.tag && r.type);
@@ -84,15 +89,17 @@ export function PlayerTankTableRow({
       // own. The name inside is a real link to the same place, so the
       // destination does not depend on where in the row the reader clicked.
       onClick={() => {
-        if (!href) return;
+        if (!href || !r.slug) return;
         // `scroll: false` for the record, which opens beside the row: the
         // reader is picking a row half way down 157 of them, and jumping to
         // the top of the page would take both the row and the record they just
         // asked for off screen. An unplayed row leaves this page entirely, so
         // it keeps the normal scroll-to-top.
-        router.push(
-          unplayed ? href : withLiveQuery(href),
-          unplayed ? undefined : { scroll: false },
+        onOpen(r.slug, () =>
+          router.push(
+            unplayed ? href : withLiveQuery(href),
+            unplayed ? undefined : { scroll: false },
+          ),
         );
       }}
       className={cn(

@@ -1,7 +1,16 @@
 "use client";
 
 import { useFormat } from "@/hooks/use-format";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useOptimistic,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
+import { startNavigationProgress } from "@/components/navigation-progress";
 import {
   DEFAULT_TANK_BATTLE_MODE,
   isRatedTankMode,
@@ -193,6 +202,31 @@ export function PlayerTanksTable({
     }
   }
 
+  // The row the reader just clicked, marked on the frame of the click. Opening
+  // a record is a server navigation (each vehicle is its own ISR page), and
+  // one nobody has opened yet is rendered on the spot: seconds under load,
+  // with the old row still marked and nothing else moving, which reads as a
+  // row that does not click. Held here rather than in each row, so a second
+  // click moves the mark instead of leaving two rows lit while both
+  // navigations are pending. Only the mark: the compact columns and the
+  // paging still follow the record actually open.
+  const [, startOpening] = useTransition();
+  const [openingSlug, setOpeningSlug] = useOptimistic<string | null>(null);
+  const openRow = useCallback(
+    (slug: string, navigate: () => void) => {
+      // The global bar lights on anchor clicks by itself, and a row is not
+      // one: `router.push` only reaches the History API once the payload has
+      // landed, which is the end of the wait rather than its start.
+      startNavigationProgress();
+      startOpening(() => {
+        setOpeningSlug(slug);
+        navigate();
+      });
+    },
+    [setOpeningSlug],
+  );
+  const markedSlug = openingSlug ?? selectedSlug ?? null;
+
   const selectedRowRef = useRef<HTMLTableRowElement>(null);
   useEffect(() => {
     // `nearest`: a row already on screen (the one just clicked) does not move,
@@ -298,8 +332,9 @@ export function PlayerTanksTable({
                     region={region}
                     nickname={nickname}
                     mode={mode}
-                    selected={selected}
+                    selected={markedSlug != null && r.slug === markedSlug}
                     selectedRef={selected ? selectedRowRef : undefined}
+                    onOpen={openRow}
                     columns={visibleColumns}
                     cellCtx={cellCtx}
                   />
