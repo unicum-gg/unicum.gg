@@ -1,8 +1,12 @@
 {
+  "call-right": "Voor het toernooi had de voorspelling {team} tot favoriet gemaakt met {share} delen. Het won.",
+  "call-what": "Het percentage is de kans van de favoriet, zoals de voorspelling die vóór de eerste wedstrijd gaf, gebaseerd op de toernooibeoordeling van de spelers in beide opstellingen.",
+  "call-wrong": "Voor het toernooi had de voorspelling {team} tot favoriet gemaakt met {share} delen. Het verloor, een verrassing.",
   "forecast": "Voorspelling",
   "forecast-hint": "De kans voor elke kant volgens de toernooibeoordeling, op basis van de spelers in beide opstellingen",
   "group": "Groep {order}",
   "n-teams": "{count} teams",
+  "no-call": "Geen voorspelling voor dit gelijkspel: een selectie met minder dan zeven spelers, of twee kanten die de toernooibeoordeling nog nooit had zien spelen.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Team",

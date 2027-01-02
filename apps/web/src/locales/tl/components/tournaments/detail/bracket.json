@@ -1,8 +1,12 @@
 {
+  "call-right": "Bago ang torneo, ginawa ng prediksyon ang {team} na paborito sa {share}. Nanalo sila.",
+  "call-what": "Ang porsyento ay ang pagkakataon ng paborito na ibinigay ng prediksyon bago ang unang laban, batay sa rating ng torneo ng mga manlalaro sa parehong mga roster.",
+  "call-wrong": "Bago ang torneo, ginawa ng prediksyon ang {team} na paborito sa {share}. Nawala sila, isang upset.",
   "forecast": "Pagtataya",
   "forecast-hint": "Ang pagkakataon ng bawat panig ayon sa rating ng torneo, batay sa mga manlalaro sa dalawang roster",
   "group": "Pangkat {order}",
   "n-teams": "{count} koponan",
+  "no-call": "Walang prediksyon sa tablang ito, isang talaan na may mas kaunti sa pito na manlalaro, o dalawang panig na hindi kailanman nakita ng rating ng torneo na maglaro.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Koponan",

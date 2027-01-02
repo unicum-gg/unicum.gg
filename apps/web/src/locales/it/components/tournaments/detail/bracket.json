@@ -1,8 +1,12 @@
 {
+  "call-right": "Prima del torneo, la previsione indicava la squadra {team} come favorita con {share}. Ha vinto.",
+  "call-what": "La percentuale è la probabilità di vittoria della favorita secondo la previsione prima della prima partita, calcolata in base alla valutazione dei giocatori di entrambe le formazioni.",
+  "call-wrong": "Prima del torneo, la previsione indicava la squadra {team} come favorita con {share}. Ha perso, un risultato a sorpresa.",
   "forecast": "Pronostico",
   "forecast-hint": "La probabilità della valutazione del torneo per ciascun lato, in base ai giocatori di entrambe le formazioni",
   "group": "Gruppo {order}",
   "n-teams": "{count} Squadre",
+  "no-call": "Nessuna previsione per questo pareggio: un elenco con meno di sette giocatori oppure due formazioni che la valutazione del torneo non aveva mai visto giocare.",
   "pts": "Punti",
   "tbd": "TBD",
   "team": "Squadra",

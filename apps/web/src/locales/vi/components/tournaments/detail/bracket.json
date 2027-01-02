@@ -1,8 +1,12 @@
 {
+  "call-right": "Trước giải đấu, dự đoán đã chọn {team} là đội cửa trên với {share}. Đội này đã thắng.",
+  "call-what": "Tỷ lệ phần trăm là xác suất đội cửa trên thắng do dự đoán đã cung cấp trước trận đấu đầu tiên, dựa trên chỉ số đánh giá giải đấu của người chơi trong cả hai đội hình.",
+  "call-wrong": "Trước giải đấu, dự đoán đã chọn {team} là đội cửa trên với {share}. Đội này đã thua, một bất ngờ.",
   "forecast": "Dự đoán",
   "forecast-hint": "Xác suất của mỗi bên trong giải đấu, dựa trên những người chơi trong cả hai đội hình",
   "group": "Nhóm {order}",
   "n-teams": "{count} đội",
+  "no-call": "Không có dự đoán cho trận hòa này: danh sách có dưới bảy người chơi hoặc chỉ số đánh giá giải đấu không bao giờ thấy hai bên chơi với nhau.",
   "pts": "Điểm",
   "tbd": "TBD",
   "team": "Đội",

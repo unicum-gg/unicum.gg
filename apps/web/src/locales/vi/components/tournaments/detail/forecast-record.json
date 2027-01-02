@@ -1,14 +1,13 @@
 {
-  "announced": "Xác suất của ứng viên được yêu thích",
+  "announced-at": "Đội cửa trên ở mức {share}",
   "calibration": "Xác suất có giữ vững không?",
-  "calibration-hint": "Các trận hòa được nhóm theo xác suất đã cung cấp cho ứng viên được yêu thích. Khi hai cột khớp nhau, “70%” thực sự có nghĩa là bảy trận thắng trong mười trận đấu.",
-  "favourite-won": "Ứng viên được yêu thích chiến thắng",
+  "calibration-hint": "Mỗi ô nhóm các trận hòa theo xác suất được trao cho đội cửa trên và cho biết đội cửa trên thực tế đã thắng thường xuyên đến mức nào. Khi hai giá trị khớp nhau, “70%” thực sự có nghĩa là thắng bảy trên mười trận.",
+  "favourite-won-of": "đã thắng, trong {matches} trận hòa",
   "last-year": "12 tháng qua",
   "last-year-line": "trong số {matches} trận hòa của giải đấu Cường kích được dự đoán phải",
   "method": "Mỗi trận hòa đã được quyết định đều được ghi điểm đối đầu với dự đoán mà nó có trước khi giải đấu bắt đầu, dựa trên các chỉ số đánh giá được cố định ở trận đấu đầu tiên, vì vậy không có kết quả nào từng đạt được dự đoán của chính nó.",
   "rating-link": "Xem người chơi giải đấu",
   "this-tournament": "Giải đấu này",
   "this-tournament-line": "các trận hòa được dự đoán phải trước trận đấu đầu tiên ({share})",
-  "ties": "Các trận hòa",
   "title": "Dự đoán đáng tin cậy đến mức nào?"
 }

@@ -1,8 +1,12 @@
 {
+  "call-right": "Önce, tahmin {team} takımını {share} oranıyla favori yaptı. Kazandılar.",
+  "call-what": "Yüzde, tahminin ilk maçtan önce verdiği favorinin şansıdır ve her iki kadrodaki oyuncuların turnuva puanından hesaplanır.",
+  "call-wrong": "Önce, tahmin {team} takımını {share} oranıyla favori yaptı. Kaybettiler, bu bir sürprizdi.",
   "forecast": "Tahmin",
   "forecast-hint": "Her iki kadrodaki oyunculara göre turnuva puanının her taraf için verdiği şans",
   "group": "Grup {order}",
   "n-teams": "{count} takım",
+  "no-call": "Bu beraberlik için tahmin yok: kadrosunda yedi oyuncudan az bulunan bir kadro veya turnuva puanının şimdiye kadar oynarken görmediği iki taraf.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Ekip",

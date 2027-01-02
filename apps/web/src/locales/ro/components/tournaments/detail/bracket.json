@@ -1,8 +1,12 @@
 {
+  "call-right": "Înainte de turneu, predicția a indicat echipa {team} drept favorită, cu {share}. A câștigat.",
+  "call-what": "Procentul reprezintă șansa favoritei, așa cum a oferit-o predicția înainte de primul meci, pe baza ratingului de turneu al jucătorilor din ambele loturi.",
+  "call-wrong": "Înainte de turneu, predicția a indicat echipa {team} drept favorită, cu {share}. A pierdut, o surpriză.",
   "forecast": "Pronostic",
   "forecast-hint": "Șansa oferită de ratingul turneului pentru fiecare parte, pe baza jucătorilor din ambele loturi",
   "group": "Grupa {order}",
   "n-teams": "{count} echipe",
+  "no-call": "Nicio predicție pentru acest egal: o listă cu mai puțin de șapte jucători sau două părți pe care ratingul turneului nu le văzuse niciodată jucând.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Echipă",

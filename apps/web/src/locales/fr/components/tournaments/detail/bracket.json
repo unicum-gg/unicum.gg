@@ -1,8 +1,12 @@
 {
+  "call-right": "Avant le tournoi, la prévision donnait {team} favori à {share}. Ils ont gagné.",
+  "call-what": "Le pourcentage correspond à la chance du favori selon la prévision établie avant la première bataille, à partir de la notation des joueurs des deux effectifs.",
+  "call-wrong": "Avant le tournoi, la prévision donnait {team} favori à {share}. Ils ont perdu, une surprise.",
   "forecast": "Pronostic",
   "forecast-hint": "La chance de victoire de chaque camp selon les joueurs des deux effectifs",
   "group": "— Groupe {order}",
   "n-teams": "{count} équipes",
+  "no-call": "Aucune prévision pour cette égalité : un effectif de moins de sept joueurs, ou deux côtés que la notation du tournoi n’avait jamais vus jouer.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Équipe",

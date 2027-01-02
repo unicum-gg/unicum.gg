@@ -1,14 +1,13 @@
 {
-  "announced": "Favorinin şansı",
+  "announced-at": "{share} oranıyla favori",
   "calibration": "Şans tutuyor mu?",
-  "calibration-hint": "Beraberlikler, favoriye verilen şansa göre gruplandırılır. İki sütun uyuştuğunda, “%70” gerçekten on maçta yedi zafer ortalamasıdır.",
-  "favourite-won": "Favori kazandı",
+  "calibration-hint": "Her hücre, favoriye verilen şansa göre beraberlikleri gruplandırır ve favorinin gerçekte ne sıklıkla kazandığını söyler. İkisi uyuştuğunda, “%70” gerçekten de on maçta yedi zafer anlamına gelir.",
+  "favourite-won-of": "{matches} beraberlikte kazandı",
   "last-year": "Son 12 ay",
   "last-year-line": "Hücum turnuvalarındaki {matches} beraberlik sağ çıktı",
   "method": "Karara bağlanan her beraberlik, turnuva başlamadan önce sahip olduğu tahmine karşı, ilk maçta dondurulan puanlardan puanlanır. Böylece hiçbir sonuç kendi tahminine şimdiye kadar ulaşmaz.",
   "rating-link": "Turnuva oyuncularını gör",
   "this-tournament": "Bu turnuva",
   "this-tournament-line": "ilk maçtan önce sağ çıkan beraberlikler ({share})",
-  "ties": "Beraberlikler",
   "title": "Tahmin ne kadar güvenilir?"
 }

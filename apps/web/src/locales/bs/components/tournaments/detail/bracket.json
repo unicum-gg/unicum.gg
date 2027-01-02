@@ -1,8 +1,12 @@
 {
+  "call-right": "Prije turnira, prognoza je napravila od {team} favorita sa {share}. Tim je pobijedio.",
+  "call-what": "Procenat predstavlja šansu favorita koju je prognoza dala prije prve bitke, na osnovu turnirskog rejtinga igrača u oba sastava.",
+  "call-wrong": "Prije turnira, prognoza je napravila od {team} favorita sa {share}. Tim je izgubio, iznenađenje.",
   "forecast": "Prognoza",
   "forecast-hint": "Šansa svake strane prema rejtingu turnira, na osnovu igrača iz oba sastava",
   "group": "Grupa {order}",
   "n-teams": "{count} timova",
+  "no-call": "Nema prognoze za ovaj remi: sastav s manje od sedam igrača ili dvije strane čije igranje turnirski rejting nikad nije viđeno.",
   "pts": "Bodovi",
   "tbd": "TBD",
   "team": "Tim",

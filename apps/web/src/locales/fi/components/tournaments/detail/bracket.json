@@ -1,8 +1,12 @@
 {
+  "call-right": "Ennen turnausta ennuste teki joukkueesta {team} suosikin jaa-arvolla {share}. Se voitti.",
+  "call-what": "Prosenttiosuus kertoo suosikin mahdollisuuden, sellaisena kuin ennuste sen antoi ennen ensimmäistä taistelua, molempien kokoonpanojen pelaajien turnausarvosanan perusteella.",
+  "call-wrong": "Ennen turnausta ennuste teki joukkueesta {team} suosikin jaa-arvolla {share}. Taistelu oli heille menetetty, yllätys.",
   "forecast": "Ennuste",
   "forecast-hint": "Turnauksen arvosanaan perustuva mahdollisuus kummallekin puolelle, molempien kokoonpanojen pelaajien perusteella",
   "group": "Ryhmä {order}",
   "n-teams": "{count} joukkuetta",
+  "no-call": "Ei ennustetta tässä tasapelissä: kokoonpanossa on alle seitsemän pelaajaa tai kyseessä ovat kaksi puolta, joiden pelaamista turnauksen pelaajien arvosana ei ollut koskaan nähnyt.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Joukkue",

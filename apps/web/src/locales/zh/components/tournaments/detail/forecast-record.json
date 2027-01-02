@@ -1,14 +1,13 @@
 {
-  "announced": "最受青睐者的概率",
+  "announced-at": "最受看好队伍概率：{share}",
   "calibration": "概率是否保持？",
-  "calibration-hint": "按最受青睐者已提供的概率分组的平局。当两列一致时，“70%”确实意味着十场七胜。",
-  "favourite-won": "最受青睐者获胜",
+  "calibration-hint": "每个单元格按已提供给最受看好队伍的概率对平局进行分组，并表示最受看好队伍实际获胜的频率。当两者一致时，“70%”确实表示十场对战中有七场获胜。",
+  "favourite-won-of": "在 {matches} 场平局中获胜",
   "last-year": "过去 12 个月",
   "last-year-line": "在 {matches} 场天梯战锦标赛平局中预测为右侧",
   "method": "每场已确定结果的平局都会以锦标赛开始之前的预测为对抗对象进行得分，使用第一场对战时冻结的评分，因此没有结果曾经达到自身的预测。",
   "rating-link": "查看锦标赛玩家",
   "this-tournament": "本次锦标赛",
   "this-tournament-line": "在第一场对战之前预测为右侧的平局（{share}）",
-  "ties": "平局",
   "title": "预测有多可靠？"
 }

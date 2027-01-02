@@ -1,14 +1,13 @@
 {
-  "announced": "Chance des Favoriten",
+  "announced-at": "Favorit bei {share}",
   "calibration": "Hält die Chance stand?",
-  "calibration-hint": "Begegnungen, gruppiert nach der dem Favoriten gegebenen Chance. Wenn die beiden Spalten übereinstimmen, bedeutet „70 %“ tatsächlich sieben Siege von zehn.",
-  "favourite-won": "Favorit gewonnen",
+  "calibration-hint": "Jede Zelle gruppiert die Unentschieden nach der dem Favoriten gegebenen Chance und sagt, wie häufig der Favorit wirklich gewonnen hat. Wenn beide übereinstimmen, bedeutet „70 %“ tatsächlich sieben Siege von zehn.",
+  "favourite-won-of": "gewonnen, bei {matches} Unentschieden",
   "last-year": "Letzte 12 Monate",
   "last-year-line": "von {matches} Ansturm-Turniergefechten richtig vorhergesagt",
   "method": "Jede entschiedene Begegnung wird anhand der Prognose bewertet, die sie vor Beginn ihres Turniers hatte, basierend auf den beim ersten Gefecht eingefrorenen Wertungen, sodass kein Ergebnis je seine eigene Prognose erreicht.",
   "rating-link": "Turnierspieler anzeigen",
   "this-tournament": "Dieses Turnier",
   "this-tournament-line": "vor dem ersten Gefecht richtig vorhergesagte Begegnungen ({share})",
-  "ties": "Begegnungen",
   "title": "Wie zuverlässig ist die Prognose?"
 }

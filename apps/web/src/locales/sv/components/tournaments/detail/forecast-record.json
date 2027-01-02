@@ -1,14 +1,13 @@
 {
-  "announced": "Favoritens chans",
+  "announced-at": "Favorit med {share}",
   "calibration": "Håller chansen?",
-  "calibration-hint": "Oavgjorda matcher grupperade efter den chans som skänktes favoriten. När de två kolumnerna överensstämmer betyder ”70 %” verkligen sju vinster av tio.",
-  "favourite-won": "Favoriten vann",
+  "calibration-hint": "Varje cell grupperar de oavgjorda matcherna efter den chans som skänktes favoriten och säger hur ofta favoriten verkligen vann. När de två överensstämmer betyder ”70 %” verkligen sju vinster av tio.",
+  "favourite-won-of": "vann i {matches} oavgjorda matcher",
   "last-year": "Senaste 12 månaderna",
   "last-year-line": "av {matches} oavgjorda matcher i Pansarstorm-turneringar som tippades höger",
   "method": "Varje avgjord duell poängsätts mot den prognos den hade innan turneringen började, utifrån betygen som frystes vid den första matchen, så inget resultat någonsin når sin egen prognos.",
   "rating-link": "Se turneringsspelarna",
   "this-tournament": "Den här turneringen",
   "this-tournament-line": "oavgjorda matcher som tippades höger före den första matchen ({share})",
-  "ties": "Oavgjorda matcher",
   "title": "Hur tillförlitlig är prognosen?"
 }

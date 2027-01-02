@@ -1,14 +1,13 @@
 {
-  "announced": "Šance favorita",
+  "announced-at": "Favorit s hodnotou {share}",
   "calibration": "Udrží se šance?",
-  "calibration-hint": "Bitvy seskupené podle šance dané favoritovi. Když se oba sloupce shodují, „70 %“ skutečně znamená sedm vítězství z deseti.",
-  "favourite-won": "Favorit: Vyhráno",
+  "calibration-hint": "Každá buňka seskupuje remízy podle šance přisouzené favoritovi a říká, jak často favorit skutečně vyhrál. Když se tyto dvě hodnoty shodují, „70 %“ skutečně znamená sedm vítězství z deseti.",
+  "favourite-won-of": "vítězství z {matches} bitev",
   "last-year": "Posledních 12 měsíců",
   "last-year-line": "z {matches} bitev turnaje Nápor s pravým odhadem",
   "method": "Každá rozhodnutá bitva se boduje proti predikci, kterou měla před začátkem turnaje, z hodnocení zmrazených při první bitvě, takže žádný výsledek nikdy nedosáhne vlastní predikce.",
   "rating-link": "Zobrazit turnajové hráče",
   "this-tournament": "Tento turnaj",
   "this-tournament-line": "bitvy s pravým odhadem před první bitvou ({share})",
-  "ties": "Bitvy",
   "title": "Jak spolehlivá je predikce?"
 }

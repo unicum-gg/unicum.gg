@@ -1,14 +1,13 @@
 {
-  "announced": "A favorit esélye",
+  "announced-at": "Esélyes: {share}",
   "calibration": "Az esély tartása?",
-  "calibration-hint": "A favoritnak adott esély szerint csoportosított döntetlenek. Amikor a két oszlop megegyezik, a „70%” átlagban valóban hét győzelmet jelent tízből.",
-  "favourite-won": "A favorit nyert",
+  "calibration-hint": "Minden cella az esélyesnek adott esély alapján csoportosítja a döntetleneket, és azt írja, milyen gyakran nyert valóban az esélyes. Amikor a kettő megegyezik, a „70%” valóban hét győzelmet jelent tízből.",
+  "favourite-won-of": "nyert, {matches} döntetlenből",
   "last-year": "Az elmúlt 12 hónap",
   "last-year-line": "a {matches} Roham-versenydöntetlen közül jobb előrejelzéssel eltalált",
   "method": "Minden eldöntött döntetlent a verseny kezdete előtt, az első csatánál rögzített értékelések alapján készült előrejelzés ellen pontozunk, így egyetlen eredmény sem éri el valaha a saját előrejelzését.",
   "rating-link": "A versenyjátékosok megtekintése",
   "this-tournament": "Ez a verseny",
   "this-tournament-line": "az első csata előtt jobb előrejelzéssel eltalált döntetlenek ({share})",
-  "ties": "Döntetlenek",
   "title": "Mennyire megbízható az előrejelzés?"
 }

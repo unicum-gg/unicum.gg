@@ -1,8 +1,12 @@
 {
+  "call-right": "Prieš turnyrą prognozė komandą {team} laikė favorite, suteikdama jai {share}. Ji laimėjo.",
+  "call-what": "Procentinė dalis yra favoritės tikimybė, kurią prognozė suteikė prieš pirmąjį mūšį, remdamasi abiejų sudėčių žaidėjų turnyro reitingu.",
+  "call-wrong": "Prieš turnyrą prognozė komandą {team} laikė favorite, suteikdama jai {share}. Ji pralaimėjo, tai buvo netikėta pergalė.",
   "forecast": "Prognozė",
   "forecast-hint": "Turnyro reitingo tikimybė kiekvienai pusei, nustatyta pagal abiejų sąrašų žaidėjus",
   "group": "Grupė {order}",
   "n-teams": "{count} komandų",
+  "no-call": "Šiose lygiosiose prognozės nėra: sudėtyje mažiau nei septyni žaidėjai arba dvi pusės, kurių turnyro reitingas niekada nematė žaidžiančių.",
   "pts": "Taškai",
   "tbd": "TBD",
   "team": "Komanda",

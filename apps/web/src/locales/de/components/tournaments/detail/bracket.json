@@ -1,8 +1,12 @@
 {
+  "call-right": "Vor dem Turnier machte die Prognose {team} mit {share} zum Favoriten. Das Team hat gewonnen.",
+  "call-what": "Der Prozentsatz ist die Chance des Favoriten, die ihm die Prognose vor dem ersten Gefecht auf Grundlage der Turnierwertung der Spieler in beiden Aufstellungen gegeben hat.",
+  "call-wrong": "Vor dem Turnier machte die Prognose {team} mit {share} zum Favoriten. Das Team hat verloren, eine Überraschung.",
   "forecast": "Prognose",
   "forecast-hint": "Die Chance jeder Seite, basierend auf den Spielern beider Aufstellungen",
   "group": "Gruppe {order}",
   "n-teams": "{count} Teams",
+  "no-call": "Keine Prognose für dieses Unentschieden: eine Aufstellung mit weniger als sieben Spielern oder zwei Seiten, bei denen die Turnierwertung noch nie ein Gefecht gesehen hatte.",
   "pts": "Pkt",
   "tbd": "TBD",
   "team": "Team",

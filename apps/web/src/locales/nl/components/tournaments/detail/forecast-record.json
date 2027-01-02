@@ -1,14 +1,13 @@
 {
-  "announced": "Kans van de favoriet",
+  "announced-at": "Favoriet met {share} delen",
   "calibration": "Houdt de kans stand?",
-  "calibration-hint": "Gelijkspelen gegroepeerd op de aan de favoriet gegeven kans. Wanneer de twee kolommen overeenkomen, betekent „70%” echt zeven overwinningen op tien.",
-  "favourite-won": "De favoriet heeft gewonnen",
+  "calibration-hint": "Elke cel groepeert de gelijkspelen op basis van de kans die aan de favoriet is gegeven en zegt hoe vaak de favoriet echt won. Als de twee overeenkomen, betekent “70%” echt zeven overwinningen op tien.",
+  "favourite-won-of": "gewonnen, van {matches} gelijkspelen",
   "last-year": "Laatste 12 maanden",
   "last-year-line": "van {matches} gelijkspelen in Bestorming-toernooien die rechts zijn voorspeld",
   "method": "Elk beslist gelijkspel wordt beoordeeld tegen de voorspelling die het had voordat het toernooi begon, op basis van de beoordelingen die bij de eerste wedstrijd waren vastgezet, zodat geen enkel resultaat ooit zijn eigen voorspelling bereikt.",
   "rating-link": "Bekijk de toernooispelers",
   "this-tournament": "Dit toernooi",
   "this-tournament-line": "gelijkspelen die vóór de eerste wedstrijd rechts zijn voorspeld ({share})",
-  "ties": "Gelijkspelen",
   "title": "Hoe betrouwbaar is de voorspelling?"
 }

@@ -1115,7 +1115,9 @@
     "months": "أشهر",
     "reaches": "يصل",
     "result": "النتيجة",
-    "winner": "الفائز"
+    "winner": "الفائز",
+    "made": "أُجريت",
+    "ties": "التعادلات"
   },
   "be": {
     "(optional)": "(па-жаданні)",
@@ -2234,7 +2236,9 @@
     "months": "месяцы",
     "reaches": "дасягае",
     "result": "вынік",
-    "winner": "пераможца"
+    "winner": "пераможца",
+    "made": "зроблены",
+    "ties": "нічыі"
   },
   "bg": {
     "(optional)": "(по желание)",
@@ -3574,7 +3578,9 @@
     "months": "месеци",
     "reaches": "достига",
     "result": "резултат",
-    "winner": "победител"
+    "winner": "победител",
+    "made": "създадени",
+    "ties": "равенства"
   },
   "bs": {
     "(optional)": "(opcionalno)",
@@ -4701,7 +4707,9 @@
     "months": "mjeseci",
     "reaches": "doseže",
     "result": "rezultat",
-    "winner": "pobjednik"
+    "winner": "pobjednik",
+    "made": "napravljeno",
+    "ties": "remiji"
   },
   "cs": {
     "(optional)": "(volitelné)",
@@ -6053,7 +6061,9 @@
     "months": "měsíců",
     "reaches": "dosáhne",
     "result": "výsledek",
-    "winner": "vítěz"
+    "winner": "vítěz",
+    "made": "odehráno",
+    "ties": "remízy"
   },
   "da": {
     "(optional)": "(valgfrit)",
@@ -7411,7 +7421,9 @@
     "months": "måneder",
     "reaches": "når",
     "result": "resultat",
-    "winner": "vinder"
+    "winner": "vinder",
+    "made": "lavet",
+    "ties": "uafgjorte"
   },
   "de": {
     "(optional)": "(optional)",
@@ -8762,7 +8774,9 @@
     "months": "Monate",
     "reaches": "erreicht",
     "result": "Ergebnis",
-    "winner": "Gewinner"
+    "winner": "Gewinner",
+    "made": "erstellt",
+    "ties": "Unentschieden"
   },
   "el": {
     "(optional)": "(προαιρετικό)",
@@ -10119,7 +10133,9 @@
     "months": "μήνες",
     "reaches": "φτάνει",
     "result": "αποτέλεσμα",
-    "winner": "νικητής"
+    "winner": "νικητής",
+    "made": "δημιουργήθηκαν",
+    "ties": "ισοπαλίες"
   },
   "es": {
     "(optional)": "(opcional)",
@@ -11457,7 +11473,9 @@
     "months": "meses",
     "reaches": "alcances",
     "result": "resultado",
-    "winner": "ganador"
+    "winner": "ganador",
+    "made": "creado",
+    "ties": "empates"
   },
   "fi": {
     "(optional)": "(valinnainen)",
@@ -12819,7 +12837,9 @@
     "months": "kuukaudet",
     "reaches": "saavuttaa",
     "result": "tulos",
-    "winner": "voittaja"
+    "winner": "voittaja",
+    "made": "tehty",
+    "ties": "tasapelit"
   },
   "fr": {
     "(optional)": "(optionnel)",
@@ -14160,7 +14180,9 @@
     "months": "mois",
     "reaches": "atteint",
     "result": "résultat",
-    "winner": "vainqueur"
+    "winner": "vainqueur",
+    "made": "réalisé",
+    "ties": "égalités"
   },
   "hi": {
     "(optional)": "(optional)",
@@ -15280,7 +15302,9 @@
     "months": "महीने",
     "reaches": "पहुँच",
     "result": "परिणाम",
-    "winner": "विजेता"
+    "winner": "विजेता",
+    "made": "बनाए गए",
+    "ties": "टाई"
   },
   "hr": {
     "(optional)": "(opcionalno)",
@@ -16635,7 +16659,9 @@
     "months": "mjeseci",
     "reaches": "doseže",
     "result": "rezultat",
-    "winner": "pobjednik"
+    "winner": "pobjednik",
+    "made": "odigrano",
+    "ties": "neriješene"
   },
   "hu": {
     "(optional)": "(opcionális)",
@@ -17992,7 +18018,9 @@
     "months": "hónapok",
     "reaches": "eléri",
     "result": "eredmény",
-    "winner": "győztes"
+    "winner": "győztes",
+    "made": "játszott",
+    "ties": "döntetlenek"
   },
   "it": {
     "(optional)": "(opzionale)",
@@ -19345,7 +19373,9 @@
     "months": "mesi",
     "reaches": "raggiunge",
     "result": "risultato",
-    "winner": "vincitore"
+    "winner": "vincitore",
+    "made": "creato",
+    "ties": "pareggi"
   },
   "ja": {
     "(optional)": "(オプショナル)",
@@ -20705,7 +20735,9 @@
     "months": "ヶ月",
     "reaches": "到達",
     "result": "結果",
-    "winner": "勝者"
+    "winner": "勝者",
+    "made": "作成",
+    "ties": "引き分け"
   },
   "kk": {
     "(optional)": "(міндетті емес)",
@@ -21825,7 +21857,9 @@
     "months": "айлар",
     "reaches": "жетеді",
     "result": "нәтиже",
-    "winner": "жеңімпаз"
+    "winner": "жеңімпаз",
+    "made": "жасалған",
+    "ties": "тең ойындар"
   },
   "ko": {
     "(optional)": "(선택 사항)",
@@ -23189,7 +23223,9 @@
     "months": "개월",
     "reaches": "도달",
     "result": "결과",
-    "winner": "승자"
+    "winner": "승자",
+    "made": "제작",
+    "ties": "무승부"
   },
   "lt": {
     "(optional)": "(neprivaloma)",
@@ -24549,7 +24585,9 @@
     "months": "mėnesiai",
     "reaches": "pasiekia",
     "result": "rezultatas",
-    "winner": "nugalėtojas"
+    "winner": "nugalėtojas",
+    "made": "sukurta",
+    "ties": "lygiosios"
   },
   "lv": {
     "(optional)": "(pēc izvēles)",
@@ -25896,7 +25934,9 @@
     "months": "mēneši",
     "reaches": "sasniedz",
     "result": "rezultāts",
-    "winner": "uzvarētājs"
+    "winner": "uzvarētājs",
+    "made": "izveidots",
+    "ties": "neizšķirti"
   },
   "nl": {
     "(optional)": "(optioneel)",
@@ -27258,7 +27298,9 @@
     "months": "maanden",
     "reaches": "bereiken",
     "result": "resultaat",
-    "winner": "winnaar"
+    "winner": "winnaar",
+    "made": "gemaakt",
+    "ties": "gelijkspelen"
   },
   "no": {
     "(optional)": "(valgfritt)",
@@ -28611,7 +28653,9 @@
     "months": "måneder",
     "reaches": "når",
     "result": "resultat",
-    "winner": "vinner"
+    "winner": "vinner",
+    "made": "laget",
+    "ties": "uavgjorte"
   },
   "pl": {
     "(optional)": "(opcjonalnie)",
@@ -29961,7 +30005,9 @@
     "months": "miesiące",
     "reaches": "zasięgi",
     "result": "wynik",
-    "winner": "zwycięzca"
+    "winner": "zwycięzca",
+    "made": "rozegrane",
+    "ties": "remisy"
   },
   "pt": {
     "(optional)": "(opcional)",
@@ -31304,7 +31350,9 @@
     "months": "meses",
     "reaches": "alcances",
     "result": "resultado",
-    "winner": "vencedor"
+    "winner": "vencedor",
+    "made": "feitos",
+    "ties": "empates"
   },
   "ro": {
     "(optional)": "(opțional)",
@@ -32648,7 +32696,9 @@
     "months": "luni",
     "reaches": "atinge",
     "result": "rezultat",
-    "winner": "câștigător"
+    "winner": "câștigător",
+    "made": "realizate",
+    "ties": "egaluri"
   },
   "ru": {
     "(optional)": "(опционально)",
@@ -33980,7 +34030,9 @@
     "months": "месяцы",
     "reaches": "достигает",
     "result": "результат",
-    "winner": "победитель"
+    "winner": "победитель",
+    "made": "сделано",
+    "ties": "ничьи"
   },
   "sk": {
     "(optional)": "(možné)",
@@ -35103,7 +35155,9 @@
     "months": "meseci",
     "reaches": "doseže",
     "result": "rezultat",
-    "winner": "zmagovalec"
+    "winner": "zmagovalec",
+    "made": "vytvorené",
+    "ties": "remízy"
   },
   "sr": {
     "(optional)": "(opciono)",
@@ -36460,7 +36514,9 @@
     "months": "meseci",
     "reaches": "doseže",
     "result": "rezultat",
-    "winner": "pobednik"
+    "winner": "pobednik",
+    "made": "napravljeno",
+    "ties": "nerešeno"
   },
   "sv": {
     "(optional)": "(valfritt)",
@@ -37823,7 +37879,9 @@
     "months": "månader",
     "reaches": "når",
     "result": "resultat",
-    "winner": "vinnare"
+    "winner": "vinnare",
+    "made": "skapad",
+    "ties": "oavgjorda"
   },
   "th": {
     "(optional)": "(ไม่จำเป็น)",
@@ -39181,7 +39239,9 @@
     "months": "เดือน",
     "reaches": "การเข้าถึง",
     "result": "ผลลัพธ์",
-    "winner": "ผู้ชนะ"
+    "winner": "ผู้ชนะ",
+    "made": "สร้าง",
+    "ties": "เสมอ"
   },
   "tl": {
     "(optional)": "(optional)",
@@ -40302,7 +40362,9 @@
     "months": "buwan",
     "reaches": "umabot",
     "result": "resulta",
-    "winner": "nagwagi"
+    "winner": "nagwagi",
+    "made": "ginawa",
+    "ties": "tabla"
   },
   "tr": {
     "(optional)": "(isteğe bağlı)",
@@ -41657,7 +41719,9 @@
     "months": "aylar",
     "reaches": "ulaşır",
     "result": "sonuç",
-    "winner": "kazanan"
+    "winner": "kazanan",
+    "made": "yapılan",
+    "ties": "beraberlikler"
   },
   "uk": {
     "(optional)": "(додатково)",
@@ -43004,7 +43068,9 @@
     "months": "місяці",
     "reaches": "досягає",
     "result": "результат",
-    "winner": "переможець"
+    "winner": "переможець",
+    "made": "створено",
+    "ties": "нічиї"
   },
   "vi": {
     "(optional)": "(tùy chọn)",
@@ -44340,7 +44406,9 @@
     "months": "tháng",
     "reaches": "lượt tiếp cận",
     "result": "kết quả",
-    "winner": "người chiến thắng"
+    "winner": "người chiến thắng",
+    "made": "đã tạo",
+    "ties": "hòa"
   },
   "zh": {
     "(optional)": "（可选）",
@@ -45698,6 +45766,8 @@
     "months": "月份",
     "reaches": "达到",
     "result": "结果",
-    "winner": "获胜者"
+    "winner": "获胜者",
+    "made": "制作",
+    "ties": "平局"
   }
 }

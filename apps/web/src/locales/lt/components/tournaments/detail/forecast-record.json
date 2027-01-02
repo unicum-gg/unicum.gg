@@ -1,14 +1,13 @@
 {
-  "announced": "Favorito tikimybė",
+  "announced-at": "Favoritė: {share}",
   "calibration": "Ar tikimybė pasitvirtina?",
-  "calibration-hint": "Poros sugrupuotos pagal favoritui suteiktą tikimybę. Kai abu stulpeliai sutampa, „70 %“ iš tiesų reiškia septynias pergales iš dešimties.",
-  "favourite-won": "Favoritas laimėjo",
+  "calibration-hint": "Kiekviename langelyje lygiosios sugrupuotos pagal favoritei suteiktą tikimybę ir nurodoma, kaip dažnai favoritė iš tikrųjų laimėjo. Kai abu skaičiai sutampa, „70 %“ iš tiesų reiškia septynias pergales iš dešimties.",
+  "favourite-won-of": "laimėjo iš {matches} lygiųjų",
   "last-year": "Paskutiniai 12 mėnesių",
   "last-year-line": "iš {matches} Prasiveržimo turnyro porų, kurių prognozė buvo dešinė",
   "method": "Kiekvienos išspręstos poros rezultatas įvertintas pagal prognozę, pateiktą prieš prasidedant turnyrui, remiantis per pirmąjį mūšį užfiksuotais reitingais, todėl joks rezultatas niekada nepasiekia savo prognozės.",
   "rating-link": "Peržiūrėti turnyrų žaidėjus",
   "this-tournament": "Šis turnyras",
   "this-tournament-line": "poros, kurių prognozė buvo dešinė prieš pirmąjį mūšį ({share})",
-  "ties": "Poros",
   "title": "Kiek patikima yra prognozė?"
 }

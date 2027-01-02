@@ -1,8 +1,12 @@
 {
+  "call-right": "Antes del torneo, el pronóstico había creado a {team} como favorito con un {share}. Ganaron.",
+  "call-what": "El porcentaje es la probabilidad del favorito, donada por el pronóstico antes de la primera batalla, según la valoración del torneo de los jugadores de ambas alineaciones.",
+  "call-wrong": "Antes del torneo, el pronóstico había creado a {team} como favorito con un {share}. Perdieron, una sorpresa.",
   "forecast": "Pronóstico",
   "forecast-hint": "La probabilidad de cada lado según la valoración del torneo, a partir de los jugadores de ambas alineaciones",
   "group": "Grupo {order}",
   "n-teams": "{count} equipos",
+  "no-call": "No hay pronóstico para este empate: una lista con menos de siete jugadores o dos lados que la valoración del torneo nunca había visto jugar.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Equipo",

@@ -1,14 +1,13 @@
 {
-  "announced": "Šansa favorita",
+  "announced-at": "Favorit s udjelom {share}",
   "calibration": "Drži li se šansa?",
-  "calibration-hint": "Neriješene bitke grupirane prema šansi danoj favoritu. Kada se dva stupca slažu, „70 %” doista znači sedam pobjeda od deset.",
-  "favourite-won": "Favorit je pobijedio",
+  "calibration-hint": "Svaka ćelija grupira neriješene bitke prema šansi danoj favoritu i kaže koliko je često favorit stvarno pobijedio. Kad se to dvoje podudara, „70 %” doista znači sedam pobjeda od deset.",
+  "favourite-won-of": "pobijedio je u {matches} neriješenih bitaka",
   "last-year": "Posljednjih 12 mjeseci",
   "last-year-line": "od {matches} bitki turnira Navale čiji je ishod prognoza točno predvidjela",
   "method": "Svaka odlučena bitka uspoređuje se s prognozom koju je imala prije početka turnira, na temelju ocjena zamrznutih pri prvoj bitci, tako da nijedan rezultat ikad ne doseže vlastitu prognozu.",
   "rating-link": "Pogledajte igrače turnira",
   "this-tournament": "Ovaj turnir",
   "this-tournament-line": "bitke točno predviđene prije prve bitke ({share})",
-  "ties": "Neriješene bitke",
   "title": "Koliko je prognoza pouzdana?"
 }

@@ -1,14 +1,13 @@
 {
-  "announced": "Šansa favorita",
+  "announced-at": "Favorit z deležem {share}",
   "calibration": "Ali šansa drži?",
-  "calibration-hint": "Dvoboji, razvrščeni glede na šanso, dano favoritu. Ko se stolpca ujemata, »70 %« res pomeni sedem zmag od desetih.",
-  "favourite-won": "Favorit je zmagal",
+  "calibration-hint": "Vsaka celica združuje remízy glede na šanso, dano favoritu, in uvaja, kako pogosto je favorit v resnici zmagal. Ko se ujemata, »70 %« res pomeni sedem zmag od desetih.",
+  "favourite-won-of": "zmagal v {matches} remízah",
   "last-year": "Zadnjih 12 mesecev",
   "last-year-line": "od {matches} dvobojev na turnirjih Ofenzíve, napovedanih vpravo",
   "method": "Vsak odločen dvoboj se ovrednoti proti napovedi, ki jo je imel pred začetkom turnaja, na podlagi ocen, zamrznjenih ob prvi bitki, zato noben rezultat nikoli ne doseže lastne napovedi.",
   "rating-link": "Zobraziť turnajových hráčov",
   "this-tournament": "Ta turnaj",
   "this-tournament-line": "dvoboji, napovedani vpravo pred prvo bitko ({share})",
-  "ties": "Dvoboji",
   "title": "Kako zanesljiva je napoved?"
 }

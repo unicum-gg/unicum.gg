@@ -1,8 +1,12 @@
 {
+  "call-right": "A verseny előtt az előrejelzés a {team} csapatot játszotta esélyesként {share} megosztással. Ők nyertek.",
+  "call-what": "A százalék az esélyes esélye, amelyet az előrejelzés az első csata előtt adott, a mindkét keret játékosainak versenyértékelése alapján.",
+  "call-wrong": "A verseny előtt az előrejelzés a {team} csapatot játszotta esélyesként {share} megosztással. Elvesztették, meglepetés történt.",
   "forecast": "Előrejelzés",
   "forecast-hint": "Az egyes oldalak esélye a verseny értékelése alapján, a két keret játékosai szerint",
   "group": "{order}. csoport",
   "n-teams": "{count} csapat",
+  "no-call": "Nincs előrejelzés ezen a döntetlenen: hét játékosnál kisebb névsor, vagy két olyan oldal, amelyet a verseny értékelése soha nem látva játszani.",
   "pts": "Pontok",
   "tbd": "TBD",
   "team": "Csapat",

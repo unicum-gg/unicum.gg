@@ -1,8 +1,12 @@
 {
+  "call-right": "Før turneringen laget prognosen {team} til favoritt med {share}. De vant.",
+  "call-what": "Prosentandelen er favorittens sjanse slik den ble gitt av prognosen før den første kampen, basert på turneringsvurderingen av spillerne på begge lagoppstillingene.",
+  "call-wrong": "Før turneringen laget prognosen {team} til favoritt med {share}. De tapte, en overraskelse.",
   "forecast": "Prognose",
   "forecast-hint": "Sjansene for hver side, basert på turneringsvurderingen til spillerne i begge lagoppstillingene",
   "group": "Gruppe {order}",
   "n-teams": "{count} lag",
+  "no-call": "Ingen prognose for denne uavgjorte kampen: en lagoppstilling med under sju spillere, eller to sider som turneringsvurderingen aldri hadde sett spille mot hverandre.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Lag",

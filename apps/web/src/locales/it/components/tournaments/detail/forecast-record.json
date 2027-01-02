@@ -1,14 +1,13 @@
 {
-  "announced": "Probabilità del favorito",
+  "announced-at": "Favorita con {share}",
   "calibration": "La probabilità è stabile?",
-  "calibration-hint": "Pareggi raggruppati in base alla probabilità assegnata al favorito. Quando le due colonne concordano, «70%» significa davvero sette vittorie su dieci.",
-  "favourite-won": "Vinto dal favorito",
+  "calibration-hint": "Ogni cella raggruppa i pareggi in base alla probabilità assegnata alla favorita e dice quanto spesso la favorita ha davvero vinto. Quando le due cose coincidono, «70%» significa davvero sette vittorie su dieci.",
+  "favourite-won-of": "ha vinto, su {matches} pareggi",
   "last-year": "Ultimi 12 mesi",
   "last-year-line": "su {matches} pareggi del torneo di Aggressione pronosticati correttamente",
   "method": "Ogni pareggio deciso viene segnato contro la previsione che aveva prima dell’inizio del torneo, sulla base delle valutazioni congelate alla prima partita, così nessun risultato raggiunge mai la propria previsione.",
   "rating-link": "Vedi i giocatori del torneo",
   "this-tournament": "Questo torneo",
   "this-tournament-line": "pareggi pronosticati correttamente prima della prima partita ({share})",
-  "ties": "Pareggi",
   "title": "Quanto è affidabile la previsione?"
 }

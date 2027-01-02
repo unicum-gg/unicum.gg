@@ -1,8 +1,12 @@
 {
+  "call-right": "Før turneringen havde forudsigelsen lavet {team} til favorit med {share}. De vandt.",
+  "call-what": "Procentdelen er favoritens chance, som forudsigelsen gav favoritten før den første kamp, baseret på turneringsvurderingen af spillerne på begge holdopstillinger.",
+  "call-wrong": "Før turneringen havde forudsigelsen lavet {team} til favorit med {share}. De mistede kampen: en overraskelse.",
   "forecast": "Forudsigelse",
   "forecast-hint": "Turneringsvurderingens chance for hver side baseret på spillerne i begge holdopstillinger",
   "group": "Gruppe {order}",
   "n-teams": "{count} hold",
+  "no-call": "Ingen forudsigelse for denne uafgjorte kamp: en holdopstilling med under syv spillere eller to sider, som turneringsvurderingen aldrig havde set spille.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Hold",

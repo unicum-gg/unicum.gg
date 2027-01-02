@@ -1,8 +1,12 @@
 {
+  "call-right": "Före turneringen hade prognosen {team} som favorit med {share}. De vann.",
+  "call-what": "Procentandelen är favoritens chans enligt prognosen före den första matchen, baserad på spelarnas turneringsbetyg i båda laguppställningarna.",
+  "call-wrong": "Före turneringen hade prognosen {team} som favorit med {share}. De förlorade, en överraskning.",
   "forecast": "Prognos",
   "forecast-hint": "Turneringsbetygets chans för varje sida, baserat på spelarna i båda laguppställningarna",
   "group": "Grupp {order}",
   "n-teams": "{count} lag",
+  "no-call": "Ingen prognos för denna oavgjorda match: en laguppställning med färre än sju spelare, eller två sidor som turneringsbetyget aldrig hade sett spela mot varandra.",
   "pts": "Pts",
   "tbd": "TBD",
   "team": "Lag",

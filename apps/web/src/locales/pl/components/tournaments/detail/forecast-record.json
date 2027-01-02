@@ -1,14 +1,13 @@
 {
-  "announced": "Szansa faworyta",
+  "announced-at": "Faworyt przy {share}",
   "calibration": "Czy szansa się utrzymuje?",
-  "calibration-hint": "Remisy pogrupowane według szansy przekazanej faworytowi. Gdy obie kolumny są zgodne, „70%” rzeczywiście oznacza siedem zwycięstw na dziesięć.",
-  "favourite-won": "Faworyt wygrał",
+  "calibration-hint": "Każda komórka grupuje remisy według szansy przypisanej faworytowi i mówi, jak często faworyt odnosił rzeczywiste zwycięstwa. Gdy te dwie wartości się zgadzają, „70%” naprawdę oznacza siedem zwycięstw na dziesięć.",
+  "favourite-won-of": "Zwycięstwa w {matches} remisach",
   "last-year": "Ostatnie 12 miesięcy",
   "last-year-line": "z {matches} bitew turnieju Natarcia, w których prognoza była trafna",
   "method": "Każdy rozstrzygnięty remis jest oceniany przeciwko prognozie sporządzonej przed rozpoczęciem jego turnieju, na podstawie ocen zamrożonych przy pierwszej bitwie, więc żaden wynik nie wpływa na własną prognozę.",
   "rating-link": "Zobacz graczy turniejowych",
   "this-tournament": "Ten turniej",
   "this-tournament-line": "remisy trafnie przewidziane przed pierwszą bitwą ({share})",
-  "ties": "Remisy",
   "title": "Jak wiarygodna jest prognoza?"
 }

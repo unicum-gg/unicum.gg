@@ -1,8 +1,12 @@
 {
+  "call-right": "Pred turnajem je napoved ekipo {team} določila za favorita z deležem {share}. Zmagali so.",
+  "call-what": "Odstotek predstavlja šanso favorita, kot jo je napoved določila pred prvo bitko, na podlagi turnajskega vrednotenja igralcev v obeh postavah.",
+  "call-wrong": "Pred turnajem je napoved ekipo {team} določila za favorita z deležem {share}. Izgubili so, kar je bilo presenečenje.",
   "forecast": "Napoved",
   "forecast-hint": "Šanca každej strany podľa hodnotenia turnaja, vychádzajúca z hráčov v oboch zostavách",
   "group": "Skupina {order}",
   "n-teams": "{count} tímov",
+  "no-call": "Za to remízo ni napovedi, ker je v eni od postav manj kot sedem igralcev ali pa vrednotenje turnaja teh dveh strani še nikoli ni videlo igrati.",
   "pts": "Bodov",
   "tbd": "TBD",
   "team": "Tím",

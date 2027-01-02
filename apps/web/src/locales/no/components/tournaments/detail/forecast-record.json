@@ -1,14 +1,13 @@
 {
-  "announced": "Favorittens sjanse",
+  "announced-at": "Favoritt med {share}",
   "calibration": "Holder sjansen mål?",
-  "calibration-hint": "Oppgjør gruppert etter sjansen favoritten ble gitt. Når de to kolonnene stemmer overens, betyr «70 %» virkelig sju seire av ti.",
-  "favourite-won": "Favoritten vant",
+  "calibration-hint": "Hver celle grupperer de uavgjorte kampene etter sjansen som ble gitt favoritten, og sier hvor ofte favoritten faktisk vant. Når de to stemmer overens, betyr «70 %» faktisk sju seire av ti.",
+  "favourite-won-of": "vant av {matches} uavgjorte kamper",
   "last-year": "De siste 12 månedene",
   "last-year-line": "av {matches} kamper i Onslaught-turneringen kalt høyre",
   "method": "Hvert avgjort oppgjør vurderes mot prognosen det hadde før turneringen startet, basert på vurderingene som ble låst ved den første kampen, slik at ingen resultater noensinne når sin egen prognose.",
   "rating-link": "Se turneringsspillerne",
   "this-tournament": "Denne turneringen",
   "this-tournament-line": "oppgjør ble spådd riktig før den første kampen ({share})",
-  "ties": "Oppgjør",
   "title": "Hvor pålitelig er prognosen?"
 }

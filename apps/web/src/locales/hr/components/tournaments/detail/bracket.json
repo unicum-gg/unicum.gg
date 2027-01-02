@@ -1,8 +1,12 @@
 {
+  "call-right": "Prije turnira prognoza je tim {team} proglasila favoritom s udjelom {share}. Pobijedili su.",
+  "call-what": "Postotak predstavlja šansu favorita prema prognozi prije prve bitke, izračunatu na temelju ocjene igrača u obje postave.",
+  "call-wrong": "Prije turnira prognoza je tim {team} proglasila favoritom s udjelom {share}. Izgubili su, što je bilo iznenađenje.",
   "forecast": "Prognoza",
   "forecast-hint": "Šansa svake strane prema turnirskoj ocjeni, na temelju igrača u oba sastava",
   "group": "Grupa {order}",
   "n-teams": "{count} timova",
+  "no-call": "Nema prognoze za ovu neriješenu bitku: postava s manje od sedam igrača ili dvije strane čiju igru ocjena turnira nikad nije vidjela.",
   "pts": "Bodovi",
   "tbd": "TBD",
   "team": "Tim",

@@ -1,8 +1,12 @@
 {
+  "call-right": "Przed turniejem prognoza wskazała {team} jako faworyta przy {share}. Wygrali.",
+  "call-what": "Procent to szansa faworyta, którą prognoza przekazała przed pierwszą bitwą, na podstawie oceny graczy w obu składach.",
+  "call-wrong": "Przed turniejem prognoza wskazała {team} jako faworyta przy {share}. Utracone, niespodzianka.",
   "forecast": "Prognoza",
   "forecast-hint": "Szansa dla każdej strony, wynikająca z oceny turniejowej, na podstawie graczy z obu składów",
   "group": "Grupa {order}",
   "n-teams": "{count} drużyn",
+  "no-call": "Brak prognozy dla tego remisu: skład liczący mniej niż siedem graczy lub dwie strony, których ocena turnieju nigdy nie widziała grać.",
   "pts": "Punkty",
   "tbd": "TBD",
   "team": "Drużyna",
