@@ -1,7 +1,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 
-import { perRegion } from "./prepared";
+import { perRegion, prepared } from "./prepared";
 
 // The module under test is imported by relative path and pulls no env, no
 // database and no barrel, which is what keeps this runnable in CI.
@@ -67,5 +67,32 @@ describe("perRegion", () => {
     get(as("eu"));
     get(as("eu"));
     assert.equal(builds, 2, "undefined is indistinguishable from an empty slot");
+  });
+});
+
+describe("prepared", () => {
+  test("builds once, for the tables that are not per region", () => {
+    let builds = 0;
+    const get = prepared(() => {
+      builds += 1;
+      return builds;
+    });
+    assert.equal(get(), 1);
+    assert.equal(get(), 1);
+    assert.equal(builds, 1, "the builder ran twice, so a caller pays the preparation on every read");
+  });
+
+  test("caches undefined, unlike perRegion, since there is no key to miss on", () => {
+    // The keyed version cannot tell `undefined` from an empty slot; this one
+    // tracks whether it has built, so a builder returning undefined still runs
+    // once. Pinned because the two helpers differ here and nothing else says so.
+    let builds = 0;
+    const get = prepared<undefined>(() => {
+      builds += 1;
+      return undefined;
+    });
+    get();
+    get();
+    assert.equal(builds, 1);
   });
 });

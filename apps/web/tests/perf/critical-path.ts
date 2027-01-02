@@ -11,6 +11,9 @@ import {
   readAccountRatings,
   readTankSnapshots,
 } from "@unicum.gg/core/players/rating-history-reads";
+import { loadPlayerGarage } from "@unicum.gg/core/players/garage";
+import { countPlayerManeuversEditions } from "@unicum.gg/core/maneuvers/count";
+import { isBattlesHidden } from "@unicum.gg/core/battles/privacy";
 import { loadPlayerTanks } from "@unicum.gg/core/players/tanks-list";
 import { TankBattleMode } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
@@ -231,6 +234,37 @@ export function criticalPathTests(): void {
     if (timing.netMs > LATENCY.INSTANT) {
       console.log(
         `      ${timing.netMs - LATENCY.INSTANT}ms over the ${LATENCY.INSTANT}ms target`,
+      );
+    }
+  });
+
+  test("Statements: the profile's three small reads are ONE query each", async () => {
+    assert.ok(accountId, "subject not resolved");
+    // Three reads a profile render issues, each a single indexed lookup and
+    // each now a PREPARED statement (see `db/prepared`): the stored garage, the
+    // Maneuvers edition count that decides whether the mode row carries that
+    // tab, and the battle-list privacy flag. Preparing them changes what they
+    // cost, never what they answer, which was checked against the inline
+    // queries they replace over five accounts on 2027-01-02.
+    //
+    // One each is the whole assertion. A second would mean a read per vehicle
+    // on the garage, or the privacy flag asked once per battle rather than once
+    // per list.
+    const reads: ReadonlyArray<readonly [string, () => Promise<unknown>]> = [
+      ["garage", () => loadPlayerGarage(REGION, accountId as number)],
+      [
+        "maneuvers editions",
+        () => countPlayerManeuversEditions(REGION, accountId as number),
+      ],
+      ["battles privacy", () => isBattlesHidden(`${REGION}-${accountId as number}`)],
+    ];
+    for (const [name, read] of reads) {
+      await read(); // warm: the first call of a prepared statement builds it
+      const { tally } = await tallyQueries(read);
+      assert.equal(
+        tally.statements.length,
+        1,
+        `${name} issued ${tally.statements.length} statements instead of one.`,
       );
     }
   });

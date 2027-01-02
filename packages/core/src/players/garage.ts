@@ -1,10 +1,11 @@
-import { and, eq, notInArray } from "drizzle-orm";
+import { and, eq, notInArray, sql } from "drizzle-orm";
 import {
   GARAGE_SOURCE,
   playerGarageByRegion,
   type GarageSource,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import { perRegion } from "@unicum.gg/core/db/prepared";
 import { getWargamingAccessToken } from "@unicum.gg/core/auth/wargaming-token";
 import { wg } from "@unicum.gg/core/wargaming/client";
 import type { Region } from "@unicum.gg/wargaming";
@@ -191,6 +192,16 @@ export async function refreshPlayerGarage(
   });
 }
 
+/** Prepared per region: see `db/prepared`. Read on every player page. */
+const garageRows = perRegion((region) => {
+  const table = playerGarageByRegion[region];
+  return db
+    .select({ tankId: table.tankId, verifiedAt: table.verifiedAt })
+    .from(table)
+    .where(eq(table.accountId, sql.placeholder("accountId")))
+    .prepare(`player_garage_rows_${region}`);
+});
+
 /**
  * The stored garage of an account, or null when nobody has ever signed in with
  * it. Null is "unverified", never "empty".
@@ -199,11 +210,7 @@ export async function loadPlayerGarage(
   region: Region,
   accountId: number,
 ): Promise<PlayerGarage | null> {
-  const table = playerGarageByRegion[region];
-  const rows = await db
-    .select({ tankId: table.tankId, verifiedAt: table.verifiedAt })
-    .from(table)
-    .where(eq(table.accountId, accountId));
+  const rows = await garageRows(region).execute({ accountId });
   if (rows.length === 0) return null;
 
   // Every source's rows, which is the union by construction: a vehicle both

@@ -54,3 +54,25 @@ export function perRegion<T>(build: (region: Region) => T): (region: Region) => 
     return made;
   };
 }
+
+/**
+ * One prepared statement for a table that is NOT per region, built on first use.
+ *
+ * `loadout_privacy`, `user`, `subscription` and the other global tables exist
+ * once, so they need no map; this is here so such a caller does not reach for
+ * `perRegion` and ignore the argument, and so preparation stays lazy. Doing it
+ * at module scope would work, since `.prepare()` opens nothing, but it would put
+ * the cost on every process that imports the module without ever reading that
+ * table.
+ */
+export function prepared<T>(build: () => T): () => T {
+  let held: T | undefined;
+  let built = false;
+  return (): T => {
+    if (!built) {
+      held = build();
+      built = true;
+    }
+    return held as T;
+  };
+}

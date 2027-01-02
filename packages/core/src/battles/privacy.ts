@@ -1,6 +1,7 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { loadoutPrivacy } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import { prepared } from "@unicum.gg/core/db/prepared";
 
 /**
  * Whether this player shows their battle list to themselves alone.
@@ -8,14 +9,20 @@ import { db } from "@unicum.gg/core/db";
  * Read on every request for a player's battles, so it is a primary-key lookup
  * on a table holding one row per player who ever made a privacy choice.
  */
+/** Prepared once: `loadout_privacy` is global, so there is no region to key on. */
+const hiddenFor = prepared(() =>
+  db
+    .select({ battlesHidden: loadoutPrivacy.battlesHidden })
+    .from(loadoutPrivacy)
+    .where(eq(loadoutPrivacy.wargamingAccount, sql.placeholder("wargamingAccount")))
+    .limit(1)
+    .prepare("loadout_privacy_hidden"),
+);
+
 export async function isBattlesHidden(
   wargamingAccount: string,
 ): Promise<boolean> {
-  const [row] = await db
-    .select({ battlesHidden: loadoutPrivacy.battlesHidden })
-    .from(loadoutPrivacy)
-    .where(eq(loadoutPrivacy.wargamingAccount, wargamingAccount))
-    .limit(1);
+  const [row] = await hiddenFor().execute({ wargamingAccount });
   return row?.battlesHidden ?? false;
 }
 
