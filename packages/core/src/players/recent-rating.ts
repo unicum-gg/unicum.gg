@@ -1,6 +1,8 @@
 import { sql, type SQL } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
-import { type RatingMetric, wnRatingMetric } from "@unicum.gg/shared";
+// The narrow path rather than the barrel, which validates the environment on
+// import and would keep this module out of reach of a unit test.
+import { type RatingMetric, wnRatingMetric } from "@unicum.gg/shared/constants/rating";
 
 /**
  * A player's rating over the last 30 days, read off the `*_players` row, for a

@@ -14,6 +14,7 @@ import {
   loadRatingContext,
   recomputeWindowFigures,
 } from "./window-ratings-backfill";
+import { markAfterBatch, sliceEnd } from "./window-refresh-marks";
 
 /**
  * Hourly, on a minute none of the hourly recomputes hold. Small slices rather
@@ -26,10 +27,6 @@ const SCHEDULE = "25 * * * *";
 
 /** Stops starting batches after this, so a tick never runs into the next. */
 const TICK_BUDGET_MS = 40 * 60 * 1000;
-
-/** At most this much of the crossing timeline per selection, which bounds the
- * selection while a backlog is being caught up. */
-const SLICE_MS = 6 * 60 * 60 * 1000;
 
 /** Fallback start for a region with no stored mark yet. */
 const FIRST_RUN_LOOKBACK_MS = 60 * 60 * 1000;
@@ -143,15 +140,14 @@ export async function refreshWindowRatings(region: Region): Promise<void> {
   const startedAt = Date.now();
   const ctx = await loadRatingContext(region);
   let mark = await readMark(region);
-  // Fixed at the start, or a caught-up tick would chase the clock with ever
-  // smaller selections.
+  // Fixed at the start (see `sliceEnd`).
   const end = new Date();
   let written = 0;
   let selected = 0;
   let outOfTime = false;
   while (!outOfTime) {
-    const to = new Date(Math.min(end.getTime(), mark.getTime() + SLICE_MS));
-    if (to <= mark) break;
+    const to = sliceEnd(mark, end);
+    if (!to) break;
     const crossings = await findWindowCrossings(region, mark, to);
     selected += crossings.length;
     let i = 0;
@@ -166,10 +162,7 @@ export async function refreshWindowRatings(region: Region): Promise<void> {
         ctx,
         CONCURRENCY,
       );
-      // Everything before the next unprocessed crossing is done. The mark is
-      // exclusive, so step just short of it.
-      const next = crossings[i + BATCH];
-      mark = next ? new Date(next.crossedAt.getTime() - 1) : to;
+      mark = markAfterBatch(crossings[i + BATCH], to);
       await writeMark(region, mark);
     }
     if (crossings.length === 0) {

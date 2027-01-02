@@ -19,6 +19,14 @@ import type { TankStats } from "@unicum.gg/core/wargaming/wot/tanks";
 import { TopPlayersPeriod } from "@unicum.gg/core/wargaming/wot/players/top/period";
 import type { Region } from "@unicum.gg/wargaming";
 import { tankPeriod } from "./tank-periods";
+import {
+  RECENT_WINDOWS,
+  type RecentWindow,
+  openWindows,
+  windowCutoff,
+} from "./window-edges";
+
+export type { RecentWindow };
 
 /** What a rating over a set of battles needs besides the battles. */
 export type RatingContext = {
@@ -36,24 +44,12 @@ export type WindowRating = {
   wins: number | null;
 };
 
-export type RecentWindow = Exclude<TopPlayersPeriod, TopPlayersPeriod.Overall>;
-
 /** One window's ratings: over every battle, and over the battles at or above
  * each tier floor the recent boards rank by. */
 export type WindowRatings = {
   all: WindowRating;
   byFloor: Record<TierFloor, WindowRating>;
 };
-
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-const WINDOW_MS: Record<RecentWindow, number> = {
-  [TopPlayersPeriod.Day]: DAY_MS,
-  [TopPlayersPeriod.Week]: 7 * DAY_MS,
-  [TopPlayersPeriod.Month]: 30 * DAY_MS,
-};
-
-const RECENT_WINDOWS = Object.keys(WINDOW_MS) as RecentWindow[];
 
 const EMPTY: WindowRating = { wn7: null, wn8: null, wnx: null, battles: null, wins: null };
 
@@ -146,7 +142,7 @@ async function windowBaselines(
   const out = {} as Record<RecentWindow, Map<number, TankSnapshot> | null>;
   for (const w of RECENT_WINDOWS) out[w] = null;
   const now = Date.now();
-  const cutoff = (w: RecentWindow) => new Date(now - WINDOW_MS[w]);
+  const cutoff = (w: RecentWindow) => windowCutoff(w, now);
   // A bare `Date` in a raw `sql` template reaches postgres.js as a parameter it
   // has no column type to serialise against, and it throws rather than binding
   // (the query builder this replaced inferred the type from the column). The
@@ -154,15 +150,8 @@ async function windowBaselines(
   const at = (w: RecentWindow) =>
     sql`${cutoff(w).toISOString()}::timestamptz`;
   // An account whose last battle is older than the window fought nothing in
-  // it, whatever the snapshots say. The diff alone cannot know that: a vehicle
-  // row stamped after the account's last player snapshot (a later fetch that
-  // found the same battles) becomes the baseline only once it is older than the
-  // cutoff, so for a while the battles before it read as inside the window, and
-  // the hourly refresh, which is triggered by player snapshots, never comes
-  // back to correct it.
-  const open = RECENT_WINDOWS.filter(
-    (w) => !lastBattleAt || lastBattleAt >= cutoff(w),
-  );
+  // it, whatever the snapshots say (see `openWindows`).
+  const open = openWindows(lastBattleAt, now);
   for (const w of open) out[w] = new Map();
   if (open.length === 0) return out;
 
