@@ -1,6 +1,6 @@
 "use client";
 
-import { isPlainClick } from "@/lib/link-menu";
+import { isPlainClick } from "@/lib/plain-click";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {

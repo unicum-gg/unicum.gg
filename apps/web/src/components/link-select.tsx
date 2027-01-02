@@ -1,59 +1,52 @@
 "use client";
 
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
-import {
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactNode,
-  useRef,
-  useState,
-} from "react";
+import type { ReactNode } from "react";
 import Link from "@/components/link";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { SELECT_ITEM_CLASS, SELECT_TRIGGER_CLASS } from "@/components/ui/select";
-import { isPlainClick, nextMenuIndex } from "@/lib/link-menu";
-import { cn } from "@/lib/utils";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useRouter } from "@/hooks/use-router";
 
 export type LinkSelectOption = {
   value: string;
   /** The page this choice is, unprefixed like every `ROUTES.*` path. */
   href: string;
   label: ReactNode;
-  /** Another language's copy of the page, passed through to `Link`. */
-  locale?: string;
   /** Listed but not offered: drawn greyed out, and never as a link. */
   disabled?: boolean;
 };
 
-/** Marks the menu's items, so the keyboard handler can find them. */
-const ITEM_ATTRIBUTE = "data-link-select-item";
-
 /**
- * A select whose choices are pages: it looks and reads like the site's other
- * selects, and every choice is a real `<a href>` in the server's HTML.
+ * The site's select, for a choice that is a page: it IS the shadcn select,
+ * behaviour and all, and every choice is also a real `<a href>` in the
+ * server's HTML.
  *
- * **That is the whole reason it exists.** A Radix select mounts its options in
- * a portal when it opens and not before, so a select that navigates publishes
- * nothing a crawler can follow: measured on 2027-01-02 against production with
- * Googlebot's user agent, the six boards carrying the language picker linked
- * to none of their `/lang/<code>` views, and neither `/players` nor the home
- * page linked to a single `/na`, `/asia` or `/cn` page. Those pages were in
- * the sitemap and nowhere in the site's own links, which is what an orphan is.
+ * **The links are the whole reason it exists.** A Radix select mounts its
+ * options in a portal when it opens and not before, so a select that navigates
+ * publishes nothing a crawler can follow: measured on 2027-01-02 against
+ * production with Googlebot's user agent, the boards carrying the language
+ * picker linked to none of their `/lang/<code>` views, and neither `/players`
+ * nor the home page linked to a single `/na`, `/asia` or `/cn` page. Those
+ * pages were in the sitemap and nowhere in the site's own links, which is what
+ * an orphan is.
  *
- * So the open menu is a popover of links, and while it is closed the same links
- * sit in the page under `hidden`, the way a collapsed navigation menu keeps its
- * entries: out of sight and out of the accessibility tree, present in the
- * markup. The copy is dropped while the menu is open, so a reader never meets
- * two of each.
+ * So the control is left exactly as it was and the links sit beside it under
+ * `hidden`, the way a collapsed navigation menu keeps its entries: out of sight
+ * and out of the accessibility tree, present in the markup. A first version
+ * drew the open menu as a popover of links instead, and it did not behave like
+ * the select beside it (no highlight following the pointer, no typeahead, not
+ * opened over the trigger), which every reader noticed and no crawler needed.
  *
- * `onSelect` is for a choice that has to do more than follow its link (write a
- * cookie, carry the query string the server could not see). It replaces the
- * navigation on a plain click only: a middle click or a modifier still opens
- * the href in a new tab, as a link should.
+ * Picking a choice navigates to its href, unless `onSelect` is given, for a
+ * choice that has to do more than that (write a cookie, carry the query string
+ * the server could not see). With `onSelect`, re-picking the current choice
+ * calls it too: Radix only reports a change, and the region selector needs the
+ * re-pick on a region-less path, where the value shown comes from a cookie the
+ * URL does not name.
  */
 export function LinkSelect({
   value,
@@ -63,7 +56,6 @@ export function LinkSelect({
   ariaLabel,
   className,
   contentClassName,
-  scroll,
 }: {
   value: string | null;
   options: readonly LinkSelectOption[];
@@ -73,120 +65,52 @@ export function LinkSelect({
   ariaLabel?: string;
   className?: string;
   contentClassName?: string;
-  /** Passed through to every link, for a choice that is the same page. */
-  scroll?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
-  const listRef = useRef<HTMLDivElement>(null);
-  const current = options.find((option) => option.value === value);
+  const router = useRouter();
 
-  function choose(event: MouseEvent<HTMLAnchorElement>, option: LinkSelectOption) {
-    if (!isPlainClick(event)) return;
-    setOpen(false);
-    if (!onSelect) return;
-    event.preventDefault();
-    onSelect(option.value);
-  }
-
-  function items(interactive: boolean) {
-    return options.map((option) => {
-      const selected = option.value === value;
-      const body = (
-        <>
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
-            {selected ? <CheckIcon className="pointer-events-none" /> : null}
-          </span>
-          <span>{option.label}</span>
-        </>
-      );
-      if (option.disabled) {
-        return (
-          <span
-            key={option.value}
-            aria-disabled
-            data-disabled=""
-            className={SELECT_ITEM_CLASS}
-          >
-            {body}
-          </span>
-        );
-      }
-      return (
-        <Link
-          key={option.value}
-          href={option.href}
-          locale={option.locale}
-          scroll={scroll}
-          // A menu of thirty-odd pages nobody is about to open all of: fetch
-          // the one a reader reaches for. See `prefetch` in `@/components/link`.
-          prefetch="intent"
-          aria-current={selected ? "page" : undefined}
-          tabIndex={interactive ? undefined : -1}
-          {...(interactive ? { [ITEM_ATTRIBUTE]: "" } : {})}
-          onClick={(event) => choose(event, option)}
-          className={SELECT_ITEM_CLASS}
-        >
-          {body}
-        </Link>
-      );
-    });
-  }
-
-  function focusable(): HTMLElement[] {
-    return Array.from(
-      listRef.current?.querySelectorAll<HTMLElement>(`[${ITEM_ATTRIBUTE}]`) ?? [],
-    );
-  }
-
-  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    // Disabled items are spans without the attribute, so every item found here
-    // is enabled and the flags are all true.
-    const links = focusable();
-    const at = links.indexOf(document.activeElement as HTMLElement);
-    const next = nextMenuIndex(
-      links.map(() => true),
-      at,
-      event.key,
-    );
-    if (next < 0) return;
-    event.preventDefault();
-    links[next]?.focus();
+  function select(next: string) {
+    if (onSelect) {
+      onSelect(next);
+      return;
+    }
+    const option = options.find((o) => o.value === next);
+    if (option) router.push(option.href);
   }
 
   return (
     <>
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <button
-            type="button"
-            data-size="sm"
-            aria-label={ariaLabel}
-            className={cn(SELECT_TRIGGER_CLASS, className)}
-          >
-            <span data-slot="select-value">{display ?? current?.label}</span>
-            <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
-          </button>
-        </PopoverTrigger>
-        <PopoverContent
-          align="start"
-          onOpenAutoFocus={(event) => {
-            // Onto the current choice, as a native select opens on it, rather
-            // than onto the popover's own frame.
-            event.preventDefault();
-            const links = focusable();
-            (links.find((link) => link.getAttribute("aria-current")) ?? links[0])?.focus();
-          }}
-          className={cn(
-            "max-h-(--radix-popover-content-available-height) w-auto min-w-(--radix-popover-trigger-width) overflow-y-auto rounded-lg border-0 bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 dark:ring-foreground/20",
-            contentClassName,
-          )}
-        >
-          <div ref={listRef} onKeyDown={onKeyDown} className="flex flex-col">
-            {items(true)}
-          </div>
-        </PopoverContent>
-      </Popover>
-      {open ? null : <div hidden>{items(false)}</div>}
+      <Select value={value ?? undefined} onValueChange={select}>
+        <SelectTrigger size="sm" aria-label={ariaLabel} className={className}>
+          {display === undefined ? <SelectValue /> : <SelectValue>{display}</SelectValue>}
+        </SelectTrigger>
+        <SelectContent className={contentClassName}>
+          {options.map((option) => (
+            <SelectItem
+              key={option.value}
+              value={option.value}
+              disabled={option.disabled}
+              onClick={
+                onSelect && option.value === value
+                  ? () => onSelect(option.value)
+                  : undefined
+              }
+            >
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <div hidden>
+        {options.map((option) =>
+          option.disabled ? null : (
+            // `prefetch={false}`: nothing a reader can see or reach, so there
+            // is nothing to prefetch for.
+            <Link key={option.value} href={option.href} prefetch={false} tabIndex={-1}>
+              {option.label}
+            </Link>
+          ),
+        )}
+      </div>
     </>
   );
 }

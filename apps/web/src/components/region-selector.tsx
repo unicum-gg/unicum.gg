@@ -171,13 +171,13 @@ export function RegionSelector() {
     router.push(targetForRegion(pathname, search, next));
   }
 
-  // Each region is a link to where a switch would land, so every realm is
+  // Each region is also a link to where a switch would land, so every realm is
   // reachable from every page's own markup: the navbar is the only place the
-  // site links `/na`, `/asia` and `/cn` at all. The href carries no query
-  // string, which the server cannot see; a plain click goes through
-  // `selectRegion`, which writes the cookie and keeps the query. Re-picking the
-  // current region navigates too, which is what a region-less path like `/`
-  // needs when the cookie shows a realm the URL does not name.
+  // site links `/na`, `/asia` and `/cn` at all. The links carry no query
+  // string, which the server cannot see; a pick goes through `selectRegion`,
+  // which writes the cookie and keeps the query. Re-picking the current region
+  // navigates too, which is what a region-less path like `/` needs when the
+  // cookie shows a realm the URL does not name.
   return (
     <LinkSelect
       value={region}
