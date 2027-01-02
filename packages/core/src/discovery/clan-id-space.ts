@@ -3,6 +3,7 @@ import { clanRefreshQueueByRegion, clansByRegion } from "@unicum.gg/shared";
 import { wg } from "@unicum.gg/core/wargaming/client";
 import type { Region } from "@unicum.gg/wargaming";
 import { refreshClansByIdsBatch } from "@unicum.gg/core/clans/repository";
+import { idSpaceAnchors } from "./id-space-anchors";
 
 /** WG's own ceiling on a `clans/info` request, so one batch is one request. */
 const BATCH = 100;
@@ -205,9 +206,15 @@ export async function enumerateClanIdSpace(
   // With no clan known at all there is no realm-shaped place to start, and
   // guessing one would walk an empty space until the stop rule fired. Seed
   // first: one page of `clans/list` is enough to anchor this.
-  const anchorLo = known.size > 0 ? Math.min(...known) : undefined;
-  const anchorHi = known.size > 0 ? Math.max(...known) : undefined;
-  const from = options.from ?? anchorLo;
+  //
+  // Walked rather than spread (`idSpaceAnchors`), which is not a style choice:
+  // `Math.min(...known)` put one argument on the stack per id and died with a
+  // RangeError above about 125,000 of them, so this threw on Europe's 176,271
+  // before the first request and on no other realm. The walk had never run
+  // there at all, which this project had recorded as a decision.
+  const anchors = idSpaceAnchors(known);
+  const anchorHi = anchors?.hi;
+  const from = options.from ?? anchors?.lo;
   if (from === undefined || anchorHi === undefined) {
     throw new Error(
       `[clan-id-space-${region}] no clan known on this realm, so the id space ` +

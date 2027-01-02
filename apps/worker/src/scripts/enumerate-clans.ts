@@ -19,24 +19,45 @@
 // a reading: nothing in those crons walks the id space, so they can only find a
 // clan some roster or page view mentions. Measured 2026-12-13 as the share of
 // each realm's id space we hold, per 10,000-wide window, median: China 9,999 of
-// 10,000 against Europe 5,011, Asia 4,454 and North America 2,759. China is the
-// enumerated one precisely because this script has only ever run there.
+// 10,000 against Europe 5,011, Asia 4,454 and North America 2,759.
 //
-// What the unheld ids ARE was then settled by asking WG about 4,700 of them
-// across 47 windows, rather than assumed. Two answers, both real: Europe's ids
-// 500,080,000 to 500,129,999 and North America's 1,000,030,000 to 1,000,039,999
-// answered 0 of 100, so fifty thousand and ten thousand ids were never issued
-// and are not clans at all; everywhere else 96 to 100% of them answered. That is
-// about 116,426 clans missing on Europe, 19,563 on North America and 7,252 on
-// Asia. On China the seed had found 31,041 ids of roughly 40,800.
+// But an unheld id that ANSWERS is not a clan, and reading the two as the same
+// thing is what made this script's own numbers wrong for three weeks. The first
+// reading asked WG about 4,700 unheld ids across 47 windows, found that 96 to
+// 100% of them answered outside two never-issued blocks (Europe's 500,080,000
+// to 500,129,999 and North America's 1,000,030,000 to 1,000,039,999, 0 of 100
+// each), and published "about 116,426 clans missing on Europe, 19,563 on North
+// America and 7,252 on Asia". The first full run of all four realms, 2027-01-02,
+// says otherwise on two of them:
 //
-// Most of them are small, which is what the seed's ordering guarantees: it walks
-// by descending member count, so what it drops is the tail by construction. Of
-// 874 sampled, 73% are alive with a MEDIAN of one member, and only 6 hold 10 to
-// 29 and 2 hold 30 or more. They are enumerated anyway, and `CLAN_CADENCE_MS` is
+//   na     34,383 asked   6,572 answered      29 named   (0.4%)
+//   asia    5,893 asked   2,614 answered      16 named   (0.6%)
+//   cn        918 asked     318 answered     294 named   (92%)
+//   eu      sampled: 400 unheld ids over four windows, 237 living (59%)
+//
+// What North America and Asia hold in their gaps are TOMBSTONES: the realm
+// confirms the id was issued and answers `is_clan_disbanded: true` with an empty
+// tag, name and leader and zero members, so there is no identity to write and
+// nothing a reader could search for. Forty-five living clans between the two
+// realms, against the 26,815 the earlier reading projected. Europe's gap is the
+// real one and the 116,426 stands: 59% of its unheld ids are living clans,
+// rising to 85% in the ranges issued most recently.
+//
+// Those found on Europe are nearly all small, which is what the seed's ordering
+// guarantees: it walks by descending member count, so what it drops is the tail
+// by construction. Of 874 sampled THERE, 73% are alive with a MEDIAN of one
+// member, and only 6 hold 10 to 29 and 2 hold 30 or more; that figure was read
+// on Europe and does not describe the other realms, which is the generalisation
+// the line above corrects. They are enumerated anyway, and `CLAN_CADENCE_MS` is
 // what makes that affordable: a clan's first full read is scheduled off the
 // member count this walk already learns, so a one-man clan waits a fortnight for
 // a portal second a thirty-man clan gets within the day.
+//
+// Europe is also the realm this script could not run on at all until 2027-01-02,
+// and nothing said so: `Math.min(...known)` spread every known id onto the stack
+// and threw a RangeError above about 125,000 of them, so the walk died before
+// its first request on the one realm with something to find. See
+// `discovery/id-space-anchors`. "It has only ever run on China" was a crash.
 //
 // Run it after `seed-clans` rather than instead of it: the seed walks by member
 // count, so the clans a reader is likeliest to look up land first, and it is
