@@ -1,0 +1,6 @@
+{
+  "title": "Udalosti World of Tanks za {month}",
+  "intro": "Každá oficiálna udalosť hry {label}, turnaj, prenos naživo, výpredaj, sezóna Bitky Prepustnice a aktualizácia za {month}, s vlastným textom od Wargamingu pri každej z nich, načítaná z ich kalendárov a uchovaná po ich stiahnutí.",
+  "intro-empty": "Wargaming pre {label} za {month} nezverejnil žiadny kalendár, takže nie je čo zobraziť.",
+  "back": "Celotný koledar"
+}

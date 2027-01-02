@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks-evenemang i {month}",
+  "intro": "Varje officiellt {label}-evenemang, turnering, livestream, rea, Stridspass-säsong och uppdatering i {month}, med Wargamings egen text för varje evenemang, läst från dess kalendrar och bevarad när de tagits ner.",
+  "intro-empty": "Wargaming publicerade ingen kalender för {label} i {month}, så det finns inget att visa för den.",
+  "back": "Full kalender"
+}

@@ -2,5 +2,9 @@
   "title": "World of Tanks-evenemangskalender ({region})",
   "description": "Alla officiella World of Tanks-evenemang i {region}, reor, Stridspassäsonger och uppdateringar, med vad som pågår nu, vad som kommer och vad som redan har körts, bevarat efter att Wargaming tar bort det.",
   "og-title": "Evenemangskalender",
-  "og-subtitle": "Officiella evenemang i {region}"
+  "og-subtitle": "Officiella evenemang i {region}",
+  "month-title": "World of Tanks-evenemang i {month} ({region})",
+  "month-description": "Alla officiella World of Tanks-evenemang i {region} under {month}, från {highlights} till varje rea, Stridspass-säsong och uppdatering, med Wargamings egen text för varje evenemang.",
+  "month-description-empty": "Den officiella World of Tanks-kalendern för {region} för {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

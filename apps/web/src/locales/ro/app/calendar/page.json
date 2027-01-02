@@ -2,5 +2,9 @@
   "title": "Calendarul evenimentelor World of Tanks ({region})",
   "description": "Fiecare eveniment oficial World of Tanks din {region}, ofertă, sezon Bătălie Pass și actualizare, cu ce este disponibil acum, ce urmează și ce s-a încheiat deja, păstrat după ce Wargaming îl elimină.",
   "og-title": "Calendarul evenimentelor",
-  "og-subtitle": "Evenimente oficiale din {region}"
+  "og-subtitle": "Evenimente oficiale din {region}",
+  "month-title": "Evenimente World of Tanks în {month} ({region})",
+  "month-description": "Toate evenimentele oficiale World of Tanks din regiunea {region} din {month}, de la {highlights} până la fiecare ofertă, sezon Battle Pass și actualizare, cu textul propriu al Wargaming pentru fiecare.",
+  "month-description-empty": "Calendarul oficial World of Tanks pentru regiunea {region} din {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

@@ -2,5 +2,9 @@
   "title": "World of Tanks notikumu kalendārs ({region})",
   "description": "Visi oficiālie World of Tanks {region} notikumi, izpārdošanas, Kaujas pases sezonas un atjauninājumi, ar informāciju par to, kas notiek tagad, kas gaidāms un kas jau ir noticis, saglabāti arī pēc tam, kad Wargaming tos noņem.",
   "og-title": "Notikumu kalendārs",
-  "og-subtitle": "{region} oficiālie notikumi"
+  "og-subtitle": "{region} oficiālie notikumi",
+  "month-title": "World of Tanks notikumi {month} ({region})",
+  "month-description": "Katrs oficiālais World of Tanks {region} notikums {month}, sākot no {highlights} līdz katrai izpārdošanai, Kaujas pases sezonai un atjauninājumam, ar Wargaming paša tekstu par katru.",
+  "month-description-empty": "Oficiālais World of Tanks {region} kalendārs {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

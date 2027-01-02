@@ -2,5 +2,9 @@
   "title": "World of Tanks-kalender voor {region}",
   "description": "Elk officieel World of Tanks-evenement in {region}, elke aanbieding, elk Gevechtspasseizoen en elke update, met wat er nu actief is, wat eraan komt en wat al is afgelopen, behouden nadat Wargaming het verwijdert.",
   "og-title": "Evenementenkalender",
-  "og-subtitle": "Officiële evenementen in {region}"
+  "og-subtitle": "Officiële evenementen in {region}",
+  "month-title": "World of Tanks-evenementen in {month} ({region})",
+  "month-description": "Alle officiële World of Tanks-evenementen in {region} van {month}, van {highlights} tot elke aanbieding, elk seizoen van de Gevechtspas en elke update, met Wargamings eigen tekst voor elk.",
+  "month-description-empty": "De officiële World of Tanks-kalender voor {region} van {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

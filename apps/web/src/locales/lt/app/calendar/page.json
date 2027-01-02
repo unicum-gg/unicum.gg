@@ -2,5 +2,9 @@
   "title": "World of Tanks įvykių kalendorius ({region})",
   "description": "Kiekvienas oficialus World of Tanks {region} įvykis, išpardavimas, Mūšio leidimo sezonas ir atnaujinimas, kas vyksta dabar, kas artėja ir kas jau įvyko, išlaikyta po to, kai Wargaming tai pašalina.",
   "og-title": "Renginių kalendorius",
-  "og-subtitle": "Oficialūs {region} įvykiai"
+  "og-subtitle": "Oficialūs {region} įvykiai",
+  "month-title": "World of Tanks įvykiai {month} mėnesį ({region})",
+  "month-description": "Kiekvienas oficialus World of Tanks įvykis regione {region} {month} mėnesį, nuo {highlights} iki kiekvieno išpardavimo, Mūšio leidimo sezono ir atnaujinimo, su kiekvienam skirtu Wargaming tekstu.",
+  "month-description-empty": "Oficialus World of Tanks kalendorius regione {region}, skirtas {month} mėnesiui.",
+  "month-og-subtitle": "{region} · {month}"
 }

@@ -1,0 +1,6 @@
+{
+  "title": "Evenimente World of Tanks în {month}",
+  "intro": "Fiecare eveniment oficial din categoria {label}, turneu, transmisiune live, ofertă, sezon Battle Pass și actualizare din {month}, cu textul propriu al Wargaming pentru fiecare, citit din calendarele sale și păstrat după ce sunt retrase.",
+  "intro-empty": "Wargaming nu a publicat niciun calendar pentru {label} în {month}, așa că nu este nimic de afișat.",
+  "back": "Calendar complet"
+}

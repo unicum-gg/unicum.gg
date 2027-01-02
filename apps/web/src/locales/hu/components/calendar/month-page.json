@@ -1,0 +1,6 @@
+{
+  "title": "A World of Tanks eseményei {month} hónapban",
+  "intro": "Minden hivatalos esemény, verseny, élő közvetítés, akció, Csata Bérlet-szezon és frissítés, amely {label} naptárában szerepel {month} hónapban, mindegyikhez a Wargaming saját szövegével, a naptáraiból kiolvasva és megtartva, miután az eltávolítást elszenvedték.",
+  "intro-empty": "A Wargaming nem tett közzé naptárt {label} számára {month} hónapjára, ezért nincs mit mutatni róla.",
+  "back": "Teljes naptár"
+}

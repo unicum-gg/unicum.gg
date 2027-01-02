@@ -2,5 +2,9 @@
   "title": "Kalendář událostí World of Tanks ({region})",
   "description": "Každá oficiální událost World of Tanks pro {region}, nabídka, sezóna Battle Pass a aktualizace, s přehledem toho, co právě probíhá, co se chystá a co již proběhlo, zachováno i poté, co to Wargaming stáhne.",
   "og-title": "Kalendář událostí",
-  "og-subtitle": "Oficiální události pro {region}"
+  "og-subtitle": "Oficiální události pro {region}",
+  "month-title": "Události World of Tanks v {month} ({region})",
+  "month-description": "Každá oficiální událost World of Tanks v regionu {region} v {month}, od {highlights} po každý výprodej, sezónu Battle Pass a aktualizaci, s vlastním textem od Wargaming ke každé z nich.",
+  "month-description-empty": "Oficiální kalendář World of Tanks pro region {region} na {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

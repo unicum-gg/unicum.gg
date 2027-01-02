@@ -1,0 +1,6 @@
+{
+  "title": "Wydarzenia World of Tanks w {month}",
+  "intro": "Wszystkie oficjalne wydarzenia {label}, turnieje, transmisje na żywo, wyprzedaże, sezony Przepustki bitewnej i aktualizacje z {month}, każde z własnym tekstem Wargamingu, odczytane z kalendarzy Wargamingu i zachowane po ich usunięciu.",
+  "intro-empty": "Wargaming nie opublikowało kalendarza dla {label} na {month}, więc nie ma czego pokazać.",
+  "back": "Pełny kalendarz"
+}

@@ -2,5 +2,9 @@
   "title": "Ημερολόγιο εκδηλώσεων του World of Tanks ({region})",
   "description": "Κάθε επίσημη εκδήλωση του World of Tanks στην περιοχή {region}, προσφορά, σεζόν Πάσο Μάχης και ενημέρωση, με όσα συμβαίνουν τώρα, όσα έρχονται και όσα έχουν ήδη ολοκληρωθεί, διατηρημένα αφού η Wargaming τα αφαιρέσει.",
   "og-title": "Ημερολόγιο εκδηλώσεων",
-  "og-subtitle": "Επίσημες εκδηλώσεις της περιοχής {region}"
+  "og-subtitle": "Επίσημες εκδηλώσεις της περιοχής {region}",
+  "month-title": "Εκδηλώσεις του World of Tanks για τον {month} ({region})",
+  "month-description": "Κάθε επίσημη εκδήλωση του World of Tanks για την περιοχή {region} του {month}, από τις {highlights} έως κάθε προσφορά, σεζόν Πάσο Μάχης και ενημέρωση, με το κείμενο της Wargaming για καθεμία.",
+  "month-description-empty": "Το επίσημο ημερολόγιο του World of Tanks για την περιοχή {region} για τον {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

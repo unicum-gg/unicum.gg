@@ -2,5 +2,9 @@
   "title": "World of Tanks eseménynaptár ({region})",
   "description": "A World of Tanks {region} minden hivatalos eseménye, akciója, Csata Bérlet-szezonja és frissítése, beleértve azt is, mi zajlik most, mi közeleg, és mi zajlott már le, megtartva azt követően is, hogy Wargaming eltávolítja.",
   "og-title": "Eseménynaptár",
-  "og-subtitle": "{region} hivatalos eseményei"
+  "og-subtitle": "{region} hivatalos eseményei",
+  "month-title": "A World of Tanks eseményei {month} hónapban ({region} régióban)",
+  "month-description": "A World of Tanks {region} régiójának minden hivatalos eseménye {month} hónapban, beleértve a következőket: {highlights}, valamint minden akció, Csata Bérlet-szezon és frissítés, mindegyikhez a Wargaming saját szövegével.",
+  "month-description-empty": "A World of Tanks hivatalos {region} régiós naptára {month} hónapra.",
+  "month-og-subtitle": "{region} · {month}"
 }

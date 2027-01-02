@@ -1,0 +1,6 @@
+{
+  "title": "Các sự kiện World of Tanks trong tháng {month}",
+  "intro": "Mọi sự kiện chính thức của {label}, giải đấu, phát trực tiếp, khuyến mãi, mùa Battle Pass và cập nhật trong tháng {month}, cùng văn bản của Wargaming cho từng mục, được đọc từ các lịch của họ và đã giữ lại sau khi bị gỡ xuống.",
+  "intro-empty": "Wargaming không đăng lịch nào cho {label} trong tháng {month}, vì vậy không có gì để hiển thị.",
+  "back": "Lịch đầy đủ"
+}

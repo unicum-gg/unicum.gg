@@ -2,5 +2,9 @@
   "title": "Calendário de eventos do World of Tanks ({region})",
   "description": "Todos os eventos oficiais do World of Tanks em {region}, promoções, temporadas do Passe de Batalha e atualizações, com o que está a acontecer agora, o que vem a seguir e o que já terminou, mantido depois de a Wargaming o retirar.",
   "og-title": "Calendário de eventos",
-  "og-subtitle": "Eventos oficiais de {region}"
+  "og-subtitle": "Eventos oficiais de {region}",
+  "month-title": "Eventos do World of Tanks em {month} ({region})",
+  "month-description": "Todos os eventos oficiais do World of Tanks de {region} em {month}, desde {highlights} até cada oferta, temporada do Passe de Batalha e atualização, com o próprio texto da Wargaming para cada um.",
+  "month-description-empty": "O calendário oficial do World of Tanks de {region} para {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

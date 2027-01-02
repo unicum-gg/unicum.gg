@@ -2,5 +2,9 @@
   "title": "World of Tanks 이벤트 캘린더 ({region})",
   "description": "모든 공식 World of Tanks {region} 이벤트, 할인, 전투 패스 시즌 및 업데이트를 확인하세요. 현재 진행 중인 항목과 예정된 항목, 이미 종료된 항목을 워게이밍이 삭제한 후에도 유지합니다.",
   "og-title": "이벤트 캘린더",
-  "og-subtitle": "{region} 공식 이벤트"
+  "og-subtitle": "{region} 공식 이벤트",
+  "month-title": "World of Tanks {region} 지역의 {month} 이벤트",
+  "month-description": "{month}의 모든 공식 World of Tanks {region} 지역 이벤트를 {highlights}부터 모든 할인, 전투 패스 시즌 및 업데이트까지 확인할 수 있으며, 각 항목에는 워게이밍의 자체 텍스트가 포함되어 있습니다.",
+  "month-description-empty": "{month}의 공식 World of Tanks {region} 지역 캘린더입니다.",
+  "month-og-subtitle": "{region} · {month}"
 }

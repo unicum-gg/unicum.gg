@@ -2,5 +2,9 @@
   "title": "World of Tanks-begivenhedskalender ({region})",
   "description": "Alle officielle begivenheder i World of Tanks i {region}, udsalg, Kamp Pas-sæsoner og opdateringer, med hvad der foregår nu, hvad der kommer, og hvad der allerede er kørt, beholdt efter Wargaming fjerner det.",
   "og-title": "Begivenhedskalender",
-  "og-subtitle": "Officielle begivenheder i {region}"
+  "og-subtitle": "Officielle begivenheder i {region}",
+  "month-title": "World of Tanks-begivenheder i {month} ({region})",
+  "month-description": "Alle officielle World of Tanks {region}-begivenheder i {month}, fra {highlights} til hvert tilbud, hver Kamp Pas-sæson og hver opdatering, med Wargamings egen tekst til hver.",
+  "month-description-empty": "Den officielle World of Tanks {region}-kalender for {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

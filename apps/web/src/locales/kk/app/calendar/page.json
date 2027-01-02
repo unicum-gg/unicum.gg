@@ -2,5 +2,9 @@
   "title": "World of Tanks {region} аймағындағы оқиғалар күнтізбесі",
   "description": "World of Tanks ойынындағы {region} аймағының әрбір ресми оқиғасы, сатылымы, Шайқас билеті маусымы және жаңартуы. Мұнда қазір болып жатқан, алда болатын және әлдеқашан өткен оқиғалар да Wargaming оларды алып тастағаннан кейін сақталған.",
   "og-title": "Оқиғалар күнтізбесі",
-  "og-subtitle": "{region} аймағындағы ресми оқиғалар"
+  "og-subtitle": "{region} аймағындағы ресми оқиғалар",
+  "month-title": "{region} аймағындағы {month} айының World of Tanks оқиғалары",
+  "month-description": "{month} айында {region} аймағында өтетін World of Tanks-тың әрбір ресми оқиғасы, оның ішінде {highlights}, әрбір сатылым, Шайқас Билетінің маусымы мен жаңарту, әрқайсысына Wargaming жазған мәтінмен.",
+  "month-description-empty": "{month} айына арналған World of Tanks-тың {region} аймағындағы ресми күнтізбесі.",
+  "month-og-subtitle": "{region} · {month}"
 }

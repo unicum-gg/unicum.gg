@@ -1,0 +1,6 @@
+{
+  "title": "Eventos de World of Tanks en {month}",
+  "intro": "Todos los eventos oficiales de {label}, torneos, directos, ventas, temporadas del Pase de Batalla y actualizaciones de {month}, con el texto propio de Wargaming para cada uno, leídos de sus calendarios y conservados una vez retirados.",
+  "intro-empty": "Wargaming no publicó ningún calendario para {label} en {month}, así que no hay nada que mostrar.",
+  "back": "Calendario completo"
+}

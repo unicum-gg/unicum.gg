@@ -2,5 +2,9 @@
   "title": "Koledar dogodkov World of Tanks ({region})",
   "description": "Vsaka uradna udalosť World of Tanks za {region}, razprodaja, sezóna Bitke Prepustnice in aktualizacija, z informacijami o tem, kaj je na voljo zdaj, kaj prihaja in kaj se je že končalo, ohranil pa se je tudi po tem, ko jo Wargaming odstrani.",
   "og-title": "Koledar dogodkov",
-  "og-subtitle": "Uradne dogodki za {region}"
+  "og-subtitle": "Uradne dogodki za {region}",
+  "month-title": "Udalosti World of Tanks za {month} ({region})",
+  "month-description": "Každá oficiálna udalosť World of Tanks v regióne {region} za {month}, od {highlights} po každý výpredaj, sezónu Bitky Prepustnice a aktualizáciu, s vlastným textom od Wargamingu pri každej z nich.",
+  "month-description-empty": "Oficiálny kalendár World of Tanks pre región {region} za {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

@@ -2,5 +2,9 @@
   "title": "World of Tanks {region} etkinlik takvimi",
   "description": "Her resmi World of Tanks {region} etkinliği, indirimi, Savaş Bileti sezonu ve güncellemesi, şu anda neler olduğunu, sırada nelerin bulunduğunu ve daha önce nelerin gerçekleştiğini gösterir, Wargaming kaldırdıktan sonra da korunur.",
   "og-title": "Etkinlik takvimi",
-  "og-subtitle": "{region} resmi etkinlikleri"
+  "og-subtitle": "{region} resmi etkinlikleri",
+  "month-title": "World of Tanks {month} ayındaki etkinlikleri ({region} bölgesi)",
+  "month-description": "{region} bölgesinin {month} ayındaki her resmi World of Tanks etkinliği, {highlights} dahil tüm indirimler, Savaş Bileti sezonları ve güncellemeler, her biri için Wargaming’in kendi metniyle.",
+  "month-description-empty": "{region} bölgesinin {month} ayı için resmi World of Tanks takvimi.",
+  "month-og-subtitle": "{region} · {month}"
 }

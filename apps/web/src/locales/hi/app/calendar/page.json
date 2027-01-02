@@ -2,5 +2,9 @@
   "title": "World of Tanks इवेंट कैलेंडर ({region})",
   "description": "हर आधिकारिक World of Tanks {region} इवेंट, सेल, बैटल पास सीज़न और अपडेट, जिसमें वर्तमान में क्या चल रहा है, क्या आने वाला है और क्या पहले से हो चुका है, सब शामिल है, Wargaming द्वारा हटाए जाने के बाद भी इसे रखा गया है।",
   "og-title": "इवेंट कैलेंडर",
-  "og-subtitle": "{region} के आधिकारिक इवेंट्स"
+  "og-subtitle": "{region} के आधिकारिक इवेंट्स",
+  "month-title": "{month} में World of Tanks के इवेंट्स ({region})",
+  "month-description": "{month} के हर आधिकारिक World of Tanks के {region} इवेंट की जानकारी, {highlights} से लेकर हर बिक्री, बैटल पास सीज़न और अपडेट तक, हर एक के लिए Wargaming का अपना टेक्स्ट।",
+  "month-description-empty": "{month} के लिए World of Tanks का आधिकारिक {region} क्षेत्र कैलेंडर।",
+  "month-og-subtitle": "{region} · {month}"
 }

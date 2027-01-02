@@ -2,5 +2,9 @@
   "title": "Календарь событий World of Tanks для региона {region}",
   "description": "Все официальные события World of Tanks для региона {region}, распродажи, сезоны Боевого пропуска и обновления, включая текущие, предстоящие и уже завершённые, сохранённые после того, как Общий убирает их.",
   "og-title": "Календарь событий",
-  "og-subtitle": "Официальные события для региона {region}"
+  "og-subtitle": "Официальные события для региона {region}",
+  "month-title": "События World of Tanks за {month} ({region})",
+  "month-description": "Все официальные события World of Tanks для региона {region} за {month}, от {highlights} до каждой акции, сезона Боевого пропуска и обновления, с собственным текстом Общего для каждого события.",
+  "month-description-empty": "Официальный календарь World of Tanks для региона {region} за {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

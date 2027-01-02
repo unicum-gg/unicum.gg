@@ -2,5 +2,9 @@
   "title": "World of Tanks 活动日历（{region}）",
   "description": "每项官方 World of Tanks {region} 活动、特卖、战斗通行证赛季和更新，包括当前内容、即将开始的内容以及已经结束的内容，即使默认将其撤下后也会保留。",
   "og-title": "活动日历",
-  "og-subtitle": "{region} 官方活动"
+  "og-subtitle": "{region} 官方活动",
+  "month-title": "{region}的 World of Tanks {month}活动",
+  "month-description": "{month}期间{region}的每项官方 World of Tanks 活动，从{highlights}到每项促销、战斗通行证赛季和更新，并附有默认的文本。",
+  "month-description-empty": "{month}期间{region}的官方 World of Tanks 日历。",
+  "month-og-subtitle": "{region} · {month}"
 }

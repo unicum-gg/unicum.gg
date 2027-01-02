@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks {month}活动",
+  "intro": "{month}期间每项官方{label}活动、锦标赛、直播、促销、战斗通行证赛季和更新，并附有默认的文本，这些内容从其日历中阅读，并在下架后保留。",
+  "intro-empty": "默认未在{month}发布{label}的日历，因此无内容可显示。",
+  "back": "完整日历"
+}

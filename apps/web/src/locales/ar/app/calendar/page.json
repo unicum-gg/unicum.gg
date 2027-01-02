@@ -2,5 +2,9 @@
   "title": "تقويم الفعاليات في World of Tanks ({region})",
   "description": "كل حدث رسمي في World of Tanks لمنطقة {region}، وكل تخفيضات وموسم من بطاقة المعركة وتحديث، مع ما هو متاح الآن وما سيأتي وما جرى بالفعل، ويظل محفوظًا بعد إزالة Wargaming له.",
   "og-title": "تقويم الفعاليات",
-  "og-subtitle": "الأحداث الرسمية لمنطقة {region}"
+  "og-subtitle": "الأحداث الرسمية لمنطقة {region}",
+  "month-title": "أحداث World of Tanks في {month} ({region})",
+  "month-description": "كل حدث رسمي لـ World of Tanks في {region} خلال {month}، بدءًا من {highlights} وحتى كل تخفيض وموسم بطاقة المعركة وتحديث، مع نص Wargaming الخاص بكل منها.",
+  "month-description-empty": "التقويم الرسمي لـ World of Tanks في {region} لشهر {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

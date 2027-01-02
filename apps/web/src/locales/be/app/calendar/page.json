@@ -2,5 +2,9 @@
   "title": "Каляндар падзей World of Tanks ({region})",
   "description": "Усе афіцыйныя падзеі World of Tanks у рэгіёне {region}, распродажы, сезоны баявога пропуску і абнаўленні, з інфармацыяй пра тое, што адбываецца цяпер, што будзе наперадзе і што ўжо завершана, захаваныя пасля таго, як Wargaming прыбірае іх.",
   "og-title": "Каляндар падзей",
-  "og-subtitle": "Афіцыйныя падзеі рэгіёна {region}"
+  "og-subtitle": "Афіцыйныя падзеі рэгіёна {region}",
+  "month-title": "Падзеі World of Tanks у {month} ({region})",
+  "month-description": "Кожная афіцыйная падзея World of Tanks у {region} за {month}, ад {highlights} да кожнага распродажу, сезона Баявога пропуску і абнаўлення, з уласным тэкстам Wargaming для кожнай з іх.",
+  "month-description-empty": "Афіцыйны каляндар World of Tanks у {region} за {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

@@ -2,5 +2,9 @@
   "title": "ปฏิทินกิจกรรม World of Tanks ({region})",
   "description": "ทุกกิจกรรมทางการ การลดราคา ฤดูกาลบัตรผ่านการรบ และอัปเดตของ World of Tanks ใน {region} รวมสิ่งที่กำลังจัดขึ้น สิ่งที่จะมาถึง และสิ่งที่สิ้นสุดไปแล้ว โดยเก็บไว้แม้ Wargaming จะนำออกแล้ว",
   "og-title": "ปฏิทินกิจกรรม",
-  "og-subtitle": "กิจกรรมทางการของ {region}"
+  "og-subtitle": "กิจกรรมทางการของ {region}",
+  "month-title": "กิจกรรม World of Tanks ทางการในเดือน {month} ({region})",
+  "month-description": "ทุกกิจกรรม World of Tanks ทางการของ {region} ในเดือน {month} ตั้งแต่ {highlights} ไปจนถึงการขายทุกอย่าง ฤดูกาลบัตรผ่าน และอัปเดตแต่ละรายการ พร้อมข้อความของ Wargaming เองสำหรับแต่ละรายการ",
+  "month-description-empty": "ปฏิทิน World of Tanks ทางการของ {region} สำหรับเดือน {month}",
+  "month-og-subtitle": "{region} · {month}"
 }

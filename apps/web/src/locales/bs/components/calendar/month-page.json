@@ -1,0 +1,6 @@
+{
+  "title": "Događaji igre World of Tanks u mjesecu {month}",
+  "intro": "Svaki zvanični događaj {label}, turnir, prijenos uživo, rasprodaja, sezona Propusnice za bitke i ažuriranje za mjesec {month}, s vlastitim tekstom Wargaminga za svaki od njih, pročitano iz njihovih kalendara i sačuvano nakon što budu preuzeti.",
+  "intro-empty": "Wargaming nije objavio kalendar za {label} u mjesecu {month}, pa nema ništa za prikazati.",
+  "back": "Potpuni kalendar"
+}

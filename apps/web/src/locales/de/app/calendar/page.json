@@ -2,5 +2,9 @@
   "title": "World of Tanks Eventkalender ({region})",
   "description": "Alle offiziellen World of Tanks Ereignisse in {region}, Angebote, Gefechtspass-Saisons und Aktualisierungen, mit dem, was aktuell läuft, demnächst kommt und bereits stattgefunden hat, auch nachdem Wargaming es entfernt hat.",
   "og-title": "Eventkalender",
-  "og-subtitle": "Offizielle Ereignisse in {region}"
+  "og-subtitle": "Offizielle Ereignisse in {region}",
+  "month-title": "World of Tanks-Ereignisse im {month} ({region})",
+  "month-description": "Jedes offizielle World of Tanks-Ereignis der {region} im {month}, von {highlights} bis hin zu jedem Angebot, jeder Gefechtspass-Saison und jeder Aktualisierung, mit dem eigenen Text von Wargaming zu jedem.",
+  "month-description-empty": "Der offizielle World of Tanks-Kalender der {region} für {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

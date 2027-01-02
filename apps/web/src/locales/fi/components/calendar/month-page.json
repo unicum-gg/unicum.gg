@@ -1,0 +1,6 @@
+{
+  "title": "World of Tanks -tapahtumat: {month}",
+  "intro": "Kaikki viralliset {label}-tapahtumat, turnaukset, livestreamit, alennukset, Taistelu Passi -kaudet ja kuukauden {month} päivitykset, Wargamingin oma teksti kustakin, luettuna sen kalentereista ja säilytettynä niiden poistamisen jälkeen.",
+  "intro-empty": "Wargaming ei julkaissut kuukaudelle {month} {label}-kalenteria, joten ei ole mitään näytettävää.",
+  "back": "Täysi kalenteri"
+}

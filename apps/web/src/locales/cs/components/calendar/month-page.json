@@ -1,0 +1,6 @@
+{
+  "title": "Události World of Tanks v {month}",
+  "intro": "Každá oficiální událost, turnaj, stream, výprodej, sezóna Battle Pass a aktualizace typu {label} v {month}, s vlastním textem od Wargaming ke každé z nich, přečtené z kalendářů a zachované i po jejich stažení.",
+  "intro-empty": "Wargaming pro {label} v {month} nezveřejnil žádný kalendář, takže pro něj není co zobrazit.",
+  "back": "Celý kalendář"
+}

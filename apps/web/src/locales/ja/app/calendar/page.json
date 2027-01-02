@@ -2,5 +2,9 @@
   "title": "World of Tanksイベントカレンダー（{region}）",
   "description": "{region}のWorld of Tanks公式イベント、セール、戦闘パスのシーズン、更新をすべて掲載します。現在開催中のもの、今後の予定、終了したものを確認できます。Wargamingが掲載を終了した後も記録を維持します。",
   "og-title": "イベントカレンダー",
-  "og-subtitle": "{region}の公式イベント"
+  "og-subtitle": "{region}の公式イベント",
+  "month-title": "World of Tanks {region}の{month}のイベント",
+  "month-description": "{month}に開催されるWorld of Tanks {region}の公式イベント。{highlights}から、すべてのセール、戦闘パスのシーズン、更新まで、各イベントのWargaming独自のテキストを掲載しています。",
+  "month-description-empty": "{month}のWorld of Tanks {region}の公式カレンダー。",
+  "month-og-subtitle": "{region} · {month}"
 }

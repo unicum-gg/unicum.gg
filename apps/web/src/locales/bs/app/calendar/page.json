@@ -2,5 +2,9 @@
   "title": "Kalendar događaja World of Tanks ({region})",
   "description": "Svaki zvanični događaj World of Tanks za {region}, rasprodaja, sezona Bitka Propusnice i ažuriranje, uz informacije o tome šta je trenutno u toku, šta uskoro dolazi i šta je već završeno, sačuvano nakon što ga Wargaming ukloni.",
   "og-title": "Kalendar događaja",
-  "og-subtitle": "Zvanični događaji za {region}"
+  "og-subtitle": "Zvanični događaji za {region}",
+  "month-title": "Događaji igre World of Tanks u mjesecu {month} ({region})",
+  "month-description": "Svi zvanični događaji igre World of Tanks za regiju {region} u mjesecu {month}, od {highlights} do svake rasprodaje, sezone Propusnice za bitke i ažuriranja, s vlastitim tekstom Wargaminga za svaki od njih.",
+  "month-description-empty": "Zvanični kalendar igre World of Tanks za regiju {region} za mjesec {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

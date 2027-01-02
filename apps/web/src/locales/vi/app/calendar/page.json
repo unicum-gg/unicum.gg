@@ -2,5 +2,9 @@
   "title": "Lịch các sự kiện World of Tanks ({region})",
   "description": "Mọi sự kiện chính thức, đợt giảm giá, mùa Trận đấu Pass và bản cập nhật của World of Tanks tại {region}, gồm những gì đang diễn ra, sắp diễn ra và đã kết thúc, được giữ lại sau khi Wargaming gỡ xuống.",
   "og-title": "Lịch sự kiện",
-  "og-subtitle": "Các sự kiện chính thức tại {region}"
+  "og-subtitle": "Các sự kiện chính thức tại {region}",
+  "month-title": "Các sự kiện World of Tanks trong tháng {month} ({region})",
+  "month-description": "Mọi sự kiện chính thức của World of Tanks tại {region} trong tháng {month}, từ {highlights} đến mọi chương trình khuyến mãi, mùa Battle Pass và cập nhật, cùng văn bản của Wargaming cho từng sự kiện.",
+  "month-description-empty": "Lịch chính thức của World of Tanks tại {region} cho tháng {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }
