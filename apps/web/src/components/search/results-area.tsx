@@ -5,7 +5,7 @@ import { StarIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useEffect, useRef } from "react";
 import Link from "@/components/link";
-import { isPlainClick } from "@/lib/link-menu";
+import { isPlainClick } from "@/lib/plain-click";
 import {
   ClanRow,
   GlossaryRow,
