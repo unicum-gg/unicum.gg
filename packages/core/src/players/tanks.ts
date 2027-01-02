@@ -1,56 +1,17 @@
 import { sql } from "drizzle-orm";
 import { db } from "@unicum.gg/core/db";
 import {
-  type NewTankSnapshot,
   type TankSnapshot,
   tankSnapshotsByRegion,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
 import type { TankStats } from "@unicum.gg/core/wargaming/wot/tanks";
+import { tankSnapshotRows } from "./tank-snapshot-rows";
 import { getPlayerIdsByAccounts } from ".";
 
 const TANK_INSERT_CHUNK = 500;
 
 export type TankSnapshotMap = Map<number, TankSnapshot>;
-
-function tankSnapshotFromStats(playerId: number, t: TankStats): NewTankSnapshot {
-  const a = t.all;
-  return {
-    playerId,
-    tankId: t.tank_id,
-    battles: a.battles,
-    wins: a.wins,
-    damageDealt: a.damage_dealt,
-    spotted: a.spotted,
-    frags: a.frags,
-    droppedCapturePoints: a.dropped_capture_points,
-    radioAssistedDamage: a.radio_assisted_damage,
-    trackAssistedDamage: a.track_assisted_damage,
-    xp: a.xp,
-    markOfMastery: t.mark_of_mastery,
-    marksOnGun: t.marks_on_gun ?? null,
-    markPercent: t.mark_percent ?? null,
-    survivedBattles: a.survived_battles ?? null,
-    hits: a.hits ?? null,
-    shots: a.shots ?? null,
-    piercings: a.piercings ?? null,
-    // WG only exposes the per-battle average; store the cumulative total so it
-    // aggregates like the other counters.
-    damageBlocked:
-      a.avg_damage_blocked != null
-        ? Math.round(a.avg_damage_blocked * a.battles)
-        : null,
-    damageReceived: a.damage_received ?? null,
-    capturePoints: a.capture_points ?? null,
-    draws: a.draws ?? null,
-    stunNumber: a.stun_number ?? null,
-    stunAssistedDamage: a.stun_assisted_damage ?? null,
-    // A ratio, not a counter: stored as WG reports it (see the schema).
-    tankingFactor: a.tanking_factor ?? null,
-    maxXp: t.max_xp ?? null,
-    maxFrags: t.max_frags ?? null,
-  };
-}
 
 export async function bulkInsertTankSnapshots(
   region: Region,
@@ -58,9 +19,7 @@ export async function bulkInsertTankSnapshots(
   tanks: TankStats[],
 ): Promise<void> {
   const table = tankSnapshotsByRegion[region];
-  const rows = tanks
-    .filter((t) => t.all.battles > 0)
-    .map((t) => tankSnapshotFromStats(playerId, t));
+  const rows = tankSnapshotRows(playerId, tanks);
   for (let i = 0; i < rows.length; i += TANK_INSERT_CHUNK) {
     const chunk = rows.slice(i, i + TANK_INSERT_CHUNK);
     await db

@@ -16,7 +16,7 @@ import type { Region } from "@unicum.gg/wargaming";
  * three-column query gains nearly as much (0.661ms, four pairs of six), which is
  * the useful part of the reading: generating the SQL text is only 0.027ms for
  * that one against 0.112ms for a ten-column one, so the saving is NOT the text.
- * It is the fixed cost around every call — `_prepare`, `prepareTyping`, and the
+ * It is the fixed cost around every call, `_prepare`, `prepareTyping`, and the
  * `startActiveSpan` wrappers that the CPU profile of a clan render found in
  * nearly every drizzle stack. That profile attributed 9.1% of the render to
  * drizzle, and a profile render issues 14 builder statements, so this is worth
