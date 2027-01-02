@@ -7,7 +7,7 @@
   "no-match": "榜单上没有军团符合这些筛选条件。",
   "rank": "#",
   "clan": "军团",
-  "rating": "评分",
+  "rating": "等级",
   "rating-hint": "军团 {count} 名最佳排名玩家的平均评分。",
   "lineup": "最佳 {count} 名",
   "players": "排名玩家",

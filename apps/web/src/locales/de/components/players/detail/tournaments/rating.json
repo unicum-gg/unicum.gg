@@ -1,11 +1,11 @@
 {
   "title": "7v7-{mode}-Turnierwertung",
-  "see-board": "Rangliste anzeigen",
+  "see-board": "Rangliste ansehen",
   "rating": "Wertung",
   "rank": "Rang",
   "rank-of": "#{rank} von {of}",
   "peak": "Bestwert",
-  "matches": "Gefechte",
+  "matches": "Übereinstimmungen",
   "win-rate": "Siegquote",
   "updated": "Aus jeder Begegnung der Aufstellungen für jeden Spieler einzeln erzielt. Aktualisiert jede Nacht, zuletzt am {date}.",
   "unranked-matches": "Noch nicht gewertet: {matches} von mindestens {min} entschiedenen 7v7-{mode}-Turniergefechten, die für eine Rangliste benötigt werden.",

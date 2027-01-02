@@ -1,7 +1,7 @@
 {
   "title": "Turnirska ocjena za način {mode} 7 na 7",
-  "see-board": "Prikaži ljestvicu",
-  "rating": "Ocjena",
+  "see-board": "Pogledaj ljestvicu",
+  "rating": "Rejting",
   "rank": "Rang",
   "rank-of": "#{rank} od {of}",
   "ranked-players": "Rangirani igrači",

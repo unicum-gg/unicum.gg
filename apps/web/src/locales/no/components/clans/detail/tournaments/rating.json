@@ -1,7 +1,7 @@
 {
   "title": "7v7 {mode}-turneringsvurdering",
-  "see-board": "Se tavlen",
-  "rating": "Vurdering",
+  "see-board": "Se resultattavlen",
+  "rating": "Rangering",
   "rank": "Plassering",
   "rank-of": "#{rank} av {of}",
   "ranked-players": "Rangerte spillere",

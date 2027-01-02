@@ -7,7 +7,7 @@
   "no-match": "Nijedan klan na ljestvici ne odgovara ovim filtrima.",
   "rank": "#",
   "clan": "Klan",
-  "rating": "Ocjena",
+  "rating": "Rejting",
   "rating-hint": "Prosječna ocjena {count} najboljih rangiranih igrača klana.",
   "lineup": "Najboljih {count}",
   "players": "Rangirani igrači",

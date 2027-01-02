@@ -1,8 +1,8 @@
 {
   "title": "Ratingul la turneele 7v7 de {mode}",
   "see-board": "Vezi clasamentul",
-  "rating": "Rating",
-  "rank": "Poziție",
+  "rating": "Clasament",
+  "rank": "Grad",
   "rank-of": "#{rank} din {of}",
   "ranked-players": "Jucători clasați",
   "lineup": "Cei mai buni {count} jucători",

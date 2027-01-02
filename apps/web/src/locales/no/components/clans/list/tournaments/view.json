@@ -7,7 +7,7 @@
   "no-match": "Ingen klan på tavlen samsvarer med disse filtrene.",
   "rank": "#",
   "clan": "Klan",
-  "rating": "Vurdering",
+  "rating": "Rangering",
   "rating-hint": "Gjennomsnittsvurderingen til klanens {count} beste rangerte spillere.",
   "lineup": "Beste {count}",
   "players": "Rangerte spillere",

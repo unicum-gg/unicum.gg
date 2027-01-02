@@ -2,7 +2,7 @@
   "title": "Klasyfikacja turniejowa 7 na 7 w trybie {mode}",
   "see-board": "Zobacz ranking",
   "rating": "Klasyfikacja",
-  "rank": "Miejsce",
+  "rank": "Stopień",
   "rank-of": "#{rank} z {of}",
   "ranked-players": "Gracze w rankingu",
   "lineup": "Najlepszych graczy: {count}",

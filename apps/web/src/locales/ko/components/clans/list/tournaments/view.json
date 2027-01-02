@@ -7,7 +7,7 @@
   "no-match": "리더보드의 어떤 클랜도 이 필터와 일치하지 않습니다.",
   "rank": "#",
   "clan": "클랜",
-  "rating": "평점",
+  "rating": "순위",
   "rating-hint": "클랜 최고 순위권 플레이어 {count}명의 평균 평점입니다.",
   "lineup": "최고 {count}명",
   "players": "순위권 플레이어",

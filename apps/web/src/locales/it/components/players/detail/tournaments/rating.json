@@ -6,7 +6,7 @@
   "rank-of": "#{rank} di {of}",
   "peak": "Picco",
   "matches": "Partite",
-  "win-rate": "Tasso di vittorie",
+  "win-rate": "Percentuale di vittorie",
   "updated": "Valutato giocatore per giocatore in base a ogni partita delle formazioni. Aggiornato ogni notte, l’ultimo il {date}.",
   "unranked-matches": "Non ancora classificato: {matches} delle {min} partite di torneo 7v7 di {mode} decisive necessarie per una classificazione.",
   "unranked-inactive": "Non classificato: l’ultima partita è stata il {date} e un giocatore rimane in classifica finché la sua ultima partita risale a meno di {days} giorni fa.",

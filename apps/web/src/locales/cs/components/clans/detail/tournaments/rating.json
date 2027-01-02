@@ -2,7 +2,7 @@
   "title": "Hodnocení klanů v turnajích režimu {mode} 7v7",
   "see-board": "Zobrazit žebříček",
   "rating": "Hodnocení",
-  "rank": "Pořadí",
+  "rank": "Hodnost",
   "rank-of": "#{rank} z {of}",
   "ranked-players": "Hráči v žebříčku",
   "lineup": "Nejlepších {count} hráčů",

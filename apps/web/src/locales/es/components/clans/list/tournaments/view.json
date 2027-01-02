@@ -7,7 +7,7 @@
   "no-match": "Ningún clan de la clasificación coincide con estos filtros.",
   "rank": "#",
   "clan": "Clan",
-  "rating": "Valoración",
+  "rating": "Clasificación",
   "rating-hint": "La valoración promedio de los {count} mejores jugadores clasificados del clan.",
   "lineup": "Mejores {count}",
   "players": "Jugadores clasificados",

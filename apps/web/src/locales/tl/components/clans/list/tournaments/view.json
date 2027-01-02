@@ -7,7 +7,7 @@
   "no-match": "Walang klano sa talahanayan ng ranggo na tumutugma sa mga filter na ito.",
   "rank": "#",
   "clan": "Klan",
-  "rating": "Rating",
+  "rating": "Marka",
   "rating-hint": "Ang average na rating ng {count} pinakamahusay na manlalaro ng klano ayon sa ranggo.",
   "lineup": "Pinakamahusay na {count}",
   "players": "Mga manlalaro ayon sa ranggo",

@@ -2,7 +2,7 @@
   "title": "Turneringsbetyg för 7 mot 7 {mode}",
   "see-board": "Se topplistan",
   "rating": "Rankning",
-  "rank": "Placering",
+  "rank": "Grad",
   "rank-of": "#{rank} av {of}",
   "ranked-players": "Rankade spelare",
   "lineup": "Bästa {count} spelare",

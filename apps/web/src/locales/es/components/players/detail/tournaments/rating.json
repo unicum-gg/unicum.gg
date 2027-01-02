@@ -5,7 +5,7 @@
   "rank": "Rango",
   "rank-of": "#{rank} de {of}",
   "peak": "Máximo",
-  "matches": "Batallas",
+  "matches": "Partidas",
   "win-rate": "Tasa de victorias",
   "updated": "Se puntuó jugador por jugador a partir de cada batalla de las alineaciones. Actualizado cada noche, la última vez el {date}.",
   "unranked-matches": "Todavía no está clasificado: {matches} de las {min} batallas de torneo de {mode} 7 contra 7 decididas que necesita una clasificación.",

@@ -6,7 +6,7 @@
   "unpublished": "Tento server zatiaľ nemá dostatok turnajových bitiek na spravodlivé hodnotenie kohokoľvek.",
   "no-match": "Žiadny klan na lestvici nezodpovedá týmto filtrom.",
   "rank": "#",
-  "clan": "Klan",
+  "clan": "Clan",
   "rating": "Ocena",
   "rating-hint": "Priemerné hodnotenie {count} najlepšie hodnotených hráčov klanu.",
   "lineup": "Najlepší {count}",

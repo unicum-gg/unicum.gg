@@ -7,7 +7,7 @@
   "no-match": "Niciun clan din clasament nu corespunde acestor filtre.",
   "rank": "#",
   "clan": "Clan",
-  "rating": "Rating",
+  "rating": "Clasament",
   "rating-hint": "Ratingul mediu al celor mai buni {count} jucători clasați ai clanului.",
   "lineup": "Cei mai buni {count}",
   "players": "Jucători clasați",

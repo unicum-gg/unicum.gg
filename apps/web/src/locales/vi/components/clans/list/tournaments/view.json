@@ -7,7 +7,7 @@
   "no-match": "Không có Clan nào trên bảng xếp hạng phù hợp với các bộ lọc này.",
   "rank": "#",
   "clan": "Clan",
-  "rating": "Chỉ số đánh giá",
+  "rating": "Chỉ số trung bình",
   "rating-hint": "Chỉ số đánh giá trung bình của {count} người chơi được xếp hạng tốt nhất trong Clan.",
   "lineup": "Tốt nhất {count}",
   "players": "Người chơi xếp hạng",

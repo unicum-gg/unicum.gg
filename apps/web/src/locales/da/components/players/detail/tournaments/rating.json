@@ -6,7 +6,7 @@
   "rank-of": "#{rank} af {of}",
   "peak": "Topplacering",
   "matches": "Kampe",
-  "win-rate": "Sejrsrate",
+  "win-rate": "Vindrate",
   "updated": "Scorede spiller for spiller ud fra alle kampe i holdopstillingerne. Opdateret hver nat, senest {date}.",
   "unranked-matches": "Endnu ikke rangeret: {matches} af de {min} afgørende 7v7 {mode}-turneringskampe, som en rangliste kræver.",
   "unranked-inactive": "Ikke rangeret: Den seneste kamp var {date}, og en spiller bliver på ranglisten, så længe den seneste kamp er under {days} dage gammel.",

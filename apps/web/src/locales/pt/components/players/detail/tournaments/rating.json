@@ -5,7 +5,7 @@
   "rank": "Posto",
   "rank-of": "#{rank} de {of}",
   "peak": "Pico",
-  "matches": "Batalhas",
+  "matches": "Partidas",
   "win-rate": "Taxa de vitórias",
   "updated": "Pontuado jogador a jogador a partir de cada batalha nos elencos. Atualizado todas as noites, pela última vez em {date}.",
   "unranked-matches": "Ainda não classificado: {matches} das {min} batalhas de torneio de {mode} 7v7 decididas necessárias para uma classificação.",

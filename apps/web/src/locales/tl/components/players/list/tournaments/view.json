@@ -8,13 +8,13 @@
   "no-match": "Walang manlalaro sa talahanayan ng ranggo ang tumutugma sa mga filter na ito.",
   "rank": "Ranggo",
   "player": "Manlalaro",
-  "rating": "Rating",
+  "rating": "Marka",
   "rating-hint": "Isang maingat na pagtatantiya sa husay ng manlalaro: tumataas ito kapag nananalo laban sa malalakas na koponan, at dahan-dahang bumababa sa bawat araw na walang laban.",
   "reliability": "Pagiging maaasahan",
   "peak": "Pinakamataas",
   "peak-hint": "Ang pinakamataas na rating na taglay ng manlalaro mula nang ma-ranggo.",
   "matches": "Mga laban",
-  "win-rate": "Antas ng panalo",
+  "win-rate": "Win rate",
   "last-team": "Huling koponan",
   "last-match": "Huling laban"
 }

@@ -6,7 +6,7 @@
   "rank-of": "#{rank} / {of}",
   "peak": "Zirve",
   "matches": "Maçlar",
-  "win-rate": "Kazanma değerlendirmesi",
+  "win-rate": "Kazanma oranı",
   "updated": "Kadrolardaki her maçta oyuncu bazında puanlandı. Her gece güncellenir, son güncelleme {date} tarihinde yapıldı.",
   "unranked-matches": "Henüz dereceli değil: sıralamanın ihtiyaç duyduğu {min} sonuçlanan 7’ye 7 {mode} turnuva maçının {matches} tanesi.",
   "unranked-inactive": "Dereceli değil: son maç {date} tarihinde oynandı ve oyuncu, son maçının üzerinden {days} günden az süre geçtiği sürece tabloda kalır.",

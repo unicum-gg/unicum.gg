@@ -5,7 +5,7 @@
   "rank": "Rang",
   "rank-of": "#{rank} sur {of}",
   "peak": "Record",
-  "matches": "Batailles",
+  "matches": "Correspondances",
   "win-rate": "Taux de victoires",
   "updated": "Notation calculée joueur par joueur à partir de chaque effectif. Mise à jour chaque nuit, la dernière fois le {date}.",
   "unranked-matches": "Pas encore classé : {matches} des {min} batailles de tournoi en {mode} 7 contre 7 terminées, nécessaires au classement.",

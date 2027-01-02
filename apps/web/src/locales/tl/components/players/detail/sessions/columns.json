@@ -1,7 +1,7 @@
 {
   "rating": {
     "label": "Rating (WN)",
-    "tip": "Rating ng mga laban na ito lamang, hindi ng account"
+    "tip": "Marka ng mga laban na ito lang, hindi ng account"
   },
   "winrate": {
     "label": "WR",

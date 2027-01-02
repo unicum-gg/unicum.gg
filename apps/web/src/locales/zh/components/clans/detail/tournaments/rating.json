@@ -1,8 +1,8 @@
 {
   "title": "7v7 {mode} 锦标赛评分",
   "see-board": "查看排行榜",
-  "rating": "评分",
-  "rank": "排名",
+  "rating": "等级",
+  "rank": "段位",
   "rank-of": "排名 #{rank}，共 {of} 名",
   "ranked-players": "排名玩家",
   "lineup": "最佳 {count} 名玩家",
