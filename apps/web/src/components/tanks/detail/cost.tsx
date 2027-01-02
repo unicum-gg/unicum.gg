@@ -150,7 +150,7 @@ export function TankCost({
 
   return (
     <TooltipProvider delayDuration={100}>
-      <div className="w-72 max-w-[70vw] space-y-1 text-white">
+      <div className="w-max min-w-[min(18rem,100%)] max-w-full space-y-1 text-white">
         {rows.map((r) => (
           <div
             key={r.label}
