@@ -7,6 +7,7 @@ import { getMarksBoard } from "@unicum.gg/core/players/marks-board";
 import { readPortalCalendar } from "@unicum.gg/core/portal-events/read";
 import { getPlayerTournaments, getTournament, listTournaments } from "@unicum.gg/core/tournaments/read";
 import { getTopRampage } from "@unicum.gg/core/wargaming/wot/players/rampage";
+import { getVehicleEncyclopedia } from "@unicum.gg/core/wargaming/wot/tanks/encyclopedia";
 import { DEFAULT_BATTLE_CATALOG_SORT } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
 
@@ -34,10 +35,15 @@ export function readsTests(): void {
     assert.equal(await count(() => catalogBattles(REGION, {}, DEFAULT_BATTLE_CATALOG_SORT, 50, 0)), 5);
     assert.equal(await count(() => catalogBattles(REGION, {}, DEFAULT_BATTLE_CATALOG_SORT, 5, 0)), 5);
     assert.equal(await count(() => countCatalogBattles(REGION, {})), 1);
-    // Two statements, and the slowest read in this file (2.2s on EU): the
+    // The vehicle catalogue names the tank chips, and it is a process cache:
+    // cold it is a second statement, warm it is none, so the count depended
+    // on whether an earlier test had read it (2 alone, 1 in the full suite).
+    // Warmed first, so what is pinned is the facets' own cost.
+    await getVehicleEncyclopedia(REGION);
+    // One statement, and the slowest read in this file (2.2s on EU): the
     // facets group the whole catalogue. Not a statement problem, written down
     // so it is not mistaken for one.
-    assert.equal(await count(() => catalogFacets(REGION)), 2);
+    assert.equal(await count(() => catalogFacets(REGION)), 1);
   });
 
   test("Statements: the tournament list, one tournament, and a player's record", async () => {
