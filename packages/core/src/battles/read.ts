@@ -31,6 +31,7 @@ import {
   resolveStoredShell,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import { perRegion } from "@unicum.gg/core/db/prepared";
 import {
   rowSetups,
   type RowAmmoLayout,
@@ -330,11 +331,37 @@ export function drawing(
  * The same filter the list reads, on the same GIN index over `player_ids`, so
  * it costs what one page does: a few milliseconds on an account with hundreds.
  */
+/**
+ * Prepared per region: see `db/prepared`. The UNFILTERED count only, which is
+ * what the profile reads on every render for the Battles tab's label.
+ *
+ * A filter changes the clause's shape rather than a value in it, so there is no
+ * one statement to prepare for the filtered form and it keeps building its own.
+ * The two are told apart by whether a filter was passed at all rather than by
+ * inspecting one: an empty object is a filter the caller chose to pass, and
+ * guessing what it meant is how a prepared statement ends up answering a
+ * question nobody asked.
+ */
+const battleCount = perRegion((region) => {
+  const table = battlesByRegion[region];
+  return db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(table)
+    .where(
+      sql`${table.playerIds} @> ARRAY[${sql.placeholder("accountId")}]::bigint[]`,
+    )
+    .prepare(`player_battle_count_${region}`);
+});
+
 export async function countPlayerBattles(
   region: Region,
   accountId: number,
-  filter: PlayerBattleFilter = {},
+  filter?: PlayerBattleFilter,
 ): Promise<number> {
+  if (filter === undefined) {
+    const [row] = await battleCount(region).execute({ accountId });
+    return row?.count ?? 0;
+  }
   const table = battlesByRegion[region];
   const [row] = await db
     .select({ count: sql<number>`count(*)::int` })

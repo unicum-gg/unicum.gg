@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test, { before } from "node:test";
 
-import { recentBattlesOf } from "@unicum.gg/core/battles/read";
+import {
+  countPlayerBattles,
+  recentBattlesOf,
+} from "@unicum.gg/core/battles/read";
 import { getClanByTagCached } from "@unicum.gg/core/clans/repository";
 import { getClanMembersCached } from "@unicum.gg/core/clans/repository/members";
 import { tallyQueries } from "@unicum.gg/core/db/query-tally";
@@ -14,7 +17,11 @@ import {
 import { loadPlayerGarage } from "@unicum.gg/core/players/garage";
 import { countPlayerManeuversEditions } from "@unicum.gg/core/maneuvers/count";
 import { isBattlesHidden } from "@unicum.gg/core/battles/privacy";
-import { countEarnedAchievements } from "@unicum.gg/core/players/achievements";
+import {
+  countEarnedAchievements,
+  getAchievements,
+} from "@unicum.gg/core/players/achievements";
+import { getPlayerNameHistory } from "@unicum.gg/core/players/name-history";
 import { countPlayerTournaments } from "@unicum.gg/core/tournaments/read";
 import {
   getAccountTwitchLogin,
@@ -277,6 +284,12 @@ export function criticalPathTests(): void {
       // Split in two it would be a second round trip on a crest almost nobody
       // carries, paid by every profile render.
       ["booster crest", () => isAccountBooster(REGION, accountId as number)],
+      ["former nicknames", () => getPlayerNameHistory(REGION, accountId as number)],
+      ["medal cabinet", () => getAchievements(REGION, playerId as number)],
+      // The UNFILTERED count, which is the one the tab label reads. The filtered
+      // form changes the clause's shape rather than a value in it, so it is not
+      // prepared and is not what this asserts.
+      ["battle count", () => countPlayerBattles(REGION, accountId as number)],
     ];
     for (const [name, read] of reads) {
       await read(); // warm: the first call of a prepared statement builds it

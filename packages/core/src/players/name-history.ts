@@ -6,6 +6,7 @@ import {
   playersByRegion,
 } from "@unicum.gg/shared";
 import { db } from "@unicum.gg/core/db";
+import { perRegion } from "@unicum.gg/core/db/prepared";
 
 /**
  * A player's previous nicknames, newest first. Filled by the `_players` rename
@@ -25,10 +26,9 @@ import { db } from "@unicum.gg/core/db";
  * The join is on the account's unique index, so this stays the single indexed
  * read it was on the busiest endpoint we have.
  */
-export async function getPlayerNameHistory(
-  region: Region,
-  accountId: number,
-): Promise<NameHistoryEntry[]> {
+/** Prepared per region: see `db/prepared`. Read on every profile render, and a
+ * join, so the fixed cost around the call is worth removing. */
+const formerNames = perRegion((region) => {
   const table = playerNameHistoryByRegion[region];
   const players = playersByRegion[region];
   return db
@@ -37,12 +37,20 @@ export async function getPlayerNameHistory(
     .innerJoin(players, eq(players.accountId, table.accountId))
     .where(
       and(
-        eq(table.accountId, accountId),
+        eq(table.accountId, sql.placeholder("accountId")),
         sql`btrim(${table.nickname}) <> ''`,
         sql`LOWER(btrim(${table.nickname})) <> LOWER(btrim(${players.nickname}))`,
       ),
     )
-    .orderBy(desc(table.recordedAt));
+    .orderBy(desc(table.recordedAt))
+    .prepare(`player_former_names_${region}`);
+});
+
+export async function getPlayerNameHistory(
+  region: Region,
+  accountId: number,
+): Promise<NameHistoryEntry[]> {
+  return formerNames(region).execute({ accountId });
 }
 
 /**

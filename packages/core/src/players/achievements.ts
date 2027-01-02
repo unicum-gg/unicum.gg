@@ -259,17 +259,23 @@ export async function countEarnedAchievements(
   return row?.earned ?? 0;
 }
 
+/** Prepared per region: see `db/prepared`. */
+const cabinet = perRegion((region) => {
+  const table = playerAchievementsByRegion[region];
+  return db
+    .select({ counts: table.counts, updatedAt: table.updatedAt })
+    .from(table)
+    .where(eq(table.playerId, sql.placeholder("playerId")))
+    .limit(1)
+    .prepare(`player_achievements_cabinet_${region}`);
+});
+
 /** One player's stored medal counts, or null when never recorded. */
 export async function getAchievements(
   region: Region,
   playerId: number,
 ): Promise<{ counts: Record<string, number>; updatedAt: Date } | null> {
-  const table = playerAchievementsByRegion[region];
-  const [row] = await db
-    .select({ counts: table.counts, updatedAt: table.updatedAt })
-    .from(table)
-    .where(eq(table.playerId, playerId))
-    .limit(1);
+  const [row] = await cabinet(region).execute({ playerId });
   return row ?? null;
 }
 
