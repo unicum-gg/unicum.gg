@@ -266,23 +266,29 @@ export function SettingsDialog({
  */
 function AccountSection() {
   const { t } = useTranslation("components/account/settings");
+  // A session that expired while the dialog was open leaves it signed out:
+  // the connections then offer to log in, and a "log out" beside that offer
+  // contradicts it.
+  const { data: session } = useSession();
   return (
     <>
       <Connections />
-      <SettingsRow label={t("log-out")} description={t("log-out-description")}>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() =>
-            signOut({
-              fetchOptions: { onSuccess: () => window.location.reload() },
-            })
-          }
-        >
-          <SignOutIcon className="size-4" weight="bold" />
-          {t("log-out")}
-        </Button>
-      </SettingsRow>
+      {session?.user ? (
+        <SettingsRow label={t("log-out")} description={t("log-out-description")}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              signOut({
+                fetchOptions: { onSuccess: () => window.location.reload() },
+              })
+            }
+          >
+            <SignOutIcon className="size-4" weight="bold" />
+            {t("log-out")}
+          </Button>
+        </SettingsRow>
+      ) : null}
     </>
   );
 }
