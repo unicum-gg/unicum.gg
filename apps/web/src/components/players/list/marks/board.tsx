@@ -224,6 +224,7 @@ export function MarksBoard({
                 row={r}
                 rank={pager.firstShown + i}
                 tiers={tiers}
+                sort={sort}
                 highlight={r.account_id === own}
               />
             ))}

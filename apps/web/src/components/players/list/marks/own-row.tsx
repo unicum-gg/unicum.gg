@@ -98,6 +98,7 @@ export function MarksOwnRow({
           row={player}
           rank={rank}
           tiers={tiers}
+          sort={sort}
           highlight
           rankLabel={ownRankLabel(rank, locale)}
           nameTrailing={

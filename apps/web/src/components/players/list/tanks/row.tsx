@@ -28,11 +28,9 @@ import {
   tanksBoardSortForTier,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
+import { tierColumnClass } from "@/components/players/list/tier-columns";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
-
-/** Tier columns kept on a narrow screen, counted from the top of the list. */
-const TIERS_ON_MOBILE = 3;
 
 /** The board's table layout, shared with the reader's floating row. */
 export const TANKS_TABLE_CLASS = cn(
@@ -41,10 +39,6 @@ export const TANKS_TABLE_CLASS = cn(
   "[&_tbody_td:first-child]:pl-4!",
   "[&_thead_th:first-child]:pl-4!",
 );
-
-function tierCellClass(tiers: number[], index: number) {
-  return index >= tiers.length - TIERS_ON_MOBILE ? "" : "hidden xl:table-cell";
-}
 
 /** One row of the tanks board, as `/players/tanks` answers it. */
 export type TanksRow = {
@@ -128,7 +122,10 @@ export function TanksBoardHead({
             caretWhenIdle={false}
             // Wide enough for the longest numeral and the active caret, as on
             // the marks board.
-            className={cn("w-14", tierCellClass(tiers, index))}
+            className={cn(
+              "w-14",
+              tierColumnClass(tiers.length, index, sort === tanksBoardSortForTier(tier)),
+            )}
           >
             {toRoman(tier)}
           </RankingColumnHead>
@@ -149,6 +146,7 @@ export function TanksBoardRow({
   row: r,
   rank,
   tiers,
+  sort,
   highlight = false,
   rankLabel,
   nameTrailing,
@@ -157,6 +155,8 @@ export function TanksBoardRow({
   row: TanksRow;
   rank: number | null;
   tiers: number[];
+  /** The board's sort, so the tier it ranks on stays visible on a phone. */
+  sort: string;
   highlight?: boolean;
   rankLabel?: React.ReactNode;
   nameTrailing?: React.ReactNode;
@@ -234,7 +234,7 @@ export function TanksBoardRow({
             key={tier}
             className={cn(
               "text-right tabular-nums",
-              tierCellClass(tiers, index),
+              tierColumnClass(tiers.length, index, sort === tanksBoardSortForTier(tier)),
               count === 0 && "text-muted-foreground/40",
             )}
           >

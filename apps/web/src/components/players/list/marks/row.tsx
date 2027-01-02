@@ -31,17 +31,9 @@ import {
   WN_RATING_METRICS,
 } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
+import { tierColumnClass } from "@/components/players/list/tier-columns";
 
 const INT_FORMAT = { maximumFractionDigits: 0 } as const;
-
-/**
- * Tier columns kept on a narrow screen, counted from the top of the list.
- *
- * Which tiers those are is the data's business, not this component's: the list
- * arrives ascending, so the last entries are the top tiers whatever the game
- * decides they are, and tier XI became one of them by existing.
- */
-const TIERS_ON_MOBILE = 3;
 
 /** The board's table layout, shared with the reader's floating row. */
 export const MARKS_TABLE_CLASS = cn(
@@ -50,10 +42,6 @@ export const MARKS_TABLE_CLASS = cn(
   "[&_tbody_td:first-child]:pl-4!",
   "[&_thead_th:first-child]:pl-4!",
 );
-
-function tierCellClass(tiers: number[], index: number) {
-  return index >= tiers.length - TIERS_ON_MOBILE ? "" : "hidden xl:table-cell";
-}
 
 /** One row of the Marks of Excellence board, as `/players/marks` answers it. */
 export type MarksRow = {
@@ -215,7 +203,6 @@ export function MarksBoardHead({
   const { t } = useTranslation("components/players/list/marks/board");
   const { t: tView } = useTranslation("components/players/list/view");
   const { t: tGame } = useTranslation("game/vocabulary");
-  const tierCellClassFor = (index: number) => tierCellClass(tiers, index);
   return (
     <TableHeader {...(ghost ? OWN_ROW_GHOST_HEAD : {})}>
       <TableRow>
@@ -250,7 +237,10 @@ export function MarksBoardHead({
             // active column grows: at `w-12` the ranked column truncated
             // its own heading, so "VI" read as "V" on exactly the column
             // the reader had just clicked.
-            className={cn("w-14", tierCellClassFor(index))}
+            className={cn(
+              "w-14",
+              tierColumnClass(tiers.length, index, sort === marksSortForTier(tier)),
+            )}
           >
             {toRoman(tier)}
           </RankingColumnHead>
@@ -271,6 +261,7 @@ export function MarksBoardRow({
   row: r,
   rank,
   tiers,
+  sort,
   highlight = false,
   rankLabel,
   nameTrailing,
@@ -279,13 +270,14 @@ export function MarksBoardRow({
   row: MarksRow;
   rank: number | null;
   tiers: number[];
+  /** The board's sort, so the tier it ranks on stays visible on a phone. */
+  sort: string;
   highlight?: boolean;
   rankLabel?: React.ReactNode;
   nameTrailing?: React.ReactNode;
 }) {
   const { num } = useFormat();
   const { t } = useTranslation("components/players/list/marks/board");
-  const tierCellClassFor = (index: number) => tierCellClass(tiers, index);
   return (
     <TableRow data-own={highlight || undefined} className={cn(highlight && OWN_ROW_CLASS)}>
       <TableCell
@@ -341,7 +333,7 @@ export function MarksBoardRow({
             key={tier}
             className={cn(
               "text-right tabular-nums",
-              tierCellClassFor(index),
+              tierColumnClass(tiers.length, index, sort === marksSortForTier(tier)),
               count === 0 && "text-muted-foreground/40",
             )}
           >
