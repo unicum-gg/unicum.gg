@@ -6,6 +6,7 @@ import { getClanByTagCached } from "@unicum.gg/core/clans/repository";
 import { getClanMembersCached } from "@unicum.gg/core/clans/repository/members";
 import { tallyQueries } from "@unicum.gg/core/db/query-tally";
 import { loadPlayerInitialData } from "@unicum.gg/core/players/initial-data";
+import { getRatingHistory } from "@unicum.gg/core/players/rating-history";
 import { loadPlayerTanks } from "@unicum.gg/core/players/tanks-list";
 import { TankBattleMode } from "@unicum.gg/shared";
 import { Region } from "@unicum.gg/wargaming";
@@ -76,6 +77,14 @@ const NET_BUDGET_MS = {
   // open vehicle's record. 228ms at the median in production that day, of which
   // 98ms was the initial read.
   garage: 400,
+  // The profile's progression curve, and the dearest read of its loader: 28.6ms
+  // of CPU measured in isolation on 2027-01-02, against 13.3ms for the initial
+  // data and 8.0ms for the garage. Every one of the profile's seven sections
+  // pays it, the detail endpoint being called once per render whichever section
+  // is open (210 calls for 210 renders, measured the same day). 242 and 264ms
+  // net here, the dearest of the five cases and the one furthest from the
+  // target.
+  ratingHistory: 280,
 } as const;
 
 /** Who the cases are measured on: an account and a clan this database holds. */
@@ -93,6 +102,7 @@ const REGION = (process.env.TEST_REGION ?? "eu") as Region;
  */
 export function criticalPathTests(): void {
   let accountId: number | null = null;
+  let playerId: number | null = null;
   let clanId: number | null = null;
   let latency: Latency | null = null;
 
@@ -109,6 +119,7 @@ export function criticalPathTests(): void {
     // would double-count it everywhere.
     const initial = await loadPlayerInitialData(REGION, { nickname: PLAYER });
     accountId = initial.player?.accountId ?? null;
+    playerId = initial.player?.id ?? null;
     assert.ok(
       accountId,
       `TEST_PLAYER=${PLAYER} is not tracked on ${REGION}, so every figure below would measure an early return rather than a read. Pick an account this database holds.`,
@@ -147,6 +158,54 @@ export function criticalPathTests(): void {
     assert.ok(
       timing.netMs <= NET_BUDGET_MS.player,
       `player initial data cost ${timing.netMs}ms net, over its ceiling of ${NET_BUDGET_MS.player}ms. That is time spent computing, with the ${timing.statements} round trip(s) already subtracted, so it is the code rather than the distance to the database.`,
+    );
+    if (timing.netMs > LATENCY.INSTANT) {
+      console.log(
+        `      ${timing.netMs - LATENCY.INSTANT}ms over the ${LATENCY.INSTANT}ms target`,
+      );
+    }
+  });
+
+  test("Statements: the rating history is two reads, not one per vehicle", async () => {
+    assert.ok(playerId, "subject not resolved");
+    // Warmed first, like the garage below: this loader reads the encyclopedia
+    // and both sets of expected values through caches a running server already
+    // holds, and counting their first fill would measure the process's age.
+    await getRatingHistory(REGION, playerId as number);
+    const start = performance.now();
+    const { tally } = await tallyQueries(() =>
+      getRatingHistory(REGION, playerId as number),
+    );
+    const timing = net(
+      performance.now() - start,
+      tally.statements.length,
+      latency as Latency,
+    );
+    console.log(describeNet("rating history", timing));
+    // Two: the snapshots and the account ratings, read in parallel, whatever
+    // the size of the garage or the length of the history.
+    //
+    // The snapshot read is deliberately UNBOUNDED, which looks like a defect
+    // and was measured as the opposite. It returns the player's whole archive
+    // where the rebuild only uses the last 90 days: 394 rows at the median
+    // against 146 usable over twelve accounts on 2027-01-02, a factor of 4.9 and
+    // up to 13.7 on an old account. Bounding it to the window plus each
+    // vehicle's last row before it DOES pay on a middling account (35.9ms of
+    // CPU against 31.1 over three alternated pairs, three of three) and costs
+    // more on a large one, which is the account that matters: on this suite's
+    // own subject it went 242 and 264ms net unbounded against 312 and 289
+    // bounded, two pairs of two against. A `distinct on` adds a row per vehicle
+    // and makes the planner work per partition, where reading the partition
+    // whole is one walk of the primary key. Do not "fix" this without
+    // alternating the pairs on a large garage.
+    assert.equal(
+      tally.statements.length,
+      2,
+      `the rating history issued ${tally.statements.length} statements instead of two. A third is a read per vehicle or per day, on a loader every section of the profile pays for.`,
+    );
+    assert.ok(
+      timing.netMs <= NET_BUDGET_MS.ratingHistory,
+      `the rating history cost ${timing.netMs}ms net, over its ceiling of ${NET_BUDGET_MS.ratingHistory}ms. That is time spent computing, with the ${timing.statements} round trip(s) already subtracted, so it is the code rather than the distance to the database.`,
     );
     if (timing.netMs > LATENCY.INSTANT) {
       console.log(
