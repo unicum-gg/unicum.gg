@@ -4,6 +4,8 @@
 import { StarIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useEffect, useRef } from "react";
+import Link from "@/components/link";
+import { isPlainClick } from "@/lib/link-menu";
 import {
   ClanRow,
   GlossaryRow,
@@ -11,11 +13,12 @@ import {
   PlayerRow,
   TankRow,
 } from "@/components/search/rows";
-import type {
-  HistoryRow,
-  ResultsStatus,
-  Row,
-  SelectableRow,
+import {
+  hrefForRow,
+  type HistoryRow,
+  type ResultsStatus,
+  type Row,
+  type SelectableRow,
 } from "@/components/search/row-model";
 import { cn } from "@/lib/utils";
 import { Hint } from "@/components/hint";
@@ -25,6 +28,7 @@ export function ResultsArea({
   rows,
   activeIndex,
   onPick,
+  onOpenElsewhere,
   onHover,
   isFavorite,
   onToggleFavorite,
@@ -34,6 +38,9 @@ export function ResultsArea({
   rows: Row[];
   activeIndex: number;
   onPick: (row: SelectableRow) => void;
+  /** The reader opened the row in another tab or window: the dialog stays, the
+   * entry still counts as visited. */
+  onOpenElsewhere: (row: SelectableRow) => void;
   onHover: (index: number) => void;
   isFavorite: (row: HistoryRow) => boolean;
   onToggleFavorite: (row: HistoryRow) => void;
@@ -105,9 +112,37 @@ export function ResultsArea({
                 // `min-w-0` so a long row (a term and its definition) shrinks
                 // instead of pushing its own meta column and star out of the
                 // dialog: a flex item's floor is its content width otherwise.
-                className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-sm"
+                className="relative flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-sm"
               >
-                <RowContent row={row} />
+                {/* The row's real link, stretched under its content, so a
+                    middle click, Ctrl or Cmd click and the context menu open
+                    the page in another tab like anywhere else on the site. It
+                    cannot WRAP the content: a player's crests are links of
+                    their own and an anchor inside an anchor is invalid HTML.
+                    So it lies underneath, the content lets the pointer through
+                    to it, and only the crests and hints take it back. Out of
+                    the tab order: the keyboard stays in the input, where the
+                    arrows and Enter already pick a row. */}
+                <Link
+                  href={hrefForRow(row)}
+                  prefetch={false}
+                  tabIndex={-1}
+                  aria-hidden
+                  className="absolute inset-0"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (isPlainClick(e)) {
+                      e.preventDefault();
+                      onPick(row);
+                    } else onOpenElsewhere(row);
+                  }}
+                  onAuxClick={(e) => {
+                    if (e.button === 1) onOpenElsewhere(row);
+                  }}
+                />
+                <div className="pointer-events-none relative flex min-w-0 flex-1 items-center justify-between gap-3 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_[data-slot=tooltip-trigger]]:pointer-events-auto">
+                  <RowContent row={row} />
+                </div>
               </div>
               <div className="flex shrink-0 items-center gap-1 pr-2">
                 {historyRow.isRecent ? (

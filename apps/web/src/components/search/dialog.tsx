@@ -25,6 +25,7 @@ import {
   type SelectableRow,
   flattenHistory,
   flattenSections,
+  hrefForRow,
   rowToItem,
   selectableRows,
 } from "@/components/search/row-model";
@@ -44,17 +45,6 @@ import {
 import { useTranslation } from "@/hooks/use-translation";
 
 const MIN_QUERY_LENGTH = 3;
-
-/** Destination of a result row. Shared by the prefetch and the navigation, so
- * the two can never warm and then open different URLs. */
-function hrefForRow(row: SelectableRow): string {
-  if (row.type === "player")
-    return ROUTES.PLAYER(row.region, row.player.nickname);
-  if (row.type === "clan") return ROUTES.CLAN(row.region, row.clan.tag);
-  if (row.type === "tank") return ROUTES.TANK(row.region, row.tank.slug);
-  if (row.type === "glossary") return ROUTES.GLOSSARY_TERM(row.term.slug);
-  return ROUTES.MAP(row.region, row.map.slug);
-}
 
 export default function SearchDialog(props: SharedProps) {
   const router = useRouter();
@@ -143,9 +133,9 @@ export default function SearchDialog(props: SharedProps) {
   const rows = queryIsEmpty ? historyRows : searchRows;
   const selectable = useMemo(() => selectableRows(rows), [rows]);
 
-  // Warm the highlighted result. Result rows are buttons, so they get none of
-  // the automatic <Link> prefetching, and picking one used to pay the full RSC
-  // round-trip on click. The highlight follows both the arrow keys and the
+  // Warm the highlighted result. Each row carries a link, but with prefetching
+  // off (a dialog of twenty rows would pull twenty payloads the moment it
+  // opened), so picking one used to pay the full RSC round-trip on click. The highlight follows both the arrow keys and the
   // mouse, so this covers either way of choosing a row.
   const active = selectable[activeIndex];
   const activeHref = active ? hrefForRow(active) : null;
@@ -200,8 +190,9 @@ export default function SearchDialog(props: SharedProps) {
   function pickRow(row: SelectableRow) {
     close();
     addRecent(rowToItem(row));
-    // Results are buttons, not links, so nothing lights the global progress bar
-    // on its own (Next only calls pushState once the payload has landed).
+    // A plain click is answered here rather than by the row's link, so nothing
+    // lights the global progress bar on its own (Next only calls pushState once
+    // the payload has landed).
     startNavigationProgress();
     router.push(hrefForRow(row));
   }
@@ -276,6 +267,7 @@ export default function SearchDialog(props: SharedProps) {
             rows={renderRows}
             activeIndex={activeIndex}
             onPick={pickRow}
+            onOpenElsewhere={(row) => addRecent(rowToItem(row))}
             onHover={setActiveIndex}
             isFavorite={(row) => isFavorite(rowToItem(row))}
             onToggleFavorite={(row) => toggleFavorite(rowToItem(row))}

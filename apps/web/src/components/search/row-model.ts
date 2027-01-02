@@ -5,6 +5,7 @@ import type { MapSearchResult } from "@/app/api/[region]/maps/search/route";
 import type { SearchHistoryItem } from "@/hooks/use-search-history";
 import type { ClanSearchResult, GlossarySummary } from "@unicum.gg/shared";
 import type { Region } from "@unicum.gg/wargaming";
+import ROUTES from "@/constants/routes";
 
 /**
  * What the search dialog shows, as data: one section's fetch state, and the flat
@@ -315,4 +316,16 @@ export function rowToItem(row: HistoryRow): SearchHistoryItem {
     return { kind: "tank", region: row.region, tank: row.tank };
   if (row.type === "glossary") return { kind: "glossary", term: row.term };
   return { kind: "map", region: row.region, map: row.map };
+}
+
+/** Destination of a result row. Shared by the prefetch, the navigation and the
+ * row's own link, so the three can never warm, open and advertise different
+ * URLs. */
+export function hrefForRow(row: SelectableRow): string {
+  if (row.type === "player")
+    return ROUTES.PLAYER(row.region, row.player.nickname);
+  if (row.type === "clan") return ROUTES.CLAN(row.region, row.clan.tag);
+  if (row.type === "tank") return ROUTES.TANK(row.region, row.tank.slug);
+  if (row.type === "glossary") return ROUTES.GLOSSARY_TERM(row.term.slug);
+  return ROUTES.MAP(row.region, row.map.slug);
 }
