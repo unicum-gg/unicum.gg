@@ -149,7 +149,11 @@ function sizeCase(
  * The id-space walk no longer arrives that way, which is the point of it writing
  * rather than queueing: it stamps the clan as read, so the member count it just
  * learned schedules the first PORTAL read instead of the walk's output landing
- * at the head of the queue 116,426 clans deep.
+ * at the head of the queue tens of thousands of clans deep. Measured after the
+ * first full walk of Europe, 2027-01-02: 83,380 clans written, zero of them
+ * left unread, and they come due by their own tier rather than in front of the
+ * queue, 95 at 30+ members within the day against 60,777 one-man clans in a
+ * fortnight, about 424 clans an hour of added steady-state demand.
  *
  * Returned PARENTHESISED, and that is not tidying. This resolves to a sum, and
  * `+` and `-` share a precedence and associate leftwards, so a caller writing

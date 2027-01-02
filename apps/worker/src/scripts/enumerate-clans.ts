@@ -33,15 +33,16 @@
 //   na     34,383 asked   6,572 answered      29 named   (0.4%)
 //   asia    5,893 asked   2,614 answered      16 named   (0.6%)
 //   cn        918 asked     318 answered     294 named   (92%)
-//   eu      sampled: 400 unheld ids over four windows, 237 living (59%)
+//   eu    186,930 asked  109,709 answered  82,122 named   (44%, in 82 minutes)
 //
 // What North America and Asia hold in their gaps are TOMBSTONES: the realm
 // confirms the id was issued and answers `is_clan_disbanded: true` with an empty
 // tag, name and leader and zero members, so there is no identity to write and
 // nothing a reader could search for. Forty-five living clans between the two
 // realms, against the 26,815 the earlier reading projected. Europe's gap is the
-// real one and the 116,426 stands: 59% of its unheld ids are living clans,
-// rising to 85% in the ranges issued most recently.
+// real one but the 116,426 was 42% high for the same reason: walked in full, it
+// held 82,122 living clans, the other 27,587 answering without an identity. The
+// run also settled the realm's top at 500,364,124, past the highest we knew.
 //
 // Those found on Europe are nearly all small, which is what the seed's ordering
 // guarantees: it walks by descending member count, so what it drops is the tail
@@ -71,8 +72,17 @@
 // left nothing behind, which is worth knowing and is not worth a row.
 //
 // Resumable with no cursor to keep, because it asks only about what it does not
-// know: a second run costs exactly what is still missing. Interruptible too,
-// since each batch is written before the next is asked for.
+// know, and interruptible, since each batch is written before the next is asked
+// for.
+//
+// A second run does NOT cost only what is still missing, which this comment
+// claimed and the re-run of 2027-01-02 disproved while it was being written. A
+// tombstone is found and then declined, so it is never written, so it is still
+// unknown on the next run and is asked about again: Europe re-asks about 27,587
+// of them, North America 6,543 and Asia 2,598. Recovering two refused batches
+// therefore costs 27,787 requests rather than 200. Harmless but not free, and
+// the cure would be to record a found id that carried no identity so the walk
+// stops asking the realm to confirm the same absences.
 import { numberArg, regionArgs } from "./args";
 import { enumerateClanIdSpace } from "@unicum.gg/core/discovery/clan-id-space";
 import { RegionCapability } from "@unicum.gg/shared";
