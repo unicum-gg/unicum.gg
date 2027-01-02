@@ -18,6 +18,7 @@ import {
   midSentence,
   missingGameName,
   noteKeyFor,
+  withoutAmbiguousTerms,
   shouts,
   typographic,
 } from "./translation-rules";
@@ -489,5 +490,20 @@ describe("noteKeyFor", () => {
   test("is undefined when nothing explains the key", () => {
     assert.equal(noteKeyFor("orphan", english), undefined);
     assert.equal(noteKeyFor("billing-total", english), undefined);
+  });
+});
+
+describe("withoutAmbiguousTerms", () => {
+  test("takes the client's homonyms off the sheet", () => {
+    // The client's "Receipt" is taking delivery of an item, and the sheet said
+    // "use exactly", so context alone could not win.
+    assert.deepEqual(
+      withoutAmbiguousTerms({ Receipt: "Réception", Private: "Soldat", Tanks: "Chars" }),
+      { Tanks: "Chars" },
+    );
+  });
+
+  test("keeps words the site says in one sense only", () => {
+    assert.deepEqual(withoutAmbiguousTerms({ Tier: "Rang" }), { Tier: "Rang" });
   });
 });

@@ -31,6 +31,8 @@ import {
   midSentence,
   missingGameName,
   noteKeyFor,
+  AMBIGUOUS_TERMS,
+  withoutAmbiguousTerms,
   shouts,
   isIdentifier,
   typographic,
@@ -860,20 +862,6 @@ function termCandidates(namespaces: string[]): Map<string, Set<string>> {
  * So the sheet takes both, and the caller sends only what the client is silent
  * about to a model.
  */
-/**
- * Words the site says in more than one sense, which is exactly what a decided
- * term must not be.
- *
- * "Top" is the case that proves it: "Top players" is "Meilleurs joueurs" in
- * French, "Top 0.1%" is "Top 0,1 %", and forcing either reading on the other
- * produces "Haut joueurs" or "Meilleurs 0,1 %". A term sheet exists to stop a
- * word drifting between files, so a word that is SUPPOSED to differ has to be
- * left to its context, and the sheet must not carry it at all.
- *
- * Deliberately tiny and hand-kept: everything else here is derived, and this is
- * the one thing measurement cannot tell you, since both readings are correct.
- */
-const AMBIGUOUS_TERMS = new Set(["Top", "All", "None", "Live"]);
 
 function recurringTerms(namespaces: string[]): string[] {
   return [...termCandidates(namespaces)]
@@ -2079,13 +2067,16 @@ async function main(): Promise<void> {
       // there is ever removed. The glossary's titles sit between the two, for
       // the same reason and with the same exemption from the file: see
       // `glossary-terms.ts` for why they outrank the model and the client.
-      termSheets.set(locale, {
-        ...known,
-        ...Object.fromEntries(glossaryTerms(locale)),
-        ...Object.fromEntries(
-          gameNamesFor(locale).map(({ english, own }) => [english, own]),
-        ),
-      });
+      termSheets.set(
+        locale,
+        withoutAmbiguousTerms({
+          ...known,
+          ...Object.fromEntries(glossaryTerms(locale)),
+          ...Object.fromEntries(
+            gameNamesFor(locale).map(({ english, own }) => [english, own]),
+          ),
+        }),
+      );
       return true;
     });
     await pool(sheetJobs, (job) => job());

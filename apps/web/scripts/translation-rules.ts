@@ -747,3 +747,37 @@ export function noteKeyFor(key: string, english: Record<string, string>): string
     if (group) return group;
   }
 }
+
+/**
+ * Words a decided term must never be, because the site and the game do not
+ * mean one thing by them.
+ *
+ * Two kinds. Words the SITE says in more than one sense: "Top players" is
+ * "Meilleurs joueurs" in French and "Top 0.1%" is "Top 0,1 %", and forcing
+ * either reading on the other produces "Haut joueurs" or "Meilleurs 0,1 %".
+ * And words the CLIENT uses in a sense the site never does, whose catalogue
+ * entry the term sheet copies: "Private" is a crew rank there, so a "Private"
+ * label came out "Soldat"; "Receipt" is taking delivery of an item, so the
+ * payments table's receipt came out "Réception" in French, "obtained" in
+ * Japanese and Chinese and the word for invoice in Serbian, and a retranslation
+ * with the section's description as context changed nothing, since the sheet
+ * says "use exactly". Left off the sheet, each is read from its context.
+ *
+ * Deliberately hand-kept: everything else about the sheet is derived, and this
+ * is the one thing measurement cannot tell, since both readings are real.
+ */
+export const AMBIGUOUS_TERMS: ReadonlySet<string> = new Set([
+  "Top",
+  "All",
+  "None",
+  "Live",
+  "Private",
+  "Receipt",
+]);
+
+/** A term sheet with every ambiguous word taken off it, whatever supplied it. */
+export function withoutAmbiguousTerms(sheet: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(sheet).filter(([term]) => !AMBIGUOUS_TERMS.has(term)),
+  );
+}
