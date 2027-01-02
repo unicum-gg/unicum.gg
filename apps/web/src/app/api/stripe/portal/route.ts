@@ -8,9 +8,10 @@ import { env } from "@unicum.gg/shared";
 export const dynamic = "force-dynamic";
 
 /**
- * Returns a Stripe billing-portal URL so the logged-in supporter can update or
- * cancel their pledge. 404 if the feature is off, 401 if not logged in, 400 if
- * they have no subscription to manage.
+ * Returns a Stripe billing-portal URL so the logged-in reader can update or
+ * cancel their pledge, or find the receipts and invoices of a one-off donation
+ * or a chat pack. 404 if the feature is off, 401 if not logged in, 400 if they
+ * never paid (no Stripe customer to open it on).
  *
  * The portal sends its visitor back to `/support` unless the body names a
  * `returnPath`, which the settings dialog does so a reader lands on the page

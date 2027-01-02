@@ -120,6 +120,9 @@ export async function GET(): Promise<Response> {
     billing: stripeConfigured
       ? {
           contributedCents,
+          // Anybody who ever paid, pledge or not: the portal opens on their
+          // Stripe customer and hands back their receipts and invoices.
+          hasBillingPortal: !!(sub?.stripeCustomerId || profile?.stripeCustomerId),
           pledge:
             sub && (supporter || sub.cancelAtPeriodEnd)
               ? {

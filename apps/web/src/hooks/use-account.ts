@@ -32,6 +32,10 @@ export type AccountState = {
   billing: {
     /** Everything this account has given, one-off gifts included. */
     contributedCents: number;
+    /** Whether the billing portal has something to show: a pledge, or past
+     * one-off payments whose receipts live there. Absent from an answer served
+     * before the field existed. */
+    hasBillingPortal?: boolean;
     /** The monthly support, while it runs. */
     pledge: {
       amountCents: number;

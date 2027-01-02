@@ -30,6 +30,9 @@ type MeStatus = {
   /** A declined renewal Stripe is retrying. Optional: absent from a response
    * served before the field existed. */
   paymentFailed?: boolean;
+  /** Somebody who paid before, pledge or not, whose receipts the billing
+   * portal can show. Optional for the same reason. */
+  hasBillingPortal?: boolean;
   anonymous: boolean;
   contributedCents: number;
   discordRoleEnabled: boolean;
@@ -350,6 +353,13 @@ export function SupportBox() {
           </p>
           {anonymitySwitch}
         </div>
+      )}
+      {/* A one-off donor or a pack buyer holds no pledge to manage, but the
+          portal is still where their receipts and invoices are. */}
+      {me.hasBillingPortal && (
+        <Button variant="secondary" onClick={manage} disabled={busy}>
+          {busy ? <Spinner /> : t("receipts-and-invoices")}
+        </Button>
       )}
       {namePicker}
     </div>

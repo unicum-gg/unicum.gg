@@ -24,6 +24,7 @@ export const dynamic = "force-dynamic";
 const EMPTY = {
   isSupporter: false,
   paymentFailed: false,
+  hasBillingPortal: false,
   anonymous: false,
   contributedCents: 0,
   discordLinked: false,
@@ -65,6 +66,9 @@ export async function GET(): Promise<Response> {
     // A declined renewal Stripe is still retrying: still a supporter, and the
     // page asks them to update their card.
     paymentFailed: sub?.status === PAYMENT_RETRYING_STATUS,
+    // Anybody who ever paid has a Stripe customer, and the portal opens on it
+    // to hand back their receipts and invoices, pledge or not.
+    hasBillingPortal: !!(sub?.stripeCustomerId || profile?.stripeCustomerId),
     anonymous: profile?.anonymous ?? false,
     contributedCents,
     // The clan the switch would count their support for, and the one it

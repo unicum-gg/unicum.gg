@@ -9,6 +9,7 @@ import { useAccount } from "@/hooks/use-account";
 import { useFormat } from "@/hooks/use-format";
 import { useMoney } from "@/hooks/use-money";
 import { useTranslation } from "@/hooks/use-translation";
+import { SettingsPayments } from "./settings-payments";
 import { SettingsRow } from "./settings-row";
 import { SettingsSkeleton } from "./settings-skeleton";
 
@@ -16,10 +17,11 @@ import { SettingsSkeleton } from "./settings-skeleton";
  * What this account gives the site, and the way to change it.
  *
  * Only what we hold is shown: the monthly support while it runs (and, once
- * cancelled, the day it stops) and everything given so far. Payment methods,
- * invoices and the cancellation itself stay in Stripe's portal, which the
- * button opens: copying them here would be a second place for billing to be
- * wrong. The portal sends the reader back to this very section.
+ * cancelled, the day it stops), everything given so far, and every payment
+ * with its receipt and invoice (`SettingsPayments`), read from Stripe rather
+ * than kept twice. Payment methods and the cancellation itself stay in Stripe's
+ * portal, which the button opens: copying them here would be a second place for
+ * billing to be wrong. The portal sends the reader back to this very section.
  */
 export function SettingsBilling() {
   const { t } = useTranslation("components/account/settings");
@@ -100,6 +102,7 @@ export function SettingsBilling() {
           </span>
         </SettingsRow>
       ) : null}
+      <SettingsPayments enabled={!!billing.hasBillingPortal} />
     </div>
   );
 }

@@ -16,10 +16,10 @@ import {
   adjustChatCreditForRefund,
   grantChatCreditForCharge,
 } from "@unicum.gg/core/chat/credits";
-
-/** Set on a chat pack's payment intent, which is how the webhook tells a pack
- * from a plain one-off donation: both are single payments on the same product. */
-const CHAT_PACK_PURPOSE = "chat_pack";
+import { CHAT_PACK_PURPOSE, oneOffSessionParams } from "./one-off-params";
+import { portalCustomerCandidates } from "./portal-customer";
+import { invoicePdfsByPayment, paymentRow } from "./payment-history";
+import type { PaymentRow } from "@unicum.gg/shared/support/payment-history";
 
 /**
  * Stripe client + support-subscription helpers. Web-only in practice (the secret
@@ -146,13 +146,9 @@ export async function createSupportCheckout(opts: {
     ],
     // Carried onto the subscription so the webhook can map it back to our user.
     // A one-off has no subscription, so the same id rides the payment intent,
-    // which is what the Stripe dashboard shows beside the charge.
+    // and it asks for the invoice the billing portal lists it by.
     ...(oneOff
-      ? {
-          payment_intent_data: {
-            metadata: { userId: opts.userId, ...(pack ? { purpose: CHAT_PACK_PURPOSE } : {}) },
-          },
-        }
+      ? oneOffSessionParams(opts.userId, pack)
       : { subscription_data: { metadata: { userId: opts.userId } } }),
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
@@ -161,24 +157,71 @@ export async function createSupportCheckout(opts: {
   return session.url;
 }
 
-/** Stripe-hosted billing portal so supporters manage / cancel their pledge. */
+/**
+ * Stripe-hosted billing portal: a supporter manages or cancels their pledge
+ * there, and anybody who paid once finds their receipts and invoices. Opens on
+ * the pledge's customer, else on the one their single payments went through
+ * (see `portalCustomerCandidates`).
+ */
 export async function createSupportPortal(opts: {
   userId: string;
   returnUrl: string;
 }): Promise<string> {
   const s = requireStripe();
-  const existing = await getSubscription(opts.userId);
-  if (!existing) throw new Error("No subscription for this user");
+  const [sub, profile] = await Promise.all([
+    getSubscription(opts.userId),
+    getSupportProfile(opts.userId),
+  ]);
   // A stored customer from another Stripe mode (or a deleted one) has nothing to
-  // manage; treat it as no subscription rather than surfacing a Stripe error.
-  if (!(await customerExists(s, existing.stripeCustomerId))) {
-    throw new Error("No subscription for this user");
+  // show; skip it rather than surfacing a Stripe error.
+  for (const customer of portalCustomerCandidates(
+    sub?.stripeCustomerId,
+    profile?.stripeCustomerId,
+  )) {
+    if (!(await customerExists(s, customer))) continue;
+    const session = await s.billingPortal.sessions.create({
+      customer,
+      return_url: opts.returnUrl,
+    });
+    return session.url;
   }
-  const session = await s.billingPortal.sessions.create({
-    customer: existing.stripeCustomerId,
-    return_url: opts.returnUrl,
-  });
-  return session.url;
+  throw new Error("No Stripe customer for this user");
+}
+
+/** How many payments the history reads back, per customer. One Stripe page:
+ * a monthly pledge is twelve a year, so this is years of it. */
+const PAYMENT_HISTORY_LIMIT = 100;
+
+/**
+ * Every payment this user made, newest first, for the settings' history:
+ * pledge renewals, one-off donations and chat packs, each with its receipt and,
+ * where one exists, its invoice PDF.
+ *
+ * Read live from Stripe rather than from our ledger, because the ledger holds
+ * amounts and no document, and the documents are the point. Walks the same
+ * customers the billing portal opens on (see `portalCustomerCandidates`). A
+ * customer that no longer resolves under the active key is skipped.
+ */
+export async function listSupportPayments(userId: string): Promise<PaymentRow[]> {
+  const s = requireStripe();
+  const [sub, profile] = await Promise.all([getSubscription(userId), getSupportProfile(userId)]);
+  const rows = new Map<string, PaymentRow>();
+  for (const customer of portalCustomerCandidates(
+    sub?.stripeCustomerId,
+    profile?.stripeCustomerId,
+  )) {
+    if (!(await customerExists(s, customer))) continue;
+    const [charges, invoices] = await Promise.all([
+      s.charges.list({ customer, limit: PAYMENT_HISTORY_LIMIT }),
+      s.invoices.list({ customer, limit: PAYMENT_HISTORY_LIMIT, expand: ["data.payments"] }),
+    ]);
+    const pdfs = invoicePdfsByPayment(invoices.data);
+    for (const charge of charges.data) {
+      const row = paymentRow(charge, pdfs);
+      if (row) rows.set(row.id, row);
+    }
+  }
+  return [...rows.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 /** Verify + parse a webhook event from the raw request body. */

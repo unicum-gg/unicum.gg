@@ -85,6 +85,7 @@ export function supporterTier(months: number): SupporterTier {
 }
 
 export * from "./name-style";
+export * from "./payment-history";
 
 /**
  * Stripe subscription statuses that count as a supporter, everywhere a pledge
