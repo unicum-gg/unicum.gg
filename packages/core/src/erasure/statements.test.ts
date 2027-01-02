@@ -49,12 +49,22 @@ describe("regionalStatement", () => {
     assert.equal(q.sql, `DELETE FROM "eu_tank_snapshots" WHERE player_id = ANY('{42}'::integer[])`);
   });
 
+  test("clears a tournament team's owner to null, the column allowing it", () => {
+    const owner = REGIONAL_TARGETS.find(
+      (t) => t.action === ErasureAction.ClearColumns && t.match === "owner_account_id",
+    )!;
+    const q = render(regionalStatement("eu", owner, [7], [])!);
+    assert.match(q.sql, /SET "owner_account_id" = NULL\s+WHERE/);
+  });
+
   test("clears a clan's leader and the name beside it, and nothing else", () => {
     const leader = REGIONAL_TARGETS.find(
       (t) => t.action === ErasureAction.ClearColumns && t.match === "leader_id",
     )!;
     const q = render(regionalStatement("eu", leader, [7], [])!);
-    assert.match(q.sql, /^UPDATE "eu_clans" SET "leader_id" = NULL, "leader_name" = NULL\s+WHERE "leader_id" = ANY/);
+    // Both columns are NOT NULL: a cleared leader takes the clan table's own
+    // "nobody", which is what a disbanded clan already holds.
+    assert.match(q.sql, /^UPDATE "eu_clans" SET "leader_id" = 0, "leader_name" = ''\s+WHERE "leader_id" = ANY/);
   });
 
   test("scrubs battles through their trigger with a no-op update on every place a battle names an account", () => {

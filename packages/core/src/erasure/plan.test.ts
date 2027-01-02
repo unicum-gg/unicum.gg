@@ -6,6 +6,7 @@ import { is } from "drizzle-orm";
 import { PgTable, getTableConfig } from "drizzle-orm/pg-core";
 import * as schema from "../../../shared/src/db/schema/index";
 import {
+  BlankValue,
   ErasureAction,
   EXEMPT_COLUMNS,
   GLOBAL_STEPS,
@@ -58,6 +59,25 @@ describe("REGIONAL_TARGETS", () => {
       }
     }
     assert.deepEqual([...new Set(unplaced)].sort(), []);
+  });
+
+  test("never clears a NOT NULL column to NULL", () => {
+    // A null written into one aborts the whole erasure transaction, which is
+    // how the first dry run on the mails failed (eu_clans.leader_id).
+    const wrong: string[] = [];
+    for (const target of REGIONAL_TARGETS) {
+      if (target.action !== ErasureAction.ClearColumns || target.blank !== BlankValue.Null) continue;
+      for (const table of allTables()) {
+        const config = getTableConfig(table);
+        if (unprefixedTable(config.name, REGIONS) !== target.table) continue;
+        for (const column of config.columns) {
+          if ([target.match, ...target.clear].includes(column.name) && column.notNull) {
+            wrong.push(`${target.table}.${column.name}`);
+          }
+        }
+      }
+    }
+    assert.deepEqual([...new Set(wrong)], []);
   });
 
   test("deletes the player row last, after every table found through it", () => {

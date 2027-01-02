@@ -1,5 +1,5 @@
 import { sql, type SQL } from "drizzle-orm";
-import { ErasureAction, type RegionalTarget } from "./plan";
+import { BlankValue, ErasureAction, type RegionalTarget } from "./plan";
 
 /**
  * The SQL each step of an erasure runs, built from the plan and nothing else,
@@ -51,9 +51,11 @@ export function regionalStatement(
     case ErasureAction.DeleteByAccount:
       return sql`DELETE FROM ${table} WHERE account_id = ANY(${accounts})`;
     case ErasureAction.ClearColumns: {
-      const columns = [target.match, ...target.clear].map(
-        (c) => sql`${sql.identifier(c)} = NULL`,
-      );
+      const unset = target.blank === BlankValue.Unset;
+      const columns = [
+        sql`${sql.identifier(target.match)} = ${unset ? sql.raw("0") : sql.raw("NULL")}`,
+        ...target.clear.map((c) => sql`${sql.identifier(c)} = ${sql.raw(unset ? "''" : "NULL")}`),
+      ];
       return sql`UPDATE ${table} SET ${sql.join(columns, sql`, `)}
         WHERE ${sql.identifier(target.match)} = ANY(${accounts})`;
     }

@@ -26,16 +26,36 @@ export enum ErasureAction {
   /** `DELETE ... WHERE player_id = ANY(player row ids)`: the snapshot family,
    * keyed on `*_players.id` rather than on the account. */
   DeleteByPlayer = "delete-by-player",
-  /** Set `match` and `clear` to null where `match` names the account. */
+  /** Blank `match` and `clear` where `match` names the account (see
+   * `BlankValue` for what blank means on that table). */
   ClearColumns = "clear-columns",
   /** The battles table, scrubbed by its own trigger (see `ScrubBattles` in the
    * migration): a no-op update on every battle naming the account fires it. */
   ScrubBattles = "scrub-battles",
 }
 
+/** What a cleared column is set to. */
+export enum BlankValue {
+  /** NULL, where the column allows it. */
+  Null = "null",
+  /**
+   * The table's own "nobody" for NOT NULL columns: 0 for the account id and an
+   * empty string for the text beside it. On `clans` that is what Wargaming
+   * answers for a clan with no leader and what ~27,000 EU rows already hold,
+   * so a cleared leader reads exactly like a disbanded clan's.
+   */
+  Unset = "unset",
+}
+
 export type RegionalTarget =
   | { table: string; action: ErasureAction.DeleteByAccount | ErasureAction.DeleteByPlayer }
-  | { table: string; action: ErasureAction.ClearColumns; match: string; clear: readonly string[] }
+  | {
+      table: string;
+      action: ErasureAction.ClearColumns;
+      match: string;
+      clear: readonly string[];
+      blank: BlankValue;
+    }
   | { table: string; action: ErasureAction.ScrubBattles };
 
 const byAccount = (table: string): RegionalTarget => ({
@@ -98,9 +118,22 @@ export const REGIONAL_TARGETS: readonly RegionalTarget[] = [
     action: ErasureAction.ClearColumns,
     match: "owner_account_id",
     clear: [],
+    blank: BlankValue.Null,
   },
-  { table: "clans", action: ErasureAction.ClearColumns, match: "leader_id", clear: ["leader_name"] },
-  { table: "clans", action: ErasureAction.ClearColumns, match: "creator_id", clear: ["creator_name"] },
+  {
+    table: "clans",
+    action: ErasureAction.ClearColumns,
+    match: "leader_id",
+    clear: ["leader_name"],
+    blank: BlankValue.Unset,
+  },
+  {
+    table: "clans",
+    action: ErasureAction.ClearColumns,
+    match: "creator_id",
+    clear: ["creator_name"],
+    blank: BlankValue.Unset,
+  },
   { table: "battles", action: ErasureAction.ScrubBattles },
   byAccount("players"),
 ];
