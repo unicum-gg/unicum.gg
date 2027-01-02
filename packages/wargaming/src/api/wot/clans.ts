@@ -4,6 +4,7 @@ import { WgLanguage } from "../../language";
 import type { FieldPath, Selected } from "../../fields";
 import { buildQuery } from "../../query";
 import { chunkArray } from "../../util";
+import { WargamingApiError } from "../../client/transport";
 
 /** Sort order for `clans/list` (`order_by`). */
 export enum ClanListOrder {
@@ -322,27 +323,36 @@ export class ApiClansResource {
     const out = new Map<number, R>();
     const unique = Array.from(new Set(ids));
     if (unique.length === 0) return out;
+    const chunks = chunkArray(unique, CLAN_BATCH_SIZE);
     const results = await Promise.allSettled(
-      chunkArray(unique, CLAN_BATCH_SIZE).map((batch) =>
-        this.t.wgFetch<Record<string, R | null>>(this.region, path, {
-          ...query,
-          [idKey]: batch.join(","),
-        }),
-      ),
+      chunks.map((batch) => this.#chunk<R>(path, idKey, batch, query, out)),
     );
     let failed = 0;
     let firstReason: unknown;
-    for (const res of results) {
+    results.forEach((res, i) => {
       if (res.status === "rejected") {
         failed += 1;
         if (firstReason === undefined) firstReason = res.reason;
         console.error(`[clans ${path}] chunk failed:`, res.reason);
-        continue;
+        return;
       }
-      for (const [id, value] of Object.entries(res.value)) {
-        if (value != null) out.set(Number(id), value);
+      // A chunk whose every id was refused alone is a chunk that learned
+      // NOTHING, and `strict` has to see it: bisecting a realm-wide outage
+      // bottoms out at one id per request and each leaf returns rather than
+      // throwing, so without this the recursion would quietly turn the very
+      // outage `strict` was written for into an empty answer. One hole in a
+      // chunk is a success; a chunk that is all hole is a failure.
+      const chunk = chunks[i];
+      if (chunk !== undefined && res.value === chunk.length) {
+        failed += 1;
+        if (firstReason === undefined) {
+          firstReason = new WargamingApiError(
+            "SOURCE_NOT_AVAILABLE",
+            `Wargaming API error: SOURCE_NOT_AVAILABLE`,
+          );
+        }
       }
-    }
+    });
     if (strict && failed > 0 && failed === results.length) {
       throw firstReason instanceof Error
         ? firstReason
@@ -350,4 +360,88 @@ export class ApiClansResource {
     }
     return out;
   }
+
+  /**
+   * One chunk, halved rather than lost when a single id in it is unreadable.
+   *
+   * Wargaming serves some clan ids with a permanent `SOURCE_NOT_AVAILABLE`
+   * (504) and the refusal is contagious: measured on 2027-01-02, EU clan
+   * 500,261,855 is refused on its own on every attempt, and a request pairing
+   * it with a healthy id is refused whole. Flat, that costs the ninety-nine
+   * clans beside it, and costs them again on every later pass, since nothing
+   * unwritten is remembered. The id-space walk met several of them clustered in
+   * 500,261,600 to 500,262,500 and lost four hundred clans to them across two
+   * runs while waiting out an error no wait can clear.
+   *
+   * So the read degrades the way the write already does one layer over
+   * (`writeLiveClans` falls back to one row at a time on a tag collision) and
+   * the way the account batches in this same SDK already do on
+   * `INVALID_ACCOUNT_ID`: halve, recurse, and drop the single id that is still
+   * refused alone. About fourteen requests to isolate one bad id in a hundred,
+   * against a hundred for one-at-a-time. It answers with how many ids it could
+   * not read, because a chunk that is ALL hole has to stay a failure.
+   *
+   * **Only on that code.** A quota refusal must keep failing the whole chunk:
+   * splitting it sends two requests to a bucket that has just said no, then
+   * four, which is the amplification `Transport` deliberately avoids by not
+   * retrying a quota refusal at all. Narrowed here for `isTagCollision`'s
+   * reason, that degrading the wrong error hides a different bug entirely.
+   *
+   * It does relax what `strict` promises, for one case and knowingly: an id
+   * refused ALONE is left out of the Map, so a caller reading "not in the Map"
+   * as "not a clan" reads a refusal as an absence, which is the exact thing
+   * `strict` exists to prevent. The trade is that this refusal is permanent,
+   * so there is no later call that would ever answer differently, against
+   * ninety-nine clans lost on every pass for as long as the realm holds a bad
+   * id. The id is named on the console rather than swallowed.
+   */
+  async #chunk<R>(
+    path: string,
+    idKey: string,
+    ids: number[],
+    query: Record<string, string>,
+    out: Map<number, R>,
+  ): Promise<number> {
+    if (ids.length === 0) return 0;
+    try {
+      const data = await this.t.wgFetch<Record<string, R | null>>(
+        this.region,
+        path,
+        { ...query, [idKey]: ids.join(",") },
+      );
+      for (const [id, value] of Object.entries(data)) {
+        if (value != null) out.set(Number(id), value);
+      }
+      return 0;
+    } catch (err) {
+      if (!isUnreadableSource(err)) throw err;
+      if (ids.length === 1) {
+        console.error(
+          `[clans ${path}] ${ids[0]} is refused on its own and poisons any ` +
+            `request holding it, skipping it`,
+        );
+        return 1;
+      }
+      const mid = Math.floor(ids.length / 2);
+      const [lo, hi] = await Promise.all([
+        this.#chunk(path, idKey, ids.slice(0, mid), query, out),
+        this.#chunk(path, idKey, ids.slice(mid), query, out),
+      ]);
+      return lo + hi;
+    }
+  }
+}
+
+/**
+ * Whether this failure is one that a single id in the request can cause.
+ *
+ * `SOURCE_NOT_AVAILABLE` is the upstream behind the API having refused, which
+ * happens both for a realm-wide outage and for one unreadable clan, and the
+ * two are told apart by asking for less: an outage refuses the halves too, and
+ * a bad id is cornered in about fourteen requests.
+ */
+function isUnreadableSource(err: unknown): boolean {
+  return (
+    err instanceof WargamingApiError && err.code === "SOURCE_NOT_AVAILABLE"
+  );
 }
