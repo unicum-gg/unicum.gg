@@ -2,5 +2,9 @@
   "title": "World of Tanks events calendar ({region})",
   "description": "Every official World of Tanks {region} event, sale, Battle Pass season and update, with what is on now, what is coming and what already ran, kept after Wargaming takes it down.",
   "og-title": "Events calendar",
-  "og-subtitle": "{region} official events"
+  "og-subtitle": "{region} official events",
+  "month-title": "World of Tanks events in {month} ({region})",
+  "month-description": "Every official World of Tanks {region} event of {month}, from {highlights} to every sale, Battle Pass season and update, with Wargaming’s own text for each.",
+  "month-description-empty": "The official World of Tanks {region} calendar for {month}.",
+  "month-og-subtitle": "{region} · {month}"
 }

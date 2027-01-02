@@ -2828,7 +2828,7 @@ export interface paths {
         };
         /**
          * Official calendar
-         * @description Every entry of the region's official World of Tanks calendar: events, tournaments, livestreams, Battle Pass seasons, updates and specials, from the portal home page's calendar (captured hourly, since Wargaming shows the current week only) and the monthly "WoT Monthly" articles (since March 2025). An entry both carry is returned once. Dates are ISO 8601 strings.
+         * @description Every entry of the region's official World of Tanks calendar, or of one month of it with `month`: events, tournaments, livestreams, Battle Pass seasons, updates and specials, from the portal home page's calendar (captured hourly, since Wargaming shows the current week only) and the monthly "WoT Monthly" articles (since March 2025). An entry both carry is returned once. Dates are ISO 8601 strings.
          */
         get: operations["get-{region}-calendar"];
         put?: never;
@@ -15371,6 +15371,11 @@ export interface operations {
         parameters: {
             query?: {
                 language?: components["schemas"]["answerLanguageField"];
+                /**
+                 * @description Only the entries falling in this month, in UTC, written `YYYY-MM` (e.g. `2026-12`): an entry running across the month's edges is returned on both months. Omitted, every entry is returned.
+                 * @example 2026-12
+                 */
+                month?: string;
             };
             header?: never;
             path: {

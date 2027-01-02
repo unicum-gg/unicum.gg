@@ -1373,10 +1373,10 @@ class RegionClient {
   }
 
   /** Official calendar */
-  calendar(language?: NonNullable<QueryOf<"/{region}/calendar">>["language"]) {
+  calendar(query?: QueryOf<"/{region}/calendar">) {
     return handle(
-      buildUrl(this.baseUrl, "/{region}/calendar", { region: this.region as ServedRegion }, { language }),
-      () => this.api.GET("/{region}/calendar", { params: { path: { region: this.region as ServedRegion }, query: { language } } }),
+      buildUrl(this.baseUrl, "/{region}/calendar", { region: this.region as ServedRegion }, query),
+      () => this.api.GET("/{region}/calendar", { params: { path: { region: this.region as ServedRegion }, query } }),
     );
   }
 

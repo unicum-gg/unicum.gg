@@ -9,6 +9,15 @@ export const calendarQuery = z.object({
   // Written out and `.optional()` at the use site, never `.default()`, for the
   // reasons `answerLanguageField` gives: the generator reads this off the AST.
   language: answerLanguageField.optional(),
+  month: z
+    .string()
+    .regex(/^\d{4}-\d{2}$/)
+    .optional()
+    .meta({
+      description:
+        "Only the entries falling in this month, in UTC, written `YYYY-MM` (e.g. `2026-12`): an entry running across the month's edges is returned on both months. Omitted, every entry is returned.",
+      example: "2026-12",
+    }),
 });
 
 const calendarEntry = z

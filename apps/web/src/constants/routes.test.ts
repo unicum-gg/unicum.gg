@@ -59,3 +59,17 @@ describe("the tournament rating boards' addresses", () => {
     assert.equal(ROUTES.CLANS_TOURNAMENTS(Region.NA), "/na/clans/tournaments");
   });
 });
+
+describe("ROUTES.CALENDAR_MONTH", () => {
+  test("hangs a month off its region's calendar, EU at the region-less address", () => {
+    assert.equal(ROUTES.CALENDAR_MONTH(Region.EU, { year: 2026, month: 12 }), "/calendar/2026/12");
+    assert.equal(
+      ROUTES.CALENDAR_MONTH(Region.NA, { year: 2026, month: 12 }),
+      "/na/calendar/2026/12",
+    );
+  });
+
+  test("writes the month on two digits, the one spelling the page serves", () => {
+    assert.equal(ROUTES.CALENDAR_MONTH(Region.ASIA, { year: 2027, month: 1 }), "/asia/calendar/2027/01");
+  });
+});

@@ -3,6 +3,10 @@ import { pathcat } from "pathcat";
 // validation throws without variables, and this module is pure path building
 // that a unit test has to be able to import.
 import { StrongholdTier } from "@unicum.gg/shared/constants/stronghold";
+import {
+  calendarMonthSegments,
+  type CalendarMonth,
+} from "@unicum.gg/shared/wot/calendar-month";
 import { Region } from "@unicum.gg/wargaming";
 
 /**
@@ -327,6 +331,13 @@ const ROUTES = {
   //   region (an update reaches NA a day before EU), so regional too.
   CALENDAR: (region: Region) =>
     region === Region.EU ? "/calendar" : pathcat("/:region/calendar", { region }),
+  // One month of it, as a page of its own: the year, then the month on two
+  // digits (`/calendar/2027/01`), the only spelling the page answers without
+  // redirecting.
+  CALENDAR_MONTH: (region: Region, at: CalendarMonth) =>
+    region === Region.EU
+      ? pathcat("/calendar/:year/:month", calendarMonthSegments(at))
+      : pathcat("/:region/calendar/:year/:month", { region, ...calendarMonthSegments(at) }),
 
   // - Tournaments. The landing shortens for EU like every other catalogue's
   //   does, Servers included, so the section has a URL without a region in it.

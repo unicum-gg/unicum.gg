@@ -36,6 +36,8 @@ export async function GET() {
     "/glossary/sitemap.xml",
     // One page per mod whose hub page has an approved version.
     "/mods/sitemap.xml",
+    // The calendar's month pages, every region, the months holding an entry.
+    "/calendar/sitemap.xml",
   ];
   try {
     // The database streams page by cursor, so the length of a stream's cursor

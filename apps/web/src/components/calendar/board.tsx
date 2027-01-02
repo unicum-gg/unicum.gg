@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarKind, calendarKind } from "@unicum.gg/shared";
+import type { Region } from "@unicum.gg/wargaming";
 import { useMemo, useState } from "react";
 import { Panel, PanelSeparator } from "@/components/panel";
 import { SegmentedControl } from "@/components/segmented-control";
@@ -31,10 +32,12 @@ const KINDS = [
 
 export function CalendarBoard({
   entries,
+  region,
   renderedAt,
   recordedSince,
 }: {
   entries: CalendarEntry[];
+  region: Region;
   /** The instant the page was rendered, used until hydration so the server's
    * HTML and the first client render sort the entries the same way. */
   renderedAt: Date;
@@ -88,7 +91,7 @@ export function CalendarBoard({
       {view === CalendarView.List ? (
         <CalendarList entries={shown} now={now} />
       ) : (
-        <CalendarMonth entries={shown} now={now} recordedSince={recordedSince} />
+        <CalendarMonth entries={shown} now={now} region={region} recordedSince={recordedSince} />
       )}
     </>
   );

@@ -76,6 +76,11 @@ const SERVERS_PATTERN = new RegExp(
 const CALENDAR_PATTERN = new RegExp(
   `^/(?:(?:${REGIONS.join("|")})/)?calendar(?:/|$)`,
 );
+// A month of the calendar exists on every region, so switching keeps the month
+// (`/calendar/2026/12` to `/na/calendar/2026/12`) rather than landing on today.
+const CALENDAR_MONTH_PATTERN = new RegExp(
+  `^/(?:(?:${REGIONS.join("|")})/)?calendar/(\\d{4})/(\\d{2})(?:/|$)`,
+);
 const TOURNAMENTS_PATTERN = new RegExp(
   `^/(?:(?:${REGIONS.join("|")})/)?tournaments(?:/|$)`,
 );
@@ -151,6 +156,13 @@ function sectionTarget(
     return `${mapsTabHref(ROUTES.MAPS(region), tab)}${search}`;
   }
   if (SERVERS_PATTERN.test(pathname)) return ROUTES.SERVERS(region);
+  const calendarMonth = CALENDAR_MONTH_PATTERN.exec(pathname);
+  if (calendarMonth) {
+    return ROUTES.CALENDAR_MONTH(region, {
+      year: Number(calendarMonth[1]),
+      month: Number(calendarMonth[2]),
+    });
+  }
   if (CALENDAR_PATTERN.test(pathname)) return ROUTES.CALENDAR(region);
   if (TOURNAMENTS_PATTERN.test(pathname)) return ROUTES.TOURNAMENTS(region);
   if (BATTLES_PATTERN.test(pathname)) return ROUTES.BATTLES(region);

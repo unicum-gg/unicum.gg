@@ -46,9 +46,13 @@ function useStatus(entry: CalendarEntry, now: Date): string {
 export function CalendarEntryCard({
   entry,
   now,
+  fullText = false,
 }: {
   entry: CalendarEntry;
   now: Date;
+  /** The entry's whole text rather than its first paragraph clamped to two
+   * lines: on a month's page, where the text is what the page is read for. */
+  fullText?: boolean;
 }) {
   const { t } = useTranslation("components/calendar/entry-card");
   const { locale } = useFormat();
@@ -106,7 +110,15 @@ export function CalendarEntryCard({
           )}
         </h3>
         <p className="text-sm text-fd-muted-foreground">{when}</p>
-        {description ? (
+        {description && fullText ? (
+          <div className="flex flex-col gap-2 text-sm text-fd-muted-foreground">
+            {description.split("\n\n").map((paragraph, i) => (
+              <p key={i} className="whitespace-pre-line">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        ) : description ? (
           <p className="line-clamp-2 text-sm text-fd-muted-foreground">
             {description.split("\n\n")[0]}
           </p>

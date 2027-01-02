@@ -216,7 +216,7 @@ export async function HomePage({
     // event is dated per server (an update reaches NA a day before EU). In the
     // reader's language alone: an entry carries its title in every language its
     // portal publishes and the row renders one of them.
-    optional(() => unicum.region(spotlightRegion).calendar(locale), {
+    optional(() => unicum.region(spotlightRegion).calendar({ language: locale }), {
       region: spotlightRegion,
       recordedSince: null,
       entries: [],

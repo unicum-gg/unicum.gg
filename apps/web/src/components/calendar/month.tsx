@@ -1,31 +1,41 @@
 "use client";
 
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
-import { calendarTitle, isCalendarMoment } from "@unicum.gg/shared";
-import { useMemo, useState } from "react";
+import {
+  calendarMonthOf,
+  calendarTitle,
+  compareCalendarMonths,
+  isCalendarMoment,
+  isServedCalendarMonth,
+  shiftCalendarMonth,
+  type CalendarMonth as Month,
+} from "@unicum.gg/shared";
+import type { Region } from "@unicum.gg/wargaming";
+import { type ReactNode, useMemo } from "react";
+import Link from "@/components/link";
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "@/components/panel";
 import { useDisplayZone } from "@/components/servers/use-display-zone";
 import type { DisplayZone } from "@/components/servers/format";
 import { Button } from "@/components/ui/button";
+import ROUTES from "@/constants/routes";
 import { useFormat } from "@/hooks/use-format";
 import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
 import { entryAccent, type CalendarEntry } from "./entry-card";
 import { dayKey, formatMonth, formatWeekday } from "./format";
 
-type Month = { year: number; month: number };
-
-/** A wall-clock date in the zone the grid is drawn in. */
+/** A wall-clock date in the zone the grid is drawn in, `month` counted from 1
+ * like `CalendarMonth`. */
 function zonedDate(year: number, month: number, day: number, zone: DisplayZone): Date {
   return zone === "UTC"
-    ? new Date(Date.UTC(year, month, day))
-    : new Date(year, month, day);
+    ? new Date(Date.UTC(year, month - 1, day))
+    : new Date(year, month - 1, day);
 }
 
 function monthOf(at: Date, zone: DisplayZone): Month {
   return zone === "UTC"
-    ? { year: at.getUTCFullYear(), month: at.getUTCMonth() }
-    : { year: at.getFullYear(), month: at.getMonth() };
+    ? calendarMonthOf(at)
+    : { year: at.getFullYear(), month: at.getMonth() + 1 };
 }
 
 /** Six Monday-first weeks covering the month, as day keys and day numbers. */
@@ -37,7 +47,7 @@ function gridDays(
   const weekday = (zone === "UTC" ? first.getUTCDay() : first.getDay()) || 7;
   return Array.from({ length: 42 }, (_, i) => {
     const date = zonedDate(year, month, 2 - weekday + i, zone);
-    const inMonth = (zone === "UTC" ? date.getUTCMonth() : date.getMonth()) === month;
+    const inMonth = (zone === "UTC" ? date.getUTCMonth() : date.getMonth()) === month - 1;
     const day = zone === "UTC" ? date.getUTCDate() : date.getDate();
     return { key: dayKey(date, zone), day, inMonth, date };
   });
@@ -61,45 +71,72 @@ function coversDay(entry: CalendarEntry, key: string, zone: DisplayZone): boolea
   return key >= first && key <= last;
 }
 
+/**
+ * The month as a grid. Its arrows are links to the neighbouring months' own
+ * pages (`/calendar/2026/12`) rather than a state, so every month is an address
+ * a reader can share and a crawler can follow; an arrow past the served range
+ * is drawn disabled rather than linking to a 404.
+ *
+ * `month` is the month a page names. Without it (the calendar's own month
+ * view) the grid shows the reader's current month, in their zone once hydrated.
+ */
 export function CalendarMonth({
   entries,
   now,
+  region,
+  month: fixed,
   recordedSince,
 }: {
   entries: CalendarEntry[];
   now: Date;
+  region: Region;
+  month?: Month;
   recordedSince: Date | null;
 }) {
   const { t } = useTranslation("components/calendar/month");
   const { locale } = useFormat();
   const zone = useDisplayZone();
-  const [shown, setShown] = useState<Month | null>(null);
-  const month = shown ?? monthOf(now, zone);
+  const current = monthOf(now, zone);
+  const month = fixed ?? current;
   const days = useMemo(() => gridDays(month, zone), [month, zone]);
   const today = dayKey(now, zone);
-  const step = (delta: number) =>
-    setShown(monthOf(zonedDate(month.year, month.month + delta, 1, zone), zone));
-  const earliest = recordedSince ? monthOf(recordedSince, zone) : null;
-  const atEarliest =
-    earliest !== null &&
-    month.year * 12 + month.month <= earliest.year * 12 + earliest.month;
+  const previous = shiftCalendarMonth(month, -1);
+  const next = shiftCalendarMonth(month, 1);
+  const atEarliest = !isServedCalendarMonth(previous, now);
+
+  const arrow = (target: Month, label: string, icon: ReactNode) =>
+    isServedCalendarMonth(target, now) ? (
+      <Button asChild size="icon" variant="ghost">
+        <Link href={ROUTES.CALENDAR_MONTH(region, target)} aria-label={label} title={label}>
+          {icon}
+        </Link>
+      </Button>
+    ) : (
+      <Button size="icon" variant="ghost" disabled aria-label={label}>
+        {icon}
+      </Button>
+    );
 
   return (
     <Panel>
       <PanelHeader className="flex items-center justify-between gap-3">
         <PanelTitle className="capitalize">
-          {formatMonth(zonedDate(month.year, month.month, 1, zone), zone, locale)}
+          {fixed ? (
+            formatMonth(zonedDate(month.year, month.month, 1, zone), zone, locale)
+          ) : (
+            <Link href={ROUTES.CALENDAR_MONTH(region, month)} className="hover:underline">
+              {formatMonth(zonedDate(month.year, month.month, 1, zone), zone, locale)}
+            </Link>
+          )}
         </PanelTitle>
         <div className="flex items-center gap-1">
-          <Button size="icon" variant="ghost" onClick={() => step(-1)} disabled={atEarliest} aria-label={t("previous")}>
-            <CaretLeftIcon className="size-4" />
-          </Button>
-          <Button size="sm" variant="ghost" onClick={() => setShown(null)}>
-            {t("today")}
-          </Button>
-          <Button size="icon" variant="ghost" onClick={() => step(1)} aria-label={t("next")}>
-            <CaretRightIcon className="size-4" />
-          </Button>
+          {arrow(previous, t("previous"), <CaretLeftIcon className="size-4" />)}
+          {compareCalendarMonths(month, current) !== 0 ? (
+            <Button asChild size="sm" variant="ghost">
+              <Link href={ROUTES.CALENDAR_MONTH(region, current)}>{t("today")}</Link>
+            </Button>
+          ) : null}
+          {arrow(next, t("next"), <CaretRightIcon className="size-4" />)}
         </div>
       </PanelHeader>
       <PanelContent className="p-0">

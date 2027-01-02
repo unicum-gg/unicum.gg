@@ -18,7 +18,7 @@ export const NAV_UPDATED_AT: Readonly<Record<string, string>> = {
   "top-players": "2026-12-20",
   "clans-onslaught": "2026-11-29",
   "top-clans": "2026-12-04",
-  calendar: "2026-11-26",
+  calendar: "2027-01-02",
   "all-maps": "2026-11-27",
   "map-changes": "2026-11-26",
   "tank-performances": "2026-12-21",
