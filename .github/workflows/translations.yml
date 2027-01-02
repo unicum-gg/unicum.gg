@@ -77,8 +77,14 @@ jobs:
           cache: "pnpm"
 
       # The workspace's postinstall runs the OpenAPI and route generators, which
-      # need no network and no database, so a plain install is enough here.
+      # need no network and no database, and the game-locale ones, which list
+      # the mirror's event packs through the GitHub API. Unauthenticated, that is
+      # 60 calls an hour shared by every job on the runner's address, and a
+      # refused listing is what made this workflow commit the Onslaught reserves
+      # away and back (`351dfccf6`, `634a1b63e`); the job's own token lifts it.
       - run: pnpm install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       # Wargaming's half first, so the model never has to guess at a term the
       # game already has a name for: the four namespaces it owns are overwritten
@@ -102,6 +108,9 @@ jobs:
       # neither the API nor anywhere else. Needs no credentials, only the wot-src
       # mirror's LOCALES branch.
       - name: Read the game's own names from the client
+        env:
+          # The event packs are listed through the GitHub API (see the install).
+          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm --filter @unicum.gg/web game-locales
 
       # Its own key, not the changelog writer's: this run is a burst of a few

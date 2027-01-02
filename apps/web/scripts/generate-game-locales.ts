@@ -41,8 +41,6 @@ import {
   parseSkillTreeDescriptions,
   parseSkillTreeNames,
   parseTankParams,
-  rawUrl,
-  WotSrcBranch,
   type GameLanguage,
 } from "@unicum.gg/wargaming";
 import { GROUPS } from "../src/components/tanks/detail/specifications/characteristics/rows";
@@ -56,7 +54,7 @@ import {
   isGameClientNamespace,
 } from "../src/lib/game-vocabulary";
 import { DEFAULT_LOCALE, type Locale } from "../src/lib/translations";
-import { eventPacks } from "./event-packs";
+import { eventCatalogues } from "./event-catalogues";
 import {
   GAME_OWNED_PATH,
   type GameOwnedKeys,
@@ -167,47 +165,6 @@ async function read(
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   return response.text();
-}
-
-/**
- * The packs read when the mirror cannot be listed: the ones known when the
- * listing replaced this list. A failed listing must not empty the event names.
- */
-const KNOWN_EVENT_PACKS = ["grinch", "halloween", "last_stand", "story_mode", "fort_rush"];
-
-/**
- * The names the event modes add, in English.
- *
- * The published branch does not carry these catalogues, so the live client's own
- * English stands in for every language, and any catalogue that does name one
- * wins over it. A pack that does not ship a catalogue has no file: a 404 is an
- * answer, anything else is a failed read and must not write the files.
- */
-async function eventCatalogues() {
-  const read = async (pack: string, file: string) => {
-    const url = rawUrl(
-      WotSrcBranch.EU,
-      `sources/res/text/lc_messages/${pack}.${file}.extend.po`,
-    );
-    const response = await fetch(url);
-    if (response.status === 404) return "";
-    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-    return response.text();
-  };
-  // Found by listing the mirror, so the next event is named without anybody
-  // adding it here (Black Signal's `fort_rush` was missed for a week).
-  const packs = await eventPacks().catch((error) => {
-    console.warn(`[game-locales] could not list the event packs (${error}), reading the known ones`);
-    return KNOWN_EVENT_PACKS;
-  });
-  const [arenas, artefacts] = await Promise.all([
-    Promise.all(packs.map((pack) => read(pack, "arenas"))),
-    Promise.all(packs.map((pack) => read(pack, "artefacts"))),
-  ]);
-  return {
-    maps: Object.assign({}, ...arenas.map((text) => parseArenaCatalogue(text).maps)),
-    equipment: Object.assign({}, ...artefacts.map((text) => parseNamedCatalogue(text).names)),
-  } as { maps: Record<string, string>; equipment: Record<string, string> };
 }
 
 /**
