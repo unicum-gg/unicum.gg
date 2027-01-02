@@ -37,6 +37,7 @@ import {
 } from "@unicum.gg/core/chat/budget";
 import { appendMessages, type StoredChatMessage } from "@unicum.gg/core/chat/conversations";
 import { debitChatCredit } from "@unicum.gg/core/chat/credits";
+import { ChatOutcome, recordChatOutcome } from "@unicum.gg/core/chat/health";
 import { benchFreeModel, type ResolvedChatModel } from "@unicum.gg/core/chat/models";
 import { postChatExchange } from "@unicum.gg/core/chat/discord-log";
 import type { BillingMeter } from "@unicum.gg/core/chat/provider";
@@ -262,17 +263,21 @@ export function streamAnswer(opts: AnswerOptions): Response {
           }
         : { activeTools: active };
     },
-    onFinish: ({ totalUsage, steps }) =>
-      settle(
+    onFinish: ({ totalUsage, steps, finishReason }) => {
+      // A broken stream is counted once, by `onError` below.
+      if (finishReason !== "error") void recordChatOutcome(ChatOutcome.Answered, opts.tier);
+      return settle(
         {
           inputTokens: totalUsage.inputTokens,
           outputTokens: totalUsage.outputTokens,
           cachedTokens: totalUsage.inputTokenDetails.cacheReadTokens,
         },
         webSearchesOf(steps),
-      ),
+      );
+    },
     onError: ({ error }) => {
       console.error("[chat] answer failed:", error);
+      void recordChatOutcome(ChatOutcome.Failed, opts.tier, error);
       void settle({});
     },
     onAbort: ({ steps }) =>

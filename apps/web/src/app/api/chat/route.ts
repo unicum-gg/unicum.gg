@@ -18,6 +18,7 @@ import {
   truncateConversation,
 } from "@unicum.gg/core/chat/conversations";
 import { chatCreditBalance } from "@unicum.gg/core/chat/credits";
+import { ChatOutcome, recordChatOutcome } from "@unicum.gg/core/chat/health";
 import { chatOffersFor } from "@unicum.gg/core/chat/offers";
 import { resolveChatModel } from "@unicum.gg/core/chat/models";
 import { BillingMeter } from "@unicum.gg/core/chat/provider";
@@ -161,7 +162,10 @@ export async function POST(request: Request): Promise<Response> {
 
     const meter = new BillingMeter();
     const resolved = await resolveChatModel({ tier, choice, userId, meter });
-    if (!resolved) return release("unavailable", 503);
+    if (!resolved) {
+      void recordChatOutcome(ChatOutcome.Unavailable, tier);
+      return release("unavailable", 503);
+    }
 
     return streamAnswer({
       userId,
@@ -186,6 +190,7 @@ export async function POST(request: Request): Promise<Response> {
     });
   } catch (err) {
     console.error("[chat] request failed:", err);
+    void recordChatOutcome(ChatOutcome.Failed, tier, err);
     return release("server_error", 500);
   }
 }
